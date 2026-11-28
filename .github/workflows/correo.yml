@@ -1,0 +1,25 @@
+# Estado del correo hola@andalso.news y reenvío de la verificación de Cloudflare.
+name: Correo
+on:
+  workflow_dispatch:
+    inputs:
+      accion: { description: 'estado o reenviar', required: true, default: estado }
+      correo: { description: 'Correo de destino', required: true, default: jrjulvez@gmail.com }
+jobs:
+  correo:
+    runs-on: ubuntu-latest
+    env: { CF: '${{ secrets.CLOUDFLARE_API_TOKEN }}', DEST: '${{ inputs.correo }}' }
+    steps:
+      - run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          Z=$(api "https://api.cloudflare.com/client/v4/zones?name=andalso.news" | jq -r '.result[0].id')
+          A=$(api "https://api.cloudflare.com/client/v4/zones?name=andalso.news" | jq -r '.result[0].account.id')
+          echo "== Direcciones de destino"; api "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" | jq -c '.result[] | {email, verified, created}'
+          echo "== Estado del enrutamiento"; api "https://api.cloudflare.com/client/v4/zones/$Z/email/routing" | jq -c '.result | {enabled, status}'
+          echo "== Reglas"; api "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/rules" | jq -c '.result[] | {name, enabled, to: .matchers[0].value, a: .actions[0].value}'
+          if [ "${{ inputs.accion }}" = "reenviar" ]; then
+            ID=$(api "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" | jq -r --arg e "$DEST" '.result[] | select(.email==$e) | .id')
+            [ -n "$ID" ] && api -X DELETE "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses/$ID" | jq -c '{borrada:.success}'
+            api -X POST "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" -d "{\"email\":\"$DEST\"}" | jq -c '{creada:.success, err:.errors}'
+            echo "Verificación reenviada a $DEST"
+          fi
