@@ -55,6 +55,7 @@ jobs:
           sleep 5
           curl -sS https://andalso.jrjulvez.workers.dev/ | tee /tmp/r.json
           grep -q '"enlaces_cortos":true' /tmp/r.json && echo "OK: intermediario nuevo con enlaces cortos"
+          curl -sS https://api.andalso.news/ | grep -q enlaces_cortos && echo "OK: también responde en api.andalso.news" || echo "::warning::api.andalso.news aún no responde"
       - name: Comprobar que se conservan la clave y el código
         run: |
           S=$(curl -sS -o /tmp/p.json -w '%{http_code}' -X POST -H 'Origin: https://jrjulvez.github.io' -H 'content-type: application/json' -d '{}' https://andalso.jrjulvez.workers.dev/)

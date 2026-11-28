@@ -1,5 +1,5 @@
 // and also · extensión: abre la página o el texto seleccionado en and also, que empieza a leer solo.
-const APP = 'https://jrjulvez.github.io/andalso/';
+const APP = 'https://andalso.news/';
 const abrir = (texto, url) => {
   const q = new URLSearchParams();
   if (texto) q.set('t', texto.slice(0, 1500));

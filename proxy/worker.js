@@ -37,7 +37,7 @@ export default {
 
 async function atender(req, env) {
   const origen = req.headers.get('Origin') || '';
-  const permitidos = (env.ORIGENES || 'https://jrjulvez.github.io').split(',').map(s => s.trim());
+  const permitidos = [...new Set((env.ORIGENES || '').split(',').map(s => s.trim()).filter(Boolean).concat(['https://andalso.news', 'https://www.andalso.news', 'https://jrjulvez.github.io']))];
   const cors = {
     'Access-Control-Allow-Origin': permitidos.includes(origen) ? origen : permitidos[0],
     'Access-Control-Allow-Headers': 'content-type, x-andalso-codigo',
@@ -71,7 +71,7 @@ async function atender(req, env) {
   }
   const mv = ruta.match(/^\/v\/([A-Za-z0-9]{6,16})$/);
   if (req.method === 'GET' && mv) {
-    const app = (env.APP_URL || 'https://jrjulvez.github.io/andalso/').replace(/\/?$/, '/');
+    const app = (env.APP_URL || 'https://andalso.news/').replace(/\/?$/, '/');
     const destino = app + '#v=' + mv[1];
     let tit = 'and also', desc = 'Lo que te llega es una parte. Aquí está el resto, con fuentes.';
     const v = kv ? await kv.get('p:' + mv[1]) : null;

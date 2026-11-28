@@ -308,6 +308,7 @@ ${todas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-
 ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" data-pp="-1" ${S.pp === 0 ? 'disabled' : ''} aria-label="Más recientes" style="min-height:40px;min-width:48px">←</button><span class="small">${S.pp + 1} de ${pags}</span><button class="btn" data-pp="1" ${S.pp >= pags - 1 ? 'disabled' : ''} aria-label="Anteriores" style="min-height:40px;min-width:48px">→</button></div>` : ''}
 </section>` : ''}
 <p class="small pad" style="margin:0;line-height:1.45;padding-top:10px">Tus piezas se guardan en este dispositivo. Lo que pegas se envía a la IA para buscar fuentes; nunca nombres de personas privadas.</p>
+<footer class="pad" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding-top:8px;padding-bottom:28px"><a href="empresa.html">Sobre and also</a><a href="privacidad.html">Privacidad</a><a href="about.html">English</a></footer>
 </main>`;
   }
   async function cargarEjemplo() {
@@ -329,7 +330,7 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
 <ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>Abre and also en Chrome, menú ⋮ → <b>Instalar aplicación</b>.</li><li>Desde ese momento, al pulsar <b>Compartir</b> en un mensaje o enlace, aparece and also en la lista.</li></ol></section>
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:19px">iPhone: un Atajo para enlaces y textos</h2>
 <p style="margin:0;font-size:14px;line-height:1.45;color:var(--grey)">Sirve desde Safari, Chrome, Instagram, X o cualquier app con el botón de compartir. and also empieza a leer solo.</p>
-<ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>Abre la app <b>Atajos</b> y crea uno nuevo con <b>+</b>.</li><li>En los detalles del atajo, activa <b>Mostrar en hoja de compartir</b> y elige <b>Texto</b> y <b>URL</b>.</li><li>Añade la acción <b>Codificar URL</b> con la entrada del atajo.</li><li>Añade <b>Abrir URL</b> con esta dirección seguida del resultado anterior:<br><code style="font-size:13px;word-break:break-all">https://jrjulvez.github.io/andalso/?go=1&amp;t=</code></li><li>Llámalo <b>Cuéntame el resto</b>. Aparecerá al pulsar Compartir.</li></ol>
+<ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>Abre la app <b>Atajos</b> y crea uno nuevo con <b>+</b>.</li><li>En los detalles del atajo, activa <b>Mostrar en hoja de compartir</b> y elige <b>Texto</b> y <b>URL</b>.</li><li>Añade la acción <b>Codificar URL</b> con la entrada del atajo.</li><li>Añade <b>Abrir URL</b> con esta dirección seguida del resultado anterior:<br><code style="font-size:13px;word-break:break-all">https://andalso.news/?go=1&amp;t=</code></li><li>Llámalo <b>Cuéntame el resto</b>. Aparecerá al pulsar Compartir.</li></ol>
 <p style="margin:0;font-size:13px;line-height:1.45;color:var(--grey)">Antes, abre una vez el enlace de invitación en Safari para que la invitación quede guardada allí.</p></section>
 </main>`;
   }
