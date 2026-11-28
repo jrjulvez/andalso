@@ -11,6 +11,12 @@
 
   // ---------- utilidades ----------
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // ordenador: ratón o trackpad (cambia textos y gestos); escritorio(): ancho de pantalla (cambia la maqueta)
+  const ordenador = () => !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  const esMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  const tecla = k => (esMac ? '⌘' : 'Ctrl+') + k;
+  const aqui = () => ordenador() ? 'este navegador' : 'este móvil';
+  const BOOKMARKLET = "javascript:(function(){var t=String(window.getSelection()).trim()||location.href;window.open('https://andalso.news/?go=1&t='+encodeURIComponent(t.slice(0,4000)),'_blank');})();";
   const hl = t => '<span class="hl"><span class="hlb" aria-hidden="true"></span><span class="hlt">' + t + '</span></span>';
   // cada palabra en su caja: la raya no se rompe al saltar de línea (ni en pantalla ni al exportar)
   const mark = (t, ver) => {
@@ -273,26 +279,28 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
     const modo = M.modo(), pausa = !!(S.yo && S.yo.pausa) && modo !== 'clave', sinAcceso = modo === 'falta_codigo' || pausa;
     const hay = !!((S.entrada.texto || '').trim() || S.entrada.imagen);
     if (S.ejemplo === undefined) cargarEjemplo();
-    const E = S.ejemplo;
+    const E = S.ejemplo, PC = ordenador();
     return `<header class="top">${logoBtn(24)}<button class="link" data-go="ajustes" style="font-weight:500">Ajustes</button></header>
 <main class="home">
 <section class="pad h-main" style="padding-top:18px;display:flex;flex-direction:column;gap:16px">
 <h1 style="margin:0;font-size:40px;line-height:.98;letter-spacing:-.035em;font-weight:700">¿Te ha llegado algo?</h1>
 <p style="margin:0;font-size:17px;line-height:1.4">Pégalo y te cuento el ${hl('resto')}: qué hay detrás, en qué punto está y qué no te cuentan. Con fuentes.</p>
 ${S.error ? `<div class="err" role="alert">${esc(S.error)}</div>` : ''}
-${pausa ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>and also está en pausa para invitaciones</b><span style="font-size:14px;line-height:1.4">Muy pronto podrás conectar tu propia IA y seguir usándolo. Las piezas que ya tienes siguen aquí.</span></div>` : sinAcceso ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>Te falta la invitación</b><span style="font-size:14px;line-height:1.4">and also está en pruebas. Pide a quien te lo pasó un enlace de invitación (…/andalso/?c=…) y ábrelo una vez en este móvil.</span></div>` : ''}
+${pausa ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>and also está en pausa para invitaciones</b><span style="font-size:14px;line-height:1.4">Muy pronto podrás conectar tu propia IA y seguir usándolo. Las piezas que ya tienes siguen aquí.</span></div>` : sinAcceso ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>Te falta la invitación</b><span style="font-size:14px;line-height:1.4">and also está en pruebas. Pide a quien te lo pasó un enlace de invitación (andalso.news/?c=…) y ábrelo una vez en ${aqui()}.</span></div>` : ''}
 <form id="fin" class="composer entrada">
 ${S.entrada.imagen ? `<div style="display:flex;gap:12px;align-items:center"><img src="data:image/jpeg;base64,${S.entrada.imagen.datos}" alt="Tu captura" style="width:64px;height:auto;max-height:110px;object-fit:cover;border:2px solid var(--ink)"><div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">Captura lista</b><button type="button" class="link" data-quitaimg style="padding:0;align-self:flex-start">Quitar</button></div></div>` : ''}
 <label for="tin" class="sr">Lo que te ha llegado o tu pregunta</label>
-<textarea id="tin" rows="${hay && !S.entrada.imagen ? 4 : 2}" placeholder="${S.entrada.imagen ? 'Añade un comentario si quieres' : 'Pega aquí un mensaje, un titular o un enlace… o escribe tu pregunta'}">${esc(S.entrada.texto)}</textarea>
-${hay ? `<button class="btn dark" type="submit" ${sinAcceso ? 'disabled style="min-height:56px;font-size:17px;opacity:.5"' : 'style="min-height:56px;font-size:17px"'}>Cuéntame el resto</button>
+<textarea id="tin" rows="${PC ? (hay && !S.entrada.imagen ? 6 : 4) : (hay && !S.entrada.imagen ? 4 : 2)}" placeholder="${S.entrada.imagen ? 'Añade un comentario si quieres' : PC ? 'Pega aquí con ' + tecla('V') + ' un mensaje, un titular, un enlace o una captura… o escribe tu pregunta' : 'Pega aquí un mensaje, un titular o un enlace… o escribe tu pregunta'}">${esc(S.entrada.texto)}</textarea>
+${PC ? `<div class="pc-acc"><label class="pc-drop"><input id="fimg" type="file" accept="image/*" class="sr"><span><b>Arrastra aquí una captura</b> o <u>elige un archivo</u></span></label><button class="btn dark" type="submit" ${sinAcceso || !hay ? 'disabled' : ''} style="min-height:56px;font-size:17px;padding:0 28px">Cuéntame el resto</button></div>
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:center"><span class="small" style="font-size:12px">${hay ? tecla('↵') + ' para enviar' : 'También sirve una foto de pantalla: ' + (esMac ? '⌘⇧4' : 'Win+Mayús+S') + ' y pégala aquí'}</span>${hay ? '<button type="button" class="link" data-limpiar style="color:var(--grey);padding:0;font-size:13px">Empezar de nuevo</button>' : ''}</div>`
+      : hay ? `<button class="btn dark" type="submit" ${sinAcceso ? 'disabled style="min-height:56px;font-size:17px;opacity:.5"' : 'style="min-height:56px;font-size:17px"'}>Cuéntame el resto</button>
 <div style="display:flex;gap:16px"><button type="button" class="link" data-limpiar style="color:var(--grey)">Empezar de nuevo</button></div>`
       : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <button type="button" class="btn dark" data-pegar style="min-height:56px;display:flex;flex-direction:column;justify-content:center;gap:1px"><span style="font-size:16px">Pegar</span><span style="font-size:11px;font-weight:500;opacity:.8">texto, enlace o captura</span></button>
 <label class="btn" style="min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;cursor:pointer"><span style="font-size:16px">Subir captura</span><span style="font-size:11px;font-weight:500">de tu galería</span><input id="fimg" type="file" accept="image/*" class="sr"></label>
 </div>`}
 </form>
-<button class="link" data-go="guia" style="align-self:flex-start;font-size:14px">Úsalo directamente desde WhatsApp, Instagram o Chrome →</button>
+<button class="link" data-go="guia" style="align-self:flex-start;font-size:14px">${PC ? 'Úsalo desde WhatsApp Web o cualquier web, con un botón en tu barra de marcadores →' : 'Úsalo directamente desde WhatsApp, Instagram o Chrome →'}</button>
 </section>
 <section class="pad h-side" style="padding-top:6px;display:flex;flex-direction:column;gap:12px">
 <h2 class="h2">Así funciona</h2>
@@ -308,7 +316,7 @@ ${todas.length ? `<section class="pad h-piezas" style="padding-top:4px;display:f
 <div class="grid-p" style="display:grid;grid-template-columns:repeat(${POR},minmax(0,1fr));gap:12px">${piezas.map(p => `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><button class="btn" data-abrir="${esc(p.id)}" aria-label="Abrir ${esc(p.titulo)}" style="border:0;padding:0;min-height:0;display:flex;flex-direction:column;gap:6px;text-align:left"><div class="slidebox thumb">${slideHTML(p, 'gancho', 1, 1)}</div><span style="font-size:13px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.titulo)}</span></button><span style="display:flex;justify-content:space-between;align-items:center"><span class="small" style="font-size:11px">${esc(p.fecha || '')}</span><button class="link" data-borrar="${esc(p.id)}" aria-label="Borrar ${esc(p.titulo)}" style="font-size:11px;color:var(--grey);padding:0">Borrar</button></span></div>`).join('')}</div>
 ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" data-pp="-1" ${S.pp === 0 ? 'disabled' : ''} aria-label="Más recientes" style="min-height:40px;min-width:48px">←</button><span class="small">${S.pp + 1} de ${pags}</span><button class="btn" data-pp="1" ${S.pp >= pags - 1 ? 'disabled' : ''} aria-label="Anteriores" style="min-height:40px;min-width:48px">→</button></div>` : ''}
 </section>` : ''}
-<p class="small pad h-pie" style="margin:0;line-height:1.45;padding-top:10px">Tus piezas se guardan en este dispositivo. Lo que pegas se envía a la IA para buscar fuentes; nunca nombres de personas privadas.</p>
+<p class="small pad h-pie" style="margin:0;line-height:1.45;padding-top:10px">Tus piezas se guardan en ${aqui()}. Lo que pegas se envía a la IA para buscar fuentes; nunca nombres de personas privadas.</p>
 <footer class="pad h-pie" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding-top:8px;padding-bottom:28px"><a href="empresa.html">Sobre and also</a><a href="privacidad.html">Privacidad</a><a href="about.html">English</a></footer>
 </main>`;
   }
@@ -322,6 +330,7 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
   }
 
   function vGuia() {
+    if (ordenador()) return vGuiaPC();
     return `<header class="top">${logoBtn(22)}<button class="btn" data-go="inicio" style="min-height:36px;font-size:13px">Volver</button></header>
 <main class="pad estrecho" style="display:flex;flex-direction:column;gap:18px">
 <h1 style="margin:6px 0 0;font-size:30px;line-height:1.02;letter-spacing:-.025em">Úsalo desde WhatsApp</h1>
@@ -333,6 +342,23 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
 <p style="margin:0;font-size:14px;line-height:1.45;color:var(--grey)">Sirve desde Safari, Chrome, Instagram, X o cualquier app con el botón de compartir. and also empieza a leer solo.</p>
 <ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>Abre la app <b>Atajos</b> y crea uno nuevo con <b>+</b>.</li><li>En los detalles del atajo, activa <b>Mostrar en hoja de compartir</b> y elige <b>Texto</b> y <b>URL</b>.</li><li>Añade la acción <b>Codificar URL</b> con la entrada del atajo.</li><li>Añade <b>Abrir URL</b> con esta dirección seguida del resultado anterior:<br><code style="font-size:13px;word-break:break-all">https://andalso.news/?go=1&amp;t=</code></li><li>Llámalo <b>Cuéntame el resto</b>. Aparecerá al pulsar Compartir.</li></ol>
 <p style="margin:0;font-size:13px;line-height:1.45;color:var(--grey)">Antes, abre una vez el enlace de invitación en Safari para que la invitación quede guardada allí.</p></section>
+</main>`;
+  }
+
+  function vGuiaPC() {
+    return `<header class="top">${logoBtn(22)}<button class="btn" data-go="inicio" style="min-height:36px;font-size:13px">Volver</button></header>
+<main class="pad estrecho" style="display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:6px 0 0;font-size:34px;line-height:1.02;letter-spacing:-.025em">and also en el ordenador</h1>
+<p style="margin:0;font-size:16px;line-height:1.45">Lo que te llega por WhatsApp Web, Telegram, el correo o cualquier web, en dos gestos.</p>
+<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:19px">Un botón en tu barra de marcadores</h2>
+<p style="margin:0;font-size:15px;line-height:1.45">Arrastra este botón a la barra de marcadores. En cualquier web, selecciona un texto (o nada, para usar la página entera) y púlsalo: and also se abre y empieza a leer solo.</p>
+<a class="btn dark" href="${esc(BOOKMARKLET)}" data-bookmarklet style="align-self:flex-start;display:inline-flex;align-items:center;text-decoration:none;cursor:grab">Cuéntame el resto</a>
+<span class="small" style="line-height:1.4">¿No ves la barra? ${esMac ? '⌘⇧B' : 'Ctrl+Mayús+B'} la muestra en Chrome, Edge y Firefox; en Safari, Visualización → Mostrar barra de favoritos.</span></section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:19px">Desde WhatsApp Web o Telegram</h2>
+<ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>Copia el mensaje: pasa el ratón por encima, abre el menú del mensaje y elige <b>Copiar</b>. Si es una imagen o un vídeo, haz una captura con <b>${esMac ? '⌘⇧4' : 'Win+Mayús+S'}</b>.</li><li>En and also, pega con <b>${tecla('V')}</b> o arrastra la captura a la caja.</li><li>Cuando lo tengas, compártelo de vuelta: copia la ficha y pégala en el chat con <b>${tecla('V')}</b>.</li></ol></section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:19px">En el móvil</h2>
+<p style="margin:0;font-size:15px;line-height:1.45">Abre andalso.news en el móvil con tu enlace de invitación. Desde allí se puede usar con el botón de compartir de WhatsApp, Instagram o Chrome.</p></section>
+<p class="small" style="margin:0;line-height:1.45">Antes de usar el botón, abre una vez tu enlace de invitación en este navegador para que quede guardado.</p>
 </main>`;
   }
 
@@ -388,7 +414,7 @@ ${P.avisoBusqueda ? '<div class="pad c-aviso" style="padding-bottom:0"><div clas
 </section>
 <section class="pad c-prev" style="display:flex;flex-direction:column;gap:10px;padding-top:0">
 <h2 class="h2">${chat ? 'Así le llegará' : 'Así se verá el post'}</h2>
-${!chat ? `<div class="igp"><div class="igp-h"><span class="igp-av" aria-hidden="true"></span><b>tu cuenta</b><span style="margin-left:auto;font-size:12px;color:var(--grey)">desliza →</span></div><div class="igp-s">${d.map((k, i) => `<div class="igp-i"><div class="slidebox ig">${slideHTML(P, k, i + 1, d.length)}</div></div>`).join('')}</div><p id="ig-t" class="igp-t">${esc(textoPie(P))}</p></div>
+${!chat ? `<div class="igp"><div class="igp-h"><span class="igp-av" aria-hidden="true"></span><b>tu cuenta</b>${ordenador() ? '<span style="margin-left:auto;display:flex;gap:6px"><button class="igp-n" data-igp="-1" aria-label="Imagen anterior">‹</button><button class="igp-n" data-igp="1" aria-label="Imagen siguiente">›</button></span>' : '<span style="margin-left:auto;font-size:12px;color:var(--grey)">desliza →</span>'}</div><div class="igp-s">${d.map((k, i) => `<div class="igp-i"><div class="slidebox ig">${slideHTML(P, k, i + 1, d.length)}</div></div>`).join('')}</div><p id="ig-t" class="igp-t">${esc(textoPie(P))}</p></div>
 ${P.captura ? `<button class="opt ${conCaptura(P) ? 'on' : ''}" role="switch" aria-checked="${conCaptura(P)}" data-usarcaptura><span class="sw" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Empezar con tu captura</span><span style="font-size:13px;line-height:1.3;color:var(--grey)">${conCaptura(P) ? 'Antes de publicar, mira que no se vean nombres, teléfonos ni fotos de perfil de nadie.' : 'Desactivado: la primera imagen cita lo que te llegó, sin la captura.'}</span></span><span></span></button>` : ''}
 <span class="small" style="line-height:1.4">Primero lo que te llegó, luego lo que hay detrás. Solo van las fichas que aportan algo: puedes cambiarlas abajo.</span>` : `<div class="wa"><div class="wa-b">
 <div class="wa-imgs">${d.slice(0, 3).map((k, i) => `<div class="wa-img"><div class="slidebox thumb">${slideHTML(P, k, i + 1, d.length)}</div>${i === 2 && d.length > 3 ? `<span class="wa-mas">+${d.length - 3}</span>` : ''}</div>`).join('')}</div>
@@ -401,7 +427,7 @@ ${P.conEnlace ? `<div class="wa-link"><div class="slidebox thumb">${slideHTML(P,
 ${chat ? `<label for="chat" style="font-size:14px;font-weight:600;color:var(--grey)">Texto para el chat</label>
 <textarea id="chat" rows="3" style="min-height:84px;font-size:16px">${esc(P.paraChat || plano(titular(P)))}</textarea>` : `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><label for="pie" style="font-size:14px;font-weight:600;color:var(--grey)">Pie de foto</label>${P.pie ? '<button class="link" data-repie style="font-size:13px;padding:0">Rehacer</button>' : ''}</div>
 <textarea id="pie" rows="7" style="min-height:150px;font-size:15px;line-height:1.4">${esc(P.pie || pieDe(P))}</textarea>
-<span class="small" style="line-height:1.4">Se copia solo al compartir: en Instagram, mantén pulsado el pie y pega.${P.conEnlace ? ' El enlace va al final del pie.' : ''}</span>`}
+<span class="small" style="line-height:1.4">${ordenador() ? 'Al terminar, cópialo con un botón y pégalo al publicar en Instagram.' : 'Se copia solo al compartir: en Instagram, mantén pulsado el pie y pega.'}${P.conEnlace ? ' El enlace va al final del pie.' : ''}</span>`}
 <button class="opt ${P.conEnlace ? 'on' : ''}" role="switch" aria-checked="${!!P.conEnlace}" data-conenlace><span class="sw" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Añadir un enlace con las fuentes</span><span style="font-size:13px;line-height:1.3;color:var(--grey)">${P.conEnlace ? 'Quien lo abra verá la explicación entera y las fuentes.' : chat ? 'Desactivado: solo se comparten la ficha y el texto.' : 'Desactivado: el pie lleva los nombres de las fuentes, sin enlace.'}</span></span><span></span></button>
 ${P.conEnlace ? `<div style="display:flex;gap:8px;align-items:center;min-height:40px">${S.corto && S.corto.error ? `<span class="small" style="color:var(--ink)">${esc(S.corto.error)}</span>` : enlaceListo(P) && P.corto ? `<span style="flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(P.corto.url.replace(/^https:\/\//, ''))}</span><button class="btn" data-copiar style="min-height:40px;font-size:14px">Copiar</button>` : '<span class="small think">Creando el enlace…</span>'}</div>` : ''}
 ${S.yo && S.yo.rol === 'maestro' && P.corto && P.corto.id ? '<button class="link" data-fijarejemplo style="align-self:flex-start;font-size:13px">Usar como ejemplo en la portada</button>' : ''}
@@ -419,7 +445,7 @@ ${sugeridas.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</
 
 </div>`;
     const n = d.length, que = chat ? 'la ficha y el texto' + (P.conEnlace && !(S.corto && S.corto.error) ? ' con enlace' : '') : 'las ' + n + ' imágenes';
-    const bar = `<div class="bar" style="flex-direction:row">${rev.estado === 'en_curso' ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Revisando antes de compartir…</span></button>` : fichasListas(P) && enlaceListo(P) ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px">${chat ? (S.quiere ? 'Listo: compartir ' : 'Compartir ') + que : (S.quiere ? 'Listo: ' : '') + 'Copiar pie y compartir ' + que}</button>` : `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Preparando ${chat ? 'la ficha' : 'las fichas'}…</span></button>`}</div>`;
+    const bar = `<div class="bar" style="flex-direction:row">${rev.estado === 'en_curso' ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Revisando antes de compartir…</span></button>` : fichasListas(P) && enlaceListo(P) ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px">${ordenador() ? (chat ? 'Enviar: copiar ' + que : 'Publicar: descargar ' + que + ' y el pie') : chat ? (S.quiere ? 'Listo: compartir ' : 'Compartir ') + que : (S.quiere ? 'Listo: ' : '') + 'Copiar pie y compartir ' + que}</button>` : `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Preparando ${chat ? 'la ficha' : 'las fichas'}…</span></button>`}</div>`;
     return `<header class="top"><div style="display:flex;align-items:baseline;gap:12px;min-width:0">${logoBtn(22)}<span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(P.titulo)}</span></div><button class="btn" data-modo="investigar" style="min-height:36px;font-size:13px;flex:none">← Volver</button></header>
 <main style="border-top:2px solid var(--ink)"><div class="pad ancho" style="padding-bottom:0"><h1 style="margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em">Componer una ficha</h1><p class="small" style="margin:6px 0 0">Mira cómo le llegará y elige qué va. Todo sale de lo que has investigado.</p></div>${body}</main>${bar}${hojaHTML()}`;
   }
@@ -590,12 +616,13 @@ ${hilos.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</span
     const P = S.P;
     if (P.revision.estado === 'en_curso' || !fichasListas(P) || !enlaceListo(P)) { S.quiere = true; render(); programarPreparar(); return; }
     S.quiere = false;
+    if (ordenador()) { S.alternativas = true; S.error = ''; render(); setTimeout(() => { const el = app.querySelector('.envio'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); return; }
     const files = S.fichas.files, ig = P.destino === 'redes', text = ig ? '' : textoCompartir(P);
     if (ig) { try { navigator.clipboard.writeText(textoPie(P)).catch(() => {}); } catch (e) {} }
     let datos = text ? { files, text } : { files };
     if (text && !(navigator.canShare && navigator.canShare(datos))) datos = { files };
     if (puedeCompartirFicheros(files)) {
-      navigator.share(datos).then(() => M.evento('compartida')).catch(e => { if (e && e.name !== 'AbortError') { S.alternativas = true; S.error = 'El móvil no ha dejado compartir. Usa una de estas opciones.'; render(); } });
+      navigator.share(datos).then(() => M.evento('compartida')).catch(e => { if (e && e.name !== 'AbortError') { S.alternativas = true; S.error = 'No se ha podido abrir el menú de compartir. Usa una de estas opciones.'; render(); } });
     } else { S.alternativas = true; S.error = ''; render(); }
   }
   function descargar() {
@@ -604,11 +631,35 @@ ${hilos.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</span
     M.evento('compartida');
   }
   async function copiarImagen(b) {
-    try { await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': S.fichas.files[0] })]); b.textContent = 'Copiada: pégala en el chat'; M.evento('compartida'); }
-    catch (e) { b.textContent = 'No se puede copiar aquí: mantenla pulsada'; }
+    try { await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': S.fichas.files[0] })]); b.textContent = ordenador() ? 'Copiada: pégala en el chat con ' + tecla('V') : 'Copiada: pégala en el chat'; M.evento('compartida'); }
+    catch (e) { b.textContent = ordenador() ? 'Este navegador no deja copiarla: descárgala' : 'No se puede copiar aquí: mantenla pulsada'; }
+  }
+  function envioPC(P) {
+    const text = textoCompartir(P), n = S.fichas.files.length, ig = P.destino === 'redes';
+    const imgs = `<div style="display:flex;gap:8px;overflow-x:auto">${S.fichas.urls.map((u, i) => `<img src="${u}" alt="ficha ${i + 1}" draggable="true" style="width:${n === 1 ? 140 : 96}px;height:auto;border:2px solid var(--ink);flex:none">`).join('')}</div>`;
+    if (!ig) return `<div class="card envio" style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:17px;font-weight:700">Mándalo por WhatsApp Web, Telegram o el correo</span>
+${imgs}
+<ol class="pasos" style="font-size:14px">
+<li><button class="btn dark" data-copiaimg style="min-height:40px;font-size:14px">Copiar la ficha</button><br><span class="small">y pégala en el chat con ${tecla('V')}. También puedes arrastrarla.</span></li>
+${text ? `<li><button class="btn" data-copiatexto style="min-height:40px;font-size:14px">Copiar el texto${P.conEnlace ? ' con el enlace' : ''}</button><br><span class="small">y pégalo debajo.</span></li>` : ''}
+</ol>
+<div style="display:flex;gap:16px;flex-wrap:wrap">${text ? `<a class="link" href="https://web.whatsapp.com/send?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" style="font-size:14px">Abrir WhatsApp Web con el texto</a>` : ''}<button class="link" data-descargar style="font-size:14px">Descargar la ficha</button></div>
+</div>`;
+    return `<div class="card envio" style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:17px;font-weight:700">Publícalo en Instagram desde el ordenador</span>
+${imgs}
+<ol class="pasos" style="font-size:14px">
+<li><button class="btn dark" data-descargar style="min-height:40px;font-size:14px">Descargar las ${n} imágenes</button></li>
+<li><button class="btn" data-copiapie style="min-height:40px;font-size:14px">Copiar el pie de foto</button></li>
+<li>En instagram.com, pulsa <b>Crear</b>, elige las ${n} imágenes en orden y pega el pie con ${tecla('V')}.</li>
+</ol>
+<a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener" style="font-size:14px;align-self:flex-start">Abrir Instagram</a>
+</div>`;
   }
   function alternativasHTML(P) {
     if (!S.fichas) return '';
+    if (ordenador()) return envioPC(P);
     const text = textoCompartir(P), n = S.fichas.files.length;
     return `<div class="card" style="display:flex;flex-direction:column;gap:12px">
 <span style="font-size:16px;font-weight:700">Otras formas de mandarla</span>
@@ -710,7 +761,7 @@ ${hilos.map(q => `<button class="sug" data-vsug="${esc(q)}" ${S.vistaCargando ? 
 <h1 style="margin:6px 0 0;font-size:30px;line-height:1.02;letter-spacing:-.025em">Ajustes</h1>
 ${S.error ? `<div class="aviso">${esc(S.error)}</div>` : ''}
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="lab">tu acceso</span>
-${modo === 'clave' ? '<span style="font-size:16px;line-height:1.4">Usas tu propia clave de Anthropic.</span>' : M.ajustes.codigo ? `<span style="font-size:16px;line-height:1.4">${!yo ? '<span class="think">Comprobando tu invitación…</span>' : yo.error ? esc(yo.error) : maestro ? 'Tienes el código maestro: gestionas las invitaciones.' : 'Invitación de <b>' + esc(yo.nombre) + '</b> · hoy ' + yo.usadas + ' de ' + yo.cupo + ' consultas.'}</span><button class="btn" type="button" data-borracodigo>Quitar la invitación de este móvil</button>` : '<span style="font-size:16px;line-height:1.4">No tienes invitación en este móvil. Abre el enlace de invitación que te han pasado.</span>'}
+${modo === 'clave' ? '<span style="font-size:16px;line-height:1.4">Usas tu propia clave de Anthropic.</span>' : M.ajustes.codigo ? `<span style="font-size:16px;line-height:1.4">${!yo ? '<span class="think">Comprobando tu invitación…</span>' : yo.error ? esc(yo.error) : maestro ? 'Tienes el código maestro: gestionas las invitaciones.' : 'Invitación de <b>' + esc(yo.nombre) + '</b> · hoy ' + yo.usadas + ' de ' + yo.cupo + ' consultas.'}</span><button class="btn" type="button" data-borracodigo>Quitar la invitación de ${aqui()}</button>` : '<span style="font-size:16px;line-height:1.4">No tienes invitación en ${aqui()}. Abre el enlace de invitación que te han pasado.</span>'}
 </section>
 ${maestro ? `<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="lab">tu saldo</span>
 <p style="margin:0;font-size:14px;line-height:1.45">Tú siempre puedes usarlo. Esto decide si los demás gastan tu saldo de Anthropic.</p>
@@ -726,9 +777,9 @@ ${A.lista ? (A.lista.length ? `<ul class="list" style="margin:0;padding:0;list-s
 <section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="lab">uso de los últimos 7 días</span>
 ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reverse().map(d => `<th>${esc(d.dia.slice(8))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${Object.keys(nombres).map(ev => `<tr><td>${nombres[ev]}</td>${A.stats.slice(0, 7).reverse().map(d => `<td>${d[ev] || ''}</td>`).join('')}<td><b>${A.stats.slice(0, 7).reduce((s, d) => s + (d[ev] || 0), 0)}</b></td></tr>`).join('')}</tbody></table><span class="small">Solo contadores por día: ni quién, ni qué se ha preguntado.</span>` : '<span class="small think">Cargando…</span>'}
 </section>` : ''}
-<button class="link" data-go="guia" style="align-self:flex-start">Úsalo desde WhatsApp →</button>
+<button class="link" data-go="guia" style="align-self:flex-start">${ordenador() ? 'Úsalo desde WhatsApp Web y cualquier web →' : 'Úsalo desde WhatsApp →'}</button>
 <details class="card"><summary style="font-weight:600;cursor:pointer">Avanzado: usar tu propia clave de Anthropic</summary>
-<form id="fcl" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><label for="cl" class="small">Tu clave se guarda solo en este móvil y tiene prioridad sobre la invitación. Necesita la búsqueda web activada.</label>
+<form id="fcl" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><label for="cl" class="small">Tu clave se guarda solo en ${aqui()} y tiene prioridad sobre la invitación. Necesita la búsqueda web activada.</label>
 <input id="cl" type="password" autocomplete="off" spellcheck="false" placeholder="${M.ajustes.clave ? 'Guardada: ••••' + esc(M.ajustes.clave.slice(-4)) : 'sk-ant-…'}">
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" type="submit">Guardar</button><button class="btn" type="button" data-probar>Probar</button>${M.ajustes.clave ? '<button class="btn" type="button" data-borraclave>Borrar la clave</button>' : ''}</div>
 <span id="estado" class="small" aria-live="polite"></span></form></details>
@@ -792,6 +843,9 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
     q('[data-compartir]', b => b.onclick = () => compartir());
     q('[data-descargar]', b => b.onclick = () => descargar());
     q('[data-copiaimg]', b => b.onclick = () => copiarImagen(b));
+    q('[data-copiatexto]', b => b.onclick = async () => { try { await navigator.clipboard.writeText(textoCompartir(S.P)); b.textContent = 'Copiado: pégalo con ' + tecla('V'); M.evento('compartida'); } catch (e) { b.textContent = 'No he podido copiarlo'; } });
+    q('[data-igp]', b => b.onclick = () => { const s = app.querySelector('.igp-s'); if (s) s.scrollBy({ left: (+b.dataset.igp) * s.clientWidth, behavior: 'smooth' }); });
+    q('[data-bookmarklet]', b => b.onclick = e => { e.preventDefault(); b.textContent = 'Arrástralo a la barra de marcadores'; });
     q('[data-usarcaptura]', b => b.onclick = () => keep(() => { S.P.usarCaptura = !conCaptura(S.P); guardaP(); }));
     q('[data-repie]', b => b.onclick = () => keep(() => { delete S.P.pie; guardaP(); }));
     q('[data-copiapie]', b => b.onclick = () => { try { navigator.clipboard.writeText(textoPie(S.P)).then(() => { b.textContent = 'Copiado: pégalo en Instagram'; }).catch(() => { b.textContent = 'No he podido copiarlo'; }); } catch (e) {} });
@@ -810,11 +864,19 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
     const tin = document.getElementById('tin'); if (tin) {
       tin.oninput = () => { const antes = !!S.entrada.texto.trim(); S.entrada.texto = tin.value; if (antes !== !!tin.value.trim() && !S.entrada.imagen) { render(); const t = document.getElementById('tin'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } };
       tin.onpaste = e => { const f = e.clipboardData && Array.from(e.clipboardData.files || []).find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); leerImagen(f); } };
+      tin.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if ((S.entrada.texto || '').trim() || S.entrada.imagen) empezar(); } };
+      if (ordenador() && S.paso === 'inicio' && document.activeElement === document.body) tin.focus();
     }
     const pie = document.getElementById('pie'); if (pie) pie.oninput = () => { S.P.pie = pie.value.slice(0, 2000); const t = document.getElementById('ig-t'); if (t) t.textContent = textoPie(S.P); guardaP(); };
     const chat = document.getElementById('chat'); if (chat) chat.oninput = () => { S.P.paraChat = chat.value.slice(0, 400); const w = document.getElementById('wa-t'); if (w) w.textContent = S.P.paraChat; guardaP(); };
     const fimg = document.getElementById('fimg'); if (fimg) fimg.onchange = () => leerImagen(fimg.files && fimg.files[0]);
-    const fin = document.getElementById('fin'); if (fin) fin.onsubmit = e => { e.preventDefault(); empezar(); };
+    const fin = document.getElementById('fin'); if (fin) {
+      fin.onsubmit = e => { e.preventDefault(); empezar(); };
+      // arrastrar una captura a la caja (ordenador)
+      fin.ondragover = e => { e.preventDefault(); fin.classList.add('arrastra'); };
+      fin.ondragleave = e => { if (!fin.contains(e.relatedTarget)) fin.classList.remove('arrastra'); };
+      fin.ondrop = e => { e.preventDefault(); fin.classList.remove('arrastra'); const f = e.dataTransfer && Array.from(e.dataTransfer.files || []).find(x => /^image\//.test(x.type)); if (f) leerImagen(f); else { const t = e.dataTransfer && e.dataTransfer.getData('text'); if (t) { S.entrada.texto = t; render(); } } };
+    }
     const fvq = document.getElementById('fvq'); if (fvq) fvq.onsubmit = e => { e.preventDefault(); preguntarVista(document.getElementById('vq').value); };
     const fq = document.getElementById('fq'); if (fq) fq.onsubmit = e => { e.preventDefault(); preguntar(document.getElementById('q').value); };
     const finv = document.getElementById('finv'); if (finv) finv.onsubmit = async e => {

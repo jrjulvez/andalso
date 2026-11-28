@@ -129,6 +129,12 @@ input[type=text],input[type=password],select{width:100%;min-height:46px;padding:
 .stats th:first-child,.stats td:first-child{text-align:left}
 summary::-webkit-details-marker{display:none}
 #export{position:fixed;left:-20000px;top:0}
+.pc-acc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.pc-drop{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--line);padding:0 14px;min-height:56px;font-size:14px;color:var(--grey);cursor:pointer}
+.pc-drop:hover,.composer.arrastra .pc-drop{border-color:var(--ink);color:var(--ink);background:var(--fluo)}
+.composer.arrastra{box-shadow:0 0 0 3px var(--fluo)}
+.igp-n{width:28px;height:28px;border:2px solid var(--ink);background:var(--white);font:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer;padding:0}
+.envio .pasos li{line-height:1.5}
 .home{display:flex;flex-direction:column}
 @media (min-width:960px){
 html,body{background:var(--paper)}
