@@ -146,9 +146,10 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
 <div style="height:60px"></div>${pie(mark(esc(q.ver), q.ver) + ' · ' + esc(q.fuente))}`);
   }
   const slidesHTML = (P, keys) => keys.map((k, i) => slideHTML(P, k, i + 1, keys.length));
+  function escritorio() { return window.matchMedia && window.matchMedia('(min-width: 960px)').matches; }
   function escalar() {
     app.querySelectorAll('.slidebox').forEach(b => {
-      const w = b.classList.contains('ig') ? b.parentElement.clientWidth : b.parentElement.classList.contains('wa-img') ? b.parentElement.clientWidth : b.parentElement.classList.contains('wa-link') ? 64 : b.classList.contains('thumb') ? 104 : b.classList.contains('fill') ? Math.min(420, b.parentElement.clientWidth) : Math.min(300, Math.round((app.clientWidth || 360) * 0.74));
+      const w = b.classList.contains('ig') ? Math.min(escritorio() ? 420 : 520, b.parentElement.clientWidth) : b.parentElement.classList.contains('wa-img') ? b.parentElement.clientWidth : b.parentElement.classList.contains('wa-link') ? 64 : b.classList.contains('thumb') ? (escritorio() && b.closest('.grid-p') ? Math.min(200, b.parentElement.clientWidth) : 104) : b.classList.contains('fill') ? Math.min(420, b.parentElement.clientWidth) : Math.min(300, Math.round((app.clientWidth || 360) * 0.74));
       b.style.width = w + 'px'; b.style.height = Math.round(w * 1.25) + 'px'; b.firstChild.style.transform = 'scale(' + (w / 1080) + ')';
     });
   }
@@ -266,7 +267,7 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
 
   function vInicio() {
     const todas = store.lista();
-    const POR = 3, pags = Math.max(1, Math.ceil(todas.length / POR));
+    const POR = escritorio() ? 6 : 3, pags = Math.max(1, Math.ceil(todas.length / POR));
     S.pp = Math.min(Math.max(S.pp || 0, 0), pags - 1);
     const piezas = todas.slice(S.pp * POR, S.pp * POR + POR);
     const modo = M.modo(), pausa = !!(S.yo && S.yo.pausa) && modo !== 'clave', sinAcceso = modo === 'falta_codigo' || pausa;
@@ -274,8 +275,8 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
     if (S.ejemplo === undefined) cargarEjemplo();
     const E = S.ejemplo;
     return `<header class="top">${logoBtn(24)}<button class="link" data-go="ajustes" style="font-weight:500">Ajustes</button></header>
-<main style="display:flex;flex-direction:column">
-<section class="pad" style="padding-top:18px;display:flex;flex-direction:column;gap:16px">
+<main class="home">
+<section class="pad h-main" style="padding-top:18px;display:flex;flex-direction:column;gap:16px">
 <h1 style="margin:0;font-size:40px;line-height:.98;letter-spacing:-.035em;font-weight:700">¿Te ha llegado algo?</h1>
 <p style="margin:0;font-size:17px;line-height:1.4">Pégalo y te cuento el ${hl('resto')}: qué hay detrás, en qué punto está y qué no te cuentan. Con fuentes.</p>
 ${S.error ? `<div class="err" role="alert">${esc(S.error)}</div>` : ''}
@@ -293,7 +294,7 @@ ${hay ? `<button class="btn dark" type="submit" ${sinAcceso ? 'disabled style="m
 </form>
 <button class="link" data-go="guia" style="align-self:flex-start;font-size:14px">Úsalo directamente desde WhatsApp, Instagram o Chrome →</button>
 </section>
-<section class="pad" style="padding-top:6px;display:flex;flex-direction:column;gap:12px">
+<section class="pad h-side" style="padding-top:6px;display:flex;flex-direction:column;gap:12px">
 <h2 class="h2">Así funciona</h2>
 ${E ? `<a href="#v=${esc(E.id)}" class="ejemplo" style="text-decoration:none;color:inherit"><div class="slidebox thumb">${slideHTML(E.P, 'gancho', 1, 1)}</div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="small">Le llegó esto a alguien:</span><span style="font-size:15px;line-height:1.3;font-weight:500">«${esc(ganchoDe(E.P))}»</span><span style="font-size:15px;line-height:1.3;font-weight:700">${resaltar(titular(E.P))}</span><span style="font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Ver el ejemplo completo →</span></div></a>` : ''}
 <ol class="pasos">
@@ -302,13 +303,13 @@ ${E ? `<a href="#v=${esc(E.id)}" class="ejemplo" style="text-decoration:none;col
 <li><b>Cuéntalo entero, si quieres.</b> Una ficha para el grupo o un post para redes, con enlace a todo lo comprobado.</li>
 </ol>
 </section>
-${todas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:10px">
+${todas.length ? `<section class="pad h-piezas" style="padding-top:4px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab">tus piezas</span><span class="small" style="font-size:12px">${todas.length}</span></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${piezas.map(p => `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><button class="btn" data-abrir="${esc(p.id)}" aria-label="Abrir ${esc(p.titulo)}" style="border:0;padding:0;min-height:0;display:flex;flex-direction:column;gap:6px;text-align:left"><div class="slidebox thumb">${slideHTML(p, 'gancho', 1, 1)}</div><span style="font-size:13px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.titulo)}</span></button><span style="display:flex;justify-content:space-between;align-items:center"><span class="small" style="font-size:11px">${esc(p.fecha || '')}</span><button class="link" data-borrar="${esc(p.id)}" aria-label="Borrar ${esc(p.titulo)}" style="font-size:11px;color:var(--grey);padding:0">Borrar</button></span></div>`).join('')}</div>
+<div class="grid-p" style="display:grid;grid-template-columns:repeat(${POR},minmax(0,1fr));gap:12px">${piezas.map(p => `<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><button class="btn" data-abrir="${esc(p.id)}" aria-label="Abrir ${esc(p.titulo)}" style="border:0;padding:0;min-height:0;display:flex;flex-direction:column;gap:6px;text-align:left"><div class="slidebox thumb">${slideHTML(p, 'gancho', 1, 1)}</div><span style="font-size:13px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.titulo)}</span></button><span style="display:flex;justify-content:space-between;align-items:center"><span class="small" style="font-size:11px">${esc(p.fecha || '')}</span><button class="link" data-borrar="${esc(p.id)}" aria-label="Borrar ${esc(p.titulo)}" style="font-size:11px;color:var(--grey);padding:0">Borrar</button></span></div>`).join('')}</div>
 ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" data-pp="-1" ${S.pp === 0 ? 'disabled' : ''} aria-label="Más recientes" style="min-height:40px;min-width:48px">←</button><span class="small">${S.pp + 1} de ${pags}</span><button class="btn" data-pp="1" ${S.pp >= pags - 1 ? 'disabled' : ''} aria-label="Anteriores" style="min-height:40px;min-width:48px">→</button></div>` : ''}
 </section>` : ''}
-<p class="small pad" style="margin:0;line-height:1.45;padding-top:10px">Tus piezas se guardan en este dispositivo. Lo que pegas se envía a la IA para buscar fuentes; nunca nombres de personas privadas.</p>
-<footer class="pad" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding-top:8px;padding-bottom:28px"><a href="empresa.html">Sobre and also</a><a href="privacidad.html">Privacidad</a><a href="about.html">English</a></footer>
+<p class="small pad h-pie" style="margin:0;line-height:1.45;padding-top:10px">Tus piezas se guardan en este dispositivo. Lo que pegas se envía a la IA para buscar fuentes; nunca nombres de personas privadas.</p>
+<footer class="pad h-pie" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding-top:8px;padding-bottom:28px"><a href="empresa.html">Sobre and also</a><a href="privacidad.html">Privacidad</a><a href="about.html">English</a></footer>
 </main>`;
   }
   async function cargarEjemplo() {
@@ -322,7 +323,7 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
 
   function vGuia() {
     return `<header class="top">${logoBtn(22)}<button class="btn" data-go="inicio" style="min-height:36px;font-size:13px">Volver</button></header>
-<main class="pad" style="display:flex;flex-direction:column;gap:18px">
+<main class="pad estrecho" style="display:flex;flex-direction:column;gap:18px">
 <h1 style="margin:6px 0 0;font-size:30px;line-height:1.02;letter-spacing:-.025em">Úsalo desde WhatsApp</h1>
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:19px">En cualquier móvil, en dos toques</h2>
 <ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px"><li>En WhatsApp, mantén pulsado el mensaje y pulsa <b>Copiar</b>.</li><li>Abre and also y pulsa <b>Pegar</b>. Listo.</li></ol></section>
@@ -338,7 +339,7 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
   function vLeyendo() {
     const s = S.cargando ? Math.round((Date.now() - S.cargando.t0) / 1000) : 0;
     if (S.fallo) return `<header class="top">${logoBtn(22)}</header>
-<main class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:28px">
+<main class="pad estrecho" style="display:flex;flex-direction:column;gap:16px;padding-top:28px">
 <h1 style="margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em">No he podido terminar</h1>
 <div class="err" role="alert">${esc(S.fallo.mensaje)}</div>
 <p class="small" style="margin:0">Ha fallado a los ${S.fallo.seg} s. Tu texto sigue aquí: puedes reintentar o recortarlo.</p>
@@ -346,7 +347,7 @@ ${pags > 1 ? `<div style="display:flex;justify-content:space-between;align-items
 <button class="btn" data-go="inicio">Cambiar el texto</button>
 </main>`;
     return `<header class="top">${logo(22)}</header>
-<main class="pad" style="display:flex;flex-direction:column;gap:22px;padding-top:28px">
+<main class="pad estrecho" style="display:flex;flex-direction:column;gap:22px;padding-top:28px">
 ${S.previa && S.previa.gancho ? `<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:600;color:var(--grey)">Te ha llegado que</span><span style="font-size:24px;line-height:1.25;font-weight:500">«${esc(sinComillas(S.previa.gancho))}»</span></div>` : '<span style="font-size:24px;line-height:1.25;font-weight:500" class="think">Leyendo…</span>'}
 <ul id="fase" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">${fasesHTML(s)}</ul>
 <p class="small" style="margin:0">Suele tardar entre 20 y 60 segundos · <span id="seg">${s} s</span></p>
@@ -378,14 +379,14 @@ ${chat ? (k === 'gancho' ? '<span style="font-size:13px;font-weight:600">Esta es
 <button class="link" data-det="${k}" style="font-size:13px">${S.det[k] ? 'Ocultar fuentes' : 'Fuentes y detalle'}</button></div>
 ${S.det[k] ? detalleHTML(P, k) : ''}</article>`;
     }).join('');
-    const body = `<div style="display:flex;flex-direction:column">
-${P.avisoBusqueda ? '<div class="pad" style="padding-bottom:0"><div class="err">Alguna búsqueda falló mientras leía. Revisa las fuentes antes de mandar nada.</div></div>' : ''}
+    const body = `<div class="comp" style="display:flex;flex-direction:column">
+${P.avisoBusqueda ? '<div class="pad c-aviso" style="padding-bottom:0"><div class="err">Alguna búsqueda falló mientras leía. Revisa las fuentes antes de mandar nada.</div></div>' : ''}
 
-<section class="pad" style="display:flex;flex-direction:column;gap:12px;padding-top:0;padding-bottom:16px">
+<section class="pad c-dest" style="display:flex;flex-direction:column;gap:12px;padding-top:0;padding-bottom:16px">
 <div class="seg" role="radiogroup" aria-label="para dónde">${[['chat', 'Para el chat', '1 ficha + texto'], ['redes', 'Post de Instagram', (chat ? 1 + Math.min(MAX_FICHAS, 1 + (P.fichas || []).filter(k => k !== 'gancho' && valida(P, k)).length) : d.length) + ' imágenes + pie']].map(([k, l, s]) => `<button class="btn ${P.destino === k ? 'on' : ''}" role="radio" aria-checked="${P.destino === k}" data-destino="${k}" style="min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:1px"><span>${l}</span><span style="font-size:11px;font-weight:500">${s}</span></button>`).join('')}</div>
 
 </section>
-<section class="pad" style="display:flex;flex-direction:column;gap:10px;padding-top:0">
+<section class="pad c-prev" style="display:flex;flex-direction:column;gap:10px;padding-top:0">
 <h2 class="h2">${chat ? 'Así le llegará' : 'Así se verá el post'}</h2>
 ${!chat ? `<div class="igp"><div class="igp-h"><span class="igp-av" aria-hidden="true"></span><b>tu cuenta</b><span style="margin-left:auto;font-size:12px;color:var(--grey)">desliza →</span></div><div class="igp-s">${d.map((k, i) => `<div class="igp-i"><div class="slidebox ig">${slideHTML(P, k, i + 1, d.length)}</div></div>`).join('')}</div><p id="ig-t" class="igp-t">${esc(textoPie(P))}</p></div>
 ${P.captura ? `<button class="opt ${conCaptura(P) ? 'on' : ''}" role="switch" aria-checked="${conCaptura(P)}" data-usarcaptura><span class="sw" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Empezar con tu captura</span><span style="font-size:13px;line-height:1.3;color:var(--grey)">${conCaptura(P) ? 'Antes de publicar, mira que no se vean nombres, teléfonos ni fotos de perfil de nadie.' : 'Desactivado: la primera imagen cita lo que te llegó, sin la captura.'}</span></span><span></span></button>` : ''}
@@ -396,7 +397,7 @@ ${P.conEnlace ? `<div class="wa-link"><div class="slidebox thumb">${slideHTML(P,
 </div></div>
 <span class="small" style="line-height:1.4">${P.conEnlace ? 'Al tocar el enlace se abre la explicación completa en and also, con fuentes, y puede preguntar lo que quiera.' : 'Sin enlace solo llegan las imágenes: quien lo reciba no podrá ver las fuentes.'}</span>`}
 </section>
-<section class="pad" style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
+<section class="pad c-txt" style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
 ${chat ? `<label for="chat" style="font-size:14px;font-weight:600;color:var(--grey)">Texto para el chat</label>
 <textarea id="chat" rows="3" style="min-height:84px;font-size:16px">${esc(P.paraChat || plano(titular(P)))}</textarea>` : `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><label for="pie" style="font-size:14px;font-weight:600;color:var(--grey)">Pie de foto</label>${P.pie ? '<button class="link" data-repie style="font-size:13px;padding:0">Rehacer</button>' : ''}</div>
 <textarea id="pie" rows="7" style="min-height:150px;font-size:15px;line-height:1.4">${esc(P.pie || pieDe(P))}</textarea>
@@ -407,9 +408,9 @@ ${S.yo && S.yo.rol === 'maestro' && P.corto && P.corto.id ? '<button class="link
 ${S.error ? `<div class="err" role="alert">${esc(S.error)}</div>` : ''}
 ${S.alternativas || (S.fichas && fichasListas(P) && !puedeCompartirFicheros(S.fichas.files)) ? alternativasHTML(P) : ''}
 </section>
-<section class="pad" style="display:flex;flex-direction:column;gap:6px;padding-bottom:6px"><h2 class="h2">${chat ? 'La ficha que se envía y el resto, por si quieres cambiar algo' : 'Qué fichas van en el post'}</h2></section>
-<section class="pad" style="display:flex;flex-direction:column;gap:22px;padding-top:0">${cartas}</section>
-<section class="pad" style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
+<section class="pad c-fh" style="display:flex;flex-direction:column;gap:6px;padding-bottom:6px"><h2 class="h2">${chat ? 'La ficha que se envía y el resto, por si quieres cambiar algo' : 'Qué fichas van en el post'}</h2></section>
+<section class="pad c-cartas" style="display:flex;flex-direction:column;gap:22px;padding-top:0">${cartas}</section>
+<section class="pad c-mas" style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
 <span style="font-size:14px;font-weight:600;color:var(--grey)">Sigue preguntando</span>
 ${sugeridas.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</span><span aria-hidden="true">→</span></button>`).join('')}
 <form id="fq" class="composer" style="gap:8px;padding:10px"><label for="q" class="sr">Tu pregunta</label><div style="display:flex;gap:8px"><input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="${sugeridas.length ? 'O escribe la tuya' : 'Escribe tu pregunta'}" style="border:0;padding:0 4px;background:transparent"><button class="btn dark" type="submit" style="min-height:44px">Preguntar</button></div></form>
@@ -420,7 +421,7 @@ ${sugeridas.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</
     const n = d.length, que = chat ? 'la ficha y el texto' + (P.conEnlace && !(S.corto && S.corto.error) ? ' con enlace' : '') : 'las ' + n + ' imágenes';
     const bar = `<div class="bar" style="flex-direction:row">${rev.estado === 'en_curso' ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Revisando antes de compartir…</span></button>` : fichasListas(P) && enlaceListo(P) ? `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px">${chat ? (S.quiere ? 'Listo: compartir ' : 'Compartir ') + que : (S.quiere ? 'Listo: ' : '') + 'Copiar pie y compartir ' + que}</button>` : `<button class="btn dark" data-compartir style="flex:1 1 auto;min-height:52px;font-size:16px;opacity:.75"><span class="think">Preparando ${chat ? 'la ficha' : 'las fichas'}…</span></button>`}</div>`;
     return `<header class="top"><div style="display:flex;align-items:baseline;gap:12px;min-width:0">${logoBtn(22)}<span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(P.titulo)}</span></div><button class="btn" data-modo="investigar" style="min-height:36px;font-size:13px;flex:none">← Volver</button></header>
-<main style="border-top:2px solid var(--ink)"><div class="pad" style="padding-bottom:0"><h1 style="margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em">Componer una ficha</h1><p class="small" style="margin:6px 0 0">Mira cómo le llegará y elige qué va. Todo sale de lo que has investigado.</p></div>${body}</main>${bar}${hojaHTML()}`;
+<main style="border-top:2px solid var(--ink)"><div class="pad ancho" style="padding-bottom:0"><h1 style="margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em">Componer una ficha</h1><p class="small" style="margin:6px 0 0">Mira cómo le llegará y elige qué va. Todo sale de lo que has investigado.</p></div>${body}</main>${bar}${hojaHTML()}`;
   }
 
   const ETQ = { 'hecho asentado': 'Hecho asentado', 'confirmado': 'Confirmado', 'anunciado': 'Anunciado, sin confirmar', 'en revisión': 'En revisión', 'en discusión': 'En discusión', 'desmentido': 'Desmentido', 'opinión': 'Opinión', 'sin datos': 'Sin datos suficientes' };
@@ -435,7 +436,8 @@ ${sugeridas.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</
 ${n.items.map(e => `<div class="fila"><span class="lab" style="font-size:11px">${esc(e.ver)}</span><span style="font-size:15px;line-height:1.35">${esc(e.t)}</span><span style="font-size:13px;color:var(--grey)">${fuente(e.f, e.url)}</span></div>`).join('')}
 <button class="link" data-quitaq="${k}" style="align-self:flex-start;color:var(--grey);font-size:13px">Quitar</button></article>`;
   }
-  function lecturaHTML(P, revHTML) {
+  function lecturaHTML(P, revHTML) { return heroHTML(P, revHTML) + cuerpoHTML(P); }
+  function heroHTML(P, revHTML) {
     const rev = P.revision || {};
     return `<section class="hero">
 <span class="hero-l">${P.esPregunta ? 'Preguntas por' : 'Te ha llegado que'}</span>
@@ -447,8 +449,10 @@ ${P.estado ? `<span class="hero-etq">${esc(ETQ[P.estado.etiqueta] || P.estado.et
 ${S.verOriginal ? `<p style="margin:0;font-size:15px;line-height:1.55;color:#D9D7D1">${esc(P.original.map(x => typeof x === 'string' ? x : x.t).join(''))}</p>` : ''}
 ${revHTML ? `<span style="font-size:13px;line-height:1.4;color:#BDBBB5">${revHTML}</span>` : ''}
 ${S.verAjustes && rev.cambios && rev.cambios.length ? `<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.45;color:#D9D7D1">${rev.cambios.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-</section>
-${P.resumen || P.estado ? `<section class="pad" style="display:flex;flex-direction:column;gap:12px">
+</section>`;
+  }
+  function cuerpoHTML(P) {
+    return `${P.resumen || P.estado ? `<section class="pad" style="display:flex;flex-direction:column;gap:12px">
 ${P.resumen ? `<p class="lead">${esc(P.resumen)}</p>` : ''}
 ${P.estado ? `<p style="margin:0;font-size:16px;line-height:1.5"><b>${esc(ETQ[P.estado.etiqueta] || P.estado.etiqueta)}.</b> ${esc(P.estado.explicacion)} <span class="small">${fuente(P.estado.fuente, P.estado.url)}</span></p>` : ''}
 </section>` : ''}
@@ -467,13 +471,13 @@ ${trs(P).map(seg => { const t = P.tramos[seg.k]; return `<div class="punto"><spa
     const revHTML = rev.estado === 'en_curso' ? '<span class="think">Revisando veredictos y fuentes…</span>'
       : rev.estado === 'hecho' ? (rev.memoria ? 'Respuesta ya revisada' : rev.cambios.length ? `Revisado · ${rev.cambios.length} ${rev.cambios.length === 1 ? 'ajuste' : 'ajustes'} <button class="link" data-verajustes style="font-size:13px;padding:0;color:inherit">ver</button>` : 'Revisado: todo cuadra con sus fuentes')
         : rev.estado === 'error' ? 'No se ha podido revisar: mira las fuentes' : '';
-    const body = `${lecturaHTML(P, revHTML)}
-${tuyas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:14px"><h2 class="h2">Lo que has ido descubriendo</h2>${tuyas.map(k => bloqueHTML(P, k)).join('')}</section>` : ''}
-<section class="pad" style="padding-top:${tuyas.length ? 8 : 4}px;display:flex;flex-direction:column;gap:10px">
+    const body = `${heroHTML(P, revHTML)}<div class="lect"><div class="col-a">${cuerpoHTML(P)}
+${tuyas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:14px"><h2 class="h2">Lo que has ido descubriendo</h2>${tuyas.map(k => bloqueHTML(P, k)).join('')}</section>` : ''}</div>
+<section class="pad col-b" style="padding-top:${tuyas.length ? 8 : 4}px;display:flex;flex-direction:column;gap:10px">
 <h2 class="h2">Sigue el hilo</h2>
 ${hilos.map(q => `<button class="sug" data-sug="${esc(q)}"><span>${esc(q)}</span><span aria-hidden="true">→</span></button>`).join('')}
 <form id="fq" class="composer" style="gap:8px;padding:10px"><label for="q" class="sr">Tu pregunta</label><div style="display:flex;gap:8px"><input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="${hilos.length ? 'O pregunta lo que quieras' : 'Pregunta lo que quieras'}" style="border:0;padding:0 4px;background:transparent"><button class="btn dark" type="submit" style="min-height:44px">Preguntar</button></div></form>
-</section>`;
+</section></div>`;
     const bar = `<div class="bar" style="flex-direction:row"><button class="btn dark" data-modo="componer" style="flex:1 1 auto;min-height:52px;font-size:16px">Contarlo →</button></div>`;
     return `<header class="top"><div style="display:flex;align-items:baseline;gap:12px;min-width:0">${logoBtn(22)}<span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(P.titulo)}</span></div></header>
 <main style="border-top:2px solid var(--ink)">${body}</main>${bar}${hojaHTML()}`;
@@ -655,7 +659,7 @@ ${P.destino === 'redes' ? '<button class="btn" data-copiapie>Copiar el pie de fo
   }
   function vCargaVista() {
     const home = esc(location.origin + location.pathname);
-    return `<header class="top"><a href="${home}" aria-label="and also: ir al principio" style="text-decoration:none">${logo(24)}</a></header><main class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:40px">${S.errorVista ? `<div class="err" role="alert">${esc(S.errorVista)}</div><a class="btn dark" href="${home}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Ir a and also</a>` : '<span class="think" style="font-size:18px">Abriendo la pieza…</span>'}</main>`;
+    return `<header class="top"><a href="${home}" aria-label="and also: ir al principio" style="text-decoration:none">${logo(24)}</a></header><main class="pad estrecho" style="display:flex;flex-direction:column;gap:16px;padding-top:40px">${S.errorVista ? `<div class="err" role="alert">${esc(S.errorVista)}</div><a class="btn dark" href="${home}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Ir a and also</a>` : '<span class="think" style="font-size:18px">Abriendo la pieza…</span>'}</main>`;
   }
   function vVista() {
     const P = S.vista, home = esc(location.origin + location.pathname), todas = candidatas(P);
@@ -665,9 +669,9 @@ ${P.destino === 'redes' ? '<button class="btn" data-copiapie>Copiar el pie de fo
     const bloqueV = n => `<article class="bloque"><span style="font-size:14px;font-weight:600;color:var(--grey)">${esc(n.q)}</span><span style="font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.015em">${esc(n.titulo)}</span>${n.r && n.r !== n.titulo ? `<span style="font-size:16px;line-height:1.45">${esc(n.r)}</span>` : ''}${n.items.map(e => `<div class="fila"><span class="lab" style="font-size:11px">${esc(e.ver)}</span><span style="font-size:15px;line-height:1.35">${esc(e.t)}</span><span style="font-size:13px;color:var(--grey)">${fuente(e.f, e.url)}</span></div>`).join('')}</article>`;
     return `<header class="top"><a href="${home}" aria-label="and also: ir al principio" style="text-decoration:none">${logo(24)}</a><a class="btn" href="${home}" data-ref style="display:inline-flex;align-items:center;text-decoration:none;min-height:36px;font-size:13px">Haz la tuya</a></header>
 <main style="border-top:2px solid var(--ink)">
-${lecturaHTML(P, '')}
-${tuyas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:14px"><h2 class="h2">Lo que se ha descubierto tirando del hilo</h2>${tuyas.map(k => bloqueV(P.N[k])).join('')}</section>` : ''}
-${S.vistaAbierta === false ? `<section class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em">¿Te quedan dudas?</h2><span style="font-size:15px;line-height:1.45">Hazte tu propia pieza en and also y pregunta lo que quieras, con fuentes.</span></section>` : `<section class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:10px">
+${heroHTML(P, '')}<div class="lect"><div class="col-a">${cuerpoHTML(P)}
+${tuyas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:14px"><h2 class="h2">Lo que se ha descubierto tirando del hilo</h2>${tuyas.map(k => bloqueV(P.N[k])).join('')}</section>` : ''}</div>
+${S.vistaAbierta === false ? `<section class="pad col-b" style="padding-top:8px;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em">¿Te quedan dudas?</h2><span style="font-size:15px;line-height:1.45">Hazte tu propia pieza en and also y pregunta lo que quieras, con fuentes.</span></section>` : `<section class="pad col-b" style="padding-top:8px;display:flex;flex-direction:column;gap:10px">
 <h2 style="margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em">Pregunta tú también</h2>
 ${(S.vistaN || []).map(bloqueV).join('')}
 ${S.vistaCargando ? '<span class="think" style="font-size:16px">Buscando fuentes…</span>' : ''}
@@ -675,10 +679,10 @@ ${S.vistaError ? `<div class="err" role="alert">${esc(S.vistaError)}</div>` : ''
 ${hilos.map(q => `<button class="sug" data-vsug="${esc(q)}" ${S.vistaCargando ? 'disabled' : ''}><span>${esc(q)}</span><span aria-hidden="true">→</span></button>`).join('')}
 <form id="fvq" class="composer" style="gap:8px;padding:10px"><label for="vq" class="sr">Tu pregunta</label><div style="display:flex;gap:8px"><input id="vq" type="text" autocomplete="off" enterkeyhint="send" placeholder="Lo que quieras saber de esto" style="border:0;padding:0 4px;background:transparent"><button class="btn dark" type="submit" style="min-height:44px" ${S.vistaCargando ? 'disabled' : ''}>Preguntar</button></div></form>
 <span class="small">Con fuentes, como todo lo demás.</span>
-</section>`}
-<section class="pad" style="padding-top:6px;display:flex;flex-direction:column;gap:10px"><h2 class="h2">Las fichas</h2></section>
+</section>`}</div>
+<section class="pad ancho" style="padding-top:6px;display:flex;flex-direction:column;gap:10px"><h2 class="h2">Las fichas</h2></section>
 <div class="slides">${slidesHTML(P, todas).map(x => `<div class="slidebox">${x}</div>`).join('')}</div>
-<section style="background:var(--ink);color:var(--paper);padding:28px 20px 32px;display:flex;flex-direction:column;gap:14px;margin-top:20px">
+<section class="cierre" style="background:var(--ink);color:var(--paper);padding:28px 20px 32px;display:flex;flex-direction:column;gap:14px;margin-top:20px">
 <h2 style="margin:0;font-size:30px;line-height:1;letter-spacing:-.03em">Lo que te llega es una parte. Cuenta el ${hl('resto')}.</h2>
 <p style="margin:0;font-size:15px;line-height:1.45;color:#D9D7D1">Pega cualquier cosa que te llegue y te devolvemos lo que hay detrás, con fuentes, para que lo cuentes entero.</p>
 <a class="btn" href="${home}" data-ref style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;background:var(--paper);color:var(--ink);border-color:var(--paper)">Probar and also</a>
@@ -702,7 +706,7 @@ ${hilos.map(q => `<button class="sug" data-vsug="${esc(q)}" ${S.vistaCargando ? 
     const modo = M.modo(), yo = S.yo, maestro = yo && yo.rol === 'maestro', A = S.admin || {};
     const nombres = { abre: 'Aperturas', pieza: 'Piezas nuevas', memoria: 'Desde memoria', pregunta: 'Preguntas', compartida: 'Compartidas', enlace_abierto: 'Enlaces abiertos', receptor_crea: 'Receptores que crean', vuelta7: 'Vuelven a los 7 días', llamada: 'Llamadas a la IA', error_red: 'Errores de conexión', error_formato: 'Respuestas incompletas', error_ia: 'Errores de la IA', error_otro: 'Otros errores' };
     return `<header class="top">${logoBtn(22)}<button class="btn" data-go="inicio" style="min-height:36px;font-size:13px">Volver</button></header>
-<main class="pad" style="display:flex;flex-direction:column;gap:18px">
+<main class="pad estrecho" style="display:flex;flex-direction:column;gap:18px">
 <h1 style="margin:6px 0 0;font-size:30px;line-height:1.02;letter-spacing:-.025em">Ajustes</h1>
 ${S.error ? `<div class="aviso">${esc(S.error)}</div>` : ''}
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="lab">tu acceso</span>
@@ -856,7 +860,8 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
 
   // ---------- arranque ----------
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.hoja && !S.hoja.cargando) set({ hoja: null }); });
-  window.addEventListener('resize', () => escalar());
+  let eraEscritorio = escritorio();
+  window.addEventListener('resize', () => { const e = escritorio(); if (e !== eraEscritorio) { eraEscritorio = e; render(); } else escalar(); });
   window.addEventListener('hashchange', () => { const P = leerEnlaceLargo(); if (P) abrirVista(P); else cargarCorto(); });
   (function () {
     // medición anónima: una apertura al día por dispositivo y si vuelve a los 7 días
