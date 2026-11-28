@@ -90,9 +90,10 @@ async function atender(req, env) {
   }
   // ---- diagnóstico de Bedrock: qué modelos responden (como mucho una vez cada 5 minutos) ----
   if (req.method === 'GET' && ruta === '/diag') {
-    if (!env.BEDROCK_API_KEY) return json({ bedrock: 'sin clave' });
+    const kb = env.BEDROCK_API_KEY || Object.keys(env).filter(k => /BEDROCK/i.test(k)).map(k => env[k]).find(v => typeof v === 'string');
+    if (!kb) return json({ bedrock: 'sin clave', nombres: Object.keys(env).filter(k => typeof env[k] === 'string') });
     if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 300000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
-    const r = await diagBedrock(env.BEDROCK_API_KEY);
+    const r = await diagBedrock(kb); r.nombre = Object.keys(env).find(k => env[k] === kb);
     if (kv) await kv.put('diag:r', JSON.stringify(r), { expirationTtl: 3600 });
     return json(r);
   }
