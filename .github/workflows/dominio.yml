@@ -38,13 +38,14 @@ jobs:
       - name: Web en el dominio (GitHub Pages)
         run: |
           api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          ok() { R=$(cat); echo "$R" | jq -c '{ok:.success,err:.errors}'; echo "$R" | jq -e '.success or (.errors[0].code==81057) or (.errors[0].code==81058)' >/dev/null || echo "$1" >> /tmp/faltan; }
           Z=${{ steps.z.outputs.zid }}
           for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
             api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" \
-              -d "{\"type\":\"A\",\"name\":\"$DOM\",\"content\":\"$ip\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | jq -c '{ok:.success,err:.errors}'
+              -d "{\"type\":\"A\",\"name\":\"$DOM\",\"content\":\"$ip\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | ok "Zone · DNS · Edit"
           done
           api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" \
-            -d "{\"type\":\"CNAME\",\"name\":\"www.$DOM\",\"content\":\"jrjulvez.github.io\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | jq -c '{ok:.success,err:.errors}'
+            -d "{\"type\":\"CNAME\",\"name\":\"www.$DOM\",\"content\":\"jrjulvez.github.io\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | ok "Zone · DNS · Edit"
       - name: Intermediario en api.dominio
         run: |
           api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
@@ -53,14 +54,16 @@ jobs:
       - name: Correo hola@dominio
         run: |
           api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          ok() { R=$(cat); echo "$R" | jq -c '{ok:.success,err:.errors}'; echo "$R" | jq -e '.success or (.errors[0].message|test("already|exist";"i"))' >/dev/null || echo "$1" >> /tmp/faltan; }
           Z=${{ steps.z.outputs.zid }}; A=${{ steps.z.outputs.acc }}
-          api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/enable" | jq -c '{ok:.success,err:.errors}'
-          api -X POST "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" -d "{\"email\":\"$DEST\"}" | jq -c '{ok:.success,err:.errors}'
+          api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/enable" | ok "Zone · Zone Settings · Edit (activar Email Routing)"
+          api -X POST "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" -d "{\"email\":\"$DEST\"}" | ok "Account · Email Routing Addresses · Edit"
           api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/rules" \
-            -d "{\"name\":\"hola\",\"enabled\":true,\"matchers\":[{\"type\":\"literal\",\"field\":\"to\",\"value\":\"hola@$DOM\"}],\"actions\":[{\"type\":\"forward\",\"value\":[\"$DEST\"]}]}" | jq -c '{ok:.success,err:.errors}'
+            -d "{\"name\":\"hola\",\"enabled\":true,\"matchers\":[{\"type\":\"literal\",\"field\":\"to\",\"value\":\"hola@$DOM\"}],\"actions\":[{\"type\":\"forward\",\"value\":[\"$DEST\"]}]}" | ok "Zone · Email Routing Rules · Edit"
           echo "::notice::Cloudflare manda un correo de verificación a $DEST: ábrelo y confirma, o hola@$DOM no reenviará nada."
       - name: Resumen
         run: |
+          if [ -s /tmp/faltan ]; then echo "::error::Faltan permisos en el token: $(sort -u /tmp/faltan | paste -sd ';' -)"; sort -u /tmp/faltan; exit 1; fi
           echo "Web:            https://$DOM  (GitHub Pages tarda unos minutos en emitir el certificado)"
           echo "Intermediario:  https://api.$DOM"
           echo "Correo:         hola@$DOM → $DEST (tras verificar)"
