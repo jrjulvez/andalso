@@ -88,6 +88,11 @@ async function atender(req, env) {
     const id = kv ? await kv.get('ejemplo') : null;
     return new Response(JSON.stringify({ id: id || '' }), { status: 200, headers: { ...cors, 'Access-Control-Allow-Origin': '*', 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
   }
+  // ---- público: si las preguntas desde enlaces compartidos están abiertas ----
+  if (req.method === 'GET' && ruta === '/abierto') {
+    const c = await config(kv);
+    return new Response(JSON.stringify({ receptor: c.receptor }), { status: 200, headers: { ...cors, 'Access-Control-Allow-Origin': '*', 'content-type': 'application/json', 'cache-control': 'public, max-age=60' } });
+  }
   if (req.method === 'GET' && ruta === '/') return json({ ok: true, servicio: 'and also', enlaces_cortos: !!kv, invitaciones: !!kv });
 
   // ---- público: eventos anónimos (solo contadores por día, sin datos de nadie) ----
@@ -109,6 +114,7 @@ async function atender(req, env) {
     if (!kv) return sinKV();
     const v = await kv.get('p:' + mr[1]);
     if (!v) return err('no_existe', 'Esta pieza no existe o ha caducado.', 404);
+    if (!(await config(kv)).receptor) return err('pausa', 'Las preguntas desde enlaces compartidos están en pausa.', 403);
     let pregunta = ''; try { pregunta = String((await req.json()).pregunta || '').trim().slice(0, 200); } catch (e) {}
     if (pregunta.length < 4) return err('peticion', 'Escribe una pregunta.', 400);
     const kp = 'rq:' + hoy() + ':' + mr[1], kt = 'rq:' + hoy();
@@ -137,10 +143,11 @@ async function atender(req, env) {
   if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
   const cupo = Number(env.CUPO_DIARIO) || 60;
   const claveCupo = 'q:' + hoy() + ':' + codigo;
+  const cfg = await config(kv);
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol === 'invitado' && kv ? Number(await kv.get(claveCupo)) || 0 : 0;
-    return json({ rol, nombre: inv ? inv.nombre : 'tú', usadas, cupo: rol === 'invitado' ? cupo : null });
+    return json({ rol, nombre: inv ? inv.nombre : 'tú', usadas, cupo: rol === 'invitado' ? cupo : null, pausa: rol === 'invitado' && !cfg.invitados });
   }
 
   // ---- memoria de respuestas por huella del mensaje ----
@@ -189,7 +196,7 @@ async function atender(req, env) {
   }
 
   // ---- solo el código maestro: invitaciones y estadísticas ----
-  if (ruta === '/inv' || ruta === '/inv/borrar' || ruta === '/stats' || ruta === '/ejemplo') {
+  if (ruta === '/inv' || ruta === '/inv/borrar' || ruta === '/stats' || ruta === '/ejemplo' || ruta === '/cfg') {
     if (rol !== 'maestro') return err('codigo', 'Solo con el código maestro.', 403);
     if (!kv) return sinKV();
     if (req.method === 'GET' && ruta === '/inv') {
@@ -215,6 +222,14 @@ async function atender(req, env) {
       await kv.delete('inv:' + c);
       return json({ ok: true });
     }
+    // interruptores de gasto: si las invitaciones y los receptores usan tu saldo
+    if (req.method === 'GET' && ruta === '/cfg') return json(cfg);
+    if (req.method === 'POST' && ruta === '/cfg') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor };
+      await kv.put('cfg:saldo', JSON.stringify(c));
+      return json(c);
+    }
     if (req.method === 'POST' && ruta === '/ejemplo') {
       let id = ''; try { id = String((await req.json()).id || ''); } catch (e) {}
       if (id && !/^[A-Za-z0-9]{6,16}$/.test(id)) return err('peticion', 'Id no válido.', 400);
@@ -236,6 +251,7 @@ async function atender(req, env) {
   if (req.method !== 'POST' || ruta !== '/') return err('peticion', 'Ruta no válida.', 404);
 
   // ---- llamada a la IA, con cupo por invitación ----
+  if (rol === 'invitado' && !cfg.invitados) return err('pausa', 'and also está en pausa para invitaciones. Pronto podrás conectar tu propia IA.', 403);
   if (rol === 'invitado' && kv) {
     const usadas = Number(await kv.get(claveCupo)) || 0;
     if (usadas >= cupo) return err('cupo', 'Has llegado al límite de hoy de tu invitación.', 429);
@@ -259,6 +275,13 @@ async function atender(req, env) {
     body: JSON.stringify(cuerpo)
   });
   return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+}
+
+// por defecto nada gasta tu saldo salvo tú: coste 0 hasta que se active a mano
+async function config(kv) {
+  let c = {};
+  try { c = JSON.parse((kv && await kv.get('cfg:saldo')) || '{}'); } catch (e) {}
+  return { invitados: c.invitados === true, receptor: c.receptor === true };
 }
 
 async function sumar(kv, clave) {

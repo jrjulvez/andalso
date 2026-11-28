@@ -63,6 +63,7 @@ Responde SOLO con un objeto JSON válido entre <json> y </json>, sin texto fuera
       const msg = (datos && datos.error && datos.error.message) || ('Error ' + r.status);
       const tipo = datos && datos.error && datos.error.type;
       if (tipo === 'codigo') throw { codigo: 'codigo', mensaje: 'Tu invitación ya no vale. Pide un enlace nuevo a quien te lo pasó.' };
+      if (tipo === 'pausa') throw { codigo: 'pausa', mensaje: (datos.error && datos.error.message) || 'and also está en pausa para invitaciones.' };
       if (tipo === 'cupo') throw { codigo: 'cupo', mensaje: 'Has llegado al límite de hoy de tu invitación. Mañana vuelve a funcionar.' };
       if (tipo === 'origen' || tipo === 'config') throw { codigo: 'config', mensaje: 'El intermediario de and also no está bien configurado. Avisa a quien te lo pasó.' };
       if (r.status === 401) throw { codigo: 'clave', mensaje: m === 'invitado' ? 'La clave de la invitación ha dejado de funcionar. Avisa a quien te lo pasó.' : 'Tu clave no vale o ha caducado. Revísala en Ajustes.' };
@@ -257,7 +258,7 @@ PREGUNTA de la persona: «${pregunta}»
     try { r = await fetch(proxy() + '/r/' + encodeURIComponent(id), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pregunta }) }); }
     catch (e) { throw { codigo: 'red', mensaje: 'No llego al servidor. Prueba en un rato.' }; }
     let d = {}; try { d = await r.json(); } catch (e) {}
-    if (!r.ok) throw { codigo: 'api', mensaje: (d.error && d.error.type === 'cupo') ? 'Por hoy se han agotado las preguntas abiertas de esta pieza. Para seguir, pide una invitación.' : 'No ha funcionado. Prueba en un rato.' };
+    if (!r.ok) throw { codigo: 'api', mensaje: (d.error && d.error.type === 'cupo') ? 'Por hoy se han agotado las preguntas abiertas de esta pieza. Para seguir, pide una invitación.' : (d.error && d.error.type === 'pausa') ? 'Las preguntas desde enlaces compartidos están en pausa.' : 'No ha funcionado. Prueba en un rato.' };
     return leerRespuesta((d.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), pregunta);
   }
 
@@ -303,10 +304,12 @@ PREGUNTA de la persona: «${pregunta}»
     borrar: codigo => pedir('/inv/borrar', { metodo: 'POST', cuerpo: { codigo } })
   };
   const estadisticas = () => pedir('/stats');
+  const config = { leer: () => pedir('/cfg'), fijar: c => pedir('/cfg', { metodo: 'POST', cuerpo: c }) };
+  const abierto = async () => { try { const r = await fetch(proxy() + '/abierto'); return (await r.json()).receptor === true; } catch (e) { return false; } };
   const ejemplo = {
     async leer() { if (!proxy()) return ''; try { const r = await fetch(proxy() + '/ejemplo'); const d = await r.json(); return d.id || ''; } catch (e) { return ''; } },
     fijar: id => pedir('/ejemplo', { metodo: 'POST', cuerpo: { id } })
   };
 
-  window.MOTOR = { ejemplo, preguntarSobrePieza, subirPortada, enlaceDe, ESTADOS, previa, leer, revisar, responder, probarClave, ajustes, modo, proxy, VERS, guardarPieza, leerPieza, huella, memoria, evento, yo, invitaciones, estadisticas };
+  window.MOTOR = { config, abierto, ejemplo, preguntarSobrePieza, subirPortada, enlaceDe, ESTADOS, previa, leer, revisar, responder, probarClave, ajustes, modo, proxy, VERS, guardarPieza, leerPieza, huella, memoria, evento, yo, invitaciones, estadisticas };
 })();

@@ -269,7 +269,7 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
     const POR = 3, pags = Math.max(1, Math.ceil(todas.length / POR));
     S.pp = Math.min(Math.max(S.pp || 0, 0), pags - 1);
     const piezas = todas.slice(S.pp * POR, S.pp * POR + POR);
-    const modo = M.modo(), sinAcceso = modo === 'falta_codigo';
+    const modo = M.modo(), pausa = !!(S.yo && S.yo.pausa) && modo !== 'clave', sinAcceso = modo === 'falta_codigo' || pausa;
     const hay = !!((S.entrada.texto || '').trim() || S.entrada.imagen);
     if (S.ejemplo === undefined) cargarEjemplo();
     const E = S.ejemplo;
@@ -279,7 +279,7 @@ ${q.r && q.r !== q.titulo ? `<span style="margin-top:30px;font-size:${q.r.length
 <h1 style="margin:0;font-size:40px;line-height:.98;letter-spacing:-.035em;font-weight:700">¿Te ha llegado algo?</h1>
 <p style="margin:0;font-size:17px;line-height:1.4">Pégalo y te cuento el ${hl('resto')}: qué hay detrás, en qué punto está y qué no te cuentan. Con fuentes.</p>
 ${S.error ? `<div class="err" role="alert">${esc(S.error)}</div>` : ''}
-${sinAcceso ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>Te falta la invitación</b><span style="font-size:14px;line-height:1.4">and also está en pruebas. Pide a quien te lo pasó un enlace de invitación (…/andalso/?c=…) y ábrelo una vez en este móvil.</span></div>` : ''}
+${pausa ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>and also está en pausa para invitaciones</b><span style="font-size:14px;line-height:1.4">Muy pronto podrás conectar tu propia IA y seguir usándolo. Las piezas que ya tienes siguen aquí.</span></div>` : sinAcceso ? `<div class="aviso" style="display:flex;flex-direction:column;gap:6px"><b>Te falta la invitación</b><span style="font-size:14px;line-height:1.4">and also está en pruebas. Pide a quien te lo pasó un enlace de invitación (…/andalso/?c=…) y ábrelo una vez en este móvil.</span></div>` : ''}
 <form id="fin" class="composer entrada">
 ${S.entrada.imagen ? `<div style="display:flex;gap:12px;align-items:center"><img src="data:image/jpeg;base64,${S.entrada.imagen.datos}" alt="Tu captura" style="width:64px;height:auto;max-height:110px;object-fit:cover;border:2px solid var(--ink)"><div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">Captura lista</b><button type="button" class="link" data-quitaimg style="padding:0;align-self:flex-start">Quitar</button></div></div>` : ''}
 <label for="tin" class="sr">Lo que te ha llegado o tu pregunta</label>
@@ -649,7 +649,8 @@ ${P.destino === 'redes' ? '<button class="btn" data-copiapie>Copiar el pie de fo
   function abrirVista(P, id) {
     const k = 'aa_vista_' + (id || firma(P.original));
     if (!lee(k)) { guarda(k, '1'); M.evento('enlace_abierto'); }
-    set({ paso: 'vista', vista: P, vistaId: id || '', vistaN: [], det: {}, verOriginal: false });
+    set({ paso: 'vista', vista: P, vistaId: id || '', vistaN: [], det: {}, verOriginal: false, vistaAbierta: null });
+    if (id) M.abierto().then(a => { S.vistaAbierta = a; if (S.paso === 'vista') render(); });
   }
   function vCargaVista() {
     const home = esc(location.origin + location.pathname);
@@ -665,7 +666,7 @@ ${P.destino === 'redes' ? '<button class="btn" data-copiapie>Copiar el pie de fo
 <main style="border-top:2px solid var(--ink)">
 ${lecturaHTML(P, '')}
 ${tuyas.length ? `<section class="pad" style="padding-top:4px;display:flex;flex-direction:column;gap:14px"><h2 class="h2">Lo que se ha descubierto tirando del hilo</h2>${tuyas.map(k => bloqueV(P.N[k])).join('')}</section>` : ''}
-<section class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:10px">
+${S.vistaAbierta === false ? `<section class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em">¿Te quedan dudas?</h2><span style="font-size:15px;line-height:1.45">Hazte tu propia pieza en and also y pregunta lo que quieras, con fuentes.</span></section>` : `<section class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:10px">
 <h2 style="margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em">Pregunta tú también</h2>
 ${(S.vistaN || []).map(bloqueV).join('')}
 ${S.vistaCargando ? '<span class="think" style="font-size:16px">Buscando fuentes…</span>' : ''}
@@ -673,7 +674,7 @@ ${S.vistaError ? `<div class="err" role="alert">${esc(S.vistaError)}</div>` : ''
 ${hilos.map(q => `<button class="sug" data-vsug="${esc(q)}" ${S.vistaCargando ? 'disabled' : ''}><span>${esc(q)}</span><span aria-hidden="true">→</span></button>`).join('')}
 <form id="fvq" class="composer" style="gap:8px;padding:10px"><label for="vq" class="sr">Tu pregunta</label><div style="display:flex;gap:8px"><input id="vq" type="text" autocomplete="off" enterkeyhint="send" placeholder="Lo que quieras saber de esto" style="border:0;padding:0 4px;background:transparent"><button class="btn dark" type="submit" style="min-height:44px" ${S.vistaCargando ? 'disabled' : ''}>Preguntar</button></div></form>
 <span class="small">Con fuentes, como todo lo demás.</span>
-</section>
+</section>`}
 <section class="pad" style="padding-top:6px;display:flex;flex-direction:column;gap:10px"><h2 class="h2">Las fichas</h2></section>
 <div class="slides">${slidesHTML(P, todas).map(x => `<div class="slidebox">${x}</div>`).join('')}</div>
 <section style="background:var(--ink);color:var(--paper);padding:28px 20px 32px;display:flex;flex-direction:column;gap:14px;margin-top:20px">
@@ -706,7 +707,11 @@ ${S.error ? `<div class="aviso">${esc(S.error)}</div>` : ''}
 <section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="lab">tu acceso</span>
 ${modo === 'clave' ? '<span style="font-size:16px;line-height:1.4">Usas tu propia clave de Anthropic.</span>' : M.ajustes.codigo ? `<span style="font-size:16px;line-height:1.4">${!yo ? '<span class="think">Comprobando tu invitación…</span>' : yo.error ? esc(yo.error) : maestro ? 'Tienes el código maestro: gestionas las invitaciones.' : 'Invitación de <b>' + esc(yo.nombre) + '</b> · hoy ' + yo.usadas + ' de ' + yo.cupo + ' consultas.'}</span><button class="btn" type="button" data-borracodigo>Quitar la invitación de este móvil</button>` : '<span style="font-size:16px;line-height:1.4">No tienes invitación en este móvil. Abre el enlace de invitación que te han pasado.</span>'}
 </section>
-${maestro ? `<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="lab">invitaciones</span>
+${maestro ? `<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="lab">tu saldo</span>
+<p style="margin:0;font-size:14px;line-height:1.45">Tú siempre puedes usarlo. Esto decide si los demás gastan tu saldo de Anthropic.</p>
+${A.cfg ? [['invitados', 'Invitaciones', 'Las personas invitadas pueden crear piezas.'], ['receptor', 'Preguntas desde enlaces compartidos', 'Quien abre un enlace puede preguntar.']].map(([k, t, d]) => `<button class="opt ${A.cfg[k] ? 'on' : ''}" role="switch" aria-checked="${!!A.cfg[k]}" data-cfg="${k}"><span class="sw" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">${t}</span><span style="font-size:13px;line-height:1.3;color:var(--grey)">${A.cfg[k] ? d + ' Gasta tu saldo.' : 'Apagado: no te cuesta nada.'}</span></span><span></span></button>`).join('') : '<span class="small think">Cargando…</span>'}
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="lab">invitaciones</span>
 <p style="margin:0;font-size:14px;line-height:1.45">Una por persona, con ${A.cupo || 60} consultas al día. Si una se filtra, revócala y solo se corta esa.</p>
 <form id="finv" style="display:flex;gap:8px"><label for="ninv" class="sr">Nombre</label><input id="ninv" type="text" placeholder="Nombre de la persona" maxlength="40" autocomplete="off"><button class="btn dark" type="submit">Crear</button></form>
 ${A.nueva ? `<div class="aviso" style="display:flex;flex-direction:column;gap:8px"><span>Invitación para <b>${esc(A.nueva.nombre)}</b>. Mándale este enlace:</span><span style="font-size:13px;word-break:break-all">${esc(A.nueva.url)}</span><div style="display:flex;gap:8px"><button class="btn" data-copiainv>Copiar</button>${navigator.share ? '<button class="btn" data-compartinv>Compartir</button>' : ''}</div></div>` : ''}
@@ -732,6 +737,7 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
       S.admin = S.admin || {};
       try { const l = await M.invitaciones.lista(); S.admin.lista = l.invitaciones; S.admin.cupo = l.cupo; } catch (e) { S.admin.error = e.mensaje; S.admin.lista = []; }
       try { S.admin.stats = (await M.estadisticas()).dias; } catch (e) { S.admin.stats = []; }
+      try { S.admin.cfg = await M.config.leer(); } catch (e) { S.admin.cfg = { invitados: false, receptor: false }; }
       if (S.paso === 'ajustes') render();
     }
   }
@@ -790,6 +796,7 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
     q('[data-ref]', b => b.addEventListener('click', () => guarda('aa_ref', '1')));
     q('[data-borracodigo]', b => b.onclick = () => { M.ajustes.codigo = ''; S.yo = null; render(); });
     q('[data-borraclave]', b => b.onclick = () => { M.ajustes.clave = ''; render(); });
+    q('[data-cfg]', b => b.onclick = async () => { const k = b.dataset.cfg, c = Object.assign({}, S.admin.cfg); c[k] = !c[k]; S.admin.cfg = c; render(); try { S.admin.cfg = await M.config.fijar(c); } catch (e) { S.admin.error = e.mensaje; } render(); });
     q('[data-revocar]', b => b.onclick = async () => { b.textContent = 'Revocando…'; try { await M.invitaciones.borrar(b.dataset.revocar); S.admin.lista = S.admin.lista.filter(i => i.codigo !== b.dataset.revocar); } catch (e) { S.admin.error = e.mensaje; } render(); });
     q('[data-copiainv]', b => b.onclick = async () => { try { await navigator.clipboard.writeText(S.admin.nueva.url); b.textContent = 'Copiado'; } catch (e) {} });
     q('[data-compartinv]', b => b.onclick = () => { navigator.share({ text: 'Te paso and also: ' + S.admin.nueva.url }).catch(() => {}); });
@@ -866,7 +873,7 @@ ${A.stats ? `<table class="stats"><thead><tr><th></th>${A.stats.slice(0, 7).reve
     if (t) { S.entrada.texto = t; history.replaceState(null, '', location.pathname); }
     render();
     // desde la extensión de Chrome: empieza a leer solo si hay acceso
-    if (M.modo() === 'invitado') M.yo().then(y => { S.yo = y; }).catch(() => {});
+    if (M.modo() === 'invitado') M.yo().then(y => { S.yo = y; if (y && y.pausa && S.paso === 'inicio') render(); }).catch(() => {});
     if (t && u.get('go') === '1' && (M.modo() === 'invitado' || M.modo() === 'clave')) empezar();
   })();
 })();
