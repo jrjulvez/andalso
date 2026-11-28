@@ -88,6 +88,14 @@ async function atender(req, env) {
     const id = kv ? await kv.get('ejemplo') : null;
     return new Response(JSON.stringify({ id: id || '' }), { status: 200, headers: { ...cors, 'Access-Control-Allow-Origin': '*', 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
   }
+  // ---- diagnóstico de Bedrock: qué modelos responden (como mucho una vez cada 5 minutos) ----
+  if (req.method === 'GET' && ruta === '/diag') {
+    if (!env.BEDROCK_API_KEY) return json({ bedrock: 'sin clave' });
+    if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 300000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
+    const r = await diagBedrock(env.BEDROCK_API_KEY);
+    if (kv) await kv.put('diag:r', JSON.stringify(r), { expirationTtl: 3600 });
+    return json(r);
+  }
   // ---- público: si las preguntas desde enlaces compartidos están abiertas ----
   if (req.method === 'GET' && ruta === '/abierto') {
     const c = await config(kv);
@@ -287,4 +295,36 @@ async function config(kv) {
 async function sumar(kv, clave) {
   const n = Number(await kv.get(clave)) || 0;
   await kv.put(clave, String(n + 1), { expirationTtl: DIA * 120 });
+}
+
+
+// ---------- Bedrock (AWS) ----------
+async function bedrockFetch(key, url, cuerpo) {
+  const r = await fetch(url, { method: cuerpo ? 'POST' : 'GET', headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json', 'accept': 'application/json' }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  let d = null; const t = await r.text(); try { d = JSON.parse(t); } catch (e) { d = { texto: t.slice(0, 300) }; }
+  return { estado: r.status, d };
+}
+async function diagBedrock(key) {
+  const out = { cuando: new Date().toISOString() };
+  for (const reg of ['eu-west-1', 'us-east-1']) {
+    const o = out[reg] = {};
+    const fm = await bedrockFetch(key, `https://bedrock.${reg}.amazonaws.com/foundation-models?byProvider=Anthropic`);
+    o.lista_estado = fm.estado;
+    o.modelos = fm.estado === 200 ? (fm.d.modelSummaries || []).map(m => m.modelId) : fm.d;
+    const ip = await bedrockFetch(key, `https://bedrock.${reg}.amazonaws.com/inference-profiles?maxResults=100`);
+    o.perfiles_estado = ip.estado;
+    o.perfiles = ip.estado === 200 ? (ip.d.inferenceProfileSummaries || []).map(p => p.inferenceProfileId).filter(x => /anthropic|openai/.test(x)) : ip.d;
+    // probar los perfiles de Claude más recientes con una llamada mínima
+    const cand = (Array.isArray(o.perfiles) ? o.perfiles : []).filter(x => /anthropic/.test(x)).slice(-6);
+    o.pruebas = {};
+    for (const id of cand) {
+      const t = await bedrockFetch(key, `https://bedrock-runtime.${reg}.amazonaws.com/model/${encodeURIComponent(id)}/invoke`, { anthropic_version: 'bedrock-2023-05-31', max_tokens: 5, messages: [{ role: 'user', content: 'Di hola' }] });
+      o.pruebas[id] = t.estado === 200 ? 'OK' : (t.estado + ' ' + JSON.stringify(t.d).slice(0, 160));
+    }
+  }
+  // modelos de OpenAI en Bedrock (tienen búsqueda web integrada)
+  const mm = await bedrockFetch(key, 'https://bedrock-mantle.us-east-1.api.aws/openai/v1/models');
+  out.openai_estado = mm.estado;
+  out.openai = mm.estado === 200 ? (mm.d.data || []).map(m => m.id) : mm.d;
+  return out;
 }

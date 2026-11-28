@@ -9,4 +9,5 @@ jobs:
           for u in https://andalso.news/ https://www.andalso.news/ https://andalso.news/about.html https://jrjulvez.github.io/andalso/ http://andalso.news/ https://api.andalso.news/; do
             echo "$u → $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$u" 2>&1)"
           done
+          echo "== Bedrock"; curl -sS --max-time 90 https://api.andalso.news/diag | jq . || true
           echo "MX: $(dig +short MX andalso.news | tr '\n' ' ')"
