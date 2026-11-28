@@ -1,0 +1,66 @@
+# Conecta el dominio de and also en Cloudflare, de una vez y sin tocar el panel:
+#  - la web (GitHub Pages) en el dominio y en www
+#  - el intermediario en api.<dominio>
+#  - el correo hola@<dominio>, reenviado a tu Gmail
+# Se lanza a mano: GitHub → Actions → «Conectar dominio» → Run workflow.
+# Necesita que el token CLOUDFLARE_API_TOKEN tenga, además de lo que ya tiene, estos permisos
+# sobre la zona del dominio: Zone · DNS · Edit, Zone · Workers Routes · Edit,
+# Zone · Email Routing Rules · Edit, Zone · Zone Settings · Edit,
+# y en la cuenta: Account · Email Routing Addresses · Edit.
+name: Conectar dominio
+on:
+  workflow_dispatch:
+    inputs:
+      dominio:
+        description: 'Dominio comprado (por ejemplo andalso.app)'
+        required: true
+      reenviar_a:
+        description: 'Correo al que reenviar hola@ (tu Gmail)'
+        required: true
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    env:
+      CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      DOM: ${{ inputs.dominio }}
+      DEST: ${{ inputs.reenviar_a }}
+    steps:
+      - name: Zona y cuenta
+        id: z
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          R=$(api "https://api.cloudflare.com/client/v4/zones?name=$DOM")
+          ZID=$(echo "$R" | jq -r '.result[0].id'); ACC=$(echo "$R" | jq -r '.result[0].account.id')
+          if [ -z "$ZID" ] || [ "$ZID" = "null" ]; then
+            echo "::error::El token no ve la zona $DOM. Añade al token los permisos de zona que dice la cabecera de este archivo, para ese dominio."; exit 1; fi
+          echo "zid=$ZID" >> "$GITHUB_OUTPUT"; echo "acc=$ACC" >> "$GITHUB_OUTPUT"
+          echo "Zona $DOM encontrada"
+      - name: Web en el dominio (GitHub Pages)
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          Z=${{ steps.z.outputs.zid }}
+          for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
+            api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" \
+              -d "{\"type\":\"A\",\"name\":\"$DOM\",\"content\":\"$ip\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | jq -c '{ok:.success,err:.errors}'
+          done
+          api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" \
+            -d "{\"type\":\"CNAME\",\"name\":\"www.$DOM\",\"content\":\"jrjulvez.github.io\",\"proxied\":false,\"comment\":\"and also · GitHub Pages\"}" | jq -c '{ok:.success,err:.errors}'
+      - name: Intermediario en api.dominio
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          api -X PUT "https://api.cloudflare.com/client/v4/accounts/${{ steps.z.outputs.acc }}/workers/domains" \
+            -d "{\"environment\":\"production\",\"hostname\":\"api.$DOM\",\"service\":\"andalso\",\"zone_id\":\"${{ steps.z.outputs.zid }}\"}" | jq -c '{ok:.success,err:.errors}'
+      - name: Correo hola@dominio
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          Z=${{ steps.z.outputs.zid }}; A=${{ steps.z.outputs.acc }}
+          api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/enable" | jq -c '{ok:.success,err:.errors}'
+          api -X POST "https://api.cloudflare.com/client/v4/accounts/$A/email/routing/addresses" -d "{\"email\":\"$DEST\"}" | jq -c '{ok:.success,err:.errors}'
+          api -X POST "https://api.cloudflare.com/client/v4/zones/$Z/email/routing/rules" \
+            -d "{\"name\":\"hola\",\"enabled\":true,\"matchers\":[{\"type\":\"literal\",\"field\":\"to\",\"value\":\"hola@$DOM\"}],\"actions\":[{\"type\":\"forward\",\"value\":[\"$DEST\"]}]}" | jq -c '{ok:.success,err:.errors}'
+          echo "::notice::Cloudflare manda un correo de verificación a $DEST: ábrelo y confirma, o hola@$DOM no reenviará nada."
+      - name: Resumen
+        run: |
+          echo "Web:            https://$DOM  (GitHub Pages tarda unos minutos en emitir el certificado)"
+          echo "Intermediario:  https://api.$DOM"
+          echo "Correo:         hola@$DOM → $DEST (tras verificar)"
