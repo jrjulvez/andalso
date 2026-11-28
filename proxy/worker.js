@@ -8,7 +8,7 @@
 // Almacén KV «PIEZAS»: piezas compartidas, invitaciones, cupos, contadores y memoria de respuestas.
 const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 // Tope de gasto mensual en la API de Anthropic (dólares). Se cambia desde /cfg con el código maestro.
-const PRESUPUESTO_DEF = 40;
+const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
 // Precio por millón de tokens [entrada, salida] y por búsqueda web, en dólares.
 const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [1, 5] };
 const PRECIO_BUSQUEDA = 0.01;
@@ -240,7 +240,7 @@ async function atender(req, env) {
     if (req.method === 'GET' && ruta === '/cfg') return json({ ...cfg, gastado_mes: await gastoMes(kv) });
     if (req.method === 'POST' && ruta === '/cfg') {
       let b = {}; try { b = await req.json(); } catch (e) {}
-      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, presupuesto: Number(b.presupuesto) > 0 && Number(b.presupuesto) <= 200 ? Number(b.presupuesto) : cfg.presupuesto };
+      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, presupuesto: (b.presupuesto !== undefined && Number(b.presupuesto) >= 0 && Number(b.presupuesto) <= 200) ? Number(b.presupuesto) : cfg.presupuesto };
       await kv.put('cfg:saldo', JSON.stringify(c));
       return json(c);
     }
@@ -290,7 +290,7 @@ async function atender(req, env) {
 async function config(kv) {
   let c = {};
   try { c = JSON.parse((kv && await kv.get('cfg:saldo')) || '{}'); } catch (e) {}
-  return { invitados: c.invitados === true, receptor: c.receptor === true, presupuesto: Number(c.presupuesto) > 0 ? Number(c.presupuesto) : PRESUPUESTO_DEF };
+  return { invitados: c.invitados === true, receptor: c.receptor === true, presupuesto: (c.presupuesto !== undefined && Number(c.presupuesto) >= 0) ? Number(c.presupuesto) : PRESUPUESTO_DEF };
 }
 
 function mes() { return new Date().toISOString().slice(0, 7); }
@@ -372,7 +372,7 @@ async function llamarIA(cuerpo, env, kv, cors) {
     const cfg = await config(kv), gastado = await gastoMes(kv);
     if (gastado >= cfg.presupuesto) {
       await sumar(kv, 'e:' + hoy() + ':tope');
-      return salida({ type: 'error', error: { type: 'pausa', message: 'and also ha llegado a su límite de este mes. Vuelve pronto.' } }, 403);
+      return salida({ type: 'error', error: { type: 'pausa', message: cfg.presupuesto > 0 ? 'and also ha llegado a su límite de este mes. Vuelve pronto.' : 'and also está en pausa mientras preparamos la salida. Vuelve pronto.' } }, 403);
     }
   }
   const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(cuerpo) });
