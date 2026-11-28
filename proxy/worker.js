@@ -13,7 +13,7 @@ const MAX_PIEZA = 60000;
 const DIA = 60 * 60 * 24;
 const VIDA_PIEZA = DIA * 365;
 const VIDA_MEMORIA = DIA * 3;      // una respuesta guardada vale 3 días: las noticias cambian
-const EVENTOS = ['receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro'];
+const EVENTOS = ['receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo'];
 const ALFABETO = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const nuevoId = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return Array.from(b, x => ALFABETO[x % ALFABETO.length]).join(''); };
 const hoy = () => new Date().toISOString().slice(0, 10);
@@ -94,6 +94,7 @@ async function atender(req, env) {
     if (!kb) return json({ bedrock: 'sin clave', nombres: Object.keys(env).filter(k => typeof env[k] === 'string') });
     if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 300000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
     const r = await diagBedrock(kb); r.nombre = Object.keys(env).find(k => env[k] === kb);
+    r.tavily = !!env.TAVILY_API_KEY; if (kv) r.ultimo_error = await kv.get('bedrock:ultimo_error');
     if (kv) await kv.put('diag:r', JSON.stringify(r), { expirationTtl: 3600 });
     return json(r);
   }
@@ -115,7 +116,7 @@ async function atender(req, env) {
   }
 
   if (!permitidos.includes(origen)) return err('origen', 'Origen no permitido.', 403);
-  if (!env.ANTHROPIC_API_KEY) return err('config', 'Falta la clave en el intermediario.', 500);
+  if (!env.ANTHROPIC_API_KEY && !env.BEDROCK_API_KEY) return err('config', 'Falta la clave en el intermediario.', 500);
 
   // ---- público con límite: quien recibe un enlace puede preguntar sobre esa pieza ----
   const mr = ruta.match(/^\/r\/([A-Za-z0-9]{6,16})$/);
@@ -136,8 +137,7 @@ async function atender(req, env) {
     const hecho = Object.values(o.tramos || {}).map(t => (t.ver || '') + ' — ' + (t.porque || '')).join(' | ').slice(0, 1500);
     const txt = `Lo que llegó: «${orig}»\nYa comprobado: ${hecho}\n\nPREGUNTA de la persona: «${pregunta.replace(/[«»]/g, '"')}»\n\n1. «relacion»: false si la pregunta no tiene nada que ver con lo que llegó; entonces no busques y da solo una «respuesta» de una frase.\n2. Si tiene que ver, busca y contesta a SU pregunta. «titulo»: la respuesta en menos de 12 palabras, que impacte leída sola. «respuesta»: 1–2 frases. «items»: 1–3 puntos de 15 palabras como mucho, con veredicto, fuente y url. «veredicto»: el del punto más débil.\n3. «siguientes»: 2 preguntas nuevas que surgen de esta respuesta, 9 palabras como mucho.\n\n<json>{"relacion":true,"titulo":"","veredicto":"","fuente":"","respuesta":"","items":[{"texto":"","veredicto":"","fuente":"","url":""}],"siguientes":["",""]}</json>`;
     await sumar(kv, 'e:' + hoy() + ':llamada');
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: MODELOS[0], max_tokens: 3000, system: REGLAS(), messages: [{ role: 'user', content: txt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] }) });
-    return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+    return await llamarIA({ model: MODELOS[0], max_tokens: 3000, system: REGLAS(), messages: [{ role: 'user', content: txt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] }, env, kv, cors);
   }
 
   // ---- quién eres: código maestro o invitación guardada ----
@@ -278,12 +278,7 @@ async function atender(req, env) {
     if (!cuerpo.tools.length) delete cuerpo.tools;
   }
   if (kv) await sumar(kv, 'e:' + hoy() + ':llamada');
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify(cuerpo)
-  });
-  return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+  return await llamarIA(cuerpo, env, kv, cors);
 }
 
 // por defecto nada gasta tu saldo salvo tú: coste 0 hasta que se active a mano
@@ -328,4 +323,74 @@ async function diagBedrock(key) {
   out.openai_estado = mm.estado;
   out.openai = mm.estado === 200 ? (mm.d.data || []).map(m => m.id) : mm.d;
   return out;
+}
+
+
+// ---------- IA: Claude en Bedrock (créditos de AWS) con Tavily como buscador; Anthropic de respaldo ----------
+const REGION_BEDROCK = 'eu-west-1';
+async function llamarIA(cuerpo, env, kv, cors) {
+  const salida = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { ...cors, 'content-type': 'application/json' } });
+  const quiereBuscar = Array.isArray(cuerpo.tools) && cuerpo.tools.some(t => /^web_search/.test(t.type || ''));
+  const puedeBedrock = env.BEDROCK_API_KEY && (!quiereBuscar || env.TAVILY_API_KEY);
+  if (puedeBedrock) {
+    try {
+      const r = await viaBedrock(cuerpo, env);
+      if (kv) await sumar(kv, 'e:' + hoy() + ':bedrock');
+      return salida(r);
+    } catch (e) {
+      if (kv) await sumar(kv, 'e:' + hoy() + ':bedrock_fallo');
+      if (kv) await kv.put('bedrock:ultimo_error', String(e && e.message || e).slice(0, 400), { expirationTtl: 86400 * 3 });
+      if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no está disponible ahora mismo.' } }, 503);
+    }
+  }
+  if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'config', message: 'Falta la clave de búsqueda en el intermediario.' } }, 500);
+  const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(cuerpo) });
+  return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+}
+
+async function viaBedrock(cuerpo, env) {
+  const modelo = 'eu.anthropic.' + (MODELOS.includes(cuerpo.model) ? cuerpo.model : MODELOS[0]);
+  const ws = (cuerpo.tools || []).find(t => /^web_search/.test(t.type || ''));
+  const maxBusq = ws ? Math.min(Number(ws.max_uses) || 3, MAX_BUSQUEDAS) : 0;
+  const base = { anthropic_version: 'bedrock-2023-05-31', max_tokens: cuerpo.max_tokens || 1000 };
+  if (cuerpo.system) base.system = cuerpo.system;
+  if (cuerpo.temperature != null) base.temperature = cuerpo.temperature;
+  if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' } }, required: ['consulta'] } }];
+  const mensajes = cuerpo.messages.slice();
+  const uso = { input_tokens: 0, output_tokens: 0, server_tool_use: { web_search_requests: 0 } };
+  const textos = [];
+  let fin = null;
+  for (let vuelta = 0; vuelta <= maxBusq + 1; vuelta++) {
+    const peticion = Object.assign({}, base, { messages: mensajes });
+    if (ws && uso.server_tool_use.web_search_requests >= maxBusq) delete peticion.tools; // sin más búsquedas: que responda
+    const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', headers: { 'Authorization': 'Bearer ' + env.BEDROCK_API_KEY, 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) });
+    const t = await r.text();
+    if (!r.ok) throw new Error('Bedrock ' + r.status + ': ' + t.slice(0, 300));
+    const d = JSON.parse(t);
+    uso.input_tokens += (d.usage && d.usage.input_tokens) || 0; uso.output_tokens += (d.usage && d.usage.output_tokens) || 0;
+    (d.content || []).filter(b => b.type === 'text').forEach(b => textos.push(b.text));
+    fin = d;
+    const llamadas = (d.content || []).filter(b => b.type === 'tool_use');
+    if (d.stop_reason !== 'tool_use' || !llamadas.length) break;
+    mensajes.push({ role: 'assistant', content: d.content });
+    const resultados = [];
+    for (const ll of llamadas) {
+      uso.server_tool_use.web_search_requests++;
+      resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: await buscarTavily(String((ll.input && ll.input.consulta) || ''), env.TAVILY_API_KEY) });
+    }
+    mensajes.push({ role: 'user', content: resultados });
+  }
+  return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: textos.join('\n') }], stop_reason: fin && fin.stop_reason, usage: uso };
+}
+
+async function buscarTavily(consulta, key) {
+  if (!consulta.trim()) return 'Consulta vacía.';
+  try {
+    const r = await fetch('https://api.tavily.com/search', { method: 'POST', headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ query: consulta.slice(0, 300), max_results: 5, search_depth: 'basic', include_answer: false }) });
+    if (!r.ok) return 'La búsqueda ha fallado (' + r.status + '). Si no puedes comprobar un dato, dilo con «sin fuente».';
+    const d = await r.json();
+    const res = (d.results || []).slice(0, 5);
+    if (!res.length) return 'Sin resultados para: ' + consulta;
+    return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url || ''}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').slice(0, 700)}`).join('\n\n');
+  } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
