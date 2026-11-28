@@ -90,7 +90,7 @@ async function atender(req, env) {
   }
   // ---- diagnóstico de Bedrock: qué modelos responden (como mucho una vez cada 5 minutos) ----
   if (req.method === 'GET' && ruta === '/diag') {
-    const kb = env.BEDROCK_API_KEY || Object.keys(env).filter(k => /BEDROCK/i.test(k)).map(k => env[k]).find(v => typeof v === 'string');
+    const kb = claveBedrock(env);
     if (!kb) return json({ bedrock: 'sin clave', nombres: Object.keys(env).filter(k => typeof env[k] === 'string') });
     if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 60000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
     const r = await diagBedrock(kb); r.nombre = Object.keys(env).find(k => env[k] === kb);
@@ -116,7 +116,7 @@ async function atender(req, env) {
   }
 
   if (!permitidos.includes(origen)) return err('origen', 'Origen no permitido.', 403);
-  if (!env.ANTHROPIC_API_KEY && !env.BEDROCK_API_KEY) return err('config', 'Falta la clave en el intermediario.', 500);
+  if (!env.ANTHROPIC_API_KEY && !claveBedrock(env)) return err('config', 'Falta la clave en el intermediario.', 500);
 
   // ---- público con límite: quien recibe un enlace puede preguntar sobre esa pieza ----
   const mr = ruta.match(/^\/r\/([A-Za-z0-9]{6,16})$/);
@@ -338,7 +338,7 @@ const REGION_BEDROCK = 'eu-west-1';
 async function llamarIA(cuerpo, env, kv, cors) {
   const salida = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { ...cors, 'content-type': 'application/json' } });
   const quiereBuscar = Array.isArray(cuerpo.tools) && cuerpo.tools.some(t => /^web_search/.test(t.type || ''));
-  const puedeBedrock = env.BEDROCK_API_KEY && (!quiereBuscar || env.TAVILY_API_KEY);
+  const puedeBedrock = claveBedrock(env) && (!quiereBuscar || env.TAVILY_API_KEY);
   if (puedeBedrock) {
     try {
       const r = await viaBedrock(cuerpo, env);
@@ -370,7 +370,7 @@ async function viaBedrock(cuerpo, env) {
   for (let vuelta = 0; vuelta <= maxBusq + 1; vuelta++) {
     const peticion = Object.assign({}, base, { messages: mensajes });
     if (ws && uso.server_tool_use.web_search_requests >= maxBusq) delete peticion.tools; // sin más búsquedas: que responda
-    const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', headers: { 'Authorization': 'Bearer ' + env.BEDROCK_API_KEY, 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) });
+    const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) });
     const t = await r.text();
     if (!r.ok) throw new Error('Bedrock ' + r.status + ': ' + t.slice(0, 300));
     const d = JSON.parse(t);
@@ -401,3 +401,6 @@ async function buscarTavily(consulta, key) {
     return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url || ''}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').slice(0, 700)}`).join('\n\n');
   } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
+
+// El secreto puede llamarse BEDROCK_API_KEY o con otra capitalización (p. ej. BEDROCK_API_key).
+function claveBedrock(env){ if (env.BEDROCK_API_KEY) return env.BEDROCK_API_KEY; const k = Object.keys(env).find(n => /^BEDROCK_API_KEY$/i.test(n)) || Object.keys(env).find(n => /BEDROCK/i.test(n) && typeof env[n] === 'string'); return k ? env[k] : ''; }
