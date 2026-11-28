@@ -1,0 +1,12 @@
+# Comprueba desde fuera que la web, el correo y el servidor de and also responden.
+name: Comprobar web
+on: { workflow_dispatch: {} }
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://andalso.news/ https://www.andalso.news/ https://andalso.news/about.html https://jrjulvez.github.io/andalso/ http://andalso.news/ https://api.andalso.news/; do
+            echo "$u → $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$u" 2>&1)"
+          done
+          echo "MX: $(dig +short MX andalso.news | tr '\n' ' ')"
