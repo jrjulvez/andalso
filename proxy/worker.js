@@ -8,6 +8,7 @@
 // Almacén KV «PIEZAS»: piezas compartidas, invitaciones, cupos, contadores y memoria de respuestas.
 const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 // Tope de gasto mensual en la API de Anthropic (dólares). Se cambia desde /cfg con el código maestro.
+const PRESUPUESTO_MAESTRO = 5; // el código maestro puede probar con el saldo prepagado hasta este tope
 const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
 // Precio por millón de tokens [entrada, salida] y por búsqueda web, en dólares.
 const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [1, 5] };
@@ -283,7 +284,7 @@ async function atender(req, env) {
     if (!cuerpo.tools.length) delete cuerpo.tools;
   }
   if (kv) await sumar(kv, 'e:' + hoy() + ':llamada');
-  return await llamarIA(cuerpo, env, kv, cors);
+  return await llamarIA(cuerpo, env, kv, cors, rol);
 }
 
 // por defecto nada gasta tu saldo salvo tú: coste 0 hasta que se active a mano
@@ -351,7 +352,7 @@ async function diagBedrock(key) {
 
 // ---------- IA: Claude en Bedrock (créditos de AWS) con Tavily como buscador; Anthropic de respaldo ----------
 const REGION_BEDROCK = 'eu-west-1';
-async function llamarIA(cuerpo, env, kv, cors) {
+async function llamarIA(cuerpo, env, kv, cors, rol) {
   const salida = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { ...cors, 'content-type': 'application/json' } });
   const quiereBuscar = Array.isArray(cuerpo.tools) && cuerpo.tools.some(t => /^web_search/.test(t.type || ''));
   const puedeBedrock = claveBedrock(env) && (!quiereBuscar || env.TAVILY_API_KEY);
@@ -370,7 +371,8 @@ async function llamarIA(cuerpo, env, kv, cors) {
   // Tope mensual: si ya se ha gastado el presupuesto, no se llama a la API de pago.
   if (kv) {
     const cfg = await config(kv), gastado = await gastoMes(kv);
-    if (gastado >= cfg.presupuesto) {
+    const tope = rol === 'maestro' ? Math.max(cfg.presupuesto, PRESUPUESTO_MAESTRO) : cfg.presupuesto;
+    if (gastado >= tope) {
       await sumar(kv, 'e:' + hoy() + ':tope');
       return salida({ type: 'error', error: { type: 'pausa', message: cfg.presupuesto > 0 ? 'and also ha llegado a su límite de este mes. Vuelve pronto.' : 'and also está en pausa mientras preparamos la salida. Vuelve pronto.' } }, 403);
     }
