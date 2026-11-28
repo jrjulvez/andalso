@@ -92,7 +92,7 @@ async function atender(req, env) {
   if (req.method === 'GET' && ruta === '/diag') {
     const kb = env.BEDROCK_API_KEY || Object.keys(env).filter(k => /BEDROCK/i.test(k)).map(k => env[k]).find(v => typeof v === 'string');
     if (!kb) return json({ bedrock: 'sin clave', nombres: Object.keys(env).filter(k => typeof env[k] === 'string') });
-    if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 300000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
+    if (kv) { const ult = Number(await kv.get('diag:t')) || 0; if (Date.now() - ult < 60000) return json(JSON.parse((await kv.get('diag:r')) || '{}')); await kv.put('diag:t', String(Date.now()), { expirationTtl: 3600 }); }
     const r = await diagBedrock(kb); r.nombre = Object.keys(env).find(k => env[k] === kb);
     r.tavily = !!env.TAVILY_API_KEY; if (kv) r.ultimo_error = await kv.get('bedrock:ultimo_error');
     if (kv) await kv.put('diag:r', JSON.stringify(r), { expirationTtl: 3600 });
@@ -311,17 +311,24 @@ async function diagBedrock(key) {
     o.perfiles_estado = ip.estado;
     o.perfiles = ip.estado === 200 ? (ip.d.inferenceProfileSummaries || []).map(p => p.inferenceProfileId).filter(x => /anthropic|openai/.test(x)) : ip.d;
     // probar los perfiles de Claude más recientes con una llamada mínima
-    const cand = (Array.isArray(o.perfiles) ? o.perfiles : []).filter(x => /anthropic/.test(x)).slice(-6);
+    const pref = reg.startsWith('eu') ? 'eu' : 'us';
+    const cand = [pref + '.anthropic.claude-sonnet-5-5', pref + '.anthropic.claude-haiku-5-5', 'global.anthropic.claude-sonnet-5-5', 'global.anthropic.claude-haiku-5-5'];
     o.pruebas = {};
     for (const id of cand) {
       const t = await bedrockFetch(key, `https://bedrock-runtime.${reg}.amazonaws.com/model/${encodeURIComponent(id)}/invoke`, { anthropic_version: 'bedrock-2023-05-31', max_tokens: 5, messages: [{ role: 'user', content: 'Di hola' }] });
       o.pruebas[id] = t.estado === 200 ? 'OK' : (t.estado + ' ' + JSON.stringify(t.d).slice(0, 160));
     }
   }
-  // modelos de OpenAI en Bedrock (tienen búsqueda web integrada)
-  const mm = await bedrockFetch(key, 'https://bedrock-mantle.us-east-1.api.aws/openai/v1/models');
-  out.openai_estado = mm.estado;
-  out.openai = mm.estado === 200 ? (mm.d.data || []).map(m => m.id) : mm.d;
+  // modelos de OpenAI en Bedrock con la búsqueda web de AWS (API Responses en bedrock-mantle)
+  out.openai = {};
+  for (const reg of ['us-east-1', 'us-west-2']) {
+    const mm = await bedrockFetch(key, `https://bedrock-mantle.${reg}.api.aws/openai/v1/models`);
+    const ids = mm.estado === 200 ? (mm.d.data || []).map(m => m.id) : [];
+    out.openai[reg] = { modelos_estado: mm.estado, modelos: ids.length ? ids.filter(x => /gpt/.test(x)).slice(0, 20) : JSON.stringify(mm.d).slice(0, 200) };
+    const m = ids.find(x => /gpt-5\.5$/.test(x)) || ids.find(x => /gpt-5/.test(x)) || 'openai.gpt-5.5';
+    const t = await bedrockFetch(key, `https://bedrock-mantle.${reg}.api.aws/openai/v1/responses`, { model: m, input: '¿Qué tiempo hace hoy en Madrid? Responde en una frase con la fuente.', tools: [{ type: 'web_search' }], max_output_tokens: 300 });
+    out.openai[reg].prueba = m + ' → ' + t.estado + ' ' + JSON.stringify(t.d).slice(0, 400);
+  }
   return out;
 }
 
