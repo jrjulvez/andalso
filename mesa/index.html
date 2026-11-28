@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>and also · el tablero (maqueta)</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:'Archivo';src:url(../fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#F4F4F1;--ink:#141414;--fluo:#E4FF1A;--grey:#66655F;--line:#CFCDC6;--white:#FFFFFF;--hilo:#C8102E;--clip:#F6F1E3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{border-right:2px solid var(--ink);padding:20px 18px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--paper)}
+.logo{font-weight:650;font-size:22px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.hl{position:relative;display:inline-block}
+.hl i{position:absolute;left:-.08em;right:-.12em;top:.16em;bottom:.02em;background:var(--fluo);transform:rotate(-1.4deg) skewX(-10deg);border-radius:.06em .22em .1em .28em}
+.hl b{position:relative;font-weight:inherit}
+.grupo h2,.lado h2{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--grey)}
+.hist{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.hist button{text-align:left;border:0;background:none;padding:9px 10px;margin:0 -10px;width:calc(100% + 20px);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.hist button:hover{background:#E9E8E3}
+.hist button[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.hist .t{font-size:15px;font-weight:600;line-height:1.2}
+.hist .m{font-size:12px;color:var(--grey)}
+.hist button[aria-current="true"] .m{color:#BDBBB5}
+.punto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hilo);margin-left:6px;vertical-align:1px}
+.temas{display:flex;flex-wrap:wrap;gap:6px}
+.tema{border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.cinta{display:flex;flex-direction:column;gap:12px}
+.cinta a{text-decoration:none;display:flex;flex-direction:column;gap:3px;border-left:3px solid var(--hilo);padding-left:10px}
+.cinta .q{font-size:12px;color:var(--grey)}
+.cinta .x{font-size:14px;line-height:1.3;font-weight:500}
+.nota-maq{font-size:12px;line-height:1.45;color:var(--grey);margin-top:auto}
+
+.centro{min-width:0;display:flex;flex-direction:column}
+.barra{position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:2px solid var(--ink);padding:12px 24px;display:flex;gap:12px;align-items:center}
+.barra form{flex:1 1 auto;display:flex;gap:8px;min-width:0}
+.caja{flex:1 1 auto;display:flex;align-items:center;border:2px solid var(--ink);background:var(--white);padding:0 14px;min-height:48px;min-width:0}
+.caja:focus-within{box-shadow:0 0 0 3px var(--fluo)}
+.barra.arrastra .caja{background:var(--fluo)}
+.caja input{flex:1 1 auto;border:0;background:transparent;font-size:16px;min-width:0;outline:none}
+.caja kbd{font:inherit;font-size:12px;color:var(--grey);border:1.5px solid var(--line);padding:1px 6px;margin-left:8px}
+.b{min-height:48px;padding:0 16px;border:2px solid var(--ink);background:transparent;font-weight:650;font-size:15px;cursor:pointer;white-space:nowrap}
+.b.dark{background:var(--ink);color:var(--paper)}
+.b.hilo{background:var(--hilo);border-color:var(--hilo);color:#fff}
+.vistas{display:flex;flex:none}
+.vistas button{min-height:48px;padding:0 16px;border:2px solid var(--ink);background:var(--white);font-weight:650;cursor:pointer;margin-left:-2px}
+.vistas button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- el tablero ---------- */
+.zona{position:relative;flex:1 1 auto}
+.tablero{position:relative;height:940px;overflow:hidden;
+  background-color:#B88A5C;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .30 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .62 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(circle at 30% 20%,rgba(255,240,210,.18),transparent 60%);
+  box-shadow:inset 0 0 0 10px #6B4526,inset 0 0 40px rgba(0,0,0,.35)}
+.tablero svg.hilos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hilos path{fill:none;stroke:var(--hilo);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.35))}
+.hilos path.nuevo{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:tensa 1s ease-out forwards}
+@keyframes tensa{to{stroke-dashoffset:0}}
+.etq{position:absolute;z-index:3;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:var(--clip);font-size:11.5px;font-weight:650;padding:3px 7px;box-shadow:0 2px 4px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+
+.pin{position:absolute;z-index:4;transform:rotate(var(--r,0deg));cursor:grab;user-select:none;touch-action:none;box-shadow:0 8px 14px rgba(0,0,0,.32),0 1px 2px rgba(0,0,0,.3);transition:box-shadow .15s}
+.pin:active{cursor:grabbing}
+.pin.cogido{z-index:9;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.pin.sel{outline:3px solid var(--fluo);outline-offset:3px}
+.pin::before{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--hilo) 55%,#6b0715);box-shadow:0 2px 3px rgba(0,0,0,.45);z-index:2}
+.pin.entra{animation:clava .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes clava{from{opacity:0;transform:translateY(-30px) scale(1.06) rotate(var(--r,0deg))}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pin.entra,.hilos path.nuevo{animation:none;stroke-dashoffset:0}}
+
+/* tipos de pieza */
+.recorte{background:var(--clip);padding:14px 16px 20px;width:250px;clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,86% 94%,76% 100%,64% 95%,52% 100%,40% 94%,28% 100%,16% 95%,6% 100%,0 94%)}
+.recorte .med{font-size:11px;font-weight:650;color:#7A7465;margin-bottom:6px}
+.recorte .tit{font-size:30px;line-height:.92;font-weight:820;font-stretch:66%}
+.recorte .txt{font-size:13px;line-height:1.35;margin-top:8px}
+.post{background:var(--white);padding:12px 14px;width:270px;display:flex;flex-direction:column;gap:6px}
+.post .cab{display:flex;align-items:center;gap:8px;font-size:13px}
+.post .av{width:24px;height:24px;border-radius:50%;background:#D9D7D1;border:1.5px solid var(--ink)}
+.post p{margin:0;font-size:14px;line-height:1.38}
+.post .pie{font-size:11px;color:var(--grey)}
+.foto{background:var(--white);padding:10px 10px 12px;width:150px;display:flex;flex-direction:column;gap:8px}
+.foto .img{height:118px;background:#2B2A27;color:#F4F1E6;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:820;font-stretch:66%;letter-spacing:.01em}
+.foto .cap{font-size:14px;font-weight:700;line-height:1.15}
+.foto .rol{font-size:12px;color:var(--grey);line-height:1.25}
+.doc{background:var(--white);padding:16px 16px 18px;width:210px;box-shadow:6px 6px 0 -1px #E8E4D8,6px 6px 0 0 #9C9586,0 8px 14px rgba(0,0,0,.32)}
+.doc .tipo{font-size:11px;font-weight:700;color:var(--hilo);margin-bottom:8px}
+.doc .tit{font-size:18px;line-height:1.1;font-weight:760}
+.doc .lin{height:6px;background:#E6E3DA;margin-top:8px}
+.doc .lin.c{width:60%}
+.cifra{background:var(--ink);color:var(--paper);padding:14px 16px;width:190px}
+.cifra .n{font-size:58px;line-height:.86;font-weight:820;font-stretch:64%}
+.cifra .n small{font-size:24px;font-weight:700}
+.cifra .l{font-size:13px;line-height:1.3;margin-top:6px;color:#D9D7D1}
+.nota{background:var(--fluo);padding:14px 14px 16px;width:200px;font-size:15px;line-height:1.3;font-weight:600}
+.nota .de{font-size:11px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.nota .de::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.ficha{background:#FDFCF7;width:200px;padding:12px 14px 14px;background-image:repeating-linear-gradient(#FDFCF7 0 21px,#C9D8E8 21px 22px);border-top:4px solid var(--hilo)}
+.ficha .tipo{font-size:11px;font-weight:700;color:var(--grey)}
+.ficha .tit{font-size:17px;font-weight:760;line-height:1.25;margin-top:2px}
+.ficha .ir{font-size:12px;font-weight:650;margin-top:6px;text-decoration:underline;text-underline-offset:2px}
+
+/* cajón de detalle */
+.cajon{position:absolute;top:0;right:0;bottom:0;width:380px;background:var(--white);border-left:2px solid var(--ink);z-index:12;display:flex;flex-direction:column;overflow:auto;padding:20px 22px 30px;gap:16px;box-shadow:-10px 0 24px rgba(0,0,0,.18)}
+.cajon.entra{animation:desliza .25s ease-out}
+@keyframes desliza{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.cajon .cierra{align-self:flex-end;border:0;background:none;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.cajon h3{margin:0;font-size:34px;line-height:.92;font-weight:820;font-stretch:68%}
+.cajon p{margin:0;font-size:16px;line-height:1.5}
+.cajon .fuentes{font-size:13px;color:var(--grey)}
+.cajon .acciones{display:flex;flex-direction:column;gap:8px}
+.cajon .acciones .b{text-align:left}
+.cajon .con{border-top:1.5px solid var(--line)}
+.cajon .con div{border-bottom:1.5px solid var(--line);padding:9px 0;font-size:14px;display:flex;gap:10px;align-items:baseline}
+.cajon .con b{color:var(--hilo);font-size:12px;white-space:nowrap}
+
+/* panel de pistas (sin selección) */
+.pistas{position:absolute;top:24px;right:24px;width:280px;z-index:11;background:var(--paper);border:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.pistas .lista{display:flex;flex-direction:column;gap:6px}
+.pistas .lista button{text-align:left;border:1.5px solid var(--line);background:var(--white);padding:9px 10px;font-size:14px;line-height:1.3;cursor:pointer}
+.pistas .lista button:hover{border-color:var(--ink)}
+.pistas form{display:flex;border:2px solid var(--ink)}
+.pistas input{flex:1 1 auto;border:0;padding:0 10px;min-height:42px;font-size:14px;min-width:0;outline:none;background:var(--white)}
+.pistas form button{border:0;background:var(--ink);color:var(--paper);padding:0 12px;font-weight:650;cursor:pointer}
+.pistas .min{border:0;background:none;padding:0;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start;color:var(--grey)}
+
+/* ---------- tu noticia (lo que sale del tablero) ---------- */
+.noticia{max-width:980px;padding:36px 40px 120px}
+.aviso{font-size:13px;line-height:1.45;background:var(--white);border:2px dashed var(--line);padding:10px 14px;margin-bottom:26px;color:var(--grey)}
+.titular{margin:0 0 16px;font-size:clamp(56px,7.4vw,112px);line-height:.86;font-weight:820;font-stretch:68%;text-wrap:balance}
+.entradilla{margin:0;font-size:22px;line-height:1.42;max-width:38em}
+.capa{border-top:2px solid var(--ink);margin-top:44px;padding-top:16px}
+.capa h2{margin:0 0 18px;font-size:30px;line-height:1;font-weight:780;font-stretch:78%}
+p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
+.fuentes{font-size:12px;color:var(--grey);margin-top:12px}
+.crono{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:30px}
+.crono::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--ink)}
+.hito{position:relative;padding-right:16px}
+.hito::before{content:"";position:absolute;left:0;top:-24px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.hito.clave::before{background:var(--hilo);border-color:var(--hilo)}
+.hito .cu{font-size:13px;font-weight:650;margin-bottom:4px}
+.hito .qu{font-size:15px;line-height:1.35}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);background:var(--white)}
+.cifras>div{padding:18px;border-right:2px solid var(--ink)}
+.cifras>div:last-child{border-right:0}
+.cifras .n{font-size:64px;line-height:.9;font-weight:820;font-stretch:66%}
+.cifras .n small{font-size:22px}
+.cifras .l{font-size:14px;line-height:1.35;margin-top:8px}
+.partes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.parte{padding:14px 16px 4px 0;border-right:1.5px solid var(--line);margin-right:16px}
+.parte:last-child{border-right:0;margin-right:0}
+.parte .qn{font-size:14px;font-weight:700;margin-bottom:6px}
+.parte blockquote{margin:0;font-size:17px;line-height:1.4;font-weight:500}
+.comp{border-top:1.5px solid var(--line)}
+.comp div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1.5px solid var(--line)}
+.ver{align-self:start;justify-self:start;font-size:12px;font-weight:700;padding:3px 8px;border:2px solid var(--ink)}
+.ver.no{background:var(--ink);color:var(--paper)}
+.ver.medias{border-style:dashed}
+.comp p{margin:0;font-size:16px;line-height:1.45}
+.comp small{display:block;color:var(--grey);font-size:14px;margin-top:3px}
+.formatos{display:flex;gap:8px;flex-wrap:wrap;margin-top:44px;border-top:2px solid var(--ink);padding-top:16px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:14px;z-index:30;max-width:90vw}
+@media (max-width:900px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:2px solid var(--ink)}.zona{overflow-x:auto}.tablero{width:1100px}.cajon,.pistas{position:fixed}.crono,.cifras,.partes{grid-template-columns:1fr}.barra{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Tus tableros">
+    <a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
+    <section class="grupo"><h2>Tus tableros</h2><ul class="hist" id="hist"></ul></section>
+    <section class="grupo"><h2>Temas que sigues</h2><div class="temas"><span class="tema">Energía</span><span class="tema">Vivienda</span><span class="tema">IA</span><span class="tema">Europa</span></div></section>
+    <section class="grupo"><h2>Se mueve en tus temas</h2>
+      <div class="cinta">
+        <a href="#" data-cinta><span class="q">Energía · hace 2 h</span><span class="x">Nuevo informe europeo sobre el apagón</span></a>
+        <a href="#" data-cinta><span class="q">Energía · hace 5 h</span><span class="x">Vuelve el debate sobre el cierre nuclear</span></a>
+        <a href="#" data-cinta><span class="q">Vivienda · ayer</span><span class="x">Nueva norma para el alquiler de temporada</span></a>
+      </div>
+    </section>
+    <p class="nota-maq">Maqueta para probar la idea: contenido de ejemplo, sin IA detrás y con datos sin revisar.</p>
+  </nav>
+
+  <main class="centro">
+    <div class="barra" id="barra">
+      <form id="ftraer"><label class="caja"><span class="sr">Trae algo al tablero</span><input id="traer" type="text" autocomplete="off" placeholder="Trae al tablero un enlace, un post de X, un texto o una captura"><kbd id="kbd">⌘K</kbd></label><button class="b dark" type="submit">Clavar</button></form>
+      <button class="b hilo" id="conectar" type="button">Buscar conexiones</button>
+      <div class="vistas" role="group" aria-label="Vista"><button data-vista="tablero" aria-pressed="true">Tablero</button><button data-vista="noticia" aria-pressed="false">Tu noticia</button></div>
+    </div>
+    <div class="zona" id="zona"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const F = (n, u) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`;
+  if (!/Mac/.test(navigator.platform || '')) $('#kbd').textContent = 'Ctrl K';
+
+  // ---------- el tablero de ejemplo (datos sin revisar) ----------
+  // x en fracción del ancho del tablero; y en píxeles
+  const PIEZAS = {
+    post: { tipo: 'post', x: 0.02, y: 60, r: -3, autor: '@cuenta_ejemplo', texto: 'El apagón fue culpa de las renovables. Con nucleares esto no habría pasado. Que no os engañen.', titulo: 'Lo que te llegó', det: 'Un post de X que culpa a las renovables. Es el punto de partida: lo que quieres entender, no lo que hay que rebatir.', fuentes: [] },
+    hecho: { tipo: 'recorte', x: 0.29, y: 40, r: 1.5, med: 'Lo que pasó', tit: 'Cero eléctrico en la península a las 12:33', txt: 'España y Portugal se quedan sin luz en segundos.', titulo: 'Cero eléctrico a las 12:33', det: 'El 28 de abril, a las 12:33, la red de España peninsular y Portugal se vino abajo. El suministro volvió por zonas durante la tarde y la madrugada.', fuentes: [['Red Eléctrica', 'https://www.ree.es']] },
+    cifra: { tipo: 'cifra', x: 0.55, y: 60, r: -2, n: '15', u: 'GW', l: 'de generación perdidos en unos 5 segundos', titulo: '15 GW en 5 segundos', det: 'Más de la mitad de lo que se estaba produciendo en ese momento desapareció de la red casi de golpe.', fuentes: [['Red Eléctrica', 'https://www.ree.es']] },
+    gob: { tipo: 'doc', x: 0.33, y: 380, r: -1, tipoDoc: 'Informe oficial · junio', tit: 'Informe del Gobierno sobre el apagón', titulo: 'Informe del Gobierno', det: 'Concluye que hubo un fallo en el control de la tensión: no había suficiente capacidad programada para absorber las subidas.', fuentes: [['La Moncloa', 'https://www.lamoncloa.gob.es']] },
+    ree: { tipo: 'foto', x: 0.05, y: 450, r: 2.5, ini: 'REE', cap: 'Red Eléctrica', rol: 'Opera la red y decide quién controla la tensión', titulo: 'Red Eléctrica', det: 'Es el operador del sistema: cada día programa qué centrales ayudan a mantener estable la tensión.', fuentes: [['REE', 'https://www.ree.es']] },
+    elec: { tipo: 'foto', x: 0.58, y: 400, r: -3, ini: 'AE', cap: 'Las eléctricas', rol: 'Dueñas de las centrales', titulo: 'Las eléctricas', det: 'Algunas de sus centrales se desconectaron durante la cadena de fallos. Culpan al operador de no programar suficiente control.', fuentes: [['Aelec', 'https://aelec.es']] },
+    nota1: { tipo: 'nota', x: 0.03, y: 300, r: 3, de: 'Pista de la IA', texto: 'Las nucleares que funcionaban también se desconectaron.', titulo: 'Pista: también cayeron las nucleares', det: 'La IA ha encontrado este dato en los informes. Choca con lo que dice el post que trajiste.', fuentes: [['Informe del Gobierno', 'https://www.lamoncloa.gob.es']] },
+    almaraz: { tipo: 'ficha', x: 0.79, y: 470, r: 2, tipoF: 'Otro tablero tuyo', tit: 'Almaraz: cerrar o prolongar', titulo: 'Almaraz: cerrar o prolongar', det: 'Tras el apagón volvió el debate sobre el calendario de cierre nuclear. Está en otro de tus tableros.', fuentes: [], ir: 'almaraz' },
+    nota2: { tipo: 'nota', x: 0.34, y: 700, r: -2, de: 'Pregunta abierta', texto: '¿Habrá sanciones? ¿Y a quién?', titulo: 'Pregunta abierta: sanciones', det: 'El regulador aún tiene que pronunciarse sobre las responsabilidades.', fuentes: [['CNMC', 'https://www.cnmc.es']] }
+  };
+  const HILOS = [
+    ['post', 'hecho', 'dice que fue por las renovables'],
+    ['hecho', 'cifra', 'en números'],
+    ['hecho', 'gob', 'la causa, según'],
+    ['gob', 'ree', 'señala'],
+    ['gob', 'elec', 'señala'],
+    ['ree', 'elec', 'se culpan'],
+    ['nota1', 'post', 'contradice'],
+    ['cifra', 'almaraz', 'reabre el debate'],
+    ['gob', 'nota2', 'deja abierto']
+  ];
+  // lo que aparece al tirar del hilo o al buscar conexiones
+  const EXTRA = {
+    entsoe: { tipo: 'doc', x: 0.76, y: 680, r: 2, tipoDoc: 'Informe europeo', tit: 'ENTSO-E investiga la cadena de fallos', titulo: 'Informe de ENTSO-E', det: 'Los operadores europeos hacen su propia investigación técnica, que puede matizar el orden exacto de las desconexiones.', fuentes: [['ENTSO-E', 'https://www.entsoe.eu']], hilos: [['entsoe', 'hecho', 'investiga'], ['entsoe', 'gob', 'contrasta con']] },
+    tension: { tipo: 'recorte', x: 0.04, y: 690, r: -1.5, med: 'Para entenderlo', tit: 'Qué es el control de tensión', txt: 'La red necesita centrales que absorban o aporten tensión para no desconectarse.', titulo: 'Qué es el control de tensión', det: 'Explicación: igual que la frecuencia, la tensión debe mantenerse en un margen. Si se dispara, las protecciones desconectan centrales en cadena.', fuentes: [['Red Eléctrica', 'https://www.ree.es']], hilos: [['tension', 'gob', 'explica'], ['tension', 'ree', 'lo programa']] },
+    factura: { tipo: 'ficha', x: 0.56, y: 760, r: -2, tipoF: 'Otro tablero tuyo', tit: 'La factura de la luz en 2026', titulo: 'La factura de la luz', det: 'Más control de tensión cuesta dinero, y ese coste va a la factura. Lo tienes en otro tablero.', fuentes: [], ir: 'factura', hilos: [['tension', 'factura', 'se paga en']] }
+  };
+  const TABLEROS = {
+    apagon: { t: 'El apagón del 28 de abril', m: 'Energía · 9 piezas', nuevo: true },
+    factura: { t: 'La factura de la luz en 2026', m: 'Energía · 6 piezas' },
+    almaraz: { t: 'Almaraz: cerrar o prolongar', m: 'Energía · 8 piezas' },
+    alquiler: { t: 'Alquiler de temporada', m: 'Vivienda · 5 piezas' }
+  };
+
+  let vista = 'tablero', tablero = 'apagon', sel = null, pistasAbiertas = true, recien = {}, hilosNuevos = new Set();
+  let piezas = JSON.parse(JSON.stringify(PIEZAS)), hilos = HILOS.slice();
+
+  function render() {
+    $('#hist').innerHTML = Object.keys(TABLEROS).map(k => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(TABLEROS[k].t)}${TABLEROS[k].nuevo && k !== tablero ? '<span class="punto" title="Novedades"></span>' : ''}</span><span class="m">${esc(TABLEROS[k].m)}</span></button></li>`).join('');
+    document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === vista));
+    $('#conectar').style.visibility = vista === 'tablero' ? 'visible' : 'hidden';
+    $('#zona').innerHTML = tablero !== 'apagon' ? otro() : vista === 'tablero' ? tableroHTML() : noticiaHTML();
+    if (vista === 'tablero' && tablero === 'apagon') { dibujaHilos(); bindTablero(); }
+    bind();
+    recien = {}; hilosNuevos = new Set();
+  }
+
+  function piezaHTML(id, p) {
+    const s = `style="left:${(p.x * 100).toFixed(2)}%;top:${p.y}px;--r:${p.r}deg"`;
+    const c = `class="pin ${p.tipo}${sel === id ? ' sel' : ''}${recien[id] ? ' entra' : ''}" data-pin="${id}" tabindex="0" role="button" aria-label="${esc(p.titulo)}"`;
+    if (p.tipo === 'post') return `<div ${c} ${s}><div class="cab"><span class="av" aria-hidden="true"></span><b>${esc(p.autor)}</b></div><p>${esc(p.texto)}</p><span class="pie">Lo trajiste de X</span></div>`;
+    if (p.tipo === 'recorte') return `<div ${c} ${s}><div class="med">${esc(p.med)}</div><div class="tit">${esc(p.tit)}</div><div class="txt">${esc(p.txt)}</div></div>`;
+    if (p.tipo === 'cifra') return `<div ${c} ${s}><div class="n">${esc(p.n)}<small> ${esc(p.u)}</small></div><div class="l">${esc(p.l)}</div></div>`;
+    if (p.tipo === 'doc') return `<div ${c} ${s}><div class="tipo">${esc(p.tipoDoc)}</div><div class="tit">${esc(p.tit)}</div><div class="lin"></div><div class="lin"></div><div class="lin c"></div></div>`;
+    if (p.tipo === 'foto') return `<div ${c} ${s}><div class="img" aria-hidden="true">${esc(p.ini)}</div><div class="cap">${esc(p.cap)}</div><div class="rol">${esc(p.rol)}</div></div>`;
+    if (p.tipo === 'nota') return `<div ${c} ${s}><div class="de">${esc(p.de)}</div>${esc(p.texto)}</div>`;
+    if (p.tipo === 'ficha') return `<div ${c} ${s}><div class="tipo">${esc(p.tipoF)}</div><div class="tit">${esc(p.tit)}</div><div class="ir">Abrir ese tablero</div></div>`;
+    return '';
+  }
+  function tableroHTML() {
+    return `<div class="tablero" id="tab"><svg class="hilos" id="svg" aria-hidden="true"></svg><div id="etqs"></div>${Object.keys(piezas).map(id => piezaHTML(id, piezas[id])).join('')}</div>${sel ? cajonHTML() : pistasAbiertas ? pistasHTML() : ''}`;
+  }
+  function pistasHTML() {
+    return `<div class="pistas"><h2 style="margin:0;font-size:13px;font-weight:600;color:var(--grey)">Tira del hilo</h2>
+<div class="lista">${['¿Por qué tardó horas en volver la luz?', '¿Qué dijo Portugal?', '¿Podría volver a pasar?'].map(q => `<button data-preg="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+<form id="fpreg"><label class="sr" for="preg">Tu pregunta</label><input id="preg" placeholder="Pregunta lo que quieras" autocomplete="off"><button type="submit">Clavar</button></form>
+<span style="font-size:13px;line-height:1.4;color:var(--grey)">Cada respuesta se clava con sus fuentes. Arrastra las piezas para ordenarlas.</span>
+<button class="min" data-cierrapistas>Ocultar</button></div>`;
+  }
+  function cajonHTML() {
+    const p = piezas[sel], con = hilos.filter(h => h[0] === sel || h[1] === sel);
+    return `<aside class="cajon entra" aria-label="Detalle de la pieza"><button class="cierra" data-cierra>Cerrar</button>
+<h3>${esc(p.titulo)}</h3><p>${esc(p.det)}</p>
+${p.fuentes.length ? `<div class="fuentes">Fuentes: ${p.fuentes.map(f => F(f[0], f[1])).join(' · ')}</div>` : ''}
+${con.length ? `<div><h2 style="margin:0 0 6px;font-size:13px;font-weight:600;color:var(--grey)">Sus hilos</h2><div class="con">${con.map(h => { const o = h[0] === sel ? h[1] : h[0]; return `<div><b>${esc(h[2])}</b><span>${esc(piezas[o].titulo)}</span></div>`; }).join('')}</div></div>` : ''}
+<div class="acciones">
+<button class="b hilo" data-tirar="${sel}">Tirar del hilo</button>
+<button class="b" data-ampliar>Ampliar con más fuentes</button>
+${p.ir ? `<button class="b" data-tab="${p.ir}">Abrir ese tablero</button>` : '<button class="b" data-anoticia>Llevar a tu noticia</button>'}
+<button class="b" data-quita="${sel}">Quitar del tablero</button>
+</div></aside>`;
+  }
+
+  // ---------- hilos ----------
+  function centroPin(id) {
+    const el = document.querySelector(`[data-pin="${id}"]`), tab = $('#tab');
+    if (!el || !tab) return null;
+    const a = el.getBoundingClientRect(), t = tab.getBoundingClientRect();
+    return { x: a.left - t.left + a.width / 2, y: a.top - t.top + 2, h: a.height, w: a.width };
+  }
+  function dibujaHilos() {
+    const svg = $('#svg'), etqs = $('#etqs'); if (!svg) return;
+    let html = '', labs = '';
+    hilos.forEach(([a, b, l], i) => {
+      const A = centroPin(a), B = centroPin(b); if (!A || !B) return;
+      const d = Math.hypot(B.x - A.x, B.y - A.y), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + Math.min(80, d * .14);
+      const key = a + '>' + b, nuevo = hilosNuevos.has(key);
+      html += `<path d="M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}"${nuevo ? ` class="nuevo" style="--len:${Math.ceil(d * 1.15)}"` : ''}/>`;
+      const lx = .25 * A.x + .5 * mx + .25 * B.x, ly = .25 * A.y + .5 * my + .25 * B.y;
+      labs += `<span class="etq" style="left:${lx}px;top:${ly}px;--r:${((i % 3) - 1) * 2}deg">${esc(l)}</span>`;
+    });
+    svg.innerHTML = html; etqs.innerHTML = labs;
+  }
+
+  // ---------- arrastrar ----------
+  function bindTablero() {
+    const tab = $('#tab');
+    tab.querySelectorAll('.pin').forEach(el => {
+      let sx, sy, ox, oy, movido = false;
+      el.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        el.setPointerCapture(e.pointerId); el.classList.add('cogido'); movido = false;
+        sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+      });
+      el.addEventListener('pointermove', e => {
+        if (!el.classList.contains('cogido')) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) + Math.abs(dy) > 4) movido = true;
+        const W = tab.clientWidth, H = tab.clientHeight;
+        const nx = Math.max(0, Math.min(W - el.offsetWidth, ox + dx)), ny = Math.max(12, Math.min(H - el.offsetHeight - 10, oy + dy));
+        el.style.left = nx + 'px'; el.style.top = ny + 'px';
+        const p = piezas[el.dataset.pin]; p.x = nx / W; p.y = ny;
+        dibujaHilos();
+      });
+      el.addEventListener('pointerup', () => { el.classList.remove('cogido'); if (!movido) { sel = el.dataset.pin; render(); } });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = el.dataset.pin; render(); } });
+    });
+  }
+
+  // ---------- acciones ----------
+  function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3400); }
+  function clavar(id, p) {
+    piezas[id] = p; recien[id] = true;
+    (p.hilos || []).forEach(h => { if (piezas[h[0]] && piezas[h[1]] && !hilos.some(x => x[0] === h[0] && x[1] === h[1])) { hilos.push(h); hilosNuevos.add(h[0] + '>' + h[1]); } });
+  }
+  function conectar() {
+    const pend = ['entsoe', 'tension', 'factura'].filter(k => !piezas[k]);
+    if (!pend.length) { toast('La IA no encuentra más conexiones con lo que hay en el tablero.'); return; }
+    pend.forEach(k => clavar(k, JSON.parse(JSON.stringify(EXTRA[k]))));
+    sel = null; render();
+    toast('La IA ha clavado ' + pend.length + ' piezas nuevas y las ha conectado con hilos.');
+  }
+  function tirar(id) {
+    const mapa = { gob: 'tension', ree: 'tension', hecho: 'entsoe', cifra: 'factura', elec: 'entsoe' };
+    const k = mapa[id];
+    if (k && !piezas[k]) { if (k === 'factura' && !piezas.tension) clavar('tension', JSON.parse(JSON.stringify(EXTRA.tension))); clavar(k, JSON.parse(JSON.stringify(EXTRA[k]))); sel = k; render(); return; }
+    toast('Tirar del hilo: la IA busca lo siguiente que conviene saber de esta pieza y lo clava. En la maqueta solo algunas piezas tienen continuación.');
+  }
+  function preguntar(q) {
+    q = (q || '').trim(); if (!q) return;
+    const id = 'q' + Date.now();
+    clavar(id, { tipo: 'nota', x: .55 + Math.random() * .1, y: 560 + Math.random() * 80, r: (Math.random() * 6 - 3).toFixed(1), de: 'Tu pregunta', texto: q, titulo: q, det: 'Aquí llegaría la respuesta de la IA, ordenada y con fuentes, clavada en el tablero y conectada con las piezas que explica. En esta maqueta no hay IA.', fuentes: [], hilos: [[id, 'hecho', 'pregunta por']] });
+    render();
+  }
+  function traer(texto) {
+    texto = (texto || '').trim(); if (!texto) return;
+    if (vista !== 'tablero' || tablero !== 'apagon') { vista = 'tablero'; tablero = 'apagon'; }
+    const id = 't' + Date.now(), esX = /x\.com|twitter\.com/.test(texto), esURL = /^https?:\/\//.test(texto);
+    clavar(id, { tipo: esX ? 'post' : 'recorte', x: .70, y: 560, r: -2.5, autor: '@enlace', texto: texto.slice(0, 180), med: esURL ? 'Enlace que trajiste' : 'Texto que trajiste', tit: esURL ? texto.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : texto.slice(0, 60), txt: esURL ? 'La IA leería la noticia y sacaría las piezas clave.' : '', titulo: 'Lo que acabas de traer', det: 'Al traer algo, la IA lo lee, lo clava en el tablero y propone con qué se conecta. En la maqueta no hay IA.', fuentes: [], hilos: [[id, 'hecho', 'tiene que ver con']] });
+    $('#traer').value = ''; sel = null; render();
+  }
+
+  // ---------- tu noticia ----------
+  function noticiaHTML() {
+    return `<article class="noticia"><div class="aviso">Tu noticia sale del tablero: cada capa viene de las piezas y los hilos que has clavado. Maqueta con datos de ejemplo sin revisar.</div>
+<h1 class="titular">El apagón del 28 de abril</h1>
+<p class="entradilla">España peninsular y Portugal se quedaron sin luz a las 12:33. La red perdió en segundos más de la mitad de la generación. Los informes apuntan a un fallo en el control de la tensión, no a una sola fuente de energía.</p>
+<section class="capa"><h2>Cronología</h2><div class="crono">
+<div class="hito"><div class="cu">Mañana del 28</div><div class="qu">Oscilaciones de tensión en la red.</div></div>
+<div class="hito clave"><div class="cu">12:33</div><div class="qu">Cero eléctrico en la península.</div></div>
+<div class="hito"><div class="cu">Tarde</div><div class="qu">La red vuelve por zonas, con ayuda de Francia y Marruecos.</div></div>
+<div class="hito"><div class="cu">Madrugada del 29</div><div class="qu">El suministro vuelve casi por completo.</div></div>
+<div class="hito"><div class="cu">Junio</div><div class="qu">Informe del Gobierno: fallo en el control de la tensión.</div></div>
+</div><div class="fuentes">Fuentes: ${F('La Moncloa', 'https://www.lamoncloa.gob.es')} · ${F('Red Eléctrica', 'https://www.ree.es')}</div></section>
+<section class="capa"><h2>Las cifras</h2><div class="cifras"><div><div class="n">12:33</div><div class="l">la hora del cero eléctrico</div></div><div><div class="n">15<small> GW</small></div><div class="l">de generación perdidos</div></div><div><div class="n">5<small> s</small></div><div class="l">lo que tardó en caer</div></div><div><div class="n">2</div><div class="l">países a oscuras</div></div></div></section>
+<section class="capa"><h2>Qué dice cada parte</h2><div class="partes">
+<div class="parte"><div class="qn">El Gobierno</div><blockquote>Fallo de control de tensión: no había suficiente capacidad programada.</blockquote></div>
+<div class="parte"><div class="qn">Red Eléctrica</div><blockquote>Algunas centrales no hicieron el control de tensión que les tocaba.</blockquote></div>
+<div class="parte"><div class="qn">Las eléctricas</div><blockquote>El operador podía evitarlo y no programó lo suficiente.</blockquote></div></div></section>
+<section class="capa"><h2>Lo que te llegó, comprobado</h2><div class="comp">
+<div><span class="ver medias">A medias</span><p>«El apagón fue culpa de las renovables»<small>Los informes señalan el control de la tensión, no una fuente de energía concreta.</small></p></div>
+<div><span class="ver no">No es así</span><p>«Con nucleares esto no habría pasado»<small>Las nucleares que funcionaban también se desconectaron.</small></p></div></div></section>
+<div class="formatos"><button class="b dark" data-fmt>Compartir como página</button><button class="b" data-fmt>Carrusel</button><button class="b" data-fmt>Hilo para X</button><button class="b" data-fmt>Mensaje para WhatsApp</button></div>
+</article>`;
+  }
+  function otro() {
+    return `<article class="noticia"><div class="aviso">Maqueta: solo el tablero del apagón tiene piezas de ejemplo.</div><h1 class="titular">${esc(TABLEROS[tablero].t)}</h1><p class="entradilla">Así se ve un tablero que ya tienes empezado: sus piezas, sus hilos y lo nuevo desde la última vez.</p><div style="margin-top:20px"><button class="b dark" data-tab="apagon">Volver al tablero del apagón</button></div></article>`;
+  }
+
+  function bind() {
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tablero = b.dataset.tab; TABLEROS[tablero] && (TABLEROS[tablero].nuevo = false); sel = null; render(); window.scrollTo(0, 0); });
+    document.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; sel = null; render(); window.scrollTo(0, 0); });
+    document.querySelectorAll('[data-cierra]').forEach(b => b.onclick = () => { sel = null; render(); });
+    document.querySelectorAll('[data-tirar]').forEach(b => b.onclick = () => tirar(b.dataset.tirar));
+    document.querySelectorAll('[data-ampliar]').forEach(b => b.onclick = () => toast('Ampliar: la IA busca más fuentes sobre esta pieza y añade lo que encuentre.'));
+    document.querySelectorAll('[data-anoticia]').forEach(b => b.onclick = () => toast('Esta pieza pasa a formar parte de tu noticia.'));
+    document.querySelectorAll('[data-quita]').forEach(b => b.onclick = () => { const k = b.dataset.quita; delete piezas[k]; hilos = hilos.filter(h => h[0] !== k && h[1] !== k); sel = null; render(); });
+    document.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => preguntar(b.dataset.preg));
+    document.querySelectorAll('[data-cierrapistas]').forEach(b => b.onclick = () => { pistasAbiertas = false; render(); });
+    document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => toast('Compartir: tu noticia sale como página con enlace, carrusel, hilo o mensaje. En la maqueta no se genera.'));
+    const fp = $('#fpreg'); if (fp) fp.onsubmit = e => { e.preventDefault(); preguntar($('#preg').value); };
+  }
+  $('#ftraer').onsubmit = e => { e.preventDefault(); traer($('#traer').value); };
+  $('#conectar').onclick = conectar;
+  document.querySelectorAll('[data-cinta]').forEach(a => a.onclick = e => { e.preventDefault(); toast('La cinta avisa de lo nuevo en tus temas. Al abrirlo se clava en un tablero o empieza uno nuevo.'); });
+  const barra = $('#barra');
+  barra.ondragover = e => { e.preventDefault(); barra.classList.add('arrastra'); };
+  barra.ondragleave = e => { if (!barra.contains(e.relatedTarget)) barra.classList.remove('arrastra'); };
+  barra.ondrop = e => { e.preventDefault(); barra.classList.remove('arrastra'); const t = e.dataTransfer.getData('text'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; traer(t || (f ? 'Captura: ' + f.name : '')); };
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#traer').focus(); }
+    if (e.key === 'Escape' && sel) { sel = null; render(); }
+  });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (vista === 'tablero') dibujaHilos(); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vista === 'tablero') dibujaHilos(); });
+  render();
+})();
+</script>
+</body>
+</html>
