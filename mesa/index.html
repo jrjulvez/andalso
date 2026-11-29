@@ -338,7 +338,7 @@ article.hoy-c{cursor:default}
 .bo-lista button{display:flex;gap:8px;align-items:center}.bo-lista img{width:46px;height:46px;object-fit:cover;flex:none}.bo-lista span{display:flex;flex-direction:column;gap:2px}.bo-lista i{font-style:normal;font-size:11px;font-weight:700;color:var(--hilo)}
 .in-bloque.bolsillo .b{margin-top:10px}
 .mbol{display:none}
-@media (max-width:760px){.mbol{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--ink);background:var(--fluo);font-weight:800;cursor:pointer;flex:none;position:relative}.mbol::before{content:"";width:16px;height:12px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;margin-right:4px}.mbol span{font-size:14px}}
+@media (max-width:760px){.mbol{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--ink);background:var(--fluo);font-weight:800;cursor:pointer;flex:none;position:relative}.mbol{gap:2px;width:auto;padding:0 7px}.mbol svg{width:18px;height:18px}.mbol span{font-size:14px}}
 .sinia{position:sticky;top:0;left:0;z-index:13;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hilo);color:#fff;padding:8px 10px 8px 16px;font-size:14px;font-weight:650}
 .sinia .b{min-height:36px;font-size:14px;color:var(--ink)}
 .lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--hilo)}
@@ -399,7 +399,7 @@ article.hoy-c{cursor:default}
       <button class="b" id="bbol" type="button" title="Lo que te has llevado mientras navegabas">Bolsillo<span class="n nbol">0</span></button>
       <button class="b fluo" id="bcomponer" type="button">Componer<span class="n" id="ncomp">0</span></button>
     </div>
-    <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mbol" id="mbol" aria-label="Tu bolsillo"><span class="nbol">0</span></button><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
+    <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mbol" id="mbol" aria-label="Tu bolsillo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v6a7 7 0 0 1-14 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="nbol">0</span></button><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
     <div class="cinta-ya" id="cinta" aria-live="off"></div>
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
@@ -1004,13 +1004,34 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
   }
   async function pideIA(prompt, busquedas) {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 6000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
     let j = null; try { j = await r.json(); } catch (e) {}
     if (!r.ok || !j || j.type === 'error' || j.error) throw new Error((j && (j.error && (j.error.message || j.error.type) || j.message)) || 'La IA no responde (' + r.status + ')');
     const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    const m = txt.match(/<json>([\s\S]*?)<\/json>/) || txt.match(/\{[\s\S]*\}/);
-    if (!m) throw new Error('La IA no ha devuelto piezas.');
-    return JSON.parse(m[1] || m[0]);
+    try { localStorage.setItem('aa_ultima_ia', JSON.stringify({ cuando: new Date().toISOString(), fin: j.stop_reason, txt: txt.slice(-6000) })); } catch (e) {}
+    const o = jsonTolerante(txt);
+    if (!o) throw new Error(j.stop_reason === 'max_tokens' ? 'la respuesta se cortó' : 'la respuesta no venía bien formada');
+    return o;
+  }
+  // lee el JSON aunque venga cortado o con algún fallo menor: cierra lo abierto y, si hace falta, quita el último trozo incompleto
+  function jsonTolerante(txt) {
+    const bloques = [...txt.matchAll(/<json>([\s\S]*?)(?:<\/json>|$)/g)].map(m => m[1]);
+    let t = (bloques.length ? bloques[bloques.length - 1] : txt.slice(txt.indexOf('{'))).trim();
+    const i0 = t.indexOf('{'); if (i0 < 0) return null; t = t.slice(i0);
+    const prueba = x => { try { return JSON.parse(x); } catch (e) { return null; } };
+    const cierra = x => {
+      let pila = [], enCad = false, esc_ = false;
+      for (const c of x) { if (enCad) { if (esc_) esc_ = false; else if (c === '\\') esc_ = true; else if (c === '"') enCad = false; continue; } if (c === '"') enCad = true; else if (c === '{' || c === '[') pila.push(c); else if (c === '}' || c === ']') pila.pop(); }
+      let y = x; if (enCad) y += '"'; y = y.replace(/,\s*$/, '').replace(/,\s*"[^"]*"\s*:?\s*$/, '').replace(/:\s*$/, ': ""');
+      return y + pila.reverse().map(c => c === '{' ? '}' : ']').join('');
+    };
+    let sano = '', dentro = false, es = false;
+    for (const c of t) { if (dentro) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') dentro = false; else if (c === '\n') { sano += '\\n'; continue; } else if (c === '\r' || c === '\t') { sano += ' '; continue; } } else if (c === '"') dentro = true; sano += c; }
+    const limpio = sano.replace(/,\s*([}\]])/g, '$1');
+    let r = prueba(limpio) || prueba(cierra(limpio)); if (r) return r;
+    // cortada a medias: probar a cortar en cada cierre de objeto, desde el final
+    for (let k = limpio.length - 1, n = 0; k > 0 && n < 400; k--) { if (limpio[k] !== '}') continue; n++; r = prueba(cierra(limpio.slice(0, k + 1))); if (r && (r.piezas || []).length) return r; }
+    return null;
   }
   const SLOTS = [[740, 40], [1010, 40], [760, 300], [1030, 330], [410, 470], [730, 560], [60, 420], [1000, 640], [60, 680], [410, 700], [730, 820], [1150, 900], [410, 900]];
   const SLOTS_H = [[700, 960], [40, 960], [230, 960], [1040, 960], [900, 960]];
@@ -1049,12 +1070,17 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     const fases = ['Leyendo lo que trajiste…', 'Buscando fuentes de distinta línea…', 'Sacando las piezas clave…', 'Viendo cómo se relacionan…', 'Clavando en tu mesa…'];
     let f = 0; estadoIA(fases[0]); const iv = setInterval(() => { f = Math.min(f + 1, fases.length - 1); estadoIA(fases[f]); }, 7000);
     try {
-      const res = await pideIA(`Lo que la persona trae a su mesa (puede ser un enlace, un texto, un post o una pregunta):\n«${q.slice(0, 3000)}»\n\nDevuelve entre 7 y 10 piezas que, juntas, permitan entender el asunto: qué pasó, los datos, quién está implicado y qué dice cada parte, el contexto necesario y lo que se está diciendo. Reparte las piezas entre las cinco preguntas. Marca con anillo «abierto» lo no resuelto.\nAdemás: «titulo_mesa» (máx. 8 palabras, neutral), «relaciones» entre piezas (y con "origen", que es lo que trajo la persona) con etiqueta de máx. 4 palabras, y 3–4 «huecos»: lo que aún falta saber, como preguntas de máx. 7 palabras con «d» (por qué importa, máx. 10 palabras) y «sector».\n${ESQUEMA}\n<json>{"titulo_mesa":"","piezas":[],"relaciones":[["p1","p2","etiqueta"]],"huecos":[{"t":"","d":"","sector":""}]}</json>`, 5);
+      const res = await pideIA(`Lo que la persona trae a su mesa (puede ser un enlace, un texto, un post o una pregunta):\n«${q.slice(0, 3000)}»\n\nDevuelve entre 7 y 9 piezas que, juntas, permitan entender el asunto: qué pasó, los datos, quién está implicado y qué dice cada parte, el contexto necesario y lo que se está diciendo. Reparte las piezas entre las cinco preguntas. Marca con anillo «abierto» lo no resuelto.\nAdemás: «titulo_mesa» (máx. 8 palabras, neutral), «relaciones» entre piezas (y con "origen", que es lo que trajo la persona) con etiqueta de máx. 4 palabras, y 3–4 «huecos»: lo que aún falta saber, como preguntas de máx. 7 palabras con «d» (por qué importa, máx. 10 palabras) y «sector».\n${ESQUEMA}\n<json>{"titulo_mesa":"","piezas":[],"relaciones":[["p1","p2","etiqueta"]],"huecos":[{"t":"","d":"","sector":""}]}</json>`, 5);
       clearInterval(iv);
       if (res.titulo_mesa && piezas.titulo) { nuevaT = res.titulo_mesa; piezas.titulo.titulo = nuevaT; const h1 = pinEl('titulo') && pinEl('titulo').querySelector('h1'); if (h1) h1.textContent = nuevaT; meta(); }
       huecosIA = []; clavaIA(res, 'origen');
       setTimeout(() => toast('Tu mesa está montada. Pulsa los huecos punteados para seguir tirando del hilo.'), 350 * (res.piezas || []).length + 400);
-    } catch (e) { clearInterval(iv); estadoIA(null); toast('La IA no ha podido montar la mesa: ' + e.message); }
+    } catch (e) { clearInterval(iv); estadoIA(null); fallaIA('La IA no ha podido montar la mesa (' + e.message + ').', () => empiezaIA(q)); }
+  }
+  function fallaIA(texto, reintenta) {
+    let el = $('#iafallo'); if (!el) { el = document.createElement('div'); el.id = 'iafallo'; el.className = 'sinia'; $('#wrap').prepend(el); }
+    el.innerHTML = `<span>${esc(texto)}</span><button class="b fluo" data-reint>Reintentar</button>`;
+    el.querySelector('[data-reint]').onclick = () => { el.remove(); reintenta(); };
   }
   async function huecoIA(h) {
     estadoIA('Buscando: ' + h.t); rellenos.add(h.id); disponer();
@@ -1062,7 +1088,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
       const resumen = vivosD().map(id => '- ' + piezas[id].titulo).join('\n');
       const res = await pideIA(`Mesa: «${nuevaT}». Piezas que ya hay:\n${resumen}\n\nLa persona quiere tirar de este hilo: «${h.preg}».\nDevuelve 1–3 piezas nuevas que lo respondan (sin repetir las que ya hay), sus «relaciones» con las nuevas y, si hace falta, 1–2 «huecos» nuevos.\n${ESQUEMA}\n<json>{"piezas":[],"relaciones":[],"huecos":[]}</json>`, 3);
       clavaIA(res, 'origen');
-    } catch (e) { rellenos.delete(h.id); estadoIA(null); disponer(); toast('No se ha podido completar: ' + e.message); }
+    } catch (e) { rellenos.delete(h.id); estadoIA(null); disponer(); fallaIA('No se ha podido completar «' + h.t + '» (' + e.message + ').', () => huecoIA(h)); }
   }
   // ---------- guardar tu mesa en este navegador ----------
   function guardar() {
@@ -1074,7 +1100,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   }
 
   // ---------- cargar una mesa ----------
-  function limpiaMesa() { const pv = $('#poca'); if (pv) pv.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
+  function limpiaMesa() { const pv = $('#poca'); if (pv) pv.remove(); const fx = $('#iafallo'); if (fx) fx.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
   function cargar(t, semilla, volver) {
     $('#inicio').hidden = true; document.body.classList.remove('en-inicio');
     if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'libre'; disponer(); avisoSinIA(); return; }
