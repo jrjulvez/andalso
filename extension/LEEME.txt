@@ -1,13 +1,14 @@
-and also para Chrome (versión de prueba)
+and also para Chrome · versión de prueba 2
 
 Instalar:
-1. Descomprime esta carpeta.
+1. Descomprime el archivo.
 2. En Chrome, abre chrome://extensions y activa «Modo de desarrollador» (arriba a la derecha).
 3. Pulsa «Cargar descomprimida» y elige la carpeta.
 4. Fija el icono de and also en la barra (icono del puzle → chincheta).
+5. Abre una vez andalso.news en ese Chrome (con tu invitación activa) para que la extensión sepa cuál es tu bolsillo.
 
-Antes de usarla, abre una vez en ese Chrome tu enlace de invitación (…/andalso/?c=…).
-
-Usar:
-- En cualquier noticia, pulsa el icono de and also: se abre and also y empieza a leerla.
-- Selecciona un texto, botón derecho → «Cuéntame el resto de…».
+Usar, sin salir de lo que lees:
+- Selecciona un texto en cualquier web: aparece «+ and also» al lado. Un clic y va a tu bolsillo.
+- Pulsa el icono (o Alt+Mayús+A) para guardar la página entera.
+- Botón derecho sobre un texto, un enlace o una imagen → «Llevar … a and also».
+Luego, en andalso.news, abre «Bolsillo» y arrastra lo que quieras a tu mesa.

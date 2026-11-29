@@ -8,7 +8,7 @@
 // Almacén KV «PIEZAS»: piezas compartidas, invitaciones, cupos, contadores y memoria de respuestas.
 const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 // Tope de gasto mensual en la API de Anthropic (dólares). Se cambia desde /cfg con el código maestro.
-const PRESUPUESTO_MAESTRO = 30; // el código maestro prueba con el saldo prepagado hasta este tope (el saldo de Anthropic es el límite real)
+const PRESUPUESTO_MAESTRO = Infinity; // el código maestro usa el saldo prepagado de la consola sin tope propio: el límite es el saldo
 const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
 // Precio por millón de tokens [entrada, salida] y por búsqueda web, en dólares.
 const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [1, 5] };
@@ -121,7 +121,8 @@ async function atender(req, env) {
     return json({ ok: true });
   }
 
-  if (!permitidos.includes(origen)) return err('origen', 'Origen no permitido.', 403);
+  const desdeExtension = /^chrome-extension:\/\//.test(origen) && ruta.startsWith('/bolsillo');
+  if (!permitidos.includes(origen) && !desdeExtension) return err('origen', 'Origen no permitido.', 403);
   if (!env.ANTHROPIC_API_KEY && !claveBedrock(env)) return err('config', 'Falta la clave en el intermediario.', 500);
 
   // ---- público con límite: quien recibe un enlace puede preguntar sobre esa pieza ----
@@ -163,6 +164,27 @@ async function atender(req, env) {
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol === 'invitado' && kv ? Number(await kv.get(claveCupo)) || 0 : 0;
     return json({ rol, nombre: inv ? inv.nombre : 'tú', usadas, cupo: rol === 'invitado' ? cupo : null, pausa: rol === 'invitado' && !cfg.invitados });
+  }
+
+  // ---- tu bolsillo: lo que te llevas mientras navegas (extensión, botón, compartir desde el móvil) ----
+  if (ruta === '/bolsillo' || ruta === '/bolsillo/borrar') {
+    if (!kv) return sinKV();
+    const kb = 'b:' + (await huella(codigo)).slice(0, 32);
+    let l = []; try { l = JSON.parse(await kv.get(kb) || '[]'); } catch (e) {}
+    if (req.method === 'GET') return json({ recortes: l });
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    if (req.method === 'POST' && ruta === '/bolsillo/borrar') { const id = String(b.id || ''); l = l.filter(x => x.id !== id); await kv.put(kb, JSON.stringify(l)); return json({ ok: true, total: l.length }); }
+    if (req.method === 'POST') {
+      const limpia = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+      const url = /^https?:\/\//.test(b.url || '') ? String(b.url).slice(0, 800) : '';
+      const r = { id: nuevoId(8), t: limpia(b.t, 1500), url, titulo: limpia(b.titulo, 200), de: limpia(b.de, 80), img: /^https?:\/\//.test(b.img || '') ? String(b.img).slice(0, 800) : '', via: limpia(b.via, 20), cuando: new Date().toISOString() };
+      if (!r.t && !r.url) return err('peticion', 'No hay nada que guardar.', 400);
+      if (r.url && (!r.titulo || !r.img)) { const m = await metaDe(r.url); r.titulo = r.titulo || m.titulo; r.img = r.img || m.img; r.desc = m.desc; r.de = r.de || m.sitio; }
+      if (!r.de && r.url) r.de = r.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+      l = l.filter(x => !(x.url && x.url === r.url && x.t === r.t)); l.unshift(r); l = l.slice(0, 300);
+      await kv.put(kb, JSON.stringify(l));
+      return json({ ok: true, recorte: r, total: l.length });
+    }
   }
 
   // ---- memoria de respuestas por huella del mensaje ----
@@ -432,3 +454,25 @@ async function buscarTavily(consulta, key) {
 
 // El secreto puede llamarse BEDROCK_API_KEY o con otra capitalización (p. ej. BEDROCK_API_key).
 function claveBedrock(env){ if (env.BEDROCK_API_KEY) return env.BEDROCK_API_KEY; const k = Object.keys(env).find(n => /^BEDROCK_API_KEY$/i.test(n)) || Object.keys(env).find(n => /BEDROCK/i.test(n) && typeof env[n] === 'string'); return k ? env[k] : ''; }
+
+// ---- utilidades del bolsillo ----
+async function huella(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('andalso:' + t)); return Array.from(new Uint8Array(d), x => x.toString(16).padStart(2, '0')).join(''); }
+// lee el título, la imagen y la descripción de una página (las etiquetas que usan las redes para la vista previa)
+async function metaDe(url) {
+  const o = { titulo: '', img: '', desc: '', sitio: '' };
+  try {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 4500);
+    const r = await fetch(url, { signal: c.signal, redirect: 'follow', headers: { 'user-agent': 'facebookexternalhit/1.1 (+andalso.news)', 'accept-language': 'es-ES,es;q=0.9' } });
+    clearTimeout(t);
+    if (!r.ok || !/html/.test(r.headers.get('content-type') || '')) return o;
+    const html = (await r.text()).slice(0, 300000);
+    const meta = p => { const m = html.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + p + '["\'][^>]*content=["\']([^"\']*)', 'i')) || html.match(new RegExp('<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' + p + '["\']', 'i')); return m ? m[1] : ''; };
+    const des = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+    o.titulo = des(meta('og:title') || meta('twitter:title') || ((html.match(/<title[^>]*>([^<]*)/i) || [])[1] || '')).slice(0, 200);
+    o.img = des(meta('og:image') || meta('twitter:image')).slice(0, 800);
+    o.desc = des(meta('og:description') || meta('description') || meta('twitter:description')).slice(0, 400);
+    o.sitio = des(meta('og:site_name')).slice(0, 80);
+    if (o.img && !/^https?:/.test(o.img)) { try { o.img = new URL(o.img, url).href; } catch (e) { o.img = ''; } }
+  } catch (e) {}
+  return o;
+}

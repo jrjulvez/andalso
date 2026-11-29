@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
   "name": "and also",
-  "version": "1.0",
-  "description": "Lo que te llega es una parte. Un clic en cualquier noticia y and also te cuenta el resto, con fuentes.",
-  "action": { "default_title": "Cuéntame el resto de esta página", "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png" } },
+  "version": "2.0",
+  "description": "Llévate a tu bolsillo de and also lo que lees: un texto, una noticia, un post o una imagen. Luego lo trabajas en tu mesa.",
+  "action": { "default_title": "Guardar esta página en tu bolsillo de and also (Alt+Mayús+A)", "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png" } },
   "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" },
   "background": { "service_worker": "fondo.js" },
-  "permissions": ["activeTab", "contextMenus"]
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "host_permissions": ["https://api.andalso.news/*"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "exclude_matches": ["https://andalso.news/*"], "js": ["seleccion.js"], "run_at": "document_idle" },
+    { "matches": ["https://andalso.news/*"], "js": ["puente.js"], "run_at": "document_idle" }
+  ],
+  "commands": { "guardar": { "suggested_key": { "default": "Alt+Shift+A" }, "description": "Guardar la selección o la página en and also" } }
 }

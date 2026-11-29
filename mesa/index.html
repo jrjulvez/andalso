@@ -317,6 +317,28 @@ article.hoy-c{cursor:default}
 .ia-estado{position:fixed;left:calc(50% + 110px);top:130px;transform:translateX(-50%);z-index:25;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:15px;font-weight:650;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);max-width:90%}
 @media (max-width:760px){.ia-estado{left:50%;top:120px}}
 .ia-punto{width:12px;height:12px;border-radius:50%;background:var(--fluo);animation:late 1s ease-in-out infinite}
+/* bolsillo */
+.recs{display:flex;flex-direction:column;gap:12px}
+.rec{position:relative;border:2px solid var(--ink);background:var(--white);display:flex;flex-direction:column;cursor:grab}
+.rec.sel{outline:4px solid var(--fluo)}
+.rec img{width:100%;height:130px;object-fit:cover;display:block;background:#2B2A27}
+.rec-sel{position:absolute;top:8px;right:8px;z-index:2;background:var(--white);border:2px solid var(--ink);width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.rec-sel input{width:18px;height:18px;margin:0;accent-color:#141414}
+.rec-tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.rec-de{font-size:12px;font-weight:700;color:var(--hilo)}
+.rec b{font-size:18px;line-height:1.08;font-weight:800;font-stretch:80%}
+.rec-t{font-size:14px;line-height:1.4;color:#3d3c38}
+.rec-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.rec-acc .b{min-height:36px;font-size:13.5px;padding:0 10px}
+.rec-x{border:0;background:none;font:inherit;font-size:13px;color:var(--grey);text-decoration:underline;cursor:pointer;margin-left:auto}
+.bol-intro{font-size:15px!important;color:var(--grey)}
+.bol-vacio{border:2.5px dashed var(--line);padding:18px;display:flex;flex-direction:column;gap:6px}.bol-vacio b{font-size:20px;font-weight:820;font-stretch:76%}.bol-vacio span{font-size:14px;line-height:1.45}
+.bol-como{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px}.bol-como b{font-size:16px}.bol-como span{font-size:13.5px;line-height:1.45;color:#3d3c38}.bol-como .b{align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center}
+.mesa-wrap.soltando{outline:6px dashed var(--fluo);outline-offset:-10px}
+.bo-lista button{display:flex;gap:8px;align-items:center}.bo-lista img{width:46px;height:46px;object-fit:cover;flex:none}.bo-lista span{display:flex;flex-direction:column;gap:2px}.bo-lista i{font-style:normal;font-size:11px;font-weight:700;color:var(--hilo)}
+.in-bloque.bolsillo .b{margin-top:10px}
+.mbol{display:none}
+@media (max-width:760px){.mbol{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--ink);background:var(--fluo);font-weight:800;cursor:pointer;flex:none;position:relative}.mbol::before{content:"";width:16px;height:12px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;margin-right:4px}.mbol span{font-size:14px}}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -371,9 +393,10 @@ article.hoy-c{cursor:default}
         <button data-lente="sabes" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Lo que sabes</button>
       </div>
       <button class="b hilo" id="conectar" type="button" title="La IA busca piezas que conectan con tu mesa">Conectar</button>
+      <button class="b" id="bbol" type="button" title="Lo que te has llevado mientras navegabas">Bolsillo<span class="n nbol">0</span></button>
       <button class="b fluo" id="bcomponer" type="button">Componer<span class="n" id="ncomp">0</span></button>
     </div>
-    <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
+    <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mbol" id="mbol" aria-label="Tu bolsillo"><span class="nbol">0</span></button><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
     <div class="cinta-ya" id="cinta" aria-live="off"></div>
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
@@ -455,7 +478,7 @@ article.hoy-c{cursor:default}
   }
   function credHTML(k) {
     const r = listo[k];
-    return `<div class="cred" data-cred="${k}">${r ? `Foto: <a href="${esc(r.pag)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · ${esc(r.lic)} · Wikimedia Commons` : ''}</div>`;
+    return `<div class="cred" data-cred="${k}">${r ? (r.prev ? `Imagen: <a href="${esc(r.pag)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · vista previa del enlace` : `Foto: <a href="${esc(r.pag)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · ${esc(r.lic)} · Wikimedia Commons`) : ''}</div>`;
   }
   function pinta() {
     document.querySelectorAll('[data-img]').forEach(el => {
@@ -1048,6 +1071,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
       const tipo = x ? 'post' : url ? 'recorte' : preg ? 'nota' : q.length > 160 ? 'doc' : 'recorte';
       piezas = { titulo: { tipo: 'titulo', titulo: nuevaT, foto: semilla.foto || null }, origen: { tipo, autor: '@enlace', texto: q.slice(0, 200), med: url ? 'Enlace que trajiste' : semilla.de || 'Lo que trajiste', tit: url ? q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : q.slice(0, 70), txt: url ? 'La IA está leyendo la noticia para sacar sus piezas.' : '', de: preg ? 'Tu pregunta' : 'Lo que trajiste', tipoDoc: 'Texto que trajiste', titulo: 'Donde empiezas', corto: q.slice(0, 80), det: 'Lo que trajiste para empezar. La IA lo lee, saca las piezas clave y propone por dónde seguir: los huecos punteados de tu mesa.', fuentes: [], carril: 'deb', sab: ['circula', 'medio'], fecha: new Date().toISOString().slice(0, 16) } };
       hilos = []; libre = { titulo: [24, 24, -2], origen: [390, 40, 1.5] }; noticia = new Set();
+      if (semilla.recortes && semilla.recortes.length) { piezas.origen = Object.assign(piezaDeRecorte(semilla.recortes[0]), { titulo: 'Donde empiezas' }); semilla.recortes.slice(1).forEach((r, i) => { const id = 'r' + i + Date.now().toString(36); piezas[id] = piezaDeRecorte(r); libre[id] = SLOTS[SLOTS.length - 1 - i].slice().concat([2]); hilos.push([id, 'origen', 'lo trajiste junto']); }); }
     }
     Object.keys(piezas).forEach(crea); pinta(); meta();
     requestAnimationFrame(() => disponer());
@@ -1111,8 +1135,100 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     I.querySelectorAll('[data-leer]').forEach(b => b.onclick = () => { const c = COMPS[+b.dataset.leer]; if (c.ej) cargar('apagon'); else toast('Se abriría la noticia compuesta, con sus piezas y fuentes. En la maqueta solo está el ejemplo del apagón.'); });
     I.querySelectorAll('[data-fork]').forEach(b => b.onclick = () => { const c = COMPS[+b.dataset.fork]; if (c.ej) cargar('apagon'); else cargar('nueva', { texto: c.t, titulo: c.t, foto: c.foto, de: 'Partiendo de la mesa de ' + c.por }); toast('Es tu copia: muévela, quita, añade y compón tu versión.'); });
   }
-  function bolsillo() { try { return JSON.parse(localStorage.getItem('aa_bolsillo') || '[]'); } catch (e) { return []; } }
-  const BOOK = "javascript:(function(){var s=String(getSelection()||'').trim();open('" + location.origin + "/mesa/?t='+encodeURIComponent(s||document.title)+'&de='+encodeURIComponent(location.href),'_blank')})()";
+  // ---------- el bolsillo: lo que te llevas mientras navegas ----------
+  let bolsilloL = null, selBol = new Set();
+  const local = () => { try { return JSON.parse(localStorage.getItem('aa_bolsillo') || '[]'); } catch (e) { return []; } };
+  function bolsillo() { return bolsilloL || local(); }
+  async function cargaBolsillo() {
+    const loc = local();
+    if (!codigo()) { bolsilloL = loc; pintaBolsillo(); return; }
+    try {
+      for (const r of loc.slice().reverse()) await fetch(API + '/bolsillo', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ t: r.t, url: r.url, titulo: r.titulo, de: r.de, via: r.via || 'local' }) });
+      if (loc.length) localStorage.removeItem('aa_bolsillo');
+      const j = await (await fetch(API + '/bolsillo', { headers: { 'x-andalso-codigo': codigo() } })).json();
+      bolsilloL = j.recortes || [];
+    } catch (e) { bolsilloL = loc; }
+    pintaBolsillo();
+  }
+  function pintaBolsillo() {
+    const n = bolsillo().length; document.querySelectorAll('.nbol').forEach(e => e.textContent = n);
+    if (panel === 'bol') abreBolsillo();
+    if (tablero === 'inicio' && !$('#inicio').hidden) { const c = $('#inicio .in-bloque.bolsillo'); if (c) { c.outerHTML = bolsilloInicioHTML(); bindBolInicio(); } }
+  }
+  const hace = f => { const m = Math.round((Date.now() - Date.parse(f)) / 6e4); return isNaN(m) ? '' : m < 60 ? 'hace ' + Math.max(1, m) + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; };
+  const redDe = r => /x\.com|twitter\.com/.test(r.url || '') ? 'X' : /instagram\.com/.test(r.url || '') ? 'Instagram' : /tiktok\.com/.test(r.url || '') ? 'TikTok' : /youtube\.com|youtu\.be/.test(r.url || '') ? 'YouTube' : '';
+  function recorteHTML(r) {
+    const red = redDe(r);
+    return `<article class="rec${selBol.has(r.id) ? ' sel' : ''}" draggable="true" data-rec="${esc(r.id)}">
+<label class="rec-sel"><input type="checkbox" data-selrec="${esc(r.id)}" ${selBol.has(r.id) ? 'checked' : ''}><span class="sr">Seleccionar</span></label>
+${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+<div class="rec-tx"><span class="rec-de">${esc(red || r.de || 'Recorte')} · ${hace(r.cuando)}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span class="rec-t">«${esc(r.t.slice(0, 180))}${r.t.length > 180 ? '…' : ''}»</span>` : ''}
+<div class="rec-acc">${tablero !== 'inicio' ? `<button class="b dark" data-clavarec="${esc(r.id)}">Clavar en esta mesa</button>` : ''}<button class="b" data-mesarec="${esc(r.id)}">Empezar mesa</button><button class="rec-x" data-borrarec="${esc(r.id)}" aria-label="Quitar del bolsillo">Quitar</button></div></div></article>`;
+  }
+  function abreBolsillo() {
+    panel = 'bol'; const P = $('#panel'), l = bolsillo();
+    P.innerHTML = `<div class="cab"><h2>Tu bolsillo · ${l.length}</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo">
+<p class="bol-intro">${movil ? 'Comparte cualquier post o noticia con and also desde el botón de compartir y aparece aquí.' : 'Arrastra un recorte a la mesa para clavarlo, o elige varios y relaciónalos en una mesa nueva.'}</p>
+${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.size} recortes en una mesa nueva</button>` : ''}
+<div class="recs">${l.length ? l.map(recorteHTML).join('') : '<div class="bol-vacio"><b>Tu bolsillo está vacío</b><span>Mientras lees en cualquier web, selecciona un texto y pulsa «+ and also», o usa el botón de marcadores. En el móvil, comparte con and also.</span></div>'}</div>
+<div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión (prueba)</a></div></div>`;
+    P.classList.add('abierto'); ajusta();
+    P.querySelector('[data-cierra]').onclick = cierraPanel;
+    bindRecortes(P);
+  }
+  function bindRecortes(root) {
+    root.querySelectorAll('[data-selrec]').forEach(c => c.onchange = () => { c.checked ? selBol.add(c.dataset.selrec) : selBol.delete(c.dataset.selrec); if (panel === 'bol') abreBolsillo(); });
+    root.querySelectorAll('[data-clavarec]').forEach(b => b.onclick = () => clavarRecorte(rec(b.dataset.clavarec)));
+    root.querySelectorAll('[data-mesarec]').forEach(b => b.onclick = () => mesaDeRecortes([rec(b.dataset.mesarec)]));
+    root.querySelectorAll('[data-relrec]').forEach(b => b.onclick = () => { mesaDeRecortes([...selBol].map(rec).filter(Boolean)); selBol = new Set(); });
+    root.querySelectorAll('[data-borrarec]').forEach(b => b.onclick = () => borraRecorte(b.dataset.borrarec));
+    root.querySelectorAll('[data-rec]').forEach(a => a.ondragstart = e => { e.dataTransfer.setData('text/aa-recorte', a.dataset.rec); e.dataTransfer.effectAllowed = 'copy'; });
+  }
+  const rec = id => bolsillo().find(r => r.id === id);
+  async function borraRecorte(id) {
+    if (bolsilloL) bolsilloL = bolsilloL.filter(r => r.id !== id);
+    try { localStorage.setItem('aa_bolsillo', JSON.stringify(local().filter(r => r.id !== id))); } catch (e) {}
+    if (codigo() && !/^l/.test(id)) fetch(API + '/bolsillo/borrar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id }) });
+    selBol.delete(id); pintaBolsillo();
+  }
+  function piezaDeRecorte(r) {
+    const red = redDe(r), fk = r.img ? 'clip_' + r.id : null;
+    if (fk) listo[fk] = { url: r.img, autor: r.de || red || 'el enlace', pag: r.url || '#', prev: true };
+    const base = { titulo: (r.titulo || r.t || 'Recorte').slice(0, 70), corto: (r.t || r.desc || '').slice(0, 80), det: r.t || r.desc || r.titulo || '', fuentes: r.url ? [[r.de || red || 'Enlace', r.url]] : [], fecha: (r.cuando || '').slice(0, 16), carril: red ? 'deb' : 'red', sab: [red ? 'circula' : 'hechos', 'medio'], causa: 'desarrollo', sec: 'pasa', deBolsillo: r.id };
+    if (red === 'X') return Object.assign(base, { tipo: 'post', autor: r.de || 'Post de X', texto: r.t || r.titulo || '', pie: 'Lo trajiste de X' });
+    if (red && fk) return Object.assign(base, { tipo: 'imagen', foto: fk, cap: r.titulo || red, rol: (r.t || r.desc || '').slice(0, 90) });
+    return Object.assign(base, { tipo: 'recorte', foto: fk || undefined, med: r.de || 'Recorte', tit: (r.titulo || r.t || '').slice(0, 80), txt: r.t && r.titulo ? r.t.slice(0, 120) : '' });
+  }
+  function clavarRecorte(r, xy) {
+    if (!r) return; if (tablero === 'inicio') { mesaDeRecortes([r]); return; }
+    const id = 'r' + Date.now().toString(36); libre[id] = (xy || slotLibre()).concat([((Date.now() % 7) - 3) * .6]);
+    lente = 'libre'; clavar(id, piezaDeRecorte(r)); setTimeout(disponer, 30);
+    toast('Clavado en tu mesa.');
+    if (tablero === 'nueva' && conIA()) relacionaIA(id, r);
+  }
+  async function relacionaIA(id, r) {
+    estadoIA('Leyendo tu recorte y buscando cómo encaja…');
+    try {
+      const resumen = vivosD().filter(k => k !== id).map(k => `- [${k}] ${piezas[k].titulo}`).join('\n');
+      const res = await pideIA(`Mesa: «${nuevaT}». Piezas que ya hay (con su id):\n${resumen}\n\nLa persona acaba de clavar este recorte [${id}]: «${(r.titulo ? r.titulo + '. ' : '') + (r.t || r.desc || '')}» ${r.url ? '(' + r.url + ')' : ''}\n\nDi con qué piezas se relaciona (relaciones usando los ids de arriba y "${id}") y añade 0–2 piezas nuevas solo si aportan contexto o una versión que falte.\n${ESQUEMA}\n<json>{"piezas":[],"relaciones":[["${id}","idExistente","etiqueta"]],"huecos":[]}</json>`, 2);
+      (res.relaciones || []).forEach(([a, b, t]) => { if (piezas[a] && piezas[b]) hilos.push([a, b, String(t || '').slice(0, 30)]); });
+      res.relaciones = []; if ((res.piezas || []).length) clavaIA(res, id); else { guardar(); disponer(); estadoIA(null); }
+    } catch (e) { estadoIA(null); }
+  }
+  function mesaDeRecortes(rs) {
+    if (!rs.length) return; if (panel) cierraPanel();
+    const texto = rs.map(r => (r.titulo ? r.titulo + '. ' : '') + (r.t || r.desc || '') + (r.url ? ' (' + r.url + ')' : '')).join('\n\n');
+    cargar('nueva', { texto, titulo: rs.length === 1 ? (rs[0].titulo || '').slice(0, 70) : '', recortes: rs });
+  }
+  const BOOK = "javascript:(function(){var s=String(getSelection()||'').trim(),m=document.querySelector('meta[property=\\'og:image\\']');open('" + location.origin + "/mesa/guardar/?popup=1&t='+encodeURIComponent(s)+'&url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'aa','width=440,height=560')})()";
+  function bolsilloInicioHTML() {
+    const bo = bolsillo();
+    return `<section class="in-bloque bolsillo" style="--r:-1.5deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>${bo.length} ${bo.length === 1 ? 'recorte' : 'recortes'} esperando. Empieza una mesa con uno o relaciona varios.</p><div class="bo-lista">${bo.slice(0, 4).map(c => `<button data-bo="${esc(c.id)}">${c.img ? `<img src="${esc(c.img)}" alt="" onerror="this.remove()">` : ''}<span><i>${esc(redDe(c) || c.de || 'Recorte')} · ${hace(c.cuando)}</i>${esc((c.titulo || c.t || '').slice(0, 80))}</span></button>`).join('')}</div><button class="b dark" data-verbol>Ver todo el bolsillo</button>` : '<p>Aquí caen los recortes que te llevas mientras navegas: un texto del periódico, un post de X, un reel. Luego los trabajas aquí.</p><div class="bo-vacio"><span></span><span></span><span></span></div><button class="b dark" data-verbol>Cómo llevarte cosas</button>'}</section>`;
+  }
+  function bindBolInicio() {
+    document.querySelectorAll('#inicio [data-bo]').forEach(b => b.onclick = () => mesaDeRecortes([rec(b.dataset.bo)].filter(Boolean)));
+    document.querySelectorAll('#inicio [data-verbol]').forEach(b => b.onclick = abreBolsillo);
+  }
   function inicio() {
     if (tablero === 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     limpiaMesa(); tablero = 'inicio'; document.body.classList.add('en-inicio'); meta();
@@ -1124,8 +1240,8 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
 <div class="ar-acc"><button class="b hilo grande" type="submit">Empezar</button><label class="b ar-file">Subir captura o apuntes<input type="file" id="arf" accept="image/*,.pdf,.txt" hidden></label></div>
 <p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p><p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada: abre tu enlace de invitación en este navegador para activarla'}</p></form>
 <section class="in-bloque hoy"><div class="mv-cab"><h2>Lo que están componiendo otros</h2><div class="pests" role="group" aria-label="Ordenar"><button data-pest="vistas" aria-pressed="${pest === 'vistas'}">Más vistas</button><button data-pest="armadas" aria-pressed="${pest === 'armadas'}">Mejor armadas</button><button data-pest="nuevas" aria-pressed="${pest === 'nuevas'}">Nuevas</button></div></div><div id="comps">${compsHTML()}</div><p class="mv-nota">«Mejor armadas» ordena por cobertura: cuántas de las cinco preguntas responde cada noticia y con cuántas fuentes. No por likes.</p></section>
-<section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Selecciona un trozo de texto en cualquier página —un periódico, X, el BOE, tus apuntes en línea— y llévatelo a tu mesa.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. La extensión para Chrome llegará pronto.</span></section>
-<section class="in-bloque bolsillo" style="--r:-1.5deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>${bo.length} recortes guardados mientras navegabas.</p><div class="bo-lista">${bo.slice(0, 4).map((c, i) => `<button data-bo="${i}">${esc((c.t || '').slice(0, 90))}</button>`).join('')}</div>` : '<p>Aquí caen los recortes que te llevas mientras navegas. Luego los arrastras a una mesa.</p><div class="bo-vacio"><span></span><span></span><span></span></div>'}</section>
+<section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Estás leyendo un periódico, X o Instagram: selecciona un trozo, pulsa y va a tu bolsillo sin salir de donde estás. Luego lo trabajas aquí.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. O instala la extensión de prueba: selecciona un texto en cualquier web y aparece «+ and also» al lado. <a href="../extension/andalso-extension.zip" download>Descargar la extensión</a>. En Android, instala and also y compártelo desde X o Instagram.</span></section>
+${bolsilloInicioHTML()}
 <button class="in-bloque ejemplo" id="verej" style="--r:2deg"><span class="chin"></span>${phHTML('portada', '')}<span class="hm">Mira cómo funciona</span><b>Abre una mesa de ejemplo: el apagón del 28 de abril</b><i>Ver la mesa terminada</i></button>
 <button class="in-bloque estudio" id="estudiar" style="--r:-2deg"><span class="chin"></span><span class="hm">Para estudiar</span><b>Sube un tema o tus apuntes</b><span class="hd">La mesa te ordena el temario, te dice qué tienes claro y qué te falta, y te pregunta para repasar.</span><i>Empezar con un tema</i></button>
 </div>`;
@@ -1137,7 +1253,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     const fa = $('#farr'); fa.ondragover = ev => { ev.preventDefault(); fa.classList.add('encima'); }; fa.ondragleave = () => fa.classList.remove('encima');
     fa.ondrop = ev => { ev.preventDefault(); fa.classList.remove('encima'); const t = ev.dataTransfer.getData('text'); const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if (t) cargar('nueva', { texto: t }); else if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
     bindComps(I);
-    I.querySelectorAll('[data-bo]').forEach(b => b.onclick = () => { const c = bo[+b.dataset.bo]; cargar('nueva', { texto: c.t, de: c.de }); });
+    bindBolInicio();
     $('#verej').onclick = () => cargar('apagon');
     $('#estudiar').onclick = () => { $('#arr').value = 'Tema 4: la Revolución industrial'; $('#arr').focus(); toast('Escribe tu tema o sube una foto de tus apuntes y pulsa Empezar.'); };
     const bm = $('#bmk'); bm.href = BOOK; bm.onclick = e => { e.preventDefault(); toast('Arrastra este botón a tu barra de marcadores. Luego, en cualquier web, selecciona un texto y púlsalo.'); };
@@ -1147,6 +1263,13 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   // ---------- arranque ----------
   document.querySelectorAll('[data-lente]').forEach(b => b.onclick = () => { if (lente === b.dataset.lente) return; lente = b.dataset.lente; disponer(); $('#wrap').scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#conectar').onclick = conectar;
+  $('#bbol').onclick = () => panel === 'bol' ? cierraPanel() : abreBolsillo();
+  $('#mbol').onclick = () => panel === 'bol' ? cierraPanel() : abreBolsillo();
+  const wr = $('#wrap');
+  wr.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('text/aa-recorte')) { e.preventDefault(); wr.classList.add('soltando'); } });
+  wr.addEventListener('dragleave', e => { if (e.target === wr) wr.classList.remove('soltando'); });
+  wr.addEventListener('drop', e => { const id = e.dataTransfer.getData('text/aa-recorte'); wr.classList.remove('soltando'); if (!id) return; e.preventDefault(); const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), rb = $('#esc').getBoundingClientRect(); clavarRecorte(rec(id), [Math.max(10, (e.clientX - rb.left) / sc - 120), Math.max(10, (e.clientY - rb.top) / sc - 40)]); });
+  window.addEventListener('focus', () => cargaBolsillo());
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
   $('#mcomp').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
@@ -1166,7 +1289,8 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   pinta();
   const arranca = () => { cinta();
     const qs = new URLSearchParams(location.search), t = qs.get('t');
-    if (t) { history.replaceState(null, '', location.pathname); cargar('nueva', { texto: t, de: qs.get('de') ? 'De ' + qs.get('de').replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }); }
+    if (t || qs.get('u') || qs.get('url')) { location.replace('guardar/' + location.search); return; }
+    cargaBolsillo(); if (location.hash === '#bolsillo') { history.replaceState(null, '', location.pathname); setTimeout(abreBolsillo, 400); }
     else if (location.hash === '#ejemplo') cargar('apagon');
     else if (recupera() && location.hash === '#mesa') cargar('nueva', null, true); else inicio();
   };
