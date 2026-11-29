@@ -211,6 +211,36 @@ a{color:inherit}
 .cred{font-size:10px;line-height:1.25;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cred a{text-decoration:none}
 
+.mtop,.mtabs{display:none}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
+  .centro{height:100dvh}
+  .mtop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--paper);flex:none}
+  .mtop .logo{font-size:18px}
+  .mtop .mt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+  .mtop .mt b{font-size:19px;line-height:1;font-weight:840;font-stretch:66%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtop .mt span{font-size:11.5px;color:var(--grey)}
+  .mmas{width:42px;height:42px;border:2px solid var(--ink);background:var(--ink);color:var(--fluo);font-size:26px;font-weight:700;line-height:1;cursor:pointer;flex:none}
+  .mesa-wrap{box-shadow:inset 0 0 0 5px #6B4526,inset 0 0 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+  .pin{touch-action:manipulation}
+  .mtabs{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;flex:none;border-top:2px solid var(--ink);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+  .mtabs button{border:0;border-right:1.5px solid var(--line);background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;font-size:11px;font-weight:700;cursor:pointer;min-height:56px}
+  .mtabs button svg{width:20px;height:20px}
+  .mtabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .mtabs .mcomp{background:var(--fluo);border-right:0;justify-content:center;font-size:12.5px}
+  .mtabs .mcomp .n{background:var(--ink);color:var(--fluo);font-size:13px;min-width:24px;line-height:22px;padding:0 5px}
+  .panel{top:auto;left:0;width:auto;max-height:86dvh;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%);box-shadow:0 -12px 26px rgba(0,0,0,.25)}
+  .panel.abierto{transform:none}
+  .panel .cab{position:sticky}
+  .panel .cab::before{content:"";position:absolute;left:50%;top:5px;width:40px;height:4px;margin-left:-20px;background:var(--line);border-radius:2px}
+  .panel .ph{height:180px}
+  .compacta .pin .ct b{font-size:26px}
+  .compacta .pin .ct .cf{font-size:15px}
+  .l-causa .pin .ct .cd{font-size:17px}
+  .hueco b{font-size:20px}.hueco span{font-size:15px}.hueco i{font-size:15px}
+  .balance .pct{font-size:110px}.balance h3{font-size:26px}.balance p{font-size:19px}.balance .pl{font-size:18px}
+  .toast{bottom:76px}
+}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:14px;z-index:30;max-width:90vw}
 @media (prefers-reduced-motion:reduce){.pin,.escenario,.panel{transition:none}}
 @media (max-width:1100px){.app{grid-template-columns:1fr}.rail{display:none}}
@@ -243,10 +273,18 @@ a{color:inherit}
       <button class="b hilo" id="conectar" type="button" title="La IA busca piezas que conectan con tu mesa">Conectar</button>
       <button class="b fluo" id="bcomponer" type="button">Componer<span class="n" id="ncomp">0</span></button>
     </div>
+    <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
+    <nav class="mtabs" aria-label="Cómo ver tu mesa">
+      <button data-lentem="libre" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="15" r="2.4" fill="currentColor"/><path d="M5 6 15 5 10 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Mesa</button>
+      <button data-lentem="tiempo" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="12" r="2.4" fill="currentColor"/></svg>Tiempo</button>
+      <button data-lentem="causa" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="5" width="4" height="10" fill="currentColor"/><rect x="8" y="5" width="4" height="10" fill="currentColor" transform="rotate(12 10 15)"/><rect x="15" y="5" width="4" height="10" fill="currentColor" transform="rotate(28 17 15)"/></svg>Causa</button>
+      <button data-lentem="sabes" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Lo que sabes</button>
+      <button class="mcomp" id="mcomp"><span class="n" id="ncompm">0</span>Componer</button>
+    </nav>
   </main>
 </div>
 
@@ -256,7 +294,8 @@ a{color:inherit}
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const F = (n, u) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`;
   if (!/Mac/.test(navigator.platform || '')) $('#kbd').textContent = 'Ctrl K';
-  const W = 1360, H = 1060;
+  const movil = window.matchMedia('(max-width: 760px)').matches;
+  let W = movil ? 520 : 1360, H = 1060;
 
   // ---------- imágenes: solo Wikimedia Commons con licencia abierta, lugares y objetos ----------
   const IMGS = {
@@ -389,10 +428,12 @@ a{color:inherit}
     Object.keys(piezas).forEach(id => { const el = pinEl(id); if (el) dims[id] = { w: el.offsetWidth, h: el.offsetHeight }; });
   }
   function disponer() {
-    const esc_ = $('#esc'); esc_.classList.toggle('compacta', lente !== 'libre');
+    const esc_ = $('#esc'); esc_.classList.toggle('compacta', movil || lente !== 'libre');
     esc_.className = esc_.className.replace(/\bl-\w+/g, '').trim() + ' l-' + lente;
     mide();
-    layout = lente === 'libre' ? dLibre() : lente === 'tiempo' ? dTiempo() : lente === 'causa' ? dCausa() : dSabes();
+    layout = movil ? (lente === 'libre' ? mLibre() : lente === 'tiempo' ? mTiempo() : lente === 'causa' ? mCausa() : mSabes())
+      : lente === 'libre' ? dLibre() : lente === 'tiempo' ? dTiempo() : lente === 'causa' ? dCausa() : dSabes();
+    if (movil) { const hh = layout.__h || 0; delete layout.__h; H = 200; Object.keys(layout).forEach(id => { const c = caja(id); if (c) H = Math.max(H, c.y + c.h + 90); }); H = Math.max(H, hh); }
     Object.keys(piezas).forEach((id, i) => {
       const el = pinEl(id), L = layout[id]; if (!el) return;
       el.style.transitionDelay = (i * 22) + 'ms';
@@ -402,7 +443,7 @@ a{color:inherit}
       el.classList.toggle('sel', sel === id); el.classList.toggle('ennoticia', noticia.has(id));
     });
     const capa = $('#capa'); capa.classList.add('fuera');
-    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = lente === 'libre' ? cLibre() : lente === 'tiempo' ? cTiempo() : lente === 'causa' ? cCausa() : cSabes(); capa.classList.remove('fuera'); bindCapa(); }, 420);
+    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? cTiempo() : lente === 'causa' ? cCausa() : cSabes(); capa.classList.remove('fuera'); bindCapa(); }, 420);
     ajusta(); meta();
   }
   const caja = id => { const L = layout[id], d = dims[id] || { w: 200, h: 120 }, s = (L && L.s) || 1; return L ? { x: L.x, y: L.y, w: d.w * s, h: d.h * s } : null; };
@@ -478,6 +519,108 @@ a{color:inherit}
     return o;
   }
 
+  // ---------- móvil: las mismas lentes, en vertical ----------
+  const CW = 240, GX = [14, 266];
+  function rejilla(ids, y0, o, opts) {
+    opts = opts || {}; const col = [y0, y0], extra = opts.huecos || [];
+    const todos = ids.map(id => ({ id })).concat(extra.map(h => ({ h })));
+    todos.forEach((it, i) => {
+      const c = col[0] <= col[1] ? 0 : 1, x = GX[c], y = col[c];
+      if (it.id) { const d = dims[it.id] || { h: 160 }; o[it.id] = { x, y, s: 1, r: opts.rot ? ((i * 37) % 7 - 3) * .6 : 0 }; col[c] += d.h + (opts.gap || 26); }
+      else { (o.__hu = o.__hu || []).push({ h: it.h, x, y }); col[c] += 112; }
+    });
+    return Math.max(col[0], col[1]);
+  }
+  const vivos = () => Object.keys(piezas).filter(id => id !== 'titulo');
+  function mLibre() { const o = {}; o.__h = rejilla(vivos(), 30, o, { rot: true, huecos: huecosVivos(), gap: 34 }) + 40; mLibre.hu = o.__hu || []; delete o.__hu; return o; }
+  function mTiempo() {
+    const o = {}, ids = vivos().sort((a, b) => (piezas[a].fecha || '0').localeCompare(piezas[b].fecha || '0'));
+    let y = 30; mTiempo.marcas = [];
+    const dia = id => (piezas[id].fecha || '').slice(0, 10) === '2025-04-28';
+    let fase = null;
+    ids.forEach(id => {
+      const p = piezas[id], f = !p.fecha ? 'sin' : dia(id) ? 'dia' : p.futuro ? 'fut' : 'des';
+      if (f !== fase) { fase = f; mTiempo.marcas.push({ tipo: 'cab', f, y }); y += f === 'fut' ? 70 : 84; }
+      if (id === 'hecho') { mTiempo.marcas.push({ tipo: 'lupa', y }); y += 96; }
+      const d = dims[id] || { h: 160 }, sc = 1.12;
+      o[id] = { x: 150, y, s: sc, r: 0 }; mTiempo.marcas.push({ tipo: 'tick', id, y: y + 18 });
+      y += d.h * sc + 30;
+    });
+    o.__h = y + 40; return o;
+  }
+  const SECM = [['Antes', 'Las condiciones', ['solar', 'ree', 'elec']], ['12:03 – 12:19', 'El aviso', ['oscil']], ['12:32:57 – 12:33:21', 'La cascada', ['tension', 'nota1']], ['12:33:24', 'El cero', ['hecho', 'cifra']], ['Después', 'Lo que dejó', ['gob', 'almaraz', 'entsoe', 'factura', 'nota2']], ['Dónde empezó todo', 'Tu punto de partida', ['post']]];
+  function mCausa() {
+    const o = {}; let y = 20; mCausa.cabs = []; mCausa.hu = [];
+    SECM.forEach(([a, b, ids], i) => {
+      mCausa.cabs.push({ a, b, y, i }); y += 86;
+      const hay = ids.filter(id => piezas[id]), hu = ids.map(id => huecosVivos().find(h => h.pz === id)).filter(Boolean);
+      y = rejilla(hay, y, o, { huecos: hu, gap: 22 }); (o.__hu || []).forEach(x => mCausa.hu.push(x)); delete o.__hu;
+      y += 50;
+    });
+    o.__h = y; return o;
+  }
+  const MDC = [260, 262], MDR = [0, 74, 140, 196];
+  function mSabes() {
+    const o = {}; let y = 850; mSabes.cabs = []; mSabes.hu = [];
+    [['claro', 'Lo tienes claro'], ['medio', 'Lo estás armando'], ['abierto', 'Abierto']].forEach(([a, n]) => {
+      const ids = vivos().filter(id => (piezas[id].sab || [])[1] === a), hu = a === 'abierto' ? huecosVivos() : [];
+      if (!ids.length && !hu.length) return;
+      mSabes.cabs.push({ n, y, a }); y += 60;
+      y = rejilla(ids, y, o, { huecos: hu, gap: 22 }) + 30; (o.__hu || []).forEach(x => (mSabes.hu = mSabes.hu || []).push(x)); delete o.__hu;
+    });
+    o.__h = y + 30; return o;
+  }
+  const huecoM = (h, x, y) => `<button class="hueco" style="left:${x}px;top:${y}px;width:${CW}px" data-hueco="${h.id}"><b>${esc(h.t)}</b><span>${esc(h.d)}</span><i>+ Buscarlo y clavarlo</i></button>`;
+  function mcLibre() {
+    let p = '';
+    hilos.forEach(([a, b]) => { const A = pinTop(a), B = pinTop(b); if (!A || !B) return; const c = curva(A, B); p += `<path d="${c.d}" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.35))"/>`; });
+    return `<svg width="${W}" height="${H}">${p}</svg><div class="html">${(mLibre.hu || []).map(x => huecoM(x.h, x.x, x.y)).join('')}</div>`;
+  }
+  function mcTiempo() {
+    let s = `<line x1="104" y1="10" x2="104" y2="${H - 20}" stroke="#FFF8E8" stroke-width="4"/>`, h = '';
+    const CAB = { sin: ['', 'Sin fecha'], dia: ['Con lupa', 'El 28 de abril'], des: ['Y después', 'Dos años'], fut: ['', 'Lo que viene'] };
+    (mTiempo.marcas || []).forEach(m => {
+      if (m.tipo === 'cab') { const [a, b] = CAB[m.f]; if (m.f === 'fut') { s += `<line x1="0" y1="${m.y + 20}" x2="${W}" y2="${m.y + 20}" stroke="#C8102E" stroke-width="3"/>`; h += `<span class="hoy" style="left:14px;top:${m.y + 6}px">Hoy</span><div class="rot" style="left:150px;top:${m.y}px;font-size:30px">Lo que viene</div>`; } else h += `<div class="rot" style="left:150px;top:${m.y}px;font-size:40px">${a ? `<small>${a}</small>` : ''}${b}</div>`; }
+      if (m.tipo === 'lupa') h += `<div class="lupa27" style="left:150px;top:${m.y}px;width:330px"><b>27 segundos</b>de 12:32:57 al cero: centrales que caen en cadena</div>`;
+      if (m.tipo === 'tick') { const f = piezas[m.id].fecha, t = !f ? '' : f.length > 10 ? f.slice(11, 16) : fechaTxt(f).replace(/^.*· /, ''); s += `<circle cx="104" cy="${m.y}" r="9" fill="${piezas[m.id].futuro ? '#B88A5C' : '#C8102E'}" stroke="#FFF8E8" stroke-width="3"/><line x1="113" y1="${m.y}" x2="146" y2="${m.y}" stroke="#FFF8E8" stroke-width="2" stroke-dasharray="3 3"/>`; h += `<div class="rot" style="left:92px;top:${m.y - 8}px;transform:translateX(-100%);font-size:18px;text-align:right">${esc(t)}</div>`; }
+    });
+    return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
+  }
+  function mcCausa() {
+    let s = `<defs><marker id="ptm" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#FFF8E8"/></marker></defs>`, h = '';
+    (mCausa.cabs || []).forEach((c, i) => {
+      h += `<div class="rot" style="left:14px;top:${c.y}px;font-size:40px"><small>${esc(c.a)}</small>${esc(c.b)}</div>`;
+      if (i && i < SECM.length - 1) s += `<path d="M${W - 40},${c.y - 46} L${W - 40},${c.y + 6}" stroke="#FFF8E8" stroke-width="4" marker-end="url(#ptm)"/>`;
+    });
+    const A = caja('ree'), B = caja('elec');
+    if (A && B) { s += `<path d="M${A.x + A.w / 2},${A.y + A.h} C${A.x + A.w / 2},${A.y + A.h + 60} ${B.x + B.w / 2},${B.y - 60} ${B.x + B.w / 2},${B.y}" fill="none" stroke="#FF3B55" stroke-width="3" stroke-dasharray="9 7"/>`; h += `<span class="etq r" style="left:${(A.x + B.x + A.w) / 2}px;top:${(A.y + A.h + B.y) / 2}px">dos versiones</span>`; }
+    const T = caja('oscil'), N = caja('nota1'); if (T && N) h += '';
+    h += (mCausa.hu || []).map(x => huecoM(x.h, x.x, x.y)).join('');
+    return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
+  }
+  function mcSabes() {
+    const [cx, cy] = MDC, R = MDR;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R[3]}" fill="rgba(255,248,232,.85)"/><circle cx="${cx}" cy="${cy}" r="${R[2]}" fill="rgba(235,228,212,.95)"/><circle cx="${cx}" cy="${cy}" r="${R[1]}" fill="#141414"/>`;
+    SECT.forEach((x, i) => { const a = (-90 + i * 72) * Math.PI / 180; s += `<line x1="${cx + R[1] * Math.cos(a)}" y1="${cy + R[1] * Math.sin(a)}" x2="${cx + R[3] * Math.cos(a)}" y2="${cy + R[3] * Math.sin(a)}" stroke="#B88A5C" stroke-width="4"/>`; });
+    let h = SECT.map(([, n], i) => { const a = (-90 + i * 72 + 36) * Math.PI / 180, c = Math.cos(a), r = R[3] + (Math.abs(c) > .3 ? 10 : 26), tx = c < -.3 ? '-100%' : c > .3 ? '0' : '-50%'; return `<div class="rot" style="left:${cx + r * c}px;top:${cy + r * Math.sin(a)}px;transform:translate(${tx},-50%);font-size:21px;${Math.abs(c) > .3 ? 'max-width:84px' : 'white-space:nowrap'}">${esc(n)}</div>`; }).join('');
+    const items = vivos().map(id => ({ id, sab: piezas[id].sab || ['hechos', 'medio'] })).concat(huecosVivos().map(x => ({ hu: x, sab: x.sab })));
+    SECT.forEach(([sid], si) => ['claro', 'medio', 'abierto'].forEach((aid, ai) => {
+      const its = items.filter(it => it.sab[0] === sid && it.sab[1] === aid);
+      its.forEach((it, j) => {
+        const ang = (-90 + si * 72 + 72 * (j + 1) / (its.length + 1)) * Math.PI / 180, r = ai === 0 ? 50 + (j % 2) * 20 : (R[ai] + R[ai + 1]) / 2 + (j % 2 ? 12 : -12);
+        const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+        if (it.hu) { s += `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#8a6a4a" stroke-width="3" stroke-dasharray="5 4"/>`; return; }
+        const p = piezas[it.id], fill = p.tipo === 'cifra' ? '#141414' : p.tipo === 'nota' ? '#E4FF1A' : p.tipo === 'post' ? '#CFE3F7' : p.foto ? '#C8102E' : '#FFFFFF';
+        s += `<circle cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="${ai === 0 ? '#E4FF1A' : '#141414'}" stroke-width="3"/>`;
+      });
+    }));
+    const p = pct(), hv = huecosVivos();
+    h += `<div class="balance" style="left:14px;top:${cy + R[3] + 50}px;width:492px;transform:none"><div class="pct">${p}<small>%</small></div><p class="pl">de la historia entendida</p><div class="barra-p"><i style="width:${p}%"></i></div><h3>Te falta</h3><p>${hv.length ? hv.map(x => esc(x.t)).join(' · ') : 'Nada importante. Ya puedes componer.'}</p></div>`;
+    (mSabes.cabs || []).forEach(c => { h += `<div class="rot" style="left:14px;top:${c.y}px;font-size:34px;${c.a === 'claro' ? 'color:var(--fluo)' : ''}">${esc(c.n)}</div>`; });
+    h += (mSabes.hu || []).map(x => huecoM(x.h, x.x, x.y)).join('');
+    return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
+  }
+
   // ---------- capas dibujadas debajo de las piezas ----------
   function curva(A, B) { const d = Math.hypot(B.x - A.x, B.y - A.y), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + Math.min(80, d * .14); return { d: `M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}`, lx: .25 * A.x + .5 * mx + .25 * B.x, ly: .25 * A.y + .5 * my + .25 * B.y }; }
   const pinTop = id => { const c = caja(id); return c && { x: c.x + c.w / 2, y: c.y + 2 }; };
@@ -537,17 +680,19 @@ a{color:inherit}
 
   // ---------- escala: la mesa se hace sitio cuando abres el panel ----------
   function ajusta() {
-    const wr = $('#wrap'), pw = panel ? 400 : 0, s = Math.min((wr.clientWidth - pw - 8) / W, 1.15);
+    const wr = $('#wrap'), pw = panel && !movil ? 400 : 0, s = movil ? wr.clientWidth / W : Math.min((wr.clientWidth - pw - 8) / W, 1.15);
     const e = $('#esc'); e.style.width = W + 'px'; e.style.height = H + 'px'; e.style.transform = `scale(${s})`;
     e.style.marginBottom = (H * s - H) + 'px'; e.style.marginRight = (W * s - W) + 'px';
   }
   function meta() {
     const n = Object.keys(piezas).length - 1;
     const a = $('#m-p'), b = $('#m-h'), c = $('#m-s'); if (a) a.textContent = n; if (b) b.textContent = hilos.length; if (c) c.textContent = pct() + '%';
-    $('#ncomp').textContent = noticia.size;
+    $('#ncomp').textContent = noticia.size; const nm = $('#ncompm'); if (nm) nm.textContent = noticia.size;
+    const mm = $('#mmeta'); if (mm) mm.textContent = `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
     $('#hist').innerHTML = Object.keys(TABLEROS).map(k => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(TABLEROS[k].t)}</span><span class="m">${esc(TABLEROS[k].m)}${k === 'apagon' ? ' · ' + n + ' piezas' : ''}</span></button></li>`).join('');
     document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab !== 'apagon') toast('Maqueta: solo la mesa del apagón tiene piezas de ejemplo.'); });
     document.querySelectorAll('[data-lente]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lente === lente));
+    document.querySelectorAll('[data-lentem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lentem === lente));
   }
 
   // ---------- panel: detalle de una pieza o componer tu noticia ----------
@@ -568,7 +713,7 @@ ${con.length ? `<div class="con">${con.map(h => { const o = h[0] === sel ? h[1] 
     return `<div class="cab"><h2>Tu noticia · ${ids.length} piezas</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo">
 <div class="comp-tit" contenteditable="true" spellcheck="false">El apagón del 28 de abril</div>
 <p class="comp-ent">${ids.length ? 'España peninsular y Portugal se quedaron sin luz a las 12:33. Esto es lo que has ido armando, ordenado para contarlo.' : 'Aún no hay nada. Arrastra piezas desde la mesa.'}</p>
-${secs}<div class="soltar-aqui">Arrastra aquí piezas de la mesa para sumarlas</div>
+${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «Llevar a tu noticia»' : 'Arrastra aquí piezas de la mesa para sumarlas'}</div>
 <div class="formatos"><button class="b dark" data-fmt>Compartir como página</button><button class="b" data-fmt>Carrusel</button><button class="b" data-fmt>Hilo para X</button><button class="b" data-fmt>WhatsApp</button></div></div>`;
   }
 
@@ -604,11 +749,12 @@ ${secs}<div class="soltar-aqui">Arrastra aquí piezas de la mesa para sumarlas</
   function engancha(el) {
     const id = el.dataset.pin; let sx, sy, ox, oy, movido = false, cogido = false;
     el.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || id === 'titulo') return; cogido = true; movido = false; sx = e.clientX; sy = e.clientY;
+      if (e.button !== 0 || id === 'titulo') return;
+      if (movil || e.pointerType === 'touch') { cogido = 'toque'; sx = e.clientX; sy = e.clientY; return; } cogido = true; movido = false; sx = e.clientX; sy = e.clientY;
       const L = layout[id]; ox = L ? L.x : 0; oy = L ? L.y : 0; el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', e => {
-      if (!cogido) return; const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]);
+      if (!cogido || cogido === 'toque') return; const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]);
       const dx = (e.clientX - sx) / sc, dy = (e.clientY - sy) / sc; if (Math.abs(dx) + Math.abs(dy) > 5) movido = true; if (!movido) return;
       el.classList.add('arrastrando'); const L = layout[id];
       L.x = ox + dx; L.y = oy + dy; el.style.transform = `translate(${L.x}px,${L.y}px) rotate(${L.r || 0}deg) scale(${L.s || 1})`;
@@ -616,6 +762,7 @@ ${secs}<div class="soltar-aqui">Arrastra aquí piezas de la mesa para sumarlas</
       $('#panel').classList.toggle('soltar', panel === 'comp' && e.clientX > window.innerWidth - 400);
     });
     el.addEventListener('pointerup', e => {
+      if (cogido === 'toque') { cogido = false; if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) < 10) { sel = id; abrePanel('det'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('sel', p.dataset.pin === sel)); } return; }
       if (!cogido) return; cogido = false; el.classList.remove('arrastrando'); $('#panel').classList.remove('soltar');
       if (!movido) { sel = id; abrePanel('det'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('sel', p.dataset.pin === sel)); return; }
       if (panel === 'comp' && e.clientX > window.innerWidth - 400) { aNoticia(id, false); noticia.add(id); toast('Sumado a tu noticia.'); abrePanel('comp'); }
@@ -642,6 +789,9 @@ ${secs}<div class="soltar-aqui">Arrastra aquí piezas de la mesa para sumarlas</
   Object.keys(piezas).forEach(crea);
   document.querySelectorAll('[data-lente]').forEach(b => b.onclick = () => { if (lente === b.dataset.lente) return; lente = b.dataset.lente; disponer(); $('#wrap').scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#conectar').onclick = conectar;
+  document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
+  $('#mcomp').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
+  $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
   document.querySelectorAll('[data-cinta]').forEach(a => a.onclick = e => { e.preventDefault(); toast('La cinta avisa de lo nuevo en tus temas. Al abrirlo se clava en una mesa o empieza una nueva.'); });
