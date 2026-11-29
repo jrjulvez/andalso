@@ -476,27 +476,46 @@ article.hoy-c{cursor:default}
 .vx-sin{flex-direction:row;flex-wrap:wrap}.vx-sin>span{width:100%}
 .vx-r{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--white);border:2px dashed var(--ink);padding:9px 12px;font-size:14.5px;line-height:1.35}.vx-r b{color:var(--hilo)}.vx-r .b{min-height:34px;font-size:13px;flex:none}
 .vx-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.cx{position:relative;background:var(--white);border:2px solid var(--ink);overflow:hidden}
-.cx-svg{position:absolute;inset:0}
-.cx-centro{position:absolute;transform:translate(-50%,-50%);max-width:150px;text-align:center;background:var(--ink);color:var(--paper);font-size:15px;line-height:1;font-weight:840;font-stretch:70%;padding:10px 12px;border-radius:999px}
-.cx-n{position:absolute;transform:translate(-50%,-50%);width:150px;border:2px solid var(--ink);border-top:6px solid var(--c);background:var(--white);font:inherit;font-size:14px;font-weight:750;line-height:1.15;padding:7px 8px;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .2s,transform .15s}
-.cx-n:hover{transform:translate(-50%,-50%) scale(1.05)}.cx-n.sel{background:#FBFFD6;outline:3px solid var(--fluo)}.cx-n.apagado{color:#b5b3ab;border-color:#d4d2ca;border-top-color:#d4d2ca;box-shadow:0 4px 0 #d4d2ca}
-.cx-e{z-index:2;position:absolute;transform:translate(-50%,-50%);background:var(--hilo);color:#fff;font-size:11px;font-weight:800;padding:2px 6px;white-space:nowrap;pointer-events:none}
-.cx-e.p{background:var(--white);color:var(--ink);border:1.5px dashed var(--ink);pointer-events:auto;cursor:pointer;font:inherit;font-size:11px;font-weight:800}
-.cx-sel{background:#FBFFD6;border:2px solid var(--ink);padding:12px 14px}.cx-sel b{font-size:19px;font-weight:820;font-stretch:78%}.cx-sel p{margin:6px 0 0;font-size:15px;line-height:1.45}
-.cx-ayuda{margin:0;font-size:13.5px;color:var(--grey)}
-.tx{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.tx::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--ink)}
-.tx-p{position:relative;padding:0 0 14px}.tx-p::before{content:"";position:absolute;left:-21px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--hilo);border:3px solid var(--paper)}
-.tx-f{display:block;font-size:13px;font-weight:800;color:var(--hilo);margin-bottom:4px}
-.tx-c{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:2px solid var(--ink);background:var(--white);font:inherit;padding:10px 12px;cursor:pointer}.tx-c .ph{height:90px;margin:-10px -12px 6px}.tx-c b{font-size:17px;line-height:1.1;font-weight:800;font-stretch:80%}.tx-c span{font-size:14px;line-height:1.4;color:#3d3c38}
-.tx-hueco{position:relative;padding:0 0 14px}.tx-hueco::before{content:"";position:absolute;left:-19px;top:8px;width:10px;height:10px;border-radius:50%;border:2.5px dashed var(--ink);background:var(--paper)}
-.tx-hueco button{border:2px dashed var(--ink);background:transparent;font:inherit;font-size:14px;font-weight:700;padding:7px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left}.tx-hueco i{font-style:normal;font-size:11px;font-weight:800;color:var(--hilo)}.tx-hueco button:hover{background:var(--white)}
 .cz{display:flex;flex-direction:column;align-items:stretch}
 .cz-p{display:flex;flex-direction:column;gap:4px;text-align:left;border:2.5px solid var(--ink);border-bottom-width:8px;background:var(--white);font:inherit;padding:11px 13px;cursor:pointer;}.cz-p .ph{height:90px;margin:-11px -13px 6px}.cz-p b{font-size:18px;line-height:1.08;font-weight:820;font-stretch:78%}.cz-p span{font-size:14px;line-height:1.4;color:#3d3c38}
 .cz-flecha{align-self:center;display:flex;flex-direction:column;align-items:center;padding:6px 0;font-size:12.5px;font-weight:800;color:var(--hilo)}.cz-flecha::before{content:"";width:3px;height:16px;background:var(--ink)}.cz-flecha::after{content:"";width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink)}
 .cz-falta{display:flex;flex-direction:column;align-items:center;padding:4px 0}.cz-fl{width:3px;height:12px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 6px)}.cz-falta button{border:2.5px dashed var(--hilo);background:#FFF3F4;font:inherit;font-size:14.5px;font-weight:700;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left;max-width:100%}.cz-falta i{font-style:normal;font-size:11px;font-weight:800;color:var(--hilo)}
+.tv-vistas{display:flex;margin:0 0 16px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}.tv-vistas button{border:0;border-right:1.5px solid var(--ink);background:var(--white);font:inherit;font-size:13.5px;font-weight:650;padding:8px 13px;cursor:pointer;white-space:nowrap}.tv-vistas button:last-child{border-right:0}.tv-vistas button[aria-selected="true"]{background:var(--ink);color:#fff}
+.zs{position:relative;height:min(64vh,620px);background:#FBFAF7;border:1.5px solid #CFCBC0;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background-image:radial-gradient(#DDD9CE 1px,transparent 1px);background-size:22px 22px}
+.zs:active{cursor:grabbing}
+.zs-in{position:absolute;left:0;top:0;transform-origin:0 0}
+.zs-ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px;z-index:3}.zs-ctl button{min-width:38px;height:38px;border:1.5px solid #B9B4A7;background:#fff;border-radius:8px;font:inherit;font-size:18px;font-weight:600;cursor:pointer}.zs-ctl button[data-z=fit]{font-size:11.5px;font-weight:700;padding:0 6px}
+.zs-ayuda{position:absolute;left:12px;bottom:8px;right:60px;margin:0;font-size:12.5px;color:#77746B;pointer-events:none}
+.zs-modo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1F2A37;color:#fff;padding:10px 14px;border-radius:8px;font-weight:600;font-size:14.5px}.zs-modo button{background:#fff;border:0;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cx-svg{position:absolute;left:0;top:0;overflow:visible}
+.cx-radio{stroke:#E2DED3;stroke-width:1.5}
+.cx-l{fill:none}.cx-l.conf{stroke:#B23A48;stroke-width:3}.cx-l.prop{stroke:#4A5563;stroke-width:2;stroke-dasharray:7 7}.cx-l.off{opacity:.12}
+.cx-centro{position:absolute;transform:translate(-50%,-50%);max-width:230px;text-align:center;background:#1F2A37;color:#fff;font:inherit;font-size:20px;line-height:1.1;font-weight:760;padding:16px 22px;border-radius:999px;border:0;cursor:pointer}
+.cx-n{position:absolute;transform:translate(-50%,-50%);width:190px;border:1.5px solid #B9B4A7;border-top:5px solid var(--c);border-radius:8px;background:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(31,42,55,.08);overflow:hidden;padding:0}
+.cx-n .ph{height:84px;display:block}.cx-n b{display:block;padding:9px 11px 11px;font-size:15.5px;line-height:1.2;font-weight:700;color:#1F2A37}
+.cx-n:hover,.cx-n:focus-visible{border-color:#1F2A37}.cx-n.sel{outline:3px solid #6C8EBF;outline-offset:2px}.cx-n.origen{outline:3px dashed #B23A48;outline-offset:3px}.cx-n.apagado{opacity:.35}
+.cx-e{position:absolute;transform:translate(-50%,-50%);z-index:2;font:inherit;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.cx-e.conf{background:#B23A48;color:#fff;border:0;display:none}.zs-cerca .cx-e.conf,.cx-e.conf.on{display:block}
+.cx-e.prop{background:#fff;color:#1F2A37;border:1.5px dashed #4A5563}
+.tx-eje{position:absolute;left:0;height:3px;background:#1F2A37;transform:translateY(-50%);border-radius:2px}
+.tx-anio{position:absolute;transform:translate(-50%,-50%);z-index:2;background:#1F2A37;color:#fff;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:760;padding:5px 12px;cursor:pointer}.tx-anio.sel,.tx-anio:hover{background:#B23A48}
+.tx-mes{position:absolute;transform:translate(-50%,10px);background:none;border:0;border-left:1.5px solid #9C988D;font:inherit;font-size:11px;color:#77746B;padding:8px 0 0 3px;cursor:pointer;display:none;text-transform:none}.zs-cerca .tx-mes{display:block}.tx-mes:hover{color:#B23A48}
+.tx-gap{position:absolute;height:22px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#FBFAF7 0 6px,transparent 6px 12px);border:0;cursor:pointer;z-index:1;padding:0}.tx-gap span{position:absolute;left:50%;top:-26px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:#B23A48;background:#FBFAF7;padding:1px 6px;border:1.5px dashed #B23A48;border-radius:999px;display:none}.zs-cerca .tx-gap span,.tx-gap:hover span{display:block}
+.tx-tallo{position:absolute;width:1.5px;background:#9C988D}
+.tx-punto{position:absolute;width:12px;height:12px;border-radius:50%;background:#B23A48;border:2.5px solid #FBFAF7;transform:translate(-50%,-50%);z-index:2}
+.tx-card{position:absolute;transform:translate(-50%,-50%);border:1.5px solid #B9B4A7;border-radius:8px;background:#fff;font:inherit;text-align:left;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 2px 10px rgba(31,42,55,.08)}
+.tx-card .ph{height:72px;display:block}.tx-card i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#B23A48;padding:8px 10px 0}.tx-card b{display:block;padding:2px 10px 10px;font-size:14.5px;line-height:1.2;font-weight:700;color:#1F2A37}.tx-card:hover{border-color:#1F2A37}.tx-card.apagado{opacity:.3}
+.zpop{position:fixed;z-index:60;width:340px;max-width:calc(100vw - 16px);background:#fff;border:1.5px solid #1F2A37;border-radius:12px;box-shadow:0 14px 40px rgba(31,42,55,.22);padding:16px 16px 14px}
+.zpop.hoja{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;border-width:0;max-height:78vh;overflow:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.zpop-fondo{position:fixed;inset:0;background:rgba(20,24,30,.35);z-index:59}
+.zpop>b{display:block;font-size:17px;line-height:1.2;font-weight:760;padding-right:28px;color:#1F2A37}.zpop>p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#55524A}
+.zpop-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#55524A;width:32px;height:32px}
+.zpop-acc{display:flex;flex-direction:column;gap:6px;margin-top:12px}.zpop-acc button{display:flex;flex-direction:column;gap:1px;text-align:left;border:1.5px solid #D9D5CA;background:#FBFAF7;border-radius:8px;font:inherit;font-size:14.5px;font-weight:600;padding:9px 11px;cursor:pointer;color:#1F2A37}.zpop-acc button:hover{border-color:#1F2A37;background:#fff}.zpop-acc button i{font-style:normal;font-size:11px;font-weight:750;color:#B23A48}.zpop-acc button.pri{background:#1F2A37;color:#fff;border-color:#1F2A37}
+.zpop-f{margin-top:12px;border-top:1px solid #E6E2D8;padding-top:12px}.zpop-f input{width:100%;box-sizing:border-box;border:1.5px solid #B9B4A7;border-radius:8px;font:inherit;font-size:15px;padding:10px 11px}.zpop-f input:focus{outline:2px solid #6C8EBF;border-color:#1F2A37}.zpop-f>div{display:flex;gap:6px;margin-top:8px}.zpop-f .b{min-height:38px;font-size:13.5px;border-radius:8px}
+.cz-flecha{border:0;background:none;font:inherit;cursor:pointer}.cz-flecha:hover span{text-decoration:underline}
+.camino.t-tuya{border-color:#1F2A37;background:#EEF2F7}
+@media (max-width:760px){.zs{height:58vh}.tv-vistas{width:100%}.tv-vistas button{flex:1;padding:8px 4px;font-size:12.5px}}
 .mtop,.mtabs{display:none}
-@media (max-width:760px){.cx-n{width:108px;font-size:12px;-webkit-line-clamp:3}.cx-centro{max-width:96px;font-size:13px}.tv-vistas{width:100%}.tv-vistas button{flex:1;padding:8px 6px;font-size:12.5px}}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
   .centro{height:100dvh}
@@ -1589,7 +1608,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
       if (primera && Array.isArray(res.secciones) && res.secciones.length >= 3) t.secciones = res.secciones.filter(x => x && x.k && x.n).slice(0, 7).map(x => [String(x.k).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || nid('s'), x.n, x.q || x.n]);
       Object.assign(turno, { cargando: false, res, foto: fotoDe(res.foto) });
       if (res.titulo_tema && !t.titulo) t.titulo = res.titulo_tema;
-      if (Array.isArray(res.caminos)) t.caminos = res.caminos.map(c => typeof c === 'string' ? { tipo: 'amplia', q: c } : c).filter(c => c && c.q).slice(0, 4);
+      if (Array.isArray(res.caminos)) t.caminos = (t.caminos || []).filter(c => c.tipo === 'tuya' && c.q !== q).concat(res.caminos.map(c => typeof c === 'string' ? { tipo: 'amplia', q: c } : c).filter(c => c && c.q).slice(0, 4));
     } catch (e) {
       // la red del móvil a veces corta las respuestas largas: un reintento automático
       if (/load failed|failed to fetch|network/i.test(e.message) && !(extra && extra.reintento)) { preguntando = false; t.hilo = t.hilo.filter(x => x !== turno); return preguntaTema(q, Object.assign({}, extra, { reintento: true })); }
@@ -1698,25 +1717,13 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, byId = id => t.bloques.find(b => b.id === id);
     if (t.bloques.length < 2) return `<p class="tv-vacio grande">Con dos o más piezas aquí verás cómo se relacionan. Sigue preguntando y añadiendo.</p>`;
     const cargando = t.analizando ? `<div class="vx-cargando"><span class="ia-punto"></span>La IA está buscando relaciones entre tus piezas…</div>` : !A && !conIA() ? `<p class="tv-vacio">Activa la IA para que proponga relaciones y preguntas.</p>` : '';
-    if (vistaComp === 'conexiones') {
-      const conf = relConf(t), prop = A ? A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))) : [];
-      const sel = selNodo && byId(selNodo);
-      return `${cargando}<div class="cx" id="cx" data-n="${t.bloques.length}"></div>
-${sel ? `<div class="cx-sel"><b>${esc(sel.titulo)}</b><p>${esc(sel.texto)}</p><div class="vx-acc"><button class="camino t-profundiza" data-preg="${esc('Profundiza en: ' + sel.titulo)}"><i>Profundiza</i>Más sobre esto</button><button class="camino t-relaciona" data-preg="${esc('¿Con qué más se relaciona «' + sel.titulo + '»?')}"><i>Relaciona</i>¿Con qué más se relaciona?</button></div></div>` : `<p class="cx-ayuda">Toca una pieza para ver sus relaciones. Rojo: las que ya has hecho. Discontinuas: las que propone la IA.</p>`}
-${prop.length ? `<div class="vx-prop"><span>La IA ve estas relaciones</span>${prop.map((r, i) => `<div class="vx-r"><span>«${esc(byId(r.a).titulo)}» <b>${esc(REL[r.tipo])}</b> «${esc(byId(r.b).titulo)}»${r.porque ? ` · ${esc(r.porque)}` : ''}</span><button class="b dark" data-acepta="${i}">Relacionar</button></div>`).join('')}</div>` : ''}
-${A ? preguntasHTML('Conexiones por explorar', A.explorar.map(e => e.q)) : ''}`;
-    }
-    if (vistaComp === 'tiempo') {
-      const fechadas = t.bloques.filter(b => b.fecha && !isNaN(Date.parse(b.fecha))).sort((x, y) => x.fecha.localeCompare(y.fecha)), sin = t.bloques.filter(b => !b.fecha || isNaN(Date.parse(b.fecha)));
-      const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], fd = f => { const d = new Date(f); return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); };
-      let html = '';
-      fechadas.forEach((b, i) => {
-        if (i > 0) { const dias = (Date.parse(b.fecha) - Date.parse(fechadas[i - 1].fecha)) / 864e5; if (dias > 45) html += `<li class="tx-hueco"><button data-preg="${esc(`¿Qué pasó entre ${fd(fechadas[i - 1].fecha)} y ${fd(b.fecha)} en este tema?`)}"><i>Hueco de ${dias > 400 ? Math.round(dias / 365) + ' años' : Math.round(dias / 30) + ' meses'}</i>¿Qué pasó entre medias?</button></li>`; }
-        html += `<li class="tx-p"><span class="tx-f">${fd(b.fecha)}</span><button class="tx-c" data-nodo="${b.id}">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b><span>${esc((b.texto || '').slice(0, 120))}${(b.texto || '').length > 120 ? '…' : ''}</span></button></li>`;
-      });
-      return `${fechadas.length ? `<ol class="tx"><li class="tx-hueco"><button data-preg="¿Qué originó todo esto? ¿Qué pasó antes?"><i>Antes</i>¿Qué lo originó?</button></li>${html}<li class="tx-hueco"><button data-preg="¿Qué puede pasar a partir de ahora?"><i>Después</i>¿Qué viene ahora?</button></li></ol>` : '<p class="tv-vacio">Ninguna pieza tiene fecha todavía.</p>'}
-${sin.length ? `<div class="vx-sin"><span>Sin fecha</span>${sin.map(b => `<button class="camino" data-preg="${esc('¿Cuándo pasó: ' + b.titulo + '?')}"><i>¿Cuándo?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}
-${A ? preguntasHTML('Para completar la línea', A.tiempo) : cargando}`;
+    if (vistaComp === 'conexiones' || vistaComp === 'tiempo') {
+      const sin = vistaComp === 'tiempo' ? t.bloques.filter(b => !b.fecha || isNaN(Date.parse(b.fecha))) : [];
+      const extra = vistaComp === 'conexiones'
+        ? (A ? preguntasHTML('Conexiones por explorar', A.explorar.map(e => e.q)) : '')
+        : `${sin.length ? `<div class="vx-sin"><span>Sin fecha: toca para situarla</span>${sin.map(b => `<button class="camino" data-preg="${esc('¿Cuándo pasó: ' + b.titulo + '?')}"><i>¿Cuándo?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}${A ? preguntasHTML('Para completar la línea', A.tiempo) : ''}`;
+      return `${cargando}${relacionando ? `<div class="zs-modo">Toca la pieza con la que quieres relacionar «${esc((byId(relacionando) || {}).titulo || '')}» <button data-cancela>Cancelar</button></div>` : ''}
+<div class="zs" id="zs"><div class="zs-in" id="zsin"></div><div class="zs-ctl" role="group" aria-label="Zoom"><button data-z="+" aria-label="Acercar">+</button><button data-z="-" aria-label="Alejar">−</button><button data-z="fit">Encajar</button></div><p class="zs-ayuda">${vistaComp === 'tiempo' ? 'Toca un año, un mes, un hueco o una pieza para preguntar desde ahí.' : 'Toca una pieza, una relación o el centro para preguntar desde ahí.'} Pellizca o usa la rueda para acercarte.</p></div>${extra}`;
     }
     // causa y efecto
     if (!A) return cargando || `<p class="tv-vacio">Preparando la cadena…</p>`;
@@ -1726,36 +1733,161 @@ ${A ? preguntasHTML('Para completar la línea', A.tiempo) : cargando}`;
       const b = byId(id); if (!b) return;
       if (i > 0) {
         const prev = cad[i - 1], r = rels.find(x => (x.a === id && x.b === prev) || (x.a === prev && x.b === id)), falta = A.faltan.find(f => f.entre && ((f.entre[0] === prev && f.entre[1] === id) || (f.entre[0] === id && f.entre[1] === prev)));
-        html += falta ? `<div class="cz-falta"><span class="cz-fl"></span><button data-preg="${esc(falta.q)}"><i>Falta un eslabón</i>${esc(falta.q)}</button><span class="cz-fl"></span></div>` : `<div class="cz-flecha"><span>${esc(r ? (r.porque || REL[r.tipo]) : 'lleva a')}</span></div>`;
+        html += falta ? `<div class="cz-falta"><span class="cz-fl"></span><button data-preg="${esc(falta.q)}"><i>Falta un eslabón</i>${esc(falta.q)}</button><span class="cz-fl"></span></div>` : `<button class="cz-flecha" data-paso="${prev},${id}"><span>${esc(r ? (r.porque || REL[r.tipo]) : 'lleva a')}</span></button>`;
       }
       html += `<button class="cz-p" data-nodo="${b.id}" style="--inc:${Math.min(i, 5) * .8}deg">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b><span>${esc((b.texto || '').slice(0, 110))}${(b.texto || '').length > 110 ? '…' : ''}</span></button>`;
     });
     const fuera = t.bloques.filter(b => !cad.includes(b.id));
     return `<div class="cz">${html}</div>${A.faltan.filter(f => !f.entre || !cad.includes(f.entre[0])).length ? preguntasHTML('Eslabones que faltan', A.faltan.filter(f => !f.entre || !cad.includes(f.entre[0])).map(f => f.q)) : ''}${fuera.length ? `<div class="vx-sin"><span>Aún fuera de la cadena</span>${fuera.map(b => `<button class="camino" data-preg="${esc('¿Qué papel tiene «' + b.titulo + '» en las causas o consecuencias?')}"><i>¿Dónde encaja?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}`;
   }
+  // ---------- lienzo con zoom (pellizco, rueda, arrastre) ----------
+  const zEstado = {}; let relacionando = null, selAnio = null;
+  function zoomer(stage, inner, W, H, clave, minK) {
+    let z = zEstado[clave];
+    const fit = () => { const sw = stage.clientWidth, sh = stage.clientHeight, k = Math.max(minK || 0, Math.min(sw / W, sh / H) * .94); return { k, x: W * k > sw && clave.startsWith('tx') ? 16 : (sw - W * k) / 2, y: (sh - H * k) / 2 }; };
+    if (!z || z.W !== W || z.H !== H) z = Object.assign(fit(), { W, H });
+    const aplica = () => { zEstado[clave] = z; inner.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.k})`; stage.classList.toggle('zs-cerca', z.k >= .62); stage.classList.toggle('zs-muycerca', z.k >= 1.1); };
+    const zoomEn = (f, cx, cy) => { const k = Math.max(.15, Math.min(4, z.k * f)); z.x = cx - (cx - z.x) * k / z.k; z.y = cy - (cy - z.y) * k / z.k; z.k = k; aplica(); };
+    inner.style.width = W + 'px'; inner.style.height = H + 'px'; aplica();
+    stage.querySelectorAll('[data-z]').forEach(b => b.onclick = e => { e.stopPropagation(); const r = stage.getBoundingClientRect(); if (b.dataset.z === 'fit') { z = Object.assign(fit(), { W, H }); aplica(); } else zoomEn(b.dataset.z === '+' ? 1.35 : 1 / 1.35, r.width / 2, r.height / 2); });
+    stage.onwheel = e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomEn(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX - r.left, e.clientY - r.top); };
+    const pts = new Map(); let movido = false, ini = null;
+    stage.onpointerdown = e => { if (e.target.closest('.zs-ctl')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); movido = false; ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
+    stage.onpointermove = e => {
+      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const r = stage.getBoundingClientRect(), a = [...ini.pts.values()], b = [...pts.values()];
+      if (pts.size === 1 && a.length === 1) { const dx = b[0][0] - a[0][0], dy = b[0][1] - a[0][1]; if (!movido && Math.hypot(dx, dy) < 6) return; movido = true; stage.setPointerCapture(e.pointerId); z.x = ini.z.x + dx; z.y = ini.z.y + dy; aplica(); }
+      else if (pts.size === 2 && a.length === 2) { movido = true; const d0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), d1 = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]); const cx = (b[0][0] + b[1][0]) / 2 - r.left, cy = (b[0][1] + b[1][1]) / 2 - r.top, c0x = (a[0][0] + a[1][0]) / 2 - r.left, c0y = (a[0][1] + a[1][1]) / 2 - r.top; const k = Math.max(.15, Math.min(4, ini.z.k * d1 / d0)); z.k = k; z.x = cx - (c0x - ini.z.x) * k / ini.z.k; z.y = cy - (c0y - ini.z.y) * k / ini.z.k; aplica(); }
+    };
+    const fin = e => { pts.delete(e.pointerId); if (pts.size) ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
+    stage.onpointerup = fin; stage.onpointercancel = fin;
+    stage.addEventListener('click', e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
+  }
+  // ---------- menú contextual: lo que puedes hacer donde has tocado ----------
+  function cierraMenu() { document.querySelectorAll('.zpop,.zpop-fondo').forEach(x => x.remove()); }
+  function menu(ev, titulo, sub, acciones, preguntaBase) {
+    cierraMenu(); const t = tema();
+    const d = document.createElement('div'); d.className = 'zpop' + (movil ? ' hoja' : ''); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', titulo);
+    d.innerHTML = `<button class="zpop-x" aria-label="Cerrar">×</button><b>${esc(titulo)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}<div class="zpop-acc">${acciones.map((a, i) => `<button data-acc="${i}" class="${a.clase || ''}">${a.etq ? `<i>${esc(a.etq)}</i>` : ''}${esc(a.txt)}</button>`).join('')}</div>
+<form class="zpop-f"><input placeholder="${esc(preguntaBase ? 'Tu pregunta sobre ' + preguntaBase + '…' : 'Tu pregunta…')}" aria-label="Tu pregunta"><div><button type="submit" class="b dark">Preguntar</button><button type="button" class="b" data-guarda>Guardar para luego</button></div></form>`;
+    if (movil) { const f = document.createElement('div'); f.className = 'zpop-fondo'; f.onclick = cierraMenu; document.body.appendChild(f); }
+    document.body.appendChild(d);
+    if (!movil) { const w = d.offsetWidth, h = d.offsetHeight; d.style.left = Math.max(8, Math.min(innerWidth - w - 8, ev.clientX + 12)) + 'px'; d.style.top = Math.max(8, Math.min(innerHeight - h - 8, ev.clientY - 20)) + 'px'; }
+    d.querySelector('.zpop-x').onclick = cierraMenu;
+    d.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = acciones[+b.dataset.acc]; if (!a.queda) cierraMenu(); a.fn(); });
+    const inp = d.querySelector('input'), ctx = q => preguntaBase && !q.toLowerCase().includes(preguntaBase.toLowerCase().slice(0, 12)) ? `${q} (sobre ${preguntaBase})` : q;
+    d.querySelector('form').onsubmit = e => { e.preventDefault(); const q = inp.value.trim(); if (!q) return inp.focus(); cierraMenu(); preguntaTema(ctx(q)); };
+    d.querySelector('[data-guarda]').onclick = () => { const q = inp.value.trim() || (acciones.find(a => a.q) || {}).q; if (!q) return inp.focus(); guardaPregunta(ctx(q)); cierraMenu(); };
+    if (!movil) setTimeout(() => inp.focus({ preventScroll: true }), 30);
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') { cierraMenu(); if (relacionando) { relacionando = null; pintaTema(); } } });
+  addEventListener('pointerdown', e => { if (!movil && document.querySelector('.zpop') && !e.target.closest('.zpop')) cierraMenu(); }, true);
+  function guardaPregunta(q) { const t = tema(); t.caminos = [{ tipo: 'tuya', q }].concat((t.caminos || []).filter(c => c.q !== q)).slice(0, 8); guardaTemas(); pintaTema(); toast('Guardada en «Para seguir».'); }
+  const ask = (etq, txt, q, clase) => ({ etq, txt, q, clase, fn: () => preguntaTema(q) });
+  function nodoMenu(ev, id) {
+    const t = tema(), b = t.bloques.find(x => x.id === id); if (!b) return;
+    if (relacionando && relacionando !== id) return relMenu(ev, relacionando, id);
+    const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, ia = A ? A.explorar.filter(e => e.a === id || e.b === id).map(e => ask('Idea', e.q, e.q, 't-relaciona')) : [];
+    menu(ev, b.titulo, (b.texto || '').slice(0, 160) + ((b.texto || '').length > 160 ? '…' : ''), [
+      ask('Profundiza', 'Más sobre esto', 'Profundiza en: ' + b.titulo, 't-profundiza'),
+      ...ia.slice(0, 2),
+      { etq: 'Relaciona', txt: 'Relacionarla con otra pieza', clase: 't-relaciona', fn: () => { relacionando = id; pintaTema(); } },
+      ask('Contrasta', '¿Hay otra versión de esto?', '¿Hay otra versión o datos que contradigan «' + b.titulo + '»?', 't-contrasta'),
+      { etq: '', txt: 'Ver la pieza en tu composición', fn: () => irAPieza(id) }
+    ], '«' + b.titulo + '»');
+  }
+  function relMenu(ev, a, c) {
+    const t = tema(), A = t.bloques.find(x => x.id === a), C = t.bloques.find(x => x.id === c); relacionando = null;
+    menu(ev, `«${A.titulo}» y «${C.titulo}»`, '¿Cómo se relacionan? Elige o pregúntale a la IA.', [
+      ...Object.keys(REL).map(k => ({ etq: 'La primera', txt: REL[k] + ' la segunda', fn: () => aceptaRel(t, { a, b: c, tipo: k, porque: '' }) })),
+      ask('Investiga', '¿Qué relación hay entre las dos?', `¿Qué relación hay entre «${A.titulo}» y «${C.titulo}»?`, 't-relaciona')
+    ], `«${A.titulo}» y «${C.titulo}»`);
+    pintaTema();
+  }
+  function irAPieza(id) { abiertos.add(id); vistaComp = 'apartados'; if (movil) vistaTema = 'componer'; pintaTema(); setTimeout(() => { const el = document.querySelector(`[data-bid="${id}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
+  function relEdgeMenu(ev, r, propuesta) {
+    const t = tema(), A = t.bloques.find(x => x.id === r.a), B = t.bloques.find(x => x.id === r.b);
+    menu(ev, `«${A.titulo}» ${REL[r.tipo] || r.tipo} «${B.titulo}»`, r.porque || (propuesta ? 'La propone la IA. ¿Te encaja?' : ''), propuesta ? [
+      { etq: '', txt: 'Sí, relacionarlas', clase: 'pri', fn: () => aceptaRel(t, r) },
+      ask('Investiga', '¿Por qué estarían relacionadas?', `¿Por qué «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-relaciona')
+    ] : [
+      ask('Investiga', '¿Por qué?', `¿Por qué «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-profundiza'),
+      ask('Contrasta', '¿Hay quien lo discuta?', `¿Hay quien discuta que «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-contrasta'),
+      { etq: '', txt: 'Quitar esta relación', fn: () => { A.rel = (A.rel || []).filter(x => x.con !== r.b); guardaTemas(); pintaTema(); } }
+    ], `la relación entre «${A.titulo}» y «${B.titulo}»`);
+  }
   function dibujaConexiones(t) {
-    const box = $('#cx'); if (!box) return;
-    const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, W = box.clientWidth, n = t.bloques.length, H = Math.max(320, Math.min(560, W * (movil ? 1.15 : .7)));
-    box.style.height = H + 'px';
-    const cx = W / 2, cy = H / 2, rx = W / 2 - (movil ? 62 : 90), ry = H / 2 - 46, pos = {};
+    const stage = $('#zs'), inner = $('#zsin'); if (!stage) return;
+    const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, n = t.bloques.length;
+    const R = Math.max(210, n * 44), W = 2 * R + 230, H = 2 * R * .8 + 200, cx = W / 2, cy = H / 2, rx = R, ry = R * .8, pos = {};
     t.bloques.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; pos[b.id] = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
     const conf = relConf(t), prop = A ? A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))) : [];
-    const activo = id => !selNodo || id === selNodo;
+    const activo = id => !selNodo || id === selNodo, curva = (p1, p2) => { const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2; return [mx + (cy - my) * .18, my + (mx - cx) * .18]; };
     let svg = `<svg width="${W}" height="${H}" class="cx-svg">`;
-    t.bloques.forEach(b => { svg += `<line x1="${cx}" y1="${cy}" x2="${pos[b.id][0]}" y2="${pos[b.id][1]}" stroke="#D9D6CC" stroke-width="1.5"/>`; });
-    const linea = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const on = activo(r.a) || activo(r.b), mx = (p1[0] + p2[0]) / 2 + (cy - (p1[1] + p2[1]) / 2) * .15, my = (p1[1] + p2[1]) / 2 + ((p1[0] + p2[0]) / 2 - cx) * .15; return `<path d="M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}" fill="none" stroke="${tipo === 'conf' ? '#C8102E' : '#141414'}" stroke-width="${tipo === 'conf' ? 3 : 2}" ${tipo === 'conf' ? '' : 'stroke-dasharray="6 6"'} opacity="${on ? 1 : .15}"/>`; };
-    conf.forEach((r, i) => svg += linea(r, i, 'conf')); prop.forEach((r, i) => svg += linea(r, i, 'prop'));
-    svg += '</svg>';
-    let html = `<div class="cx-centro" style="left:${cx}px;top:${cy}px">${esc(t.titulo || 'Tu tema')}</div>`;
-    const etq = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const on = activo(r.a) || activo(r.b); if (!on || (movil && !selNodo)) return ''; const x = (p1[0] + p2[0]) / 2 + (cy - (p1[1] + p2[1]) / 2) * .075, y = (p1[1] + p2[1]) / 2 + ((p1[0] + p2[0]) / 2 - cx) * .075; return tipo === 'conf' ? `<span class="cx-e" style="left:${x}px;top:${y}px">${esc(REL[r.tipo] || r.tipo)}</span>` : `<button class="cx-e p" style="left:${x}px;top:${y}px" data-acepta="${i}">¿${esc(REL[r.tipo])}?</button>`; };
+    t.bloques.forEach(b => { svg += `<line x1="${cx}" y1="${cy}" x2="${pos[b.id][0]}" y2="${pos[b.id][1]}" class="cx-radio"/>`; });
+    const linea = (r, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [mx, my] = curva(p1, p2), on = activo(r.a) || activo(r.b); return `<path d="M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}" class="cx-l ${tipo}${on ? '' : ' off'}"/>`; };
+    conf.forEach(r => svg += linea(r, 'conf')); prop.forEach(r => svg += linea(r, 'prop')); svg += '</svg>';
+    let html = `<button class="cx-centro" style="left:${cx}px;top:${cy}px">${esc(t.titulo || 'Tu tema')}</button>`;
+    const etq = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [qx, qy] = curva(p1, p2), x = (p1[0] + 2 * qx + p2[0]) / 4, y = (p1[1] + 2 * qy + p2[1]) / 4, on = selNodo && (r.a === selNodo || r.b === selNodo); if (selNodo && !on) return ''; return `<button class="cx-e ${tipo}${on ? ' on' : ''}" style="left:${x}px;top:${y}px" data-${tipo}="${i}">${tipo === 'prop' ? '¿' + esc(REL[r.tipo]) + '?' : esc(REL[r.tipo] || r.tipo)}</button>`; };
     conf.forEach((r, i) => html += etq(r, i, 'conf')); prop.forEach((r, i) => html += etq(r, i, 'prop'));
-    t.bloques.forEach((b, i) => { html += `<button class="cx-n${selNodo === b.id ? ' sel' : ''}${activo(b.id) ? '' : ' apagado'}" data-nodo="${b.id}" style="left:${pos[b.id][0]}px;top:${pos[b.id][1]}px;--c:${['#C8102E', '#141414', '#E4FF1A', '#4C6FA8', '#8A6A4A', '#1B7A3A', '#9B3FB0'][Math.max(0, secsDe(t).findIndex(s => s[0] === b.sec)) % 7]}">${esc(b.titulo)}</button>`; });
-    box.innerHTML = svg + html;
-    box.querySelectorAll('[data-nodo]').forEach(e => e.onclick = () => { selNodo = selNodo === e.dataset.nodo ? null : e.dataset.nodo; pintaTema(); });
-    box.querySelectorAll('[data-acepta]').forEach(e => e.onclick = () => aceptaRel(t, prop[+e.dataset.acepta]));
+    const colores = ['#3E5C76', '#8C5E3C', '#5B7F5A', '#7A5C8C', '#A0523D', '#4E7C86', '#8A7A3A'];
+    t.bloques.forEach(b => { html += `<button class="cx-n${selNodo === b.id ? ' sel' : ''}${activo(b.id) ? '' : ' apagado'}${relacionando === b.id ? ' origen' : ''}" data-nodo="${b.id}" style="left:${pos[b.id][0]}px;top:${pos[b.id][1]}px;--c:${colores[Math.max(0, secsDe(t).findIndex(s => s[0] === b.sec)) % 7]}">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b></button>`; });
+    inner.innerHTML = svg + html;
+    zoomer(stage, inner, W, H, 'cx:' + t.id, movil ? .62 : .75);
+    inner.querySelectorAll('[data-nodo]').forEach(e => e.onclick = ev => { const id = e.dataset.nodo; if (relacionando) return nodoMenu(ev, id); selNodo = id; pintaTema(); nodoMenu(ev, id); });
+    inner.querySelectorAll('[data-prop]').forEach(e => e.onclick = ev => relEdgeMenu(ev, prop[+e.dataset.prop], true));
+    inner.querySelectorAll('[data-conf]').forEach(e => e.onclick = ev => relEdgeMenu(ev, conf[+e.dataset.conf], false));
+    inner.querySelector('.cx-centro').onclick = ev => { selNodo = null; pintaTema(); menu(ev, t.titulo || 'Tu tema', `${n} piezas, ${conf.length} relaciones hechas por ti.`, [ask('Amplía', '¿Qué me falta por saber?', '¿Qué me falta por saber de este tema?', 't-amplia'), ask('Relaciona', '¿Con qué otros temas conecta?', '¿Con qué otros temas o épocas conecta esto?', 't-relaciona')], 'este tema'); };
   }
-
-  const TIPOC = { profundiza: 'Profundiza', relaciona: 'Relaciona', amplia: 'Amplía', contrasta: 'Contrasta' };
+  function dibujaTiempo(t) {
+    const stage = $('#zs'), inner = $('#zsin'); if (!stage) return;
+    const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const bs = t.bloques.filter(b => b.fecha && !isNaN(Date.parse(b.fecha))).sort((x, y) => x.fecha.localeCompare(y.fecha));
+    if (!bs.length) { inner.innerHTML = '<p class="tv-vacio" style="padding:30px">Ninguna pieza tiene fecha todavía. Pregunta «¿cuándo pasó…?» desde las piezas de abajo.</p>'; zoomer(stage, inner, 600, 200, 'tx:' + t.id); return; }
+    const d0 = new Date(bs[0].fecha), d1 = new Date(bs[bs.length - 1].fecha);
+    const ini = new Date(d0.getFullYear(), d0.getMonth() - 2, 1), fin = new Date(d1.getFullYear(), d1.getMonth() + 3, 1), dias = (fin - ini) / 864e5;
+    const W = Math.max(900, Math.min(8000, bs.length * 240 + 240)), X = d => 120 + (new Date(d) - ini) / 864e5 * (W - 240) / dias;
+    const CW = 200, carriles = []; const coloc = bs.map(b => { const x = X(b.fecha); let l = 0; while ((carriles[l] || -1e9) > x - CW / 2 - 14) l++; carriles[l] = x + CW / 2; return { b, x, l }; });
+    const nl = Math.max(1, carriles.length), H = 140 + nl * 2 * 0 + Math.ceil(nl / 2) * 2 * 150 + 60, eje = H / 2;
+    let h = `<div class="tx-eje" style="top:${eje}px;width:${W}px"></div>`;
+    for (let y = ini.getFullYear(); y <= fin.getFullYear(); y++) {
+      let xa = X(new Date(y, 0, 1)); if (y === ini.getFullYear() && xa < 60) xa = 60; if (xa >= 60 && xa <= W - 40) h += `<button class="tx-anio${selAnio === String(y) ? ' sel' : ''}" data-anio="${y}" style="left:${xa}px;top:${eje}px">${y}</button>`;
+      for (let m = 1; m < 12; m++) { const xm = X(new Date(y, m, 1)); if (xm > 60 && xm < W - 40) h += `<button class="tx-mes" data-mes="${y}-${m}" style="left:${xm}px;top:${eje}px">${M[m].slice(0, 3)}</button>`; }
+    }
+    for (let i = 1; i < bs.length; i++) { const g = (Date.parse(bs[i].fecha) - Date.parse(bs[i - 1].fecha)) / 864e5; if (g > 45) { const xa = X(bs[i - 1].fecha), xb = X(bs[i].fecha); h += `<button class="tx-gap" data-gap="${i}" style="left:${xa + 8}px;width:${Math.max(16, xb - xa - 16)}px;top:${eje}px" title="Hueco"><span>${g > 400 ? Math.round(g / 365) + ' años' : Math.round(g / 30) + ' meses'} sin piezas</span></button>`; } }
+    coloc.forEach(({ b, x, l }) => {
+      const arriba = l % 2 === 0, nivel = Math.floor(l / 2), y = arriba ? eje - 70 - nivel * 150 : eje + 70 + nivel * 150;
+      const fueraAnio = selAnio && !b.fecha.startsWith(selAnio);
+      h += `<span class="tx-tallo" style="left:${x}px;top:${Math.min(y, eje)}px;height:${Math.abs(y - eje)}px"></span><span class="tx-punto" style="left:${x}px;top:${eje}px"></span>
+<button class="tx-card ${arriba ? 'ar' : 'ab'}${fueraAnio ? ' apagado' : ''}" data-nodo="${b.id}" style="left:${x}px;top:${y}px;width:${CW}px">${b.foto ? phHTML(b.foto, '') : ''}<i>${new Date(b.fecha).getDate()} ${M[new Date(b.fecha).getMonth()].slice(0, 3)} ${new Date(b.fecha).getFullYear()}</i><b>${esc(b.titulo)}</b></button>`;
+    });
+    inner.innerHTML = h;
+    zoomer(stage, inner, W, H, 'tx:' + t.id, movil ? .62 : .85);
+    const tit = t.titulo || 'este tema';
+    inner.querySelectorAll('[data-nodo]').forEach(e => e.onclick = ev => nodoMenu(ev, e.dataset.nodo));
+    inner.querySelectorAll('[data-anio]').forEach(e => e.onclick = ev => { const y = e.dataset.anio, n = bs.filter(b => b.fecha.startsWith(y)).length; menu(ev, y, n ? `Tienes ${n} pieza${n > 1 ? 's' : ''} de ${y}.` : `Aún no tienes nada de ${y}.`, [
+      ask('Investiga', `¿Qué pasó en ${y}?`, `¿Qué pasó en ${y} en relación con ${tit}?`, 't-profundiza'),
+      ask('Relaciona', `¿Qué venía de antes de ${y}?`, `¿Qué antecedentes de ${tit} había antes de ${y}?`, 't-relaciona'),
+      ask('Amplía', `¿Qué más pasaba en el mundo en ${y}?`, `¿Qué otros hechos de ${y} ayudan a entender ${tit}?`, 't-amplia'),
+      { etq: '', txt: selAnio === y ? 'Ver todos los años' : `Resaltar lo de ${y}`, fn: () => { selAnio = selAnio === y ? null : y; pintaTema(); } }
+    ], 'el año ' + y); });
+    inner.querySelectorAll('[data-mes]').forEach(e => e.onclick = ev => { const [y, m] = e.dataset.mes.split('-'), nom = M[+m] + ' de ' + y; menu(ev, nom[0].toUpperCase() + nom.slice(1), '', [
+      ask('Investiga', `¿Qué pasó en ${nom}?`, `¿Qué pasó en ${nom} en relación con ${tit}?`, 't-profundiza'),
+      ask('Relaciona', `¿Qué se decía entonces?`, `¿Qué se decía en ${nom} sobre ${tit}?`, 't-relaciona')
+    ], nom); });
+    inner.querySelectorAll('[data-gap]').forEach(e => e.onclick = ev => { const i = +e.dataset.gap, a = bs[i - 1], b = bs[i]; menu(ev, 'Un hueco en tu línea', `Entre «${a.titulo}» y «${b.titulo}» no tienes nada.`, [
+      ask('Investiga', '¿Qué pasó entre medias?', `¿Qué pasó entre «${a.titulo}» y «${b.titulo}»?`, 't-profundiza'),
+      ask('Relaciona', '¿Cómo se llegó de una a otra?', `¿Cómo se pasó de «${a.titulo}» a «${b.titulo}»?`, 't-relaciona')
+    ], 'ese periodo'); });
+  }
+  function causaMenu(ev, a, b) {
+    const t = tema(), A = t.bloques.find(x => x.id === a), B = t.bloques.find(x => x.id === b); if (!A || !B) return;
+    menu(ev, `De «${A.titulo}» a «${B.titulo}»`, '', [
+      ask('Contrasta', '¿Seguro que una lleva a la otra?', `¿Es seguro que «${A.titulo}» llevó a «${B.titulo}»? ¿Qué otras causas hay?`, 't-contrasta'),
+      ask('Investiga', '¿Qué pasó entre medias?', `¿Qué pasó entre «${A.titulo}» y «${B.titulo}»?`, 't-profundiza')
+    ], 'ese paso');
+  }
+  const TIPOC = { tuya: 'Tu pregunta', profundiza: 'Profundiza', relaciona: 'Relaciona', amplia: 'Amplía', contrasta: 'Contrasta' };
   let abiertos = new Set();
   function pintaTema() {
     const t = tema(), V = $('#temaV'); if (!t || V.hidden) return;
@@ -1786,6 +1918,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
     bindTema(V); pinta();
     if (vistaComp === 'conexiones' && t.bloques.length >= 2) dibujaConexiones(t);
+    if (vistaComp === 'tiempo' && t.bloques.length >= 2) dibujaTiempo(t);
     if (vistaComp !== 'apartados') analizaTema(t);
   }
   function bindTema(V) {
@@ -1805,9 +1938,10 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     V.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
     V.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     V.querySelectorAll('[data-vercomo]').forEach(b => b.onclick = () => verComo(b.dataset.vercomo));
-    V.querySelectorAll('[data-vista2]').forEach(b => b.onclick = () => { if (tema()) delete tema().analisisFalla; vistaComp = b.dataset.vista2; selNodo = null; if (movil) vistaTema = 'componer'; pintaTema(); });
-    V.querySelectorAll('.vx [data-nodo]').forEach(b => { if (!b.closest('#cx')) b.onclick = () => { abiertos.add(b.dataset.nodo); vistaComp = 'apartados'; pintaTema(); setTimeout(() => { const el = V.querySelector(`[data-bid="${b.dataset.nodo}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }; });
-    V.querySelectorAll('.vx-prop [data-acepta]').forEach(b => b.onclick = () => { const A = t.analisis, conf = relConf(t), prop = A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))); aceptaRel(t, prop[+b.dataset.acepta]); });
+    V.querySelectorAll('[data-vista2]').forEach(b => b.onclick = () => { if (tema()) delete tema().analisisFalla; relacionando = null; selAnio = null; cierraMenu(); vistaComp = b.dataset.vista2; selNodo = null; if (movil) vistaTema = 'componer'; pintaTema(); });
+    V.querySelectorAll('.cz [data-nodo]').forEach(b => b.onclick = ev => nodoMenu(ev, b.dataset.nodo));
+    V.querySelectorAll('[data-paso]').forEach(b => b.onclick = ev => { const [a, c] = b.dataset.paso.split(','); causaMenu(ev, a, c); });
+    V.querySelectorAll('[data-cancela]').forEach(b => b.onclick = () => { relacionando = null; pintaTema(); });
     V.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { const k = b.dataset.abre; abiertos.has(k) ? abiertos.delete(k) : abiertos.add(k); pintaTema(); });
   }
 
