@@ -390,6 +390,71 @@ article.hoy-c{cursor:default}
 .pv-sk{display:flex;flex-direction:column;gap:10px;margin:10px 0 24px}.pv-sk i{height:16px;background:linear-gradient(100deg,#E6E3DA 30%,#F4F2EC 50%,#E6E3DA 70%);background-size:220% 100%;animation:brillo 1.4s linear infinite}.pv-sk i.c{width:60%}.pv-sk i.f{height:300px}
 .cargando-pv .pv-h1{opacity:.35}
 @media (max-width:760px){.pv{padding:18px 16px 60px}.pv-h1{font-size:54px}.pv-entr{font-size:19px}.pv-grid{grid-template-columns:minmax(0,1fr);gap:0}.pv-side{border-left:0;padding-left:0}.pv-foto .ph{height:220px}.pv-lentes{grid-template-columns:1fr 1fr}.pv-rel{padding:20px 16px}.pv-rel h2{font-size:36px}}
+/* ---------- casa: tus temas ---------- */
+.casa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"nt bol" "tl bol" "tl est" "tl ej";gap:26px 30px;max-width:1240px;margin:0 auto;align-items:start}
+.arranque.nt{grid-area:nt}
+.modo{display:flex;gap:8px;flex-wrap:wrap}.modo label{cursor:pointer}.modo input{position:absolute;opacity:0}.modo span{display:inline-block;border:2px solid var(--ink);padding:8px 12px;font-weight:700;font-size:14.5px}.modo input:checked+span{background:var(--ink);color:var(--fluo)}.modo input:focus-visible+span{outline:3px solid var(--fluo)}
+.temas-l{grid-area:tl}.temas-l h2{margin:0 0 14px;font-size:34px;line-height:.9;font-weight:860;font-stretch:62%;color:#FFF8E8;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tc{position:relative;background:var(--white);border:0;padding:14px 16px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 18px rgba(0,0,0,.3);font:inherit;color:inherit;transition:transform .15s;border-top:6px solid var(--ink)}
+.tc:nth-child(odd){transform:rotate(-.8deg)}.tc:nth-child(even){transform:rotate(.7deg)}.tc:hover{transform:translateY(-3px)}
+.tc-m{font-size:12px;font-weight:700;color:var(--hilo)}.tc b{font-size:26px;line-height:.95;font-weight:840;font-stretch:66%}
+.tc-p{display:flex;gap:3px}.tc-p i{flex:1;height:7px;background:#E1DFD7}.tc-p i.on{background:var(--hilo)}
+.tc-d{font-size:13px;color:var(--grey)}.tc-n{align-self:flex-start;background:var(--fluo);font-size:12px;font-weight:800;padding:3px 8px}
+.tl-v{color:#FFF8E8;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.casa-bol{grid-area:bol}.estilo{grid-area:est}.casa-ej{grid-area:ej}
+.cb-l{display:flex;flex-direction:column;gap:8px}.cb{background:var(--white);border:2px solid var(--ink);padding:9px 11px;display:flex;flex-direction:column;gap:4px}.cb-de{font-size:11.5px;font-weight:700;color:var(--hilo)}.cb b{font-size:15px;line-height:1.2}.cb-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.cb-acc .b{min-height:34px;font-size:13px;padding:0 10px}.cb a{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.nivel{display:flex;gap:6px;margin-top:10px}
+.chip{border:2px solid var(--ink);background:var(--white);font:inherit;font-size:13.5px;font-weight:650;padding:6px 10px;cursor:pointer;text-align:left}.chip.on{background:var(--ink);color:var(--fluo)}
+/* ---------- un tema abierto ---------- */
+.tema-v{position:absolute;inset:0;z-index:11;background:var(--paper);overflow:hidden}
+.tv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);height:100%}
+.tv-comp{overflow:auto;padding:26px 34px 60px}
+.tv-cab{display:flex;flex-direction:column;gap:4px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.tv-m{font-size:13px;font-weight:700;color:var(--hilo)}
+.tv-tit{margin:0;font-size:clamp(40px,4.6vw,72px);line-height:.88;font-weight:860;font-stretch:60%;outline:none;text-wrap:balance}.tv-tit:empty::before{content:attr(data-ph);color:#B9B7B1}
+.tv-tit:focus{background:#FBFFD6}
+.tv-prog{display:flex;gap:4px;margin:10px 0 16px}.tv-prog a{flex:1;height:8px;background:#E1DFD7}.tv-prog a.on{background:var(--hilo)}
+.tv-sec{border-top:2px solid var(--ink);padding-top:8px;margin-bottom:20px}
+.tv-sec h2{margin:0 0 8px;font-size:26px;line-height:.95;font-weight:840;font-stretch:66%}
+.tv-b{background:var(--white);border:1.5px solid var(--line);padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.tv-b-cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tv-b-cab b{font-size:19px;line-height:1.1;font-weight:800;font-stretch:80%;outline:none}.tv-b-cab b:focus{background:#FBFFD6}
+.tv-b-cab select,.tv-r-acc select,.tv-relp select{border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:12.5px;padding:3px 4px;max-width:150px}
+.tv-b p{margin:6px 0 0;font-size:15.5px;line-height:1.5}
+.tv-b ul,.tv-r ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;line-height:1.45}.tv-b li,.tv-r li{margin-bottom:4px}
+.tv-b a,.tv-r a{font-size:12.5px;color:var(--grey)}
+.tv-rel{margin-top:8px;font-size:13.5px;background:#FFF3F4;border-left:4px solid var(--hilo);padding:5px 9px}.tv-rel i{font-style:normal;font-weight:800;color:var(--hilo)}
+.tv-relp{margin-top:8px;font-size:13.5px;border:2px dashed var(--hilo);padding:8px 10px;display:flex;flex-direction:column;gap:6px}.tv-relp-acc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tv-relp .b{min-height:32px;font-size:13px;padding:0 10px}
+.tv-b-pie{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--grey)}
+.tv-hueco{width:100%;text-align:left;border:2.5px dashed var(--line);background:transparent;padding:12px 14px;font:inherit;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tv-hueco span{font-size:16px;font-weight:650;color:var(--grey)}.tv-hueco i{font-style:normal;font-size:13px;font-weight:800;color:var(--hilo);white-space:nowrap}.tv-hueco:hover{border-color:var(--ink);background:var(--white)}
+.tv-ver{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:2px solid var(--ink);padding-top:12px;font-size:13.5px;color:var(--grey)}.tv-ver span{margin-right:4px}.tv-ver button{border:1.5px solid var(--ink);background:var(--white);font:inherit;font-size:13px;font-weight:650;padding:5px 9px;cursor:pointer}
+.tv-inv{border-left:2px solid var(--ink);background:#EDECE6;display:flex;flex-direction:column;min-height:0}
+.tv-tabs{display:flex;border-bottom:2px solid var(--ink);flex:none}.tv-tabs button{flex:1;border:0;border-right:1.5px solid var(--line);background:transparent;font:inherit;font-weight:700;padding:12px;cursor:pointer}.tv-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.tv-tabs i{font-style:normal;background:var(--fluo);color:var(--ink);padding:0 6px;margin-left:4px}
+.tv-hilo{flex:1 1 auto;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tv-q{align-self:flex-end;max-width:88%;background:var(--ink);color:var(--paper);padding:9px 12px;font-size:15px;font-weight:600}.tv-q span{display:block;font-size:11px;color:var(--fluo);font-weight:700}
+.tv-r{background:var(--white);padding:12px 14px;border:2px solid var(--ink);font-size:15px;line-height:1.5}.tv-r b{display:block;font-size:19px;line-height:1.1;font-weight:820;font-stretch:78%;margin-bottom:4px}.tv-r p{margin:0}
+.tv-r.cargando{display:flex;gap:10px;align-items:center;font-weight:650;border-style:dashed}.tv-r.err{border-color:var(--hilo)}
+.tv-r-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.tv-r-acc .b{min-height:38px;font-size:14px}
+.tv-ok{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#1B7A3A}
+.tv-vacio{color:var(--grey);font-size:15px;line-height:1.5}
+.tv-caminos{flex:none;padding:10px 18px;border-top:1.5px solid var(--line)}.tv-caminos>span{display:block;font-size:12px;font-weight:700;color:var(--grey);margin-bottom:6px}.tv-caminos>div{display:flex;flex-wrap:wrap;gap:6px}
+.tv-barra{flex:none;display:flex;gap:6px;padding:10px 18px 14px}.tv-barra input{flex:1 1 auto;border:2.5px solid var(--ink);padding:0 12px;min-height:46px;font:inherit;font-size:16px;min-width:0;background:var(--white)}.tv-barra input:focus{outline:none;box-shadow:0 0 0 3px var(--fluo)}
+.tv-fu{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:8px}.tv-fu h3{margin:8px 0 0;font-size:15px}
+.volvertema{position:fixed;left:calc(220px + 22px);bottom:22px;z-index:16;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.en-lente .barra form,.en-lente #bcomponer{display:none}
+@media (max-width:1100px){.casa{grid-template-columns:1fr;grid-template-areas:"nt" "tl" "bol" "est" "ej"}.tv{grid-template-columns:1fr 360px}}
+@media (max-width:760px){
+  .casa{grid-template-columns:minmax(0,1fr);gap:22px}
+  .tv{display:flex;flex-direction:column}
+  .tv-mtabs{display:flex;flex:none;border-bottom:2px solid var(--ink)}.tv-mtabs button{flex:1;border:0;border-right:1.5px solid var(--line);background:var(--paper);font:inherit;font-weight:700;font-size:13px;padding:10px 4px;cursor:pointer}.tv-mtabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .tv.m-componer .tv-inv{display:none}.tv.m-investigar .tv-comp,.tv.m-fuentes .tv-comp{display:none}
+  .tv-inv{flex:1;border-left:0;min-height:0}.tv-inv .tv-tabs{display:none}
+  .tv-comp{flex:1;padding:16px 16px 40px}.tv-tit{font-size:40px}
+  .tv-barra{padding:8px 10px 10px}.tv-caminos{padding:8px 10px}.tv-caminos>div{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tv-caminos .chip{white-space:nowrap;flex:none}.tv-hilo{padding:12px}
+  .volvertema{left:12px;bottom:70px}
+}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -429,7 +494,7 @@ article.hoy-c{cursor:default}
 <div class="app">
   <nav class="rail" aria-label="Tus tableros">
     <a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
-    <section class="grupo"><h2>Tus mesas</h2><ul class="hist" id="hist"></ul></section>
+    <section class="grupo"><h2>Tus temas</h2><ul class="hist" id="hist"></ul></section>
     
     <p class="nota-maq">Maqueta para probar la idea: contenido de ejemplo, sin IA detrás y con datos sin revisar. Fotos de Wikimedia Commons con licencia abierta.</p>
   </nav>
@@ -454,6 +519,7 @@ article.hoy-c{cursor:default}
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
       <div class="inicio" id="inicio" hidden></div>
       <div class="portada-v" id="portadaV" hidden></div>
+      <div class="tema-v" id="temaV" hidden></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
     <nav class="mtabs" aria-label="Cómo ver tu mesa">
@@ -937,11 +1003,14 @@ ${tablero === 'apagon' ? '<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el ce
     const a = $('#m-p'), b = $('#m-h'), c = $('#m-s'); if (a) a.textContent = n; if (b) b.textContent = hilos.length; if (c) c.textContent = pct() + '%';
     $('#ncomp').textContent = noticia.size; const nm = $('#ncompm'); if (nm) nm.textContent = noticia.size;
     const mm = $('#mmeta'); if (mm) mm.textContent = tablero === 'inicio' ? 'Empieza de cero' : `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
-    const lista = [['inicio', '+ Nueva mesa', 'Empieza de cero']].concat(nuevaT ? [['nueva', nuevaT, 'Tu mesa · ' + (tablero === 'nueva' ? n : '') + ' piezas']] : []).concat([['apagon', 'El apagón del 28 de abril', 'Mesa de ejemplo']]);
-    $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
-    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; if (k === tablero) return; if (k === 'inicio') inicio(); else if (k === 'apagon') cargar('apagon'); else cargar('nueva', null, true); });
+    const lista = [['casa', '+ Abrir un tema', 'Tus temas y tu bolsillo']].concat(temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => ['t:' + t.id, t.titulo || 'Sin título', `${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · responde ${cubiertas(t)} de ${secsDe(t).length}`])).concat([['apagon', 'El apagón del 28 de abril', 'Tema de ejemplo']]);
+    const actual = temaAct ? 't:' + temaAct : tablero === 'apagon' ? 'apagon' : !temaAct && tablero === 'inicio' ? 'casa' : '';
+    $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === actual}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; volverBtn(false); if (k === 'casa') casa(); else if (k === 'apagon') { desdeTema = false; temaAct = null; cargar('apagon'); } else abreTema(k.slice(2)); });
     if ($('#cinta') && !cfuera) cinta();
-    const mt = $('.mtop .mt b'); if (mt) mt.textContent = tablero === 'inicio' ? 'Nueva mesa' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
+    const mt = $('.mtop .mt b'); if (mt) mt.textContent = temaAct && tema() ? (tema().titulo || 'Tu tema') : tablero === 'inicio' ? 'Tus temas' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
+    if (mm && temaAct && tema() && !desdeTema) mm.textContent = `${tema().bloques.length} piezas · responde ${cubiertas(tema())} de ${secsDe(tema()).length}`;
+    if (mm && tablero === 'inicio' && !temaAct) mm.textContent = `${temas.length} temas abiertos`;
     document.querySelectorAll('[data-lente]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lente === lente));
     document.querySelectorAll('[data-lentem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lentem === lente));
   }
@@ -1149,7 +1218,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   }
   // ---------- guardar tu mesa en este navegador ----------
   function guardar() {
-    if (tablero !== 'nueva') return;
+    if (tablero !== 'nueva' || desdeTema) return;
     try { const fotos = {}; Object.keys(IMGS).filter(k => k.startsWith('ia_')).forEach(k => fotos[k] = IMGS[k]); localStorage.setItem('aa_mesa', JSON.stringify({ nuevaT, entradillaN, piezas, hilos, libre, noticia: [...noticia], rellenos: [...rellenos], huecosIA, fotos })); } catch (e) {}
   }
   function recupera() {
@@ -1214,9 +1283,9 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
   }
 
   // ---------- cargar una mesa ----------
-  function limpiaMesa() { const pv0 = $('#portadaV'); if (pv0) { pv0.hidden = true; pv0.innerHTML = ''; } const pv = $('#poca'); if (pv) pv.remove(); const fx = $('#iafallo'); if (fx) fx.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
+  function limpiaMesa() { const tv0 = $('#temaV'); if (tv0) tv0.hidden = true; const vb0 = $('#volvertema'); if (vb0) vb0.remove(); const pv0 = $('#portadaV'); if (pv0) { pv0.hidden = true; pv0.innerHTML = ''; } const pv = $('#poca'); if (pv) pv.remove(); const fx = $('#iafallo'); if (fx) fx.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
   function cargar(t, semilla, volver) {
-    $('#inicio').hidden = true; document.body.classList.remove('en-inicio');
+    $('#inicio').hidden = true; document.body.classList.remove('en-inicio', 'en-casa', 'en-tema'); if (!desdeTema) temaAct = null;
     if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'portada'; disponer(); avisoSinIA(); return; }
     if (tablero === 'nueva' && t !== 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     limpiaMesa(); tablero = t; lente = 'portada'; rellenos = new Set(); entradillaN = '';
@@ -1310,7 +1379,8 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
   function pintaBolsillo() {
     const n = bolsillo().length; document.querySelectorAll('.nbol').forEach(e => e.textContent = n);
     if (panel === 'bol') abreBolsillo();
-    if (tablero === 'inicio' && !$('#inicio').hidden) { const c = $('#inicio .in-bloque.bolsillo'); if (c) { c.outerHTML = bolsilloInicioHTML(); bindBolInicio(); } }
+    if (tablero === 'inicio' && !$('#inicio').hidden && !temaAct && document.body.classList.contains('en-casa')) casa();
+    else if (temaAct && !$('#temaV').hidden) pintaTema();
   }
   const hace = f => { const m = Math.round((Date.now() - Date.parse(f)) / 6e4); return isNaN(m) ? '' : m < 60 ? 'hace ' + Math.max(1, m) + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; };
   const redDe = r => /x\.com|twitter\.com/.test(r.url || '') ? 'X' : /instagram\.com/.test(r.url || '') ? 'Instagram' : /tiktok\.com/.test(r.url || '') ? 'TikTok' : /youtube\.com|youtu\.be/.test(r.url || '') ? 'YouTube' : '';
@@ -1320,13 +1390,13 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
 <label class="rec-sel"><input type="checkbox" data-selrec="${esc(r.id)}" ${selBol.has(r.id) ? 'checked' : ''}><span class="sr">Seleccionar</span></label>
 ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
 <div class="rec-tx"><span class="rec-de">${esc(red || r.de || 'Recorte')} · ${hace(r.cuando)}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span class="rec-t">«${esc(r.t.slice(0, 180))}${r.t.length > 180 ? '…' : ''}»</span>` : ''}
-<div class="rec-acc">${tablero !== 'inicio' ? `<button class="b dark" data-clavarec="${esc(r.id)}">Clavar en esta mesa</button>` : ''}<button class="b" data-mesarec="${esc(r.id)}">Empezar mesa</button><button class="rec-x" data-borrarec="${esc(r.id)}" aria-label="Quitar del bolsillo">Quitar</button></div></div></article>`;
+<div class="rec-acc">${temaAct && !desdeTema ? `<button class="b dark" data-llevarec="${esc(r.id)}">Traer a este tema</button>` : tablero !== 'inicio' ? `<button class="b dark" data-clavarec="${esc(r.id)}">Clavar en esta mesa</button>` : (encaja(r) ? `<button class="b dark" data-llevarec2="${esc(r.id)}" data-a="${encaja(r).id}">→ ${esc((encaja(r).titulo || 'tema').slice(0, 24))}</button>` : '')}<button class="b" data-mesarec="${esc(r.id)}">Tema nuevo</button><button class="rec-x" data-borrarec="${esc(r.id)}" aria-label="Quitar del bolsillo">Quitar</button></div></div></article>`;
   }
   function abreBolsillo() {
     panel = 'bol'; const P = $('#panel'), l = bolsillo();
     P.innerHTML = `<div class="cab"><h2>Tu bolsillo · ${l.length}</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo">
-<p class="bol-intro">${movil ? 'Comparte cualquier post o noticia con and also desde el botón de compartir y aparece aquí.' : 'Arrastra un recorte a la mesa para clavarlo, o elige varios y relaciónalos en una mesa nueva.'}</p>
-${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.size} recortes en una mesa nueva</button>` : ''}
+<p class="bol-intro">${movil ? 'Comparte cualquier post o noticia con and also desde el botón de compartir y aparece aquí.' : 'Lleva cada recorte al tema donde encaja, o marca varios y relaciónalos en un tema nuevo.'}</p>
+${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.size} recortes en un tema nuevo</button>` : ''}
 <div class="recs">${l.length ? l.map(recorteHTML).join('') : '<div class="bol-vacio"><b>Tu bolsillo está vacío</b><span>Mientras lees en cualquier web, selecciona un texto y pulsa «+ and also», o usa el botón de marcadores. En el móvil, comparte con and also.</span></div>'}</div>
 <div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión (prueba)</a></div></div>`;
     P.classList.add('abierto'); ajusta();
@@ -1336,8 +1406,10 @@ ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.siz
   function bindRecortes(root) {
     root.querySelectorAll('[data-selrec]').forEach(c => c.onchange = () => { c.checked ? selBol.add(c.dataset.selrec) : selBol.delete(c.dataset.selrec); if (panel === 'bol') abreBolsillo(); });
     root.querySelectorAll('[data-clavarec]').forEach(b => b.onclick = () => clavarRecorte(rec(b.dataset.clavarec)));
-    root.querySelectorAll('[data-mesarec]').forEach(b => b.onclick = () => mesaDeRecortes([rec(b.dataset.mesarec)]));
-    root.querySelectorAll('[data-relrec]').forEach(b => b.onclick = () => { mesaDeRecortes([...selBol].map(rec).filter(Boolean)); selBol = new Set(); });
+    root.querySelectorAll('[data-llevarec]').forEach(b => b.onclick = () => { cierraPanel(); llevaRecorte(b.dataset.llevarec, temaAct); });
+    root.querySelectorAll('[data-llevarec2]').forEach(b => b.onclick = () => { cierraPanel(); llevaRecorte(b.dataset.llevarec2, b.dataset.a); });
+    root.querySelectorAll('[data-mesarec]').forEach(b => b.onclick = () => { const r = rec(b.dataset.mesarec); if (!r) return; cierraPanel(); const t = nuevoTema((r.titulo || r.t || 'Tema nuevo').slice(0, 70), 'noticia', true); llevaRecorte(r.id, t.id); });
+    root.querySelectorAll('[data-relrec]').forEach(b => b.onclick = () => { const rs = [...selBol].map(rec).filter(Boolean); selBol = new Set(); if (!rs.length) return; cierraPanel(); const t = nuevoTema('', 'noticia', true); rs.forEach(r => t.fuentes.push(r.id)); guardaTemas(); preguntaTema('¿Qué tienen en común estos recortes y cómo se relacionan?', { recorte: rs.map(r => (r.titulo ? r.titulo + '. ' : '') + (r.t || r.desc || '') + (r.url ? ' (' + r.url + ')' : '')).join(' | ') }); });
     root.querySelectorAll('[data-borrarec]').forEach(b => b.onclick = () => borraRecorte(b.dataset.borrarec));
     root.querySelectorAll('[data-rec]').forEach(a => a.ondragstart = e => { e.dataTransfer.setData('text/aa-recorte', a.dataset.rec); e.dataTransfer.effectAllowed = 'copy'; });
   }
@@ -1357,7 +1429,7 @@ ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.siz
     return Object.assign(base, { tipo: 'recorte', foto: fk || undefined, med: r.de || 'Recorte', tit: (r.titulo || r.t || '').slice(0, 80), txt: r.t && r.titulo ? r.t.slice(0, 120) : '' });
   }
   function clavarRecorte(r, xy) {
-    if (!r) return; if (tablero === 'inicio') { mesaDeRecortes([r]); return; }
+    if (!r) return; if (temaAct && !desdeTema) { llevaRecorte(r.id, temaAct); return; } if (tablero === 'inicio') { const t = nuevoTema((r.titulo || r.t || 'Tema nuevo').slice(0, 70), 'noticia', true); llevaRecorte(r.id, t.id); return; }
     const id = 'r' + Date.now().toString(36); libre[id] = (xy || slotLibre()).concat([((Date.now() % 7) - 3) * .6]);
     lente = 'libre'; clavar(id, piezaDeRecorte(r)); setTimeout(disponer, 30);
     toast('Clavado en tu mesa.');
@@ -1386,7 +1458,8 @@ ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.siz
     document.querySelectorAll('#inicio [data-bo]').forEach(b => b.onclick = () => mesaDeRecortes([rec(b.dataset.bo)].filter(Boolean)));
     document.querySelectorAll('#inicio [data-verbol]').forEach(b => b.onclick = abreBolsillo);
   }
-  function inicio() {
+  function inicio() { casa(); }
+  function inicioViejo() {
     if (tablero === 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     limpiaMesa(); tablero = 'inicio'; document.body.classList.add('en-inicio'); meta(); avisoSinIA();
     const bo = bolsillo();
@@ -1418,6 +1491,188 @@ ${bolsilloInicioHTML()}
     history.replaceState(null, '', location.pathname);
   }
 
+  // =====================================================================
+  //  TUS TEMAS: cuadernos vivos que compones con el tiempo
+  // =====================================================================
+  const SEC_NOT = [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué ha pasado', '¿Por qué ha pasado?'], ['partes', 'Qué dice cada parte', '¿Qué dice cada parte?'], ['afecta', 'A quién afecta', '¿A quién afecta y cómo?'], ['antes', 'Antecedentes', '¿Qué pasó antes que explique esto?'], ['nosabe', 'Qué no se sabe', '¿Qué no se sabe todavía?'], ['viene', 'Qué viene ahora', '¿Qué puede pasar ahora?']];
+  const SEC_EST = [['conceptos', 'Conceptos clave', '¿Cuáles son los conceptos clave?'], ['autores', 'Autores y corrientes', '¿Qué autores y corrientes hay?'], ['crono', 'Cronología', '¿Cómo evolucionó en el tiempo?'], ['ejemplos', 'Ejemplos y casos', '¿Qué ejemplos lo explican?'], ['relaciones', 'Cómo se relacionan las ideas', '¿Cómo se relacionan estas ideas?'], ['dudas', 'Dudas', '¿Qué suele confundirse aquí?'], ['examen', 'Preguntas de examen', '¿Qué preguntaría un examen?']];
+  const secsDe = t => t.modo === 'estudio' ? SEC_EST : SEC_NOT;
+  const REL = { explica: 'explica', contradice: 'contradice', consecuencia: 'es consecuencia de', amplia: 'amplía', ejemplo: 'es un ejemplo de' };
+  const FORMAS = [['esquemas', 'Esquemas y puntos'], ['historias', 'Historias y ejemplos'], ['cronologias', 'Cronologías'], ['datos', 'Datos y cifras'], ['preguntas', 'Preguntas para repasar'], ['debate', 'Las posturas enfrentadas']];
+  let temas = [], temaAct = null, vistaTema = 'investigar', desdeTema = false, preguntando = false;
+  const leeJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+  let estilo = leeJ('aa_estilo', { formas: ['esquemas'], nivel: 'medio' });
+  const guardaTemas = () => { try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {} };
+  const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const tema = () => temas.find(t => t.id === temaAct);
+  const cubiertas = t => secsDe(t).filter(([k]) => t.bloques.some(b => b.sec === k)).length;
+  function cargaTemas() {
+    temas = leeJ('aa_temas', []);
+    if (!temas.length) { // la mesa que ya tenías pasa a ser tu primer tema
+      const g = leeJ('aa_mesa', null);
+      if (g && g.piezas) {
+        const mapa = { hechos: 'pasa', datos: 'pasa', partes: 'partes', contexto: 'porque', circula: 'partes' };
+        const bloques = Object.keys(g.piezas).filter(k => k !== 'titulo' && k !== 'origen').map(k => { const p = g.piezas[k]; return { id: nid('b'), sec: (p.sab && p.sab[1] === 'abierto') ? 'nosabe' : (mapa[(p.sab || [])[0]] || 'pasa'), titulo: p.titulo, texto: p.det || '', puntos: [], fuentes: p.fuentes || [], cuando: new Date().toISOString(), de: 'mesa' }; });
+        temas.push({ id: nid('t'), titulo: g.nuevaT || 'Mi primer tema', modo: 'noticia', creado: new Date().toISOString(), actualizado: new Date().toISOString(), bloques, hilo: [], caminos: [], fuentes: [], origen: (g.piezas.origen && g.piezas.origen.texto) || '' });
+        guardaTemas();
+      }
+    }
+  }
+  function estiloTxt() { const f = estilo.formas.map(k => (FORMAS.find(x => x[0] === k) || [0, k])[1].toLowerCase()); return `prefiere entender con ${f.join(', ') || 'explicaciones claras'}; nivel ${estilo.nivel}`; }
+  function resumenTema(t) { return secsDe(t).map(([k, n]) => { const bs = t.bloques.filter(b => b.sec === k); return `${n}: ${bs.length ? bs.map(b => `[${b.id}] ${b.titulo}`).join(' · ') : '(vacío)'}`; }).join('\n'); }
+
+  // ---------- la IA dentro de un tema ----------
+  async function preguntaTema(q, extra) {
+    const t = tema(); if (!t || preguntando) return;
+    if (!conIA()) { activaIA(() => preguntaTema(q, extra)); return; }
+    preguntando = true; const turno = { id: nid('h'), q, cuando: new Date().toISOString(), cargando: true, recorte: extra && extra.recorte || null };
+    t.hilo.push(turno); vistaTema = 'investigar'; pintaTema(); bajaHilo();
+    const keys = secsDe(t).map(x => x[0]).join(' | ');
+    try {
+      const res = await pideIA(`Tema: «${t.titulo || 'sin título aún'}» (modo ${t.modo === 'estudio' ? 'estudio: la persona está preparando una materia' : 'informarse'}).
+Esta persona ${estiloTxt()}: adapta la forma de la respuesta a eso.
+Lo que ya ha compuesto, por secciones (con ids):\n${resumenTema(t)}
+${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
+Responde a SU pregunta, con fuentes reales y neutral. Devuelve:
+- «titulo_tema»: solo si el tema no tiene título, máx. 8 palabras.
+- «titulo»: la respuesta en máx. 10 palabras.
+- «respuesta»: 2–4 frases claras.
+- «puntos»: 2–4 puntos de máx. 30 palabras, cada uno con «fuente» y «url» reales.
+- «fecha»: AAAA-MM-DD si la respuesta trata de un hecho fechado; si no, vacío.
+- «seccion»: dónde encaja en su composición: ${keys}.
+- «relacion»: con qué bloque de los que ya tiene se relaciona («con»: su id, o vacío), «tipo»: explica | contradice | consecuencia | amplia | ejemplo, y «porque» en máx. 12 palabras.
+- «caminos»: 3 preguntas nuevas de máx. 9 palabras que abran caminos distintos (otra parte, otra época, otra fuente, una duda).
+<json>{"titulo_tema":"","titulo":"","respuesta":"","puntos":[{"texto":"","fuente":"","url":""}],"fecha":"","seccion":"","relacion":{"con":"","tipo":"","porque":""},"caminos":["","",""]}</json>`, 3);
+      Object.assign(turno, { cargando: false, res });
+      if (res.titulo_tema && !t.titulo) t.titulo = res.titulo_tema;
+      if (Array.isArray(res.caminos)) t.caminos = res.caminos.filter(Boolean).slice(0, 3);
+    } catch (e) { Object.assign(turno, { cargando: false, error: e.message }); }
+    preguntando = false; t.actualizado = new Date().toISOString(); guardaTemas(); pintaTema(); bajaHilo(); meta();
+  }
+  function anadeBloque(hid, sec) {
+    const t = tema(), h = t.hilo.find(x => x.id === hid); if (!h || !h.res) return;
+    const r = h.res, s = sec || (secsDe(t).some(x => x[0] === r.seccion) ? r.seccion : secsDe(t)[0][0]);
+    const b = { id: nid('b'), sec: s, titulo: r.titulo || h.q, texto: r.respuesta || '', puntos: r.puntos || [], fuentes: (r.puntos || []).filter(p => p.url).map(p => [p.fuente || 'Fuente', p.url]), fecha: r.fecha || '', cuando: new Date().toISOString(), de: h.recorte ? 'recorte' : 'pregunta', pregunta: h.q, rel: [] };
+    const rc = r.relacion || {}; if (rc.con && t.bloques.some(x => x.id === rc.con) && REL[rc.tipo]) b.relProp = { con: rc.con, tipo: rc.tipo, porque: rc.porque || '' };
+    t.bloques.push(b); h.anadido = b.id; t.actualizado = new Date().toISOString(); guardaTemas(); pintaTema();
+    toast(b.relProp ? 'Añadido. La IA propone una relación: confírmala en tu composición.' : 'Añadido a tu composición.');
+  }
+  function confirmaRel(bid, ok, tipo) { const t = tema(), b = t.bloques.find(x => x.id === bid); if (!b || !b.relProp) return; if (ok) b.rel.push({ con: b.relProp.con, tipo: tipo || b.relProp.tipo, porque: b.relProp.porque }); delete b.relProp; guardaTemas(); pintaTema(); }
+  const bajaHilo = () => setTimeout(() => { const h = $('#tv-hilo'); if (h) h.scrollTop = h.scrollHeight; }, 30);
+
+  // ---------- el bolsillo te ayuda a relacionarlo con lo que te interesa ----------
+  const palabras = s => new Set(String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9ñ]+/).filter(w => w.length > 4));
+  function encaja(r) {
+    const pr = palabras((r.titulo || '') + ' ' + (r.t || '') + ' ' + (r.desc || '')); let mejor = null, max = 0;
+    temas.forEach(t => { const pt = palabras(t.titulo + ' ' + t.bloques.map(b => b.titulo + ' ' + b.texto).join(' ')); let n = 0; pr.forEach(w => { if (pt.has(w)) n++; }); if (n > max) { max = n; mejor = t; } });
+    return mejor;
+  }
+  function llevaRecorte(rid, tid) {
+    const r = rec(rid); if (!r) return; abreTema(tid); const t = tema();
+    if (!t.fuentes.includes(rid)) t.fuentes.push(rid); guardaTemas();
+    const txt = (r.titulo ? r.titulo + '. ' : '') + (r.t || r.desc || '') + (r.url ? ' (' + r.url + ')' : '');
+    preguntaTema('¿Qué aporta este recorte a lo que ya tengo?', { recorte: txt });
+  }
+
+  // ---------- casa: tus temas abiertos ----------
+  function casa() {
+    if (tablero === 'nueva' && !desdeTema) cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
+    limpiaMesa(); tablero = 'inicio'; temaAct = null; desdeTema = false; document.body.className = 'en-inicio en-casa'; meta(); avisoSinIA();
+    $('#temaV').hidden = true; const I = $('#inicio'); I.hidden = false;
+    const bo = bolsillo();
+    I.innerHTML = `<div class="casa">
+<form class="arranque nt" id="fnt"><span class="chin"></span><span class="ar-et">Abre un tema</span><h1>¿Qué te interesa?</h1>
+<div class="modo" role="radiogroup" aria-label="Para qué"><label><input type="radio" name="modo" value="noticia" checked><span>Informarme de algo</span></label><label><input type="radio" name="modo" value="estudio"><span>Estudiar una materia</span></label></div>
+<label class="ar-caja"><span class="sr">El tema</span><textarea id="ntq" rows="2" placeholder="La polémica del VAR, la ley de vivienda, Historia del Arte II…"></textarea></label>
+<div class="ar-acc"><button class="b hilo grande" type="submit">Abrir el tema</button></div>
+<p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada en este dispositivo · <button type="button" class="lnk" data-activaia2>Activar con tu invitación</button>'}</p></form>
+<section class="temas-l"><h2>Tus temas abiertos</h2>${temas.length ? `<div class="tl">${temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => { const c = cubiertas(t), n = secsDe(t).length, nuevos = bo.filter(r => encaja(r) === t && !t.fuentes.includes(r.id)).length; return `<button class="tc" data-tema="${t.id}"><span class="tc-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${hace(t.actualizado)}</span><b>${esc(t.titulo || 'Sin título')}</b><span class="tc-p">${secsDe(t).map(([k]) => `<i class="${t.bloques.some(x => x.sec === k) ? 'on' : ''}"></i>`).join('')}</span><span class="tc-d">${t.bloques.length} piezas · responde ${c} de ${n}</span>${nuevos ? `<span class="tc-n">${nuevos} ${nuevos === 1 ? 'recorte encaja' : 'recortes encajan'} aquí</span>` : ''}</button>`; }).join('')}</div>` : '<p class="tl-v">Aún no tienes temas. Abre uno: lo irás alimentando con lo que leas, cuando quieras. No hace falta terminarlo hoy.</p>'}</section>
+<section class="in-bloque bolsillo casa-bol" style="--r:-1deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>Lo que te has llevado mientras leías. Llévalo al tema donde encaja.</p><div class="cb-l">${bo.slice(0, 6).map(r => { const t = encaja(r); return `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 90))}</b><div class="cb-acc">${t ? `<button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">→ ${esc((t.titulo || 'tema').slice(0, 26))}</button>` : ''}<button class="b" data-nuevo-de="${esc(r.id)}">Tema nuevo</button></div></div>`; }).join('')}</div>${bo.length > 6 ? `<button class="lnk" data-verbol>Ver los ${bo.length}</button>` : ''}` : '<p>Aquí cae lo que te llevas mientras lees en X, Instagram o el periódico. Luego lo llevas al tema donde encaja.</p><div class="bo-vacio"><span></span><span></span><span></span></div><button class="b dark" data-verbol>Cómo llevarte cosas</button>'}</section>
+<section class="in-bloque estilo" style="--r:1deg"><span class="chin"></span><h2>Cómo entiendes tú las cosas</h2><p>and also adapta las respuestas a tu forma de aprender.</p><div class="chips">${FORMAS.map(([k, n]) => `<button class="chip ${estilo.formas.includes(k) ? 'on' : ''}" data-forma="${k}">${n}</button>`).join('')}</div><div class="nivel">${[['basico', 'Desde cero'], ['medio', 'Algo sé'], ['experto', 'Voy a fondo']].map(([k, n]) => `<button class="chip ${estilo.nivel === k ? 'on' : ''}" data-nivel="${k}">${n}</button>`).join('')}</div></section>
+<button class="in-bloque ejemplo casa-ej" id="verej" style="--r:-1.5deg"><span class="chin"></span>${phHTML('portada', '')}<span class="hm">Mira cómo funciona</span><b>Un tema ya trabajado: el apagón del 28 de abril</b><i>Abrirlo</i></button>
+</div>`;
+    pinta();
+    $('#fnt').onsubmit = e => { e.preventDefault(); const q = $('#ntq').value.trim(); if (!q) { $('#ntq').focus(); return; } nuevoTema(q, I.querySelector('input[name=modo]:checked').value); };
+    $('#ntq').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#fnt').requestSubmit(); } };
+    I.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => abreTema(b.dataset.tema));
+    I.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
+    I.querySelectorAll('[data-nuevo-de]').forEach(b => b.onclick = () => { const r = rec(b.dataset.nuevoDe); if (!r) return; const t = nuevoTema(r.titulo || (r.t || '').slice(0, 80), 'noticia', true); t.fuentes.push(r.id); llevaRecorte(r.id, t.id); });
+    I.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
+    I.querySelectorAll('[data-forma]').forEach(b => b.onclick = () => { const k = b.dataset.forma; estilo.formas = estilo.formas.includes(k) ? estilo.formas.filter(x => x !== k) : estilo.formas.concat(k); try { localStorage.setItem('aa_estilo', JSON.stringify(estilo)); } catch (e) {} b.classList.toggle('on'); });
+    I.querySelectorAll('[data-nivel]').forEach(b => b.onclick = () => { estilo.nivel = b.dataset.nivel; try { localStorage.setItem('aa_estilo', JSON.stringify(estilo)); } catch (e) {} I.querySelectorAll('[data-nivel]').forEach(x => x.classList.toggle('on', x === b)); });
+    const ai = I.querySelector('[data-activaia2]'); if (ai) ai.onclick = () => activaIA();
+    $('#verej').onclick = () => { desdeTema = false; cargar('apagon'); };
+    history.replaceState(null, '', location.pathname);
+  }
+  function nuevoTema(q, modo, sinPreguntar) {
+    const t = { id: nid('t'), titulo: '', modo: modo || 'noticia', creado: new Date().toISOString(), actualizado: new Date().toISOString(), bloques: [], hilo: [], caminos: [], fuentes: [], origen: q };
+    if (q.length <= 70 && !/^https?:/.test(q)) t.titulo = q.replace(/[¿?]/g, '').replace(/^./, c => c.toUpperCase());
+    temas.push(t); guardaTemas(); abreTema(t.id);
+    if (!sinPreguntar) preguntaTema(t.modo === 'estudio' ? `Quiero estudiar: ${q}. Dame el mapa general: qué es y qué partes tiene.` : q);
+    return t;
+  }
+
+  // ---------- un tema abierto: componer a la izquierda, investigar a la derecha ----------
+  function abreTema(id) {
+    limpiaMesa(); temaAct = id; desdeTema = false; tablero = 'inicio'; document.body.className = 'en-inicio en-tema'; $('#inicio').hidden = true;
+    const V = $('#temaV'); V.hidden = false; vistaTema = movil ? (tema().bloques.length ? 'componer' : 'investigar') : 'investigar'; pintaTema(); meta(); bajaHilo();
+    history.replaceState(null, '', '#tema-' + id);
+  }
+  function pintaTema() {
+    const t = tema(), V = $('#temaV'); if (!t || V.hidden) return;
+    const secs = secsDe(t), c = cubiertas(t), byId = id => t.bloques.find(b => b.id === id);
+    const caminosFijos = secs.filter(([k]) => !t.bloques.some(b => b.sec === k)).slice(0, 4).map(x => x[2]);
+    const caminos = [...new Set((t.caminos || []).concat(caminosFijos))].slice(0, 7);
+    const fuentesT = t.fuentes.map(rec).filter(Boolean), sugeridos = bolsillo().filter(r => !t.fuentes.includes(r.id) && encaja(r) === t);
+    const comp = `<div class="tv-comp">
+<div class="tv-cab"><span class="tv-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${t.bloques.length} piezas · responde ${c} de ${secs.length}</span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div>
+<div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
+${secs.map(([k, n, q]) => { const bs = t.bloques.filter(b => b.sec === k); return `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${bs.length ? bs.map(b => `<article class="tv-b" data-bid="${b.id}"><div class="tv-b-cab"><b contenteditable="true" spellcheck="false" data-edt="${b.id}">${esc(b.titulo)}</b><select data-mover="${b.id}" aria-label="Mover a otra sección">${secs.map(([k2, n2]) => `<option value="${k2}" ${k2 === b.sec ? 'selected' : ''}>${esc(n2)}</option>`).join('')}</select></div><p>${esc(b.texto)}</p>${(b.puntos || []).length ? `<ul>${b.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : p.fuente ? ` <small>${esc(p.fuente)}</small>` : ''}</li>`).join('')}</ul>` : ''}${(b.rel || []).map(r => byId(r.con) ? `<div class="tv-rel"><i>${esc(REL[r.tipo] || r.tipo)}</i> «${esc(byId(r.con).titulo)}»${r.porque ? ` · ${esc(r.porque)}` : ''}</div>` : '').join('')}${b.relProp && byId(b.relProp.con) ? `<div class="tv-relp"><span>La IA cree que esto <b>${esc(REL[b.relProp.tipo])}</b> «${esc(byId(b.relProp.con).titulo)}»${b.relProp.porque ? ': ' + esc(b.relProp.porque) : ''}</span><span class="tv-relp-acc"><button class="b dark" data-relok="${b.id}">Sí, relacionar</button><select data-reltipo="${b.id}" aria-label="Otro tipo de relación">${Object.keys(REL).map(k2 => `<option value="${k2}" ${k2 === b.relProp.tipo ? 'selected' : ''}>${REL[k2]}</option>`).join('')}</select><button class="lnk" data-relno="${b.id}">No</button></span></div>` : ''}<div class="tv-b-pie">${b.de === 'recorte' ? 'De tu bolsillo · ' : ''}${hace(b.cuando)}<button class="lnk" data-quitab="${b.id}">Quitar</button></div></article>`).join('') : `<button class="tv-hueco" data-preg="${esc(q)}"><span>${esc(q)}</span><i>Investigarlo</i></button>`}</section>`; }).join('')}
+${t.bloques.length >= 4 ? `<div class="tv-ver"><span>Ver tu composición como</span><button data-vercomo="libre">Corcho</button><button data-vercomo="tiempo">Tiempo</button><button data-vercomo="causa">Causa y efecto</button><button data-vercomo="sabes">Lo que sabes</button></div>` : ''}
+</div>`;
+    const turnos = t.hilo.map(h => `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir a «${esc((secs.find(s => s[0] === h.res.seccion) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otra sección"><option value="">Otra sección…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div>` : ''}`).join('');
+    const inv = `<div class="tv-inv">
+<div class="tv-tabs"><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Tus fuentes${sugeridos.length ? ` <i>${sugeridos.length}</i>` : ''}</button></div>
+${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
+      : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema, o empieza por uno de los caminos de abajo. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
+<div class="tv-caminos"><span>Caminos para seguir</span><div>${caminos.map(q => `<button class="chip" data-preg="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" placeholder="Pregunta lo que quieras sobre este tema…" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
+</div>`;
+    V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición · ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes</button></div>` : ''}${comp}${inv}</div>`;
+    bindTema(V); pinta();
+  }
+  function bindTema(V) {
+    const t = tema();
+    V.querySelectorAll('[data-tvtab]').forEach(b => b.onclick = () => { vistaTema = b.dataset.tvtab; pintaTema(); bajaHilo(); });
+    V.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => preguntaTema(b.dataset.preg));
+    const f = V.querySelector('#tvbarra'); if (f) f.onsubmit = e => { e.preventDefault(); const q = $('#tvq').value.trim(); if (q) preguntaTema(q); };
+    V.querySelectorAll('[data-anade]').forEach(b => b.onclick = () => anadeBloque(b.dataset.anade));
+    V.querySelectorAll('[data-anadeen]').forEach(s => s.onchange = () => { if (s.value) anadeBloque(s.dataset.anadeen, s.value); });
+    V.querySelectorAll('[data-repreg]').forEach(b => b.onclick = () => { const h = t.hilo.find(x => x.id === b.dataset.repreg); t.hilo = t.hilo.filter(x => x !== h); preguntaTema(h.q, h.recorte ? { recorte: h.recorte } : null); });
+    V.querySelectorAll('[data-relok]').forEach(b => b.onclick = () => { const s = V.querySelector(`[data-reltipo="${b.dataset.relok}"]`); confirmaRel(b.dataset.relok, true, s && s.value); });
+    V.querySelectorAll('[data-relno]').forEach(b => b.onclick = () => confirmaRel(b.dataset.relno, false));
+    V.querySelectorAll('[data-quitab]').forEach(b => b.onclick = () => { t.bloques = t.bloques.filter(x => x.id !== b.dataset.quitab); t.bloques.forEach(x => x.rel = (x.rel || []).filter(r => r.con !== b.dataset.quitab)); guardaTemas(); pintaTema(); });
+    V.querySelectorAll('[data-mover]').forEach(s => s.onchange = () => { const b = t.bloques.find(x => x.id === s.dataset.mover); b.sec = s.value; guardaTemas(); pintaTema(); });
+    V.querySelectorAll('[data-edt]').forEach(e => e.onblur = () => { const b = t.bloques.find(x => x.id === e.dataset.edt); b.titulo = e.textContent.trim() || b.titulo; guardaTemas(); });
+    const ti = V.querySelector('#tvtit'); if (ti) { ti.onblur = () => { t.titulo = ti.textContent.trim(); guardaTemas(); meta(); }; ti.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ti.blur(); } }; }
+    V.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
+    V.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
+    V.querySelectorAll('[data-vercomo]').forEach(b => b.onclick = () => verComo(b.dataset.vercomo));
+  }
+
+  // ---------- ver tu composición como corcho, tiempo, causa o diana ----------
+  const MAPA_SEC = { pasa: ['recorte', 'hechos', 'claro', 'resultado', 'red'], porque: ['recorte', 'contexto', 'medio', 'condiciones', 'red'], partes: ['doc', 'partes', 'medio', 'desarrollo', 'inst'], afecta: ['doc', 'datos', 'medio', 'consecuencias', 'deb'], antes: ['recorte', 'contexto', 'claro', 'condiciones', 'red'], nosabe: ['nota', 'hechos', 'abierto', 'consecuencias', 'deb'], viene: ['nota', 'hechos', 'abierto', 'consecuencias', 'deb'], conceptos: ['recorte', 'contexto', 'claro', 'condiciones', 'red'], autores: ['doc', 'partes', 'medio', 'desarrollo', 'inst'], crono: ['recorte', 'hechos', 'claro', 'desarrollo', 'red'], ejemplos: ['post', 'datos', 'medio', 'resultado', 'deb'], relaciones: ['recorte', 'contexto', 'medio', 'detonante', 'red'], dudas: ['nota', 'hechos', 'abierto', 'consecuencias', 'deb'], examen: ['nota', 'circula', 'abierto', 'consecuencias', 'deb'] };
+  function verComo(l) {
+    const t = tema(); if (!t) return;
+    const ps = { titulo: { tipo: 'titulo', titulo: t.titulo || 'Tu tema' } }, lb = { titulo: [24, 24, -2] }, hs = [];
+    t.bloques.forEach((b, i) => { const m = MAPA_SEC[b.sec] || MAPA_SEC.pasa; ps[b.id] = { tipo: m[0], titulo: b.titulo, corto: (b.texto || '').slice(0, 80), det: b.texto, fuentes: b.fuentes || [], fecha: b.fecha || '', carril: m[4], sab: [m[1], m[2]], causa: m[3], med: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tit: b.titulo, txt: (b.texto || '').slice(0, 110), texto: b.texto, de: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tipoDoc: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], autor: 'Ejemplo' }; lb[b.id] = (SLOTS[i] || [200 + (i % 5) * 220, 300 + Math.floor(i / 5) * 260]).slice().concat([((i * 37) % 7 - 3) * .6]); (b.rel || []).forEach(r => hs.push([b.id, r.con, REL[r.tipo] || r.tipo])); });
+    $('#temaV').hidden = true; limpiaMesa(); desdeTema = true; tablero = 'nueva'; nuevaT = t.titulo; piezas = ps; libre = lb; hilos = hs; noticia = new Set(); rellenos = new Set(); huecosIA = []; lente = l;
+    document.body.className = 'en-lente';
+    Object.keys(piezas).forEach(crea); pinta(); meta(); requestAnimationFrame(() => disponer());
+    volverBtn(true);
+  }
+  function volverBtn(si) { let b = $('#volvertema'); if (!si) { if (b) b.remove(); return; } if (!b) { b = document.createElement('button'); b.id = 'volvertema'; b.className = 'b fluo volvertema'; $('#wrap').appendChild(b); } b.textContent = '← Volver a componer'; b.onclick = () => { volverBtn(false); abreTema(temaAct); }; }
+
   // ---------- arranque ----------
   document.querySelectorAll('[data-lente]').forEach(b => b.onclick = () => { if (lente === b.dataset.lente) return; lente = b.dataset.lente; disponer(); $('#wrap').scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#conectar').onclick = conectar;
@@ -1447,9 +1702,11 @@ ${bolsilloInicioHTML()}
   const arranca = () => { cinta();
     const qs = new URLSearchParams(location.search), t = qs.get('t');
     if (t || qs.get('u') || qs.get('url')) { location.replace('guardar/' + location.search); return; }
-    cargaBolsillo(); if (location.hash === '#bolsillo') { history.replaceState(null, '', location.pathname); setTimeout(abreBolsillo, 400); }
+    cargaTemas(); cargaBolsillo(); const mt0 = location.hash.match(/^#tema-(.+)$/);
+    if (mt0 && temas.some(x => x.id === mt0[1])) { abreTema(mt0[1]); return; }
+    if (location.hash === '#bolsillo') { history.replaceState(null, '', location.pathname); setTimeout(abreBolsillo, 400); }
     else if (location.hash === '#ejemplo') cargar('apagon');
-    else if (recupera() && location.hash === '#mesa') cargar('nueva', null, true); else inicio();
+    else inicio();
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(arranca); else arranca();
   // las fotos cambian la altura de algunas piezas: recolocar al cargar
