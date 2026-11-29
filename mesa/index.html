@@ -211,6 +211,68 @@ a{color:inherit}
 .cred{font-size:10px;line-height:1.25;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cred a{text-decoration:none}
 
+/* ---------- la entrada ---------- */
+.en-inicio .lentes,.en-inicio #conectar,.en-inicio #bcomponer,.en-inicio #mtraer,.en-inicio .barra form{visibility:hidden}
+.en-inicio .mtabs{display:none!important}
+.inicio{position:absolute;inset:0;overflow:auto;z-index:12;padding:34px 36px 60px}
+.in-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ar ar web" "hoy hoy bol" "ej est bol";gap:28px 30px;max-width:1240px;margin:0 auto;align-items:start}
+.chin{position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--hilo) 55%,#6b0715);box-shadow:0 2px 3px rgba(0,0,0,.45);z-index:3}
+.arranque,.in-bloque{position:relative;box-shadow:0 10px 22px rgba(0,0,0,.32),0 1px 2px rgba(0,0,0,.3);animation:cae .55s cubic-bezier(.2,.8,.2,1) both}
+.in-grid>*:nth-child(2){animation-delay:.12s}.in-grid>*:nth-child(3){animation-delay:.22s}.in-grid>*:nth-child(4){animation-delay:.3s}.in-grid>*:nth-child(5){animation-delay:.38s}.in-grid>*:nth-child(6){animation-delay:.46s}
+@keyframes cae{from{opacity:0;transform:translateY(-26px) rotate(var(--r,0deg)) scale(1.03)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@media (prefers-reduced-motion:reduce){.arranque,.in-bloque{animation:none}}
+.arranque{grid-area:ar;background:var(--white);padding:30px 32px 26px;display:flex;flex-direction:column;gap:14px;--r:-.6deg;transform:rotate(var(--r))}
+.arranque.encima{outline:5px dashed var(--ink);background:var(--fluo)}
+.ar-et{font-size:13px;font-weight:700;color:var(--hilo)}
+.arranque h1{margin:0;font-size:clamp(56px,6vw,92px);line-height:.82;font-weight:860;font-stretch:60%}
+.ar-caja{display:block;border:3px solid var(--ink);background:var(--paper)}
+.ar-caja:focus-within{box-shadow:0 0 0 4px var(--fluo)}
+.ar-caja textarea{width:100%;border:0;background:transparent;resize:none;font:inherit;font-size:20px;line-height:1.35;padding:14px 16px;outline:none}
+.ar-acc{display:flex;gap:10px;flex-wrap:wrap}
+.b.grande{min-height:54px;font-size:18px;padding:0 26px}
+.ar-file{display:inline-flex;align-items:center;min-height:54px}
+.ar-nota{margin:0;font-size:14.5px;line-height:1.45;color:var(--grey)}
+.in-bloque{background:var(--white);padding:20px;transform:rotate(var(--r,0deg));text-align:left;border:0;font:inherit;color:inherit}
+button.in-bloque{cursor:pointer;display:flex;flex-direction:column;gap:6px}
+button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
+.in-bloque h2{margin:0 0 8px;font-size:30px;line-height:.9;font-weight:840;font-stretch:66%}
+.in-bloque p{margin:0 0 10px;font-size:15px;line-height:1.45}
+.in-bloque .hm{font-size:12.5px;font-weight:700;color:var(--hilo)}
+.in-bloque b{font-size:24px;line-height:1;font-weight:820;font-stretch:72%}
+.in-bloque .hd{font-size:14px;line-height:1.4;color:#3d3c38}
+.in-bloque i{font-style:normal;font-size:13.5px;font-weight:800;margin-top:4px}
+.in-bloque.hoy{grid-area:hoy;background:transparent;box-shadow:none;padding:0;animation:none}
+.in-bloque.hoy h2{color:#FFF8E8;text-shadow:0 2px 6px rgba(0,0,0,.35);font-size:34px;margin-bottom:16px}
+.hoy-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hoy-c{position:relative;background:var(--white);border:0;padding:10px 10px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;transform:rotate(var(--r));box-shadow:0 10px 22px rgba(0,0,0,.32);transition:transform .2s;font:inherit;color:inherit;animation:cae .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:.3s}
+.hoy-c .ph{height:150px;margin-bottom:6px}
+.hoy-c .hm{font-size:12px;font-weight:700;color:var(--hilo)}
+.hoy-c b{font-size:21px;line-height:1.02;font-weight:820;font-stretch:76%}
+.hoy-c .hd{font-size:13.5px;color:#3d3c38;line-height:1.35}
+.hoy-c i{font-style:normal;font-size:13px;font-weight:800}
+.in-bloque.web{grid-area:web;background:var(--clip)}
+.sel-demo{background:var(--white);padding:12px;font-size:14px;line-height:1.5;position:relative;margin-bottom:14px}
+.sel-demo mark{background:#B9D7FF}
+.sel-demo em{position:absolute;right:10px;bottom:-14px;font-style:normal;background:var(--ink);color:var(--fluo);font-weight:800;font-size:13px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.in-bloque.web .b{display:inline-flex;align-items:center;text-decoration:none;cursor:grab}
+.peq{display:block;font-size:12.5px;color:var(--grey);margin-top:8px;line-height:1.4}
+.in-bloque.bolsillo{grid-area:bol;background:var(--fluo)}
+.bo-lista{display:flex;flex-direction:column;gap:6px}
+.bo-lista button{text-align:left;border:2px solid var(--ink);background:var(--white);padding:8px 10px;font-size:13.5px;cursor:pointer}
+.bo-vacio{display:flex;flex-direction:column;gap:8px}
+.bo-vacio span{height:46px;border:2.5px dashed rgba(20,20,20,.45)}
+.bo-vacio span:nth-child(2){width:84%}.bo-vacio span:nth-child(3){width:64%}
+.in-bloque.ejemplo{grid-area:ej;padding:10px 10px 16px}
+.in-bloque.ejemplo .ph{height:160px;margin-bottom:6px}
+.in-bloque.ejemplo .ph img{filter:grayscale(1) contrast(1.2)}
+.in-bloque.ejemplo b,.in-bloque.ejemplo .hm,.in-bloque.ejemplo i{padding:0 6px}
+.in-bloque.estudio{grid-area:est;background:#FDFCF7;background-image:repeating-linear-gradient(#FDFCF7 0 25px,#C9D8E8 25px 26px);border-top:6px solid var(--hilo)}
+.poca{position:absolute;left:50%;top:180px;transform:translateX(-50%);width:460px;background:var(--white);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.poca b{font-size:32px;line-height:.9;font-weight:840;font-stretch:66%}
+.poca span{font-size:15px;line-height:1.45}
+.poca .b{align-self:flex-start}
+@media (max-width:1100px){.in-grid{grid-template-columns:1fr 1fr;grid-template-areas:"ar ar" "hoy hoy" "web bol" "ej est"}}
+@media (max-width:760px){.inicio{padding:20px 14px 40px}.in-grid{grid-template-columns:1fr;grid-template-areas:"ar" "hoy" "ej" "web" "bol" "est";gap:24px}.hoy-fila{grid-template-columns:repeat(3,78%);overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory}.hoy-c{scroll-snap-align:start}.arranque{padding:22px 18px}.arranque h1{font-size:58px}.poca{width:88%;top:60px}.poca b{font-size:40px}.poca span{font-size:19px}}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -276,6 +338,7 @@ a{color:inherit}
     <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
+      <div class="inicio" id="inicio" hidden></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
     <nav class="mtabs" aria-label="Cómo ver tu mesa">
@@ -306,7 +369,10 @@ a{color:inherit}
     elec: { q: ['central de ciclo combinado España', 'central térmica España', 'power station chimneys'] },
     almaraz: { t: 'File:Centranuclearalmaraz2.JPG', q: ['Central nuclear de Almaraz'] },
     entsoe: { q: ['línea eléctrica Pirineos interconexión', 'high voltage line Pyrenees', 'high voltage line mountains'] },
-    factura: { q: ['contador eléctrico digital', 'contador de luz', 'electricity meter'] }
+    factura: { q: ['contador eléctrico digital', 'contador de luz', 'electricity meter'] },
+    vivienda: { q: ['edificio de viviendas Madrid fachada', 'bloque de viviendas balcones', 'apartment building facade balconies'] },
+    ia: { q: ['centro de datos servidores', 'data center server racks', 'server room corridor'] },
+    estudio: { q: ['apuntes cuaderno escritura', 'open notebook handwriting desk', 'notebook pen desk'] }
   };
   const PERSONAS = /presiden|minist|rueda de prensa|comparecen|reuni[oó]n|pool|moncloa|retrato|portrait|people|gente|persona|selfie|congreso|senado|sánchez|feij|rey |king/i;
   const listo = {}, prom = {}, usados = new Set();
@@ -394,17 +460,26 @@ a{color:inherit}
     { id: 'voces', t: 'Otras voces', d: 'Solo tienes un post. ¿Consumidores, ingenieros, ecologistas?', preg: '¿Qué dicen consumidores, ingenieros y ecologistas?', xy: [40, 940], sab: ['circula', 'abierto'] },
     { id: 'portugal', t: '¿Y Portugal?', d: 'También se quedó a oscuras.', preg: '¿Qué dijo Portugal?', xy: [230, 940], sab: ['partes', 'abierto'] }
   ];
+  // mesa nueva: la IA propone por dónde empezar (las cinco preguntas que tiene cualquier historia)
+  const HUECOS_N = [
+    { id: 'n-hechos', t: '¿Qué pasó exactamente?', d: 'Los hechos, con fecha y fuente.', preg: '¿Qué pasó exactamente?', xy: [700, 90], sab: ['hechos', 'abierto'] },
+    { id: 'n-datos', t: 'Los datos', d: 'Cifras que lo pongan en tamaño.', preg: '¿Qué datos hay?', xy: [980, 260], sab: ['datos', 'abierto'] },
+    { id: 'n-partes', t: '¿Quién está implicado?', d: 'Y qué dice cada parte.', preg: '¿Quién está implicado y qué dice?', xy: [900, 560], sab: ['partes', 'abierto'] },
+    { id: 'n-contexto', t: 'Para entenderlo', d: 'Lo que hay que saber antes.', preg: '¿Qué contexto necesito?', xy: [420, 640], sab: ['contexto', 'abierto'] },
+    { id: 'n-circula', t: '¿Qué se está diciendo?', d: 'Lo que circula, de un lado y de otro.', preg: '¿Qué se dice por ahí?', xy: [120, 560], sab: ['circula', 'abierto'] }
+  ];
+  const HU = () => tablero === 'nueva' ? HUECOS_N : HUECOS;
   const TABLEROS = { apagon: { t: 'El apagón del 28 de abril', m: 'Energía' }, factura: { t: 'La factura de la luz en 2026', m: 'Energía' }, almaraz: { t: 'Almaraz: cerrar o prolongar', m: 'Energía' }, alquiler: { t: 'Alquiler de temporada', m: 'Vivienda' } };
 
-  let piezas = JSON.parse(JSON.stringify(BASE)), hilos = HILOS.slice(), libre = JSON.parse(JSON.stringify(LIBRE));
-  let lente = 'libre', sel = null, panel = null, noticia = new Set(['hecho', 'cifra', 'gob']), rellenos = new Set(), tablero = 'apagon';
+  let piezas = {}, hilos = [], libre = {};
+  let lente = 'libre', sel = null, panel = null, noticia = new Set(), rellenos = new Set(), tablero = 'inicio', nuevaT = '';
   const dims = {}; let layout = {};
 
   // ---------- piezas en el DOM (una sola vez; luego solo se mueven) ----------
   const fechaTxt = f => { if (!f) return 'Sin fecha'; const d = new Date(f), M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']; return (f.length > 10 ? f.slice(11, 16) + ' · ' : '') + d.getDate() + ' ' + M[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
   function interior(id, p) {
     const ct = `<div class="ct"><span class="cf">${esc(fechaTxt(p.fecha))}</span><b>${esc(p.titulo)}</b><span class="cd">${esc(p.corto || '')}</span></div><span class="en-n">En tu noticia</span>`;
-    if (p.tipo === 'titulo') { const n = Object.keys(piezas).length - 1; return `${phHTML('portada', '')}<div class="et"><span>Tu mesa</span><h1>${esc(p.titulo)}</h1></div><div class="met"><span><b id="m-p">${n}</b> piezas</span><span><b id="m-h">${hilos.length}</b> hilos</span><span><b id="m-s">0%</b> entendido</span></div>${credHTML('portada')}`; }
+    if (p.tipo === 'titulo') { const n = Object.keys(piezas).length - 1; return `${p.foto ? phHTML(p.foto, '') : ''}<div class="et"><span>Tu mesa</span><h1>${esc(p.titulo)}</h1></div><div class="met"><span><b id="m-p">${n}</b> piezas</span><span><b id="m-h">${hilos.length}</b> hilos</span><span><b id="m-s">0%</b> entendido</span></div>${p.foto ? credHTML(p.foto) : ''}`; }
     if (p.tipo === 'post') return `<div class="cab"><span class="av" aria-hidden="true"></span><b>${esc(p.autor)}</b></div><p>${esc(p.texto)}</p><span class="pie">Lo trajiste de X</span>${ct}`;
     if (p.tipo === 'recorte') return `${p.foto ? '<span class="celo a"></span>' + phHTML(p.foto, '') : ''}<div class="med">${esc(p.med)}</div><div class="tit">${esc(p.tit)}</div><div class="txt">${esc(p.txt)}</div>${p.foto ? credHTML(p.foto) : ''}${ct}`;
     if (p.tipo === 'cifra') return `<div class="n">${esc(p.n)}<small> ${esc(p.u)}</small></div><div class="l">${esc(p.l)}</div>${ct}`;
@@ -443,7 +518,8 @@ a{color:inherit}
       el.classList.toggle('sel', sel === id); el.classList.toggle('ennoticia', noticia.has(id));
     });
     const capa = $('#capa'); capa.classList.add('fuera');
-    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? cTiempo() : lente === 'causa' ? cCausa() : cSabes(); capa.classList.remove('fuera'); bindCapa(); }, 420);
+    const poca = tablero === 'nueva' && lente !== 'libre' && Object.keys(piezas).length < 6;
+    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? cTiempo() : lente === 'causa' ? cCausa() : cSabes(); if (poca) capa.querySelector('.html').insertAdjacentHTML('beforeend', `<div class="poca"><b>${lente === 'tiempo' ? 'Aquí verás cuándo pasó cada cosa' : lente === 'causa' ? 'Aquí verás qué llevó a qué' : 'Aquí verás qué entiendes y qué te falta'}</b><span>Clava unas cuantas piezas más (o pulsa los huecos punteados de tu mesa) y la IA las ordenará aquí.</span><button class="b dark" data-alibre>Volver a tu mesa</button></div>`); capa.classList.remove('fuera'); bindCapa(); }, 420);
     ajusta(); meta();
   }
   const caja = id => { const L = layout[id], d = dims[id] || { w: 200, h: 120 }, s = (L && L.s) || 1; return L ? { x: L.x, y: L.y, w: d.w * s, h: d.h * s } : null; };
@@ -510,7 +586,7 @@ a{color:inherit}
     }
     return pts;
   }
-  function huecosVivos() { return HUECOS.filter(h => !rellenos.has(h.id) && !(h.pz && piezas[h.pz])); }
+  function huecosVivos() { return HU().filter(h => !rellenos.has(h.id) && !(h.pz && piezas[h.pz])); }
   function dSabes() {
     const items = Object.keys(piezas).filter(id => id !== 'titulo').map(id => { const d = dims[id] || { w: 240, h: 160 }; return { id, sab: piezas[id].sab || ['hechos', 'medio'], w: d.w * SC_S, h: d.h * SC_S }; })
       .concat(huecosVivos().map(h => ({ hueco: h.id, sab: h.sab, w: 120, h: 70 })));
@@ -627,6 +703,7 @@ a{color:inherit}
   function cLibre() {
     let p = '', l = '';
     hilos.forEach(([a, b, t], i) => { const A = pinTop(a), B = pinTop(b); if (!A || !B) return; const c = curva(A, B); p += `<path d="${c.d}" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.35))"/>`; l += `<span class="etq" style="left:${c.lx}px;top:${c.ly}px;--r:${((i % 3) - 1) * 2}deg">${esc(t)}</span>`; });
+    if (tablero === 'nueva') { const O = pinTop('origen'); if (O) huecosVivos().forEach(h => { p += `<path d="M${O.x},${O.y + 40} L${h.xy[0] + 88},${h.xy[1] + 4}" fill="none" stroke="rgba(255,248,232,.7)" stroke-width="2" stroke-dasharray="4 7"/>`; }); }
     const hu = huecosVivos().map(h => `<button class="hueco" style="left:${h.xy[0]}px;top:${h.xy[1]}px" data-hueco="${h.id}"><b>${esc(h.t)}</b><span>${esc(h.d)}</span><i>+ Buscarlo y clavarlo</i></button>`).join('');
     return `<svg width="${W}" height="${H}">${p}</svg><div class="html">${l}${hu}</div>`;
   }
@@ -668,7 +745,7 @@ a{color:inherit}
     SECT.forEach((x, i) => { const a = (-90 + i * 72) * Math.PI / 180; s += `<line x1="${DC[0] + DR[1] * Math.cos(a)}" y1="${DC[1] + DR[1] * Math.sin(a)}" x2="${DC[0] + DR[3] * Math.cos(a)}" y2="${DC[1] + DR[3] * Math.sin(a)}" stroke="#B88A5C" stroke-width="5"/>`; });
     let h = SECT.map(([, n], i) => { const a = (-90 + i * 72 + 36) * Math.PI / 180, c = Math.cos(a), r = DR[3] + (Math.abs(c) > .3 ? 18 : 40), tx = c < -.3 ? '-100%' : c > .3 ? '0' : '-50%'; return `<div class="rot" style="left:${DC[0] + r * c}px;top:${DC[1] + r * Math.sin(a)}px;transform:translate(${tx},-50%);font-size:28px;${Math.abs(c) > .3 ? 'max-width:120px' : 'white-space:nowrap'}">${esc(n)}</div>`; }).join('');
     h += `<div class="rot" style="left:${DC[0]}px;top:${DC[1] - DR[1] + 14}px;transform:translateX(-50%);font-size:13px;color:var(--fluo)">Lo tienes claro</div><div class="rot" style="left:${DC[0]}px;top:${DC[1] - DR[2] + 12}px;transform:translateX(-50%);font-size:13px;color:#6B4526;text-shadow:none">Lo estás armando</div><div class="rot" style="left:${DC[0]}px;top:${DC[1] - DR[3] + 12}px;transform:translateX(-50%);font-size:13px;color:#6B4526;text-shadow:none">Abierto</div>`;
-    (dSabes.huecos || []).forEach(P => { const hu = HUECOS.find(x => x.id === P.hueco); h += `<button class="hueco" style="left:${P.cx - 64}px;top:${P.cy - 36}px;width:128px;border-color:#8a6a4a;color:#4a3420;background:rgba(255,248,232,.5)" data-hueco="${hu.id}"><b>${esc(hu.t)}</b><i style="color:var(--hilo)">+ Buscarlo</i></button>`; });
+    (dSabes.huecos || []).forEach(P => { const hu = HU().find(x => x.id === P.hueco); h += `<button class="hueco" style="left:${P.cx - 64}px;top:${P.cy - 36}px;width:128px;border-color:#8a6a4a;color:#4a3420;background:rgba(255,248,232,.5)" data-hueco="${hu.id}"><b>${esc(hu.t)}</b><i style="color:var(--hilo)">+ Buscarlo</i></button>`; });
     const hv = huecosVivos(), p = pct();
     h += `<div class="balance" style="left:1080px;top:80px;width:270px"><div class="pct">${p}<small>%</small></div><p class="pl">de la historia entendida</p><div class="barra-p"><i style="width:${p}%"></i></div>
 <h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el cero a las 12:33 y los 15 GW perdidos.</p>
@@ -688,9 +765,11 @@ a{color:inherit}
     const n = Object.keys(piezas).length - 1;
     const a = $('#m-p'), b = $('#m-h'), c = $('#m-s'); if (a) a.textContent = n; if (b) b.textContent = hilos.length; if (c) c.textContent = pct() + '%';
     $('#ncomp').textContent = noticia.size; const nm = $('#ncompm'); if (nm) nm.textContent = noticia.size;
-    const mm = $('#mmeta'); if (mm) mm.textContent = `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
-    $('#hist').innerHTML = Object.keys(TABLEROS).map(k => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(TABLEROS[k].t)}</span><span class="m">${esc(TABLEROS[k].m)}${k === 'apagon' ? ' · ' + n + ' piezas' : ''}</span></button></li>`).join('');
-    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab !== 'apagon') toast('Maqueta: solo la mesa del apagón tiene piezas de ejemplo.'); });
+    const mm = $('#mmeta'); if (mm) mm.textContent = tablero === 'inicio' ? 'Empieza de cero' : `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
+    const lista = [['inicio', '+ Nueva mesa', 'Empieza de cero']].concat(nuevaT ? [['nueva', nuevaT, 'Tu mesa · ' + (tablero === 'nueva' ? n : '') + ' piezas']] : []).concat([['apagon', 'El apagón del 28 de abril', 'Mesa de ejemplo']]);
+    $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; if (k === tablero) return; if (k === 'inicio') inicio(); else if (k === 'apagon') cargar('apagon'); else cargar('nueva', null, true); });
+    const mt = $('.mtop .mt b'); if (mt) mt.textContent = tablero === 'inicio' ? 'Nueva mesa' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
     document.querySelectorAll('[data-lente]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lente === lente));
     document.querySelectorAll('[data-lentem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lentem === lente));
   }
@@ -718,7 +797,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   }
 
   // ---------- acciones ----------
-  function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3400); }
+  function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3400); }
   function clavar(id, p) {
     piezas[id] = p; if (!libre[id]) libre[id] = [500 + Math.random() * 200, 300 + Math.random() * 300, (Math.random() * 6 - 3).toFixed(1) * 1];
     (p.hilos || []).forEach(h => { if (piezas[h[0]] && piezas[h[1]] && !hilos.some(x => x[0] === h[0] && x[1] === h[1])) hilos.push(h); });
@@ -733,15 +812,15 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     setTimeout(disponer, 30); toast('La IA ha clavado ' + pend.length + ' piezas nuevas y las ha conectado.');
   }
   function rellena(id) {
-    const h = HUECOS.find(x => x.id === id); if (!h) return;
+    const h = HU().find(x => x.id === id); if (!h) return;
     if (h.pz) { if (!piezas[h.pz]) { libre[h.pz] = h.xy.concat([-1.5]); clavar(h.pz, JSON.parse(JSON.stringify(EXTRA[h.pz]))); } }
-    else { const k = 'q' + Date.now(); libre[k] = h.xy.concat([2]); clavar(k, { tipo: 'nota', de: 'Tu pregunta', texto: h.preg, titulo: h.preg, corto: 'La IA busca la respuesta.', det: 'Aquí llegaría la respuesta de la IA, con sus fuentes. En esta maqueta no hay IA.', fuentes: [], carril: 'deb', sab: [h.sab[0], 'medio'], sec: 'porque' }); hilos.push([k, 'hecho', 'pregunta por']); rellenos.add(id); }
+    else { const k = 'q' + Date.now(); libre[k] = h.xy.concat([2]); clavar(k, { tipo: 'nota', de: 'Tu pregunta', texto: h.preg, titulo: h.preg, corto: 'La IA busca la respuesta.', det: 'Aquí llegaría la respuesta de la IA, con sus fuentes. En esta maqueta no hay IA.', fuentes: [], carril: 'deb', sab: [h.sab[0], 'medio'], sec: 'porque' }); hilos.push([k, piezas.hecho ? 'hecho' : 'origen', 'pregunta por']); rellenos.add(id); }
     setTimeout(disponer, 30); toast('Clavado en tu mesa. Ya forma parte de lo que estás armando.');
   }
   function preguntar(q) {
     const k = 'q' + Date.now(); libre[k] = [560 + Math.random() * 120, 860 + Math.random() * 40, 2];
     clavar(k, { tipo: /^https?:\/\//.test(q) ? 'recorte' : 'nota', de: 'Lo que trajiste', med: 'Enlace que trajiste', tit: q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0], txt: 'La IA leería la noticia y sacaría las piezas clave.', texto: q.slice(0, 160), titulo: q.slice(0, 60), corto: 'Recién traído.', det: 'Al traer algo, la IA lo lee, lo clava en tu mesa y propone con qué se conecta. En esta maqueta no hay IA.', fuentes: [], carril: 'deb', sab: ['circula', 'medio'] });
-    hilos.push([k, 'hecho', 'tiene que ver con']); setTimeout(disponer, 30);
+    hilos.push([k, piezas.hecho ? 'hecho' : 'origen', 'tiene que ver con']); setTimeout(disponer, 30);
   }
   function aNoticia(id, quitar) { if (quitar || noticia.has(id)) noticia.delete(id); else noticia.add(id); const el = pinEl(id); if (el) el.classList.toggle('ennoticia', noticia.has(id)); meta(); if (panel) abrePanel(panel); }
 
@@ -772,6 +851,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   }
   function bindCapa() {
     document.querySelectorAll('[data-hueco]').forEach(b => b.onclick = () => rellena(b.dataset.hueco));
+    document.querySelectorAll('[data-alibre]').forEach(b => b.onclick = () => { lente = 'libre'; disponer(); });
     document.querySelectorAll('[data-abrecomp]').forEach(b => b.onclick = () => abrePanel('comp'));
     document.querySelectorAll('[data-repaso]').forEach(b => b.onclick = () => toast('Repaso: la IA te pregunta sobre tus piezas. Lo que falles baja al anillo de «Lo estás armando».'));
   }
@@ -785,20 +865,80 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     P.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => toast('Tu noticia sale como página con enlace, carrusel, hilo o mensaje. En la maqueta no se genera.'));
   }
 
+  // ---------- cargar una mesa ----------
+  function limpiaMesa() { document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
+  function cargar(t, semilla, volver) {
+    $('#inicio').hidden = true; document.body.classList.remove('en-inicio');
+    if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'libre'; disponer(); return; }
+    if (tablero === 'nueva' && t !== 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
+    limpiaMesa(); tablero = t; lente = 'libre'; rellenos = new Set();
+    if (t === 'apagon') { piezas = JSON.parse(JSON.stringify(BASE)); hilos = HILOS.slice(); libre = JSON.parse(JSON.stringify(LIBRE)); noticia = new Set(['hecho', 'cifra', 'gob']); }
+    else {
+      const q = semilla.texto.trim(), url = /^https?:\/\//.test(q), x = /x\.com|twitter\.com/.test(q), preg = /\?\s*$/.test(q) || /^(por qué|qué|quién|cómo|cuándo|cuánto|dónde)\b/i.test(q);
+      nuevaT = semilla.titulo || (url ? 'Lo que trajiste de ' + q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : preg ? q.replace(/^¿?/, '¿').replace(/\??$/, '?') : q.split(/\s+/).slice(0, 7).join(' ') + (q.split(/\s+/).length > 7 ? '…' : ''));
+      const tipo = x ? 'post' : url ? 'recorte' : preg ? 'nota' : q.length > 160 ? 'doc' : 'recorte';
+      piezas = { titulo: { tipo: 'titulo', titulo: nuevaT, foto: semilla.foto || null }, origen: { tipo, autor: '@enlace', texto: q.slice(0, 200), med: url ? 'Enlace que trajiste' : semilla.de || 'Lo que trajiste', tit: url ? q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : q.slice(0, 70), txt: url ? 'La IA está leyendo la noticia para sacar sus piezas.' : '', de: preg ? 'Tu pregunta' : 'Lo que trajiste', tipoDoc: 'Texto que trajiste', titulo: 'Donde empiezas', corto: q.slice(0, 80), det: 'Lo que trajiste para empezar. La IA lo lee, saca las piezas clave y propone por dónde seguir: los huecos punteados de tu mesa.', fuentes: [], carril: 'deb', sab: ['circula', 'medio'], fecha: new Date().toISOString().slice(0, 16) } };
+      hilos = []; libre = { titulo: [24, 24, -2], origen: [430, 250, 1.5] }; noticia = new Set();
+    }
+    Object.keys(piezas).forEach(crea); pinta(); meta();
+    requestAnimationFrame(() => disponer());
+    if (t === 'nueva') { $('#capa').classList.add('fuera'); setTimeout(() => toast('La IA ha leído lo que trajiste y propone cinco huecos para empezar. Pulsa uno.'), 1300); }
+    history.replaceState(null, '', t === 'apagon' ? '#ejemplo' : '#mesa');
+  }
+
+  // ---------- la entrada: empezar de cero ----------
+  const EJEMPLOS = ['Pega el enlace de una noticia', 'Pega un post de X que te ha llegado', '¿Por qué sube tanto el alquiler?', 'Pega un párrafo de una ley', 'Escribe el tema de tu examen', 'Arrastra aquí una captura'];
+  const HOY = [
+    { t: 'Alquiler de temporada: llega la nueva norma', m: 'Vivienda · hace 3 h', foto: 'vivienda', d: 'Qué cambia para inquilinos y propietarios.' },
+    { t: 'La ley europea de IA entra en su fase más dura', m: 'Tecnología · hoy', foto: 'ia', d: 'Qué se prohíbe y a quién afecta.' },
+    { t: 'Almaraz: cerrar o prolongar', m: 'Energía · ayer', foto: 'almaraz', d: 'El calendario nuclear, otra vez sobre la mesa.' }
+  ];
+  function bolsillo() { try { return JSON.parse(localStorage.getItem('aa_bolsillo') || '[]'); } catch (e) { return []; } }
+  const BOOK = "javascript:(function(){var s=String(getSelection()||'').trim();open('" + location.origin + "/mesa/?t='+encodeURIComponent(s||document.title)+'&de='+encodeURIComponent(location.href),'_blank')})()";
+  function inicio() {
+    if (tablero === 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
+    limpiaMesa(); tablero = 'inicio'; document.body.classList.add('en-inicio'); meta();
+    const bo = bolsillo();
+    const I = $('#inicio'); I.hidden = false;
+    I.innerHTML = `<div class="in-grid">
+<form class="arranque" id="farr"><span class="chin"></span><span class="ar-et">Empieza una mesa</span><h1>¿Qué quieres entender?</h1>
+<label class="ar-caja"><span class="sr">Lo que traes</span><textarea id="arr" rows="3" placeholder="${EJEMPLOS[0]}"></textarea></label>
+<div class="ar-acc"><button class="b hilo grande" type="submit">Empezar</button><label class="b ar-file">Subir captura o apuntes<input type="file" id="arf" accept="image/*,.pdf,.txt" hidden></label></div>
+<p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p></form>
+<section class="in-bloque hoy"><h2>Se mueve hoy en tus temas</h2><div class="hoy-fila">${HOY.map((h, i) => `<button class="hoy-c" data-hoy="${i}" style="--r:${[-2.5, 1.5, -1][i]}deg"><span class="chin"></span>${phHTML(h.foto, '')}<span class="hm">${esc(h.m)}</span><b>${esc(h.t)}</b><span class="hd">${esc(h.d)}</span><i>Empezar esta mesa</i></button>`).join('')}</div></section>
+<section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Selecciona un trozo de texto en cualquier página —un periódico, X, el BOE, tus apuntes en línea— y llévatelo a tu mesa.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. La extensión para Chrome llegará pronto.</span></section>
+<section class="in-bloque bolsillo" style="--r:-1.5deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>${bo.length} recortes guardados mientras navegabas.</p><div class="bo-lista">${bo.slice(0, 4).map((c, i) => `<button data-bo="${i}">${esc((c.t || '').slice(0, 90))}</button>`).join('')}</div>` : '<p>Aquí caen los recortes que te llevas mientras navegas. Luego los arrastras a una mesa.</p><div class="bo-vacio"><span></span><span></span><span></span></div>'}</section>
+<button class="in-bloque ejemplo" id="verej" style="--r:2deg"><span class="chin"></span>${phHTML('portada', '')}<span class="hm">Mira cómo funciona</span><b>Abre una mesa de ejemplo: el apagón del 28 de abril</b><i>Ver la mesa terminada</i></button>
+<button class="in-bloque estudio" id="estudiar" style="--r:-2deg"><span class="chin"></span><span class="hm">Para estudiar</span><b>Sube un tema o tus apuntes</b><span class="hd">La mesa te ordena el temario, te dice qué tienes claro y qué te falta, y te pregunta para repasar.</span><i>Empezar con un tema</i></button>
+</div>`;
+    pinta();
+    let k = 0; clearInterval(inicio.t); inicio.t = setInterval(() => { const a = $('#arr'); if (!a || document.activeElement === a) return; k = (k + 1) % EJEMPLOS.length; a.placeholder = EJEMPLOS[k]; }, 2600);
+    $('#farr').onsubmit = e => { e.preventDefault(); const v = $('#arr').value.trim(); if (!v) { $('#arr').focus(); return; } cargar('nueva', { texto: v }); };
+    $('#arr').onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('#farr').requestSubmit(); };
+    $('#arf').onchange = e => { const f = e.target.files[0]; if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
+    const fa = $('#farr'); fa.ondragover = ev => { ev.preventDefault(); fa.classList.add('encima'); }; fa.ondragleave = () => fa.classList.remove('encima');
+    fa.ondrop = ev => { ev.preventDefault(); fa.classList.remove('encima'); const t = ev.dataTransfer.getData('text'); const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if (t) cargar('nueva', { texto: t }); else if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
+    I.querySelectorAll('[data-hoy]').forEach(b => b.onclick = () => { const h = HOY[+b.dataset.hoy]; cargar('nueva', { texto: h.t, titulo: h.t, foto: h.foto, de: h.m }); });
+    I.querySelectorAll('[data-bo]').forEach(b => b.onclick = () => { const c = bo[+b.dataset.bo]; cargar('nueva', { texto: c.t, de: c.de }); });
+    $('#verej').onclick = () => cargar('apagon');
+    $('#estudiar').onclick = () => { $('#arr').value = 'Tema 4: la Revolución industrial'; $('#arr').focus(); toast('Escribe tu tema o sube una foto de tus apuntes y pulsa Empezar.'); };
+    const bm = $('#bmk'); bm.href = BOOK; bm.onclick = e => { e.preventDefault(); toast('Arrastra este botón a tu barra de marcadores. Luego, en cualquier web, selecciona un texto y púlsalo.'); };
+    history.replaceState(null, '', location.pathname);
+  }
+
   // ---------- arranque ----------
-  Object.keys(piezas).forEach(crea);
   document.querySelectorAll('[data-lente]').forEach(b => b.onclick = () => { if (lente === b.dataset.lente) return; lente = b.dataset.lente; disponer(); $('#wrap').scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#conectar').onclick = conectar;
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
   $('#mcomp').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
-  $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
+  $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (tablero === 'inicio') { cargar('nueva', { texto: v }); return; } if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
   document.querySelectorAll('[data-cinta]').forEach(a => a.onclick = e => { e.preventDefault(); toast('La cinta avisa de lo nuevo en tus temas. Al abrirlo se clava en una mesa o empieza una nueva.'); });
   const barra = $('#barra');
   barra.ondragover = e => { e.preventDefault(); barra.classList.add('arrastra'); };
   barra.ondragleave = e => { if (!barra.contains(e.relatedTarget)) barra.classList.remove('arrastra'); };
-  barra.ondrop = e => { e.preventDefault(); barra.classList.remove('arrastra'); const t = e.dataTransfer.getData('text'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; const v = t || (f ? 'Captura: ' + f.name : ''); if (v) preguntar(v); };
+  barra.ondrop = e => { e.preventDefault(); barra.classList.remove('arrastra'); const t = e.dataTransfer.getData('text'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; const v = t || (f ? 'Captura: ' + f.name : ''); if (!v) return; if (tablero === 'inicio') cargar('nueva', { texto: v }); else preguntar(v); };
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#traer').focus(); }
     if (e.key === 'Escape' && panel) cierraPanel();
@@ -806,7 +946,11 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   });
   window.addEventListener('resize', () => { clearTimeout(ajusta.t); ajusta.t = setTimeout(ajusta, 80); });
   pinta();
-  const arranca = () => { disponer(); };
+  const arranca = () => {
+    const qs = new URLSearchParams(location.search), t = qs.get('t');
+    if (t) { history.replaceState(null, '', location.pathname); cargar('nueva', { texto: t, de: qs.get('de') ? 'De ' + qs.get('de').replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }); }
+    else if (location.hash === '#ejemplo') cargar('apagon'); else inicio();
+  };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(arranca); else arranca();
   // las fotos cambian la altura de algunas piezas: recolocar al cargar
   let rt; new MutationObserver(() => { clearTimeout(rt); rt = setTimeout(() => { mide(); }, 200); }).observe($('#esc'), { subtree: true, attributes: true, attributeFilter: ['class'] });
