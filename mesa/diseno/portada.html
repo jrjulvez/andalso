@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>andalso · Inicio (maqueta de diseño)</title>
+<style>
+/* ===== andalso · piel 2026 ===== */
+@font-face{font-family:'Instrument Sans';src:url(fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fuentes/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fuentes/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+:root{
+  /* color: tinta sobre papel, y un solo rotulador */
+  --paper:#F6F6F3;   /* Papel: fondo de la app */
+  --white:#FFFFFF;   /* Hoja: superficies (temas, bolsillo, piezas, chat) */
+  --ink:#1A2233;     /* Tinta: texto, botones principales, relaciones */
+  --grey:#5B6272;    /* Grafito: texto secundario, iconos (5,8:1 sobre Papel) */
+  --line:#E2E3DF;    /* Línea: bordes y separadores */
+  --fluo:#FFE07A;    /* Subrayado: SOLO lo que has capturado o subrayado, y el logo */
+  --hilo:var(--ink); /* las relaciones ya no son rojas: son tinta */
+  --clip:var(--white);
+  --ink-2:#3A4255;   /* tinta suave para cuerpo largo */
+  --wash:#EDEEEA;    /* hover / fondo de controles */
+  --error:#A8352B;   /* solo estados de error */
+  /* tipografía */
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  /* espaciado (base 4) */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  /* radios: según jerarquía, no uno para todo */
+  --r-s:6px;  /* miniaturas, chips */
+  --r-m:10px; /* botones, campos, fotos */
+  --r-l:16px; /* temas, campo principal, paneles */
+  /* una sola sombra, solo para lo que flota */
+  --flota:0 1px 2px rgba(26,34,51,.06),0 12px 32px -12px rgba(26,34,51,.22);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+::selection{background:var(--fluo);color:var(--ink)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* logo: «and also», con «also» subrayado a rotulador */
+.logo{font-family:var(--sans);font-weight:650;font-size:21px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.hl{position:relative;display:inline-block}
+.hl i{position:absolute;left:-.06em;right:-.08em;bottom:.06em;height:.46em;background:var(--fluo);border-radius:.12em .2em .14em .24em;transform:rotate(-1deg)}
+.hl b{position:relative;font-weight:inherit}
+
+/* botones */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--white);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s}
+.b:hover{border-color:#C9CBC6;background:#FBFBFA}
+.b.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.b.dark:hover{background:#273049}
+.b.quiet{border-color:transparent;background:transparent;padding:0 10px}
+.b.quiet:hover{background:var(--wash)}
+.b.peq{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.b svg{width:18px;height:18px;flex:none}
+.b .n{font-size:13px;font-weight:600;color:var(--grey);font-variant-numeric:tabular-nums}
+
+/* iconos: trazo 1,6 px, puntas redondas, 20 px */
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* fotos de Commons: mismo tratamiento en toda la app */
+.ph{position:relative;overflow:hidden;border-radius:var(--r-m);background:#D9DBD6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.03);opacity:0;transition:opacity .5s var(--ease)}
+.ph.ok img{opacity:1}
+.ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(26,34,51,.08);pointer-events:none}
+.cred{font-size:11px;line-height:1.3;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cred a{text-decoration:none}.cred a:hover{text-decoration:underline}
+
+/* lo que has capturado: siempre en serif, con tu subrayado */
+.cita{font-family:var(--serif);font-size:16.5px;line-height:1.5;color:var(--ink-2);font-optical-sizing:auto}
+mark,.cita mark{background:linear-gradient(transparent 52%,var(--fluo) 52%,var(--fluo) 94%,transparent 94%);color:inherit;padding:0 .08em}
+
+/* chips (vista, modo, estilo) */
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:14px;font-weight:550;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:#C9CBC6}
+.chip.on,.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* control segmentado (Informarme / Estudiar, Componer / Investigar) */
+.seg{display:inline-flex;padding:3px;background:var(--wash);border-radius:12px;gap:2px}
+.seg label,.seg button{position:relative;border:0;background:none;cursor:pointer;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--grey)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked),.seg button[aria-pressed="true"]{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(26,34,51,.12)}
+.seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
+
+/* progreso discreto por apartados */
+.prog{display:flex;gap:3px;align-items:center}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* ===== estructura de la app ===== */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:22px 16px 18px;display:flex;flex-direction:column;gap:26px;overflow:auto}
+.rail .logo{padding:0 8px}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;text-decoration:none;font-weight:550;color:var(--ink-2)}
+.nav a:hover{background:var(--wash)}
+.nav a[aria-current="page"]{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.nav .n{margin-left:auto;font-size:12.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.grupo h2{margin:0 0 6px;padding:0 8px;font-size:13px;font-weight:600;color:var(--grey)}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.hist a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-radius:8px;text-decoration:none}
+.hist a:hover{background:var(--wash)}
+.hist .ph{width:28px;height:28px;border-radius:var(--r-s)}
+.hist .t{font-size:14px;font-weight:550;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .m{display:block;font-size:12px;color:var(--grey);font-weight:400}
+.rail-pie{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding:0 8px;font-size:13px;color:var(--grey)}
+.ia{display:flex;align-items:center;gap:8px}.ia::before{content:"";width:7px;height:7px;border-radius:50%;background:#3D8B5A;box-shadow:0 0 0 3px rgba(61,139,90,.16)}
+.rail-pie a{text-decoration:none}.rail-pie a:hover{text-decoration:underline}
+.mtop{display:none}
+
+/* ===== portada («casa») ===== */
+.inicio{padding:0 64px 96px}
+.casa{max-width:1064px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-areas:"hero hero" "tl tl" "bol cap";gap:0 56px}
+
+.hero{grid-area:hero;padding:88px 0 64px;max-width:800px}
+.lema{margin:0;font-weight:600;font-stretch:88%;font-size:clamp(40px,4.9vw,68px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
+.lema span{display:block}
+.lema-1{color:var(--grey)}
+.lema-2{position:relative;width:max-content;max-width:100%;isolation:isolate}
+.lema-2 i{position:absolute;left:-.04em;right:-.06em;bottom:.08em;height:.36em;background:var(--fluo);border-radius:.08em .16em .1em .2em;transform-origin:left center;transform:rotate(-.6deg);z-index:-1;animation:rotula .9s .35s var(--ease) both}
+@keyframes rotula{from{transform:rotate(-.6deg) scaleX(0)}to{transform:rotate(-.6deg) scaleX(1)}}
+.lema-sub{margin:22px 0 0;max-width:34em;font-size:18px;line-height:1.5;color:var(--ink-2)}
+
+.arranque{margin-top:36px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);transition:box-shadow .2s,border-color .2s}
+.arranque:focus-within{border-color:#B9BCC4;box-shadow:var(--flota)}
+.ar-caja{display:block}
+.ar-caja textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:21px;line-height:1.4;padding:22px 24px 8px;outline:none;font-weight:450;letter-spacing:-.005em}
+.ar-caja textarea::placeholder{color:#6E7482}
+.ar-pie{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 20px;flex-wrap:wrap}
+.modo-ayuda{margin:0;flex:1 1 220px;font-size:13.5px;color:var(--grey);line-height:1.4}
+.ar-pie .b.dark{min-height:46px;padding:0 22px}
+.ar-mas{margin:14px 0 0 4px;font-size:13.5px;color:var(--grey)}
+.ar-mas button{border:0;background:none;padding:0;font-weight:550;color:var(--ink);text-decoration:underline;text-decoration-color:#B9BCC4;text-underline-offset:3px;cursor:pointer}
+.ar-mas button:hover{text-decoration-color:var(--ink)}
+
+/* secciones */
+.sec-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.sec-cab h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.sec-cab a,.sec-cab button{font-size:14px;color:var(--grey);text-decoration:none;border:0;background:none;padding:0;cursor:pointer}
+.sec-cab a:hover,.sec-cab button:hover{color:var(--ink);text-decoration:underline}
+
+/* tus temas: uno grande (el último que tocaste) y el resto en fila */
+.temas-l{grid-area:tl;padding-bottom:64px}
+.tl{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:16px}
+.tc{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);text-decoration:none;color:inherit;transition:border-color .15s}
+.tc:hover{border-color:#C3C6CC}
+.tc:hover .tc-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tc-m{font-size:13px;color:var(--grey)}
+.tc-t{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.tc-p{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.tc-p .prog{width:96px;flex:none}
+.tc-n{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;color:var(--ink)}
+.tc-n b{font-weight:600;background:linear-gradient(transparent 50%,var(--fluo) 50%,var(--fluo) 92%,transparent 92%);padding:0 .1em}
+.tc-n .ic{width:16px;height:16px;color:var(--grey)}
+.tc.grande{grid-row:span 2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:22px;padding:10px 22px 10px 10px}
+.tc.grande .ph{grid-row:1;grid-column:1;min-height:250px;height:100%}
+.tc.grande .cred{grid-row:2;grid-column:1;padding:6px 4px 0}
+.tc.grande .tc-in{grid-row:1 / span 2;grid-column:2;padding:14px 0 12px;display:flex;flex-direction:column;gap:10px}
+.tc.grande .tc-pie{margin-top:auto;flex-direction:column;align-items:flex-start;gap:8px}
+.tc.grande .tc-t{font-size:27px}
+.tc-sigue{margin:2px 0 4px;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink-2)}
+.tc-sigue em{font-style:italic}
+.tc-pie{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:4px}
+.tc.fila{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:10px 16px 10px 10px;align-items:center}
+.tc.fila .ph{aspect-ratio:1/1;border-radius:var(--r-m)}
+.tc.fila .tc-in{display:flex;flex-direction:column;gap:6px;min-width:0;padding:4px 0}
+.tc.fila .tc-t{font-size:18px}
+.tc.fila .cred{display:none}
+
+/* bolsillo */
+.casa-bol{grid-area:bol}
+.cb-l{list-style:none;margin:0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l)}
+.cb{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 20px;border-top:1px solid var(--line)}
+.cb:first-child{border-top:0}
+.cb-ic{width:34px;height:34px;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--grey)}
+.cb-de{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--grey)}
+.cb-de b{font-weight:600;color:var(--ink)}
+.cb .cita{margin:4px 0 10px}
+.cb-acc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cb-acc .b{min-height:34px;font-size:13.5px;padding:0 12px;border-radius:8px}
+.cb-acc .b svg{width:16px;height:16px}
+.cb-acc .mas{margin-left:auto;width:34px;padding:0;color:var(--grey)}
+
+/* capturar en dos clics: discreto */
+.captura{grid-area:cap;align-self:start;padding-top:44px;display:flex;flex-direction:column;gap:14px}
+.captura h2{margin:0;font-size:16px;font-weight:600}
+.captura p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.demo{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 16px 30px;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.demo .sel{background:#CFE0FF;color:var(--ink)}
+.demo .btn{position:absolute;right:14px;bottom:-14px;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 12px 7px 10px;border-radius:999px;box-shadow:var(--flota)}
+.demo .btn .ic{width:16px;height:16px}
+.capt-l{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.capt-l a{font-weight:550;text-decoration:underline;text-decoration-color:#B9BCC4}
+.capt-l a:hover{text-decoration-color:var(--ink)}
+.casa-ej{display:none}
+
+/* estado «recién llegado» */
+body[data-estado="con"] [data-solo="nuevo"],body[data-estado="nuevo"] [data-solo="con"]{display:none!important}
+body.sin-maq .maq{display:none}
+.tc .eti{align-self:flex-start;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--paper);color:var(--ink-2)}
+.empieza{display:flex;flex-direction:column;gap:10px}
+.empieza button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px;cursor:pointer}
+.empieza button:hover{border-color:#C3C6CC}
+.empieza .k{width:40px;height:40px;border-radius:10px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--grey)}
+.empieza b{display:block;font-size:16px;font-weight:600}
+.empieza span span{font-size:13.5px;color:var(--grey)}
+.bol-vacio{background:var(--white);border:1px dashed #C9CBC6;border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:6px}
+.bol-vacio b{font-size:16px;font-weight:600}
+.bol-vacio span{font-size:14.5px;color:var(--ink-2);line-height:1.5;max-width:36em}
+
+.maq{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-size:12.5px;color:var(--grey);box-shadow:var(--flota)}
+.maq .seg button{padding:5px 10px;font-size:12.5px}
+
+/* ===== tableta ===== */
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}.rail{display:none}
+  .mtop{display:flex;align-items:center;gap:8px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+  .mtop .logo{margin-right:auto;font-size:20px}
+  .mtop .b{min-height:40px;padding:0 12px}
+  .inicio{padding:0 32px 80px}
+}
+/* ===== móvil ===== */
+@media (max-width:760px){
+  .mtop{padding:10px 16px}
+  .inicio{padding:0 16px 96px}
+  .casa{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "tl" "bol" "cap"}
+  .hero{padding:36px 0 36px}
+  .lema{font-size:31px;line-height:1.08;font-stretch:88%}
+  .cb:nth-child(n+4){display:none}
+  .lema-sub{font-size:16px;margin-top:14px}
+  .arranque{margin-top:24px}
+  .ar-caja textarea{font-size:18px;padding:16px 16px 6px}
+  .ar-pie{padding:10px;gap:10px}
+  .modo-ayuda{order:3;flex-basis:100%;padding:0 4px}
+  .ar-pie .b.dark{margin-left:auto}
+  .temas-l{padding-bottom:40px}
+  .tl{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tc.grande{grid-row:auto;display:flex;padding:10px 10px 18px}
+  .tc.grande .ph{min-height:0;height:auto;aspect-ratio:16/9}
+  .tc.grande .tc-t{font-size:22px}
+  .tc.grande .tc-in{padding:12px 8px 0}
+  .tc-sigue{font-size:16px}
+  .tc.fila{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .tc.fila .tc-t{font-size:16.5px}
+  .cb{padding:16px;gap:12px;grid-template-columns:30px minmax(0,1fr)}
+  .cb-ic{width:30px;height:30px}
+  .captura{padding-top:36px}
+  .maq{left:50%;right:auto;transform:translateX(-50%);bottom:12px}
+}
+</style>
+</head>
+<body data-estado="con">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-bolsillo" viewBox="0 0 20 20"><path d="M3.5 4h13v5.5a6.5 6.5 0 0 1-13 0z"/><path d="m7 8.5 3 3 3-3"/></symbol>
+  <symbol id="i-web" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 7.5h14M6.5 11h7M6.5 13.5h4"/></symbol>
+  <symbol id="i-post" viewBox="0 0 20 20"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 20 20"><path d="M10 5.5C8.5 4.3 6 4 3.5 4.3v11c2.5-.3 5 0 6.5 1.2 1.5-1.2 4-1.5 6.5-1.2v-11C14 4 11.5 4.3 10 5.5zM10 5.5v11"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2"/><circle cx="7.5" cy="8.5" r="1.3"/><path d="m3.5 14 4-3.5 3 2.5 2.5-2 3.5 3"/></symbol>
+  <symbol id="i-llevar" viewBox="0 0 20 20"><path d="M3.5 11.5v3a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-3"/><path d="M10 3.5v8.5M6.8 8.8 10 12l3.2-3.2"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 20 20"><circle cx="5" cy="10" r=".6"/><circle cx="10" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/></symbol>
+  <symbol id="i-nuevo" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-encaja" viewBox="0 0 20 20"><path d="M3.5 4h13v5.5a6.5 6.5 0 0 1-13 0z"/></symbol>
+  <symbol id="i-estudio" viewBox="0 0 20 20"><path d="m2.5 7.5 7.5-3.5 7.5 3.5-7.5 3.5z"/><path d="M5.5 9v4c1.2 1.3 2.7 2 4.5 2s3.3-.7 4.5-2V9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 9.5v4M10 6.8v.1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M4 6.5h12M4 10h12M4 13.5h12"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="rail" aria-label="andalso">
+    <a href="#" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
+    <ul class="nav">
+      <li><a href="#" aria-current="page"><svg class="ic"><use href="#i-casa"/></svg>Inicio</a></li>
+      <li><a href="#bolsillo"><svg class="ic"><use href="#i-bolsillo"/></svg>Bolsillo<span class="n" data-solo="con">6</span></a></li>
+    </ul>
+    <section class="grupo" data-solo="con">
+      <h2>Tus temas</h2>
+      <ul class="hist">
+        <li><a href="tema.html"><span class="ph" data-q="power outage city night street" data-alt=""></span><span class="t">El apagón del 28 de abril<span class="m">Hace 2 horas</span></span></a></li>
+        <li><a href="#"><span class="ph" data-q="Madrid edificio de viviendas fachada balcones" data-alt=""></span><span class="t">La vivienda en Madrid<span class="m">Hace 3 días</span></span></a></li>
+        <li><a href="#"><span class="ph" data-q="Bernini colonnade Saint Peter's Square" data-alt=""></span><span class="t">Historia del Arte: el Barroco<span class="m">La semana pasada</span></span></a></li>
+      </ul>
+    </section>
+    <div class="rail-pie">
+      <span class="ia">IA conectada</span>
+      <a href="#">Ajustes</a>
+    </div>
+  </nav>
+
+  <main class="centro">
+    <header class="mtop">
+      <a href="#" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
+      <a href="#bolsillo" class="b quiet" aria-label="Tu bolsillo, 6 recortes"><svg class="ic"><use href="#i-bolsillo"/></svg><span class="n" data-solo="con">6</span></a>
+      <button class="b quiet" aria-label="Menú"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </header>
+
+    <div class="inicio" id="inicio">
+      <div class="casa">
+
+        <section class="hero" aria-labelledby="lema">
+          <h1 class="lema" id="lema"><span class="lema-1">Otra manera de informarte.</span><span class="lema-2"><i aria-hidden="true"></i>Tu manera de informarte.</span></h1>
+          <p class="lema-sub">Guarda lo que lees en cualquier sitio, ábrelo como un tema y ve componiéndolo con ayuda de la IA, a tu ritmo.</p>
+
+          <form class="arranque nt" id="fnt">
+            <label class="ar-caja"><span class="sr">Escribe lo que te interesa</span>
+              <textarea id="ntq" rows="2" placeholder="Escribe lo que te interesa: el apagón, la ley de vivienda, el Barroco…"></textarea>
+            </label>
+            <div class="ar-pie">
+              <div class="seg modo" role="radiogroup" aria-label="Para qué">
+                <label><input type="radio" name="modo" value="noticia" checked>Informarme</label>
+                <label><input type="radio" name="modo" value="estudio">Estudiar</label>
+              </div>
+              <p class="modo-ayuda" id="modoAyuda" aria-live="polite">Qué ha pasado, por qué y quién dice qué.</p>
+              <button class="b dark" type="submit">Abrir tema</button>
+            </div>
+          </form>
+          <p class="ar-mas" data-solo="con">También puedes pegar un enlace, un post o una captura.</p>
+          <p class="ar-mas" data-solo="nuevo">Por ejemplo: <button type="button" data-sug="La ley de vivienda">la ley de vivienda</button>, <button type="button" data-sug="Por qué sube el aceite de oliva">por qué sube el aceite</button> o <button type="button" data-sug="Historia del Arte: el Barroco" data-modo="estudio">el Barroco para el examen</button>.</p>
+        </section>
+
+        <!-- ===== tus temas (con temas) ===== -->
+        <section class="temas-l" aria-labelledby="h-temas">
+          <div class="sec-cab"><h2 id="h-temas" data-solo="con">Tus temas</h2><h2 data-solo="nuevo">Empieza por aquí</h2><a href="#" data-solo="con">Ver los 3</a></div>
+
+          <div class="tl" data-solo="con">
+            <a class="tc grande" href="tema.html">
+              <span class="ph" data-q="power outage city night street" data-w="1200" data-alt="Una ciudad de noche sin alumbrado"></span>
+              <span class="cred"></span>
+              <span class="tc-in">
+                <span class="tc-m">Informarme, actualizado hace 2 horas</span>
+                <h3 class="tc-t">El apagón del 28 de abril</h3>
+                <p class="tc-sigue">Lo dejaste preguntando <em>quién pagaría las baterías que piden los expertos.</em></p>
+                <span class="tc-pie">
+                  <span class="tc-p"><span class="prog" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>4 de 6 apartados</span>
+                  <span class="tc-n"><svg class="ic"><use href="#i-encaja"/></svg><b>3 recortes</b> de tu bolsillo encajan</span>
+                </span>
+              </span>
+            </a>
+            <a class="tc fila" href="#">
+              <span class="ph" data-q="Madrid edificio de viviendas fachada balcones" data-alt="Fachada de un edificio de viviendas"></span><span class="cred"></span>
+              <span class="tc-in">
+                <span class="tc-m">Informarme, hace 3 días</span>
+                <h3 class="tc-t">La vivienda en Madrid</h3>
+                <span class="tc-p"><span class="prog" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>2 de 5</span>
+                <span class="tc-n"><svg class="ic"><use href="#i-encaja"/></svg><b>1 recorte</b> encaja</span>
+              </span>
+            </a>
+            <a class="tc fila" href="#">
+              <span class="ph" data-q="Bernini colonnade Saint Peter's Square" data-alt="Columnata barroca"></span><span class="cred"></span>
+              <span class="tc-in">
+                <span class="tc-m">Estudiar, la semana pasada</span>
+                <h3 class="tc-t">Historia del Arte: el Barroco</h3>
+                <span class="tc-p"><span class="prog" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>5 de 8</span>
+                <span class="tc-n"><svg class="ic"><use href="#i-encaja"/></svg><b>2 recortes</b> encajan</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- ===== recién llegado: un ejemplo y dos arranques ===== -->
+          <div class="tl" data-solo="nuevo">
+            <a class="tc grande casa-ej-v" href="tema.html">
+              <span class="ph" data-q="power outage city night street" data-w="1200" data-alt="Una ciudad de noche sin alumbrado"></span>
+              <span class="cred"></span>
+              <span class="tc-in">
+                <span class="eti">Tema de ejemplo</span>
+                <h3 class="tc-t">El apagón del 28 de abril</h3>
+                <p class="tc-sigue">Míralo por dentro: 6 piezas de 8 fuentes ordenadas por apartados, con las preguntas que quedan abiertas.</p>
+                <span class="tc-pie"><span class="tc-p"><span class="prog" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>4 de 6 apartados</span></span>
+              </span>
+            </a>
+            <div class="empieza">
+              <button type="button" data-sug="La vivienda en Madrid"><span class="k"><svg class="ic"><use href="#i-info"/></svg></span><span><b>La vivienda en Madrid</b><span>Ábrelo para informarte: precios, leyes y quién dice qué.</span></span></button>
+              <button type="button" data-sug="Historia del Arte: el Barroco" data-modo="estudio"><span class="k"><svg class="ic"><use href="#i-estudio"/></svg></span><span><b>Historia del Arte: el Barroco</b><span>Ábrelo para estudiar: te monta el temario y lo completas con tus apuntes.</span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== bolsillo ===== -->
+        <section class="casa-bol" id="bolsillo" aria-labelledby="h-bol">
+          <div class="sec-cab"><h2 id="h-bol">Tu bolsillo</h2><a href="#" data-solo="con">Ver los 6</a></div>
+          <ul class="cb-l" data-solo="con">
+            <li class="cb">
+              <span class="cb-ic"><svg class="ic"><use href="#i-web"/></svg></span>
+              <div>
+                <p class="cb-de"><b>El País</b><span>hace 25 minutos</span></p>
+                <p class="cita">El informe de los expertos europeos señala <mark>la falta de control de tensión</mark> como uno de los factores que precipitaron el colapso.</p>
+                <div class="cb-acc"><button class="b peq"><svg class="ic"><use href="#i-llevar"/></svg>Llevar a «El apagón»</button><button class="b peq quiet mas" aria-label="Más opciones"><svg class="ic"><use href="#i-mas"/></svg></button></div>
+              </div>
+            </li>
+            <li class="cb">
+              <span class="cb-ic"><svg class="ic"><use href="#i-post"/></svg></span>
+              <div>
+                <p class="cb-de"><b>X</b><span>hace 1 hora</span></p>
+                <p class="cita"><mark>Las baterías no habrían evitado el apagón</mark>, pero sí habrían acortado la vuelta a la normalidad. Os lo explico en un hilo.</p>
+                <div class="cb-acc"><button class="b peq"><svg class="ic"><use href="#i-llevar"/></svg>Llevar a «El apagón»</button><button class="b peq quiet mas" aria-label="Más opciones"><svg class="ic"><use href="#i-mas"/></svg></button></div>
+              </div>
+            </li>
+            <li class="cb">
+              <span class="cb-ic"><svg class="ic"><use href="#i-libro"/></svg></span>
+              <div>
+                <p class="cb-de"><b>Apuntes, Wölfflin</b><span>ayer</span></p>
+                <p class="cita">Conceptos fundamentales: <mark>lo lineal frente a lo pictórico</mark>, la superficie frente a la profundidad.</p>
+                <div class="cb-acc"><button class="b peq"><svg class="ic"><use href="#i-llevar"/></svg>Llevar a «El Barroco»</button><button class="b peq quiet mas" aria-label="Más opciones"><svg class="ic"><use href="#i-mas"/></svg></button></div>
+              </div>
+            </li>
+            <li class="cb">
+              <span class="cb-ic"><svg class="ic"><use href="#i-foto"/></svg></span>
+              <div>
+                <p class="cb-de"><b>Instagram</b><span>hace 2 días</span></p>
+                <p class="cita">Una cooperativa de Vallecas <mark>construye viviendas en cesión de uso</mark> sobre suelo público.</p>
+                <div class="cb-acc"><button class="b peq"><svg class="ic"><use href="#i-llevar"/></svg>Llevar a «La vivienda»</button><button class="b peq quiet"><svg class="ic"><use href="#i-nuevo"/></svg>Tema nuevo</button></div>
+              </div>
+            </li>
+          </ul>
+          <div class="bol-vacio" data-solo="nuevo">
+            <b>Aquí aparecerá lo que guardes mientras lees.</b>
+            <span>Un párrafo de El Confidencial, un post de X, una foto de Instagram, una página de tus apuntes. Después lo llevas al tema donde encaja.</span>
+          </div>
+        </section>
+
+        <!-- ===== capturar en dos clics ===== -->
+        <aside class="captura" aria-labelledby="h-cap">
+          <h2 id="h-cap">Guarda en dos clics</h2>
+          <div class="demo" aria-hidden="true">La red no pudo absorber <span class="sel">las oscilaciones de tensión registradas en el sur</span> minutos antes del corte.<span class="btn"><svg class="ic"><use href="#i-bolsillo"/></svg>Al bolsillo</span></div>
+          <p>Selecciona un texto en cualquier web y pulsa el botón de andalso. En el móvil, usa Compartir.</p>
+          <p class="capt-l"><a href="#">Añadir a Chrome</a><a href="#">Atajo para iPhone</a><a href="#">Android</a></p>
+        </aside>
+
+        <button class="casa-ej" id="verej">Ver un tema de ejemplo</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="maq" role="group" aria-label="Estado de la maqueta">Ver como
+  <div class="seg"><button type="button" data-estado="con" aria-pressed="true">Con temas</button><button type="button" data-estado="nuevo" aria-pressed="false">Recién llegado</button></div>
+</div>
+
+<script>
+// Fotos: Wikimedia Commons con licencia abierta, solo lugares y objetos (nunca personas).
+// Cada .ph lleva data-q (búsqueda) o data-src (URL directa de upload.wikimedia.org) y data-alt.
+(function () {
+  const PERSONAS = /presiden|minist|retrato|portrait|people|persona|selfie|congreso|rueda de prensa|crowd|multitud|man |woman|hombre|mujer/i;
+  const limpia = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const usados = new Set(), cache = {};
+  function pon(ph, url, autor, lic, pag) {
+    const img = new Image(); img.alt = ph.dataset.alt || ''; img.decoding = 'async';
+    img.onload = () => ph.classList.add('ok');
+    img.onerror = () => ph.classList.add('sin');
+    img.src = url; ph.prepend(img);
+    const c = ph.parentElement.querySelector(':scope > .cred');
+    if (c) c.innerHTML = `Foto: ${autor ? autor + ', ' : ''}<a href="${pag}" target="_blank" rel="noopener">${lic || 'Wikimedia Commons'}</a>`;
+  }
+  async function busca(ph) {
+    if (ph.dataset.src) { pon(ph, ph.dataset.src, ph.dataset.autor || '', ph.dataset.lic || 'Wikimedia Commons', ph.dataset.pag || 'https://commons.wikimedia.org'); return; }
+    const q = ph.dataset.q; if (!q) return;
+    if (!cache[q]) cache[q] = elige(q, ph.dataset.w);
+    const f = await cache[q]; if (f) pon(ph, f.url, f.autor, f.lic, f.pag);
+  }
+  async function elige(q, w) {
+    const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12'
+      + '&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=' + (w || 900);
+    try {
+      const r = await fetch(u); const j = await r.json();
+      const pags = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
+      const p = pags.find(p => { const i = p.imageinfo && p.imageinfo[0]; if (!i || !i.thumburl || usados.has(p.title)) return false; const m = i.extmetadata || {}; const txt = p.title + ' ' + limpia(m.ImageDescription && m.ImageDescription.value); return !PERSONAS.test(txt) && i.width > i.height * 1.1; });
+      if (!p) return null;
+      usados.add(p.title);
+      const i = p.imageinfo[0], m = i.extmetadata || {};
+      return { url: i.thumburl, autor: limpia(m.Artist && m.Artist.value).slice(0, 40), lic: limpia(m.LicenseShortName && m.LicenseShortName.value), pag: i.descriptionurl };
+    } catch (e) { return null; /* sin red: se queda el fondo neutro con su texto alternativo */ }
+  }
+  document.querySelectorAll('.ph').forEach(busca);
+})();
+
+(function () {
+  const AYUDA = { noticia: 'Qué ha pasado, por qué y quién dice qué.', estudio: 'Te monta el temario por apartados y lo vas completando.' };
+  const ayuda = document.getElementById('modoAyuda'), q = document.getElementById('ntq');
+  document.querySelectorAll('input[name=modo]').forEach(r => r.onchange = () => { ayuda.textContent = AYUDA[r.value]; });
+  document.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => {
+    q.value = b.dataset.sug; const m = document.querySelector(`input[name=modo][value=${b.dataset.modo || 'noticia'}]`); m.checked = true; m.onchange(); q.focus();
+  });
+  document.getElementById('fnt').onsubmit = e => { e.preventDefault(); if (!q.value.trim()) { q.focus(); return; } location.href = 'tema.html'; };
+  q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('fnt').requestSubmit(); } };
+  const pon = est => { document.body.dataset.estado = est; document.querySelectorAll('.maq [data-estado]').forEach(b => b.setAttribute('aria-pressed', b.dataset.estado === est)); };
+  document.querySelectorAll('.maq [data-estado]').forEach(b => b.onclick = () => pon(b.dataset.estado));
+  if (/[?&]nuevo/.test(location.search)) pon('nuevo');
+  if (/[?&]captura/.test(location.search)) document.body.classList.add('sin-maq');
+})();
+</script>
+</body>
+</html>
