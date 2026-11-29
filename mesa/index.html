@@ -467,6 +467,8 @@ article.hoy-c{cursor:default}
   .tv-barra{padding:8px 10px 10px}.tv-caminos{padding:8px 10px}.tv-caminos>div{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.camino{flex:none;max-width:78%;white-space:normal}.tv-cab.cf{grid-template-columns:90px minmax(0,1fr)}.tv-cab .ph{height:80px}.tv-b.cf{grid-template-columns:80px minmax(0,1fr)}.tv-hilo{padding:12px}
   .volvertema{left:12px;bottom:70px}
 }
+.tv .ph:not(.ok):not(.cargando),.tc .ph:not(.ok):not(.cargando),.tv .cred:empty{display:none}
+.tv-b.cf:has(.ph:not(.ok):not(.cargando)),.tv-cab.cf:has(.ph:not(.ok):not(.cargando)){display:block}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
