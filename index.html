@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#F4F4F1">
 <meta name="description" content="Lo que te llega es una parte. Cuenta el resto.">
 <title>and also</title>
+<script>
+/* Al abrir andalso.news se entra directo a la mesa. La app anterior sigue en /?app=1 y atiende los enlaces que traen contenido (?t=, ?go=, ?c=). */
+(function(){var q=location.search;if(!/[?&](app|t|go|c|p|u|url|text|title)=/.test(q))location.replace('mesa/'+location.hash);})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
