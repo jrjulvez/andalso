@@ -268,12 +268,12 @@ button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
 .in-bloque.ejemplo .ph img{filter:grayscale(1) contrast(1.2)}
 .in-bloque.ejemplo b,.in-bloque.ejemplo .hm,.in-bloque.ejemplo i{padding:0 6px}
 .in-bloque.estudio{grid-area:est;background:#FDFCF7;background-image:repeating-linear-gradient(#FDFCF7 0 25px,#C9D8E8 25px 26px);border-top:6px solid var(--hilo)}
-.poca{position:absolute;left:50%;top:180px;transform:translateX(-50%);width:460px;background:var(--white);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.poca{position:fixed;left:calc(50% + 110px);bottom:28px;top:auto;transform:translateX(-50%);z-index:14;width:460px;background:var(--white);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
 .poca b{font-size:32px;line-height:.9;font-weight:840;font-stretch:66%}
 .poca span{font-size:15px;line-height:1.45}
 .poca .b{align-self:flex-start}
 @media (max-width:1100px){.in-grid{grid-template-columns:1fr 1fr;grid-template-areas:"ar ar" "hoy hoy" "web bol" "ej est"}}
-@media (max-width:760px){.inicio{padding:20px 14px 40px}.in-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ar" "hoy" "ej" "web" "bol" "est";gap:24px}.hoy-fila{grid-template-columns:repeat(3,78%);overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory}.hoy-c{scroll-snap-align:start}.arranque{padding:22px 18px}.arranque h1{font-size:54px}.in-bloque.hoy h2{font-size:30px}.poca{width:88%;top:60px}.poca b{font-size:40px}.poca span{font-size:19px}}
+@media (max-width:760px){.inicio{padding:20px 14px 40px}.in-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ar" "hoy" "ej" "web" "bol" "est";gap:24px}.hoy-fila{grid-template-columns:repeat(3,78%);overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory}.hoy-c{scroll-snap-align:start}.arranque{padding:22px 18px}.arranque h1{font-size:54px}.in-bloque.hoy h2{font-size:30px}.poca{width:calc(100% - 28px);left:50%;bottom:72px;padding:16px 18px;gap:6px}.poca b{font-size:24px}.poca span{font-size:14px}}
 /* cinta de lo que se mueve */
 .cinta-ya{flex:none;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);padding:0 12px 0 0;min-height:42px;border-bottom:2px solid var(--ink);overflow:hidden;z-index:19}
 .cinta-ya.entra .ci-t{animation:ciEntra .45s ease-out}
@@ -339,6 +339,9 @@ article.hoy-c{cursor:default}
 .in-bloque.bolsillo .b{margin-top:10px}
 .mbol{display:none}
 @media (max-width:760px){.mbol{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--ink);background:var(--fluo);font-weight:800;cursor:pointer;flex:none;position:relative}.mbol::before{content:"";width:16px;height:12px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;margin-right:4px}.mbol span{font-size:14px}}
+.sinia{position:sticky;top:0;left:0;z-index:13;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hilo);color:#fff;padding:8px 10px 8px 16px;font-size:14px;font-weight:650}
+.sinia .b{min-height:36px;font-size:14px;color:var(--ink)}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--hilo)}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -582,7 +585,7 @@ article.hoy-c{cursor:default}
     });
     const capa = $('#capa'); capa.classList.add('fuera');
     const poca = tablero === 'nueva' && lente !== 'libre' && Object.keys(piezas).length < 6;
-    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? (tablero === 'nueva' ? cTiempoG() : cTiempo()) : lente === 'causa' ? (tablero === 'nueva' ? cCausaG() : cCausa()) : cSabes(); if (poca) capa.querySelector('.html').insertAdjacentHTML('beforeend', `<div class="poca"><b>${lente === 'tiempo' ? 'Aquí verás cuándo pasó cada cosa' : lente === 'causa' ? 'Aquí verás qué llevó a qué' : 'Aquí verás qué entiendes y qué te falta'}</b><span>Clava unas cuantas piezas más (o pulsa los huecos punteados de tu mesa) y la IA las ordenará aquí.</span><button class="b dark" data-alibre>Volver a tu mesa</button></div>`); capa.classList.remove('fuera'); bindCapa(); }, 420);
+    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? (tablero === 'nueva' ? cTiempoG() : cTiempo()) : lente === 'causa' ? (tablero === 'nueva' ? cCausaG() : cCausa()) : cSabes(); const pv = $('#poca'); if (pv) pv.remove(); if (poca) $('#wrap').insertAdjacentHTML('beforeend', `<div class="poca" id="poca"><b>${lente === 'tiempo' ? 'Aquí verás cuándo pasó cada cosa' : lente === 'causa' ? 'Aquí verás qué llevó a qué' : 'Aquí verás qué entiendes y qué te falta'}</b><span>Clava unas cuantas piezas más (o pulsa los huecos punteados de tu mesa) y la IA las ordenará aquí.</span><button class="b dark" data-alibre>Volver a tu mesa</button></div>`); capa.classList.remove('fuera'); bindCapa(); }, 420);
     ajusta(); meta();
   }
   const caja = id => { const L = layout[id], d = dims[id] || { w: 200, h: 120 }, s = (L && L.s) || 1; return L ? { x: L.x, y: L.y, w: d.w * s, h: d.h * s } : null; };
@@ -987,6 +990,19 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
 Reglas: solo hechos verificables y con fuente; nada de opinión propia; neutral entre partes (si hay partes enfrentadas, recoge a cada una con sus palabras y su fuente); castellano claro; frases cortas. Busca en la web antes de responder y usa fuentes variadas y de calidad (instituciones, datos oficiales, medios de distinta línea). Nunca inventes una URL. Si algo no está claro, conviértelo en un hueco, no lo rellenes.
 Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   const ESQUEMA = `Cada pieza: {"id":"p1","tipo":"hecho|dato|parte|contexto|dicho|pregunta","titulo":"máx. 9 palabras","texto":"1–2 frases, máx. 40 palabras","corto":"máx. 12 palabras","fecha":"AAAA-MM-DD o AAAA-MM-DDTHH:MM o vacío","carril":"red (hechos) | inst (instituciones y partes) | deb (debate y opinión)","sector":"hechos|datos|partes|contexto|circula","anillo":"claro (bien establecido) | medio (con matices o versiones) | abierto (sin resolver)","causa":"condiciones|detonante|desarrollo|resultado|consecuencias","n":"solo si tipo=dato: la cifra corta","u":"solo si tipo=dato: la unidad","quien":"solo si tipo=parte o dicho: quién habla (institución, colectivo o medio; nunca una persona privada)","fuente":"nombre del medio o institución","url":"url real de la fuente","foto":"2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), en español, o vacío"}`;
+  function activaIA(despues) {
+    panel = 'ia'; const P = $('#panel');
+    P.innerHTML = `<div class="cab"><h2>Activar la IA en este dispositivo</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>La IA usa tu invitación. Pega aquí el enlace de invitación (el que empieza por andalso.news/?c=…) o solo el código. Se guarda únicamente en este navegador.</p><form id="fia" style="display:flex;flex-direction:column;gap:10px"><input id="cia" autocomplete="off" autocapitalize="off" spellcheck="false" style="border:2px solid var(--ink);padding:12px;font:inherit;font-size:16px" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Activar</button></form></div>`;
+    P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; setTimeout(() => $('#cia').focus(), 300);
+    $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } try { localStorage.setItem('aa_codigo', c); } catch (x) {} cierraPanel(); toast('IA activada en este dispositivo.'); cargaBolsillo(); avisoSinIA(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
+  }
+  function avisoSinIA() {
+    let el = $('#sinia'); const hace = tablero === 'nueva' && !conIA();
+    if (!hace) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'sinia'; el.className = 'sinia'; $('#wrap').prepend(el); }
+    el.innerHTML = `<span>La IA no está activa en este dispositivo: tu mesa no se llenará sola.</span><button class="b fluo" data-activaia>Activar</button>`;
+    el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
+  }
   async function pideIA(prompt, busquedas) {
     const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 6000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
     let j = null; try { j = await r.json(); } catch (e) {}
@@ -1058,10 +1074,10 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   }
 
   // ---------- cargar una mesa ----------
-  function limpiaMesa() { document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
+  function limpiaMesa() { const pv = $('#poca'); if (pv) pv.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
   function cargar(t, semilla, volver) {
     $('#inicio').hidden = true; document.body.classList.remove('en-inicio');
-    if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'libre'; disponer(); return; }
+    if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'libre'; disponer(); avisoSinIA(); return; }
     if (tablero === 'nueva' && t !== 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     limpiaMesa(); tablero = t; lente = 'libre'; rellenos = new Set();
     if (t === 'apagon') { piezas = JSON.parse(JSON.stringify(BASE)); hilos = HILOS.slice(); libre = JSON.parse(JSON.stringify(LIBRE)); noticia = new Set(['hecho', 'cifra', 'gob']); }
@@ -1075,7 +1091,8 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     }
     Object.keys(piezas).forEach(crea); pinta(); meta();
     requestAnimationFrame(() => disponer());
-    if (t === 'nueva') { huecosIA = conIA() ? [] : null; guardar(); if (conIA()) empiezaIA(semilla.texto); else { $('#capa').classList.add('fuera'); setTimeout(() => toast('Sin tu enlace de invitación la IA no está activa: verás huecos de ejemplo.'), 1300); } }
+    if (t === 'nueva') { huecosIA = conIA() ? [] : null; guardar(); if (conIA()) empiezaIA(semilla.texto); else { $('#capa').classList.add('fuera'); } }
+    avisoSinIA();
     history.replaceState(null, '', t === 'apagon' ? '#ejemplo' : '#mesa');
   }
 
@@ -1231,14 +1248,14 @@ ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.siz
   }
   function inicio() {
     if (tablero === 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
-    limpiaMesa(); tablero = 'inicio'; document.body.classList.add('en-inicio'); meta();
+    limpiaMesa(); tablero = 'inicio'; document.body.classList.add('en-inicio'); meta(); avisoSinIA();
     const bo = bolsillo();
     const I = $('#inicio'); I.hidden = false;
     I.innerHTML = `<div class="in-grid">
 <form class="arranque" id="farr"><span class="chin"></span><span class="ar-et">Empieza una mesa</span><h1>Clava la primera pieza</h1>
 <label class="ar-caja"><span class="sr">Lo que traes</span><textarea id="arr" rows="3" placeholder="${EJEMPLOS[0]}"></textarea></label>
 <div class="ar-acc"><button class="b hilo grande" type="submit">Empezar</button><label class="b ar-file">Subir captura o apuntes<input type="file" id="arf" accept="image/*,.pdf,.txt" hidden></label></div>
-<p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p><p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada: abre tu enlace de invitación en este navegador para activarla'}</p></form>
+<p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p><p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada en este dispositivo · <button type="button" class="lnk" data-activaia2>Activar con tu invitación</button>'}</p></form>
 <section class="in-bloque hoy"><div class="mv-cab"><h2>Lo que están componiendo otros</h2><div class="pests" role="group" aria-label="Ordenar"><button data-pest="vistas" aria-pressed="${pest === 'vistas'}">Más vistas</button><button data-pest="armadas" aria-pressed="${pest === 'armadas'}">Mejor armadas</button><button data-pest="nuevas" aria-pressed="${pest === 'nuevas'}">Nuevas</button></div></div><div id="comps">${compsHTML()}</div><p class="mv-nota">«Mejor armadas» ordena por cobertura: cuántas de las cinco preguntas responde cada noticia y con cuántas fuentes. No por likes.</p></section>
 <section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Estás leyendo un periódico, X o Instagram: selecciona un trozo, pulsa y va a tu bolsillo sin salir de donde estás. Luego lo trabajas aquí.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. O instala la extensión de prueba: selecciona un texto en cualquier web y aparece «+ and also» al lado. <a href="../extension/andalso-extension.zip" download>Descargar la extensión</a>. En Android, instala and also y compártelo desde X o Instagram.</span></section>
 ${bolsilloInicioHTML()}
@@ -1254,6 +1271,7 @@ ${bolsilloInicioHTML()}
     fa.ondrop = ev => { ev.preventDefault(); fa.classList.remove('encima'); const t = ev.dataTransfer.getData('text'); const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if (t) cargar('nueva', { texto: t }); else if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
     bindComps(I);
     bindBolInicio();
+    const ai = I.querySelector('[data-activaia2]'); if (ai) ai.onclick = () => activaIA();
     $('#verej').onclick = () => cargar('apagon');
     $('#estudiar').onclick = () => { $('#arr').value = 'Tema 4: la Revolución industrial'; $('#arr').focus(); toast('Escribe tu tema o sube una foto de tus apuntes y pulsa Empezar.'); };
     const bm = $('#bmk'); bm.href = BOOK; bm.onclick = e => { e.preventDefault(); toast('Arrastra este botón a tu barra de marcadores. Luego, en cualquier web, selecciona un texto y púlsalo.'); };
