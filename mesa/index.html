@@ -469,7 +469,34 @@ article.hoy-c{cursor:default}
 }
 .tv .ph:not(.ok):not(.cargando),.tc .ph:not(.ok):not(.cargando),.tv .cred:empty{display:none}
 .tv-b.cf:has(.ph:not(.ok):not(.cargando)),.tv-cab.cf:has(.ph:not(.ok):not(.cargando)){display:block}
+.tv-vistas{display:flex;gap:0;margin:0 0 18px;border:2px solid var(--ink);width:max-content;max-width:100%;overflow-x:auto}.tv-vistas button{border:0;border-right:2px solid var(--ink);background:var(--white);font:inherit;font-size:13.5px;font-weight:700;padding:8px 12px;cursor:pointer;white-space:nowrap}.tv-vistas button:last-child{border-right:0}.tv-vistas button[aria-selected="true"]{background:var(--ink);color:var(--fluo)}
+.vx{display:flex;flex-direction:column;gap:16px}
+.vx-cargando{display:flex;gap:10px;align-items:center;font-weight:650;border:2px dashed var(--ink);padding:12px 14px;background:var(--white)}
+.vx-preg,.vx-sin,.vx-prop{display:flex;flex-direction:column;gap:8px}.vx-preg>span,.vx-sin>span,.vx-prop>span{font-size:12.5px;font-weight:800;color:var(--grey)}
+.vx-sin{flex-direction:row;flex-wrap:wrap}.vx-sin>span{width:100%}
+.vx-r{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--white);border:2px dashed var(--ink);padding:9px 12px;font-size:14.5px;line-height:1.35}.vx-r b{color:var(--hilo)}.vx-r .b{min-height:34px;font-size:13px;flex:none}
+.vx-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cx{position:relative;background:var(--white);border:2px solid var(--ink);overflow:hidden}
+.cx-svg{position:absolute;inset:0}
+.cx-centro{position:absolute;transform:translate(-50%,-50%);max-width:150px;text-align:center;background:var(--ink);color:var(--paper);font-size:15px;line-height:1;font-weight:840;font-stretch:70%;padding:10px 12px;border-radius:999px}
+.cx-n{position:absolute;transform:translate(-50%,-50%);width:150px;border:2px solid var(--ink);border-top:6px solid var(--c);background:var(--white);font:inherit;font-size:14px;font-weight:750;line-height:1.15;padding:7px 8px;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .2s,transform .15s}
+.cx-n:hover{transform:translate(-50%,-50%) scale(1.05)}.cx-n.sel{background:#FBFFD6;outline:3px solid var(--fluo)}.cx-n.apagado{opacity:.3}
+.cx-e{position:absolute;transform:translate(-50%,-50%);background:var(--hilo);color:#fff;font-size:11px;font-weight:800;padding:2px 6px;white-space:nowrap;pointer-events:none}
+.cx-e.p{background:var(--white);color:var(--ink);border:1.5px dashed var(--ink);pointer-events:auto;cursor:pointer;font:inherit;font-size:11px;font-weight:800}
+.cx-sel{background:#FBFFD6;border:2px solid var(--ink);padding:12px 14px}.cx-sel b{font-size:19px;font-weight:820;font-stretch:78%}.cx-sel p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.cx-ayuda{margin:0;font-size:13.5px;color:var(--grey)}
+.tx{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.tx::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--ink)}
+.tx-p{position:relative;padding:0 0 14px}.tx-p::before{content:"";position:absolute;left:-21px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--hilo);border:3px solid var(--paper)}
+.tx-f{display:block;font-size:13px;font-weight:800;color:var(--hilo);margin-bottom:4px}
+.tx-c{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:2px solid var(--ink);background:var(--white);font:inherit;padding:10px 12px;cursor:pointer}.tx-c .ph{height:90px;margin:-10px -12px 6px}.tx-c b{font-size:17px;line-height:1.1;font-weight:800;font-stretch:80%}.tx-c span{font-size:14px;line-height:1.4;color:#3d3c38}
+.tx-hueco{position:relative;padding:0 0 14px}.tx-hueco::before{content:"";position:absolute;left:-19px;top:8px;width:10px;height:10px;border-radius:50%;border:2.5px dashed var(--ink);background:var(--paper)}
+.tx-hueco button{border:2px dashed var(--ink);background:transparent;font:inherit;font-size:14px;font-weight:700;padding:7px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left}.tx-hueco i{font-style:normal;font-size:11px;font-weight:800;color:var(--hilo)}.tx-hueco button:hover{background:var(--white)}
+.cz{display:flex;flex-direction:column;align-items:stretch}
+.cz-p{display:flex;flex-direction:column;gap:4px;text-align:left;border:2.5px solid var(--ink);border-bottom-width:8px;background:var(--white);font:inherit;padding:11px 13px;cursor:pointer;}.cz-p .ph{height:90px;margin:-11px -13px 6px}.cz-p b{font-size:18px;line-height:1.08;font-weight:820;font-stretch:78%}.cz-p span{font-size:14px;line-height:1.4;color:#3d3c38}
+.cz-flecha{align-self:center;display:flex;flex-direction:column;align-items:center;padding:6px 0;font-size:12.5px;font-weight:800;color:var(--hilo)}.cz-flecha::before{content:"";width:3px;height:16px;background:var(--ink)}.cz-flecha::after{content:"";width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink)}
+.cz-falta{display:flex;flex-direction:column;align-items:center;padding:4px 0}.cz-fl{width:3px;height:12px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 6px)}.cz-falta button{border:2.5px dashed var(--hilo);background:#FFF3F4;font:inherit;font-size:14.5px;font-weight:700;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left;max-width:100%}.cz-falta i{font-style:normal;font-size:11px;font-weight:800;color:var(--hilo)}
 .mtop,.mtabs{display:none}
+@media (max-width:760px){.cx-n{width:108px;font-size:12px;-webkit-line-clamp:3}.cx-centro{max-width:96px;font-size:13px}.tv-vistas{width:100%}.tv-vistas button{flex:1;padding:8px 6px;font-size:12.5px}}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
   .centro{height:100dvh}
@@ -1142,8 +1169,8 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     el.innerHTML = `<span>La IA no está activa en este dispositivo: tu mesa no se llenará sola.</span><button class="b fluo" data-activaia>Activar</button>`;
     el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
   }
-  async function pideIA(prompt, busquedas, maxTok) {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: maxTok || 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
+  async function pideIA(prompt, busquedas, maxTok, modelo) {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify(Object.assign({ model: modelo || 'claude-sonnet-5-5', max_tokens: maxTok || 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }] }, busquedas ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] } : {})) });
     let j = null; try { j = await r.json(); } catch (e) {}
     if (!r.ok || !j || j.type === 'error' || j.error) throw new Error((j && (j.error && (j.error.message || j.error.type) || j.message)) || 'La IA no responde (' + r.status + ')');
     const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
@@ -1521,7 +1548,7 @@ ${bolsilloInicioHTML()}
   const tema = () => temas.find(t => t.id === temaAct);
   const cubiertas = t => secsDe(t).filter(([k]) => t.bloques.some(b => b.sec === k)).length;
   function cargaTemas() {
-    temas = limpiaTxt(leeJ('aa_temas', []));
+    temas = limpiaTxt(leeJ('aa_temas', [])); temas.forEach(t => { t.analizando = false; });
     if (!temas.length) { // la mesa que ya tenías pasa a ser tu primer tema
       const g = leeJ('aa_mesa', null);
       if (g && g.piezas) {
@@ -1640,6 +1667,94 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     const V = $('#temaV'); V.hidden = false; vistaTema = movil ? (tema().bloques.length ? 'componer' : 'investigar') : 'investigar'; pintaTema(); meta(); bajaHilo();
     history.replaceState(null, '', '#tema-' + id);
   }
+  // ---------- vistas dentro del tema: cada una muestra relaciones y abre preguntas ----------
+  let vistaComp = 'apartados', selNodo = null;
+  const VISTAS = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto']];
+  const firma = t => t.bloques.map(b => b.id).join(',');
+  async function analizaTema(t) {
+    if (!conIA() || t.bloques.length < 2 || t.analizando) return;
+    if (t.analisis && t.analisis.firma === firma(t)) return;
+    if (t.analisisFalla === firma(t)) return;
+    t.analizando = true; pintaTema();
+    try {
+      const lista = t.bloques.map(b => `[${b.id}]${b.fecha ? ' (' + b.fecha + ')' : ''} ${b.titulo}: ${(b.texto || '').slice(0, 220)}`).join('\n');
+      let a = await pideIA(`Tema: «${t.titulo}». Piezas que ha reunido la persona:\n${lista}\n\nAyúdale a RELACIONAR e INVESTIGAR. Devuelve:
+- «relaciones»: entre 2 y 8 relaciones reales entre piezas (usa los ids): «a», «b», «tipo» (explica | contradice | consecuencia | amplia | ejemplo) y «porque» (máx. 10 palabras). «a» explica / contradice / es consecuencia de / amplía / es ejemplo de «b».
+- «cadena»: los ids ordenados de causa a efecto (solo los que forman parte de la cadena).
+- «faltan»: 1–3 eslabones que faltan en la cadena: «entre» [id1, id2] y «q» (la pregunta que lo investigaría, máx. 12 palabras).
+- «explorar»: 3–4 preguntas de máx. 12 palabras que conecten dos piezas de forma no evidente o abran una relación nueva, con «a» y «b» (ids, o vacío).
+- «tiempo»: 1–2 preguntas sobre lo que pasó antes o entre fechas, máx. 12 palabras.
+Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita.
+<json>{"relaciones":[{"a":"","b":"","tipo":"","porque":""}],"cadena":[],"faltan":[{"entre":["",""],"q":""}],"explorar":[{"a":"","b":"","q":""}],"tiempo":[""]}</json>`, 0, 2500, 'claude-haiku-5-5');
+      a = limpiaTxt(a); const ok = id => t.bloques.some(b => b.id === id);
+      t.analisis = { firma: firma(t), relaciones: (a.relaciones || []).filter(r => ok(r.a) && ok(r.b) && r.a !== r.b && REL[r.tipo]), cadena: (a.cadena || []).filter(ok), faltan: (a.faltan || []).filter(f => f && f.q), explorar: (a.explorar || []).filter(e => e && e.q).slice(0, 4), tiempo: (a.tiempo || []).filter(Boolean).slice(0, 2) };
+    } catch (e) { t.analisisFalla = firma(t); toast('No he podido analizar las relaciones ahora. Cambia de vista para reintentar.'); }
+    t.analizando = false; guardaTemas(); pintaTema();
+  }
+  const relConf = t => { const out = []; t.bloques.forEach(b => (b.rel || []).forEach(r => out.push({ a: b.id, b: r.con, tipo: r.tipo, porque: r.porque, conf: true }))); return out; };
+  function aceptaRel(t, r) { const b = t.bloques.find(x => x.id === r.a); if (!b) return; b.rel = (b.rel || []).filter(x => x.con !== r.b).concat({ con: r.b, tipo: r.tipo, porque: r.porque }); guardaTemas(); pintaTema(); toast('Relación añadida a tu composición.'); }
+  const preguntasHTML = (titulo, qs) => qs.length ? `<div class="vx-preg"><span>${esc(titulo)}</span>${qs.map(q => `<button class="camino t-relaciona" data-preg="${esc(q)}"><i>Investiga</i>${esc(q)}</button>`).join('')}</div>` : '';
+  function vistaHTML(t) {
+    const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, byId = id => t.bloques.find(b => b.id === id);
+    if (t.bloques.length < 2) return `<p class="tv-vacio grande">Con dos o más piezas aquí verás cómo se relacionan. Sigue preguntando y añadiendo.</p>`;
+    const cargando = t.analizando ? `<div class="vx-cargando"><span class="ia-punto"></span>La IA está buscando relaciones entre tus piezas…</div>` : !A && !conIA() ? `<p class="tv-vacio">Activa la IA para que proponga relaciones y preguntas.</p>` : '';
+    if (vistaComp === 'conexiones') {
+      const conf = relConf(t), prop = A ? A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))) : [];
+      const sel = selNodo && byId(selNodo);
+      return `${cargando}<div class="cx" id="cx" data-n="${t.bloques.length}"></div>
+${sel ? `<div class="cx-sel"><b>${esc(sel.titulo)}</b><p>${esc(sel.texto)}</p><div class="vx-acc"><button class="camino t-profundiza" data-preg="${esc('Profundiza en: ' + sel.titulo)}"><i>Profundiza</i>Más sobre esto</button><button class="camino t-relaciona" data-preg="${esc('¿Con qué más se relaciona «' + sel.titulo + '»?')}"><i>Relaciona</i>¿Con qué más se relaciona?</button></div></div>` : `<p class="cx-ayuda">Toca una pieza para ver sus relaciones. Rojo: las que ya has hecho. Discontinuas: las que propone la IA.</p>`}
+${prop.length ? `<div class="vx-prop"><span>La IA ve estas relaciones</span>${prop.map((r, i) => `<div class="vx-r"><span>«${esc(byId(r.a).titulo)}» <b>${esc(REL[r.tipo])}</b> «${esc(byId(r.b).titulo)}»${r.porque ? ` · ${esc(r.porque)}` : ''}</span><button class="b dark" data-acepta="${i}">Relacionar</button></div>`).join('')}</div>` : ''}
+${A ? preguntasHTML('Conexiones por explorar', A.explorar.map(e => e.q)) : ''}`;
+    }
+    if (vistaComp === 'tiempo') {
+      const fechadas = t.bloques.filter(b => b.fecha && !isNaN(Date.parse(b.fecha))).sort((x, y) => x.fecha.localeCompare(y.fecha)), sin = t.bloques.filter(b => !b.fecha || isNaN(Date.parse(b.fecha)));
+      const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], fd = f => { const d = new Date(f); return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); };
+      let html = '';
+      fechadas.forEach((b, i) => {
+        if (i > 0) { const dias = (Date.parse(b.fecha) - Date.parse(fechadas[i - 1].fecha)) / 864e5; if (dias > 45) html += `<li class="tx-hueco"><button data-preg="${esc(`¿Qué pasó entre ${fd(fechadas[i - 1].fecha)} y ${fd(b.fecha)} en este tema?`)}"><i>Hueco de ${dias > 400 ? Math.round(dias / 365) + ' años' : Math.round(dias / 30) + ' meses'}</i>¿Qué pasó entre medias?</button></li>`; }
+        html += `<li class="tx-p"><span class="tx-f">${fd(b.fecha)}</span><button class="tx-c" data-nodo="${b.id}">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b><span>${esc((b.texto || '').slice(0, 120))}${(b.texto || '').length > 120 ? '…' : ''}</span></button></li>`;
+      });
+      return `${fechadas.length ? `<ol class="tx"><li class="tx-hueco"><button data-preg="¿Qué originó todo esto? ¿Qué pasó antes?"><i>Antes</i>¿Qué lo originó?</button></li>${html}<li class="tx-hueco"><button data-preg="¿Qué puede pasar a partir de ahora?"><i>Después</i>¿Qué viene ahora?</button></li></ol>` : '<p class="tv-vacio">Ninguna pieza tiene fecha todavía.</p>'}
+${sin.length ? `<div class="vx-sin"><span>Sin fecha</span>${sin.map(b => `<button class="camino" data-preg="${esc('¿Cuándo pasó: ' + b.titulo + '?')}"><i>¿Cuándo?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}
+${A ? preguntasHTML('Para completar la línea', A.tiempo) : cargando}`;
+    }
+    // causa y efecto
+    if (!A) return cargando || `<p class="tv-vacio">Preparando la cadena…</p>`;
+    const rels = relConf(t).concat(A.relaciones), cad = A.cadena.length >= 2 ? A.cadena : t.bloques.map(b => b.id);
+    let html = '';
+    cad.forEach((id, i) => {
+      const b = byId(id); if (!b) return;
+      if (i > 0) {
+        const prev = cad[i - 1], r = rels.find(x => (x.a === id && x.b === prev) || (x.a === prev && x.b === id)), falta = A.faltan.find(f => f.entre && ((f.entre[0] === prev && f.entre[1] === id) || (f.entre[0] === id && f.entre[1] === prev)));
+        html += falta ? `<div class="cz-falta"><span class="cz-fl"></span><button data-preg="${esc(falta.q)}"><i>Falta un eslabón</i>${esc(falta.q)}</button><span class="cz-fl"></span></div>` : `<div class="cz-flecha"><span>${esc(r ? (r.porque || REL[r.tipo]) : 'lleva a')}</span></div>`;
+      }
+      html += `<button class="cz-p" data-nodo="${b.id}" style="--inc:${Math.min(i, 5) * .8}deg">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b><span>${esc((b.texto || '').slice(0, 110))}${(b.texto || '').length > 110 ? '…' : ''}</span></button>`;
+    });
+    const fuera = t.bloques.filter(b => !cad.includes(b.id));
+    return `<div class="cz">${html}</div>${A.faltan.filter(f => !f.entre || !cad.includes(f.entre[0])).length ? preguntasHTML('Eslabones que faltan', A.faltan.filter(f => !f.entre || !cad.includes(f.entre[0])).map(f => f.q)) : ''}${fuera.length ? `<div class="vx-sin"><span>Aún fuera de la cadena</span>${fuera.map(b => `<button class="camino" data-preg="${esc('¿Qué papel tiene «' + b.titulo + '» en las causas o consecuencias?')}"><i>¿Dónde encaja?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}`;
+  }
+  function dibujaConexiones(t) {
+    const box = $('#cx'); if (!box) return;
+    const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, W = box.clientWidth, n = t.bloques.length, H = Math.max(320, Math.min(560, W * (movil ? 1.15 : .7)));
+    box.style.height = H + 'px';
+    const cx = W / 2, cy = H / 2, rx = W / 2 - (movil ? 62 : 90), ry = H / 2 - 46, pos = {};
+    t.bloques.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; pos[b.id] = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+    const conf = relConf(t), prop = A ? A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))) : [];
+    const activo = id => !selNodo || id === selNodo;
+    let svg = `<svg width="${W}" height="${H}" class="cx-svg">`;
+    t.bloques.forEach(b => { svg += `<line x1="${cx}" y1="${cy}" x2="${pos[b.id][0]}" y2="${pos[b.id][1]}" stroke="#D9D6CC" stroke-width="1.5"/>`; });
+    const linea = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const on = activo(r.a) || activo(r.b), mx = (p1[0] + p2[0]) / 2 + (cy - (p1[1] + p2[1]) / 2) * .15, my = (p1[1] + p2[1]) / 2 + ((p1[0] + p2[0]) / 2 - cx) * .15; return `<path d="M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}" fill="none" stroke="${tipo === 'conf' ? '#C8102E' : '#141414'}" stroke-width="${tipo === 'conf' ? 3 : 2}" ${tipo === 'conf' ? '' : 'stroke-dasharray="6 6"'} opacity="${on ? 1 : .15}"/>`; };
+    conf.forEach((r, i) => svg += linea(r, i, 'conf')); prop.forEach((r, i) => svg += linea(r, i, 'prop'));
+    svg += '</svg>';
+    let html = `<div class="cx-centro" style="left:${cx}px;top:${cy}px">${esc(t.titulo || 'Tu tema')}</div>`;
+    const etq = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const on = activo(r.a) || activo(r.b); if (!on || (movil && !selNodo)) return ''; const x = (p1[0] + p2[0]) / 2 + (cy - (p1[1] + p2[1]) / 2) * .075, y = (p1[1] + p2[1]) / 2 + ((p1[0] + p2[0]) / 2 - cx) * .075; return tipo === 'conf' ? `<span class="cx-e" style="left:${x}px;top:${y}px">${esc(REL[r.tipo] || r.tipo)}</span>` : `<button class="cx-e p" style="left:${x}px;top:${y}px" data-acepta="${i}">¿${esc(REL[r.tipo])}?</button>`; };
+    conf.forEach((r, i) => html += etq(r, i, 'conf')); prop.forEach((r, i) => html += etq(r, i, 'prop'));
+    t.bloques.forEach((b, i) => { html += `<button class="cx-n${selNodo === b.id ? ' sel' : ''}${activo(b.id) ? '' : ' apagado'}" data-nodo="${b.id}" style="left:${pos[b.id][0]}px;top:${pos[b.id][1]}px;--c:${['#C8102E', '#141414', '#E4FF1A', '#4C6FA8', '#8A6A4A', '#1B7A3A', '#9B3FB0'][Math.max(0, secsDe(t).findIndex(s => s[0] === b.sec)) % 7]}">${esc(b.titulo)}</button>`; });
+    box.innerHTML = svg + html;
+    box.querySelectorAll('[data-nodo]').forEach(e => e.onclick = () => { selNodo = selNodo === e.dataset.nodo ? null : e.dataset.nodo; pintaTema(); });
+    box.querySelectorAll('[data-acepta]').forEach(e => e.onclick = () => aceptaRel(t, prop[+e.dataset.acepta]));
+  }
+
   const TIPOC = { profundiza: 'Profundiza', relaciona: 'Relaciona', amplia: 'Amplía', contrasta: 'Contrasta' };
   let abiertos = new Set();
   function pintaTema() {
@@ -1650,13 +1765,13 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     const caminos = (t.caminos || []).length ? t.caminos : vacias.slice(0, 3).map(x => ({ tipo: 'amplia', q: x[2] }));
     const fuentesT = t.fuentes.map(rec).filter(Boolean), sugeridos = bolsillo().filter(r => !t.fuentes.includes(r.id) && encaja(r) === t);
     const fotoT = (t.bloques.find(b => b.foto) || {}).foto;
-    const ver = `<div class="tv-vercomo" role="group" aria-label="Ver tu composición como"><span>Ver como</span>${[['libre', 'Corcho'], ['tiempo', 'Tiempo'], ['causa', 'Causa'], ['sabes', 'Lo que sabes']].map(([k, n]) => `<button data-vercomo="${k}" ${t.bloques.length < 2 ? 'disabled title="Añade al menos dos piezas"' : ''}>${n}</button>`).join('')}</div>`;
+    const ver = `<div class="tv-vistas" role="tablist" aria-label="Cómo ver tu composición">${VISTAS.map(([k, n]) => `<button role="tab" data-vista2="${k}" aria-selected="${vistaComp === k}">${n}</button>`).join('')}</div><div hidden><span>Ver como</span>${[['libre', 'Corcho'], ['tiempo', 'Tiempo'], ['causa', 'Causa'], ['sabes', 'Lo que sabes']].map(([k, n]) => `<button data-vercomo="${k}" ${t.bloques.length < 2 ? 'disabled title="Añade al menos dos piezas"' : ''}>${n}</button>`).join('')}</div>`;
     const bloqueHTML = b => { const ab = abiertos.has(b.id), fuentes = (b.puntos || []).filter(p => p.url || p.fuente); return `<article class="tv-b${ab ? ' ab' : ''}${b.foto ? ' cf' : ''}" data-bid="${b.id}">${b.foto ? phHTML(b.foto, '') : ''}<div class="tv-b-in"><div class="tv-b-cab"><b contenteditable="true" spellcheck="false" data-edt="${b.id}">${esc(b.titulo)}</b></div><p>${esc(b.texto)}</p>${(b.rel || []).map(r => byId(r.con) ? `<div class="tv-rel"><i>${esc(REL[r.tipo] || r.tipo)}</i> «${esc(byId(r.con).titulo)}»</div>` : '').join('')}${b.relProp && byId(b.relProp.con) ? `<div class="tv-relp"><span>La IA cree que esto <b>${esc(REL[b.relProp.tipo])}</b> «${esc(byId(b.relProp.con).titulo)}»${b.relProp.porque ? ': ' + esc(b.relProp.porque) : ''}</span><span class="tv-relp-acc"><button class="b dark" data-relok="${b.id}">Sí, relacionar</button><select data-reltipo="${b.id}" aria-label="Otro tipo de relación">${Object.keys(REL).map(k2 => `<option value="${k2}" ${k2 === b.relProp.tipo ? 'selected' : ''}>${REL[k2]}</option>`).join('')}</select><button class="lnk" data-relno="${b.id}">No</button></span></div>` : ''}${ab ? `${fuentes.length ? `<ul>${fuentes.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>` : ''}${b.foto ? credHTML(b.foto) : ''}<div class="tv-b-pie"><label>Apartado <select data-mover="${b.id}">${secs.map(([k2, n2]) => `<option value="${k2}" ${k2 === b.sec ? 'selected' : ''}>${esc(n2)}</option>`).join('')}</select></label><button class="lnk" data-quitab="${b.id}">Quitar</button></div>` : ''}<button class="tv-mas" data-abre="${b.id}">${ab ? 'Menos' : `Fuentes y detalles${fuentes.length ? ' (' + fuentes.length + ')' : ''}`}</button></div></article>`; };
     const comp = `<div class="tv-comp">
 <header class="tv-cab${fotoT ? ' cf' : ''}">${fotoT ? phHTML(fotoT, '') : ''}<div class="tv-cab-in"><span class="tv-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${t.bloques.length} piezas · responde ${c} de ${secs.length}</span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div></header>
 <div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
 ${ver}
-${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
+${vistaComp !== 'apartados' ? `<div class="vx">${vistaHTML(t)}</div>` : t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
 ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
 </div>`;
     const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir a «${esc((secs.find(s => s[0] === h.res.seccion) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
@@ -1670,6 +1785,8 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición · ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}</div>`;
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
     bindTema(V); pinta();
+    if (vistaComp === 'conexiones' && t.bloques.length >= 2) dibujaConexiones(t);
+    if (vistaComp !== 'apartados') analizaTema(t);
   }
   function bindTema(V) {
     const t = tema();
@@ -1688,6 +1805,9 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     V.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
     V.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     V.querySelectorAll('[data-vercomo]').forEach(b => b.onclick = () => verComo(b.dataset.vercomo));
+    V.querySelectorAll('[data-vista2]').forEach(b => b.onclick = () => { if (tema()) delete tema().analisisFalla; vistaComp = b.dataset.vista2; selNodo = null; if (movil) vistaTema = 'componer'; pintaTema(); });
+    V.querySelectorAll('.vx [data-nodo]').forEach(b => { if (!b.closest('#cx')) b.onclick = () => { abiertos.add(b.dataset.nodo); vistaComp = 'apartados'; pintaTema(); setTimeout(() => { const el = V.querySelector(`[data-bid="${b.dataset.nodo}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }; });
+    V.querySelectorAll('.vx-prop [data-acepta]').forEach(b => b.onclick = () => { const A = t.analisis, conf = relConf(t), prop = A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))); aceptaRel(t, prop[+b.dataset.acepta]); });
     V.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { const k = b.dataset.abre; abiertos.has(k) ? abiertos.delete(k) : abiertos.add(k); pintaTema(); });
   }
 
