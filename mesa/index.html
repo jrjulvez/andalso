@@ -429,6 +429,18 @@ article.hoy-c{cursor:default}
 .tv-b-pie{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--grey)}
 .tv-hueco{width:100%;text-align:left;border:2.5px dashed var(--line);background:transparent;padding:12px 14px;font:inherit;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .tv-hueco span{font-size:16px;font-weight:650;color:var(--grey)}.tv-hueco i{font-style:normal;font-size:13px;font-weight:800;color:var(--hilo);white-space:nowrap}.tv-hueco:hover{border-color:var(--ink);background:var(--white)}
+.tv-vercomo{display:flex;align-items:center;gap:4px;margin:0 0 18px;font-size:12.5px;color:var(--grey)}.tv-vercomo span{margin-right:4px;font-weight:700}.tv-vercomo button{border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:12.5px;font-weight:650;padding:4px 9px;cursor:pointer}.tv-vercomo button:hover:not(:disabled){border-color:var(--ink)}.tv-vercomo button:disabled{opacity:.45;cursor:default}
+.tv-cab.cf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:end}.tv-cab .ph{height:120px}
+.tv-b.cf{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}.tv-b.cf .ph{height:100%;min-height:90px}.tv-b-in{min-width:0}
+.tv-b p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tv-b.ab p{display:block}
+.tv-mas{border:0;background:none;padding:0;margin-top:6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--grey);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tv-b-pie label{display:flex;gap:6px;align-items:center}
+.tv-falta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:2px dashed var(--line);padding-top:12px;margin-top:6px}.tv-falta span{font-size:12.5px;font-weight:700;color:var(--grey);margin-right:4px}.tv-falta button{border:2px dashed var(--ink);background:transparent;font:inherit;font-size:13.5px;font-weight:650;padding:6px 10px;cursor:pointer}.tv-falta button:hover{background:var(--white)}
+.tv-vacio.grande{font-size:17px;border:2.5px dashed var(--line);padding:18px;margin:10px 0}
+.tv-r.cf{padding:0;display:flex;flex-direction:column}.tv-r.cf .ph{height:130px}.tv-r-in{padding:12px 14px}.tv-r:not(.cf) .tv-r-in{padding:0}
+.camino{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--ink);background:var(--white);font:inherit;font-size:14px;font-weight:650;padding:7px 10px;cursor:pointer;max-width:100%}.camino i{font-style:normal;font-size:11px;font-weight:800;color:var(--hilo)}.camino.t-relaciona{border-color:var(--hilo)}.camino.t-relaciona i{color:var(--hilo)}.camino.t-profundiza i{color:var(--ink)}.camino.t-contrasta{border-style:dashed}.camino:hover{background:#FBFFD6}
+.tc.cf{padding-top:0}.tc .ph{height:96px;margin:0 -16px 6px}
+.cb img{width:100%;height:90px;object-fit:cover;margin-bottom:4px}
 .tv-ver{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:2px solid var(--ink);padding-top:12px;font-size:13.5px;color:var(--grey)}.tv-ver span{margin-right:4px}.tv-ver button{border:1.5px solid var(--ink);background:var(--white);font:inherit;font-size:13px;font-weight:650;padding:5px 9px;cursor:pointer}
 .tv-inv{border-left:2px solid var(--ink);background:#EDECE6;display:flex;flex-direction:column;min-height:0}
 .tv-tabs{display:flex;border-bottom:2px solid var(--ink);flex:none}.tv-tabs button{flex:1;border:0;border-right:1.5px solid var(--line);background:transparent;font:inherit;font-weight:700;padding:12px;cursor:pointer}.tv-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.tv-tabs i{font-style:normal;background:var(--fluo);color:var(--ink);padding:0 6px;margin-left:4px}
@@ -452,7 +464,7 @@ article.hoy-c{cursor:default}
   .tv.m-componer .tv-inv{display:none}.tv.m-investigar .tv-comp,.tv.m-fuentes .tv-comp{display:none}
   .tv-inv{flex:1;border-left:0;min-height:0}.tv-inv .tv-tabs{display:none}
   .tv-comp{flex:1;padding:16px 16px 40px}.tv-tit{font-size:40px}
-  .tv-barra{padding:8px 10px 10px}.tv-caminos{padding:8px 10px}.tv-caminos>div{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tv-caminos .chip{white-space:nowrap;flex:none}.tv-hilo{padding:12px}
+  .tv-barra{padding:8px 10px 10px}.tv-caminos{padding:8px 10px}.tv-caminos>div{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.camino{flex:none;max-width:78%;white-space:normal}.tv-cab.cf{grid-template-columns:90px minmax(0,1fr)}.tv-cab .ph{height:80px}.tv-b.cf{grid-template-columns:80px minmax(0,1fr)}.tv-hilo{padding:12px}
   .volvertema{left:12px;bottom:70px}
 }
 .mtop,.mtabs{display:none}
@@ -1128,8 +1140,8 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     el.innerHTML = `<span>La IA no está activa en este dispositivo: tu mesa no se llenará sola.</span><button class="b fluo" data-activaia>Activar</button>`;
     el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
   }
-  async function pideIA(prompt, busquedas) {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
+  async function pideIA(prompt, busquedas, maxTok) {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: maxTok || 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
     let j = null; try { j = await r.json(); } catch (e) {}
     if (!r.ok || !j || j.type === 'error' || j.error) throw new Error((j && (j.error && (j.error.message || j.error.type) || j.message)) || 'La IA no responde (' + r.status + ')');
     const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
@@ -1496,7 +1508,7 @@ ${bolsilloInicioHTML()}
   // =====================================================================
   const SEC_NOT = [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué ha pasado', '¿Por qué ha pasado?'], ['partes', 'Qué dice cada parte', '¿Qué dice cada parte?'], ['afecta', 'A quién afecta', '¿A quién afecta y cómo?'], ['antes', 'Antecedentes', '¿Qué pasó antes que explique esto?'], ['nosabe', 'Qué no se sabe', '¿Qué no se sabe todavía?'], ['viene', 'Qué viene ahora', '¿Qué puede pasar ahora?']];
   const SEC_EST = [['conceptos', 'Conceptos clave', '¿Cuáles son los conceptos clave?'], ['autores', 'Autores y corrientes', '¿Qué autores y corrientes hay?'], ['crono', 'Cronología', '¿Cómo evolucionó en el tiempo?'], ['ejemplos', 'Ejemplos y casos', '¿Qué ejemplos lo explican?'], ['relaciones', 'Cómo se relacionan las ideas', '¿Cómo se relacionan estas ideas?'], ['dudas', 'Dudas', '¿Qué suele confundirse aquí?'], ['examen', 'Preguntas de examen', '¿Qué preguntaría un examen?']];
-  const secsDe = t => t.modo === 'estudio' ? SEC_EST : SEC_NOT;
+  const secsDe = t => t.secciones && t.secciones.length ? t.secciones : t.modo === 'estudio' ? SEC_EST : SEC_NOT;
   const REL = { explica: 'explica', contradice: 'contradice', consecuencia: 'es consecuencia de', amplia: 'amplía', ejemplo: 'es un ejemplo de' };
   const FORMAS = [['esquemas', 'Esquemas y puntos'], ['historias', 'Historias y ejemplos'], ['cronologias', 'Cronologías'], ['datos', 'Datos y cifras'], ['preguntas', 'Preguntas para repasar'], ['debate', 'Las posturas enfrentadas']];
   let temas = [], temaAct = null, vistaTema = 'investigar', desdeTema = false, preguntando = false;
@@ -1507,7 +1519,7 @@ ${bolsilloInicioHTML()}
   const tema = () => temas.find(t => t.id === temaAct);
   const cubiertas = t => secsDe(t).filter(([k]) => t.bloques.some(b => b.sec === k)).length;
   function cargaTemas() {
-    temas = leeJ('aa_temas', []);
+    temas = limpiaTxt(leeJ('aa_temas', []));
     if (!temas.length) { // la mesa que ya tenías pasa a ser tu primer tema
       const g = leeJ('aa_mesa', null);
       if (g && g.piezas) {
@@ -1522,43 +1534,51 @@ ${bolsilloInicioHTML()}
   function resumenTema(t) { return secsDe(t).map(([k, n]) => { const bs = t.bloques.filter(b => b.sec === k); return `${n}: ${bs.length ? bs.map(b => `[${b.id}] ${b.titulo}`).join(' · ') : '(vacío)'}`; }).join('\n'); }
 
   // ---------- la IA dentro de un tema ----------
+  const limpiaTxt = v => typeof v === 'string' ? v.replace(/<\/?cite[^>]*>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : Array.isArray(v) ? v.map(limpiaTxt) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, limpiaTxt(x)])) : v;
+  const fotoDe = q => { if (!q) return null; const k = 'ia_' + q.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').slice(0, 40); if (!IMGS[k]) IMGS[k] = { q: [q, q.split(' ').slice(0, 2).join(' ')] }; return k; };
   async function preguntaTema(q, extra) {
     const t = tema(); if (!t || preguntando) return;
     if (!conIA()) { activaIA(() => preguntaTema(q, extra)); return; }
     preguntando = true; const turno = { id: nid('h'), q, cuando: new Date().toISOString(), cargando: true, recorte: extra && extra.recorte || null };
     t.hilo.push(turno); vistaTema = 'investigar'; pintaTema(); bajaHilo();
-    const keys = secsDe(t).map(x => x[0]).join(' | ');
+    const primera = !t.secciones, otros = temas.filter(x => x.id !== t.id && x.titulo).map(x => '«' + x.titulo + '»').slice(0, 8).join(', ');
     try {
-      const res = await pideIA(`Tema: «${t.titulo || 'sin título aún'}» (modo ${t.modo === 'estudio' ? 'estudio: la persona está preparando una materia' : 'informarse'}).
+      let res = await pideIA(`Tema: «${t.titulo || 'sin título aún'}» (${t.modo === 'estudio' ? 'la persona está estudiando una materia' : 'la persona quiere informarse a fondo'}).
 Esta persona ${estiloTxt()}: adapta la forma de la respuesta a eso.
-Lo que ya ha compuesto, por secciones (con ids):\n${resumenTema(t)}
-${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
-Responde a SU pregunta, con fuentes reales y neutral. Devuelve:
-- «titulo_tema»: solo si el tema no tiene título, máx. 8 palabras.
-- «titulo»: la respuesta en máx. 10 palabras.
+${primera ? '' : `Su composición hasta ahora, por apartados (con ids):\n${resumenTema(t)}\n`}${otros ? `Otros temas que sigue: ${otros}.\n` : ''}${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
+Responde a SU pregunta, con fuentes reales y neutral. No pongas etiquetas ni marcas de cita en el texto. Devuelve:
+${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ESTE tema concreto (no genéricos: si no hay partes enfrentadas, no pongas "qué dice cada parte"), cada uno con «k» (una palabra), «n» (nombre de 2–4 palabras) y «q» (la pregunta que lo abre).\n- «titulo_tema»: máx. 8 palabras.\n' : ''}- «titulo»: la respuesta en máx. 10 palabras.
 - «respuesta»: 2–4 frases claras.
 - «puntos»: 2–4 puntos de máx. 30 palabras, cada uno con «fuente» y «url» reales.
-- «fecha»: AAAA-MM-DD si la respuesta trata de un hecho fechado; si no, vacío.
-- «seccion»: dónde encaja en su composición: ${keys}.
-- «relacion»: con qué bloque de los que ya tiene se relaciona («con»: su id, o vacío), «tipo»: explica | contradice | consecuencia | amplia | ejemplo, y «porque» en máx. 12 palabras.
-- «caminos»: 3 preguntas nuevas de máx. 9 palabras que abran caminos distintos (otra parte, otra época, otra fuente, una duda).
-<json>{"titulo_tema":"","titulo":"","respuesta":"","puntos":[{"texto":"","fuente":"","url":""}],"fecha":"","seccion":"","relacion":{"con":"","tipo":"","porque":""},"caminos":["","",""]}</json>`, 3);
-      Object.assign(turno, { cargando: false, res });
+- «foto»: 2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), o vacío.
+- «fecha»: AAAA-MM-DD si trata de un hecho fechado; si no, vacío.
+- «seccion»: la «k» del apartado donde encaja${primera ? ' (de los que propones)' : ': ' + secsDe(t).map(x => x[0]).join(' | ')}.
+- «relacion»: si se relaciona con algo que ya tiene: «con» (id), «tipo» (explica | contradice | consecuencia | amplia | ejemplo) y «porque» (máx. 12 palabras); si no, vacío.
+- «caminos»: 4 preguntas de máx. 10 palabras pensadas para lo que ESTA persona busca, que le den ideas para relacionar y ampliar. Cada una con «tipo»: profundiza (ir más al fondo de lo mismo) | relaciona (unirlo con otra cosa: otro hecho, otra época, otro lugar${otros ? ', o uno de sus otros temas' : ''}) | amplia (abrir un ángulo nuevo) | contrasta (comprobar o ver la otra cara, solo si de verdad hay otra cara).
+<json>{${primera ? '"secciones":[{"k":"","n":"","q":""}],"titulo_tema":"",' : ''}"titulo":"","respuesta":"","puntos":[{"texto":"","fuente":"","url":""}],"foto":"","fecha":"","seccion":"","relacion":{"con":"","tipo":"","porque":""},"caminos":[{"tipo":"","q":""}]}</json>`, 2, 3500);
+      res = limpiaTxt(res);
+      if (primera && Array.isArray(res.secciones) && res.secciones.length >= 3) t.secciones = res.secciones.filter(x => x && x.k && x.n).slice(0, 7).map(x => [String(x.k).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || nid('s'), x.n, x.q || x.n]);
+      Object.assign(turno, { cargando: false, res, foto: fotoDe(res.foto) });
       if (res.titulo_tema && !t.titulo) t.titulo = res.titulo_tema;
-      if (Array.isArray(res.caminos)) t.caminos = res.caminos.filter(Boolean).slice(0, 3);
-    } catch (e) { Object.assign(turno, { cargando: false, error: e.message }); }
+      if (Array.isArray(res.caminos)) t.caminos = res.caminos.map(c => typeof c === 'string' ? { tipo: 'amplia', q: c } : c).filter(c => c && c.q).slice(0, 4);
+    } catch (e) {
+      // la red del móvil a veces corta las respuestas largas: un reintento automático
+      if (/load failed|failed to fetch|network/i.test(e.message) && !(extra && extra.reintento)) { preguntando = false; t.hilo = t.hilo.filter(x => x !== turno); return preguntaTema(q, Object.assign({}, extra, { reintento: true })); }
+      Object.assign(turno, { cargando: false, error: /load failed|failed to fetch/i.test(e.message) ? 'se cortó la conexión mientras buscaba' : e.message });
+    }
     preguntando = false; t.actualizado = new Date().toISOString(); guardaTemas(); pintaTema(); bajaHilo(); meta();
   }
   function anadeBloque(hid, sec) {
     const t = tema(), h = t.hilo.find(x => x.id === hid); if (!h || !h.res) return;
     const r = h.res, s = sec || (secsDe(t).some(x => x[0] === r.seccion) ? r.seccion : secsDe(t)[0][0]);
-    const b = { id: nid('b'), sec: s, titulo: r.titulo || h.q, texto: r.respuesta || '', puntos: r.puntos || [], fuentes: (r.puntos || []).filter(p => p.url).map(p => [p.fuente || 'Fuente', p.url]), fecha: r.fecha || '', cuando: new Date().toISOString(), de: h.recorte ? 'recorte' : 'pregunta', pregunta: h.q, rel: [] };
+    const b = { id: nid('b'), sec: s, titulo: r.titulo || h.q, texto: r.respuesta || '', puntos: r.puntos || [], fuentes: (r.puntos || []).filter(p => p.url).map(p => [p.fuente || 'Fuente', p.url]), fecha: r.fecha || '', foto: h.foto || null, cuando: new Date().toISOString(), de: h.recorte ? 'recorte' : 'pregunta', pregunta: h.q, rel: [] };
     const rc = r.relacion || {}; if (rc.con && t.bloques.some(x => x.id === rc.con) && REL[rc.tipo]) b.relProp = { con: rc.con, tipo: rc.tipo, porque: rc.porque || '' };
     t.bloques.push(b); h.anadido = b.id; t.actualizado = new Date().toISOString(); guardaTemas(); pintaTema();
     toast(b.relProp ? 'Añadido. La IA propone una relación: confírmala en tu composición.' : 'Añadido a tu composición.');
   }
   function confirmaRel(bid, ok, tipo) { const t = tema(), b = t.bloques.find(x => x.id === bid); if (!b || !b.relProp) return; if (ok) b.rel.push({ con: b.relProp.con, tipo: tipo || b.relProp.tipo, porque: b.relProp.porque }); delete b.relProp; guardaTemas(); pintaTema(); }
-  const bajaHilo = () => setTimeout(() => { const h = $('#tv-hilo'); if (h) h.scrollTop = h.scrollHeight; }, 30);
+  // lleva la conversación a la última pregunta (también en el móvil, donde puede desplazarse la página entera)
+  const bajaHilo = () => { const ir = () => { const h = $('#tv-hilo'); if (!h) return; const qs = h.querySelectorAll('.tv-q'), u = qs[qs.length - 1]; if (u) { h.scrollTop = u.offsetTop - h.offsetTop - 8; } else h.scrollTop = h.scrollHeight; }; requestAnimationFrame(ir); setTimeout(ir, 120); setTimeout(ir, 600); };
 
   // ---------- el bolsillo te ayuda a relacionarlo con lo que te interesa ----------
   const palabras = s => new Set(String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9ñ]+/).filter(w => w.length > 4));
@@ -1586,7 +1606,7 @@ Responde a SU pregunta, con fuentes reales y neutral. Devuelve:
 <label class="ar-caja"><span class="sr">El tema</span><textarea id="ntq" rows="2" placeholder="La polémica del VAR, la ley de vivienda, Historia del Arte II…"></textarea></label>
 <div class="ar-acc"><button class="b hilo grande" type="submit">Abrir el tema</button></div>
 <p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada en este dispositivo · <button type="button" class="lnk" data-activaia2>Activar con tu invitación</button>'}</p></form>
-<section class="temas-l"><h2>Tus temas abiertos</h2>${temas.length ? `<div class="tl">${temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => { const c = cubiertas(t), n = secsDe(t).length, nuevos = bo.filter(r => encaja(r) === t && !t.fuentes.includes(r.id)).length; return `<button class="tc" data-tema="${t.id}"><span class="tc-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${hace(t.actualizado)}</span><b>${esc(t.titulo || 'Sin título')}</b><span class="tc-p">${secsDe(t).map(([k]) => `<i class="${t.bloques.some(x => x.sec === k) ? 'on' : ''}"></i>`).join('')}</span><span class="tc-d">${t.bloques.length} piezas · responde ${c} de ${n}</span>${nuevos ? `<span class="tc-n">${nuevos} ${nuevos === 1 ? 'recorte encaja' : 'recortes encajan'} aquí</span>` : ''}</button>`; }).join('')}</div>` : '<p class="tl-v">Aún no tienes temas. Abre uno: lo irás alimentando con lo que leas, cuando quieras. No hace falta terminarlo hoy.</p>'}</section>
+<section class="temas-l"><h2>Tus temas abiertos</h2>${temas.length ? `<div class="tl">${temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => { const c = cubiertas(t), n = secsDe(t).length, nuevos = bo.filter(r => encaja(r) === t && !t.fuentes.includes(r.id)).length; const ft = (t.bloques.find(x => x.foto) || {}).foto; return `<button class="tc${ft ? ' cf' : ''}" data-tema="${t.id}">${ft ? phHTML(ft, '') : ''}<span class="tc-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${hace(t.actualizado)}</span><b>${esc(t.titulo || 'Sin título')}</b><span class="tc-p">${secsDe(t).map(([k]) => `<i class="${t.bloques.some(x => x.sec === k) ? 'on' : ''}"></i>`).join('')}</span><span class="tc-d">${t.bloques.length} piezas · responde ${c} de ${n}</span>${nuevos ? `<span class="tc-n">${nuevos} ${nuevos === 1 ? 'recorte encaja' : 'recortes encajan'} aquí</span>` : ''}</button>`; }).join('')}</div>` : '<p class="tl-v">Aún no tienes temas. Abre uno: lo irás alimentando con lo que leas, cuando quieras. No hace falta terminarlo hoy.</p>'}</section>
 <section class="in-bloque bolsillo casa-bol" style="--r:-1deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>Lo que te has llevado mientras leías. Llévalo al tema donde encaja.</p><div class="cb-l">${bo.slice(0, 6).map(r => { const t = encaja(r); return `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 90))}</b><div class="cb-acc">${t ? `<button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">→ ${esc((t.titulo || 'tema').slice(0, 26))}</button>` : ''}<button class="b" data-nuevo-de="${esc(r.id)}">Tema nuevo</button></div></div>`; }).join('')}</div>${bo.length > 6 ? `<button class="lnk" data-verbol>Ver los ${bo.length}</button>` : ''}` : '<p>Aquí cae lo que te llevas mientras lees en X, Instagram o el periódico. Luego lo llevas al tema donde encaja.</p><div class="bo-vacio"><span></span><span></span><span></span></div><button class="b dark" data-verbol>Cómo llevarte cosas</button>'}</section>
 <section class="in-bloque estilo" style="--r:1deg"><span class="chin"></span><h2>Cómo entiendes tú las cosas</h2><p>and also adapta las respuestas a tu forma de aprender.</p><div class="chips">${FORMAS.map(([k, n]) => `<button class="chip ${estilo.formas.includes(k) ? 'on' : ''}" data-forma="${k}">${n}</button>`).join('')}</div><div class="nivel">${[['basico', 'Desde cero'], ['medio', 'Algo sé'], ['experto', 'Voy a fondo']].map(([k, n]) => `<button class="chip ${estilo.nivel === k ? 'on' : ''}" data-nivel="${k}">${n}</button>`).join('')}</div></section>
 <button class="in-bloque ejemplo casa-ej" id="verej" style="--r:-1.5deg"><span class="chin"></span>${phHTML('portada', '')}<span class="hm">Mira cómo funciona</span><b>Un tema ya trabajado: el apagón del 28 de abril</b><i>Abrirlo</i></button>
@@ -1618,27 +1638,35 @@ Responde a SU pregunta, con fuentes reales y neutral. Devuelve:
     const V = $('#temaV'); V.hidden = false; vistaTema = movil ? (tema().bloques.length ? 'componer' : 'investigar') : 'investigar'; pintaTema(); meta(); bajaHilo();
     history.replaceState(null, '', '#tema-' + id);
   }
+  const TIPOC = { profundiza: 'Profundiza', relaciona: 'Relaciona', amplia: 'Amplía', contrasta: 'Contrasta' };
+  let abiertos = new Set();
   function pintaTema() {
     const t = tema(), V = $('#temaV'); if (!t || V.hidden) return;
+    const keep = V.querySelector('#tv-hilo'), top = keep ? keep.scrollTop : null, compEl = V.querySelector('.tv-comp'), compTop = compEl ? compEl.scrollTop : 0;
     const secs = secsDe(t), c = cubiertas(t), byId = id => t.bloques.find(b => b.id === id);
-    const caminosFijos = secs.filter(([k]) => !t.bloques.some(b => b.sec === k)).slice(0, 4).map(x => x[2]);
-    const caminos = [...new Set((t.caminos || []).concat(caminosFijos))].slice(0, 7);
+    const vacias = secs.filter(([k]) => !t.bloques.some(b => b.sec === k));
+    const caminos = (t.caminos || []).length ? t.caminos : vacias.slice(0, 3).map(x => ({ tipo: 'amplia', q: x[2] }));
     const fuentesT = t.fuentes.map(rec).filter(Boolean), sugeridos = bolsillo().filter(r => !t.fuentes.includes(r.id) && encaja(r) === t);
+    const fotoT = (t.bloques.find(b => b.foto) || {}).foto;
+    const ver = `<div class="tv-vercomo" role="group" aria-label="Ver tu composición como"><span>Ver como</span>${[['libre', 'Corcho'], ['tiempo', 'Tiempo'], ['causa', 'Causa'], ['sabes', 'Lo que sabes']].map(([k, n]) => `<button data-vercomo="${k}" ${t.bloques.length < 2 ? 'disabled title="Añade al menos dos piezas"' : ''}>${n}</button>`).join('')}</div>`;
+    const bloqueHTML = b => { const ab = abiertos.has(b.id), fuentes = (b.puntos || []).filter(p => p.url || p.fuente); return `<article class="tv-b${ab ? ' ab' : ''}${b.foto ? ' cf' : ''}" data-bid="${b.id}">${b.foto ? phHTML(b.foto, '') : ''}<div class="tv-b-in"><div class="tv-b-cab"><b contenteditable="true" spellcheck="false" data-edt="${b.id}">${esc(b.titulo)}</b></div><p>${esc(b.texto)}</p>${(b.rel || []).map(r => byId(r.con) ? `<div class="tv-rel"><i>${esc(REL[r.tipo] || r.tipo)}</i> «${esc(byId(r.con).titulo)}»</div>` : '').join('')}${b.relProp && byId(b.relProp.con) ? `<div class="tv-relp"><span>La IA cree que esto <b>${esc(REL[b.relProp.tipo])}</b> «${esc(byId(b.relProp.con).titulo)}»${b.relProp.porque ? ': ' + esc(b.relProp.porque) : ''}</span><span class="tv-relp-acc"><button class="b dark" data-relok="${b.id}">Sí, relacionar</button><select data-reltipo="${b.id}" aria-label="Otro tipo de relación">${Object.keys(REL).map(k2 => `<option value="${k2}" ${k2 === b.relProp.tipo ? 'selected' : ''}>${REL[k2]}</option>`).join('')}</select><button class="lnk" data-relno="${b.id}">No</button></span></div>` : ''}${ab ? `${fuentes.length ? `<ul>${fuentes.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>` : ''}${b.foto ? credHTML(b.foto) : ''}<div class="tv-b-pie"><label>Apartado <select data-mover="${b.id}">${secs.map(([k2, n2]) => `<option value="${k2}" ${k2 === b.sec ? 'selected' : ''}>${esc(n2)}</option>`).join('')}</select></label><button class="lnk" data-quitab="${b.id}">Quitar</button></div>` : ''}<button class="tv-mas" data-abre="${b.id}">${ab ? 'Menos' : `Fuentes y detalles${fuentes.length ? ' (' + fuentes.length + ')' : ''}`}</button></div></article>`; };
     const comp = `<div class="tv-comp">
-<div class="tv-cab"><span class="tv-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${t.bloques.length} piezas · responde ${c} de ${secs.length}</span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div>
+<header class="tv-cab${fotoT ? ' cf' : ''}">${fotoT ? phHTML(fotoT, '') : ''}<div class="tv-cab-in"><span class="tv-m">${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · ${t.bloques.length} piezas · responde ${c} de ${secs.length}</span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div></header>
 <div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
-${secs.map(([k, n, q]) => { const bs = t.bloques.filter(b => b.sec === k); return `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${bs.length ? bs.map(b => `<article class="tv-b" data-bid="${b.id}"><div class="tv-b-cab"><b contenteditable="true" spellcheck="false" data-edt="${b.id}">${esc(b.titulo)}</b><select data-mover="${b.id}" aria-label="Mover a otra sección">${secs.map(([k2, n2]) => `<option value="${k2}" ${k2 === b.sec ? 'selected' : ''}>${esc(n2)}</option>`).join('')}</select></div><p>${esc(b.texto)}</p>${(b.puntos || []).length ? `<ul>${b.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : p.fuente ? ` <small>${esc(p.fuente)}</small>` : ''}</li>`).join('')}</ul>` : ''}${(b.rel || []).map(r => byId(r.con) ? `<div class="tv-rel"><i>${esc(REL[r.tipo] || r.tipo)}</i> «${esc(byId(r.con).titulo)}»${r.porque ? ` · ${esc(r.porque)}` : ''}</div>` : '').join('')}${b.relProp && byId(b.relProp.con) ? `<div class="tv-relp"><span>La IA cree que esto <b>${esc(REL[b.relProp.tipo])}</b> «${esc(byId(b.relProp.con).titulo)}»${b.relProp.porque ? ': ' + esc(b.relProp.porque) : ''}</span><span class="tv-relp-acc"><button class="b dark" data-relok="${b.id}">Sí, relacionar</button><select data-reltipo="${b.id}" aria-label="Otro tipo de relación">${Object.keys(REL).map(k2 => `<option value="${k2}" ${k2 === b.relProp.tipo ? 'selected' : ''}>${REL[k2]}</option>`).join('')}</select><button class="lnk" data-relno="${b.id}">No</button></span></div>` : ''}<div class="tv-b-pie">${b.de === 'recorte' ? 'De tu bolsillo · ' : ''}${hace(b.cuando)}<button class="lnk" data-quitab="${b.id}">Quitar</button></div></article>`).join('') : `<button class="tv-hueco" data-preg="${esc(q)}"><span>${esc(q)}</span><i>Investigarlo</i></button>`}</section>`; }).join('')}
-${t.bloques.length >= 4 ? `<div class="tv-ver"><span>Ver tu composición como</span><button data-vercomo="libre">Corcho</button><button data-vercomo="tiempo">Tiempo</button><button data-vercomo="causa">Causa y efecto</button><button data-vercomo="sabes">Lo que sabes</button></div>` : ''}
+${ver}
+${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
+${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
 </div>`;
-    const turnos = t.hilo.map(h => `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir a «${esc((secs.find(s => s[0] === h.res.seccion) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otra sección"><option value="">Otra sección…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div>` : ''}`).join('');
+    const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir a «${esc((secs.find(s => s[0] === h.res.seccion) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
     const inv = `<div class="tv-inv">
-<div class="tv-tabs"><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Tus fuentes${sugeridos.length ? ` <i>${sugeridos.length}</i>` : ''}</button></div>
-${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb"><span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
-      : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema, o empieza por uno de los caminos de abajo. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
-<div class="tv-caminos"><span>Caminos para seguir</span><div>${caminos.map(q => `<button class="chip" data-preg="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
-<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" placeholder="Pregunta lo que quieras sobre este tema…" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
+<div class="tv-tabs"><button data-tvtab="investigar" aria-pressed="${vistaTema !== 'fuentes'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Tus fuentes${sugeridos.length ? ` <i>${sugeridos.length}</i>` : ''}</button></div>
+${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
+      : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
+${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</span><div>${caminos.map(c => `<button class="camino t-${esc(c.tipo || 'amplia')}" data-preg="${esc(c.q)}"><i>${esc(TIPOC[c.tipo] || 'Amplía')}</i>${esc(c.q)}</button>`).join('')}</div></div>` : ''}
+<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta lo que quieras sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
 </div>`;
-    V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición · ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes</button></div>` : ''}${comp}${inv}</div>`;
+    V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición · ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}</div>`;
+    const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
     bindTema(V); pinta();
   }
   function bindTema(V) {
@@ -1658,6 +1686,7 @@ ${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu 
     V.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
     V.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     V.querySelectorAll('[data-vercomo]').forEach(b => b.onclick = () => verComo(b.dataset.vercomo));
+    V.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { const k = b.dataset.abre; abiertos.has(k) ? abiertos.delete(k) : abiertos.add(k); pintaTema(); });
   }
 
   // ---------- ver tu composición como corcho, tiempo, causa o diana ----------
@@ -1665,7 +1694,8 @@ ${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu 
   function verComo(l) {
     const t = tema(); if (!t) return;
     const ps = { titulo: { tipo: 'titulo', titulo: t.titulo || 'Tu tema' } }, lb = { titulo: [24, 24, -2] }, hs = [];
-    t.bloques.forEach((b, i) => { const m = MAPA_SEC[b.sec] || MAPA_SEC.pasa; ps[b.id] = { tipo: m[0], titulo: b.titulo, corto: (b.texto || '').slice(0, 80), det: b.texto, fuentes: b.fuentes || [], fecha: b.fecha || '', carril: m[4], sab: [m[1], m[2]], causa: m[3], med: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tit: b.titulo, txt: (b.texto || '').slice(0, 110), texto: b.texto, de: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tipoDoc: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], autor: 'Ejemplo' }; lb[b.id] = (SLOTS[i] || [200 + (i % 5) * 220, 300 + Math.floor(i / 5) * 260]).slice().concat([((i * 37) % 7 - 3) * .6]); (b.rel || []).forEach(r => hs.push([b.id, r.con, REL[r.tipo] || r.tipo])); });
+    const orden = ['condiciones', 'detonante', 'desarrollo', 'resultado', 'consecuencias'], sab5 = ['hechos', 'contexto', 'partes', 'datos', 'circula'];
+    t.bloques.forEach((b, i) => { const si = Math.max(0, secsDe(t).findIndex(x => x[0] === b.sec)); const m = MAPA_SEC[b.sec] || ['recorte', sab5[si % 5], si >= secsDe(t).length - 1 ? 'abierto' : 'medio', orden[Math.min(4, si)], ['red', 'inst', 'deb'][si % 3]]; ps[b.id] = { tipo: m[0], titulo: b.titulo, corto: (b.texto || '').slice(0, 80), det: b.texto, fuentes: b.fuentes || [], fecha: b.fecha || '', carril: m[4], sab: [m[1], m[2]], causa: m[3], med: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tit: b.titulo, txt: (b.texto || '').slice(0, 110), texto: b.texto, de: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], tipoDoc: (secsDe(t).find(s => s[0] === b.sec) || [0, ''])[1], autor: 'Ejemplo', foto: b.foto && m[0] === 'recorte' ? b.foto : undefined }; lb[b.id] = (SLOTS[i] || [200 + (i % 5) * 220, 300 + Math.floor(i / 5) * 260]).slice().concat([((i * 37) % 7 - 3) * .6]); (b.rel || []).forEach(r => hs.push([b.id, r.con, REL[r.tipo] || r.tipo])); });
     $('#temaV').hidden = true; limpiaMesa(); desdeTema = true; tablero = 'nueva'; nuevaT = t.titulo; piezas = ps; libre = lb; hilos = hs; noticia = new Set(); rellenos = new Set(); huecosIA = []; lente = l;
     document.body.className = 'en-lente';
     Object.keys(piezas).forEach(crea); pinta(); meta(); requestAnimationFrame(() => disponer());
