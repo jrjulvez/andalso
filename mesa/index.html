@@ -1330,10 +1330,10 @@ ${tablero === 'apagon' ? '<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el ce
     const a = $('#m-p'), b = $('#m-h'), c = $('#m-s'); if (a) a.textContent = n; if (b) b.textContent = hilos.length; if (c) c.textContent = pct() + '%';
     $('#ncomp').textContent = noticia.size; const nm = $('#ncompm'); if (nm) nm.textContent = noticia.size;
     const mm = $('#mmeta'); if (mm) mm.textContent = tablero === 'inicio' ? 'Empieza de cero' : `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
-    const lista = [['casa', '+ Abrir un tema', 'Tus temas y tu bolsillo']].concat(temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => ['t:' + t.id, t.titulo || 'Sin título', `${t.modo === 'estudio' ? 'Estudio' : 'Tema'} · responde ${cubiertas(t)} de ${secsDe(t).length}`])).concat([['apagon', 'El apagón del 28 de abril', 'Tema de ejemplo']]);
-    const actual = temaAct ? 't:' + temaAct : tablero === 'apagon' ? 'apagon' : !temaAct && tablero === 'inicio' ? 'casa' : '';
+    const lista = [['casa', '+ Abrir un tema', 'Tus temas y tu bolsillo']].concat(temas.filter(t => !t.ejemplo).sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => ['t:' + t.id, t.titulo || 'Sin título', `${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}, ${cubiertas(t)} de ${secsDe(t).length} apartados`])).concat([['apagon', 'El apagón del 28 de abril', 'Tema de ejemplo']]);
+    const actual = temaAct === 'ej-apagon' ? 'apagon' : temaAct ? 't:' + temaAct : tablero === 'apagon' ? 'apagon' : !temaAct && tablero === 'inicio' ? 'casa' : '';
     $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === actual}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
-    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; volverBtn(false); if (k === 'casa') casa(); else if (k === 'apagon') { desdeTema = false; temaAct = null; cargar('apagon'); } else abreTema(k.slice(2)); });
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; volverBtn(false); if (k === 'casa') casa(); else if (k === 'apagon') { abreEjemplo(); } else if (k === 'apagon-viejo') { desdeTema = false; temaAct = null; cargar('apagon'); } else abreTema(k.slice(2)); });
     if ($('#cinta') && !cfuera) cinta();
     const mt = $('.mtop .mt b'); if (mt) mt.textContent = temaAct && tema() ? (tema().titulo || 'Tu tema') : tablero === 'inicio' ? 'Tus temas' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
     if (mm && temaAct && tema() && !desdeTema) mm.textContent = `${tema().bloques.length} piezas, ${cubiertas(tema())} de ${secsDe(tema()).length} apartados`;
@@ -1916,7 +1916,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     if (tablero === 'nueva' && !desdeTema) cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     limpiaMesa(); tablero = 'inicio'; temaAct = null; desdeTema = false; document.body.className = 'en-inicio en-casa'; meta(); avisoSinIA();
     $('#temaV').hidden = true; const I = $('#inicio'); I.hidden = false;
-    const bo = bolsillo(), ord = temas.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado));
+    const mis = temas.filter(t => !t.ejemplo), bo = bolsillo(), ord = mis.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado));
     const prog = t => `<span class="prog" aria-hidden="true">${secsDe(t).map(([k]) => `<i class="${t.bloques.some(x => x.sec === k) ? 'on' : ''}"></i>`).join('')}</span>`;
     const encajan = t => bo.filter(r => encaja(r) === t && !t.fuentes.includes(r.id)).length;
     const tarjeta = (t, i) => {
@@ -1933,12 +1933,12 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
 <p class="lema-sub">Guarda lo que lees en cualquier sitio, ábrelo como un tema y ve componiéndolo con ayuda de la IA, a tu ritmo.</p>
 <form class="arranque" id="fnt"><label class="ar-caja"><span class="sr">Escribe lo que te interesa</span><textarea id="ntq" rows="2" placeholder="Escribe lo que te interesa: el apagón, la ley de vivienda, el Barroco…"></textarea></label>
 <div class="ar-pie"><div class="seg" role="radiogroup" aria-label="Para qué"><label><input type="radio" name="modo" value="noticia" checked>Informarme</label><label><input type="radio" name="modo" value="estudio">Estudiar</label></div><p class="modo-ayuda" id="modoAyuda" aria-live="polite">${AYUDA_MODO.noticia}</p><button class="b dark" type="submit">Abrir tema</button></div></form>
-${temas.length ? `<p class="ar-mas">También puedes pegar un enlace o el texto de un post.</p>` : `<p class="ar-mas">Por ejemplo: <button type="button" data-sug="La ley de vivienda">la ley de vivienda</button>, <button type="button" data-sug="Por qué sube el precio del aceite de oliva">por qué sube el aceite</button> o <button type="button" data-sug="Historia del Arte: el Barroco" data-modo="estudio">el Barroco para un examen</button>.</p>`}
+${mis.length ? `<p class="ar-mas">También puedes pegar un enlace o el texto de un post.</p>` : `<p class="ar-mas">Por ejemplo: <button type="button" data-sug="La ley de vivienda">la ley de vivienda</button>, <button type="button" data-sug="Por qué sube el precio del aceite de oliva">por qué sube el aceite</button> o <button type="button" data-sug="Historia del Arte: el Barroco" data-modo="estudio">el Barroco para un examen</button>.</p>`}
 ${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <button type="button" data-activaia2>Activar con tu invitación</button></p>`}</section>
-<section class="temas-l"><div class="sec-cab"><h2>${temas.length ? 'Tus temas' : 'Empieza por aquí'}</h2></div>
-${temas.length ? `<div class="tl${ord.length === 1 ? ' uno' : ''}">${ord.slice(0, 5).map(tarjeta).join('')}</div>` : `<div class="tl"><button class="tc grande" id="verej">${phHTML('portada', '')}<span class="tc-in"><span class="eti">Tema de ejemplo</span><span class="tc-t">El apagón del 28 de abril</span><span class="tc-sigue">Un tema ya trabajado: qué pasó, por qué, quién dice qué y qué cambia. <em>Ábrelo y mira cómo se compone.</em></span></span></button>
+<section class="temas-l"><div class="sec-cab"><h2>${mis.length ? 'Tus temas' : 'Empieza por aquí'}</h2></div>
+${mis.length ? `<div class="tl${ord.length === 1 ? ' uno' : ''}">${ord.slice(0, 5).map(tarjeta).join('')}</div>` : `<div class="tl"><button class="tc grande" id="verej">${phHTML('portada', '')}<span class="tc-in"><span class="eti">Tema de ejemplo</span><span class="tc-t">El apagón del 28 de abril</span><span class="tc-sigue">Un tema ya trabajado: qué pasó, por qué, quién dice qué y qué cambia. <em>Ábrelo y mira cómo se compone.</em></span></span></button>
 <div class="empieza"><button data-sug="Qué está pasando con la vivienda en Madrid"><span class="k">${IC.web}</span><span><b>Infórmate de algo</b><span>Por ejemplo, la vivienda en Madrid</span></span></button><button data-sug="Historia del Arte: el Barroco" data-modo="estudio"><span class="k">${IC.estudio}</span><span><b>Prepara una asignatura</b><span>Por ejemplo, el Barroco</span></span></button></div></div>`}
-${temas.length ? `<p class="ar-mas"><button type="button" id="verej">Ver el tema de ejemplo del apagón</button></p>` : ''}</section>
+${mis.length ? `<p class="ar-mas"><button type="button" id="verej">Ver el tema de ejemplo del apagón</button></p>` : ''}</section>
 <section class="casa-bol" id="bolsillo"><div class="sec-cab"><h2>Tu bolsillo</h2>${bo.length > 5 ? `<button data-verbol>Ver los ${bo.length}</button>` : ''}</div>
 ${bo.length ? `<ul class="cb-l">${bo.slice(0, 5).map(recorte).join('')}</ul>` : `<div class="bol-vacio"><b>Aquí cae lo que te llevas mientras lees</b><span>Un hilo de X, un artículo de El País, un post de Instagram. Luego lo llevas al tema donde encaja.</span></div>`}</section>
 <aside class="captura"><h2>Guarda en dos clics</h2><div class="demo">La red no pudo absorber <span class="sel">las oscilaciones de tensión registradas en el sur</span> minutos antes del corte.<span class="btn">${IC.bol}Al bolsillo</span></div><p>Selecciona un texto en cualquier web y pulsa el botón de andalso. En el móvil, usa Compartir.</p><div class="capt-l"><a href="../extension/andalso-extension.zip" download>Añadir a Chrome</a><button type="button" data-verbol>Otras formas</button></div></aside>
@@ -1953,9 +1953,26 @@ ${bo.length ? `<ul class="cb-l">${bo.slice(0, 5).map(recorte).join('')}</ul>` : 
     I.querySelectorAll('[data-nuevo-de]').forEach(b => b.onclick = () => { const r = rec(b.dataset.nuevoDe); if (!r) return; const t = nuevoTema(r.titulo || (r.t || '').slice(0, 80), 'noticia', true); t.fuentes.push(r.id); llevaRecorte(r.id, t.id); });
     I.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     const ai = I.querySelector('[data-activaia2]'); if (ai) ai.onclick = () => activaIA();
-    const ej = $('#verej'); if (ej) ej.onclick = () => { desdeTema = false; cargar('apagon'); };
+    const ej = $('#verej'); if (ej) ej.onclick = abreEjemplo;
     history.replaceState(null, '', location.pathname);
   }
+  // ---------- tema de ejemplo: el apagón, ya compuesto, con las vistas nuevas ----------
+  function temaEjemplo() {
+    const B = (id, sec, fecha, titulo, texto, foto, fuentes, rel) => ({ id, sec, fecha, titulo, texto, foto: foto ? fotoDe(foto) : null, puntos: [], fuentes: fuentes.map(([t, u]) => ({ t, u })), cuando: new Date().toISOString(), de: 'ejemplo', rel: rel || [] });
+    const bloques = [
+      B('e1', 'pasa', '2025-04-28', 'A las 12:33 la península se quedó sin luz', 'En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.', 'power outage city night', [['Red Eléctrica', 'https://www.ree.es']]),
+      B('e2', 'porque', '2025-04-28', 'Oscilaciones de tensión minutos antes', 'Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.', 'high voltage transmission lines', [['ENTSO-E', 'https://www.entsoe.eu']], [{ con: 'e1', tipo: 'explica', porque: 'preceden al colapso' }]),
+      B('e3', 'porque', '2025-06-17', 'El informe del Gobierno apunta al control de tensión', 'El comité de análisis concluye que faltó capacidad de control de tensión y reparte responsabilidades entre operador y generadoras.', 'electrical substation', [['La Moncloa', 'https://www.lamoncloa.gob.es']], [{ con: 'e2', tipo: 'amplia', porque: 'detalla qué falló' }]),
+      B('e4', 'partes', '2025-06-18', 'Las eléctricas niegan haber incumplido', 'Las grandes empresas sostienen que cumplieron sus obligaciones y señalan la programación del operador del sistema.', 'power plant', [['Aelec', 'https://aelec.es']], [{ con: 'e3', tipo: 'contradice', porque: 'discuten el reparto de culpas' }]),
+      B('e5', 'partes', '2025-06-19', 'Red Eléctrica defiende su operación', 'El operador afirma que programó suficientes centrales y que algunas no respondieron como debían.', 'control room electricity grid', [['Red Eléctrica', 'https://www.ree.es']]),
+      B('e6', 'cambia', '2025-10-03', 'ENTSO-E publica su informe técnico', 'El informe europeo confirma una secuencia de sobretensiones y desconexiones en cadena, y pide revisar las normas de control de tensión.', 'wind turbines solar panels', [['ENTSO-E', 'https://www.entsoe.eu']]),
+      B('e7', 'cambia', '', 'Más baterías y compensadores síncronos', 'Expertos y operador piden almacenamiento y equipos que den estabilidad a una red con mucha renovable.', 'battery energy storage', [['CNMC', 'https://www.cnmc.es']])
+    ];
+    const t = { id: 'ej-apagon', ejemplo: true, titulo: 'El apagón del 28 de abril', modo: 'noticia', creado: new Date().toISOString(), actualizado: new Date(Date.now() - 864e5).toISOString(), secciones: [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué pasó', '¿Por qué se cayó la red?'], ['partes', 'Quién dice qué', '¿Qué dice cada parte?'], ['cambia', 'Qué cambia', '¿Qué va a cambiar?'], ['falta', 'Lo que no sabemos', '¿Qué sigue sin aclararse?']], bloques, hilo: [], caminos: [{ tipo: 'relaciona', q: '¿Quién pagaría las baterías que piden los expertos?' }, { tipo: 'contrasta', q: '¿Qué papel tuvieron las renovables según cada informe?' }, { tipo: 'profundiza', q: '¿Qué es un compensador síncrono?' }], fuentes: [] };
+    t.analisis = { firma: bloques.map(b => b.id).join(','), relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }], cadena: ['e2', 'e1', 'e3', 'e6', 'e7'], faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }], explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }], tiempo: ['¿Hubo avisos de inestabilidad en 2024?', '¿Cuándo se aprobarán los cambios normativos?'] };
+    return t;
+  }
+  function abreEjemplo() { let t = temas.find(x => x.id === 'ej-apagon'); if (!t) { t = temaEjemplo(); temas.push(t); guardaTemas(); } desdeTema = false; abreTema(t.id); }
   function nuevoTema(q, modo, sinPreguntar) {
     const t = { id: nid('t'), titulo: '', modo: modo || 'noticia', creado: new Date().toISOString(), actualizado: new Date().toISOString(), bloques: [], hilo: [], caminos: [], fuentes: [], origen: q };
     if (q.length <= 70 && !/^https?:/.test(q)) t.titulo = q.replace(/[¿?]/g, '').replace(/^./, c => c.toUpperCase());
@@ -2036,7 +2053,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     stage.querySelectorAll('[data-z]').forEach(b => b.onclick = e => { e.stopPropagation(); const r = stage.getBoundingClientRect(); if (b.dataset.z === 'fit') { z = Object.assign(fit(), { W, H }); aplica(); } else zoomEn(b.dataset.z === '+' ? 1.35 : 1 / 1.35, r.width / 2, r.height / 2); });
     stage.onwheel = e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomEn(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX - r.left, e.clientY - r.top); };
     const pts = new Map(); let movido = false, ini = null;
-    stage.onpointerdown = e => { if (e.target.closest('.zs-ctl')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); movido = false; ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
+    stage.onpointerdown = e => { if (e.pointerType === 'touch' || e.target.closest('.zs-ctl')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); movido = false; ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
     stage.onpointermove = e => {
       if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
       const r = stage.getBoundingClientRect(), a = [...ini.pts.values()], b = [...pts.values()];
@@ -2045,6 +2062,18 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     };
     const fin = e => { pts.delete(e.pointerId); if (pts.size) ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
     stage.onpointerup = fin; stage.onpointercancel = fin;
+    // táctil (iPhone/Android): un dedo arrastra, dos dedos pellizcan; Safari necesita cortar su zoom de página
+    let tIni = null;
+    const tpts = e => [...e.touches].map(x => [x.clientX, x.clientY]);
+    stage.ontouchstart = e => { if (e.target.closest('.zs-ctl')) return; tIni = { z: Object.assign({}, z), p: tpts(e) }; if (e.touches.length > 1) { e.preventDefault(); movido = true; } else movido = false; };
+    stage.addEventListener('touchmove', e => {
+      if (!tIni) return; const r = stage.getBoundingClientRect(), b = tpts(e);
+      if (b.length !== tIni.p.length) { tIni = { z: Object.assign({}, z), p: b }; return; }
+      if (b.length === 1) { const dx = b[0][0] - tIni.p[0][0], dy = b[0][1] - tIni.p[0][1]; if (!movido && Math.hypot(dx, dy) < 6) return; e.preventDefault(); movido = true; z.x = tIni.z.x + dx; z.y = tIni.z.y + dy; aplica(); }
+      else if (b.length >= 2) { e.preventDefault(); movido = true; const a = tIni.p, d0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, d1 = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]); const cx = (b[0][0] + b[1][0]) / 2 - r.left, cy = (b[0][1] + b[1][1]) / 2 - r.top, c0x = (a[0][0] + a[1][0]) / 2 - r.left, c0y = (a[0][1] + a[1][1]) / 2 - r.top; const k = Math.max(.15, Math.min(4, tIni.z.k * d1 / d0)); z.k = k; z.x = cx - (c0x - tIni.z.x) * k / tIni.z.k; z.y = cy - (c0y - tIni.z.y) * k / tIni.z.k; aplica(); }
+    }, { passive: false });
+    stage.ontouchend = e => { tIni = e.touches.length ? { z: Object.assign({}, z), p: tpts(e) } : null; };
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(g => stage.addEventListener(g, e => e.preventDefault(), { passive: false }));
     stage.addEventListener('click', e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
   }
   // ---------- menú contextual: lo que puedes hacer donde has tocado ----------
