@@ -87,9 +87,9 @@ body{overflow:hidden}
 .lienzo{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
 .lienzo>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .leyenda{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--niebla);pointer-events:none}
-.contador{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--niebla);pointer-events:none}
+.contador{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--niebla);pointer-events:none;background:rgba(18,18,17,.85);padding:4px 8px}
 .contador b{color:var(--paper)}
-.arista{stroke:#4A4944;stroke-width:1.6;fill:none}
+.arista{stroke:#2F2E2B;stroke-width:1.4;fill:none}
 .arista.on{stroke:var(--hilo);stroke-width:2.6}
 .arista.nueva{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:traza 1s ease-out forwards}
 @keyframes traza{to{stroke-dashoffset:0}}
@@ -195,6 +195,26 @@ body{overflow:hidden}
 .bol-pie{border-top:2px solid var(--ink);padding:12px 22px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4}
 .bol-pie a.bm{align-self:flex-start;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:800;padding:8px 12px;cursor:grab}
 .inv.recibe{box-shadow:inset 0 0 0 4px var(--fluo)}
+.lienzo.desliza{overflow:auto}
+.pista-vista{position:sticky;left:16px;bottom:12px;margin:0 16px 12px;font-size:12px;color:var(--niebla);pointer-events:none}
+.eje:hover rect{stroke:#E4FF1A}
+.corcho2{position:relative;min-height:100%;min-width:max-content;padding:26px 24px 50px;background-color:#B88A5C;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .30 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .62 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");box-shadow:inset 0 0 0 8px #6B4526}
+.corcho2 .cols{display:flex;gap:46px;align-items:flex-start;position:relative;z-index:3}
+.corcho2 .col{width:186px;display:flex;flex-direction:column;gap:20px}
+.corcho2 .col.desvio{padding-left:22px;border-left:3px dashed rgba(200,16,46,.7)}
+.corcho2 .colh{margin:0 0 4px;background:#141414;color:#F4F4F1;font-size:14px;font-weight:800;padding:8px 10px;display:flex;justify-content:space-between;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.corcho2 .col.desvio .colh{background:#C8102E}
+.corcho2 .colh span{color:#BDBBB5;font-weight:700}
+.corcho2 .pin{position:relative;transform:rotate(var(--r));left:auto;top:auto;width:auto}
+.corcho2 .pin .t{font-size:16px}
+.corcho2 .pin .s{margin-top:4px;font-size:12.5px}
+.corcho2 .pin.cifra .s{color:#D9D7D1}
+.corcho2 .pin.sel{outline:3px solid var(--fluo);outline-offset:3px}
+.corcho2 .pin.actor{width:auto;text-align:left}
+.corcho2 .pin.actor .av{height:54px;font-size:24px}
+#hcorcho{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
+#hcorcho path{fill:none;stroke:#C8102E;stroke-width:2.6;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}
+#hcorcho text{font-size:11.5px;font-weight:750;fill:#141414;paint-order:stroke;stroke:#F6F1E3;stroke-width:5px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:10px 16px;font-size:14px;font-weight:600;z-index:40;max-width:90vw}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (max-width:1100px){.app{grid-template-columns:56px 360px minmax(0,1fr)}.filtros{display:none}}
@@ -227,13 +247,14 @@ body{overflow:hidden}
   <section class="sala" aria-label="El mapa de tu investigación">
     <div class="sala-cab">
       <div class="vistas" role="group" aria-label="Cómo ver el mapa">
-        <button data-vista="mapa" aria-pressed="true">Relaciones</button>
+        <button data-vista="esquema" aria-pressed="true">Esquema</button>
         <button data-vista="corcho" aria-pressed="false">Corcho</button>
         <button data-vista="tiempo" aria-pressed="false">Línea del tiempo</button>
+        <button data-vista="mapa" aria-pressed="false">Red</button>
       </div>
       <div class="filtros" id="filtros"></div>
       <span class="esp"></span>
-      <button class="opc" id="etqs" aria-pressed="true">Etiquetas</button>
+      <button class="opc" id="etqs" aria-pressed="false">Etiquetas de los hilos</button>
       <button class="foto-btn" id="verfoto">La foto</button>
     </div>
     <div class="lienzo" id="lienzo"></div>
@@ -300,8 +321,12 @@ body{overflow:hidden}
     fac: [['nuc', '¿Y las nucleares? Abrir esa rama', 'desviarte', true]]
   };
   const RAIZ = { nuc: 'm0', fac: 'f0' };
+  const EJES = [['llego', 'Lo que te llegó'], ['que', 'Qué pasó'], ['porque', 'Por qué'], ['quien', 'Quién está'], ['cifras', 'Las cifras'], ['ia', 'Pistas de la IA'], ['falta', 'Lo que falta'], ['tuyas', 'Tus preguntas']];
+  const EJE_DE = { o: 'llego', n1: 'que', n3: 'que', n4: 'que', n5: 'que', n6: 'porque', n10: 'porque', n11: 'porque', n7: 'quien', n8: 'quien', n2: 'cifras', n9: 'ia', n12: 'falta' };
+  const ejeDe = id => EJE_DE[id] || (id[0] === 'b' ? 'llego' : id[0] === 'u' ? 'tuyas' : 'que');
+  const DISPARA = { nuc: 'n9', fac: 'n11' }; // pieza desde la que se abre cada rama
 
-  const S = { vista: 'mapa', rama: null, hechos: [], visibles: new Set(), nuevos: new Set(), sel: null, etiquetas: true, tipos: new Set(Object.keys(TIPOS)), pos: {}, cam: { x: 0, y: 0, k: 1 }, pensando: false, recortes: [] };
+  const S = { vista: 'esquema', cerrados: new Set(), rama: null, hechos: [], visibles: new Set(), nuevos: new Set(), sel: null, etiquetas: false, tipos: new Set(Object.keys(TIPOS)), pos: {}, cam: { x: 0, y: 0, k: 1 }, pensando: false, recortes: [] };
 
   // ---------- disposición por fuerzas ----------
   const W = 1000, H = 720;
@@ -354,12 +379,13 @@ body{overflow:hidden}
     document.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { const k = b.dataset.tipo; S.tipos.has(k) ? S.tipos.delete(k) : S.tipos.add(k); pintaSala(); });
     $('#etqs').setAttribute('aria-pressed', S.etiquetas);
     const L = $('#lienzo');
-    L.innerHTML = S.vista === 'mapa' ? grafoHTML(true) : S.vista === 'corcho' ? corchoHTML() : tiempoHTML();
+    L.classList.toggle('desliza', S.vista === 'esquema' || S.vista === 'corcho');
+    L.innerHTML = S.vista === 'mapa' ? grafoHTML(true) : S.vista === 'corcho' ? corchoHTML() : S.vista === 'esquema' ? esquemaHTML() : tiempoHTML();
     const nr = new Set([...S.visibles].map(id => NODOS[id].rama)).size;
     L.insertAdjacentHTML('beforeend', `<div class="contador"><b>${S.visibles.size}</b> piezas · <b>${aristasVisibles([...S.visibles]).length}</b> relaciones · <b>${nr}</b> ${nr === 1 ? 'rama' : 'ramas'}</div>`);
     if (S.vista === 'mapa') L.insertAdjacentHTML('beforeend', '<div class="leyenda">Arrastra para moverte · rueda para acercarte · toca una pieza para ver sus hilos</div>');
     if (S.sel) L.insertAdjacentHTML('beforeend', fichaHTML());
-    bindSala(); S.nuevos.clear();
+    bindSala(); if (S.vista === 'corcho') hilosCorcho(); S.nuevos.clear();
   }
   function trozos(t, n) { const out = ['']; t.split(' ').forEach(w => { if ((out[out.length - 1] + ' ' + w).trim().length > n && out[out.length - 1]) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); }); return out.slice(0, 2); }
   function nodoSVG(id) {
@@ -396,12 +422,91 @@ body{overflow:hidden}
     g.querySelectorAll('path.arista').forEach(e => e.setAttribute('d', curva(S.pos[e.dataset.a], S.pos[e.dataset.b]).d));
     g.querySelectorAll('text.aristxt').forEach(t => { const k = curva(S.pos[t.dataset.la], S.pos[t.dataset.lb]); t.setAttribute('x', k.lx.toFixed(1)); t.setAttribute('y', k.ly.toFixed(1)); });
   }
+  // ---------- esquema: un árbol que se lee de izquierda a derecha ----------
+  const TC = { hecho: '#F4F4F1', cifra: '#E4FF1A', actor: '#7FB3FF', doc: '#C9B8FF', pista: '#E4FF1A', pregunta: '#FF9F6B', tema: '#E2263B', origen: '#FFFFFF' };
+  function caja(id, x, y, w) {
+    const N = NODOS[id], c = TC[N.tipo], sel = S.sel === id, t = tenueDe(id), ln = trozos(N.t, Math.floor(w / 8.4));
+    return `<g class="nodo${t ? ' tenue' : ''}${S.nuevos.has(id) ? ' nuevo' : ''}" data-nodo="${id}" tabindex="0" role="button" aria-label="${esc(N.t)}"><g class="forma">
+      <rect x="${x}" y="${y - 25}" width="${w}" height="50" fill="#1E1E1C" stroke="${sel ? '#E4FF1A' : '#34332F'}" stroke-width="${sel ? 3 : 1.5}"/>
+      <rect x="${x}" y="${y - 25}" width="6" height="50" fill="${c}"/>
+      <text x="${x + 16}" y="${y - (ln.length > 1 ? 7 : 2)}" style="font-size:13.5px;font-weight:750" fill="#F4F4F1">${ln.map((l, i) => `<tspan x="${x + 16}" dy="${i ? 15 : 0}">${esc(l)}</tspan>`).join('')}</text>
+      <text x="${x + 16}" y="${y + (ln.length > 1 ? 19 : 15)}" style="font-size:11px" fill="#8E8C85">${esc(N.s || '')}</text></g></g>`;
+  }
+  function conector(x1, y1, x2, y2, color) { const m = (x1 + x2) / 2; return `<path d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}" fill="none" stroke="${color || '#3E3D39'}" stroke-width="2"/>`; }
+  function esquemaHTML() {
+    const vis = visiblesEnVista(), visSet = new Set(vis);
+    const ramaFoco = S.rama && S.rama !== 'p' ? S.rama : null;
+    const XR = 16, WR = 168, XE = 222, WE = 150, XP = 410, WP = 220, XB = 680, WB = 164, XBP = 880, WBP = 210, FILA = 66, TOP = 50;
+    let y = TOP, out = '', con = '', pos = {};
+    const raizT = ramaFoco ? RAMAS[ramaFoco].n : RAMAS.p.n;
+    const piezasRama = r => vis.filter(id => NODOS[id].rama === r && id !== RAIZ[r]);
+    const ejes = ramaFoco ? [['rama', 'En esta rama']] : EJES.filter(([k]) => vis.some(id => NODOS[id].rama === 'p' && ejeDe(id) === k));
+    const ejesY = [];
+    ejes.forEach(([k, nombre]) => {
+      const piezas = ramaFoco ? piezasRama(ramaFoco) : vis.filter(id => NODOS[id].rama === 'p' && ejeDe(id) === k);
+      const cerrado = S.cerrados.has(k), y0 = y;
+      if (!cerrado) piezas.forEach(id => {
+        const r = Object.keys(DISPARA).find(r => DISPARA[r] === id && visSet.has(RAIZ[r]) && !ramaFoco);
+        const hijos = r ? piezasRama(r) : [];
+        const alto = Math.max(1, hijos.length) * FILA, yc = y + alto / 2;
+        pos[id] = { x: XP, y: yc, w: WP }; out += caja(id, XP, yc, WP);
+        if (r) {
+          pos[RAIZ[r]] = { x: XB, y: yc, w: WB }; out += caja(RAIZ[r], XB, yc, WB); con += conector(XP + WP, yc, XB, yc, '#E2263B');
+          out += `<text x="${XB}" y="${yc - 32}" style="font-size:11px;font-weight:800" fill="#E2263B">te desviaste</text>`;
+          hijos.forEach((h, i) => { const yh = y + FILA / 2 + i * FILA; pos[h] = { x: XBP, y: yh, w: WBP }; out += caja(h, XBP, yh, WBP); con += conector(XB + WB, yc, XBP, yh, '#7A2A31'); });
+        }
+        y += alto;
+      });
+      const ye = cerrado ? y + FILA / 2 : (y0 + y) / 2;
+      if (cerrado) y += FILA;
+      ejesY.push(ye);
+      out += `<g class="eje" data-eje="${k}" style="cursor:pointer" tabindex="0" role="button" aria-expanded="${!cerrado}"><rect x="${XE}" y="${ye - 20}" width="${WE}" height="40" fill="${cerrado ? '#121211' : '#2A2A27'}" stroke="#4A4944" stroke-width="1.5"/><text x="${XE + 12}" y="${ye + 5}" style="font-size:13.5px;font-weight:800" fill="#F4F4F1">${esc(nombre)}</text><text x="${XE + WE - 12}" y="${ye + 5}" text-anchor="end" style="font-size:12px;font-weight:700" fill="#8E8C85">${cerrado ? '+' + piezas.length : piezas.length}</text></g>`;
+      if (!cerrado) piezas.forEach(id => { con += conector(XE + WE, ye, XP, pos[id].y); });
+      y += 14;
+    });
+    const yr = ejesY.length ? (ejesY[0] + ejesY[ejesY.length - 1]) / 2 : TOP;
+    ejesY.forEach(ye => con += conector(XR + WR, yr, XE, ye, '#5A5953'));
+    const lr = trozos(raizT, 17);
+    out += `<g><rect x="${XR}" y="${yr - 38}" width="${WR}" height="76" fill="#E4FF1A"/><text x="${XR + 12}" y="${yr - (lr.length > 1 ? 6 : -4)}" style="font-size:17px;font-weight:840;font-stretch:72%" fill="#141414">${lr.map((l, i) => `<tspan x="${XR + 12}" dy="${i ? 18 : 0}">${esc(l)}</tspan>`).join('')}</text></g>`;
+    // hilos de la pieza elegida, por encima del árbol
+    let hilos = '';
+    if (S.sel && pos[S.sel]) ARISTAS.filter(a => (a[0] === S.sel || a[1] === S.sel) && pos[a[0]] && pos[a[1]]).forEach(([a, b, l]) => {
+      const A = pos[a], B = pos[b], ax = A.x + A.w, bx = B.x + B.w, sx = Math.max(ax, bx) + 40 + Math.abs(A.y - B.y) * .12;
+      hilos += `<path d="M${ax},${A.y} C${sx},${A.y} ${sx},${B.y} ${bx},${B.y}" fill="none" stroke="#E2263B" stroke-width="2.4" stroke-dasharray="6 4"/><text x="${sx - 6}" y="${(A.y + B.y) / 2}" text-anchor="end" style="font-size:11px;font-weight:700;paint-order:stroke;stroke:#121211;stroke-width:4px" fill="#F4F4F1">${esc(l)}</text>`;
+    });
+    const Wv = 1110, Hv = Math.max(y + 30, 300);
+    return `<svg viewBox="0 0 ${Wv} ${Hv}" style="width:100%;height:auto;display:block;min-width:900px" role="img" aria-label="Esquema de tu investigación">${con}${out}${hilos}</svg>
+      <div class="pista-vista">Toca un eje para plegarlo o desplegarlo · toca una pieza para ver con qué se relaciona</div>`;
+  }
+
+  // ---------- corcho ordenado: columnas por eje, hilos solo al tocar ----------
   function corchoHTML() {
-    const vis = visiblesEnVista(), ar = aristasVisibles(vis), L = $('#lienzo'), w = L.clientWidth || 900, h = L.clientHeight || 700;
-    const pt = id => ({ x: 100 + (S.pos[id].x - 70) / (W - 140) * (w - 200), y: 30 + (S.pos[id].y - 50) / (H - 120) * (h - 190) });
-    const rot = id => (id.charCodeAt(id.length - 1) * 7) % 7 - 3;
-    return `<div class="corcho"><svg viewBox="0 0 ${w} ${h}">${ar.map(([a, b]) => { const A = pt(a), B = pt(b), d = Math.hypot(B.x - A.x, B.y - A.y); return `<path d="M${A.x},${A.y} Q${(A.x + B.x) / 2},${(A.y + B.y) / 2 + Math.min(70, d * .14)} ${B.x},${B.y}"/>`; }).join('')}</svg>
-    ${vis.map(id => { const N = NODOS[id], P = pt(id); return `<div class="pin ${N.tipo}${tenueDe(id) ? ' tenue' : ''}" data-nodo="${id}" style="left:${P.x}px;top:${P.y}px;--r:${rot(id)}deg" tabindex="0" role="button">${N.tipo === 'actor' ? `<div class="av">${esc(N.ini)}</div>` : `<div class="k">${esc(TIPOS[N.tipo].n)}</div>`}<div class="t">${esc(N.t)}</div><div style="margin-top:4px;${N.tipo === 'cifra' ? 'color:#D9D7D1' : ''}">${esc(N.s || '')}</div></div>`; }).join('')}</div>`;
+    const vis = visiblesEnVista();
+    const cols = EJES.map(([k, n]) => [k, n, vis.filter(id => NODOS[id].rama === 'p' && ejeDe(id) === k)]).filter(c => c[2].length);
+    Object.keys(RAIZ).forEach(r => { const ps = vis.filter(id => NODOS[id].rama === r); if (ps.length) cols.push(['r' + r, 'Te desviaste: ' + RAMAS[r].n.toLowerCase(), ps, true]); });
+    const rot = id => (id.charCodeAt(id.length - 1) * 7) % 5 - 2;
+    return `<div class="corcho2" id="corcho"><svg id="hcorcho"></svg><div class="cols">${cols.map(([k, n, ps, desvio]) => `<section class="col${desvio ? ' desvio' : ''}"><h3 class="colh">${esc(n)} <span>${ps.length}</span></h3>
+      ${ps.map(id => { const N = NODOS[id]; return `<div class="pin ${N.tipo}${tenueDe(id) ? ' tenue' : ''}${S.sel === id ? ' sel' : ''}" data-nodo="${id}" style="--r:${rot(id)}deg" tabindex="0" role="button">${N.tipo === 'actor' ? `<div class="av">${esc(N.ini)}</div>` : ''}<div class="t">${esc(N.t)}</div><div class="s">${esc(N.s || '')}</div></div>`; }).join('')}</section>`).join('')}</div></div>
+      <div class="pista-vista" style="color:#F4F1E6">Toca una pieza: sus hilos aparecen y el resto se apaga</div>`;
+  }
+  function hilosCorcho() {
+    const C = $('#corcho'), svg = $('#hcorcho'); if (!C || !svg) return;
+    const cr = C.getBoundingClientRect(); svg.setAttribute('width', C.scrollWidth); svg.setAttribute('height', C.scrollHeight);
+    if (!S.sel) { svg.innerHTML = ''; return; }
+    const caja = id => { const el = C.querySelector(`[data-nodo="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left - cr.left + C.scrollLeft, t: r.top - cr.top + C.scrollTop, w: r.width, h: r.height }; };
+    const A = caja(S.sel); if (!A) return;
+    svg.innerHTML = ARISTAS.filter(x => x[0] === S.sel || x[1] === S.sel).map(([a, b, l]) => {
+      const B = caja(a === S.sel ? b : a); if (!B) return '';
+      let d, lx, ly, anc = 'middle';
+      if (Math.abs(A.l - B.l) < 30) { // misma columna: arco por fuera, a la derecha
+        const x = A.l + A.w, y1 = A.t + A.h / 2, y2 = B.t + B.h / 2, bx = x + 30 + Math.abs(y2 - y1) * .08;
+        d = `M${x},${y1} C${bx},${y1} ${bx},${y2} ${x},${y2}`; lx = bx - 2; ly = (y1 + y2) / 2; anc = 'start';
+      } else { // columnas distintas: de borde a borde
+        const izq = A.l < B.l, x1 = izq ? A.l + A.w : A.l, x2 = izq ? B.l : B.l + B.w, y1 = A.t + A.h / 2, y2 = B.t + B.h / 2, m = (x1 + x2) / 2;
+        d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`; lx = m; ly = (y1 + y2) / 2 - 6;
+      }
+      return `<path d="${d}"/>${S.etiquetas ? `<text x="${lx}" y="${ly}" text-anchor="${anc}">${esc(l)}</text>` : ''}`;
+    }).join('');
   }
   function tiempoHTML() {
     const todos = visiblesEnVista(), vis = todos.filter(id => NODOS[id].f), sin = todos.filter(id => !NODOS[id].f && NODOS[id].tipo !== 'tema').length;
@@ -445,6 +550,7 @@ body{overflow:hidden}
     document.querySelectorAll('[data-rama]').forEach(b => b.onclick = () => { S.rama = b.dataset.rama; S.sel = null; pintaTodo(); });
     document.querySelectorAll('[data-preguntanodo]').forEach(b => b.onclick = () => { $('#preg').value = 'Sobre «' + NODOS[b.dataset.preguntanodo].t + '»: '; $('#preg').focus(); });
     document.querySelectorAll('[data-centra]').forEach(b => b.onclick = () => { const p = S.pos[b.dataset.centra]; S.cam = { x: W / 2 - p.x, y: H / 2 - p.y, k: 1.5 }; S.vista = 'mapa'; pintaSala(); });
+    document.querySelectorAll('[data-eje]').forEach(e => { const f = () => { const k = e.dataset.eje; S.cerrados.has(k) ? S.cerrados.delete(k) : S.cerrados.add(k); pintaSala(); }; e.addEventListener('click', f); e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } }); });
     const g = $('#grafo'); if (g) bindGrafo(g);
   }
   function bindGrafo(g) {
