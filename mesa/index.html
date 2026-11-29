@@ -313,6 +313,10 @@ article.hoy-c{cursor:default}
 .rank .rn b{font-size:30px;line-height:.9;font-weight:860;font-stretch:62%}.rank .rn small{font-size:11px;color:var(--grey)}
 .rank .b{min-height:38px;font-size:13.5px}
 @media (max-width:760px){.cinta-ya{min-height:40px;gap:8px;padding-right:6px}.ci-t{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ci-n,.ci-pag,.ci-tema{display:none}.ci-con{display:none}.ci-ya{padding:0 9px;font-size:0;gap:0}.ci-ya i{width:10px;height:10px}.rank li{grid-template-columns:36px minmax(0,1fr) auto}.rank .ph,.rank .b{display:none}.rank .rk{font-size:38px}}
+.ar-ia{margin:0;font-size:13px;font-weight:700;color:var(--grey);display:flex;align-items:center;gap:8px}.ar-ia::before{content:"";width:9px;height:9px;border-radius:50%;background:#B9B7B1}.ar-ia.on{color:var(--ink)}.ar-ia.on::before{background:#1BA34A;box-shadow:0 0 0 4px rgba(27,163,74,.2)}
+.ia-estado{position:fixed;left:calc(50% + 110px);top:130px;transform:translateX(-50%);z-index:25;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:15px;font-weight:650;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);max-width:90%}
+@media (max-width:760px){.ia-estado{left:50%;top:120px}}
+.ia-punto{width:12px;height:12px;border-radius:50%;background:var(--fluo);animation:late 1s ease-in-out infinite}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -503,7 +507,8 @@ article.hoy-c{cursor:default}
     { id: 'n-contexto', t: 'Para entenderlo', d: 'Lo que hay que saber antes.', preg: '¿Qué contexto necesito?', xy: [420, 640], sab: ['contexto', 'abierto'] },
     { id: 'n-circula', t: '¿Qué se está diciendo?', d: 'Lo que circula, de un lado y de otro.', preg: '¿Qué se dice por ahí?', xy: [120, 560], sab: ['circula', 'abierto'] }
   ];
-  const HU = () => tablero === 'nueva' ? HUECOS_N : HUECOS;
+  let huecosIA = null;
+  const HU = () => tablero === 'nueva' ? (huecosIA || HUECOS_N) : HUECOS;
   const TABLEROS = { apagon: { t: 'El apagón del 28 de abril', m: 'Energía' }, factura: { t: 'La factura de la luz en 2026', m: 'Energía' }, almaraz: { t: 'Almaraz: cerrar o prolongar', m: 'Energía' }, alquiler: { t: 'Alquiler de temporada', m: 'Vivienda' } };
 
   let piezas = {}, hilos = [], libre = {};
@@ -515,7 +520,7 @@ article.hoy-c{cursor:default}
   function interior(id, p) {
     const ct = `<div class="ct"><span class="cf">${esc(fechaTxt(p.fecha))}</span><b>${esc(p.titulo)}</b><span class="cd">${esc(p.corto || '')}</span></div><span class="en-n">En tu noticia</span>`;
     if (p.tipo === 'titulo') { const n = Object.keys(piezas).length - 1; return `${p.foto ? phHTML(p.foto, '') : ''}<div class="et"><span>Tu mesa</span><h1>${esc(p.titulo)}</h1></div><div class="met"><span><b id="m-p">${n}</b> piezas</span><span><b id="m-h">${hilos.length}</b> hilos</span><span><b id="m-s">0%</b> entendido</span></div>${p.foto ? credHTML(p.foto) : ''}`; }
-    if (p.tipo === 'post') return `<div class="cab"><span class="av" aria-hidden="true"></span><b>${esc(p.autor)}</b></div><p>${esc(p.texto)}</p><span class="pie">Lo trajiste de X</span>${ct}`;
+    if (p.tipo === 'post') return `<div class="cab"><span class="av" aria-hidden="true"></span><b>${esc(p.autor)}</b></div><p>${esc(p.texto)}</p><span class="pie">${esc(p.pie || 'Lo trajiste de X')}</span>${ct}`;
     if (p.tipo === 'recorte') return `${p.foto ? '<span class="celo a"></span>' + phHTML(p.foto, '') : ''}<div class="med">${esc(p.med)}</div><div class="tit">${esc(p.tit)}</div><div class="txt">${esc(p.txt)}</div>${p.foto ? credHTML(p.foto) : ''}${ct}`;
     if (p.tipo === 'cifra') return `<div class="n">${esc(p.n)}<small> ${esc(p.u)}</small></div><div class="l">${esc(p.l)}</div>${ct}`;
     if (p.tipo === 'doc') return `<div class="tipo">${esc(p.tipoDoc)}</div><div class="tit">${esc(p.tit)}</div><div class="lin"></div><div class="lin"></div><div class="lin c"></div>${ct}`;
@@ -542,7 +547,7 @@ article.hoy-c{cursor:default}
     esc_.className = esc_.className.replace(/\bl-\w+/g, '').trim() + ' l-' + lente;
     mide();
     layout = movil ? (lente === 'libre' ? mLibre() : lente === 'tiempo' ? mTiempo() : lente === 'causa' ? mCausa() : mSabes())
-      : lente === 'libre' ? dLibre() : lente === 'tiempo' ? dTiempo() : lente === 'causa' ? dCausa() : dSabes();
+      : lente === 'libre' ? dLibre() : lente === 'tiempo' ? (tablero === 'nueva' ? dTiempoG() : dTiempo()) : lente === 'causa' ? (tablero === 'nueva' ? dCausaG() : dCausa()) : dSabes();
     if (movil) { const hh = layout.__h || 0; delete layout.__h; H = 200; Object.keys(layout).forEach(id => { const c = caja(id); if (c) H = Math.max(H, c.y + c.h + 90); }); H = Math.max(H, hh); }
     Object.keys(piezas).forEach((id, i) => {
       const el = pinEl(id), L = layout[id]; if (!el) return;
@@ -554,7 +559,7 @@ article.hoy-c{cursor:default}
     });
     const capa = $('#capa'); capa.classList.add('fuera');
     const poca = tablero === 'nueva' && lente !== 'libre' && Object.keys(piezas).length < 6;
-    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? cTiempo() : lente === 'causa' ? cCausa() : cSabes(); if (poca) capa.querySelector('.html').insertAdjacentHTML('beforeend', `<div class="poca"><b>${lente === 'tiempo' ? 'Aquí verás cuándo pasó cada cosa' : lente === 'causa' ? 'Aquí verás qué llevó a qué' : 'Aquí verás qué entiendes y qué te falta'}</b><span>Clava unas cuantas piezas más (o pulsa los huecos punteados de tu mesa) y la IA las ordenará aquí.</span><button class="b dark" data-alibre>Volver a tu mesa</button></div>`); capa.classList.remove('fuera'); bindCapa(); }, 420);
+    clearTimeout(disponer.t); disponer.t = setTimeout(() => { capa.innerHTML = movil ? (lente === 'libre' ? mcLibre() : lente === 'tiempo' ? mcTiempo() : lente === 'causa' ? mcCausa() : mcSabes()) : lente === 'libre' ? cLibre() : lente === 'tiempo' ? (tablero === 'nueva' ? cTiempoG() : cTiempo()) : lente === 'causa' ? (tablero === 'nueva' ? cCausaG() : cCausa()) : cSabes(); if (poca) capa.querySelector('.html').insertAdjacentHTML('beforeend', `<div class="poca"><b>${lente === 'tiempo' ? 'Aquí verás cuándo pasó cada cosa' : lente === 'causa' ? 'Aquí verás qué llevó a qué' : 'Aquí verás qué entiendes y qué te falta'}</b><span>Clava unas cuantas piezas más (o pulsa los huecos punteados de tu mesa) y la IA las ordenará aquí.</span><button class="b dark" data-alibre>Volver a tu mesa</button></div>`); capa.classList.remove('fuera'); bindCapa(); }, 420);
     ajusta(); meta();
   }
   const caja = id => { const L = layout[id], d = dims[id] || { w: 200, h: 120 }, s = (L && L.s) || 1; return L ? { x: L.x, y: L.y, w: d.w * s, h: d.h * s } : null; };
@@ -572,6 +577,55 @@ article.hoy-c{cursor:default}
   }
   const CARR = [['red', 'La red'], ['inst', 'Instituciones'], ['deb', 'Debate y mercado']];
   const LANE = { red: 170, inst: 470, deb: 770 }, SC_T = .72, ROWH = 150;
+  // mesa nueva: eje de tiempo según las fechas de sus piezas
+  let rangoT = null;
+  function xTg(f) { const t = Date.parse(f); if (!rangoT) return X0; return X0 + (t - rangoT[0]) / Math.max(1, rangoT[1] - rangoT[0]) * (XF - X0 - 160); }
+  function dTiempoG() {
+    const ts = vivosD().map(id => Date.parse(piezas[id].fecha || '')).filter(t => !isNaN(t));
+    rangoT = ts.length ? [Math.min(...ts), Math.max(...ts, Math.min(...ts) + 864e5)] : null;
+    const o = {}, filas = {};
+    vivosD().sort((a, b) => (piezas[a].fecha || '').localeCompare(piezas[b].fecha || '')).forEach(id => {
+      const p = piezas[id], c = p.carril || 'deb', w = (dims[id] || { w: 240 }).w * SC_T;
+      if (!p.fecha || isNaN(Date.parse(p.fecha))) { const k = (filas.sin = (filas.sin || 0) + 1) - 1; o[id] = { x: 20 + (k % 1) * 0, y: LANE[c] + (k % 2) * ROWH, s: .5, r: 0, sinf: true }; return; }
+      const xt = xTg(p.fecha); filas[c] = filas[c] || [0, 0];
+      let best = filas[c][0] <= filas[c][1] ? 0 : 1, x = Math.max(xt, filas[c][best] + 10);
+      if (filas[c][0] <= xt) { best = 0; x = xt; } else if (filas[c][1] <= xt) { best = 1; x = xt; }
+      x = Math.min(x, W - w - 14); filas[c][best] = x + w;
+      o[id] = { x, y: LANE[c] + best * ROWH, s: SC_T, r: 0, xt };
+    });
+    return o;
+  }
+  function cTiempoG() {
+    let s = `<line x1="${X0 - 20}" y1="110" x2="${XF + 10}" y2="110" stroke="#FFF8E8" stroke-width="3"/>`, h = '';
+    if (rangoT) {
+      const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], span = rangoT[1] - rangoT[0], marcas = 7;
+      for (let i = 0; i <= marcas; i++) { const t = rangoT[0] + span * i / marcas, d = new Date(t), x = xTg(new Date(t).toISOString()); const lab = span < 3 * 864e5 ? String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : span < 400 * 864e5 ? d.getDate() + ' ' + M[d.getMonth()] : M[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); s += `<line x1="${x}" y1="102" x2="${x}" y2="118" stroke="#FFF8E8" stroke-width="2"/><text x="${x}" y="90" fill="#FFF8E8" font-size="13" font-weight="700" text-anchor="middle">${lab}</text>`; }
+    }
+    Object.keys(layout).forEach(id => { const L = layout[id]; if (L.xt == null) return; s += `<path d="M${L.xt},112 L${L.xt},${L.y - 8} L${L.x + 8},${L.y - 8}" fill="none" stroke="rgba(255,248,232,.65)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${L.xt}" cy="110" r="5" fill="#C8102E"/>`; });
+    CARRG.forEach(([c]) => { s += `<line x1="0" y1="${LANE[c] - 24}" x2="${W}" y2="${LANE[c] - 24}" stroke="rgba(255,248,232,.25)" stroke-width="1.5"/>`; });
+    h += CARRG.map(([c, n]) => `<div class="rot" style="left:24px;top:${LANE[c] - 16}px;font-size:24px">${esc(n)}</div>`).join('');
+    if (Object.values(layout).some(L => L.sinf)) h += `<div class="rot" style="left:24px;top:60px;font-size:13px">Las piezas sin fecha quedan a la izquierda</div>`;
+    return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
+  }
+  const CARRG = [['red', 'Los hechos'], ['inst', 'Instituciones y partes'], ['deb', 'Debate y opinión']];
+  const COLG = [['condiciones', 'Antes', 'Las condiciones'], ['detonante', 'Lo que lo dispara', 'El detonante'], ['desarrollo', 'Cómo fue', 'El desarrollo'], ['resultado', 'Lo que pasó', 'El resultado'], ['consecuencias', 'Después', 'Lo que deja']];
+  const vivosD = () => Object.keys(piezas).filter(id => id !== 'titulo');
+  function dCausaG() {
+    const o = {}, X = [30, 300, 570, 840, 1110];
+    COLG.forEach(([k], i) => { let y = 140; vivosD().filter(id => (piezas[id].causa || (id === 'origen' ? 'condiciones' : 'desarrollo')) === k).forEach(id => { o[id] = { x: X[i], y, s: .82, r: i * .7 }; y += ((dims[id] || { h: 160 }).h * .82) + 34; }); });
+    return o;
+  }
+  function cCausaG() {
+    let s = `<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#FFF8E8"/></marker></defs>`, h = '';
+    hilos.forEach(([a, b, et]) => {
+      let A = caja(a), B = caja(b); if (!A || !B || Math.abs(A.x - B.x) < 60) return; if (A.x > B.x) { const t = A; A = B; B = t; }
+      const x1 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x - 4, y2 = B.y + B.h / 2, m = (x2 - x1) * .5;
+      s += `<path d="M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}" fill="none" stroke="#FFF8E8" stroke-width="3" marker-end="url(#pt)" style="filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))"/>`;
+      if (et) h += `<span class="etq" style="left:${(x1 + x2) / 2}px;top:${(y1 + y2) / 2}px">${esc(et)}</span>`;
+    });
+    h += COLG.map(([, a, b], i) => `<div class="rot" style="left:${[30, 300, 570, 840, 1110][i]}px;top:28px;font-size:34px"><small>${esc(a)}</small>${esc(b)}</div>`).join('');
+    return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
+  }
   function dTiempo() {
     const o = {}; const filas = {};
     const ids = Object.keys(piezas).filter(id => id !== 'titulo').sort((a, b) => (piezas[a].fecha ? xT(piezas[a].fecha) : 0) - (piezas[b].fecha ? xT(piezas[b].fecha) : 0));
@@ -662,7 +716,8 @@ article.hoy-c{cursor:default}
   const SECM = [['Antes', 'Las condiciones', ['solar', 'ree', 'elec']], ['12:03 – 12:19', 'El aviso', ['oscil']], ['12:32:57 – 12:33:21', 'La cascada', ['tension', 'nota1']], ['12:33:24', 'El cero', ['hecho', 'cifra']], ['Después', 'Lo que dejó', ['gob', 'almaraz', 'entsoe', 'factura', 'nota2']], ['Dónde empezó todo', 'Tu punto de partida', ['post']]];
   function mCausa() {
     const o = {}; let y = 20; mCausa.cabs = []; mCausa.hu = [];
-    SECM.forEach(([a, b, ids], i) => {
+    const secs = tablero === 'nueva' ? COLG.map(([k, a, b]) => [a, b, vivosD().filter(id => (piezas[id].causa || (id === 'origen' ? 'condiciones' : 'desarrollo')) === k)]).filter(x => x[2].length) : SECM;
+    secs.forEach(([a, b, ids], i) => {
       mCausa.cabs.push({ a, b, y, i }); y += 86;
       const hay = ids.filter(id => piezas[id]), hu = ids.map(id => huecosVivos().find(h => h.pz === id)).filter(Boolean);
       y = rejilla(hay, y, o, { huecos: hu, gap: 22 }); (o.__hu || []).forEach(x => mCausa.hu.push(x)); delete o.__hu;
@@ -701,7 +756,7 @@ article.hoy-c{cursor:default}
     let s = `<defs><marker id="ptm" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#FFF8E8"/></marker></defs>`, h = '';
     (mCausa.cabs || []).forEach((c, i) => {
       h += `<div class="rot" style="left:14px;top:${c.y}px;font-size:40px"><small>${esc(c.a)}</small>${esc(c.b)}</div>`;
-      if (i && i < SECM.length - 1) s += `<path d="M${W - 40},${c.y - 46} L${W - 40},${c.y + 6}" stroke="#FFF8E8" stroke-width="4" marker-end="url(#ptm)"/>`;
+      if (i) s += `<path d="M${W - 40},${c.y - 46} L${W - 40},${c.y + 6}" stroke="#FFF8E8" stroke-width="4" marker-end="url(#ptm)"/>`;
     });
     const A = caja('ree'), B = caja('elec');
     if (A && B) { s += `<path d="M${A.x + A.w / 2},${A.y + A.h} C${A.x + A.w / 2},${A.y + A.h + 60} ${B.x + B.w / 2},${B.y - 60} ${B.x + B.w / 2},${B.y}" fill="none" stroke="#FF3B55" stroke-width="3" stroke-dasharray="9 7"/>`; h += `<span class="etq r" style="left:${(A.x + B.x + A.w) / 2}px;top:${(A.y + A.h + B.y) / 2}px">dos versiones</span>`; }
@@ -783,8 +838,7 @@ article.hoy-c{cursor:default}
     (dSabes.huecos || []).forEach(P => { const hu = HU().find(x => x.id === P.hueco); h += `<button class="hueco" style="left:${P.cx - 64}px;top:${P.cy - 36}px;width:128px;border-color:#8a6a4a;color:#4a3420;background:rgba(255,248,232,.5)" data-hueco="${hu.id}"><b>${esc(hu.t)}</b><i style="color:var(--hilo)">+ Buscarlo</i></button>`; });
     const hv = huecosVivos(), p = pct();
     h += `<div class="balance" style="left:1080px;top:80px;width:270px"><div class="pct">${p}<small>%</small></div><p class="pl">de la historia entendida</p><div class="barra-p"><i style="width:${p}%"></i></div>
-<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el cero a las 12:33 y los 15 GW perdidos.</p>
-<h3>Lo estás armando</h3><p>Por qué faltó control de tensión: hay dos versiones.</p>
+${tablero === 'apagon' ? '<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el cero a las 12:33 y los 15 GW perdidos.</p><h3>Lo estás armando</h3><p>Por qué faltó control de tensión: hay dos versiones.</p>' : ['claro', 'medio'].map(a => { const t = vivosD().filter(k => (piezas[k].sab || [])[1] === a).map(k => esc(piezas[k].titulo)); return t.length ? `<h3>${a === 'claro' ? 'Lo tienes claro' : 'Lo estás armando'}</h3><p>${t.slice(0, 4).join(' · ')}</p>` : ''; }).join('')}
 <h3>Te falta</h3><p>${hv.length ? hv.map(x => esc(x.t)).join(' · ') : 'Nada importante. Ya puedes componer.'}</p>
 <div class="acc"><button class="b hilo" data-abrecomp>Componer tu noticia</button><button class="b" data-repaso>Repasar con 5 preguntas</button></div></div>`;
     return `<svg width="${W}" height="${H}">${s}</svg><div class="html">${h}</div>`;
@@ -839,7 +893,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     (p.hilos || []).forEach(h => { if (piezas[h[0]] && piezas[h[1]] && !hilos.some(x => x[0] === h[0] && x[1] === h[1])) hilos.push(h); });
     const el = crea(id); el.style.transform = `translate(${libre[id][0]}px,${libre[id][1] - 60}px) scale(1.06)`; el.style.opacity = 0;
     requestAnimationFrame(() => { el.style.opacity = ''; });
-    pinta();
+    pinta(); guardar();
   }
   function conectar() {
     const pend = ['entsoe', 'tension', 'factura'].filter(k => !piezas[k]);
@@ -849,6 +903,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   }
   function rellena(id) {
     const h = HU().find(x => x.id === id); if (!h) return;
+    if (tablero === 'nueva' && conIA()) { huecoIA(h); return; }
     if (h.pz) { if (!piezas[h.pz]) { libre[h.pz] = h.xy.concat([-1.5]); clavar(h.pz, JSON.parse(JSON.stringify(EXTRA[h.pz]))); } }
     else { const k = 'q' + Date.now(); libre[k] = h.xy.concat([2]); clavar(k, { tipo: 'nota', de: 'Tu pregunta', texto: h.preg, titulo: h.preg, corto: 'La IA busca la respuesta.', det: 'Aquí llegaría la respuesta de la IA, con sus fuentes. En esta maqueta no hay IA.', fuentes: [], carril: 'deb', sab: [h.sab[0], 'medio'], sec: 'porque' }); hilos.push([k, piezas.hecho ? 'hecho' : 'origen', 'pregunta por']); rellenos.add(id); }
     setTimeout(disponer, 30); toast('Clavado en tu mesa. Ya forma parte de lo que estás armando.');
@@ -858,7 +913,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     clavar(k, { tipo: /^https?:\/\//.test(q) ? 'recorte' : 'nota', de: 'Lo que trajiste', med: 'Enlace que trajiste', tit: q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0], txt: 'La IA leería la noticia y sacaría las piezas clave.', texto: q.slice(0, 160), titulo: q.slice(0, 60), corto: 'Recién traído.', det: 'Al traer algo, la IA lo lee, lo clava en tu mesa y propone con qué se conecta. En esta maqueta no hay IA.', fuentes: [], carril: 'deb', sab: ['circula', 'medio'] });
     hilos.push([k, piezas.hecho ? 'hecho' : 'origen', 'tiene que ver con']); setTimeout(disponer, 30);
   }
-  function aNoticia(id, quitar) { if (quitar || noticia.has(id)) noticia.delete(id); else noticia.add(id); const el = pinEl(id); if (el) el.classList.toggle('ennoticia', noticia.has(id)); meta(); if (panel) abrePanel(panel); }
+  function aNoticia(id, quitar) { if (quitar || noticia.has(id)) noticia.delete(id); else noticia.add(id); const el = pinEl(id); if (el) el.classList.toggle('ennoticia', noticia.has(id)); meta(); guardar(); if (panel) abrePanel(panel); }
 
   // ---------- arrastrar (en «A tu aire») y llevar al panel de componer ----------
   function engancha(el) {
@@ -881,7 +936,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
       if (!cogido) return; cogido = false; el.classList.remove('arrastrando'); $('#panel').classList.remove('soltar');
       if (!movido) { sel = id; abrePanel('det'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('sel', p.dataset.pin === sel)); return; }
       if (panel === 'comp' && e.clientX > window.innerWidth - 400) { aNoticia(id, false); noticia.add(id); toast('Sumado a tu noticia.'); abrePanel('comp'); }
-      if (lente !== 'libre') disponer();
+      if (lente !== 'libre') disponer(); guardar();
     });
     el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && id !== 'titulo') { e.preventDefault(); sel = id; abrePanel('det'); } });
   }
@@ -901,6 +956,84 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     P.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => toast('Tu noticia sale como página con enlace, carrusel, hilo o mensaje. En la maqueta no se genera.'));
   }
 
+  // ---------- la IA: llena la mesa con piezas reales ----------
+  const API = 'https://api.andalso.news';
+  const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } catch (e) { return ''; } };
+  const conIA = () => !!codigo();
+  const SISTEMA = `Eres el motor de and also, una mesa de trabajo donde la gente se informa componiendo su propia noticia a partir de piezas.
+Reglas: solo hechos verificables y con fuente; nada de opinión propia; neutral entre partes (si hay partes enfrentadas, recoge a cada una con sus palabras y su fuente); castellano claro; frases cortas. Busca en la web antes de responder y usa fuentes variadas y de calidad (instituciones, datos oficiales, medios de distinta línea). Nunca inventes una URL. Si algo no está claro, conviértelo en un hueco, no lo rellenes.
+Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
+  const ESQUEMA = `Cada pieza: {"id":"p1","tipo":"hecho|dato|parte|contexto|dicho|pregunta","titulo":"máx. 9 palabras","texto":"1–2 frases, máx. 40 palabras","corto":"máx. 12 palabras","fecha":"AAAA-MM-DD o AAAA-MM-DDTHH:MM o vacío","carril":"red (hechos) | inst (instituciones y partes) | deb (debate y opinión)","sector":"hechos|datos|partes|contexto|circula","anillo":"claro (bien establecido) | medio (con matices o versiones) | abierto (sin resolver)","causa":"condiciones|detonante|desarrollo|resultado|consecuencias","n":"solo si tipo=dato: la cifra corta","u":"solo si tipo=dato: la unidad","quien":"solo si tipo=parte o dicho: quién habla (institución, colectivo o medio; nunca una persona privada)","fuente":"nombre del medio o institución","url":"url real de la fuente","foto":"2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), en español, o vacío"}`;
+  async function pideIA(prompt, busquedas) {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 6000, system: SISTEMA, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] }) });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || j.type === 'error' || j.error) throw new Error((j && (j.error && (j.error.message || j.error.type) || j.message)) || 'La IA no responde (' + r.status + ')');
+    const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    const m = txt.match(/<json>([\s\S]*?)<\/json>/) || txt.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('La IA no ha devuelto piezas.');
+    return JSON.parse(m[1] || m[0]);
+  }
+  const SLOTS = [[740, 40], [1010, 40], [760, 300], [1030, 330], [410, 470], [730, 560], [60, 420], [1000, 640], [60, 680], [410, 700], [730, 820], [1150, 900], [410, 900]];
+  const SLOTS_H = [[700, 960], [40, 960], [230, 960], [1040, 960], [900, 960]];
+  function slotLibre() { const usados = Object.values(libre).map(v => v[0] + ',' + v[1]); const s = SLOTS.find(q => !usados.includes(q[0] + ',' + q[1])); return s ? s.slice() : [300 + Math.random() * 800, 300 + Math.random() * 500]; }
+  function aPieza(o) {
+    const fotoK = o.foto ? 'ia_' + o.foto.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').slice(0, 40) : null;
+    if (fotoK && !IMGS[fotoK]) IMGS[fotoK] = { q: [o.foto, o.foto.split(' ').slice(0, 2).join(' ')] };
+    const base = { titulo: o.titulo, corto: o.corto || '', det: o.texto, fuentes: o.url ? [[o.fuente || 'Fuente', o.url]] : o.fuente ? [[o.fuente, '#']] : [], fecha: o.fecha || '', carril: ['red', 'inst', 'deb'].includes(o.carril) ? o.carril : 'deb', sab: [o.sector || 'hechos', o.anillo || 'medio'], causa: o.causa || 'desarrollo', sec: o.sector === 'contexto' || o.sector === 'partes' ? 'porque' : o.causa === 'consecuencias' ? 'deja' : 'pasa', ia: true };
+    if (o.tipo === 'dato') return Object.assign(base, { tipo: 'cifra', n: o.n || '·', u: o.u || '', l: o.corto || o.titulo });
+    if (o.tipo === 'parte') return Object.assign(base, fotoK ? { tipo: 'imagen', foto: fotoK, cap: o.quien || o.titulo, rol: o.corto || '' } : { tipo: 'doc', tipoDoc: o.quien || o.fuente || 'Una parte', tit: o.titulo });
+    if (o.tipo === 'dicho') return Object.assign(base, { tipo: 'post', autor: o.quien || o.fuente || 'Lo que se dice', texto: o.texto, pie: 'Lo que circula' + (o.fuente ? ' · ' + o.fuente : '') });
+    if (o.tipo === 'pregunta') return Object.assign(base, { tipo: 'nota', de: 'Pregunta abierta', texto: o.titulo });
+    if (o.tipo === 'contexto') return Object.assign(base, { tipo: 'recorte', med: 'Para entenderlo', tit: o.titulo, txt: o.corto || '' });
+    return Object.assign(base, { tipo: 'recorte', foto: fotoK || undefined, med: o.fuente || 'Lo que pasó', tit: o.titulo, txt: o.corto || '' });
+  }
+  function clavaIA(res, ancla) {
+    const mapa = {}, ids = [];
+    (res.piezas || []).slice(0, 12).forEach((o, i) => { const id = 'ia' + Date.now().toString(36) + i; mapa[o.id] = id; ids.push([id, o]); });
+    ids.forEach(([id, o], i) => setTimeout(() => {
+      if (tablero !== 'nueva') return;
+      libre[id] = slotLibre().concat([((i * 37) % 7 - 3) * .7]); clavar(id, aPieza(o));
+      if (i === ids.length - 1) {
+        (res.relaciones || []).forEach(([a, b, t]) => { const A = mapa[a] || (a === 'origen' ? 'origen' : null), B = mapa[b] || (b === 'origen' ? 'origen' : null); if (A && B && piezas[A] && piezas[B]) hilos.push([A, B, String(t || '').slice(0, 30)]); });
+        if (ancla) ids.forEach(([idp]) => { if (!hilos.some(h => h[0] === idp || h[1] === idp)) hilos.push([idp, ancla, '']); });
+        if (res.huecos && res.huecos.length) { const usados = (huecosIA || []).length; huecosIA = (huecosIA || []).filter(h => !rellenos.has(h.id)).concat(res.huecos.slice(0, 5).map((h, k) => ({ id: 'h' + Date.now().toString(36) + k, t: h.t || h.pregunta, d: h.d || '', preg: h.t || h.pregunta, xy: (SLOTS_H[(usados + k) % SLOTS_H.length]).slice(), sab: [h.sector || 'contexto', 'abierto'], ia: true }))); }
+        guardar(); disponer(); estadoIA(null);
+      } else disponer();
+    }, 350 * i + 50));
+  }
+  function estadoIA(t) {
+    let el = $('#ia-estado'); if (!t) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'ia-estado'; el.className = 'ia-estado'; $('#wrap').appendChild(el); }
+    el.innerHTML = `<span class="ia-punto"></span><span>${esc(t)}</span>`;
+  }
+  async function empiezaIA(q) {
+    const fases = ['Leyendo lo que trajiste…', 'Buscando fuentes de distinta línea…', 'Sacando las piezas clave…', 'Viendo cómo se relacionan…', 'Clavando en tu mesa…'];
+    let f = 0; estadoIA(fases[0]); const iv = setInterval(() => { f = Math.min(f + 1, fases.length - 1); estadoIA(fases[f]); }, 7000);
+    try {
+      const res = await pideIA(`Lo que la persona trae a su mesa (puede ser un enlace, un texto, un post o una pregunta):\n«${q.slice(0, 3000)}»\n\nDevuelve entre 7 y 10 piezas que, juntas, permitan entender el asunto: qué pasó, los datos, quién está implicado y qué dice cada parte, el contexto necesario y lo que se está diciendo. Reparte las piezas entre las cinco preguntas. Marca con anillo «abierto» lo no resuelto.\nAdemás: «titulo_mesa» (máx. 8 palabras, neutral), «relaciones» entre piezas (y con "origen", que es lo que trajo la persona) con etiqueta de máx. 4 palabras, y 3–4 «huecos»: lo que aún falta saber, como preguntas de máx. 7 palabras con «d» (por qué importa, máx. 10 palabras) y «sector».\n${ESQUEMA}\n<json>{"titulo_mesa":"","piezas":[],"relaciones":[["p1","p2","etiqueta"]],"huecos":[{"t":"","d":"","sector":""}]}</json>`, 5);
+      clearInterval(iv);
+      if (res.titulo_mesa && piezas.titulo) { nuevaT = res.titulo_mesa; piezas.titulo.titulo = nuevaT; const h1 = pinEl('titulo') && pinEl('titulo').querySelector('h1'); if (h1) h1.textContent = nuevaT; meta(); }
+      huecosIA = []; clavaIA(res, 'origen');
+      setTimeout(() => toast('Tu mesa está montada. Pulsa los huecos punteados para seguir tirando del hilo.'), 350 * (res.piezas || []).length + 400);
+    } catch (e) { clearInterval(iv); estadoIA(null); toast('La IA no ha podido montar la mesa: ' + e.message); }
+  }
+  async function huecoIA(h) {
+    estadoIA('Buscando: ' + h.t); rellenos.add(h.id); disponer();
+    try {
+      const resumen = vivosD().map(id => '- ' + piezas[id].titulo).join('\n');
+      const res = await pideIA(`Mesa: «${nuevaT}». Piezas que ya hay:\n${resumen}\n\nLa persona quiere tirar de este hilo: «${h.preg}».\nDevuelve 1–3 piezas nuevas que lo respondan (sin repetir las que ya hay), sus «relaciones» con las nuevas y, si hace falta, 1–2 «huecos» nuevos.\n${ESQUEMA}\n<json>{"piezas":[],"relaciones":[],"huecos":[]}</json>`, 3);
+      clavaIA(res, 'origen');
+    } catch (e) { rellenos.delete(h.id); estadoIA(null); disponer(); toast('No se ha podido completar: ' + e.message); }
+  }
+  // ---------- guardar tu mesa en este navegador ----------
+  function guardar() {
+    if (tablero !== 'nueva') return;
+    try { const fotos = {}; Object.keys(IMGS).filter(k => k.startsWith('ia_')).forEach(k => fotos[k] = IMGS[k]); localStorage.setItem('aa_mesa', JSON.stringify({ nuevaT, piezas, hilos, libre, noticia: [...noticia], rellenos: [...rellenos], huecosIA, fotos })); } catch (e) {}
+  }
+  function recupera() {
+    try { const g = JSON.parse(localStorage.getItem('aa_mesa') || 'null'); if (!g || !g.piezas) return false; Object.assign(IMGS, g.fotos || {}); cargar.guardada = { piezas: g.piezas, hilos: g.hilos, libre: g.libre, noticia: new Set(g.noticia || []), rellenos: new Set(g.rellenos || []) }; huecosIA = g.huecosIA || null; nuevaT = g.nuevaT; return true; } catch (e) { return false; }
+  }
+
   // ---------- cargar una mesa ----------
   function limpiaMesa() { document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
   function cargar(t, semilla, volver) {
@@ -914,11 +1047,11 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
       nuevaT = semilla.titulo || (url ? 'Lo que trajiste de ' + q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : preg ? q.replace(/^¿?/, '¿').replace(/\??$/, '?') : q.split(/\s+/).slice(0, 7).join(' ') + (q.split(/\s+/).length > 7 ? '…' : ''));
       const tipo = x ? 'post' : url ? 'recorte' : preg ? 'nota' : q.length > 160 ? 'doc' : 'recorte';
       piezas = { titulo: { tipo: 'titulo', titulo: nuevaT, foto: semilla.foto || null }, origen: { tipo, autor: '@enlace', texto: q.slice(0, 200), med: url ? 'Enlace que trajiste' : semilla.de || 'Lo que trajiste', tit: url ? q.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : q.slice(0, 70), txt: url ? 'La IA está leyendo la noticia para sacar sus piezas.' : '', de: preg ? 'Tu pregunta' : 'Lo que trajiste', tipoDoc: 'Texto que trajiste', titulo: 'Donde empiezas', corto: q.slice(0, 80), det: 'Lo que trajiste para empezar. La IA lo lee, saca las piezas clave y propone por dónde seguir: los huecos punteados de tu mesa.', fuentes: [], carril: 'deb', sab: ['circula', 'medio'], fecha: new Date().toISOString().slice(0, 16) } };
-      hilos = []; libre = { titulo: [24, 24, -2], origen: [430, 250, 1.5] }; noticia = new Set();
+      hilos = []; libre = { titulo: [24, 24, -2], origen: [390, 40, 1.5] }; noticia = new Set();
     }
     Object.keys(piezas).forEach(crea); pinta(); meta();
     requestAnimationFrame(() => disponer());
-    if (t === 'nueva') { $('#capa').classList.add('fuera'); setTimeout(() => toast('La IA ha leído lo que trajiste y propone cinco huecos para empezar. Pulsa uno.'), 1300); }
+    if (t === 'nueva') { huecosIA = conIA() ? [] : null; guardar(); if (conIA()) empiezaIA(semilla.texto); else { $('#capa').classList.add('fuera'); setTimeout(() => toast('Sin tu enlace de invitación la IA no está activa: verás huecos de ejemplo.'), 1300); } }
     history.replaceState(null, '', t === 'apagon' ? '#ejemplo' : '#mesa');
   }
 
@@ -941,7 +1074,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   let ci = 0, cpausa = false, cfuera = false;
   function cintaHTML() {
     const c = CINTA[ci];
-    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Empezar una mesa con esto"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero !== 'inicio' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>+ Clavar</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
+    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Empezar una mesa con esto"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero === 'apagon' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>+ Clavar</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
   }
   function cinta() {
     const el = $('#cinta'); if (!el) return; el.hidden = cfuera; if (cfuera) return;
@@ -989,7 +1122,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
 <form class="arranque" id="farr"><span class="chin"></span><span class="ar-et">Empieza una mesa</span><h1>Clava la primera pieza</h1>
 <label class="ar-caja"><span class="sr">Lo que traes</span><textarea id="arr" rows="3" placeholder="${EJEMPLOS[0]}"></textarea></label>
 <div class="ar-acc"><button class="b hilo grande" type="submit">Empezar</button><label class="b ar-file">Subir captura o apuntes<input type="file" id="arf" accept="image/*,.pdf,.txt" hidden></label></div>
-<p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p></form>
+<p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p><p class="ar-ia ${conIA() ? 'on' : ''}">${conIA() ? 'IA activa con tu invitación' : 'IA desactivada: abre tu enlace de invitación en este navegador para activarla'}</p></form>
 <section class="in-bloque hoy"><div class="mv-cab"><h2>Lo que están componiendo otros</h2><div class="pests" role="group" aria-label="Ordenar"><button data-pest="vistas" aria-pressed="${pest === 'vistas'}">Más vistas</button><button data-pest="armadas" aria-pressed="${pest === 'armadas'}">Mejor armadas</button><button data-pest="nuevas" aria-pressed="${pest === 'nuevas'}">Nuevas</button></div></div><div id="comps">${compsHTML()}</div><p class="mv-nota">«Mejor armadas» ordena por cobertura: cuántas de las cinco preguntas responde cada noticia y con cuántas fuentes. No por likes.</p></section>
 <section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Selecciona un trozo de texto en cualquier página —un periódico, X, el BOE, tus apuntes en línea— y llévatelo a tu mesa.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. La extensión para Chrome llegará pronto.</span></section>
 <section class="in-bloque bolsillo" style="--r:-1.5deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>${bo.length} recortes guardados mientras navegabas.</p><div class="bo-lista">${bo.slice(0, 4).map((c, i) => `<button data-bo="${i}">${esc((c.t || '').slice(0, 90))}</button>`).join('')}</div>` : '<p>Aquí caen los recortes que te llevas mientras navegas. Luego los arrastras a una mesa.</p><div class="bo-vacio"><span></span><span></span><span></span></div>'}</section>
@@ -1034,7 +1167,8 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   const arranca = () => { cinta();
     const qs = new URLSearchParams(location.search), t = qs.get('t');
     if (t) { history.replaceState(null, '', location.pathname); cargar('nueva', { texto: t, de: qs.get('de') ? 'De ' + qs.get('de').replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }); }
-    else if (location.hash === '#ejemplo') cargar('apagon'); else inicio();
+    else if (location.hash === '#ejemplo') cargar('apagon');
+    else if (recupera() && location.hash === '#mesa') cargar('nueva', null, true); else inicio();
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(arranca); else arranca();
   // las fotos cambian la altura de algunas piezas: recolocar al cargar

@@ -8,7 +8,7 @@
 // Almacén KV «PIEZAS»: piezas compartidas, invitaciones, cupos, contadores y memoria de respuestas.
 const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 // Tope de gasto mensual en la API de Anthropic (dólares). Se cambia desde /cfg con el código maestro.
-const PRESUPUESTO_MAESTRO = 5; // el código maestro puede probar con el saldo prepagado hasta este tope
+const PRESUPUESTO_MAESTRO = 30; // el código maestro prueba con el saldo prepagado hasta este tope (el saldo de Anthropic es el límite real)
 const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
 // Precio por millón de tokens [entrada, salida] y por búsqueda web, en dólares.
 const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [1, 5] };
