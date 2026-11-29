@@ -40,7 +40,7 @@ a{color:inherit}
 
 .centro{min-width:0;display:flex;flex-direction:column;height:100vh}
 .barra{flex:none;background:var(--paper);border-bottom:2px solid var(--ink);padding:10px 18px;display:flex;gap:10px;align-items:center;z-index:20}
-.barra form{flex:1 1 260px;display:flex;gap:6px;min-width:0}
+.barra form{flex:1 1 230px;min-width:200px;display:flex;gap:6px;min-width:0}
 .caja{flex:1 1 auto;display:flex;align-items:center;border:2px solid var(--ink);background:var(--white);padding:0 12px;min-height:44px;min-width:0}
 .caja:focus-within{box-shadow:0 0 0 3px var(--fluo)}
 .barra.arrastra .caja{background:var(--fluo)}
@@ -342,6 +342,54 @@ article.hoy-c{cursor:default}
 .sinia{position:sticky;top:0;left:0;z-index:13;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hilo);color:#fff;padding:8px 10px 8px 16px;font-size:14px;font-weight:650}
 .sinia .b{min-height:36px;font-size:14px;color:var(--ink)}
 .lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--hilo)}
+/* ---------- la portada ---------- */
+.portada-v{position:absolute;inset:0;overflow:auto;z-index:11;background:var(--paper)}
+.pv{max-width:1180px;margin:0 auto;padding:30px 36px 80px}
+.pv-kick{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--hilo);border-bottom:3px solid var(--ink);padding-bottom:8px}
+.pv-sab{width:90px;height:8px;background:#E1DFD7;display:inline-block}.pv-sab i{display:block;height:100%;background:var(--hilo)}
+.pv-h1{margin:18px 0 14px;font-size:clamp(54px,7.2vw,118px);line-height:.84;font-weight:860;font-stretch:60%;text-wrap:balance;animation:cae .5s cubic-bezier(.2,.8,.2,1)}
+.pv-entr{margin:0 0 26px;font-size:23px;line-height:1.4;max-width:36em;font-weight:450}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:34px;align-items:start}
+.pv-side{border-left:2px solid var(--ink);padding-left:28px}
+.pv-foto{margin:0 0 22px}.pv-foto .ph{height:380px}.pv-foto .cred{margin-top:4px}
+.pv-sec{border-top:3px solid var(--ink);padding-top:10px;margin-bottom:26px;display:flex;flex-direction:column;gap:2px}
+.pv-sec h2{margin:0 0 8px;font-size:30px;line-height:.95;font-weight:840;font-stretch:66%}
+.pv-it,.pv-parte,.pv-dato,.pv-post,.pv-ab,.pv-hueco{text-align:left;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:10px 0;border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.pv-it:hover b,.pv-parte:hover .q{text-decoration:underline;text-underline-offset:3px}
+.pv-it b{font-size:21px;line-height:1.1;font-weight:800;font-stretch:80%}
+.pv-it span{font-size:16.5px;line-height:1.5}
+.pv-it small,.pv-parte small{font-size:12.5px;color:var(--grey)}
+.pv-partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 22px}
+.pv-parte .q{font-size:14px;font-weight:800;color:var(--hilo)}
+.pv-parte blockquote{margin:0;font-size:18px;line-height:1.38;font-weight:500}
+.pv-dato .n{font-size:64px;line-height:.85;font-weight:860;font-stretch:60%}.pv-dato .n small{font-size:24px}
+.pv-dato>span:last-child{font-size:14.5px;line-height:1.35}
+.pv-post{background:#E9F2FB;padding:12px 14px;border:0;margin-bottom:8px;font-size:15.5px;line-height:1.4}.pv-post .q{font-size:12.5px;font-weight:800;color:var(--grey)}
+.pv-ab{font-size:16.5px;font-weight:650}.pv-ab::before{content:"?";display:inline-block;width:22px;height:22px;border:2px dashed var(--ink);border-radius:50%;text-align:center;line-height:18px;font-weight:800;margin-right:8px;font-size:13px}
+.pv-ab{flex-direction:row;align-items:center}
+.pv-hueco{flex-direction:row;justify-content:space-between;align-items:center;font-size:16px;font-weight:650;border-bottom-style:dashed}.pv-hueco i{font-style:normal;font-size:13px;font-weight:800;color:var(--hilo)}
+.pv-rel{margin-top:16px;background:#B88A5C;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .30 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .62 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");padding:26px 28px 30px;box-shadow:inset 0 0 0 6px #6B4526}
+.pv-rel h2{margin:0;font-size:44px;line-height:.9;font-weight:860;font-stretch:62%;color:#FFF8E8;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pv-rel p{margin:8px 0 18px;font-size:16px;line-height:1.45;color:#FFF8E8;max-width:40em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pv-lentes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pv-lentes button{background:var(--white);border:0;padding:14px 14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 16px rgba(0,0,0,.3);font:inherit;color:inherit;transition:transform .15s}
+.pv-lentes button:nth-child(odd){transform:rotate(-1.2deg)}.pv-lentes button:nth-child(even){transform:rotate(1deg)}
+.pv-lentes button:hover{transform:translateY(-3px) rotate(0)}
+.pv-lentes b{font-size:24px;line-height:1;font-weight:840;font-stretch:68%}.pv-lentes span{font-size:13.5px;color:var(--grey)}
+.ic{position:relative;height:56px;background:var(--paper);display:block;margin-bottom:4px;overflow:hidden}
+.ic i{position:absolute;display:block}
+.ic-corcho{background:#C99A6A}.ic-corcho i{width:26px;height:20px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3)}.ic-corcho i:nth-child(1){left:10%;top:10px}.ic-corcho i:nth-child(2){left:45%;top:26px;background:var(--fluo)}.ic-corcho i:nth-child(3){left:75%;top:8px;background:var(--ink)}
+.ic-corcho::after{content:"";position:absolute;left:22%;top:22px;width:55%;height:2px;background:var(--hilo);transform:rotate(12deg)}
+.ic-tiempo::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:3px;background:var(--ink)}.ic-tiempo i{top:22px;width:14px;height:14px;border-radius:50%;background:var(--hilo)}.ic-tiempo i:nth-child(1){left:18%}.ic-tiempo i:nth-child(2){left:46%}.ic-tiempo i:nth-child(3){left:76%;background:var(--paper);border:3px solid var(--ink)}
+.ic-causa i{bottom:8px;width:16px;height:36px;background:var(--ink);transform-origin:bottom right}.ic-causa i:nth-child(1){left:20%}.ic-causa i:nth-child(2){left:45%;transform:rotate(14deg)}.ic-causa i:nth-child(3){left:70%;transform:rotate(32deg);background:var(--hilo)}
+.ic-sabes i{left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 30%,#E1DFD7 31% 60%,#F4F1E6 61%)}
+.pv-acc{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.pv-fuentes{border-top:2px solid var(--ink);padding-top:10px}.pv-fuentes h2{margin:0 0 6px;font-size:18px;font-weight:800}.pv-fuentes p{margin:0;font-size:14px;line-height:1.7;color:var(--grey)}
+.pv-orig{margin:-4px 0 12px;font-size:14px;color:var(--grey)}.pv-orig button{border:0;background:none;padding:0;font:inherit;color:var(--ink);font-weight:600;cursor:pointer;text-align:left}
+.pv-espera{font-size:17px;color:var(--grey);margin-top:20px}
+.pv-sk{display:flex;flex-direction:column;gap:10px;margin:10px 0 24px}.pv-sk i{height:16px;background:linear-gradient(100deg,#E6E3DA 30%,#F4F2EC 50%,#E6E3DA 70%);background-size:220% 100%;animation:brillo 1.4s linear infinite}.pv-sk i.c{width:60%}.pv-sk i.f{height:300px}
+.cargando-pv .pv-h1{opacity:.35}
+@media (max-width:760px){.pv{padding:18px 16px 60px}.pv-h1{font-size:54px}.pv-entr{font-size:19px}.pv-grid{grid-template-columns:minmax(0,1fr);gap:0}.pv-side{border-left:0;padding-left:0}.pv-foto .ph{height:220px}.pv-lentes{grid-template-columns:1fr 1fr}.pv-rel{padding:20px 16px}.pv-rel h2{font-size:36px}}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -354,7 +402,7 @@ article.hoy-c{cursor:default}
   .mmas{width:42px;height:42px;border:2px solid var(--ink);background:var(--ink);color:var(--fluo);font-size:26px;font-weight:700;line-height:1;cursor:pointer;flex:none}
   .mesa-wrap{box-shadow:inset 0 0 0 5px #6B4526,inset 0 0 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
   .pin{touch-action:manipulation}
-  .mtabs{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;flex:none;border-top:2px solid var(--ink);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);flex:none;border-top:2px solid var(--ink);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
   .mtabs button{border:0;border-right:1.5px solid var(--line);background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;font-size:11px;font-weight:700;cursor:pointer;min-height:56px}
   .mtabs button svg{width:20px;height:20px}
   .mtabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -390,9 +438,10 @@ article.hoy-c{cursor:default}
     <div class="barra" id="barra">
       <form id="ftraer"><label class="caja"><span class="sr">Trae algo o pregunta</span><input id="traer" type="text" autocomplete="off" placeholder="Trae un enlace, un post, un texto… o pregunta"><kbd id="kbd">⌘K</kbd></label><button class="b dark" type="submit">Clavar</button></form>
       <div class="lentes" role="group" aria-label="Cómo ver tu mesa">
-        <button data-lente="libre" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="15" r="2.4" fill="currentColor"/><path d="M5 6 15 5 10 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>A tu aire</button>
+        <button data-lente="portada" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6h10M5 9.5h10M5 13h5" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="11.5" width="3.5" height="3.5" fill="currentColor"/></svg>Portada</button>
+        <button data-lente="libre" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="15" r="2.4" fill="currentColor"/><path d="M5 6 15 5 10 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Corcho</button>
         <button data-lente="tiempo" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="10" r="2.4" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/><path d="M16 6v8" stroke="currentColor" stroke-width="2"/></svg>Tiempo</button>
-        <button data-lente="causa" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="5" width="4" height="10" fill="currentColor"/><rect x="8" y="5" width="4" height="10" fill="currentColor" transform="rotate(12 10 15)"/><rect x="15" y="5" width="4" height="10" fill="currentColor" transform="rotate(28 17 15)"/></svg>Causa y efecto</button>
+        <button data-lente="causa" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="5" width="4" height="10" fill="currentColor"/><rect x="8" y="5" width="4" height="10" fill="currentColor" transform="rotate(12 10 15)"/><rect x="15" y="5" width="4" height="10" fill="currentColor" transform="rotate(28 17 15)"/></svg>Causa</button>
         <button data-lente="sabes" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Lo que sabes</button>
       </div>
       <button class="b hilo" id="conectar" type="button" title="La IA busca piezas que conectan con tu mesa">Conectar</button>
@@ -404,14 +453,15 @@ article.hoy-c{cursor:default}
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
       <div class="inicio" id="inicio" hidden></div>
+      <div class="portada-v" id="portadaV" hidden></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
     <nav class="mtabs" aria-label="Cómo ver tu mesa">
-      <button data-lentem="libre" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="15" r="2.4" fill="currentColor"/><path d="M5 6 15 5 10 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Mesa</button>
+      <button data-lentem="portada" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6h10M5 9.5h10M5 13h5" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="11.5" width="3.5" height="3.5" fill="currentColor"/></svg>Portada</button>
+      <button data-lentem="libre" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="15" r="2.4" fill="currentColor"/><path d="M5 6 15 5 10 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Corcho</button>
       <button data-lentem="tiempo" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="5" r="2.4" fill="currentColor"/><circle cx="10" cy="12" r="2.4" fill="currentColor"/></svg>Tiempo</button>
       <button data-lentem="causa" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="5" width="4" height="10" fill="currentColor"/><rect x="8" y="5" width="4" height="10" fill="currentColor" transform="rotate(12 10 15)"/><rect x="15" y="5" width="4" height="10" fill="currentColor" transform="rotate(28 17 15)"/></svg>Causa</button>
       <button data-lentem="sabes" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Lo que sabes</button>
-      <button class="mcomp" id="mcomp"><span class="n" id="ncompm">0</span>Componer</button>
     </nav>
   </main>
 </div>
@@ -533,7 +583,7 @@ article.hoy-c{cursor:default}
     { id: 'n-contexto', t: 'Para entenderlo', d: 'Lo que hay que saber antes.', preg: '¿Qué contexto necesito?', xy: [420, 640], sab: ['contexto', 'abierto'] },
     { id: 'n-circula', t: '¿Qué se está diciendo?', d: 'Lo que circula, de un lado y de otro.', preg: '¿Qué se dice por ahí?', xy: [120, 560], sab: ['circula', 'abierto'] }
   ];
-  let huecosIA = null;
+  let huecosIA = null, entradillaN = '', cargandoIA = false;
   const HU = () => tablero === 'nueva' ? (huecosIA || HUECOS_N) : HUECOS;
   const TABLEROS = { apagon: { t: 'El apagón del 28 de abril', m: 'Energía' }, factura: { t: 'La factura de la luz en 2026', m: 'Energía' }, almaraz: { t: 'Almaraz: cerrar o prolongar', m: 'Energía' }, alquiler: { t: 'Alquiler de temporada', m: 'Vivienda' } };
 
@@ -569,6 +619,12 @@ article.hoy-c{cursor:default}
     Object.keys(piezas).forEach(id => { const el = pinEl(id); if (el) dims[id] = { w: el.offsetWidth, h: el.offsetHeight }; });
   }
   function disponer() {
+    const pvv = $('#portadaV');
+    if (lente === 'portada' && tablero !== 'inicio') {
+      $('#esc').style.display = 'none'; pvv.hidden = false; $('#conectar').style.display = 'none'; const top = pvv.scrollTop; pvv.innerHTML = portadaV(); pvv.scrollTop = top; bindPortada(); pinta(); meta();
+      const pq = $('#poca'); if (pq) pq.remove(); return;
+    }
+    pvv.hidden = true; $('#esc').style.display = ''; $('#conectar').style.display = '';
     const esc_ = $('#esc'); esc_.classList.toggle('compacta', movil || lente !== 'libre');
     esc_.className = esc_.className.replace(/\bl-\w+/g, '').trim() + ' l-' + lente;
     mide();
@@ -1068,14 +1124,15 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   }
   async function empiezaIA(q) {
     const fases = ['Leyendo lo que trajiste…', 'Buscando fuentes de distinta línea…', 'Sacando las piezas clave…', 'Viendo cómo se relacionan…', 'Clavando en tu mesa…'];
-    let f = 0; estadoIA(fases[0]); const iv = setInterval(() => { f = Math.min(f + 1, fases.length - 1); estadoIA(fases[f]); }, 7000);
+    cargandoIA = true; let f = 0; estadoIA(fases[0]); const iv = setInterval(() => { f = Math.min(f + 1, fases.length - 1); estadoIA(fases[f]); }, 7000);
     try {
-      const res = await pideIA(`Lo que la persona trae a su mesa (puede ser un enlace, un texto, un post o una pregunta):\n«${q.slice(0, 3000)}»\n\nDevuelve entre 7 y 9 piezas que, juntas, permitan entender el asunto: qué pasó, los datos, quién está implicado y qué dice cada parte, el contexto necesario y lo que se está diciendo. Reparte las piezas entre las cinco preguntas. Marca con anillo «abierto» lo no resuelto.\nAdemás: «titulo_mesa» (máx. 8 palabras, neutral), «relaciones» entre piezas (y con "origen", que es lo que trajo la persona) con etiqueta de máx. 4 palabras, y 3–4 «huecos»: lo que aún falta saber, como preguntas de máx. 7 palabras con «d» (por qué importa, máx. 10 palabras) y «sector».\n${ESQUEMA}\n<json>{"titulo_mesa":"","piezas":[],"relaciones":[["p1","p2","etiqueta"]],"huecos":[{"t":"","d":"","sector":""}]}</json>`, 5);
-      clearInterval(iv);
+      const res = await pideIA(`Lo que la persona trae a su mesa (puede ser un enlace, un texto, un post o una pregunta):\n«${q.slice(0, 3000)}»\n\nDevuelve entre 7 y 9 piezas que, juntas, permitan entender el asunto: qué pasó, los datos, quién está implicado y qué dice cada parte, el contexto necesario y lo que se está diciendo. Reparte las piezas entre las cinco preguntas. Marca con anillo «abierto» lo no resuelto.\nAdemás: «titulo_mesa» (máx. 8 palabras, neutral, como un titular), «entradilla» (2–3 frases neutrales que cuenten lo esencial para quien solo lea esto, con lo establecido y lo que está en disputa), «relaciones» entre piezas (y con "origen", que es lo que trajo la persona) con etiqueta de máx. 4 palabras, y 3–4 «huecos»: lo que aún falta saber, como preguntas de máx. 7 palabras con «d» (por qué importa, máx. 10 palabras) y «sector».\n${ESQUEMA}\n<json>{"titulo_mesa":"","entradilla":"","piezas":[],"relaciones":[["p1","p2","etiqueta"]],"huecos":[{"t":"","d":"","sector":""}]}</json>`, 5);
+      clearInterval(iv); cargandoIA = false;
+      if (res.entradilla) entradillaN = res.entradilla;
       if (res.titulo_mesa && piezas.titulo) { nuevaT = res.titulo_mesa; piezas.titulo.titulo = nuevaT; const h1 = pinEl('titulo') && pinEl('titulo').querySelector('h1'); if (h1) h1.textContent = nuevaT; meta(); }
       huecosIA = []; clavaIA(res, 'origen');
-      setTimeout(() => toast('Tu mesa está montada. Pulsa los huecos punteados para seguir tirando del hilo.'), 350 * (res.piezas || []).length + 400);
-    } catch (e) { clearInterval(iv); estadoIA(null); fallaIA('La IA no ha podido montar la mesa (' + e.message + ').', () => empiezaIA(q)); }
+      setTimeout(() => toast('Tu portada está lista. Sigue con «Buscarlo» o relaciónala en el corcho, el tiempo o la cadena.'), 350 * (res.piezas || []).length + 400);
+    } catch (e) { clearInterval(iv); cargandoIA = false; estadoIA(null); disponer(); fallaIA('La IA no ha podido montar la mesa (' + e.message + ').', () => empiezaIA(q)); }
   }
   function fallaIA(texto, reintenta) {
     let el = $('#iafallo'); if (!el) { el = document.createElement('div'); el.id = 'iafallo'; el.className = 'sinia'; $('#wrap').prepend(el); }
@@ -1093,19 +1150,76 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   // ---------- guardar tu mesa en este navegador ----------
   function guardar() {
     if (tablero !== 'nueva') return;
-    try { const fotos = {}; Object.keys(IMGS).filter(k => k.startsWith('ia_')).forEach(k => fotos[k] = IMGS[k]); localStorage.setItem('aa_mesa', JSON.stringify({ nuevaT, piezas, hilos, libre, noticia: [...noticia], rellenos: [...rellenos], huecosIA, fotos })); } catch (e) {}
+    try { const fotos = {}; Object.keys(IMGS).filter(k => k.startsWith('ia_')).forEach(k => fotos[k] = IMGS[k]); localStorage.setItem('aa_mesa', JSON.stringify({ nuevaT, entradillaN, piezas, hilos, libre, noticia: [...noticia], rellenos: [...rellenos], huecosIA, fotos })); } catch (e) {}
   }
   function recupera() {
-    try { const g = JSON.parse(localStorage.getItem('aa_mesa') || 'null'); if (!g || !g.piezas) return false; Object.assign(IMGS, g.fotos || {}); cargar.guardada = { piezas: g.piezas, hilos: g.hilos, libre: g.libre, noticia: new Set(g.noticia || []), rellenos: new Set(g.rellenos || []) }; huecosIA = g.huecosIA || null; nuevaT = g.nuevaT; return true; } catch (e) { return false; }
+    try { const g = JSON.parse(localStorage.getItem('aa_mesa') || 'null'); if (!g || !g.piezas) return false; Object.assign(IMGS, g.fotos || {}); cargar.guardada = { piezas: g.piezas, hilos: g.hilos, libre: g.libre, noticia: new Set(g.noticia || []), rellenos: new Set(g.rellenos || []) }; huecosIA = g.huecosIA || null; nuevaT = g.nuevaT; entradillaN = g.entradillaN || ''; return true; } catch (e) { return false; }
+  }
+
+  // ---------- la portada: lo primero que ves, tu noticia ya compuesta ----------
+  const ENTRADILLA_DEMO = 'España peninsular y Portugal se quedaron sin luz a las 12:33. La red perdió en segundos más de la mitad de la generación. Los informes apuntan a un fallo en el control de la tensión, no a una sola fuente de energía; quién debía controlarla sigue en disputa.';
+  function portadaV() {
+    const ids = vivosD().filter(id => id !== 'origen' && id !== 'post'), P = id => piezas[id], sec = id => (P(id).sab || [])[0], an = id => (P(id).sab || [])[1];
+    const titulo = tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
+    const fuentes = []; ids.forEach(id => (P(id).fuentes || []).forEach(f => { if (f[1] && f[1] !== '#' && !fuentes.some(x => x[1] === f[1])) fuentes.push(f); }));
+    const vacia = ids.length === 0;
+    if (vacia && cargandoIA) return `<article class="pv cargando-pv"><div class="pv-kick"><span>Componiendo tu portada</span></div><h1 class="pv-h1">${esc(titulo)}</h1><div class="pv-sk"><i></i><i></i><i class="c"></i></div><div class="pv-grid"><div class="pv-sk g"><i class="f"></i><i></i><i></i><i class="c"></i></div><div class="pv-sk g"><i></i><i class="c"></i><i></i></div></div><p class="pv-espera">La IA está leyendo lo que trajiste y buscando fuentes de distinta línea. En unos segundos tienes aquí tu portada.</p></article>`;
+    const conFoto = ids.find(id => P(id).foto && P(id).tipo !== 'titulo') || null;
+    const hecho = ids.filter(id => sec(id) === 'hechos' && an(id) !== 'abierto' && P(id).tipo !== 'nota');
+    const datos = ids.filter(id => P(id).tipo === 'cifra');
+    const partes = ids.filter(id => sec(id) === 'partes');
+    const ctx = ids.filter(id => sec(id) === 'contexto' && an(id) !== 'abierto');
+    const dice = ids.filter(id => sec(id) === 'circula');
+    const abiertos = ids.filter(id => an(id) === 'abierto');
+    const entr = tablero === 'apagon' ? ENTRADILLA_DEMO : (entradillaN || (hecho[0] ? P(hecho[0]).det : '') || (vacia ? 'Tu mesa está vacía todavía. Activa la IA o pulsa los huecos para empezar.' : ''));
+    const fuenteDe = id => { const f = (P(id).fuentes || [])[0]; return f ? (f[1] && f[1] !== '#' ? `<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>` : esc(f[0])) : ''; };
+    const it = id => `<button class="pv-it" data-pvid="${id}"><b>${esc(P(id).titulo)}</b><span>${esc(P(id).det || '')}</span>${fuenteDe(id) ? `<small>${fuenteDe(id)}</small>` : ''}</button>`;
+    const sab = pct(), hv = huecosVivos();
+    const kick = `${tablero === 'apagon' ? 'Energía' : 'Tu mesa'} · ${ids.length} piezas · ${fuentes.length} fuentes`;
+    return `<article class="pv">
+<div class="pv-kick"><span>${esc(kick)}</span><span class="pv-sab"><i style="width:${sab}%"></i></span><span>${sab} % entendido</span></div>
+<h1 class="pv-h1">${esc(titulo)}</h1>
+${(piezas.origen || piezas.post) ? `<p class="pv-orig">Empezaste con: <button data-pvid="${piezas.origen ? 'origen' : 'post'}">«${esc(((piezas.origen || piezas.post).texto || (piezas.origen || piezas.post).det || '').slice(0, 140))}»</button></p>` : ''}
+<p class="pv-entr">${esc(entr)}</p>
+<div class="pv-grid">
+  <div class="pv-main">
+    ${conFoto ? `<figure class="pv-foto">${phHTML(P(conFoto).foto, '')}${credHTML(P(conFoto).foto)}</figure>` : ''}
+    ${hecho.length ? `<section class="pv-sec"><h2>Qué pasó</h2>${hecho.map(it).join('')}</section>` : ''}
+    ${partes.length ? `<section class="pv-sec"><h2>Qué dice cada parte</h2><div class="pv-partes">${partes.map(id => `<button class="pv-parte" data-pvid="${id}"><span class="q">${esc(P(id).cap || P(id).tipoDoc || P(id).autor || P(id).titulo)}</span><blockquote>${esc(P(id).det || '')}</blockquote>${fuenteDe(id) ? `<small>${fuenteDe(id)}</small>` : ''}</button>`).join('')}</div></section>` : ''}
+  </div>
+  <aside class="pv-side">
+    ${datos.length ? `<section class="pv-sec"><h2>Los datos</h2>${datos.map(id => `<button class="pv-dato" data-pvid="${id}"><span class="n">${esc(P(id).n)}<small> ${esc(P(id).u || '')}</small></span><span>${esc(P(id).l || P(id).titulo)}</span></button>`).join('')}</section>` : ''}
+    ${ctx.length ? `<section class="pv-sec pv-ctx"><h2>Para entenderlo</h2>${ctx.map(it).join('')}</section>` : ''}
+    ${dice.length ? `<section class="pv-sec pv-dice"><h2>Lo que se dice</h2>${dice.map(id => `<button class="pv-post" data-pvid="${id}"><span class="q">${esc(P(id).autor || P(id).de || 'Lo que circula')}</span>«${esc(P(id).texto || P(id).det || P(id).titulo)}»</button>`).join('')}</section>` : ''}
+    ${abiertos.length || hv.length ? `<section class="pv-sec pv-abre"><h2>Lo que no se sabe</h2>${abiertos.map(id => `<button class="pv-ab" data-pvid="${id}">${esc(P(id).titulo)}</button>`).join('')}${hv.map(h => `<button class="pv-hueco" data-hueco="${h.id}">${esc(h.t)}<i>Buscarlo</i></button>`).join('')}</section>` : ''}
+  </aside>
+</div>
+<section class="pv-rel"><h2>Ahora, relaciónalo</h2><p>Tu portada sale de ${ids.length} piezas. Míralas de otra forma para ver lo que no se ve en una noticia: qué se une con qué, cuándo pasó cada cosa, qué llevó a qué y qué te falta.</p>
+<div class="pv-lentes">
+  <button data-irlente="libre"><span class="ic ic-corcho"><i></i><i></i><i></i></span><b>Corcho</b><span>Une las piezas con hilos</span></button>
+  <button data-irlente="tiempo"><span class="ic ic-tiempo"><i></i><i></i><i></i></span><b>Tiempo</b><span>Cuándo pasó cada cosa</span></button>
+  <button data-irlente="causa"><span class="ic ic-causa"><i></i><i></i><i></i></span><b>Causa y efecto</b><span>Qué llevó a qué</span></button>
+  <button data-irlente="sabes"><span class="ic ic-sabes"><i></i></span><b>Lo que sabes</b><span>${sab} % · ${hv.length} huecos</span></button>
+</div></section>
+<div class="pv-acc"><button class="b fluo" data-abrecomp>Componer tu versión</button><button class="b" data-pvbol>Añadir algo de tu bolsillo</button></div>
+${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map(f => `<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join(' · ')}</p></section>` : ''}
+</article>`;
+  }
+  function bindPortada() {
+    const R = $('#portadaV');
+    R.querySelectorAll('[data-pvid]').forEach(b => b.onclick = e => { if (e.target.closest('a')) return; sel = b.dataset.pvid; abrePanel('det'); });
+    R.querySelectorAll('[data-irlente]').forEach(b => b.onclick = () => { lente = b.dataset.irlente; disponer(); $('#wrap').scrollTo({ top: 0 }); });
+    R.querySelectorAll('[data-pvbol]').forEach(b => b.onclick = abreBolsillo);
+    bindCapa();
   }
 
   // ---------- cargar una mesa ----------
-  function limpiaMesa() { const pv = $('#poca'); if (pv) pv.remove(); const fx = $('#iafallo'); if (fx) fx.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
+  function limpiaMesa() { const pv0 = $('#portadaV'); if (pv0) { pv0.hidden = true; pv0.innerHTML = ''; } const pv = $('#poca'); if (pv) pv.remove(); const fx = $('#iafallo'); if (fx) fx.remove(); document.querySelectorAll('#esc .pin').forEach(e => e.remove()); $('#capa').innerHTML = ''; if (panel) cierraPanel(); }
   function cargar(t, semilla, volver) {
     $('#inicio').hidden = true; document.body.classList.remove('en-inicio');
-    if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'libre'; disponer(); avisoSinIA(); return; }
+    if (t === 'nueva' && volver && cargar.guardada) { limpiaMesa(); tablero = 'nueva'; ({ piezas, hilos, libre, noticia, rellenos } = cargar.guardada); Object.keys(piezas).forEach(crea); pinta(); lente = 'portada'; disponer(); avisoSinIA(); return; }
     if (tablero === 'nueva' && t !== 'nueva') cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
-    limpiaMesa(); tablero = t; lente = 'libre'; rellenos = new Set();
+    limpiaMesa(); tablero = t; lente = 'portada'; rellenos = new Set(); entradillaN = '';
     if (t === 'apagon') { piezas = JSON.parse(JSON.stringify(BASE)); hilos = HILOS.slice(); libre = JSON.parse(JSON.stringify(LIBRE)); noticia = new Set(['hecho', 'cifra', 'gob']); }
     else {
       const q = semilla.texto.trim(), url = /^https?:\/\//.test(q), x = /x\.com|twitter\.com/.test(q), preg = /\?\s*$/.test(q) || /^(por qué|qué|quién|cómo|cuándo|cuánto|dónde)\b/i.test(q);
@@ -1315,7 +1429,6 @@ ${bolsilloInicioHTML()}
   wr.addEventListener('drop', e => { const id = e.dataTransfer.getData('text/aa-recorte'); wr.classList.remove('soltando'); if (!id) return; e.preventDefault(); const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), rb = $('#esc').getBoundingClientRect(); clavarRecorte(rec(id), [Math.max(10, (e.clientX - rb.left) / sc - 120), Math.max(10, (e.clientY - rb.top) / sc - 40)]); });
   window.addEventListener('focus', () => cargaBolsillo());
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
-  $('#mcomp').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (tablero === 'inicio') { cargar('nueva', { texto: v }); return; } if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
@@ -1327,7 +1440,7 @@ ${bolsilloInicioHTML()}
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#traer').focus(); }
     if (e.key === 'Escape' && panel) cierraPanel();
-    if (!e.target.closest('input,[contenteditable]') && ['1', '2', '3', '4'].includes(e.key)) { lente = ['libre', 'tiempo', 'causa', 'sabes'][+e.key - 1]; disponer(); }
+    if (!e.target.closest('input,[contenteditable]') && ['1', '2', '3', '4', '5'].includes(e.key)) { lente = ['portada', 'libre', 'tiempo', 'causa', 'sabes'][+e.key - 1]; disponer(); }
   });
   window.addEventListener('resize', () => { clearTimeout(ajusta.t); ajusta.t = setTimeout(ajusta, 80); });
   pinta();
