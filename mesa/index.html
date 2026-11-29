@@ -815,6 +815,14 @@ mark,.cita mark{background:linear-gradient(transparent 52%,var(--fluo) 52%,var(-
 }
 .c2 .demo .btn .ic,.c2 .ic{fill:none;stroke:currentColor}
 .tv-prog a{height:4px!important}
+.cx-capa{position:absolute;left:0;top:0}
+.cx-n,.cx-nota{touch-action:none}
+.cx-n.arrastrando,.cx-nota.arrastrando{z-index:5;box-shadow:var(--flota);cursor:grabbing;transition:none}
+.cx-n.diana{outline:3px dashed var(--ink);outline-offset:4px}
+.cx-nota{position:absolute;transform:translate(-50%,-50%);width:180px;background:#FFF6CF;border:1px dashed #B8A55A;border-radius:10px;font:inherit;font-size:14px;line-height:1.3;font-weight:600;text-align:left;padding:9px 11px;cursor:grab;color:var(--ink);z-index:3}
+.cx-nota i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#7A6A2A;margin-bottom:2px}
+.cx-l.nota{stroke:#B8A55A;stroke-width:1.5;stroke-dasharray:3 5;fill:none}
+.cx-n{cursor:grab}
 </style>
 </head>
 <body>
@@ -2024,7 +2032,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
         ? (A ? preguntasHTML('Conexiones por explorar', A.explorar.map(e => e.q)) : '')
         : `${sin.length ? `<div class="vx-sin"><span>Sin fecha: toca para situarla</span>${sin.map(b => `<button class="camino" data-preg="${esc('¿Cuándo pasó: ' + b.titulo + '?')}"><i>¿Cuándo?</i>${esc(b.titulo)}</button>`).join('')}</div>` : ''}${A ? preguntasHTML('Para completar la línea', A.tiempo) : ''}`;
       return `${cargando}${relacionando ? `<div class="zs-modo">Toca la pieza con la que quieres relacionar «${esc((byId(relacionando) || {}).titulo || '')}» <button data-cancela>Cancelar</button></div>` : ''}
-<div class="zs" id="zs"><div class="zs-in" id="zsin"></div><div class="zs-ctl" role="group" aria-label="Zoom"><button data-z="+" aria-label="Acercar">+</button><button data-z="-" aria-label="Alejar">−</button><button data-z="fit">Encajar</button></div><p class="zs-ayuda">${vistaComp === 'tiempo' ? 'Toca un año, un mes, un hueco o una pieza para preguntar desde ahí.' : 'Toca una pieza, una relación o el centro para preguntar desde ahí.'} Pellizca o usa la rueda para acercarte.</p></div>${extra}`;
+<div class="zs" id="zs"><div class="zs-in" id="zsin"></div><div class="zs-ctl" role="group" aria-label="Zoom"><button data-z="+" aria-label="Acercar">+</button><button data-z="-" aria-label="Alejar">−</button><button data-z="fit">Encajar</button></div><p class="zs-ayuda">${vistaComp === 'tiempo' ? 'Toca un año, un mes, un hueco o una pieza para preguntar desde ahí.' : 'Arrastra las piezas para ordenarlas; suelta una encima de otra para relacionarlas. Doble toque en un hueco para meter una nota.'} Pellizca o usa la rueda para acercarte.</p></div>${extra}`;
     }
     // causa y efecto
     if (!A) return cargando || `<p class="tv-vacio">Preparando la cadena…</p>`;
@@ -2043,7 +2051,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
   }
   // ---------- lienzo con zoom (pellizco, rueda, arrastre) ----------
   const zEstado = {}; let relacionando = null, selAnio = null;
-  function zoomer(stage, inner, W, H, clave, minK) {
+  function zoomer(stage, inner, W, H, clave, minK, arr) {
     let z = zEstado[clave];
     const fit = () => { const sw = stage.clientWidth, sh = stage.clientHeight, k = Math.max(minK || 0, Math.min(sw / W, sh / H) * .94); return { k, x: W * k > sw && clave.startsWith('tx') ? 16 : (sw - W * k) / 2, y: (sh - H * k) / 2 }; };
     if (!z || z.W !== W || z.H !== H) z = Object.assign(fit(), { W, H });
@@ -2052,27 +2060,35 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     inner.style.width = W + 'px'; inner.style.height = H + 'px'; aplica();
     stage.querySelectorAll('[data-z]').forEach(b => b.onclick = e => { e.stopPropagation(); const r = stage.getBoundingClientRect(); if (b.dataset.z === 'fit') { z = Object.assign(fit(), { W, H }); aplica(); } else zoomEn(b.dataset.z === '+' ? 1.35 : 1 / 1.35, r.width / 2, r.height / 2); });
     stage.onwheel = e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomEn(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX - r.left, e.clientY - r.top); };
-    const pts = new Map(); let movido = false, ini = null;
-    stage.onpointerdown = e => { if (e.pointerType === 'touch' || e.target.closest('.zs-ctl')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); movido = false; ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
+    const pts = new Map(); let movido = false, ini = null, arrId = null, arrOff = null, pulsa = null, ultTap = 0;
+    const virt = (x, y) => { const r = stage.getBoundingClientRect(); return [(x - r.left - z.x) / z.k, (y - r.top - z.y) / z.k]; };
+    const empiezaArr = (target, x, y) => { const el = arr && target.closest('[data-arr]'); if (!el) return false; arrId = el.dataset.arr; const [vx, vy] = virt(x, y); arrOff = [parseFloat(el.style.left) - vx, parseFloat(el.style.top) - vy]; return true; };
+    const mueveArr = (x, y) => { const [vx, vy] = virt(x, y); arr.mueve(arrId, vx + arrOff[0], vy + arrOff[1]); };
+    const sueltaArr = (x, y, ev) => { const [vx, vy] = virt(x, y); const id = arrId; arrId = null; arr.suelta(id, vx + arrOff[0], vy + arrOff[1], ev); };
+    const tapVacio = (target, x, y, ev) => { if (!arr || !arr.vacio || target.closest('button,.zs-ctl')) return; const now = Date.now(); if (now - ultTap < 350) { const [vx, vy] = virt(x, y); arr.vacio(vx, vy, ev); ultTap = 0; } else ultTap = now; };
+    stage.onpointerdown = e => { if (e.pointerType === 'touch' || e.target.closest('.zs-ctl')) return; if (empiezaArr(e.target, e.clientX, e.clientY)) { movido = false; ini = { p: [e.clientX, e.clientY] }; stage.setPointerCapture(e.pointerId); return; } pts.set(e.pointerId, [e.clientX, e.clientY]); movido = false; ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
     stage.onpointermove = e => {
+      if (e.pointerType === 'touch') return;
+      if (arrId) { if (!movido && Math.hypot(e.clientX - ini.p[0], e.clientY - ini.p[1]) < 5) return; movido = true; mueveArr(e.clientX, e.clientY); return; }
       if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
       const r = stage.getBoundingClientRect(), a = [...ini.pts.values()], b = [...pts.values()];
       if (pts.size === 1 && a.length === 1) { const dx = b[0][0] - a[0][0], dy = b[0][1] - a[0][1]; if (!movido && Math.hypot(dx, dy) < 6) return; movido = true; stage.setPointerCapture(e.pointerId); z.x = ini.z.x + dx; z.y = ini.z.y + dy; aplica(); }
       else if (pts.size === 2 && a.length === 2) { movido = true; const d0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), d1 = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]); const cx = (b[0][0] + b[1][0]) / 2 - r.left, cy = (b[0][1] + b[1][1]) / 2 - r.top, c0x = (a[0][0] + a[1][0]) / 2 - r.left, c0y = (a[0][1] + a[1][1]) / 2 - r.top; const k = Math.max(.15, Math.min(4, ini.z.k * d1 / d0)); z.k = k; z.x = cx - (c0x - ini.z.x) * k / ini.z.k; z.y = cy - (c0y - ini.z.y) * k / ini.z.k; aplica(); }
     };
-    const fin = e => { pts.delete(e.pointerId); if (pts.size) ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
+    const fin = e => { if (e.pointerType === 'touch') return; if (arrId) { if (movido) sueltaArr(e.clientX, e.clientY, e); else arrId = null; return; } if (e.type === 'pointerup' && !movido) tapVacio(e.target, e.clientX, e.clientY, e); pts.delete(e.pointerId); if (pts.size) ini = { z: Object.assign({}, z), pts: new Map(pts) }; };
     stage.onpointerup = fin; stage.onpointercancel = fin;
     // táctil (iPhone/Android): un dedo arrastra, dos dedos pellizcan; Safari necesita cortar su zoom de página
     let tIni = null;
     const tpts = e => [...e.touches].map(x => [x.clientX, x.clientY]);
-    stage.ontouchstart = e => { if (e.target.closest('.zs-ctl')) return; tIni = { z: Object.assign({}, z), p: tpts(e) }; if (e.touches.length > 1) { e.preventDefault(); movido = true; } else movido = false; };
+    stage.ontouchstart = e => { if (e.target.closest('.zs-ctl')) return; if (e.touches.length === 1 && empiezaArr(e.target, e.touches[0].clientX, e.touches[0].clientY)) { movido = false; tIni = { arr: true, p: tpts(e) }; return; } arrId = null; tIni = { z: Object.assign({}, z), p: tpts(e) }; if (e.touches.length > 1) { e.preventDefault(); movido = true; } else movido = false; };
     stage.addEventListener('touchmove', e => {
       if (!tIni) return; const r = stage.getBoundingClientRect(), b = tpts(e);
+      if (tIni.arr) { if (!arrId) return; if (!movido && Math.hypot(b[0][0] - tIni.p[0][0], b[0][1] - tIni.p[0][1]) < 6) return; e.preventDefault(); movido = true; mueveArr(b[0][0], b[0][1]); return; }
       if (b.length !== tIni.p.length) { tIni = { z: Object.assign({}, z), p: b }; return; }
       if (b.length === 1) { const dx = b[0][0] - tIni.p[0][0], dy = b[0][1] - tIni.p[0][1]; if (!movido && Math.hypot(dx, dy) < 6) return; e.preventDefault(); movido = true; z.x = tIni.z.x + dx; z.y = tIni.z.y + dy; aplica(); }
       else if (b.length >= 2) { e.preventDefault(); movido = true; const a = tIni.p, d0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, d1 = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]); const cx = (b[0][0] + b[1][0]) / 2 - r.left, cy = (b[0][1] + b[1][1]) / 2 - r.top, c0x = (a[0][0] + a[1][0]) / 2 - r.left, c0y = (a[0][1] + a[1][1]) / 2 - r.top; const k = Math.max(.15, Math.min(4, tIni.z.k * d1 / d0)); z.k = k; z.x = cx - (c0x - tIni.z.x) * k / tIni.z.k; z.y = cy - (c0y - tIni.z.y) * k / tIni.z.k; aplica(); }
     }, { passive: false });
-    stage.ontouchend = e => { tIni = e.touches.length ? { z: Object.assign({}, z), p: tpts(e) } : null; };
+    stage.ontouchend = e => { if (tIni && tIni.arr) { const c = e.changedTouches[0]; if (arrId && movido) sueltaArr(c.clientX, c.clientY, { clientX: c.clientX, clientY: c.clientY }); arrId = null; tIni = null; return; } if (tIni && !movido && e.changedTouches.length === 1 && !e.touches.length) { const c = e.changedTouches[0]; tapVacio(e.target, c.clientX, c.clientY, { clientX: c.clientX, clientY: c.clientY }); } tIni = e.touches.length ? { z: Object.assign({}, z), p: tpts(e) } : null; };
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(g => stage.addEventListener(g, e => e.preventDefault(), { passive: false }));
     stage.addEventListener('click', e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
   }
@@ -2087,7 +2103,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     document.body.appendChild(d);
     if (!movil) { const w = d.offsetWidth, h = d.offsetHeight; d.style.left = Math.max(8, Math.min(innerWidth - w - 8, ev.clientX + 12)) + 'px'; d.style.top = Math.max(8, Math.min(innerHeight - h - 8, ev.clientY - 20)) + 'px'; }
     d.querySelector('.zpop-x').onclick = cierraMenu;
-    d.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = acciones[+b.dataset.acc]; if (!a.queda) cierraMenu(); a.fn(); });
+    d.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = acciones[+b.dataset.acc], v = d.querySelector('input').value.trim(); if (!a.queda) cierraMenu(); a.fn(v); });
     const inp = d.querySelector('input'), ctx = q => preguntaBase && !q.toLowerCase().includes(preguntaBase.toLowerCase().slice(0, 12)) ? `${q} (sobre ${preguntaBase})` : q;
     d.querySelector('form').onsubmit = e => { e.preventDefault(); const q = inp.value.trim(); if (!q) return inp.focus(); cierraMenu(); preguntaTema(ctx(q)); };
     d.querySelector('[data-guarda]').onclick = () => { const q = inp.value.trim() || (acciones.find(a => a.q) || {}).q; if (!q) return inp.focus(); guardaPregunta(ctx(q)); cierraMenu(); };
@@ -2122,35 +2138,71 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     const t = tema(), A = t.bloques.find(x => x.id === r.a), B = t.bloques.find(x => x.id === r.b);
     menu(ev, `«${A.titulo}» ${REL[r.tipo] || r.tipo} «${B.titulo}»`, r.porque || (propuesta ? 'La propone la IA. ¿Te encaja?' : ''), propuesta ? [
       { etq: '', txt: 'Sí, relacionarlas', clase: 'pri', fn: () => aceptaRel(t, r) },
+      { etq: 'Meter algo en medio', txt: '¿Qué hay entre las dos?', fn: () => meteEnMedio(r) },
       ask('Investiga', '¿Por qué estarían relacionadas?', `¿Por qué «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-relaciona')
     ] : [
       ask('Investiga', '¿Por qué?', `¿Por qué «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-profundiza'),
       ask('Contrasta', '¿Hay quien lo discuta?', `¿Hay quien discuta que «${A.titulo}» ${REL[r.tipo]} «${B.titulo}»?`, 't-contrasta'),
+      { etq: 'Meter algo en medio', txt: '¿Qué hay entre las dos?', fn: () => meteEnMedio(r) },
       { etq: '', txt: 'Quitar esta relación', fn: () => { A.rel = (A.rel || []).filter(x => x.con !== r.b); guardaTemas(); pintaTema(); } }
     ], `la relación entre «${A.titulo}» y «${B.titulo}»`);
+  }
+  function meteEnMedio(r) {
+    const t = tema(), A = t.bloques.find(x => x.id === r.a), B = t.bloques.find(x => x.id === r.b), z = zEstado['cx:' + t.id]; t.notas = t.notas || []; t.pos = t.pos || {};
+    const el = id => document.querySelector(`[data-arr="${id}"]`), pa = el(r.a), pb = el(r.b); if (!pa || !pb) return;
+    const x = (parseFloat(pa.style.left) + parseFloat(pb.style.left)) / 2, y = (parseFloat(pa.style.top) + parseFloat(pb.style.top)) / 2;
+    [[r.a, pa], [r.b, pb]].forEach(([id, e]) => { const ex = parseFloat(e.style.left), ey = parseFloat(e.style.top), dx = ex - x, dy = ey - y, d = Math.hypot(dx, dy) || 1, f = Math.max(0, 190 - d); t.pos[id] = [ex + dx / d * f, ey + dy / d * f]; });
+    t.notas.push({ id: nid('n'), x, y, txt: `¿Qué hay entre «${A.titulo}» y «${B.titulo}»?`, entre: [r.a, r.b] }); guardaTemas(); pintaTema(); toast('Nota puesta en medio. Tócala para investigarla.');
   }
   function dibujaConexiones(t) {
     const stage = $('#zs'), inner = $('#zsin'); if (!stage) return;
     const A = t.analisis && t.analisis.firma === firma(t) ? t.analisis : null, n = t.bloques.length;
-    const R = Math.max(210, n * 44), W = 2 * R + 230, H = 2 * R * .8 + 200, cx = W / 2, cy = H / 2, rx = R, ry = R * .8, pos = {};
-    t.bloques.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; pos[b.id] = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+    const R = Math.max(210, n * 44), W = 2 * R + 230, H = 2 * R * .8 + 200, cx = W / 2, cy = H / 2;
+    t.pos = t.pos || {}; t.notas = t.notas || [];
+    const pos = {}; t.bloques.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; pos[b.id] = t.pos[b.id] || [cx + R * Math.cos(a), cy + R * .8 * Math.sin(a)]; });
+    t.notas.forEach(no => { pos[no.id] = [no.x, no.y]; });
     const conf = relConf(t), prop = A ? A.relaciones.filter(r => !conf.some(c => (c.a === r.a && c.b === r.b) || (c.a === r.b && c.b === r.a))) : [];
-    const activo = id => !selNodo || id === selNodo, curva = (p1, p2) => { const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2; return [mx + (cy - my) * .18, my + (mx - cx) * .18]; };
-    let svg = `<svg width="${W}" height="${H}" class="cx-svg">`;
-    t.bloques.forEach(b => { svg += `<line x1="${cx}" y1="${cy}" x2="${pos[b.id][0]}" y2="${pos[b.id][1]}" class="cx-radio"/>`; });
-    const linea = (r, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [mx, my] = curva(p1, p2), on = activo(r.a) || activo(r.b); return `<path d="M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}" class="cx-l ${tipo}${on ? '' : ' off'}"/>`; };
-    conf.forEach(r => svg += linea(r, 'conf')); prop.forEach(r => svg += linea(r, 'prop')); svg += '</svg>';
-    let html = `<button class="cx-centro" style="left:${cx}px;top:${cy}px">${esc(t.titulo || 'Tu tema')}</button>`;
-    const etq = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [qx, qy] = curva(p1, p2), x = (p1[0] + 2 * qx + p2[0]) / 4, y = (p1[1] + 2 * qy + p2[1]) / 4, on = selNodo && (r.a === selNodo || r.b === selNodo); if (selNodo && !on) return ''; return `<button class="cx-e ${tipo}${on ? ' on' : ''}" style="left:${x}px;top:${y}px" data-${tipo}="${i}">${tipo === 'prop' ? '¿' + esc(REL[r.tipo]) + '?' : esc(REL[r.tipo] || r.tipo)}</button>`; };
-    conf.forEach((r, i) => html += etq(r, i, 'conf')); prop.forEach((r, i) => html += etq(r, i, 'prop'));
+    const activo = id => !selNodo || id === selNodo;
+    const curva = (p1, p2) => { const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2; return [mx + (cy - my) * .12, my + (mx - cx) * .12]; };
     const colores = ['#1A2233', '#5B6272', '#8C7A55', '#4E6A8C', '#6F8A6A', '#9A6B6B', '#7A7090'];
-    t.bloques.forEach(b => { html += `<button class="cx-n${selNodo === b.id ? ' sel' : ''}${activo(b.id) ? '' : ' apagado'}${relacionando === b.id ? ' origen' : ''}" data-nodo="${b.id}" style="left:${pos[b.id][0]}px;top:${pos[b.id][1]}px;--c:${colores[Math.max(0, secsDe(t).findIndex(s => s[0] === b.sec)) % 7]}">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b></button>`; });
-    inner.innerHTML = svg + html;
-    zoomer(stage, inner, W, H, 'cx:' + t.id, movil ? .62 : .75);
+    function capa() {
+      let svg = `<svg width="${W}" height="${H}" class="cx-svg">`;
+      t.bloques.forEach(b => { svg += `<line x1="${cx}" y1="${cy}" x2="${pos[b.id][0]}" y2="${pos[b.id][1]}" class="cx-radio"/>`; });
+      t.notas.forEach(no => (no.entre || []).forEach(id => { if (pos[id]) svg += `<line x1="${no.x}" y1="${no.y}" x2="${pos[id][0]}" y2="${pos[id][1]}" class="cx-l nota"/>`; }));
+      const linea = (r, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [mx, my] = curva(p1, p2), on = activo(r.a) || activo(r.b); return `<path d="M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}" class="cx-l ${tipo}${on ? '' : ' off'}"/>`; };
+      conf.forEach(r => svg += linea(r, 'conf')); prop.forEach(r => svg += linea(r, 'prop')); svg += '</svg>';
+      let h = '';
+      const etq = (r, i, tipo) => { const p1 = pos[r.a], p2 = pos[r.b]; if (!p1 || !p2) return ''; const [qx, qy] = curva(p1, p2), x = (p1[0] + 2 * qx + p2[0]) / 4, y = (p1[1] + 2 * qy + p2[1]) / 4, on = selNodo && (r.a === selNodo || r.b === selNodo); if (selNodo && !on) return ''; return `<button class="cx-e ${tipo}${on ? ' on' : ''}" style="left:${x}px;top:${y}px" data-${tipo}="${i}">${tipo === 'prop' ? '¿' + esc(REL[r.tipo]) + '?' : esc(REL[r.tipo] || r.tipo)}</button>`; };
+      conf.forEach((r, i) => h += etq(r, i, 'conf')); prop.forEach((r, i) => h += etq(r, i, 'prop'));
+      return svg + h;
+    }
+    let html = `<div class="cx-capa" id="cxcapa">${capa()}</div><button class="cx-centro" style="left:${cx}px;top:${cy}px">${esc(t.titulo || 'Tu tema')}</button>`;
+    t.bloques.forEach(b => { html += `<button class="cx-n${selNodo === b.id ? ' sel' : ''}${activo(b.id) ? '' : ' apagado'}${relacionando === b.id ? ' origen' : ''}" data-nodo="${b.id}" data-arr="${b.id}" style="left:${pos[b.id][0]}px;top:${pos[b.id][1]}px;--c:${colores[Math.max(0, secsDe(t).findIndex(s => s[0] === b.sec)) % 7]}">${b.foto ? phHTML(b.foto, '') : ''}<b>${esc(b.titulo)}</b></button>`; });
+    t.notas.forEach(no => { html += `<button class="cx-nota" data-nota="${no.id}" data-arr="${no.id}" style="left:${no.x}px;top:${no.y}px"><i>Por investigar</i>${esc(no.txt)}</button>`; });
+    inner.innerHTML = html;
+    const bindCapa = () => {
+      inner.querySelectorAll('[data-prop]').forEach(e => e.onclick = ev => relEdgeMenu(ev, prop[+e.dataset.prop], true));
+      inner.querySelectorAll('[data-conf]').forEach(e => e.onclick = ev => relEdgeMenu(ev, conf[+e.dataset.conf], false));
+    };
+    bindCapa();
+    // arrastrar piezas y notas una a una; soltar una pieza encima de otra = relacionarlas
+    const cerca = (id, x, y) => { let mejor = null, d0 = 95; t.bloques.forEach(b => { if (b.id === id) return; const d = Math.hypot(pos[b.id][0] - x, pos[b.id][1] - y); if (d < d0) { d0 = d; mejor = b.id; } }); return mejor; };
+    zoomer(stage, inner, W, H, 'cx:' + t.id, movil ? .62 : .75, {
+      mueve(id, x, y) { pos[id] = [x, y]; const el = inner.querySelector(`[data-arr="${id}"]`); el.style.left = x + 'px'; el.style.top = y + 'px'; el.classList.add('arrastrando'); const c = t.bloques.some(b => b.id === id) ? cerca(id, x, y) : null; inner.querySelectorAll('.cx-n.diana').forEach(e => e.classList.remove('diana')); if (c) inner.querySelector(`[data-nodo="${c}"]`).classList.add('diana'); $('#cxcapa').innerHTML = capa(); bindCapa(); },
+      suelta(id, x, y, ev) {
+        const el = inner.querySelector(`[data-arr="${id}"]`); el.classList.remove('arrastrando'); inner.querySelectorAll('.cx-n.diana').forEach(e => e.classList.remove('diana'));
+        const no = t.notas.find(q => q.id === id); if (no) { no.x = x; no.y = y; guardaTemas(); return; }
+        const c = cerca(id, x, y); if (c) { pos[id] = [x + 120, y + 70]; t.pos[id] = pos[id]; guardaTemas(); el.style.left = pos[id][0] + 'px'; el.style.top = pos[id][1] + 'px'; $('#cxcapa').innerHTML = capa(); bindCapa(); relMenu(ev, id, c); return; }
+        t.pos[id] = [x, y]; guardaTemas();
+      },
+      vacio(x, y, ev) { menu(ev, 'Meter algo aquí', 'Deja una pregunta o una idea en este punto del mapa. Luego puedes investigarla y unirla a tus piezas.', [{ etq: '', txt: 'Dejar una nota con lo que escribas', clase: 'pri', fn: v => { if (!v) return toast('Escribe primero la nota en el campo de abajo.'); t.notas.push({ id: nid('n'), x, y, txt: v, entre: [] }); guardaTemas(); pintaTema(); } }], 'este hueco'); }
+    });
     inner.querySelectorAll('[data-nodo]').forEach(e => e.onclick = ev => { const id = e.dataset.nodo; if (relacionando) return nodoMenu(ev, id); selNodo = id; pintaTema(); nodoMenu(ev, id); });
-    inner.querySelectorAll('[data-prop]').forEach(e => e.onclick = ev => relEdgeMenu(ev, prop[+e.dataset.prop], true));
-    inner.querySelectorAll('[data-conf]').forEach(e => e.onclick = ev => relEdgeMenu(ev, conf[+e.dataset.conf], false));
-    inner.querySelector('.cx-centro').onclick = ev => { selNodo = null; pintaTema(); menu(ev, t.titulo || 'Tu tema', `${n} piezas, ${conf.length} relaciones hechas por ti.`, [ask('Amplía', '¿Qué me falta por saber?', '¿Qué me falta por saber de este tema?', 't-amplia'), ask('Relaciona', '¿Con qué otros temas conecta?', '¿Con qué otros temas o épocas conecta esto?', 't-relaciona')], 'este tema'); };
+    inner.querySelectorAll('[data-nota]').forEach(e => e.onclick = ev => { const no = t.notas.find(q => q.id === e.dataset.nota); menu(ev, no.txt, 'Una nota tuya en el mapa.', [
+      ask('Investiga', 'Preguntárselo a la IA', no.txt, 't-profundiza'),
+      { etq: '', txt: 'Quitar la nota', fn: () => { t.notas = t.notas.filter(q => q !== no); guardaTemas(); pintaTema(); } }
+    ], 'esta nota'); });
+    inner.querySelector('.cx-centro').onclick = ev => { selNodo = null; pintaTema(); menu(ev, t.titulo || 'Tu tema', `${n} piezas, ${conf.length} relaciones hechas por ti. Arrastra las piezas para ordenarlas a tu manera.`, [ask('Amplía', '¿Qué me falta por saber?', '¿Qué me falta por saber de este tema?', 't-amplia'), ask('Relaciona', '¿Con qué otros temas conecta?', '¿Con qué otros temas o épocas conecta esto?', 't-relaciona'), { etq: '', txt: 'Volver a colocar las piezas en círculo', fn: () => { t.pos = {}; guardaTemas(); pintaTema(); } }], 'este tema'); };
   }
   function dibujaTiempo(t) {
     const stage = $('#zs'), inner = $('#zsin'); if (!stage) return;
