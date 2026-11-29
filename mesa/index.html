@@ -265,7 +265,7 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
 .hc.fut{border-style:dashed;box-shadow:none;background:transparent}
 /* ---------- por qué pasó ---------- */
 .cadena-scroll{overflow-x:auto;background:var(--paper)}
-.cadena{position:relative;width:1200px;height:850px;margin:0 auto}
+.cadena{position:relative;width:1200px;height:700px;margin:0 auto}
 .col{position:absolute;top:20px;display:flex;flex-direction:column;gap:2px}
 .col span{font-size:12px;font-weight:700;color:var(--hilo)}
 .col b{font-size:26px;line-height:.9;font-weight:840;font-stretch:66%}
@@ -293,11 +293,63 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
 .llego .q{font-size:12px;font-weight:700;color:var(--grey)}
 .llego p{margin:6px 0;font-size:18px;font-weight:700;line-height:1.2;text-decoration:line-through;text-decoration-color:var(--hilo);text-decoration-thickness:3px}
 .llego .v{font-size:13.5px;line-height:1.35}
-.leyenda{position:absolute;left:500px;top:800px;display:flex;gap:22px;font-size:13px;color:var(--grey)}
+.leyenda{position:absolute;left:20px;top:640px;display:flex;gap:22px;font-size:13px;color:var(--grey)}
 .leyenda span{display:flex;align-items:center;gap:8px}
 .lg{width:34px;height:0;border-top:2.5px solid var(--ink)}
 .lg.d{border-top:2.5px dashed var(--hilo)}
 .lg.x{border-top:2.5px dotted var(--hilo)}
+/* modos del tablero */
+.modos{display:flex;align-items:center;gap:0;padding:12px 24px;border-bottom:2px solid var(--ink);background:var(--paper)}
+.modos .mt{font-size:13px;font-weight:700;color:var(--grey);margin-right:12px}
+.modos button{min-height:38px;padding:0 14px;border:2px solid var(--ink);background:var(--white);font-weight:650;cursor:pointer;margin-left:-2px}
+.modos button[aria-pressed="true"]{background:var(--hilo);border-color:var(--hilo);color:#fff;position:relative}
+.modos .mx{margin-left:16px;font-size:14px;color:var(--grey)}
+/* lo que sabes */
+.sabes{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;padding:20px 20px 60px;align-items:start}
+.diana{position:relative;width:800px;height:800px;margin:10px auto 30px}
+.diana-svg{position:absolute;inset:0;width:100%;height:100%}
+.sect{position:absolute;transform:translate(-50%,-50%);font-size:24px;line-height:.9;font-weight:840;font-stretch:66%;max-width:100px}
+.anillo{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--fluo);white-space:nowrap}
+.anillo.os{color:var(--grey)}
+.mini{position:absolute;transform:translate(-50%,-50%);width:116px;text-align:left;border:2px solid var(--ink);background:var(--white);padding:6px 8px 8px;cursor:pointer;display:flex;flex-direction:column;gap:3px;z-index:2;box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.mini:hover{transform:translate(-50%,-50%) scale(1.08);z-index:5}
+.mini b{font-size:13px;line-height:1.08;font-weight:760;font-stretch:84%}
+.mini .ph{height:40px;margin:-6px -8px 4px}
+.mini.t-cifra{background:var(--ink);color:var(--paper);border-color:var(--paper);box-shadow:3px 3px 0 var(--fluo)}
+.mini.t-nota{background:var(--fluo)}
+.mini.t-post{background:#E9F2FB}
+.mini.hueco{background:transparent;border-style:dashed;box-shadow:none;width:138px}
+.mini.hueco span{font-size:11.5px;line-height:1.25;color:var(--grey)}
+.mini.hueco i{font-style:normal;font-size:11.5px;font-weight:800;color:var(--hilo)}
+.mini.hueco:hover{background:var(--white)}
+.balance{position:sticky;top:90px;border:2px solid var(--ink);background:var(--white);padding:20px;display:flex;flex-direction:column;gap:8px}
+.balance .pct{font-size:110px;line-height:.8;font-weight:860;font-stretch:60%}
+.balance .pct small{font-size:40px}
+.balance .pl{margin:0 0 4px;font-size:15px;color:var(--grey)}
+.barra-p{height:10px;background:#E1DFD7}.barra-p i{display:block;height:100%;background:var(--hilo)}
+.balance h3{margin:14px 0 0;font-size:20px;font-weight:820;font-stretch:76%}
+.balance p{margin:0;font-size:14.5px;line-height:1.4}
+.balance .acc{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.balance .nota-b{font-size:12.5px;color:var(--grey);margin-top:8px}
+.traza{display:flex;flex-wrap:wrap;gap:6px}
+.tz{border:2px solid var(--ink);background:var(--white);padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.tz:hover{background:var(--fluo)}
+.sect{z-index:1}
+@media (max-width:1300px){.sabes{grid-template-columns:1fr}.balance{position:static}}
+.bola{position:absolute;transform:translate(-50%,-34px);width:104px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;z-index:2;text-align:center}
+.bola .cara{width:62px;height:62px;border-radius:50%;border:3px solid var(--ink);background:var(--white);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);transition:transform .15s}
+.bola:hover .cara{transform:scale(1.12)}
+.bola .cara .ph{position:absolute;inset:0}
+.bola .bn{font-size:28px;font-weight:860;font-stretch:62%}
+.bola b{font-size:12.5px;line-height:1.1;font-weight:760;background:var(--paper);padding:1px 4px}
+.bola.centro b{background:var(--ink);color:var(--paper)}
+.bola.centro .cara{border-color:var(--fluo);box-shadow:0 4px 0 var(--fluo)}
+.bola.t-cifra .cara{background:var(--ink);color:var(--fluo)}
+.bola.t-nota .cara{background:var(--fluo)}
+.bola.t-post .cara{background:#E9F2FB}
+.bola.hueco .cara{border-style:dashed;background:transparent;box-shadow:none;color:var(--hilo)}
+.bola.hueco b{background:transparent;color:var(--grey)}
+.bola.hueco i{font-style:normal;font-size:11.5px;font-weight:800;color:var(--hilo)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:14px;z-index:30;max-width:90vw}
 @media (max-width:900px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:2px solid var(--ink)}.zona{overflow-x:auto}.tablero{width:1100px}.cajon,.pistas{position:fixed}.crono,.cifras,.partes{grid-template-columns:1fr}.barra{flex-wrap:wrap}}
 </style>
@@ -322,7 +374,7 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
     <div class="barra" id="barra">
       <form id="ftraer"><label class="caja"><span class="sr">Trae algo al tablero</span><input id="traer" type="text" autocomplete="off" placeholder="Trae al tablero un enlace, un post de X, un texto o una captura"><kbd id="kbd">⌘K</kbd></label><button class="b dark" type="submit">Clavar</button></form>
       <button class="b hilo" id="conectar" type="button">Buscar conexiones</button>
-      <div class="vistas" role="group" aria-label="Vista"><button data-vista="tablero" aria-pressed="true">Tablero</button><button data-vista="crono" aria-pressed="false">Cronología</button><button data-vista="cadena" aria-pressed="false">Por qué pasó</button><button data-vista="noticia" aria-pressed="false">Tu noticia</button></div>
+      <div class="vistas" role="group" aria-label="Vista"><button data-vista="tablero" aria-pressed="true">Tablero</button><button data-vista="crono" aria-pressed="false">Cronología</button><button data-vista="sabes" aria-pressed="false">Lo que sabes</button><button data-vista="noticia" aria-pressed="false">Tu noticia</button></div>
     </div>
     <div class="zona" id="zona"></div>
   </main>
@@ -338,7 +390,7 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
   // ---------- el tablero de ejemplo (datos sin revisar) ----------
   // x en fracción del ancho del tablero; y en píxeles
   const PIEZAS = {
-    post: { tipo: 'post', x: 0.02, y: 60, r: -3, autor: '@cuenta_ejemplo', texto: 'El apagón fue culpa de las renovables. Con nucleares esto no habría pasado. Que no os engañen.', titulo: 'Lo que te llegó', det: 'Un post de X que culpa a las renovables. Es el punto de partida: lo que quieres entender, no lo que hay que rebatir.', fuentes: [] },
+    post: { tipo: 'post', x: 0.02, y: 60, r: -3, autor: '@cuenta_ejemplo', texto: 'El apagón fue culpa de las renovables. Con nucleares esto no habría pasado. Que no os engañen.', titulo: 'Donde empezaste', det: 'Un post de X que viste y te hizo preguntarte qué pasó de verdad. Desde aquí tiraste del hilo: cada pieza del tablero sale de esa pregunta.', fuentes: [] },
     hecho: { tipo: 'recorte', foto: 'hecho', x: 0.27, y: 36, r: 1.5, med: 'Lo que pasó', tit: 'Cero eléctrico en la península a las 12:33', txt: 'España y Portugal se quedan sin luz en segundos.', titulo: 'Cero eléctrico a las 12:33', det: 'El 28 de abril, a las 12:33, la red de España peninsular y Portugal se vino abajo. El suministro volvió por zonas durante la tarde y la madrugada.', fuentes: [['Red Eléctrica', 'https://www.ree.es']] },
     cifra: { tipo: 'cifra', x: 0.57, y: 50, r: -2, n: '15', u: 'GW', l: 'de generación perdidos en unos 5 segundos', titulo: '15 GW en 5 segundos', det: 'Más de la mitad de lo que se estaba produciendo en ese momento desapareció de la red casi de golpe.', fuentes: [['Red Eléctrica', 'https://www.ree.es']] },
     gob: { tipo: 'doc', x: 0.33, y: 470, r: -1, tipoDoc: 'Informe oficial · junio', tit: 'Informe del Gobierno sobre el apagón', titulo: 'Informe del Gobierno', det: 'Concluye que hubo un fallo en el control de la tensión: no había suficiente capacidad programada para absorber las subidas.', fuentes: [['La Moncloa', 'https://www.lamoncloa.gob.es']] },
@@ -355,7 +407,7 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
     ['gob', 'ree', 'señala'],
     ['gob', 'elec', 'señala'],
     ['ree', 'elec', 'se culpan'],
-    ['nota1', 'post', 'contradice'],
+    ['nota1', 'post', 'no cuadra con'],
     ['cifra', 'almaraz', 'reabre el debate'],
     ['gob', 'nota2', 'deja abierto']
   ];
@@ -440,17 +492,17 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
     });
   }
 
-  let vista = 'tablero', tablero = 'apagon', sel = null, pistasAbiertas = true, recien = {}, hilosNuevos = new Set();
+  let orden = 'libre', vista = 'tablero', tablero = 'apagon', sel = null, pistasAbiertas = true, recien = {}, hilosNuevos = new Set();
   let piezas = JSON.parse(JSON.stringify(PIEZAS)), hilos = HILOS.slice();
 
   function render() {
     $('#hist').innerHTML = Object.keys(TABLEROS).map(k => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(TABLEROS[k].t)}${TABLEROS[k].nuevo && k !== tablero ? '<span class="punto" title="Novedades"></span>' : ''}</span><span class="m">${esc(TABLEROS[k].m)}</span></button></li>`).join('');
     document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === vista));
     $('#conectar').style.visibility = vista === 'tablero' ? 'visible' : 'hidden';
-    $('#zona').innerHTML = tablero !== 'apagon' ? otro() : vista === 'tablero' ? tableroHTML() : vista === 'crono' ? cronoHTML() : vista === 'cadena' ? cadenaHTML() : noticiaHTML();
-    if (vista === 'tablero' && tablero === 'apagon') { dibujaHilos(); bindTablero(); }
+    $('#zona').innerHTML = tablero !== 'apagon' ? otro() : vista === 'tablero' ? tableroHTML() : vista === 'crono' ? cronoHTML() : vista === 'sabes' ? sabesHTML() : noticiaHTML();
+    if (vista === 'tablero' && tablero === 'apagon' && orden === 'libre') { dibujaHilos(); bindTablero(); }
+    if (vista === 'tablero' && tablero === 'apagon' && orden === 'causa') dibujaCadena();
     if (vista === 'crono' && tablero === 'apagon') dibujaLupa();
-    if (vista === 'cadena' && tablero === 'apagon') dibujaCadena();
     bind(); pinta();
     recien = {}; hilosNuevos = new Set();
   }
@@ -471,7 +523,9 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
     return '';
   }
   function tableroHTML() {
-    return `${portadaHTML('Tablero en marcha')}<div class="tablero" id="tab"><svg class="hilos" id="svg" aria-hidden="true"></svg><div id="etqs"></div>${Object.keys(piezas).map(id => piezaHTML(id, piezas[id])).join('')}</div>${sel ? cajonHTML() : pistasAbiertas ? pistasHTML() : ''}`;
+    const modos = `<div class="modos" role="group" aria-label="Cómo se colocan las piezas"><span class="mt">Coloca tus piezas</span><button data-orden="libre" aria-pressed="${orden === 'libre'}">A tu aire</button><button data-orden="causa" aria-pressed="${orden === 'causa'}">Causa y efecto</button><span class="mx">${orden === 'libre' ? 'Arrastra, clava y une con hilos. La IA propone conexiones.' : 'La IA ordena tus piezas en la cadena que lleva de las condiciones a lo que dejó. Pulsa una para volver a ella en tu corcho.'}</span></div>`;
+    if (orden === 'causa') return `${portadaHTML('Tablero en marcha')}${modos}${cadenaHTML()}`;
+    return `${portadaHTML('Tablero en marcha')}${modos}<div class="tablero" id="tab"><svg class="hilos" id="svg" aria-hidden="true"></svg><div id="etqs"></div>${Object.keys(piezas).map(id => piezaHTML(id, piezas[id])).join('')}</div>${sel ? cajonHTML() : pistasAbiertas ? pistasHTML() : ''}`;
   }
   function portadaHTML(sobre, bajo) {
     const n = Object.keys(piezas).length;
@@ -557,10 +611,8 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
     const nodos = Object.keys(NODOS).map(k => { const n = NODOS[k];
       return `<button class="dom${n.cero ? ' cero' : ''}${n.abierta ? ' abierta' : ''}${n.dos ? ' dos' : ''}" id="n-${k}" style="left:${n.x}px;top:${n.y}px;--inc:${n.inc || 0}deg" data-irpz="${n.pz}"><b>${esc(n.t)}</b>${n.d ? `<span>${esc(n.d)}</span>` : ''}${n.dos ? n.dos.map((t, i) => `<span class="ver${i}">${esc(t)}</span>`).join('') : ''}</button>`; }).join('');
     const cols = COLS.map(([x, a, b]) => `<div class="col" style="left:${x}px"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
-    return `${portadaHTML('Por qué pasó', '<span><b>11</b> causas y efectos</span><span><b>1</b> punto disputado</span><span>lo que te llegó, contrastado</span>')}
-<div class="cadena-scroll"><div class="cadena" id="cad">${cols}<svg class="flechas" id="fl" aria-hidden="true"><defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#141414"/></marker><marker id="ptr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#C8102E"/></marker></defs></svg><div id="fletq"></div>${nodos}
-<div class="llego" id="n-post"><span class="q">Lo que te llegó</span><p>«El apagón fue culpa de las renovables»</p><span class="v">Los informes no lo explican por una sola fuente: señalan el control de la tensión.</span></div>
-<div class="leyenda"><span><i class="lg s"></i>Causa establecida en los informes</span><span><i class="lg d"></i>Las partes no coinciden</span><span><i class="lg x"></i>No lo sostienen los informes</span></div></div></div>`;
+    return `<div class="cadena-scroll"><div class="cadena" id="cad">${cols}<svg class="flechas" id="fl" aria-hidden="true"><defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#141414"/></marker><marker id="ptr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#C8102E"/></marker></defs></svg><div id="fletq"></div>${nodos}
+<div class="leyenda"><span><i class="lg s"></i>Lo que dicen los informes</span><span><i class="lg d"></i>Las partes no coinciden</span></div></div></div>`;
   }
   function dibujaCadena() {
     const cad = $('#cad'), svg = $('#fl'); if (!cad || !svg) return;
@@ -576,10 +628,75 @@ p.cuerpo{margin:0 0 12px;font-size:18px;line-height:1.55;max-width:40em}
       html += `<path d="${d}" class="${disp ? 'disp' : tipo === 'bucle' ? 'bucle' : ''}" marker-end="url(#${disp || tipo === 'bucle' ? 'ptr' : 'pt'})"/>`;
       if (et) lab(lx, ly, et, disp ? 'r' : '');
     });
-    const P = R('post'), A1 = R('a2');
-    const x1 = P.l + P.w / 2, y1 = P.t, x2 = A1.l + A1.w / 2, y2 = A1.t + A1.h;
-    html += `<path d="M${x1},${y1} L${x2},${y2 + 6}" class="falso"/><g transform="translate(${(x1 + x2) / 2},${(y1 + y2) / 2})"><circle r="15" fill="#C8102E"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#fff" stroke-width="3"/></g>`;
     svg.innerHTML = html; $('#fletq').innerHTML = labs;
+  }
+
+  // ---------- lo que sabes: la diana de tu comprensión ----------
+  const SECTORES = [['hechos', 'Qué pasó'], ['datos', 'Los datos'], ['partes', 'Quién y qué dice'], ['contexto', 'Para entenderlo'], ['circula', 'Lo que se dice']];
+  const ANILLOS = [['claro', 'Lo tienes claro'], ['medio', 'Lo estás armando'], ['abierto', 'Abierto']];
+  const SABER = { post: ['circula', 'medio'], hecho: ['hechos', 'claro'], nota1: ['hechos', 'claro'], cifra: ['datos', 'claro'], gob: ['partes', 'medio'], ree: ['partes', 'medio'], elec: ['partes', 'medio'], almaraz: ['contexto', 'abierto'], nota2: ['hechos', 'abierto'], entsoe: ['partes', 'medio'], tension: ['contexto', 'claro'], factura: ['contexto', 'medio'] };
+  const HUECOS = [
+    { id: 'h-tension', s: 'contexto', a: 'medio', t: '¿Qué es el control de tensión?', d: 'Sin esto no se entiende la causa.', pz: 'tension' },
+    { id: 'h-coste', s: 'datos', a: 'abierto', t: '¿Cuánto costó el apagón?', d: 'Solo tienes un dato.', preg: '¿Cuánto costó el apagón?' },
+    { id: 'h-voces', s: 'circula', a: 'abierto', t: 'Otras voces', d: 'Solo tienes un post. ¿Qué dicen consumidores, ingenieros o ecologistas?', preg: '¿Qué dicen consumidores, ingenieros y ecologistas?' },
+    { id: 'h-portugal', s: 'partes', a: 'abierto', t: '¿Y Portugal?', d: 'También se quedó a oscuras.', preg: '¿Qué dijo Portugal?' }
+  ];
+  function rellena(id) {
+    const h = HUECOS.find(x => x.id === id); if (!h) return;
+    if (h.pz && !piezas[h.pz]) clavar(h.pz, JSON.parse(JSON.stringify(EXTRA[h.pz])));
+    else if (h.preg) { const k = 'q' + Date.now(); clavar(k, { tipo: 'nota', x: .5 + Math.random() * .1, y: 620 + Math.random() * 80, r: 2, de: 'Tu pregunta', texto: h.preg, titulo: h.preg, det: 'Aquí llegaría la respuesta de la IA con sus fuentes. En esta maqueta no hay IA.', fuentes: [], hilos: [[k, 'hecho', 'pregunta por']] }); SABER[k] = [h.s, 'medio']; h.hecho = true; }
+    render(); toast('Clavado en tu tablero. Ya forma parte de lo que estás armando.');
+  }
+  function sabesHTML() {
+    const C = 400, R = [0, 140, 244, 330];
+    const ks = Object.keys(piezas), total = ks.length;
+    const donde = k => SABER[k] || (piezas[k].tipo === 'nota' ? ['hechos', 'medio'] : ['contexto', 'medio']);
+    const huecos = HUECOS.filter(h => !h.hecho && !(h.pz && piezas[h.pz]));
+    // posiciones iniciales por sector y anillo, luego se separan para que nada se pise
+    const pts = [];
+    SECTORES.forEach(([sid], si) => ANILLOS.forEach(([aid], ai) => {
+      const items = ks.filter(k => { const d = donde(k); return d[0] === sid && d[1] === aid; }).map(k => ({ k })).concat(huecos.filter(h => h.s === sid && h.a === aid).map(h => ({ h })));
+      items.forEach((it, j) => {
+        const a0 = -90 + si * 72, ang = a0 + 72 * (j + 1) / (items.length + 1);
+        const rMin = ai === 0 ? 20 : R[ai] + 40, rMax = ai === 0 ? R[1] - 50 : R[ai + 1] - (ai === 2 ? 66 : 44);
+        const r = (rMin + rMax) / 2 + (items.length > 1 ? (j % 2 ? 1 : -1) * (rMax - rMin) / 3 : 0);
+        pts.push(Object.assign(it, { a0, ai, rMin, rMax, x: C + r * Math.cos(ang * Math.PI / 180), y: C + r * Math.sin(ang * Math.PI / 180) }));
+      });
+    }));
+    const BW = 112, BH = 112;
+    for (let it = 0; it < 120; it++) {
+      for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+        const A = pts[a], B = pts[b], dx = B.x - A.x, dy = B.y - A.y, ox = BW - Math.abs(dx), oy = BH - Math.abs(dy);
+        if (ox > 0 && oy > 0) { if (ox < oy) { const m = ox / 2 * Math.sign(dx || 1); A.x -= m; B.x += m; } else { const m = oy / 2 * Math.sign(dy || 1); A.y -= m; B.y += m; } }
+      }
+      pts.forEach(P => { // mantener dentro de su anillo y su sector
+        let dx = P.x - C, dy = P.y - C, r = Math.hypot(dx, dy) || 1, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+        while (ang < P.a0 - 180) ang += 360; while (ang > P.a0 + 180) ang -= 360;
+        const lo = P.ai === 0 ? P.a0 - 30 : P.a0 + 9, hi = P.ai === 0 ? P.a0 + 102 : P.a0 + 63;
+        ang = Math.max(lo, Math.min(hi, ang)); r = Math.max(P.rMin, Math.min(P.rMax, r));
+        P.x = C + r * Math.cos(ang * Math.PI / 180); P.y = C + r * Math.sin(ang * Math.PI / 180);
+      });
+    }
+    const cara = p => p.foto ? phHTML(p.foto, '') : p.tipo === 'cifra' ? `<span class="bn">${esc(p.n)}</span>` : p.tipo === 'post' ? '<span class="bn">X</span>' : p.tipo === 'nota' ? '<span class="bn">?</span>' : '<span class="bn">≡</span>';
+    let cards = pts.map(P => {
+      if (P.k) { const p = piezas[P.k]; return `<button class="bola t-${p.tipo}${P.ai === 0 ? ' centro' : ''}" style="left:${P.x}px;top:${P.y}px" data-irpz="${P.k}" title="${esc(p.det)}"><span class="cara">${cara(p)}</span><b>${esc(p.titulo)}</b></button>`; }
+      return `<button class="bola hueco" style="left:${P.x}px;top:${P.y}px" data-hueco="${P.h.id}" title="${esc(P.h.d)}"><span class="cara"><span class="bn">+</span></span><b>${esc(P.h.t)}</b><i>Buscarlo</i></button>`;
+    }).join('');
+    const n = a => ks.filter(k => donde(k)[1] === a).length;
+    let svg = `<svg class="diana-svg" viewBox="0 0 800 800" aria-hidden="true"><circle cx="${C}" cy="${C}" r="${R[3]}" fill="#EBEAE4"/><circle cx="${C}" cy="${C}" r="${R[2]}" fill="#E1DFD7"/><circle cx="${C}" cy="${C}" r="${R[1]}" fill="#141414"/>`;
+    SECTORES.forEach((sct, si) => { const a = (-90 + si * 72) * Math.PI / 180; svg += `<line x1="${C + R[1] * Math.cos(a)}" y1="${C + R[1] * Math.sin(a)}" x2="${C + (R[3] + 16) * Math.cos(a)}" y2="${C + (R[3] + 16) * Math.sin(a)}" stroke="#F4F4F1" stroke-width="4"/>`; });
+    svg += `<circle cx="${C}" cy="${C}" r="${R[3]}" fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="4 6"/></svg>`;
+    const etqS = SECTORES.map(([, nom], si) => { const a = (-90 + si * 72 + 36) * Math.PI / 180, c = Math.cos(a), r = R[3] + (Math.abs(c) > .3 ? 18 : 44), tx = c < -.3 ? '-100%' : c > .3 ? '0' : '-50%'; return `<div class="sect" style="left:${C + r * c}px;top:${C + r * Math.sin(a)}px;transform:translate(${tx},-50%);${Math.abs(c) > .3 ? '' : 'max-width:none;white-space:nowrap'}">${esc(nom)}</div>`; }).join('');
+    const etqA = `<div class="anillo" style="top:${C - R[1] + 10}px">${ANILLOS[0][1]}</div><div class="anillo os" style="top:${C - R[2] + 8}px">${ANILLOS[1][1]}</div><div class="anillo os" style="top:${C - R[3] + 8}px">${ANILLOS[2][1]}</div>`;
+    const pct = Math.round(100 * (n('claro') + .5 * n('medio')) / (total + huecos.length));
+    return `${portadaHTML('Lo que sabes', `<span><b>${n('claro')}</b> claras</span><span><b>${n('medio')}</b> armándose</span><span><b>${huecos.length + n('abierto')}</b> huecos y preguntas</span>`)}
+<div class="sabes"><div class="diana">${svg}${etqA}${etqS}${cards}</div>
+<aside class="balance"><div class="pct">${pct}<small>%</small></div><p class="pl">de la historia entendida</p><div class="barra-p"><i style="width:${pct}%"></i></div>
+<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el cero a las 12:33 y los 15 GW perdidos.</p>
+<h3>Lo estás armando</h3><p>Por qué faltó control de tensión. Hay dos versiones y todavía no has visto la del operador europeo entera.</p>
+<h3>Te falta</h3><p>${huecos.length ? huecos.map(h => esc(h.t)).join(' · ') : 'Nada importante: ya puedes componer tu noticia.'}</p>
+<div class="acc"><button class="b hilo" data-vista="noticia">Componer tu noticia</button><button class="b" data-repaso>Repasar con 5 preguntas</button></div>
+<p class="nota-b">Cada pieza se coloca por lo que es (un hecho, un dato, una voz) y por lo bien que la tienes. Los huecos punteados son lo que la IA echa en falta: pulsa uno y lo clava.</p></aside></div>`;
   }
 
   function pistasHTML() {
@@ -699,9 +816,10 @@ ${p.ir ? `<button class="b" data-tab="${p.ir}">Abrir ese tablero</button>` : '<b
 <div class="parte"><div class="qn">El Gobierno</div><blockquote>Fallo de control de tensión: no había suficiente capacidad programada.</blockquote></div>
 <div class="parte"><div class="qn">Red Eléctrica</div><blockquote>Algunas centrales no hicieron el control de tensión que les tocaba.</blockquote></div>
 <div class="parte"><div class="qn">Las eléctricas</div><blockquote>El operador podía evitarlo y no programó lo suficiente.</blockquote></div></div></section>
-<section class="capa"><h2>Lo que te llegó, comprobado</h2><div class="comp">
-<div><span class="ver medias">A medias</span><p>«El apagón fue culpa de las renovables»<small>Los informes señalan el control de la tensión, no una fuente de energía concreta.</small></p></div>
-<div><span class="ver no">No es así</span><p>«Con nucleares esto no habría pasado»<small>Las nucleares que funcionaban también se desconectaron.</small></p></div></div></section>
+<section class="capa"><h2>Lo que sigue abierto</h2><div class="comp">
+<div><span class="ver medias">Pendiente</span><p>¿Habrá sanciones, y a quién?<small>El regulador aún no se ha pronunciado.</small></p></div>
+<div><span class="ver medias">Pendiente</span><p>¿Podría volver a pasar?<small>Los informes europeos piden reforzar el control de tensión y las interconexiones.</small></p></div></div></section>
+<section class="capa"><h2>Cómo la has construido</h2><p class="cuerpo">Empezaste con un post sobre las renovables. De ahí sacaste ${Object.keys(piezas).length} piezas y ${hilos.length} hilos: los hechos, las cifras, lo que dice cada parte y el contexto que faltaba.</p><div class="traza">${Object.keys(piezas).map(k => `<button class="tz" data-irpz="${k}">${esc(piezas[k].titulo)}</button>`).join('')}</div></section>
 <div class="formatos"><button class="b dark" data-fmt>Compartir como página</button><button class="b" data-fmt>Carrusel</button><button class="b" data-fmt>Hilo para X</button><button class="b" data-fmt>Mensaje para WhatsApp</button></div>
 </article>`;
   }
@@ -712,7 +830,9 @@ ${p.ir ? `<button class="b" data-tab="${p.ir}">Abrir ese tablero</button>` : '<b
   function bind() {
     document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tablero = b.dataset.tab; TABLEROS[tablero] && (TABLEROS[tablero].nuevo = false); sel = null; render(); window.scrollTo(0, 0); });
     document.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; sel = null; render(); window.scrollTo(0, 0); });
-    document.querySelectorAll('[data-irpz]').forEach(b => b.onclick = () => { const k = b.dataset.irpz; if (!piezas[k] && EXTRA[k]) clavar(k, JSON.parse(JSON.stringify(EXTRA[k]))); vista = 'tablero'; sel = piezas[k] ? k : null; render(); const el = document.querySelector(`[data-pin="${k}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    document.querySelectorAll('[data-irpz]').forEach(b => b.onclick = () => { const k = b.dataset.irpz; if (!piezas[k] && EXTRA[k]) clavar(k, JSON.parse(JSON.stringify(EXTRA[k]))); vista = 'tablero'; orden = 'libre'; sel = piezas[k] ? k : null; render(); const el = document.querySelector(`[data-pin="${k}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    document.querySelectorAll('[data-orden]').forEach(b => b.onclick = () => { orden = b.dataset.orden; sel = null; render(); });
+    document.querySelectorAll('[data-hueco]').forEach(b => b.onclick = () => rellena(b.dataset.hueco));
     document.querySelectorAll('[data-cierra]').forEach(b => b.onclick = () => { sel = null; render(); });
     document.querySelectorAll('[data-tirar]').forEach(b => b.onclick = () => tirar(b.dataset.tirar));
     document.querySelectorAll('[data-ampliar]').forEach(b => b.onclick = () => toast('Ampliar: la IA busca más fuentes sobre esta pieza y añade lo que encuentre.'));
@@ -720,6 +840,7 @@ ${p.ir ? `<button class="b" data-tab="${p.ir}">Abrir ese tablero</button>` : '<b
     document.querySelectorAll('[data-quita]').forEach(b => b.onclick = () => { const k = b.dataset.quita; delete piezas[k]; hilos = hilos.filter(h => h[0] !== k && h[1] !== k); sel = null; render(); });
     document.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => preguntar(b.dataset.preg));
     document.querySelectorAll('[data-cierrapistas]').forEach(b => b.onclick = () => { pistasAbiertas = false; render(); });
+    document.querySelectorAll('[data-repaso]').forEach(b => b.onclick = () => toast('Repaso: la IA te hace preguntas sobre tus piezas. Lo que falles baja al anillo de «Lo estás armando».'));
     document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => toast('Compartir: tu noticia sale como página con enlace, carrusel, hilo o mensaje. En la maqueta no se genera.'));
     const fp = $('#fpreg'); if (fp) fp.onsubmit = e => { e.preventDefault(); preguntar($('#preg').value); };
   }
@@ -734,8 +855,8 @@ ${p.ir ? `<button class="b" data-tab="${p.ir}">Abrir ese tablero</button>` : '<b
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#traer').focus(); }
     if (e.key === 'Escape' && sel) { sel = null; render(); }
   });
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (vista === 'tablero') dibujaHilos(); if (vista === 'cadena') dibujaCadena(); }, 80); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vista === 'tablero') dibujaHilos(); if (vista === 'cadena') dibujaCadena(); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (vista === 'tablero' && orden === 'libre') dibujaHilos(); if (vista === 'tablero' && orden === 'causa') dibujaCadena(); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vista === 'tablero' && orden === 'libre') dibujaHilos(); if (vista === 'tablero' && orden === 'causa') dibujaCadena(); });
   render();
 })();
 </script>
