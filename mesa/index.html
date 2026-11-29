@@ -214,6 +214,7 @@ a{color:inherit}
 /* ---------- la entrada ---------- */
 .en-inicio .lentes,.en-inicio #conectar,.en-inicio #bcomponer,.en-inicio #mtraer,.en-inicio .barra form{visibility:hidden}
 .en-inicio .mtabs{display:none!important}
+@media (min-width:761px){.en-inicio .barra{display:none}}
 .inicio{position:absolute;inset:0;overflow:auto;z-index:12;padding:34px 36px 60px}
 .in-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ar ar web" "hoy hoy bol" "ej est bol";gap:28px 30px;max-width:1240px;margin:0 auto;align-items:start}
 .chin{position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--hilo) 55%,#6b0715);box-shadow:0 2px 3px rgba(0,0,0,.45);z-index:3}
@@ -272,7 +273,46 @@ button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
 .poca span{font-size:15px;line-height:1.45}
 .poca .b{align-self:flex-start}
 @media (max-width:1100px){.in-grid{grid-template-columns:1fr 1fr;grid-template-areas:"ar ar" "hoy hoy" "web bol" "ej est"}}
-@media (max-width:760px){.inicio{padding:20px 14px 40px}.in-grid{grid-template-columns:1fr;grid-template-areas:"ar" "hoy" "ej" "web" "bol" "est";gap:24px}.hoy-fila{grid-template-columns:repeat(3,78%);overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory}.hoy-c{scroll-snap-align:start}.arranque{padding:22px 18px}.arranque h1{font-size:58px}.poca{width:88%;top:60px}.poca b{font-size:40px}.poca span{font-size:19px}}
+@media (max-width:760px){.inicio{padding:20px 14px 40px}.in-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ar" "hoy" "ej" "web" "bol" "est";gap:24px}.hoy-fila{grid-template-columns:repeat(3,78%);overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory}.hoy-c{scroll-snap-align:start}.arranque{padding:22px 18px}.arranque h1{font-size:54px}.in-bloque.hoy h2{font-size:30px}.poca{width:88%;top:60px}.poca b{font-size:40px}.poca span{font-size:19px}}
+/* cinta de lo que se mueve */
+.cinta-ya{flex:none;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);padding:0 12px 0 0;min-height:42px;border-bottom:2px solid var(--ink);overflow:hidden;z-index:19}
+.cinta-ya.entra .ci-t{animation:ciEntra .45s ease-out}
+@keyframes ciEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cinta-ya.entra .ci-t{animation:none}}
+.ci-ya{align-self:stretch;display:flex;align-items:center;gap:8px;background:var(--hilo);color:#fff;font-weight:800;font-size:13px;padding:0 14px;flex:none}
+.ci-ya i{width:8px;height:8px;border-radius:50%;background:#fff;animation:late 1.2s ease-in-out infinite}
+@keyframes late{50%{opacity:.25}}
+.ci-t{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0}
+.ci-t:hover{text-decoration:underline;text-underline-offset:3px}
+.ci-tema{color:var(--fluo);font-weight:800;font-size:13px;flex:none}
+.ci-n{color:#9C9A93;font-size:12.5px;font-weight:600;flex:none}
+.ci-con{background:var(--fluo);color:var(--ink);font-size:11.5px;font-weight:800;padding:2px 7px;flex:none}
+.ci-cl{flex:none;border:2px solid var(--fluo);background:transparent;color:var(--fluo);font:inherit;font-weight:800;font-size:13px;padding:5px 10px;cursor:pointer}
+.ci-cl:hover{background:var(--fluo);color:var(--ink)}
+.ci-pag{display:flex;gap:4px;flex:none}.ci-pag i{width:6px;height:6px;background:#5B5A55}.ci-pag i.on{background:var(--fluo)}
+.ci-x{flex:none;border:0;background:none;color:#9C9A93;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+/* lo que componen otros */
+.mv-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.mv-cab h2{margin:0!important}
+.pests{display:flex}
+.pests button{border:2px solid var(--ink);background:var(--white);font:inherit;font-weight:700;font-size:14px;padding:7px 12px;cursor:pointer;margin-left:-2px}
+.pests button[aria-pressed="true"]{background:var(--ink);color:var(--fluo)}
+.cob{display:flex;gap:3px;margin:4px 0 2px}
+.cob i{width:22px;height:7px;background:#E1DFD7}.cob i.me{background:repeating-linear-gradient(90deg,var(--hilo) 0 3px,#E1DFD7 3px 5px)}.cob i.ll{background:var(--hilo)}
+.hc-acc{display:flex;gap:6px;margin-top:8px}.hc-acc .b{min-height:36px;font-size:13.5px;padding:0 10px}
+article.hoy-c{cursor:default}
+.mv-nota{margin:14px 0 0!important;font-size:13px!important;color:#FFF8E8;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rank li{display:grid;grid-template-columns:54px 90px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--white);padding:10px 14px 10px 10px;box-shadow:0 6px 14px rgba(0,0,0,.28)}
+.rank li:first-child{background:var(--fluo)}
+.rank .rk{font-size:52px;line-height:.8;font-weight:860;font-stretch:60%;text-align:center}
+.rank .ph{height:60px}
+.rank .rt b{display:block;font-size:20px;line-height:1.05;font-weight:820;font-stretch:76%}
+.rank .rt span{font-size:12.5px;color:var(--grey)}
+.rank .rn{display:flex;flex-direction:column;align-items:flex-end}
+.rank .rn b{font-size:30px;line-height:.9;font-weight:860;font-stretch:62%}.rank .rn small{font-size:11px;color:var(--grey)}
+.rank .b{min-height:38px;font-size:13.5px}
+@media (max-width:760px){.cinta-ya{min-height:40px;gap:8px;padding-right:6px}.ci-t{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ci-n,.ci-pag,.ci-tema{display:none}.ci-con{display:none}.ci-ya{padding:0 9px;font-size:0;gap:0}.ci-ya i{width:10px;height:10px}.rank li{grid-template-columns:36px minmax(0,1fr) auto}.rank .ph,.rank .b{display:none}.rank .rk{font-size:38px}}
 .mtop,.mtabs{display:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;height:100dvh}.rail,.barra{display:none}
@@ -313,13 +353,7 @@ button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
   <nav class="rail" aria-label="Tus tableros">
     <a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
     <section class="grupo"><h2>Tus mesas</h2><ul class="hist" id="hist"></ul></section>
-    <section class="grupo"><h2>Se mueve en tus temas</h2>
-      <div class="cinta">
-        <a href="#" data-cinta><span class="q">Energía · hace 2 h</span><span class="x">Nuevo informe europeo sobre el apagón</span></a>
-        <a href="#" data-cinta><span class="q">Energía · hace 5 h</span><span class="x">Vuelve el debate sobre el cierre nuclear</span></a>
-        <a href="#" data-cinta><span class="q">Vivienda · ayer</span><span class="x">Nueva norma para el alquiler de temporada</span></a>
-      </div>
-    </section>
+    
     <p class="nota-maq">Maqueta para probar la idea: contenido de ejemplo, sin IA detrás y con datos sin revisar. Fotos de Wikimedia Commons con licencia abierta.</p>
   </nav>
 
@@ -336,6 +370,7 @@ button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
       <button class="b fluo" id="bcomponer" type="button">Componer<span class="n" id="ncomp">0</span></button>
     </div>
     <header class="mtop"><a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a><div class="mt"><b>El apagón del 28 de abril</b><span id="mmeta"></span></div><button class="mmas" id="mtraer" aria-label="Traer algo a la mesa">+</button></header>
+    <div class="cinta-ya" id="cinta" aria-live="off"></div>
     <div class="mesa-wrap" id="wrap">
       <div class="escenario" id="esc"><div class="capa" id="capa"></div></div>
       <div class="inicio" id="inicio" hidden></div>
@@ -769,6 +804,7 @@ button.in-bloque:hover,.hoy-c:hover{transform:rotate(0) translateY(-3px)}
     const lista = [['inicio', '+ Nueva mesa', 'Empieza de cero']].concat(nuevaT ? [['nueva', nuevaT, 'Tu mesa · ' + (tablero === 'nueva' ? n : '') + ' piezas']] : []).concat([['apagon', 'El apagón del 28 de abril', 'Mesa de ejemplo']]);
     $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === tablero}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
     document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; if (k === tablero) return; if (k === 'inicio') inicio(); else if (k === 'apagon') cargar('apagon'); else cargar('nueva', null, true); });
+    if ($('#cinta') && !cfuera) cinta();
     const mt = $('.mtop .mt b'); if (mt) mt.textContent = tablero === 'inicio' ? 'Nueva mesa' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
     document.querySelectorAll('[data-lente]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lente === lente));
     document.querySelectorAll('[data-lentem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lentem === lente));
@@ -893,6 +929,55 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     { t: 'La ley europea de IA entra en su fase más dura', m: 'Tecnología · hoy', foto: 'ia', d: 'Qué se prohíbe y a quién afecta.' },
     { t: 'Almaraz: cerrar o prolongar', m: 'Energía · ayer', foto: 'almaraz', d: 'El calendario nuclear, otra vez sobre la mesa.' }
   ];
+  // cinta: lo que se mueve (titulares de ejemplo; en real, de fuentes RSS de medios de todo el espectro)
+  const CINTA = [
+    { t: 'Nuevo informe europeo sobre el apagón del 28 de abril', tema: 'Energía', n: 6, mesa: 'apagon' },
+    { t: 'El Banco Central Europeo mantiene los tipos de interés', tema: 'Economía', n: 9 },
+    { t: 'La ley europea de IA entra en su fase más estricta', tema: 'Tecnología', n: 7 },
+    { t: 'Aviso por frío intenso en el interior peninsular', tema: 'Tiempo', n: 11 },
+    { t: 'Entra en vigor la nueva norma del alquiler de temporada', tema: 'Vivienda', n: 8 },
+    { t: 'Acuerdo en la cumbre del clima sobre financiación', tema: 'Clima', n: 5 }
+  ];
+  let ci = 0, cpausa = false, cfuera = false;
+  function cintaHTML() {
+    const c = CINTA[ci];
+    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Empezar una mesa con esto"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero !== 'inicio' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>+ Clavar</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
+  }
+  function cinta() {
+    const el = $('#cinta'); if (!el) return; el.hidden = cfuera; if (cfuera) return;
+    el.innerHTML = cintaHTML(); el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+    const c = CINTA[ci];
+    el.querySelector('[data-cabre]').onclick = () => cargar('nueva', { texto: c.t, titulo: c.t, de: c.tema + ' · en ' + c.n + ' medios' });
+    el.querySelector('[data-cclava]').onclick = () => { if (tablero === 'inicio') cargar('nueva', { texto: c.t, titulo: c.t, de: c.tema }); else { lente = 'libre'; preguntar(c.t); toast('Clavado en tu mesa con su fuente.'); } };
+    el.querySelector('[data-cx]').onclick = () => { cfuera = true; cinta(); toast('Cinta oculta. Vuelve a aparecer al recargar.'); };
+    el.onmouseenter = () => cpausa = true; el.onmouseleave = () => cpausa = false;
+  }
+  setInterval(() => { if (cpausa || cfuera || document.hidden) return; ci = (ci + 1) % CINTA.length; cinta(); }, 5200);
+
+  // lo más visto: noticias que otros han compuesto y publicado (ejemplos)
+  const COMPS = [
+    { t: 'El apagón del 28 de abril, pieza a pieza', por: '@lectora_ejemplo', v: '12,4 mil', pz: 14, f: 11, cob: [1, 1, 1, 1, .5], foto: 'portada', ej: true },
+    { t: 'Alquiler de temporada: quién gana y quién pierde', por: '@usuario_ejemplo', v: '8,1 mil', pz: 9, f: 7, cob: [1, 1, .5, 1, 0], foto: 'vivienda' },
+    { t: 'La ley de IA explicada para no juristas', por: '@estudiante_ejemplo', v: '5,7 mil', pz: 11, f: 9, cob: [1, .5, 1, 1, .5], foto: 'ia' },
+    { t: 'Almaraz: los argumentos de cada lado', por: '@vecino_ejemplo', v: '4,9 mil', pz: 12, f: 10, cob: [1, 1, 1, .5, 1], foto: 'almaraz' },
+    { t: 'Repaso: la Revolución industrial en una mesa', por: '@profe_ejemplo', v: '3,2 mil', pz: 16, f: 8, cob: [1, .5, .5, 1, 0], foto: 'estudio' }
+  ];
+  const nota = c => Math.round(c.cob.reduce((a, b) => a + b, 0) / 5 * 100);
+  let pest = 'vistas';
+  function cobHTML(c) { return `<span class="cob" title="Cobertura: qué pasó, datos, partes, contexto y lo que se dice">${c.cob.map(x => `<i class="${x === 1 ? 'll' : x ? 'me' : ''}"></i>`).join('')}</span>`; }
+  function compsHTML() {
+    if (pest === 'armadas') {
+      const r = COMPS.slice().sort((a, b) => nota(b) - nota(a) || b.f - a.f);
+      return `<ol class="rank">${r.map((c, i) => `<li><span class="rk">${i + 1}</span>${phHTML(c.foto, '')}<div class="rt"><b>${esc(c.t)}</b><span>${esc(c.por)} · ${c.f} fuentes · ${c.pz} piezas</span></div><div class="rn">${cobHTML(c)}<b>${nota(c)}</b><small>cobertura</small></div><button class="b" data-fork="${COMPS.indexOf(c)}">Hacerla tuya</button></li>`).join('')}</ol>`;
+    }
+    const lista = pest === 'nuevas' ? COMPS.slice().reverse().slice(0, 3) : COMPS.slice(0, 3);
+    return `<div class="hoy-fila">${lista.map((c, i) => `<article class="hoy-c" style="--r:${[-2, 1.5, -1][i]}deg"><span class="chin"></span>${phHTML(c.foto, '')}<span class="hm">${pest === 'nuevas' ? 'Hace ' + (i + 1) * 12 + ' min' : c.v + ' lecturas'} · ${c.f} fuentes</span><b>${esc(c.t)}</b><span class="hd">por ${esc(c.por)}</span>${cobHTML(c)}<div class="hc-acc"><button class="b dark" data-leer="${COMPS.indexOf(c)}">Leer</button><button class="b" data-fork="${COMPS.indexOf(c)}">Hacerla tuya</button></div></article>`).join('')}</div>`;
+  }
+  function bindComps(I) {
+    I.querySelectorAll('[data-pest]').forEach(b => b.onclick = () => { pest = b.dataset.pest; I.querySelectorAll('[data-pest]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pest === pest)); $('#comps').innerHTML = compsHTML(); pinta(); bindComps(I); });
+    I.querySelectorAll('[data-leer]').forEach(b => b.onclick = () => { const c = COMPS[+b.dataset.leer]; if (c.ej) cargar('apagon'); else toast('Se abriría la noticia compuesta, con sus piezas y fuentes. En la maqueta solo está el ejemplo del apagón.'); });
+    I.querySelectorAll('[data-fork]').forEach(b => b.onclick = () => { const c = COMPS[+b.dataset.fork]; if (c.ej) cargar('apagon'); else cargar('nueva', { texto: c.t, titulo: c.t, foto: c.foto, de: 'Partiendo de la mesa de ' + c.por }); toast('Es tu copia: muévela, quita, añade y compón tu versión.'); });
+  }
   function bolsillo() { try { return JSON.parse(localStorage.getItem('aa_bolsillo') || '[]'); } catch (e) { return []; } }
   const BOOK = "javascript:(function(){var s=String(getSelection()||'').trim();open('" + location.origin + "/mesa/?t='+encodeURIComponent(s||document.title)+'&de='+encodeURIComponent(location.href),'_blank')})()";
   function inicio() {
@@ -901,11 +986,11 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     const bo = bolsillo();
     const I = $('#inicio'); I.hidden = false;
     I.innerHTML = `<div class="in-grid">
-<form class="arranque" id="farr"><span class="chin"></span><span class="ar-et">Empieza una mesa</span><h1>¿Qué quieres entender?</h1>
+<form class="arranque" id="farr"><span class="chin"></span><span class="ar-et">Empieza una mesa</span><h1>Clava la primera pieza</h1>
 <label class="ar-caja"><span class="sr">Lo que traes</span><textarea id="arr" rows="3" placeholder="${EJEMPLOS[0]}"></textarea></label>
 <div class="ar-acc"><button class="b hilo grande" type="submit">Empezar</button><label class="b ar-file">Subir captura o apuntes<input type="file" id="arf" accept="image/*,.pdf,.txt" hidden></label></div>
 <p class="ar-nota">Un enlace, un post, un texto, una foto de tus apuntes o una pregunta. La IA lo lee, lo clava en tu mesa y te propone por dónde tirar.</p></form>
-<section class="in-bloque hoy"><h2>Se mueve hoy en tus temas</h2><div class="hoy-fila">${HOY.map((h, i) => `<button class="hoy-c" data-hoy="${i}" style="--r:${[-2.5, 1.5, -1][i]}deg"><span class="chin"></span>${phHTML(h.foto, '')}<span class="hm">${esc(h.m)}</span><b>${esc(h.t)}</b><span class="hd">${esc(h.d)}</span><i>Empezar esta mesa</i></button>`).join('')}</div></section>
+<section class="in-bloque hoy"><div class="mv-cab"><h2>Lo que están componiendo otros</h2><div class="pests" role="group" aria-label="Ordenar"><button data-pest="vistas" aria-pressed="${pest === 'vistas'}">Más vistas</button><button data-pest="armadas" aria-pressed="${pest === 'armadas'}">Mejor armadas</button><button data-pest="nuevas" aria-pressed="${pest === 'nuevas'}">Nuevas</button></div></div><div id="comps">${compsHTML()}</div><p class="mv-nota">«Mejor armadas» ordena por cobertura: cuántas de las cinco preguntas responde cada noticia y con cuántas fuentes. No por likes.</p></section>
 <section class="in-bloque web" style="--r:1.5deg"><span class="chin"></span><h2>Desde cualquier web</h2><p>Selecciona un trozo de texto en cualquier página —un periódico, X, el BOE, tus apuntes en línea— y llévatelo a tu mesa.</p><div class="sel-demo"><span>…la tensión <mark>subió por encima del límite y las protecciones desconectaron las centrales</mark> una tras otra…</span><em>+ and also</em></div><a class="b dark" id="bmk" href="#" draggable="true">+ and also</a><span class="peq">Arrástralo a tu barra de marcadores. La extensión para Chrome llegará pronto.</span></section>
 <section class="in-bloque bolsillo" style="--r:-1.5deg"><span class="chin"></span><h2>Tu bolsillo</h2>${bo.length ? `<p>${bo.length} recortes guardados mientras navegabas.</p><div class="bo-lista">${bo.slice(0, 4).map((c, i) => `<button data-bo="${i}">${esc((c.t || '').slice(0, 90))}</button>`).join('')}</div>` : '<p>Aquí caen los recortes que te llevas mientras navegas. Luego los arrastras a una mesa.</p><div class="bo-vacio"><span></span><span></span><span></span></div>'}</section>
 <button class="in-bloque ejemplo" id="verej" style="--r:2deg"><span class="chin"></span>${phHTML('portada', '')}<span class="hm">Mira cómo funciona</span><b>Abre una mesa de ejemplo: el apagón del 28 de abril</b><i>Ver la mesa terminada</i></button>
@@ -918,7 +1003,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
     $('#arf').onchange = e => { const f = e.target.files[0]; if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
     const fa = $('#farr'); fa.ondragover = ev => { ev.preventDefault(); fa.classList.add('encima'); }; fa.ondragleave = () => fa.classList.remove('encima');
     fa.ondrop = ev => { ev.preventDefault(); fa.classList.remove('encima'); const t = ev.dataTransfer.getData('text'); const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if (t) cargar('nueva', { texto: t }); else if (f) cargar('nueva', { texto: 'Captura: ' + f.name, titulo: 'Tu captura: ' + f.name.replace(/\.[^.]+$/, '') }); };
-    I.querySelectorAll('[data-hoy]').forEach(b => b.onclick = () => { const h = HOY[+b.dataset.hoy]; cargar('nueva', { texto: h.t, titulo: h.t, foto: h.foto, de: h.m }); });
+    bindComps(I);
     I.querySelectorAll('[data-bo]').forEach(b => b.onclick = () => { const c = bo[+b.dataset.bo]; cargar('nueva', { texto: c.t, de: c.de }); });
     $('#verej').onclick = () => cargar('apagon');
     $('#estudiar').onclick = () => { $('#arr').value = 'Tema 4: la Revolución industrial'; $('#arr').focus(); toast('Escribe tu tema o sube una foto de tus apuntes y pulsa Empezar.'); };
@@ -946,7 +1031,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   });
   window.addEventListener('resize', () => { clearTimeout(ajusta.t); ajusta.t = setTimeout(ajusta, 80); });
   pinta();
-  const arranca = () => {
+  const arranca = () => { cinta();
     const qs = new URLSearchParams(location.search), t = qs.get('t');
     if (t) { history.replaceState(null, '', location.pathname); cargar('nueva', { texto: t, de: qs.get('de') ? 'De ' + qs.get('de').replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }); }
     else if (location.hash === '#ejemplo') cargar('apagon'); else inicio();
