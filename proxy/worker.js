@@ -135,6 +135,20 @@ async function atender(req, env) {
 <meta http-equiv="refresh" content="0;url=${escH(destino)}"></head><body style="font-family:system-ui;background:#F4F4F1;color:#111;padding:24px"><p><a href="${escH(destino)}">Abrir en and also</a></p><script>location.replace(${JSON.stringify(destino)})</script></body></html>`;
     return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
   }
+  // ---- público: «Tu noticia» publicada (página de solo lectura con vista previa) y su imagen ----
+  const mn = ruta.match(/^\/n\/([A-Za-z0-9]{6,16})$/), mni = ruta.match(/^\/ni\/([A-Za-z0-9]{6,16})$/);
+  if (req.method === 'GET' && mni) {
+    const b = kv ? await kv.get('ni:' + mni[1], 'arrayBuffer') : null;
+    if (!b) return new Response('', { status: 404 });
+    return new Response(b, { status: 200, headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*' } });
+  }
+  if (req.method === 'GET' && mn) {
+    const v = kv ? await kv.get('n:' + mn[1]) : null;
+    if (!v) return new Response(paginaNoticia(null), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    const o = JSON.parse(v);
+    if (new URL(req.url).searchParams.get('json') === '1') return new Response(JSON.stringify({ noticia: o.noticia, tema: o.tema, cuando: o.cuando }), { status: 200, headers: { ...cors, 'Access-Control-Allow-Origin': '*', 'content-type': 'application/json' } });
+    return new Response(paginaNoticia(o, new URL(req.url).origin + '/ni/' + mn[1], o.img), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=120' } });
+  }
   // ---- público: la pieza de ejemplo que se enseña en la portada ----
   if (req.method === 'GET' && ruta === '/ejemplo') {
     const id = kv ? await kv.get('ejemplo') : null;
@@ -302,6 +316,32 @@ async function atender(req, env) {
       await kv.put(kb, JSON.stringify(l));
       return json({ ok: true, recorte: r, total: l.length });
     }
+  }
+
+  // ---- «Tu noticia»: publicar (o actualizar), subir su imagen y despublicar; solo su dueño ----
+  if (req.method === 'POST' && (ruta === '/n' || ruta === '/n/borrar')) {
+    if (!kv) return sinKV();
+    let b = {}; const txt = await req.text(); if (txt.length > MAX_PIEZA) return err('grande', 'La noticia es demasiado grande.', 413);
+    try { b = JSON.parse(txt); } catch (e) { return err('peticion', 'No válido.', 400); }
+    const duenio = (await huella('autor:' + codigo)).slice(0, 24);
+    let id = /^[A-Za-z0-9]{6,16}$/.test(b.id || '') ? b.id : null, previo = id ? await kv.get('n:' + id) : null;
+    if (previo && JSON.parse(previo).duenio !== duenio) { id = null; previo = null; }
+    if (ruta === '/n/borrar') { if (previo) { await kv.delete('n:' + id); await kv.delete('ni:' + id); } return json({ ok: true }); }
+    const n = b.noticia;
+    if (!n || typeof n.titular !== 'string' || !Array.isArray(n.apartados)) return err('peticion', 'Noticia no válida.', 400);
+    id = id || nuevoId(10);
+    await kv.put('n:' + id, JSON.stringify({ noticia: n, tema: String(b.tema || '').slice(0, 120), duenio, cuando: new Date().toISOString(), img: previo ? JSON.parse(previo).img : false }), { expirationTtl: VIDA_PIEZA });
+    ESPERA(sumar(kv, 'e:' + hoy() + ':compartida'));
+    return json({ id, url: new URL(req.url).origin + '/n/' + id });
+  }
+  const mpi = ruta.match(/^\/ni\/([A-Za-z0-9]{6,16})$/);
+  if (req.method === 'PUT' && mpi) {
+    if (!kv) return sinKV();
+    const v = await kv.get('n:' + mpi[1]); if (!v) return err('no_existe', 'No existe.', 404);
+    const o = JSON.parse(v); if (o.duenio !== (await huella('autor:' + codigo)).slice(0, 24)) return err('codigo', 'No es tuya.', 403);
+    const bin = await req.arrayBuffer(); if (bin.byteLength > MAX_IMG || bin.byteLength < 100) return err('grande', 'Imagen no válida.', 413);
+    await kv.put('ni:' + mpi[1], bin, { expirationTtl: VIDA_PIEZA }); o.img = true; await kv.put('n:' + mpi[1], JSON.stringify(o), { expirationTtl: VIDA_PIEZA });
+    return json({ ok: true });
   }
 
   // ---- memoria de respuestas por huella del mensaje ----
@@ -675,4 +715,45 @@ async function metaDe(url) {
     if (o.img && !/^https?:/.test(o.img)) { try { o.img = new URL(o.img, url).href; } catch (e) { o.img = ''; } }
   } catch (e) {}
   return o;
+}
+
+// ---------- página pública de «Tu noticia» ----------
+function paginaNoticia(o, imgUrl, conImg) {
+  const app = 'https://andalso.news/';
+  if (!o) return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>and also</title><body style="font-family:system-ui;padding:40px;background:#EEF1F6;color:#141A26"><p>Esta noticia ya no está publicada.</p><p><a href="${app}">Ir a and also</a></p></body></html>`;
+  const n = o.noticia, fu = Array.isArray(n.fuentes) ? n.fuentes : [];
+  const cita = c => (Array.isArray(c) ? c : []).filter(x => fu.some(f => f.n === x)).map(x => `<a class="ci" href="#f${x}">${x}</a>`).join('');
+  const desc = String(n.entradilla || '').slice(0, 220);
+  const cuerpo = (n.apartados || []).map(a => `<section><h2>${escH(a.titulo)}</h2>${(a.parrafos || []).map(p => `<p>${escH(p.texto)}${cita(p.citas)}</p>`).join('')}</section>`).join('');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escH(n.titular)} · and also</title><meta name="description" content="${escH(desc)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="and also"><meta property="og:title" content="${escH(n.titular)}"><meta property="og:description" content="${escH(desc)}">
+${conImg ? `<meta property="og:image" content="${escH(imgUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+<style>
+@font-face{font-family:'Instrument Sans';src:url(${app}fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(${app}fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--ink:#141A26;--grey:#5B6475;--paper:#EEF1F6;--line:#D5DBE5;--acc:#B7791F}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:18px 20px}
+.logo{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}.logo b{background:linear-gradient(transparent 55%,#F5C451 55%)}
+.top a.c{font-size:14px;font-weight:600;color:var(--ink)}
+article{max-width:760px;margin:0 auto 40px;background:#fff;border-radius:20px;padding:36px 40px 40px;box-shadow:0 20px 50px -30px rgba(20,26,38,.35)}
+.de{font-size:13px;color:var(--grey);letter-spacing:.02em;text-transform:uppercase;font-weight:600}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.015em;margin:10px 0 14px}
+.ent{font-family:'Newsreader',Georgia,serif;font-size:21px;line-height:1.45;color:#2B3343;margin:0 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:28px 0 8px;color:var(--grey)}
+p{font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.6;margin:0 0 14px}
+.ci{display:inline-block;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:700;color:var(--acc);text-decoration:none;vertical-align:super;margin-left:2px}
+.ns{background:#F6F2E8;border-radius:12px;padding:14px 18px;margin-top:26px}.ns h2{margin-top:0}.ns li{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.5}
+ol.fu{font-size:14.5px;line-height:1.5;color:var(--grey);padding-left:22px}ol.fu a{color:var(--ink)}
+.cta{max-width:760px;margin:0 auto 60px;padding:0 20px;text-align:center}.cta a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:12px}
+.cta p{font-family:'Instrument Sans',sans-serif;font-size:15px;color:var(--grey)}
+@media (max-width:640px){article{border-radius:0;padding:24px 18px 28px}p{font-size:18px}.ent{font-size:19px}}
+</style></head><body>
+<div class="top"><a class="logo" href="${app}">and <b>also</b></a><a class="c" href="${app}">Compón el tuyo</a></div>
+<article><div class="de">${escH(o.tema || 'Tema')} · compuesto en and also</div><h1>${escH(n.titular)}</h1>${n.entradilla ? `<p class="ent">${escH(n.entradilla)}</p>` : ''}${cuerpo}
+${(n.nosabe || []).length ? `<div class="ns"><h2>Lo que no se sabe</h2><ul>${n.nosabe.map(x => `<li>${escH(x)}</li>`).join('')}</ul></div>` : ''}
+${fu.length ? `<h2>Fuentes</h2><ol class="fu">${fu.map(f => `<li id="f${f.n}">${escH(f.t || f.u)}${f.u ? ` · <a href="${escH(f.u)}" rel="noopener nofollow" target="_blank">${escH(String(f.u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}</li>`).join('')}</ol>` : ''}</article>
+<div class="cta"><p>Esto lo ha compuesto una persona en and also, pieza a pieza y con sus fuentes.</p><a href="${app}">Compón tu propia información</a></div>
+</body></html>`;
 }

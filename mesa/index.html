@@ -1161,6 +1161,43 @@ textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96p
 .cta-captcha{min-height:65px}
 #velo{position:absolute;inset:0;background:rgba(20,26,38,.28);z-index:14;opacity:0;pointer-events:none;transition:opacity .28s ease}
 #velo.on{opacity:1;pointer-events:auto}
+.tn-modo{padding-bottom:80px}
+.tn-vacia{max-width:640px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tn-vacia h2{font-family:'Newsreader',Georgia,serif;font-size:30px;font-weight:600;margin:0}.tn-vacia p{color:var(--grey);line-height:1.55;margin:0 0 8px}
+.tn{max-width:820px;margin:0 auto}
+.tn-barra{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;background:linear-gradient(var(--paper) 80%,transparent)}
+.tn-pub{font-size:13.5px;color:var(--grey);margin-left:auto}
+.tn-l{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tn-aviso{background:#F6F2E8;border-radius:10px;padding:10px 14px;font-size:14.5px}
+.tn-art{background:#fff;border-radius:20px;padding:40px 48px;box-shadow:0 20px 50px -34px rgba(20,26,38,.4);margin-top:8px}
+.tn-art [contenteditable]{outline:none;border-radius:6px;transition:background .15s}
+.tn-art [contenteditable]:hover{background:rgba(245,196,81,.12)}.tn-art [contenteditable]:focus{background:rgba(245,196,81,.2)}
+.tn-tit{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:44px;line-height:1.08;letter-spacing:-.015em;margin:0 0 14px}
+.tn-ent{font-family:'Newsreader',Georgia,serif;font-size:21px;line-height:1.45;color:#2B3343;margin:0 0 10px}
+.tn-sec-cab{display:flex;align-items:center;gap:8px;margin:28px 0 8px}
+.tn-sec h2,.tn-ns h2,.tn-fh{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey);margin:0}
+.tn-ord{display:flex;gap:2px;opacity:0;transition:opacity .15s}.tn-sec:hover .tn-ord{opacity:1}
+.tn-ord button{border:0;background:rgba(20,26,38,.06);border-radius:6px;width:28px;height:28px;cursor:pointer}
+.tn-p{position:relative}.tn-p p{font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.6;margin:0 0 14px;padding-right:30px}
+.tn-x{position:absolute;right:0;top:2px;border:0;background:none;color:var(--grey);font-size:20px;width:28px;height:28px;border-radius:6px;cursor:pointer;opacity:0;transition:opacity .15s}
+.tn-p:hover .tn-x,.tn-x:focus-visible{opacity:1}.tn-x:hover{background:rgba(160,60,40,.1);color:#8C3A28}
+@media (hover:none){.tn-x,.tn-ord{opacity:.6}}
+.tn-ci{display:inline-block;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:700;color:#B7791F;text-decoration:none;vertical-align:super;margin-left:2px}
+.tn-ns{background:#F6F2E8;border-radius:12px;padding:14px 18px;margin-top:26px}.tn-ns li{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.5}
+.tn-fh{margin-top:26px!important}.tn-fu{font-size:14.5px;line-height:1.55;color:var(--grey);padding-left:22px}.tn-fu a{color:var(--ink)}
+.tn-pie{font-size:13.5px;color:var(--grey);text-align:center;margin-top:16px}
+@media (max-width:760px){.tn-art{padding:22px 18px;border-radius:14px}.tn-tit{font-size:32px}.tn-ent{font-size:19px}.tn-p p{font-size:18px}.tn-barra{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}.tn-barra .b{flex:none}}
+.tn-card{position:fixed;left:-99999px;top:0;box-sizing:border-box;padding:84px 80px;background:#141A26;color:#fff;display:flex;flex-direction:column;gap:28px;font-family:'Instrument Sans',sans-serif}
+.tn-card-og{padding:64px 72px;justify-content:center}
+.tn-card-de{font-size:26px;font-weight:600;color:#F5C451;letter-spacing:.02em}
+.tn-card-tit{font-family:'Newsreader',Georgia,serif;font-size:72px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
+.tn-card-og .tn-card-tit{font-size:60px}
+.tn-card-ent{font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1.35;color:#D5DBE5}
+.tn-card-k{font-size:27px;line-height:1.4;color:#E9EDF3;border-left:4px solid #F5C451;padding-left:22px}
+.tn-card{justify-content:center;padding-bottom:150px}
+.tn-card-pie{position:absolute;left:80px;right:80px;bottom:70px;display:flex;justify-content:space-between;align-items:baseline;font-size:24px;color:#9AA3B5}
+.tn-card-pie b{font-size:34px;color:#fff}.tn-card-pie i{font-style:normal;background:linear-gradient(transparent 55%,rgba(245,196,81,.55) 55%)}
+@media print{body.imprime-noticia *{visibility:hidden}body.imprime-noticia #tnArt,body.imprime-noticia #tnArt *{visibility:visible}body.imprime-noticia #tnArt{position:absolute;left:0;top:0;width:100%;box-shadow:none;padding:0}body.imprime-noticia .tn-x,body.imprime-noticia .tn-ord{display:none}}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -3147,7 +3184,7 @@ const ICV = {
   chat: '<svg class="ic" viewBox="0 0 20 20"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3A1.5 1.5 0 0 1 4 11.5z"/></svg>',
   fondo: '<svg class="ic" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>'
 };
-const VISTAS_D = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto']];
+const VISTAS_D = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['noticia', 'Tu noticia']];
 function construye() {
   R = document.createElement('div'); R.id = 'dx'; R.dataset.fondo = 'mesa';
   R.innerHTML = `<header class="dx-cab">
@@ -4631,7 +4668,7 @@ ${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usa
   }
   // ---------- vistas dentro del tema: cada una muestra relaciones y abre preguntas ----------
   let vistaComp = 'apartados';
-  const VISTAS = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto']];
+  const VISTAS = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['noticia', 'Tu noticia']];
   const firma = t => t.bloques.map(b => b.id).join(',');
   async function analizaTema(t) {
     if (!conIA() || t.bloques.length < 2 || t.analizando) return;
@@ -4655,6 +4692,123 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     } catch (e) { t.analisisFalla = firma(t); toast('No he podido analizar las relaciones ahora. Cambia de vista para reintentar.'); }
     t.analizando = false; guardaTemas(); pintaTema();
   }
+  // ---------- «Tu noticia»: el resultado final del tema, redactado con tus piezas, editable y para compartir ----------
+  // t.noticia = { firma, titular, entradilla, apartados:[{titulo, parrafos:[{texto, citas:[n]}]}], nosabe:[], fuentes:[{n,t,u}], editada, pub:{id,url} }
+  let redactando = false;
+  function fuentesTema(t) {
+    const L = [], ve = new Map();
+    const pon = (tit, u) => { u = /^https?:\/\//.test(u || '') ? u : ''; const k = u || tit; if (!k || ve.has(k)) return ve.get(k); const n = L.length + 1; L.push({ n, t: tit || u, u }); ve.set(k, n); return n; };
+    t.bloques.forEach(b => { (b.fuentes || []).forEach(f => pon(f.t, f.u)); (b.puntos || []).forEach(x => pon(x.fuente, x.url)); });
+    return L;
+  }
+  async function redactaNoticia(t) {
+    if (!conIA()) { activaIA(() => redactaNoticia(t)); return; }
+    if (redactando) return;
+    if (t.noticia && t.noticia.editada && !confirm('Has editado tu noticia. ¿Redactarla otra vez desde las piezas? Perderás tus cambios.')) return;
+    redactando = true; pintaTema();
+    const fu = fuentesTema(t), secs = secsDe(t);
+    const piezas = secs.map(([k, n]) => { const bs = t.bloques.filter(b => b.sec === k); return bs.length ? `## ${n}\n` + bs.map(b => `- ${b.titulo}: ${b.texto || ''}${(b.puntos || []).map(x => ` · ${x.texto}${x.url ? ' [' + (fu.find(f => f.u === x.url) || {}).n + ']' : ''}`).join('')}${(b.fuentes || []).map(f => ' [' + (fu.find(z => (z.u || z.t) === (f.u || f.t)) || {}).n + ']').join('')}`).join('\n') : ''; }).filter(Boolean).join('\n');
+    try {
+      let r = await pideIA(`Tema: «${t.titulo}». Con SOLO estas piezas que ha reunido la persona (no añadas nada que no esté aquí), redacta su noticia: clara, neutral, en castellano de España, frases cortas, sin opinión.
+Piezas por apartados (entre corchetes, el número de la fuente):
+${piezas}
+
+Fuentes numeradas:
+${fu.map(f => `[${f.n}] ${f.t}${f.u ? ' ' + f.u : ''}`).join('\n') || '(ninguna)'}
+
+Devuelve:
+- «titular»: máx. 14 palabras, informativo, sin adjetivos de valor.
+- «entradilla»: 1–2 frases con lo esencial.
+- «apartados»: en el orden que mejor se entienda, cada uno con «titulo» (2–5 palabras) y «parrafos» (1–3), cada párrafo con «texto» (máx. 60 palabras) y «citas» (los números de las fuentes que lo sostienen; vacío si no tiene).
+- «nosabe»: 1–3 cosas que aún no se saben, si las piezas lo dejan ver.
+Si las partes discrepan, recoge a cada una con su fuente.
+<json>{"titular":"","entradilla":"","apartados":[{"titulo":"","parrafos":[{"texto":"","citas":[1]}]}],"nosabe":[""]}</json>`, 0, 4000);
+      r = limpiaTxt(r);
+      const valida = n => fu.some(f => f.n === n);
+      t.noticia = { firma: firma(t), titular: String(r.titular || t.titulo || ''), entradilla: String(r.entradilla || ''), apartados: (r.apartados || []).filter(a => a && Array.isArray(a.parrafos)).map(a => ({ titulo: String(a.titulo || ''), parrafos: a.parrafos.filter(p => p && p.texto).map(p => ({ texto: String(p.texto), citas: (p.citas || []).map(Number).filter(valida) })) })), nosabe: (r.nosabe || []).filter(Boolean).map(String), fuentes: fu, editada: false, pub: t.noticia && t.noticia.pub };
+      guardaTemas();
+    } catch (e) { toast('No he podido redactar tu noticia: ' + e.message); }
+    redactando = false; pintaTema();
+  }
+  function noticiaHTML(t) {
+    const n = t.noticia;
+    if (!t.bloques.length) return `<div class="tn-vacia"><h2>Tu noticia sale de tus piezas</h2><p>Primero investiga y añade piezas a tu composición. Con ellas, la IA redacta tu noticia con cada dato citado, y tú la editas y la compartes.</p></div>`;
+    if (redactando) return `<div class="tn-vacia"><span class="ia-punto"></span><h2>Redactando tu noticia con tus ${t.bloques.length} piezas…</h2><p>Solo con lo que has reunido y sus fuentes.</p></div>`;
+    if (!n) return `<div class="tn-vacia"><h2>Compón tu noticia</h2><p>La IA redacta, solo con tus ${t.bloques.length} piezas y sus fuentes, una noticia completa: titular, entradilla, el cuerpo con cada dato citado y lo que aún no se sabe. Luego la editas a tu manera y la compartes.</p><button class="b dark" data-tnredacta>Redactar mi noticia</button></div>`;
+    const viejo = n.firma !== firma(t), cita = c => (c || []).map(x => `<a class="tn-ci" href="#tnf${x}" data-irsec="tnf${x}" contenteditable="false">${x}</a>`).join('');
+    return `<div class="tn">
+<div class="tn-barra" role="toolbar" aria-label="Compartir tu noticia">
+  <button class="b dark peq" data-tnsh="enlace">${n.pub ? 'Copiar enlace' : 'Publicar enlace'}</button>
+  <button class="b peq" data-tnsh="whatsapp">WhatsApp</button><button class="b peq" data-tnsh="x">X</button>${navigator.share ? '<button class="b peq" data-tnsh="nativo">Compartir…</button>' : ''}
+  <button class="b peq" data-tnsh="img-v">Imagen vertical</button><button class="b peq" data-tnsh="img-c">Imagen cuadrada</button>
+  <button class="b peq quiet" data-tnsh="copiar">Copiar texto</button><button class="b peq quiet" data-tnsh="pdf">PDF</button>
+  ${n.pub ? `<span class="tn-pub">Publicada · <a href="${esc(n.pub.url)}" target="_blank" rel="noopener">ver</a> · <button class="tn-l" data-tnsh="despublicar">despublicar</button></span>` : ''}
+</div>
+${viejo ? `<p class="tn-aviso">Has cambiado piezas desde que se redactó. <button class="tn-l" data-tnredacta>Volver a redactar</button></p>` : ''}
+<article class="tn-art" id="tnArt">
+  <h1 class="tn-tit" contenteditable="true" spellcheck="true" data-tn="titular">${esc(n.titular)}</h1>
+  <p class="tn-ent" contenteditable="true" spellcheck="true" data-tn="entradilla">${esc(n.entradilla)}</p>
+  ${n.apartados.map((a, i) => `<section class="tn-sec"><div class="tn-sec-cab"><h2 contenteditable="true" spellcheck="true" data-tn="a${i}">${esc(a.titulo)}</h2><span class="tn-ord">${i ? `<button data-tnsube="${i}" aria-label="Subir apartado">↑</button>` : ''}${i < n.apartados.length - 1 ? `<button data-tnbaja="${i}" aria-label="Bajar apartado">↓</button>` : ''}</span></div>
+  ${a.parrafos.map((p, j) => `<div class="tn-p"><p><span contenteditable="true" spellcheck="true" data-tn="p${i}-${j}">${esc(p.texto)}</span>${cita(p.citas)}</p><button class="tn-x" data-tnquita="${i}-${j}" aria-label="Quitar este párrafo" title="Quitar este párrafo">×</button></div>`).join('')}</section>`).join('')}
+  ${n.nosabe.length ? `<div class="tn-ns"><h2>Lo que no se sabe</h2><ul>${n.nosabe.map((x, k) => `<li contenteditable="true" spellcheck="true" data-tn="ns${k}">${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  ${n.fuentes.length ? `<h2 class="tn-fh">Fuentes</h2><ol class="tn-fu">${n.fuentes.map(f => `<li id="tnf${f.n}">${esc(f.t)}${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}</li>`).join('')}</ol>` : ''}
+</article>
+<p class="tn-pie">Se guarda sola mientras editas. <button class="tn-l" data-tnredacta>Redactar de nuevo desde las piezas</button></p>
+</div>`;
+  }
+  function bindNoticia(V, t) {
+    V.querySelectorAll('[data-tnredacta]').forEach(b => b.onclick = () => redactaNoticia(t));
+    const n = t.noticia; if (!n) return;
+    V.querySelectorAll('[data-tn]').forEach(el => el.addEventListener('input', () => {
+      const k = el.dataset.tn, v = el.innerText.replace(/\s+/g, ' ').trim();
+      if (k === 'titular' || k === 'entradilla') n[k] = v; else if (k[0] === 'a') n.apartados[+k.slice(1)].titulo = v;
+      else if (k[0] === 'p') { const [i, j] = k.slice(1).split('-').map(Number); n.apartados[i].parrafos[j].texto = v; } else if (k.startsWith('ns')) n.nosabe[+k.slice(2)] = v;
+      n.editada = true; clearTimeout(bindNoticia.t); bindNoticia.t = setTimeout(guardaTemas, 600);
+    }));
+    V.querySelectorAll('[data-tn]').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); el.blur(); } }));
+    V.querySelectorAll('[data-tnquita]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.tnquita.split('-').map(Number); n.apartados[i].parrafos.splice(j, 1); if (!n.apartados[i].parrafos.length) n.apartados.splice(i, 1); n.editada = true; guardaTemas(); pintaTema(); });
+    const mueve = (i, d) => { const a = n.apartados; [a[i], a[i + d]] = [a[i + d], a[i]]; n.editada = true; guardaTemas(); pintaTema(); };
+    V.querySelectorAll('[data-tnsube]').forEach(b => b.onclick = () => mueve(+b.dataset.tnsube, -1));
+    V.querySelectorAll('[data-tnbaja]').forEach(b => b.onclick = () => mueve(+b.dataset.tnbaja, 1));
+    V.querySelectorAll('[data-tnsh]').forEach(b => b.onclick = () => compartirNoticia(t, b.dataset.tnsh, b));
+  }
+  const textoNoticia = n => [n.titular, '', n.entradilla, '', ...n.apartados.flatMap(a => [a.titulo.toUpperCase(), ...a.parrafos.map(p => p.texto + (p.citas.length ? ' [' + p.citas.join('][') + ']' : '')), '']), ...(n.nosabe.length ? ['LO QUE NO SE SABE', ...n.nosabe.map(x => '· ' + x), ''] : []), ...(n.fuentes.length ? ['FUENTES', ...n.fuentes.map(f => `[${f.n}] ${f.t}${f.u ? ' ' + f.u : ''}`)] : [])].join('\n');
+  async function publicaNoticia(t) {
+    const n = t.noticia;
+    if (!conIA()) { activaIA(() => compartirNoticia(t, 'enlace')); return null; }
+    if (!n.pub && !confirm('Vas a publicar tu noticia en una página pública de and also: la podrá leer cualquiera que tenga el enlace. Puedes despublicarla cuando quieras. ¿Seguimos?')) return null;
+    const r = await fetch(API + '/n', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id: n.pub && n.pub.id, tema: t.titulo, noticia: { titular: n.titular, entradilla: n.entradilla, apartados: n.apartados, nosabe: n.nosabe, fuentes: n.fuentes } }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.id) throw new Error((j.error && j.error.message) || 'no se ha podido publicar');
+    n.pub = { id: j.id, url: j.url, cuando: new Date().toISOString() }; guardaTemas();
+    imagenNoticia(t, 'og').then(bl => bl && fetch(API + '/ni/' + j.id, { method: 'PUT', headers: { 'x-andalso-codigo': codigo(), 'content-type': 'image/jpeg' }, body: bl })).catch(() => {});
+    return n.pub.url;
+  }
+  // tarjeta de la noticia como imagen: «v» 1080x1350 (stories), «c» 1080x1080, «og» 1200x630 (vista previa del enlace)
+  async function imagenNoticia(t, tipo) {
+    const n = t.noticia, tam = { v: [1080, 1350], c: [1080, 1080], og: [1200, 630] }[tipo];
+    if (!window.html2canvas) await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = '../vendor/html2canvas.min.js'; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+    const claves = n.apartados.map(a => a.parrafos[0] && a.parrafos[0].texto).filter(Boolean).slice(0, tipo === 'og' ? 0 : tipo === 'c' ? 2 : 3);
+    const d = document.createElement('div'); d.className = 'tn-card tn-card-' + tipo; d.style.width = tam[0] + 'px'; d.style.height = tam[1] + 'px';
+    d.innerHTML = `<div class="tn-card-de">${esc(t.titulo || 'Tu tema')}</div><div class="tn-card-tit">${esc(n.titular)}</div>${tipo !== 'og' ? `<div class="tn-card-ent">${esc(n.entradilla)}</div>${claves.map(c => `<div class="tn-card-k">${esc(c.length > 150 ? c.slice(0, 147) + '…' : c)}</div>`).join('')}` : ''}<div class="tn-card-pie"><b>and <i>also</i></b><span>${n.fuentes.length} fuentes · compuesto pieza a pieza</span></div>`;
+    document.body.appendChild(d);
+    try { const cv = await window.html2canvas(d, { scale: 1, backgroundColor: null, logging: false }); return await new Promise(ok => cv.toBlob(ok, tipo === 'og' ? 'image/jpeg' : 'image/png', .88)); }
+    finally { d.remove(); }
+  }
+  async function compartirNoticia(t, modo, btn) {
+    const n = t.noticia; if (!n) return;
+    try {
+      if (modo === 'copiar') { await navigator.clipboard.writeText(textoNoticia(n)); toast('Texto copiado, con sus fuentes.'); return; }
+      if (modo === 'pdf') { document.body.classList.add('imprime-noticia'); setTimeout(() => { window.print(); document.body.classList.remove('imprime-noticia'); }, 50); return; }
+      if (modo === 'img-v' || modo === 'img-c') { if (btn) btn.disabled = true; const bl = await imagenNoticia(t, modo === 'img-v' ? 'v' : 'c'); if (btn) btn.disabled = false; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = (n.titular || 'mi-noticia').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').slice(0, 50) + (modo === 'img-v' ? '-vertical' : '-cuadrada') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Imagen descargada.'); return; }
+      if (modo === 'despublicar') { if (!confirm('¿Despublicar? El enlace dejará de funcionar.')) return; await fetch(API + '/n/borrar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id: n.pub.id }) }); n.pub = null; guardaTemas(); pintaTema(); toast('Despublicada.'); return; }
+      const url = n.pub && !n.editada ? n.pub.url : await publicaNoticia(t); if (!url) return; n.editada = false; guardaTemas();
+      const txt = n.titular + (n.entradilla ? '. ' + n.entradilla : '');
+      if (modo === 'enlace') { await navigator.clipboard.writeText(url).catch(() => {}); toast('Enlace copiado: ' + url.replace(/^https:\/\//, '')); pintaTema(); return; }
+      if (modo === 'whatsapp') { open('https://wa.me/?text=' + encodeURIComponent(txt + '\n' + url), '_blank', 'noopener'); pintaTema(); return; }
+      if (modo === 'x') { open('https://x.com/intent/post?text=' + encodeURIComponent(n.titular) + '&url=' + encodeURIComponent(url), '_blank', 'noopener'); pintaTema(); return; }
+      if (modo === 'nativo') { await navigator.share({ title: n.titular, text: txt, url }).catch(() => {}); pintaTema(); return; }
+    } catch (e) { if (btn) btn.disabled = false; toast('No se ha podido: ' + e.message); }
+  }
   // ---------- paneles del tema (Conexiones, Tiempo, Causa y efecto): ver andalsoDash() más arriba ----------
   // el panel de la derecha (Investigar / Tus fuentes) se puede cerrar en todas las vistas; cerrado, el chat sube encima al preguntar.
   // Empieza cerrado para dejar todo el ancho a la composición; en los paneles se abre con su propio botón de chat.
@@ -4662,7 +4816,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
   let dxAncho = lsBool('aa_dash_ancho', true), apCerrado = lsBool('aa_ap_cerrado', true), dxChat = false;
   const panCerrado = () => !movil && (esDash() ? dxAncho : apCerrado);
   function ponPanel(cerrar) { if (esDash()) { dxAncho = cerrar; try { localStorage.setItem('aa_dash_ancho', JSON.stringify(cerrar)); } catch (e) {} } else { apCerrado = cerrar; try { localStorage.setItem('aa_ap_cerrado', JSON.stringify(cerrar)); } catch (e) {} } dxChat = false; ajustaTv(); }
-  const esDash = () => vistaComp !== 'apartados';
+  const esDash = () => vistaComp !== 'apartados' && vistaComp !== 'noticia';
   const D = window.andalsoDash({
     tema: () => tema(),
     guarda: () => { const t = tema(); if (t) t.actualizado = new Date().toISOString(); guardaTemas(); },
@@ -4712,12 +4866,12 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     const ver = `<div class="tv-vistas" role="tablist" aria-label="Cómo ver tu composición">${VISTAS.map(([k, n]) => `<button role="tab" data-vista2="${k}" aria-selected="${vistaComp === k}">${n}</button>`).join('')}</div><div hidden><span>Ver como</span>${[['libre', 'Corcho'], ['tiempo', 'Tiempo'], ['causa', 'Causa'], ['sabes', 'Lo que sabes']].map(([k, n]) => `<button data-vercomo="${k}" ${t.bloques.length < 2 ? 'disabled title="Añade al menos dos piezas"' : ''}>${n}</button>`).join('')}</div>`;
     const bloqueHTML = b => { const ab = abiertos.has(b.id), fuentes = (b.puntos || []).filter(p => p.url || p.fuente); return `<article class="tv-b${ab ? ' ab' : ''}${b.foto ? ' cf' : ''}" data-bid="${b.id}">${b.foto ? phHTML(b.foto, '') : ''}<div class="tv-b-in"><div class="tv-b-cab"><b contenteditable="true" spellcheck="false" data-edt="${b.id}">${esc(b.titulo)}</b></div><p>${esc(b.texto)}</p>${(b.rel || []).map(r => byId(r.con) ? `<div class="tv-rel"><i>${esc(REL[r.tipo] || r.tipo)}</i> «${esc(byId(r.con).titulo)}»</div>` : '').join('')}${b.relProp && byId(b.relProp.con) ? `<div class="tv-relp"><span>La IA cree que esto <b>${esc(REL[b.relProp.tipo])}</b> «${esc(byId(b.relProp.con).titulo)}»${b.relProp.porque ? ': ' + esc(b.relProp.porque) : ''}</span><span class="tv-relp-acc"><button class="b dark" data-relok="${b.id}">Sí, relacionar</button><select data-reltipo="${b.id}" aria-label="Otro tipo de relación">${Object.keys(REL).map(k2 => `<option value="${k2}" ${k2 === b.relProp.tipo ? 'selected' : ''}>${REL[k2]}</option>`).join('')}</select><button class="lnk" data-relno="${b.id}">No</button></span></div>` : ''}${ab ? `${fuentes.length ? `<ul>${fuentes.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>` : ''}${b.foto ? credHTML(b.foto) : ''}<div class="tv-b-pie"><label>Apartado <select data-mover="${b.id}">${secs.map(([k2, n2]) => `<option value="${k2}" ${k2 === b.sec ? 'selected' : ''}>${esc(n2)}</option>`).join('')}</select></label><button class="lnk" data-quitab="${b.id}">Quitar</button></div>` : ''}<button class="tv-mas" data-abre="${b.id}">${ab ? 'Menos' : `Fuentes y detalles${fuentes.length ? ' (' + fuentes.length + ')' : ''}`}</button></div></article>`; };
     const dash = esDash();
-    const comp = dash ? `<div class="tv-comp dx-modo"><div class="vx" id="vxSlot"></div></div>` : `<div class="tv-comp">
+    const comp = dash ? `<div class="tv-comp dx-modo"><div class="vx" id="vxSlot"></div></div>` : vistaComp === 'noticia' ? `<div class="tv-comp tn-modo">${ver}${noticiaHTML(t)}</div>` : `<div class="tv-comp">
 <header class="tv-cab${fotoT ? ' cf' : ''}">${fotoT ? phHTML(fotoT, '') : ''}<div class="tv-cab-in"><span class="tv-m">${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}<span>${t.bloques.length} ${t.bloques.length === 1 ? 'pieza' : 'piezas'}</span><span>${c} de ${secs.length} apartados</span></span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div></header>
 <div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" data-irsec="sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
 ${ver}
 ${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}" style="--sc:var(--s${Math.max(0, secs.findIndex(x => x[0] === k)) % 7})"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
-${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
+${vacias.length && t.secciones ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
 </div>`;
     const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando" data-estado="${h.id}" aria-live="polite"><span class="ia-punto"></span><span class="tv-est">${esc(h.estado || 'Pensando por dónde empezar…')}</span><span class="tv-de">${(h.de || []).map(x => `<i>${esc(x)}</i>`).join('')}</span></div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>${dash && t.bloques.some(b => b.id === h.anadido) ? ` <button class="lnk" data-vermapa="${h.anadido}">Ver en el mapa</button>` : ''}` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir ${dash ? 'al mapa' : 'a'} «${esc((secs.find(s => s[0] === secDef(t, h)) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
     const inv = `<div class="tv-inv">
@@ -4732,6 +4886,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     document.body.classList.toggle('dx-lleno-on', dash && movil && vistaTema === 'componer'); // por encima de la cinta y las barras de la app
     bindTema(V); pinta();
     if (dash) { montaDash(); analizaTema(t); }
+    if (vistaComp === 'noticia') bindNoticia(V, t);
   }
   function bindTema(V) {
     const t = tema();
