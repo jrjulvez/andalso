@@ -4441,6 +4441,8 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   pinta();
   const arranca = () => { cinta();
     const qs = new URLSearchParams(location.search), t = qs.get('t');
+    if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { try { localStorage.setItem('aa_codigo', qs.get('c')); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
+    if (qs.get('ia') === '1') { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
     if (t || qs.get('u') || qs.get('url')) { location.replace('guardar/' + location.search); return; }
     cargaTemas(); cargaBolsillo(); const mt0 = location.hash.match(/^#tema-(.+)$/);
     if (mt0 && temas.some(x => x.id === mt0[1])) { abreTema(mt0[1]); return; }

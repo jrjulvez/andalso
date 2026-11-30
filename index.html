@@ -8,7 +8,7 @@
 <title>and also</title>
 <script>
 /* Al abrir andalso.news se entra directo a la mesa. La app anterior sigue en /?app=1 y atiende los enlaces que traen contenido (?t=, ?go=, ?c=). */
-(function(){var q=location.search;if(!/[?&](app|c)=/.test(q))location.replace('mesa/'+q+location.hash);})();
+(function(){var q=location.search,m=q.match(/[?&]c=([A-Za-z0-9_-]{6,64})/);if(m&&!/[?&]app=/.test(q)){try{localStorage.setItem('aa_codigo',m[1]);}catch(e){}location.replace('mesa/?ia=1'+location.hash);return;}if(!/[?&](app|c)=/.test(q))location.replace('mesa/'+q+location.hash);})();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
