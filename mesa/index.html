@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>and also · la mesa (maqueta)</title>
+<title>and also</title>
 <link rel="icon" href="../icons/icon-192.png">
 <style>
 /* ===== andalso · piel 2026 ===== */
@@ -960,6 +960,136 @@ body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
   .isla-nm b{font-size:17px}.isla.mayor .isla-nm b{font-size:22px}
   .tv-tit{font-size:32px}
 }
+/* ===================== acabado: tokens consolidados y última capa de piel =====================
+   Esta capa manda sobre las anteriores. Solo toca piel (color, tipo, bordes, radios, sombras,
+   estados); no cambia posiciones ni tamaños de los cajones. */
+:root{
+  /* color */
+  --line-2:#C3CAD5;        /* borde al pasar por encima y de campos */
+  --ok:#2F7D50;            /* «IA conectada», «Añadido» */
+  --error:#A8352B;         /* solo errores */
+  --velo:rgba(20,26,38,.36);
+  /* tipografía: una escala, no tamaños sueltos */
+  --t-xs:12px;--t-s:13.5px;--t-m:15px;--t-l:17px;--t-xl:20px;--t-2xl:24px;
+  /* radios por jerarquía */
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:20px;
+  /* sombras: una pequeña para lo que se toca y dos hondas para lo que flota */
+  --sombra-1:0 1px 2px rgba(20,26,38,.06),0 2px 6px -2px rgba(20,26,38,.08);
+  --cajon:-28px 0 60px -32px rgba(20,26,38,.5);
+  --foco:0 0 0 3px rgba(255,224,122,.95);
+  --tap:44px;
+  --ic-enc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4'/%3E%3C/svg%3E");
+}
+/* foco visible y coherente */
+.isla:focus-visible .isla-disco{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--ink),0 34px 60px -26px rgba(20,26,38,.6)}
+.rec3 .b:focus-visible,.c3-zoom button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- islas sin foto: tinta suave del color del tema, sin degradados ---- */
+.isla-disco{background:color-mix(in srgb,var(--sc) 13%,#fff)}
+.isla-ini{color:color-mix(in srgb,var(--sc) 62%,var(--ink));font-weight:600;font-stretch:88%}
+.isla.sug .isla-disco{background:rgba(255,255,255,.82);border:1.5px dashed var(--line-2)}
+.isla.sug .isla-ini .ic{stroke:var(--grey);background:none}
+.isla.sug:hover .isla-disco{border-color:var(--grey);box-shadow:0 0 0 6px #fff,0 30px 50px -28px rgba(20,26,38,.45)}
+.isla-enc{font-weight:600;box-shadow:0 8px 18px -10px rgba(20,26,38,.45)}
+.isla.ej .isla-nm>span:nth-child(2){color:var(--grey);font-weight:500}
+
+/* ---- botones: estados que se notan sin gritar ---- */
+.b{transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.b:hover{border-color:var(--line-2);background:#F8F9FB}
+.b:active{transform:translateY(1px)}
+.b.dark:hover{background:#273049;border-color:#273049}
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;cursor:default;transform:none}
+.b.peq{border-radius:var(--r-s)}
+.c3-zoom button:hover{background:#fff;border-color:var(--line-2)}
+.c3-zoom button{width:auto;min-width:44px}
+.c3-zoom .enc{padding:0 12px}
+
+/* ---- campos y desplegables ---- */
+.campo{display:block;width:100%;min-height:48px;border:1px solid var(--line-2);border-radius:var(--r-m);background:#fff;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96px}
+.campo::placeholder{color:#6E7482}
+.campo:focus{outline:none;border-color:var(--ink);box-shadow:var(--foco)}
+.form-v{display:flex;flex-direction:column;gap:10px}
+.tv-b-cab select,.tv-r-acc select,.tv-relp select{-webkit-appearance:none;appearance:none;min-height:36px;max-width:190px;border:1px solid var(--line-2);border-radius:var(--r-s);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23586174' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/16px;padding:0 30px 0 10px;font-family:var(--sans);font-size:var(--t-s);font-weight:500;color:var(--ink);cursor:pointer}
+.tv-b-cab select:hover,.tv-r-acc select:hover,.tv-relp select:hover{border-color:var(--grey)}
+
+/* ---- respuesta del chat: la serif solo para lo que se lee ---- */
+.tv-r .b,.tv-r select,.tv-r .tv-mas,.tv-r .lnk,.tv-r .tv-ok,.tv-r a{font-family:var(--sans)}
+.tv-r .b{font-size:14px}
+.tv-mas{font-size:13px;font-weight:600;color:var(--grey);text-decoration-color:var(--line-2)}
+.tv-mas:hover{color:var(--ink);text-decoration-color:currentColor}
+.lnk{color:var(--ink);font-weight:600;text-decoration-color:var(--line-2)}
+.tv-ok{color:var(--ok);font-weight:600}
+.tv-q span{font-weight:600;letter-spacing:.01em}
+.tv-caminos>span{font-size:var(--t-xs);font-weight:600}
+.tv-m{gap:0}
+.tv-m>span::before{content:"·";margin:0 .55em;color:var(--line-2)}
+
+/* ---- cajón lateral (bolsillo, invitación, traer): misma piel que el resto ---- */
+.panel{border-left:1px solid var(--line);box-shadow:var(--cajon)}
+.panel .cab{border-bottom:1px solid var(--line);padding:12px 12px 12px 24px;min-height:60px;gap:12px}
+.panel .cab h2{font-size:var(--t-l);font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.panel .cierra{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-s);text-decoration:none;color:var(--grey);font-weight:600;font-size:14px;transition:background .15s,color .15s}
+.panel .cierra:hover{background:var(--wash);color:var(--ink)}
+.panel .cuerpo{padding:20px 24px 32px;gap:16px}
+.panel p{font-size:var(--t-m);line-height:1.55;color:var(--ink-2)}
+.panel .b.dark{min-height:48px;border-radius:var(--r-m)}
+.panel.soltar{box-shadow:inset 4px 0 0 var(--fluo),var(--cajon)}
+.bol-intro{font-size:var(--t-m)!important}
+.recs{gap:10px}
+.rec{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sombra-1);transition:border-color .15s,box-shadow .15s}
+.rec:hover{border-color:var(--line-2)}
+.rec.sel{outline:2px solid var(--ink);outline-offset:2px}
+.rec img{height:140px}
+.rec-sel{top:12px;right:12px;width:36px;height:36px;border:1px solid var(--line-2);border-radius:var(--r-s);box-shadow:var(--sombra-1);cursor:pointer}
+.rec-sel input{accent-color:var(--ink);cursor:pointer}
+.rec-tx{padding:14px 16px 12px;gap:6px}
+.rec:not(:has(>img)) .rec-tx>.rec-de,.rec:not(:has(>img)) .rec-tx>b{margin-right:44px}
+.rec-de{font-size:12.5px;font-weight:600;color:var(--grey)}
+.rec b{font-size:16.5px;line-height:1.3;font-weight:600;font-stretch:100%;letter-spacing:-.01em}
+.rec-t{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink-2)}
+.rec-acc{margin-top:8px;gap:8px}
+.rec-acc .b{min-height:36px;font-size:14px;padding:0 12px;border-radius:var(--r-s)}
+.rec-x{min-height:36px;padding:0 10px;border-radius:var(--r-s);text-decoration:none;font-weight:500;color:var(--grey)}
+.rec-x:hover{background:var(--wash);color:var(--error)}
+.bol-vacio{border:1px dashed var(--line-2);border-radius:var(--r-l);background:#FAFBFC;padding:20px;gap:6px}
+.bol-vacio b{font-size:var(--t-m);font-weight:650;font-stretch:100%}
+.bol-vacio span{font-size:14px;color:var(--ink-2)}
+.bol-como{border-top:1px solid var(--line);padding-top:20px;margin-top:4px;gap:10px}
+.bol-como b{font-size:var(--t-m);font-weight:650}
+.bol-como span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.bol-como .b{min-height:44px}
+
+/* ---- rail ---- */
+.grupo h2{font-size:12.5px;font-weight:600;color:var(--grey);letter-spacing:.01em;margin-bottom:6px}
+.hist .t{font-size:14.5px;font-weight:600;line-height:1.25}
+.hist .m{font-size:12px;line-height:1.35}
+.nota-maq{font-size:12px;line-height:1.5;color:var(--grey)}
+.nota-maq a{color:inherit;text-decoration-color:var(--line-2)}
+.nota-maq a:hover{color:var(--ink)}
+
+/* ---- cinta «Ahora» ---- */
+.ci-cl{min-height:32px;font-size:13px;font-weight:600;padding:0 12px}
+.ci-x{width:36px;height:36px;border-radius:var(--r-s)}
+.ci-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+@media (max-width:760px){
+  /* cabecera del móvil: sin hueco a la derecha y el bolsillo a 44 px */
+  .en-inicio #mtraer{display:none}
+  .mbol{min-width:var(--tap);height:var(--tap);padding:0 10px;gap:4px}
+  /* el tema aprovecha el ancho del móvil */
+  .tv-comp{padding:20px 16px 96px}
+  .tv-vistas{display:flex;width:100%;overflow:hidden}
+  .tv-vistas button{flex:1 1 auto;padding:8px 6px;font-size:13px;white-space:nowrap}
+  .tv-tit{font-size:30px;line-height:1.08}
+  .tv-b{padding:14px 16px}
+  /* el cajón como hoja: esquinas redondeadas, misma línea fina */
+  .panel{border-top:1px solid var(--line);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -20px 50px -24px rgba(20,26,38,.5)}
+  .panel .cab{padding:18px 12px 10px 20px}
+  .panel .cuerpo{padding:16px 20px calc(28px + env(safe-area-inset-bottom))}
+  .c3-zoom .enc{width:var(--tap);height:var(--tap);padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
+  .c3-zoom .enc::before{content:"";width:20px;height:20px;background:var(--ink);-webkit-mask:var(--ic-enc) center/contain no-repeat;mask:var(--ic-enc) center/contain no-repeat}
+}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -1675,7 +1805,7 @@ body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
     <a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
     <section class="grupo"><h2>Tus temas</h2><ul class="hist" id="hist"></ul></section>
     
-    <p class="nota-maq">Maqueta para probar la idea: contenido de ejemplo, sin IA detrás y con datos sin revisar. Fotos de Wikimedia Commons con licencia abierta.</p>
+    <p class="nota-maq">Fotos de Wikimedia Commons con licencia abierta y crédito.<br><a href="../empresa.html">Sobre and also</a> · <a href="../privacidad.html">Privacidad</a></p>
   </nav>
 
   <main class="centro">
@@ -3616,7 +3746,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   const ESQUEMA = `Cada pieza: {"id":"p1","tipo":"hecho|dato|parte|contexto|dicho|pregunta","titulo":"máx. 9 palabras","texto":"1–2 frases, máx. 40 palabras","corto":"máx. 12 palabras","fecha":"AAAA-MM-DD o AAAA-MM-DDTHH:MM o vacío","carril":"red (hechos) | inst (instituciones y partes) | deb (debate y opinión)","sector":"hechos|datos|partes|contexto|circula","anillo":"claro (bien establecido) | medio (con matices o versiones) | abierto (sin resolver)","causa":"condiciones|detonante|desarrollo|resultado|consecuencias","n":"solo si tipo=dato: la cifra corta","u":"solo si tipo=dato: la unidad","quien":"solo si tipo=parte o dicho: quién habla (institución, colectivo o medio; nunca una persona privada)","fuente":"nombre del medio o institución","url":"url real de la fuente","foto":"2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), en español, o vacío"}`;
   function activaIA(despues) {
     panel = 'ia'; const P = $('#panel');
-    P.innerHTML = `<div class="cab"><h2>Activar la IA en este dispositivo</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>La IA usa tu invitación. Pega aquí el enlace de invitación (el que empieza por andalso.news/?c=…) o solo el código. Se guarda únicamente en este navegador.</p><form id="fia" style="display:flex;flex-direction:column;gap:10px"><input id="cia" autocomplete="off" autocapitalize="off" spellcheck="false" style="border:2px solid var(--ink);padding:12px;font:inherit;font-size:16px" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Activar</button></form></div>`;
+    P.innerHTML = `<div class="cab"><h2>Activar la IA en este dispositivo</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>La IA usa tu invitación. Pega aquí el enlace de invitación (el que empieza por andalso.news/?c=…) o solo el código. Se guarda únicamente en este navegador.</p><form id="fia" class="form-v"><label class="sr" for="cia">Enlace o código de invitación</label><input id="cia" class="campo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Activar</button></form></div>`;
     P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; setTimeout(() => $('#cia').focus(), 300);
     $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } try { localStorage.setItem('aa_codigo', c); } catch (x) {} cierraPanel(); toast('IA activada en este dispositivo.'); cargaBolsillo(); avisoSinIA(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
   }
@@ -3897,7 +4027,7 @@ ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.remove()
 <p class="bol-intro">${movil ? 'Comparte cualquier post o noticia con and also desde el botón de compartir y aparece aquí.' : 'Lleva cada recorte al tema donde encaja, o marca varios y relaciónalos en un tema nuevo.'}</p>
 ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.size} recortes en un tema nuevo</button>` : ''}
 <div class="recs">${l.length ? l.map(recorteHTML).join('') : '<div class="bol-vacio"><b>Tu bolsillo está vacío</b><span>Mientras lees en cualquier web, selecciona un texto y pulsa «+ and also», o usa el botón de marcadores. En el móvil, comparte con and also.</span></div>'}</div>
-<div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión (prueba)</a></div></div>`;
+<div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión para Chrome</a></div></div>`;
     P.classList.add('abierto'); ajusta();
     P.querySelector('[data-cierra]').onclick = cierraPanel;
     bindRecortes(P);
@@ -4424,7 +4554,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   wr.addEventListener('drop', e => { const id = e.dataTransfer.getData('text/aa-recorte'); wr.classList.remove('soltando'); if (!id) return; e.preventDefault(); const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), rb = $('#esc').getBoundingClientRect(); clavarRecorte(rec(id), [Math.max(10, (e.clientX - rb.left) / sc - 120), Math.max(10, (e.clientY - rb.top) / sc - 40)]); });
   window.addEventListener('focus', () => cargaBolsillo());
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
-  $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
+  $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" class="form-v"><label class="sr" for="tm">Enlace, texto o pregunta</label><textarea id="tm" class="campo" rows="4" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (tablero === 'inicio') { cargar('nueva', { texto: v }); return; } if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
   document.querySelectorAll('[data-cinta]').forEach(a => a.onclick = e => { e.preventDefault(); toast('La cinta avisa de lo nuevo en tus temas. Al abrirlo se clava en una mesa o empieza una nueva.'); });
