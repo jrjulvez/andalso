@@ -1,0 +1,20 @@
+.vistas{display:flex;gap:2px;background:var(--wash);padding:3px;border-radius:12px;margin-left:12px}
+.vistas button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:550;font-size:14px;color:var(--grey)}
+.vistas button[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(26,34,51,.12)}
+.barra-der{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icb{border:1px solid transparent;background:none;height:36px;min-width:36px;padding:0 8px;border-radius:var(--r-m);display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink-2);font-size:14px;font-weight:500}
+.icb:hover{background:var(--wash)}
+.icb:disabled{opacity:.35;cursor:default;background:none}
+.icb.pri{background:var(--ink);color:#fff}
+.icb.pri:hover{background:#0f1522}
+.buscar{display:flex;align-items:center;gap:6px;background:var(--wash);border-radius:var(--r-m);padding:0 10px;height:36px;color:var(--grey)}
+.buscar input{border:0;background:none;outline:0;font:inherit;font-size:14px;width:170px;color:var(--ink)}
+.buscar .n{font-size:12px;white-space:nowrap}
+.fondo-sw{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--grey);margin-right:4px}
+.fondo-sw button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.fondo-sw button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.cuerpo{flex:1;display:flex;min-height:0;position:relative}
+.escena{flex:1;position:relative;min-width:0;overflow:hidden;background:var(--lienzo)}
+.vista{position:absolute;inset:0}
+.vista[hidden]{display:none}

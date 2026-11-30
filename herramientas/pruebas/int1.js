@@ -1,0 +1,16 @@
+const { chromium } = require('playwright'); const { rutas } = require('./int_comun');
+(async () => { const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); const err = await rutas(p);
+  await p.goto('http://localhost:8767/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(1200);
+  await p.click('#verej'); await p.waitForTimeout(800);
+  await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(2500);
+  await p.screenshot({ path: '/tmp/int-d-cx.png' });
+  await p.click('#bAncho'); await p.waitForTimeout(800); await p.keyboard.press('f'); await p.waitForTimeout(900);
+  await p.screenshot({ path: '/tmp/int-d-ancho.png' });
+  await p.click('[data-it="e3"]'); await p.waitForTimeout(900);
+  await p.screenshot({ path: '/tmp/int-d-foco.png' });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(600);
+  await p.click('[data-vistad="tiempo"]'); await p.waitForTimeout(1200); await p.screenshot({ path: '/tmp/int-d-tx.png' });
+  await p.click('[data-vistad="causa"]'); await p.waitForTimeout(1200); await p.screenshot({ path: '/tmp/int-d-cz.png' });
+  console.log(err.join('\n') || 'sin errores');
+  await b.close(); })();
