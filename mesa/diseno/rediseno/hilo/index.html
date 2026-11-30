@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>and also · Hilo</title>
+<style>
+/* =====================================================================
+   Dirección B · «Hilo»
+   Un tema es un hilo del que tiras: preguntas, guardas y relacionas en
+   un solo recorrido. Todo fluye hacia abajo a lo ancho; preguntar y el
+   bolsillo suben como hojas desde abajo y se cierran.
+   ===================================================================== */
+@font-face{font-family:'Hanken Grotesk';src:url(../fuentes/hanken-grotesk-normal-100-900.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../fuentes/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../fuentes/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+:root{
+  --niebla:#EDEFF1;     /* fondo */
+  --hoja:#FFFFFF;       /* tarjetas */
+  --hundido:#E3E6EA;    /* controles, chips */
+  --tinta:#15181C;
+  --tinta-2:#363B43;
+  --gris:#5A616B;       /* 5,9:1 sobre niebla */
+  --linea:#D8DCE1;
+  /* el color de cada apartado: tonos apagados, solo en el hilo y en puntos */
+  --a1:#4F6FA8;  /* pizarra */
+  --a2:#B0674A;  /* arcilla */
+  --a3:#4E8A6A;  /* salvia  */
+  --a4:#7E5C93;  /* ciruela */
+  --a5:#9A9184;  /* piedra (vacío) */
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --r-s:8px;--r-m:14px;--r-l:22px;
+  --sombra:0 1px 2px rgba(21,24,28,.05),0 8px 24px -10px rgba(21,24,28,.16);
+  --flota:0 2px 4px rgba(21,24,28,.06),0 18px 44px -14px rgba(21,24,28,.30);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --barra:64px;
+  --lado:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--niebla);color:var(--tinta);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:6px}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--tinta);color:#fff;font-weight:650;font-size:14.5px;white-space:nowrap;transition:transform .12s var(--ease),background .15s}
+.btn:hover{background:#2A2F36}.btn:active{transform:scale(.97)}
+.btn.claro{background:var(--hoja);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea)}
+.btn.claro:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--hundido);font-size:13.5px;border:0;white-space:nowrap}
+.chip.on{background:var(--tinta);color:#fff;font-weight:600}
+.punto{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--a5))}
+.icb{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%;position:relative;flex:none}
+.icb:hover{background:var(--hundido)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- barra superior ---------- */
+.barra{position:sticky;top:0;z-index:20;height:var(--barra);display:flex;align-items:center;gap:8px;padding:0 var(--lado);background:rgba(237,239,241,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:9px;font:800 21px/1 var(--sans);letter-spacing:-.035em;margin-right:18px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.barra nav{display:flex;gap:4px;background:var(--hundido);padding:3px;border-radius:999px}
+.barra nav a{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--tinta-2);font-weight:550}
+.barra nav a.on{background:var(--hoja);color:var(--tinta);font-weight:650;box-shadow:0 1px 2px rgba(21,24,28,.12)}
+.barra .sp{flex:1}
+.bol{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 14px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);font-weight:650;font-size:14px}
+.bol b{min-width:24px;height:24px;border-radius:12px;background:var(--tinta);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.cuenta{display:flex;align-items:center;gap:10px;margin-left:8px}
+.cuenta small{font-size:12.5px;color:var(--gris);text-align:right;line-height:1.25}
+.cuenta small b{color:var(--tinta);font-weight:650}
+.anillo{width:38px;height:38px;border-radius:50%;padding:3px;background:conic-gradient(var(--a3) 60%,var(--linea) 0)}
+.anillo span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--hoja);font-weight:750;font-size:14px}
+
+.vista{display:none}.vista.on{display:block}
+.ancho{padding:0 var(--lado)}
+
+/* ---------- portada ---------- */
+.lema{font:800 clamp(38px,5.6vw,80px)/.96 var(--sans);letter-spacing:-.05em;margin:34px 0 24px}
+.lema span{display:block}
+.lema span+span{color:var(--gris);font-weight:500}
+.compositor{background:var(--hoja);border-radius:var(--r-l);box-shadow:var(--flota);padding:18px 18px 14px 24px;display:flex;align-items:center;gap:12px}
+.compositor input{flex:1;min-width:0;border:0;outline:0;font:500 24px/1.3 var(--sans);letter-spacing:-.01em;height:52px;background:none}
+.compositor input::placeholder{color:#8A9099}
+.compositor .modo{display:flex;gap:6px}
+h2.secc{font:750 20px/1.2 var(--sans);letter-spacing:-.02em;margin:40px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h2.secc small{font:500 13.5px var(--sans);color:var(--gris);letter-spacing:0}
+.ahora{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ahora .item{background:var(--hoja);border-radius:var(--r-m);box-shadow:var(--sombra);padding:14px 16px;display:grid;grid-template-columns:10px 1fr;gap:12px}
+.ahora .item .punto{margin-top:6px}
+.ahora small{display:block;font-size:12.5px;color:var(--gris)}
+.ahora p{margin:3px 0 10px;font:400 16.5px/1.38 var(--serif)}
+.ahora .btn{min-height:32px;padding:0 12px;font-size:13px}
+.temas{background:var(--hoja);border-radius:var(--r-l);box-shadow:var(--sombra);overflow:hidden}
+.tfila{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(200px,1fr) 120px;gap:28px;align-items:center;padding:18px 24px;border-top:1px solid var(--linea);transition:background .15s}
+.tfila:first-child{border-top:0}
+.tfila:hover{background:#F7F8F9}
+.tfila h3{font:750 21px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 3px}
+.tfila p{margin:0;font:400 16px/1.4 var(--serif);color:var(--tinta-2)}
+.tira{display:flex;gap:4px;align-items:center}
+.tira i{flex:1;height:6px;border-radius:3px;background:var(--c)}
+.tira i.no{background:var(--hundido)}
+.tira-l{font-size:12.5px;color:var(--gris);margin-top:6px}
+.tfila .meta{text-align:right;font-size:13px;color:var(--gris);line-height:1.45;white-space:nowrap}
+.tfila .meta b{display:block;color:var(--tinta);font-weight:650}
+.encaja{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--a3);margin-top:4px}
+.guarda{font-size:13px;color:var(--gris);margin:18px 0 60px}
+
+/* ---------- tema ---------- */
+.cab-t{padding-top:18px}
+.cab-t .fila{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--gris)}
+.cab-t .fila .acc{display:flex;gap:8px}
+.cab-t h1{font:800 clamp(34px,4.6vw,64px)/1 var(--sans);letter-spacing:-.05em;margin:10px 0 16px}
+body.en-panel .cab-t h1{font-size:28px;margin:6px 0 10px}
+body.en-panel .cab-t{padding-top:10px}
+.vistas-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vistas{display:inline-flex;gap:2px;background:var(--hundido);padding:3px;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.vistas::-webkit-scrollbar{display:none}
+.vistas a{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font-size:13.5px;color:var(--tinta-2);white-space:nowrap}
+.vistas a.on{background:var(--hoja);color:var(--tinta);font-weight:650;box-shadow:0 1px 2px rgba(21,24,28,.12)}
+.vistas .div{width:1px;background:#C9CED4;margin:8px 4px;flex:none}
+.falta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);border:0;font-weight:650;font-size:13.5px}
+.falta b{min-width:24px;height:24px;border-radius:12px;background:var(--a2);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.indice{position:sticky;top:var(--barra);z-index:9;background:rgba(237,239,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px var(--lado);margin-top:14px}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:var(--hoja);font-size:13.5px;box-shadow:var(--sombra)}
+.indice a small{color:var(--gris)}
+.indice a.on{background:var(--tinta);color:#fff}
+.indice a.on small{color:#C9CDD3}
+.indice a.vacio .punto{background:none;box-shadow:inset 0 0 0 2px var(--a5)}
+.hilo{position:relative;padding-left:34px;margin-top:16px}
+.ap{position:relative;margin:0 0 14px}
+.ap::before{content:"";position:absolute;left:-26px;top:16px;bottom:-14px;width:2px;background:var(--c);border-radius:2px;transform-origin:top;animation:tira .9s var(--ease) both}
+.ap.vacia::before{background:none;border-left:2px dashed var(--a5);bottom:0}
+@keyframes tira{from{transform:scaleY(0)}}
+.ap>.nodo{position:absolute;left:-34px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--niebla)}
+.ap>.nodo.vacio{background:var(--niebla);box-shadow:inset 0 0 0 2px var(--c),0 0 0 4px var(--niebla)}
+.ap h2{font:750 24px/1.2 var(--sans);letter-spacing:-.03em;margin:0;display:flex;align-items:baseline;gap:10px}
+.ap h2 small{font:500 14px var(--sans);color:var(--gris);letter-spacing:0}
+.piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:12px;margin:12px 0 28px}
+.pz{background:var(--hoja);border-radius:var(--r-m);box-shadow:var(--sombra);display:grid;grid-template-columns:minmax(0,1fr) 140px;overflow:hidden}
+.pz .tx{padding:15px 18px}
+.pz h3{font:700 17.5px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 5px}
+.pz p{font:400 16.5px/1.5 var(--serif);color:var(--tinta-2);margin:0 0 10px}
+.pz .pie{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--gris)}
+.rel{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--hundido);font-size:12.5px;color:var(--tinta-2);max-width:100%}
+.rel b{font-weight:700;color:var(--tinta)}
+.rel span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pz .ft img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.turno{position:relative;margin:8px 0 26px}
+.turno>.nodo{position:absolute;left:-31px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--niebla)}
+.preguntaste{display:inline-block;background:var(--tinta);color:#fff;border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:14.5px;font-weight:500;margin-bottom:10px}
+.propuesta{background:var(--hoja);border-radius:var(--r-m);box-shadow:inset 0 0 0 1.5px var(--a4),var(--sombra);padding:16px 18px;max-width:900px;animation:cose .6s var(--ease) both}
+@keyframes cose{from{opacity:0;transform:translateY(8px)}}
+.propuesta .et{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gris);font-weight:600}
+.propuesta h3{font:700 19px/1.25 var(--sans);letter-spacing:-.015em;margin:6px 0 6px}
+.propuesta p{font:400 16.5px/1.55 var(--serif);color:var(--tinta-2);margin:0 0 8px}
+.propuesta .fu{font-size:12.5px;color:var(--gris);margin-bottom:12px}
+.propuesta .acc{display:flex;gap:8px;flex-wrap:wrap}
+.propuesta .btn{min-height:38px;font-size:13.5px}
+.progreso-ia{background:var(--hoja);border-radius:var(--r-m);box-shadow:inset 0 0 0 1.5px var(--hundido),var(--sombra);padding:14px 18px;max-width:900px}
+.progreso-ia .paso{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tinta-2);padding:4px 0}
+.progreso-ia .ok{width:16px;height:16px;border-radius:50%;background:var(--a3);flex:none;display:grid;place-items:center}
+.progreso-ia .ok::after{content:"";width:6px;height:3px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.progreso-ia .pend{color:var(--gris)}
+.progreso-ia .pend::before{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linea);flex:none}
+.gira{width:16px;height:16px;border-radius:50%;border:2px solid var(--hundido);border-top-color:var(--a4);animation:gira .9s linear infinite;flex:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.llegan{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 6px 26px}
+.llegan span{height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--hundido);font-size:12.5px;animation:llega .4s var(--ease) both}
+.llegan span:nth-child(2){animation-delay:.25s}.llegan span:nth-child(3){animation-delay:.5s}
+@keyframes llega{from{opacity:0;transform:translateY(4px)}}
+.pie-sp{height:150px}
+/* el compositor del tema: abajo, siempre a mano */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(780px,calc(100% - 32px));z-index:15}
+.dock::before{content:"";position:absolute;left:-40px;right:-40px;top:-30px;bottom:-18px;background:linear-gradient(rgba(237,239,241,0),var(--niebla) 45%);z-index:-1;pointer-events:none}
+.estado{display:flex;align-items:center;gap:10px;background:var(--hoja);border-radius:999px;box-shadow:var(--sombra);padding:7px 14px 7px 10px;margin:0 2px 8px;font-size:13.5px;color:var(--tinta-2);white-space:nowrap;overflow:hidden}
+.estado b{font-weight:650;color:var(--tinta)}
+.estado .fu{color:var(--gris);overflow:hidden;text-overflow:ellipsis}
+.dock form,.preg{display:flex;align-items:center;gap:8px;background:var(--hoja);border-radius:999px;box-shadow:var(--flota);padding:6px 6px 6px 20px}
+.dock input,.preg input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;height:40px}
+.cupo{font-size:12.5px;color:var(--gris);white-space:nowrap;padding:0 4px}
+.cupo b{color:var(--tinta);font-weight:650}
+
+/* ---------- hojas: investigar y bolsillo suben desde abajo ---------- */
+.velo{position:fixed;inset:0;background:rgba(21,24,28,.36);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+body.con-capa .velo{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:50%;bottom:0;width:min(920px,100%);height:min(80vh,760px);background:var(--niebla);border-radius:26px 26px 0 0;box-shadow:0 -10px 50px rgba(21,24,28,.25);z-index:31;display:flex;flex-direction:column;transform:translate(-50%,105%);transition:transform .32s var(--ease)}
+body.con-bolsillo #hojaBol,body.investigando #hojaInv{transform:translate(-50%,0)}
+.asa{width:44px;height:5px;border-radius:3px;background:#C3C8CE;margin:10px auto 0;flex:none}
+.hoja-cab{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 24px 8px}
+.hoja-cab h2{margin:0;font:800 26px/1.1 var(--sans);letter-spacing:-.035em}
+.hoja-cab p{margin:3px 0 0;font-size:13.5px;color:var(--gris)}
+.hoja-cab .icb{background:var(--hundido)}
+.hoja-cuerpo{flex:1;min-height:0;overflow:auto;padding:8px 24px 14px}
+.hoja-pie{padding:8px 24px calc(16px + env(safe-area-inset-bottom))}
+.caminos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.caminos .chip{background:var(--hoja);box-shadow:var(--sombra);height:auto;min-height:32px;padding:6px 12px;white-space:normal;text-align:left}
+.caminos .chip b{font-weight:700;color:var(--gris)}
+.recortes{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
+.recorte{background:var(--hoja);border-radius:var(--r-m);box-shadow:var(--sombra);padding:14px 16px}
+.recorte .de{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--gris)}
+.recorte .de .ic{width:15px;height:15px}
+.recorte h4{font:500 17px/1.35 var(--serif);margin:6px 0 10px}
+.recorte .acc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recorte .acc .btn{min-height:34px;padding:0 14px;font-size:13px}
+.recorte .mas{display:flex;gap:2px}
+.recorte .mas button{border:0;background:none;font-size:13px;color:var(--gris);padding:0 8px;min-height:32px;border-radius:8px}
+.recorte .mas button:hover{background:var(--hundido);color:var(--tinta)}
+
+
+
+@font-face{font-family:'Spectral';src:url(../fuentes/spectral-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Spectral';src:url(../fuentes/spectral-italic-400.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../../fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+/* ===== Conexiones, Tiempo y Causa: se mantiene el lienzo oscuro de los paneles actuales ===== */
+.oscuro{--o-fondo:#0E1013;--o-sup:#16191E;--o-linea:#2A2F37;--o-tx:#ECE8E1;--o-tx2:#B6B9BF;--o-gris:#8D929A;--r-explica:#86A9D6;--r-contradice:#D4917F;--r-consecuencia:#D5B567;--r-amplia:#86BFA0;--r-ejemplo:#B29CD3;
+  position:relative;margin-top:16px;height:calc(100vh - var(--o-resta,250px));min-height:620px;border-radius:14px;overflow:hidden;color:var(--o-tx);font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--o-fondo) radial-gradient(circle,#23272E 1px,transparent 1.3px) 0 0/22px 22px;margin-bottom:28px}
+.oscuro svg.lineas{position:absolute;inset:0;width:100%;height:100%}
+.oscuro svg.lineas line{filter:drop-shadow(0 0 3px currentColor)}
+.oscuro .n{position:absolute;transform:translate(-50%,-50%)}
+.oscuro .lado{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.04em;font-weight:600;color:var(--o-gris);margin-bottom:6px;text-transform:uppercase}
+.oscuro .lado i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.oscuro .tj{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;width:280px;padding:9px;border-radius:12px;background:var(--o-sup);box-shadow:inset 0 0 0 1px var(--o-linea),0 16px 30px -16px #000}
+.oscuro .tj img{width:58px;height:58px;border-radius:8px;object-fit:cover;filter:saturate(.8) brightness(.9)}
+.oscuro .tj small{font-size:11.5px;color:var(--o-gris)}
+.oscuro .tj h4{margin:2px 0 3px;font:400 15px/1.25 'Spectral','Newsreader',Georgia,serif;color:var(--o-tx)}
+.oscuro .tj .rl{font-size:12px;color:var(--c);font-weight:600}
+.oscuro .tj.con{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 24px -6px var(--c)}
+.oscuro .tj.apagada{opacity:.32;filter:grayscale(.4)}
+.oscuro .tj.ia{box-shadow:inset 0 0 0 1px var(--o-linea);outline:1px dashed #4A505A;outline-offset:3px}
+.oscuro .tj .acc{display:flex;gap:6px;margin-top:6px}
+.oscuro .tj .acc button{font:600 11.5px 'Instrument Sans',sans-serif;color:var(--o-tx);border:0;background:#262A31;border-radius:6px;padding:4px 9px}
+.oscuro .foco{width:400px;border-radius:14px;background:var(--o-sup);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(226,169,79,.55),0 0 50px -10px rgba(226,169,79,.35),0 30px 60px -30px #000}
+.oscuro .foco img{width:100%;aspect-ratio:16/5;object-fit:cover;filter:saturate(.8) brightness(.85)}
+.oscuro .foco .tx{padding:13px 16px 15px}
+.oscuro .foco small{font-size:12px;color:#E2A94F;font-weight:600}
+.oscuro .foco h3{margin:4px 0 6px;font:400 22px/1.2 'Spectral','Newsreader',Georgia,serif}
+.oscuro .foco p{margin:0 0 10px;font:400 14.5px/1.5 'Spectral','Newsreader',Georgia,serif;color:var(--o-tx2)}
+.oscuro .verla{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--o-gris)}
+.oscuro .verla a{color:var(--o-tx);background:#22262D;border-radius:999px;padding:3px 10px;text-decoration:none}
+.oscuro .hq{width:240px;border-radius:12px;border:1px dashed #4A505A;padding:12px 14px;background:rgba(255,255,255,.02)}
+.oscuro .hq small{display:block;font-size:11.5px;color:var(--o-gris)}
+.oscuro .hq b{font:italic 400 16px/1.3 'Spectral','Newsreader',Georgia,serif;color:var(--o-tx)}
+.oscuro .herr{position:absolute;right:14px;top:14px;display:flex;gap:6px;z-index:2}
+.oscuro .herr button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:9px;background:rgba(30,34,40,.9);color:var(--o-tx);font:600 13px 'Instrument Sans',sans-serif;box-shadow:inset 0 0 0 1px var(--o-linea)}
+.oscuro .cab-o{position:absolute;left:16px;top:14px;z-index:2;font-size:13px;color:var(--o-gris)}
+.oscuro .cab-o b{color:var(--o-tx);font-weight:600}
+.oscuro .ley{position:absolute;right:16px;bottom:14px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--o-gris);z-index:2}
+.oscuro .ley span{display:inline-flex;align-items:center;gap:6px}
+.oscuro .ley i{width:16px;height:2px;background:var(--c);box-shadow:0 0 6px var(--c)}
+@media (max-width:860px){
+  .oscuro{height:auto;min-height:0;padding:56px 14px 16px;display:flex;flex-direction:column;gap:14px}
+  .oscuro svg.lineas{display:none}
+  .oscuro .n{position:static;transform:none}
+  .oscuro .n.apag{display:none}
+  .oscuro .n.c{order:2}.oscuro .n.t{order:1}.oscuro .n.l{order:3}.oscuro .n.r{order:4}.oscuro .n.b1{order:5}.oscuro .n.b2{order:6}
+  .oscuro .tj,.oscuro .foco,.oscuro .hq{width:auto}
+  .oscuro .herr{top:10px;right:10px}.oscuro .cab-o{display:none}
+  .oscuro .ley{position:static;order:9}
+}
+
+/* ===== Repaso: tarjetas que salen de tus relaciones ===== */
+.repaso{padding-top:22px;padding-bottom:60px}
+.rp-cab{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13.5px;color:var(--gris);max-width:860px;margin:0 auto 14px;flex-wrap:wrap}
+.rp-dots{display:flex;gap:5px}
+.rp-dots i{width:26px;height:6px;border-radius:3px;background:var(--a3)}
+.rp-dots i.no{background:var(--hundido)}
+.rp-carta{max-width:860px;margin:0 auto;background:var(--hoja);border-radius:28px;box-shadow:var(--flota);padding:30px 34px 26px}
+.rp-carta>small{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--gris)}
+.rp-carta h2{font:800 clamp(26px,3vw,38px)/1.1 var(--sans);letter-spacing:-.035em;margin:10px 0 18px}
+.rp-resp{background:var(--niebla);border-radius:var(--r-m);padding:16px 18px;margin-bottom:18px}
+.rp-resp small{font-size:12.5px;color:var(--gris);font-weight:600}
+.rp-resp p{font:400 19px/1.55 var(--serif);margin:4px 0 8px}
+.rp-de{font-size:12.5px;color:var(--gris)}
+.rp-acc{display:flex;gap:10px;justify-content:flex-end}
+.rp-cuesta{max-width:860px;margin:28px auto 0}
+.rp-cuesta h3{font:750 19px var(--sans);letter-spacing:-.02em;margin:0 0 10px}
+.rp-item{display:flex;align-items:center;gap:14px;background:var(--hoja);border-radius:var(--r-m);box-shadow:var(--sombra);padding:12px 16px;margin-bottom:8px;flex-wrap:wrap}
+.rp-item p{flex:1;margin:0;font:400 16.5px/1.4 var(--serif);min-width:200px}
+.rp-item small{color:var(--gris);font-size:12.5px;display:block;font-family:var(--sans)}
+.rp-item .btn{min-height:34px;font-size:13px}
+/* ===== Tu noticia ===== */
+.noticia{padding-top:16px}
+.comparte{position:sticky;top:calc(var(--barra) + 6px);z-index:8;background:var(--hoja);border-radius:var(--r-l);box-shadow:var(--flota);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.c-enlace{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.c-est{display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.c-est i{width:9px;height:9px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 3px #DDEBE2}
+.c-enlace code{font:500 13px ui-monospace,Menlo,monospace;background:var(--niebla);padding:5px 10px;border-radius:999px}
+.c-acc{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-b{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;background:var(--hundido);border-radius:999px;font:600 13px var(--sans);color:var(--tinta);white-space:nowrap}
+.c-b:hover{background:#D6DAE0}
+.c-enlace .c-b{background:var(--tinta);color:#fff}
+.c-sep{width:1px;height:20px;background:var(--linea);margin:0 4px}
+.not-cuerpo,.not-pie{max-width:780px;margin:0 auto}
+.art{margin:34px 0 10px}
+.art-meta{display:inline-flex;font-size:12.5px;font-weight:650;color:var(--a4);background:#EFE9F3;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.art-tit{font:800 clamp(32px,4.4vw,58px)/1 var(--sans);letter-spacing:-.05em;margin:0 0 14px;outline:0}
+.art-entr{font:400 21px/1.5 var(--serif);color:var(--tinta-2);margin:0 0 22px;outline:0}
+[contenteditable]:hover{box-shadow:0 0 0 6px rgba(126,92,147,.08);border-radius:6px;background:rgba(126,92,147,.08)}
+.art-foto img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r-l)}
+.art-foto small{display:block;font-size:11.5px;color:var(--gris);margin:6px 4px 8px}
+.art-h{display:flex;align-items:center;gap:10px;font:750 20px/1.2 var(--sans);letter-spacing:-.02em;margin:28px 0 8px}
+.art-h::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a1)}
+.art-p{font:400 19px/1.65 var(--serif);margin:0;outline:0}
+.art sup{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 4px;border-radius:9px;background:var(--hundido);font:700 11px var(--sans);color:var(--tinta-2);vertical-align:2px;line-height:1}
+.art-falta{background:var(--hoja);border-radius:var(--r-m);box-shadow:inset 0 0 0 1.5px #D9D3C9;padding:2px 20px 14px;margin-top:26px}
+.art-falta .art-h::before{background:none;box-shadow:inset 0 0 0 2px var(--a5)}
+.art-falta ul{margin:0;padding-left:20px;font:italic 400 18px/1.6 var(--serif);color:var(--tinta-2)}
+.art-fuentes ol{margin:0;padding-left:22px;font-size:13.5px;color:var(--tinta-2);line-height:1.85}
+.redes{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:34px 0 10px}
+.redes>div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px;color:#fff;background:linear-gradient(0deg,rgba(21,24,28,.94) 38%,rgba(21,24,28,.15)),url(../../dash-fotos/apagon.jpg) center/cover;border-radius:18px;box-shadow:var(--flota)}
+.r-v{width:170px;height:302px}.r-c{width:240px;height:240px}
+.redes b{font:800 19px/1.08 var(--sans);letter-spacing:-.03em}
+.r-logo{position:absolute;top:12px;left:14px;font:800 14px var(--sans);letter-spacing:-.03em}
+.r-pie{font-size:11px;opacity:.8}
+.r-tx{flex:1;min-width:220px;font-size:13px;color:var(--gris);margin:0}
+.not-pie{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--gris);padding:18px 0 60px}
+body.en-publica .barra{display:none}
+.pub{max-width:820px;margin:0 auto;padding:0 var(--lado) 60px}
+.pub-cab{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.pub-logo{font:800 21px var(--sans);letter-spacing:-.035em}
+.pub-lema{flex:1;font-size:13.5px;color:var(--gris)}
+.pub-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;background:var(--tinta);color:#fff;border-radius:999px;font-weight:650;font-size:14px}
+.pub-fin{margin-top:34px;padding:22px 24px;background:var(--hoja);border-radius:var(--r-l);box-shadow:var(--flota);font:400 17px/1.5 var(--serif);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+/* entre temas, en la portada */
+.entre{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--hoja);border-radius:var(--r-l);box-shadow:var(--sombra);padding:18px 22px}
+.e-par{display:flex;align-items:center;gap:0}
+.e-par b{background:var(--niebla);border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.e-linea{position:relative;width:150px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--a2),var(--a4))}
+.e-linea i{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:italic 400 14px var(--serif);color:var(--gris);white-space:nowrap}
+.entre p{flex:1;margin:0;font:400 17px/1.45 var(--serif);min-width:240px}
+.entre p span{display:block;font:650 12.5px var(--sans);color:var(--gris)}
+@media (max-width:860px){
+  .comparte{border-radius:18px}
+  .c-enlace code{display:none}
+  .c-acc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .art-p{font-size:18px}.art-entr{font-size:18px}
+  .rp-carta{padding:22px 20px;border-radius:22px}
+  .e-linea{width:60px}.e-linea i{display:none}
+}
+
+/* ---------- móvil ---------- */
+@media (max-width:860px){
+  .barra{padding:0 8px 0 16px;gap:4px}
+  .barra nav,.cuenta small,.bol span{display:none}
+  .logo{margin-right:auto;font-size:19px}
+  .bol{padding:0 6px 0 10px;height:38px;box-shadow:none;background:var(--hundido)}
+  .anillo{width:34px;height:34px}
+  .lema{font-size:40px;margin:16px 0 16px}
+  .compositor{flex-wrap:wrap;padding:14px 14px 12px 16px}
+  .compositor input{flex:1 1 100%;font-size:19px;height:40px}
+  .compositor .btn{margin-left:auto}
+  .ahora{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none}
+  .ahora::-webkit-scrollbar{display:none}
+  .ahora .item{flex:0 0 84%;scroll-snap-align:start}
+  h2.secc small{display:none}
+  h2.secc{margin:28px 0 10px}
+  .tfila{grid-template-columns:1fr;gap:10px;padding:14px 16px}
+  .tfila .meta{display:none}
+  .tfila h3{font-size:18px}
+  .tfila p{font-size:15px}
+  .cab-t .fila .acc{display:none}
+  .cab-t h1{font-size:34px;margin:6px 0 12px}
+  .vistas-f .falta span{display:none}
+  .vistas-f{flex-wrap:nowrap;gap:8px}
+  .vistas{flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .falta{flex:none;padding:0 6px}
+  .hilo{padding-left:26px}
+  .ap::before{left:-19px}
+  .ap>.nodo{left:-26px;width:16px;height:16px}
+  .turno>.nodo{left:-24px}
+  .ap h2{font-size:21px}
+  .ap h2 small{display:none}
+  .piezas{grid-template-columns:1fr}
+  .pz{grid-template-columns:1fr}
+  .pz .ft{display:none}
+  .dock{bottom:12px}
+  .dock::before{left:-16px;right:-16px}
+  .estado .fu{display:none}
+  .dock form .btn span{display:none}
+  .dock form .btn{width:40px;padding:0}
+  .hoja{height:90vh;border-radius:22px 22px 0 0}
+  .hoja-cab{padding:8px 16px 6px}.hoja-cuerpo{padding:6px 16px 12px}.hoja-pie{padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+  .recortes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolsillo" viewBox="0 0 20 20"><path d="M3.5 4h13v5.5a6.5 6.5 0 0 1-13 0z"/><path d="m7 8 3 3 3-3"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></symbol>
+  <symbol id="i-web" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3z"/></symbol>
+  <symbol id="i-post" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 8h8M6 11h5"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 20 20"><path d="M10 5.5C8 4 5.5 4 3.5 4.5v11C5.5 15 8 15 10 16.5c2-1.5 4.5-1.5 6.5-1v-11C14.5 4 12 4 10 5.5zM10 5.5v11"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2"/><circle cx="10" cy="10" r="2.6"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 20 20"><path d="M4 15.5 5 12.6A6 6 0 1 1 7.4 15z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></symbol>
+  <symbol id="i-cierra" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-envia" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-coser" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></symbol>
+</svg>
+
+<header class="barra">
+  <a class="logo" href="#portada"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 21C5 12 9 5 13 5s8 7 8 16" fill="none" stroke="#15181C" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="5" r="2.6" fill="#B0674A"/></svg>and also</a>
+  <nav aria-label="Navegación"><a data-ir="portada" href="#portada">Inicio</a><a href="#portada">Tus temas<svg class="ic" style="width:15px;height:15px"><use href="#i-abajo"/></svg></a></nav>
+  <span class="sp"></span>
+  <a class="bol" href="#bolsillo" aria-label="Bolsillo, 5 recortes"><svg class="ic"><use href="#i-bolsillo"/></svg><span>Bolsillo</span><b>5</b></a>
+  <a class="cuenta" href="#portada" aria-label="Tu cuenta: te quedan 2 de 5 preguntas hoy"><small>Plan gratis<br><b>2 de 5</b> preguntas hoy</small><span class="anillo"><span>T</span></span></a>
+</header>
+
+<!-- ================= PORTADA ================= -->
+<section class="vista ancho" id="v-portada">
+  <h1 class="lema"><span>Tu manera de informarte.</span><span>Tira del hilo.</span></h1>
+  <form class="compositor" onsubmit="location.hash='tema';return false">
+    <input placeholder="¿De qué quieres tirar hoy?" aria-label="Abre un tema">
+    <div class="modo"><button type="button" class="chip on">Informarme</button><button type="button" class="chip">Estudiar</button></div>
+    <button class="btn" type="submit">Abrir tema</button>
+  </form>
+  <h2 class="secc">Ahora <small>solo lo tuyo · si no pasa nada, no aparece</small></h2>
+  <div class="ahora">
+    <div class="item"><span class="punto" style="--c:var(--a1)"></span><div><small>Entró en tu bolsillo · hace 20 min</small><p>La CNMC estudia cómo pagar el almacenamiento en baterías</p><button class="btn">Llevar a «El apagón»</button></div></div>
+    <div class="item"><span class="punto" style="--c:var(--a3)"></span><div><small>En tus temas · hoy</small><p>2 recortes de tu bolsillo encajan en «El apagón del 28 de abril».</p><a class="btn claro" href="#bolsillo">Verlos</a></div></div>
+    <div class="item"><span class="punto" style="--c:var(--a2)"></span><div><small>En tus temas · hace 3 días</small><p>A «La ley de vivienda» le falta «Quién dice qué».</p><a class="btn claro" href="#portada">Seguir</a></div></div>
+  </div>
+  <h2 class="secc">Sigue tirando <small>5 temas</small></h2>
+  <div class="temas" id="temas"></div>
+  <h2 class="secc">Entre temas <small>dónde se tocan tus temas</small></h2>
+  <div class="entre"><div class="e-par"><b>El Barroco</b><span class="e-linea"><i>vanitas · memento mori</i></span><b>El estoicismo</b></div><p><span>Pregunta puente</span>«¿Qué tomó la pintura barroca de los estoicos?»</p><button class="btn claro">Preguntar</button></div>
+  <p class="guarda">Guarda desde cualquier web con la extensión de Chrome, o con «Compartir» en el móvil.</p>
+</section>
+
+<!-- ================= TEMA ================= -->
+<section class="vista" id="v-tema">
+  <div class="ancho cab-t">
+    <div class="fila"><a href="#portada" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic"><use href="#i-atras"/></svg>Inicio · Informarme · 7 piezas · tocado ayer</a><div class="acc"><a class="btn claro" href="#portada"><svg class="ic"><use href="#i-mas"/></svg>Nuevo tema</a></div></div>
+    <h1>El apagón del 28 de abril</h1>
+    <div class="vistas-f"><div class="vistas" role="tablist" id="tabs"></div><button class="falta"><span>Lo que falta</span><b>12</b></button></div>
+  </div>
+  <div id="cuerpo"></div>
+  <div class="pie-sp"></div>
+  <div class="dock" id="dock">
+    <div class="estado" aria-live="polite"><span class="gira"></span><span><b>Investigando</b> «¿Qué sigue sin aclararse?»</span><span class="fu">· leyendo cnmc.es, boe.es, ree.es</span></div>
+    <form onsubmit="return false" onclick="location.hash='investigar'"><input placeholder="Pregunta y tira del hilo…" aria-label="Pregunta sobre este tema"><span class="cupo"><b>2</b> de 5 hoy</span><button class="btn" aria-label="Preguntar"><svg class="ic"><use href="#i-envia"/></svg><span>Preguntar</span></button></form>
+  </div>
+</section>
+
+<section class="vista" id="v-publica"></section>
+
+<!-- ================= HOJAS ================= -->
+<div class="velo" onclick="cierra()"></div>
+<aside class="hoja" id="hojaBol" aria-label="Bolsillo">
+  <div class="asa"></div>
+  <div class="hoja-cab"><div><h2>Bolsillo</h2><p>5 recortes sin llevar a ningún tema. Guarda con la extensión o con «Compartir».</p></div><button class="icb" onclick="cierra()" aria-label="Cerrar"><svg class="ic"><use href="#i-cierra"/></svg></button></div>
+  <div class="hoja-cuerpo"><div class="recortes" id="recortes"></div></div>
+</aside>
+<aside class="hoja" id="hojaInv" aria-label="Investigar">
+  <div class="asa"></div>
+  <div class="hoja-cab"><div><h2>Investigar</h2><p>Lo que te sirva se cose en su apartado.</p></div><button class="icb" onclick="cierra()" aria-label="Cerrar"><svg class="ic"><use href="#i-cierra"/></svg></button></div>
+  <div class="hoja-cuerpo" id="hiloInv"></div>
+  <div class="hoja-pie">
+    <div class="caminos"><button class="chip"><b>Relaciona</b>¿Quién pagaría las baterías?</button><button class="chip"><b>Contrasta</b>¿Qué papel tuvieron las renovables?</button></div>
+    <form class="preg" onsubmit="return false"><input placeholder="Pregunta y tira del hilo…" aria-label="Pregunta sobre este tema"><span class="cupo"><b>2</b> de 5 hoy</span><button class="btn" aria-label="Preguntar" style="width:40px;padding:0"><svg class="ic"><use href="#i-envia"/></svg></button></form>
+  </div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const C=['var(--a1)','var(--a2)','var(--a3)','var(--a4)','var(--a5)'];
+const TEMAS=[['El apagón del 28 de abril','tema',4,5,'Lo dejaste preguntando «¿Qué es un compensador síncrono?»','7 piezas','ayer','2 recortes encajan'],['La ley de vivienda en Madrid','',2,5,'Te falta «Quién dice qué»: ¿qué dicen inquilinos y propietarios?','4 piezas','hace 3 días','1 recorte encaja'],['El Barroco','',3,6,'Siguiente: la pintura en Sevilla en el siglo XVII.','9 piezas','hace 1 semana',''],['El estoicismo','',1,5,'Has guardado una frase de las «Meditaciones».','3 piezas','hace 2 semanas','1 recorte encaja'],['La Liga F esta temporada','',1,4,'Empezaste por la clasificación.','2 piezas','hace 3 semanas','']];
+$('#temas').innerHTML=TEMAS.map(t=>`<a class="tfila" href="#${t[1]||'portada'}"><div><h3>${t[0]}</h3><p>${t[4]}</p>${t[7]?`<span class="encaja"><span class="punto" style="--c:var(--a3);width:7px;height:7px"></span>${t[7]}</span>`:''}</div><div><div class="tira">${Array.from({length:t[3]},(_,i)=>`<i class="${i<t[2]?'':'no'}" style="--c:${C[i%4]}"></i>`).join('')}</div><div class="tira-l">${t[2]} de ${t[3]} apartados</div></div><div class="meta"><b>${t[5]}</b>${t[6]}</div></a>`).join('');
+const BOL=[['web','elpais.com','hace 20 min','La CNMC estudia cómo pagar el almacenamiento en baterías','El apagón',C[0]],['post','x.com','hace 2 h','Hilo: por qué la red necesita inercia y quién la da','El apagón',C[0]],['foto','instagram.com','ayer','Carrusel: cuánto ha subido el alquiler por barrios','La ley de vivienda',C[1]],['libro','Libro','ayer','«Lo que no es útil para el enjambre no es útil para la abeja.»','El estoicismo',C[2]],['msg','WhatsApp','hace 4 días','Enlace reenviado: horario del derbi del domingo','',null]];
+$('#recortes').innerHTML=BOL.map(b=>`<div class="recorte"><div class="de"><svg class="ic"><use href="#i-${b[0]}"/></svg>${b[1]} · ${b[2]}</div><h4>${b[3]}</h4><div class="acc">${b[4]?`<button class="btn"><span class="punto" style="--c:${b[5]};box-shadow:0 0 0 2px #fff"></span>Llevar a «${b[4]}»</button>`:`<button class="btn">Llevar a un tema</button>`}<span class="mas">${b[4]?'<button>Otro tema</button>':''}<button>Tema nuevo</button><button>Quitar</button></span></div></div>`).join('');
+const SEC=[['Qué pasó','¿Qué pasó exactamente?'],['Por qué pasó','¿Por qué se cayó la red?'],['Quién dice qué','¿Qué dice cada parte?'],['Qué cambia','¿Qué va a cambiar?'],['Lo que no sabemos','¿Qué sigue sin aclararse?']];
+const P=[[0,'A las 12:33 la península se quedó sin luz','En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.','Red Eléctrica · 28 abr 2025','apagon',null,['28 abr 2025','12:33']],
+[1,'Oscilaciones de tensión minutos antes','Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.','ENTSO-E · 28 abr 2025','red',['Explica','A las 12:33 la península…'],['28 abr 2025','12:30']],
+[1,'El informe del Gobierno apunta al control de tensión','El comité de análisis concluye que faltó capacidad de control de tensión y reparte responsabilidades entre operador y generadoras.','La Moncloa · 17 jun 2025','informe',['Amplía','Oscilaciones de tensión…'],['17 jun 2025','']],
+[2,'Las eléctricas niegan haber incumplido','Las grandes empresas sostienen que cumplieron sus obligaciones y señalan la programación del operador del sistema.','Aelec · 18 jun 2025','central',['Contradice','El informe del Gobierno…'],['18 jun 2025','']],
+[2,'Red Eléctrica defiende su operación','El operador afirma que programó suficientes centrales y que algunas no respondieron como debían.','Red Eléctrica · 19 jun 2025','control',['Contradice','Las eléctricas niegan…'],['19 jun 2025','']],
+[3,'ENTSO-E publica su informe técnico','El informe europeo confirma una secuencia de sobretensiones y desconexiones en cadena, y pide revisar las normas de control de tensión.','ENTSO-E · 3 oct 2025','solar',['Amplía','El informe del Gobierno…'],['3 oct 2025','']],
+[3,'Más baterías y compensadores síncronos','Expertos y operador piden almacenamiento y equipos que den estabilidad a una red con mucha renovable.','CNMC · sin fecha','baterias',['Consecuencia de','Oscilaciones de tensión…'],null]];
+const PROG='<div class="progreso-ia"><div class="paso"><span class="ok"></span>Leído tu tema: 7 piezas</div><div class="paso"><span class="ok"></span>Buscado en la web: 9 resultados</div><div class="paso"><span class="gira"></span>Leyendo 3 fuentes</div><div class="llegan"><span>cnmc.es</span><span>boe.es</span><span>ree.es</span></div><div class="paso pend">Redactando la respuesta</div></div>';
+const PROP=(cab)=>`<div class="propuesta"><div class="et"><span class="punto" style="--c:var(--a4)"></span>${cab}</div><h3>Un motor que gira para dar estabilidad a la red</h3><p>Es una máquina síncrona conectada a la red que no produce energía: gira acompasada con ella y aporta inercia y control de tensión, lo que antes hacían de paso las grandes centrales.</p><div class="fu">Red Eléctrica · ENTSO-E · CNMC</div><div class="acc"><button class="btn"><svg class="ic"><use href="#i-coser"/></svg>Coser en «Qué cambia»</button><button class="btn claro">Relacionar con «Más baterías…»</button><button class="btn claro">Descartar</button></div></div>`;
+$('#hiloInv').innerHTML=`<div class="turno" style="margin-left:0"><div class="preguntaste">¿Qué es un compensador síncrono?</div>${PROP('Encaja en «Qué cambia»')}</div><div class="turno"><div class="preguntaste">¿Qué sigue sin aclararse?</div>${PROG}</div>`;
+const pz=p=>`<article class="pz"><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p><div class="pie"><span>${p[3]}</span>${p[5]?`<span class="rel"><b>${p[5][0]}</b><span>${p[5][1]}</span></span>`:''}</div></div><div class="ft"><img src="../../dash-fotos/${p[4]}.jpg" alt=""></div></article>`;
+function hilo(){return `<div class="indice">${SEC.map((s,i)=>{const n=P.filter(p=>p[0]===i).length;return `<a href="#tema" class="${i===0?'on':''}${n?'':' vacio'}"><span class="punto" style="--c:${C[i]}"></span>${s[0]}<small>${n||''}</small></a>`}).join('')}</div>
+<div class="ancho"><div class="hilo">${SEC.map((s,i)=>{const ps=P.filter(p=>p[0]===i);
+ return `<section class="ap${ps.length?'':' vacia'}" style="--c:${C[i]}"><span class="nodo${ps.length?'':' vacio'}"></span><h2>${s[0]} <small>${s[1]}</small></h2>${ps.length?`<div class="piezas">${ps.map(pz).join('')}</div>`:`<div class="turno" style="margin-top:12px"><span class="nodo"></span><div class="preguntaste">${s[1]}</div>${PROG}</div>`}${i===3?`<div class="turno"><span class="nodo"></span><div class="preguntaste">¿Qué es un compensador síncrono?</div>${PROP('Propuesta · encaja en «Qué cambia»')}</div>`:''}</section>`}).join('')}</div></div>`}
+
+const tjO=(f,c,sec,t,rl,cls='')=>`<div class="tj ${cls}" style="--c:${c}"><img src="../../dash-fotos/${f}.jpg" alt=""><div><small>${sec}</small><h4>${t}</h4>${rl?`<div class="rl">${rl}</div>`:''}</div></div>`;
+function conexiones(){return `<div class="oscuro">
+ <div class="cab-o">Conexiones · foco en <b>El informe del Gobierno…</b> · <a href="#conexiones" style="color:inherit">ver todo</a></div>
+ <div class="herr"><button aria-label="Alejar">−</button><button aria-label="Acercar">+</button><button>Encajar</button><button>Pantalla completa</button></div>
+ <svg class="lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke-width="1.6" fill="none">
+  <line x1="50" y1="21" x2="50" y2="33" stroke="#86BFA0" color="#86BFA0" vector-effect="non-scaling-stroke"/>
+  <line x1="64" y1="49" x2="74" y2="49" stroke="#86BFA0" color="#86BFA0" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+  <line x1="25" y1="49" x2="36" y2="49" stroke="#4A505A" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
+  <line x1="43" y1="66" x2="33" y2="77" stroke="#D4917F" color="#D4917F" vector-effect="non-scaling-stroke"/>
+  <line x1="57" y1="66" x2="67" y2="77" stroke="#4A505A" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
+ </g></svg>
+ <div class="n apag" style="left:14%;top:24%">${tjO('apagon','#86A9D6','Qué pasó','A las 12:33 la península se quedó sin luz','','apagada')}</div>
+ <div class="n apag" style="left:86%;top:24%">${tjO('control','#86A9D6','Quién dice qué','Red Eléctrica defiende su operación','','apagada')}</div>
+ <div class="n t" style="left:50%;top:12%"><div class="lado" style="--c:#86BFA0"><i></i>Lo amplía</div>${tjO('red','#86BFA0','Por qué pasó · 28 abr','Oscilaciones de tensión minutos antes','amplía · detalla qué falló','con')}</div>
+ <div class="n l" style="left:15%;top:49%"><div class="lado" style="--c:#86A9D6"><i></i>Lo explica</div><div class="hq"><small>Hueco · nadie lo explica aún</small><b>¿Qué lo provocó?</b></div></div>
+ <div class="n c" style="left:50%;top:49%"><div class="foco"><img src="../../dash-fotos/informe.jpg" alt=""><div class="tx"><small>En foco · Por qué pasó · 17 jun 2025</small><h3>El informe del Gobierno apunta al control de tensión</h3><p>El comité concluye que faltó capacidad de control de tensión y reparte responsabilidades.</p><div class="verla">Verla en <a href="#tiempo">Tiempo</a><a href="#causa">Causa y efecto</a><a href="#voces">Voces</a></div></div></div></div>
+ <div class="n r" style="left:85%;top:49%"><div class="lado" style="--c:#86BFA0"><i></i>La IA propone</div>${tjO('solar','#86BFA0','Qué cambia · 3 oct','ENTSO-E publica su informe técnico','amplía · completa al español','ia').replace('</div></div>','<div class="acc"><button>Aceptar</button><button>No</button></div></div></div>')}</div>
+ <div class="n b1" style="left:29%;top:86%"><div class="lado" style="--c:#D4917F"><i></i>Lo discute</div>${tjO('central','#D4917F','Quién dice qué · 18 jun','Las eléctricas niegan haber incumplido','contradice · el reparto de culpas','con')}</div>
+ <div class="n b2" style="left:71%;top:86%"><div class="lado" style="--c:#D5B567"><i></i>Lleva a</div><div class="hq"><small>Hueco · sin consecuencias aún</small><b>¿Qué consecuencias tuvo?</b></div></div>
+ <div class="ley"><span style="--c:#86A9D6"><i></i>explica</span><span style="--c:#D4917F"><i></i>contradice</span><span style="--c:#D5B567"><i></i>consecuencia</span><span style="--c:#86BFA0"><i></i>amplía</span><span style="--c:#B29CD3"><i></i>ejemplo</span></div>
+</div>`}
+
+const NOT={tit:'Por qué se apagó la península el 28 de abril',
+ entr:'A las 12:33 España y Portugal se quedaron sin luz. Los informes del Gobierno y de ENTSO-E apuntan al control de tensión; el operador y las eléctricas se reparten la culpa, y los expertos piden baterías y compensadores síncronos.',
+ secs:[['Qué pasó','En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver <sup>[1]</sup>.'],
+ ['Por qué pasó','Minutos antes se registraron oscilaciones de tensión en el sur que el sistema no consiguió amortiguar <sup>[2]</sup>. El comité de análisis del Gobierno concluye que faltó capacidad de control de tensión <sup>[3]</sup>.'],
+ ['Quién dice qué','Las grandes eléctricas sostienen que cumplieron sus obligaciones y señalan la programación del operador <sup>[4]</sup>. Red Eléctrica afirma que programó centrales suficientes y que algunas no respondieron como debían <sup>[5]</sup>.'],
+ ['Qué cambia','El informe europeo confirma una secuencia de sobretensiones y desconexiones en cadena y pide revisar las normas de control de tensión <sup>[6]</sup>. Expertos y operador piden más almacenamiento y compensadores síncronos <sup>[7]</sup>.']],
+ falta:['Qué medidas se han aprobado ya tras los informes.','Quién pagaría las baterías y los compensadores.'],
+ fuentes:[['Red Eléctrica','ree.es','28 abr 2025'],['ENTSO-E','entsoe.eu','28 abr 2025'],['La Moncloa','lamoncloa.gob.es','17 jun 2025'],['Aelec','aelec.es','18 jun 2025'],['Red Eléctrica','ree.es','19 jun 2025'],['ENTSO-E','entsoe.eu','3 oct 2025'],['CNMC','cnmc.es','sin fecha']]};
+function articulo(publica){return `<article class="art">
+ <div class="art-meta">${publica?'Compuesta con and also':'Tu noticia · redactada por la IA con tus 7 piezas · puedes editar cualquier frase'}</div>
+ <h1 class="art-tit"${publica?'':' contenteditable="true"'}>${NOT.tit}</h1>
+ <p class="art-entr"${publica?'':' contenteditable="true"'}>${NOT.entr}</p>
+ <div class="art-foto"><img src="../../dash-fotos/apagon.jpg" alt="Una ciudad de noche sin luz"><small>Foto: Wikimedia Commons · CC BY-SA 4.0</small></div>
+ ${NOT.secs.map(s=>`<h2 class="art-h">${s[0]}</h2><p class="art-p"${publica?'':' contenteditable="true"'}>${s[1]}</p>`).join('')}
+ <div class="art-falta"><h2 class="art-h">Lo que no se sabe</h2><ul>${NOT.falta.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+ <div class="art-fuentes"><h2 class="art-h">Fuentes</h2><ol>${NOT.fuentes.map(f=>`<li><b>${f[0]}</b> · ${f[1]} · ${f[2]}</li>`).join('')}</ol></div>
+</article>`}
+function compartir(){return `<div class="comparte">
+ <div class="c-enlace"><span class="c-est"><i></i>Enlace público activado</span><code>andalso.news/n/apagon-28-abril</code><button class="c-b">Copiar enlace</button></div>
+ <div class="c-acc"><button class="c-b">WhatsApp</button><button class="c-b">X</button><button class="c-b">Compartir…</button><span class="c-sep"></span><button class="c-b">Imagen vertical</button><button class="c-b">Imagen cuadrada</button><span class="c-sep"></span><button class="c-b">Copiar texto</button><button class="c-b">PDF</button><span class="c-sep"></span><a class="c-b" href="#publica">Ver la página pública</a></div>
+</div>`}
+function redes(){return `<div class="redes"><div class="r-v"><span class="r-logo">and also</span><b>${NOT.tit}</b><span class="r-pie">Compón el tuyo en andalso.news</span></div><div class="r-c"><span class="r-logo">and also</span><b>${NOT.tit}</b><span class="r-pie">andalso.news</span></div><p class="r-tx">Imagen para redes: vertical (historias) y cuadrada (publicaciones). Se genera con el titular y la foto del tema.</p></div>`}
+function noticia(){return `<div class="noticia">${compartir()}<div class="not-cuerpo">${articulo(false)}${redes()}</div><div class="not-pie"><button class="c-b">Volver a redactar con las piezas nuevas</button><span>Última versión: hoy, 10:42 · 7 piezas · 7 fuentes</span></div></div>`}
+function publica(){return `<div class="pub"><header class="pub-cab"><span class="pub-logo">and also</span><span class="pub-lema">Otra manera de informarte. Tu manera de informarte.</span><a class="pub-cta" href="#portada">Compón el tuyo</a></header>${articulo(true)}<aside class="pub-fin"><b>Esta noticia la ha compuesto una persona</b> a partir de 7 piezas de 7 fuentes, con ayuda de la IA de and also. Es una página de solo lectura.<a class="pub-cta" href="#portada">Compón el tuyo: guarda lo que lees y conviértelo en un tema</a></aside></div>`}
+
+function repaso(){return `<div class="ancho repaso">
+ <div class="rp-cab"><span><b style="color:var(--tinta)">Repaso</b> · pregunta 3 de 8 · salen de tus relaciones</span><span class="rp-dots"><i></i><i></i><i></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i></span></div>
+ <div class="rp-carta"><small><span class="punto" style="--c:var(--a2)"></span>Por qué pasó · causa</small><h2>¿Qué explica que la península se quedara sin luz a las 12:33?</h2>
+ <div class="rp-resp"><small>La respuesta, según lo que compusiste</small><p>Las oscilaciones de tensión en el sur minutos antes, que el sistema no consiguió amortiguar. El informe del Gobierno lo atribuye a falta de control de tensión.</p><div class="rp-de">Sale de «Oscilaciones de tensión minutos antes» (explica) y «El informe del Gobierno…» (amplía)</div></div>
+ <div class="rp-acc"><button class="btn claro">Aún no</button><button class="btn">Lo sabía</button></div></div>
+ <div class="rp-cuesta"><h3>Lo que te cuesta</h3>
+ <div class="rp-item"><p><small>Fallada 2 veces · Quién dice qué</small>¿Qué responde Red Eléctrica a las eléctricas?</p><button class="btn claro">Explícamelo de otra manera</button></div>
+ <div class="rp-item"><p><small>Fallada 1 vez · Qué cambia</small>¿Qué pide el informe de ENTSO-E?</p><button class="btn claro">Marcar como dudosa</button></div></div>
+</div>`}
+const TABS=[['tema','Hilo'],null,['conexiones','Conexiones'],['tiempo','Tiempo'],['causa','Causa y efecto'],['voces','Voces'],['repaso','Repaso'],null,['noticia','Tu noticia']];
+function ruta(){const h=location.hash.slice(1)||'portada';
+ const tema=['tema','investigar','conexiones','tiempo','causa','voces','repaso','noticia'].includes(h);
+ document.body.classList.toggle('en-publica',h==='publica');
+ document.querySelectorAll('.vista').forEach(e=>e.classList.toggle('on',e.id===(h==='publica'?'v-publica':tema?'v-tema':'v-portada')));
+ $('#v-publica').innerHTML=h==='publica'?publica():'';
+ document.body.classList.toggle('en-panel',['conexiones','repaso','noticia'].includes(h));
+ document.body.classList.toggle('con-bolsillo',h==='bolsillo');
+ document.body.classList.toggle('investigando',h==='investigar');
+ document.body.classList.toggle('con-capa',h==='bolsillo'||h==='investigar');
+ document.querySelectorAll('.barra nav a').forEach(a=>a.classList.toggle('on',!tema&&a.dataset.ir==='portada'));
+ if(tema){const pan=['conexiones','repaso','noticia'].includes(h)?h:'tema';
+  $('#tabs').innerHTML=TABS.map(t=>t?`<a href="#${t[0]}" class="${t[0]===pan?'on':''}">${t[1]}</a>`:'<span class="div"></span>').join('');
+  $('#cuerpo').innerHTML=pan==='conexiones'?`<div class="ancho">${conexiones()}</div>`:pan==='repaso'?repaso():pan==='noticia'?`<div class="ancho">${noticia()}</div>`:hilo();
+  $('.pie-sp').style.display=$('#dock').style.display=pan==='tema'?'':'none';}
+ if(h!=='investigar'&&h!=='bolsillo')scrollTo(0,0)}
+function cierra(){location.hash=document.body.classList.contains('investigando')?'tema':'portada'}
+addEventListener('hashchange',ruta);ruta();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('con-capa'))cierra()});
+document.querySelectorAll('.modo .chip').forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b)));
+</script>
+</body>
+</html>
