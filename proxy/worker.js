@@ -374,6 +374,8 @@ async function diagBedrock(key) {
 
 // ---------- IA: Claude en Bedrock (créditos de AWS) con Tavily como buscador; Anthropic de respaldo ----------
 const REGION_BEDROCK = 'eu-west-1';
+// En Bedrock la cuenta solo tiene habilitados modelos anteriores: equivalencias (comprobado con /diag el 30-11-2026)
+const BEDROCK_EQUIV = { 'claude-sonnet-5-5': 'eu.anthropic.claude-sonnet-4-6', 'claude-haiku-5-5': 'eu.anthropic.claude-haiku-4-5-20251001-v1:0' };
 async function llamarIA(cuerpo, env, kv, cors, rol) {
   const salida = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { ...cors, 'content-type': 'application/json' } });
   const quiereBuscar = Array.isArray(cuerpo.tools) && cuerpo.tools.some(t => /^web_search/.test(t.type || ''));
@@ -406,7 +408,7 @@ async function llamarIA(cuerpo, env, kv, cors, rol) {
 }
 
 async function viaBedrock(cuerpo, env) {
-  const modelo = 'eu.anthropic.' + (MODELOS.includes(cuerpo.model) ? cuerpo.model : MODELOS[0]);
+  const modelo = BEDROCK_EQUIV[MODELOS.includes(cuerpo.model) ? cuerpo.model : MODELOS[0]];
   const ws = (cuerpo.tools || []).find(t => /^web_search/.test(t.type || ''));
   const maxBusq = ws ? Math.min(Number(ws.max_uses) || 3, MAX_BUSQUEDAS) : 0;
   const base = { anthropic_version: 'bedrock-2023-05-31', max_tokens: cuerpo.max_tokens || 1000 };
