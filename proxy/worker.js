@@ -412,7 +412,9 @@ async function viaBedrock(cuerpo, env) {
   const ws = (cuerpo.tools || []).find(t => /^web_search/.test(t.type || ''));
   const maxBusq = ws ? Math.min(Number(ws.max_uses) || 3, MAX_BUSQUEDAS) : 0;
   const base = { anthropic_version: 'bedrock-2023-05-31', max_tokens: cuerpo.max_tokens || 1000 };
-  if (cuerpo.system) base.system = cuerpo.system;
+  const hoyTxt = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+  const aviso = `Hoy es ${hoyTxt}.` + (ws ? ' Tienes la herramienta buscar_web, conectada a internet en tiempo real: úsala para todo lo que dependa de la actualidad y basa la respuesta en sus resultados, citando sus URL. Nunca digas que no tienes acceso a información actual; si la búsqueda no trae el dato, dilo así y prueba otra consulta.' : '');
+  base.system = cuerpo.system ? (typeof cuerpo.system === 'string' ? aviso + '\n\n' + cuerpo.system : [{ type: 'text', text: aviso }].concat(cuerpo.system)) : aviso;
   if (cuerpo.temperature != null) base.temperature = cuerpo.temperature;
   if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' } }, required: ['consulta'] } }];
   const mensajes = cuerpo.messages.slice();
