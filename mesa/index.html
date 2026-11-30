@@ -1018,6 +1018,12 @@ textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96p
 .tv-r .b{font-size:14px}
 .tv-mas{font-size:13px;font-weight:600;color:var(--grey);text-decoration-color:var(--line-2)}
 .tv-mas:hover{color:var(--ink);text-decoration-color:currentColor}
+/* objetivos táctiles: el área crece sin cambiar el dibujo */
+.tv-mas{padding:10px 0;margin:-2px 0 -8px}
+.tv-prog a{position:relative}
+.tv-prog a::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.ci-t{align-self:stretch}
+.c3 .ar-mas button,.c3-capt button,.c3-capt a{padding:6px 0}
 .lnk{color:var(--ink);font-weight:600;text-decoration-color:var(--line-2)}
 .tv-ok{color:var(--ok);font-weight:600}
 .tv-q span{font-weight:600;letter-spacing:.01em}
@@ -4498,7 +4504,7 @@ ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map
 ${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
       : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
 ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</span><div>${caminos.map(c => `<button class="camino t-${esc(c.tipo || 'amplia')}" data-preg="${esc(c.q)}"><i>${esc(TIPOC[c.tipo] || 'Amplía')}</i>${esc(c.q)}</button>`).join('')}</div></div>` : ''}
-<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta lo que quieras sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
+<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
 </div>`;
     V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}${dash && dxAncho && !movil ? ' dx-ancho' : ''}${dash && dxAncho && dxChat && !movil ? ' dx-chat' : ''}${dash && movil ? ' dx-lleno' : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}</div>`;
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
