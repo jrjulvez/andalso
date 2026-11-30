@@ -55,6 +55,13 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Pruebas con Playwright en `herramientas/pruebas/` (simulan la API con `page.route` sobre `https://api.andalso.news/` y Commons). Útiles: `vej.js` (tema de ejemplo y vistas), `vdrag.js` (arrastres), `vpinch.js` (pellizco táctil por CDP), `int*.js` (integración de paneles), `vc.js` (enlace de invitación). Ajusta las rutas de capturas si hace falta.
 - Probar siempre escritorio (1440x900) y móvil (390x844 con hasTouch) y revisar las capturas.
 
+## Equipo de agentes (`.claude/agents/`)
+- **finanzas** (CFO): ingresos, costes, consumo, márgenes y caja; puerta de todo gasto. Solo el fundador está por encima.
+- **marca** (CMO): plataforma, voz, identidad y marca en el producto; revisa el trabajo de los demás. De él depende **comunidad** (redes, publicidad, SEO, cuadros de mando de uso).
+- **negocio**: mercado, modelo de ingresos, precios, alianzas y hoja de ruta para cobrar.
+- **disenador-web** y **paneles**: acabado visual y paneles del tema.
+- Política de gasto vigente: 0 € adicionales a los 100 USD de créditos de AWS; Anthropic de pago a 0 para todos; Tavily en su plan gratuito.
+
 ## Normas de trabajo
 - Nunca pegar claves, tokens ni el código maestro en el chat ni en el repo (el repo es público). Los secretos están en Cloudflare (ANTHROPIC_API_KEY, BEDROCK_API_KEY, TAVILY_API_KEY).
 - No introducir contraseñas ni códigos de verificación del fundador. Pedir su «sí» antes de enviar mensajes o formularios en su nombre.
