@@ -351,7 +351,7 @@ async function diagBedrock(key) {
     o.perfiles = ip.estado === 200 ? (ip.d.inferenceProfileSummaries || []).map(p => p.inferenceProfileId).filter(x => /anthropic|openai/.test(x)) : ip.d;
     // probar los perfiles de Claude más recientes con una llamada mínima
     const pref = reg.startsWith('eu') ? 'eu' : 'us';
-    const cand = [pref + '.anthropic.claude-sonnet-5-5', pref + '.anthropic.claude-haiku-5-5', 'global.anthropic.claude-sonnet-5-5', 'global.anthropic.claude-haiku-5-5'];
+    const cand = [pref + '.anthropic.claude-sonnet-5-5', pref + '.anthropic.claude-haiku-5-5', 'global.anthropic.claude-sonnet-5-5', pref + '.anthropic.claude-sonnet-4-6', pref + '.anthropic.claude-sonnet-4-5-20250929-v1:0', pref + '.anthropic.claude-haiku-4-5-20251001-v1:0', pref + '.anthropic.claude-3-haiku-20240307-v1:0'];
     o.pruebas = {};
     for (const id of cand) {
       const t = await bedrockFetch(key, `https://bedrock-runtime.${reg}.amazonaws.com/model/${encodeURIComponent(id)}/invoke`, { anthropic_version: 'bedrock-2023-05-31', max_tokens: 5, messages: [{ role: 'user', content: 'Di hola' }] });
