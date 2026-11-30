@@ -8,15 +8,15 @@ const legado = { id: 'tviejo', titulo: 'Tema con el lienzo de antes', modo: 'not
 (async () => { const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); const err = await rutas(p, { respuesta: resp, analisis: an, espera: 300 });
   const ok = (c, m) => console.log((c ? 'OK  ' : 'FALLA ') + m);
-  await p.goto('http://localhost:8767/mesa/'); await p.evaluate(t => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); localStorage.setItem('aa_temas', JSON.stringify([t])); }, legado); await p.reload(); await p.waitForTimeout(1000);
+  await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.evaluate(t => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); localStorage.setItem('aa_temas', JSON.stringify([t])); }, legado); await p.reload(); await p.waitForTimeout(1000);
   // tema antiguo
-  await p.goto('http://localhost:8767/mesa/#tema-tviejo'); await p.reload(); await p.waitForTimeout(1000);
+  await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/#tema-tviejo'); await p.reload(); await p.waitForTimeout(1000);
   await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(1500);
   const vis = await p.evaluate(() => ({ v1: !!document.querySelector('[data-it="v1"]'), n1: !!document.querySelector('[data-it="n1"]'), pos: JSON.stringify(dash.T().pos.v1), aristas: document.querySelectorAll('#cxSvg g').length }));
   ok(vis.v1 && vis.n1 && vis.pos === '[300,200]' && vis.aristas === 3, 'tema antiguo: conserva pos, nota con «entre» y relaciones (' + JSON.stringify(vis) + ')');
   await p.screenshot({ path: '/tmp/int-d-viejo.png' });
   // tema nuevo desde la portada
-  await p.evaluate(() => { location.hash = ''; }); await p.goto('http://localhost:8767/mesa/'); await p.waitForTimeout(900);
+  await p.evaluate(() => { location.hash = ''; }); await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.waitForTimeout(900);
   await p.fill('#ntq', 'Por qué sube el precio del aceite de oliva'); await p.click('#fnt button[type=submit]');
   await p.waitForSelector('[data-anade]', { timeout: 8000 }); await p.click('[data-anade]'); await p.waitForTimeout(400);
   await p.fill('#tvq', '¿Por qué ha subido tanto?'); await p.click('#tvbarra button'); await p.waitForSelector('[data-anade]', { timeout: 8000 }); await p.click('[data-anade]'); await p.waitForTimeout(400);
