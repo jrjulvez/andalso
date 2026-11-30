@@ -1125,6 +1125,21 @@ textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96p
   .c3-zoom .enc{width:var(--tap);height:var(--tap);padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
   .c3-zoom .enc::before{content:"";width:20px;height:20px;background:var(--ink);-webkit-mask:var(--ic-enc) center/contain no-repeat;mask:var(--ic-enc) center/contain no-repeat}
 }
+/* ---- movimiento: una sola curva y duraciones cortas en toda la app ---- */
+:root{--ease-out:cubic-bezier(.22,.8,.24,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes entraV{from{opacity:0}to{opacity:1}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.entra{animation:entra .38s var(--ease-out) both}
+.entra-v{animation:entraV .24s ease-out both}
+.c3.viaja .c3-stage{opacity:0;transition:opacity .26s ease-in .04s}
+.c3 .c3-capa{transition:opacity .22s ease,transform .3s var(--ease-out)}
+.panel{transition:transform .34s var(--ease-out)}
+.toast{animation:toastIn .26s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.entra,.entra-v,.toast{animation:none}.c3.viaja .c3-stage,.panel{transition:none}}
+.isla.levantada{z-index:5;cursor:grabbing;transition:none}
+.isla.levantada .isla-disco{transform:scale(1.04);box-shadow:0 30px 60px -24px rgba(20,26,38,.55);transition:transform .18s var(--ease-out),box-shadow .18s}
+@media (max-width:760px){body.en-casa .toast{bottom:calc(104px + env(safe-area-inset-bottom))}}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -4380,9 +4395,9 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
       else { L.x -= e.deltaX; L.y -= e.deltaY; L.apply(); }
     }, { passive: false });
     let drag = null, suprime = false;
-    vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button !== 0) return; cancelAnimationFrame(L.anim); drag = { sx: e.clientX, sy: e.clientY, x: L.x, y: L.y, moved: false, id: e.pointerId }; });
-    vp.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; L.toco = true; vp.classList.add('arrastra'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} } if (drag.moved) { L.x = drag.x + dx; L.y = drag.y + dy; L.apply(); } });
-    const fin = () => { if (drag && drag.moved) suprime = true; drag = null; vp.classList.remove('arrastra'); };
+    vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button !== 0) return; cancelAnimationFrame(L.anim); const is = o.mueveIsla && e.target.closest && e.target.closest('.isla'); drag = { sx: e.clientX, sy: e.clientY, x: L.x, y: L.y, moved: false, id: e.pointerId, isla: is ? { el: is, x0: parseFloat(is.style.left), y0: parseFloat(is.style.top) } : null }; });
+    vp.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; L.toco = true; vp.classList.add('arrastra'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} } if (drag.moved) { if (drag.isla) { drag.isla.el.classList.add('levantada'); drag.isla.el.style.left = drag.isla.x0 + dx / L.k + 'px'; drag.isla.el.style.top = drag.isla.y0 + dy / L.k + 'px'; } else { L.x = drag.x + dx; L.y = drag.y + dy; L.apply(); } } });
+    const fin = () => { if (drag && drag.moved) { suprime = true; if (drag.isla) { const d = drag.isla; d.el.classList.remove('levantada'); o.mueveIsla(d.el, parseFloat(d.el.style.left), parseFloat(d.el.style.top)); } } drag = null; vp.classList.remove('arrastra'); };
     vp.addEventListener('pointerup', fin); vp.addEventListener('pointercancel', fin);
     vp.addEventListener('click', e => { if (suprime) { suprime = false; e.preventDefault(); return; } o.onTap(e.target, false, e); });
     vp.addEventListener('dblclick', e => { if (e.target.closest('button,a')) return; const r = vp.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top, k = cl(L.k * 1.8); L.animate(cx - (cx - L.x) * k / L.k, cy - (cy - L.y) * k / L.k, k, 360); });
@@ -4390,11 +4405,17 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     let tc = null, ultimo = 0;
     const rel = t => { const r = vp.getBoundingClientRect(); return { x: t.clientX - r.left, y: t.clientY - r.top }; };
     const pinza = ts => { const a = rel(ts[0]), b = rel(ts[1]), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return { modo: 'pinza', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, k0: L.k, sx: (m.x - L.x) / L.k, sy: (m.y - L.y) / L.k }; };
-    vp.addEventListener('touchstart', e => { e.preventDefault(); cancelAnimationFrame(L.anim); if (e.touches.length === 1) { const p = rel(e.touches[0]); tc = { modo: 'mover', sx: p.x, sy: p.y, x: L.x, y: L.y, moved: false, t: e.target }; } else tc = pinza(e.touches); }, { passive: false });
+    vp.addEventListener('touchstart', e => { e.preventDefault(); cancelAnimationFrame(L.anim); clearTimeout(L.tl);
+      if (e.touches.length === 1) { const p = rel(e.touches[0]); tc = { modo: 'mover', sx: p.x, sy: p.y, x: L.x, y: L.y, moved: false, t: e.target };
+        const is = o.mueveIsla && e.target.closest && e.target.closest('.isla'); // mantener pulsada una isla la levanta para moverla
+        if (is) { const c = tc; L.tl = setTimeout(() => { if (tc !== c || c.moved) return; c.modo = 'isla'; c.el = is; c.x0 = parseFloat(is.style.left); c.y0 = parseFloat(is.style.top); is.classList.add('levantada'); try { navigator.vibrate && navigator.vibrate(12); } catch (_) {} }, 380); } }
+      else tc = pinza(e.touches); }, { passive: false });
     vp.addEventListener('touchmove', e => { e.preventDefault(); if (!tc) return; L.toco = true;
       if (e.touches.length >= 2) { if (tc.modo !== 'pinza') tc = pinza(e.touches); const a = rel(e.touches[0]), b = rel(e.touches[1]), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, nk = cl(tc.k0 * Math.hypot(a.x - b.x, a.y - b.y) / tc.d0); L.k = nk; L.x = m.x - tc.sx * nk; L.y = m.y - tc.sy * nk; L.apply(); }
-      else if (tc.modo === 'mover') { const p = rel(e.touches[0]), dx = p.x - tc.sx, dy = p.y - tc.sy; if (!tc.moved && Math.hypot(dx, dy) > 7) tc.moved = true; if (tc.moved) { L.x = tc.x + dx; L.y = tc.y + dy; L.apply(); } } }, { passive: false });
-    vp.addEventListener('touchend', e => { e.preventDefault(); if (!tc) return;
+      else if (tc.modo === 'isla') { const p = rel(e.touches[0]); tc.movida = true; tc.el.style.left = tc.x0 + (p.x - tc.sx) / L.k + 'px'; tc.el.style.top = tc.y0 + (p.y - tc.sy) / L.k + 'px'; }
+      else if (tc.modo === 'mover') { const p = rel(e.touches[0]), dx = p.x - tc.sx, dy = p.y - tc.sy; if (!tc.moved && Math.hypot(dx, dy) > 7) { tc.moved = true; clearTimeout(L.tl); } if (tc.moved) { L.x = tc.x + dx; L.y = tc.y + dy; L.apply(); } } }, { passive: false });
+    vp.addEventListener('touchend', e => { e.preventDefault(); clearTimeout(L.tl); if (!tc) return;
+      if (tc.modo === 'isla') { const c = tc; tc = null; c.el.classList.remove('levantada'); if (c.movida) o.mueveIsla(c.el, parseFloat(c.el.style.left), parseFloat(c.el.style.top)); return; }
       if (tc.modo === 'mover' && !tc.moved) { const ahora = Date.now(), sobre = tc.t.closest && tc.t.closest('button,a');
         if (!sobre && ahora - ultimo < 320) { const k = cl(L.k * 1.8); L.animate(tc.sx - (tc.sx - L.x) * k / L.k, tc.sy - (tc.sy - L.y) * k / L.k, k, 360); ultimo = 0; } else { o.onTap(tc.t, true); ultimo = ahora; } }
       if (!e.touches.length) tc = null; else if (e.touches.length === 1) { const p = rel(e.touches[0]); tc = { modo: 'mover', sx: p.x, sy: p.y, x: L.x, y: L.y, moved: true }; } }, { passive: false });
@@ -4402,12 +4423,14 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     return L;
   }
   let casaL = null, casaCam = null;
+  const claveIsla = s => s.tipo === 'tema' ? s.t.id : s.tipo === 'ejemplo' ? 'ejemplo' : 'sug:' + s.q;
   const tonoDe = s => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 7; };
   function casa() {
     if (tablero === 'nueva' && !desdeTema) cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
     const conservar = casaL && casaL.toco && document.body.classList.contains('en-casa') ? { x: casaL.x, y: casaL.y, k: casaL.k } : null;
+    const venia = !document.body.classList.contains('en-casa');
     limpiaMesa(); tablero = 'inicio'; temaAct = null; desdeTema = false; document.body.className = 'en-inicio en-casa'; meta(); avisoSinIA();
-    $('#temaV').hidden = true; const I = $('#inicio'); I.hidden = false;
+    $('#temaV').hidden = true; const I = $('#inicio'); I.hidden = false; if (venia) entra(I, 'entra-v');
     const fecha = t => String(t.actualizado || t.creado || '');
     const mis = temas.filter(t => !t.ejemplo), bo = bolsillo(), ord = mis.slice().sort((a, b) => fecha(b).localeCompare(fecha(a)));
     const encajanDe = t => bo.filter(r => encaja(r) === t && !(t.fuentes || []).includes(r.id));
@@ -4425,6 +4448,8 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
       const A = islas[i], B = islas[j], ox = (A.hw + B.hw) - Math.abs(B.x - A.x), oy = B.y >= A.y ? (A.dn + B.up) - (B.y - A.y) : (B.dn + A.up) - (A.y - B.y);
       if (ox > 0 && oy > 0) { mov = true; const porX = ox < oy * 1.2, sg = porX ? Math.sign(B.x - A.x || 1) : Math.sign(B.y - A.y || 1), d = (porX ? ox : oy) / 2 + 1; if (i) { if (porX) { A.x -= sg * d; B.x += sg * d; } else { A.y -= sg * d; B.y += sg * d; } } else { if (porX) B.x += sg * d * 2; else B.y += sg * d * 2; } } }
       if (!mov) break; }
+    // las islas que la persona ha colocado a mano se quedan donde las dejó
+    const fijas = leeJ('aa_islas', {}); islas.forEach(s => { const p = fijas[claveIsla(s)]; if (p) { s.x = p[0]; s.y = p[1]; } });
     let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
     islas.forEach(s => { x1 = Math.min(x1, s.x - s.hw); y1 = Math.min(y1, s.y - s.up); x2 = Math.max(x2, s.x + s.hw); y2 = Math.max(y2, s.y + s.dn); });
     // ---- el bolsillo: a la izquierda en escritorio, debajo en el móvil ----
@@ -4481,12 +4506,13 @@ ${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usa
 </div>`;
     pinta();
     const vp = $('#c3vp'), st = $('#c3st');
-    const L = casaL = lienzoCasa(vp, st, { onTap });
+    const mueveIsla = (el, x, y) => { const s = islas.find(z => (z.t && el.dataset.tema === z.t.id) || (z.tipo === 'ejemplo' && el.hasAttribute('data-ejemplo')) || (z.q && el.dataset.sug === z.q)); if (!s) return; const f = leeJ('aa_islas', {}); f[claveIsla(s)] = [Math.round(x + s.r), Math.round(y + s.r)]; try { localStorage.setItem('aa_islas', JSON.stringify(f)); } catch (e) {} casa(); };
+    const L = casaL = lienzoCasa(vp, st, { onTap, mueveIsla });
     const caja = { x: Math.min(x1, bx) - 20, y: y1 - 20, w: 0, h: 0 }; caja.w = Math.max(x2, m ? bx + RW : bx + nR * (RW + 20)) + 20 - caja.x; caja.h = (m ? by0 + nR * (RH + 16) : by0 + RH) + 20 - caja.y;
     const huecos = () => { const c = I.querySelector('.c3-capa'); if (m) return { offT: c.offsetHeight + 8, offB: 70, pad: 18 }; return { offL: c.offsetLeft + c.offsetWidth + 10, pad: 40 }; };
     const cajaM = { x: x1 - 10, y: y1 - 10, w: x2 - x1 + 20, h: y2 - y1 + 140 };
     const encaja0 = d => L.focus(m ? cajaM : caja, Object.assign(huecos(), { maxK: 1.1, d }));
-    function vuelaA(s, fn) { if (!s) return fn(); const h = huecos(); I.querySelector('.c3').classList.add('viaja'); L.focus({ x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }, { pad: 10, maxK: 2.6, d: 520 }); setTimeout(fn, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 470); }
+    function vuelaA(s, fn) { if (!s) return fn(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fn(); I.querySelector('.c3').classList.add('viaja'); const k = Math.min(1.5, Math.max(L.k * 1.25, 1)); L.focus({ x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }, { pad: Math.max(10, (Math.min(I.clientWidth, I.clientHeight) - s.r * 2 * k) / 2), maxK: k, d: 420 }); setTimeout(fn, 260); }
     function onTap(t, tactil) {
       if (!t || !t.closest) return;
       const a = t.closest('a[href]'); if (a) { if (tactil) location.href = a.href; return; }
@@ -4540,7 +4566,10 @@ ${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usa
   }
 
   // ---------- un tema abierto: componer a la izquierda, investigar a la derecha ----------
+  // entrada suave de una vista (sustituye los cortes secos); respeta «reducir movimiento»
+  function entra(el, cls) { if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = cls || 'entra'; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); el.addEventListener('animationend', () => el.classList.remove(c), { once: true }); }
   function abreTema(id) {
+    entra($('#temaV'));
     limpiaMesa(); temaAct = id; desdeTema = false; tablero = 'inicio'; document.body.className = 'en-inicio en-tema'; $('#inicio').hidden = true;
     const V = $('#temaV'); V.hidden = false; if (movil) vistaComp = 'apartados'; dxChat = false; vistaTema = movil ? (tema().bloques.length ? 'componer' : 'investigar') : 'investigar'; pintaTema(); meta(); bajaHilo();
     history.replaceState(null, '', location.pathname + location.search + '#tema-' + id);
@@ -4599,7 +4628,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     vistaComp = VISTAS.some(v => v[0] === k) ? k : 'apartados'; dxChat = false;
     if (movil) vistaTema = 'componer';
     if (!esDash()) D.sale();
-    pintaTema();
+    pintaTema(); entra(document.querySelector('#temaV .tv-comp'), 'entra-v');
   }
   function muestraChat() {
     if (movil) { vistaTema = 'investigar'; pintaTema(); bajaHilo(); }
