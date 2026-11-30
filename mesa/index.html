@@ -958,6 +958,7 @@ body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
   .c3-zoom button{width:44px;height:40px}
   .c3-zoom #c3mas,.c3-zoom #c3menos{display:none}
   .isla-nm b{font-size:17px}.isla.mayor .isla-nm b{font-size:22px}
+  .isla-enc{right:auto;left:50%;top:-14px;transform:translateX(-50%) scale(var(--ik2,1));transform-origin:50% 100%;font-size:12.5px;padding:5px 10px}
   .tv-tit{font-size:32px}
 }
 </style>
@@ -3618,7 +3619,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     panel = 'ia'; const P = $('#panel');
     P.innerHTML = `<div class="cab"><h2>Activar la IA en este dispositivo</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>La IA usa tu invitación. Pega aquí el enlace de invitación (el que empieza por andalso.news/?c=…) o solo el código. Se guarda únicamente en este navegador.</p><form id="fia" style="display:flex;flex-direction:column;gap:10px"><input id="cia" autocomplete="off" autocapitalize="off" spellcheck="false" style="border:2px solid var(--ink);padding:12px;font:inherit;font-size:16px" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Activar</button></form></div>`;
     P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; setTimeout(() => $('#cia').focus(), 300);
-    $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } try { localStorage.setItem('aa_codigo', c); } catch (x) {} cierraPanel(); toast('IA activada en este dispositivo.'); cargaBolsillo(); avisoSinIA(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
+    $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } try { localStorage.setItem('aa_codigo', c); } catch (x) {} cierraPanel(); toast('IA activada en este dispositivo.'); cargaBolsillo(); sincronizaTemas(true); avisoSinIA(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
   }
   function avisoSinIA() {
     let el = $('#sinia'); const hace = tablero === 'nueva' && !conIA();
@@ -4001,12 +4002,58 @@ ${bolsilloInicioHTML()}
   let temas = [], temaAct = null, vistaTema = 'investigar', desdeTema = false, preguntando = false;
   const leeJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
   let estilo = leeJ('aa_estilo', { formas: ['esquemas'], nivel: 'medio' });
-  const guardaTemas = () => { try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {} };
+  // Cada tema lleva «mod» (ms): se sube cuando cambia y, al sincronizar, gana la versión más reciente.
+  const firmaTema = t => JSON.stringify(t, (k, v) => k === 'analizando' || k === 'mod' ? undefined : v);
+  const modDe = t => Number(t.mod) || Date.parse(t.actualizado || t.creado || '') || 0;
+  const firmas = {}, porSubir = new Set();
+  let subeT = null, sincronizando = null, ultSinc = 0;
+  const guardaTemas = () => {
+    const ahora = Date.now();
+    temas.forEach(t => { const f = firmaTema(t); if (firmas[t.id] !== f) { if (firmas[t.id] !== undefined || !t.mod) t.mod = ahora; firmas[t.id] = f; porSubir.add(t.id); } });
+    try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {}
+    if (porSubir.size && codigo()) { clearTimeout(subeT); subeT = setTimeout(subeTemas, 2500); }
+  };
+  async function subeTemas() {
+    if (!codigo() || !porSubir.size) return;
+    const ids = [...porSubir], lote = ids.map(id => temas.find(t => t.id === id)).filter(Boolean).slice(0, 50);
+    lote.forEach(t => porSubir.delete(t.id)); ids.forEach(id => { if (!temas.some(t => t.id === id)) porSubir.delete(id); });
+    try {
+      const r = await fetch(API + '/temas', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ temas: lote.map(t => Object.assign({}, t, { analizando: undefined })) }) });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); if ((j.res || []).some(x => x.motivo === 'antiguo')) sincronizaTemas(true); // otro dispositivo lo cambió después
+    } catch (e) { lote.forEach(t => porSubir.add(t.id)); }
+    if (porSubir.size) { clearTimeout(subeT); subeT = setTimeout(subeTemas, 15000); }
+  }
+  // Trae los temas del servidor, se queda con la versión más reciente de cada uno y sube lo que falte allí.
+  function sincronizaTemas(forzar) {
+    if (!codigo()) return Promise.resolve();
+    if (sincronizando) return sincronizando;
+    if (!forzar && Date.now() - ultSinc < 20000) return Promise.resolve();
+    ultSinc = Date.now();
+    sincronizando = (async () => {
+      let remotos;
+      try { const r = await fetch(API + '/temas', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; remotos = limpiaTxt((await r.json()).temas || []); } catch (e) { return; }
+      let cambia = false, cambiaAct = false;
+      remotos.forEach(rt => {
+        if (!rt || !rt.id) return; rt.analizando = false;
+        const i = temas.findIndex(t => t.id === rt.id);
+        if (i < 0) { temas.push(rt); cambia = true; }
+        else if (modDe(rt) > modDe(temas[i]) && !(preguntando && rt.id === temaAct)) { temas[i] = rt; cambia = true; if (rt.id === temaAct) cambiaAct = true; }
+        else return;
+        firmas[rt.id] = firmaTema(rt); porSubir.delete(rt.id);
+      });
+      temas.forEach(t => { const rt = remotos.find(x => x && x.id === t.id); if (!rt || modDe(t) > modDe(rt)) { if (!t.mod) t.mod = modDe(t) || Date.now(); porSubir.add(t.id); } });
+      try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {}
+      if (porSubir.size) subeTemas();
+      if (cambia) { const escribe = document.activeElement && document.activeElement.matches('input,textarea'); if (document.body.classList.contains('en-casa')) { if (!escribe) casa(); } else if (cambiaAct && !$('#temaV').hidden) pintaTema(); }
+    })().finally(() => { sincronizando = null; });
+    return sincronizando;
+  }
   const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const tema = () => temas.find(t => t.id === temaAct);
   const cubiertas = t => secsDe(t).filter(([k]) => t.bloques.some(b => b.sec === k)).length;
   function cargaTemas() {
-    temas = limpiaTxt(leeJ('aa_temas', [])); temas.forEach(t => { t.analizando = false; });
+    temas = limpiaTxt(leeJ('aa_temas', [])); temas.forEach(t => { t.analizando = false; firmas[t.id] = firmaTema(t); });
     if (!temas.length) { // la mesa que ya tenías pasa a ser tu primer tema
       const g = leeJ('aa_mesa', null);
       if (g && g.piezas) {
@@ -4422,7 +4469,8 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   wr.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('text/aa-recorte')) { e.preventDefault(); wr.classList.add('soltando'); } });
   wr.addEventListener('dragleave', e => { if (e.target === wr) wr.classList.remove('soltando'); });
   wr.addEventListener('drop', e => { const id = e.dataTransfer.getData('text/aa-recorte'); wr.classList.remove('soltando'); if (!id) return; e.preventDefault(); const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), rb = $('#esc').getBoundingClientRect(); clavarRecorte(rec(id), [Math.max(10, (e.clientX - rb.left) / sc - 120), Math.max(10, (e.clientY - rb.top) / sc - 40)]); });
-  window.addEventListener('focus', () => cargaBolsillo());
+  window.addEventListener('focus', () => { cargaBolsillo(); sincronizaTemas(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && porSubir.size) { clearTimeout(subeT); subeTemas(); } });
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
   $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
@@ -4444,7 +4492,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { try { localStorage.setItem('aa_codigo', qs.get('c')); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
     if (qs.get('ia') === '1') { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
     if (t || qs.get('u') || qs.get('url')) { location.replace('guardar/' + location.search); return; }
-    cargaTemas(); cargaBolsillo(); const mt0 = location.hash.match(/^#tema-(.+)$/);
+    cargaTemas(); cargaBolsillo(); sincronizaTemas(true); const mt0 = location.hash.match(/^#tema-(.+)$/);
     if (mt0 && temas.some(x => x.id === mt0[1])) { abreTema(mt0[1]); return; }
     if (location.hash === '#bolsillo') { history.replaceState(null, '', location.pathname); setTimeout(abreBolsillo, 400); }
     else if (location.hash === '#ejemplo') cargar('apagon');

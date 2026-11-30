@@ -166,6 +166,36 @@ async function atender(req, env) {
     return json({ rol, nombre: inv ? inv.nombre : 'tú', usadas, cupo: rol === 'invitado' ? cupo : null, pausa: rol === 'invitado' && !cfg.invitados });
   }
 
+  // ---- tus temas, sincronizados entre dispositivos por código: una clave por tema; gana el cambio más reciente (mod) ----
+  if (ruta === '/temas') {
+    if (!kv) return sinKV();
+    const pre = 't:' + (await huella(codigo)).slice(0, 32) + ':';
+    if (req.method === 'GET') {
+      const claves = []; let cur;
+      do { const l = await kv.list({ prefix: pre, cursor: cur }); claves.push(...l.keys); cur = l.list_complete ? null : l.cursor; } while (cur && claves.length < 1000);
+      const temas = (await Promise.all(claves.map(k => kv.get(k.name)))).map(v => { try { return JSON.parse(v); } catch (e) { return null; } }).filter(Boolean);
+      return json({ temas });
+    }
+    if (req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const lista = Array.isArray(b.temas) ? b.temas.slice(0, 50) : [];
+      const res = [];
+      for (const t of lista) {
+        const id = String((t && t.id) || ''), mod = Number(t && t.mod) || 0;
+        if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || !mod) { res.push({ id, ok: false }); continue; }
+        const txt = JSON.stringify(t);
+        if (txt.length > 2000000) { res.push({ id, ok: false, motivo: 'grande' }); continue; }
+        const previo = await kv.getWithMetadata(pre + id);
+        const modPrevio = Number(previo.metadata && previo.metadata.mod) || 0;
+        if (modPrevio > mod) { res.push({ id, ok: false, motivo: 'antiguo', mod: modPrevio }); continue; }
+        await kv.put(pre + id, txt, { metadata: { mod } });
+        res.push({ id, ok: true });
+      }
+      return json({ ok: true, res });
+    }
+    return err('peticion', 'Método no válido.', 405);
+  }
+
   // ---- tu bolsillo: lo que te llevas mientras navegas (extensión, botón, compartir desde el móvil) ----
   if (ruta === '/bolsillo' || ruta === '/bolsillo/borrar') {
     if (!kv) return sinKV();
@@ -416,7 +446,7 @@ async function viaBedrock(cuerpo, env) {
   const aviso = `Hoy es ${hoyTxt}.` + (ws ? ' Tienes la herramienta buscar_web, conectada a internet en tiempo real: úsala para todo lo que dependa de la actualidad y basa la respuesta en sus resultados, citando sus URL. Nunca digas que no tienes acceso a información actual; si la búsqueda no trae el dato, dilo así y prueba otra consulta.' : '');
   base.system = cuerpo.system ? (typeof cuerpo.system === 'string' ? aviso + '\n\n' + cuerpo.system : [{ type: 'text', text: aviso }].concat(cuerpo.system)) : aviso;
   if (cuerpo.temperature != null) base.temperature = cuerpo.temperature;
-  if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' } }, required: ['consulta'] } }];
+  if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' }, tipo: { type: 'string', enum: ['noticias', 'general'], description: 'noticias para hechos de actualidad (prensa reciente); general para contexto, historia, datos de fondo o estudio' }, periodo: { type: 'string', enum: ['dia', 'semana', 'mes', 'año'], description: 'Opcional: limita a lo publicado en ese plazo' } }, required: ['consulta'] } }];
   const mensajes = cuerpo.messages.slice();
   const uso = { input_tokens: 0, output_tokens: 0, server_tool_use: { web_search_requests: 0 } };
   const textos = [];
@@ -437,22 +467,35 @@ async function viaBedrock(cuerpo, env) {
     const resultados = [];
     for (const ll of llamadas) {
       uso.server_tool_use.web_search_requests++;
-      resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: await buscarTavily(String((ll.input && ll.input.consulta) || ''), env.TAVILY_API_KEY) });
+      resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: await buscarTavily(ll.input || {}, env.TAVILY_API_KEY) });
     }
     mensajes.push({ role: 'user', content: resultados });
   }
   return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: textos.join('\n') }], stop_reason: fin && fin.stop_reason, usage: uso };
 }
 
-async function buscarTavily(consulta, key) {
-  if (!consulta.trim()) return 'Consulta vacía.';
+// Tavily en modo avanzado: más resultados, varios fragmentos por fuente y modo noticias con plazo,
+// para que Sonnet 4.6 en Bedrock tenga material comparable a la búsqueda web de Anthropic.
+const PERIODOS = { dia: 'day', semana: 'week', mes: 'month', 'año': 'year', ano: 'year' };
+async function buscarTavily(entrada, key) {
+  const consulta = String((entrada && entrada.consulta) || '').trim();
+  if (!consulta) return 'Consulta vacía.';
+  const noticias = entrada.tipo === 'noticias', periodo = PERIODOS[entrada.periodo];
+  const cuerpo = { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'advanced', chunks_per_source: 3, max_results: 8, include_answer: false };
+  if (periodo) cuerpo.time_range = periodo; else if (noticias) cuerpo.time_range = 'month';
+  const pedir = async c => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+    try { return await fetch('https://api.tavily.com/search', { method: 'POST', signal: ctl.signal, headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify(c) }); } finally { clearTimeout(t); }
+  };
   try {
-    const r = await fetch('https://api.tavily.com/search', { method: 'POST', headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ query: consulta.slice(0, 300), max_results: 5, search_depth: 'basic', include_answer: false }) });
+    let r = await pedir(cuerpo);
+    if (!r.ok) r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); // respaldo barato
     if (!r.ok) return 'La búsqueda ha fallado (' + r.status + '). Si no puedes comprobar un dato, dilo con «sin fuente».';
     const d = await r.json();
-    const res = (d.results || []).slice(0, 5);
-    if (!res.length) return 'Sin resultados para: ' + consulta;
-    return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url || ''}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').slice(0, 700)}`).join('\n\n');
+    // quita las URL repetidas
+    const vistos = new Set(), res = (d.results || []).filter(x => x.url && !vistos.has(x.url) && vistos.add(x.url)).slice(0, 8);
+    if (!res.length) return 'Sin resultados para: ' + consulta + (periodo || noticias ? '. Prueba sin limitar el plazo o con tipo general.' : '. Prueba con otras palabras.');
+    return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').replace(/\s+/g, ' ').slice(0, 1400)}`).join('\n\n');
   } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
 
