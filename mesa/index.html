@@ -3273,8 +3273,10 @@ return { monta, colocaNueva, activo, sale, abreFicha: id => { if (activo() && vi
   function phHTML(k, alt) {
     const r = listo[k];
     if (r) return `<div class="ph ok"><img src="${esc(r.url)}" alt="" loading="lazy" decoding="async"><div class="alt" aria-hidden="true">${esc(alt || '')}</div></div>`;
+    if (r === null && RESPALDO[k]) return `<div class="ph ok"><img src="${RESPALDO[k]}" alt="" decoding="async"></div>`; // si Commons falla, foto propia
     return `<div class="ph${r === null ? '' : ' cargando'}" data-img="${k}"><div class="alt" aria-hidden="true">${esc(alt || '')}</div></div>`;
   }
+  const RESPALDO = { portada: 'img/ejemplo-apagon.jpg' };
   function credHTML(k) {
     const r = listo[k];
     return `<div class="cred" data-cred="${k}">${r ? (r.prev ? `Imagen: <a href="${esc(r.pag)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · vista previa del enlace` : `Foto: <a href="${esc(r.pag)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · ${esc(r.lic)} · Wikimedia Commons`) : ''}</div>`;
@@ -3283,9 +3285,9 @@ return { monta, colocaNueva, activo, sale, abreFicha: id => { if (activo() && vi
     document.querySelectorAll('[data-img]').forEach(el => {
       const k = el.dataset.img;
       img(k).then(r => {
-        el.classList.remove('cargando'); if (!r) return;
+        el.classList.remove('cargando'); const u = r ? r.url : RESPALDO[k]; if (!u) return;
         const im = new Image(); im.alt = ''; im.decoding = 'async';
-        im.onload = () => el.classList.add('ok'); im.src = r.url; el.prepend(im);
+        im.onload = () => el.classList.add('ok'); im.src = u; el.prepend(im);
         document.querySelectorAll(`[data-cred="${k}"]`).forEach(c => c.innerHTML = credHTML(k).replace(/^<div[^>]*>|<\/div>$/g, ''));
       });
     });
@@ -4041,14 +4043,15 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
   let ci = 0, cpausa = false, cfuera = false;
   function cintaHTML() {
     const c = CINTA[ci];
-    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Empezar una mesa con esto"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero === 'apagon' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>+ Clavar</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
+    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Abrir esto como tema"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero === 'apagon' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>Abrir como tema</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
   }
   function cinta() {
     const el = $('#cinta'); if (!el) return; el.hidden = cfuera; if (cfuera) return;
     el.innerHTML = cintaHTML(); el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
     const c = CINTA[ci];
-    el.querySelector('[data-cabre]').onclick = () => cargar('nueva', { texto: c.t, titulo: c.t, de: c.tema + ' · en ' + c.n + ' medios' });
-    el.querySelector('[data-cclava]').onclick = () => { if (tablero === 'inicio') cargar('nueva', { texto: c.t, titulo: c.t, de: c.tema }); else { lente = 'libre'; preguntar(c.t); toast('Clavado en tu mesa con su fuente.'); } };
+    const abreC = () => { const ya = temas.find(t => !t.ejemplo && t.titulo && t.titulo.toLowerCase() === c.t.toLowerCase()); if (ya) abreTema(ya.id); else if (c.mesa) abreEjemplo(); else nuevoTema(c.t, 'noticia'); };
+    el.querySelector('[data-cabre]').onclick = abreC;
+    el.querySelector('[data-cclava]').onclick = abreC;
     el.querySelector('[data-cx]').onclick = () => { cfuera = true; cinta(); toast('Cinta oculta. Vuelve a aparecer al recargar.'); };
     el.onmouseenter = () => cpausa = true; el.onmouseleave = () => cpausa = false;
   }
@@ -4107,7 +4110,7 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
 <label class="rec-sel"><input type="checkbox" data-selrec="${esc(r.id)}" ${selBol.has(r.id) ? 'checked' : ''}><span class="sr">Seleccionar</span></label>
 ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
 <div class="rec-tx"><span class="rec-de">${esc(red || r.de || 'Recorte')} · ${hace(r.cuando)}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span class="rec-t">«${esc(r.t.slice(0, 180))}${r.t.length > 180 ? '…' : ''}»</span>` : ''}
-<div class="rec-acc">${temaAct && !desdeTema ? `<button class="b dark" data-llevarec="${esc(r.id)}">Traer a este tema</button>` : tablero !== 'inicio' ? `<button class="b dark" data-clavarec="${esc(r.id)}">Clavar en esta mesa</button>` : (encaja(r) ? `<button class="b dark" data-llevarec2="${esc(r.id)}" data-a="${encaja(r).id}">→ ${esc((encaja(r).titulo || 'tema').slice(0, 24))}</button>` : '')}<button class="b" data-mesarec="${esc(r.id)}">Tema nuevo</button><button class="rec-x" data-borrarec="${esc(r.id)}" aria-label="Quitar del bolsillo">Quitar</button></div></div></article>`;
+<div class="rec-acc">${temaAct && !desdeTema ? `<button class="b dark" data-llevarec="${esc(r.id)}">Traer a este tema</button>` : (encaja(r) ? `<button class="b dark" data-llevarec2="${esc(r.id)}" data-a="${encaja(r).id}">→ ${esc((encaja(r).titulo || 'tema').slice(0, 24))}</button>` : '')}<button class="b" data-mesarec="${esc(r.id)}">Tema nuevo</button><button class="rec-x" data-borrarec="${esc(r.id)}" aria-label="Quitar del bolsillo">Quitar</button></div></div></article>`;
   }
   function abreBolsillo() {
     panel = 'bol'; const P = $('#panel'), l = bolsillo();
@@ -4469,7 +4472,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     const islaHTML = (s, i) => {
       let datos, disco, nm, enc = '', sigue = '', cls = 'isla', anil = '';
       if (s.tipo === 'tema') {
-        const t = s.t, ft = fotoT(t) || fotoDe(t.titulo), c = cubiertas(t), tot = secsDe(t).length, n = encajanDe(t).length, ult = (t.hilo || []).slice().reverse().find(h => h.q);
+        const t = s.t, ft = fotoT(t), c = cubiertas(t), tot = secsDe(t).length, n = encajanDe(t).length, ult = (t.hilo || []).slice().reverse().find(h => h.q);
         datos = `data-tema="${t.id}" aria-label="Abrir «${esc(t.titulo || 'Sin título')}»"`; disco = `<span class="isla-ini">${esc((t.titulo || '?').trim().charAt(0).toUpperCase())}</span>` + (ft ? phHTML(ft, '') : '');
         nm = `<b>${esc(t.titulo || 'Sin título')}</b><span>${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}${hace(fecha(t)) ? ', ' + hace(fecha(t)) : ''}</span><span class="isla-prog">${c} de ${tot} apartados</span>`;
         anil = anillo(c, tot); if (n) enc = `<span class="isla-enc"><b>${n}</b> ${n === 1 ? 'recorte encaja' : 'recortes encajan'}</span>`;
