@@ -46,6 +46,15 @@ jobs:
           [[kv_namespaces]]
           binding = "PIEZAS"
           id = "${{ steps.kv.outputs.kv }}"
+
+          # contadores atómicos (cupos, gasto, eventos): Durable Object con SQLite, incluido en el plan gratuito
+          [[durable_objects.bindings]]
+          name = "CONTADOR"
+          class_name = "Contador"
+
+          [[migrations]]
+          tag = "v1"
+          new_sqlite_classes = ["Contador"]
           EOF
       - name: Publicar
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }

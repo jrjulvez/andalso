@@ -7,7 +7,7 @@ const RECORTES = [{ id: 'r1', de: 'X', t: 'El 28A fue un problema de control de 
   const T = () => p.evaluate(() => JSON.parse(localStorage.aa_temas).find(t => t.id === 'ej-apagon'));
   const bb = async s => { const e = await p.$(s); return e ? e.boundingBox() : null; };
   const ok = (c, m) => console.log((c ? 'OK  ' : 'FALLA ') + m);
-  await p.goto('http://localhost:8767/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(1000);
+  await p.goto('http://localhost:8767/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); localStorage.setItem('aa_dash_ancho', 'false'); }); await p.reload(); await p.waitForTimeout(1000);
   await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(600);
   await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(1500);
   await p.click('#bAncho'); await p.waitForTimeout(700); await p.keyboard.press('f'); await p.waitForTimeout(800);

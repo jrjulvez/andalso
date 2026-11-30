@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paneles de exploración</title>
+<meta name="description" content="Prototipo de los paneles de and also: Mapa, Relato, Por qué, Voces, Repaso y Entre temas.">
+<style>
+@font-face{font-family:'Instrument Sans';src:url(../fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../fuentes/newsreader.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../fuentes/newsreader-italic.woff2) format('woff2');font-style:italic;font-weight:300 800;font-display:swap}
+/* Piel «Sala de proyección»: los mismos tokens que el panel integrado (dash.skin.css, fondo «mesa») */
+:root{
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --r-s:6px;--r-m:10px;--r-l:16px;--ease:cubic-bezier(.2,.7,.2,1);
+  --fondo:#0B0C10;--lienzo:#12151D;--barra:#0E1016;--punto:rgba(255,255,255,.055);
+  --white:#171A22;--ink:#ECEAE4;--ink-2:#CFCCC4;--grey:#A3A29C;--grey-2:#7D7C77;--line:rgba(255,255,255,.12);--wash:rgba(255,255,255,.07);
+  --pri:#F5B841;--pri-t:#17130A;--sel:#5AA2FF;
+  --flota:0 0 0 1px rgba(255,255,255,.08),0 18px 44px -14px rgba(0,0,0,.85);
+  --pieza:#151821;--pieza-2:#1B1F2A;--pieza-txt:#F4F1EA;--pieza-borde:rgba(255,255,255,.1);
+  --sombra-pieza:0 0 0 1px rgba(255,255,255,.09),0 20px 40px -18px rgba(0,0,0,.85);
+  --r-explica:#F5B841;--r-amplia:#5CC8FF;--r-contradice:#FF6B8A;--r-consecuencia:#7CE0A3;--r-ejemplo:#C9A8FF;
+  --s0:#6E9BEA;--s1:#F0A35A;--s2:#5CC48E;--s3:#B48CF0;--s4:#E2C14A;--s5:#F07C93;--s6:#4FC1CF;
+  --hueco:rgba(245,184,65,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow:hidden;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+/* ---------- cabecera ---------- */
+.cab{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--barra);border-bottom:1px solid var(--line);z-index:30;position:relative}
+.tit{min-width:0;flex:0 1 auto}
+.tit small{display:block;font-size:12px;color:var(--grey);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tit h1{margin:0;font:500 21px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.vistas{display:flex;gap:2px;background:var(--wash);padding:3px;border-radius:12px;flex:none}
+.vistas button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:550;font-size:14px;color:var(--grey);white-space:nowrap}
+.vistas button:hover{color:var(--ink)}
+.vistas button[aria-selected="true"]{background:#262A35;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.vistas .sep{width:1px;background:var(--line);margin:6px 4px}
+.cab-der{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.datos{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--grey)}
+.datos select{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:13px;color:var(--ink)}
+.datos select option{background:#171A22}
+.falta-b{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,184,65,.45);background:rgba(245,184,65,.08);color:#F7D58A;border-radius:999px;padding:6px 12px 6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.falta-b b{background:var(--pri);color:var(--pri-t);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;padding:0 6px}
+.falta-b:hover{background:rgba(245,184,65,.16)}
+
+/* ---------- escena y vistas ---------- */
+.escena{flex:1;position:relative;min-height:0;overflow:hidden;background:radial-gradient(1400px 900px at 50% 40%,#1A1E2A 0%,#0B0C10 72%)}
+.vista{position:absolute;inset:0;overflow:hidden}
+.vista[hidden]{display:none}
+.lienzo{overflow:clip;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background-image:radial-gradient(var(--punto) 1px,transparent 1.4px);background-size:22px 22px}
+.lienzo.arrastrando{cursor:grabbing}
+.mundo{position:absolute;left:0;top:0;transform-origin:0 0}
+.mundo svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* controles comunes */
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:rgba(23,26,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:4px;box-shadow:var(--flota);z-index:6}
+.zoom button{border:0;background:none;min-width:38px;height:38px;border-radius:9px;font-size:18px;color:var(--ink-2)}
+.zoom button:hover{background:var(--wash)}
+.zoom .pct{font-size:12px;color:var(--grey);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom .enc{font-size:13.5px;font-weight:550;padding:0 10px}
+.pista{position:absolute;left:16px;bottom:16px;max-width:min(560px,calc(100% - 260px));font-size:13px;color:var(--grey);background:rgba(11,12,16,.7);border-radius:10px;padding:8px 12px;z-index:5;pointer-events:none}
+.pista b{color:var(--ink-2);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(23,26,34,.92);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:550;color:var(--ink-2);white-space:nowrap}
+.chip:hover{border-color:rgba(255,255,255,.28);color:var(--ink)}
+.chip .n{color:var(--grey);font-weight:500}
+.sim{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:650;color:#F7D58A;border:1px solid rgba(245,184,65,.45);border-radius:5px;padding:1px 5px;vertical-align:1px}
+.arriba{position:absolute;left:16px;top:14px;right:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:6;pointer-events:none}
+.arriba>*{pointer-events:auto}
+.miga{display:flex;align-items:center;gap:4px;background:rgba(23,26,34,.92);border-radius:12px;padding:4px;box-shadow:var(--flota);font-size:13.5px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.miga button{border:0;background:none;border-radius:8px;padding:6px 10px;color:var(--grey);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.miga button:last-child{color:var(--ink);font-weight:600}
+.miga button:hover{background:var(--wash)}
+.miga i{color:var(--grey-2);font-style:normal}
+
+/* ---------- piezas (nodos) ---------- */
+.nodo{position:absolute;left:0;top:0;width:230px;height:92px;display:flex;gap:10px;padding:10px;background:var(--pieza);border-radius:12px;box-shadow:var(--sombra-pieza);border-left:3px solid var(--c,var(--s0));color:var(--pieza-txt);cursor:pointer;transition:transform .5s var(--ease),opacity .35s,width .35s,height .35s,box-shadow .2s;overflow:hidden}
+.nodo:hover{box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 20px 40px -18px rgba(0,0,0,.85)}
+.nodo .foto{flex:none;width:56px;height:72px;border-radius:7px;background:#232836 center/cover no-repeat}
+.nodo .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.nodo .meta{font-size:11.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nodo .meta i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;font-style:normal}
+.nodo .t{font:500 15px/1.22 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nodo .ex{display:none}
+.nodo.sel{box-shadow:0 0 0 2px var(--sel),0 20px 40px -18px rgba(0,0,0,.85)}
+.nodo.imp{border-left-color:var(--pri)}
+.nodo.imp::after{content:'';position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.nodo.suelta{outline:1px dashed rgba(245,184,65,.55);outline-offset:3px}
+.nodo.nuevo{animation:nace 1.6s var(--ease)}
+@keyframes nace{0%{box-shadow:0 0 0 0 rgba(245,184,65,.9)}40%{box-shadow:0 0 0 14px rgba(245,184,65,0)}100%{box-shadow:var(--sombra-pieza)}}
+.nodo.centro{width:360px;height:auto;min-height:220px;flex-direction:column;padding:0;border-left-width:0;border-top:3px solid var(--c);cursor:default}
+.nodo.centro .foto{width:100%;height:150px;border-radius:0}
+.nodo.centro .tx{padding:12px 16px 16px;gap:6px}
+.nodo.centro .t{font-size:21px;-webkit-line-clamp:4}
+.nodo.centro .ex{display:block;font:400 14.5px/1.45 var(--serif);color:var(--ink-2)}
+.nodo.centro .ficha-b{align-self:flex-start;margin-top:6px;border:1px solid var(--line);background:none;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink-2)}
+.nodo.fuera{opacity:0;pointer-events:none}
+.nodo.hueco{background:rgba(245,184,65,.05);border:1.5px dashed var(--hueco);border-left-width:1.5px;box-shadow:none;color:#F7D58A;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:4px;padding:10px 14px}
+.nodo.hueco .t{font:500 14px/1.3 var(--sans);-webkit-line-clamp:3}
+.nodo.hueco .meta{color:rgba(247,213,138,.75)}
+.nodo.prop{border-left-style:dashed}
+.nodo .acc{display:flex;gap:6px;margin-top:auto}
+.nodo .acc button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:7px;padding:2px 9px;font-size:12px;color:var(--ink-2)}
+.nodo .acc button.si{border-color:rgba(124,224,163,.5);color:#AEEBC6}
+.nodo .rf{font-size:12px;color:var(--grey);font-style:italic;font-family:var(--serif);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nodo .mas{position:absolute;right:8px;bottom:7px;font-size:11px;color:var(--grey-2)}
+
+/* zoom semántico del mapa */
+.mundo{--k:1}
+[data-nivel="medio"] .nodo:not(.centro):not(.hueco) .foto,[data-nivel="medio"] .nodo:not(.centro) .meta{display:none}
+[data-nivel="medio"] .nodo:not(.centro) .t{font-size:min(25px,calc(13.5px / var(--k)));-webkit-line-clamp:2}
+[data-nivel="medio"] .mapa:not(.foco) .arista,.mapa[data-nivel="medio"]:not(.foco) .arista:not(.on){opacity:.28}
+[data-nivel="lejos"] .nodo:not(.centro){background:color-mix(in srgb,var(--c) 38%,#151821);box-shadow:none}
+[data-nivel="lejos"] .nodo:not(.centro) > *{visibility:hidden}
+[data-nivel="lejos"] .arista,[data-nivel="lejos"] .et{display:none}
+.banda{display:none}
+[data-nivel="lejos"] .banda{display:block}
+.zona{position:absolute;border-radius:24px;background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);transition:opacity .35s;pointer-events:none}
+.zona b{position:absolute;left:18px;bottom:calc(100% + 8px);font:600 min(110px,calc(15px / var(--k)))/1.1 var(--sans);color:var(--c);white-space:nowrap;letter-spacing:-.01em}
+.zona b span{color:var(--grey);font-weight:500}
+.foco .zona{opacity:0}
+.mapa.hl .nodo:not(.on){opacity:.22}
+.mapa.hl .arista:not(.on){opacity:.08}
+.arista{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .25s}
+.arista.on{opacity:1;stroke-width:2.2}
+.arista.prop{stroke-dasharray:6 5}
+.foco .arista{opacity:.9;stroke-width:2}
+.et{font:600 11.5px var(--sans);paint-order:stroke;stroke:#0B0C10;stroke-width:4px;stroke-linejoin:round}
+.gtit{position:absolute;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);white-space:nowrap;transition:opacity .3s}
+
+/* ---------- relato (tiempo) ---------- */
+.relato .tarj{position:absolute;left:0;top:0;width:210px;height:66px;padding:8px 10px 8px 12px;background:var(--pieza);border-radius:10px;box-shadow:var(--sombra-pieza);border-left:3px solid var(--c);cursor:pointer;overflow:hidden;transition:opacity .25s,box-shadow .2s}
+.relato .tarj .f{font-size:11.5px;color:var(--grey);white-space:nowrap}
+.relato .tarj .t{font:500 14px/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.relato .tarj.sel{box-shadow:0 0 0 2px var(--sel)}
+.relato .tarj .mas{position:absolute;right:6px;top:6px;border:0;background:var(--pri);color:var(--pri-t);border-radius:999px;font-size:11.5px;font-weight:700;padding:1px 7px}
+.relato.hl .tarj:not(.on){opacity:.25}
+.relato .tarj.nuevo{animation:nace 1.6s var(--ease)}
+.palo{position:absolute;width:1px;background:color-mix(in srgb,var(--c) 70%,transparent);pointer-events:none}
+.eje{position:absolute;height:1px;background:rgba(255,255,255,.3);pointer-events:none}
+.mes{position:absolute;font-size:11.5px;color:var(--grey);white-space:nowrap;pointer-events:none}
+.mes.a{color:var(--ink);font-weight:600}
+.tick{position:absolute;width:2px;height:10px;border-radius:1px;background:var(--c);pointer-events:none}
+.corte{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;color:#F7D58A;font-size:12px;text-align:center}
+.corte .zz{width:100%;height:14px;background:repeating-linear-gradient(115deg,transparent 0 5px,rgba(245,184,65,.55) 5px 6.5px)}
+.corte button{border:1px dashed var(--hueco);background:rgba(245,184,65,.06);color:#F7D58A;border-radius:9px;padding:6px 8px;font-size:12px;line-height:1.25}
+.fase{position:absolute;height:24px;border-radius:7px;background:rgba(201,168,255,.10);border:1px solid rgba(201,168,255,.32);color:#DCCBFF;font-size:12px;font-weight:600;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.relato .vert .tarj{width:auto}
+.monton{position:absolute;border:1px solid var(--line);background:repeating-linear-gradient(180deg,var(--pieza) 0 22px,var(--pieza-2) 22px 24px);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink-2);text-align:left;box-shadow:var(--sombra-pieza)}
+.monton b{display:block;font:500 15px/1.2 var(--serif);color:var(--ink)}
+.sepv{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;color:#F7D58A;font-size:12.5px}
+.sepv::before{content:'';width:22px;height:30px;background:repeating-linear-gradient(25deg,transparent 0 5px,rgba(245,184,65,.55) 5px 6.5px);flex:none;margin-left:17px}
+.sepv button{border:1px dashed var(--hueco);background:rgba(245,184,65,.06);color:#F7D58A;border-radius:9px;padding:6px 10px;font-size:12.5px}
+.mesv{position:absolute;left:44px;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);font-weight:600}
+
+/* ---------- por qué ---------- */
+.porque .nodo{width:230px;height:84px}
+.porque .nodo .foto{width:48px;height:64px}
+.porque .nodo:not(.hueco) .t{-webkit-line-clamp:2}
+.porque.hl .nodo:not(.on){opacity:.2}
+.porque.hl .arista:not(.on){opacity:.06}
+
+/* ---------- voces ---------- */
+.voces{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.vo-in{padding:22px 24px 120px;min-width:min-content}
+.vo-cab{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px;max-width:1240px}
+.vo-cab h2{margin:0 0 4px;font:500 26px/1.15 var(--serif)}
+.vo-cab p{margin:0;color:var(--grey);font-size:14px;max-width:520px}
+.mezcla{flex:1;min-width:300px;max-width:560px}
+.mezcla .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 8px;background:var(--wash)}
+.mezcla .bar span{display:block;height:100%}
+.mezcla .ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--grey)}
+.mezcla .ley i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.avisos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.avisos li{font-size:13.5px;color:#F7D58A;display:flex;gap:8px;align-items:baseline}
+.avisos li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--pri);transform:translateY(-2px)}
+.matriz{border-collapse:separate;border-spacing:6px;margin-left:-6px}
+.matriz th{font-weight:600;text-align:left;vertical-align:bottom;padding:4px 6px}
+.matriz thead th{position:sticky;top:-22px;background:#11141B;z-index:2}
+.matriz thead th button{border:0;background:none;padding:0;text-align:left;display:block}
+.matriz .act{font-size:14px;color:var(--ink)}
+.matriz .act small{display:block;font-size:11.5px;color:var(--grey);font-weight:500}
+.matriz .act.parte small::after{content:' · parte implicada';color:#F0A35A}
+.matriz tbody th{width:230px;min-width:200px;font:500 16px/1.25 var(--serif);color:var(--ink);vertical-align:top;padding-top:12px}
+.matriz tbody th small{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.disputa{color:var(--r-contradice)}.acuerdo{color:var(--r-consecuencia)}.poca{color:var(--grey)}
+.celda{width:190px;min-width:170px;height:112px;border-radius:11px;padding:10px 11px;text-align:left;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--pieza);box-shadow:var(--sombra-pieza);overflow:hidden}
+.celda .po{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.celda .po.sostiene{color:var(--r-amplia)}.celda .po.matiza{color:var(--r-explica)}.celda .po.niega{color:var(--r-contradice)}
+.celda .q{font:400 14px/1.3 var(--serif);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.celda.vacia{background:none;box-shadow:none;border:1.5px dashed rgba(255,255,255,.16);color:var(--grey);justify-content:center;align-items:flex-start;font-size:13px}
+.celda.vacia.clave{border-color:var(--hueco);color:#F7D58A}
+.celda.vacia:hover{border-color:var(--pri);color:#F7D58A}
+.matriz.hlc td:not(.on) .celda,.matriz.hlc thead th:not(.on){opacity:.3}
+.celda.nuevo{animation:nace 1.6s var(--ease)}
+.vo-movil{display:none}
+@media (min-width:761px){#escena:has(#ficha:not([hidden])) .vo-in,#escena:has(#cajon:not([hidden])) .vo-in{padding-right:420px}}
+.vm-c{background:var(--pieza);border-radius:14px;box-shadow:var(--sombra-pieza);padding:14px;margin:0 0 14px}
+.vm-c h3{margin:0 0 4px;font:500 19px/1.2 var(--serif)}
+.vm-f{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0 2px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.vm-f .a{flex:none;width:96px;font-size:13px;font-weight:600}
+.vm-f .a small{display:block;font-weight:500;color:var(--grey);font-size:11px}
+.vm-f .po{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.vm-f .q{font:400 14.5px/1.35 var(--serif);color:var(--ink-2)}
+.vm-sin{margin-top:10px;width:100%;text-align:left;border:1.5px dashed var(--hueco);background:rgba(245,184,65,.05);color:#F7D58A;border-radius:10px;padding:9px 11px;font-size:13.5px}
+
+/* ---------- repaso ---------- */
+.repaso{display:flex;align-items:center;justify-content:center;padding:24px}
+.rp{width:min(640px,100%);display:flex;flex-direction:column;gap:16px}
+.rp-prog{display:flex;gap:5px;justify-content:center}
+.rp-prog i{width:22px;height:4px;border-radius:2px;background:var(--wash)}
+.rp-prog i.ok{background:var(--r-consecuencia)}.rp-prog i.mal{background:var(--r-explica)}.rp-prog i.ya{background:var(--ink-2)}
+.rp-c{background:var(--pieza);border-radius:20px;box-shadow:var(--sombra-pieza);padding:28px 30px;min-height:300px;display:flex;flex-direction:column;gap:14px;border-top:3px solid var(--c,var(--s0))}
+.rp-c .tipo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);font-weight:650}
+.rp-c .p{font:500 27px/1.2 var(--serif)}
+.rp-c .r{font:400 18px/1.45 var(--serif);color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+.rp-c .r b{color:var(--ink);font-weight:600}
+.rp-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bt{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:11px;padding:11px 18px;font-weight:600;font-size:15px;color:var(--ink)}
+.bt:hover{background:rgba(255,255,255,.1)}
+.bt.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-t)}
+.bt.pri:hover{background:#FFC95C}
+.bt.peq{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.rp-fin ul{margin:8px 0 0;padding-left:18px;font:400 16px/1.5 var(--serif);color:var(--ink-2)}
+
+/* ---------- entre temas ---------- */
+.isla{position:absolute;left:0;top:0;width:180px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:opacity .3s}
+.isla .bola{border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 70%,#000) 85%);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 14%,transparent),0 24px 40px -18px rgba(0,0,0,.9);display:grid;place-items:center;font:600 calc(var(--r) * .55px)/1 var(--serif);color:rgba(0,0,0,.55)}
+.isla .nom{font:500 15px/1.2 var(--serif);text-align:center;max-width:180px;color:var(--ink);background:rgba(11,12,16,.78);border-radius:8px;padding:3px 8px}
+.isla .nom small{display:block;font:500 11.5px var(--sans);color:var(--grey);margin-top:2px}
+.isla.sel .bola{box-shadow:0 0 0 3px var(--sel),0 0 0 10px color-mix(in srgb,var(--c) 18%,transparent)}
+.temas.hl .isla:not(.on){opacity:.22}
+.temas[data-lejos] .isla:not(.on):not(:hover) .nom{opacity:0}
+.isla .nom{transition:opacity .25s}
+.puente{stroke:rgba(175,192,218,.55);fill:none;stroke-linecap:round;transition:opacity .25s}
+.temas.hl .puente:not(.on){opacity:.06}
+.puente.on{stroke:#F5B841}
+.pe{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--line);background:rgba(15,17,22,.92);border-radius:999px;font-size:12px;padding:3px 9px;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.pe:hover,.pe.on{border-color:var(--pri);color:#F7D58A}
+.temas.hl .pe:not(.on){opacity:.1}
+
+/* ---------- ficha, cajón, respuesta ---------- */
+.lado{position:absolute;top:0;right:0;bottom:0;width:390px;background:#13161E;border-left:1px solid var(--line);box-shadow:-24px 0 60px -20px rgba(0,0,0,.7);z-index:20;display:flex;flex-direction:column;transform:translateX(0);transition:transform .35s var(--ease)}
+.lado[hidden]{display:flex;transform:translateX(105%);visibility:hidden}
+.lado .lc{display:flex;align-items:center;gap:10px;padding:12px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.lado .lc h2{margin:0;font:600 15px var(--sans);flex:1}
+.cerrar{border:0;background:none;width:36px;height:36px;border-radius:9px;color:var(--grey);font-size:22px;line-height:1}
+.cerrar:hover{background:var(--wash);color:var(--ink)}
+.lado .lb{flex:1;overflow:auto;padding:16px 18px 30px;-webkit-overflow-scrolling:touch}
+.f-foto{height:170px;border-radius:12px;background:#232836 center/cover;margin-bottom:12px}
+.f-meta{font-size:12.5px;color:var(--grey);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.f-meta i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+.f-t{font:500 24px/1.18 var(--serif);margin:6px 0 8px}
+.f-x{font:400 16px/1.5 var(--serif);color:var(--ink-2);margin:0 0 12px}
+.f-sec{margin-top:18px}
+.f-sec h3{margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);font-weight:650}
+.f-rel{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px}
+.f-rel b{flex:none;font-size:12px;font-weight:650}
+.f-rel span{font-family:var(--serif);font-size:15px;color:var(--ink)}
+.f-ir{display:flex;flex-wrap:wrap;gap:6px}
+.f-ir button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink-2)}
+.f-ir button[aria-current="true"]{background:#262A35;color:var(--ink);border-color:rgba(255,255,255,.2)}
+.f-ir button:hover{color:var(--ink)}
+.pregs{display:grid;gap:6px}
+.preg{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 12px;text-align:left;font-size:14px;color:var(--ink)}
+.preg:hover{border-color:var(--pri)}
+.preg small{display:block;font-size:11.5px;color:var(--grey);margin-bottom:2px}
+.marcas{display:flex;gap:6px}
+.marcas button{border:1px solid var(--line);background:none;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink-2)}
+.marcas button[aria-pressed="true"]{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+.falta-g{margin-bottom:18px}
+.falta-g h3{display:flex;justify-content:space-between;margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);font-weight:650}
+.falta-i{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:6px;background:rgba(255,255,255,.025)}
+.falta-i p{margin:0;flex:1;font-size:14px;line-height:1.35}
+.falta-i p small{display:block;color:var(--grey);font-size:12px;margin-top:2px}
+.falta-i button{flex:none}
+.vermas{border:0;background:none;color:var(--grey);font-size:13px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.resp{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:#171A22;border-radius:18px;box-shadow:var(--flota),0 0 0 1px rgba(245,184,65,.25);z-index:40;padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;max-height:calc(100% - 40px);overflow:auto}
+.resp[hidden]{display:none}
+.resp .q{font-size:13.5px;color:var(--grey)}
+.resp h3{margin:0;font:500 21px/1.2 var(--serif)}
+.resp p{margin:0;font:400 16px/1.5 var(--serif);color:var(--ink-2)}
+.resp .pie{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.resp label{font-size:13px;color:var(--grey);display:flex;gap:6px;align-items:center}
+.resp select{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink)}
+.resp select option{background:#171A22}
+.cargando{display:flex;gap:6px;align-items:center;color:var(--grey);font-size:14px}
+.cargando i{width:7px;height:7px;border-radius:50%;background:var(--pri);animation:lat 1s infinite}
+.cargando i:nth-child(2){animation-delay:.15s}.cargando i:nth-child(3){animation-delay:.3s}
+@keyframes lat{0%,100%{opacity:.25}50%{opacity:1}}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:#141720;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;z-index:60;transition:all .3s var(--ease);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.pop{position:absolute;left:16px;top:62px;width:min(380px,calc(100% - 32px));max-height:60%;overflow:auto;background:#171A22;border-radius:14px;box-shadow:var(--flota);z-index:15;padding:12px 14px}
+.pop[hidden]{display:none}
+.pop h3{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.pop .it{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font:400 14.5px/1.3 var(--serif)}
+.pop .it span{flex:1}
+.pop input[type=date]{background:var(--wash);border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:4px 6px;color-scheme:dark;font-size:13px}
+.bandeja{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:6;flex-wrap:wrap;max-width:calc(100% - 260px)}
+
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  .cab{flex-wrap:wrap;gap:8px 10px;padding:8px 12px 8px;padding-top:max(8px,env(safe-area-inset-top))}
+  .tit{flex:1}
+  .tit h1{font-size:19px;max-width:none}
+  .cab-der{margin-left:0}
+  .datos span{display:none}
+  .datos select{font-size:12.5px;padding:4px 6px}
+  .falta-b{padding:5px 8px 5px 10px;font-size:13px}
+  .falta-b .lf{display:none}
+  .vistas{order:3;width:calc(100% + 24px);margin:0 -12px;border-radius:0;background:none;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+  .vistas::-webkit-scrollbar{display:none}
+  .vistas button{padding:8px 11px;font-size:14.5px}
+  .pista{display:none}
+  .zoom{right:12px;bottom:12px}
+  .zoom .pct{display:none}
+  .bandeja{left:12px;bottom:12px;max-width:calc(100% - 190px)}
+  .lado{top:auto;left:0;width:auto;height:min(62%,560px);border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -20px 50px -10px rgba(0,0,0,.8)}
+  .lado[hidden]{transform:translateY(105%)}
+  .lado .lc::before{content:'';position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transform:translateX(-50%)}
+  .f-foto{height:130px}
+  .resp{bottom:12px}
+  .vo-in{padding:16px 12px 100px}
+  .vo-cab{gap:14px}
+  .vo-cab h2{font-size:22px}
+  .matriz{display:none}
+  .vo-movil{display:block}
+  .rp-c{padding:20px;min-height:260px}
+  .rp-c .p{font-size:23px}
+  .arriba{left:12px;right:12px;top:10px}
+  .miga button{max-width:140px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="cab">
+    <div class="tit"><small id="tSub">Tema</small><h1 id="tTit">El apagón del 28 de abril</h1></div>
+    <nav class="vistas" id="vistas" role="tablist" aria-label="Paneles">
+      <button role="tab" data-v="mapa">Mapa</button>
+      <button role="tab" data-v="relato">Relato</button>
+      <button role="tab" data-v="porque">Por qué</button>
+      <button role="tab" data-v="voces">Voces</button>
+      <button role="tab" data-v="repaso">Repaso</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button role="tab" data-v="temas">Entre temas</button>
+    </nav>
+    <div class="cab-der">
+      <label class="datos"><span>Datos</span><select id="selDatos" aria-label="Datos de prueba"><option value="ej">Ejemplo · 7 piezas</option><option value="s30">Sintético · 30</option><option value="s150">Sintético · 150</option></select></label>
+      <button class="falta-b" id="bFalta" aria-label="Lo que falta"><span class="lf">Lo que falta</span><b id="nFalta">0</b></button>
+    </div>
+  </header>
+  <main class="escena" id="escena">
+    <section class="vista lienzo mapa" id="v-mapa" hidden></section>
+    <section class="vista lienzo relato" id="v-relato" hidden></section>
+    <section class="vista lienzo porque" id="v-porque" hidden></section>
+    <section class="vista voces" id="v-voces" hidden></section>
+    <section class="vista repaso" id="v-repaso" hidden></section>
+    <section class="vista lienzo temas" id="v-temas" hidden></section>
+    <aside class="lado" id="ficha" hidden aria-label="Ficha"></aside>
+    <aside class="lado" id="cajon" hidden aria-label="Lo que falta"></aside>
+    <div class="resp" id="resp" hidden role="dialog" aria-label="Respuesta"></div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+'use strict';
+/* =========================================================
+   and also · paneles 2 (prototipo)
+   Todo lo que «haría la IA» está simulado con datos fijos.
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const estrecho = () => innerWidth < 760;
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const dia = f => Math.round(Date.parse(f + 'T00:00:00Z') / 864e5);
+const deDia = d => new Date(d * 864e5).toISOString().slice(0, 10);
+const fmtF = f => { if (!f) return 'Sin fecha'; const [y, m, d] = f.split('-'); return `${+d} ${MESES[m - 1]} ${y}`; };
+const fmtM = f => { const [y, m] = f.split('-'); return `${MESES[m - 1]} ${y}`; };
+const durTxt = n => n < 14 ? `${n} días` : n < 60 ? `${Math.round(n / 7)} semanas` : n < 548 ? `${Math.round(n / 30.4)} meses` : `${(n / 365).toFixed(1).replace('.', ',')} años`;
+const corta = (s, n) => (s = String(s || '')).length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+const FOTO = n => `../dash-fotos/${n}.jpg`;
+const REL = {
+  explica: { hex: '#F5B841', dir: 'explica', inv: 'lo explica' },
+  consecuencia: { hex: '#7CE0A3', dir: 'es consecuencia de', inv: 'tiene como consecuencia' },
+  amplia: { hex: '#5CC8FF', dir: 'amplía', inv: 'lo amplía' },
+  ejemplo: { hex: '#C9A8FF', dir: 'es un ejemplo de', inv: 'tiene como ejemplo' },
+  contradice: { hex: '#FF6B8A', dir: 'contradice', inv: 'lo contradice' }
+};
+const POSTURA = { sostiene: 'Sostiene', matiza: 'Matiza', niega: 'Niega' };
+const TIPOS_F = { gobierno: ['Gobierno', 'var(--s0)'], operador: ['Operador', 'var(--s1)'], empresas: ['Empresas', 'var(--s5)'], europeo: ['Organismo europeo', 'var(--s2)'], regulador: ['Regulador', 'var(--s3)'], expertos: ['Expertos', 'var(--s6)'], prensa: ['Prensa', 'var(--s4)'], consumidores: ['Consumidores', 'var(--s4)'] };
+
+/* ---------------- datos: tema de ejemplo ---------------- */
+function temaEjemplo() {
+  const B = (id, sec, fecha, titulo, texto, foto, fuente, quien, rel) => ({ id, sec, fecha, titulo, texto, foto: foto && FOTO(foto), fuentes: [fuente], quien, rel: rel || [] });
+  const bloques = [
+    B('e1', 'pasa', '2025-04-28', 'A las 12:33 la península se quedó sin luz', 'En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.', 'apagon', 'Red Eléctrica', 'ree'),
+    B('e2', 'porque', '2025-04-28', 'Oscilaciones de tensión minutos antes', 'Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.', 'red', 'ENTSO-E', 'entsoe', [{ con: 'e1', tipo: 'explica', porque: 'preceden al colapso' }]),
+    B('e3', 'porque', '2025-06-17', 'El informe del Gobierno apunta al control de tensión', 'El comité de análisis concluye que faltó capacidad de control de tensión y reparte responsabilidades entre operador y generadoras.', 'informe', 'La Moncloa', 'gob', [{ con: 'e2', tipo: 'amplia', porque: 'detalla qué falló' }]),
+    B('e4', 'partes', '2025-06-18', 'Las eléctricas niegan haber incumplido', 'Las grandes empresas sostienen que cumplieron sus obligaciones y señalan la programación del operador del sistema.', 'central', 'Aelec', 'elec', [{ con: 'e3', tipo: 'contradice', porque: 'discuten el reparto de culpas' }]),
+    B('e5', 'partes', '2025-06-19', 'Red Eléctrica defiende su operación', 'El operador afirma que programó suficientes centrales y que algunas no respondieron como debían.', 'control', 'Red Eléctrica', 'ree'),
+    B('e6', 'cambia', '2025-10-03', 'ENTSO-E publica su informe técnico', 'El informe europeo confirma una secuencia de sobretensiones y desconexiones en cadena, y pide revisar las normas de control de tensión.', 'solar', 'ENTSO-E', 'entsoe'),
+    B('e7', 'cambia', '', 'Más baterías y compensadores síncronos', 'Expertos y operador piden almacenamiento y equipos que den estabilidad a una red con mucha renovable.', 'baterias', 'CNMC', 'cnmc')
+  ];
+  return {
+    id: 'ej', titulo: 'El apagón del 28 de abril', modo: 'Informarme',
+    secciones: [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué pasó', '¿Por qué se cayó la red?'], ['partes', 'Quién dice qué', '¿Qué dice cada parte?'], ['cambia', 'Qué cambia', '¿Qué va a cambiar?'], ['falta', 'Lo que no sabemos', '¿Qué sigue sin aclararse?']],
+    bloques,
+    actores: [{ id: 'gob', n: 'Gobierno', tipo: 'gobierno', parte: true }, { id: 'ree', n: 'Red Eléctrica', tipo: 'operador', parte: true }, { id: 'elec', n: 'Eléctricas (Aelec)', tipo: 'empresas', parte: true }, { id: 'entsoe', n: 'ENTSO-E', tipo: 'europeo', parte: false }, { id: 'cnmc', n: 'CNMC', tipo: 'regulador', parte: false }],
+    // lo que propondría la IA (simulado)
+    analisis: {
+      relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }],
+      cadena: ['e2', 'e1', 'e3', 'e6', 'e7'],
+      faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }],
+      explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }],
+      fases: [['2025-04-28', '2025-04-28', 'El día'], ['2025-06-17', '2025-06-19', 'El reparto de culpas'], ['2025-10-03', '2025-10-03', 'El informe europeo']],
+      cuestiones: [
+        { id: 'c1', q: '¿Qué causó el apagón?', p: { gob: ['sostiene', 'Faltó capacidad de control de tensión.', 'e3'], entsoe: ['sostiene', 'Una secuencia de sobretensiones y desconexiones en cadena.', 'e6'], ree: ['matiza', 'Algunas centrales programadas no respondieron como debían.', 'e5'], elec: ['niega', 'No fue por un incumplimiento de las generadoras.', 'e4'] } },
+        { id: 'c2', q: '¿Quién es responsable?', p: { gob: ['matiza', 'Reparte responsabilidades entre operador y generadoras.', 'e3'], ree: ['niega', 'Defiende que programó centrales suficientes.', 'e5'], elec: ['niega', 'Señalan la programación del operador.', 'e4'] } },
+        { id: 'c3', q: '¿Tuvieron que ver las renovables?', p: { entsoe: ['matiza', 'Pide revisar el control de tensión en una red con mucha renovable.', 'e6'] } },
+        { id: 'c4', q: '¿Qué hay que cambiar?', p: { entsoe: ['sostiene', 'Revisar las normas de control de tensión.', 'e6'], cnmc: ['sostiene', 'Más almacenamiento y compensadores síncronos.', 'e7'] } }
+      ]
+    }
+  };
+}
+
+/* ---------------- datos: tema sintético grande ---------------- */
+function temaSintetico(N) {
+  let s = 11 + N; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const de = a => a[Math.floor(r() * a.length)];
+  const LUG = ['Andalucía', 'Extremadura', 'Aragón', 'Cataluña', 'Galicia', 'Castilla y León', 'Valencia', 'Murcia', 'Asturias', 'Navarra'];
+  const PA = ['Francia', 'Portugal', 'Marruecos'];
+  const actores = [{ id: 'ree', n: 'Red Eléctrica', tipo: 'operador', parte: true }, { id: 'gob', n: 'Gobierno', tipo: 'gobierno', parte: true }, { id: 'elec', n: 'Eléctricas', tipo: 'empresas', parte: true }, { id: 'renov', n: 'Asoc. de renovables', tipo: 'empresas', parte: true }, { id: 'entsoe', n: 'ENTSO-E', tipo: 'europeo', parte: false }, { id: 'cnmc', n: 'CNMC', tipo: 'regulador', parte: false }, { id: 'cons', n: 'Consumidores', tipo: 'consumidores', parte: true }, { id: 'uni', n: 'Universidades', tipo: 'expertos', parte: false }];
+  const T = {
+    pasa: ['Corte de suministro en {l}', 'Caída de tensión en la red de {l}', 'Incidencia en una subestación de {l}', 'Desconexión de {n}0 MW en {l}', 'Restablecido el servicio en {l}', 'Microcortes en polígonos de {l}'],
+    porque: ['La inercia de la red baja en {m}', 'Fallo de control de tensión en {l}', 'Poca interconexión con {p}', 'Oscilaciones detectadas en {l}', 'Pocas centrales síncronas programadas en {m}', 'Saturación de la red de transporte en {l}'],
+    partes: ['{a} pide revisar las normas', '{a} rechaza las acusaciones', '{a} reclama más inversión en {l}', '{a} defiende su gestión', '{a} presenta su propio análisis', '{a} pide una auditoría independiente'],
+    cambia: ['Plan de almacenamiento con baterías en {l}', 'Subasta de compensadores síncronos', 'Cambios en los procedimientos de operación', 'Más interconexión con {p}', 'Inversión en redes para {l}', 'Nuevo servicio de control de tensión'],
+    datos: ['La demanda eléctrica crece un {n} % en {m}', 'Las renovables cubren el {n}0 % en {m}', 'El precio mayorista baja a {n}0 €/MWh', '{n}0 horas de precios negativos en {m}', 'Las baterías instaladas se triplican en {l}'],
+    falta: ['¿Hubo avisos previos en {l}?', '¿Quién pagará la inversión en {l}?', '¿Se repetirá en {m}?']
+  };
+  const secs = [['pasa', 'Qué pasó', '¿Qué pasó?'], ['porque', 'Por qué pasa', '¿Por qué pasa?'], ['partes', 'Quién dice qué', '¿Qué dice cada parte?'], ['cambia', 'Qué cambia', '¿Qué cambia?'], ['datos', 'Los datos', '¿Qué dicen los datos?'], ['falta', 'Lo que no sabemos', '¿Qué no sabemos?']];
+  const PESO = [.22, .2, .2, .18, .2, N > 100 ? .02 : 0];
+  const ORIG = dia('2024-11-04'); const BURST = [0, 48, 150, 290, 410, 545]; const FN = ['Primeros cortes', 'Las explicaciones', 'El reparto de culpas', 'Los informes', 'Las medidas', 'La subasta'];
+  const FOT = ['apagon', 'red', 'informe', 'central', 'control', 'solar', 'baterias'];
+  const bloques = [];
+  for (let i = 0; i < N; i++) {
+    let x = r(), si = 0; while (si < PESO.length - 1 && x > PESO[si]) { x -= PESO[si]; si++; }
+    const sec = secs[si][0]; const bi = Math.min(BURST.length - 1, Math.floor(i / N * BURST.length + (r() - .5) * 1.4));
+    const d = ORIG + BURST[clamp(bi, 0, 5)] + Math.floor(-Math.log(1 - r() * .97) * 9);
+    const a = de(actores); const mes = fmtM(deDia(d)).split(' ')[0];
+    const titulo = de(T[sec]).replace('{l}', de(LUG)).replace('{p}', de(PA)).replace('{a}', a.n).replace('{m}', mes).replace('{n}', 2 + Math.floor(r() * 7));
+    bloques.push({ id: 's' + i, sec, fecha: r() < .08 ? '' : deDia(d), titulo, texto: 'Texto de prueba de la pieza sintética ' + (i + 1) + '. En un tema real aquí va el resumen de la fuente.', foto: r() < .55 ? FOTO(de(FOT)) : null, fuentes: [a.n], quien: a.id, rel: [] });
+  }
+  bloques.sort((p, q) => (p.fecha || '9') < (q.fecha || '9') ? -1 : 1);
+  const causal = [];
+  bloques.forEach((b, i) => {
+    if (!i || r() < .12) return;
+    const n = r() < .25 ? 2 : 1;
+    for (let k = 0; k < n; k++) {
+      const j = clamp(i - 1 - Math.floor(r() * r() * Math.min(i, 22)), 0, i - 1); const o = bloques[j]; if (o === b) continue;
+      const sp = [o.sec, b.sec].join('>');
+      let tipo;
+      if (/porque>pasa|pasa>pasa|porque>porque|pasa>cambia|porque>cambia|pasa>partes/.test(sp)) tipo = 'causa';
+      else if (/partes/.test(sp)) tipo = r() < .5 ? 'contradice' : 'amplia';
+      else tipo = de(['amplia', 'amplia', 'ejemplo', 'causa']);
+      if (tipo === 'causa') { if (r() < .5) o.rel.push({ con: b.id, tipo: 'explica', porque: 'una lleva a la otra' }); else b.rel.push({ con: o.id, tipo: 'consecuencia', porque: 'viene de aquí' }); causal.push([o.id, b.id]); }
+      else b.rel.push({ con: o.id, tipo, porque: tipo === 'contradice' ? 'no coinciden' : tipo === 'ejemplo' ? 'es un caso concreto' : 'añade detalle' });
+    }
+  });
+  const props = []; for (let k = 0; k < Math.min(10, N / 5); k++) { const a = de(bloques), b = de(bloques); if (a !== b) props.push({ a: a.id, b: b.id, tipo: de(['amplia', 'contradice', 'consecuencia']), porque: 'propuesta de la IA (simulada)' }); }
+  const faltan = []; for (let k = 0; k < Math.min(4, causal.length); k++) { const [a, b] = causal[Math.floor(r() * causal.length)]; if (!faltan.some(f => f.entre[0] === a)) faltan.push({ entre: [a, b], q: '¿Qué pasó entre «' + corta(bloques.find(x => x.id === a).titulo, 34) + '» y lo siguiente?' }); }
+  const CQ = ['¿Qué causó los cortes?', '¿Quién es responsable?', '¿Tienen culpa las renovables?', '¿Quién paga las inversiones?', '¿Qué hay que cambiar primero?'];
+  const FR = { sostiene: ['Lo atribuye a la falta de control de tensión.', 'Pide acelerar las inversiones.', 'Sostiene que el sistema funcionó.', 'Apoya repartir el coste en el recibo.'], matiza: ['Cree que influyeron varios factores.', 'Acepta parte, pero pide más datos.', 'Lo ve posible solo en ciertos casos.'], niega: ['Rechaza esa explicación.', 'Niega cualquier responsabilidad.', 'Dice que los datos no lo respaldan.'] };
+  const cuestiones = CQ.map((q, ci) => { const p = {}; actores.forEach(a => { if (r() < .55) { const st = de(['sostiene', 'sostiene', 'matiza', 'niega']); const pz = bloques.find(b => b.quien === a.id && r() < .5) || de(bloques); p[a.id] = [st, de(FR[st]), pz.id]; } }); return { id: 'c' + ci, q, p }; });
+  const fechas = bloques.filter(b => b.fecha).map(b => dia(b.fecha));
+  const fases = BURST.map((o, k) => { const f = fechas.filter(d => d >= ORIG + o - 3 && d < ORIG + o + 40); return f.length ? [deDia(Math.min(...f)), deDia(Math.max(...f)), FN[k]] : null; }).filter(Boolean);
+  return { id: 's' + N, titulo: N > 100 ? 'La red eléctrica, 2024-2026' : 'Cortes de luz en la red', modo: 'Estudiar', secciones: secs, bloques, actores, sintetico: true, analisis: { relaciones: props, cadena: [], faltan, explorar: [], fases, cuestiones } };
+}
+
+/* ---------------- datos: tus temas (para «Entre temas») ---------------- */
+function tusTemas(extra) {
+  const T = [
+    { id: 'ej', t: 'El apagón del 28 de abril', n: 7, c: 'var(--s0)', d: ['2025-04-28', '2025-10-03'], e: ['Red Eléctrica', 'ENTSO-E', 'CNMC', 'Renovables', 'Baterías', 'Gobierno'] },
+    { id: 'luz', t: 'El precio de la luz', n: 12, c: 'var(--s1)', d: ['2024-09-01', '2025-11-20'], e: ['CNMC', 'Renovables', 'Mercado mayorista', 'Gas', 'Gobierno', 'Baterías'] },
+    { id: 'ren', t: 'Renovables y almacenamiento', n: 18, c: 'var(--s2)', d: ['2024-03-10', '2025-11-02'], e: ['Renovables', 'Baterías', 'Red Eléctrica', 'CNMC', 'Comisión Europea', 'Hidroeléctrica'] },
+    { id: 'bce', t: 'Los tipos del BCE', n: 9, c: 'var(--s3)', d: ['2024-06-06', '2025-10-30'], e: ['BCE', 'Inflación', 'Hipotecas', 'Gas'] },
+    { id: 'ia', t: 'La ley europea de IA', n: 6, c: 'var(--s6)', d: ['2024-08-01', '2025-08-02'], e: ['Comisión Europea', 'IA', 'Parlamento Europeo'] },
+    { id: 'seq', t: 'La sequía en Cataluña', n: 10, c: 'var(--s4)', d: ['2023-11-15', '2025-03-20'], e: ['Embalses', 'Hidroeléctrica', 'Gobierno', 'Agua'] },
+    { id: 'cpd', t: 'Centros de datos y consumo eléctrico', n: 8, c: 'var(--s5)', d: ['2025-01-20', '2025-11-10'], e: ['Centros de datos', 'Red Eléctrica', 'Renovables', 'IA', 'Agua'] }
+  ];
+  let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const ENT = ['Renovables', 'Gobierno', 'CNMC', 'Inflación', 'Comisión Europea', 'Agua', 'IA', 'Vivienda', 'Turismo', 'Empleo', 'Gas', 'Hipotecas', 'Universidad', 'Sanidad', 'Transporte', 'Clima', 'Agricultura', 'BCE'];
+  const TIT = ['La vivienda en alquiler', 'El turismo en verano', 'El empleo joven', 'La sanidad pública', 'Los trenes de cercanías', 'El clima extremo', 'El campo y los aranceles', 'Las oposiciones', 'La inflación de los alimentos', 'El coche eléctrico', 'Los incendios forestales', 'La universidad y la IA', 'El precio del aceite'];
+  const COL = ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)'];
+  for (let i = 0; i < extra; i++) { const e = new Set(); const k = 2 + Math.floor(r() * 3); while (e.size < k) e.add(ENT[Math.floor(r() * ENT.length)]); const a = dia('2024-01-01') + Math.floor(r() * 500); T.push({ id: 'x' + i, t: TIT[i % TIT.length] + (i >= TIT.length ? ' (' + (Math.floor(i / TIT.length) + 1) + ')' : ''), n: 3 + Math.floor(r() * 20), c: COL[i % 7], d: [deDia(a), deDia(a + 60 + Math.floor(r() * 300))], e: [...e] }); }
+  return T;
+}
+
+/* ---------------- estado ---------------- */
+const E = { datos: 'ej', vista: 'mapa', tema: null, foco: null, recorrido: [], nuevo: null, seq: 0, temas: null, temaSel: null, puente: null };
+function cargaDatos(k) {
+  E.datos = k; E.tema = k === 'ej' ? temaEjemplo() : temaSintetico(k === 's30' ? 30 : 150);
+  E.temas = tusTemas(k === 'ej' ? 0 : k === 's30' ? 13 : 53);
+  E.foco = null; E.recorrido = []; E.temaSel = null; E.puente = null;
+  rp.cartas = null;
+}
+const T = () => E.tema;
+const pieza = id => T().bloques.find(b => b.id === id);
+const secIdx = k => T().secciones.findIndex(s => s[0] === k);
+const secCol = k => `var(--s${Math.max(0, secIdx(k)) % 7})`;
+const secNom = k => (T().secciones.find(s => s[0] === k) || [, ''])[1];
+const actor = id => T().actores.find(a => a.id === id);
+
+/* Relaciones del tema: las tuyas (bloques[].rel) y las propuestas por la IA aún sin aceptar */
+function aristas() {
+  const t = T(), L = [], ya = new Set();
+  t.bloques.forEach(b => (b.rel || []).forEach(r => { if (pieza(r.con)) { L.push({ a: b.id, b: r.con, tipo: r.tipo, porque: r.porque, prop: false }); ya.add([b.id, r.con].sort().join('|')); } }));
+  (t.analisis.relaciones || []).forEach(r => { const k = [r.a, r.b].sort().join('|'); if (!ya.has(k) && !r.no && pieza(r.a) && pieza(r.b)) L.push({ ...r, prop: true }); });
+  return L;
+}
+/* Aristas causales (de causa a efecto): explica y consecuencia, más tu cadena */
+function causales() {
+  const L = [], ya = new Set();
+  const pon = (a, b, porque, tipo) => { const k = a + '>' + b; if (a === b || ya.has(k) || ya.has(b + '>' + a)) return; ya.add(k); L.push({ a, b, porque, tipo }); };
+  aristas().filter(e => !e.prop).forEach(e => { if (e.tipo === 'explica') pon(e.a, e.b, e.porque, e.tipo); if (e.tipo === 'consecuencia') pon(e.b, e.a, e.porque, e.tipo); });
+  const c = T().analisis.cadena || []; for (let i = 1; i < c.length; i++) if (pieza(c[i - 1]) && pieza(c[i])) pon(c[i - 1], c[i], 'después, en tu cadena', 'cadena');
+  return L;
+}
+
+/* ---------------- cámara común: ratón, trackpad y táctil ---------------- */
+function Camara(vp, o) {
+  const c = { x: 0, y: 0, k: 1, min: o.min ?? .12, max: o.max ?? 2.4, bloqueado: false };
+  const ptrs = new Map(); let pan = null, pinch = null, raf = 0, ultTap = 0, anim = 0;
+  const caja = () => vp.getBoundingClientRect();
+  c.aplica = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; o.cambio(c); }); };
+  c.zoomEn = (px, py, f) => { const k2 = clamp(c.k * f, c.min, c.max); if (k2 === c.k) return; const g = k2 / c.k; if (o.zoomEn) o.zoomEn(c, px, py, k2); else { if (o.eje !== 'y') c.x = px - (px - c.x) * g; if (o.eje !== 'x') c.y = py - (py - c.y) * g; c.k = k2; } c.aplica(); o.tocado?.(); };
+  c.mueve = (dx, dy) => { if (o.eje !== 'y') c.x += dx; if (o.eje !== 'x') c.y += dy; o.limita?.(c); c.aplica(); };
+  c.pon = (x, y, k, dur = 450) => { cancelAnimationFrame(anim); const a = { x: c.x, y: c.y, k: c.k }, t0 = performance.now(); if (!dur) { Object.assign(c, { x, y, k }); return c.aplica(); } const paso = n => { const p = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - p, 3); c.x = a.x + (x - a.x) * e; c.y = a.y + (y - a.y) * e; c.k = a.k + (k - a.k) * e; o.cambio(c); if (p < 1) anim = requestAnimationFrame(paso); }; anim = requestAnimationFrame(paso); };
+  c.encaja = (b, dur, pad = {}) => { const r = caja(); const pl = pad.l ?? 40, pr = pad.r ?? 40, pt = pad.t ?? 70, pb = pad.b ?? 80; const k = clamp(Math.min((r.width - pl - pr) / Math.max(1, b.w), (r.height - pt - pb) / Math.max(1, b.h), pad.max ?? 1.1), c.min, c.max); c.pon(pl + (r.width - pl - pr - b.w * k) / 2 - b.x * k, pt + (r.height - pt - pb - b.h * k) / 2 - b.y * k, k, dur); };
+  const salta = t => t.closest('button,a,input,select,label,[data-nopan]');
+  vp.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (salta(e.target) && !e.target.closest('.nodo,.tarj,.isla')) return;
+    cancelAnimationFrame(anim);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.target });
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 1) pan = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, movido: false, t: e.target, tipo: e.pointerType };
+    else if (ptrs.size === 2) { pan = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }; }
+  });
+  vp.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId); p.x = e.clientX; p.y = e.clientY;
+    if (c.bloqueado) return;
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; const r = caja(); c.mueve(m.x - pinch.m.x, m.y - pinch.m.y); c.zoomEn(m.x - r.left, m.y - r.top, d / pinch.d); pinch = { d, m }; return; }
+    if (pan) { const dx = e.clientX - pan.x, dy = e.clientY - pan.y; if (!pan.movido && Math.hypot(e.clientX - pan.x0, e.clientY - pan.y0) < 5) return; if (!pan.movido) { pan.movido = true; vp.classList.add('arrastrando'); } pan.x = e.clientX; pan.y = e.clientY; c.mueve(dx, dy); o.tocado?.(); }
+  });
+  const fin = e => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); vp.classList.remove('arrastrando');
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 0 && pan && !pan.movido && !c.bloqueado && e.type === 'pointerup') {
+      const ahora = performance.now(), r = caja(); const t = pan.t;
+      const vacio = !t.closest('.nodo,.tarj,.isla,.celda,.monton,.pe');
+      if (vacio && ahora - ultTap < 320) { c.zoomEn(e.clientX - r.left, e.clientY - r.top, 1.7); ultTap = 0; }
+      else { ultTap = vacio ? ahora : 0; o.toque?.(t, e); }
+    }
+    if (ptrs.size === 0) { pan = null; c.bloqueado = false; }
+  };
+  vp.addEventListener('pointerup', fin); vp.addEventListener('pointercancel', fin);
+  vp.addEventListener('wheel', e => {
+    e.preventDefault(); const r = caja(); const px = e.clientX - r.left, py = e.clientY - r.top;
+    const m = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? r.height : 1; const dx = e.deltaX * m, dy = e.deltaY * m;
+    if (e.ctrlKey || e.metaKey) c.zoomEn(px, py, Math.exp(-dy * .01));
+    else if (e.deltaMode === 1 || (dx === 0 && Math.abs(dy) >= 50 && Number.isInteger(e.deltaY) && !e.shiftKey)) c.zoomEn(px, py, Math.exp(-dy * .0022)); // rueda de ratón
+    else if (o.eje === 'x') c.mueve(-(dx || dy), 0);
+    else c.mueve(e.shiftKey ? -dy : -dx, e.shiftKey ? 0 : -dy);
+  }, { passive: false });
+  let g0 = 1; // Safari: pellizco del trackpad
+  vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = 1; });
+  vp.addEventListener('gesturechange', e => { e.preventDefault(); const r = caja(); c.zoomEn(e.clientX - r.left, e.clientY - r.top, e.scale / g0); g0 = e.scale; });
+  return c;
+}
+function controlesZoom(vista, cam, encaja) {
+  const z = document.createElement('div'); z.className = 'zoom';
+  z.innerHTML = `<button aria-label="Alejar">−</button><span class="pct">100 %</span><button aria-label="Acercar">+</button><button class="enc" aria-label="Encajar todo">Encajar</button>`;
+  const r = () => vista.getBoundingClientRect();
+  z.children[0].onclick = () => cam.zoomEn(r().width / 2, r().height / 2, 1 / 1.4);
+  z.children[2].onclick = () => cam.zoomEn(r().width / 2, r().height / 2, 1.4);
+  z.children[3].onclick = encaja;
+  vista.appendChild(z); return z.children[1];
+}
+
+/* ---------------- ficha de una pieza ---------------- */
+const fichaEl = $('#ficha'), cajonEl = $('#cajon'), respEl = $('#resp');
+const fichaAbierta = () => !fichaEl.hidden;
+function cierraLados() { fichaEl.hidden = true; cajonEl.hidden = true; }
+function abreFicha(id) {
+  const b = pieza(id); if (!b) return; cajonEl.hidden = true;
+  const ed = aristas().filter(e => e.a === id || e.b === id);
+  const relTxt = e => { const otra = pieza(e.a === id ? e.b : e.a); const m = REL[e.tipo]; return `<button class="f-rel" data-ir="${otra.id}"><b style="color:${m.hex}">${e.a === id ? m.dir : m.inv}</b><span>${esc(otra.titulo)}</span>${e.prop ? ' <span class="sim">IA</span>' : ''}</button>`; };
+  const enCadena = causales().some(e => e.a === id || e.b === id);
+  const voces = (T().analisis.cuestiones || []).some(c => Object.values(c.p).some(p => p[2] === id));
+  const a = actor(b.quien);
+  const preg = [];
+  (T().analisis.explorar || []).filter(x => x.a === id || x.b === id).forEach(x => preg.push(['Para seguir', x.q, { cerca: id }]));
+  if (!ed.some(e => (e.tipo === 'explica' && e.b === id) || (e.tipo === 'consecuencia' && e.a === id))) preg.push(['Falta la causa', '¿Qué provocó esto?', { cerca: id, tipo: 'explica', invierte: true }]);
+  if (!ed.some(e => e.tipo === 'contradice')) preg.push(['Contraste', '¿Quién lo discute o lo ve de otra manera?', { cerca: id, tipo: 'contradice' }]);
+  preg.push(['A tu manera', 'Explícamelo con un ejemplo cotidiano', { cerca: id, tipo: 'ejemplo' }]);
+  fichaEl.style.setProperty('--c', secCol(b.sec));
+  fichaEl.innerHTML = `<div class="lc"><h2>Pieza</h2><button class="cerrar" aria-label="Cerrar ficha">×</button></div><div class="lb">
+    ${b.foto ? `<div class="f-foto" style="background-image:url('${b.foto}')"></div>` : ''}
+    <div class="f-meta" style="--c:${secCol(b.sec)}"><i></i>${esc(secNom(b.sec))} · ${fmtF(b.fecha)}${a ? ' · ' + esc(a.n) : ''}${b.ia ? ' <span class="sim">Respuesta simulada</span>' : ''}</div>
+    <div class="f-t">${esc(b.titulo)}</div><p class="f-x">${esc(b.texto)}</p>
+    <div class="f-sec"><h3>Verla en</h3><div class="f-ir">${[['mapa', 'Mapa'], ['relato', 'Relato', !!b.fecha], ['porque', 'Por qué', enCadena], ['voces', 'Voces', voces]].map(([k, n, ok = true]) => `<button data-vista-ir="${k}" ${E.vista === k ? 'aria-current="true"' : ''} ${ok ? '' : 'disabled style="opacity:.4"'}>${n}</button>`).join('')}</div></div>
+    <div class="f-sec"><h3>Relaciones (${ed.length})</h3>${ed.map(relTxt).join('') || '<p class="f-x" style="font-size:14px">Aún no la has relacionado con nada.</p>'}</div>
+    <div class="f-sec"><h3>Pregunta desde aquí</h3><div class="pregs">${preg.map(([k, q], i) => `<button class="preg" data-preg="${i}"><small>${k}</small>${esc(q)}</button>`).join('')}</div></div>
+    <div class="f-sec"><h3>Marcar</h3><div class="marcas"><button data-marca="imp" aria-pressed="${b.marca === 'imp'}">Importante</button><button data-marca="duda" aria-pressed="${b.marca === 'duda'}">Dudosa</button></div></div>
+  </div>`;
+  fichaEl.hidden = false;
+  fichaEl.querySelector('.cerrar').onclick = () => { fichaEl.hidden = true; if (E.vista === 'mapa' && !estrecho()) {} };
+  $$('[data-ir]', fichaEl).forEach(x => x.onclick = () => enfoca(x.dataset.ir));
+  $$('[data-vista-ir]', fichaEl).forEach(x => x.onclick = () => { E.foco = id; ponVista(x.dataset.vistaIr); });
+  $$('[data-preg]', fichaEl).forEach(x => x.onclick = () => { const [, q, ctx] = preg[+x.dataset.preg]; pregunta(q, ctx); });
+  $$('[data-marca]', fichaEl).forEach(x => x.onclick = () => { b.marca = b.marca === x.dataset.marca ? null : x.dataset.marca; abreFicha(id); pinta(); });
+}
+/* Enfocar una pieza: cada panel decide qué significa (centrar, resaltar su recorrido…) */
+function enfoca(id) {
+  if (E.vista === 'mapa') { if (E.foco !== id) E.recorrido.push(id); E.foco = id; if (!estrecho()) abreFicha(id); else fichaEl.hidden = true; pinta(); }
+  else { E.foco = id; abreFicha(id); pinta(); if (E.vista === 'porque') encajaPorque(450); }
+}
+
+/* ---------------- la IA (simulada) ---------------- */
+const RESP = {
+  '¿Qué medidas se han aprobado ya tras los informes?': ['Qué se ha decidido tras los informes', 'Resumen de las medidas anunciadas y de las que siguen en estudio, con la fecha y el organismo que las aprueba. En el prototipo esta respuesta es fija.'],
+  '¿Quién pagaría las baterías y los compensadores?': ['Quién paga la estabilidad de la red', 'Las opciones habituales son los peajes del recibo, subastas con ingresos garantizados o fondos públicos. Cada parte defiende una distinta.'],
+  '¿Ha habido apagones parecidos en Europa?': ['Otros apagones grandes en Europa', 'Casos comparables y en qué se parecen: el origen técnico, cuánto tardó en volver el suministro y qué se cambió después.'],
+  '¿Por qué las renovables dan menos inercia a la red?': ['La inercia y las renovables', 'Las centrales con grandes máquinas giratorias frenan los cambios bruscos de frecuencia; la solar y la eólica se conectan con electrónica y no lo hacen por sí solas, salvo que se les exija.']
+};
+let respCtx = null;
+function pregunta(q, ctx = {}) {
+  respCtx = { q, ...ctx };
+  respEl.hidden = false;
+  respEl.innerHTML = `<div class="q">Preguntas: ${esc(q)}</div><div class="cargando"><i></i><i></i><i></i> Buscando…</div>`;
+  setTimeout(() => {
+    if (respCtx?.q !== q) return;
+    const [titulo, texto] = RESP[q] || [corta(q.replace(/^¿|\?$/g, ''), 70), 'Aquí iría la respuesta de la IA con búsqueda, con sus fuentes enlazadas. En este prototipo no hay IA real: el texto es de relleno para probar el recorrido.'];
+    respCtx.r = { titulo: titulo.charAt(0).toUpperCase() + titulo.slice(1), texto };
+    const secDef = ctx.sec || (ctx.voz ? 'partes' : ctx.entre ? 'porque' : ctx.cerca ? pieza(ctx.cerca)?.sec : 'falta') || 'falta';
+    const opts = T().secciones.map(([k, n]) => `<option value="${k}" ${k === secDef ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    respEl.innerHTML = `<div class="q">Preguntas: ${esc(q)} <span class="sim">Simulado</span></div><h3>${esc(respCtx.r.titulo)}</h3><p>${esc(texto)}</p>
+      <div class="pie"><label>Añadir a <select id="rSec">${opts}</select></label><button class="bt pri peq" id="rSi">Añadir a la composición</button><button class="bt peq" id="rNo">Ahora no</button></div>`;
+    $('#rSi').onclick = () => aplicaRespuesta($('#rSec').value);
+    $('#rNo').onclick = cierraResp;
+  }, 650);
+}
+function cierraResp() { respEl.hidden = true; respCtx = null; }
+/* Cada respuesta vuelve a la composición: nace una pieza nueva, unida a donde se preguntó */
+function aplicaRespuesta(sec) {
+  const c = respCtx; if (!c) return; const t = T();
+  const ref = pieza(c.cerca || c.antesDe || c.despuesDe || (c.entre || [])[0] || ''); const nb = { id: 'n' + (++E.seq), sec, fecha: c.fecha || ref?.fecha || '', titulo: c.r.titulo, texto: c.r.texto, foto: null, fuentes: ['Respuesta simulada'], quien: c.voz?.a || null, rel: [], ia: true };
+  if (c.cerca) { if (c.invierte) nb.rel.push({ con: c.cerca, tipo: 'explica', porque: 'respuesta a «¿qué lo provocó?»' }); else nb.rel.push({ con: c.cerca, tipo: c.tipo || 'amplia', porque: 'respuesta a tu pregunta' }); }
+  if (c.entre) { nb.rel.push({ con: c.entre[1], tipo: 'explica', porque: 'el eslabón que faltaba' }, { con: c.entre[0], tipo: 'consecuencia', porque: 'viene de aquí' }); t.analisis.faltan = t.analisis.faltan.filter(f => f.entre.join() !== c.entre.join()); const cad = t.analisis.cadena; const i = cad.indexOf(c.entre[1]); if (i > 0 && cad[i - 1] === c.entre[0]) cad.splice(i, 0, nb.id); }
+  if (c.antesDe) nb.rel.push({ con: c.antesDe, tipo: 'explica', porque: 'lo que hubo antes' });
+  if (c.despuesDe) nb.rel.push({ con: c.despuesDe, tipo: 'consecuencia', porque: 'lo que vino después' });
+  if (c.voz) { const cu = t.analisis.cuestiones.find(x => x.id === c.voz.c); cu.p[c.voz.a] = ['matiza', corta(c.r.texto, 80), nb.id]; nb.titulo = actor(c.voz.a).n + ': ' + c.r.titulo; }
+  t.bloques.push(nb); E.nuevo = nb.id; setTimeout(() => { if (E.nuevo === nb.id) E.nuevo = null; }, 1800);
+  cierraResp(); aviso(c.puente ? `Añadida a «${temaX(c.puente[0]).t}» y a «${temaX(c.puente[1]).t}»` : `Añadida a «${secNom(sec)}»`);
+  if (E.vista === 'mapa' && c.cerca && E.foco !== c.cerca) { E.foco = c.cerca; E.recorrido.push(c.cerca); }
+  pinta(); if (fichaAbierta() && E.foco) abreFicha(E.foco); if (!cajonEl.hidden) abreCajon();
+}
+let avT = 0;
+function aviso(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => el.classList.remove('on'), 2400); }
+
+/* ---------------- lo que falta: lo que aporta cada panel, en un solo sitio ---------------- */
+function cortesTiempo() {
+  const f = T().bloques.filter(b => b.fecha).map(b => dia(b.fecha)).sort((a, b) => a - b); if (f.length < 2) return [];
+  const span = f[f.length - 1] - f[0], umbral = Math.max(30, span * .12), L = [];
+  for (let i = 1; i < f.length; i++) if (f[i] - f[i - 1] > umbral) L.push({ desde: f[i - 1], hasta: f[i], dias: f[i] - f[i - 1] });
+  return L;
+}
+function estadoCuestion(c) { const v = Object.values(c.p).map(p => p[0]); if (v.length <= 1) return ['poca', 'Poca información']; if (v.includes('sostiene') && v.includes('niega')) return ['disputa', 'En disputa']; if (v.every(x => x === 'sostiene')) return ['acuerdo', 'De acuerdo']; return ['matiz', 'Con matices']; }
+function faltas() {
+  const t = T(), L = [];
+  t.secciones.forEach(([k, n, q]) => { if (!t.bloques.some(b => b.sec === k)) L.push({ g: 'Apartados vacíos', txt: `«${n}» no tiene piezas`, sub: q, q, ctx: { sec: k } }); });
+  (t.analisis.faltan || []).forEach(f => L.push({ g: 'Eslabones que faltan', txt: f.q, sub: `Entre «${corta(pieza(f.entre[0])?.titulo, 40)}» y «${corta(pieza(f.entre[1])?.titulo, 40)}»`, q: f.q, ctx: { entre: f.entre } }));
+  cortesTiempo().forEach(c => L.push({ g: 'Huecos en el tiempo', txt: `${durTxt(c.dias)} sin piezas`, sub: `Del ${fmtF(deDia(c.desde))} al ${fmtF(deDia(c.hasta))}`, q: `¿Qué pasó entre ${fmtF(deDia(c.desde))} y ${fmtF(deDia(c.hasta))}?`, ctx: { fecha: deDia(Math.round((c.desde + c.hasta) / 2)) } }));
+  (t.analisis.cuestiones || []).forEach(c => { const [st] = estadoCuestion(c); t.actores.filter(a => a.parte && !c.p[a.id]).forEach(a => { if (st === 'disputa' || st === 'poca') L.push({ g: 'Voces que faltan', txt: `Qué dice ${a.n}`, sub: `Sobre «${c.q}» (${st === 'disputa' ? 'en disputa' : 'poca información'})`, q: `¿Qué dice ${a.n} sobre ${c.q.replace(/^¿|\?$/g, '').toLowerCase()}?`, ctx: { voz: { c: c.id, a: a.id } } }); }); });
+  (t.analisis.cuestiones || []).forEach(c => { const vs = Object.keys(c.p); if (vs.length >= 2 && vs.every(a => actor(a)?.parte)) L.push({ g: 'Contraste', txt: `«${c.q}» solo tiene partes implicadas`, sub: 'Falta una fuente independiente', q: `¿Qué dice una fuente independiente sobre ${c.q.replace(/^¿|\?$/g, '').toLowerCase()}?`, ctx: { sec: 'partes' } }); });
+  const con = new Set(); aristas().filter(e => !e.prop).forEach(e => { con.add(e.a); con.add(e.b); });
+  t.bloques.filter(b => !con.has(b.id)).forEach(b => L.push({ g: 'Piezas sueltas', txt: corta(b.titulo, 60), sub: 'No está relacionada con nada', ir: ['mapa', b.id] }));
+  t.bloques.filter(b => !b.fecha).forEach(b => L.push({ g: 'Sin fecha', txt: corta(b.titulo, 60), sub: 'No aparece en el relato', ir: ['relato', b.id] }));
+  return L;
+}
+const abiertos = {};
+function abreCajon() {
+  fichaEl.hidden = true; const L = faltas(); const G = {}; L.forEach(x => (G[x.g] = G[x.g] || []).push(x));
+  cajonEl.innerHTML = `<div class="lc"><h2>Lo que falta · ${L.length}</h2><button class="cerrar" aria-label="Cerrar">×</button></div><div class="lb">
+    <p class="f-x" style="font-size:14.5px;margin-top:0">Lo que cada panel echa de menos, en un solo sitio. Cada cosa se resuelve preguntando o yendo a ella, y lo que encuentres entra en tu composición.</p>
+    ${Object.entries(G).map(([g, xs]) => `<div class="falta-g"><h3><span>${g}</span><span>${xs.length}</span></h3>${xs.slice(0, abiertos[g] ? 99 : 3).map(x => `<div class="falta-i"><p>${esc(x.txt)}<small>${esc(x.sub || '')}</small></p><button class="bt peq ${x.q ? 'pri' : ''}" data-f="${L.indexOf(x)}">${x.q ? 'Preguntar' : 'Ir'}</button></div>`).join('')}${xs.length > 3 && !abiertos[g] ? `<button class="vermas" data-mas="${esc(g)}">Ver ${xs.length - 3} más</button>` : ''}</div>`).join('') || '<p>No falta nada evidente. Prueba a contrastar con otra fuente.</p>'}
+  </div>`;
+  cajonEl.hidden = false;
+  cajonEl.querySelector('.cerrar').onclick = () => cajonEl.hidden = true;
+  $$('[data-mas]', cajonEl).forEach(b => b.onclick = () => { abiertos[b.dataset.mas] = 1; abreCajon(); });
+  $$('[data-f]', cajonEl).forEach(b => b.onclick = () => { const x = L[+b.dataset.f]; if (x.q) { if (estrecho()) cajonEl.hidden = true; pregunta(x.q, x.ctx); } else { cajonEl.hidden = true; E.foco = x.ir[1]; if (x.ir[0] === 'mapa') E.recorrido = [x.ir[1]]; ponVista(x.ir[0]); if (x.ir[0] === 'relato') abrePop('sinfecha'); else if (!estrecho()) abreFicha(x.ir[1]); } });
+}
+/* ---------------- utilidades de dibujo ---------------- */
+function borde(r, px, py) { const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = px - cx, dy = py - cy; if (!dx && !dy) return [cx, cy]; const s = Math.min((r.w / 2 + 4) / Math.abs(dx || 1e-9), (r.h / 2 + 4) / Math.abs(dy || 1e-9)); return [cx + dx * s, cy + dy * s]; }
+function curva(a, b, dob = .1) { const [x1, y1] = a, [x2, y2] = b; const qx = (x1 + x2) / 2 - (y2 - y1) * dob, qy = (y1 + y2) / 2 + (x2 - x1) * dob; return { d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, mx: (x1 + 2 * qx + x2) / 4, my: (y1 + 2 * qy + y2) / 4 }; }
+function flechas(p) { return `<defs>${Object.entries(REL).map(([k, m]) => `<marker id="${p}-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${m.hex}"/></marker>`).join('')}<marker id="${p}-hueco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F5B841"/></marker><marker id="${p}-cadena" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7CE0A3"/></marker></defs>`; }
+function htmlNodo(b, extra = '') { return `${b.foto ? `<div class="foto" style="background-image:url('${b.foto}')"></div>` : ''}<div class="tx"><span class="meta"><i></i>${esc(secNom(b.sec))} · ${b.fecha ? fmtF(b.fecha) : 'sin fecha'}</span><b class="t">${esc(b.titulo)}</b>${extra}</div>`; }
+function bbox(L) { let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9; L.forEach(n => { x1 = Math.min(x1, n.x); y1 = Math.min(y1, n.y); x2 = Math.max(x2, n.x + n.w); y2 = Math.max(y2, n.y + n.h); }); return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 }; }
+const padFicha = () => (!estrecho() && (fichaAbierta() || !cajonEl.hidden) ? 410 : 40);
+
+/* =========================================================
+   MAPA: el tema entero por apartados (zoom semántico) y el
+   «foco», que ordena las vecinas de una pieza por tipo de relación
+   ========================================================= */
+const VM = $('#v-mapa'); let camM = null, pctM, verSueltas = false, verProps = true;
+const POSM = {};
+function montaMapa() {
+  VM.innerHTML = `<div class="mundo" id="mm"><svg id="msvg" width="1" height="1"></svg></div><div class="arriba" id="mArriba"></div><div class="pista" id="mPista"></div>`;
+  camM = Camara(VM, {
+    min: .06, max: 2.4,
+    cambio: c => { const w = $('#mm'); w.style.transform = `translate(${c.x}px,${c.y}px) scale(${c.k})`; w.style.setProperty('--k', c.k.toFixed(3)); VM.dataset.nivel = E.foco ? (c.k < .3 ? 'medio' : 'cerca') : c.k < .4 ? 'lejos' : c.k < .8 ? 'medio' : 'cerca'; pctM.textContent = Math.round(c.k * 100) + ' %'; },
+    toque: t => {
+      const n = t.closest('.nodo'); if (!n) { if (!E.foco) { VM.classList.remove('hl'); fichaEl.hidden = true; } return; }
+      const id = n.dataset.id;
+      if (t.closest('.ficha-b')) return abreFicha(id);
+      if (t.closest('[data-acepta]')) return aceptaProp(t.closest('[data-acepta]').dataset.acepta, true);
+      if (t.closest('[data-rechaza]')) return aceptaProp(t.closest('[data-rechaza]').dataset.rechaza, false);
+      if (n.classList.contains('hueco')) { const h = huecosM[id]; return pregunta(h.q, h.ctx); }
+      if (n.classList.contains('centro')) return abreFicha(id);
+      enfoca(id);
+    }
+  });
+  pctM = controlesZoom(VM, camM, () => encajaMapa());
+  // arrastrar piezas en el mapa entero: con ratón directamente, con el dedo tras un toque largo
+  let arr = null, lp = 0;
+  const empieza = (e, n) => { const id = n.dataset.id, p = POSM[E.datos + id] || mapaLay.pos[id]; arr = { id, n, x0: e.clientX, y0: e.clientY, px: p.x, py: p.y, movido: false }; n.style.transition = 'none'; };
+  $('#mm').addEventListener('pointerdown', e => {
+    const n = e.target.closest('.nodo'); if (!n || E.foco || n.classList.contains('hueco')) return;
+    if (e.pointerType === 'mouse') { e.stopPropagation(); empieza(e, n); try { n.setPointerCapture(e.pointerId); } catch (_) {} }
+    else { clearTimeout(lp); lp = setTimeout(() => { camM.bloqueado = true; empieza(e, n); n.style.boxShadow = '0 0 0 2px var(--pri)'; }, 380); }
+  });
+  const mueve = e => { if (!arr) { if (e.pointerType !== 'mouse') clearTimeout(lp); return; } const dx = (e.clientX - arr.x0) / camM.k, dy = (e.clientY - arr.y0) / camM.k; if (Math.hypot(dx, dy) * camM.k > 4) arr.movido = true; const p = { x: arr.px + dx, y: arr.py + dy }; POSM[E.datos + arr.id] = p; arr.n.style.transform = `translate(${p.x}px,${p.y}px)`; mapaLay.pos[arr.id] = { ...mapaLay.pos[arr.id], ...p }; dibujaAristasM(); };
+  const suelta = e => { clearTimeout(lp); if (!arr) return; const a = arr; arr = null; a.n.style.transition = ''; a.n.style.boxShadow = ''; if (!a.movido && e.pointerType === 'mouse') enfoca(a.id); };
+  VM.addEventListener('pointermove', mueve); $('#mm').addEventListener('pointermove', mueve);
+  VM.addEventListener('pointerup', suelta); $('#mm').addEventListener('pointerup', suelta); VM.addEventListener('pointercancel', suelta);
+  VM.addEventListener('mouseover', e => { if (E.foco || arr) return; const n = e.target.closest('.nodo:not(.hueco)'); if (n) resaltaM(n.dataset.id); });
+  VM.addEventListener('mouseout', e => { if (!E.foco && e.target.closest('.nodo') && !e.relatedTarget?.closest?.('.nodo')) VM.classList.remove('hl'); });
+}
+let mapaLay = null, huecosM = {};
+function resaltaM(id) {
+  VM.classList.add('hl'); const vec = new Set([id]);
+  $$('#msvg .arista, #msvg .et').forEach(p => { const on = p.dataset.a === id || p.dataset.b === id; p.classList.toggle('on', on); if (on) { vec.add(p.dataset.a); vec.add(p.dataset.b); } });
+  $$('#mm .nodo').forEach(n => n.classList.toggle('on', vec.has(n.dataset.id)));
+}
+function aceptaProp(k, si) {
+  const [a, b] = k.split('>'); const r = T().analisis.relaciones.find(x => x.a === a && x.b === b); if (!r) return;
+  if (si) { pieza(a).rel.push({ con: b, tipo: r.tipo, porque: r.porque }); aviso('Relación añadida a tu composición'); } else { r.no = true; aviso('Propuesta descartada'); }
+  pinta(); if (fichaAbierta()) abreFicha(E.foco);
+}
+function layGeneral(A) {
+  const t = T(), W = 230, H = 92, GX = 22, GY = 22, P = 26, pos = {}, zonas = [], huecos = [];
+  const grado = {}; A.forEach(e => { grado[e.a] = (grado[e.a] || 0) + 1; grado[e.b] = (grado[e.b] || 0) + 1; });
+  const cajas = t.secciones.map(([k, n, q], si) => {
+    const bs = t.bloques.filter(b => b.sec === k).sort((a, b) => (grado[b.id] || 0) - (grado[a.id] || 0) || (a.fecha || '9').localeCompare(b.fecha || '9'));
+    const n2 = Math.max(1, bs.length), cols = estrecho() && t.bloques.length < 60 ? (n2 > 12 ? 2 : 1) : clamp(Math.ceil(Math.sqrt(n2 * 1.3)), 1, 7), filas = Math.ceil(n2 / cols);
+    return { k, n, q, si, bs, cols, w: cols * (W + GX) - GX + 2 * P, h: filas * (H + GY) - GY + 2 * P };
+  });
+  const area = cajas.reduce((s, c) => s + c.w * c.h, 0), ancho = estrecho() && t.bloques.length < 60 ? 1 : Math.max(1500, Math.sqrt(area) * 1.7);
+  let x = 0, y = 0, alto = 0;
+  cajas.forEach(c => {
+    if (x > 0 && x + c.w > ancho) { x = 0; y += alto + (estrecho() ? 70 : 150); alto = 0; }
+    c.x = x; c.y = y; x += c.w + 120; alto = Math.max(alto, c.h);
+    zonas.push(c);
+    if (!c.bs.length) huecos.push({ id: 'h:sec:' + c.k, x: c.x + P, y: c.y + P, w: W, h: H, lbl: 'Apartado vacío', q: c.q, ctx: { sec: c.k } });
+    c.bs.forEach((b, i) => { const p = POSM[E.datos + b.id]; pos[b.id] = p ? { x: p.x, y: p.y, w: W, h: H } : { x: c.x + P + (i % c.cols) * (W + GX), y: c.y + P + Math.floor(i / c.cols) * (H + GY), w: W, h: H }; });
+  });
+  return { modo: 'general', pos, zonas, huecos, grupos: [] };
+}
+function grupoDe(e, c) {
+  if (e.prop) return 'prop';
+  if (e.tipo === 'explica') return e.a === c ? 'lleva' : 'causa';
+  if (e.tipo === 'consecuencia') return e.a === c ? 'causa' : 'lleva';
+  if (e.tipo === 'contradice') return 'discute';
+  return 'amplia';
+}
+const GRUPOS = { causa: ['Lo explica o lo causa', '¿Qué lo provocó?', { tipo: 'explica', invierte: true }], lleva: ['Lleva a', '¿Qué consecuencias tuvo?', { tipo: 'consecuencia' }], amplia: ['Lo amplía o lo ilustra', 'Busca un dato o un ejemplo que lo amplíe', { tipo: 'amplia' }], discute: ['Lo discute', '¿Quién lo discute o lo ve de otra manera?', { tipo: 'contradice' }], prop: ['La IA propone', '', {}] };
+function layFoco(c, A, hC) {
+  const W = 230, H = 92, G = 16, CW = 360, pos = {}, huecos = [], grupos = [], vec = {};
+  A.filter(e => e.a === c || e.b === c).forEach(e => { const o = e.a === c ? e.b : e.a; const g = grupoDe(e, c); (vec[g] = vec[g] || []).push({ id: o, e }); });
+  pos[c] = { x: -CW / 2, y: -hC / 2, w: CW, h: hC, centro: true };
+  const lista = g => { const L = (vec[g] || []).slice(0, 12); if (!L.length && g !== 'prop') { const [, q, ctx] = GRUPOS[g]; L.push({ hueco: true, id: 'h:' + g + ':' + c, q, ctx: { cerca: c, ...ctx } }); } return L; };
+  const pon = (it, x, y, w = W) => { if (it.hueco) huecos.push({ id: it.id, x, y, w, h: H, lbl: GRUPOS[it.id.split(':')[1]][0], q: it.q, ctx: it.ctx }); else pos[it.id] = { x, y, w, h: H, e: it.e }; };
+  if (estrecho()) {
+    const w = Math.min(innerWidth - 40, 340); let y = 0; const orden = ['causa', 'centro', 'lleva', 'amplia', 'discute', 'prop'];
+    const ys = {};
+    orden.forEach(g => {
+      if (g === 'centro') { pos[c] = { x: -CW / 2, y, w: CW, h: hC, centro: true }; y += hC + 56; return; }
+      const L = lista(g); if (!L.length) return; grupos.push({ t: GRUPOS[g][0], x: -w / 2, y: y - 26 }); ys[g] = y;
+      L.forEach(it => { pon(it, -w / 2, y, w); y += H + 12; }); y += 44;
+    });
+    return { modo: 'foco', pos, huecos, grupos, zonas: [] };
+  }
+  const col = (L, lado) => { const porCol = 5; L.forEach((it, i) => { const cI = Math.floor(i / porCol), n = Math.min(porCol, L.length - cI * porCol), j = i % porCol; const x = lado < 0 ? -CW / 2 - 90 - W - cI * (W + 30) : CW / 2 + 90 + cI * (W + 30); pon(it, x, -(n * H + (n - 1) * G) / 2 + j * (H + G)); }); return L.length; };
+  const fila = (L, y, cx, arriba) => { const porFila = 4; L.forEach((it, i) => { const f = Math.floor(i / porFila), n = Math.min(porFila, L.length - f * porFila), j = i % porFila; pon(it, cx - (n * W + (n - 1) * G) / 2 + j * (W + G), arriba ? y - f * (H + G) : y + f * (H + G)); }); };
+  const Lc = lista('causa'), Ll = lista('lleva'), La = lista('amplia'), Ld = lista('discute'), Lp = verProps ? lista('prop') : [];
+  col(Lc, -1); col(Ll, 1);
+  grupos.push({ t: GRUPOS.causa[0], x: -CW / 2 - 90 - W, y: -(Math.min(5, Lc.length) * (H + G)) / 2 - 30 });
+  grupos.push({ t: GRUPOS.lleva[0], x: CW / 2 + 90, y: -(Math.min(5, Ll.length) * (H + G)) / 2 - 30 });
+  const yA = Math.min(-hC / 2, -(Math.min(5, Math.max(Lc.length, Ll.length)) * (H + G)) / 2) - 70 - H;
+  fila(La, yA, 0, true); grupos.push({ t: GRUPOS.amplia[0], x: -(Math.min(4, La.length) * (W + G)) / 2, y: yA - (Math.ceil(La.length / 4) - 1) * (H + G) - 28 });
+  const yB = Math.max(hC / 2, (Math.min(5, Math.max(Lc.length, Ll.length)) * (H + G)) / 2) + 70;
+  const dw = Math.min(4, Ld.length) * (W + G), pw = Math.min(4, Lp.length) * (W + G);
+  const cxD = Lp.length ? -(pw + 50) / 2 : 0, cxP = (dw + 50) / 2;
+  fila(Ld, yB, cxD, false); grupos.push({ t: GRUPOS.discute[0], x: cxD - dw / 2, y: yB - 28 });
+  if (Lp.length) { fila(Lp, yB, cxP, false); grupos.push({ t: GRUPOS.prop[0] + ' · simulado', x: cxP - pw / 2, y: yB - 28 }); }
+  return { modo: 'foco', pos, huecos, grupos, zonas: [] };
+}
+function encajaMapa(dur = 450) {
+  if (!mapaLay) return; const L = [...Object.values(mapaLay.pos), ...mapaLay.huecos, ...mapaLay.zonas.map(z => ({ x: z.x, y: z.y - 44, w: z.w, h: z.h + 44 }))];
+  const b = bbox(L);
+  if (mapaLay.modo === 'general' && estrecho() && T().bloques.length < 60) { const r = VM.getBoundingClientRect(); const k = clamp((r.width - 28) / b.w, .3, 1); camM.pon(r.width / 2 - (b.x + b.w / 2) * k, 64 - b.y * k, k, dur); return; }
+  if (mapaLay.modo === 'foco' && estrecho()) { const r = VM.getBoundingClientRect(); const k = clamp((r.width - 24) / b.w, .3, 1); const pc = mapaLay.pos[E.foco]; camM.pon(r.width / 2 - (b.x + b.w / 2) * k, r.height * .36 - (pc.y + pc.h / 2) * k, k, dur); return; }
+  camM.encaja(b, dur, { r: padFicha(), t: 90, b: 80, max: mapaLay.modo === 'foco' ? 1 : 1.1 });
+}
+function pintaMapa(encajar) {
+  if (!camM) montaMapa();
+  const t = T(), A = aristas(), foco = E.foco && pieza(E.foco) ? E.foco : null; if (!foco) E.foco = null;
+  const mm = $('#mm'); const antes = mapaLay?.modo + '|' + (mapaLay?.foco || '');
+  VM.classList.toggle('foco', !!foco); VM.classList.remove('hl');
+  // nodos existentes: se reutilizan para que vuelen a su sitio nuevo
+  const exist = new Map($$('.nodo', mm).map(n => [n.dataset.id, n]));
+  let hC = 0;
+  if (foco) { let el = exist.get(foco); if (!el) { el = document.createElement('div'); el.dataset.id = foco; mm.appendChild(el); exist.set(foco, el); } el.className = 'nodo centro'; el.style.width = ''; el.style.setProperty('--c', secCol(pieza(foco).sec)); el.innerHTML = htmlNodo(pieza(foco), `<span class="ex">${esc(pieza(foco).texto)}</span><button class="ficha-b">Ficha completa</button>`); hC = el.offsetHeight; }
+  mapaLay = foco ? layFoco(foco, A, hC) : layGeneral(A); mapaLay.foco = foco;
+  const cambioModo = antes !== mapaLay.modo + '|' + (foco || '');
+  const origen = foco && mapaLay.pos[foco];
+  huecosM = {};
+  const vivos = new Set();
+  Object.entries(mapaLay.pos).forEach(([id, p]) => {
+    const b = pieza(id); let el = exist.get(id); const nuevo = !el;
+    if (!el) { el = document.createElement('div'); el.dataset.id = id; mm.appendChild(el); const o = origen || p; el.style.transform = `translate(${o.x}px,${o.y}px)`; }
+    vivos.add(id);
+    if (!p.centro) {
+      let extra = '';
+      if (p.e) { const m = REL[p.e.tipo]; const fr = p.e.a === id ? m.dir : m.inv; extra = `<span class="rf" style="color:${m.hex}">${esc(fr)}${p.e.porque ? ' · ' + esc(p.e.porque) : ''}</span>`; if (p.e.prop) extra += `<span class="acc"><button class="si" data-acepta="${p.e.a}>${p.e.b}">Aceptar</button><button data-rechaza="${p.e.a}>${p.e.b}">No</button></span>`; }
+      el.className = 'nodo' + (p.e?.prop ? ' prop' : '');
+      el.innerHTML = htmlNodo(b, extra);
+      if (p.e) el.querySelector('.t').style.webkitLineClamp = p.e.prop ? 1 : 2;
+    }
+    el.classList.toggle('imp', b.marca === 'imp'); el.classList.toggle('nuevo', E.nuevo === id);
+    el.style.setProperty('--c', secCol(b.sec)); el.style.width = p.w !== 230 && !p.centro ? p.w + 'px' : '';
+    if (nuevo) requestAnimationFrame(() => requestAnimationFrame(() => el.style.transform = `translate(${p.x}px,${p.y}px)`)); else el.style.transform = `translate(${p.x}px,${p.y}px)`;
+  });
+  // piezas que no están en esta disposición: se desvanecen donde estaban
+  exist.forEach((el, id) => { if (!vivos.has(id)) { if (el.classList.contains('hueco')) el.remove(); else { el.className = 'nodo fuera'; } } });
+  $$('.zona,.gtit', mm).forEach(x => x.remove());
+  mapaLay.huecos.forEach(h => { huecosM[h.id] = h; const el = document.createElement('div'); el.className = 'nodo hueco'; el.dataset.id = h.id; el.style.transform = `translate(${h.x}px,${h.y}px)`; if (h.w !== 230) el.style.width = h.w + 'px'; el.innerHTML = `<span class="meta">${esc(h.lbl)}</span><b class="t">${esc(h.q)}</b>`; mm.appendChild(el); });
+  mapaLay.zonas.forEach(z => { const el = document.createElement('div'); el.className = 'zona'; el.style.cssText = `left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px;--c:var(--s${z.si % 7})`; el.innerHTML = `<b>${esc(z.n)} <span>· ${z.bs.length}</span></b>`; mm.insertBefore(el, mm.firstChild); });
+  mapaLay.grupos.forEach(g => { const el = document.createElement('div'); el.className = 'gtit'; el.style.transform = `translate(${g.x}px,${g.y}px)`; el.textContent = g.t; mm.appendChild(el); });
+  // sueltas
+  const con = new Set(); A.filter(e => !e.prop).forEach(e => { con.add(e.a); con.add(e.b); });
+  $$('.nodo', mm).forEach(n => n.classList.toggle('suelta', verSueltas && !foco && !!pieza(n.dataset.id) && !con.has(n.dataset.id)));
+  dibujaAristasM(cambioModo);
+  // barra de arriba y pista
+  const nS = t.bloques.filter(b => !con.has(b.id)).length, nP = A.filter(e => e.prop).length;
+  const rec = E.recorrido.filter(pieza).slice(-4);
+  $('#mArriba').innerHTML = foco
+    ? `<nav class="miga" aria-label="Recorrido"><button data-miga="">Mapa entero</button>${rec.map(id => `<i>›</i><button data-miga="${id}">${esc(corta(pieza(id).titulo, 34))}</button>`).join('')}</nav>`
+    : `<button class="chip" id="mSueltas" aria-pressed="${verSueltas}">Sueltas <span class="n">${nS}</span></button>${nP ? `<span class="chip" style="pointer-events:none">La IA propone ${nP} relaciones <span class="sim">simulado</span></span>` : ''}`;
+  $$('[data-miga]').forEach(b => b.onclick = () => { const id = b.dataset.miga; if (!id) { E.foco = null; E.recorrido = []; fichaEl.hidden = true; } else { E.recorrido = E.recorrido.slice(0, E.recorrido.lastIndexOf(id) + 1); E.foco = id; if (!estrecho()) abreFicha(id); } pinta(); });
+  const bs = $('#mSueltas'); if (bs) bs.onclick = () => { verSueltas = !verSueltas; pinta(); };
+  $('#mPista').innerHTML = foco ? '<b>Toca una vecina</b> para seguir el hilo. Lo punteado son huecos: tócalos para investigar. <b>Esc</b> vuelve al mapa entero.' : '<b>Toca una pieza</b> para ver sus relaciones ordenadas. Aléjate para ver los apartados y cómo se conectan; acércate para leer. Arrastra una pieza para colocarla.';
+  if (encajar || cambioModo) encajaMapa(cambioModo && !encajar ? 500 : 0); else camM.aplica();
+}
+function dibujaAristasM(fundido) {
+  const A = aristas(), L = mapaLay, svg = $('#msvg'); if (!svg) return;
+  const rect = id => L.pos[id] || null;
+  let h = flechas('m');
+  const apilado = L.modo === 'foco' && estrecho(); // en el móvil las vecinas van en columna y cada una dice su relación: sin líneas que crucen tarjetas
+  const vis = apilado ? [] : L.modo === 'foco' ? A.filter(e => (e.a === L.foco || e.b === L.foco) && rect(e.a) && rect(e.b) && (verProps || !e.prop)) : A.filter(e => rect(e.a) && rect(e.b) && !e.prop);
+  vis.forEach(e => {
+    const ra = rect(e.a), rb = rect(e.b); const pa = borde(ra, rb.x + rb.w / 2, rb.y + rb.h / 2), pb = borde(rb, ra.x + ra.w / 2, ra.y + ra.h / 2);
+    const c = curva(pa, pb, L.modo === 'foco' ? 0 : .12), m = REL[e.tipo];
+    h += `<path class="arista${e.prop ? ' prop' : ''}" data-a="${e.a}" data-b="${e.b}" d="${c.d}" stroke="${m.hex}" marker-end="url(#m-${e.tipo})"/>`;
+    if (L.modo === 'foco' && !estrecho()) h += `<text class="et" data-a="${e.a}" data-b="${e.b}" x="${c.mx}" y="${c.my - 6}" text-anchor="middle" fill="${m.hex}">${esc(e.tipo === 'consecuencia' ? 'consecuencia' : e.tipo)}</text>`;
+  });
+  L.huecos.forEach(hu => { if (L.modo !== 'foco' || apilado) return; const rc = rect(L.foco); const pa = borde(hu, rc.x + rc.w / 2, rc.y + rc.h / 2), pb = borde(rc, hu.x + hu.w / 2, hu.y + hu.h / 2); h += `<path class="arista prop" d="${curva(pa, pb, 0).d}" stroke="rgba(245,184,65,.6)"/>`; });
+  if (L.modo === 'general') { // de lejos: una banda por cada par de apartados conectados
+    const z = {}; L.zonas.forEach(q => z[q.k] = q); const cnt = {};
+    vis.forEach(e => { const a = pieza(e.a).sec, b = pieza(e.b).sec; if (a === b) return; const k = [a, b].sort().join('|'); cnt[k] = (cnt[k] || 0) + 1; });
+    Object.entries(cnt).forEach(([k, n]) => { const [a, b] = k.split('|').map(s => z[s]); if (!a || !b) return; const pa = [a.x + a.w / 2, a.y + a.h / 2], pb = [b.x + b.w / 2, b.y + b.h / 2]; const c = curva(pa, pb, .08); h += `<path class="banda" d="${c.d}" stroke="rgba(175,192,218,.32)" stroke-width="${Math.min(70, 8 + n * 5)}" stroke-linecap="round" fill="none"/><text class="banda" x="${c.mx}" y="${c.my + 18}" text-anchor="middle" fill="#ECEAE4" style="font:600 52px var(--sans);paint-order:stroke;stroke:#0B0C10;stroke-width:14px">${n}</text>`; });
+  }
+  svg.innerHTML = h;
+  if (fundido) { svg.style.transition = 'none'; svg.style.opacity = 0; requestAnimationFrame(() => { svg.style.transition = 'opacity .35s .35s'; svg.style.opacity = 1; }); }
+}
+
+/* =========================================================
+   RELATO: una línea de tiempo que comprime los huecos (y los
+   convierte en preguntas), apila titulares y agrupa lo que no cabe.
+   En el móvil, el tiempo corre hacia abajo.
+   ========================================================= */
+const VR = $('#v-relato'); let camR = null, rel = null;
+const CWr = 210, CHr = 66, BW = 132;
+function montaRelato() {
+  const vert = estrecho();
+  VR.innerHTML = `<div class="mundo" id="rm" style="transform:none"><svg id="rsvg" width="1" height="1"></svg><div id="rc"></div></div><div class="arriba" id="rArriba"></div><div class="bandeja" id="rBand"></div><div class="pop" id="rPop" hidden></div>${vert ? '' : '<div class="pista">Pellizca o usa la rueda para <b>estirar el tiempo</b>. Los huecos largos se comprimen: tócalos para investigar qué pasó. Toca un «+» para abrir lo que se agrupa.</div>'}`;
+  rel = { vert, base: 1, expand: new Set() };
+  camR = Camara(VR, {
+    eje: vert ? 'y' : 'x', min: .6, max: 400,
+    cambio: () => dibujaRelato(),
+    zoomEn: (c, px, py, k2) => { const pos = vert ? py : px; const d = rel.dDe ? rel.dDe(pos) : null; c.k = k2; if (d == null) return; const p0 = rel.posDe(d, 0, k2); if (vert) c.y = pos - p0; else c.x = pos - p0; },
+    limita: c => { if (!rel.total) return; const r = VR.getBoundingClientRect(); if (vert) c.y = clamp(c.y, Math.min(150, r.height - rel.total - 120), 150); else c.x = clamp(c.x, Math.min(60, r.width - rel.total - 60), 60); },
+    toque: t => {
+      const m = t.closest('.mas'); if (m) return abreRango(+m.dataset.d1, +m.dataset.d2);
+      const mo = t.closest('.monton'); if (mo) { rel.expand.add(mo.dataset.g); return dibujaRelato(); }
+      const c = t.closest('.tarj'); if (c) { enfoca(c.dataset.id); return; }
+      E.foco = null; fichaEl.hidden = true; dibujaRelato();
+    }
+  });
+  controlesZoom(VR, camR, () => encajaRelato());
+}
+function geoRelato() {
+  const P = T().bloques.filter(b => b.fecha).map(b => ({ b, d: dia(b.fecha) })).sort((a, b) => a.d - b.d);
+  const cortes = cortesTiempo(), segs = []; if (!P.length) return { P, segs, cortes };
+  let s = P[0].d; cortes.forEach(c => { segs.push([s, c.desde]); s = c.hasta; }); segs.push([s, P[P.length - 1].d]);
+  return { P, segs, cortes };
+}
+// posición a lo largo del eje (x en escritorio, y en el móvil) de un día, para un desplazamiento y un zoom
+function posicionador(g, vert) {
+  const fijo = vert ? 0 : CWr + 24, gap = vert ? 70 : BW;
+  const pos = (d, o, k) => { const pxd = rel.base * k; let acc = o; for (let i = 0; i < g.segs.length; i++) { const [a, b] = g.segs[i]; if (d <= b || i === g.segs.length - 1) return acc + 12 + (clamp(d, a, b) - a) * pxd; acc += (b - a) * pxd + fijo + gap; } return acc; };
+  const total = k => { const pxd = rel.base * k; return g.segs.reduce((s, [a, b]) => s + (b - a) * pxd + fijo, 0) + Math.max(0, g.segs.length - 1) * gap + 24; };
+  const dDe = (p, o, k) => { const pxd = rel.base * k; let acc = o; for (let i = 0; i < g.segs.length; i++) { const [a, b] = g.segs[i]; const w = (b - a) * pxd + fijo; if (p <= acc + w + gap / 2 || i === g.segs.length - 1) return clamp(a + (p - acc - 12) / pxd, a, b); acc += w + gap; } return null; };
+  return { pos, total, dDe };
+}
+function encajaRelato(rango) {
+  const g = geoRelato(), r = VR.getBoundingClientRect(); rel.g = g; if (!g.P.length) return dibujaRelato();
+  const D = g.segs.reduce((s, [a, b]) => s + (b - a), 0) || 1;
+  if (rel.vert) rel.base = Math.max(.6, Math.min(12, (r.height * 1.4) / D)); else { const fijo = g.segs.length * (CWr + 24) + (g.segs.length - 1) * BW + 80; rel.base = Math.max(.08, (r.width - fijo) / D); }
+  camR.max = Math.max(4, 40 / rel.base); camR.k = 1; camR.x = 40; camR.y = rel.vert ? 150 : 70;
+  if (rango) { const [d1, d2] = rango, ps = posicionador(g, rel.vert); const span = Math.max(4, d2 - d1); camR.k = clamp((rel.vert ? r.height * .7 : r.width * .55) / (span * rel.base), 1, camR.max); const c = ps.pos(d1, 0, camR.k); if (rel.vert) camR.y = 170 - c; else camR.x = 80 - c; }
+  dibujaRelato();
+}
+function abreRango(d1, d2) { encajaRelato([d1 - 2, d2 + 2]); }
+function pintaRelato(encajar) {
+  if (!camR || rel.vert !== estrecho()) montaRelato();
+  const f = E.foco && pieza(E.foco)?.fecha ? dia(pieza(E.foco).fecha) : null;
+  if (encajar || !rel.g) encajaRelato(f != null && T().bloques.length > 40 ? [f - 20, f + 20] : null); else dibujaRelato();
+  const sf = T().bloques.filter(b => !b.fecha);
+  const fases = T().analisis.fases || [];
+  $('#rArriba').innerHTML = `${sf.length ? `<button class="chip" id="rSF">Sin fecha <span class="n">${sf.length}</span></button>` : ''}${fases.length ? `<span class="chip" style="pointer-events:none">Fases propuestas por la IA <span class="sim">simulado</span></span>` : ''}`;
+  if (sf.length) $('#rSF').onclick = () => abrePop('sinfecha');
+}
+function abrePop(tipo) {
+  const pop = $('#rPop'); if (!pop) return; const sf = T().bloques.filter(b => !b.fecha);
+  pop.innerHTML = `<h3>Sin fecha: ponles una y entran en el relato</h3>${sf.map(b => `<div class="it"><span>${esc(b.titulo)}</span><input type="date" data-fecha="${b.id}" aria-label="Fecha de ${esc(b.titulo)}"></div>`).join('') || '<p class="f-x">Todas tienen fecha.</p>'}<div style="margin-top:8px"><button class="bt peq" id="popX">Cerrar</button></div>`;
+  pop.hidden = false; $('#popX').onclick = () => pop.hidden = true;
+  $$('[data-fecha]', pop).forEach(i => i.onchange = () => { const b = pieza(i.dataset.fecha); b.fecha = i.value; E.nuevo = b.id; aviso('Fecha puesta: ya está en el relato'); pop.hidden = true; rel.g = null; pinta(true); });
+}
+function dibujaRelato() {
+  const g = rel.g || (rel.g = geoRelato()); const vert = rel.vert; const r = VR.getBoundingClientRect(); const W = r.width, H = r.height;
+  const ps = posicionador(g, vert), k = camR.k, o = vert ? camR.y : camR.x;
+  rel.posDe = (d, oo, kk) => ps.pos(d, oo, kk); rel.dDe = p => ps.dDe(p, vert ? camR.y : camR.x, camR.k); rel.total = ps.total(k);
+  const P = g.P, foco = E.foco; const A = aristas().filter(e => !e.prop); const relac = new Set(); if (foco) A.forEach(e => { if (e.a === foco) relac.add(e.b); if (e.b === foco) relac.add(e.a); });
+  VR.classList.toggle('hl', !!foco && P.some(p => p.b.id === foco));
+  const cls = p => `tarj${p.b.id === foco ? ' sel on' : ''}${relac.has(p.b.id) ? ' on' : ''}${E.nuevo === p.b.id ? ' nuevo' : ''}`;
+  let h = '', s = flechas('r');
+  if (!vert) {
+    const filaH = CHr + 10, maxF = Math.max(1, Math.floor((H - 96 - 40 - 70) / filaH));
+    let ejeY = H - 96; const ejeEn = () => h += `<div class="eje" style="left:0;width:${W}px;top:${ejeY}px"></div>`;
+    // meses
+    const marcas = () => { let ult = -1e9, ano = null; const pon = (d, txt) => { const x = ps.pos(d, o, k); if (x - ult < 56 || x < -60 || x > W + 40) return; const f = deDia(d), a = f.slice(0, 4); h += `<span class="mes${a !== ano ? ' a' : ''}" style="left:${x}px;top:${ejeY + 10}px">${txt || (a !== ano ? fmtM(f) : MESES[+f.slice(5, 7) - 1])}</span>`; ano = a; ult = x; };
+      g.segs.forEach(([a, b]) => { const f = deDia(a); pon(a, ano === f.slice(0, 4) ? fmtF(f).replace(/ \d{4}$/, '') : fmtF(f)); for (let d = a + 1; d <= b; d++) if (deDia(d).endsWith('-01')) pon(d); }); };
+    const tras = [];
+    // cortes: el hueco se comprime y se vuelve pregunta
+    tras.push(() => g.cortes.forEach((c, i) => { const x = ps.pos(c.desde, o, k) + 12 + CWr - 12, x2 = ps.pos(c.hasta, o, k) - 12; const w = x2 - x; if (x2 < -20 || x > W + 20) return; h += `<div class="corte" style="left:${x}px;top:${ejeY - 92}px;width:${w}px"><button data-nopan data-corte="${i}">${durTxt(c.dias)} sin piezas<br><b>¿Qué pasó?</b></button><div class="zz" style="margin-top:auto"></div></div>`; }));
+    // fases
+    let finF = -1e9; tras.push(() => (T().analisis.fases || []).forEach(([a, b, n]) => { const x1 = Math.max(finF + 8, ps.pos(dia(a), o, k)), x2 = Math.max(x1 + 110, ps.pos(dia(b), o, k) + CWr * .7); finF = x2; if (x2 < 0 || x1 > W) return; h += `<div class="fase" style="left:${x1}px;top:${ejeY - 32}px;width:${x2 - x1}px">${esc(n)}</div>`; }));
+    // marcas en el eje: todas las piezas, siempre (la densidad se ve aunque no quepan los titulares)
+    tras.push(() => P.forEach(p => { const x = ps.pos(p.d, o, k); if (x > -5 && x < W + 5) h += `<i class="tick" style="left:${x - 1}px;top:${ejeY - 5}px;--c:${secCol(p.b.sec)}"></i>`; }));
+    // titulares apilados por prioridad: la pieza enfocada, las importantes y las más relacionadas primero
+    const grado = {}; A.forEach(e => { grado[e.a] = (grado[e.a] || 0) + 1; grado[e.b] = (grado[e.b] || 0) + 1; });
+    const orden = P.map(p => ({ ...p, x: ps.pos(p.d, o, k) })).filter(p => p.x > -CWr - 40 && p.x < W + 40).sort((a, b) => (b.b.id === foco) - (a.b.id === foco) || (b.b.marca === 'imp') - (a.b.marca === 'imp') || (relac.has(b.b.id)) - (relac.has(a.b.id)) || (grado[b.b.id] || 0) - (grado[a.b.id] || 0) || a.d - b.d);
+    const filas = Array.from({ length: maxF }, () => []), puestas = [];
+    orden.forEach(p => { let f = filas.findIndex(F => F.every(([a, b]) => p.x + CWr + 6 <= a || p.x >= b + 6)); if (f < 0) { let best = null; puestas.forEach(q => { if (q.x <= p.x + CWr && (!best || Math.abs(q.x - p.x) < Math.abs(best.x - p.x))) best = q; }); if (best) { best.mas.push(p.d); return; } f = 0; } filas[f].push([p.x, p.x + CWr]); puestas.push({ ...p, f, mas: [] }); });
+    const usadas = puestas.reduce((m, p) => Math.max(m, p.f + 1), 1); ejeY = Math.round(Math.min(H - 96, Math.max(H * .58, 110 + usadas * filaH + 40))); ejeEn(); marcas();
+    puestas.forEach(p => { const y = ejeY - 40 - (p.f + 1) * filaH + 4; h += `<div class="palo" style="left:${p.x}px;top:${y + CHr}px;height:${ejeY - y - CHr}px;--c:${secCol(p.b.sec)}"></div><div class="${cls(p)}" data-id="${p.b.id}" style="transform:translate(${p.x}px,${y}px);--c:${secCol(p.b.sec)}"><div class="f">${fmtF(p.b.fecha)}</div><div class="t">${esc(p.b.titulo)}</div>${p.mas.length ? `<button class="mas" data-d1="${Math.min(p.d, ...p.mas)}" data-d2="${Math.max(p.d, ...p.mas)}" aria-label="Abrir ${p.mas.length} piezas agrupadas">+${p.mas.length}</button>` : ''}</div>`; });
+    tras.forEach(fn => fn());
+    // arcos de las relaciones de la pieza enfocada, bajo el eje
+    if (foco && pieza(foco)?.fecha) { const xf = ps.pos(dia(pieza(foco).fecha), o, k); A.filter(e => e.a === foco || e.b === foco).forEach(e => { const ot = pieza(e.a === foco ? e.b : e.a); if (!ot.fecha) return; const xo = ps.pos(dia(ot.fecha), o, k); const hh = Math.min(62, 14 + Math.abs(xo - xf) * .25); s += `<path d="M${xf},${ejeY + 4} C${xf},${ejeY + hh} ${xo},${ejeY + hh} ${xo},${ejeY + 4}" fill="none" stroke="${REL[e.tipo].hex}" stroke-width="2"/>`; }); }
+  } else {
+    // móvil: el tiempo corre hacia abajo; lo que se amontona se agrupa y se abre al tocar
+    const x0 = 46, w = W - x0 - 14; let ult = -1e9, mes = null, ultG = null;
+    const items = []; let grupo = null;
+    P.forEach(p => { const y = ps.pos(p.d, o, k); if (grupo && y - grupo.y0 < CHr * .55 && !rel.expand.has(grupo.id)) { grupo.L.push(p); } else { grupo = { id: p.b.id, y0: y, L: [p] }; items.push(grupo); } });
+    const cortesY = g.cortes.map(c => ({ c, y: ps.pos(c.hasta, o, k) - 60 }));
+    let ci = 0;
+    items.forEach(gr => {
+      const p0 = gr.L[0];
+      while (ci < cortesY.length && cortesY[ci].c.hasta <= p0.d) { const cy = Math.max(cortesY[ci].y, ult + 10); h += `<div class="sepv" style="top:${cy}px;width:${W}px"><button data-nopan data-corte="${ci}">${durTxt(cortesY[ci].c.dias)} sin piezas · ¿Qué pasó?</button></div>`; ult = cy + 50; ci++; }
+      let y = Math.max(gr.y0, ult + 8); const m = p0.b.fecha.slice(0, 7);
+      if (m !== mes) { y = Math.max(y, ult + 30); h += `<span class="mesv" style="top:${y - 22}px">${fmtM(p0.b.fecha)}</span>`; mes = m; }
+      if (gr.L.length >= 3) { h += `<div class="monton" role="button" tabindex="0" data-g="${gr.id}" style="left:${x0}px;top:${y}px;width:${w}px;--c:${secCol(p0.b.sec)}"><b>${gr.L.length} piezas · ${fmtF(p0.b.fecha).replace(/ \d{4}$/, '')} – ${fmtF(gr.L[gr.L.length - 1].b.fecha)}</b>${esc(corta(p0.b.titulo, 44))} y ${gr.L.length - 1} más</div>`; h += `<i class="tick" style="left:${28}px;top:${y + 8}px;height:${CHr - 16}px;--c:${secCol(p0.b.sec)}"></i>`; ult = y + CHr; }
+      else gr.L.forEach((p, j) => { const yy = j ? ult + 8 : y; h += `<i class="tick" style="left:27px;top:${yy + 10}px;height:12px;width:4px;border-radius:2px;--c:${secCol(p.b.sec)}"></i><div class="${cls(p)}" data-id="${p.b.id}" style="transform:translate(${x0}px,${yy}px);width:${w}px;--c:${secCol(p.b.sec)}"><div class="f">${fmtF(p.b.fecha)}</div><div class="t">${esc(p.b.titulo)}</div></div>`; ult = yy + CHr; });
+    });
+    rel.total = ult - o + 40;
+    h = `<div class="eje" style="left:30px;width:1px;top:0;height:${Math.max(H, ult + 200)}px;transform:none"></div>` + h;
+  }
+  $('#rc').innerHTML = h; $('#rsvg').innerHTML = s;
+  $$('[data-corte]', VR).forEach(b => b.onclick = () => { const c = g.cortes[+b.dataset.corte]; pregunta(`¿Qué pasó entre ${fmtF(deDia(c.desde))} y ${fmtF(deDia(c.hasta))}?`, { fecha: deDia(Math.round((c.desde + c.hasta) / 2)) }); });
+}
+
+/* =========================================================
+   POR QUÉ: la cadena causal como red por capas (de causa a
+   efecto), con los eslabones que faltan como huecos
+   ========================================================= */
+const VP = $('#v-porque'); let camP = null, porLay = null;
+function montaPorque() {
+  VP.innerHTML = `<div class="mundo" id="pm"><svg id="psvg" width="1" height="1"></svg><div id="pc"></div></div><div class="arriba" id="pArriba"></div><div class="bandeja" id="pBand"></div><div class="pop" id="pPop" hidden></div><div class="pista">De la causa al efecto. <b>Toca una pieza</b> para ver todo lo que llevó a ella y todo lo que provocó. Lo punteado son eslabones que faltan.</div>`;
+  camP = Camara(VP, {
+    min: .1, max: 2.2,
+    cambio: c => { $('#pm').style.transform = `translate(${c.x}px,${c.y}px) scale(${c.k})`; },
+    toque: t => { const n = t.closest('.nodo'); if (!n) { E.foco = null; fichaEl.hidden = true; return marcaPorque(); } if (n.classList.contains('hueco')) { const h = porLay.huecos[n.dataset.id]; return pregunta(h.q, h.ctx); } enfoca(n.dataset.id); }
+  });
+  controlesZoom(VP, camP, () => encajaPorque());
+}
+function layPorque() {
+  const C = causales().map(e => ({ ...e })), huecos = {}, vert = estrecho();
+  (T().analisis.faltan || []).forEach((f, i) => { const [a, b] = f.entre; if (!pieza(a) || !pieza(b)) return; const id = 'hp:' + i; huecos[id] = { q: f.q, ctx: { entre: f.entre }, lbl: 'Eslabón que falta' }; const j = C.findIndex(e => e.a === a && e.b === b); if (j >= 0) C.splice(j, 1); C.push({ a, b: id, h: 1 }, { a: id, b, h: 1 }); });
+  const ids = [...new Set(C.flatMap(e => [e.a, e.b]))]; if (!ids.length) return { nodos: {}, C, huecos, fuera: T().bloques };
+  const pred = {}, suc = {}; ids.forEach(i => { pred[i] = []; suc[i] = []; }); C.forEach(e => { pred[e.b].push(e.a); suc[e.a].push(e.b); });
+  const capa = {}, pila = new Set();
+  const L = i => { if (capa[i] != null) return capa[i]; if (pila.has(i)) return 0; pila.add(i); const v = pred[i].length ? 1 + Math.max(...pred[i].map(L)) : 0; pila.delete(i); return capa[i] = v; };
+  ids.forEach(L);
+  // antes del principio y después del final: preguntas
+  const desc = i => { const v = new Set(), q = [i]; while (q.length) { const x = q.pop(); suc[x].forEach(y => { if (!v.has(y)) { v.add(y); q.push(y); } }); } return v.size; };
+  const raices = ids.filter(i => !pred[i].length && !i.startsWith('h')).sort((a, b) => desc(b) - desc(a)).slice(0, 2);
+  const maxC = Math.max(...Object.values(capa));
+  const hojas = ids.filter(i => !suc[i].length && !i.startsWith('h') && capa[i] >= maxC - 1).slice(0, 2);
+  ids.forEach(i => capa[i] += 1);
+  raices.forEach((r, j) => { const id = 'ha:' + j; huecos[id] = { q: '¿Qué lo provocó?', ctx: { antesDe: r, sec: 'porque' }, lbl: 'Antes de esto' }; capa[id] = capa[r] - 1; ids.push(id); C.push({ a: id, b: r, h: 1 }); pred[id] = []; suc[id] = [r]; pred[r].push(id); });
+  hojas.forEach((r, j) => { const id = 'hd:' + j; huecos[id] = { q: '¿Y después?', ctx: { despuesDe: r, sec: 'cambia' }, lbl: 'Lo que vino después' }; capa[id] = capa[r] + 1; ids.push(id); C.push({ a: r, b: id, h: 1 }); pred[id] = [r]; suc[id] = []; suc[r].push(id); });
+  const capas = []; ids.forEach(i => (capas[capa[i]] = capas[capa[i]] || []).push(i));
+  const fecha = i => pieza(i)?.fecha || '9';
+  capas.forEach(c => c && c.sort((a, b) => fecha(a).localeCompare(fecha(b))));
+  const idx = {}; const reindex = () => capas.forEach(c => c && c.forEach((i, j) => idx[i] = j));
+  reindex();
+  for (let it = 0; it < 4; it++) { capas.forEach((c, ci) => { if (!c || !ci) return; const bc = i => { const p = pred[i]; return p.length ? p.reduce((s, x) => s + idx[x], 0) / p.length : idx[i]; }; c.sort((a, b) => bc(a) - bc(b)); }); reindex(); }
+  const W = 230, H = 84, nodos = {};
+  capas.forEach((c, ci) => { if (!c) return; c.forEach((i, j) => { const n = c.length; nodos[i] = vert ? { x: (j - (n - 1) / 2) * (W + 22) - W / 2, y: ci * (H + 74), w: W, h: H } : { x: ci * (W + 100), y: (j - (n - 1) / 2) * (H + 30) - H / 2, w: W, h: H }; }); });
+  const dentro = new Set(ids); const fuera = T().bloques.filter(b => !dentro.has(b.id));
+  return { nodos, C, huecos, fuera, pred, suc, vert };
+}
+function encajaPorque(dur = 0) { if (!porLay || !Object.keys(porLay.nodos).length) return; const b = bbox(Object.values(porLay.nodos)); if (porLay.vert) { const r = VP.getBoundingClientRect(); const k = clamp((r.width - 24) / b.w, .72, 1); camP.pon(r.width / 2 - (b.x + b.w / 2) * k, 70 - b.y * k, k, dur); } else { const r = VP.getBoundingClientRect(), pr = padFicha(); const kf = Math.min((r.width - 40 - pr) / b.w, (r.height - 170) / b.h, 1.1); if (kf >= .8) camP.encaja(b, dur, { r: pr, t: 80, b: 90 }); else { const k = .85; const f = E.foco && porLay.nodos[E.foco]; camP.pon(f ? (r.width - pr) / 2 - (f.x + f.w / 2) * k : 40 - b.x * k, (r.height + 10) / 2 - (f ? f.y + f.h / 2 : b.y + b.h / 2) * k, k, dur); } } }
+function pintaPorque(encajar) {
+  if (!camP || estrecho() !== porLay?.vert) { montaPorque(); encajar = true; }
+  porLay = layPorque(); const L = porLay;
+  let h = '', s = flechas('p');
+  Object.entries(L.nodos).forEach(([id, p]) => {
+    if (L.huecos[id]) { const hu = L.huecos[id]; h += `<div class="nodo hueco" data-id="${id}" style="transform:translate(${p.x}px,${p.y}px);height:${p.h}px"><span class="meta">${esc(hu.lbl)}</span><b class="t">${esc(hu.q)}</b></div>`; return; }
+    const b = pieza(id); h += `<div class="nodo${E.nuevo === id ? ' nuevo' : ''}${b.marca === 'imp' ? ' imp' : ''}" data-id="${id}" style="transform:translate(${p.x}px,${p.y}px);--c:${secCol(b.sec)}">${htmlNodo(b)}</div>`;
+  });
+  L.C.forEach(e => { const a = L.nodos[e.a], b = L.nodos[e.b]; if (!a || !b) return; let d; if (L.vert) { const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y - 4; d = `M${x1},${y1} C${x1},${y1 + 40} ${x2},${y2 - 40} ${x2},${y2}`; } else { const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x - 4, y2 = b.y + b.h / 2; d = `M${x1},${y1} C${x1 + 50},${y1} ${x2 - 50},${y2} ${x2},${y2}`; } s += `<path class="arista${e.h ? ' prop' : ''}" data-a="${e.a}" data-b="${e.b}" d="${d}" stroke="${e.h ? 'rgba(245,184,65,.7)' : '#7CE0A3'}" marker-end="url(#p-${e.h ? 'hueco' : 'cadena'})"/>`; if (!e.h && e.porque && !L.vert) { const mx = (a.x + a.w + b.x) / 2, my = (a.y + b.y + a.h) / 2; s += `<text class="et pq" data-a="${e.a}" data-b="${e.b}" x="${mx}" y="${my - 8}" text-anchor="middle" fill="#AEEBC6" style="display:none;font-size:10.5px">${esc(corta(e.porque, 16))}</text>`; } });
+  $('#pc').innerHTML = h; $('#psvg').innerHTML = s;
+  $('#pArriba').innerHTML = (L.fuera.length ? `<button class="chip" id="pFuera">Fuera de la cadena <span class="n">${L.fuera.length}</span></button>` : '') + (Object.keys(L.nodos).length ? '' : '<span class="chip">Aún no hay relaciones de causa. Relaciona dos piezas con «explica» o «consecuencia».</span>');
+  if (L.fuera.length) $('#pFuera').onclick = abreFuera;
+  marcaPorque();
+  if (encajar) encajaPorque(); else camP.aplica();
+}
+function marcaPorque() {
+  const f = E.foco, L = porLay; const on = new Set();
+  if (f && L.nodos[f]) { on.add(f); const anda = (i, m) => (m[i] || []).forEach(x => { if (!on.has(x)) { on.add(x); anda(x, m); } }); anda(f, L.pred); anda(f, L.suc); }
+  VP.classList.toggle('hl', on.size > 0);
+  $$('#pc .nodo').forEach(n => { n.classList.toggle('on', on.has(n.dataset.id)); n.classList.toggle('sel', n.dataset.id === f); });
+  $$('#psvg .arista,#psvg .pq').forEach(p => { const x = on.has(p.dataset.a) && on.has(p.dataset.b); p.classList.toggle('on', x); if (p.classList.contains('pq')) p.style.display = x && (p.dataset.a === f || p.dataset.b === f) ? '' : 'none'; });
+}
+function abreFuera() {
+  const pop = $('#pPop'), L = porLay;
+  pop.innerHTML = `<h3>Fuera de la cadena · ${L.fuera.length}</h3>${L.fuera.slice(0, 40).map(b => `<div class="it"><span>${esc(b.titulo)}</span><button class="bt peq" data-enc="${b.id}">¿Dónde encaja?</button></div>`).join('')}<div style="margin-top:8px"><button class="bt peq" id="popX2">Cerrar</button></div>`;
+  pop.hidden = false; $('#popX2').onclick = () => pop.hidden = true;
+  $$('[data-enc]', pop).forEach(b => b.onclick = () => { pop.hidden = true; sugiereEncaje(b.dataset.enc); });
+}
+function sugiereEncaje(id) {
+  const b = pieza(id), dentro = Object.keys(porLay.nodos).filter(i => pieza(i));
+  const cand = dentro.map(pieza).filter(x => x.id !== id).sort((x, y) => Math.abs(dia(x.fecha || '2025-01-01') - dia(b.fecha || '2025-01-01')) - Math.abs(dia(y.fecha || '2025-01-01') - dia(b.fecha || '2025-01-01')))[0];
+  respCtx = null; respEl.hidden = false;
+  respEl.innerHTML = `<div class="q">¿Dónde encaja «${esc(corta(b.titulo, 60))}»? <span class="sim">Simulado</span></div>${cand ? `<h3>Parece una consecuencia de «${esc(cand.titulo)}»</h3><p>La IA lo deduce por las fechas y por lo que cuentan las dos piezas. Si no te convence, déjala fuera: no todo tiene que estar en la cadena.</p><div class="pie"><button class="bt pri peq" id="eSi">Unirlas así</button><button class="bt peq" id="eNo">Ahora no</button></div>` : '<p>No hay cadena todavía.</p><div class="pie"><button class="bt peq" id="eNo">Cerrar</button></div>'}`;
+  $('#eNo').onclick = cierraResp;
+  if (cand) $('#eSi').onclick = () => { b.rel.push({ con: cand.id, tipo: 'consecuencia', porque: 'propuesta aceptada' }); E.nuevo = id; E.foco = id; cierraResp(); aviso('Relación añadida: ya está en la cadena'); pinta(); };
+}
+
+/* =========================================================
+   VOCES: quién dice qué sobre cada cuestión, de dónde viene lo
+   que sabes y qué voz falta
+   ========================================================= */
+const VV = $('#v-voces'); let colAct = null;
+function pintaVoces() {
+  const t = T(), C = t.analisis.cuestiones || [], Ac = t.actores;
+  const porTipo = {}; t.bloques.forEach(b => { const a = actor(b.quien); const k = a ? a.tipo : 'prensa'; porTipo[k] = (porTipo[k] || 0) + 1; });
+  const tot = t.bloques.length, partes = t.bloques.filter(b => actor(b.quien)?.parte).length;
+  const avisos = [];
+  if (partes / tot > .5) avisos.push(`${partes} de ${tot} piezas vienen de partes implicadas.`);
+  C.forEach(c => { const vs = Object.keys(c.p); if (vs.length >= 2 && vs.every(a => actor(a)?.parte)) avisos.push(`«${c.q}»: solo hablan partes implicadas.`); else if (vs.length <= 1) avisos.push(`«${c.q}»: solo tienes una voz.`); });
+  Ac.forEach(a => { if (!t.bloques.some(b => b.quien === a.id)) avisos.push(`No tienes ninguna pieza de ${a.n}.`); });
+  const celda = (c, a) => { const p = c.p[a.id]; const on = colAct === a.id ? ' on' : ''; if (!p) { const clave = a.parte && estadoCuestion(c)[0] !== 'acuerdo'; return `<td class="${on}"><button class="celda vacia${clave ? ' clave' : ''}" data-voz="${c.id}|${a.id}">¿Qué dice ${esc(a.n)}?<br>Pregunta</button></td>`; } const [st, txt, pid] = p; return `<td class="${on}"><button class="celda${E.nuevo === pid ? ' nuevo' : ''}" data-pz="${pid}" ${E.foco === pid ? 'style="box-shadow:0 0 0 2px var(--sel)"' : ''}><span class="po ${st}">${POSTURA[st]}</span><span class="q">${esc(txt)}</span></button></td>`; };
+  VV.innerHTML = `<div class="vo-in"><div class="vo-cab"><div><h2>Quién dice qué</h2><p>La IA lee tus piezas y propone las cuestiones en juego y la postura de cada voz <span class="sim">simulado</span>. Tú corriges. Las casillas vacías son preguntas.</p></div>
+    <div class="mezcla"><b style="font-size:13px">De dónde viene lo que sabes</b><div class="bar">${Object.entries(porTipo).map(([k, n]) => `<span style="width:${n / tot * 100}%;background:${(TIPOS_F[k] || ['', 'var(--grey)'])[1]}" title="${(TIPOS_F[k] || [k])[0]}: ${n}"></span>`).join('')}</div><div class="ley">${Object.entries(porTipo).map(([k, n]) => `<span><i style="background:${(TIPOS_F[k] || ['', 'var(--grey)'])[1]}"></i>${(TIPOS_F[k] || [k])[0]} ${n}</span>`).join('')}</div><ul class="avisos">${avisos.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <table class="matriz${colAct ? ' hlc' : ''}"><thead><tr><th></th>${Ac.map(a => `<th class="${colAct === a.id ? 'on' : ''}"><button class="act${a.parte ? ' parte' : ''}" data-act="${a.id}">${esc(a.n)}<small>${(TIPOS_F[a.tipo] || [a.tipo])[0]}</small></button></th>`).join('')}</tr></thead>
+    <tbody>${C.map(c => { const [k, n] = estadoCuestion(c); return `<tr><th>${esc(c.q)}<small class="${k}">${n}</small></th>${Ac.map(a => celda(c, a)).join('')}</tr>`; }).join('')}</tbody></table>
+    <div class="vo-movil">${C.map(c => { const [k, n] = estadoCuestion(c); const con = Ac.filter(a => c.p[a.id]), sin = Ac.filter(a => !c.p[a.id]); return `<div class="vm-c"><h3>${esc(c.q)}</h3><small class="${k}" style="font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase">${n}</small>${con.map(a => { const [st, txt, pid] = c.p[a.id]; return `<button class="vm-f" data-pz="${pid}"><span class="a">${esc(a.n)}<small>${a.parte ? 'parte implicada' : (TIPOS_F[a.tipo] || [a.tipo])[0]}</small></span><span><span class="po ${st}" style="color:var(--r-${st === 'sostiene' ? 'amplia' : st === 'matiza' ? 'explica' : 'contradice'})">${POSTURA[st]}</span><span class="q">${esc(txt)}</span></span></button>`; }).join('')}${sin.length ? `<button class="vm-sin" data-voz="${c.id}|${sin[0].id}">Sin datos de ${esc(sin.map(a => a.n).join(', '))}. Pregunta qué dice ${esc(sin[0].n)}</button>` : ''}</div>`; }).join('')}</div>
+  </div>`;
+  $$('[data-pz]', VV).forEach(b => b.onclick = () => { E.foco = b.dataset.pz; abreFicha(b.dataset.pz); pintaVoces(); });
+  $$('[data-voz]', VV).forEach(b => b.onclick = () => { const [c, a] = b.dataset.voz.split('|'); const cu = C.find(x => x.id === c); pregunta(`¿Qué dice ${actor(a).n} sobre ${cu.q.replace(/^¿|\?$/g, '').toLowerCase()}?`, { voz: { c, a } }); });
+  $$('[data-act]', VV).forEach(b => b.onclick = () => { colAct = colAct === b.dataset.act ? null : b.dataset.act; pintaVoces(); });
+}
+
+/* =========================================================
+   REPASO: preguntas hechas con tus relaciones y tus voces
+   ========================================================= */
+const VRp = $('#v-repaso'); const rp = { cartas: null, i: 0, res: [], ver: false };
+function cartasRepaso() {
+  const L = [], A = aristas().filter(e => !e.prop);
+  A.forEach(e => { const a = pieza(e.a), b = pieza(e.b);
+    if (e.tipo === 'explica') L.push({ tipo: 'Causa', p: `¿Qué explica «${b.titulo}»?`, r: `<b>${esc(a.titulo)}</b>. ${esc(e.porque || '')}`, id: b.id });
+    if (e.tipo === 'consecuencia') L.push({ tipo: 'Consecuencia', p: `¿De qué es consecuencia «${a.titulo}»?`, r: `<b>${esc(b.titulo)}</b>. ${esc(e.porque || '')}`, id: a.id });
+    if (e.tipo === 'contradice') L.push({ tipo: 'Contraste', p: `¿Con qué choca «${a.titulo}»?`, r: `Con <b>${esc(b.titulo)}</b>: ${esc(e.porque || '')}.`, id: a.id });
+    if (e.tipo === 'amplia') L.push({ tipo: 'Detalle', p: `¿Qué añade «${a.titulo}»?`, r: `${esc(a.texto)}`, id: a.id }); });
+  (T().analisis.cuestiones || []).forEach(c => Object.entries(c.p).forEach(([ac, [st, txt, pid]]) => L.push({ tipo: 'Quién dice qué', p: `¿Qué dice ${actor(ac).n} sobre «${c.q}»?`, r: `<b>${POSTURA[st]}</b>: ${esc(txt)}`, id: pid })));
+  const fe = T().bloques.filter(b => b.fecha); for (let i = 0; i + 1 < fe.length && i < 6; i += 2) { const [a, b] = [fe[i], fe[fe.length - 1 - i]]; if (a.fecha !== b.fecha) L.push({ tipo: 'Orden', p: `¿Qué fue antes: «${b.titulo}» o «${a.titulo}»?`, r: `<b>${esc(a.fecha < b.fecha ? a.titulo : b.titulo)}</b> (${fmtF(a.fecha < b.fecha ? a.fecha : b.fecha)}).`, id: a.id }); }
+  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; L.sort(() => r() - .5);
+  const vistos = new Set(); return L.filter(x => x.id && pieza(x.id) && !vistos.has(x.p) && vistos.add(x.p)).slice(0, 8);
+}
+function pintaRepaso() {
+  if (!rp.cartas) { rp.cartas = cartasRepaso(); rp.i = 0; rp.res = []; rp.ver = false; }
+  const C = rp.cartas, prog = `<div class="rp-prog">${C.map((_, i) => `<i class="${rp.res[i] === true ? 'ok' : rp.res[i] === false ? 'mal' : i === rp.i ? 'ya' : ''}"></i>`).join('')}</div>`;
+  if (!C.length) { VRp.innerHTML = '<div class="rp"><div class="rp-c"><div class="p">Relaciona algunas piezas y aquí tendrás preguntas para repasar.</div></div></div>'; return; }
+  if (rp.i >= C.length) {
+    const mal = C.filter((_, i) => rp.res[i] === false);
+    VRp.innerHTML = `<div class="rp">${prog}<div class="rp-c rp-fin"><span class="tipo">Repaso hecho</span><div class="p">${C.length - mal.length} de ${C.length} a la primera.</div>${mal.length ? `<div class="r">Te han costado:<ul>${mal.map(c => `<li>${esc(corta(c.p, 90))}</li>`).join('')}</ul></div>` : '<div class="r">Lo tienes. Volverán dentro de unos días para que no se te olvide.</div>'}</div>
+      <div class="rp-b">${mal.length ? '<button class="bt" id="rpDuda">Marcarlas como dudosas</button><button class="bt pri" id="rpOtra">Que me lo expliquen de otra manera</button>' : ''}<button class="bt" id="rpOtraVez">Repasar otra vez</button></div></div>`;
+    if (mal.length) { $('#rpDuda').onclick = () => { mal.forEach(c => pieza(c.id).marca = 'duda'); aviso(`${mal.length} piezas marcadas como dudosas`); }; $('#rpOtra').onclick = () => pregunta('Explícame de otra manera: ' + mal[0].p.replace(/^¿|\?$/g, ''), { cerca: mal[0].id, tipo: 'ejemplo' }); }
+    $('#rpOtraVez').onclick = () => { rp.cartas = null; pintaRepaso(); };
+    return;
+  }
+  const c = C[rp.i], b = pieza(c.id);
+  VRp.innerHTML = `<div class="rp">${prog}<div class="rp-c" style="--c:${secCol(b.sec)}"><span class="tipo">${c.tipo} · ${rp.i + 1} de ${C.length}</span><div class="p">${esc(c.p)}</div>${rp.ver ? `<div class="r">${c.r}</div>` : ''}</div>
+    <div class="rp-b">${rp.ver ? '<button class="bt" id="rpNo">Aún no</button><button class="bt pri" id="rpSi">Lo sabía</button><button class="bt" id="rpVer">Ver la pieza</button>' : '<button class="bt pri" id="rpMostrar">Ver la respuesta</button>'}</div></div>`;
+  const sig = ok => { rp.res[rp.i] = ok; rp.i++; rp.ver = false; pintaRepaso(); };
+  if (rp.ver) { $('#rpNo').onclick = () => sig(false); $('#rpSi').onclick = () => sig(true); $('#rpVer').onclick = () => abreFicha(c.id); } else $('#rpMostrar').onclick = () => { rp.ver = true; pintaRepaso(); };
+}
+
+/* =========================================================
+   ENTRE TEMAS: tus temas como islas, unidos por lo que comparten
+   ========================================================= */
+const VT = $('#v-temas'); let camT = null, temLay = null, entSel = null;
+function montaTemas() {
+  VT.innerHTML = `<div class="mundo" id="tm"><svg id="tsvg" width="1" height="1"></svg><div id="tc"></div></div><div class="arriba" id="tArriba"></div><div class="pista">Las líneas unen temas que comparten actores, lugares o asuntos. <b>Toca una línea</b> para ver el puente y la pregunta que los une.</div>`;
+  camT = Camara(VT, {
+    min: .12, max: 2.5,
+    cambio: c => { $('#tm').style.transform = `translate(${c.x}px,${c.y}px) scale(${c.k})`; VT.toggleAttribute('data-lejos', E.temas.length > 20 && c.k < .75); },
+    toque: t => { const pe = t.closest('.pe'); if (pe) return abrePuente(pe.dataset.a, pe.dataset.b); const i = t.closest('.isla'); if (i) return abreTemaX(i.dataset.id); E.temaSel = null; E.puente = null; entSel = null; fichaEl.hidden = true; marcaTemas(); }
+  });
+  controlesZoom(VT, camT, () => encajaTemas());
+}
+function layTemas() {
+  const T2 = E.temas, n = T2.length, links = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const sh = T2[i].e.filter(x => T2[j].e.includes(x)); if (sh.length) links.push({ a: T2[i].id, b: T2[j].id, sh }); }
+  const muchos = n > 20, minSh = muchos ? 2 : 1; const P = {}; T2.forEach((t, i) => { const a = i / n * Math.PI * 2 * (muchos ? 3.1 : 1), rr = (muchos ? 220 + i * 14 : 300); P[t.id] = { x: Math.cos(a) * rr, y: Math.sin(a) * rr, r: muchos ? 14 + Math.sqrt(t.n) * 4 : 26 + Math.sqrt(t.n) * 7 }; });
+  for (let it = 0; it < (muchos ? 500 : 380); it++) {
+    const F = {}; T2.forEach(t => F[t.id] = { x: -P[t.id].x * .012, y: -P[t.id].y * .012 });
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = P[T2[i].id], b = P[T2[j].id]; let dx = a.x - b.x, dy = a.y - b.y; const d = Math.max(20, Math.hypot(dx, dy)); const hueco = a.r + b.r + (muchos ? 110 : 150); const f = 140000 / (d * d) + (d < hueco ? (hueco - d) * .6 : 0); F[T2[i].id].x += dx / d * f; F[T2[i].id].y += dy / d * f; F[T2[j].id].x -= dx / d * f; F[T2[j].id].y -= dy / d * f; }
+    links.forEach(l => { if (l.sh.length < minSh) return; const a = P[l.a], b = P[l.b]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; const f = (d - (muchos ? 240 : 330)) * .02 * l.sh.length; F[l.a].x += dx / d * f; F[l.a].y += dy / d * f; F[l.b].x -= dx / d * f; F[l.b].y -= dy / d * f; });
+    const tmp = 1 - it / (muchos ? 520 : 400); T2.forEach(t => { P[t.id].x += clamp(F[t.id].x, -30, 30) * tmp; P[t.id].y += clamp(F[t.id].y, -30, 30) * tmp; });
+  }
+  return { P, links };
+}
+function encajaTemas(dur = 0) { const L = Object.values(temLay.P).map(p => ({ x: p.x - p.r - 70, y: p.y - p.r, w: p.r * 2 + 140, h: p.r * 2 + 50 })); const b = bbox(L); if (estrecho()) { const r = VT.getBoundingClientRect(); const k = clamp(Math.min((r.width - 20) / b.w, (r.height - 170) / b.h), E.temas.length > 20 ? .45 : .72, 1); const c = temLay.P[E.datos === 'ej' ? 'ej' : E.temas[0].id]; const cx = b.w * k < r.width ? b.x + b.w / 2 : clamp(c.x, b.x + (r.width / 2) / k, b.x + b.w - (r.width / 2) / k); return camT.pon(r.width / 2 - cx * k, 120 + Math.max(0, (r.height - 200 - b.h * k) / 2) - b.y * k, k, dur); } camT.encaja(b, dur, { r: padFicha(), t: 90, b: 80, max: 1 }); }
+function pintaTemas(encajar) {
+  if (!camT) montaTemas();
+  temLay = layTemas(); const { P, links } = temLay, muchos = E.temas.length > 20;
+  let s = '', h = '';
+  links.forEach(l => { const a = P[l.a], b = P[l.b]; const c = curva([a.x, a.y], [b.x, b.y], .06); const ver = !muchos || l.sh.length >= 2; s += `<path class="puente" data-a="${l.a}" data-b="${l.b}" d="${c.d}" stroke-width="${1 + l.sh.length * 1.6}" style="${ver ? '' : 'opacity:0'}"/>`; if (l.sh.length >= (muchos ? 3 : 2)) h += `<span class="pe" data-a="${l.a}" data-b="${l.b}" style="left:${c.mx}px;top:${c.my}px">${esc(l.sh[0])}${l.sh.length > 1 ? ' +' + (l.sh.length - 1) : ''}</span>`; });
+  E.temas.forEach(t => { const p = P[t.id]; h += `<div class="isla" data-id="${t.id}" style="transform:translate(${p.x - 90}px,${p.y - p.r}px);--c:${t.c};--r:${p.r}"><div class="bola" style="width:${p.r * 2}px;height:${p.r * 2}px">${esc(t.t.replace(/^(El|La|Los|Las)\s+/, '').charAt(0).toUpperCase())}</div><div class="nom">${esc(t.t)}<small>${t.n} piezas${t.id === E.tema.id || (t.id === 'ej' && E.datos === 'ej') ? ' · el tema abierto' : ''}</small></div></div>`; });
+  $('#tsvg').innerHTML = s; $('#tc').innerHTML = h;
+  // lo que se repite en varios temas: candidato a tema nuevo
+  const cnt = {}; E.temas.forEach(t => t.e.forEach(x => cnt[x] = (cnt[x] || 0) + 1));
+  const rep = Object.entries(cnt).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, estrecho() ? 3 : 6);
+  $('#tArriba').innerHTML = rep.length ? `<span class="chip" style="pointer-events:none;background:none;border:0;padding-left:0">Se repite en tus temas:</span>${rep.map(([e, n]) => `<button class="chip" data-ent="${esc(e)}" aria-pressed="${entSel === e}">${esc(e)} <span class="n">${n}</span></button>`).join('')}` : '';
+  $$('[data-ent]', VT).forEach(b => b.onclick = () => { entSel = entSel === b.dataset.ent ? null : b.dataset.ent; E.temaSel = null; E.puente = null; marcaTemas(); if (entSel) abreEntidad(entSel); else fichaEl.hidden = true; $$('[data-ent]', VT).forEach(x => x.setAttribute('aria-pressed', x.dataset.ent === entSel)); });
+  marcaTemas();
+  if (encajar) encajaTemas(); else camT.aplica();
+}
+function marcaTemas() {
+  const on = new Set(), lon = new Set(); const { links } = temLay;
+  if (E.puente) { on.add(E.puente[0]); on.add(E.puente[1]); lon.add(E.puente.join('|')); }
+  else if (E.temaSel) { on.add(E.temaSel); links.forEach(l => { if (l.a === E.temaSel || l.b === E.temaSel) { on.add(l.a); on.add(l.b); lon.add(l.a + '|' + l.b); } }); }
+  else if (entSel) E.temas.forEach(t => { if (t.e.includes(entSel)) on.add(t.id); });
+  VT.classList.toggle('hl', on.size > 0);
+  $$('.isla', VT).forEach(i => { i.classList.toggle('on', on.has(i.dataset.id)); i.classList.toggle('sel', i.dataset.id === E.temaSel); });
+  $$('.puente', VT).forEach(p => { const k = lon.has(p.dataset.a + '|' + p.dataset.b); p.classList.toggle('on', k); if (k) p.style.opacity = ''; });
+  $$('.pe', VT).forEach(p => p.classList.toggle('on', lon.has(p.dataset.a + '|' + p.dataset.b)));
+}
+const temaX = id => E.temas.find(t => t.id === id);
+function abreTemaX(id) {
+  E.temaSel = id; E.puente = null; entSel = null; marcaTemas(); const t = temaX(id); const { links } = temLay;
+  const vec = links.filter(l => l.a === id || l.b === id).sort((a, b) => b.sh.length - a.sh.length);
+  fichaEl.innerHTML = `<div class="lc"><h2>Tema</h2><button class="cerrar" aria-label="Cerrar">×</button></div><div class="lb"><div class="f-t">${esc(t.t)}</div><div class="f-meta">${t.n} piezas · ${fmtF(t.d[0])} – ${fmtF(t.d[1])}</div>
+    <div class="f-sec"><h3>De qué trata</h3><div class="f-ir">${t.e.map(e => `<button disabled style="opacity:1">${esc(e)}</button>`).join('')}</div></div>
+    <div class="f-sec"><h3>Temas con los que se cruza (${vec.length})</h3>${vec.map(l => { const o = temaX(l.a === id ? l.b : l.a); return `<button class="f-rel" data-pu="${l.a}|${l.b}"><b style="color:#F7D58A">${l.sh.length} en común</b><span>${esc(o.t)}</span></button>`; }).join('') || '<p class="f-x">Aún no se cruza con ningún otro tema.</p>'}</div>
+    <div class="f-sec"><button class="bt pri peq" id="tAbre">${t.id === 'ej' ? 'Abrir este tema' : 'Abrir este tema (no incluido en el prototipo)'}</button></div></div>`;
+  fichaEl.hidden = false; cajonEl.hidden = true; if (!estrecho()) encajaTemas(400);
+  fichaEl.querySelector('.cerrar').onclick = () => { fichaEl.hidden = true; E.temaSel = null; marcaTemas(); };
+  $$('[data-pu]', fichaEl).forEach(b => b.onclick = () => { const [a, c] = b.dataset.pu.split('|'); abrePuente(a, c); });
+  $('#tAbre').onclick = () => { if (t.id === 'ej') { if (E.datos !== 'ej') { $('#selDatos').value = 'ej'; cargaDatos('ej'); reinicia(); } ponVista('mapa'); } else aviso('En el prototipo solo se abre el tema del apagón'); };
+}
+const PUENTES = { 'ej|luz': '¿Encarecen el recibo las medidas que se tomaron tras el apagón?', 'ej|cpd': '¿Aguanta la red la demanda nueva de los centros de datos?', 'ej|ren': '¿Hace falta más almacenamiento para que no se repita un apagón?', 'luz|bce': '¿Cuánto pesa la factura de la luz en la inflación que vigila el BCE?', 'cpd|ia': '¿Cuánta electricidad y agua necesita la IA que regula la ley europea?', 'seq|ren': '¿Cómo afecta la sequía a la producción hidroeléctrica?' };
+function abrePuente(a, b) {
+  E.puente = [a, b]; E.temaSel = null; entSel = null; marcaTemas();
+  const A = temaX(a), B = temaX(b), sh = A.e.filter(x => B.e.includes(x)); const q = PUENTES[a + '|' + b] || PUENTES[b + '|' + a] || `¿Qué tienen que ver «${A.t}» y «${B.t}» a través de ${sh[0].toLowerCase() === sh[0] ? sh[0] : sh[0]}?`;
+  const d0 = Math.min(dia(A.d[0]), dia(B.d[0])), d1 = Math.max(dia(A.d[1]), dia(B.d[1])); const X = d => 10 + (d - d0) / (d1 - d0 || 1) * 320;
+  const ov = [Math.max(dia(A.d[0]), dia(B.d[0])), Math.min(dia(A.d[1]), dia(B.d[1]))];
+  const lin = `<svg viewBox="0 0 340 86" width="100%" style="display:block;margin-top:4px">${ov[0] < ov[1] ? `<rect x="${X(ov[0])}" y="4" width="${X(ov[1]) - X(ov[0])}" height="62" fill="rgba(245,184,65,.10)" rx="4"/><text x="${(X(ov[0]) + X(ov[1])) / 2}" y="82" text-anchor="middle" fill="#F7D58A" font-size="11" font-family="Instrument Sans">a la vez: ${durTxt(ov[1] - ov[0])}</text>` : ''}${[A, B].map((t, i) => `<rect x="${X(dia(t.d[0]))}" y="${12 + i * 28}" width="${Math.max(4, X(dia(t.d[1])) - X(dia(t.d[0])))}" height="14" rx="7" fill="${t.c}" opacity=".85"/><text x="${X(dia(t.d[0]))}" y="${10 + i * 28}" fill="#A3A29C" font-size="10.5" font-family="Instrument Sans">${esc(corta(t.t, 30))}</text>`).join('')}</svg>`;
+  fichaEl.innerHTML = `<div class="lc"><h2>Puente entre dos temas</h2><button class="cerrar" aria-label="Cerrar">×</button></div><div class="lb">
+    <div class="f-t" style="font-size:20px">${esc(A.t)} <span style="color:var(--grey)">y</span> ${esc(B.t)}</div>
+    <div class="f-sec"><h3>Comparten</h3><div class="f-ir">${sh.map(e => `<button disabled style="opacity:1">${esc(e)}</button>`).join('')}</div></div>
+    <div class="f-sec"><h3>En el tiempo</h3>${lin}</div>
+    <div class="f-sec"><h3>La pregunta que los une <span class="sim">simulado</span></h3><div class="pregs"><button class="preg" id="puQ"><small>Pregunta puente</small>${esc(q)}</button></div><p class="f-x" style="font-size:14px;margin-top:8px">La respuesta entra como pieza en los dos temas, unida a lo que comparten.</p></div></div>`;
+  fichaEl.hidden = false; cajonEl.hidden = true; if (!estrecho()) encajaTemas(400);
+  fichaEl.querySelector('.cerrar').onclick = () => { fichaEl.hidden = true; E.puente = null; marcaTemas(); };
+  $('#puQ').onclick = () => { if (estrecho()) fichaEl.hidden = true; pregunta(q, { puente: [a, b], sec: 'cambia' }); };
+}
+function abreEntidad(e) {
+  const ts = E.temas.filter(t => t.e.includes(e));
+  fichaEl.innerHTML = `<div class="lc"><h2>Se repite</h2><button class="cerrar" aria-label="Cerrar">×</button></div><div class="lb"><div class="f-t">${esc(e)}</div><div class="f-meta">Aparece en ${ts.length} de tus temas</div>
+    <div class="f-sec"><h3>Dónde aparece</h3>${ts.map(t => `<button class="f-rel" data-tx="${t.id}"><b style="color:#F7D58A">${t.n} piezas</b><span>${esc(t.t)}</span></button>`).join('')}</div>
+    <div class="f-sec"><h3>Siguiente paso</h3><div class="pregs"><button class="preg" id="enT"><small>Tema nuevo</small>Abrir un tema sobre «${esc(e)}» con lo que ya tienes</button></div></div></div>`;
+  fichaEl.hidden = false; cajonEl.hidden = true;
+  fichaEl.querySelector('.cerrar').onclick = () => { fichaEl.hidden = true; entSel = null; marcaTemas(); pintaTemas(); };
+  $$('[data-tx]', fichaEl).forEach(b => b.onclick = () => abreTemaX(b.dataset.tx));
+  $('#enT').onclick = () => aviso(`Tema «${e}» creado con piezas de ${ts.length} temas (simulado)`);
+}
+
+/* ---------------- arranque y navegación ---------------- */
+function encabezado() {
+  const t = T();
+  if (E.vista === 'temas') { $('#tSub').textContent = `Entre temas · ${E.temas.length} temas`; $('#tTit').textContent = 'Tus temas'; }
+  else { $('#tSub').textContent = `${t.modo} · ${t.bloques.length} piezas · ${t.secciones.length} apartados`; $('#tTit').textContent = t.titulo; }
+  $('#nFalta').textContent = faltas().length;
+}
+function pinta(encajar) {
+  encabezado();
+  ({ mapa: pintaMapa, relato: pintaRelato, porque: pintaPorque, voces: pintaVoces, repaso: pintaRepaso, temas: pintaTemas })[E.vista](encajar);
+}
+function ponVista(v) {
+  const antes = E.vista; E.vista = v;
+  $$('#vistas [data-v]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  $$('.vista').forEach(s => s.hidden = s.id !== 'v-' + v);
+  if (v === 'temas' || antes === 'temas') fichaEl.hidden = true;
+  if (v === 'mapa' && E.foco && !E.recorrido.includes(E.foco)) E.recorrido = [E.foco];
+  if (v === 'repaso') { fichaEl.hidden = true; rp.cartas = null; }
+  if (v !== 'temas' && E.foco && !estrecho() && v !== 'repaso' && pieza(E.foco)) abreFicha(E.foco);
+  pinta(true);
+  try { localStorage.setItem('p2_vista', v); } catch (_) {}
+}
+function reinicia() { camM = camR = camP = camT = null; mapaLay = null; porLay = null; if (rel) rel.g = null; ['#v-mapa', '#v-relato', '#v-porque', '#v-temas'].forEach(s => $(s).innerHTML = ''); cierraLados(); cierraResp(); }
+$$('#vistas [data-v]').forEach(b => b.onclick = () => ponVista(b.dataset.v));
+$('#selDatos').onchange = e => { cargaDatos(e.target.value); reinicia(); pinta(true); };
+$('#bFalta').onclick = () => cajonEl.hidden ? abreCajon() : (cajonEl.hidden = true);
+addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'Escape') { if (!respEl.hidden) return cierraResp(); if (!cajonEl.hidden) return cajonEl.hidden = true; if (E.vista === 'mapa' && E.foco) { E.foco = null; E.recorrido = []; fichaEl.hidden = true; return pinta(); } if (fichaAbierta()) return fichaEl.hidden = true; }
+  if (E.vista === 'repaso') { if ((e.key === ' ' || e.key === 'Enter') && !rp.ver) { e.preventDefault(); $('#rpMostrar')?.click(); } else if (e.key === '1') $('#rpSi')?.click(); else if (e.key === '2') $('#rpNo')?.click(); return; }
+  const cam = { mapa: camM, relato: camR, porque: camP, temas: camT }[E.vista]; if (!cam) return; const r = $('#v-' + E.vista).getBoundingClientRect();
+  if (e.key === '+' || e.key === '=') cam.zoomEn(r.width / 2, r.height / 2, 1.3); else if (e.key === '-') cam.zoomEn(r.width / 2, r.height / 2, 1 / 1.3); else if (e.key === 'f' || e.key === '0') $('#v-' + E.vista + ' .enc')?.click();
+});
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (E.vista === 'relato' && rel && rel.vert !== estrecho()) camR = null; if (E.vista === 'porque') camP = null; pinta(true); }, 200); });
+cargaDatos(new URLSearchParams(location.search).get('datos') || 'ej'); $('#selDatos').value = E.datos;
+{ const q = new URLSearchParams(location.search); let v = q.get('vista'); try { v = v || localStorage.getItem('p2_vista'); } catch (_) {} if (q.get('foco')) { E.foco = q.get('foco'); E.recorrido = [E.foco]; } ponVista(['mapa', 'relato', 'porque', 'voces', 'repaso', 'temas'].includes(v) ? v : 'mapa'); }
+
+
+</script>
+</body>
+</html>
