@@ -59,6 +59,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - **finanzas** (CFO): ingresos, costes, consumo, márgenes y caja; puerta de todo gasto. Solo el fundador está por encima.
 - **marca** (CMO): plataforma, voz, identidad y marca en el producto; revisa el trabajo de los demás. De él depende **comunidad** (redes, publicidad, SEO, cuadros de mando de uso).
 - **negocio**: mercado, modelo de ingresos, precios, alianzas y hoja de ruta para cobrar.
+- **tecnologia** (CTO/CIO): infraestructura, modelos, búsqueda, calidad de resultados, rendimiento, seguridad y entorno; evalúa y propone mejoras.
 - **disenador-web** y **paneles**: acabado visual y paneles del tema.
 - Política de gasto vigente: 0 € adicionales a los 100 USD de créditos de AWS; Anthropic de pago a 0 para todos; Tavily en su plan gratuito.
 
