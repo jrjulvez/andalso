@@ -823,6 +823,143 @@ mark,.cita mark{background:linear-gradient(transparent 52%,var(--fluo) 52%,var(-
 .cx-nota i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#7A6A2A;margin-bottom:2px}
 .cx-l.nota{stroke:#B8A55A;stroke-width:1.5;stroke-dasharray:3 5;fill:none}
 .cx-n{cursor:grab}
+/* ===================== r3: dirección «Lienzo infinito» (portada) y piel común ===================== */
+:root{--paper:#EDF0F4;--white:#FFFFFF;--ink:#141A26;--ink-2:#384154;--grey:#586174;--line:#DCE1E8;--wash:#E3E8EF;--fluo:#FFE07A;--hilo:#141A26;
+  --s0:#3D6FD6;--s1:#D9822B;--s2:#2E9C66;--s3:#8A5CD6;--s4:#B8921A;--s5:#D6476B;--s6:#1F98A6;
+  --hondo:0 1px 2px rgba(20,26,38,.06),0 18px 40px -22px rgba(20,26,38,.42);--hondo-2:0 1px 2px rgba(20,26,38,.06),0 30px 60px -26px rgba(20,26,38,.5)}
+html,body{background:var(--paper)}
+/* rail y cabeceras: vidrio sobre el mismo papel del lienzo */
+.rail{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-right:1px solid var(--line)}
+.hist button{border-radius:12px}
+.hist button[aria-current="true"]{background:#fff;color:var(--ink);box-shadow:var(--hondo)}
+.mtop{background:rgba(237,240,244,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* la cinta «Ahora»: una franja de noche, la misma que los paneles */
+.cinta-ya{background:#141A26;color:#E8ECF3;border-bottom:0}
+.ci-ya{background:transparent;color:#fff;border-right:1px solid rgba(255,255,255,.12)}.ci-ya i{background:#F5B841;box-shadow:0 0 10px rgba(245,184,65,.8)}
+.ci-t{color:#F1F3F7}.ci-tema{color:#F5B841}.ci-n{color:#9AA3B5}
+.ci-con{background:#FFE07A;color:#141A26;border-radius:999px}
+.ci-cl{border:1px solid rgba(245,184,65,.6);color:#F7D58A;background:transparent;border-radius:999px}.ci-cl:hover{background:#F5B841;color:#17130A}
+.ci-x{color:#9AA3B5}.ci-pag i{background:#3A4356}.ci-pag i.on{background:#F5B841}
+/* el tema: mismo papel punteado que la portada, más escala y profundidad */
+.tema-v,.tema-v .tv-comp{background-color:var(--paper)}
+.tema-v .tv-comp{background-image:radial-gradient(rgba(20,26,38,.075) 1px,transparent 1.4px);background-size:28px 28px}
+.tv-cab .ph{border-radius:22px;box-shadow:var(--hondo-2)}
+.tv-tit{font-size:clamp(36px,4vw,60px);font-weight:650;font-stretch:88%;letter-spacing:-.03em;line-height:1.02}
+.tv-m{font-size:13.5px;color:var(--grey)}
+.tv-vistas{display:inline-flex;width:auto;max-width:100%;border:0;background:rgba(20,26,38,.06);padding:4px;border-radius:14px;gap:2px;margin:0 0 20px}
+.tv-vistas button{border:0;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--grey);background:none;box-shadow:none}
+.tv-vistas button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,26,38,.12),0 8px 16px -10px rgba(20,26,38,.35)}
+.tv-sec{margin-top:34px}
+.tv-sec h2{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:650;letter-spacing:-.02em;margin-bottom:14px}
+.tv-sec h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sc,var(--ink));box-shadow:0 0 0 5px color-mix(in srgb,var(--sc,var(--ink)) 16%,transparent)}
+.tv-b{background:#fff;border:1px solid rgba(20,26,38,.06);border-radius:18px;box-shadow:inset 3px 0 0 var(--sc,transparent),var(--hondo);margin-bottom:12px}
+.tv-b-cab b{font-size:17.5px;font-weight:650;letter-spacing:-.01em}
+.tv-b.cf .ph{border-radius:12px}
+.tv-hueco,.tv-falta button{border-radius:16px;background:rgba(255,255,255,.55)}
+/* el chat de investigar */
+.tv-inv{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-left:1px solid var(--line)}
+.tv-q{background:var(--ink);border-radius:18px 18px 4px 18px;box-shadow:0 14px 26px -16px rgba(20,26,38,.7)}
+.tv-r:not(.cargando):not(.err):not(.corto){background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--hondo)}
+.camino{border-radius:14px;border:1px solid rgba(20,26,38,.08);background:#fff;box-shadow:0 10px 20px -16px rgba(20,26,38,.45)}
+.camino:hover{border-color:#E0A82E;background:#fff}
+.tv-barra input{border-radius:16px;border:1px solid #CFD5DE;background:#fff;box-shadow:0 14px 30px -20px rgba(20,26,38,.45)}
+.toast{border-radius:14px;box-shadow:0 18px 40px -16px rgba(20,26,38,.6)}
+
+.tv-sec{border-top:0!important;padding-top:0}
+.tv-prog{gap:5px}.tv-prog a{height:5px!important;border-radius:3px;background:rgba(20,26,38,.1)}
+.tv-prog a:nth-child(7n+1).on{background:var(--s0)}.tv-prog a:nth-child(7n+2).on{background:var(--s1)}.tv-prog a:nth-child(7n+3).on{background:var(--s2)}.tv-prog a:nth-child(7n+4).on{background:var(--s3)}.tv-prog a:nth-child(7n+5).on{background:var(--s4)}.tv-prog a:nth-child(7n+6).on{background:var(--s5)}.tv-prog a:nth-child(7n+7).on{background:var(--s6)}
+/* ---------- portada: el lienzo ---------- */
+body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
+.c3{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1300px 900px at 68% 42%,#FAFBFD 0%,#EDF0F4 58%,#E2E7EE 100%)}
+.c3-vp{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent;background-image:radial-gradient(rgba(20,26,38,.12) 1px,transparent 1.4px);background-size:28px 28px}
+.c3-vp.arrastra{cursor:grabbing}
+.c3-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.c3 img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.c3-hilos{position:absolute;left:-5000px;top:-5000px;width:10000px;height:10000px;overflow:visible;pointer-events:none}
+.c3-hilos path{fill:none;stroke:#E0A82E;stroke-width:2.5;stroke-dasharray:7 9;stroke-linecap:round;opacity:.85}
+.isla{position:absolute;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;border-radius:50%}
+.isla:focus-visible{outline:none}
+.isla-halo{position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 70%);pointer-events:none}
+.isla-disco{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--sc) 55%,#fff),var(--sc));box-shadow:0 0 0 6px #fff,0 34px 60px -26px rgba(20,26,38,.6),0 10px 22px -12px rgba(20,26,38,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.isla-disco .ph{position:absolute;inset:0;height:auto;margin:0;border-radius:0;background:transparent}
+.isla-disco .ph img{filter:saturate(.95) contrast(1.04)}
+.isla-disco .ph .alt{display:none}
+.isla-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:650;font-size:64px;letter-spacing:-.03em}
+.isla-ini .ic{width:40%;height:40%;fill:none;stroke:#fff;stroke-width:1.4}
+.isla-anillo{position:absolute;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.isla-anillo circle{fill:none;vector-effect:non-scaling-stroke}
+.isla-anillo .f{stroke:rgba(20,26,38,.12);stroke-width:2}.isla-anillo .a{stroke:var(--sc);stroke-width:3.5;stroke-linecap:round}
+.isla:hover .isla-disco,.isla:focus-visible .isla-disco{transform:scale(1.05);box-shadow:0 0 0 6px #fff,0 0 0 13px color-mix(in srgb,var(--sc) 32%,transparent),0 44px 70px -26px rgba(20,26,38,.65)}
+.isla-nm{position:absolute;left:50%;top:calc(100% + 28px);width:max-content;max-width:320px;transform:translateX(-50%) scale(var(--ik2,1));transform-origin:50% 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px 11px;border-radius:16px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 30px -18px rgba(20,26,38,.45);transition:opacity .25s}
+.isla-nm b{font-size:19px;font-weight:650;letter-spacing:-.015em;line-height:1.2;color:var(--ink);text-wrap:balance}
+.isla-nm>span{font-size:13px;color:var(--grey)}
+.isla.mayor .isla-nm b{font-size:27px;letter-spacing:-.025em}
+.isla-prog{display:none!important}
+.c3-vp:not([data-lod="lejos"]) .isla-prog{display:block!important}
+.isla-sigue{display:block;margin-top:6px;max-width:300px;font-family:var(--serif);font-size:15.5px;line-height:1.4;color:var(--ink-2);white-space:normal}
+.isla-enc{position:absolute;right:-8%;top:0;z-index:2;background:var(--fluo);color:var(--ink);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(140,100,0,.6);transform:scale(var(--ik2,1));transform-origin:0 100%;white-space:nowrap}
+.isla.sug .isla-disco{background:rgba(255,255,255,.75);border:2px dashed color-mix(in srgb,var(--sc) 70%,#fff);box-shadow:none}
+.isla.sug .isla-ini .ic{stroke:var(--sc)}
+.isla.ej .isla-nm>span:nth-child(2){color:#8A6200;font-weight:600}
+.c3-vp[data-lod="lejos"] .isla.menor .isla-nm{opacity:0}
+.c3-vp[data-lod="lejos"] .isla-sigue{display:none}
+.rec3{position:absolute;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:var(--hondo);border:1px solid rgba(20,26,38,.05)}
+.rec3-de{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--grey);white-space:nowrap}
+.rec3-de b{color:var(--ink);font-weight:600}
+.rec3-ic{width:26px;height:26px;flex:none;border-radius:8px;background:var(--paper);display:flex;align-items:center;justify-content:center}.rec3-ic .ic{width:15px;height:15px}
+.rec3 .cita{margin:0;font-size:15px;line-height:1.42;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rec3-acc{display:flex;gap:6px;overflow:hidden}
+.rec3-acc .b{white-space:nowrap}.rec3-acc .ic{width:16px;height:16px}
+.rec3.vacio{border:1.5px dashed #C3CAD5;box-shadow:none;background:rgba(255,255,255,.75)}.rec3.vacio>b{font-size:16px;font-weight:650}
+.bol3-cab{position:absolute;transform:translate(-50%,-100%) scale(var(--ik2,1));transform-origin:50% 100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.bol3-cab b{font-size:23px;font-weight:650;letter-spacing:-.02em}.bol3-cab>span{font-size:13px;color:var(--grey)}
+.c3-vp[data-lod="lejos"] .rec3-acc{visibility:hidden}
+/* la columna fija: lema, campo, siguiente paso */
+.c3-capa{position:absolute;left:0;top:0;bottom:0;width:min(480px,40%);z-index:5;overflow:auto;padding:60px 40px 28px 48px;display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(237,240,244,.97) 0%,rgba(237,240,244,.9) 80%,rgba(237,240,244,0) 100%);transition:opacity .35s,transform .35s}
+.c3.viaja .c3-capa{opacity:0;transform:translateX(-18px)}
+.c3 .lema{margin:0;font-weight:600;font-stretch:88%;font-size:clamp(36px,3.5vw,54px);line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
+.c3 .lema span{display:block}.c3 .lema-1{color:#5A6478}
+.c3 .lema span.lema-2{display:inline;padding:0 .04em;background:linear-gradient(transparent 60%,var(--fluo) 60%,var(--fluo) 92%,transparent 92%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:rotula3 .9s .35s cubic-bezier(.2,.7,.2,1) both}
+.c3 .lema-2 i{display:none}
+@keyframes rotula3{from{background-size:0% 100%}}
+.c3 .lema-sub{margin:18px 0 0;font-size:16.5px;line-height:1.5;color:var(--ink-2);max-width:30em}
+.c3 .arranque{all:unset;display:block;margin-top:26px;background:#fff;border-radius:18px;border:1px solid rgba(20,26,38,.07);box-shadow:var(--hondo-2);transition:box-shadow .2s}
+.c3 .arranque:focus-within{box-shadow:0 0 0 3px rgba(255,224,122,.95),var(--hondo-2)}
+.c3 .ar-caja{display:block;border:0;background:none;padding:0}.c3 .ar-caja:focus-within{box-shadow:none}
+.c3 .ar-caja textarea{display:block;width:100%;box-sizing:border-box;border:0;background:transparent;resize:none;font:inherit;font-size:19px;line-height:1.4;padding:18px 20px 6px;outline:none;color:var(--ink)}
+.c3 .ar-caja textarea::placeholder{color:#6E7482}
+.c3 .ar-pie{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;flex-wrap:wrap}
+.c3 .modo-ayuda{margin:0;flex:1 1 130px;font-size:13px;color:var(--grey);line-height:1.35}
+.c3 .ar-pie .b.dark{min-height:44px;padding:0 18px;border-radius:12px}
+.c3 .ar-mas{margin:12px 0 0 4px;font-size:13.5px;color:var(--grey)}
+.c3 .ar-mas button,.c3-capt button,.c3-capt a{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#B9BCC4;text-underline-offset:3px;cursor:pointer}
+.c3-sig{margin-top:22px;display:flex;align-items:center;gap:14px;text-align:left;border:0;cursor:pointer;background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px 14px 14px;font:inherit;box-shadow:0 26px 44px -22px rgba(20,26,38,.75);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.c3-sig:hover{transform:translateY(-2px)}
+.c3-sig-k{flex:none;width:40px;height:40px;border-radius:12px;background:var(--fluo);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.c3-sig-k .ic{width:20px;height:20px;transform:rotate(-90deg)}
+.c3-sig b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.c3-sig span span{display:block;font-size:13.5px;color:#B8C0CF;line-height:1.35;margin-top:2px}
+.c3-capt{margin:auto 0 0;padding-top:22px;font-size:13px;color:var(--grey);line-height:1.5}
+.c3-zoom{position:absolute;right:18px;bottom:18px;z-index:6;display:flex;flex-direction:column;gap:6px}
+.c3-zoom button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(20,26,38,.08);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:20px;color:var(--ink);cursor:pointer;box-shadow:0 8px 20px -10px rgba(20,26,38,.4)}
+.c3-zoom .enc{font-size:11.5px;font-weight:650}
+@media (max-width:760px){
+  .c3-capa{right:0;bottom:auto;width:auto;padding:14px 14px 18px;background:linear-gradient(180deg,rgba(237,240,244,.98) 80%,rgba(237,240,244,0));overflow:visible}
+  .c3 .lema{font-size:27px;line-height:1.08}
+  .c3 .lema-sub,.c3-capt,.c3 .modo-ayuda{display:none}
+  .c3 .arranque{margin-top:12px;border-radius:16px}
+  .c3 .ar-caja textarea{font-size:16.5px;padding:12px 14px 2px}
+  .c3 .ar-pie{padding:8px;justify-content:space-between}
+  .c3 .ar-mas{margin-top:8px;font-size:12.5px}
+  .c3-sig{position:fixed;left:12px;right:66px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;padding:10px 12px 10px 10px;border-radius:16px;gap:10px;z-index:7}
+  .c3-sig-k{width:34px;height:34px;border-radius:10px}
+  .c3-sig b{font-size:14px}.c3-sig span span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+  .c3-zoom{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .c3-zoom button{width:44px;height:40px}
+  .c3-zoom #c3mas,.c3-zoom #c3menos{display:none}
+  .isla-nm b{font-size:17px}.isla.mayor .isla-nm b{font-size:22px}
+  .tv-tit{font-size:32px}
+}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -3953,50 +4090,164 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
   // ---------- casa: tus temas abiertos ----------
   const IC = { encaja: '<svg class="ic" viewBox="0 0 20 20"><path d="M3.5 4h13v5.5a6.5 6.5 0 0 1-13 0z"/></svg>', llevar: '<svg class="ic" viewBox="0 0 20 20"><path d="M3.5 11.5v3a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-3"/><path d="M10 3.5v8.5M6.8 8.8 10 12l3.2-3.2"/></svg>', nuevo: '<svg class="ic" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></svg>', web: '<svg class="ic" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 7.5h14M6.5 11h7M6.5 13.5h4"/></svg>', post: '<svg class="ic" viewBox="0 0 20 20"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z"/></svg>', foto: '<svg class="ic" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2"/><circle cx="7.5" cy="8.5" r="1.3"/><path d="m3.5 14 4-3.5 3 2.5 2.5-2 3.5 3"/></svg>', bol: '<svg class="ic" viewBox="0 0 20 20"><path d="M3.5 4h13v5.5a6.5 6.5 0 0 1-13 0z"/><path d="m7 8.5 3 3 3-3"/></svg>', estudio: '<svg class="ic" viewBox="0 0 20 20"><path d="m2.5 7.5 7.5-3.5 7.5 3.5-7.5 3.5z"/><path d="M5.5 9v4c1.2 1.3 2.7 2 4.5 2s3.3-.7 4.5-2V9"/></svg>' };
   const AYUDA_MODO = { noticia: 'Qué ha pasado, por qué y quién dice qué.', estudio: 'Una materia, con tus apuntes, libros y fuentes, ordenada a tu manera.' };
+  // ---------- portada: tus temas como islas en un lienzo que se navega ----------
+  // Gestos: rueda y trackpad, arrastrar, pellizco en iPhone (touch + gesture* con preventDefault) y botones.
+  function lienzoCasa(vp, stage, o) {
+    const L = { x: 0, y: 0, k: 1, min: .2, max: 2.6, anim: 0, toco: false };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cl = k => Math.min(L.max, Math.max(L.min, k));
+    L.apply = () => { stage.style.transform = `translate3d(${L.x}px,${L.y}px,0) scale(${L.k})`; stage.style.setProperty('--ik', Math.max(1, 1 / L.k).toFixed(3)); stage.style.setProperty('--ik2', Math.min(1.6, Math.max(1, 1 / L.k)).toFixed(3)); vp.dataset.lod = L.k < .5 ? 'lejos' : L.k < 1.2 ? 'medio' : 'cerca'; };
+    L.set = (x, y, k) => { L.x = x; L.y = y; L.k = k; L.apply(); };
+    L.zoomAt = (f, cx, cy) => { const nk = cl(L.k * f); L.x = cx - (cx - L.x) * nk / L.k; L.y = cy - (cy - L.y) * nk / L.k; L.k = nk; L.apply(); };
+    L.animate = (x, y, k, d = 650) => {
+      cancelAnimationFrame(L.anim); if (reduce || !d) { L.set(x, y, k); return; }
+      const s = { x: L.x, y: L.y, k: L.k }, t0 = performance.now(), e = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const W = vp.clientWidth / 2, H = vp.clientHeight / 2, c0 = { x: (W - s.x) / s.k, y: (H - s.y) / s.k }, c1 = { x: (W - x) / k, y: (H - y) / k };
+      const bump = Math.min(.3, Math.hypot(c1.x - c0.x, c1.y - c0.y) / 5000);
+      const step = n => { const p = Math.min(1, (n - t0) / d), q = e(p), kk = Math.exp(Math.log(s.k) + (Math.log(k) - Math.log(s.k)) * q - bump * Math.sin(Math.PI * q)); const cx = c0.x + (c1.x - c0.x) * q, cy = c0.y + (c1.y - c0.y) * q; L.set(W - cx * kk, H - cy * kk, kk); if (p < 1) L.anim = requestAnimationFrame(step); };
+      L.anim = requestAnimationFrame(step);
+    };
+    L.focus = (r, op = {}) => { const oL = op.offL || 0, oT = op.offT || 0, oB = op.offB || 0, pad = op.pad == null ? 40 : op.pad; const W = vp.clientWidth - oL, H = vp.clientHeight - oT - oB; const k = cl(Math.min(op.maxK || 1.2, (W - pad * 2) / r.w, (H - pad * 2) / r.h)); L.animate(oL + W / 2 - (r.x + r.w / 2) * k, oT + H / 2 - (r.y + r.h / 2) * k, k, op.d); };
+    vp.addEventListener('wheel', e => {
+      e.preventDefault(); cancelAnimationFrame(L.anim); L.toco = true; const r = vp.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+      if (e.ctrlKey) L.zoomAt(Math.exp(-e.deltaY * .012), cx, cy);
+      else if (e.deltaMode === 1 || (Math.abs(e.deltaY) >= 40 && e.deltaX === 0)) L.zoomAt(Math.exp(-(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY) * .0022), cx, cy);
+      else { L.x -= e.deltaX; L.y -= e.deltaY; L.apply(); }
+    }, { passive: false });
+    let drag = null, suprime = false;
+    vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button !== 0) return; cancelAnimationFrame(L.anim); drag = { sx: e.clientX, sy: e.clientY, x: L.x, y: L.y, moved: false, id: e.pointerId }; });
+    vp.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; L.toco = true; vp.classList.add('arrastra'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} } if (drag.moved) { L.x = drag.x + dx; L.y = drag.y + dy; L.apply(); } });
+    const fin = () => { if (drag && drag.moved) suprime = true; drag = null; vp.classList.remove('arrastra'); };
+    vp.addEventListener('pointerup', fin); vp.addEventListener('pointercancel', fin);
+    vp.addEventListener('click', e => { if (suprime) { suprime = false; e.preventDefault(); return; } o.onTap(e.target, false, e); });
+    vp.addEventListener('dblclick', e => { if (e.target.closest('button,a')) return; const r = vp.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top, k = cl(L.k * 1.8); L.animate(cx - (cx - L.x) * k / L.k, cy - (cy - L.y) * k / L.k, k, 360); });
+    vp.addEventListener('dragstart', e => e.preventDefault());
+    let tc = null, ultimo = 0;
+    const rel = t => { const r = vp.getBoundingClientRect(); return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+    const pinza = ts => { const a = rel(ts[0]), b = rel(ts[1]), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return { modo: 'pinza', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, k0: L.k, sx: (m.x - L.x) / L.k, sy: (m.y - L.y) / L.k }; };
+    vp.addEventListener('touchstart', e => { e.preventDefault(); cancelAnimationFrame(L.anim); if (e.touches.length === 1) { const p = rel(e.touches[0]); tc = { modo: 'mover', sx: p.x, sy: p.y, x: L.x, y: L.y, moved: false, t: e.target }; } else tc = pinza(e.touches); }, { passive: false });
+    vp.addEventListener('touchmove', e => { e.preventDefault(); if (!tc) return; L.toco = true;
+      if (e.touches.length >= 2) { if (tc.modo !== 'pinza') tc = pinza(e.touches); const a = rel(e.touches[0]), b = rel(e.touches[1]), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, nk = cl(tc.k0 * Math.hypot(a.x - b.x, a.y - b.y) / tc.d0); L.k = nk; L.x = m.x - tc.sx * nk; L.y = m.y - tc.sy * nk; L.apply(); }
+      else if (tc.modo === 'mover') { const p = rel(e.touches[0]), dx = p.x - tc.sx, dy = p.y - tc.sy; if (!tc.moved && Math.hypot(dx, dy) > 7) tc.moved = true; if (tc.moved) { L.x = tc.x + dx; L.y = tc.y + dy; L.apply(); } } }, { passive: false });
+    vp.addEventListener('touchend', e => { e.preventDefault(); if (!tc) return;
+      if (tc.modo === 'mover' && !tc.moved) { const ahora = Date.now(), sobre = tc.t.closest && tc.t.closest('button,a');
+        if (!sobre && ahora - ultimo < 320) { const k = cl(L.k * 1.8); L.animate(tc.sx - (tc.sx - L.x) * k / L.k, tc.sy - (tc.sy - L.y) * k / L.k, k, 360); ultimo = 0; } else { o.onTap(tc.t, true); ultimo = ahora; } }
+      if (!e.touches.length) tc = null; else if (e.touches.length === 1) { const p = rel(e.touches[0]); tc = { modo: 'mover', sx: p.x, sy: p.y, x: L.x, y: L.y, moved: true }; } }, { passive: false });
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(n => vp.addEventListener(n, e => e.preventDefault(), { passive: false }));
+    return L;
+  }
+  let casaL = null, casaCam = null;
+  const tonoDe = s => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 7; };
   function casa() {
     if (tablero === 'nueva' && !desdeTema) cargar.guardada = { piezas, hilos, libre, noticia, rellenos };
+    const conservar = casaL && casaL.toco && document.body.classList.contains('en-casa') ? { x: casaL.x, y: casaL.y, k: casaL.k } : null;
     limpiaMesa(); tablero = 'inicio'; temaAct = null; desdeTema = false; document.body.className = 'en-inicio en-casa'; meta(); avisoSinIA();
     $('#temaV').hidden = true; const I = $('#inicio'); I.hidden = false;
-    const mis = temas.filter(t => !t.ejemplo), bo = bolsillo(), ord = mis.slice().sort((a, b) => b.actualizado.localeCompare(a.actualizado));
-    const prog = t => `<span class="prog" aria-hidden="true">${secsDe(t).map(([k]) => `<i class="${t.bloques.some(x => x.sec === k) ? 'on' : ''}"></i>`).join('')}</span>`;
-    const encajan = t => bo.filter(r => encaja(r) === t && !t.fuentes.includes(r.id)).length;
-    const tarjeta = (t, i) => {
-      const ft = (t.bloques.find(x => x.foto) || {}).foto || (t.hilo.find(h => h.foto) || {}).foto, n = encajan(t), c = cubiertas(t), tot = secsDe(t).length, ult = t.hilo.slice().reverse().find(h => h.q);
-      const nTxt = n ? `<span class="tc-n">${IC.encaja}<b>${n} ${n === 1 ? 'recorte' : 'recortes'}</b>${i === 0 ? ' de tu bolsillo' : ''} ${n === 1 ? 'encaja' : 'encajan'}</span>` : '';
-      const m = `<span class="tc-m">${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}${hace(t.actualizado) ? (i === 0 ? ', actualizado ' : ', ') + hace(t.actualizado) : ''}</span>`;
-      if (i === 0) return `<button class="tc grande${ft ? '' : ' sinfoto'}" data-tema="${t.id}">${ft ? phHTML(ft, '') : ''}<span class="tc-in">${m}<span class="tc-t">${esc(t.titulo || 'Sin título')}</span>${ult ? `<span class="tc-sigue">Lo dejaste preguntando <em>${esc(ult.q.replace(/^¿|\?$/g, '').replace(/^./, x => x.toLowerCase()))}.</em></span>` : ''}<span class="tc-pie"><span class="tc-p">${prog(t)}${c} de ${tot} apartados</span>${nTxt}</span></span></button>`;
-      return `<button class="tc fila" data-tema="${t.id}">${ft ? phHTML(ft, '') : '<span class="ph vacia"></span>'}<span class="tc-in">${m}<span class="tc-t">${esc(t.titulo || 'Sin título')}</span><span class="tc-p">${prog(t)}${c} de ${tot}</span>${nTxt}</span></button>`;
-    };
+    const fecha = t => String(t.actualizado || t.creado || '');
+    const mis = temas.filter(t => !t.ejemplo), bo = bolsillo(), ord = mis.slice().sort((a, b) => fecha(b).localeCompare(fecha(a)));
+    const encajanDe = t => bo.filter(r => encaja(r) === t && !(t.fuentes || []).includes(r.id));
+    const fotoT = t => ((t.bloques || []).find(x => x.foto) || {}).foto || ((t.hilo || []).find(h => h.foto) || {}).foto;
+    const m = movil;
+    // ---- islas: el último tema en grande, el resto alrededor; sin temas, el ejemplo y dos propuestas ----
+    const islas = [];
+    ord.forEach((t, i) => islas.push({ tipo: 'tema', t, r: i === 0 ? 150 : i < 4 ? 112 : i < 9 ? 92 : 80 }));
+    islas.push({ tipo: 'ejemplo', r: mis.length ? 80 : 150 });
+    if (!mis.length) { islas.push({ tipo: 'sug', q: 'Qué está pasando con la vivienda en Madrid', modo: 'noticia', t1: 'Infórmate de algo', t2: 'Por ejemplo, la vivienda en Madrid', r: 100 }); islas.push({ tipo: 'sug', q: 'Historia del Arte: el Barroco', modo: 'estudio', t1: 'Prepara una asignatura', t2: 'Por ejemplo, el Barroco', r: 100 }); }
+    islas.forEach((s, i) => { const a = i * 2.39996 + .9, d = i ? 240 + 130 * Math.sqrt(i) : 0; s.x = Math.cos(a) * d * (m ? .8 : 1.05); s.y = Math.sin(a) * d * (m ? 1.3 : .9); });
+    // huella de cada isla: el disco y su rótulo debajo; se separan hasta no pisarse
+    islas.forEach((s, i) => { const lab = ((s.r >= 150 ? 120 : 80) + ((i === 0 && s.tipo === 'tema' && (s.t.hilo || []).some(h => h.q)) || (s.tipo === 'ejemplo' && !mis.length) ? 70 : 0)) * (m ? 1.45 : 1.4); s.hw = Math.max(s.r + 26, m ? 178 : 205); s.up = s.r + 34; s.dn = s.r + 36 + lab; });
+    for (let it = 0; it < 200; it++) { let mov = false; for (let i = 0; i < islas.length; i++) for (let j = i + 1; j < islas.length; j++) {
+      const A = islas[i], B = islas[j], ox = (A.hw + B.hw) - Math.abs(B.x - A.x), oy = B.y >= A.y ? (A.dn + B.up) - (B.y - A.y) : (B.dn + A.up) - (A.y - B.y);
+      if (ox > 0 && oy > 0) { mov = true; const porX = ox < oy * 1.2, sg = porX ? Math.sign(B.x - A.x || 1) : Math.sign(B.y - A.y || 1), d = (porX ? ox : oy) / 2 + 1; if (i) { if (porX) { A.x -= sg * d; B.x += sg * d; } else { A.y -= sg * d; B.y += sg * d; } } else { if (porX) B.x += sg * d * 2; else B.y += sg * d * 2; } } }
+      if (!mov) break; }
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    islas.forEach(s => { x1 = Math.min(x1, s.x - s.hw); y1 = Math.min(y1, s.y - s.up); x2 = Math.max(x2, s.x + s.hw); y2 = Math.max(y2, s.y + s.dn); });
+    // ---- el bolsillo: a la izquierda en escritorio, debajo en el móvil ----
+    const RW = 300, RH = 172, verRec = bo.slice(0, 5);
+    const nR = Math.max(1, verRec.length), cxI = (x1 + x2) / 2, by0 = y2 + 150;
+    const bx = m ? cxI - RW / 2 : cxI - (nR * (RW + 20) - 20) / 2;
+    const posRec = verRec.map((r, i) => ({ r, x: m ? bx : bx + i * (RW + 20), y: m ? by0 + i * (RH + 16) : by0 }));
     const icDe = r => /x\.com|twitter|instagram|threads|bsky|facebook|tiktok/i.test(r.url || '') ? IC.post : r.img ? IC.foto : IC.web;
-    const recorte = r => { const t = encaja(r); return `<li class="cb"><span class="cb-ic">${icDe(r)}</span><div><span class="cb-de"><b>${esc(redDe(r) || r.de || 'Recorte')}</b>${hace(r.cuando)}</span><p class="cita">${esc((r.titulo || r.t || '').slice(0, 220))}</p><div class="cb-acc">${t ? `<button class="b peq" data-llevar="${esc(r.id)}" data-a="${t.id}">${IC.llevar}Llevar a «${esc((t.titulo || 'tema').slice(0, 28))}»</button>` : ''}<button class="b peq quiet" data-nuevo-de="${esc(r.id)}">${IC.nuevo}Tema nuevo</button></div></div></li>`; };
-    I.innerHTML = `<div class="casa c2">
-<section class="hero"><h1 class="lema"><span class="lema-1">Otra manera de informarte.</span><span class="lema-2"><i aria-hidden="true"></i>Tu manera de informarte.</span></h1>
+    const islaDe = t => islas.find(s => s.t === t);
+    let hilosSVG = '';
+    posRec.forEach(p => { const t = encaja(p.r), s = t && islaDe(t); if (!s) return; const ax = p.x + RW / 2, ay = p.y, bx2 = s.x + s.r * .35, by2 = s.y + s.r * .9, cx = (ax + bx2) / 2 + 60, cy = (ay + by2) / 2; hilosSVG += `<path d="M${ax},${ay} Q${cx},${cy} ${bx2},${by2}"/>`; });
+    const recHTML = p => { const r = p.r, t = encaja(r); return `<div class="rec3" style="left:${p.x}px;top:${p.y}px;width:${RW}px;height:${RH}px"><span class="rec3-de"><span class="rec3-ic">${icDe(r)}</span><b>${esc(redDe(r) || r.de || 'Recorte')}</b><span>${hace(r.cuando)}</span></span><p class="cita">${esc((r.titulo || r.t || '').slice(0, 170))}</p><span class="rec3-acc">${t ? `<button class="b peq" data-llevar="${esc(r.id)}" data-a="${t.id}">${IC.llevar}Llevar a «${esc((t.titulo || 'tema').slice(0, 22))}»</button>` : ''}<button class="b peq quiet" data-nuevo-de="${esc(r.id)}">${IC.nuevo}Tema nuevo</button></span></div>`; };
+    const bolCab = `<div class="bol3-cab" style="left:${m ? bx + RW / 2 : cxI}px;top:${by0 - 24}px"><b>Tu bolsillo</b><span>${bo.length ? `${bo.length} ${bo.length === 1 ? 'recorte' : 'recortes'} por llevar` : 'Vacío por ahora'}</span>${bo.length > 5 ? `<button class="b peq quiet" data-verbol>Ver los ${bo.length}</button>` : ''}</div>`;
+    const bolVacio = `<div class="rec3 vacio" style="left:${bx}px;top:${by0}px;width:${RW}px;height:${RH}px"><b>Aquí cae lo que te llevas mientras lees</b><p class="cita">Un hilo de X, un artículo de El País, un post de Instagram. Luego lo llevas al tema donde encaja.</p><span class="rec3-acc"><a class="b peq" href="../extension/andalso-extension.zip" download>Añadir a Chrome</a><button class="b peq quiet" data-verbol>Otras formas</button></span></div>`;
+    // ---- una isla ----
+    const anillo = (c, tot) => `<svg class="isla-anillo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" class="f"/><circle cx="50" cy="50" r="48" pathLength="100" class="a" stroke-dasharray="${Math.round(100 * c / Math.max(1, tot))} 100"/></svg>`;
+    const islaHTML = (s, i) => {
+      let datos, disco, nm, enc = '', sigue = '', cls = 'isla', anil = '';
+      if (s.tipo === 'tema') {
+        const t = s.t, ft = fotoT(t) || fotoDe(t.titulo), c = cubiertas(t), tot = secsDe(t).length, n = encajanDe(t).length, ult = (t.hilo || []).slice().reverse().find(h => h.q);
+        datos = `data-tema="${t.id}" aria-label="Abrir «${esc(t.titulo || 'Sin título')}»"`; disco = `<span class="isla-ini">${esc((t.titulo || '?').trim().charAt(0).toUpperCase())}</span>` + (ft ? phHTML(ft, '') : '');
+        nm = `<b>${esc(t.titulo || 'Sin título')}</b><span>${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}${hace(fecha(t)) ? ', ' + hace(fecha(t)) : ''}</span><span class="isla-prog">${c} de ${tot} apartados</span>`;
+        anil = anillo(c, tot); if (n) enc = `<span class="isla-enc"><b>${n}</b> ${n === 1 ? 'recorte encaja' : 'recortes encajan'}</span>`;
+        if (i === 0 && ult) sigue = `<span class="isla-sigue">Lo dejaste preguntando <em>${esc(ult.q.replace(/^¿|\?$/g, '').replace(/^./, x => x.toLowerCase()))}</em></span>`;
+        if (i >= 6) cls += ' menor'; if (s.r >= 150) cls += ' mayor';
+      } else if (s.tipo === 'ejemplo') {
+        datos = 'data-ejemplo aria-label="Abrir el tema de ejemplo: el apagón del 28 de abril"'; disco = phHTML('portada', ''); cls += ' ej' + (s.r >= 150 ? ' mayor' : '');
+        nm = `<b>El apagón del 28 de abril</b><span>Tema de ejemplo</span>`; anil = anillo(4, 5);
+        if (!mis.length) sigue = `<span class="isla-sigue">Un tema ya trabajado. <em>Ábrelo y mira cómo se compone.</em></span>`;
+      } else {
+        datos = `data-sug="${esc(s.q)}" data-modo="${s.modo}"`; disco = `<span class="isla-ini">${s.modo === 'estudio' ? IC.estudio : IC.web}</span>`; cls += ' sug';
+        nm = `<b>${s.t1}</b><span>${s.t2}</span>`;
+      }
+      return `<button class="${cls}" ${datos} style="left:${s.x - s.r}px;top:${s.y - s.r}px;width:${s.r * 2}px;height:${s.r * 2}px;--sc:var(--s${tonoDe(s.t ? s.t.id : s.tipo)})"><span class="isla-halo" aria-hidden="true"></span><span class="isla-disco">${disco}</span>${anil}${enc}<span class="isla-nm">${nm}${sigue}</span></button>`;
+    };
+    // ---- el siguiente paso ----
+    let sig;
+    const conRec = ord.find(t => encajanDe(t).length);
+    if (conRec) { const n = encajanDe(conRec).length; sig = { txt: `${n} ${n === 1 ? 'recorte de tu bolsillo encaja' : 'recortes de tu bolsillo encajan'} en «${conRec.titulo || 'tu tema'}»`, sub: 'Llévalos y sigue componiendo', fn: () => vuelaA(islaDe(conRec), () => abreTema(conRec.id)) }; }
+    else if (ord[0]) { const t = ord[0], ult = (t.hilo || []).slice().reverse().find(h => h.q), falta = secsDe(t).length - cubiertas(t); sig = { txt: `Sigue con «${t.titulo || 'tu tema'}»`, sub: ult ? `Lo dejaste en: ${ult.q}` : falta > 0 ? `Le ${falta === 1 ? 'falta 1 apartado' : 'faltan ' + falta + ' apartados'} por investigar` : 'Pregunta qué falta por saber', fn: () => vuelaA(islaDe(t), () => abreTema(t.id)) }; }
+    else sig = { txt: 'Mira un tema ya compuesto', sub: 'El apagón del 28 de abril: qué pasó, por qué y quién dice qué', fn: () => vuelaA(islas.find(s => s.tipo === 'ejemplo'), abreEjemplo) };
+    I.innerHTML = `<div class="c3">
+<div class="c3-vp" id="c3vp"><div class="c3-stage" id="c3st"><svg class="c3-hilos" aria-hidden="true"><g transform="translate(5000 5000)">${hilosSVG}</g></svg>${bolCab}${verRec.length ? posRec.map(recHTML).join('') : bolVacio}${islas.map(islaHTML).join('')}</div></div>
+<section class="c3-capa" aria-label="Abrir un tema">
+<h1 class="lema"><span class="lema-1">Otra manera de informarte.</span><span class="lema-2"><i aria-hidden="true"></i>Tu manera de informarte.</span></h1>
 <p class="lema-sub">Guarda lo que lees en cualquier sitio, ábrelo como un tema y ve componiéndolo con ayuda de la IA, a tu ritmo.</p>
-<form class="arranque" id="fnt"><label class="ar-caja"><span class="sr">Escribe lo que te interesa</span><textarea id="ntq" rows="2" placeholder="Escribe lo que te interesa: el apagón, la ley de vivienda, el Barroco…"></textarea></label>
+<form class="arranque" id="fnt"><label class="ar-caja"><span class="sr">Escribe lo que te interesa</span><textarea id="ntq" rows="${m ? 1 : 2}" placeholder="Escribe lo que te interesa${m ? '' : ': el apagón, la ley de vivienda, el Barroco…'}"></textarea></label>
 <div class="ar-pie"><div class="seg" role="radiogroup" aria-label="Para qué"><label><input type="radio" name="modo" value="noticia" checked>Informarme</label><label><input type="radio" name="modo" value="estudio">Estudiar</label></div><p class="modo-ayuda" id="modoAyuda" aria-live="polite">${AYUDA_MODO.noticia}</p><button class="b dark" type="submit">Abrir tema</button></div></form>
-${mis.length ? `<p class="ar-mas">También puedes pegar un enlace o el texto de un post.</p>` : `<p class="ar-mas">Por ejemplo: <button type="button" data-sug="La ley de vivienda">la ley de vivienda</button>, <button type="button" data-sug="Por qué sube el precio del aceite de oliva">por qué sube el aceite</button> o <button type="button" data-sug="Historia del Arte: el Barroco" data-modo="estudio">el Barroco para un examen</button>.</p>`}
-${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <button type="button" data-activaia2>Activar con tu invitación</button></p>`}</section>
-<section class="temas-l"><div class="sec-cab"><h2>${mis.length ? 'Tus temas' : 'Empieza por aquí'}</h2></div>
-${mis.length ? `<div class="tl${ord.length === 1 ? ' uno' : ''}">${ord.slice(0, 5).map(tarjeta).join('')}</div>` : `<div class="tl"><button class="tc grande" id="verej">${phHTML('portada', '')}<span class="tc-in"><span class="eti">Tema de ejemplo</span><span class="tc-t">El apagón del 28 de abril</span><span class="tc-sigue">Un tema ya trabajado: qué pasó, por qué, quién dice qué y qué cambia. <em>Ábrelo y mira cómo se compone.</em></span></span></button>
-<div class="empieza"><button data-sug="Qué está pasando con la vivienda en Madrid"><span class="k">${IC.web}</span><span><b>Infórmate de algo</b><span>Por ejemplo, la vivienda en Madrid</span></span></button><button data-sug="Historia del Arte: el Barroco" data-modo="estudio"><span class="k">${IC.estudio}</span><span><b>Prepara una asignatura</b><span>Por ejemplo, el Barroco</span></span></button></div></div>`}
-${mis.length ? `<p class="ar-mas"><button type="button" id="verej">Ver el tema de ejemplo del apagón</button></p>` : ''}</section>
-<section class="casa-bol" id="bolsillo"><div class="sec-cab"><h2>Tu bolsillo</h2>${bo.length > 5 ? `<button data-verbol>Ver los ${bo.length}</button>` : ''}</div>
-${bo.length ? `<ul class="cb-l">${bo.slice(0, 5).map(recorte).join('')}</ul>` : `<div class="bol-vacio"><b>Aquí cae lo que te llevas mientras lees</b><span>Un hilo de X, un artículo de El País, un post de Instagram. Luego lo llevas al tema donde encaja.</span></div>`}</section>
-<aside class="captura"><h2>Guarda en dos clics</h2><div class="demo">La red no pudo absorber <span class="sel">las oscilaciones de tensión registradas en el sur</span> minutos antes del corte.<span class="btn">${IC.bol}Al bolsillo</span></div><p>Selecciona un texto en cualquier web y pulsa el botón de andalso. En el móvil, usa Compartir.</p><div class="capt-l"><a href="../extension/andalso-extension.zip" download>Añadir a Chrome</a><button type="button" data-verbol>Otras formas</button></div></aside>
+${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <button type="button" data-activaia2>Activar con tu invitación</button></p>`}
+<button class="c3-sig" id="c3sig" type="button"><span class="c3-sig-k" aria-hidden="true">${IC.llevar}</span><span><b>${esc(sig.txt)}</b><span>${esc(sig.sub)}</span></span></button>
+<p class="c3-capt">Guarda en dos clics desde cualquier web: <a href="../extension/andalso-extension.zip" download>añadir a Chrome</a> o <button type="button" data-verbol>otras formas</button>.</p>
+</section>
+<div class="c3-zoom"><button type="button" id="c3mas" aria-label="Acercar">+</button><button type="button" id="c3menos" aria-label="Alejar">−</button><button type="button" id="c3enc" class="enc">Encajar</button></div>
 </div>`;
     pinta();
+    const vp = $('#c3vp'), st = $('#c3st');
+    const L = casaL = lienzoCasa(vp, st, { onTap });
+    const caja = { x: Math.min(x1, bx) - 20, y: y1 - 20, w: 0, h: 0 }; caja.w = Math.max(x2, m ? bx + RW : bx + nR * (RW + 20)) + 20 - caja.x; caja.h = (m ? by0 + nR * (RH + 16) : by0 + RH) + 20 - caja.y;
+    const huecos = () => { const c = I.querySelector('.c3-capa'); if (m) return { offT: c.offsetHeight + 8, offB: 70, pad: 18 }; return { offL: c.offsetLeft + c.offsetWidth + 10, pad: 40 }; };
+    const cajaM = { x: x1 - 10, y: y1 - 10, w: x2 - x1 + 20, h: y2 - y1 + 140 };
+    const encaja0 = d => L.focus(m ? cajaM : caja, Object.assign(huecos(), { maxK: 1.1, d }));
+    function vuelaA(s, fn) { if (!s) return fn(); const h = huecos(); I.querySelector('.c3').classList.add('viaja'); L.focus({ x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }, { pad: 10, maxK: 2.6, d: 520 }); setTimeout(fn, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 470); }
+    function onTap(t, tactil) {
+      if (!t || !t.closest) return;
+      const a = t.closest('a[href]'); if (a) { if (tactil) location.href = a.href; return; }
+      const b = t.closest('button'); if (!b) return;
+      if (b.dataset.tema) return vuelaA(islas.find(s => s.t && s.t.id === b.dataset.tema), () => abreTema(b.dataset.tema));
+      if (b.hasAttribute('data-ejemplo')) return vuelaA(islas.find(s => s.tipo === 'ejemplo'), abreEjemplo);
+      if (b.dataset.sug) return vuelaA(islas.find(s => s.q === b.dataset.sug), () => nuevoTema(b.dataset.sug, b.dataset.modo || 'noticia'));
+      if (b.dataset.llevar) return llevaRecorte(b.dataset.llevar, b.dataset.a);
+      if (b.dataset.nuevoDe !== undefined) { const r = rec(b.dataset.nuevoDe); if (!r) return; const nt = nuevoTema(r.titulo || (r.t || '').slice(0, 80), 'noticia', true); nt.fuentes.push(r.id); llevaRecorte(r.id, nt.id); return; }
+      if (b.hasAttribute('data-verbol')) return abreBolsillo();
+    }
+    if (conservar) { L.set(conservar.x, conservar.y, conservar.k); L.toco = true; } else encaja0(0);
+    $('#c3mas').onclick = () => { const W = vp.clientWidth / 2, H = vp.clientHeight / 2, k = Math.min(2.6, L.k * 1.5); L.toco = true; L.animate(W - (W - L.x) * k / L.k, H - (H - L.y) * k / L.k, k, 300); };
+    $('#c3menos').onclick = () => { const W = vp.clientWidth / 2, H = vp.clientHeight / 2, k = Math.max(.2, L.k / 1.5); L.toco = true; L.animate(W - (W - L.x) * k / L.k, H - (H - L.y) * k / L.k, k, 300); };
+    $('#c3enc').onclick = () => { L.toco = false; encaja0(500); };
+    $('#c3sig').onclick = sig.fn;
+    vp.addEventListener('focusin', e => { const b = e.target.closest('.isla,.rec3'); if (!b) return; const r = { x: parseFloat(b.style.left), y: parseFloat(b.style.top), w: b.offsetWidth, h: b.offsetHeight }; const W = vp.clientWidth, H = vp.clientHeight, sx = L.x + (r.x + r.w / 2) * L.k, sy = L.y + (r.y + r.h / 2) * L.k; if (sx < 60 || sx > W - 60 || sy < 60 || sy > H - 60) L.animate(L.x + W / 2 - sx, L.y + H / 2 - sy, L.k, 360); });
     const ay = $('#modoAyuda'); I.querySelectorAll('input[name=modo]').forEach(x => x.onchange = () => { ay.textContent = AYUDA_MODO[x.value]; });
     $('#fnt').onsubmit = e => { e.preventDefault(); const q = $('#ntq').value.trim(); if (!q) { $('#ntq').focus(); return; } nuevoTema(q, I.querySelector('input[name=modo]:checked').value); };
     $('#ntq').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#fnt').requestSubmit(); } };
-    I.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => nuevoTema(b.dataset.sug, b.dataset.modo || 'noticia'));
-    I.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => abreTema(b.dataset.tema));
-    I.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
-    I.querySelectorAll('[data-nuevo-de]').forEach(b => b.onclick = () => { const r = rec(b.dataset.nuevoDe); if (!r) return; const t = nuevoTema(r.titulo || (r.t || '').slice(0, 80), 'noticia', true); t.fuentes.push(r.id); llevaRecorte(r.id, t.id); });
-    I.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
+    I.querySelectorAll('.c3-capa [data-verbol]').forEach(b => b.onclick = abreBolsillo);
     const ai = I.querySelector('[data-activaia2]'); if (ai) ai.onclick = () => activaIA();
-    const ej = $('#verej'); if (ej) ej.onclick = abreEjemplo;
+    casaCam = encaja0;
     history.replaceState(null, '', location.pathname);
   }
+  addEventListener('resize', () => { if (casaL && casaCam && document.body.classList.contains('en-casa') && !casaL.toco) casaCam(0); });
   // ---------- tema de ejemplo: el apagón, ya compuesto, con las vistas nuevas ----------
   function temaEjemplo() {
     const B = (id, sec, fecha, titulo, texto, foto, fuentes, rel) => ({ id, sec, fecha, titulo, texto, foto: foto ? fotoDe(foto) : null, puntos: [], fuentes: fuentes.map(([t, u]) => ({ t, u })), cuando: new Date().toISOString(), de: 'ejemplo', rel: rel || [] });
@@ -4108,7 +4359,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
 <header class="tv-cab${fotoT ? ' cf' : ''}">${fotoT ? phHTML(fotoT, '') : ''}<div class="tv-cab-in"><span class="tv-m">${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}<span>${t.bloques.length} ${t.bloques.length === 1 ? 'pieza' : 'piezas'}</span><span>${c} de ${secs.length} apartados</span></span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div></header>
 <div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
 ${ver}
-${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
+${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}" style="--sc:var(--s${Math.max(0, secs.findIndex(x => x[0] === k)) % 7})"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
 ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
 </div>`;
     const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>${dash && t.bloques.some(b => b.id === h.anadido) ? ` <button class="lnk" data-vermapa="${h.anadido}">Ver en el mapa</button>` : ''}` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir ${dash ? 'al mapa' : 'a'} «${esc((secs.find(s => s[0] === secDef(t, h)) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
