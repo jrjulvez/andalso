@@ -1140,6 +1140,27 @@ textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96p
 .isla.levantada{z-index:5;cursor:grabbing;transition:none}
 .isla.levantada .isla-disco{transform:scale(1.04);box-shadow:0 30px 60px -24px rgba(20,26,38,.55);transition:transform .18s var(--ease-out),box-shadow .18s}
 @media (max-width:760px){body.en-casa .toast{bottom:calc(104px + env(safe-area-inset-bottom))}}
+.tv-tabs .tv-cierra{flex:none!important;width:40px;min-height:40px;padding:0!important;display:grid;place-items:center;color:var(--grey);border-radius:var(--r-s,8px)}
+.tv-tabs .tv-cierra svg,.tv-abre svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tv-tabs .tv-cierra:hover{background:rgba(20,26,38,.07);color:var(--ink)}
+.tv-abre{position:absolute;top:14px;right:14px;z-index:25;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border:1px solid var(--line-2,#C3CAD5);border-radius:999px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 10px 24px -14px rgba(20,26,38,.5);animation:entraV .24s ease-out}
+.tv-abre[hidden]{display:none}
+.tv-abre:hover{border-color:var(--ink)}
+.tv.dx-ancho.dx-chat>.tv-inv{animation:entraPan .3s var(--ease-out,ease-out)}
+@keyframes entraPan{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.tv-r.cargando{flex-wrap:wrap}
+.tv-r.cargando .tv-est{flex:1;min-width:0}
+.tv-de{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tv-de:empty{display:none}
+.tv-de i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--grey);background:rgba(20,26,38,.06);border-radius:999px;padding:3px 9px;animation:entraV .3s ease-out}
+.cta-cupo{font-size:14.5px;background:rgba(20,26,38,.05);border-radius:var(--r-m,10px);padding:10px 12px}
+.cta-cupo:empty{display:none}
+.cta-borra{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.cta-borra summary{cursor:pointer;font-size:14px;color:#8C3A28;font-weight:600}
+.b.peligro{background:#8C3A28;color:#fff;border-color:#8C3A28}
+.cta-captcha{min-height:65px}
+#velo{position:absolute;inset:0;background:rgba(20,26,38,.28);z-index:14;opacity:0;pointer-events:none;transition:opacity .28s ease}
+#velo.on{opacity:1;pointer-events:auto}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -1880,6 +1901,7 @@ textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96p
       <div class="inicio" id="inicio" hidden></div>
       <div class="portada-v" id="portadaV" hidden></div>
       <div class="tema-v" id="temaV" hidden></div>
+      <div id="velo" aria-hidden="true"></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
     <nav class="mtabs" aria-label="Cómo ver tu mesa">
@@ -2403,7 +2425,8 @@ function ideasDe(id) {
   const b = pieza(id), A = T.analisis || {}, out = [];
   (A.explorar || []).filter(e => e.a === id || e.b === id).forEach(e => out.push({ etq: 'Relaciona', q: e.q }));
   (A.faltan || []).filter(f => f.entre && f.entre.includes(id)).forEach(f => out.push({ etq: 'Falta', q: f.q }));
-  if (b) { out.push({ etq: 'Profundiza', q: 'Profundiza en: ' + b.titulo }); out.push({ etq: 'Contrasta', q: `¿Hay otra versión o datos que contradigan «${b.titulo}»?` }); }
+  const ETQ = { profundiza: 'Profundiza', relaciona: 'Relaciona', contrasta: 'Contrasta', amplia: 'Amplía' };
+  ((A.porPieza || {})[id] || []).forEach(x => out.unshift({ etq: ETQ[x.tipo] || 'Sigue', q: x.q })); // preguntas de la IA para esta pieza, nunca plantillas
   return out;
 }
 function abreFicha(id) {
@@ -2420,7 +2443,7 @@ function abreFicha(id) {
 <div class="fi-marcas" role="group" aria-label="Marcar">${[['imp', '★ Importante'], ['duda', '? Dudosa'], ['desc', 'Descartada']].map(([m, t]) => `<button data-marca="${m}" aria-pressed="${b.marca === m}">${t}</button>`).join('')}</div>
 <h3>Se relaciona con</h3><div class="fi-rel">${relH || notasH ? relH + notasH : '<span style="font-size:13.5px;color:var(--grey)">Aún con nada. Arrastra su asa hasta otra pieza.</span>'}${propH}</div>
 <div class="fi-acc"><button class="b" data-relaciona>Relacionar con otra…</button><button class="b" data-nnota>Nota unida</button></div>
-<h3>Sigue por aquí</h3><div class="fi-preg">${ideasDe(id).slice(0, 4).map(x => `<button class="chip" data-q="${esc(x.q)}"><i>${esc(x.etq)}</i>${esc(x.q)}</button>`).join('')}</div>
+${ideasDe(id).length ? `<h3>Sigue por aquí</h3><div class="fi-preg">${ideasDe(id).slice(0, 4).map(x => `<button class="chip" data-q="${esc(x.q)}"><i>${esc(x.etq)}</i>${esc(x.q)}</button>`).join('')}</div>` : ''}
 ${(b.fuentes || []).length ? `<p class="fi-fuentes">Fuentes: ${b.fuentes.map(f => `<a href="${esc(f.u || f[1])}" target="_blank" rel="noopener">${esc(f.t || f[0])}</a>`).join(', ')}</p>` : ''}</div>`;
     F.querySelector('[data-fsec]').onchange = e => { paso(); b.sec = e.target.value; guarda(); repinta(); abreFicha(id); };
     F.querySelectorAll('[data-marca]').forEach(x => x.onclick = () => { marca([id], x.dataset.marca); abreFicha(id); });
@@ -2790,7 +2813,7 @@ function arrastraFantasma(el, o) {
 /* ---------- «Sigue por aquí» ---------- */
 function ideasTema() {
   const out = [], A = T.analisis || {};
-  huecos().forEach(h => out.push({ etq: 'Hueco', txt: `${h.n}: ${h.q}`, q: h.q + ` (${T.titulo})`, ctx: { hueco: h.k }, cls: 'fluo' }));
+  if (T.secciones) huecos().forEach(h => out.push({ etq: 'Hueco', txt: `${h.n}: ${h.q}`, q: h.q, ctx: { hueco: h.k }, cls: 'fluo' })); // solo apartados propios del tema
   const props = aristas().filter(r => r.clase === 'prop');
   if (props.length && vista === 'cx') out.push({ etq: 'La IA propone', txt: `${props.length} ${props.length === 1 ? 'relación' : 'relaciones'} por revisar`, fn: () => { const r = props[0]; enfoca(r.a); } });
   (A.faltan || []).forEach(f => out.push({ etq: 'Falta', q: f.q, ctx: { cerca: f.entre && f.entre[0] } }));
@@ -3705,7 +3728,7 @@ ${tablero === 'apagon' ? '<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el ce
 
   // ---------- panel: detalle de una pieza o componer tu noticia ----------
   function abrePanel(tipo) { panel = tipo; const el = $('#panel'); el.innerHTML = tipo === 'comp' ? compHTML() : detHTML(); el.classList.add('abierto'); bindPanel(); pinta(); ajusta(); }
-  function cierraPanel() { panel = null; sel = null; $('#panel').classList.remove('abierto'); document.querySelectorAll('.pin.sel').forEach(e => e.classList.remove('sel')); ajusta(); }
+  function cierraPanel() { const vl = $('#velo'); if (vl) vl.classList.remove('on'); panel = null; sel = null; $('#panel').classList.remove('abierto'); document.querySelectorAll('.pin.sel').forEach(e => e.classList.remove('sel')); ajusta(); }
   function detHTML() {
     const p = piezas[sel], con = hilos.filter(h => h[0] === sel || h[1] === sel);
     return `<div class="cab"><h2>Pieza</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo">
@@ -3806,10 +3829,15 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   // Cuenta: correo y contraseña. El servidor devuelve un token que se guarda como el código (aa_codigo):
   // con él se activan la IA, el bolsillo y la sincronización de temas. La invitación sigue valiendo.
   const correo = () => { try { return localStorage.getItem('aa_email') || ''; } catch (e) { return ''; } };
+  // Captcha de Cloudflare Turnstile en el alta: pon aquí la clave pública del sitio (y TURNSTILE_SECRET en el Worker) para activarlo.
+  const TURNSTILE_SITEKEY = '';
+  function captcha(el) { if (!TURNSTILE_SITEKEY || !el) return; const pinta = () => window.turnstile && window.turnstile.render(el, { sitekey: TURNSTILE_SITEKEY, language: 'es' }); if (window.turnstile) pinta(); else { const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.onload = pinta; document.head.appendChild(sc); } }
   function activaIA(despues, modo) {
     panel = 'ia'; const P = $('#panel');
     if (conIA() && !modo) {
-      P.innerHTML = `<div class="cab"><h2>Tu cuenta</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo cta"><p>${correo() ? `Has entrado como <b>${esc(correo())}</b>.` : 'Estás usando and also con una invitación.'} Tus temas y tu bolsillo se guardan en tu cuenta y te siguen a cualquier dispositivo.</p><button class="b" type="button" id="csalir">Salir de este dispositivo</button><p class="cta-pie">Al salir se borran de este navegador tus temas; siguen guardados en tu cuenta.</p></div>`;
+      P.innerHTML = `<div class="cab"><h2>Tu cuenta</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo cta"><p>${correo() ? `Has entrado como <b>${esc(correo())}</b>.` : 'Estás usando and also con una invitación.'} Tus temas y tu bolsillo se guardan en tu cuenta y te siguen a cualquier dispositivo.</p><p class="cta-cupo" id="ccupo"></p><button class="b" type="button" id="csalir">Salir de este dispositivo</button><p class="cta-pie">Al salir se borran de este navegador tus temas; siguen guardados en tu cuenta.</p>${correo() ? `<details class="cta-borra"><summary>Borrar mi cuenta</summary><p>Se borran para siempre tu cuenta, tus temas y tu bolsillo. Escribe tu contraseña para confirmarlo.</p><form id="fborra" class="cta-f"><input id="cborra" class="campo" type="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Tu contraseña" required><p class="cta-err" id="cerrb" role="alert"></p><button class="b peligro" type="submit">Borrar mi cuenta para siempre</button></form></details>` : ''}</div>`;
+      fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }).then(r => r.json()).then(j => { const c = $('#ccupo'); if (c && j.cupo) c.innerHTML = `Hoy llevas <b>${j.usadas} de ${j.cupo}</b> preguntas a la IA. Componer, relacionar y guardar no tiene límite.`; }).catch(() => {});
+      const fb = $('#fborra'); if (fb) fb.onsubmit = async e => { e.preventDefault(); const er = $('#cerrb'); er.textContent = ''; try { const r = await fetch(API + '/cuenta/borrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: correo(), clave: $('#cborra').value }) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'No se ha podido borrar.'); ['aa_codigo', 'aa_email', 'aa_temas', 'aa_borrados', 'aa_islas'].forEach(k => { try { localStorage.removeItem(k); } catch (x) {} }); location.reload(); } catch (x) { er.textContent = x.message; } };
       P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel;
       $('#csalir').onclick = async () => { clearTimeout(subeT); await subeTemas(); if (porSubir.size && !confirm('Hay cambios que no se han podido guardar en tu cuenta. ¿Salir de todos modos?')) return; ['aa_codigo', 'aa_email', 'aa_temas', 'aa_borrados'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); location.reload(); };
       return;
@@ -3818,7 +3846,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
     P.innerHTML = `<div class="cab"><h2>${modo === 'invitacion' ? 'Usar una invitación' : alta ? 'Crea tu cuenta' : 'Entra en tu cuenta'}</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo cta">
 ${modo === 'invitacion' ? `<p>Pega el enlace de invitación (andalso.news/?c=…) o solo el código.</p><form id="fia" class="cta-f"><input id="cia" class="campo" aria-label="Enlace o código de invitación" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Usar invitación</button></form><p class="cta-pie"><button type="button" class="cta-l" data-cmodo="alta">Mejor, crear una cuenta</button></p>` :
 `<p>${alta ? 'Gratis. Guarda tus temas y tu bolsillo, úsalos en el móvil y en el ordenador, e investiga con la IA.' : 'Con el correo y la contraseña con los que te registraste.'}</p>
-<form id="fcta" class="cta-f"><label><span>Correo</span><input id="cmail" class="campo" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label><label><span>Contraseña${alta ? ' (8 caracteres o más)' : ''}</span><input id="cclave" class="campo" type="password" autocomplete="${alta ? 'new-password' : 'current-password'}" minlength="8" required></label><p class="cta-err" id="cerr" role="alert"></p><button class="b dark" type="submit">${alta ? 'Crear cuenta' : 'Entrar'}</button></form>
+<form id="fcta" class="cta-f"><label><span>Correo</span><input id="cmail" class="campo" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label><label><span>Contraseña${alta ? ' (8 caracteres o más)' : ''}</span><input id="cclave" class="campo" type="password" autocomplete="${alta ? 'new-password' : 'current-password'}" minlength="8" required></label>${alta && TURNSTILE_SITEKEY ? '<div id="ccaptcha" class="cta-captcha"></div>' : ''}<p class="cta-err" id="cerr" role="alert"></p><button class="b dark" type="submit">${alta ? 'Crear cuenta' : 'Entrar'}</button></form>
 <p class="cta-pie">${alta ? `¿Ya tienes cuenta? <button type="button" class="cta-l" data-cmodo="entrar">Entra</button>` : `¿Aún no tienes cuenta? <button type="button" class="cta-l" data-cmodo="alta">Créala</button>`} · <button type="button" class="cta-l" data-cmodo="invitacion">Tengo una invitación</button></p>
 ${alta ? '<p class="cta-pie">Solo usamos tu correo para tu cuenta. <a href="../privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</p>' : '<p class="cta-pie">¿Has olvidado la contraseña? Escríbenos a hola@andalso.news.</p>'}`}</div>`;
     P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel;
@@ -3829,11 +3857,11 @@ ${alta ? '<p class="cta-pie">Solo usamos tu correo para tu cuenta. <a href="../p
       $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } listo(c); };
       return;
     }
-    setTimeout(() => $('#cmail').focus(), 300);
+    setTimeout(() => $('#cmail').focus(), 300); captcha($('#ccaptcha'));
     $('#fcta').onsubmit = async e => {
       e.preventDefault(); const bt = e.target.querySelector('button[type=submit]'), er = $('#cerr'); er.textContent = ''; bt.disabled = true; bt.textContent = alta ? 'Creando…' : 'Entrando…';
       try {
-        const r = await fetch(API + (alta ? '/cuenta/alta' : '/cuenta/entrar'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: $('#cmail').value.trim(), clave: $('#cclave').value }) });
+        const r = await fetch(API + (alta ? '/cuenta/alta' : '/cuenta/entrar'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: $('#cmail').value.trim(), clave: $('#cclave').value, turnstile: (document.querySelector('#ccaptcha [name="cf-turnstile-response"]') || {}).value || '' }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.token) throw new Error((j.error && j.error.message) || 'No se ha podido. Prueba otra vez.');
         listo(j.token, j.email);
@@ -3847,9 +3875,21 @@ ${alta ? '<p class="cta-pie">Solo usamos tu correo para tu cuenta. <a href="../p
     el.innerHTML = `<span>Crea tu cuenta gratis para que la IA llene tu mesa y se guarde lo que compones.</span><button class="b fluo" data-activaia>Crear cuenta</button>`;
     el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
   }
-  async function pideIA(prompt, busquedas, maxTok, modelo) {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify(Object.assign({ model: modelo || 'claude-sonnet-5-5', max_tokens: maxTok || 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }] }, busquedas ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas }] } : {})) });
-    let j = null; try { j = await r.json(); } catch (e) {}
+  // Llamada a la IA. Con «alAvanzar» la respuesta llega por líneas (NDJSON): avisos de lo que va haciendo y, al final, el resultado.
+  async function pideIA(prompt, busquedas, maxTok, modelo, alAvanzar) {
+    const md = modelo || 'claude-sonnet-5-5', ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 120000);
+    const ws = md === 'claude-sonnet-5-5' ? 'web_search_20260209' : 'web_search_20250305';
+    let r, j = null;
+    try {
+      r = await fetch(API + '/', { method: 'POST', signal: ctl.signal, headers: Object.assign({ 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, alAvanzar ? { 'x-andalso-progreso': '1' } : {}), body: JSON.stringify(Object.assign({ model: md, max_tokens: maxTok || 8000, system: SISTEMA, messages: [{ role: 'user', content: prompt }] }, busquedas ? { tools: [{ type: ws, name: 'web_search', max_uses: busquedas }] } : {})) });
+      if (alAvanzar && r.ok && /ndjson/.test(r.headers.get('content-type') || '') && r.body) {
+        const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '', st = 200;
+        for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i;
+          while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i).trim(); resto = resto.slice(i + 1); if (!l) continue; let o; try { o = JSON.parse(l); } catch (e) { continue; } if (o.fin) { j = o.fin; st = o.status; } else { try { alAvanzar(o); } catch (e) {} } } }
+        r = { ok: st < 400, status: st };
+      } else { try { j = await r.json(); } catch (e) {} }
+    } catch (e) { throw new Error(e && e.name === 'AbortError' ? 'la IA ha tardado demasiado; prueba otra vez' : e.message); }
+    finally { clearTimeout(reloj); }
     if (!r.ok || !j || j.type === 'error' || j.error) throw new Error((j && (j.error && (j.error.message || j.error.type) || j.message)) || 'La IA no responde (' + r.status + ')');
     const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
     try { localStorage.setItem('aa_ultima_ia', JSON.stringify({ cuando: new Date().toISOString(), fin: j.stop_reason, txt: txt.slice(-6000) })); } catch (e) {}
@@ -4032,30 +4072,25 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
     { t: 'Almaraz: cerrar o prolongar', m: 'Energía · ayer', foto: 'almaraz', d: 'El calendario nuclear, otra vez sobre la mesa.' }
   ];
   // cinta: lo que se mueve (titulares de ejemplo; en real, de fuentes RSS de medios de todo el espectro)
-  const CINTA = [
-    { t: 'Nuevo informe europeo sobre el apagón del 28 de abril', tema: 'Energía', n: 6, mesa: 'apagon' },
-    { t: 'El Banco Central Europeo mantiene los tipos de interés', tema: 'Economía', n: 9 },
-    { t: 'La ley europea de IA entra en su fase más estricta', tema: 'Tecnología', n: 7 },
-    { t: 'Aviso por frío intenso en el interior peninsular', tema: 'Tiempo', n: 11 },
-    { t: 'Entra en vigor la nueva norma del alquiler de temporada', tema: 'Vivienda', n: 8 },
-    { t: 'Acuerdo en la cumbre del clima sobre financiación', tema: 'Clima', n: 5 }
-  ];
+  // La cinta «Ahora» solo enseña cosas reales de la persona: lo último que ha entrado en su bolsillo (3 días).
+  // Sin nada nuevo, no aparece. (Las novedades automáticas de cada tema llegarán aquí cuando existan.)
+  const CINTA = [];
+  const itemsCinta = () => bolsillo().filter(r => Date.now() - Date.parse(r.cuando || 0) < 3 * 864e5).slice(0, 6).map(r => ({ r, t: r.titulo || (r.t || '').slice(0, 120), tema: redDe(r) || r.de || 'Tu bolsillo', dest: encaja(r) }));
   let ci = 0, cpausa = false, cfuera = false;
-  function cintaHTML() {
-    const c = CINTA[ci];
-    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="Abrir esto como tema"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en ${c.n} medios</span>${c.mesa && tablero === 'apagon' ? '<span class="ci-con">Conecta con tu mesa</span>' : c.mesa ? '<span class="ci-con">Conecta con «El apagón»</span>' : ''}</button><button class="ci-cl" data-cclava>Abrir como tema</button><span class="ci-pag">${CINTA.map((x, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span><button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
+  function cintaHTML(c, n) {
+    return `<span class="ci-ya"><i></i>Ahora</span><button class="ci-t" data-cabre title="${c.dest ? 'Llevarlo a «' + esc(c.dest.titulo || 'tu tema') + '»' : 'Abrir esto como tema'}"><span class="ci-tema">${esc(c.tema)}</span>${esc(c.t)}<span class="ci-n">en tu bolsillo · ${hace(c.r.cuando)}</span>${c.dest ? `<span class="ci-con">Encaja en «${esc((c.dest.titulo || 'tu tema').slice(0, 28))}»</span>` : ''}</button><button class="ci-cl" data-cclava>${c.dest ? 'Llevar al tema' : 'Abrir como tema'}</button>${n > 1 ? `<span class="ci-pag">${Array.from({ length: n }, (_, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</span>` : ''}<button class="ci-x" data-cx aria-label="Ocultar la cinta">×</button>`;
   }
   function cinta() {
-    const el = $('#cinta'); if (!el) return; el.hidden = cfuera; if (cfuera) return;
-    el.innerHTML = cintaHTML(); el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
-    const c = CINTA[ci];
-    const abreC = () => { const ya = temas.find(t => !t.ejemplo && t.titulo && t.titulo.toLowerCase() === c.t.toLowerCase()); if (ya) abreTema(ya.id); else if (c.mesa) abreEjemplo(); else nuevoTema(c.t, 'noticia'); };
+    const el = $('#cinta'); if (!el) return; const L = itemsCinta(); el.hidden = cfuera || !L.length; document.body.classList.toggle('sin-cinta', el.hidden); if (el.hidden) return;
+    ci = ci % L.length; const c = L[ci];
+    el.innerHTML = cintaHTML(c, L.length); el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+    const abreC = () => { if (c.dest) llevaRecorte(c.r.id, c.dest.id); else { const t = nuevoTema((c.t || 'Tema nuevo').slice(0, 70), 'noticia', true); llevaRecorte(c.r.id, t.id); } };
     el.querySelector('[data-cabre]').onclick = abreC;
     el.querySelector('[data-cclava]').onclick = abreC;
     el.querySelector('[data-cx]').onclick = () => { cfuera = true; cinta(); toast('Cinta oculta. Vuelve a aparecer al recargar.'); };
     el.onmouseenter = () => cpausa = true; el.onmouseleave = () => cpausa = false;
   }
-  setInterval(() => { if (cpausa || cfuera || document.hidden) return; ci = (ci + 1) % CINTA.length; cinta(); }, 5200);
+  setInterval(() => { if (cpausa || cfuera || document.hidden) return; const n = itemsCinta().length; if (n < 2) return; ci = (ci + 1) % n; cinta(); }, 6500);
 
   // lo más visto: noticias que otros han compuesto y publicado (ejemplos)
   const COMPS = [
@@ -4097,6 +4132,7 @@ ${fuentes.length ? `<section class="pv-fuentes"><h2>Fuentes</h2><p>${fuentes.map
     pintaBolsillo();
   }
   function pintaBolsillo() {
+    if (typeof cinta === 'function') cinta();
     const n = bolsillo().length; document.querySelectorAll('.nbol').forEach(e => e.textContent = n);
     if (panel === 'bol') abreBolsillo();
     if (tablero === 'inicio' && !$('#inicio').hidden && !temaAct && document.body.classList.contains('en-casa')) casa();
@@ -4306,6 +4342,13 @@ ${bolsilloInicioHTML()}
   // ---------- la IA dentro de un tema ----------
   const limpiaTxt = v => typeof v === 'string' ? v.replace(/<\/?cite[^>]*>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : Array.isArray(v) ? v.map(limpiaTxt) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, limpiaTxt(x)])) : v;
   const fotoDe = q => { if (!q) return null; const k = 'ia_' + q.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').slice(0, 40); if (!IMGS[k]) IMGS[k] = { q: [q, q.split(' ').slice(0, 2).join(' ')] }; return k; };
+  // lo que va haciendo la IA, contado en el turno que espera (sin repintar todo)
+  const ESTADOS = { empieza: 'Pensando por dónde empezar…', piensa: 'Pensando por dónde empezar…', redacta: 'Redactando con lo que ha encontrado…' };
+  function avanzaTurno(turno, ev) {
+    if (ev.e === 'busca') turno.estado = `Buscando «${ev.q}»…`; else if (ev.e === 'fuentes') { turno.de = [...new Set((turno.de || []).concat(ev.de || []))].slice(0, 8); turno.estado = 'Leyendo lo que ha encontrado…'; } else if (ESTADOS[ev.e]) turno.estado = ESTADOS[ev.e];
+    const el = document.querySelector(`[data-estado="${turno.id}"]`); if (!el) return;
+    el.querySelector('.tv-est').textContent = turno.estado || ''; const d = el.querySelector('.tv-de'); if (d) d.innerHTML = (turno.de || []).map(x => `<i>${esc(x)}</i>`).join('');
+  }
   async function preguntaTema(q, extra) {
     const t = tema(); if (!t) return;
     if (preguntando) { toast('Espera a que termine la pregunta anterior.'); return; }
@@ -4313,23 +4356,23 @@ ${bolsilloInicioHTML()}
     preguntando = true; const turno = { id: nid('h'), q, cuando: new Date().toISOString(), cargando: true, recorte: extra && extra.recorte || null };
     // de dónde sale la pregunta en los paneles: al añadir la respuesta, la pieza cae ahí
     if (extra && (extra.cerca || extra.hueco)) turno.ctx = { cerca: extra.cerca || null, hueco: extra.hueco || null };
-    if (esDash() && dxAncho && !movil) dxChat = true;
+    if (panCerrado()) dxChat = true;
     t.hilo.push(turno); vistaTema = 'investigar'; pintaTema(); bajaHilo();
-    const primera = !t.secciones, otros = temas.filter(x => x.id !== t.id && x.titulo).map(x => '«' + x.titulo + '»').slice(0, 8).join(', ');
+    const primera = !t.secciones, otros = temas.filter(x => x.id !== t.id && x.titulo && !x.ejemplo).map(x => '«' + x.titulo + '»').slice(0, 8).join(', ');
     try {
       let res = await pideIA(`Tema: «${t.titulo || 'sin título aún'}» (${t.modo === 'estudio' ? 'la persona está estudiando una materia' : 'la persona quiere informarse a fondo'}).
 Esta persona ${estiloTxt()}: adapta la forma de la respuesta a eso.
-${primera ? '' : `Su composición hasta ahora, por apartados (con ids):\n${resumenTema(t)}\n`}${otros ? `Otros temas que sigue: ${otros}.\n` : ''}${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
+${primera ? '' : `Su composición hasta ahora, por apartados (con ids):\n${resumenTema(t)}\n`}${otros ? `Otros temas suyos (no los mezcles con este; menciónalos solo si hay una conexión concreta y real): ${otros}.\n` : ''}${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
 Responde a SU pregunta, con fuentes reales y neutral. No pongas etiquetas ni marcas de cita en el texto. Devuelve:
-${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ESTE tema concreto (no genéricos: si no hay partes enfrentadas, no pongas "qué dice cada parte"), cada uno con «k» (una palabra), «n» (nombre de 2–4 palabras) y «q» (la pregunta que lo abre).\n- «titulo_tema»: máx. 8 palabras.\n' : ''}- «titulo»: la respuesta en máx. 10 palabras.
+${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ESTE tema concreto (no genéricos: si no hay partes enfrentadas, no pongas "qué dice cada parte"), cada uno con «k» (una palabra), «n» (nombre de 2–4 palabras) y «q» (la pregunta que lo abre, concreta de este tema: nombra el hecho, el lugar, la institución o la idea; nunca una pregunta que valga para cualquier tema).\n- «titulo_tema»: máx. 8 palabras.\n' : ''}- «titulo»: la respuesta en máx. 10 palabras.
 - «respuesta»: 2–4 frases claras.
 - «puntos»: 2–4 puntos de máx. 30 palabras, cada uno con «fuente» y «url» reales.
 - «foto»: 2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), o vacío.
 - «fecha»: AAAA-MM-DD si trata de un hecho fechado; si no, vacío.
 - «seccion»: la «k» del apartado donde encaja${primera ? ' (de los que propones)' : ': ' + secsDe(t).map(x => x[0]).join(' | ')}.
 - «relacion»: si se relaciona con algo que ya tiene: «con» (id), «tipo» (explica | contradice | consecuencia | amplia | ejemplo) y «porque» (máx. 12 palabras); si no, vacío.
-- «caminos»: 4 preguntas de máx. 10 palabras pensadas para lo que ESTA persona busca, que le den ideas para relacionar y ampliar. Cada una con «tipo»: profundiza (ir más al fondo de lo mismo) | relaciona (unirlo con otra cosa: otro hecho, otra época, otro lugar${otros ? ', o uno de sus otros temas' : ''}) | amplia (abrir un ángulo nuevo) | contrasta (comprobar o ver la otra cara, solo si de verdad hay otra cara).
-<json>{${primera ? '"secciones":[{"k":"","n":"","q":""}],"titulo_tema":"",' : ''}"titulo":"","respuesta":"","puntos":[{"texto":"","fuente":"","url":""}],"foto":"","fecha":"","seccion":"","relacion":{"con":"","tipo":"","porque":""},"caminos":[{"tipo":"","q":""}]}</json>`, 2, 3500);
+- «caminos»: 4 preguntas de máx. 10 palabras pensadas para lo que ESTA persona busca, que le den ideas para relacionar y ampliar. Cada pregunta tiene que ser INTENCIONADA y de ESTE tema: nombra algo concreto que esté en las piezas (un hecho, una cifra, un lugar, una institución, una fecha, una idea o un autor) y apunta a algo que aún no se sabe. Prohibidas las preguntas plantilla que valdrían para cualquier tema («¿Qué pasó?», «¿Quién está implicado?», «¿Qué dice cada parte?», «Profundiza en…», «¿Hay otra versión?»). Tampoco repitas lo que ya ha preguntado: ${t.hilo.filter(h => h.q && h !== turno).slice(-10).map(h => '«' + h.q + '»').join(', ') || 'nada aún'}. Cada una con «tipo»: profundiza (ir más al fondo de lo mismo) | relaciona (unirlo con otra cosa dentro de este mismo asunto: otro hecho, otra época, otro lugar${otros ? '; solo une con uno de sus otros temas si hay una conexión concreta y real, nunca por forzar' : ''}) | amplia (abrir un ángulo nuevo) | contrasta (comprobar o ver la otra cara, solo si de verdad hay otra cara).
+<json>{${primera ? '"secciones":[{"k":"","n":"","q":""}],"titulo_tema":"",' : ''}"titulo":"","respuesta":"","puntos":[{"texto":"","fuente":"","url":""}],"foto":"","fecha":"","seccion":"","relacion":{"con":"","tipo":"","porque":""},"caminos":[{"tipo":"","q":""}]}</json>`, 2, 3500, null, ev => avanzaTurno(turno, ev));
       res = limpiaTxt(res);
       if (primera && Array.isArray(res.secciones) && res.secciones.length >= 3) t.secciones = res.secciones.filter(x => x && x.k && x.n).slice(0, 7).map(x => [String(x.k).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || nid('s'), x.n, x.q || x.n]);
       Object.assign(turno, { cargando: false, res, foto: fotoDe(res.foto) });
@@ -4556,7 +4599,16 @@ ${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usa
       B('e7', 'cambia', '', 'Más baterías y compensadores síncronos', 'Expertos y operador piden almacenamiento y equipos que den estabilidad a una red con mucha renovable.', 'battery energy storage', [['CNMC', 'https://www.cnmc.es']])
     ];
     const t = { id: 'ej-apagon', ejemplo: true, titulo: 'El apagón del 28 de abril', modo: 'noticia', creado: new Date().toISOString(), actualizado: new Date(Date.now() - 864e5).toISOString(), secciones: [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué pasó', '¿Por qué se cayó la red?'], ['partes', 'Quién dice qué', '¿Qué dice cada parte?'], ['cambia', 'Qué cambia', '¿Qué va a cambiar?'], ['falta', 'Lo que no sabemos', '¿Qué sigue sin aclararse?']], bloques, hilo: [], caminos: [{ tipo: 'relaciona', q: '¿Quién pagaría las baterías que piden los expertos?' }, { tipo: 'contrasta', q: '¿Qué papel tuvieron las renovables según cada informe?' }, { tipo: 'profundiza', q: '¿Qué es un compensador síncrono?' }], fuentes: [] };
-    t.analisis = { firma: bloques.map(b => b.id).join(','), relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }], cadena: ['e2', 'e1', 'e3', 'e6', 'e7'], faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }], explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }], tiempo: ['¿Hubo avisos de inestabilidad en 2024?', '¿Cuándo se aprobarán los cambios normativos?'] };
+    const porPieza = { // preguntas intencionadas de cada pieza (lo que haría el análisis de la IA)
+      e1: [{ tipo: 'profundiza', q: '¿Por qué tardó Portugal más que España en recuperar la luz?' }, { tipo: 'amplia', q: '¿Qué servicios esenciales fallaron durante esas horas?' }],
+      e2: [{ tipo: 'profundiza', q: '¿Dónde empezaron exactamente las oscilaciones del 28 de abril?' }, { tipo: 'relaciona', q: '¿Hubo oscilaciones parecidas en semanas anteriores?' }],
+      e3: [{ tipo: 'contrasta', q: '¿Qué conclusiones del informe del Gobierno discute la CNMC?' }, { tipo: 'profundiza', q: '¿Qué centrales debían controlar la tensión ese día?' }],
+      e4: [{ tipo: 'contrasta', q: '¿Qué obligación de control de tensión dicen haber cumplido las eléctricas?' }],
+      e5: [{ tipo: 'contrasta', q: '¿Por qué programó Red Eléctrica menos centrales síncronas ese día?' }],
+      e6: [{ tipo: 'relaciona', q: '¿En qué difiere el informe de ENTSO-E del del Gobierno?' }],
+      e7: [{ tipo: 'amplia', q: '¿Cuántos compensadores síncronos se han aprobado desde el apagón?' }, { tipo: 'relaciona', q: '¿Quién paga las nuevas baterías de la red?' }]
+    };
+    t.analisis = { porPieza, firma: bloques.map(b => b.id).join(','), relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }], cadena: ['e2', 'e1', 'e3', 'e6', 'e7'], faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }], explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }], tiempo: ['¿Hubo avisos de inestabilidad en 2024?', '¿Cuándo se aprobarán los cambios normativos?'] };
     return t;
   }
   function abreEjemplo() { let t = temas.find(x => x.id === 'ej-apagon'); if (!t) { t = temaEjemplo(); temas.push(t); guardaTemas(); } desdeTema = false; abreTema(t.id); }
@@ -4594,15 +4646,22 @@ ${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usa
 - «faltan»: 1–3 eslabones que faltan en la cadena: «entre» [id1, id2] y «q» (la pregunta que lo investigaría, máx. 12 palabras).
 - «explorar»: 3–4 preguntas de máx. 12 palabras que conecten dos piezas de forma no evidente o abran una relación nueva, con «a» y «b» (ids, o vacío).
 - «tiempo»: 1–2 preguntas sobre lo que pasó antes o entre fechas, máx. 12 palabras.
+- «porPieza»: para cada pieza (id), 1–2 preguntas de máx. 12 palabras que tiren de ESA pieza, cada una con «tipo» (profundiza | relaciona | contrasta | amplia). «contrasta» solo si de verdad hay otra cara.
+Cada pregunta tiene que ser INTENCIONADA y de ESTE tema: nombra algo concreto que esté en las piezas (un hecho, una cifra, un lugar, una institución, una fecha, una idea o un autor) y apunta a algo que aún no se sabe. Prohibidas las preguntas plantilla que valdrían para cualquier tema («¿Qué pasó?», «¿Quién está implicado?», «¿Qué dice cada parte?», «Profundiza en…», «¿Hay otra versión?»). No repitas preguntas que ya ha hecho: ${(t.hilo || []).map(h => h.q).filter(Boolean).slice(-12).map(q => '«' + q + '»').join(', ') || 'ninguna'}.
 Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita.
-<json>{"relaciones":[{"a":"","b":"","tipo":"","porque":""}],"cadena":[],"faltan":[{"entre":["",""],"q":""}],"explorar":[{"a":"","b":"","q":""}],"tiempo":[""]}</json>`, 0, 2500, 'claude-haiku-5-5');
+<json>{"relaciones":[{"a":"","b":"","tipo":"","porque":""}],"cadena":[],"faltan":[{"entre":["",""],"q":""}],"explorar":[{"a":"","b":"","q":""}],"tiempo":[""],"porPieza":{"id":[{"tipo":"","q":""}]}}</json>`, 0, 3000, 'claude-haiku-5-5');
       a = limpiaTxt(a); const ok = id => t.bloques.some(b => b.id === id);
-      t.analisis = { firma: firma(t), relaciones: (a.relaciones || []).filter(r => ok(r.a) && ok(r.b) && r.a !== r.b && REL[r.tipo]), cadena: (a.cadena || []).filter(ok), faltan: (a.faltan || []).filter(f => f && f.q), explorar: (a.explorar || []).filter(e => e && e.q).slice(0, 4), tiempo: (a.tiempo || []).filter(Boolean).slice(0, 2) };
+      t.analisis = { firma: firma(t), relaciones: (a.relaciones || []).filter(r => ok(r.a) && ok(r.b) && r.a !== r.b && REL[r.tipo]), cadena: (a.cadena || []).filter(ok), faltan: (a.faltan || []).filter(f => f && f.q), explorar: (a.explorar || []).filter(e => e && e.q).slice(0, 4), tiempo: (a.tiempo || []).filter(Boolean).slice(0, 2), porPieza: Object.fromEntries(Object.entries(a.porPieza || {}).filter(([id, l]) => ok(id) && Array.isArray(l)).map(([id, l]) => [id, l.filter(x => x && x.q).slice(0, 2)])) };
     } catch (e) { t.analisisFalla = firma(t); toast('No he podido analizar las relaciones ahora. Cambia de vista para reintentar.'); }
     t.analizando = false; guardaTemas(); pintaTema();
   }
   // ---------- paneles del tema (Conexiones, Tiempo, Causa y efecto): ver andalsoDash() más arriba ----------
-  let dxAncho = leeJ('aa_dash_ancho', false) === true, dxChat = false;
+  // el panel de la derecha (Investigar / Tus fuentes) se puede cerrar en todas las vistas; cerrado, el chat sube encima al preguntar.
+  // Empieza cerrado para dejar todo el ancho a la composición; en los paneles se abre con su propio botón de chat.
+  const lsBool = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === 'true'; } catch (e) { return d; } }; // (leeJ no distingue «false» de «no hay»)
+  let dxAncho = lsBool('aa_dash_ancho', true), apCerrado = lsBool('aa_ap_cerrado', true), dxChat = false;
+  const panCerrado = () => !movil && (esDash() ? dxAncho : apCerrado);
+  function ponPanel(cerrar) { if (esDash()) { dxAncho = cerrar; try { localStorage.setItem('aa_dash_ancho', JSON.stringify(cerrar)); } catch (e) {} } else { apCerrado = cerrar; try { localStorage.setItem('aa_ap_cerrado', JSON.stringify(cerrar)); } catch (e) {} } dxChat = false; ajustaTv(); }
   const esDash = () => vistaComp !== 'apartados';
   const D = window.andalsoDash({
     tema: () => tema(),
@@ -4617,13 +4676,13 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     llevaRecorte: (rid, ctx) => llevaRecorte(rid, temaAct, ctx),
     vista: k => cambiaVistaComp(k),
     chat: () => muestraChat(),
-    ancho: () => { dxAncho = !dxAncho; try { localStorage.setItem('aa_dash_ancho', JSON.stringify(dxAncho)); } catch (e) {} dxChat = false; ajustaTv(); }
+    ancho: () => ponPanel(!panCerrado())
   });
-  function montaDash() { const t = tema(), s = document.getElementById('vxSlot'), w = $('#wrap'); if (w.scrollLeft || w.scrollTop) w.scrollTo(0, 0); if (t && s && esDash()) D.monta(s, { vista: vistaComp, ancho: dxAncho && !movil, analizando: !!t.analizando }); }
+  function montaDash() { const t = tema(), s = document.getElementById('vxSlot'), w = $('#wrap'); if (w.scrollLeft || w.scrollTop) w.scrollTo(0, 0); if (t && s && esDash()) D.monta(s, { vista: vistaComp, ancho: panCerrado(), analizando: !!t.analizando }); }
   // ampliar (escritorio: el chat se esconde y vuelve encima cuando la IA responde) o pantalla completa (móvil)
   function ajustaTv() {
     const tv = document.querySelector('#temaV .tv'); if (!tv) return;
-    tv.classList.toggle('dx-ancho', esDash() && dxAncho && !movil); tv.classList.toggle('dx-chat', esDash() && dxAncho && dxChat && !movil); tv.classList.toggle('dx-lleno', esDash() && movil);
+    tv.classList.toggle('dx-ancho', panCerrado()); tv.classList.toggle('dx-chat', panCerrado() && dxChat); const ab = tv.querySelector('.tv-abre'); if (ab) ab.hidden = !panCerrado() || dxChat; tv.classList.toggle('dx-lleno', esDash() && movil);
     montaDash();
   }
   function cambiaVistaComp(k) {
@@ -4635,7 +4694,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
   }
   function muestraChat() {
     if (movil) { vistaTema = 'investigar'; pintaTema(); bajaHilo(); }
-    else if (esDash() && dxAncho) { dxChat = true; ajustaTv(); bajaHilo(); }
+    else if (panCerrado()) { dxChat = true; ajustaTv(); bajaHilo(); }
     setTimeout(() => { const q = $('#tvq'); if (q && !movil) q.focus({ preventScroll: true }); }, 60);
   }
   // el apartado donde caerá una respuesta: el del hueco desde el que se preguntó, o el que propone la IA
@@ -4647,7 +4706,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     const keep = V.querySelector('#tv-hilo'), top = keep ? keep.scrollTop : null, compEl = V.querySelector('.tv-comp'), compTop = compEl ? compEl.scrollTop : 0;
     const secs = secsDe(t), c = cubiertas(t), byId = id => t.bloques.find(b => b.id === id);
     const vacias = secs.filter(([k]) => !t.bloques.some(b => b.sec === k));
-    const caminos = (t.caminos || []).length ? t.caminos : vacias.slice(0, 3).map(x => ({ tipo: 'amplia', q: x[2] }));
+    const caminos = (t.caminos || []).length ? t.caminos : t.secciones ? vacias.slice(0, 3).map(x => ({ tipo: 'amplia', q: x[2] })) : []; // nunca preguntas plantilla
     const fuentesT = t.fuentes.map(rec).filter(Boolean), sugeridos = bolsillo().filter(r => !t.fuentes.includes(r.id) && encaja(r) === t);
     const fotoT = (t.bloques.find(b => b.foto) || {}).foto;
     const ver = `<div class="tv-vistas" role="tablist" aria-label="Cómo ver tu composición">${VISTAS.map(([k, n]) => `<button role="tab" data-vista2="${k}" aria-selected="${vistaComp === k}">${n}</button>`).join('')}</div><div hidden><span>Ver como</span>${[['libre', 'Corcho'], ['tiempo', 'Tiempo'], ['causa', 'Causa'], ['sabes', 'Lo que sabes']].map(([k, n]) => `<button data-vercomo="${k}" ${t.bloques.length < 2 ? 'disabled title="Añade al menos dos piezas"' : ''}>${n}</button>`).join('')}</div>`;
@@ -4660,15 +4719,15 @@ ${ver}
 ${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}" style="--sc:var(--s${Math.max(0, secs.findIndex(x => x[0] === k)) % 7})"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
 ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
 </div>`;
-    const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando"><span class="ia-punto"></span>Buscando en fuentes de distinta línea…</div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>${dash && t.bloques.some(b => b.id === h.anadido) ? ` <button class="lnk" data-vermapa="${h.anadido}">Ver en el mapa</button>` : ''}` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir ${dash ? 'al mapa' : 'a'} «${esc((secs.find(s => s[0] === secDef(t, h)) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
+    const turnos = t.hilo.map(h => { const det = abiertos.has(h.id); return `<div class="tv-q"><span>${esc(h.recorte ? 'Has traído un recorte' : 'Preguntaste')}</span>${esc(h.q)}</div>${h.cargando ? `<div class="tv-r cargando" data-estado="${h.id}" aria-live="polite"><span class="ia-punto"></span><span class="tv-est">${esc(h.estado || 'Pensando por dónde empezar…')}</span><span class="tv-de">${(h.de || []).map(x => `<i>${esc(x)}</i>`).join('')}</span></div>` : h.error ? `<div class="tv-r err">No ha salido bien: ${esc(h.error)} <button class="lnk" data-repreg="${h.id}">Reintentar</button></div>` : h.res ? `<div class="tv-r${h.foto ? ' cf' : ''}">${h.foto ? phHTML(h.foto, '') : ''}<div class="tv-r-in"><b>${esc(h.res.titulo || '')}</b><p>${esc(h.res.respuesta || '')}</p>${(h.res.puntos || []).length ? (det ? `<ul>${h.res.puntos.map(p => `<li>${esc(p.texto)}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente || 'fuente')}</a>` : ''}</li>`).join('')}</ul>${h.foto ? credHTML(h.foto) : ''}` : '') + `<button class="tv-mas" data-abre="${h.id}">${det ? 'Menos' : 'Fuentes y detalles (' + h.res.puntos.length + ')'}</button>` : ''}${h.anadido ? `<span class="tv-ok">✓ En tu composición</span>${dash && t.bloques.some(b => b.id === h.anadido) ? ` <button class="lnk" data-vermapa="${h.anadido}">Ver en el mapa</button>` : ''}` : `<div class="tv-r-acc"><button class="b fluo" data-anade="${h.id}">+ Añadir ${dash ? 'al mapa' : 'a'} «${esc((secs.find(s => s[0] === secDef(t, h)) || secs[0])[1])}»</button><select data-anadeen="${h.id}" aria-label="Añadir en otro apartado"><option value="">Otro apartado…</option>${secs.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></div>`}</div></div>` : ''}`; }).join('');
     const inv = `<div class="tv-inv">
-<div class="tv-tabs">${dash && dxAncho && !movil ? '<button class="dx-chatx" data-dxchatx aria-label="Esconder el chat" title="Esconder el chat">×</button>' : ''}<button data-tvtab="investigar" aria-pressed="${vistaTema !== 'fuentes'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Tus fuentes${sugeridos.length ? ` <i>${sugeridos.length}</i>` : ''}</button></div>
+<div class="tv-tabs">${!movil ? `<button class="tv-cierra" data-cierrapan aria-label="Cerrar el panel" title="Cerrar el panel (deja todo el ancho a tu composición)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>` : ''}<button data-tvtab="investigar" aria-pressed="${vistaTema !== 'fuentes'}">Investigar</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Tus fuentes${sugeridos.length ? ` <i>${sugeridos.length}</i>` : ''}</button></div>
 ${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
       : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
 ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</span><div>${caminos.map(c => `<button class="camino t-${esc(c.tipo || 'amplia')}" data-preg="${esc(c.q)}"><i>${esc(TIPOC[c.tipo] || 'Amplía')}</i>${esc(c.q)}</button>`).join('')}</div></div>` : ''}
 <form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
 </div>`;
-    V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}${dash && dxAncho && !movil ? ' dx-ancho' : ''}${dash && dxAncho && dxChat && !movil ? ' dx-chat' : ''}${dash && movil ? ' dx-lleno' : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}</div>`;
+    V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}${panCerrado() ? ' dx-ancho' : ''}${panCerrado() && dxChat ? ' dx-chat' : ''}${dash && movil ? ' dx-lleno' : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}${!movil && !dash ? `<button class="tv-abre" data-abrepan ${panCerrado() && !dxChat ? '' : 'hidden'} title="Abrir el panel de investigar y tus fuentes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg><span>Investigar</span></button>` : ''}</div>`;
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
     document.body.classList.toggle('dx-lleno-on', dash && movil && vistaTema === 'componer'); // por encima de la cinta y las barras de la app
     bindTema(V); pinta();
@@ -4692,7 +4751,8 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     V.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     V.querySelectorAll('[data-vercomo]').forEach(b => b.onclick = () => verComo(b.dataset.vercomo));
     V.querySelectorAll('[data-vista2]').forEach(b => b.onclick = () => cambiaVistaComp(b.dataset.vista2));
-    V.querySelectorAll('[data-dxchatx]').forEach(b => b.onclick = () => { dxChat = false; ajustaTv(); });
+    V.querySelectorAll('[data-cierrapan]').forEach(b => b.onclick = () => { if (panCerrado()) { dxChat = false; ajustaTv(); } else ponPanel(true); });
+    V.querySelectorAll('[data-abrepan]').forEach(b => b.onclick = () => ponPanel(false));
     V.querySelectorAll('[data-vermapa]').forEach(b => b.onclick = () => { const id = b.dataset.vermapa; dxChat = false; if (vistaComp !== 'conexiones') vistaComp = 'conexiones'; if (movil) vistaTema = 'componer'; pintaTema(); setTimeout(() => D.abreFicha(id), 80); });
     V.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { const k = b.dataset.abre; abiertos.has(k) ? abiertos.delete(k) : abiertos.add(k); pintaTema(); });
   }
@@ -4754,6 +4814,9 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   let rt; new MutationObserver(() => { clearTimeout(rt); rt = setTimeout(() => { mide(); }, 200); }).observe($('#esc'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 document.addEventListener('click', e => { const a = e.target.closest('a[data-irsec]'); if (!a) return; e.preventDefault(); const d = document.getElementById(a.dataset.irsec); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+(() => { const P = document.getElementById('panel'), V = document.getElementById('velo'); if (!P || !V) return; // velo detrás del cajón: lo separa y lo cierra al tocar fuera
+  new MutationObserver(() => V.classList.toggle('on', P.classList.contains('abierto'))).observe(P, { attributes: true, attributeFilter: ['class'] });
+  V.addEventListener('click', () => { const c = P.querySelector('[data-cierra]'); if (c) c.click(); else { P.classList.remove('abierto'); V.classList.remove('on'); } }); })();
 </script>
 </body>
 </html>
