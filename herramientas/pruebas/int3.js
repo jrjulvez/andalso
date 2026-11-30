@@ -7,7 +7,7 @@ const resp = txt => { const q = (txt.match(/Su pregunta: «([^»]+)»/) || [0, '
   const T = () => p.evaluate(() => JSON.parse(localStorage.aa_temas).find(t => t.id === 'ej-apagon'));
   const bb = async s => { const e = await p.$(s); return e ? e.boundingBox() : null; };
   await p.goto('http://localhost:8767/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(1000);
-  await p.tap('#verej'); await p.waitForTimeout(700);
+  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(700);
   await p.tap('[data-tvtab="componer"]').catch(() => {}); await p.waitForTimeout(300);
   await p.tap('[data-vista2="conexiones"]'); await p.waitForTimeout(1600);
   const full = await p.evaluate(() => { const r = document.querySelector('#dx').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(','); });

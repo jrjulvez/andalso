@@ -6,9 +6,9 @@ const { chromium } = require('playwright');
   await p.route(/commons\.wikimedia\.org\/w\/api/, r => r.fulfill({contentType:'application/json', body: '{}'}));
   await p.route('https://api.andalso.news/**', r => r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"recortes":[]}'}));
   await p.goto('http://localhost:8767/mesa/'); await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(1200);
-  await p.click('#verej'); await p.waitForTimeout(800); const pre=mob?'m':'d';
+  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(800); const pre=mob?'m':'d';
   if (mob) await p.click('[data-tvtab="componer"]').catch(()=>{});
   await p.screenshot({path:`/tmp/${pre}-ej1.png`});
-  for (const v of ['conexiones','tiempo','causa']) { await p.click(`[data-vista2="${v}"]`); await p.waitForTimeout(600); await p.screenshot({path:`/tmp/${pre}-ej-${v}.png`}); }
+  for (const v of ['conexiones','tiempo','causa']) { await p.locator(`[data-vista2="${v}"]:visible, [data-vistad="${v}"]:visible`).first().click(); await p.waitForTimeout(600); await p.screenshot({path:`/tmp/${pre}-ej-${v}.png`}); }
   await p.close(); }
  await b.close(); })();
