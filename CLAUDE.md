@@ -45,6 +45,8 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Dirección elegida: **C «Lienzo infinito»** en estructura con la piel de **A «Sala de proyección»** en los paneles (oscuro, fotos protagonistas, relaciones con brillo por tipo). Portada y resto de la app en papel azulado frío con punteado, rail en vidrio, cinta «Ahora» en tono noche con ámbar.
 - Tipografías: Instrument Sans (interfaz) y Newsreader (lo que se lee). Fuentes en `fonts/` y `mesa/diseno/fuentes/`.
 - Maquetas y documentación: `mesa/diseno/` (DISENO.md, DASH.md, alternativas.html, dash.html, portada.html, tema.html).
+- **Marca (30-11-2026)**: el oficio de NYT / El Confidencial como suelo (jerarquía, densidad, rigor), pero con carácter «una gota más underground: un pijo que va de cultureta en Malasaña». Revista cultural independiente de Madrid, culta sin ser académica, humor seco, seguro de su gusto. Nada corporativo ni «startup». Sin tópicos indie de plantilla (grano, collages, stickers, máquina de escribir, neón).
+- Rediseño en curso: base de estructura **A · Edición** (`mesa/diseno/rediseno/edicion/`); B (Hilo) y C (Sala) descartadas por parecer «hechas por IA». Normas: contenido a todo el ancho y hacia abajo, sin columnas fijas; chat y bolsillo como capas que se cierran; paneles Conexiones, Tiempo y Causa se mantienen.
 - Lo que el fundador ha rechazado: estética de corcho/chinchetas, colores chillones (flúor, rojo saturado), diseño plano o «achatado», todo lo que huela a hecho con IA, paneles que no se puedan tocar ni ampliar, empezar por la visualización en vez de por componer.
 
 ## Cómo probar
