@@ -1173,6 +1173,108 @@ select.sel{font:400 13px var(--sans);border:0;border-bottom:1px solid var(--tint
 .tv-r [data-vermapa]{font-family:var(--sans);font-size:13px;font-weight:600;border:0;background:none;padding:0 0 0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .tv-r .tv-ok{margin-left:8px}
 
+/* =====================================================================
+   VOCES Y REPASO: piel de los paneles (lienzo oscuro) con la tipografía
+   y el acento de Edición v2 (Gloock, Newsreader, Spline Sans Mono, verde botella)
+   ===================================================================== */
+@font-face{font-family:'Gloock';src:url(diseno/rediseno/fuentes/gloock-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(diseno/rediseno/fuentes/spline-sans-mono-normal-300-700.woff2) format('woff2');font-weight:300 700;font-display:swap}
+#temaV .vx #dx{--vr-ac:#1F4D3A;--vr-ac-tx:#A9D3BA;--vr-ac-bd:rgba(169,211,186,.4);--vr-tit:'Gloock',Georgia,serif;--vr-mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;--vr-si:#A9D3BA;--vr-mt:#D9BE78;--vr-no:#E0A08B}
+#temaV .vx #dx[data-fondo="papel"]{--vr-ac-tx:#1F4D3A;--vr-ac-bd:rgba(31,77,58,.45);--vr-si:#1F4D3A;--vr-mt:#8A6A14;--vr-no:#A2462C}
+#temaV .vx .vr{position:absolute;inset:0;overflow:auto;background:var(--fondo-l);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#temaV .vx .vr[hidden]{display:none}
+#temaV .vx .vr-in{max-width:1280px;margin:0 auto;padding:30px 28px 120px}
+#temaV .vx .vr-k{display:block;font:500 11.5px/1.3 var(--vr-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--vr-ac-tx)}
+#temaV .vx .vr h2{margin:6px 0 8px;font:400 36px/1.04 var(--vr-tit);letter-spacing:-.005em;color:var(--ink)}
+#temaV .vx .vr-cab p,#temaV .vx .vr-rcab p,#temaV .vx .vr-vacio p{margin:0;font:400 16px/1.5 var(--serif);color:var(--ink-2);max-width:56ch}
+#temaV .vx .vr-cab{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap;margin-bottom:26px}
+#temaV .vx .vr-cab-t{flex:1 1 380px}
+#temaV .vx .vr-mezcla{flex:1 1 360px;max-width:560px;padding-top:4px}
+#temaV .vx .vr-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 9px;background:var(--wash);gap:2px}
+#temaV .vx .vr-bar span{display:block;height:100%}
+#temaV .vx .vr-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12.5px/1.4 var(--vr-mono);color:var(--grey)}
+#temaV .vx .vr-ley i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+#temaV .vx .vr-ley b{color:var(--ink);font-weight:600}
+#temaV .vx .vr-avisos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+#temaV .vx .vr-avisos li{font:400 14.5px/1.4 var(--serif);color:var(--ink);padding-left:14px;border-left:2px solid var(--vr-ac-tx)}
+#temaV .vx .vr-tabla{overflow-x:auto;margin:0 -6px;padding-bottom:6px}
+#temaV .vx .vr-mat{border-collapse:separate;border-spacing:6px;min-width:100%}
+#temaV .vx .vr-mat td{vertical-align:top;height:1px;padding:0}
+#temaV .vx .vr-mat td > .vr-celda{height:100%}
+#temaV .vx .vr-mat th{text-align:left;font-weight:500;vertical-align:bottom;padding:4px 6px}
+#temaV .vx .vr-mat thead th{position:sticky;top:-30px;z-index:2;background:var(--lienzo-2)}
+#temaV .vx .vr-act{border:0;background:none;padding:0;text-align:left;font:600 14px/1.25 var(--sans);color:var(--ink);cursor:pointer}
+#temaV .vx .vr-act small{display:block;font:400 11.5px/1.35 var(--vr-mono);color:var(--grey);margin-top:2px}
+#temaV .vx .vr-act[aria-pressed="true"]{color:var(--vr-ac-tx)}
+#temaV .vx .vr-mat tbody th{width:220px;min-width:190px;font:400 17px/1.25 var(--serif);color:var(--ink);vertical-align:top;padding-top:12px}
+#temaV .vx .vr-e{display:block;margin-top:6px;font:500 11px/1.3 var(--vr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+#temaV .vx .vr-e.disputa{color:var(--vr-no)}#temaV .vx .vr-e.acuerdo{color:var(--vr-si)}#temaV .vx .vr-e.matiz{color:var(--vr-mt)}
+#temaV .vx .vr-celda{width:100%;min-width:168px;min-height:112px;border-radius:12px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:5px;border:1px solid var(--pieza-borde);background:var(--pieza);box-shadow:var(--sombra-pieza);color:var(--pieza-txt);cursor:pointer;font:inherit}
+#temaV .vx .vr-celda:hover,#temaV .vx .vr-celda:focus-visible{border-color:var(--vr-ac-bd);outline:none}
+#temaV .vx .vr-celda.ab{border-color:var(--vr-ac-tx)}
+#temaV .vx .vr-po{font:600 11px/1.2 var(--vr-mono);letter-spacing:.1em;text-transform:uppercase}
+#temaV .vx .vr-po.sostiene{color:var(--vr-si)}#temaV .vx .vr-po.matiza{color:var(--vr-mt)}#temaV .vx .vr-po.niega{color:var(--vr-no)}
+#temaV .vx .vr-q{font:400 14.5px/1.35 var(--serif);color:var(--ink-2)}
+#temaV .vx .vr-celda:not(.ab) .vr-q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#temaV .vx .vr-det{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:7px;margin-top:2px;font:400 13px/1.35 var(--sans);color:var(--grey)}
+#temaV .vx .vr-det b{font:500 14px/1.3 var(--serif);color:var(--ink)}
+#temaV .vx .vr-det a,#temaV .vx .vr-fu a{color:var(--vr-ac-tx);text-decoration:underline;text-underline-offset:2px}
+#temaV .vx .vr-ver{color:var(--vr-ac-tx);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#temaV .vx .vr-hueco{background:none;box-shadow:none;border:1.5px dashed var(--line);color:var(--grey);justify-content:center;font:400 13.5px/1.35 var(--sans)}
+#temaV .vx .vr-hueco i,#temaV .vx .vr-sin i{display:block;font:600 11px/1.3 var(--vr-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;margin-top:4px;color:var(--vr-ac-tx)}
+#temaV .vx .vr-hueco.clave{border-color:var(--vr-ac-bd);color:var(--ink-2)}
+#temaV .vx .vr-hueco:hover:not(:disabled){border-color:var(--vr-ac-tx);color:var(--ink)}
+#temaV .vx .vr-hueco:disabled{cursor:progress;opacity:.8}
+#temaV .vx .vr-mat.hl td:not(.on) > *,#temaV .vx .vr-mat.hl thead th:not(.on):not(:first-child){opacity:.3}
+#temaV .vx .vr-nota{margin:22px 0 0;font:400 12px/1.5 var(--vr-mono);color:var(--grey);max-width:80ch}
+#temaV .vx .vr-movil{display:none}
+#temaV .vx .vr-vacio{max-width:560px;margin:12vh auto 0;padding:0 24px;text-align:left}
+#temaV .vx .vr-vacio .vr-b{margin-top:18px}
+#temaV .vx .vr-b{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--wash);color:var(--ink);border-radius:10px;padding:11px 18px;font:600 15px var(--sans);cursor:pointer;min-height:44px}
+#temaV .vx .vr-b:hover{border-color:var(--vr-ac-bd)}
+#temaV .vx .vr-b.pri{background:var(--vr-ac);border-color:var(--vr-ac-bd);color:#F3F0E8}
+#temaV .vx .vr-b.pri:hover{background:#28634B}
+#temaV .vx .vr-b kbd{font:500 11px var(--vr-mono);opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+#temaV .vx .vr-rep{max-width:720px}
+#temaV .vx .vr-rcab{margin-bottom:22px}
+#temaV .vx .vr-cajas{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+#temaV .vx .vr-cajas span{flex:1 1 90px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:400 11.5px/1.3 var(--vr-mono);color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+#temaV .vx .vr-cajas b{display:block;font:400 24px/1.1 var(--vr-tit);color:var(--ink);letter-spacing:0;text-transform:none}
+#temaV .vx .vr-prog{display:flex;gap:4px;margin-bottom:12px}
+#temaV .vx .vr-prog i{flex:1;height:3px;border-radius:2px;background:var(--wash)}
+#temaV .vx .vr-prog i.ok{background:var(--vr-si)}#temaV .vx .vr-prog i.mal{background:var(--vr-mt)}#temaV .vx .vr-prog i.ya{background:var(--ink-2)}
+#temaV .vx .vr-tarjeta{background:var(--pieza);border-radius:18px;box-shadow:var(--sombra-pieza);padding:28px 30px 30px;min-height:260px;display:flex;flex-direction:column;gap:14px;border-top:3px solid var(--vr-ac)}
+#temaV .vx .vr-p{margin:0;font:400 30px/1.15 var(--vr-tit);color:var(--pieza-txt)}
+#temaV .vx .vr-r{border-top:1px solid var(--line);padding-top:14px;font:400 19px/1.45 var(--serif);color:var(--ink-2)}
+#temaV .vx .vr-fu{display:block;margin-top:10px;font:400 12.5px/1.45 var(--vr-mono);color:var(--grey)}
+#temaV .vx .vr-acc{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+/* en el móvil hay siete pestañas: se desplazan en vez de apretarse */
+@media (max-width:760px){
+  #temaV .vx .vistas{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  #temaV .vx .vistas::-webkit-scrollbar{display:none}
+  #temaV .vx .vistas button{flex:none;padding:7px 11px;font-size:13px}
+  #temaV .vx .vr-in{padding:18px 14px 110px}
+  #temaV .vx .vr h2{font-size:29px}
+  #temaV .vx .vr-cab{gap:18px}
+  #temaV .vx .vr-tabla,#temaV .vx .vr-mat{display:none}
+  #temaV .vx .vr-movil{display:block}
+  #temaV .vx .vr-c{background:var(--pieza);border-radius:14px;box-shadow:var(--sombra-pieza);padding:14px 14px 8px;margin-bottom:14px}
+  #temaV .vx .vr-c h3{margin:0;font:400 21px/1.15 var(--vr-tit);color:var(--pieza-txt)}
+  #temaV .vx .vr-c > .vr-e{margin-bottom:6px}
+  #temaV .vx .vr-f{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 0;cursor:pointer}
+  #temaV .vx .vr-a{flex:none;width:94px;font:600 13.5px/1.25 var(--sans);color:var(--ink)}
+  #temaV .vx .vr-a small{display:block;font:400 10.5px/1.3 var(--vr-mono);color:var(--grey);margin-top:2px}
+  #temaV .vx .vr-fx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  #temaV .vx .vr-sin{display:block;width:100%;text-align:left;border:1.5px dashed var(--line);background:none;color:var(--grey);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font:400 14px/1.35 var(--sans);min-height:44px}
+  #temaV .vx .vr-sin.clave{border-color:var(--vr-ac-bd);color:var(--ink-2)}
+  #temaV .vx .vr-tarjeta{padding:22px 20px 24px;min-height:240px}
+  #temaV .vx .vr-p{font-size:25px}
+  #temaV .vx .vr-r{font-size:17.5px}
+  #temaV .vx .vr-acc{position:sticky;bottom:12px}
+  #temaV .vx .vr-acc .vr-b{flex:1;justify-content:center}
+  #temaV .vx .vr-b kbd{display:none}
+  #temaV .vx .vr-cajas span{flex:1 1 56px;padding:6px 7px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -2106,7 +2208,7 @@ function ideasTema() {
 }
 function sigue() {
   const S = $('#sigue'), fi = !$('#ficha').hidden, bo = !$('#bolsillo').hidden;
-  if (fi || bo || (vista === 'cx' && sel.size) || vista === 'cz' || (vista === 'tx' && esMovil())) { S.hidden = true; return; }
+  if (fi || bo || (vista === 'cx' && sel.size) || vista === 'cz' || vista === 'vr' || (vista === 'tx' && esMovil())) { S.hidden = true; return; }
   const ideas = ideasTema().slice(0, vista === 'tx' ? 3 : 4);
   S.innerHTML = `<span>Sigue por aquí</span><div class="chips">${ideas.map((x, i) => `<button class="chip ${x.cls || ''}" data-i="${i}"><i>${esc(x.etq)}</i>${esc(corto(x.txt || x.q, 64))}</button>`).join('')}<button class="chip tuya" data-tuya>Tu pregunta…</button></div>`;
   S.hidden = false;
@@ -2384,16 +2486,16 @@ function czMenuEslabon(el, id) { const n = nota(id); menu(el.getBoundingClientRe
 /* =====================================================================
    VISTAS, TECLADO Y ARRANQUE
    ===================================================================== */
-let vista = 'cx';
+let vista = 'cx', vrSub = 'voces'; // vrSub: Voces o Repaso cuando vista === 'vr'
 function cambiaVista(v) {
   vista = v; cierraPop(); $$('.dx-toast').forEach(x => x.remove());
-  $('#vCx').hidden = v !== 'cx'; $('#vTx').hidden = v !== 'tx'; $('#vCz').hidden = v !== 'cz';
+  $('#vCx').hidden = v !== 'cx'; $('#vTx').hidden = v !== 'tx'; $('#vCz').hidden = v !== 'cz'; $('#vVr').hidden = v !== 'vr';
   $('#ficha').hidden = true; $('#bolsillo').hidden = true; foco = null; sel.clear(); relacionando = null; modo(null);
   $('#buscarW').style.display = v === 'cx' ? '' : 'none';
   repinta();
   if (v === 'tx' && txs.ppd == null && activo()) { txFit(); txPinta(); }
 }
-function repinta() { if (vista === 'cx') cxPinta(); else if (vista === 'tx') txPinta(); else czPinta(); selbar(); sigue(); }
+function repinta() { if (vista === 'vr') { $('#sigue').hidden = true; $('#selbar').hidden = true; if (api.vr) api.vr($('#vVr'), vrSub); return; } if (vista === 'cx') cxPinta(); else if (vista === 'tx') txPinta(); else czPinta(); selbar(); sigue(); }
 function ponFondo(f) { R.dataset.fondo = f; try { localStorage.setItem('aa_dash_fondo', f); } catch (e) {} $$('[data-fondo-b]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fondoB === f)); if (T && activo()) { pintaAristas(); mini(); } }
 function ayuda() {
   pop(null, `<b>Atajos de teclado</b><div class="ayuda-k">${[['N', 'Nota nueva'], ['G', 'Agrupar la selección en una zona'], ['1 · 2 · 3', 'Importante · Dudosa · Descartada'], ['R', 'Relacionar la pieza enfocada'], ['Mayús + arrastrar', 'Rodear con el lazo'], ['Mayús + clic', 'Añadir a la selección'], ['Ctrl/Cmd + A', 'Seleccionar todo'], ['Flechas', 'Mover la selección (Mayús: más)'], ['Supr', 'Quitar notas seleccionadas'], ['/', 'Buscar en el mapa'], ['F', 'Encajar todo'], ['+ · −', 'Acercar · alejar'], ['Ctrl/Cmd + Z', 'Deshacer (Mayús: rehacer)'], ['Esc', 'Salir del foco o de la selección'], ['Doble clic en vacío', 'Nota nueva ahí']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div>`);
@@ -2430,7 +2532,7 @@ const ICV = {
   chat: '<svg class="ic" viewBox="0 0 20 20"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3A1.5 1.5 0 0 1 4 11.5z"/></svg>',
   fondo: '<svg class="ic" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>'
 };
-const VISTAS_D = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['noticia', 'Tu noticia']];
+const VISTAS_D = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['voces', 'Voces'], ['repaso', 'Repaso'], ['noticia', 'Tu noticia']];
 function construye() {
   R = document.createElement('div'); R.id = 'dx'; R.dataset.fondo = 'mesa';
   R.innerHTML = `<header class="dx-cab">
@@ -2468,6 +2570,7 @@ function construye() {
   <div class="vista" id="vCz" hidden>
     <div class="czv"><p class="cz-ayuda">Arrastra para reordenar la cadena. Suelta encima de un eslabón para hacerlo causa suya.</p><div class="cz-s" id="czS"><div class="cz-fila" id="czFila"></div></div><div class="cz-fuera" id="czFuera"></div></div>
   </div>
+  <div class="vista vr" id="vVr" hidden></div><!-- Voces y Repaso: andalsoVR -->
   <div class="sigue" id="sigue" hidden></div>
   <aside class="dx-ficha" id="ficha" hidden aria-label="Ficha"></aside>
   <aside class="dx-bols" id="bolsillo" hidden aria-label="Tu bolsillo"></aside>
@@ -2503,7 +2606,7 @@ function monta(slot, o) {
   $('#titulo').textContent = T.titulo || 'Tu tema';
   $$('[data-vistad]').forEach(b => b.setAttribute('aria-selected', b.dataset.vistad === o.vista));
   $('#dxIA').hidden = !o.analizando;
-  const v = { conexiones: 'cx', tiempo: 'tx', causa: 'cz' }[o.vista] || 'cx';
+  const v = { conexiones: 'cx', tiempo: 'tx', causa: 'cz', voces: 'vr', repaso: 'vr' }[o.vista] || 'cx'; if (v === 'vr') vrSub = o.vista;
   if (v !== vista) cambiaVista(v); else repinta();
   if (activo()) {
     if (vista === 'cx' && !camLista) { encaja(); camLista = true; }
@@ -2517,6 +2620,153 @@ window.dash = { T: () => T, cam, sel, cambiaVista: v => api.vista({ cx: 'conexio
 return { monta, colocaNueva, activo, sale, abreFicha: id => { if (activo() && vista === 'cx') enfoca(id); } };
 };
 
+</script>
+<script>
+/* =====================================================================
+   VOCES Y REPASO: dos vistas más del tema, dentro del panel (andalsoDash).
+   window.andalsoVR(api) → { pinta(contenedor, 'voces' | 'repaso') }
+   api: tema(), guarda(), pregunta(q, ctx), conIA(), reanaliza(), ficha(id)
+   Datos (de analizaTema, o de temaEjemplo): t.analisis.actores, .quien,
+   .cuestiones, .tarjetas; el repaso espaciado se guarda en t.repaso.
+   ===================================================================== */
+window.andalsoVR = function (api) {
+'use strict';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const POST = { sostiene: 'Sostiene', matiza: 'Matiza', niega: 'Niega' };
+const TIPO = { gobierno: 'Gobierno', administracion: 'Administración', regulador: 'Regulador', organismo: 'Organismo', operador: 'Operador', empresa: 'Empresas', experto: 'Expertos', medio: 'Medios', sociedad: 'Sociedad civil' };
+const TCOL = { gobierno: 'var(--s0)', administracion: 'var(--s0)', regulador: 'var(--s3)', organismo: 'var(--s2)', operador: 'var(--s1)', empresa: 'var(--s5)', experto: 'var(--s6)', medio: 'var(--s4)', sociedad: 'var(--s4)' };
+const DIAS = [1, 3, 7, 16, 35]; // cajas del repaso espaciado
+const hoy = () => new Date().toISOString().slice(0, 10);
+const masDias = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const fecha = f => { const [y, m, d] = f.split('-'); return `${+d} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]}`; };
+const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return 'k' + (h >>> 0).toString(36); };
+const sinPreg = q => { const s = String(q || '').replace(/^¿\s*|\?\s*$/g, ''); return s.charAt(0).toLowerCase() + s.slice(1); };
+let el = null, sub = 'voces', colAct = null, abierta = null, rp = null;
+
+const A = t => t.analisis || {};
+const actores = t => (A(t).actores || []).filter(a => a && a.id && a.n);
+const actor = (t, id) => actores(t).find(a => a.id === id);
+const cuestiones = t => (A(t).cuestiones || []).filter(c => c && c.q);
+const pieza = (t, id) => t.bloques.find(b => b.id === id);
+const posturas = c => (c.posturas || []).filter(p => p && p.actor && POST[p.postura]);
+const fuenteDe = b => { const f = (b.fuentes || [])[0]; if (Array.isArray(f)) return { t: f[0], u: f[1] }; if (f) return { t: f.t, u: f.u }; const p = (b.puntos || []).find(x => x.url || x.fuente); return p ? { t: p.fuente, u: p.url } : null; };
+const enlaceF = f => !f ? '' : /^https?:\/\//.test(f.u || '') ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t || f.u)}</a>` : esc(f.t || '');
+
+// estado vacío digno: nunca se inventa nada
+function vacio(t, que) {
+  const [tit, txt, boton] =
+    t.bloques.length < 2 ? [que === 'voces' ? 'Aquí verás quién dice qué' : 'Aquí repasarás lo que has compuesto', 'Hacen falta al menos dos piezas en tu composición. Pregunta en el chat y añade lo que te sirva.', ''] :
+    t.analizando ? ['La IA está leyendo tus piezas…', que === 'voces' ? 'Busca las cuestiones en juego y la postura de cada voz, solo con lo que dicen tus piezas.' : 'Prepara preguntas para estudiar este tema, solo con lo que dicen tus piezas.', ''] :
+    !api.conIA() ? ['Hace falta la IA', 'Con tu invitación activada, la IA lee tus piezas y prepara esta vista.', '<button class="vr-b pri" data-vrreintenta>Activar la IA</button>'] :
+    t.analisisFalla ? ['No se ha podido preparar ahora', 'La IA no ha respondido. Puedes volver a intentarlo.', '<button class="vr-b pri" data-vrreintenta>Volver a intentarlo</button>'] :
+    que === 'voces' ? ['Tus piezas no muestran voces enfrentadas', 'No hay cuestiones en las que distintas partes tomen postura. Si las hay, pregunta qué dice cada una y vuelve aquí.', ''] :
+    ['Aún no hay tarjetas', 'La IA no ha encontrado todavía qué preguntarte. Añade más piezas y vuelve.', ''];
+  return `<div class="vr-vacio"><span class="vr-k">${que === 'voces' ? 'Voces' : 'Repaso'}</span><h2>${tit}</h2><p>${txt}</p>${boton}</div>`;
+}
+
+/* ---------------- Voces ---------------- */
+function estado(c) { const v = posturas(c).map(p => p.postura); if (v.length <= 1) return ['poca', 'Poca información']; if (v.includes('sostiene') && v.includes('niega')) return ['disputa', 'En disputa']; if (v.every(x => x === 'sostiene')) return ['acuerdo', 'De acuerdo']; return ['matiz', 'Con matices']; }
+function turnoVoz(t, c, a) { return [...(t.hilo || [])].reverse().find(h => h.ctx && h.ctx.voz && h.ctx.voz.c === c && h.ctx.voz.a === a); }
+function voces(t) {
+  const Ac = actores(t), C = cuestiones(t);
+  if (!Ac.length || !C.length) return vacio(t, 'voces');
+  const quien = A(t).quien || {}, tot = t.bloques.length;
+  const porTipo = {}; let partes = 0, sinId = 0;
+  t.bloques.forEach(b => { const a = actor(t, quien[b.id]); if (!a) { sinId++; return; } porTipo[a.tipo] = (porTipo[a.tipo] || 0) + 1; if (a.parte) partes++; });
+  const avisos = [];
+  if (partes && partes / tot > .5) avisos.push(`${partes} de ${tot} piezas vienen de partes implicadas.`);
+  C.forEach(c => { const ps = posturas(c); if (ps.length >= 2 && ps.every(p => (actor(t, p.actor) || {}).parte)) avisos.push(`En «${c.q}» solo hablan partes implicadas: falta una voz independiente.`); else if (ps.length === 1) avisos.push(`«${c.q}»: solo tienes una voz.`); });
+  const celda = (c, a, movil) => {
+    const p = posturas(c).find(x => x.actor === a.id), k = c.id + '|' + a.id, on = colAct === a.id ? ' on' : '';
+    if (!p) {
+      const h = turnoVoz(t, c.id, a.id);
+      const txt = !h ? `Nadie ha preguntado a ${esc(a.n)}<i>Preguntar</i>` : h.cargando ? `Preguntando a la IA qué dice ${esc(a.n)}…` : h.anadido ? `Respuesta añadida a tu composición<i>La IA la clasificará</i>` : h.res ? `La respuesta está en el chat<i>Añádela a tu composición</i>` : `Nadie ha preguntado a ${esc(a.n)}<i>Preguntar</i>`;
+      const clave = a.parte && estado(c)[0] !== 'acuerdo' ? ' clave' : '';
+      return movil ? `<button class="vr-sin${clave}" data-vrvoz="${k}">${txt}</button>` : `<td class="${on}"><button class="vr-celda vr-hueco${clave}" data-vrvoz="${k}" ${h && h.cargando ? 'disabled' : ''}>${txt}</button></td>`;
+    }
+    const b = pieza(t, p.pieza), ab = abierta === k;
+    const det = ab ? `<span class="vr-det">${b ? `<b>${esc(b.titulo)}</b>${enlaceF(fuenteDe(b)) ? `<small>${enlaceF(fuenteDe(b))}</small>` : ''}<span class="vr-ver" data-vrficha="${esc(b.id)}" role="button" tabindex="0">Ver en Conexiones</span>` : '<small>Sin pieza enlazada</small>'}</span>` : '';
+    const dentro = `<span class="vr-po ${p.postura}">${POST[p.postura]}</span><span class="vr-q">${esc(p.cita || '')}</span>${det}`;
+    return movil ? `<div class="vr-f${ab ? ' ab' : ''}" data-vrabre="${k}" role="button" tabindex="0" aria-expanded="${ab}"><span class="vr-a">${esc(a.n)}<small>${a.parte ? 'parte implicada' : esc(TIPO[a.tipo] || '')}</small></span><span class="vr-fx">${dentro}</span></div>`
+      : `<td class="${on}"><div class="vr-celda${ab ? ' ab' : ''}" data-vrabre="${k}" role="button" tabindex="0" aria-expanded="${ab}">${dentro}</div></td>`;
+  };
+  const barra = Object.entries(porTipo).concat(sinId ? [['_', sinId]] : []);
+  return `<div class="vr-in">
+<header class="vr-cab"><div class="vr-cab-t"><span class="vr-k">Voces</span><h2>Quién dice qué</h2><p>Las cuestiones en juego en tus piezas y la postura de cada voz, con lo que dice. Lo vacío es lo que aún nadie ha preguntado: tócalo y la respuesta entra en tu composición.</p></div>
+<div class="vr-mezcla"><span class="vr-k">De dónde viene lo que sabes</span><div class="vr-bar">${barra.map(([k, n]) => `<span style="width:${n / tot * 100}%;background:${TCOL[k] || 'var(--line)'}" title="${esc(TIPO[k] || 'Sin identificar')}: ${n}"></span>`).join('')}</div><div class="vr-ley">${barra.map(([k, n]) => `<span><i style="background:${TCOL[k] || 'var(--line)'}"></i>${esc(TIPO[k] || 'Sin identificar')} <b>${n}</b></span>`).join('')}</div>${avisos.length ? `<ul class="vr-avisos">${avisos.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></header>
+<div class="vr-tabla"><table class="vr-mat${colAct ? ' hl' : ''}"><thead><tr><th></th>${Ac.map(a => `<th class="${colAct === a.id ? 'on' : ''}"><button class="vr-act${a.parte ? ' parte' : ''}" data-vract="${esc(a.id)}" aria-pressed="${colAct === a.id}">${esc(a.n)}<small>${esc(TIPO[a.tipo] || '')}${a.parte ? ' · parte implicada' : ''}</small></button></th>`).join('')}</tr></thead>
+<tbody>${C.map(c => { const [k, n] = estado(c); return `<tr><th scope="row">${esc(c.q)}<small class="vr-e ${k}">${n}</small></th>${Ac.map(a => celda(c, a)).join('')}</tr>`; }).join('')}</tbody></table></div>
+<div class="vr-movil">${C.map(c => { const [k, n] = estado(c), con = Ac.filter(a => posturas(c).some(p => p.actor === a.id)), sin = Ac.filter(a => !posturas(c).some(p => p.actor === a.id)); return `<section class="vr-c"><h3>${esc(c.q)}</h3><small class="vr-e ${k}">${n}</small>${con.map(a => celda(c, a, true)).join('')}${sin.map(a => celda(c, a, true)).join('')}</section>`; }).join('')}</div>
+<p class="vr-nota">Cuestiones y posturas propuestas por la IA a partir de tus piezas. «Parte implicada» quiere decir que el asunto le afecta directamente o se le atribuye responsabilidad; no medimos ideología.</p>
+</div>`;
+}
+
+/* ---------------- Repaso ---------------- */
+function tarjetas(t) { const vistas = new Set(); return (A(t).tarjetas || []).filter(k => k && k.q && k.r && !vistas.has(k.q) && vistas.add(k.q)).map(k => ({ ...k, id: hash(k.q) })); }
+function sesion(t, todas) {
+  const K = tarjetas(t), st = t.repaso || {}, h = hoy();
+  const toca = K.filter(k => todas || !st[k.id] || st[k.id].prox <= h).sort((a, b) => ((st[a.id] || {}).caja || 0) - ((st[b.id] || {}).caja || 0));
+  rp = { tema: t.id, firma: K.map(k => k.id).join(), cola: toca.map(k => k.id), i: 0, ver: false, res: {}, otra: new Set() };
+}
+function proximo(t) { const st = t.repaso || {}, fs = tarjetas(t).map(k => (st[k.id] || {}).prox).filter(f => f && f > hoy()).sort(); return fs[0]; }
+function repaso(t) {
+  const K = tarjetas(t); if (!K.length) return vacio(t, 'repaso');
+  if (!rp || rp.tema !== t.id || rp.firma !== K.map(k => k.id).join()) sesion(t);
+  const st = t.repaso || {}, cajas = [0, 0, 0, 0, 0]; K.forEach(k => cajas[Math.min(4, (st[k.id] || {}).caja || 0)]++);
+  const estudio = t.modo === 'estudio';
+  const cab = `<header class="vr-rcab"><span class="vr-k">Repaso${estudio ? ' · tema de estudio' : ''}</span><h2>Estudia con lo que has compuesto</h2><p>${K.length} tarjetas sacadas de tus piezas. Lo que sabes vuelve cada vez más tarde; lo que no, vuelve pronto.</p>
+<div class="vr-cajas" aria-label="Cómo lo llevas">${cajas.map((n, i) => `<span title="${['Nuevas o por repasar', 'Vuelven mañana', 'En 3 días', 'En una semana', 'Casi sabidas'][i]}"><b>${n}</b>${['por aprender', '1 día', '3 días', '1 semana', 'sabidas'][i]}</span>`).join('')}</div></header>`;
+  if (rp.i >= rp.cola.length) {
+    const hechas = Object.keys(rp.res).length, bien = Object.values(rp.res).filter(Boolean).length, px = proximo(t);
+    return `<div class="vr-in vr-rep">${cab}<div class="vr-tarjeta vr-fin">${hechas ? `<span class="vr-k">Hecho</span><p class="vr-p">${bien} de ${hechas} a la primera.</p>` : `<span class="vr-k">Al día</span><p class="vr-p">Hoy no te toca repasar nada.</p>`}<p class="vr-r">${px ? `Próximo repaso: ${fecha(px)}.` : 'Todas las tarjetas están pendientes de repasar.'}</p></div><div class="vr-acc"><button class="vr-b" data-vrtodas>Repasar todas igualmente</button></div></div>`;
+  }
+  const k = K.find(x => x.id === rp.cola[rp.i]), b = pieza(t, k.pieza), f = b && fuenteDe(b);
+  return `<div class="vr-in vr-rep">${cab}
+<div class="vr-prog" aria-label="Tarjeta ${rp.i + 1} de ${rp.cola.length}">${rp.cola.map((id, i) => `<i class="${i < rp.i ? (rp.res[id] === false ? 'mal' : 'ok') : i === rp.i ? 'ya' : ''}"></i>`).join('')}</div>
+<article class="vr-tarjeta" aria-live="polite"><span class="vr-k">${rp.i + 1} de ${rp.cola.length}</span><p class="vr-p">${esc(k.q)}</p>${rp.ver ? `<div class="vr-r">${esc(k.r)}${b ? `<span class="vr-fu">De «<span class="vr-ver" data-vrficha="${esc(b.id)}" role="button" tabindex="0">${esc(b.titulo)}</span>»${f && enlaceF(f) ? ' · ' + enlaceF(f) : ''}</span>` : ''}</div>` : ''}</article>
+<div class="vr-acc">${rp.ver ? '<button class="vr-b" data-vrno>Repasar <kbd>2</kbd></button><button class="vr-b pri" data-vrsi>Lo sé <kbd>1</kbd></button>' : '<button class="vr-b pri" data-vrver>Ver la respuesta <kbd>Espacio</kbd></button>'}</div>
+</div>`;
+}
+function responde(ok) {
+  const t = api.tema(); if (!t || !rp || rp.i >= rp.cola.length) return;
+  const id = rp.cola[rp.i]; t.repaso = t.repaso || {}; const s = t.repaso[id] || { caja: 0 };
+  if (!(id in rp.res)) rp.res[id] = ok;
+  if (ok) { s.caja = Math.min(4, (s.caja || 0) + 1); s.prox = masDias(DIAS[s.caja]); }
+  else { s.caja = 0; s.prox = hoy(); if (!rp.otra.has(id)) { rp.otra.add(id); rp.cola.push(id); } }
+  s.ult = hoy(); t.repaso[id] = s; rp.i++; rp.ver = false; api.guarda(); pinta(el, sub);
+}
+
+/* ---------------- montar y escuchar ---------------- */
+function pinta(contenedor, v) {
+  el = contenedor; sub = v === 'repaso' ? 'repaso' : 'voces'; const t = api.tema(); if (!el || !t) return;
+  const y = el.scrollTop; el.innerHTML = sub === 'voces' ? voces(t) : repaso(t); el.scrollTop = y;
+  el.dataset.sub = sub;
+  const pest = el.closest('#dx') && el.closest('#dx').querySelector('.vistas [aria-selected="true"]'); if (pest && innerWidth <= 760) pest.scrollIntoView({ inline: 'center', block: 'nearest' }); // en el móvil, que se vea la pestaña activa
+  el.querySelectorAll('[data-vrvoz]').forEach(b => b.onclick = () => {
+    const [ci, ai] = b.dataset.vrvoz.split('|'), c = cuestiones(t).find(x => x.id === ci), a = actor(t, ai), h = turnoVoz(t, ci, ai);
+    if (h && (h.cargando || h.res)) { api.chat(); return; }
+    const cerca = (posturas(c).find(p => pieza(t, p.pieza)) || {}).pieza;
+    api.pregunta(`¿Qué dice ${a.n} sobre ${sinPreg(c.q)}?`, { voz: { c: ci, a: ai }, cerca: cerca || null });
+  });
+  el.querySelectorAll('[data-vrabre]').forEach(x => { const f = e => { if (e.target.closest('a,[data-vrficha]')) return; abierta = abierta === x.dataset.vrabre ? null : x.dataset.vrabre; pinta(el, sub); }; x.onclick = f; x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }; });
+  el.querySelectorAll('[data-vrficha]').forEach(x => { const f = e => { e.stopPropagation(); api.ficha(x.dataset.vrficha); }; x.onclick = f; x.onkeydown = e => { if (e.key === 'Enter') f(e); }; });
+  el.querySelectorAll('[data-vract]').forEach(b => b.onclick = () => { colAct = colAct === b.dataset.vract ? null : b.dataset.vract; pinta(el, sub); });
+  el.querySelectorAll('[data-vrreintenta]').forEach(b => b.onclick = () => api.reanaliza());
+  const q = s => el.querySelector(s);
+  if (q('[data-vrver]')) q('[data-vrver]').onclick = () => { rp.ver = true; pinta(el, sub); el.querySelector('[data-vrsi]')?.focus({ preventScroll: true }); };
+  if (q('[data-vrsi]')) q('[data-vrsi]').onclick = () => responde(true);
+  if (q('[data-vrno]')) q('[data-vrno]').onclick = () => responde(false);
+  if (q('[data-vrtodas]')) q('[data-vrtodas]').onclick = () => { sesion(api.tema(), true); pinta(el, sub); };
+}
+addEventListener('keydown', e => {
+  if (!el || !el.isConnected || el.hidden || !el.getClientRects().length || sub !== 'repaso') return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((e.key === ' ' || e.key === 'Enter') && rp && !rp.ver && el.querySelector('[data-vrver]')) { e.preventDefault(); el.querySelector('[data-vrver]').click(); }
+  else if (e.key === '1' && rp && rp.ver) { e.preventDefault(); responde(true); }
+  else if (e.key === '2' && rp && rp.ver) { e.preventDefault(); responde(false); }
+});
+return { pinta };
+};
 </script>
 <script>
 (function () {
@@ -2922,7 +3172,7 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
     if (!conIA()) { activaIA(() => preguntaTema(q, extra)); return; }
     preguntando = true; const turno = { id: nid('h'), q, cuando: new Date().toISOString(), cargando: true, recorte: extra && extra.recorte || null };
     // de dónde sale la pregunta en los paneles: al añadir la respuesta, la pieza cae ahí
-    if (extra && (extra.cerca || extra.hueco)) turno.ctx = { cerca: extra.cerca || null, hueco: extra.hueco || null };
+    if (extra && (extra.cerca || extra.hueco || extra.voz)) turno.ctx = { cerca: extra.cerca || null, hueco: extra.hueco || null, voz: extra.voz || null }; // voz: hueco de Voces
     t.hilo.push(turno); abreInv('investigar');
     const primera = !t.secciones, otros = temas.filter(x => x.id !== t.id && x.titulo && !x.ejemplo).map(x => '«' + x.titulo + '»').slice(0, 8).join(', ');
     try {
@@ -3116,7 +3366,7 @@ ${captura}
       e6: [{ tipo: 'relaciona', q: '¿En qué difiere el informe de ENTSO-E del del Gobierno?' }],
       e7: [{ tipo: 'amplia', q: '¿Cuántos compensadores síncronos se han aprobado desde el apagón?' }, { tipo: 'relaciona', q: '¿Quién paga las nuevas baterías de la red?' }]
     };
-    t.analisis = { porPieza, firma: bloques.map(b => b.id).join(','), relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }], cadena: ['e2', 'e1', 'e3', 'e6', 'e7'], faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }], explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }], tiempo: ['¿Hubo avisos de inestabilidad en 2024?', '¿Cuándo se aprobarán los cambios normativos?'] };
+    t.analisis = { ...vrEjemplo(), porPieza, firma: bloques.map(b => b.id).join(','), relaciones: [{ a: 'e6', b: 'e3', tipo: 'amplia', porque: 'el informe europeo completa al español' }, { a: 'e7', b: 'e2', tipo: 'consecuencia', porque: 'respuesta a la inestabilidad' }, { a: 'e5', b: 'e4', tipo: 'contradice', porque: 'operador y eléctricas se culpan' }], cadena: ['e2', 'e1', 'e3', 'e6', 'e7'], faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }], explorar: [{ a: 'e7', b: 'e4', q: '¿Quién pagaría las baterías y los compensadores?' }, { a: 'e1', b: 'e6', q: '¿Ha habido apagones parecidos en Europa?' }, { a: 'e2', b: '', q: '¿Por qué las renovables dan menos inercia a la red?' }], tiempo: ['¿Hubo avisos de inestabilidad en 2024?', '¿Cuándo se aprobarán los cambios normativos?'] };
     return t;
   }
   function abreEjemplo() { let t = temas.find(x => x.id === 'ej-apagon'); if (!t) { t = temaEjemplo(); temas.push(t); guardaTemas(); } desdeTema = false; abreTema(t.id); }
@@ -3171,7 +3421,18 @@ ${captura}
     llevaRecorte: (rid, ctx) => llevaRecorte(rid, temaAct, ctx),
     vista: k => cambiaVistaComp(k),
     chat: () => muestraChat(),
-    ancho: () => { dxAncho = !dxAncho; try { localStorage.setItem('aa_dash_ancho', JSON.stringify(dxAncho)); } catch (e) {} pintaTema(); }
+    ancho: () => { dxAncho = !dxAncho; try { localStorage.setItem('aa_dash_ancho', JSON.stringify(dxAncho)); } catch (e) {} pintaTema(); },
+    vr: (el, v) => VR.pinta(el, v) // Voces y Repaso
+  });
+  // ---------- Voces y Repaso (window.andalsoVR): lo que necesitan de la app ----------
+  const VR = window.andalsoVR({
+    tema: () => tema(),
+    guarda: () => { const t = tema(); if (t) t.actualizado = new Date().toISOString(); guardaTemas(); },
+    pregunta: (q, ctx) => preguntaTema(q, ctx),
+    chat: () => muestraChat(),
+    conIA: () => conIA(),
+    reanaliza: () => { const t = tema(); if (!t) return; if (!conIA()) { activaIA(() => analizaTema(t)); return; } delete t.analisisFalla; analizaTema(t); },
+    ficha: id => { cierraInv(true); vistaComp = 'conexiones'; pintaTema(); setTimeout(() => D.abreFicha(id), 80); }
   });
   function montaDash() { const t = tema(), s = document.getElementById('vxSlot'); if (t && s && esDash()) D.monta(s, { vista: vistaComp, ancho: dxAncho, analizando: !!t.analizando }); }
   function cambiaVistaComp(k) {
@@ -3304,11 +3565,42 @@ ${invTab === 'fuentes' ? `<div class="cuerpo">${sugeridos.length ? `<h3 class="r
   }
   // ---------- vistas dentro del tema: cada una muestra relaciones y abre preguntas ----------
   let vistaComp = 'apartados';
-  const VISTAS = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['noticia', 'Tu noticia']];
+  const VISTAS = [['apartados', 'Apartados'], ['conexiones', 'Conexiones'], ['tiempo', 'Tiempo'], ['causa', 'Causa y efecto'], ['voces', 'Voces'], ['repaso', 'Repaso'], ['noticia', 'Tu noticia']];
   const firma = t => t.bloques.map(b => b.id).join(',');
+  // ---------- Voces y Repaso: lo que añade el análisis (validado: solo ids que existen, nada inventado) ----------
+  function vrAnalisis(a, ok) {
+    const POS = ['sostiene', 'matiza', 'niega'], TIP = ['gobierno', 'administracion', 'regulador', 'organismo', 'operador', 'empresa', 'experto', 'medio', 'sociedad'];
+    const actores = (a.actores || []).filter(x => x && x.id && x.n).slice(0, 7).map(x => ({ id: String(x.id).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || nid('a'), n: String(x.n).slice(0, 40), tipo: TIP.includes(x.tipo) ? x.tipo : 'organismo', parte: x.parte === true || x.parte === 'true' }));
+    const esA = id => actores.some(x => x.id === String(id || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16)), nA = id => String(id || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+    const quien = Object.fromEntries(Object.entries(a.quien || {}).filter(([id, x]) => ok(id) && esA(x)).map(([id, x]) => [id, nA(x)]));
+    const cuestiones = (a.cuestiones || []).filter(c => c && c.q).slice(0, 5).map((c, i) => ({ id: 'c' + i, q: String(c.q), posturas: (c.posturas || []).filter(p => p && esA(p.actor) && POS.includes(p.postura)).map(p => ({ actor: nA(p.actor), postura: p.postura, cita: String(p.cita || '').slice(0, 160), pieza: ok(p.pieza) ? p.pieza : '' })).filter((p, j, L) => L.findIndex(x => x.actor === p.actor) === j) })).filter(c => c.posturas.length);
+    const tarjetas = (a.tarjetas || []).filter(k => k && k.q && k.r).slice(0, 10).map(k => ({ q: String(k.q), r: String(k.r), pieza: ok(k.pieza) ? k.pieza : '' }));
+    return { v: 2, actores: cuestiones.length ? actores : [], quien, cuestiones, tarjetas };
+  }
+  // datos del ejemplo del apagón, para que Voces y Repaso se vean sin IA
+  function vrEjemplo() {
+    return { v: 2,
+      actores: [{ id: 'gob', n: 'Gobierno', tipo: 'gobierno', parte: true }, { id: 'ree', n: 'Red Eléctrica', tipo: 'operador', parte: true }, { id: 'elec', n: 'Eléctricas (Aelec)', tipo: 'empresa', parte: true }, { id: 'entsoe', n: 'ENTSO-E', tipo: 'organismo', parte: false }, { id: 'cnmc', n: 'CNMC', tipo: 'regulador', parte: false }],
+      quien: { e1: 'ree', e2: 'entsoe', e3: 'gob', e4: 'elec', e5: 'ree', e6: 'entsoe', e7: 'cnmc' },
+      cuestiones: [
+        { id: 'c0', q: '¿Qué causó el apagón?', posturas: [{ actor: 'gob', postura: 'sostiene', cita: 'Faltó capacidad de control de tensión.', pieza: 'e3' }, { actor: 'entsoe', postura: 'sostiene', cita: 'Una secuencia de sobretensiones y desconexiones en cadena.', pieza: 'e6' }, { actor: 'ree', postura: 'matiza', cita: 'Algunas centrales programadas no respondieron como debían.', pieza: 'e5' }, { actor: 'elec', postura: 'niega', cita: 'No fue por un incumplimiento de las generadoras.', pieza: 'e4' }] },
+        { id: 'c1', q: '¿Quién es responsable del apagón?', posturas: [{ actor: 'gob', postura: 'matiza', cita: 'Reparte responsabilidades entre el operador y las generadoras.', pieza: 'e3' }, { actor: 'ree', postura: 'niega', cita: 'Defiende que programó centrales suficientes.', pieza: 'e5' }, { actor: 'elec', postura: 'niega', cita: 'Señalan la programación del operador del sistema.', pieza: 'e4' }] },
+        { id: 'c2', q: '¿Qué hay que cambiar en la red?', posturas: [{ actor: 'entsoe', postura: 'sostiene', cita: 'Revisar las normas de control de tensión.', pieza: 'e6' }, { actor: 'cnmc', postura: 'sostiene', cita: 'Más almacenamiento y compensadores síncronos.', pieza: 'e7' }] }
+      ],
+      tarjetas: [
+        { q: '¿Cuánta generación se perdió en cinco segundos a las 12:33?', r: 'Unos 15 GW. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.', pieza: 'e1' },
+        { q: '¿Qué se registró en el sur minutos antes del cero?', r: 'Oscilaciones de tensión que el sistema no consiguió amortiguar.', pieza: 'e2' },
+        { q: '¿A qué atribuye el informe del Gobierno el apagón?', r: 'A la falta de capacidad de control de tensión; reparte responsabilidades entre operador y generadoras.', pieza: 'e3' },
+        { q: '¿Qué responden las eléctricas al reparto de culpas del Gobierno?', r: 'Que cumplieron sus obligaciones; señalan la programación del operador del sistema.', pieza: 'e4' },
+        { q: '¿Con qué argumento se defiende Red Eléctrica?', r: 'Dice que programó centrales suficientes y que algunas no respondieron como debían.', pieza: 'e5' },
+        { q: '¿Qué secuencia confirma el informe técnico de ENTSO-E de octubre?', r: 'Sobretensiones y desconexiones en cadena; pide revisar las normas de control de tensión.', pieza: 'e6' },
+        { q: '¿Qué dos equipos se piden para dar estabilidad a una red con mucha renovable?', r: 'Almacenamiento con baterías y compensadores síncronos.', pieza: 'e7' }
+      ] };
+  }
   async function analizaTema(t) {
     if (!conIA() || t.bloques.length < 2 || t.analizando) return;
-    if (t.analisis && t.analisis.firma === firma(t)) return;
+    if (t.id === 'ej-apagon' && t.analisis && !t.analisis.v) Object.assign(t.analisis, vrEjemplo()); // ejemplos guardados antes de Voces y Repaso
+    if (t.analisis && t.analisis.firma === firma(t) && t.analisis.v === 2) return; // v2: con Voces y Repaso
     if (t.analisisFalla === firma(t)) return;
     t.analizando = true; pintaTema();
     try {
@@ -3319,12 +3611,17 @@ ${invTab === 'fuentes' ? `<div class="cuerpo">${sugeridos.length ? `<h3 class="r
 - «faltan»: 1–3 eslabones que faltan en la cadena: «entre» [id1, id2] y «q» (la pregunta que lo investigaría, máx. 12 palabras).
 - «explorar»: 3–4 preguntas de máx. 12 palabras que conecten dos piezas de forma no evidente o abran una relación nueva, con «a» y «b» (ids, o vacío).
 - «tiempo»: 1–2 preguntas sobre lo que pasó antes o entre fechas, máx. 12 palabras.
+- «actores»: 0–7 voces que toman postura en las piezas: SOLO organizaciones, instituciones, empresas, organismos, colectivos o cargos públicos en su papel público; NUNCA particulares ni personas privadas. Cada uno con «id» (una palabra), «n» (nombre corto), «tipo» (gobierno | administracion | regulador | organismo | operador | empresa | experto | medio | sociedad) y «parte» (true si el asunto le afecta directamente o se le atribuye responsabilidad; no es una etiqueta ideológica).
+- «quien»: para cada pieza (id), el id del actor del que procede lo que cuenta, si lo hay.
+- «cuestiones»: 0–5 cuestiones concretas de ESTE tema en las que esos actores toman postura (pregunta de máx. 10 palabras), cada una con «posturas»: «actor» (id), «postura» (sostiene | matiza | niega), «cita» (máx. 16 palabras: lo que dice según la pieza) y «pieza» (id). Solo posturas que estén en las piezas; si no hay voces enfrentadas, deja las listas vacías.
+- «tarjetas»: 4–10 tarjetas para estudiar ESTE tema: «q» (pregunta intencionada de máx. 16 palabras que obligue a recordar una causa, una cifra, una fecha, quién dijo qué o cómo se relacionan dos piezas; nunca genérica), «r» (respuesta de máx. 30 palabras, solo con lo que dicen las piezas) y «pieza» (id de la pieza que la sostiene).
 - «porPieza»: para cada pieza (id), 1–2 preguntas de máx. 12 palabras que tiren de ESA pieza, cada una con «tipo» (profundiza | relaciona | contrasta | amplia). «contrasta» solo si de verdad hay otra cara.
 Cada pregunta tiene que ser INTENCIONADA y de ESTE tema: nombra algo concreto que esté en las piezas (un hecho, una cifra, un lugar, una institución, una fecha, una idea o un autor) y apunta a algo que aún no se sabe. Prohibidas las preguntas plantilla que valdrían para cualquier tema («¿Qué pasó?», «¿Quién está implicado?», «¿Qué dice cada parte?», «Profundiza en…», «¿Hay otra versión?»). No repitas preguntas que ya ha hecho: ${(t.hilo || []).map(h => h.q).filter(Boolean).slice(-12).map(q => '«' + q + '»').join(', ') || 'ninguna'}.
 Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita.
-<json>{"relaciones":[{"a":"","b":"","tipo":"","porque":""}],"cadena":[],"faltan":[{"entre":["",""],"q":""}],"explorar":[{"a":"","b":"","q":""}],"tiempo":[""],"porPieza":{"id":[{"tipo":"","q":""}]}}</json>`, 0, 3000, 'claude-haiku-5-5');
+<json>{"relaciones":[{"a":"","b":"","tipo":"","porque":""}],"cadena":[],"faltan":[{"entre":["",""],"q":""}],"explorar":[{"a":"","b":"","q":""}],"tiempo":[""],"porPieza":{"id":[{"tipo":"","q":""}]},"actores":[{"id":"","n":"","tipo":"","parte":false}],"quien":{"id":""},"cuestiones":[{"q":"","posturas":[{"actor":"","postura":"","cita":"","pieza":""}]}],"tarjetas":[{"q":"","r":"","pieza":""}]}</json>`, 0, 5000, 'claude-haiku-5-5');
       a = limpiaTxt(a); const ok = id => t.bloques.some(b => b.id === id);
       t.analisis = { firma: firma(t), relaciones: (a.relaciones || []).filter(r => ok(r.a) && ok(r.b) && r.a !== r.b && REL[r.tipo]), cadena: (a.cadena || []).filter(ok), faltan: (a.faltan || []).filter(f => f && f.q), explorar: (a.explorar || []).filter(e => e && e.q).slice(0, 4), tiempo: (a.tiempo || []).filter(Boolean).slice(0, 2), porPieza: Object.fromEntries(Object.entries(a.porPieza || {}).filter(([id, l]) => ok(id) && Array.isArray(l)).map(([id, l]) => [id, l.filter(x => x && x.q).slice(0, 2)])) };
+      Object.assign(t.analisis, vrAnalisis(a, ok)); // Voces y Repaso
     } catch (e) { t.analisisFalla = firma(t); toast('No he podido analizar las relaciones ahora. Cambia de vista para reintentar.'); }
     t.analizando = false; guardaTemas(); pintaTema();
   }
