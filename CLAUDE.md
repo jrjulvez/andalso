@@ -19,6 +19,8 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
   - `GET /diag` devuelve el estado de Bedrock (modelos y pruebas por región); limitado a una llamada cada pocos minutos.
   - Rol maestro sin tope (`PRESUPUESTO_MAESTRO = Infinity`); invitados con el presupuesto de la configuración.
   - Rutas `/bolsillo` (GET lista, POST añadir con metadatos og, POST `/bolsillo/borrar`), clave KV derivada del código.
+  - Ruta `/temas` (GET todos, POST lote de hasta 50): una clave KV por tema (`t:<huella>:<id>`) con metadato `mod`; el servidor rechaza una versión más antigua que la guardada (`motivo:'antiguo'`).
+  - Tavily (`buscarTavily`): modo avanzado, 8 resultados, 3 fragmentos por fuente; la herramienta `buscar_web` deja elegir `tipo` (noticias/general) y `periodo` (dia/semana/mes/año). Si falla, reintenta en básico. El avanzado gasta 2 créditos de Tavily por búsqueda.
 - **Créditos AWS**: plan gratuito, 100 USD de crédito del 28-11-2026 al 28-11-2027; la cuenta no puede cobrar a tarjeta. Cuenta AWS 259487359697, correo hola@andalso.news.
 - **Captura**: extensión de Chrome (`extension/`, zip descargable), bookmarklet, `share_target` de Android (`manifest.webmanifest`) y `mesa/guardar/`.
 - **Fotos**: Wikimedia Commons desde el navegador, solo licencias abiertas y con crédito, solo lugares y objetos (filtro de personas).
@@ -26,7 +28,8 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 ## Modelo de datos (localStorage del navegador)
 - `aa_temas`: lista de temas `{id, titulo, modo:'noticia'|'estudio', creado, actualizado, secciones:[[clave,nombre,pregunta]], bloques:[{id, sec, titulo, texto, puntos, fuentes, fecha, foto, rel:[{con,tipo,porque}], marca}], hilo:[turnos del chat], caminos:[{tipo,q}], fuentes:[ids de recortes], analisis:{relaciones,cadena,faltan,explorar,tiempo,firma}, pos:{id:[x,y]}, notas:[{id,x,y,txt,entre,tipo}], grupos:[], hitos:[], causa:{cadena,ramas,porque}}`.
 - Tipos de relación: explica, contradice, consecuencia, amplia, ejemplo.
-- `aa_codigo`: invitación (los temas aún no se sincronizan entre dispositivos; el bolsillo sí, en el servidor).
+- `aa_codigo`: invitación. Con código, temas y bolsillo se guardan en el servidor.
+- Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. Aún no hay borrado de temas (si se añade, hará falta una marca de borrado).
 - `aa_estilo`: preferencias de cómo entiende las cosas el usuario.
 - Tema de ejemplo ya compuesto: `temaEjemplo()` (id `ej-apagon`, el apagón del 28-04-2025), se abre con `abreEjemplo()`.
 
@@ -57,10 +60,10 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 
 ## Pendiente
 - Que el fundador pruebe en iPhone real los gestos (pellizco, toque largo, arrastre) y la portada nueva.
-- Ajuste menor: en móvil, la etiqueta de «recortes encajan» roza a veces el rótulo de una isla vecina.
 - Fotos de temas buscadas por título en Commons: valorar si se quitan y se deja la inicial.
-- Mejorar Tavily (modo avanzado, más resultados y texto, modo noticias) para compensar el modelo 4.6.
 - Comparativa objetiva 4.6 + Tavily frente a 5.5 + búsqueda de Anthropic con 5 preguntas reales.
 - Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits) y la respuesta al caso de soporte.
-- Sincronizar temas entre dispositivos (en el servidor, por código).
+- Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
+- Vigilar el consumo de créditos de Tavily con el modo avanzado.
+- Las pruebas `vej.js` y `vdrag.js` buscan `#verej`, que ya no está en la portada nueva: actualizarlas (entrar por `.isla[data-ejemplo]`).
 - Más adelante: periódico compuesto a partir de lo que compone la gente (revisar antes los derechos de los editores de prensa en España), Chrome Web Store (requiere la cuenta de desarrollador del fundador).

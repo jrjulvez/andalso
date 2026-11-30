@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>and also · la mesa (maqueta)</title>
+<base href="/mesa/">
+<script>/* la app vive en /mesa/, pero la dirección que se ve es andalso.news/ (la base mantiene las rutas relativas) */
+if (/^\/mesa\/?(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/' + location.search + location.hash);</script>
+<title>and also · otra manera de informarte</title>
+<meta name="description" content="Guarda lo que lees en cualquier sitio, ábrelo como un tema y compón tu propia información con ayuda de la IA, a tu ritmo.">
 <link rel="icon" href="../icons/icon-192.png">
 <style>
 /* ===== andalso · piel 2026 ===== */
@@ -958,7 +961,169 @@ body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
   .c3-zoom button{width:44px;height:40px}
   .c3-zoom #c3mas,.c3-zoom #c3menos{display:none}
   .isla-nm b{font-size:17px}.isla.mayor .isla-nm b{font-size:22px}
+  .isla-enc{right:auto;left:50%;top:-14px;transform:translateX(-50%) scale(var(--ik2,1));transform-origin:50% 100%;font-size:12.5px;padding:5px 10px}
   .tv-tit{font-size:32px}
+}
+@keyframes llamaAr{0%{box-shadow:0 0 0 0 rgba(214,160,40,.55)}100%{box-shadow:0 0 0 18px rgba(214,160,40,0)}}
+.arranque.llama{animation:llamaAr 1.2s ease-out 1}
+.hist li.con-x{position:relative}
+.hist li.con-x>button[data-tab]{padding-right:38px}
+.hist .hist-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--grey);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .15s,background .15s}
+.hist-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hist li.con-x:hover .hist-x,.hist-x:focus-visible{opacity:1}
+.hist .hist-x:hover{background:rgba(160,60,40,.1);color:#8C3A28}
+@media (hover:none){.hist-x{opacity:.7}}
+.toast-acc{margin-left:14px;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.cta p{line-height:1.5}
+.cta-f{display:flex;flex-direction:column;gap:12px;margin:14px 0 6px}
+.cta-f label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--grey)}
+.cta-f input{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.cta-f input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.cta-err{color:#8C3A28;font-size:14px;margin:0;min-height:0}
+.cta-err:empty{display:none}
+.cta-pie{font-size:13.5px;color:var(--grey);margin:10px 0 0}
+.cta-l,.rc-l{border:0;background:none;padding:2px;font:inherit;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rail-cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rc-p{font-size:13px;color:var(--grey);margin:0;line-height:1.4}
+.rc-b{border:0;background:none;text-align:left;padding:8px 10px;margin:0 -10px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:calc(100% + 20px);font:inherit;color:var(--ink)}
+.rc-b:hover{background:var(--wash,#E9E8E3)}
+.rc-b .t{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.rc-b .m{font-size:12px;color:var(--grey)}
+/* ===================== acabado: tokens consolidados y última capa de piel =====================
+   Esta capa manda sobre las anteriores. Solo toca piel (color, tipo, bordes, radios, sombras,
+   estados); no cambia posiciones ni tamaños de los cajones. */
+:root{
+  /* color */
+  --line-2:#C3CAD5;        /* borde al pasar por encima y de campos */
+  --ok:#2F7D50;            /* «IA conectada», «Añadido» */
+  --error:#A8352B;         /* solo errores */
+  --velo:rgba(20,26,38,.36);
+  /* tipografía: una escala, no tamaños sueltos */
+  --t-xs:12px;--t-s:13.5px;--t-m:15px;--t-l:17px;--t-xl:20px;--t-2xl:24px;
+  /* radios por jerarquía */
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:20px;
+  /* sombras: una pequeña para lo que se toca y dos hondas para lo que flota */
+  --sombra-1:0 1px 2px rgba(20,26,38,.06),0 2px 6px -2px rgba(20,26,38,.08);
+  --cajon:-28px 0 60px -32px rgba(20,26,38,.5);
+  --foco:0 0 0 3px rgba(255,224,122,.95);
+  --tap:44px;
+  --ic-enc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4'/%3E%3C/svg%3E");
+}
+/* foco visible y coherente */
+.isla:focus-visible .isla-disco{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--ink),0 34px 60px -26px rgba(20,26,38,.6)}
+.rec3 .b:focus-visible,.c3-zoom button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- islas sin foto: tinta suave del color del tema, sin degradados ---- */
+.isla-disco{background:color-mix(in srgb,var(--sc) 13%,#fff)}
+.isla-ini{color:color-mix(in srgb,var(--sc) 62%,var(--ink));font-weight:600;font-stretch:88%}
+.isla.sug .isla-disco{background:rgba(255,255,255,.82);border:1.5px dashed var(--line-2)}
+.isla.sug .isla-ini .ic{stroke:var(--grey);background:none}
+.isla.sug:hover .isla-disco{border-color:var(--grey);box-shadow:0 0 0 6px #fff,0 30px 50px -28px rgba(20,26,38,.45)}
+.isla-enc{font-weight:600;box-shadow:0 8px 18px -10px rgba(20,26,38,.45)}
+.isla.ej .isla-nm>span:nth-child(2){color:var(--grey);font-weight:500}
+
+/* ---- botones: estados que se notan sin gritar ---- */
+.b{transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.b:hover{border-color:var(--line-2);background:#F8F9FB}
+.b:active{transform:translateY(1px)}
+.b.dark:hover{background:#273049;border-color:#273049}
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;cursor:default;transform:none}
+.b.peq{border-radius:var(--r-s)}
+.c3-zoom button:hover{background:#fff;border-color:var(--line-2)}
+.c3-zoom button{width:auto;min-width:44px}
+.c3-zoom .enc{padding:0 12px}
+
+/* ---- campos y desplegables ---- */
+.campo{display:block;width:100%;min-height:48px;border:1px solid var(--line-2);border-radius:var(--r-m);background:#fff;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+textarea.campo{padding:12px 14px;line-height:1.45;resize:vertical;min-height:96px}
+.campo::placeholder{color:#6E7482}
+.campo:focus{outline:none;border-color:var(--ink);box-shadow:var(--foco)}
+.form-v{display:flex;flex-direction:column;gap:10px}
+.tv-b-cab select,.tv-r-acc select,.tv-relp select{-webkit-appearance:none;appearance:none;min-height:36px;max-width:190px;border:1px solid var(--line-2);border-radius:var(--r-s);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23586174' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/16px;padding:0 30px 0 10px;font-family:var(--sans);font-size:var(--t-s);font-weight:500;color:var(--ink);cursor:pointer}
+.tv-b-cab select:hover,.tv-r-acc select:hover,.tv-relp select:hover{border-color:var(--grey)}
+
+/* ---- respuesta del chat: la serif solo para lo que se lee ---- */
+.tv-r .b,.tv-r select,.tv-r .tv-mas,.tv-r .lnk,.tv-r .tv-ok,.tv-r a{font-family:var(--sans)}
+.tv-r .b{font-size:14px}
+.tv-mas{font-size:13px;font-weight:600;color:var(--grey);text-decoration-color:var(--line-2)}
+.tv-mas:hover{color:var(--ink);text-decoration-color:currentColor}
+/* objetivos táctiles: el área crece sin cambiar el dibujo */
+.tv-mas{padding:10px 0;margin:-2px 0 -8px}
+.tv-prog a{position:relative}
+.tv-prog a::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.ci-t{align-self:stretch}
+.c3 .ar-mas button,.c3-capt button,.c3-capt a{padding:6px 0}
+.lnk{color:var(--ink);font-weight:600;text-decoration-color:var(--line-2)}
+.tv-ok{color:var(--ok);font-weight:600}
+.tv-q span{font-weight:600;letter-spacing:.01em}
+.tv-caminos>span{font-size:var(--t-xs);font-weight:600}
+.tv-m{gap:0}
+.tv-m>span::before{content:"·";margin:0 .55em;color:var(--line-2)}
+
+/* ---- cajón lateral (bolsillo, invitación, traer): misma piel que el resto ---- */
+.panel{border-left:1px solid var(--line);box-shadow:var(--cajon)}
+.panel .cab{border-bottom:1px solid var(--line);padding:12px 12px 12px 24px;min-height:60px;gap:12px}
+.panel .cab h2{font-size:var(--t-l);font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.panel .cierra{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-s);text-decoration:none;color:var(--grey);font-weight:600;font-size:14px;transition:background .15s,color .15s}
+.panel .cierra:hover{background:var(--wash);color:var(--ink)}
+.panel .cuerpo{padding:20px 24px 32px;gap:16px}
+.panel p{font-size:var(--t-m);line-height:1.55;color:var(--ink-2)}
+.panel .b.dark{min-height:48px;border-radius:var(--r-m)}
+.panel.soltar{box-shadow:inset 4px 0 0 var(--fluo),var(--cajon)}
+.bol-intro{font-size:var(--t-m)!important}
+.recs{gap:10px}
+.rec{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sombra-1);transition:border-color .15s,box-shadow .15s}
+.rec:hover{border-color:var(--line-2)}
+.rec.sel{outline:2px solid var(--ink);outline-offset:2px}
+.rec img{height:140px}
+.rec-sel{top:12px;right:12px;width:36px;height:36px;border:1px solid var(--line-2);border-radius:var(--r-s);box-shadow:var(--sombra-1);cursor:pointer}
+.rec-sel input{accent-color:var(--ink);cursor:pointer}
+.rec-tx{padding:14px 16px 12px;gap:6px}
+.rec:not(:has(>img)) .rec-tx>.rec-de,.rec:not(:has(>img)) .rec-tx>b{margin-right:44px}
+.rec-de{font-size:12.5px;font-weight:600;color:var(--grey)}
+.rec b{font-size:16.5px;line-height:1.3;font-weight:600;font-stretch:100%;letter-spacing:-.01em}
+.rec-t{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink-2)}
+.rec-acc{margin-top:8px;gap:8px}
+.rec-acc .b{min-height:36px;font-size:14px;padding:0 12px;border-radius:var(--r-s)}
+.rec-x{min-height:36px;padding:0 10px;border-radius:var(--r-s);text-decoration:none;font-weight:500;color:var(--grey)}
+.rec-x:hover{background:var(--wash);color:var(--error)}
+.bol-vacio{border:1px dashed var(--line-2);border-radius:var(--r-l);background:#FAFBFC;padding:20px;gap:6px}
+.bol-vacio b{font-size:var(--t-m);font-weight:650;font-stretch:100%}
+.bol-vacio span{font-size:14px;color:var(--ink-2)}
+.bol-como{border-top:1px solid var(--line);padding-top:20px;margin-top:4px;gap:10px}
+.bol-como b{font-size:var(--t-m);font-weight:650}
+.bol-como span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.bol-como .b{min-height:44px}
+
+/* ---- rail ---- */
+.grupo h2{font-size:12.5px;font-weight:600;color:var(--grey);letter-spacing:.01em;margin-bottom:6px}
+.hist .t{font-size:14.5px;font-weight:600;line-height:1.25}
+.hist .m{font-size:12px;line-height:1.35}
+.nota-maq{font-size:12px;line-height:1.5;color:var(--grey)}
+.nota-maq a{color:inherit;text-decoration-color:var(--line-2)}
+.nota-maq a:hover{color:var(--ink)}
+
+/* ---- cinta «Ahora» ---- */
+.ci-cl{min-height:32px;font-size:13px;font-weight:600;padding:0 12px}
+.ci-x{width:36px;height:36px;border-radius:var(--r-s)}
+.ci-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+@media (max-width:760px){
+  /* cabecera del móvil: sin hueco a la derecha y el bolsillo a 44 px */
+  .en-inicio #mtraer{display:none}
+  .mbol{min-width:var(--tap);height:var(--tap);padding:0 10px;gap:4px}
+  /* el tema aprovecha el ancho del móvil */
+  .tv-comp{padding:20px 16px 96px}
+  .tv-vistas{display:flex;width:100%;overflow:hidden}
+  .tv-vistas button{flex:1 1 auto;padding:8px 6px;font-size:13px;white-space:nowrap}
+  .tv-tit{font-size:30px;line-height:1.08}
+  .tv-b{padding:14px 16px}
+  /* el cajón como hoja: esquinas redondeadas, misma línea fina */
+  .panel{border-top:1px solid var(--line);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -20px 50px -24px rgba(20,26,38,.5)}
+  .panel .cab{padding:18px 12px 10px 20px}
+  .panel .cuerpo{padding:16px 20px calc(28px + env(safe-area-inset-bottom))}
+  .c3-zoom .enc{width:var(--tap);height:var(--tap);padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
+  .c3-zoom .enc::before{content:"";width:20px;height:20px;background:var(--ink);-webkit-mask:var(--ic-enc) center/contain no-repeat;mask:var(--ic-enc) center/contain no-repeat}
 }
 </style>
 <style id="dash-css">
@@ -1674,8 +1839,9 @@ body.en-casa #inicio{padding:0;overflow:hidden;background:var(--paper)}
   <nav class="rail" aria-label="Tus tableros">
     <a href="../" class="logo">and <span class="hl"><i aria-hidden="true"></i><b>also</b></span></a>
     <section class="grupo"><h2>Tus temas</h2><ul class="hist" id="hist"></ul></section>
+    <section class="grupo rail-cta" id="railCta"></section>
     
-    <p class="nota-maq">Maqueta para probar la idea: contenido de ejemplo, sin IA detrás y con datos sin revisar. Fotos de Wikimedia Commons con licencia abierta.</p>
+    <p class="nota-maq">Fotos de Wikimedia Commons con licencia abierta y crédito.<br><a href="../empresa.html">Sobre and also</a> · <a href="../privacidad.html">Privacidad</a></p>
   </nav>
 
   <main class="centro">
@@ -3497,15 +3663,21 @@ ${tablero === 'apagon' ? '<h3>Lo tienes claro</h3><p>Qué pasó y cuánto: el ce
     const e = $('#esc'); e.style.width = W + 'px'; e.style.height = H + 'px'; e.style.transform = `scale(${s})`;
     e.style.marginBottom = (H * s - H) + 'px'; e.style.marginRight = (W * s - W) + 'px';
   }
+  // «+ Abrir un tema»: lleva al campo donde se escribe el tema, con el foco puesto y un destello para que se vea
+  function llamaArranque() {
+    setTimeout(() => { const q = $('#ntq'), f = q && q.closest('.arranque'); if (!q) return; f.scrollIntoView({ block: 'center', behavior: 'smooth' }); q.focus({ preventScroll: true }); f.classList.remove('llama'); void f.offsetWidth; f.classList.add('llama'); setTimeout(() => f.classList.remove('llama'), 1400); }, 60);
+  }
   function meta() {
     const n = Object.keys(piezas).length - 1;
     const a = $('#m-p'), b = $('#m-h'), c = $('#m-s'); if (a) a.textContent = n; if (b) b.textContent = hilos.length; if (c) c.textContent = pct() + '%';
     $('#ncomp').textContent = noticia.size; const nm = $('#ncompm'); if (nm) nm.textContent = noticia.size;
     const mm = $('#mmeta'); if (mm) mm.textContent = tablero === 'inicio' ? 'Empieza de cero' : `${n} piezas · ${hilos.length} hilos · ${pct()} % entendido`;
+    const rc = $('#railCta'); if (rc) { rc.innerHTML = conIA() ? `<button type="button" class="rc-b" data-rcta><span class="t">${correo() ? esc(correo()) : 'Con invitación'}</span><span class="m">${correo() ? 'Tu cuenta · salir' : 'Crea tu cuenta'}</span></button>` : `<p class="rc-p">Guarda tus temas en todos tus dispositivos.</p><button type="button" class="b dark peq" data-rcta>Crear cuenta</button><button type="button" class="rc-l" data-rentrar>Entrar</button>`; rc.querySelector('[data-rcta]').onclick = () => activaIA(null, conIA() && !correo() ? 'alta' : undefined); const re = rc.querySelector('[data-rentrar]'); if (re) re.onclick = () => activaIA(null, 'entrar'); }
     const lista = [['casa', '+ Abrir un tema', 'Tus temas y tu bolsillo']].concat(temas.filter(t => !t.ejemplo).sort((a, b) => b.actualizado.localeCompare(a.actualizado)).map(t => ['t:' + t.id, t.titulo || 'Sin título', `${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}, ${cubiertas(t)} de ${secsDe(t).length} apartados`])).concat([['apagon', 'El apagón del 28 de abril', 'Tema de ejemplo']]);
     const actual = temaAct === 'ej-apagon' ? 'apagon' : temaAct ? 't:' + temaAct : tablero === 'apagon' ? 'apagon' : !temaAct && tablero === 'inicio' ? 'casa' : '';
-    $('#hist').innerHTML = lista.map(([k, t, m]) => `<li><button data-tab="${k}" aria-current="${k === actual}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button></li>`).join('');
-    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; volverBtn(false); if (k === 'casa') casa(); else if (k === 'apagon') { abreEjemplo(); } else if (k === 'apagon-viejo') { desdeTema = false; temaAct = null; cargar('apagon'); } else abreTema(k.slice(2)); });
+    $('#hist').innerHTML = lista.map(([k, t, m]) => `<li${k.startsWith('t:') ? ' class="con-x"' : ''}><button data-tab="${k}" aria-current="${k === actual}"><span class="t">${esc(t)}</span><span class="m">${esc(m)}</span></button>${k.startsWith('t:') ? `<button class="hist-x" data-borrar="${esc(k.slice(2))}" aria-label="Eliminar «${esc(t)}»" title="Eliminar tema"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6"/></svg></button>` : ''}</li>`).join('');
+    document.querySelectorAll('[data-borrar]').forEach(b => b.onclick = e => { e.stopPropagation(); borraTema(b.dataset.borrar); });
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const k = b.dataset.tab; volverBtn(false); if (k === 'casa') { casa(); llamaArranque(); } else if (k === 'apagon') { abreEjemplo(); } else if (k === 'apagon-viejo') { desdeTema = false; temaAct = null; cargar('apagon'); } else abreTema(k.slice(2)); });
     if ($('#cinta') && !cfuera) cinta();
     const mt = $('.mtop .mt b'); if (mt) mt.textContent = temaAct && tema() ? (tema().titulo || 'Tu tema') : tablero === 'inicio' ? 'Tus temas' : tablero === 'apagon' ? 'El apagón del 28 de abril' : nuevaT;
     if (mm && temaAct && tema() && !desdeTema) mm.textContent = `${tema().bloques.length} piezas, ${cubiertas(tema())} de ${secsDe(tema()).length} apartados`;
@@ -3537,7 +3709,7 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
   }
 
   // ---------- acciones ----------
-  function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3400); }
+  function toast(t, accion) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; if (accion) { const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-acc'; b.textContent = accion[0]; b.onclick = () => { d.remove(); accion[1](); }; d.appendChild(b); } document.body.appendChild(d); setTimeout(() => d.remove(), accion ? 6000 : 3400); }
   function clavar(id, p) {
     piezas[id] = p; if (!libre[id]) libre[id] = [500 + Math.random() * 200, 300 + Math.random() * 300, (Math.random() * 6 - 3).toFixed(1) * 1];
     (p.hilos || []).forEach(h => { if (piezas[h[0]] && piezas[h[1]] && !hilos.some(x => x[0] === h[0] && x[1] === h[1])) hilos.push(h); });
@@ -3614,17 +3786,48 @@ ${secs}<div class="soltar-aqui">${movil ? 'Toca una pieza de la mesa y pulsa «L
 Reglas: solo hechos verificables y con fuente; nada de opinión propia; neutral entre partes (si hay partes enfrentadas, recoge a cada una con sus palabras y su fuente); castellano claro; frases cortas. Busca en la web antes de responder y usa fuentes variadas y de calidad (instituciones, datos oficiales, medios de distinta línea). Nunca inventes una URL. Si algo no está claro, conviértelo en un hueco, no lo rellenes.
 Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   const ESQUEMA = `Cada pieza: {"id":"p1","tipo":"hecho|dato|parte|contexto|dicho|pregunta","titulo":"máx. 9 palabras","texto":"1–2 frases, máx. 40 palabras","corto":"máx. 12 palabras","fecha":"AAAA-MM-DD o AAAA-MM-DDTHH:MM o vacío","carril":"red (hechos) | inst (instituciones y partes) | deb (debate y opinión)","sector":"hechos|datos|partes|contexto|circula","anillo":"claro (bien establecido) | medio (con matices o versiones) | abierto (sin resolver)","causa":"condiciones|detonante|desarrollo|resultado|consecuencias","n":"solo si tipo=dato: la cifra corta","u":"solo si tipo=dato: la unidad","quien":"solo si tipo=parte o dicho: quién habla (institución, colectivo o medio; nunca una persona privada)","fuente":"nombre del medio o institución","url":"url real de la fuente","foto":"2–4 palabras para buscar una foto de un LUGAR u OBJETO relacionado (nunca personas), en español, o vacío"}`;
-  function activaIA(despues) {
+  // Cuenta: correo y contraseña. El servidor devuelve un token que se guarda como el código (aa_codigo):
+  // con él se activan la IA, el bolsillo y la sincronización de temas. La invitación sigue valiendo.
+  const correo = () => { try { return localStorage.getItem('aa_email') || ''; } catch (e) { return ''; } };
+  function activaIA(despues, modo) {
     panel = 'ia'; const P = $('#panel');
-    P.innerHTML = `<div class="cab"><h2>Activar la IA en este dispositivo</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>La IA usa tu invitación. Pega aquí el enlace de invitación (el que empieza por andalso.news/?c=…) o solo el código. Se guarda únicamente en este navegador.</p><form id="fia" style="display:flex;flex-direction:column;gap:10px"><input id="cia" autocomplete="off" autocapitalize="off" spellcheck="false" style="border:2px solid var(--ink);padding:12px;font:inherit;font-size:16px" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Activar</button></form></div>`;
-    P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; setTimeout(() => $('#cia').focus(), 300);
-    $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } try { localStorage.setItem('aa_codigo', c); } catch (x) {} cierraPanel(); toast('IA activada en este dispositivo.'); cargaBolsillo(); avisoSinIA(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
+    if (conIA() && !modo) {
+      P.innerHTML = `<div class="cab"><h2>Tu cuenta</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo cta"><p>${correo() ? `Has entrado como <b>${esc(correo())}</b>.` : 'Estás usando and also con una invitación.'} Tus temas y tu bolsillo se guardan en tu cuenta y te siguen a cualquier dispositivo.</p><button class="b" type="button" id="csalir">Salir de este dispositivo</button><p class="cta-pie">Al salir se borran de este navegador tus temas; siguen guardados en tu cuenta.</p></div>`;
+      P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel;
+      $('#csalir').onclick = async () => { clearTimeout(subeT); await subeTemas(); if (porSubir.size && !confirm('Hay cambios que no se han podido guardar en tu cuenta. ¿Salir de todos modos?')) return; ['aa_codigo', 'aa_email', 'aa_temas', 'aa_borrados'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); location.reload(); };
+      return;
+    }
+    const alta = modo !== 'entrar' && modo !== 'invitacion';
+    P.innerHTML = `<div class="cab"><h2>${modo === 'invitacion' ? 'Usar una invitación' : alta ? 'Crea tu cuenta' : 'Entra en tu cuenta'}</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo cta">
+${modo === 'invitacion' ? `<p>Pega el enlace de invitación (andalso.news/?c=…) o solo el código.</p><form id="fia" class="cta-f"><input id="cia" class="campo" aria-label="Enlace o código de invitación" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enlace o código de invitación"><button class="b dark" type="submit">Usar invitación</button></form><p class="cta-pie"><button type="button" class="cta-l" data-cmodo="alta">Mejor, crear una cuenta</button></p>` :
+`<p>${alta ? 'Gratis. Guarda tus temas y tu bolsillo, úsalos en el móvil y en el ordenador, e investiga con la IA.' : 'Con el correo y la contraseña con los que te registraste.'}</p>
+<form id="fcta" class="cta-f"><label><span>Correo</span><input id="cmail" class="campo" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label><label><span>Contraseña${alta ? ' (8 caracteres o más)' : ''}</span><input id="cclave" class="campo" type="password" autocomplete="${alta ? 'new-password' : 'current-password'}" minlength="8" required></label><p class="cta-err" id="cerr" role="alert"></p><button class="b dark" type="submit">${alta ? 'Crear cuenta' : 'Entrar'}</button></form>
+<p class="cta-pie">${alta ? `¿Ya tienes cuenta? <button type="button" class="cta-l" data-cmodo="entrar">Entra</button>` : `¿Aún no tienes cuenta? <button type="button" class="cta-l" data-cmodo="alta">Créala</button>`} · <button type="button" class="cta-l" data-cmodo="invitacion">Tengo una invitación</button></p>
+${alta ? '<p class="cta-pie">Solo usamos tu correo para tu cuenta. <a href="../privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</p>' : '<p class="cta-pie">¿Has olvidado la contraseña? Escríbenos a hola@andalso.news.</p>'}`}</div>`;
+    P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel;
+    P.querySelectorAll('[data-cmodo]').forEach(b => b.onclick = () => activaIA(despues, b.dataset.cmodo));
+    const listo = (c, email) => { try { localStorage.setItem('aa_codigo', c); if (email) localStorage.setItem('aa_email', email); } catch (x) {} cierraPanel(); toast(email ? 'Ya estás dentro. Tus temas se guardan en tu cuenta.' : 'Invitación activada en este dispositivo.'); cargaBolsillo(); temas.forEach(t => porSubir.add(t.id)); sincronizaTemas(true); avisoSinIA(); meta(); if (despues) despues(); else if (tablero === 'inicio') inicio(); };
+    if (modo === 'invitacion') {
+      setTimeout(() => $('#cia').focus(), 300);
+      $('#fia').onsubmit = e => { e.preventDefault(); const v = $('#cia').value.trim(), m = v.match(/[?&]c=([A-Za-z0-9_-]{6,64})/), c = m ? m[1] : /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; if (!c) { toast('No reconozco ese enlace o código.'); return; } listo(c); };
+      return;
+    }
+    setTimeout(() => $('#cmail').focus(), 300);
+    $('#fcta').onsubmit = async e => {
+      e.preventDefault(); const bt = e.target.querySelector('button[type=submit]'), er = $('#cerr'); er.textContent = ''; bt.disabled = true; bt.textContent = alta ? 'Creando…' : 'Entrando…';
+      try {
+        const r = await fetch(API + (alta ? '/cuenta/alta' : '/cuenta/entrar'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: $('#cmail').value.trim(), clave: $('#cclave').value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.token) throw new Error((j.error && j.error.message) || 'No se ha podido. Prueba otra vez.');
+        listo(j.token, j.email);
+      } catch (x) { er.textContent = x.message === 'Failed to fetch' ? 'Sin conexión con and also. Prueba otra vez.' : x.message; bt.disabled = false; bt.textContent = alta ? 'Crear cuenta' : 'Entrar'; }
+    };
   }
   function avisoSinIA() {
     let el = $('#sinia'); const hace = tablero === 'nueva' && !conIA();
     if (!hace) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('div'); el.id = 'sinia'; el.className = 'sinia'; $('#wrap').prepend(el); }
-    el.innerHTML = `<span>La IA no está activa en este dispositivo: tu mesa no se llenará sola.</span><button class="b fluo" data-activaia>Activar</button>`;
+    el.innerHTML = `<span>Crea tu cuenta gratis para que la IA llene tu mesa y se guarde lo que compones.</span><button class="b fluo" data-activaia>Crear cuenta</button>`;
     el.querySelector('[data-activaia]').onclick = () => activaIA(() => { if (vivosD().length <= 1 && piezas.origen) { huecosIA = []; empiezaIA(piezas.origen.texto || nuevaT); } });
   }
   async function pideIA(prompt, busquedas, maxTok, modelo) {
@@ -3897,7 +4100,7 @@ ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.remove()
 <p class="bol-intro">${movil ? 'Comparte cualquier post o noticia con and also desde el botón de compartir y aparece aquí.' : 'Lleva cada recorte al tema donde encaja, o marca varios y relaciónalos en un tema nuevo.'}</p>
 ${selBol.size >= 2 ? `<button class="b hilo" data-relrec>Relacionar ${selBol.size} recortes en un tema nuevo</button>` : ''}
 <div class="recs">${l.length ? l.map(recorteHTML).join('') : '<div class="bol-vacio"><b>Tu bolsillo está vacío</b><span>Mientras lees en cualquier web, selecciona un texto y pulsa «+ and also», o usa el botón de marcadores. En el móvil, comparte con and also.</span></div>'}</div>
-<div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión (prueba)</a></div></div>`;
+<div class="bol-como"><b>Cómo llevarte cosas</b><span>Ordenador: la extensión o el botón «+ and also» de tus marcadores. Android: instala and also y compártelo desde X, Instagram o el periódico. iPhone: un atajo que abre and also con el enlace.</span><a class="b" href="../extension/andalso-extension.zip" download>Descargar la extensión para Chrome</a></div></div>`;
     P.classList.add('abierto'); ajusta();
     P.querySelector('[data-cierra]').onclick = cierraPanel;
     bindRecortes(P);
@@ -4001,12 +4204,74 @@ ${bolsilloInicioHTML()}
   let temas = [], temaAct = null, vistaTema = 'investigar', desdeTema = false, preguntando = false;
   const leeJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
   let estilo = leeJ('aa_estilo', { formas: ['esquemas'], nivel: 'medio' });
-  const guardaTemas = () => { try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {} };
+  // Cada tema lleva «mod» (ms): se sube cuando cambia y, al sincronizar, gana la versión más reciente.
+  const firmaTema = t => JSON.stringify(t, (k, v) => k === 'analizando' || k === 'mod' ? undefined : v);
+  const modDe = t => Number(t.mod) || Date.parse(t.actualizado || t.creado || '') || 0;
+  const firmas = {}, porSubir = new Set(), borrados = leeJ('aa_borrados', {});
+  const guardaBorrados = () => { try { localStorage.setItem('aa_borrados', JSON.stringify(borrados)); } catch (e) {} };
+  let subeT = null, sincronizando = null, ultSinc = 0;
+  const guardaTemas = () => {
+    const ahora = Date.now();
+    temas.forEach(t => { const f = firmaTema(t); if (firmas[t.id] !== f) { if (firmas[t.id] !== undefined || !t.mod) t.mod = ahora; firmas[t.id] = f; porSubir.add(t.id); } });
+    try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {}
+    if (porSubir.size && codigo()) { clearTimeout(subeT); subeT = setTimeout(subeTemas, 2500); }
+  };
+  // eliminar un tema: se puede deshacer unos segundos; en el servidor queda una marca de borrado para los otros dispositivos
+  function borraTema(id) {
+    const i = temas.findIndex(t => t.id === id); if (i < 0) return;
+    const t = temas[i]; temas.splice(i, 1); borrados[id] = Date.now(); delete firmas[id]; guardaBorrados(); porSubir.add(id); guardaTemas();
+    if (temaAct === id || document.body.classList.contains('en-casa')) { temaAct = null; casa(); } else meta();
+    toast(`Has eliminado «${(t.titulo || 'Sin título').slice(0, 40)}»`, ['Deshacer', () => { delete borrados[id]; guardaBorrados(); t.mod = Date.now(); temas.splice(Math.min(i, temas.length), 0, t); porSubir.add(id); guardaTemas(); if (document.body.classList.contains('en-casa')) casa(); else meta(); }]);
+  }
+  async function subeTemas() {
+    if (!codigo() || !porSubir.size) return;
+    const ids = [...porSubir], lote = ids.map(id => temas.find(t => t.id === id) || (borrados[id] ? { id, borrado: true, mod: borrados[id] } : null)).filter(Boolean).slice(0, 50);
+    lote.forEach(t => porSubir.delete(t.id)); ids.forEach(id => { if (!temas.some(t => t.id === id) && !borrados[id]) porSubir.delete(id); });
+    try {
+      const r = await fetch(API + '/temas', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ temas: lote.map(t => Object.assign({}, t, { analizando: undefined })) }) });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); if ((j.res || []).some(x => x.motivo === 'antiguo')) sincronizaTemas(true); // otro dispositivo lo cambió después
+    } catch (e) { lote.forEach(t => porSubir.add(t.id)); }
+    if (porSubir.size) { clearTimeout(subeT); subeT = setTimeout(subeTemas, 15000); }
+  }
+  // Trae los temas del servidor, se queda con la versión más reciente de cada uno y sube lo que falte allí.
+  function sincronizaTemas(forzar) {
+    if (!codigo()) return Promise.resolve();
+    if (sincronizando) return sincronizando;
+    if (!forzar && Date.now() - ultSinc < 20000) return Promise.resolve();
+    ultSinc = Date.now();
+    sincronizando = (async () => {
+      let remotos;
+      try { const r = await fetch(API + '/temas', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; remotos = limpiaTxt((await r.json()).temas || []); } catch (e) { return; }
+      let cambia = false, cambiaAct = false;
+      remotos.forEach(rt => {
+        if (!rt || !rt.id) return; rt.analizando = false;
+        if (rt.borrado) { // borrado en otro dispositivo: gana si es posterior al último cambio de aquí
+          const i = temas.findIndex(t => t.id === rt.id);
+          if (i >= 0 && modDe(temas[i]) <= rt.mod) { temas.splice(i, 1); cambia = true; if (rt.id === temaAct) cambiaAct = 'borrado'; }
+          if (i < 0 || modDe(rt) >= (borrados[rt.id] || 0)) { if (!temas.some(t => t.id === rt.id)) borrados[rt.id] = Math.max(rt.mod, borrados[rt.id] || 0); }
+          return;
+        }
+        if (borrados[rt.id] && borrados[rt.id] >= modDe(rt)) { porSubir.add(rt.id); return; } // lo borraste aquí después
+        const i = temas.findIndex(t => t.id === rt.id);
+        if (i < 0) { temas.push(rt); cambia = true; }
+        else if (modDe(rt) > modDe(temas[i]) && !(preguntando && rt.id === temaAct)) { temas[i] = rt; cambia = true; if (rt.id === temaAct) cambiaAct = true; }
+        else return;
+        firmas[rt.id] = firmaTema(rt); porSubir.delete(rt.id);
+      });
+      temas.forEach(t => { const rt = remotos.find(x => x && x.id === t.id); if (!rt || modDe(t) > modDe(rt)) { if (!t.mod) t.mod = modDe(t) || Date.now(); porSubir.add(t.id); } });
+      Object.keys(borrados).forEach(id => { const rt = remotos.find(x => x && x.id === id); if (rt && !rt.borrado && modDe(rt) < borrados[id]) porSubir.add(id); });
+      try { localStorage.setItem('aa_temas', JSON.stringify(temas)); } catch (e) {} guardaBorrados();
+      if (porSubir.size) subeTemas();
+      if (cambia) { const escribe = document.activeElement && document.activeElement.matches('input,textarea'); if (cambiaAct === 'borrado') { temaAct = null; casa(); } else if (document.body.classList.contains('en-casa')) { if (!escribe) casa(); } else if (cambiaAct && !$('#temaV').hidden) pintaTema(); }
+    })().finally(() => { sincronizando = null; });
+    return sincronizando;
+  }
   const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const tema = () => temas.find(t => t.id === temaAct);
   const cubiertas = t => secsDe(t).filter(([k]) => t.bloques.some(b => b.sec === k)).length;
   function cargaTemas() {
-    temas = limpiaTxt(leeJ('aa_temas', [])); temas.forEach(t => { t.analizando = false; });
+    temas = limpiaTxt(leeJ('aa_temas', [])); temas.forEach(t => { t.analizando = false; firmas[t.id] = firmaTema(t); });
     if (!temas.length) { // la mesa que ya tenías pasa a ser tu primer tema
       const g = leeJ('aa_mesa', null);
       if (g && g.piezas) {
@@ -4208,7 +4473,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
 <p class="lema-sub">Guarda lo que lees en cualquier sitio, ábrelo como un tema y ve componiéndolo con ayuda de la IA, a tu ritmo.</p>
 <form class="arranque" id="fnt"><label class="ar-caja"><span class="sr">Escribe lo que te interesa</span><textarea id="ntq" rows="${m ? 1 : 2}" placeholder="Escribe lo que te interesa${m ? '' : ': el apagón, la ley de vivienda, el Barroco…'}"></textarea></label>
 <div class="ar-pie"><div class="seg" role="radiogroup" aria-label="Para qué"><label><input type="radio" name="modo" value="noticia" checked>Informarme</label><label><input type="radio" name="modo" value="estudio">Estudiar</label></div><p class="modo-ayuda" id="modoAyuda" aria-live="polite">${AYUDA_MODO.noticia}</p><button class="b dark" type="submit">Abrir tema</button></div></form>
-${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <button type="button" data-activaia2>Activar con tu invitación</button></p>`}
+${conIA() ? `<p class="ar-mas">${correo() ? 'Tu cuenta: ' + esc(correo()) : 'Usas una invitación'} · <button type="button" data-activaia2>${correo() ? 'Gestionar' : 'Crear cuenta'}</button></p>` : `<p class="ar-mas">Crea tu cuenta gratis para guardar tus temas e investigar con la IA. <button type="button" data-activaia2>Crear cuenta</button> · <button type="button" data-entrar2>Entrar</button></p>`}
 <button class="c3-sig" id="c3sig" type="button"><span class="c3-sig-k" aria-hidden="true">${IC.llevar}</span><span><b>${esc(sig.txt)}</b><span>${esc(sig.sub)}</span></span></button>
 <p class="c3-capt">Guarda en dos clics desde cualquier web: <a href="../extension/andalso-extension.zip" download>añadir a Chrome</a> o <button type="button" data-verbol>otras formas</button>.</p>
 </section>
@@ -4244,6 +4509,7 @@ ${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <
     $('#ntq').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#fnt').requestSubmit(); } };
     I.querySelectorAll('.c3-capa [data-verbol]').forEach(b => b.onclick = abreBolsillo);
     const ai = I.querySelector('[data-activaia2]'); if (ai) ai.onclick = () => activaIA();
+    const en = I.querySelector('[data-entrar2]'); if (en) en.onclick = () => activaIA(null, 'entrar');
     casaCam = encaja0;
     history.replaceState(null, '', location.pathname);
   }
@@ -4277,7 +4543,7 @@ ${conIA() ? '' : `<p class="ar-mas">La IA no está activa en este dispositivo. <
   function abreTema(id) {
     limpiaMesa(); temaAct = id; desdeTema = false; tablero = 'inicio'; document.body.className = 'en-inicio en-tema'; $('#inicio').hidden = true;
     const V = $('#temaV'); V.hidden = false; if (movil) vistaComp = 'apartados'; dxChat = false; vistaTema = movil ? (tema().bloques.length ? 'componer' : 'investigar') : 'investigar'; pintaTema(); meta(); bajaHilo();
-    history.replaceState(null, '', '#tema-' + id);
+    history.replaceState(null, '', location.pathname + location.search + '#tema-' + id);
   }
   // ---------- vistas dentro del tema: cada una muestra relaciones y abre preguntas ----------
   let vistaComp = 'apartados';
@@ -4357,7 +4623,7 @@ Solo relaciones que se sostengan con lo que dicen las piezas. Sin marcas de cita
     const dash = esDash();
     const comp = dash ? `<div class="tv-comp dx-modo"><div class="vx" id="vxSlot"></div></div>` : `<div class="tv-comp">
 <header class="tv-cab${fotoT ? ' cf' : ''}">${fotoT ? phHTML(fotoT, '') : ''}<div class="tv-cab-in"><span class="tv-m">${t.modo === 'estudio' ? 'Estudiar' : 'Informarme'}<span>${t.bloques.length} ${t.bloques.length === 1 ? 'pieza' : 'piezas'}</span><span>${c} de ${secs.length} apartados</span></span><h1 class="tv-tit" id="tvtit" contenteditable="true" spellcheck="false" data-ph="Pon título a tu tema" aria-label="Título del tema">${esc(t.titulo)}</h1></div></header>
-<div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
+<div class="tv-prog">${secs.map(([k, n]) => `<a href="#sec-${k}" data-irsec="sec-${k}" class="${t.bloques.some(b => b.sec === k) ? 'on' : ''}" title="${esc(n)}"></a>`).join('')}</div>
 ${ver}
 ${t.bloques.length ? secs.filter(([k]) => t.bloques.some(b => b.sec === k)).map(([k, n]) => `<section class="tv-sec" id="sec-${k}" style="--sc:var(--s${Math.max(0, secs.findIndex(x => x[0] === k)) % 7})"><h2>${esc(n)}</h2>${t.bloques.filter(b => b.sec === k).map(bloqueHTML).join('')}</section>`).join('') : `<p class="tv-vacio grande">Tu composición está vacía. Pregunta en el chat y añade aquí lo que te sirva: se irá ordenando sola por apartados.</p>`}
 ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map(([k, n, q]) => `<button data-preg="${esc(q)}">${esc(n)}</button>`).join('')}</div>` : ''}
@@ -4368,7 +4634,7 @@ ${vacias.length ? `<div class="tv-falta"><span>Por investigar</span>${vacias.map
 ${vistaTema === 'fuentes' ? `<div class="tv-fu">${sugeridos.length ? `<h3>De tu bolsillo, encajan aquí</h3>${sugeridos.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')} · ${hace(r.cuando)}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b><div class="cb-acc"><button class="b dark" data-llevar="${esc(r.id)}" data-a="${t.id}">Traer a este tema</button></div></div>`).join('')}` : ''}<h3>Ya en este tema</h3>${fuentesT.length ? fuentesT.map(r => `<div class="cb">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<span class="cb-de">${esc(redDe(r) || r.de || 'Recorte')}</span><b>${esc((r.titulo || r.t || '').slice(0, 100))}</b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>`).join('') : '<p class="tv-vacio">Todavía nada. Trae recortes de tu bolsillo, o desde cualquier web con «+ and also».</p>'}<button class="b" data-verbol>Abrir todo el bolsillo</button></div>`
       : `<div class="tv-hilo" id="tv-hilo">${turnos || `<p class="tv-vacio">Pregunta lo que quieras sobre este tema. Cada respuesta la puedes añadir a tu composición.</p>`}</div>
 ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</span><div>${caminos.map(c => `<button class="camino t-${esc(c.tipo || 'amplia')}" data-preg="${esc(c.q)}"><i>${esc(TIPOC[c.tipo] || 'Amplía')}</i>${esc(c.q)}</button>`).join('')}</div></div>` : ''}
-<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta lo que quieras sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
+<form class="tv-barra" id="tvbarra"><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta sobre este tema…'}" ${preguntando ? 'disabled' : ''}><button class="b dark" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>`}
 </div>`;
     V.innerHTML = `<div class="tv ${movil ? 'm-' + vistaTema : ''}${dash && dxAncho && !movil ? ' dx-ancho' : ''}${dash && dxAncho && dxChat && !movil ? ' dx-chat' : ''}${dash && movil ? ' dx-lleno' : ''}">${movil ? `<div class="tv-mtabs"><button data-tvtab="componer" aria-pressed="${vistaTema === 'componer'}">Tu composición ${t.bloques.length}</button><button data-tvtab="investigar" aria-pressed="${vistaTema === 'investigar'}">Chat</button><button data-tvtab="fuentes" aria-pressed="${vistaTema === 'fuentes'}">Fuentes${sugeridos.length ? ' · ' + sugeridos.length : ''}</button></div>` : ''}${comp}${inv}</div>`;
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top; const nc = V.querySelector('.tv-comp'); if (nc) nc.scrollTop = compTop;
@@ -4422,9 +4688,10 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   wr.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('text/aa-recorte')) { e.preventDefault(); wr.classList.add('soltando'); } });
   wr.addEventListener('dragleave', e => { if (e.target === wr) wr.classList.remove('soltando'); });
   wr.addEventListener('drop', e => { const id = e.dataTransfer.getData('text/aa-recorte'); wr.classList.remove('soltando'); if (!id) return; e.preventDefault(); const sc = parseFloat(($('#esc').style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), rb = $('#esc').getBoundingClientRect(); clavarRecorte(rec(id), [Math.max(10, (e.clientX - rb.left) / sc - 120), Math.max(10, (e.clientY - rb.top) / sc - 40)]); });
-  window.addEventListener('focus', () => cargaBolsillo());
+  window.addEventListener('focus', () => { cargaBolsillo(); sincronizaTemas(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && porSubir.size) { clearTimeout(subeT); subeTemas(); } });
   document.querySelectorAll('[data-lentem]').forEach(b => b.onclick = () => { if (lente === b.dataset.lentem) return; lente = b.dataset.lentem; if (panel) cierraPanel(); disponer(); $('#wrap').scrollTo({ top: 0 }); });
-  $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" style="display:flex;flex-direction:column;gap:10px"><textarea id="tm" rows="4" style="border:2px solid var(--ink);padding:10px;font:inherit;font-size:16px" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
+  $('#mtraer').onclick = () => { panel = 'traer'; const P = $('#panel'); P.innerHTML = `<div class="cab"><h2>Trae algo a tu mesa</h2><button class="cierra" data-cierra>Cerrar</button></div><div class="cuerpo"><p>Pega un enlace, un post, un texto o escribe una pregunta. La IA lo lee, lo clava y busca con qué se conecta.</p><form id="fm" class="form-v"><label class="sr" for="tm">Enlace, texto o pregunta</label><textarea id="tm" class="campo" rows="4" placeholder="Pega o escribe aquí"></textarea><button class="b dark" type="submit">Clavar en la mesa</button></form><button class="b hilo" id="cm">Que la IA busque conexiones</button></div>`; P.classList.add('abierto'); P.querySelector('[data-cierra]').onclick = cierraPanel; $('#fm').onsubmit = e => { e.preventDefault(); const v = $('#tm').value.trim(); if (!v) return; cierraPanel(); lente = 'libre'; preguntar(v); }; $('#cm').onclick = () => { cierraPanel(); conectar(); }; };
   $('#bcomponer').onclick = () => panel === 'comp' ? cierraPanel() : abrePanel('comp');
   $('#ftraer').onsubmit = e => { e.preventDefault(); const v = $('#traer').value.trim(); if (!v) return; $('#traer').value = ''; if (tablero === 'inicio') { cargar('nueva', { texto: v }); return; } if (lente !== 'libre') { lente = 'libre'; } preguntar(v); };
   document.querySelectorAll('[data-cinta]').forEach(a => a.onclick = e => { e.preventDefault(); toast('La cinta avisa de lo nuevo en tus temas. Al abrirlo se clava en una mesa o empieza una nueva.'); });
@@ -4444,7 +4711,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
     if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { try { localStorage.setItem('aa_codigo', qs.get('c')); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
     if (qs.get('ia') === '1') { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => toast('IA activada en este dispositivo.'), 600); }
     if (t || qs.get('u') || qs.get('url')) { location.replace('guardar/' + location.search); return; }
-    cargaTemas(); cargaBolsillo(); const mt0 = location.hash.match(/^#tema-(.+)$/);
+    cargaTemas(); cargaBolsillo(); sincronizaTemas(true); const mt0 = location.hash.match(/^#tema-(.+)$/);
     if (mt0 && temas.some(x => x.id === mt0[1])) { abreTema(mt0[1]); return; }
     if (location.hash === '#bolsillo') { history.replaceState(null, '', location.pathname); setTimeout(abreBolsillo, 400); }
     else if (location.hash === '#ejemplo') cargar('apagon');
@@ -4454,6 +4721,7 @@ ${caminos.length && !preguntando ? `<div class="tv-caminos"><span>Para seguir</s
   // las fotos cambian la altura de algunas piezas: recolocar al cargar
   let rt; new MutationObserver(() => { clearTimeout(rt); rt = setTimeout(() => { mide(); }, 200); }).observe($('#esc'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
+document.addEventListener('click', e => { const a = e.target.closest('a[data-irsec]'); if (!a) return; e.preventDefault(); const d = document.getElementById(a.dataset.irsec); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 </script>
 </body>
 </html>

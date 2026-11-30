@@ -11,7 +11,12 @@ const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 const PRESUPUESTO_MAESTRO = Infinity; // el código maestro usa el saldo prepagado de la consola sin tope propio: el límite es el saldo
 const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
 // Precio por millón de tokens [entrada, salida] y por búsqueda web, en dólares.
-const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [1, 5] };
+const PRECIOS = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [0.1, 0.5] };
+// Bedrock (Sonnet 4.6 y Haiku 4.5), para descontar de los créditos de AWS
+const PRECIOS_BEDROCK = { 'claude-sonnet-5-5': [3, 15], 'claude-haiku-5-5': [1, 5] };
+const PRECIO_TAVILY = 0.008; // por crédito; la búsqueda avanzada gasta 2
+// Cuentas: cupo diario por cuenta y tope diario de llamadas de todas las cuentas juntas (se cambian en /cfg)
+const CUPO_CUENTA = 20, CUPO_CUENTAS_DIA = 300, PRESUPUESTO_AWS = 80;
 const PRECIO_BUSQUEDA = 0.01;
 const MAX_TOKENS = 8000;
 const MAX_BUSQUEDAS = 6;
@@ -19,7 +24,7 @@ const MAX_PIEZA = 60000;
 const DIA = 60 * 60 * 24;
 const VIDA_PIEZA = DIA * 365;
 const VIDA_MEMORIA = DIA * 3;      // una respuesta guardada vale 3 días: las noticias cambian
-const EVENTOS = ['receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo', 'tope'];
+const EVENTOS = ['alta', 'receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo', 'tope'];
 const ALFABETO = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const nuevoId = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return Array.from(b, x => ALFABETO[x % ALFABETO.length]).join(''); };
 const hoy = () => new Date().toISOString().slice(0, 10);
@@ -116,7 +121,7 @@ async function atender(req, env) {
     if (!permitidos.includes(origen)) return err('origen', 'Origen no permitido.', 403);
     if (!kv) return json({ ok: false });
     let ev = ''; try { ev = (await req.json()).ev; } catch (e) {}
-    if (!EVENTOS.includes(ev) || ev === 'llamada' || ev === 'tope') return err('peticion', 'Evento no válido.', 400);
+    if (!EVENTOS.includes(ev) || ['llamada', 'tope', 'alta', 'bedrock', 'bedrock_fallo'].includes(ev)) return err('peticion', 'Evento no válido.', 400);
     await sumar(kv, 'e:' + hoy() + ':' + ev);
     return json({ ok: true });
   }
@@ -147,7 +152,36 @@ async function atender(req, env) {
     return await llamarIA({ model: MODELOS[0], max_tokens: 3000, system: REGLAS(), messages: [{ role: 'user', content: txt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] }, env, kv, cors);
   }
 
-  // ---- quién eres: código maestro o invitación guardada ----
+  // ---- cuentas: alta y entrada con correo y contraseña; devuelven un token que hace de código ----
+  if (req.method === 'POST' && (ruta === '/cuenta/alta' || ruta === '/cuenta/entrar')) {
+    if (!kv) return sinKV();
+    const ip = req.headers.get('CF-Connecting-IP') || 'x', kip = 'ipc:' + new Date().toISOString().slice(0, 13) + ':' + ip;
+    const intentos = Number(await kv.get(kip)) || 0;
+    if (intentos >= 12) return err('cupo', 'Demasiados intentos. Prueba dentro de una hora.', 429);
+    await kv.put(kip, String(intentos + 1), { expirationTtl: 7200 });
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const email = String(b.email || '').trim().toLowerCase().slice(0, 120), clave = String(b.clave || '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('peticion', 'Ese correo no parece válido.', 400);
+    if (clave.length < 8 || clave.length > 200) return err('peticion', 'La contraseña tiene que tener al menos 8 caracteres.', 400);
+    const ku = 'u:' + (await huella('correo:' + email));
+    const previo = await kv.get(ku);
+    if (ruta === '/cuenta/alta') {
+      if (previo) return err('existe', 'Ya hay una cuenta con ese correo. Entra con tu contraseña.', 409);
+      if (!(await config(kv)).cuentas) return err('pausa', 'Las altas están cerradas por ahora. Vuelve pronto.', 403);
+      const sal = nuevoId(16), token = nuevoId(32);
+      const u = { email, sal, hash: await derivaClave(clave, sal), token, creada: new Date().toISOString() };
+      await kv.put(ku, JSON.stringify(u));
+      await kv.put('tok:' + token, JSON.stringify({ nombre: email.split('@')[0], email, creada: u.creada }));
+      await sumar(kv, 'e:' + hoy() + ':alta');
+      return json({ token, email });
+    }
+    if (!previo) return err('credenciales', 'Correo o contraseña incorrectos.', 401);
+    const u = JSON.parse(previo);
+    if ((await derivaClave(clave, u.sal)) !== u.hash) return err('credenciales', 'Correo o contraseña incorrectos.', 401);
+    return json({ token: u.token, email });
+  }
+
+  // ---- quién eres: código maestro, invitación o cuenta ----
   const codigo = req.headers.get('x-andalso-codigo') || '';
   let rol = null, inv = null;
   if (env.CODIGO && codigo === env.CODIGO) rol = 'maestro';
@@ -155,6 +189,7 @@ async function atender(req, env) {
   else if (kv && /^[A-Za-z0-9_-]{6,64}$/.test(codigo)) {
     const v = await kv.get('inv:' + codigo);
     if (v) { inv = JSON.parse(v); rol = 'invitado'; }
+    else { const u = await kv.get('tok:' + codigo); if (u) { inv = JSON.parse(u); rol = 'cuenta'; } }
   }
   if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
   const cupo = Number(env.CUPO_DIARIO) || 60;
@@ -162,8 +197,38 @@ async function atender(req, env) {
   const cfg = await config(kv);
 
   if (req.method === 'GET' && ruta === '/yo') {
-    const usadas = rol === 'invitado' && kv ? Number(await kv.get(claveCupo)) || 0 : 0;
-    return json({ rol, nombre: inv ? inv.nombre : 'tú', usadas, cupo: rol === 'invitado' ? cupo : null, pausa: rol === 'invitado' && !cfg.invitados });
+    const usadas = rol !== 'maestro' && kv ? Number(await kv.get(claveCupo)) || 0 : 0;
+    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, cupo: rol === 'invitado' ? cupo : rol === 'cuenta' ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
+  }
+
+  // ---- tus temas, sincronizados entre dispositivos por código: una clave por tema; gana el cambio más reciente (mod) ----
+  if (ruta === '/temas') {
+    if (!kv) return sinKV();
+    const pre = 't:' + (await huella(codigo)).slice(0, 32) + ':';
+    if (req.method === 'GET') {
+      const claves = []; let cur;
+      do { const l = await kv.list({ prefix: pre, cursor: cur }); claves.push(...l.keys); cur = l.list_complete ? null : l.cursor; } while (cur && claves.length < 1000);
+      const temas = (await Promise.all(claves.map(k => kv.get(k.name)))).map(v => { try { return JSON.parse(v); } catch (e) { return null; } }).filter(Boolean);
+      return json({ temas });
+    }
+    if (req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const lista = Array.isArray(b.temas) ? b.temas.slice(0, 50) : [];
+      const res = [];
+      for (const t of lista) {
+        const id = String((t && t.id) || ''), mod = Number(t && t.mod) || 0;
+        if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || !mod) { res.push({ id, ok: false }); continue; }
+        const txt = JSON.stringify(t);
+        if (txt.length > 2000000) { res.push({ id, ok: false, motivo: 'grande' }); continue; }
+        const previo = await kv.getWithMetadata(pre + id);
+        const modPrevio = Number(previo.metadata && previo.metadata.mod) || 0;
+        if (modPrevio > mod) { res.push({ id, ok: false, motivo: 'antiguo', mod: modPrevio }); continue; }
+        await kv.put(pre + id, txt, { metadata: { mod } });
+        res.push({ id, ok: true });
+      }
+      return json({ ok: true, res });
+    }
+    return err('peticion', 'Método no válido.', 405);
   }
 
   // ---- tu bolsillo: lo que te llevas mientras navegas (extensión, botón, compartir desde el móvil) ----
@@ -260,10 +325,11 @@ async function atender(req, env) {
       return json({ ok: true });
     }
     // interruptores de gasto: si las invitaciones y los receptores usan tu saldo
-    if (req.method === 'GET' && ruta === '/cfg') return json({ ...cfg, gastado_mes: await gastoMes(kv) });
+    if (req.method === 'GET' && ruta === '/cfg') return json({ ...cfg, gastado_mes: await gastoMes(kv), gastado_aws: await gastoAWS(kv) });
     if (req.method === 'POST' && ruta === '/cfg') {
       let b = {}; try { b = await req.json(); } catch (e) {}
-      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, presupuesto: (b.presupuesto !== undefined && Number(b.presupuesto) >= 0 && Number(b.presupuesto) <= 200) ? Number(b.presupuesto) : cfg.presupuesto };
+      const num = (k, max) => (b[k] !== undefined && Number(b[k]) >= 0 && Number(b[k]) <= max) ? Number(b[k]) : cfg[k];
+      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, cuentas: typeof b.cuentas === 'boolean' ? b.cuentas : cfg.cuentas, presupuesto: num('presupuesto', 200), presupuesto_aws: num('presupuesto_aws', 100), cupo_cuenta: num('cupo_cuenta', 500), cupo_cuentas_dia: num('cupo_cuentas_dia', 20000) };
       await kv.put('cfg:saldo', JSON.stringify(c));
       return json(c);
     }
@@ -289,9 +355,16 @@ async function atender(req, env) {
 
   // ---- llamada a la IA, con cupo por invitación ----
   if (rol === 'invitado' && !cfg.invitados) return err('pausa', 'and also está en pausa para invitaciones. Pronto podrás conectar tu propia IA.', 403);
-  if (rol === 'invitado' && kv) {
+  if (rol === 'cuenta' && !cfg.cuentas) return err('pausa', 'and also está en pausa un momento. Vuelve pronto.', 403);
+  if (rol !== 'maestro' && kv) {
+    const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     const usadas = Number(await kv.get(claveCupo)) || 0;
-    if (usadas >= cupo) return err('cupo', 'Has llegado al límite de hoy de tu invitación.', 429);
+    if (usadas >= tope) return err('cupo', rol === 'cuenta' ? 'Has llegado al límite de preguntas de hoy. Mañana sigues.' : 'Has llegado al límite de hoy de tu invitación.', 429);
+    if (rol === 'cuenta') {
+      const kg = 'qc:' + hoy(), total = Number(await kv.get(kg)) || 0;
+      if (total >= cfg.cupo_cuentas_dia) return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429);
+      await kv.put(kg, String(total + 1), { expirationTtl: DIA * 2 });
+    }
     await kv.put(claveCupo, String(usadas + 1), { expirationTtl: DIA * 2 });
   }
   let cuerpo;
@@ -313,7 +386,8 @@ async function atender(req, env) {
 async function config(kv) {
   let c = {};
   try { c = JSON.parse((kv && await kv.get('cfg:saldo')) || '{}'); } catch (e) {}
-  return { invitados: c.invitados === true, receptor: c.receptor === true, presupuesto: (c.presupuesto !== undefined && Number(c.presupuesto) >= 0) ? Number(c.presupuesto) : PRESUPUESTO_DEF };
+  const n = (v, d) => (v !== undefined && Number(v) >= 0) ? Number(v) : d;
+  return { invitados: c.invitados === true, receptor: c.receptor === true, cuentas: c.cuentas !== false, presupuesto: n(c.presupuesto, PRESUPUESTO_DEF), presupuesto_aws: n(c.presupuesto_aws, PRESUPUESTO_AWS), cupo_cuenta: n(c.cupo_cuenta, CUPO_CUENTA), cupo_cuentas_dia: n(c.cupo_cuentas_dia, CUPO_CUENTAS_DIA) };
 }
 
 function mes() { return new Date().toISOString().slice(0, 7); }
@@ -325,6 +399,21 @@ async function sumarGasto(kv, modelo, uso) {
   const coste = ent / 1e6 * pe + (uso.output_tokens || 0) / 1e6 * ps + ((uso.server_tool_use && uso.server_tool_use.web_search_requests) || 0) * PRECIO_BUSQUEDA;
   const prev = Number(await kv.get('gasto:' + mes())) || 0;
   await kv.put('gasto:' + mes(), String(prev + coste), { expirationTtl: DIA * 400 });
+}
+
+async function gastoAWS(kv) { return Math.round((Number(await kv.get('gastoaws:' + mes())) || 0) * 100) / 100; }
+async function sumarGastoAWS(kv, modelo, uso) {
+  if (!uso) return;
+  const [pe, ps] = PRECIOS_BEDROCK[modelo] || PRECIOS_BEDROCK[MODELOS[0]];
+  const coste = (uso.input_tokens || 0) / 1e6 * pe + (uso.output_tokens || 0) / 1e6 * ps + ((uso.server_tool_use && uso.server_tool_use.web_search_requests) || 0) * 2 * PRECIO_TAVILY;
+  const prev = Number(await kv.get('gastoaws:' + mes())) || 0;
+  await kv.put('gastoaws:' + mes(), String(prev + coste), { expirationTtl: DIA * 400 });
+}
+// contraseña: PBKDF2-SHA256 con sal propia (100 000 vueltas, el máximo de Workers)
+async function derivaClave(clave, sal) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(sal), iterations: 100000 }, k, 256);
+  return Array.from(new Uint8Array(bits), x => x.toString(16).padStart(2, '0')).join('');
 }
 
 async function sumar(kv, clave) {
@@ -379,11 +468,13 @@ const BEDROCK_EQUIV = { 'claude-sonnet-5-5': 'eu.anthropic.claude-sonnet-4-6', '
 async function llamarIA(cuerpo, env, kv, cors, rol) {
   const salida = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { ...cors, 'content-type': 'application/json' } });
   const quiereBuscar = Array.isArray(cuerpo.tools) && cuerpo.tools.some(t => /^web_search/.test(t.type || ''));
-  const puedeBedrock = claveBedrock(env) && (!quiereBuscar || env.TAVILY_API_KEY);
+  const cfgIA = kv ? await config(kv) : null;
+  const awsAgotado = kv && rol !== 'maestro' && (await gastoAWS(kv)) >= cfgIA.presupuesto_aws;
+  const puedeBedrock = claveBedrock(env) && (!quiereBuscar || env.TAVILY_API_KEY) && !awsAgotado;
   if (puedeBedrock) {
     try {
       const r = await viaBedrock(cuerpo, env);
-      if (kv) await sumar(kv, 'e:' + hoy() + ':bedrock');
+      if (kv) { await sumar(kv, 'e:' + hoy() + ':bedrock'); await sumarGastoAWS(kv, cuerpo.model, r.usage); }
       return salida(r);
     } catch (e) {
       if (kv) await sumar(kv, 'e:' + hoy() + ':bedrock_fallo');
@@ -391,7 +482,8 @@ async function llamarIA(cuerpo, env, kv, cors, rol) {
       if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no está disponible ahora mismo.' } }, 503);
     }
   }
-  if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'config', message: 'Falta la clave de búsqueda en el intermediario.' } }, 500);
+  if (awsAgotado) await sumar(kv, 'e:' + hoy() + ':tope');
+  if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: awsAgotado ? { type: 'pausa', message: 'and also ha llegado a su límite de este mes. Vuelve pronto.' } : { type: 'config', message: 'Falta la clave de búsqueda en el intermediario.' } }, awsAgotado ? 403 : 500);
   // Tope mensual: si ya se ha gastado el presupuesto, no se llama a la API de pago.
   if (kv) {
     const cfg = await config(kv), gastado = await gastoMes(kv);
@@ -416,7 +508,7 @@ async function viaBedrock(cuerpo, env) {
   const aviso = `Hoy es ${hoyTxt}.` + (ws ? ' Tienes la herramienta buscar_web, conectada a internet en tiempo real: úsala para todo lo que dependa de la actualidad y basa la respuesta en sus resultados, citando sus URL. Nunca digas que no tienes acceso a información actual; si la búsqueda no trae el dato, dilo así y prueba otra consulta.' : '');
   base.system = cuerpo.system ? (typeof cuerpo.system === 'string' ? aviso + '\n\n' + cuerpo.system : [{ type: 'text', text: aviso }].concat(cuerpo.system)) : aviso;
   if (cuerpo.temperature != null) base.temperature = cuerpo.temperature;
-  if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' } }, required: ['consulta'] } }];
+  if (ws) base.tools = [{ name: 'buscar_web', description: 'Busca en internet información actual y devuelve resultados con título, URL, fecha y extracto. Úsala para comprobar datos; cita siempre la URL de donde sale cada dato.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Lo que buscar, concreto, en el idioma más útil' }, tipo: { type: 'string', enum: ['noticias', 'general'], description: 'noticias para hechos de actualidad (prensa reciente); general para contexto, historia, datos de fondo o estudio' }, periodo: { type: 'string', enum: ['dia', 'semana', 'mes', 'año'], description: 'Opcional: limita a lo publicado en ese plazo' } }, required: ['consulta'] } }];
   const mensajes = cuerpo.messages.slice();
   const uso = { input_tokens: 0, output_tokens: 0, server_tool_use: { web_search_requests: 0 } };
   const textos = [];
@@ -437,22 +529,35 @@ async function viaBedrock(cuerpo, env) {
     const resultados = [];
     for (const ll of llamadas) {
       uso.server_tool_use.web_search_requests++;
-      resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: await buscarTavily(String((ll.input && ll.input.consulta) || ''), env.TAVILY_API_KEY) });
+      resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: await buscarTavily(ll.input || {}, env.TAVILY_API_KEY) });
     }
     mensajes.push({ role: 'user', content: resultados });
   }
   return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: textos.join('\n') }], stop_reason: fin && fin.stop_reason, usage: uso };
 }
 
-async function buscarTavily(consulta, key) {
-  if (!consulta.trim()) return 'Consulta vacía.';
+// Tavily en modo avanzado: más resultados, varios fragmentos por fuente y modo noticias con plazo,
+// para que Sonnet 4.6 en Bedrock tenga material comparable a la búsqueda web de Anthropic.
+const PERIODOS = { dia: 'day', semana: 'week', mes: 'month', 'año': 'year', ano: 'year' };
+async function buscarTavily(entrada, key) {
+  const consulta = String((entrada && entrada.consulta) || '').trim();
+  if (!consulta) return 'Consulta vacía.';
+  const noticias = entrada.tipo === 'noticias', periodo = PERIODOS[entrada.periodo];
+  const cuerpo = { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'advanced', chunks_per_source: 3, max_results: 8, include_answer: false };
+  if (periodo) cuerpo.time_range = periodo; else if (noticias) cuerpo.time_range = 'month';
+  const pedir = async c => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+    try { return await fetch('https://api.tavily.com/search', { method: 'POST', signal: ctl.signal, headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify(c) }); } finally { clearTimeout(t); }
+  };
   try {
-    const r = await fetch('https://api.tavily.com/search', { method: 'POST', headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ query: consulta.slice(0, 300), max_results: 5, search_depth: 'basic', include_answer: false }) });
+    let r = await pedir(cuerpo);
+    if (!r.ok) r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); // respaldo barato
     if (!r.ok) return 'La búsqueda ha fallado (' + r.status + '). Si no puedes comprobar un dato, dilo con «sin fuente».';
     const d = await r.json();
-    const res = (d.results || []).slice(0, 5);
-    if (!res.length) return 'Sin resultados para: ' + consulta;
-    return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url || ''}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').slice(0, 700)}`).join('\n\n');
+    // quita las URL repetidas
+    const vistos = new Set(), res = (d.results || []).filter(x => x.url && !vistos.has(x.url) && vistos.add(x.url)).slice(0, 8);
+    if (!res.length) return 'Sin resultados para: ' + consulta + (periodo || noticias ? '. Prueba sin limitar el plazo o con tipo general.' : '. Prueba con otras palabras.');
+    return res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').replace(/\s+/g, ' ').slice(0, 1400)}`).join('\n\n');
   } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
 

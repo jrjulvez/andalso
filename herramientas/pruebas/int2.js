@@ -8,7 +8,7 @@ const RECORTES = [{ id: 'r1', de: 'X', t: 'El 28A fue un problema de control de 
   const bb = async s => { const e = await p.$(s); return e ? e.boundingBox() : null; };
   const ok = (c, m) => console.log((c ? 'OK  ' : 'FALLA ') + m);
   await p.goto('http://localhost:8767/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(1000);
-  await p.click('#verej'); await p.waitForTimeout(600);
+  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(600);
   await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(1500);
   await p.click('#bAncho'); await p.waitForTimeout(700); await p.keyboard.press('f'); await p.waitForTimeout(800);
   ok(await p.$('.tv.dx-ancho') && !(await p.isVisible('.tv-inv')), 'ampliar esconde el chat');

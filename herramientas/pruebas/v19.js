@@ -14,7 +14,7 @@ const an={relaciones:[{a:'b2',b:'b1',tipo:'explica',porque:'la oscilación prece
   const pre = mob?'m':'d';
   if (mob) { await p.click('[data-tvtab="componer"]').catch(()=>{}); await p.waitForTimeout(300); }
   for (const v of []) {
-    await p.click(`[data-vista2="${v}"]`); await p.waitForTimeout(300);
+    await p.locator(`[data-vista2="${v}"]:visible, [data-vistad="${v}"]:visible`).first().click(); await p.waitForTimeout(300);
     if (v==='conexiones') await p.screenshot({path:`/tmp/${pre}-cx0.png`});
     await p.waitForTimeout(1300);
     const el = await p.$('.vx'); await el.screenshot({path:`/tmp/${pre}-${v}.png`});
