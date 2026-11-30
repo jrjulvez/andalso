@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>and also · Sistema</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.hoja-s{padding-top:40px;padding-bottom:80px;overflow-x:clip}
+.hoja-s>h1{font:400 var(--t6)/1 var(--tit);letter-spacing:-.025em;margin:0 0 8px}
+.hoja-s>.dek{margin:0 0 8px;max-width:60ch}
+.fila-s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 44px;border-top:1px solid var(--tinta);padding-top:12px;margin-top:48px}
+.fila-s>h2{margin:0;font:700 15px/1.25 var(--sans)}
+.fila-s>h2 small{display:block;font:400 13px/1.45 var(--sans);color:var(--gris);margin-top:6px}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1px;background:var(--filete)}
+.logos>div{background:var(--papel);padding:28px 24px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;min-height:200px}
+.logos>div.osc{background:var(--o-fondo);color:var(--o-tx)}
+.logos .meta{max-width:34ch}
+.monog{font:400 64px/1 var(--tit);letter-spacing:-.03em;display:inline-flex;align-items:baseline}
+.monog i{display:inline-block;width:5px;height:.72em;background:var(--almagre);margin:0 .08em}
+.reglas{margin:18px 0 0;padding:0;list-style:none;font:400 17px/1.5 var(--serif);max-width:var(--medida)}
+.reglas li{padding:6px 0;border-top:1px solid var(--filete)}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:32px 44px}
+.esp .gr{font:400 96px/1 var(--tit);letter-spacing:-.03em}
+.esp .gr.s{font:600 96px/1 var(--sans);letter-spacing:-.04em}
+.esp p{margin:10px 0 0;font:400 17px/1.5 var(--serif);color:var(--tinta-2);max-width:46ch}
+.esp p.s{font-family:var(--sans);font-size:15px}
+.escala{width:100%;border-collapse:collapse}
+.escala td{padding:10px 0;border-top:1px solid var(--filete);vertical-align:baseline}
+.escala td:first-child{width:170px;font:500 13px var(--sans);color:var(--gris)}
+.colores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.colores div{border-top:1px solid var(--filete);padding-top:8px}
+.colores i{display:block;height:64px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.colores b{display:block;font:700 14px var(--sans)}
+.colores span{font:400 13px/1.4 var(--sans);color:var(--gris)}
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.comps>div{border-top:1px solid var(--filete);padding-top:10px}
+.comps h3{margin:0 0 12px;font:600 13px var(--sans);color:var(--gris)}
+.fila-b{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nota{border-left:1px solid var(--azul);padding:0 0 0 12px;font:400 15px/1.4 var(--serif);color:var(--tinta-2);margin-bottom:12px}
+.nota em{display:block;font:italic 500 15px var(--serif);color:var(--azul)}
+.nota.contra{border-left-style:dashed}
+.nota.tuya{border-left:3px solid var(--almagre)}.nota.tuya em{color:var(--almagre)}
+.pzm h4{margin:4px 0 6px;font:400 var(--t4)/1.14 var(--tit)}
+.pzm p{margin:0 0 10px}
+.tabs-m{display:flex;gap:24px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete)}
+.tabs-m span{padding:12px 0 11px;font:500 15px var(--sans);color:var(--gris)}
+.tabs-m span.on{color:var(--tinta);font-weight:700;border-bottom:2px solid var(--tinta);margin-bottom:-1px}
+.no-l{columns:2;gap:44px;margin:0;padding:0;list-style:none;font:400 16px/1.45 var(--serif)}
+.no-l li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--filete)}
+.no-l li b{font-weight:700}
+@media (max-width:860px){
+  .fila-s{grid-template-columns:1fr;gap:12px}
+  .logos,.tipos,.comps{grid-template-columns:1fr}
+  .colores{grid-template-columns:1fr 1fr}
+  .esp .gr,.esp .gr.s{font-size:52px!important;overflow-wrap:anywhere}
+  .no-l{columns:1}
+  .escala td:first-child{width:110px}
+}
+</style>
+</head>
+<body>
+<header class="barra"><a class="logo" href="index.html#portada">and<i class="raya"></i>also</a><nav><a class="on" href="#">Sistema</a><a href="index.html#portada">Maqueta</a></nav></header>
+<main class="ancho hoja-s">
+  <h1>Sistema de and also</h1>
+  <p class="dek">El oficio de un buen diario como suelo; el carácter, de revista cultural independiente. Mucho aire, casi blanco y negro, un verde botella con mesura y fotos en blanco y negro.</p>
+
+  <section class="fila-s"><h2>Logotipo<small>Solo tipografía, en Gloock. La raya verde es la marca que hace el lector en el margen: el signo de «lo tuyo» en todo el sistema.</small></h2>
+    <div>
+      <div class="logos">
+        <div><span class="logo grande">and<i class="raya"></i>also</span><span class="meta">Principal. Gloock, minúsculas, raya verde botella entre las dos palabras.</span></div>
+        <div class="osc"><span class="logo grande claro">and<i class="raya"></i>also</span><span class="meta" style="color:var(--o-gris)">Sobre la sala oscura de los paneles y en las imágenes para redes.</span></div>
+        <div><span class="monog">a<i></i>a</span><span class="meta">Reducido para el icono de la app, la pestaña del navegador y la extensión.</span></div>
+      </div>
+      <ul class="reglas"><li>Siempre en minúscula y en una línea. Nunca con iconos, sombras ni degradados.</li><li>Tamaño mínimo: 18 px en pantalla. Por debajo, el reducido.</li><li>La raya solo va en verde botella o, sobre foto u oscuro, en verde claro (#7FB89A).</li></ul>
+    </div>
+  </section>
+
+  <section class="fila-s"><h2>Tipografía<small>Cuatro familias libres (OFL) con papeles fijos, alojadas en el repo.</small></h2>
+    <div>
+      <div class="tipos">
+        <div class="esp"><div class="gr" style="font-family:var(--tit);font-weight:400">Gloock</div><p><b>Titulares.</b> Una didona de alto contraste con remates de gota y algo de pose: culta pero no académica. Solo en titulares, números de apartado y el logotipo; nunca en texto de lectura.</p></div>
+        <div class="esp"><div class="gr" style="font-family:var(--serif);font-weight:400">Newsreader</div><p><b>Lo que se lee.</b> Serif de texto con tamaño óptico (Production Type), muy legible en pantalla durante mucho rato: piezas, respuestas, tu noticia.</p></div>
+        <div class="esp"><div class="gr s" style="font-family:var(--mono);font-weight:500;font-size:64px;letter-spacing:-.02em">Spline Mono</div><p class="s" style="font-family:var(--mono);font-size:13px"><b>Metadatos.</b> Fechas, fuentes, cuentas y rótulos. Da el punto de archivo y de fanzine serio, y alinea cifras.</p></div>
+        <div class="esp"><div class="gr s">Instrument</div><p class="s"><b>Interfaz.</b> Instrument Sans para pestañas, botones y navegación: discreta, para que mande el texto.</p></div>
+      </div>
+      <table class="escala" style="margin-top:24px">
+        <tr><td>84 · lema</td><td style="font:400 64px/1 var(--tit);letter-spacing:-.03em">Tu manera de informarte.</td></tr>
+        <tr><td>62 · título de tema</td><td style="font:400 46px/1 var(--tit);letter-spacing:-.03em">El apagón del 28 de abril</td></tr>
+        <tr><td>46 · lo nuevo</td><td style="font:400 34px/1.05 var(--tit);letter-spacing:-.02em">Dos recortes responden a lo pendiente</td></tr>
+        <tr><td>26 · pieza</td><td style="font:400 26px/1.14 var(--tit)">Oscilaciones de tensión minutos antes</td></tr>
+        <tr><td>21 · entradilla</td><td class="dek">Qué pasó a las 12:33, por qué se cayó la red y qué dice cada parte.</td></tr>
+        <tr><td>19 / 1,58 · lectura</td><td class="lect">Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar. Medida de 64 caracteres.</td></tr>
+        <tr><td>12,5 · fuentes</td><td><span class="fuente">red eléctrica · entso-e · la moncloa</span></td></tr>
+        <tr><td>12,5 · rótulo</td><td class="rot">Sigue donde lo dejaste</td></tr>
+        <tr><td>12,5 · datos</td><td class="meta num">7 piezas de 6 fuentes · 4 de 5 apartados · 2 de 5 preguntas hoy</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="fila-s"><h2>Color<small>Papel cálido y tinta. Un solo acento: verde botella, el de los toldos de las librerías de barrio. La sala oscura, solo en los paneles.</small></h2>
+    <div class="colores">
+      <div><i style="background:#F0ECE3"></i><b>Papel</b><span>#F0ECE3 · fondo cálido, no crema</span></div>
+      <div><i style="background:#1B1916"></i><b>Tinta</b><span>#1B1916 · texto, filetes, relaciones</span></div>
+      <div><i style="background:#665F57"></i><b>Grafito</b><span>#665F57 · metadatos, 5,5:1</span></div>
+      <div><i style="background:#D5CEC2"></i><b>Filete</b><span>#D5CEC2 · separadores</span></div>
+      <div><i style="background:#1F4D3A"></i><b>Verde botella</b><span>#1F4D3A · el único acento: lo tuyo, la acción principal, lo nuevo</span></div>
+      <div><i style="background:linear-gradient(90deg,#000,#fff)"></i><b>Fotografía</b><span>Siempre en blanco y negro: un tratamiento para todas</span></div>
+      <div><i style="background:#161512"></i><b>Sala</b><span>#131416 · lienzo de Conexiones, Tiempo, Causa</span></div>
+      <div><i style="background:linear-gradient(90deg,#8AA8D0 20%,#D0907C 20% 40%,#CDB06A 40% 60%,#8DBB9F 60% 80%,#AE9CCB 80%)"></i><b>Luces de relación</b><span>explica, contradice, consecuencia, amplía, ejemplo</span></div>
+    </div>
+  </section>
+
+  <section class="fila-s"><h2>Componentes<small>Pocos y repetidos con disciplina.</small></h2>
+    <div class="comps">
+      <div><h3>Acciones</h3><div class="fila-b"><button class="btn">Abrir tema <span class="fl">→</span></button><button class="acc">Seguir</button><button class="acc suave">Quitar</button><button class="acc azul">Preguntar</button></div><p class="meta" style="margin-top:12px">Una acción principal por bloque (bloque de tinta, esquinas de 2 px). Las demás son texto subrayado.</p></div>
+      <div><h3>Navegación del tema</h3><div class="tabs-m"><span class="on">Apartados</span><span>Conexiones</span><span>Tiempo</span><span>Tu noticia</span></div></div>
+      <div><h3>Pieza</h3><div class="pzm"><span class="meta num">2.1</span><h4>Oscilaciones de tensión minutos antes</h4><p class="lect">Antes del cero se registraron oscilaciones en el sur.</p><span class="fuente">entso-e</span> <span class="meta">28 abr 2025</span></div></div>
+      <div><h3>Notas al margen</h3><div class="nota"><em>explica →</em>1.1 A las 12:33 la península se quedó sin luz</div><div class="nota contra"><em>contradice ≠</em>3.1 Las eléctricas niegan haber incumplido</div><div class="nota tuya"><em>de tu bolsillo</em>Lo guardaste desde x.com hace 2 días</div></div>
+      <div><h3>Lo tuyo</h3><div class="tuyo" style="margin-left:14px"><div class="ante"><span class="al">De tu bolsillo</span> · hace 20 min</div><p class="lect" style="margin:4px 0 0">La raya al margen y las cifras en verde botella: <span class="cuenta-tuya">5</span> recortes sin colocar.</p></div></div>
+      <div><h3>Campo de abrir tema</h3><form class="abrir" onsubmit="return false"><input placeholder="¿Qué quieres entender?"><button class="btn">Abrir tema <span class="fl">→</span></button></form></div>
+    </div>
+  </section>
+
+  <section class="fila-s"><h2>Lo que no usamos<small>Lo que haría que pareciera plantilla.</small></h2>
+    <ul class="no-l"><li><b>Rotulador amarillo</b> y recuadros de color para contar.</li><li><b>Píldoras</b>, controles segmentados y botones redondeados.</li><li><b>Tarjetas iguales con sombra</b> y filas de tres tarjetas.</li><li><b>Versalitas grises espaciadas</b> como etiqueta de todo.</li><li><b>Iconos de librería</b>: flechas y signos tipográficos (→ ↗ + ≠) en su lugar.</li><li><b>Atrezo de periódico</b>: fechas en cursiva, dobles filetes de cabecera.</li><li><b>Ilustraciones de relleno</b>: una foto solo cuando aporta.</li><li><b>Colores de estado chillones</b>: el estado se dice con palabras.</li></ul>
+  </section>
+</main>
+</body>
+</html>
