@@ -1,0 +1,141 @@
+/* =====================================================================
+   and also · Edición v2 — una sola capa de estilos, con tokens.
+   Gloock (titulares, con carácter) + Newsreader (lectura)
+   + Instrument Sans (interfaz) + Spline Sans Mono (datos y metadatos).
+   Papel cálido, tinta y un solo acento: verde botella.
+   ===================================================================== */
+@font-face{font-family:'Gloock';src:url(../fuentes/gloock-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../fuentes/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../fuentes/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../../fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(../fuentes/spline-sans-mono-normal-300-700.woff2) format('woff2');font-weight:300 700;font-display:swap}
+
+:root{
+  /* color: tinta sobre papel cálido y un solo acento con criterio */
+  --papel:#F0ECE3;      /* fondo: papel de libro, cálido sin llegar a crema */
+  --hoja:#F8F5EF;       /* capas y superficies de lectura */
+  --tinta:#1B1916;      /* negro cálido, 15:1 */
+  --tinta-2:#3B3732;    /* cuerpo largo */
+  --gris:#665F57;       /* datos y secundario, 5,5:1 sobre papel */
+  --filete:#D5CEC2;     /* filetes finos */
+  --almagre:#1F4D3A;    /* EL acento: verde botella. Lo tuyo, la acción principal, lo nuevo. 8,4:1 */
+  --azul:#3B3732;       /* relaciones e IA: en tinta, sin segundo color */
+  --velo:rgba(27,25,22,.36);
+  /* sala oscura de los paneles */
+  --o-fondo:#161512;--o-sup:#201E1A;--o-linea:#332F29;--o-tx:#EEE9DF;--o-tx2:#B9B2A6;--o-gris:#90897E;
+  --r-explica:#8AA8D0;--r-contradice:#D0907C;--r-consecuencia:#CDB06A;--r-amplia:#8DBB9F;--r-ejemplo:#AE9CCB;
+  /* tipografía */
+  --tit:'Gloock',Georgia,serif;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+  --mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+  --sc:var(--mono);
+  /* escala (razón ~1,33 desde 16): 12,5 · 14 · 16 · 18 · 21 · 26 · 34 · 46 · 62 · 84 */
+  --t-1:12.5px;--t0:14px;--t1:16px;--t2:18px;--t3:21px;--t4:26px;--t5:34px;--t6:46px;--t7:62px;--t8:84px;
+  /* espacio base 4 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --lado:clamp(16px,3.6vw,52px);
+  --barra:56px;
+  --medida:64ch;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);font:400 var(--t1)/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- marca ---------- */
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 var(--tit);letter-spacing:-.01em;font-synthesis:none;color:var(--tinta);white-space:nowrap}
+.logo .raya{display:inline-block;width:.11em;max-width:3px;min-width:2px;height:.72em;background:var(--almagre);margin:0 .13em 0 .17em;transform:translateY(.03em)}
+.logo.grande{font-size:var(--t8)}
+.logo.grande .raya{width:.06em}
+.logo.claro{color:var(--o-tx)}
+/* la raya es el signo de «lo tuyo» en todo el sistema */
+.tuyo{position:relative}
+.tuyo::before{content:"";position:absolute;left:-14px;top:.3em;bottom:.3em;width:3px;background:var(--almagre)}
+.cuenta-tuya{color:var(--almagre);font-family:var(--mono);font-weight:600}
+
+/* ---------- texto ---------- */
+.rot{font:500 12.5px/1.2 var(--mono);color:var(--tinta)}          /* rótulo de sección */
+.ante{font:400 12.5px/1.4 var(--mono);color:var(--gris)}                                 /* antetítulo */
+.ante b{color:var(--tinta);font-weight:600}
+.ante .al{color:var(--almagre)}
+.fuente{font:500 12.5px/1.3 var(--mono);letter-spacing:0;color:var(--tinta-2)}              /* nombre de una fuente, en versalitas reales */
+.meta{font:400 12.5px/1.45 var(--mono);color:var(--gris)}
+.dek{font:400 var(--t3)/1.45 var(--serif);color:var(--tinta-2)}
+.lect{font:400 19px/1.58 var(--serif);color:var(--tinta)}
+
+/* ---------- acciones ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;background:var(--almagre);color:var(--papel);border:0;border-radius:2px;font:650 var(--t0)/1 var(--sans);white-space:nowrap;transition:background .15s}
+.btn:hover{background:#163A2B}
+.btn .fl{font-family:var(--serif);font-weight:500;font-size:18px;line-height:0}
+.acc{display:inline-flex;align-items:center;gap:6px;font:650 var(--t0)/1.3 var(--sans);color:var(--tinta);border:0;background:none;padding:0;border-bottom:1px solid var(--tinta);padding-bottom:1px;white-space:nowrap}
+.acc:hover{color:var(--almagre);border-color:var(--almagre)}
+.acc.suave{font-weight:500;color:var(--gris);border-color:transparent}
+.acc.suave:hover{color:var(--tinta);border-color:var(--tinta)}
+.acc.azul{color:var(--azul);border-color:var(--azul)}
+.sep{color:var(--filete);margin:0 2px}
+.cerrar{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;font:300 28px/1 var(--sans);color:var(--tinta)}
+.cerrar:hover{color:var(--almagre)}
+
+/* ---------- barra superior ---------- */
+.barra{position:sticky;top:0;z-index:20;height:var(--barra);display:flex;align-items:center;gap:28px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.barra nav{display:flex;gap:22px;font:500 var(--t0)/1 var(--sans);color:var(--tinta-2)}
+.barra nav a{padding:6px 0;border-bottom:2px solid transparent}
+.barra nav a.on{color:var(--tinta);font-weight:700;border-bottom-color:var(--tinta)}
+.barra .sp{flex:1}
+.barra .der{display:flex;align-items:center;gap:22px;font:500 var(--t0)/1 var(--sans)}
+.barra .der a{display:inline-flex;align-items:baseline;gap:6px}
+.barra .der a.btn{align-items:center}
+.barra .av{width:30px;height:30px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font:700 13px var(--sans)}
+.barra .cupo{color:var(--gris);font:400 12px var(--mono)}
+
+.ancho{padding-left:var(--lado);padding-right:var(--lado)}
+.vista{display:none}.vista.on{display:block}
+
+/* ---------- campo de abrir tema ---------- */
+.abrir{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 24px;border-bottom:1px solid var(--tinta);padding-bottom:12px}
+.abrir input{border:0;outline:0;background:none;font:italic 400 var(--t4)/1.25 var(--serif);padding:6px 0;min-width:0;width:100%}
+.abrir input::placeholder{color:#8D857A}
+.abrir .para{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;font:400 12.5px var(--mono);color:var(--gris)}
+.abrir .para button{border:0;background:none;padding:0 0 1px;font:400 12.5px var(--mono);color:var(--gris);border-bottom:1px solid transparent}
+.abrir .para button.on{color:var(--tinta);font-weight:700;border-bottom-color:var(--tinta)}
+
+/* ---------- secciones ---------- */
+.seccion{border-top:1px solid var(--tinta);padding-top:10px;margin-top:var(--s7)}
+.seccion>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:var(--s5)}
+.seccion>header .meta a{border-bottom:1px solid var(--filete)}
+
+/* ---------- capas (bolsillo e investigar) ---------- */
+.velo{position:fixed;inset:0;background:var(--velo);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+body.con-capa .velo{opacity:1;pointer-events:auto}
+.capa{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--hoja);border-left:1px solid var(--tinta);z-index:31;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .28s var(--ease)}
+body.con-bolsillo #capaBol,body.investigando #capaInv{transform:none}
+.capa-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 24px 14px;border-bottom:1px solid var(--tinta)}
+.capa-cab h2{margin:0;font:400 var(--t4)/1.1 var(--tit)}
+.capa-cab p{margin:4px 0 0}
+.capa-cuerpo{flex:1;min-height:0;overflow:auto;padding:4px 24px 20px}
+.capa-pie{padding:14px 24px 18px;border-top:1px solid var(--filete)}
+.asa{display:none}
+
+/* ---------- móvil ---------- */
+@media (max-width:860px){
+  :root{--barra:52px}
+  .barra{gap:16px;padding:0 16px}
+  .barra nav,.barra .cupo,.barra .der .txt{display:none}
+  .barra .logo{font-size:23px;margin-right:auto}
+  .capa{top:6vh;width:auto;left:0;border-left:0;border-top:1px solid var(--tinta);transform:translateY(102%)}
+  .asa{display:block;width:36px;height:3px;background:var(--filete);margin:8px auto 0}
+  .capa-cab{padding:10px 16px 12px}.capa-cuerpo{padding:4px 16px 16px}.capa-pie{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+  .abrir{grid-template-columns:1fr}
+  .abrir input{font-size:21px}
+  .abrir .btn{justify-self:start}
+}
+
+/* ---------- fotografía: un solo tratamiento, blanco y negro, protagonista ---------- */
+img{filter:grayscale(1) contrast(1.08) brightness(.97)!important}
