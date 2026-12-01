@@ -1,0 +1,24 @@
+# and also · andalso.news
+# Se rastrea la web pública. Fuera quedan maquetas, herramientas internas y documentación de trabajo.
+# Los scripts, estilos y fuentes de la app NO se bloquean: Google los necesita para ver la página.
+
+User-agent: *
+Allow: /
+Allow: /mesa/diseno/fuentes/
+Allow: /mesa/diseno/rediseno/fuentes/
+Disallow: /mesa/diseno/
+Disallow: /mesa/v3.html
+Disallow: /mesa/v4.html
+Disallow: /mesa/guardar/
+Disallow: /comunidad/
+Disallow: /herramientas/
+Disallow: /proxy/
+Disallow: /docs/
+Disallow: /marca/
+Disallow: /negocio/
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /*?c=
+Disallow: /*&c=
+
+Sitemap: https://andalso.news/sitemap.xml

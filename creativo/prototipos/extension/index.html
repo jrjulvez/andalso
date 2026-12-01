@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>and also · Esto conecta con tu tema</title>
+<link rel="stylesheet" href="../../../mesa/diseno/rediseno/edicion2/estilo.css">
+<link rel="stylesheet" href="../comun.css">
+<style>
+body{background:#D9D6CF}
+/* navegador simulado (no es and also: es la web de otro) */
+.nav{background:#E8E6E1;border-bottom:1px solid #C9C5BD;font:400 13px/1 system-ui,sans-serif;color:#333}
+.nav .pest-n{display:flex;gap:2px;padding:8px 10px 0}
+.nav .pest-n span{background:#fff;border-radius:8px 8px 0 0;padding:9px 16px;max-width:280px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nav .pest-n span.otra{background:none;color:#777}
+.nav .dir{display:flex;align-items:center;gap:12px;background:#fff;padding:7px 12px}
+.nav .dir .url{flex:1;background:#F1F0EE;border-radius:16px;padding:8px 14px;color:#444;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nav .dir .fl{color:#888;font-size:16px}
+.ext{position:relative;width:34px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:400 15px/1 var(--tit);color:var(--tinta);background:#F1F0EE}
+.ext .r{display:inline-block;width:2px;height:12px;background:#9A948A;margin:0 1px}
+.ext.on .r{background:var(--almagre);width:3px}
+.ext.on::after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--almagre);box-shadow:0 0 0 2px #fff}
+.tip{position:absolute;right:0;top:38px;width:max-content;max-width:260px;background:var(--tinta);color:var(--papel);font:400 12px/1.35 var(--mono);padding:7px 10px;z-index:5}
+/* la web ajena: deliberadamente neutra */
+.web{background:#fff;color:#222;font:400 18px/1.6 Georgia,serif;min-height:calc(100vh - 140px)}
+.web .cab{border-bottom:1px solid #e5e5e5;padding:14px 0;text-align:center;font:700 22px/1 system-ui,sans-serif;letter-spacing:.02em}
+.web .cab small{display:block;font:400 11px system-ui,sans-serif;color:#888;margin-top:4px;letter-spacing:0}
+.web article{max-width:700px;margin:0 auto;padding:36px 20px 80px}
+.web .sec{font:700 12px system-ui,sans-serif;text-transform:uppercase;color:#777;letter-spacing:.06em}
+.web h1{font:700 40px/1.12 system-ui,sans-serif;margin:10px 0 14px;letter-spacing:-.01em}
+.web .ent{font:400 21px/1.45 Georgia,serif;color:#444;margin:0 0 18px}
+.web .firma{font:400 13px system-ui,sans-serif;color:#888;margin-bottom:24px}
+.web .foto{height:280px;background:url(../../../mesa/diseno/dash-fotos/baterias.jpg) center/cover;filter:grayscale(.2);margin-bottom:22px}
+/* el aviso de and also */
+.aviso{position:fixed;top:118px;right:18px;width:380px;background:var(--hoja);color:var(--tinta);border:1px solid var(--tinta);box-shadow:0 22px 50px -24px rgba(27,25,22,.55);z-index:20;font-family:var(--sans);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.aviso.on{opacity:1;transform:none;pointer-events:auto}
+.aviso .cab-a{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0}
+.aviso .cab-a .logo{font-size:18px}
+.aviso .cuerpo{padding:8px 16px 16px;border-left:3px solid var(--almagre);margin:6px 0 0 14px}
+.aviso h2{margin:4px 0 6px;font:400 25px/1.08 var(--tit);letter-spacing:-.01em}
+.aviso p{margin:0 0 12px;font:400 16px/1.42 var(--serif);color:var(--tinta-2)}
+.aviso p i{color:var(--tinta)}
+.aviso .botones{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.aviso .pie-a{border-top:1px solid var(--filete);padding:9px 14px 11px;font:400 11.5px/1.4 var(--mono);color:var(--gris);display:flex;justify-content:space-between;gap:10px}
+.aviso .pie-a a{border-bottom:1px solid var(--gris);white-space:nowrap;align-self:flex-start}
+.aviso .cerrar{width:28px;height:28px;font-size:22px}
+.aviso label{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--filete);font:400 15px/1.35 var(--serif)}
+.aviso label:first-of-type{border-top:0}
+.aviso label small{display:block;font:400 11.5px var(--mono);color:var(--gris)}
+.aviso input{accent-color:var(--almagre);margin:0}
+.aviso .grupo{margin:4px 0 12px}
+.aviso .rot{display:block;margin:10px 0 4px}
+.movil-nota{display:none}
+@media (max-width:860px){
+  .nav .pest-n{display:none}
+  .nav .dir{padding:8px 10px}
+  .nav .dir .fl{display:none}
+  .web h1{font-size:28px}.web .ent{font-size:18px}.web .foto{height:180px}
+  .web article{padding:22px 16px 300px}
+  .ext{display:none}
+  .tip{display:none}
+  .aviso{top:auto;bottom:0;left:0;right:0;width:auto;border:0;border-top:1px solid var(--tinta);transform:translateY(100%);padding-bottom:env(safe-area-inset-bottom)}
+  .aviso.on{transform:none}
+  .aviso::before{content:"";display:block;width:36px;height:3px;background:var(--filete);margin:8px auto 0}
+  .movil-nota{display:inline}
+  .aviso .solo-esc{display:none}
+}
+@media (min-width:861px){.aviso .solo-mov{display:none}}
+</style>
+</head>
+<body>
+<div class="estados">
+  <b>Maqueta · Esto conecta con tu tema</b>
+  <a href="#icono" data-e="icono">1 · Solo el icono</a>
+  <a href="#aviso" data-e="aviso">2 · El aviso</a>
+  <a href="#llevado" data-e="llevado">3 · Llevado</a>
+  <a href="#ajustes" data-e="ajustes">4 · Tú decides</a>
+  <span class="movil-nota">En el móvil no hay extensión: el aviso sale al compartir con and also.</span>
+</div>
+<div class="nav">
+  <div class="pest-n"><span>Qué falta para que la red aguante otro apagón</span><span class="otra">Correo</span><span class="otra">Calendario</span></div>
+  <div class="dir"><span class="fl">←  →  ↻</span><span class="url">periodico-de-muestra.es/economia/red-electrica-almacenamiento</span>
+    <span class="ext" id="ext" title="and also"><span>a</span><i class="r"></i><span>a</span><span class="tip" id="tip">Conecta con <b>El apagón del 28 de abril</b>. Pulsa para verlo.</span></span>
+  </div>
+</div>
+<div class="web">
+  <div class="cab">PERIÓDICO DE MUESTRA<small>Página inventada para la maqueta</small></div>
+  <article>
+    <span class="sec">Economía · Energía</span>
+    <h1>Qué falta para que la red aguante otro apagón</h1>
+    <p class="ent">Baterías, compensadores y nuevas reglas de control de tensión: la lista de deberes está clara. Quién la paga, no tanto.</p>
+    <div class="firma">Redacción · 1 dic 2026 · 6 min de lectura</div>
+    <div class="foto" role="img" aria-label="Baterías de una instalación eléctrica"></div>
+    <p>Texto de muestra. Desde el apagón de abril, operadores, eléctricas y regulador discuten qué hace falta para que el sistema amortigüe mejor las oscilaciones. El almacenamiento aparece en todas las propuestas, pero no hay acuerdo sobre cómo se retribuye.</p>
+    <p>Texto de muestra. Unos defienden un mercado de capacidad; otros, que se integre en la red regulada. Mientras, los proyectos esperan.</p>
+  </article>
+</div>
+
+<!-- el aviso / la hoja al compartir -->
+<div class="aviso" id="aviso" role="dialog" aria-labelledby="av-t">
+  <div class="cab-a"><span class="logo">and<i class="raya"></i>also</span><a class="cerrar" href="#icono" aria-label="Cerrar">×</a></div>
+
+  <div class="st" data-st="aviso">
+    <div class="cuerpo">
+      <span class="ante solo-mov">Guardado en tu bolsillo · y además</span>
+      <span class="ante solo-esc">Esto conecta con tu tema</span>
+      <h2 id="av-t">El apagón del 28 de abril</h2>
+      <p>Habla de lo que te dejaste ayer: <i>¿quién pagará las baterías?</i> Encaja en «Qué cambia».</p>
+      <div class="botones"><a class="btn" href="#llevado">Llevar a «Qué cambia» <span class="fl">→</span></a><a class="acc suave" href="#icono">Ahora no</a></div>
+    </div>
+    <div class="pie-a"><span>Lo he visto aquí, en tu navegador. No sale de él.</span><a href="#ajustes">Aquí no</a></div>
+  </div>
+
+  <div class="st" data-st="llevado">
+    <div class="cuerpo">
+      <span class="ante"><span class="al">Llevado</span> · pieza 3.3</span>
+      <h2>Tu pregunta de ayer ya tiene material</h2>
+      <p>Está en <i>El apagón del 28 de abril</i> → «Qué cambia», junto a tu pregunta. Cuando abras el tema, te propongo la respuesta.</p>
+      <div class="botones"><a class="acc" href="#llevado">Abrir el tema ↗</a><a class="acc suave" href="#icono">Seguir leyendo</a><a class="acc suave" href="#aviso">Deshacer</a></div>
+    </div>
+    <div class="pie-a"><span>8 piezas · 4 de 5 apartados</span><span>Alt+Mayús+A guarda sin preguntar</span></div>
+  </div>
+
+  <div class="st" data-st="ajustes">
+    <div class="cuerpo">
+      <span class="ante">Tú decides</span>
+      <h2>Cuando algo conecte con tus temas</h2>
+      <div class="grupo">
+        <label><input type="radio" name="m" checked><span>Cambia solo el icono<small>por defecto: la raya se pone verde</small></span></label>
+        <label><input type="radio" name="m"><span>Avísame con una nota<small>como mucho una por web y día</small></span></label>
+        <label><input type="radio" name="m"><span>No me digas nada</span></label>
+      </div>
+      <span class="rot">En periodico-de-muestra.es</span>
+      <div class="grupo"><label><input type="checkbox" checked><span>Sí, aquí sí</span></label></div>
+      <div class="botones"><a class="btn" href="#icono">Hecho</a></div>
+    </div>
+    <div class="pie-a"><span>Comparo el título y la entradilla con las palabras de tus temas, aquí, en tu navegador. No enviamos lo que lees.</span></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function ruta(){
+  const e=(location.hash||'#icono').slice(1);
+  document.querySelectorAll('.estados a').forEach(a=>a.classList.toggle('on',a.dataset.e===e));
+  $('#ext').classList.toggle('on',e!=='ajustes'||true);
+  $('#tip').style.display=e==='icono'?'':'none';
+  document.querySelectorAll('.aviso .st').forEach(s=>s.hidden=s.dataset.st!==e);
+  const a=$('#aviso');a.classList.remove('on');
+  if(e!=='icono')setTimeout(()=>a.classList.add('on'),200);
+}
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<title>Prueba del camino C · and also</title>
+<!-- Banco de pruebas del logotipo «Dos voces»: pesos, tamaño óptico y versiones reducidas a 16 y 32 px reales. -->
+<style>
+@font-face{font-family:'Gloock';src:url(../../fonts/gloock.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader-italic.woff2) format('woff2');font-style:italic;font-weight:200 800}
+body{background:#F0ECE3;color:#1B1916;margin:24px;font-family:'Gloock'}
+.r{display:flex;gap:36px;align-items:center;margin-bottom:22px}
+.L{display:inline-flex;align-items:baseline;font:400 var(--s,110px)/1 'Gloock';letter-spacing:-.01em}
+.L i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:#1F4D3A;margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.L em{font-family:'Newsreader';font-style:italic;font-weight:var(--w,560);font-variation-settings:'opsz' var(--o,24);letter-spacing:-.015em}
+small{font:12px monospace}
+.ic{background:#F0ECE3;display:grid;place-items:center;outline:1px solid #bbb}
+img.x{image-rendering:pixelated}
+</style>
+<div class="r"><span class="L" style="--w:400;--o:72">and<i></i><em>also</em></span><small>400 · opsz 72 (moda)</small></div>
+<div class="r"><span class="L" style="--w:560;--o:24">and<i></i><em>also</em></span><small>560 · opsz 24</small></div>
+<div class="r"><span class="L" style="--w:620;--o:16">and<i></i><em>also</em></span><small>620 · opsz 16</small></div>
+<div class="r" id="ics"></div>
+<div class="r" id="ics2"></div>
+<script>
+// a redonda 0,551 em; a cursiva (560) ≈ 0,535 em
+const AR = 0.551, AI = 0.535;
+function signo(S, F, { pri = 'ro', seg = 'it', aire = 0.1, minW = 0, fondo = '#F0ECE3', tinta = '#1B1916', raya = '#1F4D3A' } = {}) {
+  const w = Math.max(minW, 0.06 * F), m = aire * F;
+  const a1 = pri === 'ro' ? AR : AI, a2 = seg ? (seg === 'ro' ? AR : AI) : 0;
+  const total = a1 * F + m + w + (seg ? m + a2 * F : 0);
+  const x0 = (S - total) / 2, base = S / 2 + 0.29 * F, xr = Math.round((x0 + a1 * F + m) * 2) / 2;
+  const t = (x, k) => `<text x="${x}" y="${base}" font-size="${F}" fill="${tinta}" ${k === 'it' ? `font-family="Newsreader" font-style="italic" font-weight="560" style="font-variation-settings:'opsz' 24"` : 'font-family="Gloock"'}>a</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><rect width="${S}" height="${S}" fill="${fondo}"/>${t(x0, pri)}<rect x="${xr}" y="${base - 0.8 * F}" width="${w}" height="${1.02 * F}" fill="${raya}"/>${seg ? t(xr + w + m, seg) : ''}</svg>`;
+}
+document.fonts.load('italic 560 20px Newsreader').then(() => document.fonts.load('20px Gloock')).then(() => {
+  const op = [['a|a', {}], ['a|', { seg: null }], ['ital|', { pri: 'it', seg: null }]];
+  let h = '', h2 = '';
+  for (const [n, o] of op) {
+    h += `<div><div class="ic" style="width:128px;height:128px">${signo(128, 58, o)}</div><small>${n} 128</small></div>`;
+    for (const [S, F, mw, ai] of [[32, o.seg === null ? 23 : 17, 2, .07], [16, o.seg === null ? 12 : 9, 1, .05]]) {
+      h2 += `<div><div class="ic" style="width:${S}px;height:${S}px">${signo(S, F, { ...o, minW: mw, aire: ai })}</div><small>${n} ${S}</small></div>`;
+    }
+  }
+  document.getElementById('ics').innerHTML = h; document.getElementById('ics2').innerHTML = h2;
+});
+</script>
+<div class="r"><span class="L" style="--s:27px">and<i></i><em>also</em></span><span class="L" style="--s:18px">and<i></i><em>also</em></span><span class="L" style="--s:14px">and<i></i><em>also</em></span></div>

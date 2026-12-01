@@ -17,7 +17,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
   - Primero intenta **Amazon Bedrock** (créditos de AWS) y, si falla, la **API de Anthropic** (saldo de la consola).
   - En Bedrock la cuenta solo tiene **Claude Sonnet 4.6** y **Haiku 4.5**. Sonnet 5.5 y Haiku 5.5 dan 403 «not available for this account»; hay un caso abierto con AWS Support (179590539400421). La equivalencia está en `BEDROCK_EQUIV`; la búsqueda en Bedrock va por Tavily (`buscarTavily`), con la fecha del día en el sistema.
   - `GET /diag` devuelve el estado de Bedrock (modelos y pruebas por región); limitado a una llamada cada pocos minutos.
-  - Rol maestro sin tope (`PRESUPUESTO_MAESTRO = Infinity`); invitados con el presupuesto de la configuración.
+  - Gasto: tope total de 100 USD de créditos de AWS (contador en el Durable Object `Contador`) y 0 en Anthropic de pago, también para el maestro. Cuentas con correo y contraseña (5 preguntas al día). Ver `finanzas/` y `tecnologia/`.
   - Rutas `/bolsillo` (GET lista, POST añadir con metadatos og, POST `/bolsillo/borrar`), clave KV derivada del código.
   - Ruta `/temas` (GET todos, POST lote de hasta 50): una clave KV por tema (`t:<huella>:<id>`) con metadato `mod`; el servidor rechaza una versión más antigua que la guardada (`motivo:'antiguo'`).
   - Tavily (`buscarTavily`): modo avanzado, 8 resultados, 3 fragmentos por fuente; la herramienta `buscar_web` deja elegir `tipo` (noticias/general) y `periodo` (dia/semana/mes/año). Si falla, reintenta en básico. El avanzado gasta 2 créditos de Tavily por búsqueda.
@@ -29,12 +29,12 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - `aa_temas`: lista de temas `{id, titulo, modo:'noticia'|'estudio', creado, actualizado, secciones:[[clave,nombre,pregunta]], bloques:[{id, sec, titulo, texto, puntos, fuentes, fecha, foto, rel:[{con,tipo,porque}], marca}], hilo:[turnos del chat], caminos:[{tipo,q}], fuentes:[ids de recortes], analisis:{relaciones,cadena,faltan,explorar,tiempo,firma}, pos:{id:[x,y]}, notas:[{id,x,y,txt,entre,tipo}], grupos:[], hitos:[], causa:{cadena,ramas,porque}}`.
 - Tipos de relación: explica, contradice, consecuencia, amplia, ejemplo.
 - `aa_codigo`: invitación. Con código, temas y bolsillo se guardan en el servidor.
-- Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. Aún no hay borrado de temas (si se añade, hará falta una marca de borrado).
+- Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. El borrado deja una marca (`borrado:true`) que se sincroniza; se borra desde la barra con deshacer.
 - `aa_estilo`: preferencias de cómo entiende las cosas el usuario.
 - Tema de ejemplo ya compuesto: `temaEjemplo()` (id `ej-apagon`, el apagón del 28-04-2025), se abre con `abreEjemplo()`.
 
 ## Funciones clave en mesa/index.html
-- `casa()`: portada «Lienzo infinito» (temas como islas, bolsillo en el lienzo, lema, campo para abrir tema, siguiente paso).
+- `casa()`: portada fija Edición v2 (primera visita: lema, campo y tema de ejemplo; con temas: «Tu edición» con lo nuevo real, lo dejado a medias, índice de temas y «Entre tus temas»). Estilos comunes en `andalso.css` (raíz); la barra superior lleva Tu edición, Temas ▾ (buscar, borrar con deshacer), Bolsillo, cupo y cuenta. En el tema, investigar y fuentes son una capa (`abreInv` y `cierraInv`); `urlSegura` filtra todo enlace o imagen de fuera.
 - `nuevoTema`, `abreTema`, `pintaTema` (composición por apartados + chat de investigación + selector de vistas).
 - `preguntaTema(q, ctx)`: pregunta al chat con IA. Con `ctx` (`{cerca:id}`, `{hueco:k}`, `{recorte}`) la pieza nueva cae en el mapa junto a su origen al añadirla (`anadeBloque`).
 - `pideIA(prompt, busquedas, maxTok, modelo)`: llamada al intermediario; `jsonTolerante` repara JSON cortado; `limpiaTxt` quita etiquetas.
@@ -42,11 +42,12 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Paneles (Conexiones, Tiempo, Causa) integrados desde el prototipo `mesa/diseno/dash.html`: lienzo oscuro, zoom (rueda, trackpad, pellizco táctil con `gesturestart`), foco con ficha, relacionar dibujando desde el asa, lazo, zonas con nombre, marcas, notas, huecos, ordenar con animación, filtros, búsqueda, deshacer, minimapa, exportar PNG, pantalla completa. Fuentes de trabajo de los paneles en `herramientas/paneles/` (`build.py` los reinsertaba en index.html; ajusta las rutas absolutas si lo usas).
 
 ## Diseño
-- Dirección elegida: **C «Lienzo infinito»** en estructura con la piel de **A «Sala de proyección»** en los paneles (oscuro, fotos protagonistas, relaciones con brillo por tipo). Portada y resto de la app en papel azulado frío con punteado, rail en vidrio, cinta «Ahora» en tono noche con ámbar.
+- Diseño vigente: **Edición v2** (`mesa/diseno/rediseno/EDICION2.md`, sistema en `andalso.css`): Gloock en titulares, Newsreader para leer, Spline Sans Mono en datos, Instrument Sans en interfaz; papel cálido, tinta y verde botella; portada fija de revista; paneles en sala oscura integrada. Lo anterior (lienzo de islas, piel de vidrio y ámbar) queda retirado.
 - Tipografías: Instrument Sans (interfaz) y Newsreader (lo que se lee). Fuentes en `fonts/` y `mesa/diseno/fuentes/`.
 - Maquetas y documentación: `mesa/diseno/` (DISENO.md, DASH.md, alternativas.html, dash.html, portada.html, tema.html).
 - **Marca (30-11-2026)**: el oficio de NYT / El Confidencial como suelo (jerarquía, densidad, rigor), pero con carácter «una gota más underground: un pijo que va de cultureta en Malasaña». Revista cultural independiente de Madrid, culta sin ser académica, humor seco, seguro de su gusto. **Referencia principal: Jot Down** (confianza en el texto largo, titulares grandes y elegantes, mucho aire, casi blanco y negro, fotografía protagonista con criterio), sin copiar su marca. Nada corporativo ni «startup». Sin tópicos indie de plantilla (grano, collages, stickers, máquina de escribir, neón).
 - **Portada fija (30-11-2026)**: el lienzo de islas móviles de la portada no funciona; la portada será una maquetación fija de revista. Lo espacial (mover y componer piezas en un lienzo) vive solo en los paneles del tema, que lleva el agente de paneles (`.claude/agents/paneles.md`).
+- **Logotipo (01-12-2026)**: camino C «Dos voces»: «and» en Gloock, la raya verde y «also» en Newsreader cursiva (ver `marca/`).
 - Rediseño en curso: base de estructura **A · Edición** (`mesa/diseno/rediseno/edicion/`); B (Hilo) y C (Sala) descartadas por parecer «hechas por IA». Normas: contenido a todo el ancho y hacia abajo, sin columnas fijas; chat y bolsillo como capas que se cierran; paneles Conexiones, Tiempo y Causa se mantienen.
 - Lo que el fundador ha rechazado: estética de corcho/chinchetas, colores chillones (flúor, rojo saturado), diseño plano o «achatado», todo lo que huela a hecho con IA, paneles que no se puedan tocar ni ampliar, empezar por la visualización en vez de por componer.
 
@@ -54,6 +55,15 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Servidor local: `python3 -m http.server 8767` desde la raíz del repo y abrir `http://localhost:8767/mesa/`.
 - Pruebas con Playwright en `herramientas/pruebas/` (simulan la API con `page.route` sobre `https://api.andalso.news/` y Commons). Útiles: `vej.js` (tema de ejemplo y vistas), `vdrag.js` (arrastres), `vpinch.js` (pellizco táctil por CDP), `int*.js` (integración de paneles), `vc.js` (enlace de invitación). Ajusta las rutas de capturas si hace falta.
 - Probar siempre escritorio (1440x900) y móvil (390x844 con hasTouch) y revisar las capturas.
+
+## Equipo de agentes (`.claude/agents/`)
+- **finanzas** (CFO): ingresos, costes, consumo, márgenes y caja; puerta de todo gasto. Solo el fundador está por encima.
+- **marca** (CMO): plataforma, voz, identidad y marca en el producto; revisa el trabajo de los demás. De él depende **comunidad** (redes, publicidad, SEO, cuadros de mando de uso).
+- **negocio**: mercado, modelo de ingresos, precios, alianzas y hoja de ruta para cobrar.
+- **tecnologia** (CTO/CIO): infraestructura, modelos, búsqueda, calidad de resultados, rendimiento, seguridad y entorno; evalúa y propone mejoras.
+- **creativo** (independiente, responde al fundador): ideas y pruebas para mejorar el enganche con el público; puede llevar la contraria al resto.
+- **disenador-web** y **paneles**: acabado visual y paneles del tema.
+- Política de gasto vigente: 0 € adicionales a los 100 USD de créditos de AWS; Anthropic de pago a 0 para todos; Tavily en su plan gratuito.
 
 ## Normas de trabajo
 - Nunca pegar claves, tokens ni el código maestro en el chat ni en el repo (el repo es público). Los secretos están en Cloudflare (ANTHROPIC_API_KEY, BEDROCK_API_KEY, TAVILY_API_KEY).
@@ -68,5 +78,5 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits) y la respuesta al caso de soporte.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
-- Las pruebas `vej.js` y `vdrag.js` buscan `#verej`, que ya no está en la portada nueva: actualizarlas (entrar por `.isla[data-ejemplo]`).
+- Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.
 - Más adelante: periódico compuesto a partir de lo que compone la gente (revisar antes los derechos de los editores de prensa en España), Chrome Web Store (requiere la cuenta de desarrollador del fundador).

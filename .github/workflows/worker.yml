@@ -59,6 +59,25 @@ jobs:
       - name: Publicar
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
         run: npx --yes wrangler@4 deploy --config proxy/wrangler.toml
+      - name: Captcha del alta (Turnstile)
+        # Crea (o reutiliza) el widget «andalso» para andalso.news y guarda sus claves como secretos del Worker.
+        # Si el token no tiene permiso de Turnstile, avisa y sigue: el alta funciona sin captcha.
+        env: { CF: '${{ secrets.CLOUDFLARE_API_TOKEN }}', ACC: '${{ steps.kv.outputs.acc }}', CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF" -H "content-type: application/json" "$@"; }
+          L=$(api "https://api.cloudflare.com/client/v4/accounts/$ACC/challenges/widgets?per_page=50")
+          if [ "$(echo "$L" | jq -r '.success')" != "true" ]; then echo "::warning::El token no puede gestionar Turnstile: el alta sigue sin captcha. Añade el permiso «Turnstile: Edit» al token para activarlo."; exit 0; fi
+          SK=$(echo "$L" | jq -r '.result[] | select(.name=="andalso") | .sitekey' | head -1)
+          if [ -z "$SK" ]; then
+            W=$(api -X POST "https://api.cloudflare.com/client/v4/accounts/$ACC/challenges/widgets" -d '{"name":"andalso","domains":["andalso.news","www.andalso.news"],"mode":"managed"}')
+            SK=$(echo "$W" | jq -r '.result.sitekey'); SE=$(echo "$W" | jq -r '.result.secret')
+            [ -n "$SK" ] && [ "$SK" != "null" ] || { echo "::warning::No he podido crear el widget de Turnstile"; exit 0; }
+            echo "$SE" | npx --yes wrangler@4 secret put TURNSTILE_SECRET --config proxy/wrangler.toml
+            echo "$SK" | npx --yes wrangler@4 secret put TURNSTILE_SITEKEY --config proxy/wrangler.toml
+            echo "Captcha creado y activado"
+          else
+            echo "El widget de Turnstile ya existe ($SK); se conservan sus secretos"
+          fi
       - name: Comprobar que responde
         run: |
           sleep 5

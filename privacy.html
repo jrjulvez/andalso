@@ -1,35 +1,30 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · and also</title><meta name="description" content="and also explains what reaches you on WhatsApp or social media, with sources."><link rel="icon" href="icons/icon-192.png"><style>@font-face{font-family:'Instrument Sans';src:url(fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:'Newsreader';src:url(fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
-:root{--paper:#EDF0F4;--white:#fff;--ink:#141A26;--ink-2:#384154;--grey:#586174;--line:#DCE1E8;--line-2:#C3CAD5;--fluo:#FFE07A;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Newsreader',Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}
-html{background:var(--paper)}
-body{margin:0;min-height:100vh;background:var(--paper) radial-gradient(rgba(20,26,38,.07) 1px,transparent 1.4px) 0 0/28px 28px;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.55}
-main{max-width:720px;margin:32px auto 64px;padding:40px 48px 36px;background:var(--white);border:1px solid rgba(20,26,38,.06);border-radius:20px;box-shadow:0 1px 2px rgba(20,26,38,.06),0 18px 40px -22px rgba(20,26,38,.42)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F0ECE3">
+<title>Privacy · and also</title><meta name="description" content="and also explains what reaches you on WhatsApp or social media, with sources."><link rel="icon" type="image/png" sizes="32x32" href="marca/aplicaciones/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="marca/aplicaciones/favicon-16.png"><link rel="apple-touch-icon" href="marca/aplicaciones/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="andalso.css"><style>
+/* páginas de la casa (sobre and also, privacidad): una columna de lectura sobre el papel del sistema */
+body{min-height:100vh}
+main{max-width:calc(64ch + 2 * var(--lado));margin:0 auto;padding:0 var(--lado) 72px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px;border-bottom:2px solid var(--tinta);margin:0 calc(-1 * var(--lado));padding:0 var(--lado)}
+.lang{font:500 14px var(--sans);color:var(--gris);text-decoration:none;border-bottom:1px solid transparent}
+.lang:hover{color:var(--tinta);border-color:var(--tinta)}
+a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--filete)}
 a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
-::selection{background:var(--fluo);color:var(--ink)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.logo{font-weight:650;font-size:22px;letter-spacing:-.02em;text-decoration:none}
-.logo b{font-weight:inherit;padding:0 .06em;background:linear-gradient(transparent 52%,var(--fluo) 52%,var(--fluo) 94%,transparent 94%)}
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-right:-14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--grey);text-decoration:none}
-.lang:hover{background:#E3E8EF;color:var(--ink)}
-h1{font-size:clamp(32px,5vw,44px);font-weight:600;font-stretch:90%;line-height:1.06;letter-spacing:-.025em;margin:36px 0 14px;text-wrap:balance}
-h2{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:40px 0 10px}
-p,li{font-family:var(--serif);font-size:17.5px;line-height:1.6;color:var(--ink-2)}
+h1{font:400 clamp(38px,6vw,62px)/1 var(--tit);letter-spacing:-.012em;margin:48px 0 18px;text-wrap:balance}
+h2{font:400 26px/1.15 var(--tit);margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--tinta)}
+p,li{font:400 19px/1.58 var(--serif);color:var(--tinta-2)}
 p{margin:0 0 14px}
-ul{margin:0;padding-left:1.2em}li{margin-bottom:6px}li::marker{color:var(--grey)}
-.lead{font-family:var(--sans);font-size:19px;line-height:1.5;color:var(--ink-2)}
-.small{font-family:var(--sans);font-size:14px;color:var(--grey)}
-dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px 20px;margin:0;font-size:15.5px}
-dt{font-weight:600;color:var(--grey)}dd{margin:0;color:var(--ink)}
-.cta{display:inline-flex;align-items:center;min-height:48px;margin:6px 0 4px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:0 22px;border-radius:12px;transition:background .15s}
-.cta:hover{background:#273049}
-footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--grey)}
-@media (max-width:760px){body{background-image:none}main{margin:0;padding:20px 16px 40px;border:0;border-radius:0;box-shadow:none;min-height:100vh}h1{margin-top:28px}p,li{font-size:17px}dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:10px}}
+ul{margin:0;padding-left:1.1em}li{margin-bottom:6px}li::marker{color:var(--acento)}
+li b{color:var(--tinta);font-weight:600}
+.lead{font:400 21px/1.45 var(--serif);color:var(--tinta-2)}
+.small{font:400 12.5px/1.6 var(--mono);color:var(--gris);margin-top:16px}
+dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:0;margin:0;border-top:1px solid var(--filete)}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--filete)}
+dt{font:500 12.5px/1.6 var(--mono);color:var(--gris)}dd{margin:0;font:400 17px/1.45 var(--serif);color:var(--tinta);padding-left:20px}
+.cta{display:inline-flex;align-items:center;min-height:42px;margin:8px 0 4px;background:var(--acento);color:#F5F1E8;text-decoration:none;font:600 14px var(--sans);padding:0 18px;border-radius:2px}
+.cta:hover{background:var(--acento-osc)}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--tinta);font:400 12.5px/1.6 var(--mono);color:var(--gris)}
+@media (max-width:760px){header{height:56px}h1{margin-top:32px}p,li{font-size:18px}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}dd{padding-left:0}}
 </style></head>
-<body><main><header><a class="logo" href="https://andalso.news/">and <b>also</b></a><a class="lang" href="privacidad.html">Español</a></header>
+<body><main><header><a class="logo" href="https://andalso.news/" aria-label="and also">and<i class="raya"></i><em>also</em></a><a class="lang" href="privacidad.html">Español</a></header>
 <h1>Privacy</h1>
 <p class="lead">You can look around and also without an account. If you create one, we only ask for an email and a password; we store your email, your encrypted password, your topics and your pocket on Cloudflare so they follow you across devices. We never share your email or send you advertising.</p>
 <h2>What happens to what you paste</h2>

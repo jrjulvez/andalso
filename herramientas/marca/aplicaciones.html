@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>and also · fuente de las aplicaciones de marca</title>
+<!-- Fuente de los archivos de marca/aplicaciones/. Se generan con genera.js (sirve el repo en :8791). -->
+<style>
+@font-face{font-family:'Gloock';src:url(../../fonts/gloock.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic}
+@font-face{font-family:'Spline Sans Mono';src:url(../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:'Instrument Sans';src:url(../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700}
+:root{--papel:#F0ECE3;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--verde:#1F4D3A;--verde-claro:#7FB89A;--sala:#161512}
+*{box-sizing:border-box}
+body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:20px;padding:20px;align-items:flex-start}
+svg text{font-family:'Gloock'}
+.pieza{background:var(--papel);color:var(--tinta);position:relative;overflow:hidden;flex:none}
+/* imágenes para redes */
+.red{padding:88px 96px 80px;display:flex;flex-direction:column}
+.red .cab{display:flex;justify-content:space-between;align-items:baseline;font:500 26px/1 'Spline Sans Mono';color:var(--gris)}
+.red .cab b{color:var(--tinta);font-weight:600}
+.red .cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:44px}
+.red .cuerpo::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:6px;background:var(--verde)}
+.red h1{font:400 112px/1.0 'Gloock';letter-spacing:-.025em;margin:0 0 36px}
+.red p{font:400 40px/1.42 'Newsreader';color:var(--tinta-2);margin:0;max-width:30ch}
+.red .ns{margin-top:44px;padding-top:22px;border-top:2px solid var(--tinta);font:400 34px/1.4 'Newsreader'}
+.red .ns span{display:block;font:500 24px/1 'Spline Sans Mono';color:var(--gris);margin-bottom:12px}
+.red .pie{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--tinta);padding-top:26px}
+.red .pie .m{font:400 24px/1.4 'Spline Sans Mono';color:var(--gris)}
+.logo{display:inline-flex;align-items:baseline;font:400 var(--t,27px)/1 'Gloock';letter-spacing:-.01em;color:var(--tinta);white-space:nowrap}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 'Newsreader';font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+#redes-cuadrada h1{font-size:88px}#redes-cuadrada p{font-size:34px}
+#redes-enlace{padding:56px 64px 48px}
+#redes-enlace h1{font-size:72px;margin-bottom:20px;max-width:17ch}
+#redes-enlace .cab{font-size:20px}#redes-enlace .pie .m{font-size:19px}#redes-enlace .cuerpo{padding-left:32px}#redes-enlace .cuerpo::before{width:5px}
+#redes-enlace p{font-size:28px;max-width:44ch}
+</style></head>
+<body>
+<!-- iconos: SVG con la construcción del camino A. ancho de «a» = 0,551 em -->
+<div class="pieza" id="icono-512" style="width:512px;height:512px"></div>
+<div class="pieza" id="icono-512-maskable" style="width:512px;height:512px"></div>
+<div class="pieza" id="icono-192" style="width:192px;height:192px"></div>
+<div class="pieza" id="apple-touch-icon" style="width:180px;height:180px"></div>
+<div class="pieza" id="extension-128" style="width:128px;height:128px"></div>
+<div class="pieza" id="extension-48" style="width:48px;height:48px"></div>
+<div class="pieza" id="extension-32" style="width:32px;height:32px"></div>
+<div class="pieza" id="extension-16" style="width:16px;height:16px"></div>
+<div class="pieza" id="favicon-32" style="width:32px;height:32px"></div>
+<div class="pieza" id="favicon-16" style="width:16px;height:16px"></div>
+<div class="pieza" id="avatar-redes" style="width:400px;height:400px"></div>
+
+<div class="pieza red" id="redes-vertical" style="width:1080px;height:1350px">
+  <div class="cab"><span><b>Tu noticia</b> · El apagón del 28 de abril</span><span>5 fuentes</span></div>
+  <div class="cuerpo">
+    <h1>Por qué se apagó la península el 28 de abril</h1>
+    <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa; los expertos piden baterías y compensadores síncronos.</p>
+    <div class="ns"><span>Lo que no se sabe</span>Quién pagará el refuerzo de la red.</div>
+  </div>
+  <div class="pie"><span class="logo" style="--t:52px">and<i></i><em>also</em></span><span class="m">Compuesta con and also<br>andalso.news</span></div>
+</div>
+<div class="pieza red" id="redes-cuadrada" style="width:1080px;height:1080px">
+  <div class="cab"><span><b>Tu noticia</b> · El apagón del 28 de abril</span><span>5 fuentes</span></div>
+  <div class="cuerpo">
+    <h1>Por qué se apagó la península el 28 de abril</h1>
+    <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa.</p>
+  </div>
+  <div class="pie"><span class="logo" style="--t:48px">and<i></i><em>also</em></span><span class="m">Compuesta con and also<br>andalso.news</span></div>
+</div>
+<div class="pieza red" id="redes-enlace" style="width:1200px;height:630px">
+  <div class="cab"><span><b>Tu noticia</b> · El apagón del 28 de abril</span><span>5 fuentes</span></div>
+  <div class="cuerpo">
+    <h1>Por qué se apagó la península el 28 de abril</h1>
+    <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa.</p>
+  </div>
+  <div class="pie"><span class="logo" style="--t:38px">and<i></i><em>also</em></span><span class="m">Compuesta con and also · andalso.news</span></div>
+</div>
+
+<script>
+// Camino C, «Dos voces»: «a» redonda en Gloock (lo que te llega), la raya y «a» cursiva en Newsreader (lo que añades).
+// La raya cruza la línea: de −0,22 em a +0,80 em; grosor 0,06 em. Por debajo de 48 px: «a|» en Gloock.
+const AR = 0.551, AI = 0.535;
+function signo(S, F, { seg = true, aire = 0.1, minW = 0, fondo = 'var(--papel)', tinta = 'var(--tinta)', raya = 'var(--verde)' } = {}) {
+  const w = Math.max(minW, 0.06 * F), m = aire * F;
+  const total = AR * F + m + w + (seg ? m + AI * F : 0);
+  const x0 = (S - total) / 2, base = S / 2 + 0.29 * F;
+  const xr = Math.round((x0 + AR * F + m) * 2) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><rect width="${S}" height="${S}" fill="${fondo}"/>
+<text x="${x0}" y="${base}" font-size="${F}" fill="${tinta}" font-family="Gloock">a</text>
+<rect x="${xr}" y="${base - 0.80 * F}" width="${w}" height="${1.02 * F}" fill="${raya}"/>
+${seg ? `<text x="${xr + w + m}" y="${base}" font-size="${F}" fill="${tinta}" font-family="Newsreader" font-style="italic" font-weight="560" style="font-variation-settings:'opsz' 24">a</text>` : ''}</svg>`;
+}
+const pon = (id, html) => { document.getElementById(id).innerHTML = html; };
+Promise.all([document.fonts.load('100px Gloock'), document.fonts.load('italic 560 100px Newsreader')]).then(() => {
+  pon('icono-512', signo(512, 236));
+  pon('icono-512-maskable', signo(512, 176));
+  pon('icono-192', signo(192, 88));
+  pon('apple-touch-icon', signo(180, 80));
+  pon('extension-128', signo(128, 58));
+  pon('extension-48', signo(48, 22, { minW: 2, aire: .09 }));
+  pon('extension-32', signo(32, 23, { seg: false, minW: 3, aire: .08 }));
+  pon('extension-16', signo(16, 12, { seg: false, minW: 2, aire: .06 }));
+  pon('favicon-32', signo(32, 23, { seg: false, minW: 3, aire: .08 }));
+  pon('favicon-16', signo(16, 12, { seg: false, minW: 2, aire: .06 }));
+  pon('avatar-redes', signo(400, 170, { fondo: '#161512', tinta: '#EEE9DF', raya: '#7FB89A' }));
+  document.body.dataset.listo = '1';
+});
+</script>
+</body></html>
