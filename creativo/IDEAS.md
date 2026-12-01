@@ -58,10 +58,10 @@ Consultado el 1 de diciembre de 2026. Traduzco el principio, no copio la mecáni
 | 1 | **Déjate una pregunta** | hábito diario, vuelta | 4 | 4 | 1 | **16,0** |
 | 2 | **Tu primera respuesta ya es tu tema** | primer minuto | 5 | 4 | 2 | **10,0** |
 | 3 | **La extensión sabe de tus temas** («esto conecta con tu tema») | extensión, hábito | 5 | 4 | 2,5 | **8,0** |
-| 4 | **Te falta la otra parte** | hábito, neutralidad | 2 | 4 | 1 | **8,0** |
-| 5 | **La ración del día** (cupo como ritmo) | hábito diario | 2 | 4 | 1 | **8,0** |
 | 6 | **Recorte con destino** | bolsillo | 4 | 4 | 2 | **8,0** |
 | 7 | **Hasta aquí por hoy** | hábito diario | 3 | 4 | 1,5 | **8,0** |
+| 4 | **Te falta la otra parte** | hábito, neutralidad | 2 | 4 | 1 | **8,0** |
+| 5 | **La ración del día** (cupo como ritmo) | hábito diario | 2 | 4 | 1 | **8,0** |
 | 8 | **Tres preguntas de repaso** | estudio | 4 | 3 | 2 | **6,0** |
 | 9 | **Puente entre temas** | hábito, profundidad | 4 | 3 | 2 | **6,0** |
 | 10 | **Lo de hoy: tu edición finita** | hábito diario | 5 | 4 | 4 | **5,0** |
