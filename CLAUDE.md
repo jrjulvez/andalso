@@ -17,7 +17,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
   - Primero intenta **Amazon Bedrock** (créditos de AWS) y, si falla, la **API de Anthropic** (saldo de la consola).
   - En Bedrock la cuenta solo tiene **Claude Sonnet 4.6** y **Haiku 4.5**. Sonnet 5.5 y Haiku 5.5 dan 403 «not available for this account»; hay un caso abierto con AWS Support (179590539400421). La equivalencia está en `BEDROCK_EQUIV`; la búsqueda en Bedrock va por Tavily (`buscarTavily`), con la fecha del día en el sistema.
   - `GET /diag` devuelve el estado de Bedrock (modelos y pruebas por región); limitado a una llamada cada pocos minutos.
-  - Rol maestro sin tope (`PRESUPUESTO_MAESTRO = Infinity`); invitados con el presupuesto de la configuración.
+  - Gasto: tope total de 100 USD de créditos de AWS (contador en el Durable Object `Contador`) y 0 en Anthropic de pago, también para el maestro. Cuentas con correo y contraseña (5 preguntas al día). Ver `finanzas/` y `tecnologia/`.
   - Rutas `/bolsillo` (GET lista, POST añadir con metadatos og, POST `/bolsillo/borrar`), clave KV derivada del código.
   - Ruta `/temas` (GET todos, POST lote de hasta 50): una clave KV por tema (`t:<huella>:<id>`) con metadato `mod`; el servidor rechaza una versión más antigua que la guardada (`motivo:'antiguo'`).
   - Tavily (`buscarTavily`): modo avanzado, 8 resultados, 3 fragmentos por fuente; la herramienta `buscar_web` deja elegir `tipo` (noticias/general) y `periodo` (dia/semana/mes/año). Si falla, reintenta en básico. El avanzado gasta 2 créditos de Tavily por búsqueda.
@@ -29,7 +29,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - `aa_temas`: lista de temas `{id, titulo, modo:'noticia'|'estudio', creado, actualizado, secciones:[[clave,nombre,pregunta]], bloques:[{id, sec, titulo, texto, puntos, fuentes, fecha, foto, rel:[{con,tipo,porque}], marca}], hilo:[turnos del chat], caminos:[{tipo,q}], fuentes:[ids de recortes], analisis:{relaciones,cadena,faltan,explorar,tiempo,firma}, pos:{id:[x,y]}, notas:[{id,x,y,txt,entre,tipo}], grupos:[], hitos:[], causa:{cadena,ramas,porque}}`.
 - Tipos de relación: explica, contradice, consecuencia, amplia, ejemplo.
 - `aa_codigo`: invitación. Con código, temas y bolsillo se guardan en el servidor.
-- Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. Aún no hay borrado de temas (si se añade, hará falta una marca de borrado).
+- Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. El borrado deja una marca (`borrado:true`) que se sincroniza; se borra desde la barra con deshacer.
 - `aa_estilo`: preferencias de cómo entiende las cosas el usuario.
 - Tema de ejemplo ya compuesto: `temaEjemplo()` (id `ej-apagon`, el apagón del 28-04-2025), se abre con `abreEjemplo()`.
 
@@ -78,5 +78,4 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits) y la respuesta al caso de soporte.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
-- Las pruebas `vej.js` y `vdrag.js` buscan `#verej`, que ya no está en la portada nueva: actualizarlas (entrar por `.isla[data-ejemplo]`).
 - Más adelante: periódico compuesto a partir de lo que compone la gente (revisar antes los derechos de los editores de prensa en España), Chrome Web Store (requiere la cuenta de desarrollador del fundador).
