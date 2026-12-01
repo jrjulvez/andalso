@@ -1,6 +1,6 @@
 # Identidad de and also
 
-Base aprobada: el sistema **Edición v2** (`mesa/diseno/rediseno/EDICION2.md`, `edicion2/sistema.html`, `edicion2/estilo.css`). Este documento lo convierte en una idea con reglas. Libro navegable: `marca/libro.html`. Piezas listas para usar: `marca/aplicaciones/`.
+Base aprobada: el sistema **Edición v2**, con el logotipo «Dos voces» (camino C) desde el 1-12-2026 (`mesa/diseno/rediseno/EDICION2.md`, `edicion2/sistema.html`, `edicion2/estilo.css`). Este documento lo convierte en una idea con reglas. Libro navegable: `marca/libro.html`. Piezas listas para usar: `marca/aplicaciones/`.
 
 ## 1. La idea: la raya del lector
 
@@ -8,51 +8,63 @@ Base aprobada: el sistema **Edición v2** (`mesa/diseno/rediseno/EDICION2.md`, `
 
 Quien lee con lápiz hace una raya en el margen cuando algo le importa. Esa raya es el signo de and also:
 
-- **En el logotipo** va entre «and» y «also», en el punto exacto donde empieza *lo demás*. Es lo que pones tú entre lo que te llega y lo que añades.
+- **En el logotipo** va entre «and» (Gloock, lo que te llega) y «*also*» (cursiva, lo que añades tú), en el punto exacto donde empieza *lo demás*.
 - **En la app** marca todo lo que es tuyo: lo que guardaste, tus cifras, la pieza que acabas de colocar o el tema que dejaste a medias.
 - **En el movimiento** se traza (de arriba abajo, 180 ms) en el momento en que algo pasa a ser tuyo: cuando aceptas una pieza, guardas un recorte o publicas tu noticia. Es la única animación de marca.
 - **La IA nunca lleva raya.** Lo que propone va en tinta. Cuando lo aceptas, se vuelve tuyo y gana la raya. Esto pone en la gráfica el principio de producto «la IA propone y tú decides».
 
 Por eso no es «un logo cualquiera»: el signo es a la vez el logotipo, la forma de marcar lo tuyo y el momento en que algo pasa a serlo.
 
-## 2. Logotipo
+## 2. Logotipo: «Dos voces» (camino C, elegido por el fundador el 1-12-2026)
 
-### Construcción (camino A, recomendado; ver §10)
-- **Palabras**: «and» y «also» en **Gloock**, en minúscula, con un interletraje de −0,01 em.
-- **La raya cruza la línea**: va de la línea de los descendentes a la de los ascendentes. Mide 1,02 em de alto y baja 0,22 em por debajo de la línea base. Así es más alta que cualquier letra y no se lee como una «l» ni como una barra. Es la raya que el lector traza a lo largo del renglón.
-- **Grosor**: 0,06 em, menos de la mitad del asta gruesa de Gloock (0,14 em). Nunca menos de 2 px.
-- **Aire a cada lado**: 0,15 em, algo menos que un espacio de palabra (0,215 em). La raya ocupa el lugar del espacio.
-- **Color**: verde botella #1F4D3A sobre papel. Sobre tinta, sala oscura o foto, verde claro #7FB89A.
-- **Zona de respeto**: alrededor del logotipo, como mínimo la altura de una «a» (0,52 em).
+**and** en Gloock, la raya verde y ***also*** en Newsreader cursiva. Dos voces: lo que te llega, con voz de titular, y lo que añades tú, con tu letra. Entre las dos, la raya del lector. Es el mismo reparto que usa todo el sistema: Gloock para lo que se publica y Newsreader para lo que se lee y se escribe.
+
+### Construcción
+- **«and»**: Gloock 400, en minúscula, con un interletraje de −0,01 em.
+- **«also»**: Newsreader cursiva a **peso 560** y **tamaño óptico fijo de 24** (`font-variation-settings:'opsz' 24`), al mismo cuerpo que «and» y con un interletraje de −0,015 em. Las dos familias tienen la misma altura de x (0,53 em), así que no hace falta corregir la escala. Con peso 560, el asta de la cursiva iguala el color de Gloock.
+- **Por qué no suena a revista de moda**: las cabeceras de moda usan cursivas de display muy finas, con contraste extremo y mucho aire. Aquí la cursiva es de texto (tamaño óptico 24, no 72), con peso medio y apretada. Se lee como la letra de quien anota, no como una portada de moda. Además, fuera del logotipo nada cambia: la cursiva no pasa a los titulares, que siguen en Gloock redonda. El resto del sistema es Edición v2.
+- **La raya cruza la línea**: va de la línea de los descendentes a la de los ascendentes. Mide 1,02 em de alto, baja 0,22 em por debajo de la línea base y tiene 0,06 em de grosor (nunca menos de 2 px). Así no se lee como una «l» ni como una barra de teclado.
+- **Aire**: 0,15 em a la izquierda de la raya y 0,13 em a la derecha, porque la cursiva ya se inclina hacia la raya.
+- **Color**: la raya, verde botella #1F4D3A sobre papel. Sobre tinta, sala oscura o foto, verde claro #7FB89A. Las letras, siempre en tinta, o en papel en la versión inversa.
+- **Zona de respeto**: alrededor del logotipo, como mínimo la altura de una «a» (0,53 em).
+
+CSS de referencia:
+```css
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 'Gloock';letter-spacing:-.01em}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:#1F4D3A;margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 'Newsreader';font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+/* <span class="logo">and<i></i><em>also</em></span> */
+```
 
 | Uso | Tamaño | Notas |
 |---|---|---|
 | Barra de la app | 24–27 px | La raya se queda en 2 px. |
-| Mínimo del logotipo completo | 18 px de cuerpo | Por debajo, el reducido. |
-| Portada de bienvenida, libro, redes | 84–160 px | La raya crece en proporción. Nunca se queda en una línea de 1–3 px. |
+| Mínimo del logotipo completo | 18 px de cuerpo | Por debajo, la cursiva se empasta: se usa el reducido. |
+| Bienvenida, libro, redes | 48–160 px | La raya crece en proporción. |
 
 ### Versiones
 1. **Principal**: tinta sobre papel, raya verde botella.
 2. **Inversa**: papel #EEE9DF sobre la sala oscura #161512, raya verde claro #7FB89A.
-3. **Reducido «a|a»**: para el icono de la app, el avatar en redes y la extensión (48 px o más).
-4. **Mínimo «a|»**: favicon de 16 y 32 px y el icono de la barra de Chrome. Por debajo de 48 px, la segunda «a» ya no se lee.
+3. **Reducido «a|*a*»**: «a» de Gloock, la raya y «a» cursiva. Para el icono de la app, el avatar y la extensión, **de 48 px en adelante**. Conserva las dos voces.
+4. **Mínimo «a|»**: «a» de Gloock con la raya, para el favicon de 16 y 32 px y la extensión de 16 y 32 px. Probado a tamaño real: a 16 px, «a|*a*» se empasta y la cursiva no se distingue. Como el favicon de 32 se ve en la pestaña a 16 px CSS en pantallas retina, los dos tamaños llevan el mínimo.
 
 ### Usos prohibidos
-- Mayúsculas («And Also»), otra tipografía o Gloock en cursiva o sintética.
-- Raya en otro color (amarillo, negro, degradado) o como carácter «|» de teclado.
-- Raya fina de 1 px a gran tamaño (el fallo de la versión actual por encima de 40 px).
+- Las dos palabras en la misma familia (todo Gloock o todo cursiva), o «and» en cursiva y «also» en redonda.
+- La cursiva fina o de display: peso por debajo de 500 o tamaño óptico 72. Es justo lo que suena a moda.
+- Mayúsculas («And Also»), Gloock sintética en cursiva o cualquier otra tipografía.
+- La raya en otro color, como carácter «|» de teclado o como un hilo de 1 px a gran tamaño.
 - Subrayar o resaltar «also» con rotulador (el logo anterior, retirado).
-- Sombras, contornos, degradados, efectos de neón, grano o el logotipo girado.
+- Sombras, contornos, degradados, neón, grano o el logotipo girado.
 - Encerrarlo en una píldora o una tarjeta, o ponerle un icono al lado.
-- Sobre foto sin velo: solo encima de foto en blanco y negro con contraste AA, y con la raya en verde claro.
+- La cursiva fuera del logotipo para «hacer marca»: en titulares, botones o rótulos. En la interfaz, la cursiva solo se usa donde ya estaba (preguntas de apartado, el campo «¿Qué quieres entender?» y títulos de obras).
 
 ## 3. Tipografía
 Cuatro familias libres (OFL) alojadas en `fonts/`, cada una con su papel:
 
 | Familia | Papel | Nunca |
 |---|---|---|
-| **Gloock** | Titulares, números de apartado y el logotipo. | En texto de más de dos líneas ni por debajo de 21 px. |
-| **Newsreader** | Lo que se lee: piezas, respuestas, Tu noticia y entradillas. En cursiva, el campo «¿Qué quieres entender?». | En botones ni en la navegación. |
+| **Gloock** | Titulares, números de apartado y «and» en el logotipo. | En texto de más de dos líneas ni por debajo de 21 px. |
+| **Newsreader** | Lo que se lee: piezas, respuestas, Tu noticia y entradillas. En cursiva, el campo «¿Qué quieres entender?» y «*also*» en el logotipo (peso 560, tamaño óptico 24). | En botones ni en la navegación. |
 | **Spline Sans Mono** | Datos: fechas, fuentes, cuentas, rótulos y el cupo. | En frases largas. |
 | **Instrument Sans** | Interfaz: pestañas, botones y menús. | En titulares. |
 
@@ -113,17 +125,15 @@ Excepción: los paneles oscuros pueden usar iconos de trazo de 1,6 px para las h
 - **El cupo** son cinco rayas cortas: verdes las que te quedan y de filete las gastadas, con el texto «quedan 2 de 5».
 - **Paneles tocables y ampliables** siempre (decisión del fundador).
 
-## 10. Caminos para el logotipo (decide el fundador)
-El logotipo de Edición v2 tiene la idea correcta, pero le falta construcción: la raya es una línea de 2–3 px con un tope de 3 px, así que a 84 px parece una barra «|» de teclado. Además, mide 0,72 em, casi como la «l», y en el reducido «a|a» se puede leer «ala». Propongo tres caminos:
+## 10. Caminos para el logotipo: decidido
+El 1-12-2026 el fundador eligió el **camino C, «Dos voces»** (ver `DECISIONES.md`). Los otros dos quedan aquí como registro:
 
-| | A · La raya que cruza la línea (**recomendado**) | B · El subrayado | C · Dos voces |
+| | A · La raya que cruza la línea | B · El subrayado | **C · Dos voces (vigente)** |
 |---|---|---|---|
-| **Qué es** | «and|also» con la raya de descendente a ascendente y un grosor proporcional. | «and also» con una raya verde horizontal bajo «also». | «and» en Gloock, raya, y «also» en Newsreader cursiva. |
-| **Idea** | La raya del lector en el margen y el cursor donde escribes tú. | Lo que tú añades, subrayado. Recupera el gesto del primer logo, el «also» marcado que eligió el fundador, sin el flúor. | Lo que te llega (titular) y lo que añades tú (tu letra). |
-| **A favor** | Ya es el sistema aprobado: solo hay que construirlo. Una sola forma sirve de logo, de «lo tuyo» y de animación. Icono distintivo. | Muy legible. El icono «a» subrayada funciona a 16 px. Tiene historia con el fundador. | El más literario y elegante. |
-| **En contra** | Hay que rehacer los iconos, aunque eso hay que hacerlo con cualquier camino. | En la interfaz, subrayado significa enlace y acción, así que «lo tuyo» se confundiría con un botón. Recuerda al rotulador retirado. | Dos familias en un logo. Pierde a tamaños pequeños y suena a revista de moda. |
+| **Qué es** | «and|also» en Gloock con la raya de descendente a ascendente. | Una raya verde horizontal bajo «also». | «and» en Gloock, la raya y «also» en Newsreader cursiva. |
+| **Qué se hizo con sus contras** | — | — | Los tamaños pequeños se resuelven con el reducido «a|*a*» desde 48 px y el mínimo «a|» por debajo. El aire de revista de moda se evita con una cursiva de texto (peso 560, tamaño óptico 24) y sin llevar la cursiva al resto del sistema. |
 
-**Recomendación: A.** Respeta lo aprobado, corrige lo que falla y es el único camino en el que el logo y el comportamiento del producto son el mismo signo. B y C quedan documentados en el libro con sus aplicaciones para que el fundador los vea en grande.
+Las dos piezas del camino A se quedan en C: la raya que cruza la línea y la regla de que la raya solo marca lo de la persona.
 
 ## 11. Aplicaciones
 Todas están en `libro.html § Aplicaciones` y los archivos listos en `marca/aplicaciones/`:
@@ -131,9 +141,9 @@ Todas están en `libro.html § Aplicaciones` y los archivos listos en `marca/apl
 | Aplicación | Regla |
 |---|---|
 | **App** | Barra de papel de 56 px con el logotipo a 27 px, «Tu edición · Temas», «Bolsillo 5» con la cifra en verde y el cupo en mono. |
-| **Icono de la app** (`icono-512.png`, `icono-512-maskable.png`, `icono-192.png`, `apple-touch-icon.png`) | «a|a» en tinta sobre papel con la raya verde. La versión adaptable deja un 20 % de margen de seguridad. |
-| **Favicon** (`favicon-32.png`, `favicon-16.png`) | «a|». |
-| **Extensión de Chrome** (`extension-16/32/48/128.png`) | Los mismos iconos. El aviso «En tu bolsillo» es una hoja de papel con raya verde, sin corcho, sin chincheta y sin el check verde de sistema. |
+| **Icono de la app** (`icono-512.png`, `icono-512-maskable.png`, `icono-192.png`, `apple-touch-icon.png`) | «a|*a*» (Gloock, raya, cursiva) en tinta sobre papel con la raya verde. La versión adaptable deja un 20 % de margen de seguridad. |
+| **Favicon** (`favicon-32.png`, `favicon-16.png`) | El mínimo «a|» en Gloock, probado a tamaño real. |
+| **Extensión de Chrome** (`extension-16/32/48/128.png`) | «a|*a*» a 48 y 128 px; «a|» a 16 y 32 px. El aviso «En tu bolsillo» es una hoja de papel con raya verde, sin corcho, sin chincheta y sin el check verde de sistema. |
 | **«Tu noticia» pública** | Papel, logotipo, «Compuesta con and also · fecha» en mono, titular en Gloock, entradilla en Newsreader, cuerpo a 64 caracteres, citas [1] en verde, «Lo que no se sabe» con raya y fuentes en mono. Una sola acción: «Compón el tuyo →». |
 | **Imagen para redes** (`redes-vertical.png` 1080×1350, `redes-cuadrada.png` 1080×1080, `redes-enlace.png` 1200×630) | Papel, titular en Gloock grande, entradilla, «N fuentes» en mono, la raya al margen y el logotipo abajo. Sin foto de personas y sin capturas de la app. |
 | **Correo** | Una columna de 600 px en papel con el logotipo arriba y el asunto con dato («Tu semana: el apagón tiene 2 novedades»). Cada novedad con su fuente y una sola acción. Firma: «and also · andalso.news». |
