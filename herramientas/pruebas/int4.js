@@ -19,7 +19,7 @@ const legado = { id: 'tviejo', titulo: 'Tema con el lienzo de antes', modo: 'not
   await p.evaluate(() => { location.hash = ''; }); await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.waitForTimeout(900);
   await p.fill('#ntq', 'Por qué sube el precio del aceite de oliva'); await p.click('#fnt button[type=submit]');
   await p.waitForSelector('[data-anade]', { timeout: 8000 }); await p.click('[data-anade]'); await p.waitForTimeout(400);
-  await p.fill('#tvq', '¿Por qué ha subido tanto?'); await p.click('#tvbarra button'); await p.waitForSelector('[data-anade]', { timeout: 8000 }); await p.click('[data-anade]'); await p.waitForTimeout(400);
+  await p.fill('#pq', '¿Por qué ha subido tanto?'); await p.press('#pq', 'Enter'); await p.waitForSelector('[data-anade]', { timeout: 8000 }); await p.click('[data-anade]'); await p.waitForTimeout(400);
   await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(2200);
   let t = await p.evaluate(() => JSON.parse(localStorage.aa_temas).find(x => x.id !== 'tviejo'));
   ok(t.bloques.length === 2 && t.analisis && t.analisis.relaciones.length === 1, 'tema nuevo: 2 piezas y relación propuesta por la IA');
@@ -36,7 +36,7 @@ const legado = { id: 'tviejo', titulo: 'Tema con el lienzo de antes', modo: 'not
   const nb = t.bloques[t.bloques.length - 1];
   ok(nb.sec === 'partes' && t.pos[nb.id], 'respuesta del hueco cae en su apartado y en el mapa');
   await p.screenshot({ path: '/tmp/int-d-nuevo2.png' });
-  await p.click('[data-vistad="tiempo"]'); await p.waitForTimeout(1000); await p.screenshot({ path: '/tmp/int-d-nuevo-tx.png' });
-  await p.click('[data-vistad="causa"]'); await p.waitForTimeout(1000); await p.screenshot({ path: '/tmp/int-d-nuevo-cz.png' });
+  await p.click('[data-vista2="tiempo"]'); await p.waitForTimeout(1000); await p.screenshot({ path: '/tmp/int-d-nuevo-tx.png' });
+  await p.click('[data-vista2="causa"]'); await p.waitForTimeout(1000); await p.screenshot({ path: '/tmp/int-d-nuevo-cz.png' });
   console.log(err.length ? 'ERRORES:\n' + err.join('\n') : 'consola: 0 errores');
   await b.close(); })();

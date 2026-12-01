@@ -7,7 +7,7 @@ const resp = txt => { const q = (txt.match(/Su pregunta: «([^»]+)»/) || [0, '
   const T = () => p.evaluate(() => JSON.parse(localStorage.aa_temas).find(t => t.id === 'ej-apagon'));
   const bb = async s => { const e = await p.$(s); return e ? e.boundingBox() : null; };
   await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(1000);
-  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(700);
+  await p.locator('[data-ejemplo]').first().dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(700);
   await p.tap('[data-tvtab="componer"]').catch(() => {}); await p.waitForTimeout(300);
   await p.tap('[data-vista2="conexiones"]'); await p.waitForTimeout(1600);
   const full = await p.evaluate(() => { const r = document.querySelector('#dx').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(','); });
@@ -58,7 +58,7 @@ const resp = txt => { const q = (txt.match(/Su pregunta: «([^»]+)»/) || [0, '
   await p.tap('[data-vistad="causa"]'); await p.waitForTimeout(1000); await p.screenshot({ path: '/tmp/int-m-cz.png' });
   // volver
   await p.tap('#bVolver'); await p.waitForTimeout(600);
-  ok(await p.isVisible('.tv-sec') && await p.isVisible('.tv-mtabs'), 'botón volver: de nuevo en la composición');
+  ok(await p.isVisible('.tv-sec') && await p.isVisible('.pest'), 'botón volver: de nuevo en la composición');
   await p.screenshot({ path: '/tmp/int-m-vuelta.png' });
   console.log(err.length ? 'ERRORES:\n' + err.join('\n') : 'consola: 0 errores');
   await b.close(); })();

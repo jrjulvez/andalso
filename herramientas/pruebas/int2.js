@@ -8,7 +8,7 @@ const RECORTES = [{ id: 'r1', de: 'X', t: 'El 28A fue un problema de control de 
   const bb = async s => { const e = await p.$(s); return e ? e.boundingBox() : null; };
   const ok = (c, m) => console.log((c ? 'OK  ' : 'FALLA ') + m);
   await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); localStorage.setItem('aa_dash_ancho', 'false'); }); await p.reload(); await p.waitForTimeout(1000);
-  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(600);
+  await p.locator('[data-ejemplo]').first().dispatchEvent('click'); await p.waitForTimeout(900); await p.waitForTimeout(600);
   await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(1500);
   await p.click('#bAncho'); await p.waitForTimeout(700); await p.keyboard.press('f'); await p.waitForTimeout(800);
   ok(await p.$('.tv.dx-ancho') && !(await p.isVisible('.tv-inv')), 'ampliar esconde el chat');
@@ -70,7 +70,7 @@ const RECORTES = [{ id: 'r1', de: 'X', t: 'El 28A fue un problema de control de 
   ok(dl && /mapa\.png$/.test(dl.suggestedFilename()), 'exportar PNG ' + (dl ? dl.suggestedFilename() : ''));
   if (dl) await dl.saveAs('/tmp/int-export.png');
   // tiempo: poner fecha arrastrando, hito, zoom
-  await p.click('[data-vistad="tiempo"]'); await p.waitForTimeout(1000);
+  await p.click('[data-vista2="tiempo"]'); await p.waitForTimeout(1000);
   const ch = await bb('[data-sinf="e7"]'), TL = await bb('#txL');
   await p.mouse.move(ch.x + 20, ch.y + 10); await p.mouse.down(); for (let i = 1; i <= 10; i++) await p.mouse.move(ch.x + 20 + (TL.x + TL.width * .7 - ch.x - 20) * i / 10, ch.y + 10 + (TL.y + 300 - ch.y - 10) * i / 10); await p.mouse.up(); await p.waitForTimeout(400);
   ok(/^\d{4}-\d\d-\d\d$/.test((await T()).bloques.find(x => x.id === 'e7').fecha), 'fecha puesta arrastrando');
@@ -80,15 +80,17 @@ const RECORTES = [{ id: 'r1', de: 'X', t: 'El 28A fue un problema de control de 
   ok((await T()).hitos.length === 1, 'hito propio');
   await p.click('[data-tc="fit"]'); await p.waitForTimeout(800); await p.screenshot({ path: '/tmp/int-d-tx2.png' });
   // causa: meter una pieza de fuera en la cadena
-  await p.click('[data-vistad="causa"]'); await p.waitForTimeout(900);
+  await p.click('[data-vista2="causa"]'); await p.waitForTimeout(900);
   const fu = await bb('[data-fuera="e4"]'), c2 = await bb('[data-col="1"] .cz-card');
   await p.mouse.move(fu.x + 20, fu.y + 10); await p.mouse.down(); for (let i = 1; i <= 12; i++) await p.mouse.move(fu.x + 20 + (c2.x + 10 - fu.x - 20) * i / 12, fu.y + 10 + (c2.y + c2.height / 2 - fu.y - 10) * i / 12); await p.mouse.up(); await p.waitForTimeout(400);
   ok(((await T()).causa || {}).cadena && (await T()).causa.cadena.includes('e4'), 'pieza metida en la cadena');
   await p.screenshot({ path: '/tmp/int-d-cz2.png' });
   // papel
-  await p.click('[data-vistad="conexiones"]'); await p.waitForTimeout(900); await p.click('#bFondo'); await p.waitForTimeout(500); await p.screenshot({ path: '/tmp/int-d-papel.png' }); await p.click('#bFondo');
+  await p.click('[data-vista2="conexiones"]'); await p.waitForTimeout(900); await p.click('#bFondo'); await p.waitForTimeout(500); await p.screenshot({ path: '/tmp/int-d-papel.png' }); await p.click('#bFondo');
   // volver a ver el chat al lado
-  await p.click('#bAncho'); await p.waitForTimeout(600); ok(await p.isVisible('.tv-inv'), 'volver: el chat vuelve al lado');
+  await p.click('#bChat'); await p.waitForTimeout(600); ok(await p.isVisible('.tv-inv'), 'Investigar abre el chat encima del panel');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(500); ok(!(await p.isVisible('.tv-inv')), 'Esc cierra el chat');
+  await p.click('#bAncho'); await p.waitForTimeout(600); ok(await p.isVisible('.tema-cab'), 'volver del panel ampliado: vuelve la cabecera del tema');
   await p.click('[data-vista2="apartados"], [data-vistad="apartados"]'); await p.waitForTimeout(500); ok(await p.isVisible('.tv-sec'), 'vuelta a Apartados');
   console.log(err.length ? 'ERRORES:\n' + err.join('\n') : 'consola: 0 errores');
   await b.close(); })();

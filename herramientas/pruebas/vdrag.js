@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   await p.route(/commons\.wikimedia\.org\/w\/api/, r => r.fulfill({ contentType: 'application/json', body: '{}' }));
   await p.route('https://api.andalso.news/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"recortes":[],"temas":[]}' }));
   await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1200);
-  await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(1200);
+  await p.locator('[data-ejemplo]').first().dispatchEvent('click'); await p.waitForTimeout(1200);
   if (mob) await p.click('[data-tvtab="componer"]').catch(() => {});
   await p.locator('[data-vista2="conexiones"]:visible').first().click(); await p.waitForTimeout(1500);
   await p.evaluate(() => dash.encaja()); await p.waitForTimeout(300);
