@@ -2995,7 +2995,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   let mtBusca = '';
   function pintaMenuTemas() {
     const M = $('#menuTemas'), q = sinAcento(mtBusca);
-    const mis = temas.filter(t => !t.ejemplo).sort((a, b) => String(b.actualizado).localeCompare(String(a.actualizado)));
+    const mis = temas.filter(t => !esEj(t)).sort((a, b) => String(b.actualizado).localeCompare(String(a.actualizado)));
     const lista = mis.filter(t => !q || sinAcento(t.titulo || 'Sin título').includes(q));
     const fila = (t, ej) => `<li class="${t && t.id === temaAct ? 'act' : ''}"><button type="button" ${ej ? 'data-mtej' : `data-mt="${esc(t.id)}"`}><b>${ej ? 'El apagón del 28 de abril' : esc(t.titulo || 'Sin título')}</b><span>${ej ? 'Tema de ejemplo · ya montado' : `${cubiertas(t)} de ${secsDe(t).length} apartados · ${t.bloques.length} ${t.bloques.length === 1 ? 'pieza' : 'piezas'} · ${hace(t.actualizado) || 'ahora'}`}</span></button>${ej ? '' : `<button type="button" class="mt-x" data-mtx="${esc(t.id)}" aria-label="Borrar «${esc(t.titulo || 'Sin título')}»" title="Borrar tema">×</button>`}</li>`;
     const buscaYa = M.querySelector('.mt-busca');
@@ -3101,6 +3101,7 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
   // =====================================================================
   const SEC_NOT = [['pasa', 'Qué pasó', '¿Qué pasó exactamente?'], ['porque', 'Por qué ha pasado', '¿Por qué ha pasado?'], ['partes', 'Qué dice cada parte', '¿Qué dice cada parte?'], ['afecta', 'A quién afecta', '¿A quién afecta y cómo?'], ['antes', 'Antecedentes', '¿Qué pasó antes que explique esto?'], ['nosabe', 'Qué no se sabe', '¿Qué no se sabe todavía?'], ['viene', 'Qué viene ahora', '¿Qué puede pasar ahora?']];
   const SEC_EST = [['conceptos', 'Conceptos clave', '¿Cuáles son los conceptos clave?'], ['autores', 'Autores y corrientes', '¿Qué autores y corrientes hay?'], ['crono', 'Cronología', '¿Cómo evolucionó en el tiempo?'], ['ejemplos', 'Ejemplos y casos', '¿Qué ejemplos lo explican?'], ['relaciones', 'Cómo se relacionan las ideas', '¿Cómo se relacionan estas ideas?'], ['dudas', 'Dudas', '¿Qué suele confundirse aquí?'], ['examen', 'Preguntas de examen', '¿Qué preguntaría un examen?']];
+  const esEj = t => !!(t && (t.ejemplo || /^ej-/.test(String(t.id || ''))));
   const secsDe = t => t.secciones && t.secciones.length ? t.secciones : t.modo === 'estudio' ? SEC_EST : SEC_NOT;
   const REL = { explica: 'explica', contradice: 'contradice', consecuencia: 'es consecuencia de', amplia: 'amplía', ejemplo: 'es un ejemplo de' };
   const FORMAS = [['esquemas', 'Esquemas y puntos'], ['historias', 'Historias y ejemplos'], ['cronologias', 'Cronologías'], ['datos', 'Datos y cifras'], ['preguntas', 'Preguntas para repasar'], ['debate', 'Las posturas enfrentadas']];
@@ -3199,12 +3200,12 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
     // de dónde sale la pregunta en los paneles: al añadir la respuesta, la pieza cae ahí
     if (extra && (extra.cerca || extra.hueco || extra.voz)) turno.ctx = { cerca: extra.cerca || null, hueco: extra.hueco || null, voz: extra.voz || null }; // voz: hueco de Voces
     t.hilo.push(turno); abreInv('investigar');
-    const primera = !t.secciones, otros = temas.filter(x => x.id !== t.id && x.titulo && !x.ejemplo).map(x => '«' + x.titulo + '»').slice(0, 8).join(', ');
+    const primera = !t.secciones, otros = ''; // los demás temas no se mandan: la IA los mezclaba en las preguntas sugeridas
     try {
       let res = await pideIA(`Tema: «${t.titulo || 'sin título aún'}» (${t.modo === 'estudio' ? 'la persona está estudiando una materia' : 'la persona quiere informarse a fondo'}).
 Esta persona ${estiloTxt()}: adapta la forma de la respuesta a eso.
 ${primera ? '' : `Su composición hasta ahora, por apartados (con ids):\n${resumenTema(t)}\n`}${otros ? `Otros temas suyos (no los mezcles con este; menciónalos solo si hay una conexión concreta y real): ${otros}.\n` : ''}${extra && extra.recorte ? `Ha traído este recorte de su bolsillo: «${extra.recorte}»\n` : ''}Su pregunta: «${q}»
-Responde a SU pregunta, con fuentes reales y neutral. No pongas etiquetas ni marcas de cita en el texto. Devuelve:
+Responde a SU pregunta, con fuentes reales y neutral. Habla SOLO de este tema: nada de otros asuntos ni de otros temas que conozcas, salvo que la propia pregunta los nombre. No pongas etiquetas ni marcas de cita en el texto. Devuelve:
 ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ESTE tema concreto (no genéricos: si no hay partes enfrentadas, no pongas "qué dice cada parte"), cada uno con «k» (una palabra), «n» (nombre de 2–4 palabras) y «q» (la pregunta que lo abre, concreta de este tema: nombra el hecho, el lugar, la institución o la idea; nunca una pregunta que valga para cualquier tema).\n- «titulo_tema»: máx. 8 palabras.\n' : ''}- «titulo»: la respuesta en máx. 10 palabras.
 - «respuesta»: 2–4 frases claras.
 - «puntos»: 2–4 puntos de máx. 30 palabras, cada uno con «fuente» y «url» reales.
@@ -3244,7 +3245,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
   const palabras = s => new Set(String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9ñ]+/).filter(w => w.length > 4));
   function encaja(r) {
     const pr = palabras((r.titulo || '') + ' ' + (r.t || '') + ' ' + (r.desc || '')); let mejor = null, max = 0;
-    temas.forEach(t => { const pt = palabras(t.titulo + ' ' + t.bloques.map(b => b.titulo + ' ' + b.texto).join(' ')); let n = 0; pr.forEach(w => { if (pt.has(w)) n++; }); if (n > max) { max = n; mejor = t; } });
+    temas.forEach(t => { if (esEj(t)) return; const pt = palabras(t.titulo + ' ' + t.bloques.map(b => b.titulo + ' ' + b.texto).join(' ')); let n = 0; pr.forEach(w => { if (pt.has(w)) n++; }); if (n > max) { max = n; mejor = t; } });
     return mejor;
   }
   function llevaRecorte(rid, tid, ctx) {
@@ -3286,7 +3287,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     const venia = !document.body.classList.contains('en-casa');
     temaAct = null; D.sale(); cierraInv(true); document.body.className = 'en-casa';
     $('#temaV').hidden = true; $('#temaV').innerHTML = ''; const I = $('#inicio'); I.hidden = false;
-    const mis = temas.filter(t => !t.ejemplo), bo = bolsillo(), ord = mis.slice().sort((a, b) => fechaT(b).localeCompare(fechaT(a)));
+    const mis = temas.filter(t => !esEj(t)), bo = bolsillo(), ord = mis.slice().sort((a, b) => fechaT(b).localeCompare(fechaT(a)));
     const ej = temas.find(t => t.id === 'ej-apagon') || temaEjemplo();
     const muestra = `<button type="button" class="muestra" data-ejemplo aria-label="Abrir el tema de ejemplo: el apagón del 28 de abril">${phHTML(fotoTema(ej) || 'portada', '')}<div><div class="ante"><b>Un tema ya montado</b> · ${ej.bloques.length} piezas de ${fuentesN(ej)} fuentes</div><h3>El apagón del 28 de abril</h3><ol>${secsDe(ej).map(([k, n], i) => `<li class="${ej.bloques.some(b => b.sec === k) ? '' : 'vacio'}"><i>${i + 1}</i>${esc(n)}</li>`).join('')}</ol><span class="acc">Cotillea uno ya montado →</span></div></button>`;
     const captura = `<p class="captura">Para guardar desde cualquier web: <a href="../extension/andalso-extension.zip" download>la extensión de Chrome</a>, «Compartir» en el móvil o <button type="button" data-verbol>otras formas</button>.</p>`;

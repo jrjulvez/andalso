@@ -261,13 +261,16 @@ async function atender(req, env) {
     else { const u = await kv.get('tok:' + codigo); if (u) { inv = JSON.parse(u); rol = 'cuenta'; } }
   }
   if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
+  // cuentas sin límite de preguntas: los correos del secreto SIN_CUPO (separados por comas), p. ej. el del fundador.
+  // Siguen dentro del tope de créditos de AWS como todo lo demás.
+  const sinCupo = rol === 'cuenta' && inv && inv.email && String(env.SIN_CUPO || '').toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(String(inv.email).toLowerCase());
   const cupo = Number(env.CUPO_DIARIO) || 60;
   const claveCupo = 'q:' + hoy() + ':' + codigo;
   const cfg = await config(kv);
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
-    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, cupo: rol === 'invitado' ? cupo : rol === 'cuenta' ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
+    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, sin_cupo: sinCupo || rol === 'maestro', cupo: rol === 'invitado' ? cupo : rol === 'cuenta' && !sinCupo ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
   }
 
   // ---- tus temas, sincronizados entre dispositivos por código: una clave por tema; gana el cambio más reciente (mod) ----
@@ -463,7 +466,7 @@ async function atender(req, env) {
     cuerpo.system = SISTEMA_APP;
   }
   let reembolso = null;
-  if (rol !== 'maestro') {
+  if (rol !== 'maestro' && !sinCupo) {
     const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', rol === 'cuenta' ? `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.` : 'Has llegado al límite de hoy de tu invitación.', 429);
     if (rol === 'cuenta' && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
