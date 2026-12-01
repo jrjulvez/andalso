@@ -34,7 +34,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Tema de ejemplo ya compuesto: `temaEjemplo()` (id `ej-apagon`, el apagón del 28-04-2025), se abre con `abreEjemplo()`.
 
 ## Funciones clave en mesa/index.html
-- `casa()`: portada «Lienzo infinito» (temas como islas, bolsillo en el lienzo, lema, campo para abrir tema, siguiente paso).
+- `casa()`: portada fija Edición v2 (primera visita: lema, campo y tema de ejemplo; con temas: «Tu edición» con lo nuevo real, lo dejado a medias, índice de temas y «Entre tus temas»). Estilos comunes en `andalso.css` (raíz); la barra superior lleva Tu edición, Temas ▾ (buscar, borrar con deshacer), Bolsillo, cupo y cuenta. En el tema, investigar y fuentes son una capa (`abreInv` y `cierraInv`); `urlSegura` filtra todo enlace o imagen de fuera.
 - `nuevoTema`, `abreTema`, `pintaTema` (composición por apartados + chat de investigación + selector de vistas).
 - `preguntaTema(q, ctx)`: pregunta al chat con IA. Con `ctx` (`{cerca:id}`, `{hueco:k}`, `{recorte}`) la pieza nueva cae en el mapa junto a su origen al añadirla (`anadeBloque`).
 - `pideIA(prompt, busquedas, maxTok, modelo)`: llamada al intermediario; `jsonTolerante` repara JSON cortado; `limpiaTxt` quita etiquetas.
@@ -78,4 +78,5 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits) y la respuesta al caso de soporte.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
+- Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.
 - Más adelante: periódico compuesto a partir de lo que compone la gente (revisar antes los derechos de los editores de prensa en España), Chrome Web Store (requiere la cuenta de desarrollador del fundador).

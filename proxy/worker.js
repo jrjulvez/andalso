@@ -717,43 +717,66 @@ async function metaDe(url) {
   return o;
 }
 
-// ---------- página pública de «Tu noticia» ----------
+// ---------- página pública de «Tu noticia» (piel Edición v2: papel, tinta y verde botella) ----------
 function paginaNoticia(o, imgUrl, conImg) {
   const app = 'https://andalso.news/';
-  if (!o) return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>and also</title><body style="font-family:system-ui;padding:40px;background:#EEF1F6;color:#141A26"><p>Esta noticia ya no está publicada.</p><p><a href="${app}">Ir a and also</a></p></body></html>`;
+  const css = `@font-face{font-family:'Gloock';src:url(${app}fonts/gloock.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(${app}fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(${app}fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(${app}fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(${app}fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--papel:#F0ECE3;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--acento:#1F4D3A;--tit:'Gloock',Georgia,serif;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;--lado:clamp(16px,3.6vw,52px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.logo{display:inline-flex;align-items:baseline;font:400 26px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;white-space:nowrap;font-synthesis:none}
+.logo i{display:inline-block;width:3px;height:.72em;background:var(--acento);margin:0 .13em 0 .17em;transform:translateY(.03em)}
+.logo em{font:italic 400 1.04em/1 var(--serif);letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;background:var(--acento);color:#F5F1E8;border-radius:2px;font:600 14px/1.3 var(--sans);text-decoration:none}
+.btn:hover{background:#163A2B}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 var(--lado);border-bottom:2px solid var(--tinta)}
+.art{display:grid;grid-template-columns:190px minmax(0,64ch) minmax(160px,1fr);gap:0 44px;padding:36px var(--lado) 0}
+.titulo{grid-column:2/4}
+.ante{font:400 12.5px/1.4 var(--mono);color:var(--gris)}.ante b{color:var(--tinta);font-weight:600}
+h1{margin:10px 0 14px;font:400 clamp(36px,5vw,62px)/1 var(--tit);letter-spacing:-.012em;max-width:18ch}
+.dek{margin:0 0 26px;font:400 21px/1.45 var(--serif);color:var(--tinta-2);max-width:64ch}
+figure{grid-column:2/4;margin:0 0 6px}figure img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.b{display:contents}
+.b h2{grid-column:1;margin:0;padding-top:22px;font:400 22px/1.1 var(--tit);border-top:1px solid var(--tinta)}
+.b .c{grid-column:2;padding-top:18px;border-top:1px solid var(--filete)}
+.b .c p{margin:0 0 14px;font:400 19px/1.58 var(--serif)}
+.b aside{grid-column:3;padding-top:20px;border-top:1px solid var(--filete);font:400 12px/1.5 var(--mono);color:var(--gris)}
+.b aside p{margin:0 0 8px}.b aside b{color:var(--tinta);margin-right:6px}
+sup a{font:600 10.5px var(--mono);color:var(--acento);text-decoration:none;margin-left:1px}
+.ns{margin:0;padding:0;list-style:none}.ns li{padding:4px 0;font:italic 400 19px/1.5 var(--serif)}
+.fu{margin:0;padding:0;list-style:none;counter-reset:f}
+.fu li{display:grid;grid-template-columns:28px 1fr;padding:6px 0;border-bottom:1px solid var(--filete);font:400 12.5px/1.5 var(--mono);color:var(--gris);overflow-wrap:anywhere}
+.fu li::before{counter-increment:f;content:counter(f);font-weight:600;color:var(--acento)}
+.fin{display:grid;grid-template-columns:190px minmax(0,64ch);gap:0 44px;margin:48px 0 80px;padding:0 var(--lado)}
+.fin div{grid-column:2;border-top:1px solid var(--tinta);padding-top:14px}
+.fin p{margin:0 0 16px;font:400 19px/1.5 var(--serif)}
+@media (max-width:1000px){.art{grid-template-columns:150px minmax(0,1fr)}.titulo,figure{grid-column:2}.b aside{grid-column:2;border-top:0;padding-top:0;margin-bottom:10px}}
+@media (max-width:760px){.cab{height:56px}.logo{font-size:23px}.art,.fin{grid-template-columns:1fr}.titulo,figure,.b .c,.b aside,.b h2,.fin div{grid-column:1}.b h2{padding-top:10px;margin-top:20px}.b .c{border-top:0;padding-top:8px}.dek{font-size:19px}.b .c p{font-size:18px}.btn{white-space:normal}}`;
+  const logo = `<a class="logo" href="${app}" aria-label="and also">and<i></i><em>also</em></a>`;
+  if (!o) return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>and also</title><style>${css}</style></head><body><header class="cab">${logo}</header><div class="fin"><div><p>Esta noticia ya no está publicada. Quien la compuso la ha retirado.</p><a class="btn" href="${app}">Monta la tuya →</a></div></div></body></html>`;
   const n = o.noticia, fu = Array.isArray(n.fuentes) ? n.fuentes : [];
-  const cita = c => (Array.isArray(c) ? c : []).filter(x => fu.some(f => f.n === x)).map(x => `<a class="ci" href="#f${x}">${x}</a>`).join('');
+  const dom = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const segura = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()) ? String(u).trim() : ''; // solo http y https: nada de javascript: ni data:
+  const cita = c => (Array.isArray(c) ? c : []).filter(x => fu.some(f => f.n === x)).map(x => `<sup><a href="#f${x}">${x}</a></sup>`).join('');
+  const notas = cs => [...new Set(cs)].map(x => fu.find(f => f.n === x)).filter(Boolean).map(f => `<p><b>${f.n}</b>${escH(f.t || dom(f.u))}${f.u ? ' · ' + escH(dom(f.u)) : ''}</p>`).join('');
   const desc = String(n.entradilla || '').slice(0, 220);
-  const cuerpo = (n.apartados || []).map(a => `<section><h2>${escH(a.titulo)}</h2>${(a.parrafos || []).map(p => `<p>${escH(p.texto)}${cita(p.citas)}</p>`).join('')}</section>`).join('');
+  const cuerpo = (n.apartados || []).map(a => `<div class="b"><h2>${escH(a.titulo)}</h2><div class="c">${(a.parrafos || []).map(p => `<p>${escH(p.texto)}${cita(p.citas)}</p>`).join('')}</div><aside>${notas((a.parrafos || []).flatMap(p => Array.isArray(p.citas) ? p.citas : []))}</aside></div>`).join('');
+  const nf = fu.length;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escH(n.titular)} · and also</title><meta name="description" content="${escH(desc)}">
+<title>${escH(n.titular)} · and also</title><meta name="description" content="${escH(desc)}"><meta name="theme-color" content="#F0ECE3"><link rel="icon" type="image/png" sizes="32x32" href="${app}marca/aplicaciones/favicon-32.png"><link rel="apple-touch-icon" href="${app}marca/aplicaciones/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="and also"><meta property="og:title" content="${escH(n.titular)}"><meta property="og:description" content="${escH(desc)}">
 ${conImg ? `<meta property="og:image" content="${escH(imgUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
-<style>
-@font-face{font-family:'Instrument Sans';src:url(${app}fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Newsreader';src:url(${app}fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
-:root{--ink:#141A26;--grey:#5B6475;--paper:#EEF1F6;--line:#D5DBE5;--acc:#B7791F}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:18px 20px}
-.logo{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}.logo b{background:linear-gradient(transparent 55%,#F5C451 55%)}
-.top a.c{font-size:14px;font-weight:600;color:var(--ink)}
-article{max-width:760px;margin:0 auto 40px;background:#fff;border-radius:20px;padding:36px 40px 40px;box-shadow:0 20px 50px -30px rgba(20,26,38,.35)}
-.de{font-size:13px;color:var(--grey);letter-spacing:.02em;text-transform:uppercase;font-weight:600}
-h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.015em;margin:10px 0 14px}
-.ent{font-family:'Newsreader',Georgia,serif;font-size:21px;line-height:1.45;color:#2B3343;margin:0 0 22px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:28px 0 8px;color:var(--grey)}
-p{font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.6;margin:0 0 14px}
-.ci{display:inline-block;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:700;color:var(--acc);text-decoration:none;vertical-align:super;margin-left:2px}
-.ns{background:#F6F2E8;border-radius:12px;padding:14px 18px;margin-top:26px}.ns h2{margin-top:0}.ns li{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.5}
-ol.fu{font-size:14.5px;line-height:1.5;color:var(--grey);padding-left:22px}ol.fu a{color:var(--ink)}
-.cta{max-width:760px;margin:0 auto 60px;padding:0 20px;text-align:center}.cta a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:12px}
-.cta p{font-family:'Instrument Sans',sans-serif;font-size:15px;color:var(--grey)}
-@media (max-width:640px){article{border-radius:0;padding:24px 18px 28px}p{font-size:18px}.ent{font-size:19px}}
-</style></head><body>
-<div class="top"><a class="logo" href="${app}">and <b>also</b></a><a class="c" href="${app}">Compón el tuyo</a></div>
-<article><div class="de">${escH(o.tema || 'Tema')} · compuesto en and also</div><h1>${escH(n.titular)}</h1>${n.entradilla ? `<p class="ent">${escH(n.entradilla)}</p>` : ''}${cuerpo}
-${(n.nosabe || []).length ? `<div class="ns"><h2>Lo que no se sabe</h2><ul>${n.nosabe.map(x => `<li>${escH(x)}</li>`).join('')}</ul></div>` : ''}
-${fu.length ? `<h2>Fuentes</h2><ol class="fu">${fu.map(f => `<li id="f${f.n}">${escH(f.t || f.u)}${f.u ? ` · <a href="${escH(f.u)}" rel="noopener nofollow" target="_blank">${escH(String(f.u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}</li>`).join('')}</ol>` : ''}</article>
-<div class="cta"><p>Esto lo ha compuesto una persona en and also, pieza a pieza y con sus fuentes.</p><a href="${app}">Compón tu propia información</a></div>
+<style>${css}</style></head><body>
+<header class="cab">${logo}<a class="btn" href="${app}">Compón el tuyo →</a></header>
+<article class="art"><div class="titulo"><div class="ante"><b>Compuesta con and also</b> · ${escH(o.tema || 'un tema')}</div><h1>${escH(n.titular)}</h1>${n.entradilla ? `<p class="dek">${escH(n.entradilla)}</p>` : ''}</div>
+${cuerpo}
+${(n.nosabe || []).length ? `<div class="b"><h2>Lo que no se sabe</h2><div class="c"><ul class="ns">${n.nosabe.map(x => `<li>${escH(x)}</li>`).join('')}</ul></div><aside></aside></div>` : ''}
+${nf ? `<div class="b"><h2>Fuentes</h2><div class="c"><ol class="fu">${fu.map(f => `<li id="f${f.n}"><span>${escH(String(f.t || dom(f.u)).toLowerCase())}${segura(f.u) ? ` · <a href="${escH(segura(f.u))}" rel="noopener nofollow" target="_blank">${escH(dom(f.u))}</a>` : ''}</span></li>`).join('')}</ol></div><aside></aside></div>` : ''}
+</article>
+<div class="fin"><div><p>Esto lo ha montado alguien con criterio a partir de ${nf} ${nf === 1 ? 'fuente' : 'fuentes'}. La IA redactó; la persona eligió, relacionó y corrigió. Las fuentes están arriba, por si no te fías.</p><a class="btn" href="${app}">Monta el tuyo →</a></div></div>
 </body></html>`;
 }

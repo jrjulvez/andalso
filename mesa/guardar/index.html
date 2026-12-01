@@ -5,35 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Guardar en tu bolsillo · and also</title>
-<link rel="icon" href="../../icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../marca/aplicaciones/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../marca/aplicaciones/favicon-16.png"><link rel="apple-touch-icon" href="../../marca/aplicaciones/apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#F0ECE3">
+<link rel="stylesheet" href="../../andalso.css">
 <style>
-@font-face{font-family:'Archivo';src:url(../../fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:'Archivo',system-ui,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:#B88A5C url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .30 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .62 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.tarjeta{position:relative;width:100%;max-width:420px;background:#fff;padding:22px 22px 20px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-1deg);animation:cae .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes cae{from{opacity:0;transform:translateY(-30px) rotate(-1deg) scale(1.04)}}
-.chin{position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#C8102E 55%,#6b0715);box-shadow:0 2px 3px rgba(0,0,0,.45)}
-.logo{font-weight:650;font-size:18px;letter-spacing:-.02em}
-.hl{position:relative;display:inline-block}.hl i{position:absolute;left:-.08em;right:-.12em;top:.16em;bottom:.02em;background:#E4FF1A;transform:rotate(-1.4deg) skewX(-10deg)}.hl b{position:relative;font-weight:inherit}
-h1{margin:14px 0 6px;font-size:44px;line-height:.86;font-weight:860;font-stretch:62%}
-.prev{border:2px solid #141414;margin:14px 0;display:flex;flex-direction:column}
-.prev img{width:100%;height:150px;object-fit:cover;display:block;background:#2B2A27}
-.prev .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
-.prev .de{font-size:12px;font-weight:700;color:#C8102E}
-.prev b{font-size:18px;line-height:1.1;font-weight:800;font-stretch:80%}
-.prev span{font-size:14px;line-height:1.4;color:#3d3c38}
-p{margin:0;font-size:15px;line-height:1.45;color:#3d3c38}
-.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.b{min-height:46px;padding:0 16px;border:2px solid #141414;background:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;color:#141414;display:inline-flex;align-items:center}
-.b.dark{background:#141414;color:#F4F4F1}
-.punto{display:inline-block;width:12px;height:12px;border-radius:50%;background:#E4FF1A;border:2px solid #141414;margin-right:8px;animation:late 1s infinite}
+/* guardar en el bolsillo: una hoja sobre el papel, sin más */
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.tarjeta{width:100%;max-width:440px;background:var(--hoja);border-top:2px solid var(--tinta);padding:18px 22px 22px;animation:sube .35s var(--ease)}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+h1{margin:18px 0 6px;font:400 38px/1 var(--tit);letter-spacing:-.01em}
+.prev{margin:14px 0;padding:12px 0 12px 14px;border-top:1px solid var(--filete);border-bottom:1px solid var(--filete);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+.prev img{width:84px;height:84px;object-fit:cover;grid-row:span 3}
+.prev .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.prev .de{font:500 12.5px var(--mono);color:var(--tinta-2);text-transform:lowercase}
+.prev b{font:600 19px/1.3 var(--serif);overflow-wrap:anywhere}
+.prev span{font:italic 400 16px/1.45 var(--serif);color:var(--tinta-2);overflow-wrap:anywhere}
+p{margin:0;font:400 17px/1.5 var(--serif);color:var(--tinta-2)}
+.acciones{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acento);margin-right:10px;vertical-align:middle;animation:late 1s infinite}
 @keyframes late{50%{opacity:.3}}
-.ok{color:#1BA34A}
+.ok{color:var(--acento)}
 </style>
 </head>
 <body>
-<main class="tarjeta" id="t"><span class="chin"></span><span class="logo">and <span class="hl"><i></i><b>also</b></span></span><h1 id="h"><span class="punto"></span>Guardando…</h1><div id="c"></div></main>
+<main class="tarjeta tuyo" id="t"><span class="logo" aria-label="and also">and<i class="raya"></i><em>also</em></span><h1 id="h"><span class="punto"></span>Guardando…</h1><div id="c"></div></main>
 <script>
 (function () {
   const $ = s => document.querySelector(s), esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -47,9 +42,9 @@ p{margin:0;font-size:15px;line-height:1.45;color:#3d3c38}
   const popup = !!window.opener || q.get('popup') === '1';
   const pinta = (r, nota) => {
     $('#h').innerHTML = r ? '<span class="ok">✓</span> En tu bolsillo' : 'Nada que guardar';
-    $('#c').innerHTML = r ? `<div class="prev">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<div class="tx"><span class="de">${esc(r.de || 'Recorte')}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span>«${esc(r.t.slice(0, 220))}${r.t.length > 220 ? '…' : ''}»</span>` : ''}</div></div>${nota ? `<p>${nota}</p>` : '<p>Lo tienes esperando en and also para trabajarlo cuando quieras: solo, o relacionándolo con otras piezas.</p>'}
-<div class="acc">${popup ? '<button class="b dark" id="cerrar">Seguir leyendo</button>' : '<button class="b dark" id="volver">Volver a donde estabas</button>'}<a class="b" href="../#bolsillo">Abrir mi bolsillo</a></div>`
-      : '<p>No ha llegado ningún texto ni enlace.</p><div class="acc"><a class="b dark" href="../">Ir a and also</a></div>';
+    $('#c').innerHTML = r ? `<div class="prev">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<div class="tx"><span class="de">${esc(r.de || 'Recorte')}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span>«${esc(r.t.slice(0, 220))}${r.t.length > 220 ? '…' : ''}»</span>` : ''}</div></div>${nota ? `<p>${nota}</p>` : '<p>Te espera en and also. Luego lo llevas al tema donde encaja, o abres uno nuevo con él.</p>'}
+<div class="acciones">${popup ? '<button class="btn" id="cerrar">Seguir leyendo</button>' : '<button class="btn" id="volver">Volver a donde estabas</button>'}<a class="acc" href="../#bolsillo">Abrir mi bolsillo</a></div>`
+      : '<p>No ha llegado ningún texto ni enlace.</p><div class="acciones"><a class="btn" href="../">Ir a and also</a></div>';
     const c = $('#cerrar'); if (c) c.onclick = () => window.close();
     const v = $('#volver'); if (v) v.onclick = () => history.length > 1 ? history.back() : (location.href = '../');
     if (popup && r) setTimeout(() => window.close(), 2600);
@@ -59,7 +54,7 @@ p{margin:0;font-size:15px;line-height:1.45;color:#3d3c38}
   if (!codigo) {
     // sin invitación en este navegador: se guarda aquí y se sube cuando la haya
     try { const l = JSON.parse(localStorage.getItem('aa_bolsillo') || '[]'); l.unshift(Object.assign({ id: 'l' + Date.now().toString(36), de: url ? url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '', cuando: new Date().toISOString(), local: true }, recorte)); localStorage.setItem('aa_bolsillo', JSON.stringify(l.slice(0, 200))); } catch (e) {}
-    pinta(Object.assign({ de: url ? url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }, recorte), 'Guardado en este navegador. Abre tu enlace de invitación para tenerlo también en tus otros dispositivos.');
+    pinta(Object.assign({ de: url ? url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '' }, recorte), 'Guardado en este navegador. Entra en tu cuenta para tenerlo también en el móvil y en el ordenador.');
     return;
   }
   fetch('https://api.andalso.news/bolsillo', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo }, body: JSON.stringify(recorte) })

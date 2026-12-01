@@ -1,7 +1,7 @@
 // Voces y Repaso: ejemplo sin IA, hueco de Voces → pregunta → pieza, repaso espaciado, análisis de la IA validado y estado vacío.
 // Capturas en /tmp/vvr-*.png (escritorio 1440x900 y móvil 390x844 táctil).
 const { chromium } = require('playwright'); const { rutas } = require('./int_comun');
-const U = 'http://localhost:8767/mesa/';
+const U = 'http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/';
 const ok = (c, m) => console.log((c ? 'OK    ' : 'FALLA ') + m);
 const resp = txt => { const q = (txt.match(/Su pregunta: «([^»]+)»/) || [0, ''])[1]; return { titulo: 'La CNMC sobre el apagón', respuesta: 'Respuesta simulada a «' + q + '».', puntos: [{ texto: 'Dato de prueba', fuente: 'Fuente de prueba', url: 'https://example.org' }], foto: '', fecha: '', seccion: 'partes', relacion: {}, caminos: [] }; };
 // análisis simulado de un tema nuevo: incluye un actor sin postura, un id inventado y una postura inválida, que deben filtrarse
@@ -23,7 +23,7 @@ const nuevo = { id: 't1', titulo: 'El cierre de la calle Mayor', modo: 'estudio'
     const toca = s => mob ? p.tap(s) : p.click(s);
     const T = id => p.evaluate(id => JSON.parse(localStorage.aa_temas).find(t => t.id === id), id);
     await p.goto(U); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('aa_codigo', 'x'); }); await p.reload(); await p.waitForTimeout(900);
-    await p.locator('.isla[data-ejemplo]').dispatchEvent('click'); await p.waitForTimeout(1300);
+    await p.locator('[data-ejemplo]').first().dispatchEvent('click'); await p.waitForTimeout(1300);
     if (mob) await p.click('[data-tvtab="componer"]').catch(() => {});
     await p.locator('[data-vista2="voces"]:visible').first().click(); await p.waitForTimeout(900);
     ok(await p.locator('#vVr:visible').count() === 1, `${pre}: Voces se abre dentro del panel`);
@@ -47,7 +47,7 @@ const nuevo = { id: 't1', titulo: 'El cierre de la calle Mayor', modo: 'estudio'
     ok(/Pide esperar/.test(await p.locator('#vVr').innerText()), `${pre}: la IA vuelve a analizar y la voz que faltaba ocupa su casilla`);
     await p.screenshot({ path: `/tmp/vvr-${pre}-voz-nueva.png` });
     // Repaso
-    await p.locator('[data-vistad="repaso"]:visible').first().click(); await p.waitForTimeout(700);
+    await p.locator('[data-vista2="repaso"]:visible, [data-vistad="repaso"]:visible').first().click(); await p.waitForTimeout(700);
     ok(await p.locator('.vr-tarjeta').count() === 1, `${pre}: Repaso enseña una tarjeta`);
     await p.screenshot({ path: `/tmp/vvr-${pre}-repaso.png` });
     if (mob) await p.tap('[data-vrver]'); else await p.keyboard.press('Space');
