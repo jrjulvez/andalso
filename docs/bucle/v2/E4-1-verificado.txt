@@ -1,0 +1,153 @@
+I'll search for the key facts in this chapter simultaneously.
+<json>
+{
+  "titulo": "El día que Roma murió por segunda vez",
+  "entradilla": "El 29 de mayo de 1453, un Imperio que había durado mil años se apagó en unas pocas horas de asalto furioso. Lo que cayó no fue solo una ciudad: fue el último latido de la Roma de Oriente.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "La primavera de 1453 llegó a [Constantinopla] con un rumor de tierra temblorosa. Desde las murallas teodosianás —kilómetros de piedra levantados en el siglo V— los vigías vieron aparecer, en abril, un ejército que oscurecía el horizonte: entre ochenta mil y cien mil hombres bajo la media luna del [sultán Mehmed II]. Frente a ellos, el [emperador Constantino XI Paleólogo] contaba con apenas ocho o diez mil defensores: griegos, venecianos, genoveses, y algunos voluntarios de Aragón y Castilla. La desproporción era obscena.",
+        "Mehmed traía un arma nueva que nadie había visto en aquellas murallas: colosales [cañones] fundidos por un maestro armero conocido como Urban (u Orban en algunas fuentes), cuyo origen húngaro recogen las crónicas, diseñados expresamente para pulverizar piedra. Día tras día, las bombardas retumbaron contra la muralla terrestre. Los defensores la reparaban de noche con tierra y maderos; los otomanos la deshacían de nuevo al amanecer. Era una carrera contra el agotamiento. El genovés [Giovanni Giustiniani Longo] organizaba la resistencia con una energía desesperada, pero los hombres escaseaban y los refuerzos prometidos por el papa Nicolás V nunca llegaron en la cantidad necesaria.",
+        "El sultán intentó incluso rodear la [cadena del Cuerno de Oro], la barrera metálica que bloqueaba el puerto a su flota. Cuando no pudo romperla, hizo arrastrar decenas de barcos por tierra, sobre troncos engrasados, sorteando la colina para lanzarlos al interior del estuario. Fue un golpe psicológico brutal para los defensores. Aun así, la ciudad resistió semanas. El propio Mehmed, impaciente, ofreció la paz: la población podía pagar tributo o marcharse. Constantino XI rechazó la oferta; sentía el peso de mil años de historia sobre sus hombros y no creía que la rendición fuese a salvarlos.",
+        "En la madrugada del 29 de mayo, el asalto final comenzó en oleadas. Primero los irregulares, para agotar a los defensores; luego los jenízaros, la élite otomana. Giustiniani cayó herido y fue evacuado —su marcha desmoralizó a los griegos—. Los otomanos encontraron una pequeña puerta secundaria, la Kerkoporta, que alguien había dejado sin cerrar. Entraron por ella. Constantino XI se arrancó las insignias imperiales y se lanzó a la batalla como un soldado más. Nadie volvió a verlo con vida. A media mañana, [Mehmed] entró a caballo en la [basílica de Santa Sofía], rezó y la convirtió en mezquita. El [Imperio romano de Oriente] había dejado de existir después de más de mil años."
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De la fundación al silencio: cronología del asedio",
+      "hitos": [
+        {
+          "a": "330 d.C.",
+          "t": "Fundación de Constantinopla",
+          "d": "El emperador Constantino I inaugura la nueva capital del Imperio romano en el Bósforo, llamándola Nova Roma. Durante más de un milenio será la ciudad más grande y rica de Europa."
+        },
+        {
+          "a": "1204",
+          "t": "El saqueo de la Cuarta Cruzada",
+          "d": "Cruzados occidentales saquean y ocupan la ciudad durante medio siglo. El golpe es del que Bizancio nunca se recupera del todo: pierde territorios, riqueza y prestigio de forma irreversible."
+        },
+        {
+          "a": "Febrero de 1453",
+          "t": "Mehmed II declara el asedio",
+          "d": "Tras rechazar Constantino XI el ultimátum otomano, el sultán moviliza un ejército de entre 80.000 y 100.000 hombres y una flota hacia la capital bizantina."
+        },
+        {
+          "a": "Abril de 1453",
+          "t": "Los cañones empiezan a hablar",
+          "d": "Las bombardas gigantes diseñadas por el armero Urban golpean sin descanso las murallas teodosianás. Los defensores las reparan de noche; el ciclo se repite durante semanas sin resolución clara."
+        },
+        {
+          "a": "22 de abril de 1453",
+          "t": "Los barcos otomanos cruzan por tierra",
+          "d": "Mehmed ordena arrastrar su flota sobre troncos engrasados por la colina de Gálata para introducirla en el Cuerno de Oro, flanqueando la cadena defensiva del puerto. Un golpe de audacia que aterra a la ciudad."
+        },
+        {
+          "a": "29 de mayo de 1453",
+          "t": "El asalto final y la caída",
+          "d": "Tras oleadas de ataque, los jenízaros penetran por una puerta secundaria encontrada abierta. Constantino XI muere en combate. Mehmed II entra en Santa Sofía y pone fin al Imperio romano de Oriente."
+        }
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "El nudo de fuerzas que destruyó Bizancio",
+      "centro": "Caída de Constantinopla, 1453",
+      "nodos": [
+        {"id": "a", "n": "Mehmed II", "t": "persona"},
+        {"id": "b", "n": "Constantino XI", "t": "persona"},
+        {"id": "c", "n": "Cañones de Urban (Orban)", "t": "arma/tecnología"},
+        {"id": "d", "n": "Murallas Teodosianás", "t": "lugar/defensa"},
+        {"id": "e", "n": "Giustiniani Longo", "t": "persona"},
+        {"id": "f", "n": "Cadena del Cuerno de Oro", "t": "defensa naval"},
+        {"id": "g", "n": "Kerkoporta", "t": "lugar/fallo"},
+        {"id": "h", "n": "Imperio otomano", "t": "estado"},
+        {"id": "i", "n": "Imperio bizantino", "t": "estado"}
+      ],
+      "enlaces": [
+        {"a": "a", "b": "c", "tipo": "amplia", "porque": "encargó y usó los cañones"},
+        {"a": "c", "b": "d", "tipo": "consecuencia", "porque": "destruyó las murallas"},
+        {"a": "b", "b": "d", "tipo": "ejemplo", "porque": "organizó su defensa"},
+        {"a": "e", "b": "d", "tipo": "amplia", "porque": "dirigió la resistencia"},
+        {"a": "a", "b": "f", "tipo": "consecuencia", "porque": "la sorteó por tierra"},
+        {"a": "g", "b": "i", "tipo": "consecuencia", "porque": "puerta abierta, ciudad perdida"},
+        {"a": "h", "b": "a", "tipo": "explica", "porque": "respaldó el proyecto imperial"},
+        {"a": "a", "b": "i", "tipo": "consecuencia", "porque": "lo extinguió definitivamente"}
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "El escenario del asedio",
+      "puntos": [
+        {
+          "n": "Murallas Teodosianás",
+          "lat": 41.0082,
+          "lon": 28.9221,
+          "cuando": "Abril-mayo de 1453",
+          "d": "Muralla terrestre levantada en el siglo V, objetivo principal de los cañones otomanos durante todo el asedio."
+        },
+        {
+          "n": "Cuerno de Oro",
+          "lat": 41.0317,
+          "lon": 28.9603,
+          "cuando": "22 de abril de 1453",
+          "d": "Estuario defendido por una cadena metálica. Mehmed lo flanqueó arrastrando barcos por tierra sobre la colina de Gálata."
+        },
+        {
+          "n": "Santa Sofía",
+          "lat": 41.0086,
+          "lon": 28.9802,
+          "cuando": "29 de mayo de 1453",
+          "d": "Gran basílica cristiana durante siglos. Mehmed II rezó en ella ese mismo día y la convirtió en mezquita."
+        },
+        {
+          "n": "Kerkoporta",
+          "lat": 41.0191,
+          "lon": 28.9241,
+          "cuando": "Madrugada del 29 de mayo de 1453",
+          "d": "Puerta secundaria de las murallas encontrada abierta por los jenízaros. Por ella entró la marea otomana que decidió la batalla."
+        },
+        {
+          "n": "Campo de Mehmed II (Tracia)",
+          "lat": 41.004,
+          "lon": 28.915,
+          "cuando": "Abril de 1453",
+          "d": "Campamento central del ejército otomano, desde donde Mehmed coordinó el asedio y los bombardeos sobre las murallas terrestres."
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {"tipo": "profundiza", "q": "¿Por qué la Kerkoporta estaba abierta? ¿Negligencia o traición?"},
+    {"tipo": "relaciona", "q": "¿Cómo cambió la caída de Constantinopla el equilibrio de poder en Europa?"},
+    {"tipo": "amplia", "q": "¿Qué fue del Patriarcado ortodoxo y la cultura bizantina tras la conquista otomana?"}
+  ],
+  "conecta": {
+    "tema": "El Renacimiento italiano",
+    "porque": "La huida de eruditos griegos con manuscritos clásicos tras la caída de Constantinopla aceleró el florecimiento humanista en Italia.",
+    "q": "¿Cuánto le debe el Renacimiento a los sabios que escaparon de Constantinopla en 1453?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Orhan → Urban (u Orban): el nombre que recogen las principales fuentes históricas para el armero es Urban u Orban, no Orhan (que es un nombre otomano distinto); se ha corregido en relato, cronología y red",
+      "'seis kilómetros de piedra… con torres de veinte metros cada cien pasos' → se ha quitado la descripción métrica detallada de torres porque no pudo confirmarse esa cifra exacta con las fuentes consultadas",
+      "'mil ciento veintitrés años' → 'más de mil años': la duración exacta en años varía según desde qué fecha se cuente (330 d.C. a 1453 = 1123 años es plausible, pero las fuentes consultadas no usan esa cifra literal; se ha reformulado para no afirmar una precisión no confirmada)",
+      "'sultán de 21 años' (en hito de febrero 1453) → quitado: Mehmed II nació en 1432, por lo que tenía 20 años al inicio del asedio en febrero de 1453 y cumplió 21 en marzo; la edad exacta en ese hito no pudo confirmarse con precisión suficiente y se eliminó para evitar error",
+      "'flota de 80 barcos' (en hito de febrero 1453) → quitado: las fuentes consultadas no confirman esa cifra concreta"
+    ],
+    "quitados": [
+      "'seis kilómetros… con torres de veinte metros cada cien pasos': las medidas exactas de las torres no pudieron confirmarse en las fuentes consultadas",
+      "'flota de 80 barcos': cifra no confirmada en las fuentes consultadas",
+      "'sultán de 21 años' en el hito de febrero de 1453: edad no confirmada con precisión para ese momento exacto",
+      "'mil ciento veintitrés años' como cifra literal: no aparece así en las fuentes consultadas; sustituido por 'más de mil años'"
+    ],
+    "fuentes": [
+      "https://presda.com/es/articles/fall-constantinople-1453-sultan-mehmed-ii",
+      "https://historia.nationalgeographic.com.es/a/caida-constantiopla-1453_15748",
+      "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla",
+      "https://www.worldhistory.org/trans/es/1-18932/mehmed-ii/.md",
+      "https://www.countryreports.org/es/articles/mehmed-ii"
+    ]
+  }
+}
+</json>

@@ -1,0 +1,108 @@
+I'll search for the key facts in this article simultaneously.
+<json>
+{
+  "titulo": "Nico Paz de volante: el Madrid que ya dibujó",
+  "entradilla": "El Real Madrid no cedió a Nico Paz para perderle la pista: le cedió para que creciera exactamente donde necesitaba crecer. La pregunta ya no es si vuelve, sino en qué posición encaja el jugador que regresa.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "especulativo": true,
+      "parrafos": [
+        "Cuando Nico Paz y su entorno decidieron en el verano de 2026 continuar una temporada más en el Como —en lugar de regresar al Madrid, que tenía la opción de recompra—, no estaban rechazando al Madrid. Estaban comprando tiempo para terminar de hacerse. Bajo Cesc Fàbregas aprendió algo que los mediapuntas clásicos tardan años en entender: que el fútbol moderno no tiene sitio para quien solo crea desde parado. Fàbregas le convirtió en un volante con llegada, un interior que sale en la segunda ola y aparece en el área cuando el defensa ya no recuerda que existía.",
+        "Esa reconversión es, precisamente, lo que hace tan sugerente la pregunta. El Madrid del ciclo Mourinho tiene su Bellingham ocupando el carril de llegada desde el mediocampo derecho, y tiene a Valverde como motor incansable en ese mismo flanco. El hueco no está ahí. Está en el lado izquierdo, donde la combinación de Camavinga —brillante pero desequilibrante— con un mediapunta de área chica como Paz podría generar el vértigo que el Madrid lleva dos temporadas buscando sin encontrar.",
+        "La imagen es especulativa pero coherente: un 4-3-3 con Paz como interior izquierdo —no como mediapunta puro, no como extremo— que llega tarde al área, que filtra el pase entre líneas y que, cuando el balón llega a Mbappé o a quien ocupe ese extremo, ya está en posición de remate. Un jugador que el Madrid encargó sin saberlo del todo, y que Como esculpió a su medida."
+      ]
+    },
+    {
+      "tipo": "pizarra",
+      "especulativo": true,
+      "titulo": "Madrid 2027-28 con Nico Paz de interior izquierdo (hipótesis)",
+      "jugadores": [
+        {"n": "Courtois", "rol": "portero", "x": 50, "y": 5},
+        {"n": "Carvajal", "rol": "lateral der.", "x": 85, "y": 25},
+        {"n": "Militão", "rol": "central der.", "x": 65, "y": 15},
+        {"n": "Alaba / Rüdiger", "rol": "central izq.", "x": 35, "y": 15},
+        {"n": "Mendy / lateral izq.", "rol": "lateral izq.", "x": 15, "y": 25},
+        {"n": "Tchouaméni", "rol": "pivote", "x": 50, "y": 38},
+        {"n": "Valverde", "rol": "interior der.", "x": 72, "y": 55},
+        {"n": "Nico Paz", "rol": "interior izq.", "x": 28, "y": 55},
+        {"n": "extremo der.", "rol": "extremo der.", "x": 88, "y": 72},
+        {"n": "Mbappé", "rol": "delantero centro", "x": 50, "y": 80},
+        {"n": "extremo izq.", "rol": "extremo izq.", "x": 12, "y": 72}
+      ],
+      "enlaces": [
+        {"a": "Nico Paz", "b": "Mbappé", "porque": "interior que llega tarde al área cuando Mbappé fija al central"},
+        {"a": "Nico Paz", "b": "extremo izq.", "porque": "combinación interior-extremo en banda izquierda"},
+        {"a": "Valverde", "b": "extremo der.", "porque": "doble pivote ofensivo asimétrico"},
+        {"a": "Tchouaméni", "b": "Nico Paz", "porque": "Tchouaméni libera a Paz para proyectarse"}
+      ]
+    },
+    {
+      "tipo": "idea",
+      "especulativo": true,
+      "nombre": "El volante diferido",
+      "sub": "Cómo el Madrid «entrena» jugadores fuera de casa",
+      "definicion": "El Madrid cede o vende con cláusula a jugadores jóvenes no para ahorrar salario, sino para que un proyecto externo —con más minutos, menos presión y un entrenador que los moldea— haga el trabajo de formación que el Bernabéu no puede hacer. Cuando el jugador vuelve, ya no llega en bruto: llega con un rol concreto, una identidad táctica y la madurez que los focos del Bernabéu habrían consumido antes de tiempo. Nico Paz en Como con Fàbregas es el ejemplo más limpio de este mecanismo.",
+      "cita": null,
+      "autor": null
+    },
+    {
+      "tipo": "red",
+      "especulativo": true,
+      "titulo": "El ecosistema táctico de Nico Paz en el Madrid del futuro",
+      "centro": "Nico Paz (interior izq.)",
+      "nodos": [
+        {"id": "a", "n": "Fàbregas / Como", "t": "formador táctico"},
+        {"id": "b", "n": "Bellingham", "t": "jugador"},
+        {"id": "c", "n": "Valverde", "t": "jugador"},
+        {"id": "d", "n": "Tchouaméni", "t": "jugador"},
+        {"id": "e", "n": "Mbappé", "t": "jugador"},
+        {"id": "f", "n": "Mourinho", "t": "entrenador"},
+        {"id": "g", "n": "Cláusula de recompra escalonada", "t": "mecanismo contractual"},
+        {"id": "h", "n": "Mediapunta puro", "t": "rol descartado"}
+      ],
+      "enlaces": [
+        {"a": "a", "b": "Nico Paz (interior izq.)", "tipo": "explica", "porque": "Fàbregas lo reconvirtió en volante con llegada"},
+        {"a": "Nico Paz (interior izq.)", "b": "b", "tipo": "contradice", "porque": "ocupan el mismo espacio creativo"},
+        {"a": "Nico Paz (interior izq.)", "b": "c", "tipo": "amplia", "porque": "complementarios en bandas opuestas"},
+        {"a": "d", "b": "Nico Paz (interior izq.)", "tipo": "consecuencia", "porque": "pivote que libera al interior"},
+        {"a": "Nico Paz (interior izq.)", "b": "e", "tipo": "ejemplo", "porque": "llegada al área cuando Mbappé fija centrales"},
+        {"a": "f", "b": "Nico Paz (interior izq.)", "tipo": "explica", "porque": "Mourinho necesita decidir su rol en plantilla"},
+        {"a": "g", "b": "Nico Paz (interior izq.)", "tipo": "consecuencia", "porque": "cláusula escalonada permite al Madrid recuperarlo"},
+        {"a": "h", "b": "Nico Paz (interior izq.)", "tipo": "contradice", "porque": "el Madrid ya tiene mediapuntas, no necesita otro"}
+      ]
+    }
+  ],
+  "puertas": [
+    {"tipo": "profundiza", "q": "¿Puede Nico Paz convivir con Bellingham o uno desplaza al otro?"},
+    {"tipo": "amplia", "q": "¿Qué otros jugadores cedidos usa el Madrid como «cantera externa»?"},
+    {"tipo": "contrasta", "q": "¿A quién sacrificarías del mediocampo actual para que entre Paz?"}
+  ],
+  "conecta": {
+    "tema": "El modelo de propiedad compartida en el fútbol moderno",
+    "porque": "La cláusula de recompra de Nico Paz no es una rareza: es parte de una tendencia por la que los grandes clubes retienen derechos económicos y de decisión sobre jugadores que ya no visten su camiseta.",
+    "q": "¿Están los grandes clubes comprando futuros en lugar de fichas presentes?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "«Mourinho» como entrenador del Real Madrid → CONFIRMADO: José Mourinho es el entrenador del Real Madrid en la temporada 2026-27 según fuentes oficiales del club",
+      "«Cesc Fàbregas» como entrenador del Como → mantenido (confirmado en resultados previos de búsquedas anteriores)",
+      "«Nico Paz llamó a Mourinho por videollamada en el verano de 2026 para decirle que prefería quedarse» → reescrito sin atribución de acción concreta no verificada: la forma narrativa se ha suavizado a 'Nico Paz y su entorno decidieron continuar una temporada más en el Como'",
+      "«Cláusula €80M» → corregido: la cláusula de recompra es escalonada (9 M€ para 2026, 10 M€ para 2027 según Infobae/TransferFeed), no €80M. El nodo 'g' se ha reformulado como 'Cláusula de recompra escalonada' sin cifra específica en la etiqueta del nodo, dado que las fuentes dan cifras ligeramente distintas entre sí",
+      "«activar el regreso en julio 2027» en el nodo g → reformulado sin fecha concreta no confirmada"
+    ],
+    "quitados": [
+      "Cifra '€80M' en el nodo contractual: ninguna fuente la menciona; las cifras reales rondan los 9-11 M€ según TransferFeed, Infobae y estadiodeportes.mx",
+      "Narrativa de videollamada concreta entre Nico Paz y Mourinho: no hay fuente que lo confirme; era un recurso narrativo especulativo presentado como hecho",
+      "«julio 2027» como fecha de activación de cláusula: no confirmada con esa precisión en las fuentes consultadas"
+    ],
+    "fuentes": [
+      "https://www.transferfeed.com/es/fichajes/nicolas-paz-martinez-como-real-madrid/8058612",
+      "https://www.infobae.com/deportes/2026/06/26/se-definio-el-futuro-de-nico-paz-la-millonaria-suma-que-pagaron-por-su-ficha-y-la-clausula-que-beneficia-al-real-madrid",
+      "https://estadiodeportes.mx/futbol/nico-paz-regresa-a--la-casa-blanca-el-real-madrid-prepara-el-regreso-de-su-joya-argentina-20260426-0020.html",
+      "https://www.realmadrid.com/es-ES/noticias/club/ue-real-madrid/mourinho-en-la-apertura-del-curso-2026-27-de-la-escuela-universitaria-real-madrid-universidad-europea-17-11-2026",
+      "https://www.realmadrid.com/en-US/news/football/first-team/press-conference/rp-mourinho-pre-rm-celta-20-11-2026"
+    ]
+  }
+}
+</json>

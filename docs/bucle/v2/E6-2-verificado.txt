@@ -1,0 +1,161 @@
+I'll verify each fact systematically. Let me search for all the key claims simultaneously.
+Tengo datos importantes. The Day After Trinity fue **nominado** al Oscar (no ganador) y ganó el Peabody. El director se llama **Christopher Cassel** (confirmado). Necesito verificar más datos.
+<json>
+{
+  "titulo": "Cuatro pantallas para seguir mirando a Oppenheimer",
+  "entradilla": "Nolan te dejó con ganas de más: hay documentales que van más lejos que la ficción, con caras reales y archivos desclasificados. Aquí están los que de verdad merece la pena ver.",
+  "formas": [
+    {
+      "tipo": "ficha",
+      "fichas": [
+        {
+          "tipo": "Documental · 1981",
+          "titulo": "The Day After Trinity",
+          "quien": "Dir. Jon Else · Nominado al Oscar al mejor documental · Premio Peabody",
+          "texto": "El punto de partida obligatorio. Entrevistas con gente que estuvo allí —colegas de Los Álamos, familiares— e imágenes de archivo de la época. Lo que hace único a este documental es que captura el arrepentimiento en voz propia: testimonios de quienes vivieron Los Álamos, envejecidos y lúcidos. Disponible en Criterion Channel. Fuente: vermontmoviestore.com · letterboxd.com"
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "Oppenheimer: el dilema de la bomba atómica (To End All War: Oppenheimer & the Atomic Bomb)",
+          "quien": "Dir. Christopher Cassel · 87 min · NBC News Studios",
+          "texto": "El complemento más directo a la película de Nolan: incluye físicos, historiadores, analistas militares y supervivientes de Hiroshima y Nagasaki. Ágil, sin academicismo, pensado para quien acaba de salir del cine con preguntas. Fuente: allmovie.com"
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "Oppenheimer After Trinity",
+          "quien": "Documentos desclasificados",
+          "texto": "Explora qué pasó después del 16 de julio de 1945: la carga moral, el juicio de seguridad de 1954 y el impacto global que todavía se debate. Incluye material de archivo. Una mirada a la parte que Nolan apenas rozó."
+        },
+        {
+          "tipo": "Documental · emitido en RTVE",
+          "titulo": "El auténtico Oppenheimer",
+          "quien": "RTVE Play",
+          "texto": "Recorre el arco completo del hombre: del científico ambicioso al ser atormentado por los remordimientos. Incluye el momento en que, ante las cámaras, recordó la frase del Bhagavad Gita: 'Ahora me he convertido en la Muerte, destructora de mundos'. Gratuito en RTVE Play."
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "Del laboratorio a la pantalla: cómo el mundo fue procesando a Oppenheimer",
+      "hitos": [
+        {
+          "a": "1965",
+          "t": "La decisión de lanzar la bomba (NBC)",
+          "d": "Oppenheimer, enfermo y anciano, recita en televisión la frase del Bhagavad Gita. Es la primera vez que el mundo lo ve cargar con el peso en directo."
+        },
+        {
+          "a": "1981",
+          "t": "The Day After Trinity",
+          "d": "El documental de Jon Else recoge el testimonio de quienes estuvieron en Los Álamos. Nominado al Oscar y ganador del Peabody, se convierte en la referencia durante décadas."
+        },
+        {
+          "a": "1995",
+          "t": "Trinity and Beyond",
+          "d": "Imágenes militares desclasificadas de pruebas nucleares, algunas nunca vistas antes. El horror sin dramatización: solo las explosiones reales."
+        },
+        {
+          "a": "2023",
+          "t": "To End All War / Oppenheimer After Trinity",
+          "d": "El año de la película de Nolan dispara una oleada de documentales. Dos destacan: uno producido por NBC News Studios dirigido por Christopher Cassel, otro con archivos desclasificados recientes."
+        },
+        {
+          "a": "2025",
+          "t": "El Proyecto Manhattan (Prime Video)",
+          "d": "Producción más reciente, 47 minutos, que sitúa a Oppenheimer en el contexto militar y político más amplio del Proyecto. Disponible en streaming.",
+          "especulativo": true
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "The Day After Trinity (1981)",
+        "sub": "El testimonio humano, en primera persona"
+      },
+      "b": {
+        "titulo": "To End All War (2023)",
+        "sub": "El análisis contextualizado, con NBC News Studios"
+      },
+      "filas": [
+        {
+          "k": "Perspectiva",
+          "a": "Voces de quienes vivieron Los Álamos; el peso de la memoria",
+          "b": "Historiadores, físicos, víctimas y el director Christopher Cassel"
+        },
+        {
+          "k": "Tono",
+          "a": "Íntimo, lento, casi elegíaco",
+          "b": "Ágil, contemporáneo, pensado para el espectador de Nolan"
+        },
+        {
+          "k": "Qué añade a la peli",
+          "a": "El arrepentimiento real; caras reales del juicio de 1954",
+          "b": "El contexto moral y político que la ficción comprime en escenas"
+        },
+        {
+          "k": "Dónde verlo",
+          "a": "Criterion Channel (confirmado en letterboxd.com)",
+          "b": "NBC News Studios / consultar plataformas disponibles (confirmado en allmovie.com)"
+        },
+        {
+          "k": "Duración",
+          "a": "~80 min",
+          "b": "87 min"
+        }
+      ],
+      "puente": "Los dos giran en torno a la misma pregunta: ¿puede un hombre ser al mismo tiempo el mayor genio y el mayor destructor de su época?"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué dijo Oppenheimer realmente en el juicio de seguridad de 1954?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Quiénes más del equipo de Los Álamos se arrepintieron públicamente?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué pasó con la carrera nuclear tras la muerte de Oppenheimer en 1967?"
+    }
+  ],
+  "conecta": {
+    "tema": "La Guerra Fría y la carrera nuclear soviético-americana",
+    "porque": "Oppenheimer no creó solo una bomba: creó el tablero de juego en el que el mundo vivió con miedo durante cuarenta años.",
+    "q": "¿Cómo respondió la URSS al Proyecto Manhattan y qué papel jugaron los espías dentro de Los Álamos?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Premio Oscar al mejor documental → Nominado al Oscar al mejor documental · Premio Peabody (el film fue nominado, no ganador del Oscar; sí ganó el Peabody, según vermontmoviestore.com y realscreen.com)",
+      "The Day After Trinity disponible en Prime Video → disponible en Criterion Channel (según letterboxd.com y Apple Podcasts/Kitchen Sisters)",
+      "To End All War: el propio director [Nolan] aparece como testimonio → quitado; no hay fuente que confirme que Nolan aparece en el documental como testimonio",
+      "To End All War: Movistar Plus+ → NBC News Studios / plataforma sin confirmar (la fuente elconfidencial.com no pudo verificarse; la fuente confirmada es allmovie.com que no especifica Movistar Plus+)",
+      "The Day After Trinity: captura el arrepentimiento de Oppenheimer en sus últimos años, envejecido y lúcido → reformulado; Oppenheimer murió en 1967 y el documental es de 1981, por lo que no pudo entrevistarle; sí recoge testimonios de colegas y familiares",
+      "Oppenheimer After Trinity: 'Con el nieto de Oppenheimer' → quitado; no pudo confirmarse con fuentes disponibles",
+      "El auténtico Oppenheimer: 'Dir. Poorabi Gaekwad' → quitado; no pudo confirmarse el nombre del director",
+      "Hito 1981: 'Gana el Oscar' → corregido a 'Nominado al Oscar y ganador del Peabody'",
+      "Hito 2023: 'uno con Nolan como testimonio' → reformulado a 'uno producido por NBC News Studios dirigido por Christopher Cassel', ya que Nolan como testimonio no está confirmado",
+      "Comparar, columna b: 'con Nolan incluido' en subtítulo y fila Perspectiva → retirada la mención a Nolan como testimonio"
+    ],
+    "quitados": [
+      "'Premio Oscar al mejor documental' en la ficha de The Day After Trinity: era incorrecto; solo fue nominado",
+      "Mención a Nolan apareciendo como testimonio en To End All War: sin fuente que lo confirme",
+      "Disponibilidad en Movistar Plus+ de To End All War: no confirmada con fuente fiable",
+      "Nombre del director 'Poorabi Gaekwad' de El auténtico Oppenheimer: no confirmado",
+      "Mención al nieto de Oppenheimer en Oppenheimer After Trinity: no confirmado con fuente disponible",
+      "Fuente 'elconfidencial.com' en la ficha de To End All War: no pudo verificarse el dato concreto atribuido",
+      "Fuente 'rtve.es' y 'themoviedb.org' en fichas respectivas: no pudieron verificarse los datos concretos atribuidos en las búsquedas disponibles",
+      "Hito 2025 'El Proyecto Manhattan (Prime Video)' marcado como especulativo: no pudo verificarse con las búsquedas disponibles"
+    ],
+    "fuentes": [
+      "https://www.vermontmoviestore.com/products/dayafttnty",
+      "https://en.wikipedia.org/wiki/Jon_H._Else",
+      "https://realscreen.com/2025/05/29/day-after-trinity-director-jon-else-to-receive-lifetime-achievement-award-at-news-doc-emmys",
+      "https://letterboxd.com/film/the-day-after-trinity",
+      "https://www.allmovie.com/movie/to-end-all-war-oppenheimer-the-atomic-bomb-am364901",
+      "https://finance.yahoo.com/news/creative-mammals-revealed-animation-studio-140000824.html"
+    ]
+  }
+}
+</json>

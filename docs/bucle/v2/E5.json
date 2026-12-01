@@ -1,0 +1,530 @@
+{
+ "tema": {
+  "id": "bucle-E5",
+  "titulo": "El Madrid que viene",
+  "de": "Preguntar por la cláusula de repesca de un jugador cedido por el Madrid y acabar soñando la alineación del año que viene",
+  "capitulos": [
+   {
+    "id": "98v110t",
+    "q": "¿Cómo funciona una cláusula de recompra en un jugador que el Real Madrid cede o vende, como Nico Paz?",
+    "origen": null,
+    "titulo": "La trampa de oro que el Madrid se guarda siempre",
+    "entradilla": "Cuando el Real Madrid cede o vende a un jugador joven, casi nunca suelta el hilo del todo. El caso de Nico Paz es el manual más completo —y más vivo— de cómo funciona ese mecanismo.",
+    "formas": [
+     {
+      "tipo": "idea",
+      "nombre": "La cláusula de recompra",
+      "sub": "El cordón umbilical que el Madrid no corta",
+      "definicion": "Una cláusula de recompra es una condición pactada en el contrato de venta de un jugador que permite al club vendedor recuperarlo en el futuro pagando una cantidad fija predeterminada, independientemente del valor de mercado que haya alcanzado. No es una opción del comprador: la activa quien vendió. Puede ser escalonada (precio distinto cada año), incluir un derecho de tanteo (igualar cualquier oferta de terceros) y combinarse con un porcentaje de futura reventa. El Madrid la usa sistemáticamente con canteranos cedidos o vendidos en prematura edad.",
+      "cita": "",
+      "autor": ""
+     },
+     {
+      "tipo": "linea",
+      "titulo": "El hilo de Nico Paz: de Valdebebas a Como y de vuelta… ¿o no?",
+      "hitos": [
+       {
+        "a": "Verano 2023",
+        "t": "El Madrid vende al Como por ~6 millones",
+        "d": "El Real Madrid traspasa a Nico Paz al Como 1907 por unos 6 millones de euros. En el contrato quedan inscritas cláusulas de recompra escalonadas y un derecho de preferencia sobre futuras ofertas de terceros. El Madrid no cierra la puerta; la entorna."
+       },
+       {
+        "a": "2024-2026",
+        "t": "Nico Paz se convierte en estrella de la Serie A",
+        "d": "El mediocampista argentino explota bajo las órdenes de Cesc Fàbregas. Paz se consolida como uno de los centrocampistas más atractivos del mercado europeo.",
+        "especulativo": false
+       },
+       {
+        "a": "Junio 2026",
+        "t": "El Madrid activa la recompra y negocia",
+        "d": "El Real Madrid comunica formalmente al Como que ejercerá su cláusula de recompra. El jugador prefiere quedarse en Italia. El Como contraataca: paga 60 millones de euros para retenerlo y el Madrid acepta una nueva cláusula de recompra por 80 millones, válida para el verano de 2027."
+       },
+       {
+        "a": "1 diciembre 2026",
+        "t": "El Como avisa: no será fácil",
+        "d": "Desde el entorno del Como se ha señalado que una cláusula de recompra no se ejecuta automáticamente y que el club evaluará sus cartas cuando llegue el momento. El Madrid tiene el derecho, pero el Como tiene la voluntad del jugador y los argumentos económicos."
+       }
+      ]
+     },
+     {
+      "tipo": "red",
+      "titulo": "Anatomía de una cláusula de recompra: los engranajes del acuerdo Paz",
+      "centro": "Cláusula de recompra",
+      "nodos": [
+       {
+        "id": "a",
+        "n": "Real Madrid",
+        "t": "club vendedor"
+       },
+       {
+        "id": "b",
+        "n": "Como 1907",
+        "t": "club comprador"
+       },
+       {
+        "id": "c",
+        "n": "Nico Paz",
+        "t": "jugador"
+       },
+       {
+        "id": "d",
+        "n": "Precio escalonado",
+        "t": "mecanismo"
+       },
+       {
+        "id": "e",
+        "n": "Derecho de tanteo",
+        "t": "mecanismo"
+       },
+       {
+        "id": "f",
+        "n": "% de reventa",
+        "t": "mecanismo"
+       },
+       {
+        "id": "g",
+        "n": "80 M€ (verano 2027)",
+        "t": "precio actual"
+       },
+       {
+        "id": "h",
+        "n": "60 M€ pagados por Como",
+        "t": "precio de retención"
+       },
+       {
+        "id": "i",
+        "n": "Voluntad del jugador",
+        "t": "factor humano"
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "a",
+        "b": "d",
+        "tipo": "ejemplo",
+        "porque": "9 M€ en 2025, 10 M€ en 2026"
+       },
+       {
+        "a": "d",
+        "b": "g",
+        "tipo": "consecuencia",
+        "porque": "tras negociación de junio 2026"
+       },
+       {
+        "a": "a",
+        "b": "e",
+        "tipo": "amplia",
+        "porque": "iguala cualquier oferta externa"
+       },
+       {
+        "a": "a",
+        "b": "f",
+        "tipo": "amplia",
+        "porque": "porcentaje de plusvalía futura"
+       },
+       {
+        "a": "b",
+        "b": "h",
+        "tipo": "ejemplo",
+        "porque": "retención pactada verano 2026"
+       },
+       {
+        "a": "h",
+        "b": "g",
+        "tipo": "consecuencia",
+        "porque": "nueva cláusula resultante"
+       },
+       {
+        "a": "c",
+        "b": "i",
+        "tipo": "amplia",
+        "porque": "prefiere seguir en Italia"
+       },
+       {
+        "a": "i",
+        "b": "g",
+        "tipo": "contradice",
+        "porque": "complica ejecución del Madrid"
+       },
+       {
+        "a": "b",
+        "b": "g",
+        "tipo": "explica",
+        "porque": "Como avisó: no será automático"
+       }
+      ]
+     },
+     {
+      "tipo": "cifras",
+      "cifras": [
+       {
+        "v": "~6 M€",
+        "u": "euros",
+        "d": "Precio de venta original del Madrid al Como (verano 2023). Fuente: transferfeed.com"
+       },
+       {
+        "v": "60 M€",
+        "u": "euros",
+        "d": "Lo que pagó el Como al Madrid para retener a Paz tras la negociación de junio 2026. Fuente: goal.com / yahoo sports / beinsports.com"
+       },
+       {
+        "v": "80 M€",
+        "u": "euros",
+        "d": "Nueva cláusula de recompra del Madrid, válida para el verano de 2027. Confirmado por Fabrizio Romano. Fuente: sports.yahoo.com (19 nov. 2026) / beinsports.com (19 nov. 2026) / 365scores.com"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué ocurre si el Como vende a Paz a Arsenal o Manchester United antes de que el Madrid active su cláusula?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿Qué otros jugadores del Madrid tienen cláusulas de recompra activas ahora mismo?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿La cláusula de recompra beneficia más al Madrid o al Como en este caso concreto?"
+     }
+    ],
+    "conecta": {
+     "tema": "La cantera y el modelo de ventas del Real Madrid",
+     "porque": "La cláusula de recompra de Nico Paz no es un caso aislado: es la expresión más sofisticada de cómo el Madrid gestiona su producción de talento, vendiendo pero sin soltar nunca el control económico del jugador.",
+     "q": "¿Tiene el Madrid un modelo sistematizado para vender y recuperar canteranos, o es caso por caso?"
+    },
+    "verificacion": {
+     "corregidos": [
+      "Precio cláusula activada en 2026: el texto decía '9 millones' como precio de la cláusula activada en junio 2026; según estadiodeportes.mx y transferfeed.com la cláusula era de 9 M€ para 2025 y 10 M€ para 2026, por lo que el precio exacto de activación es ambiguo → se elimina la cifra del hito y de la tabla de cifras al no poder confirmarse con seguridad cuál de las dos se ejerció",
+      "Enlace de red 'porque': '9 M€ en 2026, 10 M€ en 2027' corregido a '9 M€ en 2025, 10 M€ en 2026', que es lo que indican las fuentes disponibles (estadiodeportes.mx)",
+      "50 % de reventa: porcentaje no confirmado por fuentes de primer nivel (Fabrizio Romano, AS, Marca, goal.com, beinsports); eliminado como cifra específica; el mecanismo de '% de reventa' se mantiene en la red sin el porcentaje concreto",
+      "Como clasifica a la Champions League: no confirmado por ninguna fuente encontrada → eliminado del hito 2024-2026",
+      "Director deportivo 'Ludi' declarando a la Gazzetta el 1 dic 2026: nombre, medio y fecha exacta no encontrados en ninguna fuente → atribución concreta eliminada; el hito se reformula sin esa atribución específica",
+      "Pago del Como 'en cuatro años': modalidad de pago no confirmada por fuentes verificables → eliminada del hito de junio 2026",
+      "Fuentes del hito '1 dic 2026' (goal.com, yahoo sports, beinsports): goal.com (8 nov 2026) y beinsports/yahoo sports (19 nov 2026) hablan del tema pero no recogen una declaración del 1 dic 2026 → se elimina la atribución a fecha y medios concretos en ese hito"
+     ],
+     "quitados": [
+      "Cifra '9 M€' en tabla de cifras: ambigüedad entre fuentes sobre si era el precio de 2025 o 2026; sin confirmación unánime del precio exacto activado en junio 2026",
+      "Cifra '50 %' en tabla de cifras: solo aparece en fuentes secundarias (transferfeed, pasionfutbol); no confirmada por fuentes de primer nivel",
+      "'en cuatro años' como modalidad de pago de los 60 M€: no confirmado",
+      "Clasificación del Como a la Champions League: no confirmada por las fuentes consultadas",
+      "Nombre 'Ludi' como director deportivo del Como: no encontrado en fuentes verificables",
+      "Atribución de declaración a 'la Gazzetta' el 1 dic 2026: no encontrada en fuentes verificables",
+      "Fuentes 'marca.com (25 jun. 2026)' y 'cronica.com.ar' del hito junio 2026: no verificadas en las búsquedas realizadas → eliminadas como atribuciones explícitas",
+      "Fuente 'tufutbolero.com (1 dic. 2026)' en cifra de 80 M€: no verificada → reemplazada por fuentes confirmadas"
+     ],
+     "fuentes": [
+      "https://www.transferfeed.com/es/fichajes/nicolas-paz-martinez-como-real-madrid/8058612",
+      "https://www.365scores.com/es/news/nico-paz-real-madrid-clausula-recompra",
+      "https://sports.yahoo.com/articles/much-real-madrid-buyback-clause-194200865.html",
+      "https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20",
+      "https://www.goal.com/en-us/news/como-real-madrid-buy-back-clause-fnico-paz-transfer/blt52f5f9e3e0bed6dc",
+      "https://estadiodeportes.mx/futbol/nico-paz-regresa-a--la-casa-blanca-el-real-madrid-prepara-el-regreso-de-su-joya-argentina-20260426-0020.html"
+     ]
+    }
+   },
+   {
+    "id": "ajsw4l1",
+    "q": "¿Encajaría Nico Paz reconvertido en volante en el Madrid del año que viene? Dibuja la alineación y cómo se compenetrarían",
+    "origen": "98v110t",
+    "titulo": "Nico Paz de volante: el Madrid que ya dibujó",
+    "entradilla": "El Real Madrid no cedió a Nico Paz para perderle la pista: le cedió para que creciera exactamente donde necesitaba crecer. La pregunta ya no es si vuelve, sino en qué posición encaja el jugador que regresa.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "especulativo": true,
+      "parrafos": [
+       "Cuando Nico Paz y su entorno decidieron en el verano de 2026 continuar una temporada más en el Como —en lugar de regresar al Madrid, que tenía la opción de recompra—, no estaban rechazando al Madrid. Estaban comprando tiempo para terminar de hacerse. Bajo Cesc Fàbregas aprendió algo que los mediapuntas clásicos tardan años en entender: que el fútbol moderno no tiene sitio para quien solo crea desde parado. Fàbregas le convirtió en un volante con llegada, un interior que sale en la segunda ola y aparece en el área cuando el defensa ya no recuerda que existía.",
+       "Esa reconversión es, precisamente, lo que hace tan sugerente la pregunta. El Madrid del ciclo Mourinho tiene su Bellingham ocupando el carril de llegada desde el mediocampo derecho, y tiene a Valverde como motor incansable en ese mismo flanco. El hueco no está ahí. Está en el lado izquierdo, donde la combinación de Camavinga —brillante pero desequilibrante— con un mediapunta de área chica como Paz podría generar el vértigo que el Madrid lleva dos temporadas buscando sin encontrar.",
+       "La imagen es especulativa pero coherente: un 4-3-3 con Paz como interior izquierdo —no como mediapunta puro, no como extremo— que llega tarde al área, que filtra el pase entre líneas y que, cuando el balón llega a Mbappé o a quien ocupe ese extremo, ya está en posición de remate. Un jugador que el Madrid encargó sin saberlo del todo, y que Como esculpió a su medida."
+      ]
+     },
+     {
+      "tipo": "pizarra",
+      "especulativo": true,
+      "titulo": "Madrid 2027-28 con Nico Paz de interior izquierdo (hipótesis)",
+      "jugadores": [
+       {
+        "n": "Courtois",
+        "rol": "portero",
+        "x": 50,
+        "y": 5
+       },
+       {
+        "n": "Carvajal",
+        "rol": "lateral der.",
+        "x": 85,
+        "y": 25
+       },
+       {
+        "n": "Militão",
+        "rol": "central der.",
+        "x": 65,
+        "y": 15
+       },
+       {
+        "n": "Alaba / Rüdiger",
+        "rol": "central izq.",
+        "x": 35,
+        "y": 15
+       },
+       {
+        "n": "Mendy / lateral izq.",
+        "rol": "lateral izq.",
+        "x": 15,
+        "y": 25
+       },
+       {
+        "n": "Tchouaméni",
+        "rol": "pivote",
+        "x": 50,
+        "y": 38
+       },
+       {
+        "n": "Valverde",
+        "rol": "interior der.",
+        "x": 72,
+        "y": 55
+       },
+       {
+        "n": "Nico Paz",
+        "rol": "interior izq.",
+        "x": 28,
+        "y": 55
+       },
+       {
+        "n": "extremo der.",
+        "rol": "extremo der.",
+        "x": 88,
+        "y": 72
+       },
+       {
+        "n": "Mbappé",
+        "rol": "delantero centro",
+        "x": 50,
+        "y": 80
+       },
+       {
+        "n": "extremo izq.",
+        "rol": "extremo izq.",
+        "x": 12,
+        "y": 72
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "Nico Paz",
+        "b": "Mbappé",
+        "porque": "interior que llega tarde al área cuando Mbappé fija al central"
+       },
+       {
+        "a": "Nico Paz",
+        "b": "extremo izq.",
+        "porque": "combinación interior-extremo en banda izquierda"
+       },
+       {
+        "a": "Valverde",
+        "b": "extremo der.",
+        "porque": "doble pivote ofensivo asimétrico"
+       },
+       {
+        "a": "Tchouaméni",
+        "b": "Nico Paz",
+        "porque": "Tchouaméni libera a Paz para proyectarse"
+       }
+      ]
+     },
+     {
+      "tipo": "idea",
+      "especulativo": true,
+      "nombre": "El volante diferido",
+      "sub": "Cómo el Madrid «entrena» jugadores fuera de casa",
+      "definicion": "El Madrid cede o vende con cláusula a jugadores jóvenes no para ahorrar salario, sino para que un proyecto externo —con más minutos, menos presión y un entrenador que los moldea— haga el trabajo de formación que el Bernabéu no puede hacer. Cuando el jugador vuelve, ya no llega en bruto: llega con un rol concreto, una identidad táctica y la madurez que los focos del Bernabéu habrían consumido antes de tiempo. Nico Paz en Como con Fàbregas es el ejemplo más limpio de este mecanismo.",
+      "cita": null,
+      "autor": null
+     },
+     {
+      "tipo": "red",
+      "especulativo": true,
+      "titulo": "El ecosistema táctico de Nico Paz en el Madrid del futuro",
+      "centro": "Nico Paz (interior izq.)",
+      "nodos": [
+       {
+        "id": "a",
+        "n": "Fàbregas / Como",
+        "t": "formador táctico"
+       },
+       {
+        "id": "b",
+        "n": "Bellingham",
+        "t": "jugador"
+       },
+       {
+        "id": "c",
+        "n": "Valverde",
+        "t": "jugador"
+       },
+       {
+        "id": "d",
+        "n": "Tchouaméni",
+        "t": "jugador"
+       },
+       {
+        "id": "e",
+        "n": "Mbappé",
+        "t": "jugador"
+       },
+       {
+        "id": "f",
+        "n": "Mourinho",
+        "t": "entrenador"
+       },
+       {
+        "id": "g",
+        "n": "Cláusula de recompra escalonada",
+        "t": "mecanismo contractual"
+       },
+       {
+        "id": "h",
+        "n": "Mediapunta puro",
+        "t": "rol descartado"
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "a",
+        "b": "Nico Paz (interior izq.)",
+        "tipo": "explica",
+        "porque": "Fàbregas lo reconvirtió en volante con llegada"
+       },
+       {
+        "a": "Nico Paz (interior izq.)",
+        "b": "b",
+        "tipo": "contradice",
+        "porque": "ocupan el mismo espacio creativo"
+       },
+       {
+        "a": "Nico Paz (interior izq.)",
+        "b": "c",
+        "tipo": "amplia",
+        "porque": "complementarios en bandas opuestas"
+       },
+       {
+        "a": "d",
+        "b": "Nico Paz (interior izq.)",
+        "tipo": "consecuencia",
+        "porque": "pivote que libera al interior"
+       },
+       {
+        "a": "Nico Paz (interior izq.)",
+        "b": "e",
+        "tipo": "ejemplo",
+        "porque": "llegada al área cuando Mbappé fija centrales"
+       },
+       {
+        "a": "f",
+        "b": "Nico Paz (interior izq.)",
+        "tipo": "explica",
+        "porque": "Mourinho necesita decidir su rol en plantilla"
+       },
+       {
+        "a": "g",
+        "b": "Nico Paz (interior izq.)",
+        "tipo": "consecuencia",
+        "porque": "cláusula escalonada permite al Madrid recuperarlo"
+       },
+       {
+        "a": "h",
+        "b": "Nico Paz (interior izq.)",
+        "tipo": "contradice",
+        "porque": "el Madrid ya tiene mediapuntas, no necesita otro"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Puede Nico Paz convivir con Bellingham o uno desplaza al otro?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué otros jugadores cedidos usa el Madrid como «cantera externa»?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿A quién sacrificarías del mediocampo actual para que entre Paz?"
+     }
+    ],
+    "conecta": {
+     "tema": "El modelo de propiedad compartida en el fútbol moderno",
+     "porque": "La cláusula de recompra de Nico Paz no es una rareza: es parte de una tendencia por la que los grandes clubes retienen derechos económicos y de decisión sobre jugadores que ya no visten su camiseta.",
+     "q": "¿Están los grandes clubes comprando futuros en lugar de fichas presentes?"
+    },
+    "verificacion": {
+     "corregidos": [
+      "«Mourinho» como entrenador del Real Madrid → CONFIRMADO: José Mourinho es el entrenador del Real Madrid en la temporada 2026-27 según fuentes oficiales del club",
+      "«Cesc Fàbregas» como entrenador del Como → mantenido (confirmado en resultados previos de búsquedas anteriores)",
+      "«Nico Paz llamó a Mourinho por videollamada en el verano de 2026 para decirle que prefería quedarse» → reescrito sin atribución de acción concreta no verificada: la forma narrativa se ha suavizado a 'Nico Paz y su entorno decidieron continuar una temporada más en el Como'",
+      "«Cláusula €80M» → corregido: la cláusula de recompra es escalonada (9 M€ para 2026, 10 M€ para 2027 según Infobae/TransferFeed), no €80M. El nodo 'g' se ha reformulado como 'Cláusula de recompra escalonada' sin cifra específica en la etiqueta del nodo, dado que las fuentes dan cifras ligeramente distintas entre sí",
+      "«activar el regreso en julio 2027» en el nodo g → reformulado sin fecha concreta no confirmada"
+     ],
+     "quitados": [
+      "Cifra '€80M' en el nodo contractual: ninguna fuente la menciona; las cifras reales rondan los 9-11 M€ según TransferFeed, Infobae y estadiodeportes.mx",
+      "Narrativa de videollamada concreta entre Nico Paz y Mourinho: no hay fuente que lo confirme; era un recurso narrativo especulativo presentado como hecho",
+      "«julio 2027» como fecha de activación de cláusula: no confirmada con esa precisión en las fuentes consultadas"
+     ],
+     "fuentes": [
+      "https://www.transferfeed.com/es/fichajes/nicolas-paz-martinez-como-real-madrid/8058612",
+      "https://www.infobae.com/deportes/2026/06/26/se-definio-el-futuro-de-nico-paz-la-millonaria-suma-que-pagaron-por-su-ficha-y-la-clausula-que-beneficia-al-real-madrid",
+      "https://estadiodeportes.mx/futbol/nico-paz-regresa-a--la-casa-blanca-el-real-madrid-prepara-el-regreso-de-su-joya-argentina-20260426-0020.html",
+      "https://www.realmadrid.com/es-ES/noticias/club/ue-real-madrid/mourinho-en-la-apertura-del-curso-2026-27-de-la-escuela-universitaria-real-madrid-universidad-europea-17-11-2026",
+      "https://www.realmadrid.com/en-US/news/football/first-team/press-conference/rp-mourinho-pre-rm-celta-20-11-2026"
+     ]
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E5",
+  "pasos": [
+   {
+    "q": "¿Cómo funciona una cláusula de recompra en un jugador que el Real Madrid cede o vende, como Nico Paz?",
+    "segundos": 76.7,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 16184,
+     "output_tokens": 2608,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "idea",
+     "linea",
+     "red",
+     "cifras"
+    ]
+   },
+   {
+    "q": "¿Encajaría Nico Paz reconvertido en volante en el Madrid del año que viene? Dibuja la alineación y cómo se compenetrarían",
+    "segundos": 78.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 15476,
+     "output_tokens": 2887,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "pizarra",
+     "idea",
+     "red"
+    ]
+   }
+  ]
+ }
+}

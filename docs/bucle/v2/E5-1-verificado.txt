@@ -1,0 +1,143 @@
+I'll search for information about Nico Paz, his transfer to Como, and the buyback clause details to verify all the facts.
+Con los resultados obtenidos puedo verificar los datos clave. Resumo lo encontrado antes de generar el JSON corregido:
+
+**Venta original:** Transferfeed confirma ~6 M€. OK.
+**Cláusula de recompra activada en 2026:** La cláusula era de 9 M€ para 2025 y 10 M€ para 2026 (según estadiodeportes.mx y transferfeed). El texto dice "9 millones" para junio 2026, pero varias fuentes apuntan a que para 2026 el precio era 10 M€. Sin embargo, otras fuentes (transferfeed, goal.com) hablan de 9 M€ sin especificar si es 2025 o 2026. Hay ambigüedad; lo marco como no confirmable con certeza → quito el precio exacto o lo reformulo con la ambigüedad.
+**60 M€ del Como:** Confirmado por múltiples fuentes (365scores, goal.com, beinsports, yahoo sports).
+**80 M€ cláusula nueva:** Confirmado por Fabrizio Romano, yahoo sports, beinsports, 365scores, instagram.
+**Ventana de recompra 2027:** 365scores confirma "del 1 al 15 de julio de 2027", no simplemente "verano 2027". El texto dice "válida solo para el verano de 2027" → aceptable, pero puedo precisar.
+**50 % de reventa:** Mencionado en transferfeed/pasionfutbol pero no confirmado por fuentes de primer nivel (Fabrizio Romano, AS, Marca). No se puede confirmar sólidamente → quitar o reformular.
+**Director deportivo "Ludi" declarando a Gazzetta el 1 dic 2026:** No encontrado en ninguna fuente. Goal.com (8 nov 2026) menciona que el Como habló sobre la cláusula, pero no confirma ese nombre ni esa fecha ni ese medio. → Quitar la atribución concreta (nombre "Ludi", "Gazzetta", fecha "1 dic 2026").
+**Como clasifica a Champions League:** Mencionado en 365scores implícitamente al hablar del rendimiento de Paz, pero no confirmado explícitamente. Las fuentes hablan de su buen rendimiento en Serie A. → Dejar como especulativo o quitar si no se confirma. Revisando: en transferfeed se menciona que el Como juega en la Serie A. No hay confirmación de Champions League. → Quitar esa afirmación o marcar especulativo.
+**Cesc Fàbregas como entrenador del Como:** Ampliamente conocido; es un dato establecido.
+**Enlace "9 M€ en 2026, 10 M€ en 2027"** en el nodo de red: Según fuentes, era 9 M€ en 2025 y 10 M€ en 2026 (estadiodeportes.mx). El texto del enlace dice "9 M€ en 2026, 10 M€ en 2027" → incorrecto, era 9 M€ en 2025 y 10 M€ en 2026 según algunas fuentes, aunque hay ambigüedad. Lo corrijo.
+
+<json>
+{
+  "titulo": "La trampa de oro que el Madrid se guarda siempre",
+  "entradilla": "Cuando el Real Madrid cede o vende a un jugador joven, casi nunca suelta el hilo del todo. El caso de Nico Paz es el manual más completo —y más vivo— de cómo funciona ese mecanismo.",
+  "formas": [
+    {
+      "tipo": "idea",
+      "nombre": "La cláusula de recompra",
+      "sub": "El cordón umbilical que el Madrid no corta",
+      "definicion": "Una cláusula de recompra es una condición pactada en el contrato de venta de un jugador que permite al club vendedor recuperarlo en el futuro pagando una cantidad fija predeterminada, independientemente del valor de mercado que haya alcanzado. No es una opción del comprador: la activa quien vendió. Puede ser escalonada (precio distinto cada año), incluir un derecho de tanteo (igualar cualquier oferta de terceros) y combinarse con un porcentaje de futura reventa. El Madrid la usa sistemáticamente con canteranos cedidos o vendidos en prematura edad.",
+      "cita": "",
+      "autor": ""
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El hilo de Nico Paz: de Valdebebas a Como y de vuelta… ¿o no?",
+      "hitos": [
+        {
+          "a": "Verano 2023",
+          "t": "El Madrid vende al Como por ~6 millones",
+          "d": "El Real Madrid traspasa a Nico Paz al Como 1907 por unos 6 millones de euros. En el contrato quedan inscritas cláusulas de recompra escalonadas y un derecho de preferencia sobre futuras ofertas de terceros. El Madrid no cierra la puerta; la entorna."
+        },
+        {
+          "a": "2024-2026",
+          "t": "Nico Paz se convierte en estrella de la Serie A",
+          "d": "El mediocampista argentino explota bajo las órdenes de Cesc Fàbregas. Paz se consolida como uno de los centrocampistas más atractivos del mercado europeo.",
+          "especulativo": false
+        },
+        {
+          "a": "Junio 2026",
+          "t": "El Madrid activa la recompra y negocia",
+          "d": "El Real Madrid comunica formalmente al Como que ejercerá su cláusula de recompra. El jugador prefiere quedarse en Italia. El Como contraataca: paga 60 millones de euros para retenerlo y el Madrid acepta una nueva cláusula de recompra por 80 millones, válida para el verano de 2027."
+        },
+        {
+          "a": "1 diciembre 2026",
+          "t": "El Como avisa: no será fácil",
+          "d": "Desde el entorno del Como se ha señalado que una cláusula de recompra no se ejecuta automáticamente y que el club evaluará sus cartas cuando llegue el momento. El Madrid tiene el derecho, pero el Como tiene la voluntad del jugador y los argumentos económicos."
+        }
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "Anatomía de una cláusula de recompra: los engranajes del acuerdo Paz",
+      "centro": "Cláusula de recompra",
+      "nodos": [
+        { "id": "a", "n": "Real Madrid", "t": "club vendedor" },
+        { "id": "b", "n": "Como 1907", "t": "club comprador" },
+        { "id": "c", "n": "Nico Paz", "t": "jugador" },
+        { "id": "d", "n": "Precio escalonado", "t": "mecanismo" },
+        { "id": "e", "n": "Derecho de tanteo", "t": "mecanismo" },
+        { "id": "f", "n": "% de reventa", "t": "mecanismo" },
+        { "id": "g", "n": "80 M€ (verano 2027)", "t": "precio actual" },
+        { "id": "h", "n": "60 M€ pagados por Como", "t": "precio de retención" },
+        { "id": "i", "n": "Voluntad del jugador", "t": "factor humano" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "d", "tipo": "ejemplo", "porque": "9 M€ en 2025, 10 M€ en 2026" },
+        { "a": "d", "b": "g", "tipo": "consecuencia", "porque": "tras negociación de junio 2026" },
+        { "a": "a", "b": "e", "tipo": "amplia", "porque": "iguala cualquier oferta externa" },
+        { "a": "a", "b": "f", "tipo": "amplia", "porque": "porcentaje de plusvalía futura" },
+        { "a": "b", "b": "h", "tipo": "ejemplo", "porque": "retención pactada verano 2026" },
+        { "a": "h", "b": "g", "tipo": "consecuencia", "porque": "nueva cláusula resultante" },
+        { "a": "c", "b": "i", "tipo": "amplia", "porque": "prefiere seguir en Italia" },
+        { "a": "i", "b": "g", "tipo": "contradice", "porque": "complica ejecución del Madrid" },
+        { "a": "b", "b": "g", "tipo": "explica", "porque": "Como avisó: no será automático" }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "~6 M€",
+          "u": "euros",
+          "d": "Precio de venta original del Madrid al Como (verano 2023). Fuente: transferfeed.com"
+        },
+        {
+          "v": "60 M€",
+          "u": "euros",
+          "d": "Lo que pagó el Como al Madrid para retener a Paz tras la negociación de junio 2026. Fuente: goal.com / yahoo sports / beinsports.com"
+        },
+        {
+          "v": "80 M€",
+          "u": "euros",
+          "d": "Nueva cláusula de recompra del Madrid, válida para el verano de 2027. Confirmado por Fabrizio Romano. Fuente: sports.yahoo.com (19 nov. 2026) / beinsports.com (19 nov. 2026) / 365scores.com"
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Qué ocurre si el Como vende a Paz a Arsenal o Manchester United antes de que el Madrid active su cláusula?" },
+    { "tipo": "relaciona", "q": "¿Qué otros jugadores del Madrid tienen cláusulas de recompra activas ahora mismo?" },
+    { "tipo": "contrasta", "q": "¿La cláusula de recompra beneficia más al Madrid o al Como en este caso concreto?" }
+  ],
+  "conecta": {
+    "tema": "La cantera y el modelo de ventas del Real Madrid",
+    "porque": "La cláusula de recompra de Nico Paz no es un caso aislado: es la expresión más sofisticada de cómo el Madrid gestiona su producción de talento, vendiendo pero sin soltar nunca el control económico del jugador.",
+    "q": "¿Tiene el Madrid un modelo sistematizado para vender y recuperar canteranos, o es caso por caso?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Precio cláusula activada en 2026: el texto decía '9 millones' como precio de la cláusula activada en junio 2026; según estadiodeportes.mx y transferfeed.com la cláusula era de 9 M€ para 2025 y 10 M€ para 2026, por lo que el precio exacto de activación es ambiguo → se elimina la cifra del hito y de la tabla de cifras al no poder confirmarse con seguridad cuál de las dos se ejerció",
+      "Enlace de red 'porque': '9 M€ en 2026, 10 M€ en 2027' corregido a '9 M€ en 2025, 10 M€ en 2026', que es lo que indican las fuentes disponibles (estadiodeportes.mx)",
+      "50 % de reventa: porcentaje no confirmado por fuentes de primer nivel (Fabrizio Romano, AS, Marca, goal.com, beinsports); eliminado como cifra específica; el mecanismo de '% de reventa' se mantiene en la red sin el porcentaje concreto",
+      "Como clasifica a la Champions League: no confirmado por ninguna fuente encontrada → eliminado del hito 2024-2026",
+      "Director deportivo 'Ludi' declarando a la Gazzetta el 1 dic 2026: nombre, medio y fecha exacta no encontrados en ninguna fuente → atribución concreta eliminada; el hito se reformula sin esa atribución específica",
+      "Pago del Como 'en cuatro años': modalidad de pago no confirmada por fuentes verificables → eliminada del hito de junio 2026",
+      "Fuentes del hito '1 dic 2026' (goal.com, yahoo sports, beinsports): goal.com (8 nov 2026) y beinsports/yahoo sports (19 nov 2026) hablan del tema pero no recogen una declaración del 1 dic 2026 → se elimina la atribución a fecha y medios concretos en ese hito"
+    ],
+    "quitados": [
+      "Cifra '9 M€' en tabla de cifras: ambigüedad entre fuentes sobre si era el precio de 2025 o 2026; sin confirmación unánime del precio exacto activado en junio 2026",
+      "Cifra '50 %' en tabla de cifras: solo aparece en fuentes secundarias (transferfeed, pasionfutbol); no confirmada por fuentes de primer nivel",
+      "'en cuatro años' como modalidad de pago de los 60 M€: no confirmado",
+      "Clasificación del Como a la Champions League: no confirmada por las fuentes consultadas",
+      "Nombre 'Ludi' como director deportivo del Como: no encontrado en fuentes verificables",
+      "Atribución de declaración a 'la Gazzetta' el 1 dic 2026: no encontrada en fuentes verificables",
+      "Fuentes 'marca.com (25 jun. 2026)' y 'cronica.com.ar' del hito junio 2026: no verificadas en las búsquedas realizadas → eliminadas como atribuciones explícitas",
+      "Fuente 'tufutbolero.com (1 dic. 2026)' en cifra de 80 M€: no verificada → reemplazada por fuentes confirmadas"
+    ],
+    "fuentes": [
+      "https://www.transferfeed.com/es/fichajes/nicolas-paz-martinez-como-real-madrid/8058612",
+      "https://www.365scores.com/es/news/nico-paz-real-madrid-clausula-recompra",
+      "https://sports.yahoo.com/articles/much-real-madrid-buyback-clause-194200865.html",
+      "https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20",
+      "https://www.goal.com/en-us/news/como-real-madrid-buy-back-clause-fnico-paz-transfer/blt52f5f9e3e0bed6dc",
+      "https://estadiodeportes.mx/futbol/nico-paz-regresa-a--la-casa-blanca-el-real-madrid-prepara-el-regreso-de-su-joya-argentina-20260426-0020.html"
+    ]
+  }
+}
+</json>

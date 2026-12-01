@@ -1,0 +1,286 @@
+[
+ {
+  "escenario": "E1",
+  "pasos": [
+   {
+    "q": "¿Qué filosofía hay detrás de La insoportable levedad del ser, de Kundera?",
+    "segundos": 69.5,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 18846,
+     "output_tokens": 2430,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "idea",
+     "red",
+     "comparar"
+    ]
+   },
+   {
+    "q": "Relaciónalo con la última película que vi: Perfect Days, de Wim Wenders",
+    "segundos": 67.8,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 19107,
+     "output_tokens": 2457,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "comparar",
+     "idea",
+     "red"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E2",
+  "pasos": [
+   {
+    "q": "¿Qué ha decidido últimamente el Banco Central Europeo sobre los tipos de interés y por qué?",
+    "segundos": 70.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 12798,
+     "output_tokens": 2833,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "linea",
+     "idea",
+     "red",
+     "cifras"
+    ]
+   },
+   {
+    "q": "¿Cómo me afecta si tengo una hipoteca variable y estoy pensando en comprar piso en Madrid?",
+    "segundos": 103.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 11784,
+     "output_tokens": 2919,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "cifras",
+     "linea",
+     "comparar"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E3",
+  "pasos": [
+   {
+    "q": "Quiero entender el café: de dónde viene y cómo ha viajado por el mundo",
+    "segundos": 75.7,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 10816,
+     "output_tokens": 2838,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "mapa",
+     "linea",
+     "idea"
+    ]
+   },
+   {
+    "q": "¿Qué diferencia hay entre los procesos lavado, natural y honey, y a qué saben?",
+    "segundos": 59.4,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 10357,
+     "output_tokens": 2248,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "comparar",
+     "red"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E4",
+  "pasos": [
+   {
+    "q": "Cuéntame la caída de Constantinopla en 1453",
+    "segundos": 79,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 18987,
+     "output_tokens": 3294,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "red",
+     "mapa"
+    ]
+   },
+   {
+    "q": "¿Qué cambió en el mundo después de la caída de Constantinopla?",
+    "segundos": 68,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 17495,
+     "output_tokens": 2628,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "red",
+     "linea",
+     "idea"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E5",
+  "pasos": [
+   {
+    "q": "¿Cómo funciona una cláusula de recompra en un jugador que el Real Madrid cede o vende, como Nico Paz?",
+    "segundos": 76.7,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 16184,
+     "output_tokens": 2608,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "idea",
+     "linea",
+     "red",
+     "cifras"
+    ]
+   },
+   {
+    "q": "¿Encajaría Nico Paz reconvertido en volante en el Madrid del año que viene? Dibuja la alineación y cómo se compenetrarían",
+    "segundos": 78.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 15476,
+     "output_tokens": 2887,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "pizarra",
+     "idea",
+     "red"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E6",
+  "pasos": [
+   {
+    "q": "Explícame la película Oppenheimer: qué pasó de verdad y qué cuenta Nolan",
+    "segundos": 80.7,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 16425,
+     "output_tokens": 3329,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "comparar",
+     "red"
+    ]
+   },
+   {
+    "q": "Me ha interesado mucho esto: ¿qué serie o documental debería ver ahora?",
+    "segundos": 65.7,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 18984,
+     "output_tokens": 2370,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "ficha",
+     "linea",
+     "comparar"
+    ]
+   }
+  ]
+ },
+ {
+  "escenario": "E7",
+  "pasos": [
+   {
+    "q": "Planes de Navidad en Madrid para ir con niños de 5 y 8 años",
+    "segundos": 85.1,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 17330,
+     "output_tokens": 3320,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "plan",
+     "mapa",
+     "ficha"
+    ]
+   },
+   {
+    "q": "Organízanos el sábado 20 de diciembre: mañana y tarde, cerca unos de otros",
+    "segundos": 90,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 12716,
+     "output_tokens": 2744,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "plan",
+     "mapa",
+     "relato"
+    ]
+   }
+  ]
+ }
+]

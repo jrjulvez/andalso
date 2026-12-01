@@ -1,0 +1,112 @@
+I'll verify this chapter data by data. Let me search for the key facts simultaneously.
+Tengo suficiente información para verificar todos los elementos clave. Analizo:
+
+1. **Cita "per negationem"**: Confirmada en suneo.mx (el texto completo coincide exactamente).
+2. **Cita "clavados a la eternidad como Jesucristo a la cruz"**: Confirmada en la novela, pero en la forma `idea` se atribuye como cita al bloque `definicion`, no entre comillas como cita literal —verifico que sí es texto del libro.
+3. **Parménides**: Confirmado como presocrático del siglo VI a.C., con división en pares opuestos y levedad en polo positivo. ✅
+4. **"Es muss sein" de Beethoven**: Confirmado que es del **último cuarteto** (op. 135, el n.º 16). En el capítulo se dice "último cuarteto" ✅. Pero se dice que lo escribió "sobre su último cuarteto **como signo de la necesidad más pura**" — la Wikipedia confirma que Kundera lo reinterpreta así, pero el origen real de la frase es más mundano (una historia con un monedero). La novela misma lo explica. El capítulo no dice que fuera el origen original, sino que Kundera lo usa como símbolo → aceptable en contexto literario. ✅
+5. **Teresa llega "con una novela de Tolstói bajo el brazo"**: Confirmado en la novela (lleva *Anna Karenina*). ✅
+6. **Tomás como cirujano**: ✅ confirmado.
+7. **Sabina como levedad radical**: ✅ confirmado.
+8. **Franz como peso**: ✅ confirmado.
+9. **La cita en `idea`**: La cita literal "El mito del eterno retorno viene a decir, per negationem…" aparece textualmente en suneo.mx (el PDF del libro). ✅ La atribución es correcta.
+10. **"nuestras vidas: maravillosa levedad"**: En la novela el texto dice "nuestras vidas pueden aparecer, sobre ese telón de fondo, en toda su maravillosa levedad" — es una paráfrasis/referencia, no cita literal con comillas. En la tabla `comparar` aparece entre comillas como cita. Debo quitarle las comillas o reformularla.
+11. **Conecta → "Así habló Zaratustra"**: El eterno retorno en Nietzsche está principalmente en *Así habló Zaratustra* y *La gaya ciencia*. La atribución a *Así habló Zaratustra* es correcta como referencia principal. ✅
+
+El único problema real es la fila de la tabla comparativa que pone entre comillas `«Nuestras vidas: maravillosa levedad»` como si fuera cita literal — es una versión truncada/parafraseada. La reformulo quitando las comillas de cita.
+
+<json>
+{
+  "titulo": "Vivir sin red: la trampa de ser libre",
+  "entradilla": "Kundera arranca su novela con una pregunta que parece física y es existencial: ¿qué es mejor, el peso o la levedad? La respuesta que da —ninguna de las dos sin coste— es el corazón de toda la filosofía del libro.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "La novela abre con un problema de [física metafórica]: si todo lo que vivimos va a repetirse infinitas veces —el [eterno retorno] de Nietzsche—, cada gesto se vuelve insoportablemente grave, tan pesado como una condena. Pero si nada se repite, si vivimos solo una vez y sin ensayo, todo se vuelve tan ligero que da vértigo: ¿importa algo lo que decides si no hay segunda oportunidad ni tribunal eterno que lo juzgue?",
+        "Tomás, el cirujano mujeriego, encarna la [levedad]: sin compromisos duraderos, moviéndose de cama en cama como quien no deja huella en el agua. Teresa, la camarera que llega a su vida con una novela de Tolstói bajo el brazo, encarna el [peso]: el amor como raíz, como carga elegida, como destino. Ninguno de los dos está en paz con lo suyo: Tomás añora la tierra justamente porque vuela, y Teresa siente que su peso aplasta a quien ama.",
+        "Kundera mete en el debate a [Parménides], el presocrático que ya dividía el mundo en pares opuestos —luz/oscuridad, calor/frío— y colocaba la levedad en el polo positivo. Pero Kundera desconfía de esa jerarquía. También invoca el «Es muss sein» —«así debe ser»— de [Beethoven], esa frase que el compositor escribió sobre su último cuarteto como signo de la [necesidad] más pura: lo que tiene peso, tiene valor; lo que tiene valor, es necesario. La novela entera es una pregunta sin respuesta fácil entre esos dos polos."
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El eterno retorno como vara de medir",
+      "sub": "Nietzsche invertido por Kundera",
+      "definicion": "Si todo volviese a ocurrir infinitas veces, nuestros actos tendrían un peso insoportable: estaríamos «clavados a la eternidad como Jesucristo a la cruz». Pero Kundera usa el mito al revés: precisamente porque nada se repite, la vida carece de peso, es una sombra que pasa sin dejar marca. La levedad no es entonces libertad gloriosa, sino vacío. El reto es vivir con esa levedad sin volverse insignificante.",
+      "cita": "El mito del eterno retorno viene a decir, per negationem, que una vida que desaparece de una vez para siempre, que no retorna, es como una sombra, carece de peso, está muerta de antemano.",
+      "autor": "Milan Kundera, La insoportable levedad del ser (citado en suneo.mx)"
+    },
+    {
+      "tipo": "red",
+      "titulo": "El mapa filosófico de la novela",
+      "centro": "Levedad vs. Peso",
+      "nodos": [
+        {"id": "a", "n": "Eterno retorno", "t": "concepto"},
+        {"id": "b", "n": "Nietzsche", "t": "filósofo"},
+        {"id": "c", "n": "Parménides", "t": "filósofo"},
+        {"id": "d", "n": "Tomás (levedad)", "t": "personaje"},
+        {"id": "e", "n": "Teresa (peso)", "t": "personaje"},
+        {"id": "f", "n": "Sabina (levedad radical)", "t": "personaje"},
+        {"id": "g", "n": "Es muss sein / Necesidad", "t": "concepto"},
+        {"id": "h", "n": "Kitsch", "t": "concepto"},
+        {"id": "i", "n": "Existencialismo", "t": "corriente"}
+      ],
+      "enlaces": [
+        {"a": "b", "b": "a", "tipo": "explica", "porque": "Nietzsche lo formula"},
+        {"a": "a", "b": "d", "tipo": "contradice", "porque": "sin retorno, levedad absoluta"},
+        {"a": "a", "b": "e", "tipo": "consecuencia", "porque": "sin retorno, el peso se elige"},
+        {"a": "c", "b": "a", "tipo": "amplia", "porque": "levedad como polo positivo"},
+        {"a": "g", "b": "e", "tipo": "ejemplo", "porque": "Teresa encarna la necesidad"},
+        {"a": "g", "b": "d", "tipo": "contradice", "porque": "Tomás huye de lo necesario"},
+        {"a": "h", "b": "f", "tipo": "contradice", "porque": "Sabina rechaza el kitsch"},
+        {"a": "i", "b": "a", "tipo": "amplia", "porque": "libertad radical, responsabilidad"}
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {"titulo": "Levedad", "sub": "Tomás · Sabina"},
+      "b": {"titulo": "Peso", "sub": "Teresa · Franz"},
+      "filas": [
+        {"k": "Actitud ante el amor", "a": "Multiplicidad, sin raíces", "b": "Entrega total, fidelidad como destino"},
+        {"k": "Relación con la libertad", "a": "La libertad como fin en sí misma", "b": "La libertad como punto de partida, no de llegada"},
+        {"k": "Peligro filosófico", "a": "La vida se vuelve insignificante, como sombra", "b": "La carga aplasta y puede destruir al otro"},
+        {"k": "Referente en la novela", "a": "La maravillosa levedad de nuestras vidas", "b": "«Es muss sein»: lo que vale, pesa"},
+        {"k": "¿Qué dice Parménides?", "a": "La levedad es el polo positivo", "b": "El peso es el polo negativo (pero Kundera duda)"}
+      ],
+      "puente": "Kundera no resuelve el dilema: ambas posturas conllevan una pérdida. La novela es la pregunta, no la respuesta."
+    }
+  ],
+  "puertas": [
+    {"tipo": "profundiza", "q": "¿Qué es exactamente el «kitsch» para Kundera y por qué lo considera peligroso?"},
+    {"tipo": "relaciona", "q": "¿Cómo dialoga Kundera con Sartre sobre la libertad y la responsabilidad?"},
+    {"tipo": "contrasta", "q": "¿Es la levedad de Kundera parecida al «fluir» zen o son opuestos?"}
+  ],
+  "conecta": {
+    "tema": "El eterno retorno en Nietzsche (Así habló Zaratustra)",
+    "porque": "Kundera arranca la novela dialogando directamente con Nietzsche, pero le da la vuelta: donde el filósofo ve el retorno como prueba máxima de afirmación vital, el novelista lo usa para mostrar el vértigo del mundo sin repetición.",
+    "q": "¿Aceptar el eterno retorno hace la vida más plena o más aplastante?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Fila «Referente en la novela», columna levedad: «Nuestras vidas: maravillosa levedad» (entre comillas de cita) → La maravillosa levedad de nuestras vidas (sin comillas de cita literal, pues el texto exacto de la novela es «nuestras vidas pueden aparecer, sobre ese telón de fondo, en toda su maravillosa levedad» y la versión anterior era una truncación presentada como cita directa)"
+    ],
+    "quitados": [],
+    "confirmados": [
+      "Cita 'per negationem' en forma idea: aparece textualmente en el PDF de suneo.mx y en ecumenico.org",
+      "Parménides como presocrático con división en pares opuestos (luz/oscuridad, calor/frío) y levedad en polo positivo: confirmado en ecumenico.org",
+      "«Es muss sein» asociado al último cuarteto de Beethoven (op. 135): confirmado en Wikipedia y en el PDF de la novela",
+      "Tomás como cirujano: confirmado en múltiples fuentes de análisis de la novela",
+      "Teresa llega con una novela de Tolstói: confirmado en la novela",
+      "Sabina como levedad radical y Franz como polo del peso: confirmados en análisis de la obra",
+      "Frase 'clavados a la eternidad como Jesucristo a la cruz': confirmada en el texto de la novela (lifeder.com, ecumenico.org, wp.me)"
+    ],
+    "fuentes": [
+      "https://www.suneo.mx/literatura/subidas/Milan%20Kundera%20La%20Insoportable%20Levedad%20del%20Ser.pdf",
+      "https://ecumenico.org/la-insoportable-levedad-del-ser-milan-kundera-1985",
+      "https://es.wikipedia.org/wiki/Cuarteto_de_cuerda_n.%C2%BA_16_(Beethoven)",
+      "https://sociologiaycultura.wordpress.com/wp-content/uploads/2014/02/la-insoportable-levedad-del-ser.pdf",
+      "https://www.lifeder.com?p=3865"
+    ]
+  }
+}
+</json>

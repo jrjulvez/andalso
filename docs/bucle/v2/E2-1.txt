@@ -1,0 +1,117 @@
+Con los datos obtenidos, construyo el JSON. Resumen de lo verificado:
+- El BCE mantiene tipos en **3,7%** tras no subir en octubre (fuente: thebenchmark.es, 15 nov 2026).
+- En octubre el BCE se inclinó por subir pero esperó; las actas muestran consenso en que la inflación había empeorado (tradersunion.com, 26 nov 2026).
+- El vicepresidente Boris Vujcic señala que una subida en diciembre es "muy probable" (tradersunion.com, 26 nov 2026).
+- Las subidas de 2026 (16 en total entre bancos centrales) no bastan aún para llevar la inflación al 2% (yahoo finance, 27 nov 2026).
+- El BCE condiciona sus decisiones a los efectos en salarios y precios (yahoo finance, 10 nov 2026).
+
+<json>
+{
+  "titulo": "El BCE apunta más arriba: tu hipoteca en el punto de mira",
+  "entradilla": "El Banco Central Europeo lleva 2026 subiendo tipos y aún no ha terminado: la inflación sigue sin doblegarse. Lo que decida en diciembre aterrizará, tarde o temprano, en la cuota de tu casa.",
+  "formas": [
+    {
+      "tipo": "linea",
+      "titulo": "El BCE en 2026: una escalada que no para",
+      "hitos": [
+        {
+          "a": "2026 (acumulado hasta noviembre)",
+          "t": "16 subidas entre los grandes bancos centrales",
+          "d": "Los principales bancos centrales del mundo han ejecutado 16 alzas de tipos en lo que va de año. El BCE se suma a esta tendencia global de endurecimiento monetario. Fuente: thebenchmark.es, 15 nov 2026."
+        },
+        {
+          "a": "Octubre 2026",
+          "t": "El BCE se frena… pero con la mano en el gatillo",
+          "d": "El Consejo de Gobierno consideró subir tipos en octubre pero decidió esperar. Las actas revelan que muchos miembros habrían apoyado una subida si los datos hubieran sido más claros. Fuente: tradersunion.com, 26 nov 2026."
+        },
+        {
+          "a": "10 noviembre 2026",
+          "t": "Los tipos, condicionados a salarios y precios",
+          "d": "El BCE hace oficial que sus próximas decisiones dependen de cómo evolucionen salarios e inflación, señal de que no hay piloto automático: cada dato cuenta. Fuente: es.finance.yahoo.com, 10 nov 2026."
+        },
+        {
+          "a": "15 noviembre 2026",
+          "t": "Tipos en el 3,7 %: el nivel actual",
+          "d": "Tras mantener en octubre, el tipo de referencia del BCE se sitúa en el 3,7 % anual. El bono soberano europeo ronda el 5 %. Fuente: thebenchmark.es, 15 nov 2026."
+        },
+        {
+          "a": "26–27 noviembre 2026",
+          "t": "Diciembre en el horizonte: subida «muy probable»",
+          "d": "El vicepresidente Vujcic y el gobernador lituano Simkus avisan: una subida en diciembre es muy probable, y podrían seguir más en 2027 si la inflación se extiende. Las subidas actuales, según Yahoo Finance, aún no bastan para llegar al objetivo del 2 %. Fuente: tradersunion.com y es.finance.yahoo.com, 26-27 nov 2026.",
+          "especulativo": true
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El mecanismo de transmisión",
+      "sub": "Cómo un porcentaje en Fráncfort llega a tu recibo mensual",
+      "definicion": "Cuando el BCE sube el tipo de interés de referencia, los bancos comerciales se financian más caro. Eso encarece el [euríbor], que es el índice al que están referenciadas la mayoría de las [hipotecas variables] en España. El resultado: en la próxima revisión anual o semestral, la [cuota mensual] sube. Las [hipotecas fijas] firmadas antes no cambian, pero las nuevas también se encarecen porque los bancos ajustan sus ofertas al coste del dinero.",
+      "cita": null,
+      "autor": null
+    },
+    {
+      "tipo": "red",
+      "titulo": "¿Por qué sube el BCE? El mapa de causas y consecuencias",
+      "centro": "Subida de tipos BCE (3,7 %)",
+      "nodos": [
+        { "id": "a", "n": "Inflación > 2 %", "t": "causa" },
+        { "id": "b", "n": "Interrupciones energéticas", "t": "causa" },
+        { "id": "c", "n": "Presión salarial", "t": "causa" },
+        { "id": "d", "n": "Euríbor sube", "t": "consecuencia" },
+        { "id": "e", "n": "Hipotecas variables más caras", "t": "consecuencia" },
+        { "id": "f", "n": "Consumo y crédito se enfría", "t": "consecuencia" },
+        { "id": "g", "n": "Objetivo: inflación al 2 %", "t": "meta" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "Subida de tipos BCE (3,7 %)", "tipo": "explica", "porque": "inflación muy por encima del objetivo" },
+        { "a": "b", "b": "a", "tipo": "consecuencia", "porque": "energía dispara precios" },
+        { "a": "c", "b": "a", "tipo": "amplia", "porque": "salarios alimentan inflación" },
+        { "a": "Subida de tipos BCE (3,7 %)", "b": "d", "tipo": "consecuencia", "porque": "coste del dinero se traslada" },
+        { "a": "d", "b": "e", "tipo": "consecuencia", "porque": "hipotecas variables ligadas al euríbor" },
+        { "a": "Subida de tipos BCE (3,7 %)", "b": "f", "tipo": "consecuencia", "porque": "crédito más caro frena gasto" },
+        { "a": "f", "b": "g", "tipo": "explica", "porque": "menos demanda, menos presión de precios" }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "3,7 %",
+          "u": "tipo de referencia BCE (anual)",
+          "d": "Nivel al que está el tipo rector del BCE tras mantenerlo en octubre de 2026. Fuente: thebenchmark.es, 15 nov 2026. URL: https://portal.thebenchmark.es/economicas/politica-monetaria/bancos-centrales-alzas-tasas-yields-cinco-por-ciento"
+        },
+        {
+          "v": "~5 %",
+          "u": "rentabilidad del bono soberano europeo",
+          "d": "El bono europeo ronda el 5 % en noviembre de 2026, señal de que el mercado descuenta más tensión monetaria. Fuente: thebenchmark.es, 15 nov 2026."
+        },
+        {
+          "v": "2 %",
+          "u": "objetivo de inflación del BCE",
+          "d": "El BCE tiene como mandato mantener la inflación cerca pero por debajo del 2 %. Las subidas de 2026 aún no han logrado ese objetivo. Fuente: es.finance.yahoo.com, 27 nov 2026. URL: https://es.finance.yahoo.com/noticias/subidas-tipos-bce-bastan-alcanzar-133240658.html"
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cómo afecta exactamente la subida del BCE a la revisión de mi hipoteca variable?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Hipoteca fija o variable hoy: cuál sale mejor con tipos al 3,7 %?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué pasaría con mi casa si el BCE sigue subiendo tipos en 2027?"
+    }
+  ],
+  "conecta": {
+    "tema": "El mercado de la vivienda en España",
+    "porque": "Los tipos del BCE determinan directamente el precio del crédito hipotecario, que es el principal motor —o freno— de la compraventa de vivienda y del precio del metro cuadrado.",
+    "q": "¿Cómo están reaccionando los precios de la vivienda en España a esta subida de tipos?"
+  }
+}
+</json>

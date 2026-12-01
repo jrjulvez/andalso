@@ -1,0 +1,104 @@
+<json>
+{
+  "titulo": "El domino que cayó y reordenó el mundo entero",
+  "entradilla": "Con Constantinopla desapareció el eje sobre el que giraba el comercio, la cultura y la fe de media humanidad. Lo que vino después no fue solo historia: fue una nueva geometría del mundo.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "La mañana del 30 de mayo de 1453 amaneció con una ciudad distinta. Las campanas de Hagia Sophia, que habían repicado durante siglos, ya no sonarían igual: Mehmed II había ordenado convertirla en mezquita antes de que el sol llegara al cénit. Pero los efectos del terremoto apenas empezaban a propagarse. En Venecia, cuando llegó la noticia, los mercaderes se miraron con el estómago encogido: su red comercial en el [Mediterráneo oriental] acababa de quedar en manos otomanas.",
+        "Las [rutas comerciales] que conectaban Europa con las especias, la seda y el oro de Oriente pasaban por Constantinopla. Ahora el Imperio Otomano controlaba ese grifo. Los precios se dispararon, el monopolio era real, y las potencias italianas —Venecia, Génova— vieron cómo su siglo de oro empezaba a agrietarse. La respuesta no tardó: si el camino del este estaba cerrado, había que buscar uno nuevo. Portugal empezó a bordear África; España financió a un navegante genovés llamado [Colón]. El mundo, sin saberlo, estaba a punto de hacerse redondo.",
+        "Mientras tanto, por los puertos del Adriático y del Tirreno llegaban hombres con cajas y baúles. Eran los [eruditos bizantinos], sabios que habían escapado de la ciudad con lo más valioso que podían cargar: manuscritos griegos clásicos que Europa occidental llevaba siglos sin leer. Platón, Aristóteles, Arquímedes en su lengua original. Aquellos papeles encendieron las academias de Florencia y Nápoles. El [Renacimiento] no nació solo de la genialidad italiana: bebió también del naufragio de Bizancio.",
+        "Y luego estaba la cuestión de Dios. La [Iglesia ortodoxa] quedó decapitada; Moscú, que ya se veía heredera de aquella tradición, comenzó a proclamarse la «Tercera Roma». En Occidente, el shock de perder el baluarte cristiano de Oriente hizo tambalear la confianza en Roma. No de golpe, no ese año, pero la semilla de la duda había encontrado tierra fértil. Sesenta y cuatro años después, un monje alemán clavaría sus tesis en una puerta. El hilo es largo, pero el primer tirón se dio aquí."
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "El efecto dominó de 1453",
+      "centro": "Caída de Constantinopla",
+      "nodos": [
+        { "id": "a", "n": "Imperio Otomano", "t": "potencia" },
+        { "id": "b", "n": "Rutas comerciales bloqueadas", "t": "causa" },
+        { "id": "c", "n": "Exploración marítima", "t": "consecuencia" },
+        { "id": "d", "n": "Descubrimiento de América", "t": "consecuencia" },
+        { "id": "e", "n": "Eruditos bizantinos en Italia", "t": "desplazamiento" },
+        { "id": "f", "n": "Renacimiento humanista", "t": "movimiento" },
+        { "id": "g", "n": "Moscú, «Tercera Roma»", "t": "consecuencia" },
+        { "id": "h", "n": "Crisis de la Iglesia Occidental", "t": "consecuencia" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "b", "tipo": "consecuencia", "porque": "monopolio otomano del comercio" },
+        { "a": "b", "b": "c", "tipo": "consecuencia", "porque": "Europa busca rutas alternativas" },
+        { "a": "c", "b": "d", "tipo": "consecuencia", "porque": "Colón busca las Indias por el oeste" },
+        { "a": "e", "b": "f", "tipo": "consecuencia", "porque": "manuscritos griegos llegan a Italia" },
+        { "a": "Caída de Constantinopla", "b": "e", "tipo": "explica", "porque": "huida masiva de intelectuales" },
+        { "a": "Caída de Constantinopla", "b": "g", "tipo": "consecuencia", "porque": "Moscú reivindica herencia romana" },
+        { "a": "g", "b": "h", "tipo": "amplia", "porque": "fractura del mundo cristiano" }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El mundo antes y después: hitos del gran cambio",
+      "hitos": [
+        {
+          "a": "29 mayo 1453",
+          "t": "Constantinopla cae",
+          "d": "Mehmed II entra en la ciudad. El Imperio Otomano controla ya el Mediterráneo oriental y sus rutas comerciales clave."
+        },
+        {
+          "a": "1453-1460",
+          "t": "La diáspora de los sabios",
+          "d": "Cientos de eruditos griegos huyen hacia Italia cargando manuscritos clásicos. Platón vuelve a leerse en griego en Florencia."
+        },
+        {
+          "a": "1488",
+          "t": "Bartolomeu Dias dobla el Cabo de Buena Esperanza",
+          "d": "Portugal encuentra la ruta marítima a Asia bordeando África. El bloqueo otomano empieza a tener respuesta."
+        },
+        {
+          "a": "1492",
+          "t": "Colón llega a América",
+          "d": "Buscando las Indias por el oeste para evitar el monopolio otomano, choca con un continente desconocido para Europa."
+        },
+        {
+          "a": "1453-1500",
+          "t": "Moscú, «Tercera Roma»",
+          "d": "Tras la caída de Constantinopla, el Gran Ducado de Moscú comienza a proclamarse heredero del Imperio Romano de Oriente."
+        },
+        {
+          "a": "1517",
+          "t": "Lutero y las 95 tesis",
+          "d": "La crisis de la Iglesia occidental, agravada décadas atrás por el shock de la caída de Bizancio, estalla en Reforma Protestante."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El vacío que llena el mundo",
+      "sub": "Cómo la desaparición de un centro crea múltiples periferias",
+      "definicion": "Cuando Constantinopla cayó, no dejó un hueco: dejó una presión. El comercio, el saber, la fe y el poder político necesitaban ir a algún lado. Esa energía desplazada, canalizada en distintas direcciones —las carabelas portuguesas, las academias florentinas, las iglesias en disputa—, es lo que llamamos el mundo moderno. No fue una transición ordenada: fue una explosión de consecuencias que nadie planificó.",
+      "cita": null,
+      "autor": null
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué manuscritos concretos llegaron a Italia y qué cambiaron?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Qué papel jugó Venecia entre el sultán y Europa tras 1453?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Fue el bloqueo otomano la causa real de los viajes de exploración?"
+    }
+  ],
+  "conecta": {
+    "tema": "El descubrimiento de América (1492)",
+    "porque": "Sin el bloqueo de las rutas orientales tras 1453, la búsqueda de un camino alternativo a las Indias —que llevó a Colón al Caribe— habría tenido mucho menos urgencia.",
+    "q": "¿Fue América un efecto secundario de la caída de Constantinopla?"
+  }
+}
+</json>

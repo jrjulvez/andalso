@@ -1,0 +1,140 @@
+<json>
+{
+  "titulo": "La semilla que conquistó el mundo taza a taza",
+  "entradilla": "Nació en las montañas de Etiopía, viajó en bolsillos de monjes y bodegones de piratas, y acabó cambiando la forma en que la humanidad piensa. El café no es solo una bebida: es la historia de cómo una baya roja movió civilizaciones enteras.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Todo empieza en las montañas de [Kaffa], en Etiopía, probablemente en el siglo IX. Un pastor llamado [Kaldi] nota que sus cabras no duermen: han comido unas bayas rojas y brillantes de un arbusto que nadie antes había tocado. Las lleva a un monasterio. Los monjes las cuecen en agua y descubren que la infusión les mantiene despiertos durante las largas [vigilias nocturnas]. Puede que sea leyenda, puede que no: lo que sí es cierto es que la planta del café existe en estado silvestre en esas tierras altas africanas, y que de allí arranca todo.",
+        "En el siglo XV, la planta cruza el mar Rojo hacia [Yemen]. El puerto de Moca, en la costa sur de la península arábiga, se convierte en el único punto de salida del grano al mundo. Los [monjes sufíes] lo adoptan como aliado espiritual —la cafeína como herramienta de devoción—, y de los monasterios pasa a los bazares. Nacen las qahveh khaneh, las primeras casas de café de la historia, en ciudades como La Meca, El Cairo y Estambul: lugares de tertulia, política, música y ajedrez. Los sultanes otomanos las temen tanto que llegan a prohibirlas; el café huele a subversión.",
+        "Europa llega tarde, pero con hambre. En 1615 los comerciantes venecianos llevan el grano al continente, y en 1720 abre el [Caffè Florian] en la Plaza de San Marcos de Venecia. Londres, París y Viena se llenan de [cafeterías] que funcionan como universidades del pueblo: por un penique se entra, se lee la prensa y se debate con desconocidos. El problema es que nadie logra cultivar el árbol fuera del control árabe, que cela el monopolio con celo casi religioso. Hasta que, a principios del siglo XVII, los holandeses consiguen de contrabando granos fértiles y los plantan en [Java], en la actual Indonesia. El monopolio se rompe para siempre.",
+        "El salto a América llega cargado de aventura y de horror. En 1723, un oficial de la marina francesa llamado Gabriel de Clieu cruza el Atlántico con una sola planta de café a bordo, sobreviviendo a tormentas, piratas tunecinos y un motín que casi le arranca una rama al árbol. La planta llega a [Martinica], se multiplica, y en pocas décadas los imperios europeos siembran el café por toda América tropical —con trabajo esclavo en muchas de esas plantaciones—. Brasil, Colombia y Centroamérica se convierten en los nuevos centros del mundo cafetero, una hegemonía que llega hasta hoy."
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "El viaje del café: de Etiopía al mundo",
+      "puntos": [
+        {
+          "n": "Kaffa, Etiopía",
+          "lat": 7.33,
+          "lon": 36.57,
+          "cuando": "Siglos IX-X (leyenda)",
+          "d": "Origen silvestre del cafeto; la leyenda de Kaldi y las cabras energizadas."
+        },
+        {
+          "n": "Moca, Yemen",
+          "lat": 13.32,
+          "lon": 43.25,
+          "cuando": "Siglo XV",
+          "d": "Puerto de salida del único café del mundo; los monjes sufíes lo convierten en bebida y rito."
+        },
+        {
+          "n": "Estambul, Imperio Otomano",
+          "lat": 41.01,
+          "lon": 28.97,
+          "cuando": "Siglo XVI",
+          "d": "Las qahveh khaneh llenan la ciudad; el sultán las prohíbe y el pueblo las reabre."
+        },
+        {
+          "n": "Venecia, Italia",
+          "lat": 45.43,
+          "lon": 12.33,
+          "cuando": "1615",
+          "d": "Primera entrada del café en Europa; en 1720 abre el Caffè Florian en la Plaza de San Marcos."
+        },
+        {
+          "n": "Java, Indonesia",
+          "lat": -7.61,
+          "lon": 110.71,
+          "cuando": "1699",
+          "d": "Los holandeses plantan el primer cultivo fuera del mundo árabe; el monopolio yemení se rompe."
+        },
+        {
+          "n": "Martinica, Antillas",
+          "lat": 14.64,
+          "lon": -61.02,
+          "cuando": "1723",
+          "d": "Gabriel de Clieu llega con una sola planta tras sortear piratas y tormentas; de aquí se siembra toda América."
+        },
+        {
+          "n": "Brasil",
+          "lat": -14.24,
+          "lon": -51.93,
+          "cuando": "Siglo XVIII-XIX",
+          "d": "Se convierte en el mayor productor mundial; el café remodela su economía y su paisaje."
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De la baya roja a la taza global: cronología del café",
+      "hitos": [
+        {
+          "a": "Siglos IX-X",
+          "t": "Kaldi y las cabras de Kaffa",
+          "d": "Leyenda del descubrimiento en Etiopía. La planta existe silvestre en la región de Kaffa; los monjes etíopes la convierten en infusión para las vigilias."
+        },
+        {
+          "a": "Siglo XV",
+          "t": "Yemen y el monopolio de Moca",
+          "d": "Primer cultivo documentado en Yemen. El puerto de Moca controla todo el comercio mundial del grano durante más de un siglo."
+        },
+        {
+          "a": "Siglo XVI",
+          "t": "Las qahveh khaneh del Imperio Otomano",
+          "d": "Estambul, El Cairo y Damasco se llenan de casas de café. Son espacios de tertulia y política; algunos sultanes las prohíben, sin éxito."
+        },
+        {
+          "a": "1615-1720",
+          "t": "El café llega a Europa",
+          "d": "Comerciantes venecianos introducen el grano en Europa. En 1720 abre el Caffè Florian en Venecia. Londres suma 300 cafeterías en pocas décadas."
+        },
+        {
+          "a": "1699",
+          "t": "Los holandeses rompen el monopolio en Java",
+          "d": "La Compañía Holandesa de las Indias Orientales planta café en Java (Indonesia). Es el primer cultivo comercial fuera del mundo árabe."
+        },
+        {
+          "a": "1723",
+          "t": "Gabriel de Clieu y la planta de Martinica",
+          "d": "Un oficial francés cruza el Atlántico con un único cafeto. Sobrevive piratas y un motín; la planta llega a Martinica y da origen a los cultivos de América."
+        },
+        {
+          "a": "Siglos XIX-XX",
+          "t": "Brasil y la hegemonía americana",
+          "d": "Brasil se convierte en el mayor productor del mundo. Colombia y Centroamérica consolidan América Latina como el gran cinturón cafetero del planeta."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El café como tecnología social",
+      "sub": "No solo una bebida: un motor de ideas",
+      "definicion": "Allá donde el café llegó —las qahveh khaneh otomanas, los penny universities londinenses, los cafés de París— creó un espacio nuevo: público, igualitario en la mesa, y estimulante no solo por la cafeína sino por el debate. La Ilustración europea se fraguó en parte en esas salas. No es casualidad que el café sustituyera a la cerveza en el desayuno europeo del siglo XVII: cambió el estado mental con el que millones de personas empezaban el día.",
+      "cita": null,
+      "autor": null
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cómo funcionaba exactamente el monopolio yemení del café y cómo se rompió?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Qué papel tuvo el trabajo esclavo en la expansión del café por América?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué es la tercera ola del café y cómo cambia nuestra relación con la bebida?"
+    }
+  ],
+  "conecta": {
+    "tema": "Las rutas comerciales marítimas del siglo XVII",
+    "porque": "El café no viajó solo: fue la Compañía Holandesa de las Indias Orientales y los imperios coloniales quienes lo transportaron, y entender cómo funcionaban esas rutas explica por qué el café acabó donde acabó —y a qué precio humano.",
+    "q": "¿Cómo decidían los imperios coloniales qué cultivar en cada colonia y quién pagaba el coste real?"
+  }
+}
+</json>
