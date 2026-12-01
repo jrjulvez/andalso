@@ -42,6 +42,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Paneles (Conexiones, Tiempo, Causa) integrados desde el prototipo `mesa/diseno/dash.html`: lienzo oscuro, zoom (rueda, trackpad, pellizco táctil con `gesturestart`), foco con ficha, relacionar dibujando desde el asa, lazo, zonas con nombre, marcas, notas, huecos, ordenar con animación, filtros, búsqueda, deshacer, minimapa, exportar PNG, pantalla completa. Fuentes de trabajo de los paneles en `herramientas/paneles/` (`build.py` los reinsertaba en index.html; ajusta las rutas absolutas si lo usas).
 
 ## Diseño
+- **Replanteamiento (01-12-2026)**: manda `docs/REPLANTEAMIENTO.md` (el tema es un escenario que crece; fase 1 en `mesa/escenario/`, motor en `mesa/escenario/motor.js`). Look vigente para escenarios: **«Noche»** (`docs/LOOK.md`); Edición v2 queda para lo que aún no se ha migrado. Pruebas con IA real: `herramientas/bucle/escenario.mjs` y `captura-escenario.mjs`.
 - Diseño vigente: **Edición v2** (`mesa/diseno/rediseno/EDICION2.md`, sistema en `andalso.css`): Gloock en titulares, Newsreader para leer, Spline Sans Mono en datos, Instrument Sans en interfaz; papel cálido, tinta y verde botella; portada fija de revista; paneles en sala oscura integrada. Lo anterior (lienzo de islas, piel de vidrio y ámbar) queda retirado.
 - Tipografías: Instrument Sans (interfaz) y Newsreader (lo que se lee). Fuentes en `fonts/` y `mesa/diseno/fuentes/`.
 - Maquetas y documentación: `mesa/diseno/` (DISENO.md, DASH.md, alternativas.html, dash.html, portada.html, tema.html).

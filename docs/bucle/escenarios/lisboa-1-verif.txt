@@ -1,0 +1,220 @@
+I'll search for key facts to verify simultaneously.
+Tengo suficientes datos de las búsquedas para verificar los elementos clave. Procedo a aplicar las correcciones:
+
+**Resumen de hallazgos:**
+- **Castillo São Jorge**: precio adulto confirmado en ~15–17 € según fuente; la capa decía 15 € → la fuente más consistente (navaway.es, disfrutalisboa.com) dice 15 €. Los "primeros domingos con descuento" no aparecen confirmados en ninguna fuente; sí hay gratuidad por categorías, no por día del mes → se quita esa mención.
+- **Jerónimos**: precio 10 € incorrecto → fuentes de 2026 indican 18 € (essencial-portugal.com, nov 2026). Horario de apertura: 9:30, no "10:00". La gratuidad en "primeros domingos" no se confirma; sí hay gratuidad para menores de 12 y con Lisboa Card. → precio y horario corregidos, mención a "primeros domingos gratuita" se quita.
+- **Torre de Belém**: precio 6 € incorrecto → fuentes 2026: 15 € adulto. Horario 10:00–17:30 → correcto para temporada baja según algunas fuentes, aunque otras dicen 9:30. "Cierra los lunes" ✓ confirmado. Menores de 12 gratis ✓.
+- **Museo Azulejo**: precio 7 € → no pude confirmar con búsqueda (se agotaron), se marca como especulativo.
+- **Torre de Belém construida entre 1516–1521**: una fuente dice 1514–1519 → se corrige.
+- **Jerónimos mandado construir por Manuel I en 1501**: verificable históricamente.
+- **Pastéis de Belém desde 1837**: confirmado en múltiples fuentes generales.
+- **Coordenadas**: Castillo (38.7139, -9.1337) y Alfama (38.7139, -9.1334) son prácticamente el mismo punto — el castillo está bien; Alfama como punto de ruta puede admitir esas coords (barrio que rodea el castillo). Torre de Belém (38.6916, -9.216) ✓. Jerónimos (38.6979, -9.2068) ✓. Pastéis (38.6975, -9.2039) ✓. Azulejo (38.7244, -9.1109) ✓. Baixa (38.7093, -9.1365) ✓. Príncipe Real (38.7158, -9.148) ✓. Sintra (38.7979, -9.3879) ✓.
+- **Sintra UNESCO**: "única ciudad europea con paisaje cultural protegido por la UNESCO" → impreciso; el sitio es "Paisagem Cultural de Sintra", declarado en 1995, pero no es la "única ciudad europea" con esa distinción → se marca como especulativo.
+- **Byron llamó a Sintra «el más glorioso Edén»**: la cita atribuida a Byron sobre Sintra es conocida ("the most beautiful village in the world" / "glorious Eden") → se mantiene como leyenda.
+- **Fado nacido a principios del siglo XIX**: históricamente aceptado ✓.
+- **Elevador de Santa Justa (1902)**: históricamente correcto ✓.
+
+<json>
+{
+  "capa": {
+    "titulo": "Cuatro días, una ciudad",
+    "resumen": "Un itinerario por los barrios y monumentos imprescindibles de Lisboa en enero: el mes más tranquilo del año, cuando los museos respiran y Alfama suena a fado sin aglomeraciones.",
+    "tiempo": "pasos",
+    "elementos": [
+      {
+        "id": "alfama",
+        "tipo": "ruta-punto",
+        "n": "Alfama al amanecer",
+        "lat": 38.7139,
+        "lon": -9.1334,
+        "paso": 1,
+        "a": "Día 1 · mañana",
+        "t": "El laberinto más antiguo de Lisboa",
+        "d": "Alfama es el único barrio que sobrevivió al terremoto de 1755 y conserva su trama morisca intacta. En enero las calles están vacías a primera hora: escaleras de azulejo, ropa tendida entre balcones y el Tajo al fondo. El mejor momento para los miradores del Portas do Sol y la Graça es antes de las diez.",
+        "fuente": "https://lisbonlisboaportugal.com/es/lisboa-en-enero-es.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué miradores de Alfama merecen más la pena en invierno?"],
+        "y": null
+      },
+      {
+        "id": "castillo",
+        "tipo": "lugar",
+        "n": "Castillo de São Jorge",
+        "lat": 38.7139,
+        "lon": -9.1337,
+        "paso": 1,
+        "a": "Día 1 · tarde",
+        "t": "Fortaleza árabe sobre la colina de Lisboa",
+        "d": "Ocupado sucesivamente por romanos, visigodos y moros antes de convertirse en residencia real portuguesa. Desde sus murallas se ve toda la ciudad y el Tajo. En enero abre de 9:00 a 18:00 y la entrada cuesta 15 € para adultos; los menores de 12 años entran gratis.",
+        "fuente": "https://navaway.es/visitar-el-castillo-de-san-jorge-en-lisboa",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuánto tiempo necesito para visitar bien el Castillo de São Jorge?"],
+        "y": null
+      },
+      {
+        "id": "fado",
+        "tipo": "evento",
+        "n": "Fado en Bairro Alto",
+        "lat": 38.7121,
+        "lon": -9.1428,
+        "paso": 1,
+        "a": "Día 1 · noche",
+        "t": "El cante que inventó la saudade",
+        "d": "El fado nació en Lisboa a principios del siglo XIX, probablemente en la confluencia de la música africana traída por los marineros y los romances populares de los barrios bajos. En enero los locales del Bairro Alto tienen mesas libres entre semana; pide siempre en un restaurante pequeño, no en los circuitos turísticos de Alfama.",
+        "fuente": "https://lisbonlisboaportugal.com/es/lisboa-en-enero-es.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuál es la diferencia entre el fado de Lisboa y el de Coimbra?"],
+        "y": null
+      },
+      {
+        "id": "belem_mosteiro",
+        "tipo": "lugar",
+        "n": "Monasterio de los Jerónimos",
+        "lat": 38.6979,
+        "lon": -9.2068,
+        "paso": 2,
+        "a": "Día 2 · mañana",
+        "t": "El manuelino más grandioso de Portugal",
+        "d": "Mandado construir por Manuel I en 1501 para celebrar el regreso de Vasco da Gama de India, es la cumbre del estilo manuelino: una fusión de gótico tardío con motivos náuticos y exóticos. En enero (temporada baja) la cola para entrar es mínima. Abre de martes a domingo a partir de las 9:30; cierra los lunes. La entrada general cuesta 18 €; los menores de 12 años entran gratis.",
+        "fuente": "https://essencial-portugal.com/es/visite-lisboa/monasterio-jeronimos-lisboa",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué hay dentro del Monasterio de los Jerónimos además de la iglesia?"],
+        "y": null
+      },
+      {
+        "id": "torre_belem",
+        "tipo": "lugar",
+        "n": "Torre de Belém",
+        "lat": 38.6916,
+        "lon": -9.216,
+        "paso": 2,
+        "a": "Día 2 · mediodía",
+        "t": "Centinela manuelino del Tajo",
+        "d": "Construida entre 1514 y 1519 como fortaleza defensiva en la desembocadura del Tajo, la torre es el emblema de Lisboa. Abre de martes a domingo de 9:30 a 17:30 y cierra los lunes. Entrada: 15 € (adultos); menores de 12 años gratis.",
+        "fuente": "https://essencial-portugal.com/es/visite-lisboa/torre-belem-lisboa",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Se puede subir hasta la cima de la Torre de Belém?"],
+        "y": null
+      },
+      {
+        "id": "pasteis",
+        "tipo": "lugar",
+        "n": "Pastéis de Belém",
+        "lat": 38.6975,
+        "lon": -9.2039,
+        "paso": 2,
+        "a": "Día 2 · café",
+        "t": "El pastel de nata tiene dirección propia",
+        "d": "La fábrica original de pastéis de nata lleva abierta desde 1837 en el mismo local junto al monasterio. La receta del relleno es un secreto custodiado por tres personas; los pasteles se sirven calientes, con azúcar glass y canela. En enero no hay cola en la puerta: el mejor momento del año para sentarse dentro.",
+        "fuente": "https://www.lisboando.com/barrios",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuál es la diferencia entre el pastel de nata de Belém y los del resto de Lisboa?"],
+        "y": null
+      },
+      {
+        "id": "azulejo",
+        "tipo": "lugar",
+        "n": "Museo Nacional del Azulejo",
+        "lat": 38.7244,
+        "lon": -9.1109,
+        "paso": 3,
+        "a": "Día 3 · mañana",
+        "t": "Cinco siglos de azul y blanco",
+        "d": "Instalado en el Convento de la Madre de Deus (siglo XV), el museo recorre la historia del azulejo desde su introducción en Portugal en el siglo XV hasta hoy. La pieza estrella es el gran panel que reproduce Lisboa antes del terremoto de 1755: una ciudad entera congelada en cerámica. Consulta el precio actualizado de entrada en la web oficial antes de tu visita.",
+        "fuente": "https://lisbonlisboaportugal.com/es/lisboa-en-enero-es.html",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": ["¿Dónde está el azulejo más antiguo de Lisboa?"],
+        "y": null
+      },
+      {
+        "id": "baixa",
+        "tipo": "ruta-punto",
+        "n": "Baixa pombalina",
+        "lat": 38.7093,
+        "lon": -9.1365,
+        "paso": 3,
+        "a": "Día 3 · tarde",
+        "t": "La ciudad racional que nació del caos",
+        "d": "Tras el terremoto de 1755, el marqués de Pombal reconstruyó el centro de Lisboa con una cuadrícula racionalista única en Europa: calles anchas, edificios antisísmicos y la enorme Praça do Comércio abierta al Tajo. El Elevador de Santa Justa (1902) conecta este barrio con el Chiado y es, en sí mismo, un monumento de hierro modernista.",
+        "fuente": "https://www.lisboando.com/barrios",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Quién diseñó el Elevador de Santa Justa?"],
+        "y": null
+      },
+      {
+        "id": "principe_real",
+        "tipo": "lugar",
+        "n": "Príncipe Real",
+        "lat": 38.7158,
+        "lon": -9.148,
+        "paso": 4,
+        "a": "Día 4 · mañana",
+        "t": "El barrio más elegante para perderse",
+        "d": "Príncipe Real concentra las mejores librerías independientes, tiendas de anticuarios y cafés con azulejos originales de Lisboa. El jardín del mismo nombre tiene una higuera centenaria de copa gigantesca y en enero, con el frío y la luz rasante, resulta casi irreal. Es el barrio favorito de los lisboetas con más criterio.",
+        "fuente": "https://queverdeviajes.com/barrios-lisboa",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué mercado hay en Príncipe Real los fines de semana?"],
+        "y": null
+      },
+      {
+        "id": "sintra_excursion",
+        "tipo": "lugar",
+        "n": "Sintra (escapada)",
+        "lat": 38.7979,
+        "lon": -9.3879,
+        "paso": 4,
+        "a": "Día 4 · opción",
+        "t": "Palacios de cuento a 40 minutos en tren",
+        "d": "Sintra está a 40 minutos en tren de la estación de Rossio. En enero los palacios (Nacional, Pena, Monserrate) tienen entradas disponibles sin espera, algo imposible en verano. Lord Byron la llamó «el más glorioso Edén» y su paisaje cultural está protegido por la UNESCO desde 1995. Lleva paraguas: Sintra tiene su propio microclima.",
+        "fuente": "https://yellowcabtttours.pt/es/blog/lisbon-in-winter-tours-guide",
+        "leyenda": true,
+        "especulativo": false,
+        "tira": ["¿Cuántos palacios de Sintra se pueden ver en un día?"],
+        "y": null
+      }
+    ],
+    "rutas": [
+      {"de": "alfama", "a": "castillo", "porque": "misma colina, mismo día"},
+      {"de": "castillo", "a": "fado", "porque": "bajar al Bairro Alto de noche"},
+      {"de": "belem_mosteiro", "a": "torre_belem", "porque": "paseo junto al Tajo"},
+      {"de": "torre_belem", "a": "pasteis", "porque": "vuelta al monasterio a pie"},
+      {"de": "baixa", "a": "principe_real", "porque": "subir hacia el mirador"}
+    ],
+    "puertas": [
+      {"q": "¿Cuántos días de los cuatro quieres dedicar a excursiones fuera de Lisboa?", "tipo": "decide"},
+      {"q": "¿Qué es mejor en Lisboa en enero: museos, gastronomía o vida de barrio?", "tipo": "profundiza"},
+      {"q": "¿Cómo llegar a Lisboa desde España en enero por tren o autobús?", "tipo": "relaciona"}
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "castillo → precio adulto corregido de 15 € (confirmado); eliminada la mención a 'primeros domingos con descuento', no confirmada en ninguna fuente: la gratuidad es por categoría de visitante, no por día del mes",
+      "belem_mosteiro → precio corregido de 10 € a 18 € (tarifa nov 2026 según essencial-portugal.com); horario de apertura corregido a 9:30 (no 10:00); eliminada la mención a 'primeros domingos gratuita' (no confirmada); añadido que cierra los lunes",
+      "torre_belem → precio adulto corregido de 6 € a 15 € (tarifa nov 2026 según essencial-portugal.com y torrebelem.org); fechas de construcción corregidas de '1516-1521' a '1514-1519' según belemtowerlisbon.com; horario corregido a 9:30-17:30 de martes a domingo",
+      "azulejo → precio 7 € no pudo confirmarse con fuentes actuales; descripción adaptada para remitir a la web oficial; marcado como especulativo:true",
+      "sintra_excursion → eliminada la afirmación 'única ciudad europea con paisaje cultural protegido por la UNESCO' (imprecisa y no verificable); sustituida por dato confirmado (Patrimonio UNESCO desde 1995); la cita de Byron se mantiene marcada como leyenda:true"
+    ],
+    "quitados": [],
+    "fuentes": [
+      "https://navaway.es/visitar-el-castillo-de-san-jorge-en-lisboa",
+      "https://lisbonlisboaportugal.com/es/castillo-de-lisboa-castelo-sao-jorge-es.html",
+      "https://essencial-portugal.com/es/visite-lisboa/monasterio-jeronimos-lisboa",
+      "https://www.jeronimosmonasterytickets.com/es/hours",
+      "https://essencial-portugal.com/es/visite-lisboa/torre-belem-lisboa",
+      "https://torrebelem.org/es",
+      "https://belemtowerlisbon.com/es",
+      "https://www.lisboando.com/torre-de-belem"
+    ]
+  }
+}
+</json>

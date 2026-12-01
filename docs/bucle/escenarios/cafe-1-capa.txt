@@ -1,0 +1,155 @@
+<json>
+{
+  "titulo_tema": "El viaje del café",
+  "subtitulo": "De un bosque etíope a tu taza: la ruta que cambió el mundo",
+  "capa": {
+    "titulo": "Ruta global del café",
+    "resumen": "El café nació silvestre en Etiopía, fue domesticado en Yemen y recorrió el planeta en 300 años. Esta capa traza sus paradas clave, desde los monasterios sufíes hasta las plantaciones del Nuevo Mundo.",
+    "tiempo": "anos",
+    "elementos": [
+      {
+        "id": "kaffa",
+        "tipo": "lugar",
+        "n": "Kaffa, cuna del café",
+        "lat": 7.3167,
+        "lon": 36.5667,
+        "y": 900,
+        "a": "s. IX (leyenda)",
+        "t": "El bosque donde todo empezó",
+        "d": "Las tierras altas de Kaffa, en Etiopía, albergan los únicos cafetos silvestres de Coffea arabica del planeta. Las comunidades locales masticaban los frutos o los mezclaban con grasa animal para obtener energía mucho antes de que existiera la bebida. La botánica confirma que aquí está el origen genético de todo el café arábica que hoy se bebe en el mundo.",
+        "fuente": "https://es.wikipedia.org/wiki/Historia_del_caf%C3%A9",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Siguen existiendo cafetos silvestres en Kaffa hoy?"]
+      },
+      {
+        "id": "kaldi",
+        "tipo": "hecho",
+        "n": "Kaldi y las cabras",
+        "lat": 7.6500,
+        "lon": 36.8333,
+        "y": 900,
+        "a": "s. IX (leyenda)",
+        "t": "El pastor que descubrió el fruto rojo",
+        "d": "La leyenda más difundida cuenta que un pastor etíope llamado Kaldi observó que sus cabras no dormían tras comer unas cerezas rojas. Llevó los frutos a un monasterio cercano y los monjes prepararon la primera infusión para aguantar las vigilias nocturnas. Es una leyenda, no historia documentada, pero captura bien por qué el café se asoció desde el principio con la lucidez.",
+        "fuente": "https://euskovazza.com/el-mundo-del-cafe/el-origen-del-cafe",
+        "leyenda": true,
+        "especulativo": false,
+        "tira": ["¿De dónde viene exactamente el nombre 'café'? ¿Del árabe o de Kaffa?"]
+      },
+      {
+        "id": "mocha",
+        "tipo": "lugar",
+        "n": "Moca, primer puerto del café",
+        "lat": 13.3167,
+        "lon": 43.2500,
+        "y": 1450,
+        "a": "s. XV",
+        "t": "Yemen: donde el café se convirtió en bebida",
+        "d": "El puerto yemení de al-Mukha —Moca— fue la puerta por la que el café salió al mundo. Los monjes sufíes lo adoptaron para sus oraciones nocturnas, perfeccionaron el tueste y crearon la qahwa, la primera bebida de granos tostados. Durante más de un siglo Yemen mantuvo el monopolio exportador controlando que las semillas salieran siempre hervidas o tostadas para evitar que germinasen en otros países.",
+        "fuente": "https://islamicbridge.com/es/2022/04/la-ruta-del-cafe-desde-yemen-a-londres-siglos-x-xvii",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cómo rompieron los holandeses el monopolio yemení del café?"]
+      },
+      {
+        "id": "estambul",
+        "tipo": "evento",
+        "n": "Kiva Han, primera cafetería",
+        "lat": 41.0167,
+        "lon": 28.9700,
+        "y": 1554,
+        "a": "1554",
+        "t": "El primer café público del mundo abre en Estambul",
+        "d": "En el barrio de Tahtakale, en Estambul, abrió el Kiva Han, el primer establecimiento público documentado dedicado a servir café. Se convirtió de inmediato en un espacio de debate, poesía y negocios. Tanto éxito tuvo que las autoridades otomanas intentaron cerrarlo en varias ocasiones, temiendo que las conversaciones que allí se celebraban resultasen políticamente peligrosas.",
+        "fuente": "https://www.cafecafeteras.com/historia-del-cafe",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuáles fueron las primeras cafeterías de Europa occidental?"]
+      },
+      {
+        "id": "venecia",
+        "tipo": "evento",
+        "n": "El café llega a Europa",
+        "lat": 45.4342,
+        "lon": 12.3388,
+        "y": 1615,
+        "a": "1615",
+        "t": "Venecia, primera puerta europea del café",
+        "d": "Los mercaderes venecianos fueron los primeros europeos en comercializar café de forma regular, hacia 1615. La bebida generó tal polémica que algunos clérigos la llamaron 'vino del diablo' y pidieron al papa Clemente VIII que la prohibiera. El papa la probó y la declaró tan deliciosa que decidió bautizarla. En 1645 Venecia ya tenía su primera cafetería pública, y el fenómeno se extendió a Oxford, París y Viena en pocas décadas.",
+        "fuente": "https://www.cafecafeteras.com/historia-del-cafe",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué papel jugaron las cafeterías en la Ilustración europea?"]
+      },
+      {
+        "id": "amsterdam",
+        "tipo": "hecho",
+        "n": "Ámsterdam rompe el monopolio",
+        "lat": 52.3728,
+        "lon": 4.8936,
+        "y": 1616,
+        "a": "1616",
+        "t": "Holanda se lleva una planta viva de Yemen",
+        "d": "Los holandeses consiguieron sacar clandestinamente una planta de café fértil de Yemen hacia 1616. Desde los invernaderos de Ámsterdam la reproducción fue rapidísima: en 1699 ya tenían plantaciones en Batavia (actual Yakarta, Indonesia), rompiendo para siempre el monopolio yemení. Indonesia aún hoy figura entre los cuatro mayores productores mundiales, detrás de Brasil, Vietnam y Colombia.",
+        "fuente": "https://www.thecoffeebox.com.ar/blog/historia-del-cafe",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cómo afectó la producción holandesa en Asia al comercio de Moca?"]
+      },
+      {
+        "id": "martinica",
+        "tipo": "evento",
+        "n": "De Clieu lleva el café a América",
+        "lat": 14.6415,
+        "lon": -61.0242,
+        "y": 1723,
+        "a": "1723",
+        "t": "Un esqueje y una travesía atlántica",
+        "d": "El oficial naval francés Gabriel de Clieu transportó en 1723 un esqueje de cafeto desde el Jardín Botánico de París hasta Martinica, compartiendo su propia ración de agua dulce con la planta durante la travesía. De ese único esqueje descienden, según la tradición, la mayoría de las plantas de café de América Central y del Sur. La isla se convirtió en el primer vivero del Nuevo Mundo.",
+        "fuente": "https://www.cafecafeteras.com/historia-del-cafe",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuándo llegó el café a Brasil y cómo se convirtió en el mayor productor?"]
+      },
+      {
+        "id": "brasil",
+        "tipo": "lugar",
+        "n": "Brasil, primer productor mundial",
+        "lat": -19.9167,
+        "lon": -43.9333,
+        "y": 1800,
+        "a": "s. XIX",
+        "t": "El gigante que domina el café global",
+        "d": "Las primeras plantaciones brasileñas surgieron en el siglo XVIII, pero fue en el XIX cuando el país se convirtió en el mayor productor del planeta, título que mantiene hoy. Brasil representa cerca de un tercio de la producción mundial de café. La economía cafetera transformó el interior del país, determinó rutas ferroviarias y fue uno de los motores de la abolición del trabajo esclavo y la llegada de inmigración masiva.",
+        "fuente": "https://euskovazza.com/el-mundo-del-cafe/el-origen-del-cafe",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué variedades de café se cultivan hoy en Brasil y en qué se diferencian?"]
+      }
+    ],
+    "rutas": [
+      { "de": "kaffa", "a": "mocha", "porque": "comercio por el Mar Rojo" },
+      { "de": "mocha", "a": "estambul", "porque": "expansión otomana del café" },
+      { "de": "estambul", "a": "venecia", "porque": "mercaderes italianos lo importan" },
+      { "de": "venecia", "a": "amsterdam", "porque": "comercio europeo de especias" },
+      { "de": "amsterdam", "a": "martinica", "porque": "trasplante colonial al Atlántico" },
+      { "de": "martinica", "a": "brasil", "porque": "expansión por América del Sur" }
+    ],
+    "puertas": [
+      {
+        "q": "¿Cómo llegó el café a España y cuándo abrió la primera cafetería española?",
+        "tipo": "amplia"
+      },
+      {
+        "q": "¿Qué diferencia de sabor hay entre el café etíope original y el brasileño?",
+        "tipo": "profundiza"
+      },
+      {
+        "q": "¿Cuál es tu café favorito y de dónde viene su grano?",
+        "tipo": "decide"
+      }
+    ]
+  }
+}
+</json>

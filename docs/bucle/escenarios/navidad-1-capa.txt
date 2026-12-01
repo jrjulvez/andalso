@@ -1,0 +1,167 @@
+<json>
+{
+  "titulo_tema": "Navidad en Madrid",
+  "subtitulo": "Un diciembre cargado de hielo, circo, mercadillos y luces que los niños no olvidarán",
+  "capa": {
+    "titulo": "Planes navideños en familia",
+    "resumen": "Ocho propuestas confirmadas para diciembre 2026 en Madrid: dónde patinar, asombrarse, comprar y dejarse envolver por la magia navideña con niños.",
+    "tiempo": "dias",
+    "elementos": [
+      {
+        "id": "matadero-hielo",
+        "tipo": "evento",
+        "n": "Pista de hielo Matadero",
+        "lat": 40.3927,
+        "lon": -3.6997,
+        "desde": "2026-12-04",
+        "hasta": "2027-01-08",
+        "a": "4 dic – 8 ene",
+        "t": "Patinaje al aire libre junto al Manzanares",
+        "d": "Más de 600 m² de hielo en el recinto cultural de Matadero. Entrada 6,50 € por pase de 30 minutos con patines incluidos; los andadores para los más pequeños cuestan 2 € extra. Cierra el 24, 25 y 31 de diciembre y el 1 de enero.",
+        "fuente": "https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/pista-de-hielo-en-matadero",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Hay clases de iniciación para niños que nunca han patinado?"]
+      },
+      {
+        "id": "plaza-espana-navidad",
+        "tipo": "evento",
+        "n": "La Navideña Plaza España",
+        "lat": 40.4238,
+        "lon": -3.7124,
+        "desde": "2026-11-27",
+        "hasta": "2027-01-01",
+        "a": "Nov–Ene",
+        "t": "Mercado, pista de hielo y abetos en el centro",
+        "d": "El mercado 'La Navideña' en Plaza de España combina unas treinta casetas de artesanía con una pista de hielo al aire libre de ~600 m² con soportes de ayuda para los más pequeños. Acceso libre al recinto; pista aprox. 9,50 € por turno.",
+        "fuente": "https://www.guiarepsol.com/es/viajar/con-ninos/planes-ninos-navidad-madrid",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué edades mínimas piden en la pista de Plaza de España?"]
+      },
+      {
+        "id": "reina-sofia-hielo",
+        "tipo": "evento",
+        "n": "Pista Reina Sofía",
+        "lat": 40.4080,
+        "lon": -3.6942,
+        "desde": "2026-11-21",
+        "hasta": "2027-01-06",
+        "a": "21 nov – 6 ene",
+        "t": "Patinar frente al museo, cubiertos del frío",
+        "d": "Pista techada frente al Museo Reina Sofía, en la plaza Juan Goytisolo. 10 € con alquiler de patines e incluye una hora de patinaje. Abierta todos los días de 11:00 a 22:00 (horario reducido en Nochebuena y Nochevieja). Ideal para combinar con una visita al museo.",
+        "fuente": "https://myfamilytime.es/listado-de-pistas-de-patinaje-sobre-hielo-abiertas-en-navidad",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Se puede comprar la entrada online o solo en taquilla?"]
+      },
+      {
+        "id": "circo-price",
+        "tipo": "evento",
+        "n": "Circo Price Navidad",
+        "lat": 40.4155,
+        "lon": -3.7034,
+        "desde": "2026-12-04",
+        "hasta": "2026-12-27",
+        "a": "Hasta 27 dic",
+        "t": "50 artistas de 21 países bajo la carpa",
+        "d": "El Circo Price lleva su espectáculo de Navidad a la Carpa Puerto del Ángel. Saltos mortales, bicicleta aérea, pirámides humanas y una mano mecánica de 340 kg protagonizan el show. Aforo para 2.500 personas; entradas desde 45 €.",
+        "fuente": "https://myfamilytime.es/planes-de-navidad-con-ninos-en-madrid-no-te-los-puedes-perder",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿A partir de qué edad se recomienda el espectáculo del Circo Price?"]
+      },
+      {
+        "id": "luces-gran-via",
+        "tipo": "evento",
+        "n": "Luces navideñas Gran Vía",
+        "lat": 40.4200,
+        "lon": -3.7025,
+        "desde": "2026-11-01",
+        "hasta": "2027-01-06",
+        "a": "Nov–Ene",
+        "t": "14 millones de bombillas diseñadas por niños",
+        "d": "El Ayuntamiento de Madrid viste la ciudad con 14 millones de bombillas repartidas por 21 distritos. Este año los diseños de la iluminación de las calles principales han sido creados por escolares madrileños ganadores de un concurso municipal, lo que convierte el paseo en un cuento interactivo.",
+        "fuente": "https://diario.madrid.es/blog/2026/11/10/luces-navidad-ninos-madrid-2026",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué colegio ganó el diseño que se ilumina en Gran Vía?"]
+      },
+      {
+        "id": "tren-vapor-delicias",
+        "tipo": "evento",
+        "n": "Tren de vapor Delicias",
+        "lat": 40.3996,
+        "lon": -3.6937,
+        "desde": "2026-12-20",
+        "hasta": "2027-01-05",
+        "a": "20 dic – 5 ene",
+        "t": "Viaje navideño en tren histórico",
+        "d": "El Museo del Ferrocarril (Paseo de las Delicias, 61) organiza salidas especiales en tren de vapor con temática navideña. Dos salidas diarias; billete desde 12 € e incluye visita gratuita al museo. Entrada solo al museo: 7 € adultos, 3 € niños de 4 a 12 años.",
+        "fuente": "https://www.guiarepsol.com/es/viajar/con-ninos/planes-ninos-navidad-madrid",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Hay que reservar los billetes del tren de vapor con antelación?"]
+      },
+      {
+        "id": "caixaforum-navidad",
+        "tipo": "evento",
+        "n": "CaixaForum talleres Navidad",
+        "lat": 40.4077,
+        "lon": -3.6930,
+        "desde": "2026-12-18",
+        "hasta": "2027-01-10",
+        "a": "18 dic – 10 ene",
+        "t": "Cine, espectáculos y ciencia para peques",
+        "d": "CaixaForum Madrid (Paseo del Prado, 36) programa durante las vacaciones cine y espectáculos desde 5 € y el espacio interactivo 'El cuerpo humano' con entrada gratuita. Pensado para despertar la curiosidad de los más pequeños sin que el bolsillo sufra demasiado.",
+        "fuente": "https://www.guiarepsol.com/es/viajar/con-ninos/planes-ninos-navidad-madrid",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué edades tienen los talleres gratuitos de CaixaForum estas Navidades?"]
+      },
+      {
+        "id": "teatro-vaguada",
+        "tipo": "evento",
+        "n": "Teatro La Vaguada",
+        "lat": 40.4800,
+        "lon": -3.7111,
+        "desde": "2026-12-18",
+        "hasta": "2027-02-07",
+        "a": "18 dic – 7 feb",
+        "t": "Musical familiar que emociona y sorprende",
+        "d": "GTM Espacio Teatro La Vaguada (Calle de San Pol de Mar, 1) acoge un musical navideño que pide voluntarios al público en cinco momentos y cierra con una 'Kiss Cam' en el descanso. Entradas desde 18 €. La propuesta más larga: llega hasta febrero para los que no puedan verlo en diciembre.",
+        "fuente": "https://myfamilytime.es/planes-de-navidad-con-ninos-en-madrid-no-te-los-puedes-perder",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿El musical de La Vaguada es apto para niños muy pequeños?"]
+      }
+    ],
+    "rutas": [
+      {
+        "de": "reina-sofia-hielo",
+        "a": "caixaforum-navidad",
+        "porque": "Paseo del Arte navideño"
+      },
+      {
+        "de": "matadero-hielo",
+        "a": "tren-vapor-delicias",
+        "porque": "Legazpi-Delicias a pie"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Cuántos días tenéis libres y qué edades tienen los niños?",
+        "tipo": "decide"
+      },
+      {
+        "q": "¿Qué plan navideño madrileño cuesta menos de 10 € por niño?",
+        "tipo": "decide"
+      },
+      {
+        "q": "¿Hay actividades navideñas gratuitas en los museos del Paseo del Prado?",
+        "tipo": "amplia"
+      }
+    ]
+  }
+}
+</json>
