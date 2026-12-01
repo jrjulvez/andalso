@@ -17,6 +17,7 @@ const PRECIO_TAVILY = 0.008; // por crédito; la búsqueda avanzada gasta 2
 // Cuentas: cupo diario por cuenta y tope diario de llamadas de todas las cuentas juntas (se cambian en /cfg)
 const CUPO_CUENTA = 5, CUPO_CUENTAS_DIA = 20; // tope global prudente (decisión del fundador, 01-12-2026)
 const MAX_BUSQUEDAS_CUENTA = 3;
+const ANON_DIA = 10, ANON_IP = 2; // desmontajes sin cuenta: tope global al día y por IP (prueba de dos semanas, 01-12-2026)
 const SIN_CUPO_HUELLAS = ['7cd3573cf2bd5aceb5e1fadfc0a974abc239d8757b78c40405b6dbfbd469e5a1']; // cuentas sin límite de preguntas: el fundador (01-12-2026)
 // Gasto: los 100 USD de créditos de AWS en total (no por mes) y 0 en la API de pago de Anthropic, también para el maestro.
 const PRESUPUESTO_AWS = 90; // margen del 10 % sobre los 100 USD (recargo regional de los perfiles eu.; decisión del fundador, 01-12-2026)
@@ -30,7 +31,7 @@ const MAX_PIEZA = 60000;
 const DIA = 60 * 60 * 24;
 const VIDA_PIEZA = DIA * 365;
 const VIDA_MEMORIA = DIA * 3;      // una respuesta guardada vale 3 días: las noticias cambian
-const EVENTOS = ['alta', 'receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo', 'tope'];
+const EVENTOS = ['alta', 'receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo', 'tope', 'desmonta', 'desmonta_cache'];
 const ALFABETO = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const nuevoId = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return Array.from(b, x => ALFABETO[x % ALFABETO.length]).join(''); };
 const hoy = () => new Date().toISOString().slice(0, 10);
@@ -181,7 +182,7 @@ async function atender(req, env) {
     if (!permitidos.includes(origen)) return err('origen', 'Origen no permitido.', 403);
     if (!kv) return json({ ok: false });
     let ev = ''; try { ev = (await req.json()).ev; } catch (e) {}
-    if (!EVENTOS.includes(ev) || ['llamada', 'tope', 'alta', 'bedrock', 'bedrock_fallo'].includes(ev)) return err('peticion', 'Evento no válido.', 400);
+    if (!EVENTOS.includes(ev) || ['llamada', 'tope', 'alta', 'bedrock', 'bedrock_fallo', 'desmonta', 'desmonta_cache'].includes(ev)) return err('peticion', 'Evento no válido.', 400);
     await sumar(kv, 'e:' + hoy() + ':' + ev);
     return json({ ok: true });
   }
@@ -261,7 +262,7 @@ async function atender(req, env) {
     if (v) { inv = JSON.parse(v); rol = 'invitado'; }
     else { const u = await kv.get('tok:' + codigo); if (u) { inv = JSON.parse(u); rol = 'cuenta'; } }
   }
-  if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
+  if (!rol && ruta !== '/desmonta') return err('codigo', 'Hace falta el enlace de invitación.', 401);
   // cuentas sin límite de preguntas: los correos del secreto SIN_CUPO (separados por comas), p. ej. el del fundador.
   // Siguen dentro del tope de créditos de AWS como todo lo demás.
   // También las huellas de SIN_CUPO_HUELLAS (huella del correo, la misma que la clave u: de la cuenta), para no poner correos en el repo.
@@ -269,6 +270,9 @@ async function atender(req, env) {
   const cupo = Number(env.CUPO_DIARIO) || 60;
   const claveCupo = 'q:' + hoy() + ':' + codigo;
   const cfg = await config(kv);
+
+  // ---- «Desmonta esto»: pegas un enlace o un texto y vuelve desmontado (también sin cuenta, con tope) ----
+  if (req.method === 'POST' && ruta === '/desmonta') return await desmonta(req, env, kv, cors, { rol, sinCupo, claveCupo, cupo, cfg, json, err });
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
@@ -430,7 +434,7 @@ async function atender(req, env) {
     if (req.method === 'POST' && ruta === '/cfg') {
       let b = {}; try { b = await req.json(); } catch (e) {}
       const num = (k, max) => (b[k] !== undefined && Number(b[k]) >= 0 && Number(b[k]) <= max) ? Number(b[k]) : cfg[k];
-      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, cuentas: typeof b.cuentas === 'boolean' ? b.cuentas : cfg.cuentas, presupuesto: num('presupuesto', 200), presupuesto_aws: num('presupuesto_aws', 100), cupo_cuenta: num('cupo_cuenta', 500), cupo_cuentas_dia: num('cupo_cuentas_dia', 20000) };
+      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, cuentas: typeof b.cuentas === 'boolean' ? b.cuentas : cfg.cuentas, presupuesto: num('presupuesto', 200), presupuesto_aws: num('presupuesto_aws', 100), cupo_cuenta: num('cupo_cuenta', 500), cupo_cuentas_dia: num('cupo_cuentas_dia', 20000) , anon_dia: num('anon_dia', 1000), anon_ip: num('anon_ip', 20) };
       await kv.put('cfg:saldo', JSON.stringify(c));
       // para cuadrar el contador con la consola de AWS: «ajuste_aws» suma (o resta) dólares al gasto acumulado
       if (Number.isFinite(Number(b.ajuste_aws)) && Number(b.ajuste_aws) !== 0) await suma('gastoaws:total', Number(b.ajuste_aws));
@@ -512,7 +516,7 @@ async function config(kv) {
   let c = {};
   try { c = JSON.parse((kv && await kv.get('cfg:saldo')) || '{}'); } catch (e) {}
   const n = (v, d) => (v !== undefined && Number(v) >= 0) ? Number(v) : d;
-  return { invitados: c.invitados === true, receptor: c.receptor === true, cuentas: c.cuentas !== false, presupuesto: n(c.presupuesto, PRESUPUESTO_DEF), presupuesto_aws: n(c.presupuesto_aws, PRESUPUESTO_AWS), cupo_cuenta: n(c.cupo_cuenta, CUPO_CUENTA), cupo_cuentas_dia: n(c.cupo_cuentas_dia, CUPO_CUENTAS_DIA) };
+  return { invitados: c.invitados === true, receptor: c.receptor === true, cuentas: c.cuentas !== false, presupuesto: n(c.presupuesto, PRESUPUESTO_DEF), presupuesto_aws: n(c.presupuesto_aws, PRESUPUESTO_AWS), cupo_cuenta: n(c.cupo_cuenta, CUPO_CUENTA), cupo_cuentas_dia: n(c.cupo_cuentas_dia, CUPO_CUENTAS_DIA), anon_dia: n(c.anon_dia, ANON_DIA), anon_ip: n(c.anon_ip, ANON_IP) };
 }
 
 function mes() { return new Date().toISOString().slice(0, 7); }
@@ -838,4 +842,92 @@ ${nf ? `<div class="b"><h2>Fuentes</h2><div class="c"><ol class="fu">${fu.map(f 
 </article>
 <div class="fin"><div><p>Esto lo ha montado alguien con criterio a partir de ${nf} ${nf === 1 ? 'fuente' : 'fuentes'}. La IA redactó; la persona eligió, relacionó y corrigió. Las fuentes están arriba, por si no te fías.</p><a class="btn" href="${app}">Monta el tuyo →</a></div></div>
 </body></html>`;
+}
+
+
+// =====================================================================
+//  «Desmonta esto»: lo que dice, lo que no dice, quién lo ve distinto y lo que falta saber
+// =====================================================================
+function urlPublica(u) {
+  try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return ''; if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|\[|0\.)/.test(x.hostname) || /^\d+\.\d+\.\d+\.\d+$/.test(x.hostname)) return ''; x.hash = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'igshid', 's', 't'].forEach(k => x.searchParams.delete(k)); return x.href; } catch (e) { return ''; }
+}
+// baja la página y se queda con el titular, el medio y los párrafos (sin guardar nada)
+async function leePagina(url) {
+  const o = await metaDe(url); o.texto = '';
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(6000), redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (compatible; andalso/1.0; +https://andalso.news)', 'accept-language': 'es-ES,es;q=0.9' } });
+    if (r.ok && /html/.test(r.headers.get('content-type') || '')) {
+      const html = (await r.text()).slice(0, 600000).replace(/<(script|style|noscript|svg|nav|footer|header|aside|form)[\s\S]*?<\/\1>/gi, ' ');
+      const des = t => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
+      const ps = [...html.matchAll(/<p[\s>][\s\S]*?<\/p>/gi)].map(m => des(m[0])).filter(t => t.length > 60);
+      o.texto = ps.join('\n').slice(0, 7000);
+    }
+  } catch (e) {}
+  if (!o.texto && o.desc) o.texto = o.desc;
+  return o;
+}
+async function desmonta(req, env, kv, cors, c) {
+  const { rol, sinCupo, claveCupo, cupo, cfg, json, err } = c;
+  if (!kv) return err('sin_almacen', 'Falta el almacén.', 501);
+  let b = {}; try { b = await req.json(); } catch (e) {}
+  const url = urlPublica(String(b.url || '').trim().slice(0, 1000));
+  const pegado = String(b.texto || '').replace(/\s+/g, ' ').trim().slice(0, 6000);
+  if (!url && pegado.length < 40) return err('peticion', 'Pega un enlace o un trozo de texto (al menos una frase).', 400);
+  const ck = 'dm:' + (await huella(url || pegado)).slice(0, 40);
+  // lo ya desmontado en las últimas horas no gasta nada
+  const guardado = await kv.get(ck);
+  if (guardado) { ESPERA(sumar(kv, 'e:' + hoy() + ':desmonta_cache')); return new Response(JSON.stringify({ fin: JSON.parse(guardado), status: 200, cache: true }) + '\n', { status: 200, headers: { ...cors, 'content-type': 'application/x-ndjson; charset=utf-8' } }); }
+  // cupos: sin cuenta, tope global y por IP; con cuenta, una pregunta del día
+  let reembolso = null;
+  if (!rol) {
+    const ip = req.headers.get('CF-Connecting-IP') || 'x';
+    if (!(await suma('da:' + hoy() + ':' + ip, 1, DIA * 2, cfg.anon_ip)).ok) return err('cupo_anon', 'Ya has desmontado lo que se puede sin cuenta hoy. Crea tu cuenta gratis y sigues.', 429);
+    if (!(await suma('da:' + hoy(), 1, DIA * 2, cfg.anon_dia)).ok) { await suma('da:' + hoy() + ':' + ip, -1, DIA * 2); return err('cupo_anon', 'Hoy ya se han agotado los desmontajes sin cuenta. Crea tu cuenta gratis y sigues.', 429); }
+    reembolso = async () => { await suma('da:' + hoy() + ':' + ip, -1, DIA * 2); await suma('da:' + hoy(), -1, DIA * 2); };
+  } else if (rol !== 'maestro' && !sinCupo) {
+    const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
+    if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.`, 429);
+    reembolso = () => suma(claveCupo, -1, DIA * 2);
+  }
+  ESPERA(sumar(kv, 'e:' + hoy() + ':desmonta'));
+  const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+  const linea = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
+  ESPERA((async () => {
+    let st = 500, fin = { type: 'error', error: { message: 'No he podido desmontarlo.' } };
+    try {
+      linea({ e: 'lee', url });
+      const pag = url ? await leePagina(url) : { titulo: '', sitio: '', desc: '', img: '', texto: pegado };
+      const texto = (pag.texto || '').trim();
+      if (!texto && !pag.titulo) { st = 422; fin = { type: 'error', error: { type: 'sin_texto', message: 'No he podido leer esa página (puede tener muro de pago). Copia el párrafo que te interesa y pégalo aquí.' } }; throw 0; }
+      linea({ e: 'leido', titulo: pag.titulo, sitio: pag.sitio || (url ? new URL(url).hostname.replace(/^www\./, '') : ''), palabras: texto ? texto.split(/\s+/).length : 0 });
+      const prompt = `Una persona ha pegado esto que estaba leyendo${url ? ` (${url})` : ''}. Desmóntalo para que vea el asunto entero.
+${pag.titulo ? `Titular: «${pag.titulo}»\n` : ''}${pag.sitio ? `Medio: ${pag.sitio}\n` : ''}Texto:
+<<<
+${texto.slice(0, 6500)}
+>>>
+Busca en la web (fuentes oficiales y medios de distinta línea) para contrastar las afirmaciones principales. Reglas: neutral; nunca digas «falso», «miente» ni «bulo»: di «no dice» u «otra fuente da»; cita como mucho una frase literal por afirmación; solo instituciones, organizaciones o cargos públicos, nunca personas privadas; nunca inventes una URL. Devuelve:
+- «titulo_tema»: el asunto en máx. 6 palabras (no el titular).
+- «titular»: el titular de lo pegado (o uno breve si no tiene).
+- «frases»: 3–5 frases LITERALES del texto (copiadas tal cual, máx. 25 palabras), cada una con «tipo» (dato | opinion | afirmacion), «nota» (máx. 8 palabras: si coincide con otras fuentes, de quién es la opinión, si otra fuente da otra cifra) y «sec» (dice | nodice | voces | falta).
+- «dice»: 1–2 piezas con lo esencial que cuenta, cada una con «titulo» (máx. 10 palabras), «texto» (1–2 frases), «fuente» y «url».
+- «nodice»: 1–2 piezas con lo que la pieza no cuenta y otra fuente sí (contexto, otra cifra, el dato oficial), con «titulo», «texto», «fuente» y «url» reales.
+- «voces»: 1–2 piezas de quién lo ve distinto (otra parte implicada, con sus palabras y su fuente), con «titulo», «texto», «fuente» y «url». Si no hay partes enfrentadas, vacío.
+- «falta»: 2–3 preguntas de máx. 12 palabras sobre lo que aún no se sabe, concretas de ESTE asunto.
+- «andalso»: una pregunta de máx. 16 palabras que lo conecte con otro caso, época o lugar parecido.
+- «contradice»: 0–2 pares de piezas que chocan: «a» y «b» con la forma "nodice:0", "dice:1", "voces:0", y «porque» (máx. 10 palabras).
+- «foto»: 2–4 palabras para buscar la foto de un LUGAR u OBJETO relacionado (nunca personas).
+<json>{"titulo_tema":"","titular":"","frases":[{"cita":"","tipo":"","nota":"","sec":""}],"dice":[{"titulo":"","texto":"","fuente":"","url":""}],"nodice":[{"titulo":"","texto":"","fuente":"","url":""}],"voces":[{"titulo":"","texto":"","fuente":"","url":""}],"falta":[""],"andalso":"","contradice":[{"a":"","b":"","porque":""}],"foto":""}</json>`;
+      const r = await llamarIA({ model: MODELOS[0], max_tokens: 3500, system: SISTEMA_APP, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }] }, env, kv, cors, rol || 'anonimo', o => linea(o));
+      st = r.status; const d = JSON.parse(await r.text());
+      if (st >= 400 || d.type === 'error' || d.error) { fin = d; throw 0; }
+      const txt = (d.content || []).filter(x => x.type === 'text').map(x => x.text).join('');
+      const bl = bloqueJSON(txt); let o = null; try { o = JSON.parse(bl); } catch (e) {}
+      if (!o) { st = 502; fin = { type: 'error', error: { message: 'La respuesta no se ha podido leer. No te ha contado: prueba otra vez.' } }; throw 0; }
+      fin = { desmonte: o, pagina: { url, titulo: pag.titulo, sitio: pag.sitio || (url ? new URL(url).hostname.replace(/^www\./, '') : ''), img: pag.img || '', palabras: texto ? texto.split(/\s+/).length : 0, pegado: url ? '' : pegado.slice(0, 1200) } };
+      st = 200; await kv.put(ck, JSON.stringify(fin), { expirationTtl: 6 * 3600 });
+    } catch (e) { if (st < 400) st = 500; }
+    if (st >= 400 && reembolso) await reembolso();
+    await linea({ fin, status: st }); await w.close().catch(() => {});
+  })());
+  return new Response(readable, { status: 200, headers: { ...cors, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-cache, no-transform' } });
 }
