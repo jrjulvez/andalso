@@ -151,10 +151,9 @@ footer{padding:24px var(--lado) 40px;max-width:1240px;margin:0 auto;border-top:1
   .cab{grid-template-columns:minmax(0,1fr)}
   .barra .meta{display:none}
   .embudo{grid-template-columns:minmax(0,1fr) 92px;gap:0 12px}
-  .embudo .nom{grid-column:1/-1;border-bottom:0;padding:10px 0 2px}
-  .embudo .pista{padding-bottom:8px}
-  .embudo .val{padding-bottom:8px}
-  .cifra{padding-right:12px}.cifra+.cifra{padding-left:12px}
+  .embudo .nom{grid-column:1/-1;border-bottom:0;border-top:1px solid var(--rejilla);padding:10px 0 2px}
+  .embudo .pista,.embudo .val{border-bottom:0;padding-bottom:10px}
+  .cifra{padding-right:12px}.cifra+.cifra{padding-left:12px}.cifra:nth-child(odd){padding-left:0;border-left:0}
   .graf svg{height:130px}
 }
 </style>
