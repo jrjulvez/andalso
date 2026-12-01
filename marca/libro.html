@@ -101,12 +101,6 @@ section{padding:0 var(--lado);margin-top:96px}
 .gran-logo{display:flex;justify-content:center;padding:36px 0 20px;overflow:hidden}
 .constr{position:relative;display:inline-block;--t:clamp(64px,13vw,176px)}
 .constr .logo{--t:inherit;font-size:var(--t)}
-.cota{position:absolute;font:400 11.5px/1.2 var(--mono);color:var(--gris);white-space:nowrap}
-.cota::after{content:"";position:absolute;background:var(--gris)}
-.cota.alto{left:calc(50% + .13em);top:-.06em;height:calc(1.02em);font-size:11.5px}
-.guias{position:absolute;inset:0;pointer-events:none}
-.guias span{position:absolute;left:-12px;right:-12px;border-top:1px dashed #B8AFA2}
-.guias em{position:absolute;right:calc(100% + 18px);font:normal 400 11px/1 var(--mono);color:var(--gris);white-space:nowrap;transform:translateY(-50%)}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
 .tres>div{border-top:1px solid var(--filete);padding-top:12px}
 .demo{background:var(--hoja);border-top:1px solid var(--tinta);padding:20px 24px 24px 40px;margin-top:8px}
@@ -222,7 +216,7 @@ section{padding:0 var(--lado);margin-top:96px}
 .aviso b{display:block;font:400 21px/1.1 var(--tit);margin-bottom:4px}
 .aviso p{font:400 14.5px/1.4 var(--serif);margin:0 0 8px;color:var(--tinta-2)}
 .aviso .mono{font-size:11.5px}
-.aviso.dos{top:auto;bottom:12px}
+.aviso.abajo{top:auto;bottom:12px}
 .correo{width:min(600px,100%);background:var(--papel);border:1px solid var(--filete)}
 .correo .meta{background:var(--hoja);border-bottom:1px solid var(--filete);padding:10px 22px;font:400 13px/1.6 var(--sans);color:var(--gris)}
 .correo .meta b{color:var(--tinta)}
@@ -290,6 +284,9 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
   .aviso{position:static;width:auto;margin-top:12px}
   .chrome .pag{height:auto}
   .redes img{max-width:100%}
+  .app-barra .b{gap:14px;padding:0 14px}
+  .app-barra .b>span:nth-child(2),.app-barra .b>span:nth-child(3),.app-barra .b .mono{display:none}
+  .app-barra .c h4{font-size:32px}
 }
 </style>
 </head>
@@ -329,12 +326,6 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
   <div class="cab-sec"><span class="n">1</span><div><h2 class="sec">La raya del lector</h2><p class="dek">El nombre ya es la promesa: <em>y también</em>. Todo lo que te llega es una parte, y and also es donde añades el resto. Quien lee con lápiz hace una raya en el margen cuando algo le importa. Esa raya es nuestro signo.</p></div></div>
   <div class="gran-logo">
     <span class="constr"><span class="logo">and<i></i>also</span>
-      <span class="guias" aria-hidden="true">
-        <span style="top:calc(1em - .80em)"><em>ascendente</em></span>
-        <span style="top:calc(1em - .52em)"><em>altura de x</em></span>
-        <span style="top:1em"><em>línea base</em></span>
-        <span style="top:calc(1em + .22em)"><em>descendente</em></span>
-      </span>
     </span>
   </div>
   <p class="mono" style="text-align:center;margin-bottom:40px">La raya cruza la línea entera: <b>1,02 em</b> de alto · <b>0,06 em</b> de grueso · <b>0,15 em</b> de aire a cada lado · verde botella <b>#1F4D3A</b></p>
@@ -608,7 +599,7 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
       <div class="chrome">
         <div class="tb"><span class="url">ree.es/es/sala-de-prensa/informe-incidente</span><span class="ic"><img src="aplicaciones/extension-32.png" alt=""></span></div>
         <div class="pag"><div class="lin" style="width:50%"></div><div class="lin"></div><div class="lin" style="width:80%"></div>
-          <div class="aviso dos"><b>Esto conecta con tu tema</b><p><em>El apagón del 28 de abril</em>, apartado «Por qué pasó».</p><span class="acc" style="display:flex;gap:14px;align-items:center"><a class="enl" href="#aplicaciones">Llevarlo →</a><a class="enl suave" href="#aplicaciones">Ahora no</a></span></div>
+          <div class="aviso abajo"><b>Esto conecta con tu tema</b><p><em>El apagón del 28 de abril</em>, apartado «Por qué pasó».</p><span class="acc" style="display:flex;gap:14px;align-items:center"><a class="enl" href="#aplicaciones">Llevarlo →</a><a class="enl suave" href="#aplicaciones">Ahora no</a></span></div>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const RAIZ = path.resolve(__dirname, '../..');
-const BASE = 'http://localhost:8791/';
+const BASE = process.env.BASE || 'http://localhost:8791/';
 (async () => {
   const que = process.argv[2] || 'todo';
   const b = await chromium.launch();
@@ -23,6 +23,7 @@ const BASE = 'http://localhost:8791/';
       await p.emulateMedia({ reducedMotion: 'reduce' });
       await p.goto(BASE + 'marca/libro.html'); await p.waitForTimeout(900);
       await p.screenshot({ path: path.join(RAIZ, `marca/capturas/libro-${nombre}-portada.png`) });
+      await p.addStyleTag({ content: '.barra{position:static!important}' });
       for (const s of await p.$$eval('section[id]', els => els.map(e => e.id))) {
         await p.locator('#' + s).scrollIntoViewIfNeeded(); await p.waitForTimeout(150);
         await p.locator('#' + s).screenshot({ path: path.join(RAIZ, `marca/capturas/libro-${nombre}-${s}.png`) });
