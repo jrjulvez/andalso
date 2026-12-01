@@ -47,6 +47,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Maquetas y documentación: `mesa/diseno/` (DISENO.md, DASH.md, alternativas.html, dash.html, portada.html, tema.html).
 - **Marca (30-11-2026)**: el oficio de NYT / El Confidencial como suelo (jerarquía, densidad, rigor), pero con carácter «una gota más underground: un pijo que va de cultureta en Malasaña». Revista cultural independiente de Madrid, culta sin ser académica, humor seco, seguro de su gusto. **Referencia principal: Jot Down** (confianza en el texto largo, titulares grandes y elegantes, mucho aire, casi blanco y negro, fotografía protagonista con criterio), sin copiar su marca. Nada corporativo ni «startup». Sin tópicos indie de plantilla (grano, collages, stickers, máquina de escribir, neón).
 - **Portada fija (30-11-2026)**: el lienzo de islas móviles de la portada no funciona; la portada será una maquetación fija de revista. Lo espacial (mover y componer piezas en un lienzo) vive solo en los paneles del tema, que lleva el agente de paneles (`.claude/agents/paneles.md`).
+- **Logotipo (01-12-2026)**: camino C «Dos voces»: «and» en Gloock, la raya verde y «also» en Newsreader cursiva (ver `marca/`).
 - Rediseño en curso: base de estructura **A · Edición** (`mesa/diseno/rediseno/edicion/`); B (Hilo) y C (Sala) descartadas por parecer «hechas por IA». Normas: contenido a todo el ancho y hacia abajo, sin columnas fijas; chat y bolsillo como capas que se cierran; paneles Conexiones, Tiempo y Causa se mantienen.
 - Lo que el fundador ha rechazado: estética de corcho/chinchetas, colores chillones (flúor, rojo saturado), diseño plano o «achatado», todo lo que huela a hecho con IA, paneles que no se puedan tocar ni ampliar, empezar por la visualización en vez de por componer.
 
@@ -54,6 +55,15 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Servidor local: `python3 -m http.server 8767` desde la raíz del repo y abrir `http://localhost:8767/mesa/`.
 - Pruebas con Playwright en `herramientas/pruebas/` (simulan la API con `page.route` sobre `https://api.andalso.news/` y Commons). Útiles: `vej.js` (tema de ejemplo y vistas), `vdrag.js` (arrastres), `vpinch.js` (pellizco táctil por CDP), `int*.js` (integración de paneles), `vc.js` (enlace de invitación). Ajusta las rutas de capturas si hace falta.
 - Probar siempre escritorio (1440x900) y móvil (390x844 con hasTouch) y revisar las capturas.
+
+## Equipo de agentes (`.claude/agents/`)
+- **finanzas** (CFO): ingresos, costes, consumo, márgenes y caja; puerta de todo gasto. Solo el fundador está por encima.
+- **marca** (CMO): plataforma, voz, identidad y marca en el producto; revisa el trabajo de los demás. De él depende **comunidad** (redes, publicidad, SEO, cuadros de mando de uso).
+- **negocio**: mercado, modelo de ingresos, precios, alianzas y hoja de ruta para cobrar.
+- **tecnologia** (CTO/CIO): infraestructura, modelos, búsqueda, calidad de resultados, rendimiento, seguridad y entorno; evalúa y propone mejoras.
+- **creativo** (independiente, responde al fundador): ideas y pruebas para mejorar el enganche con el público; puede llevar la contraria al resto.
+- **disenador-web** y **paneles**: acabado visual y paneles del tema.
+- Política de gasto vigente: 0 € adicionales a los 100 USD de créditos de AWS; Anthropic de pago a 0 para todos; Tavily en su plan gratuito.
 
 ## Normas de trabajo
 - Nunca pegar claves, tokens ni el código maestro en el chat ni en el repo (el repo es público). Los secretos están en Cloudflare (ANTHROPIC_API_KEY, BEDROCK_API_KEY, TAVILY_API_KEY).

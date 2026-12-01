@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuadro financiero · and also</title>
+<style>
+/* Identidad de Edición v2 (mesa/diseno/rediseno/edicion2/estilo.css), copiada para que la página sea autocontenida */
+@font-face{font-family:'Gloock';src:url(../../mesa/diseno/rediseno/fuentes/gloock-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../mesa/diseno/fuentes/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../../mesa/diseno/fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(../../mesa/diseno/rediseno/fuentes/spline-sans-mono-normal-300-700.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  color-scheme:light;
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--almagre:#1F4D3A;
+  --barra-dato:#3B3732;
+  /* semáforo: tonos apagados, nunca flúor */
+  --ok:#2E6A4C;--ok-f:#E3ECE5;--am:#8A6A12;--am-f:#F1E8CF;--na:#A4561F;--na-f:#F3E1D2;--ro:#9A3426;--ro-f:#F2DAD4;--sd:#665F57;--sd-f:#E7E2D8;
+  --tit:'Gloock',Georgia,serif;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+  --lado:clamp(16px,3.6vw,52px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;min-height:56px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.logo{display:inline-flex;align-items:baseline;font:400 25px/1 var(--tit);color:var(--tinta);white-space:nowrap;text-decoration:none}
+.logo .raya{display:inline-block;width:3px;height:.72em;background:var(--almagre);margin:0 .13em 0 .17em;transform:translateY(.03em)}
+.barra .que{font:500 12.5px/1 var(--mono);color:var(--gris)}
+.barra .sp{flex:1}
+.barra .estado{font:400 12.5px/1.3 var(--mono);color:var(--gris);text-align:right}
+main{padding:0 var(--lado) 72px;max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,62px)/1.02 var(--tit);margin:40px 0 8px;letter-spacing:-.01em}
+.dek{font:400 19px/1.45 var(--serif);color:var(--tinta-2);margin:0 0 24px;max-width:62ch}
+.rot{font:500 12.5px/1.2 var(--mono);color:var(--tinta);margin:0}
+.meta{font:400 12.5px/1.45 var(--mono);color:var(--gris)}
+.seccion{border-top:1px solid var(--tinta);padding-top:10px;margin-top:44px}
+.seccion>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seccion h2{font:400 26px/1.1 var(--tit);margin:0}
+
+/* acceso */
+.acceso{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 16px;align-items:end;border-bottom:1px solid var(--tinta);padding-bottom:12px;max-width:760px}
+.acceso label{grid-column:1/-1;font:500 12.5px var(--mono);color:var(--gris)}
+.acceso input[type=password]{border:0;outline:0;background:none;font:italic 400 24px/1.25 var(--serif);padding:4px 0;min-width:0;width:100%}
+.acceso input::placeholder{color:#8D857A}
+.acceso .para{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font:400 12.5px var(--mono);color:var(--gris)}
+.acceso .para label{grid-column:auto;display:inline-flex;gap:6px;align-items:center;font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;background:var(--almagre);color:var(--papel);border:0;border-radius:2px;font:650 14px/1 var(--sans);white-space:nowrap}
+.btn:hover{background:#163A2B}
+.acc{border:0;background:none;padding:0 0 1px;border-bottom:1px solid var(--tinta);font:600 14px/1.3 var(--sans);color:var(--tinta);white-space:nowrap}
+.acc:hover{color:var(--almagre);border-color:var(--almagre)}
+.acc.suave{font:400 12.5px var(--mono);color:var(--gris);border-color:var(--filete)}
+.error{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--ro);background:var(--ro-f);font:400 14px/1.45 var(--sans);max-width:760px}
+.demo{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--tinta);color:var(--papel);font:500 11.5px/1.5 var(--mono)}
+[hidden]{display:none!important}
+
+/* semáforo */
+.semaforo{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;border-top:1px solid var(--filete)}
+.luz{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px 16px 0;border-bottom:1px solid var(--filete)}
+.luz .ic{grid-row:1/4;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--sans);color:#fff;margin-top:2px}
+.luz .nom{font:600 15px/1.3 var(--sans)}
+.luz .val{font:500 13px/1.4 var(--mono);color:var(--tinta-2)}
+.luz .est{font:400 12.5px/1.4 var(--mono)}
+.v-ok .ic{background:var(--ok)}.v-ok .est{color:var(--ok)}
+.v-am .ic{background:var(--am)}.v-am .est{color:var(--am)}
+.v-na .ic{background:var(--na)}.v-na .est{color:var(--na)}
+.v-ro .ic{background:var(--ro)}.v-ro .est{color:var(--ro)}
+.v-sd .ic{background:var(--sd)}.v-sd .est{color:var(--sd)}
+.medidor{grid-column:2;height:6px;background:var(--filete);border-radius:3px;overflow:hidden;margin-top:6px}
+.medidor i{display:block;height:100%;border-radius:3px;background:var(--tinta-2)}
+
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 32px}
+.cifra .n{font:400 clamp(34px,4vw,46px)/1 var(--tit);letter-spacing:-.01em;margin:6px 0 6px}
+.cifra .n small{font:400 .45em var(--mono);color:var(--gris);letter-spacing:0;margin-left:4px}
+.cifra p{margin:0}
+
+/* gráfico */
+.grafico{position:relative;background:var(--hoja);border:1px solid var(--filete);padding:16px 12px 8px 12px}
+.grafico svg{display:block;max-width:100%;overflow:visible}
+.grafico .eje{font:400 11px var(--mono);fill:var(--gris)}
+.grafico .rej{stroke:var(--filete);stroke-width:1}
+.grafico .ref{stroke:var(--tinta);stroke-width:1;stroke-dasharray:4 4}
+.grafico .bar{fill:var(--barra-dato)}
+.grafico .hoy{fill:var(--almagre)}
+.grafico .hit{fill:transparent}
+.grafico .hit:hover+.bar,.grafico g.on .bar{fill:var(--tinta)}
+.tip{position:absolute;pointer-events:none;background:var(--tinta);color:var(--papel);font:400 12px/1.5 var(--mono);padding:8px 10px;border-radius:2px;white-space:nowrap;transform:translateX(-50%);z-index:3}
+.tip b{font-weight:600}
+
+/* tabla */
+.tabla-env{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font:400 13px/1.4 var(--mono)}
+th{font:500 12px var(--mono);color:var(--gris);text-align:right;padding:6px 10px;border-bottom:1px solid var(--tinta);white-space:nowrap}
+td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--filete);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+
+/* avisos y supuestos */
+.avisos{list-style:none;margin:0;padding:0;max-width:80ch}
+.avisos li{padding:10px 0 10px 16px;border-bottom:1px solid var(--filete);position:relative;font:400 17px/1.5 var(--serif)}
+.avisos li::before{content:"";position:absolute;left:0;top:.95em;width:6px;height:6px;border-radius:50%;background:var(--gris)}
+.avisos li.ro::before{background:var(--ro)}.avisos li.na::before{background:var(--na)}.avisos li.am::before{background:var(--am)}.avisos li.ok::before{background:var(--ok)}
+.conf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 32px}
+.conf div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--filete);font:400 13px var(--mono)}
+.conf div span:first-child{color:var(--gris)}
+.notas{font:400 15px/1.55 var(--serif);color:var(--tinta-2);max-width:80ch}
+.notas li{margin:4px 0}
+.vacio{font:italic 400 19px/1.5 var(--serif);color:var(--gris);margin:24px 0}
+@media (max-width:640px){
+  .barra .que{display:none}
+  h1{margin-top:28px}
+  .acceso{grid-template-columns:1fr auto}
+  .acceso .acc.suave{grid-column:1/-1;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../" aria-label="and also">and<span class="raya"></span>also</a>
+  <span class="que">Cuadro financiero</span>
+  <span class="sp"></span>
+  <span class="estado" id="estado">Sin leer</span>
+</header>
+<main>
+  <h1>Cómo va el dinero</h1>
+  <p class="dek">Créditos de AWS, búsquedas de Tavily, preguntas y pista, leídos del intermediario con tu código maestro. El código se queda solo en este navegador.</p>
+
+  <form class="acceso" id="acceso" autocomplete="off">
+    <label for="codigo">Código maestro</label>
+    <input type="password" id="codigo" placeholder="Escribe el código maestro" autocomplete="off" spellcheck="false">
+    <button class="btn" type="submit">Leer</button>
+    <button class="acc suave" type="button" id="verDemo">Ver con datos de ejemplo</button>
+    <div class="para">
+      <label><input type="checkbox" id="recordar"> Recordar en este navegador</label>
+      <button class="acc suave" type="button" id="olvidar" hidden>Olvidar el código</button>
+    </div>
+  </form>
+  <div class="error" id="error" hidden></div>
+
+  <div id="vacio" class="vacio">Escribe el código y pulsa «Leer». Para ver cómo queda sin código, usa los datos de ejemplo.</div>
+
+  <div id="cuadro" hidden>
+    <section class="seccion">
+      <header><h2>Semáforo <span class="demo" id="marcaDemo" hidden>Datos de ejemplo</span></h2><span class="meta" id="leido"></span></header>
+      <div class="semaforo" id="semaforo"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Las cifras</h2><span class="meta">USD · estimación del intermediario</span></header>
+      <div class="cifras" id="cifras"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Llamadas a la IA por día</h2><span class="meta" id="graficoMeta">Últimos 14 días · todas las cuentas</span></header>
+      <div class="grafico" id="grafico"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Avisos</h2><span class="meta">Umbrales: amarillo 50 %, naranja 80 %, rojo 95 %</span></header>
+      <ul class="avisos" id="avisos"></ul>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Día a día</h2><button class="acc suave" type="button" id="csv">Descargar CSV</button></header>
+      <div class="tabla-env"><table id="tabla"></table></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Configuración vigente</h2><span class="meta">Se cambia con POST /cfg; esta página solo lee</span></header>
+      <div class="conf" id="conf"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Cómo se calcula</h2></header>
+      <ul class="notas">
+        <li><b>Gasto de AWS</b>: lo que suma el intermediario con los tokens de cada respuesta de Bedrock a 3/15 USD (Sonnet 4.6) y 1/5 USD (Haiku 4.5) por millón. Puede quedarse corto hasta un 10 % (recargo regional) y no cuenta <code>/diag</code>: cuádralo cada semana con AWS Billing → Credits.</li>
+        <li><b>Coste por llamada</b>: gasto de AWS ÷ llamadas a Bedrock de los últimos 14 días. Sin llamadas, 0,05 USD (estimación de <code>finanzas/UNITARIA.md</code>).</li>
+        <li><b>Ritmo</b>: si este navegador tiene dos lecturas separadas por más de 12 horas, la diferencia real de gasto entre ellas; si no, la media de llamadas a Bedrock de los últimos 7 días completos × coste por llamada.</li>
+        <li><b>Pista</b>: lo que queda hasta el tope prudente de 90 USD ÷ ritmo. El plan gratuito de AWS caduca hacia el 28-05-2027 (seis meses desde el alta; confírmalo en AWS).</li>
+        <li><b>Tavily</b>: el intermediario pasa de búsqueda avanzada a básica en 700 créditos y para en 1.000. El contador se reinicia el día 1 de cada mes (UTC).</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const API = 'https://api.andalso.news';
+  const TOPE_PRUDENTE = 90, COSTE_DEF = 0.05, TAVILY_MES = 1000, TAVILY_BASICO = 700;
+  const FIN_PLAN_AWS = '2027-05-28'; // seis meses desde el alta (28-11-2026): confirmar en AWS
+  const K_COD = 'aa_cfo_codigo', K_LECT = 'aa_cfo_lecturas';
+  const $ = id => document.getElementById(id);
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const usd = (n, d = 2) => (Number.isFinite(n) ? n : 0).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const ent = n => Math.round(Number(n) || 0).toLocaleString('es-ES');
+  const fechaLarga = d => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+  const diaCorto = s => { const [a, m, d] = s.split('-'); return d + '/' + m; };
+  const DIA_MS = 864e5;
+
+  // ---------- estado del formulario ----------
+  const guardado = ls.get(K_COD);
+  if (guardado) { $('codigo').value = guardado; $('recordar').checked = true; $('olvidar').hidden = false; }
+  $('olvidar').onclick = () => { ls.del(K_COD); $('codigo').value = ''; $('recordar').checked = false; $('olvidar').hidden = true; };
+  $('acceso').onsubmit = e => { e.preventDefault(); leer(); };
+  $('verDemo').onclick = () => pinta(datosEjemplo(), true);
+
+  async function leer() {
+    const cod = $('codigo').value.trim();
+    $('error').hidden = true;
+    if (!cod) return fallo('Escribe el código maestro.');
+    if ($('recordar').checked) { ls.set(K_COD, cod); $('olvidar').hidden = false; } else ls.del(K_COD);
+    $('estado').textContent = 'Leyendo…';
+    try {
+      const pide = async ruta => {
+        const r = await fetch(API + ruta, { headers: { 'x-andalso-codigo': cod }, cache: 'no-store' });
+        let d = null; try { d = await r.json(); } catch (e) {}
+        if (!r.ok) throw new Error((d && d.error && d.error.message) || ('El intermediario respondió ' + r.status));
+        return d;
+      };
+      const [cfg, stats] = await Promise.all([pide('/cfg'), pide('/stats')]);
+      guardaLectura(cfg);
+      pinta({ cfg, stats, cuando: new Date() }, false);
+    } catch (e) {
+      $('estado').textContent = 'Sin leer';
+      fallo(e.message === 'Failed to fetch' ? 'No se ha podido conectar con api.andalso.news. Esta página tiene que abrirse desde andalso.news.' : e.message);
+    }
+  }
+  function fallo(m) { $('error').textContent = m; $('error').hidden = false; }
+
+  // lecturas guardadas en este navegador para medir el ritmo real (solo cifras, nunca el código)
+  function lecturas() { try { return JSON.parse(ls.get(K_LECT) || '[]'); } catch (e) { return []; } }
+  function guardaLectura(cfg) {
+    const l = lecturas(), t = Date.now();
+    const ult = l[l.length - 1];
+    if (!ult || t - ult.t > 3600e3) l.push({ t, aws: Number(cfg.gastado_aws) || 0, tav: Number(cfg.tavily_mes) || 0 });
+    ls.set(K_LECT, JSON.stringify(l.slice(-120)));
+  }
+
+  // ---------- cálculo ----------
+  function calcula({ cfg, stats, cuando }, demo) {
+    const dias = (stats && stats.dias || []).slice().sort((a, b) => a.dia.localeCompare(b.dia)); // del más antiguo a hoy
+    const hoy = dias[dias.length - 1] || {};
+    const sum = (arr, k) => arr.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+    const bedrock14 = sum(dias, 'bedrock');
+    const gastado = Number(cfg.gastado_aws) || 0, presAws = Number(cfg.presupuesto_aws) || 100;
+    const costeLlamada = bedrock14 > 0 && gastado > 0 ? gastado / bedrock14 : COSTE_DEF;
+    const completos = dias.slice(-8, -1); // 7 días completos antes de hoy
+    const mediaLlamadas = completos.length ? sum(completos, 'bedrock') / completos.length : 0;
+    let ritmo = mediaLlamadas * costeLlamada, origenRitmo = 'media de 7 días × coste por llamada';
+    if (!demo) {
+      const l = lecturas();
+      if (l.length >= 2) {
+        const a = l.find(x => l[l.length - 1].t - x.t <= 14 * DIA_MS) || l[0], b = l[l.length - 1], dt = (b.t - a.t) / DIA_MS;
+        if (dt >= 0.5 && b.aws >= a.aws) { ritmo = (b.aws - a.aws) / dt; origenRitmo = 'lecturas reales de este navegador (' + dt.toFixed(1).replace('.', ',') + ' días)'; }
+      }
+    }
+    const tope = Math.min(TOPE_PRUDENTE, presAws);
+    const queda = Math.max(0, tope - gastado);
+    const pista = ritmo > 0 ? queda / ritmo : Infinity;
+    const finPista = Number.isFinite(pista) ? new Date(cuando.getTime() + pista * DIA_MS) : null;
+    const finPlan = new Date(FIN_PLAN_AWS + 'T00:00:00Z');
+    const diasPlan = (finPlan - cuando) / DIA_MS;
+    // Tavily: proyección del mes con el ritmo del mes
+    const tav = Number(cfg.tavily_mes) || 0;
+    const diaMes = cuando.getUTCDate() - 1 + cuando.getUTCHours() / 24;
+    const tavDia = diaMes >= 1 ? tav / diaMes : 0; // el primer día no da para proyectar
+    const finMes = new Date(Date.UTC(cuando.getUTCFullYear(), cuando.getUTCMonth() + 1, 1));
+    const tavFin = tavDia > 0 && tav < TAVILY_MES ? new Date(cuando.getTime() + (TAVILY_MES - tav) / tavDia * DIA_MS) : null;
+    const llamHoy = Number(hoy.llamada) || 0;
+    return { dias, hoy, cfg, gastado, presAws, costeLlamada, bedrock14, mediaLlamadas, ritmo, origenRitmo, tope, queda, pista, finPista, finPlan, diasPlan, tav, tavDia, tavFin, finMes, llamHoy };
+  }
+
+  const nivel = p => p >= .95 ? 'ro' : p >= .8 ? 'na' : p >= .5 ? 'am' : 'ok';
+  const NOMBRE = { ok: 'Verde', am: 'Amarillo', na: 'Naranja', ro: 'Rojo', sd: 'Sin dato' };
+  const ICONO = { ok: '✓', am: '!', na: '!', ro: '×', sd: '–' };
+
+  // ---------- pintado ----------
+  function pinta(datos, demo) {
+    const c = calcula(datos, demo);
+    $('vacio').hidden = true; $('cuadro').hidden = false; $('error').hidden = true;
+    $('marcaDemo').hidden = !demo;
+    $('estado').innerHTML = (demo ? 'Ejemplo · ' : 'Leído · ') + esc(datos.cuando.toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+    $('leido').textContent = demo ? 'Cifras inventadas para ver el cuadro' : 'Leído de /cfg y /stats';
+
+    // semáforo
+    const luces = [];
+    const pAws = c.gastado / c.presAws;
+    luces.push({ n: 'Créditos de AWS', v: usd(c.gastado) + ' de ' + usd(c.presAws, 0) + ' USD', p: pAws, k: nivel(pAws) });
+    const kP = !Number.isFinite(c.pista) ? 'ok' : c.pista < 7 ? 'ro' : c.pista < 30 ? 'na' : c.pista < 60 ? 'am' : 'ok';
+    luces.push({ n: 'Pista de los créditos', v: Number.isFinite(c.pista) ? Math.floor(c.pista) + ' días · hasta ' + fechaLarga(c.finPista) : 'sin gasto reciente', k: kP });
+    const kPlan = c.diasPlan < 7 ? 'ro' : c.diasPlan < 28 ? 'na' : c.diasPlan < 90 ? 'am' : 'ok';
+    luces.push({ n: 'Plan gratuito de AWS', v: 'caduca hacia el ' + fechaLarga(c.finPlan) + ' (' + Math.max(0, Math.floor(c.diasPlan)) + ' días)', k: kPlan });
+    const pTav = c.tav / TAVILY_MES;
+    luces.push({ n: 'Tavily este mes', v: ent(c.tav) + ' de ' + ent(TAVILY_MES) + ' créditos' + (c.tav >= TAVILY_BASICO ? ' · ya en básica' : ''), p: pTav, k: nivel(pTav) });
+    const pHoy = c.llamHoy / (Number(c.cfg.cupo_cuentas_dia) || 300);
+    luces.push({ n: 'Llamadas de hoy', v: ent(c.llamHoy) + ' de ' + ent(c.cfg.cupo_cuentas_dia) + ' (tope de cuentas)', p: pHoy, k: nivel(pHoy) });
+    const gm = Number(c.cfg.gastado_mes) || 0, pm = Number(c.cfg.presupuesto) || 0;
+    luces.push({ n: 'API de pago de Anthropic', v: usd(gm) + ' USD este mes · tope ' + usd(pm, 0), k: gm > 0 && pm === 0 ? 'ro' : pm > 0 ? nivel(gm / pm) : 'ok' });
+    $('semaforo').innerHTML = luces.map(l => `<div class="luz v-${l.k}" role="group" aria-label="${esc(l.n)}: ${NOMBRE[l.k]}">
+      <span class="ic" aria-hidden="true">${ICONO[l.k]}</span>
+      <span class="nom">${esc(l.n)}</span>
+      <span class="val num">${esc(l.v)}</span>
+      <span class="est">${NOMBRE[l.k]}${l.p != null ? ' · ' + Math.round(l.p * 100) + ' %' : ''}</span>
+      ${l.p != null ? `<span class="medidor" aria-hidden="true"><i style="width:${Math.min(100, l.p * 100).toFixed(1)}%"></i></span>` : ''}
+    </div>`).join('');
+
+    // cifras
+    const cifras = [
+      ['Gastado en AWS', usd(c.gastado), 'USD', 'de ' + usd(c.presAws, 0) + ' USD de créditos'],
+      ['Queda hasta el tope prudente', usd(c.queda), 'USD', 'tope prudente: ' + usd(c.tope, 0) + ' USD'],
+      ['Coste por llamada', usd(c.costeLlamada, 3), 'USD', c.bedrock14 ? 'sobre ' + ent(c.bedrock14) + ' llamadas a Bedrock en 14 días' : 'estimación (aún sin llamadas)'],
+      ['Ritmo de gasto', usd(c.ritmo), 'USD/día', c.origenRitmo],
+      ['Coste estimado hoy', usd((Number(c.hoy.bedrock) || 0) * c.costeLlamada), 'USD', ent(c.hoy.bedrock) + ' llamadas a Bedrock hoy'],
+      ['Tavily: quedan', ent(Math.max(0, TAVILY_MES - c.tav)), 'créditos', c.tavFin && c.tavFin < c.finMes ? 'al ritmo del mes se acaban el ' + fechaLarga(c.tavFin) : 'llegan a fin de mes al ritmo actual'],
+    ];
+    $('cifras').innerHTML = cifras.map(([t, n, u, s]) => `<div class="cifra"><p class="rot">${esc(t)}</p><p class="n num">${esc(n)}<small>${esc(u)}</small></p><p class="meta">${esc(s)}</p></div>`).join('');
+
+    pintaGrafico(c);
+    pintaTabla(c);
+    pintaAvisos(c);
+    const cf = c.cfg, si = b => b ? 'sí' : 'no';
+    $('conf').innerHTML = [
+      ['Cuentas abiertas', si(cf.cuentas)], ['Invitados', si(cf.invitados)], ['Preguntas desde enlaces', si(cf.receptor)],
+      ['Cupo por cuenta y día', ent(cf.cupo_cuenta)], ['Tope diario de cuentas', ent(cf.cupo_cuentas_dia)],
+      ['Tope de AWS (total)', usd(cf.presupuesto_aws, 0) + ' USD'], ['Tope de Anthropic (mes)', usd(cf.presupuesto, 0) + ' USD']
+    ].map(([a, b]) => `<div><span>${esc(a)}</span><span class="num">${esc(b)}</span></div>`).join('');
+    window.__cuadro = c; // para las pruebas
+    window.__ultimo = c;
+  }
+
+  let tRes = 0;
+  addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (window.__ultimo && !$('cuadro').hidden) pintaGrafico(window.__ultimo); }, 150); });
+  function pintaGrafico(c) {
+    const d = c.dias, cupo = Number(c.cfg.cupo_cuentas_dia) || 300;
+    const caja = $('grafico');
+    if (!d.length) { caja.innerHTML = '<p class="vacio">Sin datos de días.</p>'; return; }
+    const W = Math.max(300, caja.clientWidth - 24), H = innerWidth < 640 ? 200 : 240, mi = 36, md = 8, ms = 12, mb = 26;
+    const max = Math.max(10, ...d.map(x => Number(x.llamada) || 0));
+    const top = Math.ceil(max * 1.15 / 10) * 10;
+    const y = v => ms + (H - ms - mb) * (1 - v / top);
+    const paso = (W - mi - md) / d.length, ancho = Math.max(6, Math.min(40, paso * .62));
+    const marcas = [0, top / 2, top].map(v => Math.round(v));
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Llamadas a la IA por día en los últimos ${d.length} días">`;
+    marcas.forEach(v => { s += `<line class="rej" x1="${mi}" x2="${W - md}" y1="${y(v)}" y2="${y(v)}"/><text class="eje" x="${mi - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+    if (cupo <= top) s += `<line class="ref" x1="${mi}" x2="${W - md}" y1="${y(cupo)}" y2="${y(cupo)}"/><text class="eje" x="${W - md}" y="${y(cupo) - 6}" text-anchor="end">tope ${cupo}</text>`;
+    d.forEach((x, i) => {
+      const v = Number(x.llamada) || 0, cx = mi + paso * i + paso / 2, h = Math.max(0, y(0) - y(v));
+      const r = Math.min(4, ancho / 2, h);
+      const x0 = cx - ancho / 2, y0 = y(v), y1 = y(0);
+      // barra con extremo de datos redondeado y base recta
+      const path = h > 0 ? `M${x0},${y1} V${y0 + r} Q${x0},${y0} ${x0 + r},${y0} H${x0 + ancho - r} Q${x0 + ancho},${y0} ${x0 + ancho},${y0 + r} V${y1} Z` : '';
+      s += `<g data-i="${i}"><rect class="hit" x="${cx - paso / 2}" y="${ms}" width="${paso}" height="${H - ms - mb}"/>${path ? `<path class="bar${i === d.length - 1 ? ' hoy' : ''}" d="${path}"/>` : ''}`;
+      if ((d.length - 1 - i) % (W < 600 ? 4 : 2) === 0 || i === d.length - 1) s += `<text class="eje" x="${cx}" y="${H - 6}" text-anchor="middle">${i === d.length - 1 ? 'hoy' : diaCorto(x.dia)}</text>`;
+      s += '</g>';
+    });
+    s += '</svg><div class="tip" hidden></div>';
+    caja.innerHTML = s;
+    const tip = caja.querySelector('.tip'), svg = caja.querySelector('svg');
+    const muestra = g => {
+      caja.querySelectorAll('g.on').forEach(x => x.classList.remove('on'));
+      if (!g) { tip.hidden = true; return; }
+      g.classList.add('on');
+      const x = d[+g.dataset.i], rc = g.querySelector('.hit').getBoundingClientRect(), rb = caja.getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(x.dia)}</b><br>${ent(x.llamada)} llamadas · ${ent(x.bedrock)} a Bedrock<br>fallos: ${ent(x.bedrock_fallo)} · altas: ${ent(x.alta)}<br>≈ ${usd((Number(x.bedrock) || 0) * c.costeLlamada)} USD`;
+      tip.hidden = false;
+      const m = tip.offsetWidth / 2 + 6, izq = Math.min(Math.max(rc.left - rb.left + rc.width / 2, m), rb.width - m);
+      tip.style.left = izq + 'px'; tip.style.top = '8px';
+    };
+    svg.addEventListener('pointermove', e => muestra(e.target.closest('g[data-i]')));
+    svg.addEventListener('pointerleave', () => muestra(null));
+    $('graficoMeta').textContent = `Últimos ${d.length} días · todas las cuentas · media de 7 días: ${usd(c.mediaLlamadas, 1)} a Bedrock`;
+  }
+
+  function filas(c) {
+    return c.dias.slice().reverse().map(x => ({ dia: x.dia, llamadas: +x.llamada || 0, bedrock: +x.bedrock || 0, fallos: +x.bedrock_fallo || 0, topes: +x.tope || 0, altas: +x.alta || 0, preguntas: +x.pregunta || 0, coste: (+x.bedrock || 0) * c.costeLlamada }));
+  }
+  function pintaTabla(c) {
+    const f = filas(c);
+    $('tabla').innerHTML = '<thead><tr><th>Día</th><th>Llamadas</th><th>Bedrock</th><th>Fallos</th><th>Topes</th><th>Altas</th><th>Coste est.</th></tr></thead><tbody>' +
+      f.map(x => `<tr><td>${esc(x.dia)}</td><td class="num">${ent(x.llamadas)}</td><td class="num">${ent(x.bedrock)}</td><td class="num">${ent(x.fallos)}</td><td class="num">${ent(x.topes)}</td><td class="num">${ent(x.altas)}</td><td class="num">${usd(x.coste)}</td></tr>`).join('') + '</tbody>';
+    $('csv').onclick = () => {
+      const txt = 'dia,llamadas,bedrock,fallos,topes,altas,preguntas,coste_est_usd\n' + f.map(x => [x.dia, x.llamadas, x.bedrock, x.fallos, x.topes, x.altas, x.preguntas, x.coste.toFixed(3)].join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = 'andalso-dias.csv'; a.click();
+    };
+  }
+
+  function pintaAvisos(c) {
+    const av = [];
+    const pAws = c.gastado / c.presAws;
+    if (pAws >= .95) av.push(['ro', `Créditos de AWS al ${Math.round(pAws * 100)} %. Cierra las altas (cuentas: false) y decide qué pasa después: si se gastan todos, el plan gratuito de AWS caduca.`]);
+    else if (pAws >= .8) av.push(['na', `Créditos de AWS al ${Math.round(pAws * 100)} %. Baja el tope diario de cuentas y lleva la decisión al fundador.`]);
+    else if (pAws >= .5) av.push(['am', `Se ha gastado la mitad de los créditos de AWS (${usd(c.gastado)} USD).`]);
+    if (c.presAws > TOPE_PRUDENTE) av.push(['am', `El tope de AWS en /cfg es ${usd(c.presAws, 0)} USD. Recomiendo ${TOPE_PRUDENTE}: el contador puede quedarse corto y gastar los 100 hace caducar la cuenta gratuita.`]);
+    if (Number.isFinite(c.pista) && c.pista < 60) av.push([c.pista < 7 ? 'ro' : c.pista < 30 ? 'na' : 'am', `Al ritmo actual (${usd(c.ritmo)} USD al día) los créditos llegan al tope prudente el ${fechaLarga(c.finPista)}.`]);
+    if (c.finPista && c.finPista > c.finPlan) av.push(['am', `Los créditos duran más que el plan gratuito de AWS (${fechaLarga(c.finPlan)}): lo que manda es esa fecha.`]);
+    if (c.tav >= TAVILY_MES) av.push(['ro', 'Tavily agotado este mes: la IA responde sin búsqueda hasta el día 1.']);
+    else if (c.tavFin && c.tavFin < c.finMes) av.push([c.tav / TAVILY_MES >= .8 ? 'na' : 'am', `Al ritmo del mes, Tavily se acaba el ${fechaLarga(c.tavFin)}; desde ahí, respuestas sin fuentes.`]);
+    const fallos = c.dias.slice(-7).reduce((s, x) => s + (+x.bedrock_fallo || 0), 0), oks = c.dias.slice(-7).reduce((s, x) => s + (+x.bedrock || 0), 0);
+    if (fallos > 0 && fallos / (fallos + oks) > .1) av.push(['na', `Bedrock ha fallado en ${ent(fallos)} de ${ent(fallos + oks)} llamadas en 7 días.`]);
+    if ((Number(c.cfg.gastado_mes) || 0) > 0 && !(Number(c.cfg.presupuesto) > 0)) av.push(['ro', 'Hay gasto en la API de pago de Anthropic con el tope a 0. Revisa el intermediario ya.']);
+    if (c.llamHoy / (Number(c.cfg.cupo_cuentas_dia) || 300) >= .8) av.push(['na', `Hoy van ${ent(c.llamHoy)} llamadas, cerca del tope diario. Mira si es uso real o abuso.`]);
+    if (!av.length) av.push(['ok', 'Nada que avisar: todo por debajo de la mitad de sus límites.']);
+    $('avisos').innerHTML = av.map(([k, t]) => `<li class="${k}"><span class="meta">${NOMBRE[k]} · </span>${esc(t)}</li>`).join('');
+  }
+
+  // ---------- datos de ejemplo (inventados) ----------
+  function datosEjemplo() {
+    const cuando = new Date(), dias = [];
+    const serie = [4, 6, 3, 8, 12, 9, 14, 11, 18, 22, 16, 25, 31, 19];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(cuando.getTime() - i * DIA_MS).toISOString().slice(0, 10), n = serie[13 - i];
+      dias.push({ dia: d, llamada: n, bedrock: n - (i % 5 === 0 ? 1 : 0), bedrock_fallo: i % 5 === 0 ? 1 : 0, tope: 0, alta: Math.round(n / 6), pregunta: Math.round(n * .6) });
+    }
+    return { cuando, cfg: { invitados: false, receptor: false, cuentas: true, presupuesto: 0, presupuesto_aws: 100, cupo_cuenta: 5, cupo_cuentas_dia: 300, gastado_mes: 0, gastado_aws: 11.4, tavily_mes: 412 }, stats: { dias } };
+  }
+})();
+</script>
+</body>
+</html>
