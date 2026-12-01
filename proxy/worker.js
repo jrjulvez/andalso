@@ -17,6 +17,7 @@ const PRECIO_TAVILY = 0.008; // por crédito; la búsqueda avanzada gasta 2
 // Cuentas: cupo diario por cuenta y tope diario de llamadas de todas las cuentas juntas (se cambian en /cfg)
 const CUPO_CUENTA = 5, CUPO_CUENTAS_DIA = 20; // tope global prudente (decisión del fundador, 01-12-2026)
 const MAX_BUSQUEDAS_CUENTA = 3;
+const SIN_CUPO_HUELLAS = ['7cd3573cf2bd5aceb5e1fadfc0a974abc239d8757b78c40405b6dbfbd469e5a1']; // cuentas sin límite de preguntas: el fundador (01-12-2026)
 // Gasto: los 100 USD de créditos de AWS en total (no por mes) y 0 en la API de pago de Anthropic, también para el maestro.
 const PRESUPUESTO_AWS = 90; // margen del 10 % sobre los 100 USD (recargo regional de los perfiles eu.; decisión del fundador, 01-12-2026)
 // Tavily: plan gratuito de 1000 créditos al mes. La búsqueda avanzada gasta 2; desde 700 se pasa a básica (1) y en 1000 se para.
@@ -261,13 +262,17 @@ async function atender(req, env) {
     else { const u = await kv.get('tok:' + codigo); if (u) { inv = JSON.parse(u); rol = 'cuenta'; } }
   }
   if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
+  // cuentas sin límite de preguntas: los correos del secreto SIN_CUPO (separados por comas), p. ej. el del fundador.
+  // Siguen dentro del tope de créditos de AWS como todo lo demás.
+  // También las huellas de SIN_CUPO_HUELLAS (huella del correo, la misma que la clave u: de la cuenta), para no poner correos en el repo.
+  const sinCupo = rol === 'cuenta' && inv && inv.email && (String(env.SIN_CUPO || '').toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(String(inv.email).toLowerCase()) || SIN_CUPO_HUELLAS.includes(await huella('correo:' + String(inv.email).trim().toLowerCase())));
   const cupo = Number(env.CUPO_DIARIO) || 60;
   const claveCupo = 'q:' + hoy() + ':' + codigo;
   const cfg = await config(kv);
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
-    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, cupo: rol === 'invitado' ? cupo : rol === 'cuenta' ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
+    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, sin_cupo: sinCupo || rol === 'maestro', cupo: rol === 'invitado' ? cupo : rol === 'cuenta' && !sinCupo ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
   }
 
   // ---- tus temas, sincronizados entre dispositivos por código: una clave por tema; gana el cambio más reciente (mod) ----
@@ -463,7 +468,7 @@ async function atender(req, env) {
     cuerpo.system = SISTEMA_APP;
   }
   let reembolso = null;
-  if (rol !== 'maestro') {
+  if (rol !== 'maestro' && !sinCupo) {
     const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', rol === 'cuenta' ? `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.` : 'Has llegado al límite de hoy de tu invitación.', 429);
     if (rol === 'cuenta' && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
@@ -603,7 +608,7 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
       ESPERA(sumar(kv, 'e:' + hoy() + ':bedrock_fallo'));
       if (kv) ESPERA(kv.put('bedrock:ultimo_error', String(e && e.message || e).slice(0, 400), { expirationTtl: 86400 * 3 }));
       // solo se pasa al respaldo si el fallo es de capacidad o de disponibilidad (429, 5xx, 403, tiempo); un 400 se repetiría igual
-      if (e && e.estado && e.estado < 500 && e.estado !== 429 && e.estado !== 403) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no ha podido responder a esto. Prueba a reformular la pregunta.' } }, 502);
+      if (e && e.estado && e.estado < 500 && e.estado !== 429 && e.estado !== 403) return salida({ type: 'error', error: { type: 'api_error', message: e.mensaje || 'La IA no ha podido responder a esto. Prueba a reformular la pregunta.' } }, 502);
       if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no está disponible ahora mismo.' } }, 503);
     }
   }
@@ -654,9 +659,9 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
   const uso = { input_tokens: 0, output_tokens: 0, server_tool_use: { web_search_requests: 0 } };
   const textos = [];
   let fin = null;
-  for (let vuelta = 0; vuelta <= maxBusq + 1; vuelta++) {
+  for (let vuelta = 0; vuelta <= maxBusq + 2; vuelta++) {
+    // las herramientas se quedan siempre definidas: si el historial lleva tool_use y se quitan, Bedrock da 400
     const peticion = Object.assign({}, base, { messages: mensajes });
-    if (ws && uso.server_tool_use.web_search_requests >= maxBusq) delete peticion.tools; // sin más búsquedas: que responda
     if (avisa) avisa({ e: vuelta ? 'redacta' : 'piensa' });
     let r;
     try { r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) }); }
@@ -672,6 +677,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
     mensajes.push({ role: 'assistant', content: d.content });
     const resultados = [];
     for (const ll of llamadas) {
+      if (uso.server_tool_use.web_search_requests >= maxBusq) { resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: 'Ya no quedan búsquedas. Responde ahora con lo que tienes, en el formato pedido (el JSON dentro de <json></json>).' }); continue; }
       uso.server_tool_use.web_search_requests++;
       const q = String((ll.input && ll.input.consulta) || '').slice(0, 120);
       if (avisa) avisa({ e: 'busca', q });
@@ -681,7 +687,38 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
     }
     mensajes.push({ role: 'user', content: resultados });
   }
-  return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: textos.join('\n') }], stop_reason: fin && fin.stop_reason, usage: uso };
+  let texto = textos.join('\n'), parada = fin && fin.stop_reason;
+  // si se pidió JSON y no viene bien formado, una pasada barata con Haiku lo deja en JSON válido (sin buscar)
+  const pideJSON = /<json>/.test(JSON.stringify(cuerpo.messages).slice(-6000)) || /JSON/.test(typeof cuerpo.system === 'string' ? cuerpo.system : '');
+  if (pideJSON && !jsonSano(texto)) {
+    try {
+      const fijo = await reparaJSON(texto, cuerpo, env, uso);
+      if (fijo) { texto = fijo; parada = 'end_turn'; }
+    } catch (e) {}
+    // sigue sin servir: error, para que la pregunta no cuente en el cupo
+    if (!jsonSano(texto)) { const x = new Error('respuesta sin JSON válido'); x.estado = 422; x.mensaje = 'La IA ha respondido con un formato que no se puede leer. No te ha contado como pregunta: prueba otra vez.'; throw x; }
+  }
+  return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: texto }], stop_reason: parada, usage: uso };
+}
+// ¿trae un objeto JSON que se pueda leer? (el último bloque <json>, o del primer { al último })
+function bloqueJSON(txt) {
+  const bl = [...String(txt || '').matchAll(/<json>([\s\S]*?)(?:<\/json>|$)/g)].map(m => m[1]);
+  const t = bl.length ? bl[bl.length - 1] : String(txt || '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  return a >= 0 && b > a ? t.slice(a, b + 1) : '';
+}
+function jsonSano(txt) { const b = bloqueJSON(txt); if (!b) return false; try { const o = JSON.parse(b); return !!o && typeof o === 'object'; } catch (e) { return false; } }
+async function reparaJSON(texto, cuerpo, env, uso) {
+  const pedido = typeof cuerpo.messages[0].content === 'string' ? cuerpo.messages[0].content : '';
+  const esquema = (pedido.match(/<json>[\s\S]*?<\/json>/g) || []).pop() || '';
+  const prompt = `Este texto debía ser un objeto JSON válido y no lo es (comillas sin escapar, texto suelto, JSON cortado o sin JSON). Rehazlo como JSON válido con este esquema, conservando todo el contenido y las URL tal cual, sin inventar nada. Dentro de las cadenas usa «» en vez de comillas dobles. Si falta algo, déjalo vacío.\nEsquema: ${esquema}\n\nTexto:\n${String(texto).slice(-14000)}\n\nResponde SOLO con <json>{...}</json>.`;
+  const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(BEDROCK_EQUIV['claude-haiku-5-5'])}/invoke`, { method: 'POST', signal: AbortSignal.timeout(40000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify({ anthropic_version: 'bedrock-2023-05-31', max_tokens: Math.min(cuerpo.max_tokens || 4000, 6000), messages: [{ role: 'user', content: prompt }] }) });
+  if (!r.ok) return null;
+  const d = await r.json();
+  // el coste de Haiku se cuenta como tokens de salida/entrada del total (aproximación prudente: se cobra al precio del modelo pedido)
+  uso.input_tokens += (d.usage && d.usage.input_tokens) || 0; uso.output_tokens += (d.usage && d.usage.output_tokens) || 0;
+  const t = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  return jsonSano(t) ? t : null;
 }
 
 // Tavily en modo avanzado: más resultados, varios fragmentos por fuente y modo noticias con plazo,
