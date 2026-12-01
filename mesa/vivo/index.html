@@ -7,7 +7,7 @@
 <title>and also · vivo (prototipo)</title>
 <link rel="icon" href="../../icons/icon-192.png">
 <link rel="stylesheet" href="../../andalso.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
 <style>
 /* ===== and also · VIVO: cada pregunta añade un capítulo con la FORMA que pide el tema ===== */
 :root{--sala:#141310;--sala-2:#1E1C18;--sala-t:#EDE6D8;--sala-g:#9C9486;--luz:#8FC4A6;
@@ -144,7 +144,24 @@ main{padding:0 var(--lado) 160px}
 .f-pizarra svg{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
 .f-pizarra .cancha{fill:#1D3A2B;stroke:#3E6B54;stroke-width:1.2}
 .f-pizarra .lin{fill:none;stroke:#3E6B54;stroke-width:1.2}
-.f-pizarra .jug{transition:transform 1.2s var(--ease)}
+.f-pizarra .jug{transition:transform 1.2s var(--ease);cursor:grab;touch-action:none}
+.f-pizarra .jug.arrastra{transition:none;cursor:grabbing}
+.f-pizarra .jug.sel circle{fill:var(--luz);stroke:#fff;stroke-width:2.5}
+.f-pizarra svg{touch-action:none}
+.f-pizarra .enl-t{font:italic 400 12px var(--serif);fill:var(--sala-g);text-anchor:middle}
+.f-pizarra .vacio{font:italic 400 20px var(--serif);fill:var(--sala-g);text-anchor:middle}
+.piz-barra{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 24px 0}
+.piz-alta{display:flex;gap:6px;flex:1;min-width:260px;max-width:520px}
+.piz-alta input{flex:1;min-width:0;background:var(--sala-2);border:1px solid #3A362F;color:var(--sala-t);padding:9px 12px;font:400 15px var(--sans)}
+.piz-alta input.r{flex:.5}
+.piz-alta button,.piz-forms button,.piz-pide button{border:1px solid #3A362F;background:none;color:var(--sala-t);padding:8px 12px;font:600 13px var(--sans)}
+.piz-forms{display:flex;gap:6px;flex-wrap:wrap}
+.piz-forms button{font:500 12.5px var(--mono)}
+.piz-alta button:hover,.piz-forms button:hover,.piz-pide button:hover{border-color:var(--luz);color:var(--luz)}
+.piz-ayuda{margin:8px 24px 0;font:400 12.5px var(--mono);color:var(--sala-g)}
+.piz-pide{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 24px 24px}
+.piz-pide button{background:var(--acento);border-color:var(--acento);color:#F5F1E8;padding:11px 16px;font-size:14px}
+.piz-pide button+button{background:none;border-color:#3A362F}
 .f-pizarra .jug circle{fill:var(--sala-t);stroke:#141310;stroke-width:1.5}
 .f-pizarra .jug text{font:600 11px var(--sans);fill:var(--sala-t);text-anchor:middle}
 .f-pizarra .jug .rol{font:400 9.5px var(--mono);fill:var(--luz)}
@@ -192,6 +209,14 @@ main{padding:0 var(--lado) 160px}
   .pide input{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.forma,.f-tl .hito,.tiron .l,.f-red .arco,.f-pizarra .jug{transition:none!important;opacity:1;transform:none}}
+.espec{display:inline-block;margin:0 0 10px;font:500 11.5px var(--mono);color:#8A5A1E;background:#F3E6CC;padding:3px 8px}
+.sala .espec{margin:10px 24px 0;color:#F3E6CC;background:#4A3A20}
+.verif{font:400 12.5px var(--mono);color:var(--gris);margin:4px 0 8px;padding-left:12px;border-left:2px solid var(--acento-claro)}
+.f-tl .desliza{position:absolute;right:24px;top:24px;font:400 12px var(--mono);color:var(--sala-g)}
+.f-tl{position:relative}
+.f-tl .carril{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.leaflet-tooltip.etq-mapa{background:rgba(20,19,16,.85);border:0;color:#EDE6D8;font:500 12px 'Instrument Sans',sans-serif;box-shadow:none;padding:3px 7px}
+.leaflet-tooltip.etq-mapa::before{display:none}
 </style>
 </head>
 <body>
@@ -205,7 +230,8 @@ main{padding:0 var(--lado) 160px}
   <form id="fpide"><input id="q" autocomplete="off" placeholder="Pregunta, tira de un hilo o trae algo…" aria-label="Pregunta"><button type="submit">Tirar del hilo</button></form>
   <p class="aviso" id="aviso"></p>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<script src="motor.js"></script>
 <script>
 (() => {
 const API = 'https://api.andalso.news';
@@ -253,18 +279,19 @@ const FORMAS = {
   cifras: f => `<div class="cifras">${(f.cifras || []).map(x => `<div class="cifra"><div class="v">${esc(x.v)}</div><span class="u">${esc(x.u || '')}</span><p>${esc(x.d || '')}</p></div>`).join('')}</div>`,
   comparar: f => `<div class="comparar"><div class="lado"><h4>${esc(f.a && f.a.titulo)}</h4><span class="s">${esc(f.a && f.a.sub)}</span></div><div class="eje"></div><div class="lado" style="text-align:right"><h4>${esc(f.b && f.b.titulo)}</h4><span class="s">${esc(f.b && f.b.sub)}</span></div>${(f.filas || []).map(r => `<div class="par"><p>${esc(r.a)}</p><span class="k">${esc(r.k)}</span><p>${esc(r.b)}</p></div>`).join('')}${f.puente ? `<div class="puente"><b>El puente</b>${esc(f.puente)}</div>` : ''}</div>`,
   plan: f => `<div class="plan">${(f.pasos || []).map(x => `<div class="paso"><span class="c">${esc(x.cuando)}</span><div><h4>${esc(x.titulo)}</h4><p>${esc(x.texto || '')}</p></div></div>`).join('')}</div>`,
-  linea: f => `<div class="carril">${(f.hitos || []).map((h, i) => `<div class="hito" style="transition-delay:${i * 120}ms"><div class="a">${esc(h.a)}</div><h4>${tiras('[' + h.t + ']')}</h4><p>${esc(h.d)}</p></div>`).join('')}</div>`,
+  linea: f => `<span class="desliza">Desliza →</span><div class="carril">${(f.hitos || []).map((h, i) => `<div class="hito" style="transition-delay:${i * 120}ms"><div class="a">${esc(h.a)}</div><h4>${tiras('[' + h.t + ']')}</h4><p>${esc(h.d)}</p></div>`).join('')}</div>`,
   red: f => `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(f.titulo || 'Red de ideas')}"></svg><span class="pista">Toca una idea para tirar de ella</span>`,
   mapa: f => `<div class="lienzo"></div><div class="lista">${(f.puntos || []).map((p, i) => `<button data-mp="${i}"><b>${esc(p.cuando || p.tipo || '')}</b>${esc(p.n)}</button>`).join('')}</div>`,
   pizarra: f => `<svg viewBox="0 0 680 1000" role="img" aria-label="Pizarra táctica"></svg>`
 };
+const NOMBRE = { relato: 'relatos', idea: 'ideas', red: 'una red de ideas', linea: 'una línea del tiempo', mapa: 'un mapa', pizarra: 'una pizarra', comparar: 'un frente a frente', ficha: 'fichas', cifras: 'cifras', plan: 'un plan', cita: 'citas' };
 const OSCURAS = new Set(['red', 'linea', 'mapa', 'pizarra']);
 const TITULO = { relato: 'El relato', idea: 'La idea', cita: '', ficha: 'Las obras', cifras: 'Las cifras', comparar: 'Frente a frente', plan: 'El plan', linea: 'En el tiempo', red: 'Cómo se conecta', mapa: 'Dónde', pizarra: 'Sobre el campo' };
 
 function formaHTML(f, ci, fi) {
   const r = FORMAS[f.tipo]; if (!r) return '';
   const cab = TITULO[f.tipo] ? `<div class="cab"><b>${String(fi + 1).padStart(2, '0')}</b><span>${esc(f.titulo || TITULO[f.tipo])}</span></div>` : '';
-  return `<section class="forma f-${f.tipo === 'linea' ? 'tl' : f.tipo}${OSCURAS.has(f.tipo) ? ' sala' : ''}" data-c="${ci}" data-f="${fi}">${cab}${r(f)}</section>`;
+  return `<section class="forma f-${f.tipo === 'linea' ? 'tl' : f.tipo}${OSCURAS.has(f.tipo) ? ' sala' : ''}" data-c="${ci}" data-f="${fi}">${cab}${f.especulativo ? '<span class="espec">Hipótesis · no es un hecho</span>' : ''}${r(f)}</section>`;
 }
 function capHTML(c, i) {
   const origen = c.origen ? tema.capitulos.find(x => x.id === c.origen) : null;
@@ -272,12 +299,13 @@ function capHTML(c, i) {
 <div class="tiron"><span class="l"></span><span class="p"></span><div class="q"><small>${origen ? 'Tiraste del hilo de «' + esc(origen.titulo) + '»' : 'Preguntaste'}</small>${esc(c.q)}</div></div>
 <h2>${esc(c.titulo)}</h2><p class="ent">${esc(c.entradilla)}</p>
 ${(c.formas || []).map((f, fi) => formaHTML(f, i, fi)).join('')}
+${c.verificacion ? `<p class="verif">${c.verificacion.error ? 'Sin comprobar: tómalo con cautela.' : `Comprobado con búsqueda · ${(c.verificacion.corregidos || []).length} corregidos · ${(c.verificacion.quitados || []).length} quitados por no poder confirmarlos`}</p>` : ''}
 ${(c.puertas || []).length ? `<div class="puertas"><span>Tira de aquí</span>${c.puertas.map(p => `<button class="puerta" data-q="${esc(p.q)}" data-o="${c.id}"><i>${esc(p.tipo || 'sigue')}</i>${esc(p.q)}</button>`).join('')}</div>` : ''}
 ${c.conecta ? `<div class="conecta"><b>Conecta con</b><p><strong>${esc(c.conecta.tema)}.</strong> ${esc(c.conecta.porque)}</p><button data-q="${esc(c.conecta.q)}" data-o="${c.id}">Unirlos</button></div>` : ''}
 </article>`;
 }
 function pinta(ultimo) {
-  $('#main').innerHTML = `<header class="portada"><span class="de">${esc(tema.de || 'Tu tema')}</span><h1 id="tit" contenteditable="true" spellcheck="false">${esc(tema.titulo)}</h1><p>${tema.capitulos.length} ${tema.capitulos.length === 1 ? 'capítulo' : 'capítulos'}. Cada pregunta añade el suyo, con la forma que pide: un relato, una red, una línea del tiempo, un mapa, un campo de fútbol.</p></header>` + tema.capitulos.map(capHTML).join('');
+  $('#main').innerHTML = `<header class="portada"><span class="de">${esc(tema.de || 'Tu tema')}</span><h1 id="tit" contenteditable="true" spellcheck="false">${esc(tema.titulo)}</h1><p>${tema.capitulos.length ? `${tema.capitulos.length} ${tema.capitulos.length === 1 ? 'capítulo' : 'capítulos'}: ${[...new Set(tema.capitulos.flatMap(c => (c.formas || []).map(f => NOMBRE[f.tipo]).filter(Boolean)))].join(', ')}.` : 'Pregunta algo y empieza a montarlo.'}</p></header>` + tema.capitulos.map(capHTML).join('');
   $('#hilo').innerHTML = tema.capitulos.map((c, i) => (i ? '<i></i>' : '') + `<button data-ir="${c.id}">${esc(c.titulo.length > 26 ? c.titulo.slice(0, 25) + '…' : c.titulo)}</button>`).join('');
   $('#modo').innerHTML = codigo() ? 'IA <b>en vivo</b>' : 'demostración';
   $('#aviso').innerHTML = codigo() ? 'Cada pregunta gasta una de tus preguntas del día. <a href="#" id="reini">Empezar otro tema</a>' : 'Sin cuenta ves la demostración. <a href="../../">Entra en and also</a> para preguntar de verdad. <a href="#" id="reini">Volver a la demostración</a>';
@@ -304,9 +332,10 @@ function montaRed(sec) {
   const estrecho = svg.clientWidth && svg.clientWidth < 640, W = estrecho ? 560 : 1000, H = estrecho ? 860 : 560, N = f.nodos || [], E = (f.enlaces || []).filter(e => N.some(n => n.id === e.a) && N.some(n => n.id === e.b));
   const P = {}; N.forEach((n, i) => { const a = i / N.length * Math.PI * 2; P[n.id] = { x: W / 2 + Math.cos(a) * W * .26, y: H / 2 + Math.sin(a) * H * .32, vx: 0, vy: 0 }; });
   const cen = N.find(n => n.n === f.centro || n.id === f.centro); if (cen) { P[cen.id].x = W / 2; P[cen.id].y = H / 2; }
-  for (let it = 0; it < 260; it++) {
+  for (let it = 0; it < 420; it++) {
     N.forEach(a => N.forEach(b => { if (a === b) return; const p = P[a.id], q = P[b.id], dx = p.x - q.x, dy = p.y - q.y, d2 = Math.max(400, dx * dx + dy * dy), k = 16000 / d2; p.vx += dx * k / 30; p.vy += dy * k / 30; }));
     E.forEach(e => { const p = P[e.a], q = P[e.b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, k = (d - 190) * .012; p.vx += dx / d * k * 10; p.vy += dy / d * k * 10; q.vx -= dx / d * k * 10; q.vy -= dy / d * k * 10; });
+    N.forEach(a => N.forEach(b => { if (a === b) return; const p = P[a.id], q = P[b.id], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1, min = estrecho ? 120 : 165; if (d < min) { const k = (min - d) / d * .5; p.vx += dx * k; p.vy += dy * k * 1.4; } })); // que no se pisen nodos ni nombres
     N.forEach(n => { const p = P[n.id]; if (cen && n === cen) { p.vx = p.vy = 0; return; } p.vx += (W / 2 - p.x) * (estrecho ? .004 : .002); p.vy += (H / 2 - p.y) * (estrecho ? .0015 : .003); p.x = Math.min(W - 80, Math.max(80, p.x + p.vx * .5)); p.y = Math.min(H - 50, Math.max(50, p.y + p.vy * .5)); p.vx *= .6; p.vy *= .6; });
   }
   const arcos = E.map(e => { const p = P[e.a], q = P[e.b], mx = (p.x + q.x) / 2 + (q.y - p.y) * .18, my = (p.y + q.y) / 2 - (q.x - p.x) * .18; const len = Math.round(Math.hypot(q.x - p.x, q.y - p.y) * 1.15);
@@ -324,59 +353,70 @@ function montaMapa(sec) {
   if (!window.L || !(f.puntos || []).length) { el.style.display = 'none'; return; }
   const m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap · © CARTO', maxZoom: 18 }).addTo(m);
-  const ms = f.puntos.map(p => L.circleMarker([p.lat, p.lon], { radius: 9, color: '#8FC4A6', weight: 2, fillColor: '#1F4D3A', fillOpacity: .9 }).addTo(m).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.d || '')}`));
+  const ms = f.puntos.map(p => L.circleMarker([p.lat, p.lon], { radius: 9, color: '#8FC4A6', weight: 2, fillColor: '#1F4D3A', fillOpacity: .9 }).addTo(m).bindTooltip(esc(p.n), { permanent: true, direction: 'right', className: 'etq-mapa' }).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.cuando || '')} ${esc(p.d || '')}`));
+  if (f.ruta || f.puntos.some(p => p.cuando)) L.polyline(f.puntos.map(p => [p.lat, p.lon]), { color: '#8FC4A6', weight: 2, opacity: .6, dashArray: '4 6' }).addTo(m);
   m.fitBounds(L.featureGroup(ms).getBounds().pad(.25));
   sec.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => { const p = f.puntos[+b.dataset.mp]; m.flyTo([p.lat, p.lon], 15, { duration: .9 }); ms[+b.dataset.mp].openPopup(); });
 }
 
-// PIZARRA: once sobre el campo, entran desde el centro y se unen por afinidad
+// PIZARRA: una herramienta, no un dibujo. Tú pones, mueves y conectas a los jugadores; and also propone y opina.
+const FORMACIONES = { '4-3-3': [[50,6],[85,26],[62,20],[38,20],[15,26],[50,44],[30,56],[70,56],[18,80],[50,88],[82,80]], '4-4-2': [[50,6],[85,26],[62,20],[38,20],[15,26],[82,56],[60,50],[40,50],[18,56],[38,86],[62,86]], '4-2-3-1': [[50,6],[85,26],[62,20],[38,20],[15,26],[38,42],[62,42],[18,68],[50,66],[82,68],[50,88]], '3-5-2': [[50,6],[70,20],[50,18],[30,20],[90,52],[64,48],[50,40],[36,48],[10,52],[38,86],[62,86]] };
 function montaPizarra(sec) {
-  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg'), J = f.jugadores || [];
+  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg');
+  f.jugadores = f.jugadores || []; f.enlaces = f.enlaces || [];
+  if (!sec.querySelector('.piz-barra')) svg.insertAdjacentHTML('beforebegin', `<div class="piz-barra"><form class="piz-alta"><input name="n" placeholder="Añade un jugador" aria-label="Nombre del jugador"><input name="r" placeholder="posición" aria-label="Posición" class="r"><button>Añadir</button></form><span class="piz-forms">${Object.keys(FORMACIONES).map(k => `<button data-form="${k}">${k}</button>`).join('')}</span></div><p class="piz-ayuda">Arrastra a los jugadores. Toca uno y luego otro para unirlos; toca dos veces para quitarlo.</p>`) , svg.insertAdjacentHTML('afterend', `<div class="piz-pide"><button data-opina>¿Qué te parece mi once?</button><button data-compl>Complétalo con la plantilla actual</button></div>`);
+  const aSvg = (ev) => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   const pos = j => [40 + j.x / 100 * 600, 40 + (100 - j.y) / 100 * 920];
-  const lineas = `<rect class="cancha" x="20" y="20" width="640" height="960"/><line class="lin" x1="20" y1="500" x2="660" y2="500"/><circle class="lin" cx="340" cy="500" r="80"/><rect class="lin" x="170" y="20" width="340" height="150"/><rect class="lin" x="170" y="830" width="340" height="150"/>`;
-  const enl = (f.enlaces || []).map(e => { const a = J.find(j => j.n === e.a), b = J.find(j => j.n === e.b); if (!a || !b) return ''; const [x1, y1] = pos(a), [x2, y2] = pos(b); return `<line class="enl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${esc(e.porque || '')}</title></line>`; }).join('');
-  const jug = J.map((j, i) => { const [x, y] = pos(j); return `<g class="jug" data-tira="${esc(j.n)}" style="transform:translate(340px,500px);transition-delay:${i * 70}ms" data-x="${x}" data-y="${y}"><circle r="17"/><text y="38">${esc(j.n)}</text><text class="rol" y="51">${esc(j.rol || '')}</text></g>`; }).join('');
-  svg.innerHTML = lineas + enl + jug;
+  let sel = null;
+  const pinta = (entra) => {
+    const J = f.jugadores;
+    const lineas = `<rect class="cancha" x="20" y="20" width="640" height="960"/><line class="lin" x1="20" y1="500" x2="660" y2="500"/><circle class="lin" cx="340" cy="500" r="80"/><rect class="lin" x="170" y="20" width="340" height="150"/><rect class="lin" x="170" y="830" width="340" height="150"/>`;
+    const enl = f.enlaces.map((e, i) => { const a = J.find(j => j.n === e.a), b = J.find(j => j.n === e.b); if (!a || !b) return ''; const [x1, y1] = pos(a), [x2, y2] = pos(b); return `<g class="enl-g" data-enl="${i}"><line class="enl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${e.porque ? `<text class="enl-t" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}">${esc(e.porque)}</text>` : ''}</g>`; }).join('');
+    const jug = J.map((j, i) => { const [x, y] = pos(j); return `<g class="jug${sel === i ? ' sel' : ''}" data-j="${i}" style="transform:translate(${entra ? '340px,500px' : x + 'px,' + y + 'px'});transition-delay:${entra ? i * 70 : 0}ms" data-x="${x}" data-y="${y}"><circle r="19"/><text y="40">${esc(j.n)}</text><text class="rol" y="53">${esc(j.rol || '')}</text></g>`; }).join('');
+    svg.innerHTML = lineas + enl + jug + (J.length ? '' : `<text class="vacio" x="340" y="500">Añade jugadores o elige una formación</text>`);
+  };
+  pinta(true);
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { svg.querySelectorAll('.jug').forEach(g => g.style.transform = `translate(${g.dataset.x}px,${g.dataset.y}px)`); o.disconnect(); } }), { threshold: .2 }).observe(sec);
+  // arrastrar (ratón y dedo)
+  let arr = null;
+  svg.addEventListener('pointerdown', ev => { const g = ev.target.closest('.jug'); if (!g) return; ev.preventDefault(); arr = { i: +g.dataset.j, g, x0: ev.clientX, y0: ev.clientY, movido: false }; g.classList.add('arrastra'); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', ev => { if (!arr) return; if (Math.hypot(ev.clientX - arr.x0, ev.clientY - arr.y0) > 4) arr.movido = true; if (!arr.movido) return; const p = aSvg(ev), j = f.jugadores[arr.i]; j.x = Math.max(0, Math.min(100, (p.x - 40) / 6)); j.y = Math.max(0, Math.min(100, 100 - (p.y - 40) / 9.2)); const [x, y] = pos(j); arr.g.style.transform = `translate(${x}px,${y}px)`; });
+  svg.addEventListener('pointerup', ev => {
+    if (!arr) return; const { i, movido } = arr; arr.g.classList.remove('arrastra'); arr = null;
+    if (movido) { guarda(); pinta(); return; }
+    const ahora = Date.now();
+    if (sel === i && ahora - (montaPizarra.ult || 0) < 400) { const n = f.jugadores[i].n; f.jugadores.splice(i, 1); f.enlaces = f.enlaces.filter(e => e.a !== n && e.b !== n); sel = null; guarda(); pinta(); return; }
+    montaPizarra.ult = ahora;
+    if (sel === null) { sel = i; pinta(); return; }
+    if (sel !== i) { const a = f.jugadores[sel].n, b = f.jugadores[i].n; const ya = f.enlaces.findIndex(e => (e.a === a && e.b === b) || (e.a === b && e.b === a)); if (ya >= 0) f.enlaces.splice(ya, 1); else f.enlaces.push({ a, b, porque: '' }); guarda(); }
+    sel = null; pinta();
+  });
+  sec.querySelector('.piz-alta').onsubmit = ev => { ev.preventDefault(); const fm = ev.target, n = fm.n.value.trim(); if (!n) return; f.jugadores.push({ n, rol: fm.r.value.trim(), x: 50, y: 50 }); fm.n.value = ''; fm.r.value = ''; guarda(); pinta(); };
+  sec.querySelectorAll('[data-form]').forEach(b => b.onclick = () => { const F = FORMACIONES[b.dataset.form]; f.jugadores.slice(0, 11).forEach((j, i) => { j.x = F[i][0]; j.y = F[i][1]; }); guarda(); pinta(); });
+  const once = () => f.jugadores.map(j => `${j.n} (${j.rol || 'sin posición'})`).join(', ');
+  sec.querySelector('[data-opina]').onclick = () => pregunta(`Este es MI once (lo he puesto yo): ${once() || 'aún vacío'}. Conexiones que he marcado: ${f.enlaces.map(e => e.a + '–' + e.b).join(', ') || 'ninguna'}. Opina con criterio táctico: qué funciona, qué falla, compenetraciones, y una alternativa. Comprueba con búsqueda que todos siguen en el equipo esta temporada y dilo si alguno no.`, c.id);
+  sec.querySelector('[data-compl]').onclick = () => pregunta(`Completa mi pizarra con la plantilla ACTUAL (búscala hoy y di la fecha y la fuente). Tengo: ${once() || 'nada'}. Devuelve una forma pizarra con mis jugadores donde los he puesto y propone el resto, marcando como «propuesta» lo que añadas.`, c.id);
 }
-
 // ---------- preguntar: la IA elige las formas ----------
-const ESQUEMA = `Devuelve SOLO un objeto JSON dentro de <json></json> con esta forma:
-{"titulo":"titular del capítulo (máx. 9 palabras, que dé ganas de leer)","entradilla":"2 frases que enganchen",
- "formas":[ ...entre 2 y 4 formas, las que mejor sirvan para ESTE asunto... ],
- "puertas":[{"tipo":"profundiza|relaciona|amplia|contrasta","q":"pregunta concreta de este tema, máx. 12 palabras"} x3],
- "conecta":{"tema":"otro asunto con el que se toca de verdad","porque":"1 frase","q":"la pregunta que los uniría"} o null}
-Formas disponibles (elige con criterio; no uses siempre las mismas):
-- {"tipo":"relato","parrafos":["…","…","…"]}: narración viva, con escenas y detalles; marca entre [corchetes] 3-6 conceptos de los que se pueda tirar.
-- {"tipo":"idea","nombre":"…","sub":"…","definicion":"…","cita":"…","autor":"…"}: un concepto central, explicado con claridad.
-- {"tipo":"red","titulo":"…","centro":"…","nodos":[{"id":"a","n":"nombre corto","t":"tipo"}],"enlaces":[{"a":"id","b":"id","tipo":"explica|contradice|consecuencia|amplia|ejemplo","porque":"2-4 palabras"}]}: 6-10 nodos; para ideas, influencias, personajes, causas.
-- {"tipo":"linea","titulo":"…","hitos":[{"a":"año o fecha","t":"título","d":"1-2 frases con una historia"}]}: 4-8 hitos; para historia, biografías, procesos.
-- {"tipo":"mapa","titulo":"…","puntos":[{"n":"lugar","lat":0,"lon":0,"cuando":"fecha u hora","d":"1 frase"}]}: 3-10 lugares reales con coordenadas exactas; para viajes, eventos, rutas, geografía.
-- {"tipo":"pizarra","titulo":"…","jugadores":[{"n":"apellido","rol":"posición","x":0-100,"y":0-100}],"enlaces":[{"a":"n","b":"n","porque":"…"}]}: para fútbol u otros deportes de equipo; y=0 portería propia, y=100 rival.
-- {"tipo":"comparar","a":{"titulo":"…","sub":"…"},"b":{"titulo":"…","sub":"…"},"filas":[{"k":"aspecto","a":"…","b":"…"}],"puente":"lo que los une"}: para cruzar dos obras, ideas, opciones.
-- {"tipo":"ficha","fichas":[{"tipo":"Película · 2023","titulo":"…","quien":"…","texto":"…"}]}: obras, lugares, personajes.
-- {"tipo":"cifras","cifras":[{"v":"23 %","u":"unidad","d":"qué significa"}]}: solo datos con fuente clara.
-- {"tipo":"plan","titulo":"…","pasos":[{"cuando":"sábado 10:00","titulo":"…","texto":"…"}]}: planes, itinerarios, pasos.
-- {"tipo":"cita","texto":"…","autor":"…"}: una frase memorable real (nunca inventada).
-Reglas: castellano de España, tono de revista cultural (culto, claro, con chispa, nunca académico ni de nota de prensa). Hechos verificables; si algo es discutido o especulativo, dilo. Neutral en política. Nunca nombres a personas privadas. Coordenadas y fechas exactas o no las pongas.`;
+const { ESQUEMA, armaPrompt, cuerpo, leeCapitulo, verificaPrompt, aplicaVerificacion } = window.andalsoVivo;
 async function pregunta(q, origen) {
   q = String(q || '').trim(); if (!q) return;
   if (!codigo()) { aviso('Esto es la demostración. Para preguntar de verdad, entra en and also con tu cuenta.'); return; }
   const p = document.createElement('div'); p.className = 'pensando'; p.innerHTML = `<i></i><span>Montando el capítulo… <small id="est"></small></span>`; $('#main').appendChild(p); p.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const prev = tema.capitulos.slice(-3).map(c => `- «${c.titulo}»: ${c.entradilla}`).join('\n');
-  const prompt = `Tema: «${tema.titulo}». ${prev ? 'Capítulos que ya tiene:\n' + prev + '\n' : ''}${origen ? 'La persona tira del hilo del capítulo «' + (tema.capitulos.find(c => c.id === origen) || {}).titulo + '».\n' : ''}Pregunta: «${q}»\n\n${ESQUEMA}`;
-  try {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 4500, system: 'Eres el motor de and also. Responde SOLO con JSON dentro de <json></json>.', messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 2 }] }) });
+  const prompt = armaPrompt(tema, q, origen);
+  const llama = async (pr, etapa) => {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo(pr)) });
     let fin = null, st = r.status;
     if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
       const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
-      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else { const e = $('#est'); if (e) e.textContent = o.e === 'busca' ? 'buscando «' + o.q + '»' : o.e === 'fuentes' ? 'leyendo ' + (o.de || []).join(', ') : o.e === 'redacta' ? 'redactando' : ''; } } catch (x) {} } }
+      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else { const e = $('#est'); if (e) e.textContent = etapa + (o.e === 'busca' ? ' · buscando «' + o.q + '»' : o.e === 'fuentes' ? ' · leyendo ' + (o.de || []).join(', ') : ''); } } catch (x) {} } }
     } else fin = await r.json();
     if (st >= 400 || !fin || fin.error) throw new Error((fin && fin.error && fin.error.message) || 'La IA no ha respondido');
-    const txt = (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    const m = txt.match(/<json>([\s\S]*?)(<\/json>|$)/), raw = (m ? m[1] : txt.slice(txt.indexOf('{'))).trim();
-    const o = JSON.parse(raw.slice(0, raw.lastIndexOf('}') + 1));
-    const cap = { id: nid(), q, origen, titulo: o.titulo || q, entradilla: o.entradilla || '', formas: (o.formas || []).filter(f => FORMAS[f.tipo]), puertas: o.puertas || [], conecta: o.conecta || null };
+    return (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  };
+  try {
+    let cap = leeCapitulo(await llama(prompt, 'montando'), q, origen, Object.keys(FORMAS));
+    try { cap = aplicaVerificacion(cap, await llama(verificaPrompt(cap), 'comprobando cada dato')); cap.formas = cap.formas.filter(f => FORMAS[f.tipo]); } catch (e) { cap.verificacion = { error: 'sin comprobar' }; }
     tema.capitulos.push(cap); guarda(); pinta(cap.id);
   } catch (e) { p.remove(); aviso('No ha salido: ' + e.message); }
 }

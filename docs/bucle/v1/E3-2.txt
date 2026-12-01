@@ -1,0 +1,68 @@
+<json>
+{
+  "titulo": "El grano que sabe lo que vivió antes de la taza",
+  "entradilla": "El sabor del café no empieza en la cafetera ni en el tostador: empieza en el momento en que alguien decide si lavar, dejar secar o quedarse a medias. Tres decisiones, tres mundos completamente distintos en boca.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Imagina la cereza de café: una fruta roja, pequeña y brillante, con su grano escondido dentro como una semilla que no sabe lo que le espera. Desde el instante en que se recoge, el productor toma una decisión que lo cambia todo. ¿Le quito la pulpa ahora mismo, la dejo puesta o me quedo a medias? De esa elección depende si lo que acabas bebiendo sabe a limón y jazmín, a mango maduro o a algo entre medias que no termina de tener nombre.",
+        "El [proceso lavado] es el más quirúrgico. Se despoja la cereza de toda su pulpa y su [mucílago] —esa capa pegajosa que rodea el grano— antes de secar. El grano llega limpio a la secadora. El resultado en taza es también limpio: acidez brillante, cuerpo ligero, sabores precisos. Un café lavado de Etiopía puede saber a bergamota o a flor de azahar; uno de Colombia, a mandarina y manzana verde. La fruta está ahí, pero destilada, como si alguien hubiera filtrado el ruido.",
+        "El [proceso natural] es el más antiguo y el más impaciente con los refinamientos modernos. La cereza entera —pulpa, mucílago y grano— se tiende al sol durante semanas. El grano fermenta lentamente dentro de su propio azúcar. Lo que sale de ahí es una taza densa, [fermentada] con elegancia: arándanos, fresa, chocolate negro, a veces un punto casi vinoso que divide a quien lo prueba. Hay quien lo ama por su intensidad y quien lo encuentra demasiado salvaje. Rara vez deja indiferente.",
+        "El [proceso honey] nació en [Costa Rica] como una tercera vía y lleva nombre por lo que hace, no por lo que sabe: el mucílago que se queda pegado al grano —ese residuo dorado y denso— recuerda a la miel. Se retira la piel exterior de la cereza, pero se deja todo o parte del mucílago durante el secado. Según cuánto quede, el café es yellow, red o black honey, de más limpio a más dulce y corpulento. El resultado es una taza que no elige bando: caramelo, fruta de hueso, panela, un cuerpo suave y aterciopelado que hace las paces entre la acidez del lavado y la explosión del natural."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Proceso lavado",
+        "sub": "El grano sin historia pegada"
+      },
+      "b": {
+        "titulo": "Proceso natural",
+        "sub": "El grano que se lo llevó todo puesto"
+      },
+      "filas": [
+        { "k": "Qué se seca", "a": "Solo el grano, sin pulpa ni mucílago", "b": "La cereza entera, pulpa incluida" },
+        { "k": "Tiempo de secado", "a": "Más corto y controlado", "b": "Semanas al sol; más lento y variable" },
+        { "k": "Cuerpo en taza", "a": "Ligero, casi sedoso", "b": "Denso, pesado, casi masticable" },
+        { "k": "Acidez", "a": "Alta y brillante (cítricos, florales)", "b": "Suave, enterrada bajo la dulzura" },
+        { "k": "Notas típicas", "a": "Bergamota, jazmín, manzana verde", "b": "Arándano, fresa, chocolate, vino" },
+        { "k": "Riesgo", "a": "Puede resultar demasiado «plano» si el origen no tiene carácter", "b": "Fermentación mal controlada = defectos intensos" }
+      ],
+      "puente": "El proceso honey vive exactamente entre los dos: mucílago parcial, cuerpo medio, dulzura sin exceso"
+    },
+    {
+      "tipo": "linea",
+      "titulo": "Del árbol a la taza: lo que ocurre antes de tostar",
+      "hitos": [
+        { "a": "Día 1", "t": "Recolección de la cereza", "d": "Se recoge la fruta madura, roja o amarilla. El punto de madurez ya predetermina parte del dulzor final." },
+        { "a": "Día 1-2 (lavado)", "t": "Despulpado y lavado", "d": "Máquinas retiran la pulpa; el grano se sumerge en agua para eliminar el mucílago. Sale limpio y pálido." },
+        { "a": "Día 1-3 (honey)", "t": "Despulpado sin lavar", "d": "Se quita la piel pero se conserva el mucílago pegado. Cuanto más queda, más oscuro y dulce será el honey." },
+        { "a": "Día 1 (natural)", "t": "Sin procesar: a secar tal cual", "d": "La cereza entera va a las camas de secado. El grano duerme dentro de su propia fruta durante semanas." },
+        { "a": "Semanas 2-6", "t": "Secado en camas africanas", "d": "El sol y el aire hacen el trabajo. Los volteos regulares evitan mohos. Aquí se fija buena parte del perfil aromático final." },
+        { "a": "Semana 6-8", "t": "Trilla y reposo", "d": "Se retira la capa seca que queda. El grano verde reposa en sacos antes de exportarse: sigue evolucionando en silencio." }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        { "v": "~40-50 L", "u": "agua por kg de café", "d": "Lo que consume el proceso lavado tradicional; el honey y el natural reducen ese gasto de forma considerable" },
+        { "v": "95 %", "u": "correlación", "d": "Probabilidad estadística de que un café natural sepa más afrutado y dulce que uno lavado del mismo origen" },
+        { "v": "3", "u": "tipos de honey", "d": "Yellow (menos mucílago, más limpio), Red (intermedio) y Black (casi natural, muy dulce y corpulento)" },
+        { "v": "2-6 semanas", "u": "secado al sol", "d": "Tiempo que puede pasar una cereza entera en las camas de secado en un proceso natural" }
+      ]
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Qué ocurre exactamente durante la fermentación del café natural?" },
+    { "tipo": "relaciona", "q": "¿Por qué el honey nació en Costa Rica y no en Etiopía o Yemen?" },
+    { "tipo": "amplia", "q": "¿Cómo afecta el proceso de tueste a los sabores creados en el beneficiado?" }
+  ],
+  "conecta": {
+    "tema": "El vino y la viticultura",
+    "porque": "El terroir, la fermentación controlada y el debate entre expresar el fruto o depurarlo son exactamente los mismos en el café de especialidad que en el vino natural.",
+    "q": "¿En qué se parecen de verdad el movimiento del café de especialidad y el del vino natural?"
+  }
+}
+</json>

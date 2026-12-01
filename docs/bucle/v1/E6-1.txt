@@ -1,0 +1,123 @@
+<json>
+{
+  "titulo": "El hombre que encendió el sol y pagó el precio",
+  "entradilla": "Nolan no filmó la historia de una bomba: filmó la destrucción de un hombre por el mundo que él mismo armó. Para entender la película hay que saber qué ocurrió de verdad y qué añadió el director.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "En 1942, el ejército estadounidense necesitaba a alguien capaz de reunir a los mejores físicos del planeta en un desierto de Nuevo México y construir el arma más letal de la historia antes de que lo hicieran los nazis. El hombre elegido fue J. Robert Oppenheimer, un teórico brillante, políticamente incómodo —había tenido amigos y amantes comunistas—, sin experiencia en gestión y con una vida personal caótica. El general Leslie Groves apostó por él de todas formas. Era el mejor. En [Los Álamos] nació el [Proyecto Manhattan]: más de cien mil personas trabajando en secreto para fabricar la [bomba atómica].",
+        "El 16 de julio de 1945, en el desierto de Jornada del Muerto, explotó la primera bomba nuclear de la historia. La llamaron [Trinity]. Oppenheimer recordó después una frase del Bhagavad Gita: 'Ahora me he convertido en la Muerte, el destructor de mundos.' Tres semanas más tarde, las bombas caían sobre Hiroshima y Nagasaki. La guerra terminó. Oppenheimer era un héroe nacional. Pero él ya sabía que había puesto en marcha algo que no podría pararse.",
+        "Lo que vino después es lo que a Nolan le interesa tanto como la bomba misma. Oppenheimer se opuso al desarrollo de la [bomba de hidrógeno] —mil veces más potente— y eso le ganó enemigos poderosos. En 1954, en pleno [macartismo], fue sometido a una audiencia de seguridad que era un juicio disfrazado: le acusaron de deslealtad, se usaron testimonios de dudosa procedencia y, al final, le revocaron la autorización de seguridad. No fue a la cárcel, pero lo destruyeron. Su carrera como asesor gubernamental terminó. No fue rehabilitado oficialmente hasta 2022, cuando el Departamento de Energía anuló la decisión de 1954 calificando el proceso de 'defectuoso'."
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De la física teórica a la caída en desgracia",
+      "hitos": [
+        {
+          "a": "1942",
+          "t": "Groves elige a Oppenheimer",
+          "d": "El general Groves, conservador y autoritario, nombra director científico del Proyecto Manhattan a un físico de izquierdas. Una alianza improbable que cambia la historia."
+        },
+        {
+          "a": "16 julio 1945",
+          "t": "Trinity: la primera detonación nuclear",
+          "d": "En Jornada del Muerto, Nuevo México, explota la primera bomba atómica. Oppenheimer recuerda el Bhagavad Gita. El mundo ya no es el mismo."
+        },
+        {
+          "a": "Agosto 1945",
+          "t": "Hiroshima y Nagasaki",
+          "d": "Las bombas Little Boy y Fat Man matan entre 130.000 y 220.000 personas. Oppenheimer comienza a expresar sus dudas morales públicamente."
+        },
+        {
+          "a": "1949-1950",
+          "t": "Oppenheimer frena la bomba H",
+          "d": "Se opone al programa de bomba termonuclear que promueve Edward Teller. Acumula enemigos en el establishment militar y político."
+        },
+        {
+          "a": "1954",
+          "t": "La audiencia de seguridad",
+          "d": "La Comisión de Energía Atómica le juzga en la práctica por deslealtad. Lewis Strauss, presidente de la AEC, juega un papel clave en su caída. Le retiran la autorización."
+        },
+        {
+          "a": "2022",
+          "t": "Rehabilitación póstuma",
+          "d": "El Departamento de Energía anula la decisión de 1954. Oppenheimer, muerto en 1967, queda oficialmente reivindicado cincuenta y cinco años después."
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Lo que ocurrió de verdad",
+        "sub": "Historia documentada"
+      },
+      "b": {
+        "titulo": "Lo que cuenta Nolan",
+        "sub": "Decisiones narrativas de la película"
+      },
+      "filas": [
+        {
+          "k": "Estructura temporal",
+          "a": "Una vida que transcurre de forma cronológica entre 1904 y 1967",
+          "b": "Tres líneas temporales entrelazadas: Los Álamos, la audiencia de 1954 y la confirmación de Strauss en el Senado (1959)"
+        },
+        {
+          "k": "Lewis Strauss",
+          "a": "Fue un actor clave en la caída de Oppenheimer, pero sus motivaciones exactas son debatidas por historiadores",
+          "b": "Nolan lo convierte en el antagonista principal y sugiere que su animadversión viene de un desaire personal de Oppenheimer ante Einstein"
+        },
+        {
+          "k": "La conversación con Einstein",
+          "a": "Einstein y Oppenheimer se conocían y hablaban, pero la conversación específica mostrada en el film no está documentada",
+          "b": "El film la usa como eje emocional del relato: el momento en que Oppenheimer comprende las consecuencias políticas de lo que ha creado"
+        },
+        {
+          "k": "Las escenas de sexo",
+          "a": "Oppenheimer tuvo relaciones con Jean Tatlock y se casó con Katherine 'Kitty' Harrison, ambas con vínculos con el Partido Comunista",
+          "b": "Nolan incluye las primeras escenas explícitas de su carrera para mostrar cómo la vida privada fue weaponizada contra Oppenheimer en el juicio"
+        },
+        {
+          "k": "Color vs. blanco y negro",
+          "a": "No hay equivalente histórico",
+          "b": "Las escenas en color son el punto de vista subjetivo de Oppenheimer; las de blanco y negro corresponden a la perspectiva objetiva de Strauss"
+        },
+        {
+          "k": "El intento de envenenamiento al tutor",
+          "a": "Episodio documentado: de joven Oppenheimer puso cianuro en una manzana de su tutor Patrick Blackett en Cambridge",
+          "b": "Nolan lo menciona brevemente; lo que resalta es que Blackett fue luego uno de los primeros en cuestionar la narrativa oficial del bombardeo"
+        }
+      ],
+      "puente": "Ambos retratos coinciden en lo esencial: un hombre de enorme talento que fue destruido por el sistema que él mismo armó"
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El dilema de Prometeo",
+      "sub": "El mito que estructura toda la película",
+      "definicion": "El libro del que parte Nolan se titula 'American Prometheus'. Prometeo robó el fuego a los dioses y lo entregó a los humanos; los dioses lo encadenaron a una roca como castigo eterno. Oppenheimer entregó la energía nuclear a la humanidad y el Estado lo encadenó con una audiencia que era una farsa. Nolan no usa el mito como adorno: es la arquitectura moral del relato. La pregunta que deja en el aire no es '¿debería haberse construido la bomba?' sino '¿puede una sociedad castigar al hombre que le dio el poder que ella misma quería tener?'",
+      "cita": "Ahora me he convertido en la Muerte, el destructor de mundos.",
+      "autor": "J. Robert Oppenheimer, citando el Bhagavad Gita tras la detonación Trinity (16 de julio de 1945)"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué papel jugó Lewis Strauss en la caída real de Oppenheimer?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Cómo valoraron la bomba atómica los propios científicos del Proyecto Manhattan?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué otras películas han abordado la ética de las armas de destrucción masiva?"
+    }
+  ],
+  "conecta": {
+    "tema": "El macartismo y la caza de brujas en Hollywood",
+    "porque": "La misma maquinaria que destruyó a Oppenheimer en la ciencia arrasó con guionistas, directores y actores en el cine de los años cincuenta.",
+    "q": "¿Cómo se persiguió a los intelectuales de izquierdas en la América de los años cincuenta?"
+  }
+}
+</json>

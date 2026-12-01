@@ -1,0 +1,139 @@
+<json>
+{
+  "titulo": "Madrid en Navidad: magia real para 5 y 8 años",
+  "entradilla": "Madrid se convierte en diciembre en un parque temático de verdad: luces que cortan la respiración, mercadillos con olor a churros y espectáculos que hacen brillar los ojos de cualquier niño. Estos son los planes que merecen de verdad el viaje.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "El sábado por la mañana huele a chocolate caliente y a pino cuando cruzáis la Puerta del Sol. Las [luces de Navidad] ya llevan encendidas desde el 21 de noviembre y la Gran Vía parece una alfombra de estrellas que el de 5 años intenta contar con el dedo. No llega ni a diez antes de rendirse y pedir que le subas a hombros. El de 8, en cambio, ya tiene otra misión: encontrar a Cortylandia, ese autómata gigante en la fachada de El Corte Inglés de Preciados que lleva décadas hipnotizando generaciones de madrileños.",
+        "Por la tarde, el [mercado navideño de la Plaza Mayor] os espera con sus cien casetas. Los niños descubren que aquí se venden figuras para el [belén], pelucas de colores y bromas de broma. El de 8 compra un dedo hinchable que le parece el mejor regalo del mundo; el de 5 se enamora de un pequeño pastor con cara de asombro. Vosotros compráis churros y fingís que todo está bajo control.",
+        "El domingo, cambio de registro: el [Real Teatro del Retiro] programa 'El Cascanueces' del 19 al 30 de diciembre, y la butaca del pequeño se queda pequeña cuando los bailarines llenan el escenario de copos de nieve artificiales. Antes de salir, el de 8 ya ha decidido que quiere aprender ballet. Dura exactamente hasta que veis el [Tren de la Navidad] en el Museo del Ferrocarril (Paseo de las Delicias, 61), que sale dos veces al día desde el 20 de diciembre, y entonces quiere ser maquinista."
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Ruta navideña por Madrid con niños: paradas imprescindibles",
+      "puntos": [
+        {
+          "n": "Mercado navideño de la Plaza Mayor",
+          "lat": 40.4153,
+          "lon": -3.7074,
+          "cuando": "Todo diciembre, 10:00–21:00",
+          "d": "Figuras de belén, adornos, dulces y el caos feliz de siempre; gratis para pasear."
+        },
+        {
+          "n": "Cortylandia – El Corte Inglés Preciados",
+          "lat": 40.4195,
+          "lon": -3.7035,
+          "cuando": "Diciembre 2026, espectáculos cada hora al atardecer",
+          "d": "El autómata más famoso de Madrid: imprescindible para los menores de 10 años."
+        },
+        {
+          "n": "Real Teatro del Retiro",
+          "lat": 40.4149,
+          "lon": -3.6854,
+          "cuando": "19–30 diciembre 2026 (El Cascanueces)",
+          "d": "Ballet navideño en un teatro íntimo dentro del parque; entradas de pago."
+        },
+        {
+          "n": "Museo del Ferrocarril – Tren de la Navidad",
+          "lat": 40.4053,
+          "lon": -3.6956,
+          "cuando": "20 dic 2026 – 5 ene 2027, dos salidas diarias",
+          "d": "Viaje en tren histórico con decoración festiva; billete desde 12 € (incluye entrada al museo)."
+        },
+        {
+          "n": "Matadero Madrid – Espectáculos infantiles",
+          "lat": 40.3936,
+          "lon": -3.6992,
+          "cuando": "26 dic 2026 – 4 ene 2027",
+          "d": "Teatro, conciertos para familias y ludoteca gratuita; actividades 0-9 años los días 28-30 dic."
+        },
+        {
+          "n": "Christmas Village de Arturo Soria",
+          "lat": 40.4524,
+          "lon": -3.6598,
+          "cuando": "26 nov 2026 – 10 ene 2027",
+          "d": "Mercadillo de artesanía y gastronomía en el norte de Madrid; perfecto para el plan de tarde."
+        }
+      ]
+    },
+    {
+      "tipo": "plan",
+      "titulo": "Un fin de semana navideño en Madrid: sábado y domingo",
+      "pasos": [
+        {
+          "cuando": "Sábado 10:30",
+          "titulo": "Luces y Cortylandia",
+          "texto": "Empezad por la Gran Vía a pie: las luces de Navidad están encendidas desde el 21 de noviembre y el recorrido hasta Preciados es cortísimo. Cortylandia hace sus espectáculos cada hora al atardecer, pero de día ya impresiona. Gratis."
+        },
+        {
+          "cuando": "Sábado 12:00",
+          "titulo": "Mercado de la Plaza Mayor",
+          "texto": "Diez minutos andando desde Sol. Dejad que los niños elijan una figura para el belén familiar: es el mejor souvenir que se pueden llevar. Calculad una hora y media si queréis ver todo. Gratis para pasear; presupuesto libre para compras."
+        },
+        {
+          "cuando": "Sábado 17:00",
+          "titulo": "Christmas Village de Arturo Soria",
+          "texto": "Si tenéis coche o no os importa el metro (línea 9, Arturo Soria), este mercadillo al norte de Madrid es menos masificado y tiene más espacio para que los niños corran entre casetas. Abierto hasta el 10 de enero."
+        },
+        {
+          "cuando": "Domingo 11:00",
+          "titulo": "Tren de la Navidad en el Museo del Ferrocarril",
+          "texto": "El Museo del Ferrocarril (Paseo de las Delicias, 61) programa salidas en tren histórico decorado hasta el 5 de enero. Billete desde 12 €, incluye visita al museo. El de 8 años flipará con las locomotoras de vapor; el de 5 con los vagones de juguete."
+        },
+        {
+          "cuando": "Domingo 17:00",
+          "titulo": "Espectáculos en Matadero Madrid",
+          "texto": "Del 26 de diciembre al 4 de enero, Matadero ofrece teatro infantil (Sala Plató), ludoteca gratuita para 0-9 años y talleres. 'Loo' de Ponten Pie se representa el 29 y 30 de diciembre a las 11:30 y 16:30. Actividades entre gratis y 5 €."
+        }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "12 €",
+          "u": "precio mínimo por persona",
+          "d": "Billete del Tren de la Navidad en el Museo del Ferrocarril, incluye visita al museo (niños 4-12 años, 3 €). Fuente: guiarepsol.com (nov 2026)."
+        },
+        {
+          "v": "0 €",
+          "u": "coste de entrada",
+          "d": "Ludoteca y talleres infantiles en Matadero Madrid (días 23, 28, 29 y 30 de diciembre, niños 0-9 años). Fuente: diario.madrid.es (nov 2026)."
+        },
+        {
+          "v": "5 €",
+          "u": "precio máximo orientativo",
+          "d": "Cine y espectáculos en el espacio del Paseo del Prado 36 (CaixaForum), con programación navideña del 18 dic al 10 ene. Fuente: guiarepsol.com (nov 2026)."
+        },
+        {
+          "v": "27",
+          "u": "planes verificados",
+          "d": "Número de propuestas navideñas con niños en Madrid para 2026 recopiladas por rallytakesthetrain.com, 11 de ellas gratuitas."
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué días y horarios exactos tiene el Tren de la Navidad en el Museo del Ferrocarril?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué hacer en Madrid con niños entre el 1 y el 5 de enero, día de Reyes?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Hay escapadas de un día cerca de Madrid con nieve y actividades para niños?"
+    }
+  ],
+  "conecta": {
+    "tema": "Belenes artísticos y museos en Navidad",
+    "porque": "Madrid concentra algunos de los belenes más espectaculares de España, en el Palacio Real o el Ayuntamiento, que combinan arte e historia y funcionan como visita cultural para niños a partir de 6-7 años.",
+    "q": "¿Cuáles son los belenes más impresionantes de Madrid para visitar con niños en Navidad?"
+  }
+}
+</json>

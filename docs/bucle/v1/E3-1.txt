@@ -1,0 +1,134 @@
+<json>
+{
+  "titulo": "El grano que cruzó el mundo sin pasaporte",
+  "entradilla": "Todo empezó con unas cabras inquietas en las montañas de Etiopía. Lo que siguió fue uno de los viajes más largos, codiciosos y aromáticos de la historia humana.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Siglo IX, meseta etíope. Un pastor llamado [Kaldi] —la historia es probablemente una leyenda, aunque los botánicos sí confirman que la [Coffea arabica] es originaria de aquí— observa que sus cabras no duermen. Han estado mordisqueando las bayas rojas de un arbusto de hojas brillantes que crece silvestre en la región de [Kaffa]. El nombre del lugar no es una coincidencia: de ahí viene, casi con toda certeza, la palabra café.",
+        "Las bayas cruzan el mar Rojo. En [Yemen], los monjes sufíes descubren que hervir los granos tostados produce una infusión que ahuyenta el sueño durante las oraciones nocturnas. El café pasa de los monasterios a los bazares, de La Meca a Medina, y en el siglo XV ya existe algo que hoy reconoceríamos sin dudar: la [casa de café], o qahveh khaneh, donde la gente habla, discute y hace política. Las autoridades otomanas intentarán cerrarlas varias veces. Nunca lo logran del todo.",
+        "Los árabes guardan el secreto con celo casi paranoico: hierven o tuestan ligeramente los granos antes de exportarlos para que no germinen. Pero en 1616 los holandeses consiguen sacar una planta viva. La llevan a Ceilán, luego a Java. En 1714, una única planta viaja desde el jardín botánico de Ámsterdam como regalo a Luis XIV. De ese árbol —un solo árbol— desciende casi todo el café [Typica] que hoy se cultiva en [América]. El capitán Gabriel de Clieu lleva un esqueje a Martinica en 1723; de ahí se expande por el Caribe y llega a Brasil, que en el siglo XIX ya es el mayor productor del mundo. Una semilla, un continente."
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De las montañas de Kaffa al bar de la esquina",
+      "hitos": [
+        {
+          "a": "s. IX (trad.)",
+          "t": "Las bayas de Kaldi",
+          "d": "La leyenda del pastor etíope es probablemente apócrifa, pero la ciencia confirma que Coffea arabica es originaria de las tierras altas de Etiopía. Las comunidades locales masticaban las bayas mezcladas con grasa animal."
+        },
+        {
+          "a": "s. XV",
+          "t": "Yemen lo convierte en bebida",
+          "d": "Los monjes sufíes de Yemen tuestan y hierven el grano. Nacen las primeras casas de café en La Meca y Medina: espacios de conversación que las autoridades intentarán prohibir sin éxito."
+        },
+        {
+          "a": "1615",
+          "t": "El café entra en Europa por Venecia",
+          "d": "Comerciantes venecianos traen los granos desde Oriente Medio. El café genera suspicacias —el clero lo llama 'bebida del diablo'— hasta que el papa Clemente VIII lo prueba y lo bendice, según cuenta la tradición."
+        },
+        {
+          "a": "1652",
+          "t": "Primera cafetería de Londres",
+          "d": "El armenio Pasqua Rosée abre la primera coffee house londinense. En pocas décadas hay más de 300 en la ciudad; en ellas nacen Lloyd's of London y la Bolsa de Valores."
+        },
+        {
+          "a": "1714-1723",
+          "t": "El árbol de Ámsterdam conquista América",
+          "d": "Una planta del jardín botánico de Ámsterdam llega a Versalles; un esqueje viaja con De Clieu a Martinica. De ese único ejemplar desciende prácticamente todo el café Typica americano."
+        },
+        {
+          "a": "s. XIX",
+          "t": "Brasil, el gigante que no para",
+          "d": "El café llega a Brasil a finales del siglo XVIII y en pocas décadas el país se convierte en el mayor productor mundial, puesto que mantiene hoy. Su expansión se sustentó, en su etapa inicial, en el trabajo esclavo."
+        }
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "La ruta del grano: de Etiopía al mundo",
+      "puntos": [
+        {
+          "n": "Kaffa, Etiopía",
+          "lat": 7.33,
+          "lon": 36.57,
+          "cuando": "s. IX en adelante",
+          "d": "Cuna silvestre de la Coffea arabica; el nombre de la región probablemente dio origen a la palabra 'café'."
+        },
+        {
+          "n": "Moca, Yemen",
+          "lat": 13.32,
+          "lon": 43.25,
+          "cuando": "s. XV",
+          "d": "Puerto desde el que el café se exportó al mundo durante más de un siglo; monopolio árabe del grano tostado."
+        },
+        {
+          "n": "Estambul, Turquía",
+          "lat": 41.01,
+          "lon": 28.97,
+          "cuando": "1554",
+          "d": "Apertura de las primeras qahveh khaneh del Imperio Otomano; el café se convierte en institución social y política."
+        },
+        {
+          "n": "Venecia, Italia",
+          "lat": 45.44,
+          "lon": 12.33,
+          "cuando": "1615",
+          "d": "Primera entrada documentada del café en Europa continental, traído por comerciantes de Oriente Medio."
+        },
+        {
+          "n": "Java, Indonesia",
+          "lat": -7.61,
+          "lon": 110.71,
+          "cuando": "1696-1699",
+          "d": "Primera plantación exitosa fuera de Arabia, establecida por la Compañía Holandesa de las Indias Orientales."
+        },
+        {
+          "n": "Martinica, Caribe",
+          "lat": 14.64,
+          "lon": -61.02,
+          "cuando": "1723",
+          "d": "El capitán De Clieu planta aquí el esqueje descendiente del árbol de Ámsterdam; origen del café Typica americano."
+        },
+        {
+          "n": "Brasil",
+          "lat": -14.24,
+          "lon": -51.93,
+          "cuando": "s. XIX",
+          "d": "Se convierte en el mayor productor mundial de café, título que conserva en la actualidad."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El monopolio imposible",
+      "sub": "Por qué los árabes perdieron el control del café",
+      "definicion": "Durante más de un siglo, Yemen mantuvo el monopolio del café exportando solo granos hervidos o ligeramente tostados —inviables para germinar— desde el puerto de Moca. Era el primer DRM de la historia: un control de copia sobre una semilla. El monopolio cayó cuando los holandeses lograron sacar plantas vivas a finales del siglo XVII. Una vez roto, el café se globalizó a una velocidad que ninguna política comercial podía frenar.",
+      "cita": "El siglo que inventó la casa de café ignoraba la geografía de su propia bebida.",
+      "autor": "PXL Roasters, Chronique du café (2024)"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué papel jugaron las casas de café en el nacimiento del capitalismo moderno?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Cómo se compara el viaje del café con el de otras especias como el té o la pimienta?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué variedades de café existen hoy y cómo afecta el origen al sabor?"
+    }
+  ],
+  "conecta": {
+    "tema": "El colonialismo botánico",
+    "porque": "El viaje del café es también la historia de cómo los imperios europeos robaron, trasplantaron y explotaron plantas enteras para construir economías coloniales.",
+    "q": "¿Cómo usaron los imperios europeos las plantas tropicales como arma económica y política?"
+  }
+}
+</json>

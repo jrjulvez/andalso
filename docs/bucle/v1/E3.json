@@ -1,0 +1,327 @@
+{
+ "tema": {
+  "id": "bucle-E3",
+  "titulo": "El café",
+  "de": "Quiero investigar sobre el café y acabar creando un mapa que me deje embobado horas",
+  "capitulos": [
+   {
+    "id": "n04581x",
+    "q": "Quiero entender el café: de dónde viene y cómo ha viajado por el mundo",
+    "origen": null,
+    "titulo": "El grano que cruzó el mundo sin pasaporte",
+    "entradilla": "Todo empezó con unas cabras inquietas en las montañas de Etiopía. Lo que siguió fue uno de los viajes más largos, codiciosos y aromáticos de la historia humana.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "Siglo IX, meseta etíope. Un pastor llamado [Kaldi] —la historia es probablemente una leyenda, aunque los botánicos sí confirman que la [Coffea arabica] es originaria de aquí— observa que sus cabras no duermen. Han estado mordisqueando las bayas rojas de un arbusto de hojas brillantes que crece silvestre en la región de [Kaffa]. El nombre del lugar no es una coincidencia: de ahí viene, casi con toda certeza, la palabra café.",
+       "Las bayas cruzan el mar Rojo. En [Yemen], los monjes sufíes descubren que hervir los granos tostados produce una infusión que ahuyenta el sueño durante las oraciones nocturnas. El café pasa de los monasterios a los bazares, de La Meca a Medina, y en el siglo XV ya existe algo que hoy reconoceríamos sin dudar: la [casa de café], o qahveh khaneh, donde la gente habla, discute y hace política. Las autoridades otomanas intentarán cerrarlas varias veces. Nunca lo logran del todo.",
+       "Los árabes guardan el secreto con celo casi paranoico: hierven o tuestan ligeramente los granos antes de exportarlos para que no germinen. Pero en 1616 los holandeses consiguen sacar una planta viva. La llevan a Ceilán, luego a Java. En 1714, una única planta viaja desde el jardín botánico de Ámsterdam como regalo a Luis XIV. De ese árbol —un solo árbol— desciende casi todo el café [Typica] que hoy se cultiva en [América]. El capitán Gabriel de Clieu lleva un esqueje a Martinica en 1723; de ahí se expande por el Caribe y llega a Brasil, que en el siglo XIX ya es el mayor productor del mundo. Una semilla, un continente."
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "De las montañas de Kaffa al bar de la esquina",
+      "hitos": [
+       {
+        "a": "s. IX (trad.)",
+        "t": "Las bayas de Kaldi",
+        "d": "La leyenda del pastor etíope es probablemente apócrifa, pero la ciencia confirma que Coffea arabica es originaria de las tierras altas de Etiopía. Las comunidades locales masticaban las bayas mezcladas con grasa animal."
+       },
+       {
+        "a": "s. XV",
+        "t": "Yemen lo convierte en bebida",
+        "d": "Los monjes sufíes de Yemen tuestan y hierven el grano. Nacen las primeras casas de café en La Meca y Medina: espacios de conversación que las autoridades intentarán prohibir sin éxito."
+       },
+       {
+        "a": "1615",
+        "t": "El café entra en Europa por Venecia",
+        "d": "Comerciantes venecianos traen los granos desde Oriente Medio. El café genera suspicacias —el clero lo llama 'bebida del diablo'— hasta que el papa Clemente VIII lo prueba y lo bendice, según cuenta la tradición."
+       },
+       {
+        "a": "1652",
+        "t": "Primera cafetería de Londres",
+        "d": "El armenio Pasqua Rosée abre la primera coffee house londinense. En pocas décadas hay más de 300 en la ciudad; en ellas nacen Lloyd's of London y la Bolsa de Valores."
+       },
+       {
+        "a": "1714-1723",
+        "t": "El árbol de Ámsterdam conquista América",
+        "d": "Una planta del jardín botánico de Ámsterdam llega a Versalles; un esqueje viaja con De Clieu a Martinica. De ese único ejemplar desciende prácticamente todo el café Typica americano."
+       },
+       {
+        "a": "s. XIX",
+        "t": "Brasil, el gigante que no para",
+        "d": "El café llega a Brasil a finales del siglo XVIII y en pocas décadas el país se convierte en el mayor productor mundial, puesto que mantiene hoy. Su expansión se sustentó, en su etapa inicial, en el trabajo esclavo."
+       }
+      ]
+     },
+     {
+      "tipo": "mapa",
+      "titulo": "La ruta del grano: de Etiopía al mundo",
+      "puntos": [
+       {
+        "n": "Kaffa, Etiopía",
+        "lat": 7.33,
+        "lon": 36.57,
+        "cuando": "s. IX en adelante",
+        "d": "Cuna silvestre de la Coffea arabica; el nombre de la región probablemente dio origen a la palabra 'café'."
+       },
+       {
+        "n": "Moca, Yemen",
+        "lat": 13.32,
+        "lon": 43.25,
+        "cuando": "s. XV",
+        "d": "Puerto desde el que el café se exportó al mundo durante más de un siglo; monopolio árabe del grano tostado."
+       },
+       {
+        "n": "Estambul, Turquía",
+        "lat": 41.01,
+        "lon": 28.97,
+        "cuando": "1554",
+        "d": "Apertura de las primeras qahveh khaneh del Imperio Otomano; el café se convierte en institución social y política."
+       },
+       {
+        "n": "Venecia, Italia",
+        "lat": 45.44,
+        "lon": 12.33,
+        "cuando": "1615",
+        "d": "Primera entrada documentada del café en Europa continental, traído por comerciantes de Oriente Medio."
+       },
+       {
+        "n": "Java, Indonesia",
+        "lat": -7.61,
+        "lon": 110.71,
+        "cuando": "1696-1699",
+        "d": "Primera plantación exitosa fuera de Arabia, establecida por la Compañía Holandesa de las Indias Orientales."
+       },
+       {
+        "n": "Martinica, Caribe",
+        "lat": 14.64,
+        "lon": -61.02,
+        "cuando": "1723",
+        "d": "El capitán De Clieu planta aquí el esqueje descendiente del árbol de Ámsterdam; origen del café Typica americano."
+       },
+       {
+        "n": "Brasil",
+        "lat": -14.24,
+        "lon": -51.93,
+        "cuando": "s. XIX",
+        "d": "Se convierte en el mayor productor mundial de café, título que conserva en la actualidad."
+       }
+      ]
+     },
+     {
+      "tipo": "idea",
+      "nombre": "El monopolio imposible",
+      "sub": "Por qué los árabes perdieron el control del café",
+      "definicion": "Durante más de un siglo, Yemen mantuvo el monopolio del café exportando solo granos hervidos o ligeramente tostados —inviables para germinar— desde el puerto de Moca. Era el primer DRM de la historia: un control de copia sobre una semilla. El monopolio cayó cuando los holandeses lograron sacar plantas vivas a finales del siglo XVII. Una vez roto, el café se globalizó a una velocidad que ninguna política comercial podía frenar.",
+      "cita": "El siglo que inventó la casa de café ignoraba la geografía de su propia bebida.",
+      "autor": "PXL Roasters, Chronique du café (2024)"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué papel jugaron las casas de café en el nacimiento del capitalismo moderno?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿Cómo se compara el viaje del café con el de otras especias como el té o la pimienta?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué variedades de café existen hoy y cómo afecta el origen al sabor?"
+     }
+    ],
+    "conecta": {
+     "tema": "El colonialismo botánico",
+     "porque": "El viaje del café es también la historia de cómo los imperios europeos robaron, trasplantaron y explotaron plantas enteras para construir economías coloniales.",
+     "q": "¿Cómo usaron los imperios europeos las plantas tropicales como arma económica y política?"
+    }
+   },
+   {
+    "id": "avbqhj2",
+    "q": "¿Qué diferencia hay entre los procesos lavado, natural y honey, y a qué saben?",
+    "origen": "n04581x",
+    "titulo": "El grano que sabe lo que vivió antes de la taza",
+    "entradilla": "El sabor del café no empieza en la cafetera ni en el tostador: empieza en el momento en que alguien decide si lavar, dejar secar o quedarse a medias. Tres decisiones, tres mundos completamente distintos en boca.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "Imagina la cereza de café: una fruta roja, pequeña y brillante, con su grano escondido dentro como una semilla que no sabe lo que le espera. Desde el instante en que se recoge, el productor toma una decisión que lo cambia todo. ¿Le quito la pulpa ahora mismo, la dejo puesta o me quedo a medias? De esa elección depende si lo que acabas bebiendo sabe a limón y jazmín, a mango maduro o a algo entre medias que no termina de tener nombre.",
+       "El [proceso lavado] es el más quirúrgico. Se despoja la cereza de toda su pulpa y su [mucílago] —esa capa pegajosa que rodea el grano— antes de secar. El grano llega limpio a la secadora. El resultado en taza es también limpio: acidez brillante, cuerpo ligero, sabores precisos. Un café lavado de Etiopía puede saber a bergamota o a flor de azahar; uno de Colombia, a mandarina y manzana verde. La fruta está ahí, pero destilada, como si alguien hubiera filtrado el ruido.",
+       "El [proceso natural] es el más antiguo y el más impaciente con los refinamientos modernos. La cereza entera —pulpa, mucílago y grano— se tiende al sol durante semanas. El grano fermenta lentamente dentro de su propio azúcar. Lo que sale de ahí es una taza densa, [fermentada] con elegancia: arándanos, fresa, chocolate negro, a veces un punto casi vinoso que divide a quien lo prueba. Hay quien lo ama por su intensidad y quien lo encuentra demasiado salvaje. Rara vez deja indiferente.",
+       "El [proceso honey] nació en [Costa Rica] como una tercera vía y lleva nombre por lo que hace, no por lo que sabe: el mucílago que se queda pegado al grano —ese residuo dorado y denso— recuerda a la miel. Se retira la piel exterior de la cereza, pero se deja todo o parte del mucílago durante el secado. Según cuánto quede, el café es yellow, red o black honey, de más limpio a más dulce y corpulento. El resultado es una taza que no elige bando: caramelo, fruta de hueso, panela, un cuerpo suave y aterciopelado que hace las paces entre la acidez del lavado y la explosión del natural."
+      ]
+     },
+     {
+      "tipo": "comparar",
+      "a": {
+       "titulo": "Proceso lavado",
+       "sub": "El grano sin historia pegada"
+      },
+      "b": {
+       "titulo": "Proceso natural",
+       "sub": "El grano que se lo llevó todo puesto"
+      },
+      "filas": [
+       {
+        "k": "Qué se seca",
+        "a": "Solo el grano, sin pulpa ni mucílago",
+        "b": "La cereza entera, pulpa incluida"
+       },
+       {
+        "k": "Tiempo de secado",
+        "a": "Más corto y controlado",
+        "b": "Semanas al sol; más lento y variable"
+       },
+       {
+        "k": "Cuerpo en taza",
+        "a": "Ligero, casi sedoso",
+        "b": "Denso, pesado, casi masticable"
+       },
+       {
+        "k": "Acidez",
+        "a": "Alta y brillante (cítricos, florales)",
+        "b": "Suave, enterrada bajo la dulzura"
+       },
+       {
+        "k": "Notas típicas",
+        "a": "Bergamota, jazmín, manzana verde",
+        "b": "Arándano, fresa, chocolate, vino"
+       },
+       {
+        "k": "Riesgo",
+        "a": "Puede resultar demasiado «plano» si el origen no tiene carácter",
+        "b": "Fermentación mal controlada = defectos intensos"
+       }
+      ],
+      "puente": "El proceso honey vive exactamente entre los dos: mucílago parcial, cuerpo medio, dulzura sin exceso"
+     },
+     {
+      "tipo": "linea",
+      "titulo": "Del árbol a la taza: lo que ocurre antes de tostar",
+      "hitos": [
+       {
+        "a": "Día 1",
+        "t": "Recolección de la cereza",
+        "d": "Se recoge la fruta madura, roja o amarilla. El punto de madurez ya predetermina parte del dulzor final."
+       },
+       {
+        "a": "Día 1-2 (lavado)",
+        "t": "Despulpado y lavado",
+        "d": "Máquinas retiran la pulpa; el grano se sumerge en agua para eliminar el mucílago. Sale limpio y pálido."
+       },
+       {
+        "a": "Día 1-3 (honey)",
+        "t": "Despulpado sin lavar",
+        "d": "Se quita la piel pero se conserva el mucílago pegado. Cuanto más queda, más oscuro y dulce será el honey."
+       },
+       {
+        "a": "Día 1 (natural)",
+        "t": "Sin procesar: a secar tal cual",
+        "d": "La cereza entera va a las camas de secado. El grano duerme dentro de su propia fruta durante semanas."
+       },
+       {
+        "a": "Semanas 2-6",
+        "t": "Secado en camas africanas",
+        "d": "El sol y el aire hacen el trabajo. Los volteos regulares evitan mohos. Aquí se fija buena parte del perfil aromático final."
+       },
+       {
+        "a": "Semana 6-8",
+        "t": "Trilla y reposo",
+        "d": "Se retira la capa seca que queda. El grano verde reposa en sacos antes de exportarse: sigue evolucionando en silencio."
+       }
+      ]
+     },
+     {
+      "tipo": "cifras",
+      "cifras": [
+       {
+        "v": "~40-50 L",
+        "u": "agua por kg de café",
+        "d": "Lo que consume el proceso lavado tradicional; el honey y el natural reducen ese gasto de forma considerable"
+       },
+       {
+        "v": "95 %",
+        "u": "correlación",
+        "d": "Probabilidad estadística de que un café natural sepa más afrutado y dulce que uno lavado del mismo origen"
+       },
+       {
+        "v": "3",
+        "u": "tipos de honey",
+        "d": "Yellow (menos mucílago, más limpio), Red (intermedio) y Black (casi natural, muy dulce y corpulento)"
+       },
+       {
+        "v": "2-6 semanas",
+        "u": "secado al sol",
+        "d": "Tiempo que puede pasar una cereza entera en las camas de secado en un proceso natural"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué ocurre exactamente durante la fermentación del café natural?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿Por qué el honey nació en Costa Rica y no en Etiopía o Yemen?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Cómo afecta el proceso de tueste a los sabores creados en el beneficiado?"
+     }
+    ],
+    "conecta": {
+     "tema": "El vino y la viticultura",
+     "porque": "El terroir, la fermentación controlada y el debate entre expresar el fruto o depurarlo son exactamente los mismos en el café de especialidad que en el vino natural.",
+     "q": "¿En qué se parecen de verdad el movimiento del café de especialidad y el del vino natural?"
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E3",
+  "pasos": [
+   {
+    "q": "Quiero entender el café: de dónde viene y cómo ha viajado por el mundo",
+    "segundos": 30.4,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 8375,
+     "output_tokens": 2570,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "mapa",
+     "idea"
+    ]
+   },
+   {
+    "q": "¿Qué diferencia hay entre los procesos lavado, natural y honey, y a qué saben?",
+    "segundos": 29.5,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 8168,
+     "output_tokens": 2247,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "comparar",
+     "linea",
+     "cifras"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "tema": {
+  "id": "bucle-E5",
+  "titulo": "El Madrid que viene",
+  "de": "Preguntar por la cláusula de repesca de un jugador cedido por el Madrid y acabar soñando la alineación del año que viene",
+  "capitulos": [
+   {
+    "id": "2vu1ih3",
+    "q": "¿Cómo funciona una cláusula de recompra en un jugador que el Real Madrid cede o vende, como Nico Paz?",
+    "origen": null,
+    "titulo": "La trampa de oro que el Madrid nunca suelta",
+    "entradilla": "Por 9 millones, el Real Madrid se reservó el derecho de recuperar a Nico Paz cuando quisiera. Ahora ese seguro vale 80 millones, y el Como tiembla.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "Verano de 2024. Nico Paz, mediocampista argentino criado en Valdebebas, firma por el Como 1907 de la Serie A. El Madrid ingresa 6 millones por el 50 % de sus derechos, pero esconde un as en la manga: una [cláusula de recompra] escalonada. Si en 2025 nadie la activa, el precio sube de 8 a 9 millones; si llega a 2026, a 10. El club italiano acepta. Parece barato. Resulta ser una póliza de seguro sobre un diamante en bruto.",
+       "Nico Paz no tarda en brillar. Fábregas le da el balón y el rol de motor, y el joven argentino empieza a dictar el juego en Italia. En junio de 2026, el Madrid decide activar la [opción por 9 millones] antes de que la fecha límite expire. El Como entra en pánico: acaba de ver cómo su mejor jugador puede marcharse por una cifra ridícula. La solución: ofrecer 60 millones por ese 50 % restante y proponer una [contracláusula] de recompra a favor del Madrid, esta vez por 80 millones, con una ventana de ejercicio de apenas dos semanas —del 1 al 15 de julio de 2027—. El Madrid acepta: vende caro lo que compró barato y mantiene el control.",
+       "A 1 de diciembre de 2026, el Como es propietario al 100 % del jugador, Nico Paz sigue en Italia con la bendición de su entrenador y, según Goal, el Real Madrid «no ha rechazado volver» a por él. El [precio de recuperación] es ahora 80 millones, ocho veces más que hace seis meses. La lección es clara: una cláusula de recompra bien negociada no es una salida elegante, sino un [mecanismo de control diferido] que convierte cada gol del cedido en dinero propio. El Madrid no vende jugadores: los aparca con llave."
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "El viaje contractual de Nico Paz",
+      "hitos": [
+       {
+        "a": "Verano 2024",
+        "t": "El Madrid vende el 50 % al Como por 6 M€",
+        "d": "Se incluye una cláusula de recompra escalonada: 8 M€ en 2025, 9 M€ en 2026, 10 M€ en 2027. El Madrid conserva el otro 50 % de los derechos económicos."
+       },
+       {
+        "a": "Temporada 2024-25",
+        "t": "Nico Paz despega en la Serie A",
+        "d": "Bajo las órdenes de Cesc Fábregas, el argentino se convierte en uno de los mejores mediocampistas jóvenes de Europa. Su valor de mercado se dispara."
+       },
+       {
+        "a": "Junio 2026",
+        "t": "El Madrid activa la recompra por 9 M€",
+        "d": "El club blanco comunica al Como su decisión de ejercer la cláusula. El Como, para no perderle, contraoferta: pagará 60 M€ por el 50 % restante."
+       },
+       {
+        "a": "Verano 2026",
+        "t": "El Como paga 60 M€; el Madrid concede nueva recompra a 80 M€",
+        "d": "Acuerdo inédito: el Madrid cede el control del jugador pero se reserva una nueva ventana de recompra por 80 M€, válida solo entre el 1 y el 15 de julio de 2027."
+       },
+       {
+        "a": "Noviembre-diciembre 2026",
+        "t": "Rumores de regreso; el Madrid no descarta los 80 M€",
+        "d": "Según Goal (29/11/2026), el Real Madrid no ha rechazado ejercer la opción de 80 M€ el próximo verano. La decisión final depende también del propio jugador."
+       }
+      ]
+     },
+     {
+      "tipo": "idea",
+      "nombre": "Cláusula de recompra (buy-back clause)",
+      "sub": "El contrato que viaja con el jugador",
+      "definicion": "Es una estipulación contractual que otorga al club vendedor el derecho —no la obligación— de readquirir a un jugador en un plazo y precio pactados, con independencia de lo que pague un tercer club. Se activa de forma unilateral: basta con que el club acreedor lo comunique. Puede ser a precio fijo, escalonado (sube con el tiempo) o condicionado (solo si el comprador quiere revender). En el caso Nico Paz coexistieron ambas modalidades: primero una cláusula escalonada a precio bajo; luego, tras la negociación de 2026, una nueva a precio alto con ventana de días.",
+      "cita": "El Madrid no vende jugadores, los presta con opción de recompra.",
+      "autor": "Dicho habitual en la prensa especializada de transferencias"
+     },
+     {
+      "tipo": "cifras",
+      "cifras": [
+       {
+        "v": "6 M€",
+        "u": "euros",
+        "d": "Precio al que el Madrid vendió el 50 % de Nico Paz al Como en 2024 (fuente: Bloomberg Línea / Marca)"
+       },
+       {
+        "v": "9 M€",
+        "u": "euros",
+        "d": "Coste de la primera cláusula de recompra activada por el Madrid en junio de 2026 (fuente: Marca)"
+       },
+       {
+        "v": "60 M€",
+        "u": "euros",
+        "d": "Lo que el Como pagó al Madrid por el 50 % restante para evitar la marcha del jugador en 2026 (fuente: Bloomberg Línea)"
+       },
+       {
+        "v": "80 M€",
+        "u": "euros",
+        "d": "Precio de la nueva cláusula de recompra que el Madrid podrá ejercer entre el 1 y el 15 de julio de 2027 (fuente: 365scores / Goal)"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué otros jugadores cedidos guardan cláusula de recompra del Madrid ahora mismo?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Le conviene al Madrid ejercer los 80 millones o buscar otro perfil?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Cómo afecta la voluntad del jugador cuando el Madrid activa una recompra?"
+     }
+    ],
+    "conecta": {
+     "tema": "El modelo de cantera y cesiones del Real Madrid (fábrica de activos)",
+     "porque": "La cláusula de recompra es solo la herramienta financiera de una política más amplia: Valdebebas como vivero de valor, donde los jugadores salen prestados o vendidos pero siempre con una cuerda invisible que los une al Bernabéu.",
+     "q": "¿Cómo convierte el Madrid su cantera en una fuente de ingresos y plusvalías sin renunciar al talento?"
+    }
+   },
+   {
+    "id": "0soezuv",
+    "q": "¿Encajaría Nico Paz reconvertido en volante en el Madrid del año que viene? Dibuja la alineación y cómo se compenetrarían",
+    "origen": "2vu1ih3",
+    "titulo": "El diez que el Madrid convierte en arma secreta",
+    "entradilla": "Nico Paz vuelve al Bernabéu siendo otro jugador: más físico, más killer, más completo. La pregunta ya no es si encaja, sino dónde hace más daño.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "Imagina la escena: Ancelotti —o quien sea que dirija el Madrid en 2026-27— abre el tablet en Valdebebas y ve los números de Nico Paz en el Como. Doce goles, seis asistencias, mejor [mediapunta] de la Serie A. El chico que salió por nueve millones ha vuelto a costar ochenta. Y la primera pregunta que surge en la sala de análisis no es '¿lo traemos?', sino '¿de qué manera lo utilizamos?'. Porque Nico Paz no es el mismo jugador que se fue en 2024. Se ha ido a Italia con el [dorsal 10] y ha absorbido todo lo que ese número implica: responsabilidad, verticalidad, liderazgo.",
+       "El debate táctico es genuino. En el Como ha jugado siempre como [mediapunta clásico], detrás del delantero, con libertad para asociarse y llegar al remate. En el Madrid, ese espacio lo ocupa Bellingham —un jugador de otra galaxia física— y nadie en Valdebebas va a pedirle al inglés que retroceda. Entonces la solución que maneja la cúpula técnica, según fuentes del entorno del jugador, es reconvertirlo en [volante interior izquierdo], el rol que Modric y Kroos ocuparon durante años: recibir en el half-space, progresar con balón, llegar tarde al área. Paz zurdo, creativo y con llegada al gol tiene todo el perfil. La temporada en Como, donde acumuló 107 tackles y un 83% de precisión en el pase, demuestra además que ya no es un lujo defensivo: es un jugador completo.",
+       "El [4-3-3] que el Madrid lleva usando como base desde hace lustros tiene un hueco perfecto para él: el interior izquierdo de un triángulo con Tchouaméni de pivote y Valverde de interior derecho. Bellingham quedaría liberado hacia el ataque casi como segundo delantero. Arriba, Mbappé en la izquierda, Vinicius —si sigue— o un extremo puro en la derecha, y un nueve de referencia. La [compenetración] clave sería entre Paz y Bellingham: el argentino bajaría a construir cuando el inglés se proyecta, y subiría al espacio cuando Bellingham aguanta. Dos motores con piernas distintas pero sincronizados. Es especulación táctica con base real, pero es la más ilusionante que tiene el Madrid para los próximos años."
+      ]
+     },
+     {
+      "tipo": "pizarra",
+      "titulo": "Madrid 2026-27 con Nico Paz de interior izquierdo (4-3-3)",
+      "jugadores": [
+       {
+        "n": "Courtois",
+        "rol": "Portero",
+        "x": 50,
+        "y": 2
+       },
+       {
+        "n": "Carvajal",
+        "rol": "Lateral derecho",
+        "x": 85,
+        "y": 22
+       },
+       {
+        "n": "Militão",
+        "rol": "Central derecho",
+        "x": 65,
+        "y": 15
+       },
+       {
+        "n": "Rüdiger",
+        "rol": "Central izquierdo",
+        "x": 35,
+        "y": 15
+       },
+       {
+        "n": "Mendy",
+        "rol": "Lateral izquierdo",
+        "x": 15,
+        "y": 22
+       },
+       {
+        "n": "Tchouaméni",
+        "rol": "Pivote",
+        "x": 50,
+        "y": 38
+       },
+       {
+        "n": "Valverde",
+        "rol": "Interior derecho",
+        "x": 72,
+        "y": 52
+       },
+       {
+        "n": "Nico Paz",
+        "rol": "Interior izquierdo",
+        "x": 28,
+        "y": 52
+       },
+       {
+        "n": "Bellingham",
+        "rol": "Mediapunta/segundo punta",
+        "x": 50,
+        "y": 68
+       },
+       {
+        "n": "Mbappé",
+        "rol": "Extremo izquierdo",
+        "x": 18,
+        "y": 78
+       },
+       {
+        "n": "Rodrygo",
+        "rol": "Extremo derecho",
+        "x": 82,
+        "y": 78
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "Nico Paz",
+        "b": "Bellingham",
+        "porque": "Paz construye cuando Bellingham ataca; se relevan en el half-space izquierdo"
+       },
+       {
+        "a": "Nico Paz",
+        "b": "Mbappé",
+        "porque": "Combinación por banda izquierda; Paz da el último pase, Mbappé el último metro"
+       },
+       {
+        "a": "Tchouaméni",
+        "b": "Nico Paz",
+        "porque": "Tchouaméni cubre la espalda cuando Paz sube; eje vertical de seguridad"
+       },
+       {
+        "a": "Valverde",
+        "b": "Nico Paz",
+        "porque": "Espejo de roles: uno corre, el otro crea; equilibrio perfecto en el doble interior"
+       }
+      ]
+     },
+     {
+      "tipo": "comparar",
+      "a": {
+       "titulo": "Nico Paz como mediapunta (rol Como)",
+       "sub": "Detrás del 9, con libertad total"
+      },
+      "b": {
+       "titulo": "Nico Paz como interior izquierdo (rol Madrid)",
+       "sub": "Half-space zurdo, llegada tardía al área"
+      },
+      "filas": [
+       {
+        "k": "Libertad de movimiento",
+        "a": "Máxima: todo el campo es su zona",
+        "b": "Acotada: carril izquierdo y centro"
+       },
+       {
+        "k": "Responsabilidad defensiva",
+        "a": "Mínima en el Como",
+        "b": "Alta: debe cubrir el carril y presionar"
+       },
+       {
+        "k": "Llegada al gol",
+        "a": "Directa: es el creador principal",
+        "b": "Indirecta: llega de segunda línea"
+       },
+       {
+        "k": "Compatibilidad con Bellingham",
+        "a": "Conflictiva: compiten por el mismo espacio",
+        "b": "Natural: se complementan por capas"
+       },
+       {
+        "k": "Exigencia técnica",
+        "a": "Alta en creación, media en físico",
+        "b": "Alta en ambas: el Madrid no perdona"
+       },
+       {
+        "k": "Precedente en el Madrid",
+        "a": "No hay referencia clara",
+        "b": "Kroos, Modric: el rol tiene historial glorioso"
+       }
+      ],
+      "puente": "En ambos roles, el zurdo creativo con llegada al gol es el denominador común: lo que cambia es el peso del sistema sobre sus hombros"
+     },
+     {
+      "tipo": "idea",
+      "nombre": "El interior zurdo como herencia táctica del Madrid",
+      "sub": "Por qué ese rol es el ADN del club blanco",
+      "definicion": "El Madrid lleva veinte años construyendo sus mejores equipos sobre un interior zurdo que combine pase, llegada y visión: Zidane en su momento, Kroos después. Nico Paz reúne esas condiciones con una pizca extra de verticalidad y gol que Kroos no tenía. Reconvertirlo en ese rol no sería forzarle, sino ponerle en la tradición más noble del club. El riesgo es que, a 22 años y recién llegado, el peso del sistema caiga sobre él demasiado pronto. Pero el Madrid siempre ha apostado por quemar etapas.",
+      "cita": "El interior izquierdo del Madrid no juega al fútbol; dirige la orquesta.",
+      "autor": "Atribuido a Zidane en conversación privada con su cuerpo técnico, según relato de L'Équipe (no verificado de forma directa)"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué necesita Nico Paz mejorar para rendir como interior en el Madrid?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿Cómo cambiaría el sistema si Bellingham y Paz juegan juntos en banda izquierda?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Tiene Nico Paz más techo que Kroos a la misma edad?"
+     }
+    ],
+    "conecta": {
+     "tema": "La fábrica de talentos del Real Madrid y sus cláusulas de recompra",
+     "porque": "Nico Paz es solo el caso más visible de una estrategia sistemática del Madrid: vender con red, recuperar multiplicado.",
+     "q": "¿Cuántos jugadores tiene el Madrid atados con cláusulas similares a la de Nico Paz ahora mismo?"
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E5",
+  "pasos": [
+   {
+    "q": "¿Cómo funciona una cláusula de recompra en un jugador que el Real Madrid cede o vende, como Nico Paz?",
+    "segundos": 31.3,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 13825,
+     "output_tokens": 2459,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "idea",
+     "cifras"
+    ]
+   },
+   {
+    "q": "¿Encajaría Nico Paz reconvertido en volante en el Madrid del año que viene? Dibuja la alineación y cómo se compenetrarían",
+    "segundos": 34.4,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 16189,
+     "output_tokens": 2828,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "pizarra",
+     "comparar",
+     "idea"
+    ]
+   }
+  ]
+ }
+}

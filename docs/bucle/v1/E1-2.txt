@@ -1,0 +1,109 @@
+<json>
+{
+  "titulo": "Hirayama limpia baños: el peso que libera",
+  "entradilla": "Kundera preguntaba si la levedad es una condena o una redención; Wim Wenders encontró la respuesta en un hombre que frota retretes públicos en Tokio con la serenidad de un monje zen. La paradoja es brutal: el personaje más libre de la pantalla en años es también el que más se repite.",
+  "formas": [
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Tomáš (La insoportable levedad del ser)",
+        "sub": "El hombre que huye del peso"
+      },
+      "b": {
+        "titulo": "Hirayama (Perfect Days)",
+        "sub": "El hombre que abraza la repetición"
+      },
+      "filas": [
+        {
+          "k": "Relación con la rutina",
+          "a": "La evita: cada amante, cada decisión es única e irrepetible. Nada se consolida.",
+          "b": "La venera: mismo café de máquina, misma cinta de casete, mismos árboles fotografiados cada mañana."
+        },
+        {
+          "k": "Libertad",
+          "a": "Libertad absoluta que se convierte en vértigo. Sin peso, sin suelo bajo los pies.",
+          "b": "Libertad construida dentro de límites elegidos. La rutina es su arquitectura, no su jaula."
+        },
+        {
+          "k": "Pasado",
+          "a": "El pasado reaparece como culpa (Tereza, su hijo). La levedad no borra nada.",
+          "b": "El pasado existe —hay una familia de clase alta que abandonó— pero no lo gobierna. Lo ha depositado en el fondo, como lastre útil."
+        },
+        {
+          "k": "Felicidad",
+          "a": "Busca la levedad como felicidad; la consigue y le pesa igual.",
+          "b": "No busca la felicidad: aparece sola, en el juego de luz entre las hojas, en el kasanaru (las sombras que se superponen)."
+        },
+        {
+          "k": "La pregunta de Kundera",
+          "a": "¿Qué ocurre si no hay eterno retorno? La vida pesa menos… y eso es lo aterrador.",
+          "b": "¿Qué ocurre si inventas tu propio eterno retorno? La vida pesa lo justo: lo que tú decides cargar."
+        }
+      ],
+      "puente": "Ambos son hombres que han cortado con su clase social de origen y viven en los márgenes: uno por exceso de libertad, el otro por exceso de orden. Kundera y Wenders diagnostican lo mismo desde orillas opuestas: que elegir cómo vivir siempre tiene un coste, y que ese coste es la condición misma de ser humano."
+    },
+    {
+      "tipo": "idea",
+      "nombre": "Kasanaru: las sombras que se superponen",
+      "sub": "El concepto japonés en el corazón de Perfect Days",
+      "definicion": "En la película, Hirayama fotografía cada día los árboles y la luz que se filtra entre sus hojas. Cuando su sobrina le pregunta qué significa kasanaru —'superposición' en japonés—, él responde que ocurre cuando dos sombras se tocan y crean algo nuevo que desaparece enseguida. Es el instante puro, irrepetible aunque cotidiano. Kundera lo llamaría levedad: aquello que sucede una sola vez y por eso no pesa. Pero Hirayama le da la vuelta: precisamente porque no se repite, cada momento merece toda la atención del mundo. La levedad, aquí, no es vacío sino intensidad.",
+      "cita": "Cada momento es único y solo ocurre una vez. El ahora siempre será el ahora.",
+      "autor": "Hirayama, en Perfect Days (Wim Wenders, 2023)"
+    },
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Tomáš abre una ventana en Praga y siente que el aire no pesa nada. Ninguna decisión lo ancla: ni la medicina que ejerce con brillantez, ni las mujeres que desfilan por su cama, ni el matrimonio que acepta casi sin querer. Es el hombre de [la levedad absoluta], el que vive como si cada acto fuese el primero y el último al mismo tiempo. Kundera lo admira y lo condena en la misma frase.",
+        "A miles de kilómetros y cuarenta años después, Hirayama se despierta en Tokio antes del alba. Dobla su futón con la precisión de un cirujano, riega sus [bonsáis] —diminutas vidas que él ha elegido cuidar—, baja a por un café de máquina, mete una [cinta de casete] en el reproductor de la furgoneta y conduce hacia los baños públicos más hermosos del mundo. Va a limpiarlos. Lo hará mañana también. Y pasado. Exactamente igual.",
+        "La trampa que señala Kundera es esta: si tu vida no se repite, si cada momento es único e irrecuperable, entonces nada de lo que hagas importa del todo. La [levedad] es libertad, sí, pero también es la sensación de flotar sin tocar el suelo. Tomáš flota. Hirayama, en cambio, ha construido su propio [eterno retorno] a mano, ladrillo a ladrillo, café a café, árbol fotografiado a árbol fotografiado. No porque la vida se repita sola —Nietzsche mediante, eso es una hipótesis metafísica— sino porque él ha decidido que se repita.",
+        "Al final de Perfect Days, la cámara se queda pegada al rostro de Hirayama mientras conduce. Llora y sonríe al mismo tiempo, en uno de los planos más honestos del cine reciente. No es la cara de alguien que ha escapado del peso. Es la cara de alguien que ha aprendido a [cargar bien]: con los brazos en la postura correcta, el peso repartido, los pies firmes en el suelo. Kundera tenía razón: ninguna de las dos salidas es gratis. Pero Wenders sugiere que hay una tercera vía que el checo no llegó a cartografiar del todo: elegir tu propio peso, con los ojos abiertos, y encontrar en esa elección algo parecido a la [gracia]."
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "El peso y la levedad: de Kundera a Wenders",
+      "centro": "¿Cómo vivir sin que la vida aplaste o se evapore?",
+      "nodos": [
+        { "id": "a", "n": "Eterno retorno (Nietzsche)", "t": "concepto filosófico" },
+        { "id": "b", "n": "Levedad (Kundera)", "t": "concepto literario" },
+        { "id": "c", "n": "Tomáš", "t": "personaje" },
+        { "id": "d", "n": "Hirayama", "t": "personaje" },
+        { "id": "e", "n": "Rutina como elección", "t": "idea" },
+        { "id": "f", "n": "Kasanaru", "t": "concepto japonés" },
+        { "id": "g", "n": "Budismo zen", "t": "tradición filosófica" },
+        { "id": "h", "n": "Pasado como lastre / ancla", "t": "tensión narrativa" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "b", "tipo": "explica", "porque": "Kundera parte de Nietzsche" },
+        { "a": "b", "b": "c", "tipo": "ejemplo", "porque": "Tomáš encarna la levedad" },
+        { "a": "b", "b": "d", "tipo": "contradice", "porque": "Hirayama subvierte la levedad" },
+        { "a": "e", "b": "d", "tipo": "explica", "porque": "su rutina es libertad elegida" },
+        { "a": "f", "b": "d", "tipo": "amplia", "porque": "kasanaru es su filosofía vivida" },
+        { "a": "g", "b": "e", "tipo": "amplia", "porque": "zen valora el acto repetido" },
+        { "a": "h", "b": "c", "tipo": "consecuencia", "porque": "Tomáš huye del pasado" },
+        { "a": "h", "b": "d", "tipo": "consecuencia", "porque": "Hirayama integra el pasado" },
+        { "a": "a", "b": "e", "tipo": "amplia", "porque": "retorno voluntario, no metafísico" }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué papel juega el pasado oculto de Hirayama en su levedad aparente?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Conecta la ética del trabajo de Hirayama con el estoicismo de Marco Aurelio?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Es la rutina de Hirayama auténtica libertad o una huida sofisticada?"
+    }
+  ],
+  "conecta": {
+    "tema": "El concepto japonés de ikigai: razón de ser y propósito cotidiano",
+    "porque": "Hirayama vive lo que el ikigai describe en teoría: la intersección entre lo que amas, lo que se te da bien y lo que el mundo necesita, sin que haga falta que sea grandioso.",
+    "q": "¿Puede el ikigai ser una respuesta práctica a la pregunta filosófica que Kundera deja sin resolver?"
+  }
+}
+</json>
