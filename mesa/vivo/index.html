@@ -144,7 +144,24 @@ main{padding:0 var(--lado) 160px}
 .f-pizarra svg{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
 .f-pizarra .cancha{fill:#1D3A2B;stroke:#3E6B54;stroke-width:1.2}
 .f-pizarra .lin{fill:none;stroke:#3E6B54;stroke-width:1.2}
-.f-pizarra .jug{transition:transform 1.2s var(--ease)}
+.f-pizarra .jug{transition:transform 1.2s var(--ease);cursor:grab;touch-action:none}
+.f-pizarra .jug.arrastra{transition:none;cursor:grabbing}
+.f-pizarra .jug.sel circle{fill:var(--luz);stroke:#fff;stroke-width:2.5}
+.f-pizarra svg{touch-action:none}
+.f-pizarra .enl-t{font:italic 400 12px var(--serif);fill:var(--sala-g);text-anchor:middle}
+.f-pizarra .vacio{font:italic 400 20px var(--serif);fill:var(--sala-g);text-anchor:middle}
+.piz-barra{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 24px 0}
+.piz-alta{display:flex;gap:6px;flex:1;min-width:260px;max-width:520px}
+.piz-alta input{flex:1;min-width:0;background:var(--sala-2);border:1px solid #3A362F;color:var(--sala-t);padding:9px 12px;font:400 15px var(--sans)}
+.piz-alta input.r{flex:.5}
+.piz-alta button,.piz-forms button,.piz-pide button{border:1px solid #3A362F;background:none;color:var(--sala-t);padding:8px 12px;font:600 13px var(--sans)}
+.piz-forms{display:flex;gap:6px;flex-wrap:wrap}
+.piz-forms button{font:500 12.5px var(--mono)}
+.piz-alta button:hover,.piz-forms button:hover,.piz-pide button:hover{border-color:var(--luz);color:var(--luz)}
+.piz-ayuda{margin:8px 24px 0;font:400 12.5px var(--mono);color:var(--sala-g)}
+.piz-pide{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 24px 24px}
+.piz-pide button{background:var(--acento);border-color:var(--acento);color:#F5F1E8;padding:11px 16px;font-size:14px}
+.piz-pide button+button{background:none;border-color:#3A362F}
 .f-pizarra .jug circle{fill:var(--sala-t);stroke:#141310;stroke-width:1.5}
 .f-pizarra .jug text{font:600 11px var(--sans);fill:var(--sala-t);text-anchor:middle}
 .f-pizarra .jug .rol{font:400 9.5px var(--mono);fill:var(--luz)}
@@ -330,17 +347,44 @@ function montaMapa(sec) {
   sec.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => { const p = f.puntos[+b.dataset.mp]; m.flyTo([p.lat, p.lon], 15, { duration: .9 }); ms[+b.dataset.mp].openPopup(); });
 }
 
-// PIZARRA: once sobre el campo, entran desde el centro y se unen por afinidad
+// PIZARRA: una herramienta, no un dibujo. Tú pones, mueves y conectas a los jugadores; and also propone y opina.
+const FORMACIONES = { '4-3-3': [[50,6],[85,26],[62,20],[38,20],[15,26],[50,44],[30,56],[70,56],[18,80],[50,88],[82,80]], '4-4-2': [[50,6],[85,26],[62,20],[38,20],[15,26],[82,56],[60,50],[40,50],[18,56],[38,86],[62,86]], '4-2-3-1': [[50,6],[85,26],[62,20],[38,20],[15,26],[38,42],[62,42],[18,68],[50,66],[82,68],[50,88]], '3-5-2': [[50,6],[70,20],[50,18],[30,20],[90,52],[64,48],[50,40],[36,48],[10,52],[38,86],[62,86]] };
 function montaPizarra(sec) {
-  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg'), J = f.jugadores || [];
+  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg');
+  f.jugadores = f.jugadores || []; f.enlaces = f.enlaces || [];
+  if (!sec.querySelector('.piz-barra')) svg.insertAdjacentHTML('beforebegin', `<div class="piz-barra"><form class="piz-alta"><input name="n" placeholder="Añade un jugador" aria-label="Nombre del jugador"><input name="r" placeholder="posición" aria-label="Posición" class="r"><button>Añadir</button></form><span class="piz-forms">${Object.keys(FORMACIONES).map(k => `<button data-form="${k}">${k}</button>`).join('')}</span></div><p class="piz-ayuda">Arrastra a los jugadores. Toca uno y luego otro para unirlos; toca dos veces para quitarlo.</p>`) , svg.insertAdjacentHTML('afterend', `<div class="piz-pide"><button data-opina>¿Qué te parece mi once?</button><button data-compl>Complétalo con la plantilla actual</button></div>`);
+  const aSvg = (ev) => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   const pos = j => [40 + j.x / 100 * 600, 40 + (100 - j.y) / 100 * 920];
-  const lineas = `<rect class="cancha" x="20" y="20" width="640" height="960"/><line class="lin" x1="20" y1="500" x2="660" y2="500"/><circle class="lin" cx="340" cy="500" r="80"/><rect class="lin" x="170" y="20" width="340" height="150"/><rect class="lin" x="170" y="830" width="340" height="150"/>`;
-  const enl = (f.enlaces || []).map(e => { const a = J.find(j => j.n === e.a), b = J.find(j => j.n === e.b); if (!a || !b) return ''; const [x1, y1] = pos(a), [x2, y2] = pos(b); return `<line class="enl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${esc(e.porque || '')}</title></line>`; }).join('');
-  const jug = J.map((j, i) => { const [x, y] = pos(j); return `<g class="jug" data-tira="${esc(j.n)}" style="transform:translate(340px,500px);transition-delay:${i * 70}ms" data-x="${x}" data-y="${y}"><circle r="17"/><text y="38">${esc(j.n)}</text><text class="rol" y="51">${esc(j.rol || '')}</text></g>`; }).join('');
-  svg.innerHTML = lineas + enl + jug;
+  let sel = null;
+  const pinta = (entra) => {
+    const J = f.jugadores;
+    const lineas = `<rect class="cancha" x="20" y="20" width="640" height="960"/><line class="lin" x1="20" y1="500" x2="660" y2="500"/><circle class="lin" cx="340" cy="500" r="80"/><rect class="lin" x="170" y="20" width="340" height="150"/><rect class="lin" x="170" y="830" width="340" height="150"/>`;
+    const enl = f.enlaces.map((e, i) => { const a = J.find(j => j.n === e.a), b = J.find(j => j.n === e.b); if (!a || !b) return ''; const [x1, y1] = pos(a), [x2, y2] = pos(b); return `<g class="enl-g" data-enl="${i}"><line class="enl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${e.porque ? `<text class="enl-t" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}">${esc(e.porque)}</text>` : ''}</g>`; }).join('');
+    const jug = J.map((j, i) => { const [x, y] = pos(j); return `<g class="jug${sel === i ? ' sel' : ''}" data-j="${i}" style="transform:translate(${entra ? '340px,500px' : x + 'px,' + y + 'px'});transition-delay:${entra ? i * 70 : 0}ms" data-x="${x}" data-y="${y}"><circle r="19"/><text y="40">${esc(j.n)}</text><text class="rol" y="53">${esc(j.rol || '')}</text></g>`; }).join('');
+    svg.innerHTML = lineas + enl + jug + (J.length ? '' : `<text class="vacio" x="340" y="500">Añade jugadores o elige una formación</text>`);
+  };
+  pinta(true);
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { svg.querySelectorAll('.jug').forEach(g => g.style.transform = `translate(${g.dataset.x}px,${g.dataset.y}px)`); o.disconnect(); } }), { threshold: .2 }).observe(sec);
+  // arrastrar (ratón y dedo)
+  let arr = null;
+  svg.addEventListener('pointerdown', ev => { const g = ev.target.closest('.jug'); if (!g) return; ev.preventDefault(); arr = { i: +g.dataset.j, g, x0: ev.clientX, y0: ev.clientY, movido: false }; g.classList.add('arrastra'); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', ev => { if (!arr) return; if (Math.hypot(ev.clientX - arr.x0, ev.clientY - arr.y0) > 4) arr.movido = true; if (!arr.movido) return; const p = aSvg(ev), j = f.jugadores[arr.i]; j.x = Math.max(0, Math.min(100, (p.x - 40) / 6)); j.y = Math.max(0, Math.min(100, 100 - (p.y - 40) / 9.2)); const [x, y] = pos(j); arr.g.style.transform = `translate(${x}px,${y}px)`; });
+  svg.addEventListener('pointerup', ev => {
+    if (!arr) return; const { i, movido } = arr; arr.g.classList.remove('arrastra'); arr = null;
+    if (movido) { guarda(); pinta(); return; }
+    const ahora = Date.now();
+    if (sel === i && ahora - (montaPizarra.ult || 0) < 400) { const n = f.jugadores[i].n; f.jugadores.splice(i, 1); f.enlaces = f.enlaces.filter(e => e.a !== n && e.b !== n); sel = null; guarda(); pinta(); return; }
+    montaPizarra.ult = ahora;
+    if (sel === null) { sel = i; pinta(); return; }
+    if (sel !== i) { const a = f.jugadores[sel].n, b = f.jugadores[i].n; const ya = f.enlaces.findIndex(e => (e.a === a && e.b === b) || (e.a === b && e.b === a)); if (ya >= 0) f.enlaces.splice(ya, 1); else f.enlaces.push({ a, b, porque: '' }); guarda(); }
+    sel = null; pinta();
+  });
+  sec.querySelector('.piz-alta').onsubmit = ev => { ev.preventDefault(); const fm = ev.target, n = fm.n.value.trim(); if (!n) return; f.jugadores.push({ n, rol: fm.r.value.trim(), x: 50, y: 50 }); fm.n.value = ''; fm.r.value = ''; guarda(); pinta(); };
+  sec.querySelectorAll('[data-form]').forEach(b => b.onclick = () => { const F = FORMACIONES[b.dataset.form]; f.jugadores.slice(0, 11).forEach((j, i) => { j.x = F[i][0]; j.y = F[i][1]; }); guarda(); pinta(); });
+  const once = () => f.jugadores.map(j => `${j.n} (${j.rol || 'sin posición'})`).join(', ');
+  sec.querySelector('[data-opina]').onclick = () => pregunta(`Este es MI once (lo he puesto yo): ${once() || 'aún vacío'}. Conexiones que he marcado: ${f.enlaces.map(e => e.a + '–' + e.b).join(', ') || 'ninguna'}. Opina con criterio táctico: qué funciona, qué falla, compenetraciones, y una alternativa. Comprueba con búsqueda que todos siguen en el equipo esta temporada y dilo si alguno no.`, c.id);
+  sec.querySelector('[data-compl]').onclick = () => pregunta(`Completa mi pizarra con la plantilla ACTUAL (búscala hoy y di la fecha y la fuente). Tengo: ${once() || 'nada'}. Devuelve una forma pizarra con mis jugadores donde los he puesto y propone el resto, marcando como «propuesta» lo que añadas.`, c.id);
 }
-
 // ---------- preguntar: la IA elige las formas ----------
 const { ESQUEMA, armaPrompt, cuerpo, leeCapitulo } = window.andalsoVivo;
 async function pregunta(q, origen) {

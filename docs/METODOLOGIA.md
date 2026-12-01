@@ -26,6 +26,8 @@ Este documento manda sobre cómo trabajamos a partir de ahora. Se ancla en lo qu
 | «No tiene un fin, no es armónica» | Composición sin ritmo. Cada capítulo tiene principio, cuerpo y salida. |
 | «Ni a nivel visual apetece quedarse» | Interfaz de herramienta. Tiene que parecer una revista que crece. |
 | «No exprimes los temas, no das pie a que se construya y se relacione» | Respuestas planas («titular, puntos, fuente»). Hay que contar, desgranar, abrir puertas y proponer conexiones. |
+| «Carvajal ni está ya en el Madrid» (vuelta 1) | Dar por actual lo que la IA recuerda. Lo que cambia (plantillas, fichajes, horarios, carteleras, precios) solo con búsqueda reciente y fecha; si no, se deja para la persona. |
+| «El usuario tiene que poner a los jugadores y tú tienes que darle herramientas que le enganchen» | Formas que solo se miran. Cada forma es una herramienta: la persona pone, mueve, conecta y decide; and also propone, completa y opina. |
 | «Me aburrí y abandoné» (con Kundera) | Tono de nota de prensa. Tono de revista cultural: culto, claro y con chispa. |
 
 ## 3. Los escenarios del fundador: la prueba de aceptación
@@ -42,11 +44,13 @@ Son los casos con los que se juzga cada vuelta del bucle, escritos con sus palab
 | E6 | «Ir al cine y entender la película… y acabar viendo una serie porque construí una relación de interés» | «Explícame Oppenheimer» | Fichas, contexto histórico, y una recomendación conectada que nazca de los intereses del tema |
 | E7 | «Un mapa de eventos de Navidad por intereses en Madrid» / «planificar su viaje con preguntas» | «Planes de Navidad con niños de 5 y 8 años en Madrid» | Mapa con fechas y lugares reales y un plan por días |
 
+**Regla de vigencia (vuelta 1).** Lo que cambia con el tiempo se busca siempre y se fecha; lo que no se confirma no se pone. **El fundador juzga en vivo:** cada punto de control se prueba en andalso.news, no en capturas.
+
 **Regla de veracidad.** Lugares, fechas, cifras y citas tienen que ser reales y comprobables. Lo especulativo, como fichajes o alineaciones futuras, se presenta como especulación. Nunca personas privadas. Neutralidad política.
 
 ## 4. El juicio: cómo sabemos que una vuelta es mejor
 
-Cada escenario se puntúa del 0 al 3 en siete criterios. Cada criterio viene de una frase del fundador.
+Cada escenario se puntúa del 0 al 3 en ocho criterios. Cada criterio viene de una frase del fundador.
 
 | Criterio | De dónde viene | 0 | 3 |
 |---|---|---|---|
@@ -57,6 +61,7 @@ Cada escenario se puntúa del 0 al 3 en siete criterios. Cada criterio viene de 
 | **Armonía** | «no es armónica», «se mueve sin sentido» | Bloques sueltos y movimiento gratuito | Ritmo de revista; el movimiento acompaña lo que nace |
 | **Verdad** | neutralidad y fuentes | Datos inventados | Todo verificable; lo dudoso, señalado |
 | **Fácil** | «hacerlo fácil de construir» | Hay que aprender la herramienta | Preguntar y tirar de un hilo, sin instrucciones |
+| **Lo construyes tú** | «el usuario tiene que poner a los jugadores» | Solo se mira | La persona pone, mueve, conecta y decide; and also le da herramientas y opina sobre lo suyo |
 
 **Umbral para dar por buena una versión:**
 - media de 2,4 o más en cada escenario;

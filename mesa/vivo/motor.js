@@ -17,6 +17,8 @@ Formas disponibles (elige con criterio; no uses siempre las mismas):
 - {"tipo":"cifras","cifras":[{"v":"23 %","u":"unidad","d":"qué significa"}]}: solo datos con fuente clara.
 - {"tipo":"plan","titulo":"…","pasos":[{"cuando":"sábado 10:00","titulo":"…","texto":"…"}]}: planes, itinerarios, pasos.
 - {"tipo":"cita","texto":"…","autor":"…"}: una frase memorable real (nunca inventada).
+VIGENCIA (obligatorio): lo que cambia con el tiempo —plantillas y fichajes, quién juega dónde, entrenadores, carteleras, horarios y fechas de eventos, precios, tipos de interés, cargos— SOLO si lo confirma tu búsqueda de estos días; di la fecha o la fuente. Si no lo confirmas, no lo pongas: deja el hueco para que la persona lo complete (por ejemplo, una pizarra con solo los jugadores que puedas confirmar, o vacía, para que los ponga ella).
+LA PERSONA CONSTRUYE: las formas son herramientas suyas (puede mover, añadir y conectar). Dale una base buena y verdadera, no una respuesta cerrada; en las puertas, invítala a decidir («¿a quién pondrías de volante?»), no solo a leer.
 Reglas: castellano de España, tono de revista cultural (culto, claro, con chispa, nunca académico ni de nota de prensa). Hechos verificables; si algo es discutido o especulativo, dilo. Neutral en política. Nunca nombres a personas privadas. Coordenadas y fechas exactas o no las pongas.`;
   const SISTEMA = 'Eres el motor de and also. Responde SOLO con JSON dentro de <json></json>.';
   function armaPrompt(tema, q, origen) {
