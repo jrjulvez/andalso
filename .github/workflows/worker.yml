@@ -15,6 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Probar el intermediario sin red (sintaxis y prueba simulada)
+        run: |
+          node --check proxy/worker.js
+          node herramientas/pruebas/worker_local.mjs
       - name: Comprobar el token
         env: { CF: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
         run: |
@@ -55,6 +59,12 @@ jobs:
           [[migrations]]
           tag = "v1"
           new_sqlite_classes = ["Contador"]
+
+          # «Tira del hilo»: la noticia del día se prepara a las 05:17 UTC (06:17 en Madrid en invierno);
+          # a las 07:47 UTC hay un segundo intento que solo trabaja si el primero no la dejó hecha.
+          # Plan gratuito: 5 Cron Triggers por cuenta; aquí se usan 2.
+          [triggers]
+          crons = ["17 5 * * *", "47 7 * * *"]
           EOF
       - name: Publicar
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
