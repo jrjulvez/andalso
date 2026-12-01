@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>and also · Tu primera respuesta ya es tu tema</title>
+<link rel="stylesheet" href="../../../mesa/diseno/rediseno/edicion2/estilo.css">
+<link rel="stylesheet" href="../comun.css">
+<style>
+/* primera visita */
+.bienv{padding-top:52px;padding-bottom:72px}
+.bienv .lema{font:400 clamp(40px,5.4vw,84px)/.94 var(--tit);letter-spacing:-.02em;margin:0}
+.bienv .lema span{display:block;color:var(--gris)}
+.bienv .lema em{display:block;font-style:normal;padding-left:1.1em}
+.bienv .abrir{margin-top:56px}
+.bienv .abrir input{font-size:var(--t5)}
+.regalo{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:baseline;margin-top:14px}
+.regalo .al{font:600 12.5px var(--mono);color:var(--almagre)}
+.ideas{margin-top:22px;font:400 17px/1.6 var(--serif);color:var(--tinta-2)}
+.ideas a{font-style:italic;border-bottom:1px solid var(--filete)}
+.plan-b{margin-top:56px;border-top:1px solid var(--tinta);padding-top:12px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px;align-items:baseline}
+.plan-b .acc{justify-self:start}
+.plan-b p{margin:0;font:400 var(--t3)/1.4 var(--serif)}
+/* tema */
+.tema-cab{padding-top:28px;padding-bottom:22px}
+.tema-cab h1{font:400 var(--t7)/1 var(--tit);letter-spacing:-.012em;margin:10px 0 12px;max-width:20ch}
+.tema-cab .dek{margin:0;max-width:56ch}
+.progreso{display:flex;gap:3px;margin-top:16px}
+.progreso i{width:28px;height:3px;background:var(--filete)}
+.progreso i.si{background:var(--almagre)}
+.ap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 56px;padding-top:36px}
+.ap-et .n{display:block;font:400 var(--t7)/.8 var(--tit)}
+.ap-et h2{margin:12px 0 4px;font:400 23px/1.1 var(--tit)}
+.ap-cuerpo{border-top:1px solid var(--tinta)}
+.pz{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(200px,1fr);gap:0 44px;padding:18px 0 22px}
+.pz .pn{font:400 12px var(--mono);color:var(--gris);margin-bottom:6px;display:block}
+.pz h3{margin:0 0 8px;font:400 var(--t4)/1.14 var(--tit);letter-spacing:-.01em}
+.pz .lect{margin:0 0 12px}
+.pz .de{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.margen{display:flex;flex-direction:column;gap:10px;padding-top:24px;font:400 12.5px/1.5 var(--mono);color:var(--gris)}
+.margen b{color:var(--tinta);font-weight:500}
+.vacios{margin-top:8px}
+.vacio{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:0 56px;align-items:baseline;padding:16px 0;border-top:1px solid var(--filete)}
+.vacio .n{font:400 var(--t5)/1 var(--tit);color:#A39B8F}
+.vacio .t{font:400 var(--t1)/1.2 var(--sans);color:var(--gris);display:block;margin-top:6px}
+.vacio p{margin:0;font:italic 400 var(--t3)/1.35 var(--serif)}
+.progreso-ia{border-left:1px solid var(--azul);padding:4px 0 4px 14px;max-width:var(--medida);margin:22px 0 10px}
+.progreso-ia .p{display:grid;grid-template-columns:46px 1fr;gap:8px;font:400 13px/1.9 var(--mono);color:var(--tinta-2)}
+.progreso-ia .p .num{color:var(--gris)}
+.progreso-ia .p.ahora{color:var(--almagre);font-weight:600}
+.progreso-ia .p.pend{color:#9A948A}
+.progreso-ia .barra-ia{height:2px;background:var(--filete);margin:10px 0 2px;position:relative;overflow:hidden}
+.progreso-ia .barra-ia::after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--almagre)}
+.recien::before{left:-18px;top:18px;bottom:22px}
+.pie-tuyo{margin:36px 0 120px;border-top:1px solid var(--tinta);padding-top:12px;display:flex;gap:10px 24px;flex-wrap:wrap;align-items:baseline}
+.pie-tuyo p{margin:0;font:400 17px/1.45 var(--serif);color:var(--tinta-2)}
+.franja form{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.franja input[type=email],.franja input[type=password]{height:44px;border:1px solid var(--tinta);background:#fff;padding:0 12px;font:400 17px var(--serif);border-radius:0;outline:0;min-width:0}
+.franja form .botones{grid-column:1/-1;margin-top:4px}
+.oculto{display:none!important}
+@media (max-width:860px){
+  .bienv{padding-top:28px}
+  .bienv .lema{font-size:38px}
+  .bienv .abrir{margin-top:30px}
+  .bienv .abrir input{font-size:24px}
+  .plan-b{grid-template-columns:1fr;margin-top:36px}
+  .tema-cab h1{font-size:36px}
+  .tema-cab .dek{font-size:18px}
+  .ap{grid-template-columns:1fr;padding-top:20px}
+  .ap-et{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;margin-bottom:10px}
+  .ap-et .n{font-size:34px;grid-row:span 2}.ap-et h2{margin:0}
+  .pz{grid-template-columns:1fr}.pz h3{font-size:23px}.lect{font-size:18px}
+  .margen{padding-top:4px}
+  .vacio{grid-template-columns:auto 1fr;gap:4px 12px}
+  .vacio .n{font-size:26px;grid-row:span 2}
+  .vacio .t{display:inline;margin:0}
+  .vacio p{font-size:18px}
+  .vacio .acc{grid-column:2;justify-self:start;margin-top:4px}
+  .franja form{grid-template-columns:1fr}
+  .recien::before{left:-10px}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="#inicio" aria-label="and also">and<i class="raya"></i>also</a>
+  <span class="sp"></span>
+  <div class="der"><span class="cupo num" id="cupo">primera pregunta: de nuestra parte</span><a class="acc suave" href="#guardar">Entrar</a></div>
+</header>
+<div class="estados">
+  <b>Maqueta · Tu primera respuesta ya es tu tema</b>
+  <a href="#inicio" data-e="inicio">1 · Llegas</a>
+  <a href="#pensando" data-e="pensando">2 · Mientras responde</a>
+  <a href="#tema" data-e="tema">3 · Ya es tu tema</a>
+  <a href="#guardar" data-e="guardar">4 · La segunda pregunta</a>
+</div>
+
+<!-- ============ 1 · LLEGAS ============ -->
+<main class="vista ancho bienv" id="v-inicio">
+  <h1 class="lema"><span>Otra manera de informarte.</span><em>Tu manera de informarte.</em></h1>
+  <form class="abrir" onsubmit="location.hash='pensando';return false">
+    <input value="Por qué no baja el alquiler en Madrid" aria-label="¿Qué quieres entender?" placeholder="¿Qué quieres entender?">
+    <a class="btn" href="#pensando">Entenderlo <span class="fl">→</span></a>
+    <div class="para">Para <button type="button" class="on">informarme</button><button type="button">estudiar</button></div>
+  </form>
+  <div class="regalo"><span class="al">La primera va de nuestra parte. Sin cuenta, sin correo.</span><span class="meta">Busca, cita de dónde lo saca y te lo deja montado como tema.</span></div>
+  <p class="ideas">Por ejemplo: <a href="#pensando">el apagón del 28 de abril</a> · <a href="#pensando">qué fue el Barroco</a> · <a href="#pensando">cómo se elige un juez del Supremo</a></p>
+  <div class="plan-b"><p>¿Sin pregunta a mano? Cotillea uno ya montado: <i>El apagón del 28 de abril</i>, siete piezas de seis fuentes.</p><a class="acc" href="#inicio">Abrirlo</a></div>
+</main>
+
+<!-- ============ 2–3 · TEMA ============ -->
+<main class="vista" id="v-tema">
+  <div class="ancho tema-cab">
+    <span class="ante">Tema · para informarte · <span id="ante-t">abriéndose ahora</span></span>
+    <h1>Por qué no baja el alquiler en Madrid</h1>
+    <p class="dek" id="dek-t">Lo monto con lo que encuentre. Tú decides qué se queda.</p>
+    <div class="progreso" aria-label="apartados"><i id="pr1"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="ancho">
+    <section class="ap">
+      <div class="ap-et"><span class="n">1</span><h2>Qué pasa</h2></div>
+      <div class="ap-cuerpo">
+        <div class="progreso-ia" id="prog">
+          <div class="p"><span class="num">0:02</span><span>Entiendo la pregunta: precios del alquiler, Madrid, causas</span></div>
+          <div class="p"><span class="num">0:07</span><span>Busco en 6 fuentes: INE, Banco de España, portales, prensa de varios lados</span></div>
+          <div class="p ahora"><span class="num">ahora</span><span>Comparo lo que dicen y dónde no coinciden</span></div>
+          <div class="p pend"><span class="num"></span><span>Te lo coloco en tu tema, con sus fuentes</span></div>
+          <div class="barra-ia"></div>
+        </div>
+        <article class="pz recien" id="pieza">
+          <div>
+            <span class="pn num">1.1 · <span class="sello">primera pieza: esto ya es un tema, y es tuyo</span></span>
+            <h3>Hay más gente buscando piso que pisos en alquiler</h3>
+            <p class="lect">La demanda crece más deprisa que la oferta: llega población, se forman más hogares y parte de los pisos pasa al alquiler de temporada o turístico. Los análisis coinciden bastante en el diagnóstico. Donde discrepan es en el remedio.</p>
+            <div class="de"><span class="fuente">6 fuentes</span><span class="sep">·</span><span class="meta">texto de maqueta</span><a class="acc suave" href="#tema">Ver las fuentes ↗</a><a class="acc suave" href="#tema">Quitar</a></div>
+          </div>
+          <aside class="margen">
+            <span><b>ine</b> · hogares y población</span>
+            <span><b>banco de españa</b> · informe de vivienda</span>
+            <span><b>portales inmobiliarios</b> · precios y oferta</span>
+            <span><b>prensa</b> · 3 medios de distinta línea</span>
+          </aside>
+        </article>
+      </div>
+    </section>
+    <div class="vacios" id="vacios">
+      <div class="vacio"><span class="n">2</span><div><span class="t">Por qué</span><p>¿Por qué no se construye más?</p></div><a class="acc" href="#guardar">Preguntar</a></div>
+      <div class="vacio"><span class="n">3</span><div><span class="t">Quién dice qué</span><p>¿Qué proponen inquilinos, propietarios y Gobierno?</p></div><a class="acc" href="#guardar">Preguntar</a></div>
+      <div class="vacio"><span class="n">4</span><div><span class="t">A quién afecta</span><p>¿Quién lo nota más: jóvenes, familias, recién llegados?</p></div><a class="acc" href="#guardar">Preguntar</a></div>
+      <div class="vacio"><span class="n">5</span><div><span class="t">Qué viene</span><p>¿Qué cambia con la ley y qué no?</p></div><a class="acc" href="#guardar">Preguntar</a></div>
+    </div>
+    <div class="pie-tuyo" id="pie"><p>Tu tema vive en este navegador. Cuando quieras que te siga a otros sitios, lo guardas con tu correo.</p><a class="acc suave" href="#guardar">Guardarlo ya</a></div>
+  </div>
+</main>
+
+<!-- ============ 4 · FRANJA: LA SEGUNDA ============ -->
+<div class="franja" id="franja" role="dialog" aria-labelledby="fr-t">
+  <div class="dentro">
+    <div>
+      <span class="ante">La segunda pregunta · «¿Qué proponen inquilinos, propietarios y Gobierno?»</span>
+      <h2 id="fr-t">Esto ya es tuyo. Que no se pierda.</h2>
+      <p class="dek">Con tu correo, el tema te sigue al móvil y tienes 5 preguntas cada día. Gratis.</p>
+    </div>
+    <div>
+      <form onsubmit="return false">
+        <input type="email" placeholder="tu correo" aria-label="Correo">
+        <input type="password" placeholder="una clave" aria-label="Clave">
+        <div class="botones"><a class="btn" href="#tema">Guardar y preguntar <span class="fl">→</span></a><a class="acc suave" href="#tema">Ahora no, me quedo con lo que tengo</a></div>
+      </form>
+      <p class="nota-baja" style="margin:12px 0 0">Tu pregunta queda apuntada: se lanza en cuanto guardes. Sin publicidad ni rastreo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function ruta(){
+  const e=(location.hash||'#inicio').slice(1);
+  document.querySelectorAll('.estados a').forEach(a=>a.classList.toggle('on',a.dataset.e===e));
+  $('#v-inicio').classList.toggle('on',e==='inicio');
+  $('#v-tema').classList.toggle('on',e!=='inicio');
+  const pensando=e==='pensando';
+  $('#prog').classList.toggle('oculto',!pensando);
+  $('#pieza').classList.toggle('oculto',pensando);
+  $('#pie').classList.toggle('oculto',pensando);
+  $('#pr1').className=pensando?'':'si';
+  $('#ante-t').textContent=pensando?'abriéndose ahora':'1 de 5 apartados · hace un momento';
+  $('#dek-t').textContent=pensando?'Lo monto con lo que encuentre. Tú decides qué se queda.':'Primera pieza colocada. Lo que falta está abajo, con su pregunta: un toque y la busco.';
+  $('#cupo').textContent=e==='inicio'?'primera pregunta: de nuestra parte':'tu primera pregunta, hecha';
+  const f=$('#franja');f.classList.remove('on');
+  if(e==='guardar')setTimeout(()=>f.classList.add('on'),250);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>
