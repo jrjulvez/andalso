@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>and also · vivo (prototipo)</title>
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../../andalso.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ===== and also · VIVO: cada pregunta añade un capítulo con la FORMA que pide el tema ===== */
+:root{--sala:#141310;--sala-2:#1E1C18;--sala-t:#EDE6D8;--sala-g:#9C9486;--luz:#8FC4A6;
+  --r-explica:#8FC4A6;--r-contradice:#E0937A;--r-consecuencia:#D9B26A;--r-amplia:#9DB4E0;--r-ejemplo:#C9A5D8}
+body{background:var(--papel)}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:0 var(--lado);height:58px;background:rgba(240,236,227,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--filete)}
+.logo{font:400 23px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;display:flex;align-items:center;white-space:nowrap}
+.logo i{font:italic 560 23px/1 var(--serif);font-variation-settings:'opsz' 24}
+.logo b{display:inline-block;width:2px;height:1.02em;background:var(--acento);margin:0 .15em 0 .15em;transform:translateY(.12em)}
+.hilo{flex:1;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0}
+.hilo::-webkit-scrollbar{display:none}
+.hilo button{flex:none;border:0;background:none;padding:6px 0;display:flex;align-items:center;gap:8px;font:500 13px var(--sans);color:var(--gris);white-space:nowrap}
+.hilo button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--acento);background:var(--papel)}
+.hilo button.on::before{background:var(--acento)}
+.hilo button+button{margin-left:6px}
+.hilo button+button::after{content:none}
+.hilo i{flex:none;width:22px;height:1px;background:var(--acento);opacity:.5;margin:0 6px}
+.modo{font:500 12px var(--mono);color:var(--gris);white-space:nowrap}
+.modo b{color:var(--acento)}
+
+main{padding:0 var(--lado) 160px}
+.portada{max-width:1100px;margin:0 auto;padding:56px 0 18px}
+.portada .de{font:500 13px var(--mono);color:var(--gris)}
+.portada h1{font:400 clamp(44px,7.4vw,104px)/.95 var(--tit);letter-spacing:-.02em;margin:14px 0 14px;outline:none}
+.portada p{font:400 clamp(19px,2vw,23px)/1.45 var(--serif);color:var(--tinta-2);max-width:46ch;margin:0}
+
+/* el hilo que une capítulos */
+.cap{max-width:1100px;margin:0 auto;position:relative}
+.tiron{display:flex;align-items:flex-start;gap:16px;padding:46px 0 22px;position:relative}
+.tiron .l{position:absolute;left:5px;top:0;width:1.5px;height:100%;background:var(--acento);transform-origin:top;transform:scaleY(0);transition:transform .9s var(--ease)}
+.cap.ver .tiron .l{transform:scaleY(1)}
+.tiron .p{flex:none;width:12px;height:12px;border-radius:50%;background:var(--acento);margin-top:8px;position:relative;z-index:1;box-shadow:0 0 0 5px var(--papel)}
+.tiron .q{font:italic 400 clamp(20px,2.3vw,27px)/1.3 var(--serif);color:var(--tinta-2)}
+.tiron .q small{display:block;font:500 12px var(--mono);font-style:normal;color:var(--acento);margin-bottom:6px;letter-spacing:.02em}
+.cap h2{font:400 clamp(34px,4.6vw,62px)/1 var(--tit);letter-spacing:-.015em;margin:4px 0 12px}
+.cap .ent{font:400 clamp(19px,1.9vw,22px)/1.5 var(--serif);color:var(--tinta-2);max-width:60ch;margin:0 0 30px}
+
+/* cada forma entra al verla */
+.forma{margin:0 0 34px;opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.forma.ver{opacity:1;transform:none}
+.forma>.cab{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.forma>.cab b{font:500 12px var(--mono);color:var(--acento);letter-spacing:.03em}
+.forma>.cab span{font:400 21px var(--tit)}
+
+/* RELATO */
+.relato{column-width:34ch;column-gap:48px;font:400 19px/1.62 var(--serif);max-width:1100px}
+.relato p{margin:0 0 14px}
+.relato p:first-child::first-letter{font:400 4.1em/.8 var(--tit);float:left;margin:.06em .1em 0 0;color:var(--acento)}
+.relato mark,.tira{background:none;color:inherit;border-bottom:1.5px solid var(--acento-claro);cursor:pointer;transition:background .2s}
+.relato mark:hover,.tira:hover{background:rgba(143,196,166,.25)}
+
+/* IDEA */
+.idea{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding:38px 0 34px;border-top:1.5px solid var(--tinta);border-bottom:1px solid var(--filete)}
+.idea .n{font:400 clamp(48px,7vw,96px)/.92 var(--tit);letter-spacing:-.02em}
+.idea .n em{font:italic 400 .62em var(--serif);display:block;color:var(--gris);margin-top:10px;letter-spacing:0}
+.idea .d{font:400 20px/1.55 var(--serif)}
+.idea .d q{display:block;font:italic 400 23px/1.4 var(--serif);color:var(--acento);margin-top:14px;quotes:"«" "»"}
+.idea .d q cite{display:block;font:500 12px var(--mono);font-style:normal;color:var(--gris);margin-top:6px}
+
+/* CITA */
+.cita{font:italic 400 clamp(26px,3.4vw,42px)/1.25 var(--serif);max-width:28ch;margin:0 auto;text-align:center;padding:20px 0}
+.cita cite{display:block;font:500 13px var(--mono);font-style:normal;color:var(--gris);margin-top:14px}
+
+/* SALA: formas oscuras para lo visual */
+.sala{background:var(--sala);color:var(--sala-t);border-radius:3px;position:relative;overflow:hidden}
+.sala .cab b{color:var(--luz)}.sala .cab span{color:var(--sala-t)}
+.sala>.cab{padding:20px 24px 0}
+
+/* RED (constelación) */
+.f-red svg{display:block;width:100%;height:min(66vh,560px)}
+@media (max-width:640px){.f-red svg{height:auto;aspect-ratio:560/860}.f-red .nodo text{font-size:20px}.f-red .nodo .tipo{font-size:15px}.f-red .etq{font-size:17px}}
+.f-red .nodo{cursor:pointer}
+.f-red .nodo circle{fill:var(--sala-2);stroke:var(--sala-g);stroke-width:1.2;transition:r .4s var(--ease),stroke .3s}
+.f-red .nodo.centro circle{fill:var(--acento);stroke:var(--luz)}
+.f-red .nodo:hover circle{stroke:var(--luz)}
+.f-red .nodo text{fill:var(--sala-t);font:500 14px var(--sans);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--sala);stroke-width:5px}
+.f-red .nodo.centro text:not(.tipo){font:400 22px var(--tit)}
+.f-red .nodo .tipo{fill:var(--sala-g);font:400 10.5px var(--mono);stroke-width:4px}
+.f-red .arco{fill:none;stroke-width:1.4;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease)}
+.f-red.ver .arco{stroke-dashoffset:0}
+.f-red .etq{fill:var(--sala-g);font:italic 400 12.5px var(--serif);paint-order:stroke;stroke:var(--sala);stroke-width:4px;opacity:0;transition:opacity .25s}
+.f-red.ver .etq{opacity:.85}
+.f-red .pista{position:absolute;right:24px;top:24px;font:400 12.5px var(--mono);color:var(--sala-g)}
+
+/* LÍNEA (museo) */
+.f-tl .carril{display:flex;gap:0;overflow-x:auto;padding:30px 24px 30px;scroll-padding:0 24px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.f-tl .hito{flex:none;width:min(300px,78vw);scroll-snap-align:start;position:relative;padding:34px 26px 0 0;opacity:0;transform:translateX(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.f-tl.ver .hito{opacity:1;transform:none}
+.f-tl .hito::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:#3A362F}
+.f-tl .hito::after{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:var(--luz)}
+.f-tl .hito .a{font:400 44px/1 var(--tit);color:var(--sala-t)}
+.f-tl .hito h4{font:400 21px/1.2 var(--tit);margin:8px 0 6px;color:var(--sala-t)}
+.f-tl .hito p{font:400 16px/1.5 var(--serif);color:#CFC7B8;margin:0}
+.f-tl .hito .tira{border-color:#5D7F6C}
+
+/* COMPARAR */
+.comparar{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border-top:1.5px solid var(--tinta)}
+.comparar .lado{padding:24px 28px 26px 0}
+.comparar .lado+.eje+.lado{padding:24px 0 26px 28px}
+.comparar .lado h4{font:400 30px/1.05 var(--tit);margin:0 0 4px}
+.comparar .lado .s{font:500 12.5px var(--mono);color:var(--gris)}
+.comparar .fila{display:grid;grid-template-columns:1fr auto 1fr;border-top:1px solid var(--filete)}
+.comparar .eje{width:1px;background:var(--filete)}
+.comparar .par{grid-column:1/-1;display:grid;grid-template-columns:1fr 150px 1fr;border-top:1px solid var(--filete);align-items:start}
+.comparar .par .k{font:500 12px var(--mono);color:var(--acento);text-align:center;padding:18px 10px}
+.comparar .par p{margin:0;padding:16px 0;font:400 17.5px/1.5 var(--serif)}
+.comparar .par p:last-child{text-align:right}
+.comparar .puente{grid-column:1/-1;margin-top:8px;padding:22px 26px;background:var(--hoja);border-left:3px solid var(--acento);font:400 20px/1.5 var(--serif)}
+.comparar .puente b{font:500 12px var(--mono);color:var(--acento);display:block;margin-bottom:6px}
+
+/* FICHA */
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.ficha{border-top:1.5px solid var(--tinta);padding-top:14px}
+.ficha .t{font:500 12px var(--mono);color:var(--gris)}
+.ficha h4{font:400 28px/1.05 var(--tit);margin:6px 0 4px}
+.ficha .q{font:500 13.5px var(--sans);color:var(--tinta-2)}
+.ficha p{font:400 17px/1.5 var(--serif);margin:10px 0 0}
+
+/* CIFRAS */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1.5px solid var(--tinta)}
+.cifra{padding:18px 20px 18px 0}
+.cifra .v{font:400 clamp(44px,5vw,66px)/1 var(--tit)}
+.cifra .u{font:500 13px var(--mono);color:var(--acento)}
+.cifra p{font:400 16px/1.45 var(--serif);margin:6px 0 0;color:var(--tinta-2)}
+
+/* MAPA */
+.f-mapa .lienzo{height:min(62vh,520px)}
+.f-mapa .leaflet-container{background:#1E1C18;font:inherit}
+.f-mapa .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;padding:14px 24px 22px}
+.f-mapa .lista button{text-align:left;border:0;background:none;color:var(--sala-t);padding:8px 0;font:400 15px/1.4 var(--serif)}
+.f-mapa .lista button b{display:block;font:500 12px var(--mono);color:var(--luz)}
+
+/* PIZARRA (alineación) */
+.f-pizarra svg{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
+.f-pizarra .cancha{fill:#1D3A2B;stroke:#3E6B54;stroke-width:1.2}
+.f-pizarra .lin{fill:none;stroke:#3E6B54;stroke-width:1.2}
+.f-pizarra .jug{transition:transform 1.2s var(--ease)}
+.f-pizarra .jug circle{fill:var(--sala-t);stroke:#141310;stroke-width:1.5}
+.f-pizarra .jug text{font:600 11px var(--sans);fill:var(--sala-t);text-anchor:middle}
+.f-pizarra .jug .rol{font:400 9.5px var(--mono);fill:var(--luz)}
+.f-pizarra .enl{stroke:var(--luz);stroke-width:2;opacity:.75;stroke-dasharray:4 5}
+
+/* PLAN */
+.plan{border-top:1.5px solid var(--tinta)}
+.plan .paso{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--filete)}
+.plan .paso .c{font:500 13px var(--mono);color:var(--acento)}
+.plan .paso h4{font:400 22px/1.2 var(--tit);margin:0 0 4px}
+.plan .paso p{margin:0;font:400 17px/1.5 var(--serif);color:var(--tinta-2)}
+
+/* puertas y conexiones */
+.puertas{display:flex;flex-wrap:wrap;gap:10px 26px;padding:18px 0 4px;border-top:1px solid var(--filete)}
+.puertas>span{width:100%;font:500 12px var(--mono);color:var(--gris)}
+.puerta{border:0;background:none;padding:4px 0;text-align:left;font:400 18.5px/1.35 var(--serif);color:var(--tinta);display:flex;gap:10px;align-items:baseline;max-width:48ch}
+.puerta i{font:500 11px var(--mono);font-style:normal;color:var(--acento);white-space:nowrap}
+.puerta:hover{color:var(--acento)}
+.conecta{margin-top:20px;padding:20px 24px;background:var(--tinta);color:var(--hoja);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.conecta b{font:500 12px var(--mono);color:var(--acento-claro)}
+.conecta p{flex:1;min-width:240px;margin:0;font:400 19px/1.45 var(--serif)}
+.conecta button{border:1px solid var(--acento-claro);background:none;color:var(--hoja);padding:10px 16px;font:600 14px var(--sans)}
+
+/* pensando */
+.pensando{max-width:1100px;margin:30px auto 0;font:italic 400 21px var(--serif);color:var(--gris);display:flex;gap:14px;align-items:center}
+.pensando i{width:10px;height:10px;border-radius:50%;background:var(--acento);animation:late 1.1s infinite}
+.pensando small{font:400 13px var(--mono);font-style:normal}
+@keyframes late{50%{transform:scale(1.6);opacity:.4}}
+
+/* barra de preguntas */
+.pide{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px var(--lado) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--papel) 30%)}
+.pide form{max-width:1100px;margin:0 auto;display:flex;gap:10px;background:var(--hoja);border:1.5px solid var(--tinta);padding:6px}
+.pide input{flex:1;min-width:0;border:0;background:none;padding:10px 12px;font:italic 400 20px var(--serif);outline:none}
+.pide button{border:0;background:var(--acento);color:#F5F1E8;padding:0 20px;font:600 15px var(--sans)}
+.pide .aviso{max-width:1100px;margin:6px auto 0;font:400 12px var(--mono);color:var(--gris)}
+.pide .aviso a{color:var(--acento)}
+
+@media (max-width:760px){
+  .idea{grid-template-columns:1fr;gap:16px}
+  .comparar .par{grid-template-columns:1fr}.comparar .par .k{text-align:left;padding:14px 0 0}.comparar .par p:last-child{text-align:left;padding-top:4px}
+  .plan .paso{grid-template-columns:1fr;gap:4px}
+  .f-red svg{height:62vh}
+  .relato{font-size:18px}
+  .hilo,.modo{display:none}
+  .pide input{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.forma,.f-tl .hito,.tiron .l,.f-red .arco,.f-pizarra .jug{transition:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../" aria-label="and also">and<b></b><i>also</i></a>
+  <nav class="hilo" id="hilo" aria-label="Tu hilo"></nav>
+  <span class="modo" id="modo"></span>
+</header>
+<main id="main"></main>
+<div class="pide">
+  <form id="fpide"><input id="q" autocomplete="off" placeholder="Pregunta, tira de un hilo o trae algo…" aria-label="Pregunta"><button type="submit">Tirar del hilo</button></form>
+  <p class="aviso" id="aviso"></p>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+const API = 'https://api.andalso.news';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const urlSegura = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } catch (e) { return ''; } };
+const nid = () => Math.random().toString(36).slice(2, 9);
+
+// ---------- el tema de demostración: filosofía y la última película que viste ----------
+const DEMO = { id: 'demo-kundera', titulo: 'El peso y la levedad', de: 'Empezó con una pregunta sobre Kundera', capitulos: [
+ { id: 'c1', q: '¿Qué filosofía hay detrás de La insoportable levedad del ser?', titulo: 'Si todo se repitiera, ¿pesaría más?', entradilla: 'Kundera abre su novela con una apuesta filosófica: si la vida solo ocurre una vez, no pesa nada. Y eso, que parece libertad, puede ser insoportable.',
+   formas: [
+    { tipo: 'relato', parrafos: ['Kundera arranca con [Nietzsche] y su idea más inquietante, el [eterno retorno]: imagina que cada instante de tu vida volviera a repetirse, infinitamente. Bajo ese peso, cada gesto se volvería grave, definitivo.', 'Pero la vida real ocurre una sola vez. Y lo que ocurre una vez, dice un refrán alemán que Kundera cita, es como si no hubiera ocurrido: «einmal ist keinmal». Ahí nace la levedad. Tomás, el protagonista, vive ligero, sin ataduras; Teresa vive con peso, con fidelidad, con vértigo.', 'Kundera se pregunta, con [Parménides], qué es lo positivo: ¿el peso o la levedad? La novela no responde. Se instala en la duda, en la [Praga de 1968] y en una palabra que inventa como arma: el [kitsch], «la negación absoluta de la mierda».'] },
+    { tipo: 'idea', nombre: 'Peso y levedad', sub: 'la oposición que organiza la novela', definicion: 'Para Parménides el mundo se divide en pares: luz y oscuridad, calor y frío, ser y no ser. En cada par, uno es positivo. Kundera pregunta cuál lo es entre el peso y la levedad, y sugiere que es la más misteriosa de todas las oposiciones.', cita: 'El más pesado de los fardos es por lo tanto a la vez la imagen de la más intensa plenitud de la vida.', autor: 'Milan Kundera, 1984' },
+    { tipo: 'red', titulo: 'De dónde bebe', centro: 'Kundera', nodos: [ { id: 'k', n: 'Kundera', t: 'autor' }, { id: 'ni', n: 'Nietzsche', t: 'filósofo' }, { id: 'er', n: 'Eterno retorno', t: 'idea' }, { id: 'pa', n: 'Parménides', t: 'filósofo' }, { id: 'pl', n: 'Peso / levedad', t: 'idea' }, { id: 'ki', n: 'Kitsch', t: 'concepto' }, { id: 'pr', n: 'Praga 1968', t: 'hecho' }, { id: 'to', n: 'Tomás y Teresa', t: 'personajes' } ],
+      enlaces: [ { a: 'ni', b: 'er', tipo: 'explica', porque: 'la formula' }, { a: 'er', b: 'pl', tipo: 'explica', porque: 'da peso a cada instante' }, { a: 'pa', b: 'pl', tipo: 'amplia', porque: 'pares de opuestos' }, { a: 'k', b: 'pl', tipo: 'explica', porque: 'la novela entera' }, { a: 'k', b: 'ki', tipo: 'amplia', porque: 'lo define' }, { a: 'pr', b: 'to', tipo: 'consecuencia', porque: 'los empuja al exilio' }, { a: 'to', b: 'pl', tipo: 'ejemplo', porque: 'él ligero, ella pesada' }, { a: 'k', b: 'pr', tipo: 'explica', porque: 'lo vivió' } ] },
+    { tipo: 'linea', titulo: 'Una vida en cinco fechas', hitos: [ { a: '1929', t: 'Nace en Brno', d: 'En la Checoslovaquia de entreguerras, hijo de un pianista y musicólogo.' }, { a: '1968', t: 'La Primavera de Praga', d: 'Los tanques del Pacto de Varsovia acaban con la apertura. Kundera pierde su trabajo y sus libros desaparecen de las bibliotecas.' }, { a: '1975', t: 'Exilio en Francia', d: 'Se instala en Rennes y luego en París. Acabará escribiendo en francés.' }, { a: '1984', t: 'La insoportable levedad del ser', d: 'Se publica primero en francés. En su país no se editará legalmente hasta 2006.' }, { a: '2023', t: 'Muere en París', d: 'El 11 de julio, con 94 años. Cuatro años antes había recuperado la nacionalidad checa.' } ] }
+   ],
+   puertas: [ { tipo: 'profundiza', q: '¿Qué dijo Nietzsche exactamente del eterno retorno?' }, { tipo: 'amplia', q: '¿Qué entendía Kundera por kitsch?' }, { tipo: 'relaciona', q: 'Relaciónalo con la última película que vi: Perfect Days' } ],
+   conecta: { tema: 'Perfect Days', porque: 'Una película entera sobre repetir el mismo día. Kundera diría que eso es peso; Wenders lo filma como levedad.', q: 'Relaciónalo con la última película que vi: Perfect Days' } },
+ { id: 'c2', q: 'Relaciónalo con la última película que vi: Perfect Days', origen: 'c1', titulo: 'El hombre que repite su día', entradilla: 'Hirayama limpia baños en Tokio y vive cada jornada igual que la anterior. Es el eterno retorno de Nietzsche hecho rutina, pero en vez de aplastarle, le salva.',
+   formas: [
+    { tipo: 'ficha', fichas: [ { tipo: 'Película · 2023', titulo: 'Perfect Days', quien: 'Wim Wenders · Japón', texto: 'Kōji Yakusho ganó el premio a la mejor interpretación en Cannes por Hirayama, un hombre que casi no habla y que escucha casetes de los setenta camino del trabajo.' }, { tipo: 'Novela · 1984', titulo: 'La insoportable levedad del ser', quien: 'Milan Kundera', texto: 'Una historia de amor y exilio que se pregunta si una vida que solo ocurre una vez puede tener peso.' } ] },
+    { tipo: 'comparar', a: { titulo: 'Kundera', sub: 'la vida ocurre una vez' }, b: { titulo: 'Wenders', sub: 'la vida ocurre cada día' }, filas: [ { k: 'La repetición', a: 'Es una hipótesis aterradora: si todo volviera, nada sería leve.', b: 'Es un ritual: el mismo café, las mismas plantas, la misma luz entre los árboles.' }, { k: 'El peso', a: 'Pesa el compromiso, la fidelidad, la historia que cae encima.', b: 'Pesa poco: Hirayama elige quedarse con lo mínimo.' }, { k: 'La libertad', a: 'Tomás es libre, y su libertad le deja vacío.', b: 'Hirayama es libre porque ha decidido qué no necesita.' } ], puente: 'Las dos obras hacen la misma pregunta desde lados opuestos. Kundera teme que una vida única no pese nada; Wenders enseña que una vida repetida puede pesar justo lo necesario.' },
+    { tipo: 'cita', texto: 'La próxima vez es la próxima vez. Ahora es ahora.', autor: 'Hirayama, en Perfect Days' }
+   ],
+   puertas: [ { tipo: 'profundiza', q: '¿Qué es el komorebi que fotografía Hirayama?' }, { tipo: 'relaciona', q: '¿Qué otras películas tratan la repetición del mismo día?' }, { tipo: 'amplia', q: '¿Qué música escucha Hirayama y por qué importa?' } ] }
+]};
+
+// ---------- estado ----------
+const leer = () => { try { return JSON.parse(localStorage.getItem('aa_vivo') || 'null'); } catch (e) { return null; } };
+let tema = leer() || JSON.parse(JSON.stringify(DEMO));
+const guarda = () => { try { localStorage.setItem('aa_vivo', JSON.stringify(tema)); } catch (e) {} };
+
+// ---------- pintar ----------
+const tiras = t => esc(t).replace(/\[([^\]]{2,60})\]/g, (_, x) => `<mark class="tira" data-tira="${esc(x)}">${x}</mark>`);
+const COLOR = { explica: 'var(--r-explica)', contradice: 'var(--r-contradice)', consecuencia: 'var(--r-consecuencia)', amplia: 'var(--r-amplia)', ejemplo: 'var(--r-ejemplo)' };
+
+const FORMAS = {
+  relato: f => `<div class="relato">${(f.parrafos || []).map(p => `<p>${tiras(p)}</p>`).join('')}</div>`,
+  idea: f => `<div class="idea"><div class="n">${esc(f.nombre)}<em>${esc(f.sub || '')}</em></div><div class="d">${esc(f.definicion)}${f.cita ? `<q>${esc(f.cita)}<cite>${esc(f.autor || '')}</cite></q>` : ''}</div></div>`,
+  cita: f => `<blockquote class="cita">«${esc(f.texto)}»<cite>${esc(f.autor || '')}</cite></blockquote>`,
+  ficha: f => `<div class="fichas">${(f.fichas || []).map(x => `<article class="ficha"><span class="t">${esc(x.tipo)}</span><h4>${esc(x.titulo)}</h4><span class="q">${esc(x.quien || '')}</span><p>${esc(x.texto)}</p></article>`).join('')}</div>`,
+  cifras: f => `<div class="cifras">${(f.cifras || []).map(x => `<div class="cifra"><div class="v">${esc(x.v)}</div><span class="u">${esc(x.u || '')}</span><p>${esc(x.d || '')}</p></div>`).join('')}</div>`,
+  comparar: f => `<div class="comparar"><div class="lado"><h4>${esc(f.a && f.a.titulo)}</h4><span class="s">${esc(f.a && f.a.sub)}</span></div><div class="eje"></div><div class="lado" style="text-align:right"><h4>${esc(f.b && f.b.titulo)}</h4><span class="s">${esc(f.b && f.b.sub)}</span></div>${(f.filas || []).map(r => `<div class="par"><p>${esc(r.a)}</p><span class="k">${esc(r.k)}</span><p>${esc(r.b)}</p></div>`).join('')}${f.puente ? `<div class="puente"><b>El puente</b>${esc(f.puente)}</div>` : ''}</div>`,
+  plan: f => `<div class="plan">${(f.pasos || []).map(x => `<div class="paso"><span class="c">${esc(x.cuando)}</span><div><h4>${esc(x.titulo)}</h4><p>${esc(x.texto || '')}</p></div></div>`).join('')}</div>`,
+  linea: f => `<div class="carril">${(f.hitos || []).map((h, i) => `<div class="hito" style="transition-delay:${i * 120}ms"><div class="a">${esc(h.a)}</div><h4>${tiras('[' + h.t + ']')}</h4><p>${esc(h.d)}</p></div>`).join('')}</div>`,
+  red: f => `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(f.titulo || 'Red de ideas')}"></svg><span class="pista">Toca una idea para tirar de ella</span>`,
+  mapa: f => `<div class="lienzo"></div><div class="lista">${(f.puntos || []).map((p, i) => `<button data-mp="${i}"><b>${esc(p.cuando || p.tipo || '')}</b>${esc(p.n)}</button>`).join('')}</div>`,
+  pizarra: f => `<svg viewBox="0 0 680 1000" role="img" aria-label="Pizarra táctica"></svg>`
+};
+const OSCURAS = new Set(['red', 'linea', 'mapa', 'pizarra']);
+const TITULO = { relato: 'El relato', idea: 'La idea', cita: '', ficha: 'Las obras', cifras: 'Las cifras', comparar: 'Frente a frente', plan: 'El plan', linea: 'En el tiempo', red: 'Cómo se conecta', mapa: 'Dónde', pizarra: 'Sobre el campo' };
+
+function formaHTML(f, ci, fi) {
+  const r = FORMAS[f.tipo]; if (!r) return '';
+  const cab = TITULO[f.tipo] ? `<div class="cab"><b>${String(fi + 1).padStart(2, '0')}</b><span>${esc(f.titulo || TITULO[f.tipo])}</span></div>` : '';
+  return `<section class="forma f-${f.tipo === 'linea' ? 'tl' : f.tipo}${OSCURAS.has(f.tipo) ? ' sala' : ''}" data-c="${ci}" data-f="${fi}">${cab}${r(f)}</section>`;
+}
+function capHTML(c, i) {
+  const origen = c.origen ? tema.capitulos.find(x => x.id === c.origen) : null;
+  return `<article class="cap" id="cap-${c.id}" data-i="${i}">
+<div class="tiron"><span class="l"></span><span class="p"></span><div class="q"><small>${origen ? 'Tiraste del hilo de «' + esc(origen.titulo) + '»' : 'Preguntaste'}</small>${esc(c.q)}</div></div>
+<h2>${esc(c.titulo)}</h2><p class="ent">${esc(c.entradilla)}</p>
+${(c.formas || []).map((f, fi) => formaHTML(f, i, fi)).join('')}
+${(c.puertas || []).length ? `<div class="puertas"><span>Tira de aquí</span>${c.puertas.map(p => `<button class="puerta" data-q="${esc(p.q)}" data-o="${c.id}"><i>${esc(p.tipo || 'sigue')}</i>${esc(p.q)}</button>`).join('')}</div>` : ''}
+${c.conecta ? `<div class="conecta"><b>Conecta con</b><p><strong>${esc(c.conecta.tema)}.</strong> ${esc(c.conecta.porque)}</p><button data-q="${esc(c.conecta.q)}" data-o="${c.id}">Unirlos</button></div>` : ''}
+</article>`;
+}
+function pinta(ultimo) {
+  $('#main').innerHTML = `<header class="portada"><span class="de">${esc(tema.de || 'Tu tema')}</span><h1 id="tit" contenteditable="true" spellcheck="false">${esc(tema.titulo)}</h1><p>${tema.capitulos.length} ${tema.capitulos.length === 1 ? 'capítulo' : 'capítulos'}. Cada pregunta añade el suyo, con la forma que pide: un relato, una red, una línea del tiempo, un mapa, un campo de fútbol.</p></header>` + tema.capitulos.map(capHTML).join('');
+  $('#hilo').innerHTML = tema.capitulos.map((c, i) => (i ? '<i></i>' : '') + `<button data-ir="${c.id}">${esc(c.titulo.length > 26 ? c.titulo.slice(0, 25) + '…' : c.titulo)}</button>`).join('');
+  $('#modo').innerHTML = codigo() ? 'IA <b>en vivo</b>' : 'demostración';
+  $('#aviso').innerHTML = codigo() ? 'Cada pregunta gasta una de tus preguntas del día. <a href="#" id="reini">Empezar otro tema</a>' : 'Sin cuenta ves la demostración. <a href="../../">Entra en and also</a> para preguntar de verdad. <a href="#" id="reini">Volver a la demostración</a>';
+  document.querySelectorAll('.forma.f-red').forEach(montaRed);
+  document.querySelectorAll('.forma.f-mapa').forEach(montaMapa);
+  document.querySelectorAll('.forma.f-pizarra').forEach(montaPizarra);
+  observa();
+  if (ultimo) { const el = $('#cap-' + ultimo); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+}
+
+// aparecer al verse
+let io;
+function observa() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.forma, .cap').forEach(el => io.observe(el));
+  const vis = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('.hilo button').forEach(b => b.classList.toggle('on', b.dataset.ir === e.target.id.slice(4))); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.cap').forEach(el => vis.observe(el));
+}
+
+// RED: constelación con disposición por fuerzas (sencilla) y arcos que se dibujan
+function montaRed(sec) {
+  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg');
+  const estrecho = svg.clientWidth && svg.clientWidth < 640, W = estrecho ? 560 : 1000, H = estrecho ? 860 : 560, N = f.nodos || [], E = (f.enlaces || []).filter(e => N.some(n => n.id === e.a) && N.some(n => n.id === e.b));
+  const P = {}; N.forEach((n, i) => { const a = i / N.length * Math.PI * 2; P[n.id] = { x: W / 2 + Math.cos(a) * W * .26, y: H / 2 + Math.sin(a) * H * .32, vx: 0, vy: 0 }; });
+  const cen = N.find(n => n.n === f.centro || n.id === f.centro); if (cen) { P[cen.id].x = W / 2; P[cen.id].y = H / 2; }
+  for (let it = 0; it < 260; it++) {
+    N.forEach(a => N.forEach(b => { if (a === b) return; const p = P[a.id], q = P[b.id], dx = p.x - q.x, dy = p.y - q.y, d2 = Math.max(400, dx * dx + dy * dy), k = 16000 / d2; p.vx += dx * k / 30; p.vy += dy * k / 30; }));
+    E.forEach(e => { const p = P[e.a], q = P[e.b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, k = (d - 190) * .012; p.vx += dx / d * k * 10; p.vy += dy / d * k * 10; q.vx -= dx / d * k * 10; q.vy -= dy / d * k * 10; });
+    N.forEach(n => { const p = P[n.id]; if (cen && n === cen) { p.vx = p.vy = 0; return; } p.vx += (W / 2 - p.x) * (estrecho ? .004 : .002); p.vy += (H / 2 - p.y) * (estrecho ? .0015 : .003); p.x = Math.min(W - 80, Math.max(80, p.x + p.vx * .5)); p.y = Math.min(H - 50, Math.max(50, p.y + p.vy * .5)); p.vx *= .6; p.vy *= .6; });
+  }
+  const arcos = E.map(e => { const p = P[e.a], q = P[e.b], mx = (p.x + q.x) / 2 + (q.y - p.y) * .18, my = (p.y + q.y) / 2 - (q.x - p.x) * .18; const len = Math.round(Math.hypot(q.x - p.x, q.y - p.y) * 1.15);
+    return `<path class="arco" d="M${p.x},${p.y} Q${mx},${my} ${q.x},${q.y}" stroke="${COLOR[e.tipo] || 'var(--sala-g)'}" style="--len:${len}"/><text class="etq" x="${mx * .5 + (p.x + q.x) / 4}" y="${my * .5 + (p.y + q.y) / 4 - 4}" text-anchor="middle">${esc(e.porque || e.tipo)}</text>`; }).join('');
+  const nodos = N.map((n, i) => { const p = P[n.id], r = n === cen ? 22 : 7 + Math.min(9, E.filter(e => e.a === n.id || e.b === n.id).length * 3);
+    return `<g class="nodo${n === cen ? ' centro' : ''}" data-tira="${esc(n.n)}" transform="translate(${p.x},${p.y})" style="opacity:0;transition:opacity .6s ${300 + i * 90}ms"><circle r="${r}"/><text y="${r + 20}">${esc(n.n.length > 22 ? n.n.slice(0, 21) + '…' : n.n)}</text><text class="tipo" y="${r + 36}">${esc(n.t || '')}</text></g>`; }).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<g>${arcos}</g><g>${nodos}</g>`;
+  const ver = () => svg.querySelectorAll('.nodo').forEach(g => g.style.opacity = 1);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { ver(); o.disconnect(); } }), { threshold: .2 }).observe(sec);
+}
+
+// MAPA (Leaflet, mosaicos oscuros) con puntos que se pueden tocar
+function montaMapa(sec) {
+  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], el = sec.querySelector('.lienzo');
+  if (!window.L || !(f.puntos || []).length) { el.style.display = 'none'; return; }
+  const m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap · © CARTO', maxZoom: 18 }).addTo(m);
+  const ms = f.puntos.map(p => L.circleMarker([p.lat, p.lon], { radius: 9, color: '#8FC4A6', weight: 2, fillColor: '#1F4D3A', fillOpacity: .9 }).addTo(m).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.d || '')}`));
+  m.fitBounds(L.featureGroup(ms).getBounds().pad(.25));
+  sec.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => { const p = f.puntos[+b.dataset.mp]; m.flyTo([p.lat, p.lon], 15, { duration: .9 }); ms[+b.dataset.mp].openPopup(); });
+}
+
+// PIZARRA: once sobre el campo, entran desde el centro y se unen por afinidad
+function montaPizarra(sec) {
+  const c = tema.capitulos[+sec.dataset.c], f = c.formas[+sec.dataset.f], svg = sec.querySelector('svg'), J = f.jugadores || [];
+  const pos = j => [40 + j.x / 100 * 600, 40 + (100 - j.y) / 100 * 920];
+  const lineas = `<rect class="cancha" x="20" y="20" width="640" height="960"/><line class="lin" x1="20" y1="500" x2="660" y2="500"/><circle class="lin" cx="340" cy="500" r="80"/><rect class="lin" x="170" y="20" width="340" height="150"/><rect class="lin" x="170" y="830" width="340" height="150"/>`;
+  const enl = (f.enlaces || []).map(e => { const a = J.find(j => j.n === e.a), b = J.find(j => j.n === e.b); if (!a || !b) return ''; const [x1, y1] = pos(a), [x2, y2] = pos(b); return `<line class="enl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${esc(e.porque || '')}</title></line>`; }).join('');
+  const jug = J.map((j, i) => { const [x, y] = pos(j); return `<g class="jug" data-tira="${esc(j.n)}" style="transform:translate(340px,500px);transition-delay:${i * 70}ms" data-x="${x}" data-y="${y}"><circle r="17"/><text y="38">${esc(j.n)}</text><text class="rol" y="51">${esc(j.rol || '')}</text></g>`; }).join('');
+  svg.innerHTML = lineas + enl + jug;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { svg.querySelectorAll('.jug').forEach(g => g.style.transform = `translate(${g.dataset.x}px,${g.dataset.y}px)`); o.disconnect(); } }), { threshold: .2 }).observe(sec);
+}
+
+// ---------- preguntar: la IA elige las formas ----------
+const ESQUEMA = `Devuelve SOLO un objeto JSON dentro de <json></json> con esta forma:
+{"titulo":"titular del capítulo (máx. 9 palabras, que dé ganas de leer)","entradilla":"2 frases que enganchen",
+ "formas":[ ...entre 2 y 4 formas, las que mejor sirvan para ESTE asunto... ],
+ "puertas":[{"tipo":"profundiza|relaciona|amplia|contrasta","q":"pregunta concreta de este tema, máx. 12 palabras"} x3],
+ "conecta":{"tema":"otro asunto con el que se toca de verdad","porque":"1 frase","q":"la pregunta que los uniría"} o null}
+Formas disponibles (elige con criterio; no uses siempre las mismas):
+- {"tipo":"relato","parrafos":["…","…","…"]}: narración viva, con escenas y detalles; marca entre [corchetes] 3-6 conceptos de los que se pueda tirar.
+- {"tipo":"idea","nombre":"…","sub":"…","definicion":"…","cita":"…","autor":"…"}: un concepto central, explicado con claridad.
+- {"tipo":"red","titulo":"…","centro":"…","nodos":[{"id":"a","n":"nombre corto","t":"tipo"}],"enlaces":[{"a":"id","b":"id","tipo":"explica|contradice|consecuencia|amplia|ejemplo","porque":"2-4 palabras"}]}: 6-10 nodos; para ideas, influencias, personajes, causas.
+- {"tipo":"linea","titulo":"…","hitos":[{"a":"año o fecha","t":"título","d":"1-2 frases con una historia"}]}: 4-8 hitos; para historia, biografías, procesos.
+- {"tipo":"mapa","titulo":"…","puntos":[{"n":"lugar","lat":0,"lon":0,"cuando":"fecha u hora","d":"1 frase"}]}: 3-10 lugares reales con coordenadas exactas; para viajes, eventos, rutas, geografía.
+- {"tipo":"pizarra","titulo":"…","jugadores":[{"n":"apellido","rol":"posición","x":0-100,"y":0-100}],"enlaces":[{"a":"n","b":"n","porque":"…"}]}: para fútbol u otros deportes de equipo; y=0 portería propia, y=100 rival.
+- {"tipo":"comparar","a":{"titulo":"…","sub":"…"},"b":{"titulo":"…","sub":"…"},"filas":[{"k":"aspecto","a":"…","b":"…"}],"puente":"lo que los une"}: para cruzar dos obras, ideas, opciones.
+- {"tipo":"ficha","fichas":[{"tipo":"Película · 2023","titulo":"…","quien":"…","texto":"…"}]}: obras, lugares, personajes.
+- {"tipo":"cifras","cifras":[{"v":"23 %","u":"unidad","d":"qué significa"}]}: solo datos con fuente clara.
+- {"tipo":"plan","titulo":"…","pasos":[{"cuando":"sábado 10:00","titulo":"…","texto":"…"}]}: planes, itinerarios, pasos.
+- {"tipo":"cita","texto":"…","autor":"…"}: una frase memorable real (nunca inventada).
+Reglas: castellano de España, tono de revista cultural (culto, claro, con chispa, nunca académico ni de nota de prensa). Hechos verificables; si algo es discutido o especulativo, dilo. Neutral en política. Nunca nombres a personas privadas. Coordenadas y fechas exactas o no las pongas.`;
+async function pregunta(q, origen) {
+  q = String(q || '').trim(); if (!q) return;
+  if (!codigo()) { aviso('Esto es la demostración. Para preguntar de verdad, entra en and also con tu cuenta.'); return; }
+  const p = document.createElement('div'); p.className = 'pensando'; p.innerHTML = `<i></i><span>Montando el capítulo… <small id="est"></small></span>`; $('#main').appendChild(p); p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const prev = tema.capitulos.slice(-3).map(c => `- «${c.titulo}»: ${c.entradilla}`).join('\n');
+  const prompt = `Tema: «${tema.titulo}». ${prev ? 'Capítulos que ya tiene:\n' + prev + '\n' : ''}${origen ? 'La persona tira del hilo del capítulo «' + (tema.capitulos.find(c => c.id === origen) || {}).titulo + '».\n' : ''}Pregunta: «${q}»\n\n${ESQUEMA}`;
+  try {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 4500, system: 'Eres el motor de and also. Responde SOLO con JSON dentro de <json></json>.', messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 2 }] }) });
+    let fin = null, st = r.status;
+    if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
+      const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
+      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else { const e = $('#est'); if (e) e.textContent = o.e === 'busca' ? 'buscando «' + o.q + '»' : o.e === 'fuentes' ? 'leyendo ' + (o.de || []).join(', ') : o.e === 'redacta' ? 'redactando' : ''; } } catch (x) {} } }
+    } else fin = await r.json();
+    if (st >= 400 || !fin || fin.error) throw new Error((fin && fin.error && fin.error.message) || 'La IA no ha respondido');
+    const txt = (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    const m = txt.match(/<json>([\s\S]*?)(<\/json>|$)/), raw = (m ? m[1] : txt.slice(txt.indexOf('{'))).trim();
+    const o = JSON.parse(raw.slice(0, raw.lastIndexOf('}') + 1));
+    const cap = { id: nid(), q, origen, titulo: o.titulo || q, entradilla: o.entradilla || '', formas: (o.formas || []).filter(f => FORMAS[f.tipo]), puertas: o.puertas || [], conecta: o.conecta || null };
+    tema.capitulos.push(cap); guarda(); pinta(cap.id);
+  } catch (e) { p.remove(); aviso('No ha salido: ' + e.message); }
+}
+function aviso(t) { const a = $('#aviso'); a.textContent = t; }
+
+// ---------- gestos ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tira], [data-q], [data-ir], #reini'); if (!t) return;
+  if (t.id === 'reini') { e.preventDefault(); if (codigo() && tema.id === DEMO.id) { tema = { id: nid(), titulo: 'Tu tema', de: 'Empieza con una pregunta', capitulos: [] }; } else tema = JSON.parse(JSON.stringify(DEMO)); guarda(); pinta(); scrollTo({ top: 0 }); return; }
+  if (t.dataset.ir) { $('#cap-' + t.dataset.ir).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const cap = t.closest('.cap'), o = t.dataset.o || (cap && tema.capitulos[+cap.dataset.i].id);
+  const q = t.dataset.q || `Cuéntame más de «${t.dataset.tira}» en relación con «${tema.titulo}»`;
+  $('#q').value = q; $('#q').focus({ preventScroll: true }); $('#fpide').dataset.o = o || '';
+  if (t.dataset.q && !codigo()) aviso('En la demostración no se pregunta de verdad: entra con tu cuenta y este hilo se convierte en un capítulo nuevo.');
+});
+$('#fpide').onsubmit = e => { e.preventDefault(); const q = $('#q').value; $('#q').value = ''; pregunta(q, $('#fpide').dataset.o || (tema.capitulos.length ? tema.capitulos[tema.capitulos.length - 1].id : null)); $('#fpide').dataset.o = ''; };
+document.addEventListener('input', e => { if (e.target.id === 'tit') { tema.titulo = e.target.textContent.trim(); guarda(); } });
+pinta();
+})();
+</script>
+</body>
+</html>
