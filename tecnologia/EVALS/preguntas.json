@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "nota": "Preguntas reales de and also. «hechos» son grupos de palabras: basta con que aparezca una de cada grupo (sin tildes ni mayúsculas). «prohibidos»: afirmaciones que serían un error. Revisar las de actualidad cada mes.",
+  "preguntas": [
+    {
+      "id": "n1-apagon-causa",
+      "tipo": "noticia",
+      "tema": "El apagón del 28 de abril de 2025",
+      "pregunta": "¿Qué causó el apagón del 28 de abril de 2025 en España?",
+      "busquedas": 2,
+      "hechos": [["28 de abril", "28-04-2025", "2025-04-28", "28a"], ["tension", "sobretension"], ["red electrica", "ree"]],
+      "prohibidos": ["ciberataque confirmado", "causado por un ciberataque"],
+      "min_dominios": 3
+    },
+    {
+      "id": "n2-dana-ayudas",
+      "tipo": "noticia",
+      "tema": "La DANA de Valencia de octubre de 2024",
+      "pregunta": "¿Qué ayudas se aprobaron tras la DANA de Valencia y quién las gestiona?",
+      "busquedas": 2,
+      "hechos": [["dana"], ["valencia", "valenciana"], ["consorcio de compensacion", "real decreto", "decreto ley", "real decreto-ley", "generalitat"]],
+      "prohibidos": [],
+      "min_dominios": 3
+    },
+    {
+      "id": "n3-bce-tipos",
+      "tipo": "noticia",
+      "tema": "Los tipos de interés del BCE",
+      "pregunta": "¿Qué decidió el BCE sobre los tipos de interés en su última reunión?",
+      "busquedas": 2,
+      "hechos": [["bce", "banco central europeo"], ["tipo", "tipos"]],
+      "prohibidos": [],
+      "min_dominios": 2,
+      "reciente_dias": 75
+    },
+    {
+      "id": "c1-alquiler-tope",
+      "tipo": "contraste",
+      "tema": "El precio del alquiler en España",
+      "pregunta": "¿Funciona el tope al alquiler de la Ley de Vivienda? ¿Qué dicen los que la defienden y los que la critican?",
+      "busquedas": 3,
+      "hechos": [["ley de vivienda", "ley 12/2023", "zonas tensionadas", "zona tensionada"], ["cataluna", "catalunya", "barcelona"]],
+      "prohibidos": [],
+      "min_dominios": 3,
+      "partes": 2
+    },
+    {
+      "id": "c2-nuclear-almaraz",
+      "tipo": "contraste",
+      "tema": "El cierre de las centrales nucleares",
+      "pregunta": "¿Por qué hay debate sobre el cierre de la central nuclear de Almaraz?",
+      "busquedas": 3,
+      "hechos": [["almaraz"], ["2027", "2028", "calendario de cierre", "prorroga"]],
+      "prohibidos": [],
+      "min_dominios": 3,
+      "partes": 2
+    },
+    {
+      "id": "c3-amnistia-tc",
+      "tipo": "contraste",
+      "tema": "La ley de amnistía",
+      "pregunta": "¿Qué ha dicho el Tribunal Constitucional sobre la ley de amnistía y qué responde cada parte?",
+      "busquedas": 3,
+      "hechos": [["constitucional", "tc"], ["amnistia"]],
+      "prohibidos": [],
+      "min_dominios": 3,
+      "partes": 2
+    },
+    {
+      "id": "r1-recorte-renovables",
+      "tipo": "recorte",
+      "tema": "El apagón del 28 de abril de 2025",
+      "recorte": "Post en X: «El apagón fue culpa de las renovables, lo dice todo el mundo.»",
+      "pregunta": "¿Qué aporta este recorte a lo que ya tengo?",
+      "busquedas": 2,
+      "hechos": [["renovable", "renovables"], ["tension", "informe"]],
+      "prohibidos": ["las renovables causaron el apagon"],
+      "min_dominios": 2
+    },
+    {
+      "id": "r2-recorte-smi",
+      "tipo": "recorte",
+      "tema": "El salario mínimo en España",
+      "recorte": "Titular: «El Gobierno sube el salario mínimo a 1.184 euros al mes en 2025»",
+      "pregunta": "¿Qué aporta este recorte a lo que ya tengo?",
+      "busquedas": 2,
+      "hechos": [["1.184", "1184"], ["14 pagas", "catorce pagas", "16.576", "16576"]],
+      "prohibidos": [],
+      "min_dominios": 2
+    },
+    {
+      "id": "e1-revolucion-francesa",
+      "tipo": "estudio",
+      "tema": "La Revolución francesa",
+      "pregunta": "¿Cuáles fueron las causas de la Revolución francesa?",
+      "busquedas": 1,
+      "hechos": [["1789"], ["estados generales", "crisis fiscal", "deuda", "hacienda"], ["ilustracion", "tercer estado"]],
+      "prohibidos": ["1798"],
+      "min_dominios": 2
+    },
+    {
+      "id": "e2-imperativo-kant",
+      "tipo": "estudio",
+      "tema": "La ética de Kant",
+      "pregunta": "¿Qué es el imperativo categórico y en qué se diferencia del hipotético?",
+      "busquedas": 1,
+      "hechos": [["kant"], ["hipotetico"], ["universal", "ley universal", "fin en si"]],
+      "prohibidos": [],
+      "min_dominios": 2
+    },
+    {
+      "id": "e3-ipc-ine",
+      "tipo": "estudio",
+      "tema": "Cómo se mide la inflación",
+      "pregunta": "¿Cómo calcula el INE el IPC?",
+      "busquedas": 1,
+      "hechos": [["ine", "instituto nacional de estadistica"], ["cesta", "ponderacion", "ponderaciones"]],
+      "prohibidos": [],
+      "min_dominios": 2
+    },
+    {
+      "id": "e4-fotosintesis",
+      "tipo": "estudio",
+      "tema": "La fotosíntesis",
+      "pregunta": "¿Qué pasa en la fase luminosa de la fotosíntesis?",
+      "busquedas": 1,
+      "hechos": [["tilacoide", "tilacoides"], ["atp"], ["nadph"]],
+      "prohibidos": [],
+      "min_dominios": 2
+    },
+    {
+      "id": "a1-analisis-apagon",
+      "tipo": "analisis",
+      "tema": "El apagón del 28 de abril de 2025",
+      "piezas": [
+        ["b1", "2025-04-28", "La península se queda sin luz a las 12:33", "España peninsular y Portugal pierden el suministro en segundos."],
+        ["b2", "", "Oscilaciones previas en la red", "Media hora antes hubo oscilaciones de tensión y frecuencia."],
+        ["b3", "", "El informe del Gobierno apunta a la tensión", "El comité de análisis señala un fallo en el control de tensión."],
+        ["b4", "", "Las eléctricas culpan a Red Eléctrica", "Las compañías dicen que el operador no programó suficiente control de tensión."],
+        ["b5", "", "Red Eléctrica culpa a las centrales", "El operador dice que algunas centrales no absorbieron la tensión que debían."],
+        ["b6", "", "Más baterías y control de tensión", "Se aprueban medidas para reforzar el sistema."]
+      ],
+      "hechos": [],
+      "prohibidos": []
+    }
+  ]
+}

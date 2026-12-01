@@ -1,0 +1,33 @@
+# PROPUESTA (no activa). Para usarla: copiar a .github/workflows/evals.yml y crear los secretos
+# ANDALSO_CODIGO (código maestro) y, si se quiere la configuración B, ANTHROPIC_API_KEY.
+# Se lanza a mano: GitHub → Actions → «Evaluar IA» → Run workflow. Gasta: ver `node evalua.mjs --plan`.
+name: Evaluar IA
+on:
+  workflow_dispatch:
+    inputs:
+      proveedor: { description: 'intermediario o anthropic', required: true, default: intermediario }
+      modelo: { description: 'Modelo (solo anthropic)', required: true, default: claude-sonnet-5-5 }
+      solo: { description: 'Ids separados por comas (vacío = todas)', required: false, default: '' }
+      confirmo_gasto: { description: 'Escribe SI para confirmar que finanzas lo ha aprobado', required: true, default: 'NO' }
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Prueba simulada (gratis)
+        run: node tecnologia/EVALS/prueba-simulada.mjs
+      - name: Ejecutar el banco
+        if: ${{ inputs.confirmo_gasto == 'SI' }}
+        env:
+          ANDALSO_CODIGO: ${{ secrets.ANDALSO_CODIGO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SOLO: ${{ inputs.solo }}
+        run: |
+          cd tecnologia/EVALS
+          node evalua.mjs --plan --proveedor "${{ inputs.proveedor }}" --modelo "${{ inputs.modelo }}"
+          node evalua.mjs --proveedor "${{ inputs.proveedor }}" --modelo "${{ inputs.modelo }}" ${SOLO:+--solo "$SOLO"} --etiqueta "gh-${{ inputs.proveedor }}" --si-gastar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: resultados-evals, path: tecnologia/EVALS/resultados/, if-no-files-found: ignore }
