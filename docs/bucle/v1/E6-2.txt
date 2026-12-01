@@ -1,0 +1,121 @@
+<json>
+{
+  "titulo": "Cuatro pantallas para seguir mirando a Oppenheimer",
+  "entradilla": "La película de Nolan abre una puerta, pero hay documentales y series que llevan mucho más lejos: a las imágenes reales, a los testigos vivos y a las preguntas que el cine de ficción no se atrevió a formular. Aquí están los cuatro imprescindibles, ordenados por dónde te dejó Nolan.",
+  "formas": [
+    {
+      "tipo": "ficha",
+      "fichas": [
+        {
+          "tipo": "Documental · 1981",
+          "titulo": "The Day After Trinity",
+          "quien": "Dir. Jon Else",
+          "texto": "El punto de partida obligatorio. Rodado cuando aún vivían muchos de los científicos del Proyecto Manhattan, recoge entrevistas directas con quienes construyeron la bomba y vieron Trinity detonar. El propio Hans Bethe habla de Oppenheimer con una mezcla de admiración y culpa que ningún actor puede imitar. Nominado al Oscar al mejor documental. Difícil de encontrar en streaming convencional, pero circula en archive.org y algunas bibliotecas digitales. Si solo ves uno, que sea este."
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "To End All War: Oppenheimer & the Atomic Bomb",
+          "quien": "Dir. Christopher Cassel · Movistar Plus+ / Peacock",
+          "texto": "El complemento oficial de la película de Nolan: 87 minutos, el propio Nolan interviene como testimonio, y se incluyen imágenes de archivo desclasificadas de Hiroshima y Nagasaki que la ficción deliberadamente omitió. Físicos cuánticos, historiadores, supervivientes de los bombardeos y un nieto de Oppenheimer. Ágil, riguroso y perfectamente encadenado con lo que acabas de ver en la película. El lugar ideal para empezar si quieres seguir el hilo sin saltar demasiado lejos."
+        },
+        {
+          "tipo": "Miniserie · 2019",
+          "titulo": "Chernobyl",
+          "quien": "Craig Mazin · HBO / Max",
+          "texto": "No es sobre Oppenheimer, pero es su gemela moral. Un científico, un Estado, una tecnología que se escapa de las manos y un sistema que destruye a quien intenta decir la verdad. Chernobyl hace con la física nuclear soviética exactamente lo que Nolan hace con la americana: convertir la ciencia en tragedia griega. Ver las dos seguidas es uno de los ejercicios de historia contemporánea más intensos que ofrece la televisión."
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "Oppenheimer After Trinity",
+          "quien": "Dir. David Grubin · Disponible en PBS",
+          "texto": "Se centra en lo que la película comprime en su tercio final: los años posteriores a la bomba, el juicio, la humillación pública y la figura de un hombre que ganó la guerra y perdió su país. Usa documentos desclasificados y la voz del propio nieto de Oppenheimer para retratar no al científico sino al paria. El tono es más lento y contemplativo que el de Nolan, pero esa lentitud tiene un propósito: dejar que el peso moral aterrice de verdad."
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "Cómo ver estos cuatro en orden lógico",
+      "hitos": [
+        {
+          "a": "Paso 1",
+          "t": "To End All War (2023) — el puente directo",
+          "d": "Empieza aquí si acabas de ver la película de Nolan. Te da el contexto histórico que ella da por supuesto y las imágenes que ella decidió no mostrar."
+        },
+        {
+          "a": "Paso 2",
+          "t": "The Day After Trinity (1981) — los testigos reales",
+          "d": "Una vez tienes el mapa, escucha a quienes estuvieron allí. Las voces de los propios científicos cambian completamente la escala emocional."
+        },
+        {
+          "a": "Paso 3",
+          "t": "Oppenheimer After Trinity (2023) — el juicio y el silencio",
+          "d": "El capítulo que Nolan acelera, aquí se despliega en toda su extensión. Para cuando llegues aquí, la caída de Oppenheimer tendrá un peso diferente."
+        },
+        {
+          "a": "Paso 4",
+          "t": "Chernobyl (2019) — el eco que no para",
+          "d": "El golpe final. Demuestra que la historia de un científico aplastado por el Estado que creó no fue un accidente americano de los años cincuenta: es una estructura que se repite."
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "The Day After Trinity (1981)",
+        "sub": "Documental clásico, testigos directos"
+      },
+      "b": {
+        "titulo": "To End All War (2023)",
+        "sub": "Documental contemporáneo, puente con Nolan"
+      },
+      "filas": [
+        {
+          "k": "Protagonista",
+          "a": "Los científicos del Proyecto Manhattan hablando en primera persona",
+          "b": "Historiadores, físicos actuales y el propio Nolan"
+        },
+        {
+          "k": "Hiroshima y Nagasaki",
+          "a": "Presente, con sobriedad",
+          "b": "Imágenes de archivo desclasificadas, muy explícitas"
+        },
+        {
+          "k": "Tono",
+          "a": "Elegíaco, íntimo, casi confesional",
+          "b": "Ágil, divulgativo, pensado para el espectador de 2023"
+        },
+        {
+          "k": "Dónde verlo",
+          "a": "Archive.org y algunas plataformas de archivo",
+          "b": "Movistar Plus+ y Peacock"
+        },
+        {
+          "k": "Para quién",
+          "a": "Para el que quiere escuchar a los que estuvieron allí",
+          "b": "Para el que acaba de ver la película y quiere seguir el hilo sin pausa"
+        }
+      ],
+      "puente": "Los dos responden a la misma pregunta: ¿qué sintieron los que construyeron la bomba cuando vieron lo que habían hecho?"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué ocurrió exactamente en el juicio que destruyó la carrera de Oppenheimer?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿En qué se parecen Oppenheimer y los científicos de Chernobyl?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué científicos del Proyecto Manhattan se arrepintieron públicamente de su trabajo?"
+    }
+  ],
+  "conecta": {
+    "tema": "La serie Chernobyl y la responsabilidad del experto ante el Estado",
+    "porque": "Chernobyl y Oppenheimer son la misma historia contada en dos idiomas distintos: ciencia, poder y el momento en que el experto descubre que nunca tuvo el control que creía.",
+    "q": "¿Qué tienen en común Oppenheimer y Legásov como figuras que el sistema primero necesitó y luego destruyó?"
+  }
+}
+</json>

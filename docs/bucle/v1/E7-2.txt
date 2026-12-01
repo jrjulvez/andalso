@@ -1,0 +1,137 @@
+Tengo suficiente información verificada para construir el itinerario. Voy a cruzar los datos obtenidos con coordenadas reales de Madrid.
+
+<json>
+{
+  "titulo": "Sábado 20 de diciembre: el día perfecto en Madrid",
+  "entradilla": "Todo en un radio de quince minutos a pie: mercado, luces, pista de hielo y un tren que huele a historia. El 20 de diciembre es sábado, el día con más magia y más horas de luz navideña.",
+  "formas": [
+    {
+      "tipo": "plan",
+      "titulo": "Sábado 20 de diciembre con niños de 5 y 8 años: mañana y tarde",
+      "pasos": [
+        {
+          "cuando": "10:00 — Mañana",
+          "titulo": "Plaza Mayor: el mercadillo que lo empezó todo",
+          "texto": "El Mercado de Navidad de Plaza Mayor abre a las 10:00 (hasta las 22:00 los sábados, entrada gratuita). Más de 100 casetas con figuras de belén, adornos y el olor inevitable a castañas asadas. A los 5 años les flipan las figuras gigantes; a los 8, regatear el precio de una tontería ya tiene su gracia. Dedicadle entre una hora y hora y media: no más, o se satura. Fuente: navidadmadrid.teleame.com"
+        },
+        {
+          "cuando": "11:30 — Mañana",
+          "titulo": "Paseo por Calle Mayor hasta el Belén de la Villa",
+          "texto": "Desde Plaza Mayor por Calle Mayor hasta la Plaza de la Villa (5 minutos andando) está el Belén municipal, uno de los más elaborados de la ciudad y gratuito. Es el momento de parar en una chocolatería de las de siempre: los niños piden churros y los adultos recuperan energías para lo que viene."
+        },
+        {
+          "cuando": "13:00 — Mediodía",
+          "titulo": "Comida en el Mercado de San Miguel o bocata en la plaza",
+          "texto": "El Mercado de San Miguel está a 2 minutos de Plaza Mayor (calle Cuchilleros). Para niños, mejor opción táctica: comprar un bocadillo en alguna de las tabernas de los arcos de la plaza y comer al aire libre si el día acompaña, o sentarse en la barra del mercado con algo sencillo. Reserva energías para la tarde, que es la parte fuerte."
+        },
+        {
+          "cuando": "15:30 — Tarde",
+          "titulo": "Tren de Vapor de la Navidad desde el Museo del Ferrocarril",
+          "texto": "El Tren de Vapor navideño sale del Museo del Ferrocarril (Paseo de las Delicias, 61) con dos salidas diarias desde el 20 de diciembre. Billete desde 12 € (incluye entrada gratuita al museo). El trayecto en un tren histórico de vapor es uno de esos planes que los niños recuerdan años después. Llegar con 20 minutos de antelación para ver las locomotoras del museo: a los 8 años es un subidón absoluto. Fuente: guiarepsol.com"
+        },
+        {
+          "cuando": "17:30 — Tarde",
+          "titulo": "Pista de hielo de Daoíz y Velarde",
+          "texto": "A unos 15 minutos en metro (o 25 a pie por el Retiro) desde Delicias está la pista de patinaje sobre hielo de la Plaza de Daoíz y Velarde (Lavapiés). Abierta en diciembre 2026, con precios desde 15 € para niños hasta 15-16 años. Es la pista más chula de Madrid: al aire libre, en una plaza con encanto, y sin la masificación de las del centro. Fuente: guiarepsol.com"
+        },
+        {
+          "cuando": "19:30 — Noche",
+          "titulo": "Luces de Gran Vía: el broche que lo cierra todo",
+          "texto": "Desde Daoíz y Velarde, metro directo hasta Gran Vía (línea 3 hasta Lavapiés, cambio o bus). Las luces de Gran Vía se encienden en cuanto cae la noche y el sábado la calle está en su máximo esplendor. Los niños ya están cansados, justo lo suficiente: ver las luces desde los hombros de un adulto es el último gran recuerdo del día. Luego, cena en cualquier restaurante de la zona y a casa felices."
+        }
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Los cinco puntos del día: todos en menos de 4 km",
+      "puntos": [
+        {
+          "n": "Mercado de Navidad — Plaza Mayor",
+          "lat": 40.4153,
+          "lon": -3.7074,
+          "cuando": "10:00 h",
+          "d": "Entrada gratuita, abre a las 10:00; los sábados cierra a las 22:00."
+        },
+        {
+          "n": "Belén de la Villa — Plaza de la Villa",
+          "lat": 40.4159,
+          "lon": -3.7093,
+          "cuando": "11:30 h",
+          "d": "Belén municipal gratuito, a 5 minutos andando de Plaza Mayor."
+        },
+        {
+          "n": "Mercado de San Miguel",
+          "lat": 40.4151,
+          "lon": -3.7089,
+          "cuando": "13:00 h",
+          "d": "A 2 minutos de Plaza Mayor; ideal para un tentempié rápido antes de la tarde."
+        },
+        {
+          "n": "Museo del Ferrocarril — Tren de Vapor",
+          "lat": 40.4053,
+          "lon": -3.6956,
+          "cuando": "15:30 h",
+          "d": "Paseo de las Delicias, 61. Tren navideño desde 12 €; primera salida de la tarde a las 15:30 h."
+        },
+        {
+          "n": "Pista de hielo — Plaza Daoíz y Velarde",
+          "lat": 40.4075,
+          "lon": -3.7004,
+          "cuando": "17:30 h",
+          "d": "Pista al aire libre en Lavapiés. Niños desde 15 €; a 10 minutos andando del Museo del Ferrocarril."
+        }
+      ]
+    },
+    {
+      "tipo": "ficha",
+      "fichas": [
+        {
+          "tipo": "Plan · Mañana gratuita",
+          "titulo": "Mercado de Navidad de Plaza Mayor",
+          "quien": "27 nov – 31 dic 2026 · Entrada libre",
+          "texto": "Más de 100 puestos con figuras de belén, adornos y artesanía. Sábados hasta las 22:00. El plan de apertura ideal: barato, al aire libre y con suficiente estímulo visual para los dos rangos de edad."
+        },
+        {
+          "tipo": "Plan · De pago · Estreno el 20 dic",
+          "titulo": "Tren de Vapor Navideño",
+          "quien": "Museo del Ferrocarril · Desde 12 € · Dos salidas diarias",
+          "texto": "Locomotora histórica de vapor con decoración navideña. El billete incluye acceso gratuito al museo. Primera salida disponible el mismo 20 de diciembre, fecha de inicio de la actividad según Guía Repsol."
+        },
+        {
+          "tipo": "Plan · De pago",
+          "titulo": "Pista de Patinaje Daoíz y Velarde",
+          "quien": "Plaza de Daoíz y Velarde · Niños desde 15 €",
+          "texto": "La pista más auténtica de la ciudad: al aire libre, en un barrio con carácter, lejos del caos de las grandes avenidas. Cierra el circuito de la tarde con una actividad física que descarga la energía acumulada."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El radio de los 15 minutos",
+      "sub": "Por qué este itinerario funciona con niños pequeños",
+      "definicion": "Ninguno de los cinco puntos dista más de 15-20 minutos del anterior (a pie o en metro). Eso no es casualidad: con niños de 5 y 8 años, los traslados largos son el mayor enemigo del día perfecto. Este itinerario está diseñado para que el tiempo muerto sea casi cero y cada transición sirva de paseo con escaparate navideño incluido.",
+      "cita": "El viaje ideal con niños no es el más ambicioso, sino el que termina con todos queriendo repetir.",
+      "autor": "Criterio editorial de and also"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué hacer si llueve ese sábado: plan B bajo techo?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Vale la pena quedarse a dormir en Madrid esa noche?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Qué restaurantes cerca de Plaza Mayor aceptan niños sin dramas?"
+    }
+  ],
+  "conecta": {
+    "tema": "Reyes Magos en Madrid: cabalgata y mañana del 6",
+    "porque": "Quien disfruta la Navidad en Madrid el 20 de diciembre suele querer repetir la jugada el 5 de enero, y la Cabalgata de Madrid es la mayor de España.",
+    "q": "¿Cómo ver la Cabalgata de Reyes en Madrid con niños sin agobios?"
+  }
+}
+</json>

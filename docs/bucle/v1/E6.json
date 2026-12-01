@@ -1,0 +1,295 @@
+{
+ "tema": {
+  "id": "bucle-E6",
+  "titulo": "Entender Oppenheimer",
+  "de": "Quiero ir al cine y entender la película con and also, y acabar viendo una serie porque construí una relación de interés",
+  "capitulos": [
+   {
+    "id": "48m9p5i",
+    "q": "Explícame la película Oppenheimer: qué pasó de verdad y qué cuenta Nolan",
+    "origen": null,
+    "titulo": "El hombre que encendió el sol y pagó el precio",
+    "entradilla": "Nolan no filmó la historia de una bomba: filmó la destrucción de un hombre por el mundo que él mismo armó. Para entender la película hay que saber qué ocurrió de verdad y qué añadió el director.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "En 1942, el ejército estadounidense necesitaba a alguien capaz de reunir a los mejores físicos del planeta en un desierto de Nuevo México y construir el arma más letal de la historia antes de que lo hicieran los nazis. El hombre elegido fue J. Robert Oppenheimer, un teórico brillante, políticamente incómodo —había tenido amigos y amantes comunistas—, sin experiencia en gestión y con una vida personal caótica. El general Leslie Groves apostó por él de todas formas. Era el mejor. En [Los Álamos] nació el [Proyecto Manhattan]: más de cien mil personas trabajando en secreto para fabricar la [bomba atómica].",
+       "El 16 de julio de 1945, en el desierto de Jornada del Muerto, explotó la primera bomba nuclear de la historia. La llamaron [Trinity]. Oppenheimer recordó después una frase del Bhagavad Gita: 'Ahora me he convertido en la Muerte, el destructor de mundos.' Tres semanas más tarde, las bombas caían sobre Hiroshima y Nagasaki. La guerra terminó. Oppenheimer era un héroe nacional. Pero él ya sabía que había puesto en marcha algo que no podría pararse.",
+       "Lo que vino después es lo que a Nolan le interesa tanto como la bomba misma. Oppenheimer se opuso al desarrollo de la [bomba de hidrógeno] —mil veces más potente— y eso le ganó enemigos poderosos. En 1954, en pleno [macartismo], fue sometido a una audiencia de seguridad que era un juicio disfrazado: le acusaron de deslealtad, se usaron testimonios de dudosa procedencia y, al final, le revocaron la autorización de seguridad. No fue a la cárcel, pero lo destruyeron. Su carrera como asesor gubernamental terminó. No fue rehabilitado oficialmente hasta 2022, cuando el Departamento de Energía anuló la decisión de 1954 calificando el proceso de 'defectuoso'."
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "De la física teórica a la caída en desgracia",
+      "hitos": [
+       {
+        "a": "1942",
+        "t": "Groves elige a Oppenheimer",
+        "d": "El general Groves, conservador y autoritario, nombra director científico del Proyecto Manhattan a un físico de izquierdas. Una alianza improbable que cambia la historia."
+       },
+       {
+        "a": "16 julio 1945",
+        "t": "Trinity: la primera detonación nuclear",
+        "d": "En Jornada del Muerto, Nuevo México, explota la primera bomba atómica. Oppenheimer recuerda el Bhagavad Gita. El mundo ya no es el mismo."
+       },
+       {
+        "a": "Agosto 1945",
+        "t": "Hiroshima y Nagasaki",
+        "d": "Las bombas Little Boy y Fat Man matan entre 130.000 y 220.000 personas. Oppenheimer comienza a expresar sus dudas morales públicamente."
+       },
+       {
+        "a": "1949-1950",
+        "t": "Oppenheimer frena la bomba H",
+        "d": "Se opone al programa de bomba termonuclear que promueve Edward Teller. Acumula enemigos en el establishment militar y político."
+       },
+       {
+        "a": "1954",
+        "t": "La audiencia de seguridad",
+        "d": "La Comisión de Energía Atómica le juzga en la práctica por deslealtad. Lewis Strauss, presidente de la AEC, juega un papel clave en su caída. Le retiran la autorización."
+       },
+       {
+        "a": "2022",
+        "t": "Rehabilitación póstuma",
+        "d": "El Departamento de Energía anula la decisión de 1954. Oppenheimer, muerto en 1967, queda oficialmente reivindicado cincuenta y cinco años después."
+       }
+      ]
+     },
+     {
+      "tipo": "comparar",
+      "a": {
+       "titulo": "Lo que ocurrió de verdad",
+       "sub": "Historia documentada"
+      },
+      "b": {
+       "titulo": "Lo que cuenta Nolan",
+       "sub": "Decisiones narrativas de la película"
+      },
+      "filas": [
+       {
+        "k": "Estructura temporal",
+        "a": "Una vida que transcurre de forma cronológica entre 1904 y 1967",
+        "b": "Tres líneas temporales entrelazadas: Los Álamos, la audiencia de 1954 y la confirmación de Strauss en el Senado (1959)"
+       },
+       {
+        "k": "Lewis Strauss",
+        "a": "Fue un actor clave en la caída de Oppenheimer, pero sus motivaciones exactas son debatidas por historiadores",
+        "b": "Nolan lo convierte en el antagonista principal y sugiere que su animadversión viene de un desaire personal de Oppenheimer ante Einstein"
+       },
+       {
+        "k": "La conversación con Einstein",
+        "a": "Einstein y Oppenheimer se conocían y hablaban, pero la conversación específica mostrada en el film no está documentada",
+        "b": "El film la usa como eje emocional del relato: el momento en que Oppenheimer comprende las consecuencias políticas de lo que ha creado"
+       },
+       {
+        "k": "Las escenas de sexo",
+        "a": "Oppenheimer tuvo relaciones con Jean Tatlock y se casó con Katherine 'Kitty' Harrison, ambas con vínculos con el Partido Comunista",
+        "b": "Nolan incluye las primeras escenas explícitas de su carrera para mostrar cómo la vida privada fue weaponizada contra Oppenheimer en el juicio"
+       },
+       {
+        "k": "Color vs. blanco y negro",
+        "a": "No hay equivalente histórico",
+        "b": "Las escenas en color son el punto de vista subjetivo de Oppenheimer; las de blanco y negro corresponden a la perspectiva objetiva de Strauss"
+       },
+       {
+        "k": "El intento de envenenamiento al tutor",
+        "a": "Episodio documentado: de joven Oppenheimer puso cianuro en una manzana de su tutor Patrick Blackett en Cambridge",
+        "b": "Nolan lo menciona brevemente; lo que resalta es que Blackett fue luego uno de los primeros en cuestionar la narrativa oficial del bombardeo"
+       }
+      ],
+      "puente": "Ambos retratos coinciden en lo esencial: un hombre de enorme talento que fue destruido por el sistema que él mismo armó"
+     },
+     {
+      "tipo": "idea",
+      "nombre": "El dilema de Prometeo",
+      "sub": "El mito que estructura toda la película",
+      "definicion": "El libro del que parte Nolan se titula 'American Prometheus'. Prometeo robó el fuego a los dioses y lo entregó a los humanos; los dioses lo encadenaron a una roca como castigo eterno. Oppenheimer entregó la energía nuclear a la humanidad y el Estado lo encadenó con una audiencia que era una farsa. Nolan no usa el mito como adorno: es la arquitectura moral del relato. La pregunta que deja en el aire no es '¿debería haberse construido la bomba?' sino '¿puede una sociedad castigar al hombre que le dio el poder que ella misma quería tener?'",
+      "cita": "Ahora me he convertido en la Muerte, el destructor de mundos.",
+      "autor": "J. Robert Oppenheimer, citando el Bhagavad Gita tras la detonación Trinity (16 de julio de 1945)"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué papel jugó Lewis Strauss en la caída real de Oppenheimer?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Cómo valoraron la bomba atómica los propios científicos del Proyecto Manhattan?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué otras películas han abordado la ética de las armas de destrucción masiva?"
+     }
+    ],
+    "conecta": {
+     "tema": "El macartismo y la caza de brujas en Hollywood",
+     "porque": "La misma maquinaria que destruyó a Oppenheimer en la ciencia arrasó con guionistas, directores y actores en el cine de los años cincuenta.",
+     "q": "¿Cómo se persiguió a los intelectuales de izquierdas en la América de los años cincuenta?"
+    }
+   },
+   {
+    "id": "5brbqxz",
+    "q": "Me ha interesado mucho esto: ¿qué serie o documental debería ver ahora?",
+    "origen": "48m9p5i",
+    "titulo": "Cuatro pantallas para seguir mirando a Oppenheimer",
+    "entradilla": "La película de Nolan abre una puerta, pero hay documentales y series que llevan mucho más lejos: a las imágenes reales, a los testigos vivos y a las preguntas que el cine de ficción no se atrevió a formular. Aquí están los cuatro imprescindibles, ordenados por dónde te dejó Nolan.",
+    "formas": [
+     {
+      "tipo": "ficha",
+      "fichas": [
+       {
+        "tipo": "Documental · 1981",
+        "titulo": "The Day After Trinity",
+        "quien": "Dir. Jon Else",
+        "texto": "El punto de partida obligatorio. Rodado cuando aún vivían muchos de los científicos del Proyecto Manhattan, recoge entrevistas directas con quienes construyeron la bomba y vieron Trinity detonar. El propio Hans Bethe habla de Oppenheimer con una mezcla de admiración y culpa que ningún actor puede imitar. Nominado al Oscar al mejor documental. Difícil de encontrar en streaming convencional, pero circula en archive.org y algunas bibliotecas digitales. Si solo ves uno, que sea este."
+       },
+       {
+        "tipo": "Documental · 2023",
+        "titulo": "To End All War: Oppenheimer & the Atomic Bomb",
+        "quien": "Dir. Christopher Cassel · Movistar Plus+ / Peacock",
+        "texto": "El complemento oficial de la película de Nolan: 87 minutos, el propio Nolan interviene como testimonio, y se incluyen imágenes de archivo desclasificadas de Hiroshima y Nagasaki que la ficción deliberadamente omitió. Físicos cuánticos, historiadores, supervivientes de los bombardeos y un nieto de Oppenheimer. Ágil, riguroso y perfectamente encadenado con lo que acabas de ver en la película. El lugar ideal para empezar si quieres seguir el hilo sin saltar demasiado lejos."
+       },
+       {
+        "tipo": "Miniserie · 2019",
+        "titulo": "Chernobyl",
+        "quien": "Craig Mazin · HBO / Max",
+        "texto": "No es sobre Oppenheimer, pero es su gemela moral. Un científico, un Estado, una tecnología que se escapa de las manos y un sistema que destruye a quien intenta decir la verdad. Chernobyl hace con la física nuclear soviética exactamente lo que Nolan hace con la americana: convertir la ciencia en tragedia griega. Ver las dos seguidas es uno de los ejercicios de historia contemporánea más intensos que ofrece la televisión."
+       },
+       {
+        "tipo": "Documental · 2023",
+        "titulo": "Oppenheimer After Trinity",
+        "quien": "Dir. David Grubin · Disponible en PBS",
+        "texto": "Se centra en lo que la película comprime en su tercio final: los años posteriores a la bomba, el juicio, la humillación pública y la figura de un hombre que ganó la guerra y perdió su país. Usa documentos desclasificados y la voz del propio nieto de Oppenheimer para retratar no al científico sino al paria. El tono es más lento y contemplativo que el de Nolan, pero esa lentitud tiene un propósito: dejar que el peso moral aterrice de verdad."
+       }
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "Cómo ver estos cuatro en orden lógico",
+      "hitos": [
+       {
+        "a": "Paso 1",
+        "t": "To End All War (2023) — el puente directo",
+        "d": "Empieza aquí si acabas de ver la película de Nolan. Te da el contexto histórico que ella da por supuesto y las imágenes que ella decidió no mostrar."
+       },
+       {
+        "a": "Paso 2",
+        "t": "The Day After Trinity (1981) — los testigos reales",
+        "d": "Una vez tienes el mapa, escucha a quienes estuvieron allí. Las voces de los propios científicos cambian completamente la escala emocional."
+       },
+       {
+        "a": "Paso 3",
+        "t": "Oppenheimer After Trinity (2023) — el juicio y el silencio",
+        "d": "El capítulo que Nolan acelera, aquí se despliega en toda su extensión. Para cuando llegues aquí, la caída de Oppenheimer tendrá un peso diferente."
+       },
+       {
+        "a": "Paso 4",
+        "t": "Chernobyl (2019) — el eco que no para",
+        "d": "El golpe final. Demuestra que la historia de un científico aplastado por el Estado que creó no fue un accidente americano de los años cincuenta: es una estructura que se repite."
+       }
+      ]
+     },
+     {
+      "tipo": "comparar",
+      "a": {
+       "titulo": "The Day After Trinity (1981)",
+       "sub": "Documental clásico, testigos directos"
+      },
+      "b": {
+       "titulo": "To End All War (2023)",
+       "sub": "Documental contemporáneo, puente con Nolan"
+      },
+      "filas": [
+       {
+        "k": "Protagonista",
+        "a": "Los científicos del Proyecto Manhattan hablando en primera persona",
+        "b": "Historiadores, físicos actuales y el propio Nolan"
+       },
+       {
+        "k": "Hiroshima y Nagasaki",
+        "a": "Presente, con sobriedad",
+        "b": "Imágenes de archivo desclasificadas, muy explícitas"
+       },
+       {
+        "k": "Tono",
+        "a": "Elegíaco, íntimo, casi confesional",
+        "b": "Ágil, divulgativo, pensado para el espectador de 2023"
+       },
+       {
+        "k": "Dónde verlo",
+        "a": "Archive.org y algunas plataformas de archivo",
+        "b": "Movistar Plus+ y Peacock"
+       },
+       {
+        "k": "Para quién",
+        "a": "Para el que quiere escuchar a los que estuvieron allí",
+        "b": "Para el que acaba de ver la película y quiere seguir el hilo sin pausa"
+       }
+      ],
+      "puente": "Los dos responden a la misma pregunta: ¿qué sintieron los que construyeron la bomba cuando vieron lo que habían hecho?"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué ocurrió exactamente en el juicio que destruyó la carrera de Oppenheimer?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿En qué se parecen Oppenheimer y los científicos de Chernobyl?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué científicos del Proyecto Manhattan se arrepintieron públicamente de su trabajo?"
+     }
+    ],
+    "conecta": {
+     "tema": "La serie Chernobyl y la responsabilidad del experto ante el Estado",
+     "porque": "Chernobyl y Oppenheimer son la misma historia contada en dos idiomas distintos: ciencia, poder y el momento en que el experto descubre que nunca tuvo el control que creía.",
+     "q": "¿Qué tienen en común Oppenheimer y Legásov como figuras que el sistema primero necesitó y luego destruyó?"
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E6",
+  "pasos": [
+   {
+    "q": "Explícame la película Oppenheimer: qué pasó de verdad y qué cuenta Nolan",
+    "segundos": 33,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 14109,
+     "output_tokens": 2873,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "comparar",
+     "idea"
+    ]
+   },
+   {
+    "q": "Me ha interesado mucho esto: ¿qué serie o documental debería ver ahora?",
+    "segundos": 29.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 16033,
+     "output_tokens": 2376,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "ficha",
+     "linea",
+     "comparar"
+    ]
+   }
+  ]
+ }
+}

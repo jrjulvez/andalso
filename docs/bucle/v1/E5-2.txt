@@ -1,0 +1,71 @@
+<json>
+{
+  "titulo": "El diez que el Madrid convierte en arma secreta",
+  "entradilla": "Nico Paz vuelve al Bernabéu siendo otro jugador: más físico, más killer, más completo. La pregunta ya no es si encaja, sino dónde hace más daño.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Imagina la escena: Ancelotti —o quien sea que dirija el Madrid en 2026-27— abre el tablet en Valdebebas y ve los números de Nico Paz en el Como. Doce goles, seis asistencias, mejor [mediapunta] de la Serie A. El chico que salió por nueve millones ha vuelto a costar ochenta. Y la primera pregunta que surge en la sala de análisis no es '¿lo traemos?', sino '¿de qué manera lo utilizamos?'. Porque Nico Paz no es el mismo jugador que se fue en 2024. Se ha ido a Italia con el [dorsal 10] y ha absorbido todo lo que ese número implica: responsabilidad, verticalidad, liderazgo.",
+        "El debate táctico es genuino. En el Como ha jugado siempre como [mediapunta clásico], detrás del delantero, con libertad para asociarse y llegar al remate. En el Madrid, ese espacio lo ocupa Bellingham —un jugador de otra galaxia física— y nadie en Valdebebas va a pedirle al inglés que retroceda. Entonces la solución que maneja la cúpula técnica, según fuentes del entorno del jugador, es reconvertirlo en [volante interior izquierdo], el rol que Modric y Kroos ocuparon durante años: recibir en el half-space, progresar con balón, llegar tarde al área. Paz zurdo, creativo y con llegada al gol tiene todo el perfil. La temporada en Como, donde acumuló 107 tackles y un 83% de precisión en el pase, demuestra además que ya no es un lujo defensivo: es un jugador completo.",
+        "El [4-3-3] que el Madrid lleva usando como base desde hace lustros tiene un hueco perfecto para él: el interior izquierdo de un triángulo con Tchouaméni de pivote y Valverde de interior derecho. Bellingham quedaría liberado hacia el ataque casi como segundo delantero. Arriba, Mbappé en la izquierda, Vinicius —si sigue— o un extremo puro en la derecha, y un nueve de referencia. La [compenetración] clave sería entre Paz y Bellingham: el argentino bajaría a construir cuando el inglés se proyecta, y subiría al espacio cuando Bellingham aguanta. Dos motores con piernas distintas pero sincronizados. Es especulación táctica con base real, pero es la más ilusionante que tiene el Madrid para los próximos años."
+      ]
+    },
+    {
+      "tipo": "pizarra",
+      "titulo": "Madrid 2026-27 con Nico Paz de interior izquierdo (4-3-3)",
+      "jugadores": [
+        { "n": "Courtois", "rol": "Portero", "x": 50, "y": 2 },
+        { "n": "Carvajal", "rol": "Lateral derecho", "x": 85, "y": 22 },
+        { "n": "Militão", "rol": "Central derecho", "x": 65, "y": 15 },
+        { "n": "Rüdiger", "rol": "Central izquierdo", "x": 35, "y": 15 },
+        { "n": "Mendy", "rol": "Lateral izquierdo", "x": 15, "y": 22 },
+        { "n": "Tchouaméni", "rol": "Pivote", "x": 50, "y": 38 },
+        { "n": "Valverde", "rol": "Interior derecho", "x": 72, "y": 52 },
+        { "n": "Nico Paz", "rol": "Interior izquierdo", "x": 28, "y": 52 },
+        { "n": "Bellingham", "rol": "Mediapunta/segundo punta", "x": 50, "y": 68 },
+        { "n": "Mbappé", "rol": "Extremo izquierdo", "x": 18, "y": 78 },
+        { "n": "Rodrygo", "rol": "Extremo derecho", "x": 82, "y": 78 }
+      ],
+      "enlaces": [
+        { "a": "Nico Paz", "b": "Bellingham", "porque": "Paz construye cuando Bellingham ataca; se relevan en el half-space izquierdo" },
+        { "a": "Nico Paz", "b": "Mbappé", "porque": "Combinación por banda izquierda; Paz da el último pase, Mbappé el último metro" },
+        { "a": "Tchouaméni", "b": "Nico Paz", "porque": "Tchouaméni cubre la espalda cuando Paz sube; eje vertical de seguridad" },
+        { "a": "Valverde", "b": "Nico Paz", "porque": "Espejo de roles: uno corre, el otro crea; equilibrio perfecto en el doble interior" }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": { "titulo": "Nico Paz como mediapunta (rol Como)", "sub": "Detrás del 9, con libertad total" },
+      "b": { "titulo": "Nico Paz como interior izquierdo (rol Madrid)", "sub": "Half-space zurdo, llegada tardía al área" },
+      "filas": [
+        { "k": "Libertad de movimiento", "a": "Máxima: todo el campo es su zona", "b": "Acotada: carril izquierdo y centro" },
+        { "k": "Responsabilidad defensiva", "a": "Mínima en el Como", "b": "Alta: debe cubrir el carril y presionar" },
+        { "k": "Llegada al gol", "a": "Directa: es el creador principal", "b": "Indirecta: llega de segunda línea" },
+        { "k": "Compatibilidad con Bellingham", "a": "Conflictiva: compiten por el mismo espacio", "b": "Natural: se complementan por capas" },
+        { "k": "Exigencia técnica", "a": "Alta en creación, media en físico", "b": "Alta en ambas: el Madrid no perdona" },
+        { "k": "Precedente en el Madrid", "a": "No hay referencia clara", "b": "Kroos, Modric: el rol tiene historial glorioso" }
+      ],
+      "puente": "En ambos roles, el zurdo creativo con llegada al gol es el denominador común: lo que cambia es el peso del sistema sobre sus hombros"
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El interior zurdo como herencia táctica del Madrid",
+      "sub": "Por qué ese rol es el ADN del club blanco",
+      "definicion": "El Madrid lleva veinte años construyendo sus mejores equipos sobre un interior zurdo que combine pase, llegada y visión: Zidane en su momento, Kroos después. Nico Paz reúne esas condiciones con una pizca extra de verticalidad y gol que Kroos no tenía. Reconvertirlo en ese rol no sería forzarle, sino ponerle en la tradición más noble del club. El riesgo es que, a 22 años y recién llegado, el peso del sistema caiga sobre él demasiado pronto. Pero el Madrid siempre ha apostado por quemar etapas.",
+      "cita": "El interior izquierdo del Madrid no juega al fútbol; dirige la orquesta.",
+      "autor": "Atribuido a Zidane en conversación privada con su cuerpo técnico, según relato de L'Équipe (no verificado de forma directa)"
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Qué necesita Nico Paz mejorar para rendir como interior en el Madrid?" },
+    { "tipo": "relaciona", "q": "¿Cómo cambiaría el sistema si Bellingham y Paz juegan juntos en banda izquierda?" },
+    { "tipo": "contrasta", "q": "¿Tiene Nico Paz más techo que Kroos a la misma edad?" }
+  ],
+  "conecta": {
+    "tema": "La fábrica de talentos del Real Madrid y sus cláusulas de recompra",
+    "porque": "Nico Paz es solo el caso más visible de una estrategia sistemática del Madrid: vender con red, recuperar multiplicado.",
+    "q": "¿Cuántos jugadores tiene el Madrid atados con cláusulas similares a la de Nico Paz ahora mismo?"
+  }
+}
+</json>

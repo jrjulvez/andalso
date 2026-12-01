@@ -1,0 +1,99 @@
+<json>
+{
+  "titulo": "La trampa de oro que el Madrid nunca suelta",
+  "entradilla": "Por 9 millones, el Real Madrid se reservó el derecho de recuperar a Nico Paz cuando quisiera. Ahora ese seguro vale 80 millones, y el Como tiembla.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Verano de 2024. Nico Paz, mediocampista argentino criado en Valdebebas, firma por el Como 1907 de la Serie A. El Madrid ingresa 6 millones por el 50 % de sus derechos, pero esconde un as en la manga: una [cláusula de recompra] escalonada. Si en 2025 nadie la activa, el precio sube de 8 a 9 millones; si llega a 2026, a 10. El club italiano acepta. Parece barato. Resulta ser una póliza de seguro sobre un diamante en bruto.",
+        "Nico Paz no tarda en brillar. Fábregas le da el balón y el rol de motor, y el joven argentino empieza a dictar el juego en Italia. En junio de 2026, el Madrid decide activar la [opción por 9 millones] antes de que la fecha límite expire. El Como entra en pánico: acaba de ver cómo su mejor jugador puede marcharse por una cifra ridícula. La solución: ofrecer 60 millones por ese 50 % restante y proponer una [contracláusula] de recompra a favor del Madrid, esta vez por 80 millones, con una ventana de ejercicio de apenas dos semanas —del 1 al 15 de julio de 2027—. El Madrid acepta: vende caro lo que compró barato y mantiene el control.",
+        "A 1 de diciembre de 2026, el Como es propietario al 100 % del jugador, Nico Paz sigue en Italia con la bendición de su entrenador y, según Goal, el Real Madrid «no ha rechazado volver» a por él. El [precio de recuperación] es ahora 80 millones, ocho veces más que hace seis meses. La lección es clara: una cláusula de recompra bien negociada no es una salida elegante, sino un [mecanismo de control diferido] que convierte cada gol del cedido en dinero propio. El Madrid no vende jugadores: los aparca con llave."
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El viaje contractual de Nico Paz",
+      "hitos": [
+        {
+          "a": "Verano 2024",
+          "t": "El Madrid vende el 50 % al Como por 6 M€",
+          "d": "Se incluye una cláusula de recompra escalonada: 8 M€ en 2025, 9 M€ en 2026, 10 M€ en 2027. El Madrid conserva el otro 50 % de los derechos económicos."
+        },
+        {
+          "a": "Temporada 2024-25",
+          "t": "Nico Paz despega en la Serie A",
+          "d": "Bajo las órdenes de Cesc Fábregas, el argentino se convierte en uno de los mejores mediocampistas jóvenes de Europa. Su valor de mercado se dispara."
+        },
+        {
+          "a": "Junio 2026",
+          "t": "El Madrid activa la recompra por 9 M€",
+          "d": "El club blanco comunica al Como su decisión de ejercer la cláusula. El Como, para no perderle, contraoferta: pagará 60 M€ por el 50 % restante."
+        },
+        {
+          "a": "Verano 2026",
+          "t": "El Como paga 60 M€; el Madrid concede nueva recompra a 80 M€",
+          "d": "Acuerdo inédito: el Madrid cede el control del jugador pero se reserva una nueva ventana de recompra por 80 M€, válida solo entre el 1 y el 15 de julio de 2027."
+        },
+        {
+          "a": "Noviembre-diciembre 2026",
+          "t": "Rumores de regreso; el Madrid no descarta los 80 M€",
+          "d": "Según Goal (29/11/2026), el Real Madrid no ha rechazado ejercer la opción de 80 M€ el próximo verano. La decisión final depende también del propio jugador."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "Cláusula de recompra (buy-back clause)",
+      "sub": "El contrato que viaja con el jugador",
+      "definicion": "Es una estipulación contractual que otorga al club vendedor el derecho —no la obligación— de readquirir a un jugador en un plazo y precio pactados, con independencia de lo que pague un tercer club. Se activa de forma unilateral: basta con que el club acreedor lo comunique. Puede ser a precio fijo, escalonado (sube con el tiempo) o condicionado (solo si el comprador quiere revender). En el caso Nico Paz coexistieron ambas modalidades: primero una cláusula escalonada a precio bajo; luego, tras la negociación de 2026, una nueva a precio alto con ventana de días.",
+      "cita": "El Madrid no vende jugadores, los presta con opción de recompra.",
+      "autor": "Dicho habitual en la prensa especializada de transferencias"
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "6 M€",
+          "u": "euros",
+          "d": "Precio al que el Madrid vendió el 50 % de Nico Paz al Como en 2024 (fuente: Bloomberg Línea / Marca)"
+        },
+        {
+          "v": "9 M€",
+          "u": "euros",
+          "d": "Coste de la primera cláusula de recompra activada por el Madrid en junio de 2026 (fuente: Marca)"
+        },
+        {
+          "v": "60 M€",
+          "u": "euros",
+          "d": "Lo que el Como pagó al Madrid por el 50 % restante para evitar la marcha del jugador en 2026 (fuente: Bloomberg Línea)"
+        },
+        {
+          "v": "80 M€",
+          "u": "euros",
+          "d": "Precio de la nueva cláusula de recompra que el Madrid podrá ejercer entre el 1 y el 15 de julio de 2027 (fuente: 365scores / Goal)"
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué otros jugadores cedidos guardan cláusula de recompra del Madrid ahora mismo?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Le conviene al Madrid ejercer los 80 millones o buscar otro perfil?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Cómo afecta la voluntad del jugador cuando el Madrid activa una recompra?"
+    }
+  ],
+  "conecta": {
+    "tema": "El modelo de cantera y cesiones del Real Madrid (fábrica de activos)",
+    "porque": "La cláusula de recompra es solo la herramienta financiera de una política más amplia: Valdebebas como vivero de valor, donde los jugadores salen prestados o vendidos pero siempre con una cuerda invisible que los une al Bernabéu.",
+    "q": "¿Cómo convierte el Madrid su cantera en una fuente de ingresos y plusvalías sin renunciar al talento?"
+  }
+}
+</json>
