@@ -17,6 +17,8 @@ Registro de lo que decide el fundador (y, aparte, lo que está pendiente de su d
 | 30-11-2026 | Marca: oficio de NYT / El Confidencial con carácter de revista cultural independiente de Madrid; referencia Jot Down; **nada corporativo ni «startup»** | Dirección de marca | `CLAUDE.md`, «Diseño». Implicación de negocio: la página de planes y los avisos de pago hablan con la voz de la marca, sin trucos de conversión |
 | 30-11-2026 | Objetivo de producto: que la gente siga relacionando, investigando y componiendo; las vistas son herramientas, no el punto de partida | Producto | `CLAUDE.md`. Implicación: no se capan temas ni composición en el plan gratuito |
 
+| 01-12-2026 | Equipo de agentes: **finanzas** (CFO) es la puerta de todo gasto; negocio propone modelo y precios, finanzas valida costes y caja | Separar quién propone de quién controla el gasto | `CLAUDE.md`, «Equipo de agentes». Implicación: P5 y cualquier gasto de esta carpeta pasan por finanzas antes de llegar al fundador |
+
 ## Constatado (no es decisión, pero condiciona)
 | Fecha | Hecho | Fuente |
 |---|---|---|
