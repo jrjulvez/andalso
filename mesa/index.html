@@ -369,6 +369,7 @@ select.sel{font:400 13px var(--sans);border:0;border-bottom:1px solid var(--tint
 .tn-card>*:not(.tc-foto):not(.tc-velo){position:relative}
 .tn-card .tc-logo{position:absolute!important;top:72px;left:88px;font:400 44px/1 'Gloock',Georgia,serif;color:#F4F1EA}
 .tn-card .tc-logo i{display:inline-block;width:5px;height:.72em;background:#8FC4A6;margin:0 .13em 0 .17em;transform:translateY(.03em)}
+.tn-card .tc-logo em{font:italic 400 1.04em/1 'Newsreader',Georgia,serif}
 .tn-card .tc-de{font:500 26px/1.3 'Spline Sans Mono',monospace;color:#8FC4A6;margin-bottom:22px}
 .tn-card .tc-tit{font:400 84px/1.02 'Gloock',Georgia,serif;letter-spacing:-.01em}
 .tn-card .tc-ent{font:400 34px/1.38 'Newsreader',Georgia,serif;color:#D8D2C6;margin-top:26px}
@@ -466,6 +467,8 @@ select.sel{font:400 13px var(--sans);border:0;border-bottom:1px solid var(--tint
   .tn-vacia>div{grid-column:1}
   .tn-vacia h2{font-size:34px}
   .rec .ph{width:64px;height:64px}
+  .sugs li:nth-child(n+2){display:none}
+  .turno .ph{aspect-ratio:21/8}
 }
 </style>
 <style id="dash-css">
@@ -1289,7 +1292,7 @@ select.sel{font:400 13px var(--sans);border:0;border-bottom:1px solid var(--tint
 <body>
 <a class="sr" href="#vista">Saltar al contenido</a>
 <header class="barra" id="barra">
-  <button class="logo" type="button" data-ircasa aria-label="and also, tu edición">and<i class="raya"></i>also</button>
+  <button class="logo" type="button" data-ircasa aria-label="and also, tu edición">and<i class="raya"></i><em>also</em></button>
   <nav aria-label="Navegación">
     <button type="button" class="txt-esc" data-ircasa id="navEd">Tu edición</button>
     <div class="temas-w"><button type="button" id="bTemas" aria-expanded="false" aria-controls="menuTemas">Temas ▾</button><div class="menu-temas" id="menuTemas" hidden></div></div>
@@ -2834,7 +2837,7 @@ return { pinta };
   function img(k) { if (k in listo) return Promise.resolve(listo[k]); if (!prom[k]) prom[k] = cadena = cadena.then(() => busca(k)); return prom[k]; }
   function phHTML(k, alt) {
     const r = listo[k];
-    if (r) return `<div class="ph ok"><img src="${esc(r.url)}" alt="" loading="lazy" decoding="async"><div class="alt" aria-hidden="true">${esc(alt || '')}</div></div>`;
+    if (r) return `<div class="ph ok"><img src="${esc(r.url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="alt" aria-hidden="true">${esc(alt || '')}</div></div>`;
     if (r === null && RESPALDO[k]) return `<div class="ph ok"><img src="${RESPALDO[k]}" alt="" decoding="async"></div>`; // si Commons falla, foto propia
     return `<div class="ph${r === null ? '' : ' cargando'}" data-img="${k}"><div class="alt" aria-hidden="true">${esc(alt || '')}</div></div>`;
   }
@@ -3219,7 +3222,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     cierraInv(true);
     if (esDash()) { pintaTema(); return; } // el panel la anima donde se preguntó
     pintaTema(); const nb = document.querySelector(`[data-bid="${b.id}"]`); if (nb) { nb.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); entra(nb); }
-    toast(b.relProp ? 'Añadido. La IA propone una relación: confírmala en tu composición.' : 'Añadido a tu composición.');
+    toast(b.relProp ? 'Colocado. La IA propone una relación: la tienes debajo para confirmarla.' : 'Colocado en su apartado.');
   }
   function confirmaRel(bid, ok, tipo) { const t = tema(), b = t.bloques.find(x => x.id === bid); if (!b || !b.relProp) return; if (ok) b.rel.push({ con: b.relProp.con, tipo: tipo || b.relProp.tipo, porque: b.relProp.porque }); delete b.relProp; guardaTemas(); pintaTema(); }
   // lleva la conversación a la última pregunta (también en el móvil, donde puede desplazarse la página entera)
@@ -3704,7 +3707,7 @@ ${n.fuentes.length ? `<div class="bloque"><h2>Fuentes</h2><div class="c"><ol cla
     const n = t.noticia, tam = { v: [1080, 1350], c: [1080, 1080], og: [1200, 630] }[tipo], f = fotoTema(t), fu = f && listo[f] ? listo[f].url : '';
     const claves = n.apartados.map(a => a.parrafos[0] && a.parrafos[0].texto).filter(Boolean).slice(0, tipo === 'v' ? 2 : 0);
     const enl = n.pub ? n.pub.url.replace(/^https?:\/\//, '') : 'andalso.news';
-    return `<div class="tn-card tn-card-${tipo}" style="width:${tam[0]}px;height:${tam[1]}px${escala ? `;transform:scale(${escala})` : ''}">${fu ? `<div class="tc-foto" style="background-image:url('${esc(fu)}')"></div><div class="tc-velo"></div>` : ''}<div class="tc-logo">and<i></i>also</div><div class="tc-de">${esc(t.titulo || 'Tu tema')}</div><div class="tc-tit">${esc(n.titular)}</div>${tipo === 'og' ? '' : `<div class="tc-ent">${esc(n.entradilla.length > 220 ? n.entradilla.slice(0, 217) + '…' : n.entradilla)}</div>${claves.map(c => `<div class="tc-k">${esc(c.length > 140 ? c.slice(0, 137) + '…' : c)}</div>`).join('')}`}<div class="tc-pie"><span>${n.fuentes.length} fuentes · compuesta pieza a pieza</span><span>${esc(enl)}</span></div></div>`;
+    return `<div class="tn-card tn-card-${tipo}" style="width:${tam[0]}px;height:${tam[1]}px${escala ? `;transform:scale(${escala})` : ''}">${fu ? `<div class="tc-foto" style="background-image:url('${esc(fu)}')"></div><div class="tc-velo"></div>` : ''}<div class="tc-logo">and<i></i><em>also</em></div><div class="tc-de">${esc(t.titulo || 'Tu tema')}</div><div class="tc-tit">${esc(n.titular)}</div>${tipo === 'og' ? '' : `<div class="tc-ent">${esc(n.entradilla.length > 220 ? n.entradilla.slice(0, 217) + '…' : n.entradilla)}</div>${claves.map(c => `<div class="tc-k">${esc(c.length > 140 ? c.slice(0, 137) + '…' : c)}</div>`).join('')}`}<div class="tc-pie"><span>${n.fuentes.length} fuentes · compuesta pieza a pieza</span><span>${esc(enl)}</span></div></div>`;
   }
   // tarjeta como imagen: «v» 1080x1350 (historias), «c» 1080x1080, «og» 1200x630 (vista previa del enlace)
   async function imagenNoticia(t, tipo) {

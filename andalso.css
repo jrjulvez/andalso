@@ -32,9 +32,10 @@ img{filter:grayscale(1) contrast(1.08) brightness(.97)}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* marca: «and also» con la raya verde, que es el signo de «lo tuyo» */
+/* marca «Dos voces»: «and» en Gloock, la raya verde (el signo de «lo tuyo») y «also» en Newsreader cursiva */
 .logo{display:inline-flex;align-items:baseline;font:400 26px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;white-space:nowrap;font-synthesis:none}
 .logo .raya{display:inline-block;width:.11em;max-width:3px;min-width:2px;height:.72em;background:var(--acento);margin:0 .13em 0 .17em;transform:translateY(.03em)}
+.logo em{font:italic 400 1.04em/1 var(--serif);letter-spacing:-.015em}
 .tuyo{position:relative}
 .tuyo::before{content:"";position:absolute;left:-14px;top:.3em;bottom:.3em;width:3px;background:var(--acento)}
 .cuenta-tuya{color:var(--acento);font-family:var(--mono);font-weight:600}
