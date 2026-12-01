@@ -766,7 +766,7 @@ sup a{font:600 10.5px var(--mono);color:var(--acento);text-decoration:none;margi
   const cuerpo = (n.apartados || []).map(a => `<div class="b"><h2>${escH(a.titulo)}</h2><div class="c">${(a.parrafos || []).map(p => `<p>${escH(p.texto)}${cita(p.citas)}</p>`).join('')}</div><aside>${notas((a.parrafos || []).flatMap(p => Array.isArray(p.citas) ? p.citas : []))}</aside></div>`).join('');
   const nf = fu.length;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escH(n.titular)} · and also</title><meta name="description" content="${escH(desc)}"><meta name="theme-color" content="#F0ECE3">
+<title>${escH(n.titular)} · and also</title><meta name="description" content="${escH(desc)}"><meta name="theme-color" content="#F0ECE3"><link rel="icon" type="image/png" sizes="32x32" href="${app}marca/aplicaciones/favicon-32.png"><link rel="apple-touch-icon" href="${app}marca/aplicaciones/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="and also"><meta property="og:title" content="${escH(n.titular)}"><meta property="og:description" content="${escH(desc)}">
 ${conImg ? `<meta property="og:image" content="${escH(imgUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 <style>${css}</style></head><body>
