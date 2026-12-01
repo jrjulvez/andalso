@@ -14,7 +14,7 @@ body{background:var(--papel);overflow-x:hidden}
 .barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:56px;padding:0 var(--lado);background:rgba(240,236,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--filete)}
 .barra .tema{font:400 15px/1.2 var(--serif);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barra .tema b{font-weight:500;color:var(--tinta)}
-.barra .sale{margin-left:auto;background:none;border:0;font:500 14px var(--sans);color:var(--gris);padding:8px 0}
+.barra .sale{margin-left:auto;white-space:nowrap;background:none;border:0;font:500 14px var(--sans);color:var(--gris);padding:8px 0}
 .barra .sale:hover{color:var(--tinta)}
 .k{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 .k b{color:var(--tinta);font-weight:600}
@@ -119,7 +119,7 @@ main{padding:0 var(--lado) 80px}
 
 /* revelado: la explicación con su fuente */
 .revela{margin-top:clamp(20px,3vw,32px);max-width:760px;background:var(--hoja);box-shadow:var(--sombra);padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;animation:sube .35s var(--ease)}
-.revela .marca{grid-row:span 3;font:400 44px/1 var(--tit);width:44px;text-align:center}
+.revela>*{grid-column:2}.revela .marca{grid-column:1;grid-row:1/span 4;font:400 44px/1 var(--tit);width:44px;text-align:center}
 .revela.ok .marca{color:var(--ok)}.revela.mal .marca{color:var(--mal)}.revela.hueco .marca{color:var(--tinta)}
 .revela h5{font:400 24px/1.15 var(--tit);margin:0}
 .revela p{font:400 17px/1.45 var(--serif);color:var(--tinta-2);margin:4px 0 0}
@@ -204,7 +204,7 @@ main{padding:0 var(--lado) 80px}
   .accion{grid-template-columns:1fr}
   .accion .chip{justify-self:start}
   .pie .btn{width:100%;justify-content:center}
-  .revela{grid-template-columns:1fr}.revela .marca{grid-row:auto;text-align:left}
+  .revela{grid-template-columns:1fr}.revela>*,.revela .marca{grid-column:1;grid-row:auto;text-align:left}
 }
 </style>
 </head>

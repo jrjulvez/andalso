@@ -17,6 +17,7 @@ const PRECIO_TAVILY = 0.008; // por crédito; la búsqueda avanzada gasta 2
 // Cuentas: cupo diario por cuenta y tope diario de llamadas de todas las cuentas juntas (se cambian en /cfg)
 const CUPO_CUENTA = 5, CUPO_CUENTAS_DIA = 20; // tope global prudente (decisión del fundador, 01-12-2026)
 const MAX_BUSQUEDAS_CUENTA = 3;
+const SIN_CUPO_HUELLAS = ['7cd3573cf2bd5aceb5e1fadfc0a974abc239d8757b78c40405b6dbfbd469e5a1']; // cuentas sin límite de preguntas: el fundador (01-12-2026)
 // Gasto: los 100 USD de créditos de AWS en total (no por mes) y 0 en la API de pago de Anthropic, también para el maestro.
 const PRESUPUESTO_AWS = 90; // margen del 10 % sobre los 100 USD (recargo regional de los perfiles eu.; decisión del fundador, 01-12-2026)
 // Tavily: plan gratuito de 1000 créditos al mes. La búsqueda avanzada gasta 2; desde 700 se pasa a básica (1) y en 1000 se para.
@@ -263,7 +264,8 @@ async function atender(req, env) {
   if (!rol) return err('codigo', 'Hace falta el enlace de invitación.', 401);
   // cuentas sin límite de preguntas: los correos del secreto SIN_CUPO (separados por comas), p. ej. el del fundador.
   // Siguen dentro del tope de créditos de AWS como todo lo demás.
-  const sinCupo = rol === 'cuenta' && inv && inv.email && String(env.SIN_CUPO || '').toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(String(inv.email).toLowerCase());
+  // También las huellas de SIN_CUPO_HUELLAS (huella del correo, la misma que la clave u: de la cuenta), para no poner correos en el repo.
+  const sinCupo = rol === 'cuenta' && inv && inv.email && (String(env.SIN_CUPO || '').toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(String(inv.email).toLowerCase()) || SIN_CUPO_HUELLAS.includes(await huella('correo:' + String(inv.email).trim().toLowerCase())));
   const cupo = Number(env.CUPO_DIARIO) || 60;
   const claveCupo = 'q:' + hoy() + ':' + codigo;
   const cfg = await config(kv);

@@ -165,6 +165,34 @@ a{color:inherit}
 .leyenda i{display:inline-block;width:18px;height:2px;background:var(--c);vertical-align:middle;margin-right:7px}
 .herr{position:absolute;right:var(--m);bottom:22px;display:flex;gap:20px;font:500 14px var(--ui);color:var(--sobre2)}
 
+
+/* ========== PÁSALO POR AND ALSO (idea 1) ========== */
+.pas{padding:clamp(36px,6vh,64px) var(--m) 0}
+.pas .ped{font:400 13px var(--mono);color:var(--grafito)}
+.pas .campo2{margin-top:14px;border-bottom:2px solid var(--tinta);padding:10px 0 14px;display:flex;gap:20px;align-items:flex-end}
+.pas .campo2 .q{flex:1;font:italic 400 clamp(30px,4vw,56px)/1.1 var(--lee);color:var(--tinta)}
+.pas .campo2 .q small{display:block;font:400 13px var(--mono);font-style:normal;color:var(--grafito);margin-top:8px}
+.pas .ej{margin-top:12px;font:400 13px var(--mono);color:var(--grafito);display:flex;gap:18px;flex-wrap:wrap}
+.pas .ej u{text-decoration-color:var(--filete);text-underline-offset:4px;color:var(--tinta2)}
+.res{margin-top:40px;background:var(--noche);color:var(--sobre);margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m));padding:36px var(--m) 44px}
+.res .orig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:1px solid #3A362F;padding-bottom:20px}
+.res .orig .k{font:400 13px var(--mono);color:var(--sobre3)}
+.res .orig h2{font:400 clamp(34px,4vw,58px)/1 var(--tit);letter-spacing:-.02em;margin-top:8px;position:relative;padding-left:22px}
+.res .orig h2::before{content:"";position:absolute;left:0;top:.08em;bottom:.08em;width:3px;background:var(--raya-osc);transform-origin:top;animation:traza .5s var(--ease) .3s both}
+.res .prog{font:400 13px var(--mono);color:var(--sobre3)}
+.res .prog b{color:var(--sobre);font-weight:500}
+.cuatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px}
+.cuatro>div{padding:0 26px;border-left:1px solid #3A362F;animation:funde .6s var(--ease) both}
+.cuatro>div:first-child{border-left:0;padding-left:0}
+.cuatro>div:nth-child(2){animation-delay:.5s}.cuatro>div:nth-child(3){animation-delay:1s}.cuatro>div:nth-child(4){animation-delay:1.5s}
+.cuatro h3{font:400 26px/1.05 var(--tit);margin-bottom:10px}
+.cuatro p{font-size:17px;line-height:1.5;color:var(--sobre2)}
+.cuatro .f{display:block;margin-top:10px;font:400 12.5px var(--mono);color:var(--sobre3)}
+.cuatro .ne{color:#D0907C}
+.res .fin{margin-top:30px;display:flex;gap:22px;align-items:center;font:500 15px var(--ui);color:var(--sobre2)}
+.res .fin .btn{background:var(--sobre);color:var(--noche);font-size:16px;padding:12px 18px}
+@media (max-width:760px){.cuatro{grid-template-columns:1fr}.cuatro>div,.cuatro>div:first-child{border-left:0;padding:16px 0;border-top:1px solid #3A362F}.res .orig{grid-template-columns:1fr}.pas .campo2{flex-direction:column;align-items:stretch}}
+
 /* ========== MÓVIL ========== */
 @media (max-width:760px){
   .barra{gap:14px}.barra nav{display:none}.barra .der{gap:14px}.barra .der .t{display:none}
@@ -329,6 +357,31 @@ a{color:inherit}
       <div class="leyenda"><span><i style="--c:#8AA8D0"></i>explica</span><span><i style="--c:#D0907C"></i>contradice</span><span><i style="--c:#CDB06A"></i>consecuencia</span><span><i style="--c:#8DBB9F"></i>amplía</span><span>- - - propuesta de la IA</span></div>
       <div class="herr"><span>Lazo</span><span>Nota</span><span>Ordenar</span><span>Filtrar</span><span>− 73 % +</span><span>Pantalla completa</span></div>
     </div>
+  </div>
+</section>
+
+
+<!-- ============ PÁSALO (idea 1 de IDEAS-ROMPEDORAS.md) ============ -->
+<section class="vista" id="v-pasalo">
+  <header class="barra">
+    <span class="logo">and<i></i><em>also</em></span>
+    <nav><b>Tu edición</b><span>Temas ▾</span></nav>
+    <div class="der"><span class="t">Bolsillo<span class="n">0</span></span><span class="t">Entrar</span><button class="btn">Crear cuenta</button></div>
+  </header>
+  <div class="pas">
+    <p class="ped">Otra manera de informarte. Tu manera de informarte.</p>
+    <div class="campo2"><div class="q">Pega aquí lo último que te han mandado.<small>un enlace, un titular, un mensaje reenviado, un pantallazo</small></div><button class="btn">Pásalo por and also →</button></div>
+    <p class="ej">o prueba con: <u>«Mañana corte de luz general, cargad móviles»</u> <u>elpais.com/…/apagon-informe</u></p>
+    <section class="res">
+      <div class="orig"><div><span class="k">Lo que te ha llegado · mensaje reenviado · ejemplo ilustrativo, no verificado</span><h2>«Mañana otro apagón general: cargad los móviles y sacad efectivo»</h2></div><p class="prog"><b>leído</b> · buscado en ree.es, entso-e.eu, maldita.es · 4 fuentes</p></div>
+      <div class="cuatro">
+        <div><h3>Lo que dice</h3><p>Que habrá un corte general programado mañana en toda la península.</p><span class="f">el mensaje · sin autor ni fuente</span></div>
+        <div><h3>Lo que no dice</h3><p>Quién lo anuncia. Los cortes programados se avisan por la distribuidora y por zonas, nunca en general.</p><span class="f">ree.es · cómo se programan los cortes</span></div>
+        <div><h3>Quién lo cuenta distinto <span class="ne">≠</span></h3><p>Red Eléctrica no tiene ningún corte general previsto. El bulo circula desde el apagón del 28 de abril.</p><span class="f">ree.es · maldita.es</span></div>
+        <div><h3>Lo que no se sabe</h3><p>Si las medidas tras el informe de ENTSO-E reducen de verdad el riesgo de otro cero.</p><span class="f">entso-e.eu · informe del 3 oct 2025</span></div>
+      </div>
+      <div class="fin"><button class="btn">Quédatelo como tema →</button><span>Mándalo al grupo ↗</span><span style="font:400 13px var(--mono);color:var(--sobre3)">no gasta tus 5 preguntas de hoy</span></div>
+    </section>
   </div>
 </section>
 
