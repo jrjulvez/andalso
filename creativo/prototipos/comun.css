@@ -1,0 +1,46 @@
+/* Prototipos del creativo: piezas comunes sobre la identidad de Edición v2
+   (se carga después de mesa/diseno/rediseno/edicion2/estilo.css). */
+
+/* tira de estados de la maqueta: no es producto */
+.estados{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;padding:8px var(--lado);border-bottom:1px dashed var(--filete);font:400 12px/1.4 var(--mono);color:var(--gris);background:var(--papel)}
+.estados b{color:var(--tinta);font-weight:600}
+.estados a{border-bottom:1px solid transparent}
+.estados a.on{color:var(--almagre);border-bottom-color:var(--almagre);font-weight:600}
+
+/* franja baja: pide algo sin bloquear (nunca modal, sin velo) */
+.franja{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--hoja);border-top:1px solid var(--tinta);box-shadow:0 -18px 40px -30px rgba(27,25,22,.5);transform:translateY(105%);visibility:hidden;transition:transform .32s var(--ease),visibility 0s .32s}
+.franja.on{transform:none;visibility:visible;transition:transform .32s var(--ease)}
+[hidden]{display:none!important}
+.franja .dentro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px 56px;padding:22px var(--lado) calc(22px + env(safe-area-inset-bottom))}
+.franja h2{margin:6px 0 6px;font:400 var(--t5)/1.04 var(--tit);letter-spacing:-.01em}
+.franja .dek{font-size:17px;margin:0}
+.opciones{list-style:none;margin:0;padding:0}
+.opciones li{border-top:1px solid var(--filete)}
+.opciones li:first-child{border-top:0}
+.opciones label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:baseline;padding:9px 0;font:italic 400 19px/1.35 var(--serif);cursor:pointer}
+.opciones input{accent-color:var(--almagre);margin:0;transform:translateY(2px)}
+.opciones .de{display:block;font:400 11.5px/1.4 var(--mono);font-style:normal;color:var(--gris);margin-top:2px}
+.opciones .libre input[type=text]{border:0;border-bottom:1px solid var(--tinta);background:none;outline:0;font:italic 400 19px var(--serif);padding:2px 0;width:100%}
+.franja .botones{display:flex;align-items:center;gap:22px;margin-top:14px;flex-wrap:wrap}
+.nota-baja{font:400 12px/1.45 var(--mono);color:var(--gris)}
+
+/* aviso de pieza nueva dentro del tema */
+.recien{position:relative}
+.recien::before{content:"";position:absolute;left:-18px;top:18px;bottom:22px;width:3px;background:var(--almagre)}
+.sello{font:600 12px var(--mono);color:var(--almagre)}
+
+/* hasta aquí */
+.hasta{border-top:1px solid var(--tinta);margin-top:44px;padding:18px 0 90px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:0 64px}
+.hasta p{margin:0;font:400 var(--t4)/1.2 var(--tit)}
+.hasta .meta{margin-top:8px}
+
+@media (max-width:860px){
+  .franja .dentro{grid-template-columns:1fr;gap:8px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .franja h2{font-size:26px}
+  .franja .dek{font-size:16px}
+  .opciones label{font-size:17px;padding:7px 0}
+  .hasta{grid-template-columns:1fr}
+  .hasta p{font-size:22px}
+  .estados{padding:6px 16px;font-size:11px}
+  .recien::before{left:-10px}
+}
