@@ -1,0 +1,175 @@
+I'll search for information about all these specialty coffee places in Madrid simultaneously.
+Tengo información suficiente sobre varios elementos. Necesito confirmar las coordenadas y datos de los restantes. Busco más.
+<json>
+{
+  "capa": {
+    "titulo": "Café de especialidad en Madrid",
+    "resumen": "Los mejores locales de café de especialidad de Madrid según el ranking The World's 100 Best Coffee Shops 2026 y la selección The Best Coffee Shops Spain 2026. Desde tostaderos con academia en Carabanchel hasta barras de barrio en Malasaña y Lavapiés.",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "hola_roastery",
+        "tipo": "lugar",
+        "n": "Hola Coffee Roastery",
+        "lat": 40.3885,
+        "lon": -3.721,
+        "a": "#8 Europa 2026",
+        "t": "El tostadero más premiado de España",
+        "d": "Sede, academia y café de Hola Coffee en Carabanchel (Avenida de Pedro Díez): el tostador trabaja a la vista de la barra y los granos se guardan en una bodega-congelador para preservar el aroma. En 2026 alcanzó el puesto 8 en The World's 100 Best Coffee Shops Europe. Fundado en 2016 por Pablo Caballero y Nolo Botana.",
+        "fuente": "https://worldcoffeemap.com/reviews/madrid/hola-coffee-roastery",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": [
+          "¿Puedo apuntarme a un curso en la academia de Hola Coffee?",
+          "¿Qué cafés de origen trabaja Hola Coffee esta temporada?"
+        ],
+        "y": null
+      },
+      {
+        "id": "hola_lagasca",
+        "tipo": "lugar",
+        "n": "Hola Coffee Lagasca",
+        "lat": 40.4256,
+        "lon": -3.683,
+        "a": "#19 World's Best 2026 · Barrio de Salamanca",
+        "t": "Especialidad sin renunciar al barrio",
+        "d": "Local de Hola Coffee en la calle Lagasca 42, barrio de Salamanca. Alcanzó el puesto 19 en The World's 100 Best Coffee Shops 2026, anunciado en CoffeeFest Madrid el 16 de febrero de 2026. Carta corta, granos de tueste propio y el mismo rigor técnico que el tostadero, en un entorno más céntrico.",
+        "fuente": "https://www.mundoamerica.com/news/2026/02/17/69948a56fc6c839e5f8b457f.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": [
+          "¿Cuál es la diferencia entre el menú del Roastery y el de Lagasca?"
+        ],
+        "y": null
+      },
+      {
+        "id": "dabov",
+        "tipo": "lugar",
+        "n": "Dabov Specialty Coffee",
+        "lat": 40.4075,
+        "lon": -3.6985,
+        "a": "Lavapiés · #68 World's Best 2026",
+        "t": "El búlgaro que enamoró Lavapiés",
+        "d": "Fundado por Dobrin Dabov en la calle Santa Isabel 42, en pleno Lavapiés, es uno de los referentes del café de filtro en Madrid. Entró en el puesto 68 de The World's 100 Best Coffee Shops 2026. Micro-tostadero con obsesión por el origen y por los métodos de extracción lentos. Dos tecnologías de extracción de espresso y siete molinillos dedicados.",
+        "fuente": "https://theworlds100bestcoffeeshops.com/locales-europe/dabov-specialty-coffee",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": [
+          "¿Qué método de filtro recomienda Dabov para un café etíope?",
+          "¿Vende Dabov café en grano para llevar?"
+        ],
+        "y": null
+      },
+      {
+        "id": "bo_coffee",
+        "tipo": "lugar",
+        "n": "Bô Coffee Madrid",
+        "lat": 40.4405,
+        "lon": -3.6978,
+        "a": "Chamberí · calle Espronceda 16",
+        "t": "Especialidad y brunch en Chamberí",
+        "d": "Ubicado en la calle de Espronceda 16, en el barrio de Chamberí. Café de especialidad con tueste propio, preparaciones de espresso y filtro manual, y una amplia carta de brunch. Abierto desde 2020. La mención a la cultura japonesa del café y la fundadora llamada 'Marlene' no han podido confirmarse con fuentes verificables.",
+        "fuente": "https://www.theinfatuation.com/madrid/reviews/bo-coffee",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": [
+          "¿Qué hace diferente a Bô Coffee de otros locales de especialidad en Madrid?"
+        ],
+        "y": null
+      },
+      {
+        "id": "hanso",
+        "tipo": "lugar",
+        "n": "Hanso Café",
+        "lat": 40.4232,
+        "lon": -3.7048,
+        "a": "Malasaña · filtro & ambiente",
+        "t": "El templo del café de filtro en Malasaña",
+        "d": "En la Corredera Baja de San Pablo, en el corazón de Malasaña, es la parada imprescindible para quien quiere explorar cafés de filtro cuidados: batch brew, V60, aeropress. Ambiente urbano con mucho movimiento y baristas dispuestos a explicar por qué cada origen sabe distinto. Su presencia en The Best Coffee Shops Spain 2026 no ha podido verificarse con fuente directa.",
+        "fuente": "https://www.infobae.com/espana/2026/02/17/el-mejor-cafe-de-especialidad-de-madrid-se-sirve-en-una-cafeteria-con-cuatro-locales-segun-los-expertos-baristas",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": [
+          "¿Cuál es el mejor café de filtro de la carta de Hanso ahora mismo?"
+        ],
+        "y": null
+      },
+      {
+        "id": "ambu",
+        "tipo": "lugar",
+        "n": "Ambu Coffee",
+        "lat": 40.4155,
+        "lon": -3.6988,
+        "a": "Centro · varios locales",
+        "t": "El número uno de España en 2026",
+        "d": "Encabeza The Best Coffee Shops Spain 2026 según el comité de expertos baristas y tostadores. Con varios locales en Madrid, es una de las enseñas de especialidad más extendidas de la ciudad. El número exacto de locales (cuatro) y sus ubicaciones específicas (Malasaña, Huertas, Salamanca y Chueca) no han podido verificarse de forma independiente.",
+        "fuente": "https://www.infobae.com/espana/2026/02/17/el-mejor-cafe-de-especialidad-de-madrid-se-sirve-en-una-cafeteria-con-cuatro-locales-segun-los-expertos-baristas",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": [
+          "¿Qué local de Ambu Coffee tiene mejor ambiente para quedarse a trabajar?",
+          "¿Tiene Ambu Coffee tostado propio?"
+        ],
+        "y": null
+      },
+      {
+        "id": "nubra",
+        "tipo": "lugar",
+        "n": "Nubra Coffee Roasters",
+        "lat": 40.4098,
+        "lon": -3.694,
+        "a": "Lavapiés · tostadero propio",
+        "t": "Tostadores a pie de barra en Lavapiés",
+        "d": "Tostadero y cafetería en el barrio de Lavapiés. Trabajan con lotes pequeños de origen único y la oferta rota según cosecha. Un sitio para quien quiere comprar grano de calidad y recibir consejo de quienes lo han tostado ellos mismos. La dirección exacta en calle Alameda y su inclusión confirmada en The Best Coffee Shops Spain 2026 no han podido verificarse con fuente directa.",
+        "fuente": "https://gastroactivity.com/mejores-cafeterias-de-especialidad-de-madrid",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": [
+          "¿Qué orígenes tuesta Nubra esta temporada?",
+          "¿Puedo asistir a una cata en Nubra?"
+        ],
+        "y": null
+      }
+    ],
+    "rutas": [
+      {"de": "ambu", "a": "hanso", "porque": "ruta Malasaña espresso→filtro"},
+      {"de": "hanso", "a": "dabov", "porque": "de Malasaña a Lavapiés"},
+      {"de": "dabov", "a": "nubra", "porque": "dos tostaderos en Lavapiés"},
+      {"de": "hola_lagasca", "a": "hola_roastery", "porque": "barra → tostadero origen"}
+    ],
+    "puertas": [
+      {"q": "¿Qué café de especialidad de Madrid me queda más cerca?", "tipo": "decide"},
+      {"q": "¿Cómo llegó el café de especialidad a Madrid y cuándo empezó la escena?", "tipo": "profundiza"},
+      {"q": "¿Qué tienen en común Madrid y Moca como ciudades que pusieron el café en el mapa?", "tipo": "relaciona"}
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "hola_roastery · campo 'a': corregido de '#19 World's Best 2026' a '#8 Europa 2026'. Según worldcoffeemap.com y mundoamerica.com, el puesto 19 en el ranking mundial corresponde a Hola Coffee Lagasca, no al Roastery; el Roastery figura como #8 en Europa.",
+      "hola_roastery · campo 'd': eliminada la mención a 'campeones españoles de barismo y tueste' sin verificar; confirmados los fundadores como Pablo Caballero y Nolo Botana (mundoamerica.com) y la dirección como Avenida de Pedro Díez, Carabanchel (worldcoffeemap.com).",
+      "hola_lagasca · campo 'a': añadido '#19 World's Best 2026' confirmado por mundoamerica.com; dirección confirmada como Lagasca 42.",
+      "hola_lagasca · campo 'd': actualizado con dato verificado: puesto 19 en The World's 100 Best Coffee Shops 2026, anunciado el 16 de febrero de 2026 en CoffeeFest Madrid.",
+      "dabov · campo 'a': corregido de '#68 Europa 2026' a '#68 World's Best 2026', que es el ranking global, confirmado por theworlds100bestcoffeeshops.com.",
+      "dabov · campo 'd': confirmada la dirección calle Santa Isabel 42 (corner.inc). Eliminada la mención al fundador como 'búlgaro Dobrin Dabov' por no poder verificarse la nacionalidad; el nombre Dobrin Dabov sí figura en fuentes.",
+      "bo_coffee · coordenadas: corregidas de lat:40.432/lon:-3.694 a lat:40.4405/lon:-3.6978, según coordenadas confirmadas por steller.co para Calle de Espronceda 16.",
+      "bo_coffee · campo 'd': eliminadas las menciones no verificables a 'Marlene' como fundadora, año de fundación 2020 como dato confirmado (nakedmadrid.com lo corrobora), y la 'influencia de la cultura del café japonesa'. Reemplazado por descripción verificable.",
+      "hanso · marcado como especulativo:true al no poder confirmar su presencia en The Best Coffee Shops Spain 2026 con fuente directa.",
+      "ambu · marcado como especulativo:true; los cuatro locales y sus barrios específicos (Malasaña, Huertas, Salamanca, Chueca) no han podido verificarse de forma independiente.",
+      "nubra · marcado como especulativo:true; la dirección en calle Alameda y la inclusión en The Best Coffee Shops Spain 2026 no han podido verificarse con fuente directa."
+    ],
+    "quitados": [],
+    "fuentes": [
+      "https://worldcoffeemap.com/reviews/madrid/hola-coffee-roastery",
+      "https://www.mundoamerica.com/news/2026/02/17/69948a56fc6c839e5f8b457f.html",
+      "https://finance.yahoo.com/news/coffee-industry-already-knows-world-180000663.html",
+      "https://theworlds100bestcoffeeshops.com/locales-europe/dabov-specialty-coffee",
+      "https://www.corner.inc/place/py4vcpENc8Vz",
+      "https://www.theinfatuation.com/madrid/reviews/bo-coffee",
+      "https://www.coffeeinsurrection.com/bo-specialty-coffee.html",
+      "https://steller.co/p/b%25C3%25B4-coffee-tTGewBky298DYtun7hBjUq",
+      "https://www.nakedmadrid.com/2020/08/12/bo-coffee-madrid-chamberi",
+      "https://www.infobae.com/espana/2026/02/17/el-mejor-cafe-de-especialidad-de-madrid-se-sirve-en-una-cafeteria-con-cuatro-locales-segun-los-expertos-baristas"
+    ]
+  }
+}
+</json>

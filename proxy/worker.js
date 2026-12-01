@@ -71,8 +71,11 @@ export class Contador {
     return out;
   }
 }
-let CONT = null, KVC = null, ESPERA = p => p;
+// El stub del contador se crea en cada llamada: un objeto de E/S creado en una petición no se puede usar desde otra
+// (con dos peticiones a la vez, la global de la segunda rompía la primera con «Cannot perform I/O on behalf of a different request»).
+let ENVC = null, KVC = null, ESPERA = p => p;
 async function cuenta(ops) {
+  const CONT = ENVC && ENVC.CONTADOR ? ENVC.CONTADOR.get(ENVC.CONTADOR.idFromName('global')) : null;
   if (CONT) { const r = await CONT.fetch('https://contador/', { method: 'POST', body: JSON.stringify(ops) }); return r.json(); }
   const out = []; // respaldo en KV (no atómico)
   for (const o of ops) {
@@ -86,7 +89,7 @@ const suma = (k, inc, ttl, max) => cuenta([{ k, inc, ttl, max }]).then(r => r[0]
 const valor = async k => (await cuenta([{ k }]))[0].v;
 
 function prepara(env, ctx) {
-  CONT = env.CONTADOR ? env.CONTADOR.get(env.CONTADOR.idFromName('global')) : null;
+  ENVC = env;
   KVC = env.PIEZAS || null; ESPERA = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); return p; };
 }
 export default {

@@ -1,0 +1,230 @@
+{
+ "id": "b-navidad",
+ "titulo": "Navidad en Madrid",
+ "sub": "Un diciembre cargado de hielo, circo, mercadillos y luces que los niños no olvidarán",
+ "capas": [
+  {
+   "id": "7dxp07",
+   "q": "Navidad con niños en Madrid: qué hacer este mes",
+   "titulo": "Planes navideños en familia",
+   "resumen": "Ocho propuestas confirmadas para diciembre 2026 en Madrid: dónde patinar, asombrarse, comprar y dejarse envolver por la magia navideña con niños.",
+   "tiempo": "dias",
+   "elementos": [
+    {
+     "id": "matadero-hielo",
+     "tipo": "evento",
+     "n": "Pista de hielo Matadero",
+     "lat": 40.3927,
+     "lon": -3.6997,
+     "desde": "2026-12-04",
+     "hasta": "2027-01-06",
+     "a": "4 dic – 6 ene",
+     "t": "Patinaje al aire libre junto al Manzanares",
+     "d": "Más de 600 m² de hielo en el recinto cultural de Matadero (Plaza de Legazpi, 8). Entrada 6,50 € por pase de 30 minutos con patines incluidos; los andadores para los más pequeños cuestan 2 € extra. Días laborables hasta el 22 de diciembre, de 16:00 a 20:30 h; fines de semana, festivos y del 22 de diciembre al 6 de enero, de 11:00 a 21:30 h. Cierra el 24, 25 y 31 de diciembre y el 1 de enero.",
+     "fuente": "https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/pista-de-hielo-en-matadero",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Hay clases de iniciación para niños que nunca han patinado?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "plaza-espana-navidad",
+     "tipo": "evento",
+     "n": "La Navideña Plaza España",
+     "lat": 40.4238,
+     "lon": -3.7124,
+     "desde": "2026-11-21",
+     "hasta": "2027-01-07",
+     "a": "21 nov – 7 ene",
+     "t": "Mercado, pista de hielo y abetos en el centro",
+     "d": "El mercado 'La Navideña' en Plaza de España combina 36 casetas de artesanía con una pista de hielo al aire libre de 600 m² con soportes de ayuda para los más pequeños. Acceso libre al recinto; pista 9,50 € por turno (guantes obligatorios). Lunes a viernes de 12:00 a 22:00; fines de semana y festivos de 10:00 en adelante.",
+     "fuente": "https://myfamilytime.es/listado-de-pistas-de-patinaje-sobre-hielo-abiertas-en-navidad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué edades mínimas piden en la pista de Plaza de España?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "reina-sofia-hielo",
+     "tipo": "evento",
+     "n": "Pista Reina Sofía",
+     "lat": 40.408,
+     "lon": -3.6942,
+     "desde": "2026-11-21",
+     "hasta": "2027-01-06",
+     "a": "21 nov – 6 ene",
+     "t": "Patinar frente al museo, bajo carpa",
+     "d": "Pista de hielo natural bajo carpa frente al Museo Reina Sofía, en la plaza Juan Goytisolo. 10 € con alquiler de patines e incluye una hora de patinaje. Abierta todos los días de 11:00 a 14:00 y de 16:00 a 22:00; horario reducido en Nochebuena y Nochevieja (11:00-14:00 y 16:00-19:00); Navidad y Año Nuevo de 12:00 a 22:00. Ideal para combinar con una visita al museo.",
+     "fuente": "https://myfamilytime.es/listado-de-pistas-de-patinaje-sobre-hielo-abiertas-en-navidad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Se puede comprar la entrada online o solo en taquilla?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "circo-price",
+     "tipo": "evento",
+     "n": "Circo Price Navidad",
+     "lat": 40.4155,
+     "lon": -3.7034,
+     "desde": "2026-12-04",
+     "hasta": "2026-12-27",
+     "a": "Hasta 27 dic",
+     "t": "50 artistas de 21 países bajo la carpa",
+     "d": "El Circo Price lleva su espectáculo de Navidad a la Carpa Puerto del Ángel. Saltos mortales, bicicleta aérea, pirámides humanas y una mano mecánica de 340 kg protagonizan el show. Aforo para 2.500 personas; entradas desde 45 €. No ha podido confirmarse por fuente directa de estos días; datos no verificados para la edición 2026.",
+     "fuente": "https://myfamilytime.es/planes-de-navidad-con-ninos-en-madrid-no-te-los-puedes-perder",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿A partir de qué edad se recomienda el espectáculo del Circo Price?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "luces-gran-via",
+     "tipo": "evento",
+     "n": "Luces navideñas Gran Vía",
+     "lat": 40.42,
+     "lon": -3.7025,
+     "desde": "2026-11-01",
+     "hasta": "2027-01-06",
+     "a": "Nov–Ene",
+     "t": "Iluminación navideña en la ciudad",
+     "d": "El Ayuntamiento de Madrid viste la ciudad con iluminación navideña repartida por los distintos distritos. No ha podido confirmarse por fuente directa el dato de '14 millones de bombillas', '21 distritos' ni el concurso escolar de diseño para la edición 2026.",
+     "fuente": "https://myfamilytime.es/listado-de-pistas-de-patinaje-sobre-hielo-abiertas-en-navidad",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿Qué colegio ganó el diseño que se ilumina en Gran Vía?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "tren-vapor-delicias",
+     "tipo": "evento",
+     "n": "Tren de vapor Delicias",
+     "lat": 40.3996,
+     "lon": -3.6937,
+     "desde": "2026-12-20",
+     "hasta": "2027-01-05",
+     "a": "20 dic – 5 ene",
+     "t": "Viaje navideño en tren histórico",
+     "d": "El Museo del Ferrocarril (Paseo de las Delicias, 61) organiza salidas especiales en tren de vapor con temática navideña. No ha podido confirmarse por fuente directa la programación, precios ni horarios concretos de la edición 2026.",
+     "fuente": "https://www.guiarepsol.com/es/viajar/con-ninos/planes-ninos-navidad-madrid",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿Hay que reservar los billetes del tren de vapor con antelación?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "caixaforum-navidad",
+     "tipo": "evento",
+     "n": "CaixaForum talleres Navidad",
+     "lat": 40.4077,
+     "lon": -3.693,
+     "desde": "2026-12-18",
+     "hasta": "2027-01-10",
+     "a": "18 dic – 10 ene",
+     "t": "Cine, espectáculos y ciencia para peques",
+     "d": "CaixaForum Madrid (Paseo del Prado, 36) programa durante las vacaciones actividades y espectáculos familiares. No ha podido confirmarse por fuente directa la programación concreta ni los precios de la edición 2026.",
+     "fuente": "https://www.guiarepsol.com/es/viajar/con-ninos/planes-ninos-navidad-madrid",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿Qué edades tienen los talleres gratuitos de CaixaForum estas Navidades?"
+     ],
+     "y": null,
+     "paso": null
+    },
+    {
+     "id": "teatro-vaguada",
+     "tipo": "evento",
+     "n": "Teatro La Vaguada",
+     "lat": 40.48,
+     "lon": -3.7111,
+     "desde": "2026-12-18",
+     "hasta": "2027-02-07",
+     "a": "18 dic – 7 feb",
+     "t": "Musical familiar que emociona y sorprende",
+     "d": "GTM Espacio Teatro La Vaguada (Calle de San Pol de Mar, 1) acoge un musical navideño familiar con participación del público. Entradas desde 18 €. No ha podido confirmarse por fuente directa la programación concreta ni los detalles del espectáculo para la edición 2026.",
+     "fuente": "https://myfamilytime.es/planes-de-navidad-con-ninos-en-madrid-no-te-los-puedes-perder",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿El musical de La Vaguada es apto para niños muy pequeños?"
+     ],
+     "y": null,
+     "paso": null
+    }
+   ],
+   "rutas": [
+    {
+     "de": "reina-sofia-hielo",
+     "a": "caixaforum-navidad",
+     "porque": "Paseo del Arte navideño"
+    },
+    {
+     "de": "matadero-hielo",
+     "a": "tren-vapor-delicias",
+     "porque": "Legazpi-Delicias a pie"
+    }
+   ],
+   "puertas": [
+    {
+     "q": "¿Cuántos días tenéis libres y qué edades tienen los niños?",
+     "tipo": "decide"
+    },
+    {
+     "q": "¿Qué plan navideño madrileño cuesta menos de 10 € por niño?",
+     "tipo": "decide"
+    },
+    {
+     "q": "¿Hay actividades navideñas gratuitas en los museos del Paseo del Prado?",
+     "tipo": "amplia"
+    }
+   ],
+   "titulo_tema": "Navidad en Madrid",
+   "subtitulo": "Un diciembre cargado de hielo, circo, mercadillos y luces que los niños no olvidarán",
+   "verificacion": {
+    "corregidos": [
+     "matadero-hielo: fecha de cierre corregida de '2027-01-08' a '2027-01-06' y el campo 'a' de '4 dic – 8 ene' a '4 dic – 6 ene', según navidadmadrid.com y esmadrid.com (el 8 de enero es el último día de horario extendido pero la fuente oficial del Ayuntamiento y esmadrid.com indican cierre el 6 de enero). La dirección es Plaza de Legazpi, 8 (no Paseo de la Chopera). Horarios detallados añadidos.",
+     "plaza-espana-navidad: fecha de cierre corregida de '2027-01-01' a '2027-01-07' y el campo 'a' de 'Nov–Ene' a '21 nov – 7 ene', según múltiples fuentes. Las casetas son 36 (no 'unas treinta'), según facebook.com/madrid24horas.",
+     "reina-sofia-hielo: descripción corregida de 'pista techada' a 'pista bajo carpa'; horario corregido de 'de 11:00 a 22:00' al horario real por franjas confirmado (11:00-14:00 y 16:00-22:00), con horarios especiales en Nochebuena, Nochevieja, Navidad y Año Nuevo según myfamilytime.es.",
+     "luces-gran-via: datos específicos ('14 millones de bombillas', '21 distritos', concurso escolar de diseño, URL diario.madrid.es/blog/2026/11/10/…) no confirmados por ninguna fuente; elemento marcado como especulativo:true y descripción genérica.",
+     "circo-price: programación, aforo y precios de la edición 2026 no confirmados por fuente directa; marcado especulativo:true.",
+     "tren-vapor-delicias: programación, precios y horarios de la edición 2026 no confirmados por fuente directa; marcado especulativo:true.",
+     "caixaforum-navidad: programación concreta y precios de la edición 2026 no confirmados por fuente directa; marcado especulativo:true.",
+     "teatro-vaguada: programación concreta y detalles del espectáculo 2026 no confirmados por fuente directa; marcado especulativo:true."
+    ],
+    "quitados": [],
+    "fuentes": [
+     "https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/pista-de-hielo-en-matadero",
+     "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/Matadero-Madrid-y-Cibeles-se-preparan-para-recibir-la-Navidad-con-sus-tradicionales-pistas-de-patinaje-sobre-hielo?vgnextfmt=default&vgnextoid=9f75f77e84132a10VgnVCM200000f921e388RCRD&vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD",
+     "https://www.esmadrid.com/agenda/navidad-madrid/madrid-navidad-encuentro/pista-hielo-matadero-madrid",
+     "https://www.mataderomadrid.org/programacion/pista-de-hielo-en-matadero",
+     "https://myfamilytime.es/listado-de-pistas-de-patinaje-sobre-hielo-abiertas-en-navidad",
+     "https://madridprive.com/es/guias/pistas-de-hielo-madrid-navidad-2026",
+     "https://www.facebook.com/madrid24horas/posts/-la-navide%C3%B1a-regresa-a-plaza-de-espa%C3%B1a-con-una-pista-de-hielo-natural-de-600-met/1446472714320268",
+     "https://www.timeout.es/madrid/que-hacer/sorpresa-navidena-frente-al-museo-reina-sofia-aparece-una-pista-de-hielo-natural-bajo-una-gran-carpa-para-patinar-hasta-las-2200-h_1088606"
+    ]
+   }
+  }
+ ],
+ "mios": [],
+ "off": {},
+ "creado": 1796168097268
+}
