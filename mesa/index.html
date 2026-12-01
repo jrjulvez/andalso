@@ -3025,10 +3025,27 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
 <p class="cupo-c" id="ccupo">${cupoInfo ? `Hoy llevas <b>${cupoInfo.usadas} de ${cupoInfo.cupo}</b> preguntas a la IA. Componer, relacionar y guardar no tiene límite.` : ''}</p>
 <button class="btn tinta" type="button" id="csalir">Salir de este dispositivo</button>
 <p class="pie-c">Al salir se borran tus temas de este navegador; siguen guardados en tu cuenta.</p>
+<details id="dtrae"><summary>Traer temas de otra cuenta</summary><p>Si tienes temas en otra cuenta o con una invitación antigua, cópialos aquí. La otra cuenta no cambia.</p><form id="ftrae"><input id="tcorreo" class="campo" type="email" autocomplete="off" aria-label="Correo de la otra cuenta" placeholder="Correo de la otra cuenta"><input id="tclave" class="campo" type="password" autocomplete="off" aria-label="Contraseña de la otra cuenta" placeholder="Contraseña de la otra cuenta"><p class="pie-c">¿Era una invitación? Escribe solo su código: <input id="tcod" class="campo" type="password" autocomplete="off" aria-label="Código de invitación" placeholder="Código de invitación"></p><p class="err" id="cerrt" role="alert"></p><button class="btn tinta" type="submit">Traer mis temas</button></form></details>
 ${correo() ? `<details><summary>Borrar mi cuenta</summary><p>Se borran para siempre tu cuenta, tus temas y tu bolsillo. Escribe tu contraseña para confirmarlo.</p><form id="fborra"><input id="cborra" class="campo" type="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Tu contraseña" required><p class="err" id="cerrb" role="alert"></p><button class="btn peligro" type="submit">Borrar mi cuenta para siempre</button></form></details>` : ''}
 <p class="pie-c"><a href="../empresa.html">Sobre and also</a> · <a href="../privacidad.html">Privacidad</a></p></div>`);
       fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }).then(r => r.json()).then(j => { const c = $('#ccupo'); if (c && j.cupo) c.innerHTML = `Hoy llevas <b>${j.usadas} de ${j.cupo}</b> preguntas a la IA. Componer, relacionar y guardar no tiene límite.`; }).catch(() => {});
       const fb = $('#fborra'); if (fb) fb.onsubmit = async e => { e.preventDefault(); const er = $('#cerrb'); er.textContent = ''; try { const r = await fetch(API + '/cuenta/borrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: correo(), clave: $('#cborra').value }) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'No se ha podido borrar.'); ['aa_codigo', 'aa_email', 'aa_temas', 'aa_borrados', 'aa_islas'].forEach(k => { try { localStorage.removeItem(k); } catch (x) {} }); location.reload(); } catch (x) { er.textContent = x.message; } };
+      const ft = $('#ftrae'); if (ft) ft.onsubmit = async e => {
+        e.preventDefault(); const er = $('#cerrt'), bt = ft.querySelector('button'); er.textContent = ''; bt.disabled = true;
+        try {
+          let otro = $('#tcod').value.trim();
+          if (!otro) {
+            const r = await fetch(API + '/cuenta/entrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: $('#tcorreo').value.trim(), clave: $('#tclave').value }) });
+            const j = await r.json().catch(() => ({})); if (!r.ok || !j.token) throw new Error((j.error && j.error.message) || 'No he podido entrar en esa cuenta.');
+            otro = j.token;
+          }
+          if (otro === codigo()) throw new Error('Esa es la cuenta en la que ya estás.');
+          const n = await traeTemasDe(otro);
+          ft.reset(); er.textContent = '';
+          toast(n ? `He traído ${n} ${n === 1 ? 'tema' : 'temas'}.` : 'No había temas nuevos que traer.');
+          if (n) { cierraPanel(); casa(); }
+        } catch (x) { er.textContent = x.message; } finally { bt.disabled = false; }
+      };
       $('#csalir').onclick = async () => { clearTimeout(subeT); await subeTemas(); if (porSubir.size && !confirm('Hay cambios que no se han podido guardar en tu cuenta. ¿Salir de todos modos?')) return; ['aa_codigo', 'aa_email', 'aa_temas', 'aa_borrados'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); location.reload(); };
       return P;
     }
@@ -3168,6 +3185,22 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
       if (cambia) { const escribe = document.activeElement && document.activeElement.matches('input,textarea'); if (cambiaAct === 'borrado') { temaAct = null; casa(); } else if (document.body.classList.contains('en-casa')) { if (!escribe) casa(); } else if (cambiaAct && !$('#temaV').hidden) pintaTema(); }
     })().finally(() => { sincronizando = null; });
     return sincronizando;
+  }
+  // copia en esta cuenta los temas de otra (cuenta o invitación); no se guarda el código de la otra
+  async function traeTemasDe(otro) {
+    const r = await fetch(API + '/temas', { headers: { 'x-andalso-codigo': otro } });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'No he podido leer los temas de esa cuenta.');
+    const remotos = limpiaTxt(j.temas || []).filter(t => t && t.id && !t.borrado && Array.isArray(t.bloques));
+    let n = 0; const ahora = Date.now();
+    remotos.forEach(rt => {
+      const igual = temas.find(t => t.id === rt.id);
+      if (igual && firmaTema(igual) === firmaTema(rt)) return; // ya lo tienes
+      const t = Object.assign({}, rt, { analizando: false, mod: ahora + n });
+      if (igual || borrados[t.id]) t.id = nid('t');
+      delete firmas[t.id]; temas.push(t); n++;
+    });
+    if (n) guardaTemas();
+    return n;
   }
   const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const tema = () => temas.find(t => t.id === temaAct);
