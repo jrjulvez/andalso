@@ -223,7 +223,14 @@ async function atender(req, env) {
   }
 
   const desdeExtension = /^chrome-extension:\/\//.test(origen) && ruta.startsWith('/bolsillo');
-  if (!permitidos.includes(origen) && !desdeExtension) return err('origen', 'Origen no permitido.', 403);
+  // Bucle de evaluación (docs/METODOLOGIA.md §8): una invitación cuyo nombre empieza por «bucle» puede llamar
+  // sin origen web, con «Authorization: Bearer <código>». Solo la IA y /yo; con su cupo; revocable borrando la invitación.
+  const bearer = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  let evaluacion = false;
+  if (!origen && bearer && kv && /^[A-Za-z0-9_-]{6,64}$/.test(bearer) && (ruta === '/' || ruta === '/yo')) {
+    const v = await kv.get('inv:' + bearer); if (v && /^bucle/i.test(JSON.parse(v).nombre || '')) evaluacion = true;
+  }
+  if (!permitidos.includes(origen) && !desdeExtension && !evaluacion) return err('origen', 'Origen no permitido.', 403);
   if (!env.ANTHROPIC_API_KEY && !claveBedrock(env)) return err('config', 'Falta la clave en el intermediario.', 500);
 
   // ---- público con límite: quien recibe un enlace puede preguntar sobre esa pieza ----
@@ -288,7 +295,7 @@ async function atender(req, env) {
   }
 
   // ---- quién eres: código maestro, invitación o cuenta ----
-  const codigo = req.headers.get('x-andalso-codigo') || '';
+  const codigo = req.headers.get('x-andalso-codigo') || (evaluacion ? bearer : '');
   let rol = null, inv = null;
   if (env.CODIGO && codigo === env.CODIGO) rol = 'maestro';
   else if (!env.CODIGO && !kv) rol = 'maestro';
@@ -509,7 +516,7 @@ async function atender(req, env) {
   if (req.method !== 'POST' || ruta !== '/') return err('peticion', 'Ruta no válida.', 404);
 
   // ---- llamada a la IA, con cupo por invitación ----
-  if (rol === 'invitado' && !cfg.invitados) return err('pausa', 'and also está en pausa para invitaciones. Pronto podrás conectar tu propia IA.', 403);
+  if (rol === 'invitado' && !cfg.invitados && !evaluacion) return err('pausa', 'and also está en pausa para invitaciones. Pronto podrás conectar tu propia IA.', 403);
   if (rol === 'cuenta' && !cfg.cuentas) return err('pausa', 'and also está en pausa un momento. Vuelve pronto.', 403);
   let cuerpo;
   try { cuerpo = await req.json(); } catch (e) { return err('peticion', 'Petición no válida.', 400); }
