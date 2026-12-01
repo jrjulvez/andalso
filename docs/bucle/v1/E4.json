@@ -1,0 +1,401 @@
+{
+ "tema": {
+  "id": "bucle-E4",
+  "titulo": "La caída de Constantinopla",
+  "de": "Quiero estudiar un tema de historia y acabar con mi página como un museo, con hechos, historias trepidantes, animaciones",
+  "capitulos": [
+   {
+    "id": "sbvqtk9",
+    "q": "Cuéntame la caída de Constantinopla en 1453",
+    "origen": null,
+    "titulo": "El día que el mundo antiguo dejó de existir",
+    "entradilla": "El 29 de mayo de 1453, un sultán de veintiún años hizo lo que nadie había conseguido en mil años: abrir las murallas de Constantinopla. Aquella madrugada no cayó solo una ciudad; cayó toda una era.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "El 6 de abril de 1453 el suelo tembló. La enorme bomba conocida como [la Basílica] —un cañón colosal fundido por el ingeniero húngaro Urbano, transportado a lomo de bueyes desde Edirne durante semanas— disparó su primera bola de piedra de más de 500 kilos contra las [murallas teodosias]. El ruido fue tal que, según los cronistas, las mujeres de la ciudad creyeron que el mundo se acababa. No iban del todo desencaminadas.",
+       "Dentro de la ciudad, [Constantino XI Paleólogo] sabía que sus números eran desesperados: unos pocos miles de soldados —griegos, genoveses, venecianos— frente a un ejército otomano que las fuentes cifran en decenas de miles. Su mejor baza era el tiempo y la ingeniería: mientras los cañones de [Mehmed II] abrían brechas de día, los defensores las tapaban de noche con madera, tierra y cadáveres. Una carrera agotadora que duró cincuenta y tres días. El comandante genovés [Giovanni Giustiniani Longo] se convirtió en el alma de la resistencia, recorriendo las murallas sin dormir, remendando lo que el acero y la pólvora deshacían.",
+       "Mehmed no se conformó con atacar por tierra. Cuando la gran cadena que cerraba el [Cuerno de Oro] le bloqueó la entrada marítima, ordenó algo que rozaba lo imposible: arrastrar su flota por encima de una colina con troncos engrasados para colocar los barcos directamente en el interior de la bahía. Los defensores, al ver aquella visión surrealista al amanecer, quedaron paralizados de incredulidad. Ahora tenían que defender también el flanco marino.",
+       "En la madrugada del 29 de mayo llegó el asalto definitivo. Primero los irregulares, luego los anatolios, finalmente los [jenízaros] —la élite del ejército otomano— se lanzaron contra las murallas ya exhaustas. Un detalle torció el destino: una puerta secundaria llamada la Kerkoporta había quedado entreabierta por descuido. Los otomanos la encontraron. En minutos, la bandera con la media luna ondeaba en lo alto de las torres. Giustiniani, herido, fue evacuado. El pánico se extendió. Constantino XI, según la tradición, se arrancó las insignias imperiales para morir como un soldado más entre la multitud. Su cuerpo nunca fue encontrado. Mehmed entró a caballo en la ciudad por la tarde, se apeó en Santa Sofía y ordenó convertirla en mezquita. El Imperio Romano de Oriente, que había sobrevivido mil años al colapso del occidental, había llegado a su fin."
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "Los 53 días que acabaron con un imperio",
+      "hitos": [
+       {
+        "a": "1451",
+        "t": "Mehmed II sube al trono",
+        "d": "Con solo diecinueve años, el nuevo sultán fija su obsesión en Constantinopla. Su primer movimiento es construir la fortaleza de Rumeli Hisar en el Bósforo para cortar los suministros a la ciudad."
+       },
+       {
+        "a": "6 abril 1453",
+        "t": "Comienza el asedio y la artillería truena",
+        "d": "El cañón Basílica abre fuego. Las murallas teodosias —que habían resistido más de mil años— empiezan a agrietarse. Los defensores inician la frenética tarea de reparar las brechas cada noche."
+       },
+       {
+        "a": "22 abril 1453",
+        "t": "La flota otomana cruza la colina",
+        "d": "Mehmed ordena arrastrar decenas de barcos por tierra, sorteando la cadena del Cuerno de Oro. Es una hazaña logística sin precedentes que abre un segundo frente naval inesperado."
+       },
+       {
+        "a": "28-29 mayo 1453",
+        "t": "El asalto final y la Kerkoporta",
+        "d": "Tras una noche de oraciones y llanto dentro de la ciudad, el asalto definitivo comienza de madrugada. Una puerta secundaria olvidada abierta sella el destino de Bizancio."
+       },
+       {
+        "a": "29 mayo 1453",
+        "t": "Mehmed entra en Constantinopla",
+        "d": "Constantino XI muere en combate —su cuerpo nunca aparece—. Mehmed se apea en Santa Sofía y la convierte en mezquita. La ciudad pasa a llamarse Estambul y se convierte en capital otomana."
+       }
+      ]
+     },
+     {
+      "tipo": "red",
+      "titulo": "Las fuerzas que chocaron en 1453",
+      "centro": "Caída de Constantinopla",
+      "nodos": [
+       {
+        "id": "a",
+        "n": "Mehmed II",
+        "t": "persona"
+       },
+       {
+        "id": "b",
+        "n": "Constantino XI",
+        "t": "persona"
+       },
+       {
+        "id": "c",
+        "n": "Cañón Basílica",
+        "t": "arma/tecnología"
+       },
+       {
+        "id": "d",
+        "n": "Giustiniani Longo",
+        "t": "persona"
+       },
+       {
+        "id": "e",
+        "n": "Murallas Teodosias",
+        "t": "lugar/defensa"
+       },
+       {
+        "id": "f",
+        "n": "Jenízaros",
+        "t": "fuerza militar"
+       },
+       {
+        "id": "g",
+        "n": "Kerkoporta",
+        "t": "lugar/evento"
+       },
+       {
+        "id": "h",
+        "n": "Cuerno de Oro",
+        "t": "lugar"
+       },
+       {
+        "id": "i",
+        "n": "Imperio Otomano",
+        "t": "entidad"
+       },
+       {
+        "id": "j",
+        "n": "Imperio Bizantino",
+        "t": "entidad"
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "a",
+        "b": "i",
+        "tipo": "explica",
+        "porque": "sultán y motor del asedio"
+       },
+       {
+        "a": "b",
+        "b": "j",
+        "tipo": "explica",
+        "porque": "último emperador de Bizancio"
+       },
+       {
+        "a": "c",
+        "b": "e",
+        "tipo": "consecuencia",
+        "porque": "destruyó las murallas milenarias"
+       },
+       {
+        "a": "d",
+        "b": "b",
+        "tipo": "amplia",
+        "porque": "comandante genovés aliado clave"
+       },
+       {
+        "a": "f",
+        "b": "g",
+        "tipo": "ejemplo",
+        "porque": "entraron por la puerta olvidada"
+       },
+       {
+        "a": "a",
+        "b": "h",
+        "tipo": "consecuencia",
+        "porque": "flota arrastrada por tierra"
+       },
+       {
+        "a": "g",
+        "b": "j",
+        "tipo": "consecuencia",
+        "porque": "detonó el colapso final"
+       },
+       {
+        "a": "i",
+        "b": "j",
+        "tipo": "contradice",
+        "porque": "uno sustituyó al otro"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Quién era Giustiniani y por qué fue clave en la defensa?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué pasó con los intelectuales y el saber griego tras la caída?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Cómo vivió Mehmed II la conquista comparado con Constantino XI?"
+     }
+    ],
+    "conecta": {
+     "tema": "El Renacimiento italiano",
+     "porque": "La huida de los eruditos griegos a Italia tras 1453 aceleró decisivamente el florecimiento humanista del Renacimiento.",
+     "q": "¿Cuánto debió el Renacimiento a los sabios que escaparon de Constantinopla?"
+    }
+   },
+   {
+    "id": "fukg089",
+    "q": "¿Qué cambió en el mundo después de la caída de Constantinopla?",
+    "origen": "sbvqtk9",
+    "titulo": "El efecto dominó que rehízo el mundo entero",
+    "entradilla": "Cuando Mehmed II entró en Santa Sofía, no solo cambió el mapa: sin quererlo, puso en marcha una cadena de consecuencias que llevaría a Europa a cruzar océanos, redescubrir a los griegos y reinventarse a sí misma. El mundo antiguo no murió solo: al caer arrastró consigo el orden medieval y dejó paso a la modernidad.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "El primer golpe fue económico, y lo recibieron Venecia y Génova en el estómago. Durante siglos, sus mercaderes habían circulado por el Mediterráneo oriental como por casa propia, comprando seda, especias y tintes en los mercados de Constantinopla antes de revendérselos a media Europa. De un día para otro, [el Imperio Otomano] cerró el grifo. Las mercancías seguían existiendo, pero ahora había que pagar el peaje que imponía el sultán. El precio de la pimienta se disparó. El del jengibre, ídem. En las lonjas de Venecia cundió el pánico.",
+       "Fue ese pánico —no la curiosidad ni el idealismo— lo que empujó a [Portugal] y [Castilla] a mirar hacia el Atlántico. Si el camino de Oriente estaba bloqueado, habría que encontrar otro. Los portugueses empezaron a bordear África metro a metro; los castellanos, con un genovés al frente, apostaron por cruzar el océano en línea recta. En 1488, Bartolomeu Dias dobló el Cabo de Buena Esperanza. En 1492, Colón pisó tierra en el Caribe. Ninguno de los dos habría zarpado si [Constantinopla] siguiera siendo cristiana.",
+       "El segundo golpe fue intelectual, y esta vez Europa salió ganando. Miles de sabios y eruditos [bizantinos] huyeron hacia Occidente con lo que podían cargar: manuscritos griegos, comentarios de Aristóteles, textos médicos de Galeno, geometría de Euclides. Llegaron a Florencia, a Roma, a Venecia. Los mecenas italianos los recibieron con los brazos abiertos. Aquella avalancha de conocimiento clásico —recuperado, copiado, discutido— fue el combustible que alimentó el [Renacimiento]. No es que el Renacimiento no existiera antes de 1453, pero la caída lo aceleró como un fuelle sobre las brasas.",
+       "Y luego estaba la cuestión religiosa. [La Iglesia] de Roma había prometido ayuda militar a Bizancio a cambio de la reunificación de los cristianos de Oriente y Occidente. La ayuda nunca llegó a tiempo; la promesa quedó en papel mojado. El descrédito fue enorme. ¿Podía fiarse alguien de Roma? La pregunta empezó a circular en voz baja, se fue haciendo más alta, y en 1517 —sesenta y cuatro años después— un monje alemán llamado Martín Lutero clavó sus tesis en una puerta de Wittenberg. La cadena de causas es larga y tiene muchos eslabones, pero uno de ellos lleva grabado el año [1453]."
+      ]
+     },
+     {
+      "tipo": "red",
+      "titulo": "El efecto dominó de 1453",
+      "centro": "Caída de Constantinopla",
+      "nodos": [
+       {
+        "id": "a",
+        "n": "Imperio Otomano",
+        "t": "potencia"
+       },
+       {
+        "id": "b",
+        "n": "Rutas comerciales bloqueadas",
+        "t": "consecuencia económica"
+       },
+       {
+        "id": "c",
+        "n": "Venecia y Génova",
+        "t": "afectados"
+       },
+       {
+        "id": "d",
+        "n": "Exploración atlántica",
+        "t": "reacción"
+       },
+       {
+        "id": "e",
+        "n": "Descubrimiento de América",
+        "t": "consecuencia"
+       },
+       {
+        "id": "f",
+        "n": "Eruditos bizantinos en fuga",
+        "t": "causa cultural"
+       },
+       {
+        "id": "g",
+        "n": "Renacimiento italiano",
+        "t": "consecuencia cultural"
+       },
+       {
+        "id": "h",
+        "n": "Descrédito de Roma",
+        "t": "consecuencia religiosa"
+       },
+       {
+        "id": "i",
+        "n": "Reforma protestante",
+        "t": "consecuencia a largo plazo"
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "a",
+        "b": "b",
+        "tipo": "consecuencia",
+        "porque": "control del paso a Oriente"
+       },
+       {
+        "a": "b",
+        "b": "c",
+        "tipo": "consecuencia",
+        "porque": "monopolio roto, pérdidas"
+       },
+       {
+        "a": "b",
+        "b": "d",
+        "tipo": "consecuencia",
+        "porque": "urge nueva ruta"
+       },
+       {
+        "a": "d",
+        "b": "e",
+        "tipo": "consecuencia",
+        "porque": "Colón busca las Indias"
+       },
+       {
+        "a": "f",
+        "b": "g",
+        "tipo": "amplia",
+        "porque": "manuscritos griegos a Italia"
+       },
+       {
+        "a": "h",
+        "b": "i",
+        "tipo": "consecuencia",
+        "porque": "Roma pierde credibilidad"
+       },
+       {
+        "a": "g",
+        "b": "i",
+        "tipo": "amplia",
+        "porque": "humanismo cuestiona dogma"
+       }
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "De la muralla rota al mundo nuevo",
+      "hitos": [
+       {
+        "a": "29 mayo 1453",
+        "t": "Cae Constantinopla",
+        "d": "Mehmed II entra en la ciudad. El Imperio Romano de Oriente, heredero de mil años de historia, desaparece del mapa en unas horas."
+       },
+       {
+        "a": "1453-1460",
+        "t": "La diáspora de los sabios",
+        "d": "Cientos de eruditos bizantinos huyen a Florencia, Roma y Venecia cargados de manuscritos griegos. Las academias italianas se llenan de Platón, Aristóteles y Euclides en lengua original."
+       },
+       {
+        "a": "1488",
+        "t": "Bartolomeu Dias dobla el Cabo",
+        "d": "Portugal, urgido por encontrar una ruta a Asia que evite el control otomano, llega al extremo sur de África. El camino marítimo hacia las Indias empieza a tomar forma."
+       },
+       {
+        "a": "1492",
+        "t": "Colón cruza el Atlántico",
+        "d": "Buscando las especias de Oriente por una ruta occidental, da con un continente que nadie esperaba. El mundo se hace, de golpe, el doble de grande."
+       },
+       {
+        "a": "1498",
+        "t": "Vasco de Gama llega a la India",
+        "d": "Bordea África entera y desembarca en Calicut. Las rutas otomanas quedan, finalmente, cortocircuitadas. El Mediterráneo deja de ser el centro del comercio mundial."
+       },
+       {
+        "a": "1517",
+        "t": "Lutero y la Reforma",
+        "d": "El descrédito acumulado de Roma —incapaz de salvar Constantinopla— confluye con el humanismo renacentista. Martín Lutero clava sus 95 tesis y fragmenta la cristiandad occidental para siempre."
+       }
+      ]
+     },
+     {
+      "tipo": "idea",
+      "nombre": "El colapso que acelera",
+      "sub": "Cuando una catástrofe destruye un orden viejo y libera energías nuevas",
+      "definicion": "La caída de Constantinopla es uno de los ejemplos históricos más nítidos de cómo la destrucción de un sistema consolidado no produce solo ruinas, sino también una liberación de fuerzas que estaban contenidas. El bloqueo otomano de las rutas comerciales forzó a Europa a innovar; la fuga de los sabios bizantinos fertilizó el Renacimiento; el descrédito de Roma preparó la Reforma. El desastre funcionó, paradójicamente, como catalizador de la modernidad.",
+      "cita": "La toma de Constantinopla fue el último acto de la historia antigua y el primero de la historia moderna.",
+      "autor": "Jules Michelet, historiador francés (atribución habitual, aunque la formulación exacta varía según la fuente)"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Qué manuscritos llevaron los sabios bizantinos a Italia y cuáles cambiaron el Renacimiento?"
+     },
+     {
+      "tipo": "relaciona",
+      "q": "¿Cuánto influyó el bloqueo otomano en la decisión de Colón de cruzar el Atlántico?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Fue la caída de Constantinopla el fin de la Edad Media o solo uno de sus síntomas?"
+     }
+    ],
+    "conecta": {
+     "tema": "El descubrimiento de América (1492)",
+     "porque": "Sin el bloqueo otomano de las rutas orientales tras 1453, es muy probable que la corona castellana nunca hubiera financiado la aventura atlántica de Colón: los dos eventos forman una cadena de causa y efecto que rehízo el planeta.",
+     "q": "¿Fue América una consecuencia inesperada de la caída de Constantinopla?"
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E4",
+  "pasos": [
+   {
+    "q": "Cuéntame la caída de Constantinopla en 1453",
+    "segundos": 28,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 8764,
+     "output_tokens": 2135,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "linea",
+     "red"
+    ]
+   },
+   {
+    "q": "¿Qué cambió en el mundo después de la caída de Constantinopla?",
+    "segundos": 31.9,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 8728,
+     "output_tokens": 2835,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "red",
+     "linea",
+     "idea"
+    ]
+   }
+  ]
+ }
+}

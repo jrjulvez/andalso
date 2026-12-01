@@ -1,0 +1,130 @@
+<json>
+{
+  "titulo": "Hipoteca variable en Madrid: lo que el euríbor no perdona",
+  "entradilla": "El euríbor cerró noviembre de 2026 muy por encima del 2,2 % que marcaba hace un año, y el mercado ya descuenta una nueva subida del BCE en diciembre. Si tienes una hipoteca variable o estás a punto de firmar una, Madrid hoy mismo es el laboratorio más brutal de esa tensión.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Imagina que firmaste tu hipoteca variable hace tres años, cuando el euríbor todavía dormitaba cerca del 1 %. Hoy llega la revisión anual y el banco te llama: tu cuota sube casi 90 euros al mes. No porque hayas pedido más dinero, sino porque el [euríbor] ha escalado hasta el entorno del 3,2 %, arrastrado por dos subidas del [BCE] en 2026 y la expectativa de una tercera en diciembre. Para un préstamo estándar de 150.000 euros a 25 años, eso son más de 1.000 euros extra al año que antes no estaban en tu presupuesto.",
+        "El problema se multiplica si además estás mirando pisos en Madrid. La ciudad lleva meses con el precio medio por encima de 4.400 €/m² según Engel & Völkers, y los datos de notarios de octubre sitúan la subida interanual de los pisos en un 15,6 %. La [inflación inmobiliaria] y la inflación general están tirando en la misma dirección: hacia arriba. El resultado es una pinza: el dinero que pides prestado es más caro y el activo que quieres comprar también.",
+        "¿Qué hacer entonces? Muchos compradores están optando por [hipotecas mixtas] —tipo fijo los primeros años, variable después— para ganar tiempo hasta que el BCE eventualmente afloje. Otros negocian con el banco un [techo de tipo] o cap. Pero lo que más está pesando en las decisiones es el [diferencial real]: si el precio del piso ya recoge la expectativa de tipos altos, pagar más por la financiación puede no compensar esperar. El mercado de Madrid, con la compraventa cayendo un 15,4 % en octubre pero los precios sin ceder, dice que nadie quiere vender barato aunque tampoco haya cola para comprar caro."
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "3,2 %",
+          "u": "euríbor a 12 meses (octubre 2026)",
+          "d": "El índice al que se referencia la mayoría de hipotecas variables en España cerró octubre en el 3,239 %, frente al 2,217 % de noviembre de 2025. Fuente: madashgroup.com / Euribordiario"
+        },
+        {
+          "v": "+86 €/mes",
+          "u": "encarecimiento de cuota hipotecaria orientativo",
+          "d": "Para un préstamo de 150.000 € a 25 años con diferencial euríbor +1 %, la cuota sube de ~726 € a ~812 € al mes en la revisión anual. Fuente: madashgroup.com"
+        },
+        {
+          "v": "4.415 €/m²",
+          "u": "precio medio de pisos en Madrid capital (noviembre 2026)",
+          "d": "Dato de precio de anuncio medio. El precio real de cierre es, de media, un 37 % inferior al precio anunciado. Fuente: Engel & Völkers / teamjaviervillalba.com"
+        },
+        {
+          "v": "+15,6 %",
+          "u": "subida interanual del precio de pisos en España (octubre 2026)",
+          "d": "El precio medio nacional se sitúa en 2.582 €/m² según los notarios, máximos desde la crisis. En Madrid la presión es aún mayor. Fuente: idealista/news"
+        },
+        {
+          "v": "-15,4 %",
+          "u": "caída de compraventas de vivienda en España (octubre 2026)",
+          "d": "Menos operaciones pero precios al alza: la demanda retrocede por el coste de la financiación, pero la oferta tampoco acompaña. Fuente: infoconstruccion.es"
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Hipoteca variable hoy",
+        "sub": "Euríbor ~3,2 % + diferencial bancario"
+      },
+      "b": {
+        "titulo": "Hipoteca fija hoy",
+        "sub": "Tipo cerrado, sin sorpresas en la cuota"
+      },
+      "filas": [
+        {
+          "k": "Cuota inicial",
+          "a": "Más baja al arrancar, pero revisable cada 6 o 12 meses",
+          "b": "Más alta desde el primer día, pero no cambia en toda la vida del préstamo"
+        },
+        {
+          "k": "Riesgo si el BCE sube en diciembre",
+          "a": "La cuota sube en la próxima revisión: impacto directo y cuantificable",
+          "b": "Ninguno: el tipo ya está pactado y blindado"
+        },
+        {
+          "k": "Oportunidad si el BCE baja tipos en 2027-2028",
+          "a": "La cuota baja automáticamente: te beneficias sin hacer nada",
+          "b": "No te beneficias salvo que negocies o subrogues (con costes)"
+        },
+        {
+          "k": "Perfil recomendado",
+          "a": "Quien puede absorber subidas de cuota y apuesta a que el ciclo girará",
+          "b": "Quien prioriza certeza presupuestaria sobre optimización financiera"
+        },
+        {
+          "k": "Contexto Madrid 2026",
+          "a": "Con el euríbor en máximos de ciclo, es el peor momento histórico reciente para asumir variabilidad",
+          "b": "Los bancos han encarecido los fijos, pero dan estabilidad en un mercado donde el precio del piso ya es muy alto"
+        }
+      ],
+      "puente": "En ambos casos, el coste real de comprar un piso en Madrid hoy depende tanto del tipo de interés como del precio al que se cierra la operación, que suele ser un 37 % inferior al precio anunciado"
+    },
+    {
+      "tipo": "plan",
+      "titulo": "Qué revisar antes de firmar una hipoteca variable en Madrid ahora mismo",
+      "pasos": [
+        {
+          "cuando": "Antes de buscar piso",
+          "titulo": "Calcula tu colchón de subida",
+          "texto": "Usa el simulador del Banco de España o de HelpMyCash: ¿puedes pagar la cuota si el euríbor sube otro punto? Si la respuesta es no, una hipoteca variable no es la opción más segura en este momento."
+        },
+        {
+          "cuando": "Al negociar con el banco",
+          "titulo": "Pide el CAP (techo de tipo)",
+          "texto": "Algunos bancos ofrecen un límite máximo al tipo aplicable a cambio de un diferencial algo mayor. Con el BCE a las puertas de otra posible subida en diciembre, este seguro puede valer mucho más que su coste."
+        },
+        {
+          "cuando": "Al elegir el piso",
+          "titulo": "Negocia el precio de cierre, no el de anuncio",
+          "texto": "En Madrid capital, el precio de cierre real está de media un 37 % por debajo del anuncio (fuente: Huspy Market Insights, noviembre 2026). Con la compraventa cayendo un 15,4 %, hay más margen de negociación del que parece."
+        },
+        {
+          "cuando": "Tras la firma",
+          "titulo": "Vigila la fecha de revisión",
+          "texto": "Si tu hipoteca se revisa en diciembre o enero, el impacto de la posible subida del BCE será inmediato. Muchos bancos permiten cambiar la fecha de revisión con un trámite administrativo sencillo: vale la pena comprobarlo."
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cómo funciona exactamente el CAP y cuánto cuesta pedirlo?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Tiene sentido esperar a 2027 para comprar en Madrid o los precios seguirán subiendo?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué zonas de Madrid tienen el mayor margen de bajada en precio de cierre?"
+    }
+  ],
+  "conecta": {
+    "tema": "El alquiler como alternativa mientras se espera",
+    "porque": "Con hipotecas caras y pisos más caros, muchos potenciales compradores alargan el alquiler, lo que dispara los precios del arrendamiento en Madrid y crea otro problema donde buscaban una salida.",
+    "q": "¿Alquilar ahora o comprar con hipoteca cara: qué sale mejor en Madrid en 2026?"
+  }
+}
+</json>

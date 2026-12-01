@@ -1,0 +1,105 @@
+<json>
+{
+  "titulo": "El efecto dominó que rehízo el mundo entero",
+  "entradilla": "Cuando Mehmed II entró en Santa Sofía, no solo cambió el mapa: sin quererlo, puso en marcha una cadena de consecuencias que llevaría a Europa a cruzar océanos, redescubrir a los griegos y reinventarse a sí misma. El mundo antiguo no murió solo: al caer arrastró consigo el orden medieval y dejó paso a la modernidad.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "El primer golpe fue económico, y lo recibieron Venecia y Génova en el estómago. Durante siglos, sus mercaderes habían circulado por el Mediterráneo oriental como por casa propia, comprando seda, especias y tintes en los mercados de Constantinopla antes de revendérselos a media Europa. De un día para otro, [el Imperio Otomano] cerró el grifo. Las mercancías seguían existiendo, pero ahora había que pagar el peaje que imponía el sultán. El precio de la pimienta se disparó. El del jengibre, ídem. En las lonjas de Venecia cundió el pánico.",
+        "Fue ese pánico —no la curiosidad ni el idealismo— lo que empujó a [Portugal] y [Castilla] a mirar hacia el Atlántico. Si el camino de Oriente estaba bloqueado, habría que encontrar otro. Los portugueses empezaron a bordear África metro a metro; los castellanos, con un genovés al frente, apostaron por cruzar el océano en línea recta. En 1488, Bartolomeu Dias dobló el Cabo de Buena Esperanza. En 1492, Colón pisó tierra en el Caribe. Ninguno de los dos habría zarpado si [Constantinopla] siguiera siendo cristiana.",
+        "El segundo golpe fue intelectual, y esta vez Europa salió ganando. Miles de sabios y eruditos [bizantinos] huyeron hacia Occidente con lo que podían cargar: manuscritos griegos, comentarios de Aristóteles, textos médicos de Galeno, geometría de Euclides. Llegaron a Florencia, a Roma, a Venecia. Los mecenas italianos los recibieron con los brazos abiertos. Aquella avalancha de conocimiento clásico —recuperado, copiado, discutido— fue el combustible que alimentó el [Renacimiento]. No es que el Renacimiento no existiera antes de 1453, pero la caída lo aceleró como un fuelle sobre las brasas.",
+        "Y luego estaba la cuestión religiosa. [La Iglesia] de Roma había prometido ayuda militar a Bizancio a cambio de la reunificación de los cristianos de Oriente y Occidente. La ayuda nunca llegó a tiempo; la promesa quedó en papel mojado. El descrédito fue enorme. ¿Podía fiarse alguien de Roma? La pregunta empezó a circular en voz baja, se fue haciendo más alta, y en 1517 —sesenta y cuatro años después— un monje alemán llamado Martín Lutero clavó sus tesis en una puerta de Wittenberg. La cadena de causas es larga y tiene muchos eslabones, pero uno de ellos lleva grabado el año [1453]."
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "El efecto dominó de 1453",
+      "centro": "Caída de Constantinopla",
+      "nodos": [
+        { "id": "a", "n": "Imperio Otomano", "t": "potencia" },
+        { "id": "b", "n": "Rutas comerciales bloqueadas", "t": "consecuencia económica" },
+        { "id": "c", "n": "Venecia y Génova", "t": "afectados" },
+        { "id": "d", "n": "Exploración atlántica", "t": "reacción" },
+        { "id": "e", "n": "Descubrimiento de América", "t": "consecuencia" },
+        { "id": "f", "n": "Eruditos bizantinos en fuga", "t": "causa cultural" },
+        { "id": "g", "n": "Renacimiento italiano", "t": "consecuencia cultural" },
+        { "id": "h", "n": "Descrédito de Roma", "t": "consecuencia religiosa" },
+        { "id": "i", "n": "Reforma protestante", "t": "consecuencia a largo plazo" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "b", "tipo": "consecuencia", "porque": "control del paso a Oriente" },
+        { "a": "b", "b": "c", "tipo": "consecuencia", "porque": "monopolio roto, pérdidas" },
+        { "a": "b", "b": "d", "tipo": "consecuencia", "porque": "urge nueva ruta" },
+        { "a": "d", "b": "e", "tipo": "consecuencia", "porque": "Colón busca las Indias" },
+        { "a": "f", "b": "g", "tipo": "amplia", "porque": "manuscritos griegos a Italia" },
+        { "a": "h", "b": "i", "tipo": "consecuencia", "porque": "Roma pierde credibilidad" },
+        { "a": "g", "b": "i", "tipo": "amplia", "porque": "humanismo cuestiona dogma" }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De la muralla rota al mundo nuevo",
+      "hitos": [
+        {
+          "a": "29 mayo 1453",
+          "t": "Cae Constantinopla",
+          "d": "Mehmed II entra en la ciudad. El Imperio Romano de Oriente, heredero de mil años de historia, desaparece del mapa en unas horas."
+        },
+        {
+          "a": "1453-1460",
+          "t": "La diáspora de los sabios",
+          "d": "Cientos de eruditos bizantinos huyen a Florencia, Roma y Venecia cargados de manuscritos griegos. Las academias italianas se llenan de Platón, Aristóteles y Euclides en lengua original."
+        },
+        {
+          "a": "1488",
+          "t": "Bartolomeu Dias dobla el Cabo",
+          "d": "Portugal, urgido por encontrar una ruta a Asia que evite el control otomano, llega al extremo sur de África. El camino marítimo hacia las Indias empieza a tomar forma."
+        },
+        {
+          "a": "1492",
+          "t": "Colón cruza el Atlántico",
+          "d": "Buscando las especias de Oriente por una ruta occidental, da con un continente que nadie esperaba. El mundo se hace, de golpe, el doble de grande."
+        },
+        {
+          "a": "1498",
+          "t": "Vasco de Gama llega a la India",
+          "d": "Bordea África entera y desembarca en Calicut. Las rutas otomanas quedan, finalmente, cortocircuitadas. El Mediterráneo deja de ser el centro del comercio mundial."
+        },
+        {
+          "a": "1517",
+          "t": "Lutero y la Reforma",
+          "d": "El descrédito acumulado de Roma —incapaz de salvar Constantinopla— confluye con el humanismo renacentista. Martín Lutero clava sus 95 tesis y fragmenta la cristiandad occidental para siempre."
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El colapso que acelera",
+      "sub": "Cuando una catástrofe destruye un orden viejo y libera energías nuevas",
+      "definicion": "La caída de Constantinopla es uno de los ejemplos históricos más nítidos de cómo la destrucción de un sistema consolidado no produce solo ruinas, sino también una liberación de fuerzas que estaban contenidas. El bloqueo otomano de las rutas comerciales forzó a Europa a innovar; la fuga de los sabios bizantinos fertilizó el Renacimiento; el descrédito de Roma preparó la Reforma. El desastre funcionó, paradójicamente, como catalizador de la modernidad.",
+      "cita": "La toma de Constantinopla fue el último acto de la historia antigua y el primero de la historia moderna.",
+      "autor": "Jules Michelet, historiador francés (atribución habitual, aunque la formulación exacta varía según la fuente)"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué manuscritos llevaron los sabios bizantinos a Italia y cuáles cambiaron el Renacimiento?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Cuánto influyó el bloqueo otomano en la decisión de Colón de cruzar el Atlántico?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Fue la caída de Constantinopla el fin de la Edad Media o solo uno de sus síntomas?"
+    }
+  ],
+  "conecta": {
+    "tema": "El descubrimiento de América (1492)",
+    "porque": "Sin el bloqueo otomano de las rutas orientales tras 1453, es muy probable que la corona castellana nunca hubiera financiado la aventura atlántica de Colón: los dos eventos forman una cadena de causa y efecto que rehízo el planeta.",
+    "q": "¿Fue América una consecuencia inesperada de la caída de Constantinopla?"
+  }
+}
+</json>

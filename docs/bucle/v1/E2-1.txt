@@ -1,0 +1,96 @@
+Con los datos obtenidos, el panorama que dibuja la información disponible (a 1 de diciembre de 2026) es el siguiente: el BCE ha subido los tipos en dos ocasiones a lo largo de 2026, con la inflación de la eurozona en el 4,0% (octubre) y la subyacente en el 2,5%, y el mercado descuenta una posible tercera subida hasta el 2,75% en diciembre. Las actas de octubre reflejan mensajes restrictivos ante la resistencia de la inflación. Fuentes: morningstar.com, rankia.com, perspectivaintegral.scotiawealthmanagement.com.
+
+<json>
+{
+  "titulo": "El BCE vuelve a subir tipos: tu hipoteca lo nota",
+  "entradilla": "El Banco Central Europeo ha apretado el acelerador monetario dos veces en 2026 y el mercado ya descuenta una tercera subida en diciembre. Detrás de cada décima de punto hay una razón concreta: la inflación europea se resiste a bajar del 4%.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Imagina que el dinero es agua en una red de tuberías. Cuando hay demasiada agua circulando, los precios se disparan: todo cuesta más, los sueldos no llegan y el ahorro se evapora. El [Banco Central Europeo] tiene una llave maestra para cerrar el grifo: los [tipos de interés]. Cuando los sube, pedir dinero prestado se vuelve más caro, la gente gasta menos, y la [inflación] empieza —en teoría— a ceder.",
+        "Durante 2026 el BCE ha girado esa llave dos veces. La razón es obstinada: la inflación general en la eurozona marcó un 4,0% en octubre, el doble del [objetivo del 2%] que persigue el banco desde su fundación. Peor aún, la [inflación subyacente] —la que descarta energía y alimentos frescos, los más volátiles— se quedó en el 2,5%, lo que indica que el calor de los precios se ha filtrado ya a ropa, servicios, restaurantes. No es un fogonazo pasajero.",
+        "Con ese telón de fondo, los mercados dan por hecha una tercera subida en la reunión de diciembre, lo que llevaría los tipos de referencia hasta el 2,75%. Cada subida encarece los [préstamos hipotecarios] variables y endurece las condiciones para los nuevos compradores de vivienda. La llave gira y, en algún piso de Madrid o Sevilla, la cuota del mes que viene sube unos euros más."
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "4,0 %",
+          "u": "inflación general eurozona (oct. 2026)",
+          "d": "El doble del objetivo del BCE; principal argumento para seguir subiendo tipos. Fuente: Rankia / Eurostat vía rankia.com"
+        },
+        {
+          "v": "2,5 %",
+          "u": "inflación subyacente eurozona (oct. 2026)",
+          "d": "Mide precios sin energía ni alimentos frescos; sigue por encima del 2%, señal de que la presión inflacionista es estructural. Fuente: rankia.com"
+        },
+        {
+          "v": "2",
+          "u": "subidas de tipos ejecutadas en 2026",
+          "d": "El BCE ha endurecido la política monetaria dos veces a lo largo del año, con posible tercera subida en diciembre. Fuente: morningstar.com"
+        },
+        {
+          "v": "2,75 %",
+          "u": "tipo de referencia BCE si se confirma subida de diciembre",
+          "d": "Nivel que el mercado descuenta para el tipo de depósito o de refinanciación tras la reunión de diciembre de 2026. Fuente: morningstar.com"
+        }
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El mandato del 2 %",
+      "sub": "Por qué el BCE solo tiene un objetivo oficial",
+      "definicion": "A diferencia de la Reserva Federal de EE. UU., que persigue simultáneamente el pleno empleo y la estabilidad de precios, el BCE tiene un mandato único: mantener la inflación de la eurozona cerca —pero por debajo o en torno— al 2 % a medio plazo. Cuando la inflación se aleja de ese nivel, el banco no tiene excusa legal ni política para no actuar, aunque eso lastre el crecimiento o encarezca las hipotecas de millones de familias.",
+      "cita": "Nuestro trabajo es asegurar que la inflación vuelva al 2 % de forma oportuna.",
+      "autor": "Christine Lagarde, presidenta del BCE (declaraciones habituales en ruedas de prensa de política monetaria)"
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El BCE y los tipos: de la era del dinero barato a hoy",
+      "hitos": [
+        {
+          "a": "2016-2021",
+          "t": "Tipos en el 0 %: el dinero casi gratis",
+          "d": "Durante años el BCE mantuvo los tipos en mínimos históricos para estimular la economía post-crisis de deuda soberana. Las hipotecas variables rozaron el suelo y el euríbor llegó a ser negativo."
+        },
+        {
+          "a": "Jul. 2022",
+          "t": "Primera subida en once años",
+          "d": "Con la inflación disparada tras la pandemia y la guerra en Ucrania, el BCE rompe el tabú y sube tipos por primera vez desde 2011. Comienza el ciclo de endurecimiento más rápido de su historia."
+        },
+        {
+          "a": "2023-2024",
+          "t": "Ciclo de subidas y primera pausa",
+          "d": "El BCE acumula varias subidas consecutivas hasta superar el 4 % en el tipo de depósito, y luego inicia recortes graduales al ver que la inflación se modera hacia el 2 %."
+        },
+        {
+          "a": "2026 (dos veces)",
+          "t": "Nueva vuelta de tuerca: la inflación rebota",
+          "d": "Con la inflación de nuevo en el 4 % y la subyacente resistente, el BCE retoma las subidas. El mercado descuenta una tercera en diciembre, llevando los tipos al 2,75 %. Fuente: morningstar.com, rankia.com"
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cómo afecta exactamente una subida del BCE a mi cuota hipotecaria mensual?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Por qué la Fed americana y el BCE no siempre se mueven al mismo ritmo?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué es el euríbor y cómo se relaciona con los tipos del BCE?"
+    }
+  ],
+  "conecta": {
+    "tema": "El mercado de la vivienda en España",
+    "porque": "Las subidas del BCE encarecen las hipotecas variables y frenan la demanda de compra, lo que presiona directamente los precios del alquiler y la accesibilidad residencial.",
+    "q": "¿Están bajando los precios de la vivienda en España por culpa de los tipos altos?"
+  }
+}
+</json>

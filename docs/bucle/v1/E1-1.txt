@@ -1,0 +1,73 @@
+<json>
+{
+  "titulo": "Vivir sin repetición: la trampa de ser libre",
+  "entradilla": "Milan Kundera abre su novela más célebre con una pregunta filosófica que parece sencilla y lo destroza todo: ¿es mejor cargar con el peso de lo que somos o flotar, sin rastro, como si nunca hubiésemos estado aquí? La respuesta, spoiler: ninguna de las dos salidas es gratis.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Praga, 1968. Los tanques soviéticos ruedan por el adoquín y un médico llamado Tomáš toma decisiones que, en teoría, no importarán para siempre: su vida no se repetirá, nada quedará grabado en ningún registro eterno. Es libre. Libre como el polvo. Kundera arranca la novela con esa imagen y la convierte en una pregunta que araña: si cada instante ocurre [una sola vez] y se evapora sin retorno, ¿tiene algún peso real lo que hacemos?",
+        "La respuesta la toma prestada de [Nietzsche]. El filósofo alemán propuso el [eterno retorno] como el peso más insoportable: imagina que tendrás que vivir esta misma vida, con este mismo dolor y esta misma alegría, infinitas veces. Eso convierte cada gesto en algo grave, en algo que vale la pena medir. Pero Kundera da la vuelta al argumento: precisamente porque nuestra vida no retorna, porque es única e irrepetible, resulta [leve], casi fantasmal. Y esa levedad —esa libertad total— es, paradójicamente, lo más difícil de soportar.",
+        "El filósofo presocrático [Parménides] ya había dividido el mundo en polos: lo positivo contra lo negativo. Pero cuando Kundera le pregunta a esa tradición qué es lo positivo, el peso o la levedad, la respuesta se niega a llegar. Tereza, la otra gran protagonista, carga con un amor que la ancla, que la hunde, que la hace real. Tomáš prefiere flotar entre amantes sin comprometerse del todo. Ninguno es más feliz. Ninguno está más vivo. La novela no resuelve la contradicción: la exhibe como quien muestra una herida, con una especie de [kitsch] sentimental que Kundera identifica como la mayor mentira que nos contamos a nosotros mismos: la de que existe una respuesta correcta."
+      ]
+    },
+    {
+      "tipo": "idea",
+      "nombre": "La levedad insoportable",
+      "sub": "El problema de existir una sola vez",
+      "definicion": "Si la vida no se repite —si cada momento sucede einmal, una única vez—, entonces carece del peso que le daría la eternidad. Nada es definitivo porque nada vuelve. Esa ausencia de consecuencias eternas es la libertad absoluta, pero también el vacío absoluto: sin repetición, la existencia se vuelve tan ligera que resulta casi irreal. Kundera llama a esa condición 'levedad' y la presenta no como un don sino como una carga de otro tipo: la de no saber si lo que vivimos importa.",
+      "cita": "Una vida que desaparece de una vez para siempre, que no retorna, es como una sombra, carece de peso, está muerta de antemano.",
+      "autor": "Milan Kundera, La insoportable levedad del ser (1984)"
+    },
+    {
+      "tipo": "red",
+      "titulo": "El mapa filosófico de la novela",
+      "centro": "Levedad vs. Peso",
+      "nodos": [
+        { "id": "a", "n": "Eterno retorno", "t": "concepto" },
+        { "id": "b", "n": "Nietzsche", "t": "filósofo" },
+        { "id": "c", "n": "Parménides", "t": "filósofo" },
+        { "id": "d", "n": "Tomáš (levedad)", "t": "personaje" },
+        { "id": "e", "n": "Tereza (peso)", "t": "personaje" },
+        { "id": "f", "n": "Kitsch", "t": "concepto" },
+        { "id": "g", "n": "Primavera de Praga", "t": "contexto" },
+        { "id": "h", "n": "Existencialismo", "t": "corriente" }
+      ],
+      "enlaces": [
+        { "a": "b", "b": "a", "tipo": "explica", "porque": "Nietzsche lo formula" },
+        { "a": "a", "b": "d", "tipo": "contradice", "porque": "Sin retorno = levedad" },
+        { "a": "a", "b": "e", "tipo": "consecuencia", "porque": "Con retorno = peso" },
+        { "a": "c", "b": "a", "tipo": "amplia", "porque": "Polos ser/no ser" },
+        { "a": "f", "b": "e", "tipo": "ejemplo", "porque": "Amor como autoengaño" },
+        { "a": "g", "b": "d", "tipo": "ejemplo", "porque": "Historia sin retorno" },
+        { "a": "h", "b": "d", "tipo": "amplia", "porque": "Libertad y angustia" },
+        { "a": "h", "b": "e", "tipo": "amplia", "porque": "Autenticidad y compromiso" }
+      ]
+    },
+    {
+      "tipo": "cita",
+      "texto": "Cuanto más pesada sea la carga, más a ras de tierra estará nuestra vida, más real y verdadera será.",
+      "autor": "Milan Kundera, La insoportable levedad del ser (1984)"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué significa exactamente el 'kitsch' para Kundera y por qué lo considera peligroso?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Cómo dialoga Kundera con Sartre y el existencialismo en su noción de libertad?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿En qué se diferencia el eterno retorno de Nietzsche del que usa Kundera?"
+    }
+  ],
+  "conecta": {
+    "tema": "El budismo y la impermanencia",
+    "porque": "La doctrina budista del anicca —todo es transitorio, nada dura— plantea exactamente la misma pregunta que Kundera: si nada permanece, ¿cómo encontrar sentido?",
+    "q": "¿Qué tienen en común la levedad de Kundera y la impermanencia budista como respuestas al vacío?"
+  }
+}
+</json>
