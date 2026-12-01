@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libro de marca · and also</title>
+<meta name="description" content="La marca de and also: la idea, la plataforma, la voz, la identidad, las aplicaciones y cómo se comporta el producto.">
+<meta name="theme-color" content="#F0ECE3">
+<link rel="icon" href="aplicaciones/favicon-32.png">
+<style>
+@font-face{font-family:'Gloock';src:url(../fonts/gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;
+  --verde:#1F4D3A;--verde-claro:#7FB89A;--sala:#161512;--sala-2:#201E1A;--sala-tx:#EEE9DF;--sala-gris:#90897E;
+  --tit:'Gloock',Georgia,serif;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+  --lado:clamp(16px,3.6vw,52px);--medida:64ch;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 12px}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- el signo ---------- */
+.logo{display:inline-flex;align-items:baseline;font:400 var(--t,27px)/1 var(--tit);letter-spacing:-.01em;white-space:nowrap;font-synthesis:none}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .15em;transform:translateY(.22em)}
+.logo.inv{color:var(--sala-tx)}.logo.inv i{background:var(--verde-claro)}
+.tuyo{position:relative}
+.tuyo::before{content:"";position:absolute;left:-16px;top:.2em;bottom:.2em;width:3px;background:var(--verde);transform-origin:top;animation:traza .18s var(--ease) both}
+@keyframes traza{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ---------- texto ---------- */
+.mono{font:400 12.5px/1.45 var(--mono);color:var(--gris)}
+.mono b{color:var(--tinta);font-weight:600}
+.rot{font:500 12.5px/1.2 var(--mono);color:var(--tinta);margin:0 0 10px}
+.dek{font:400 21px/1.45 var(--serif);color:var(--tinta-2);max-width:var(--medida)}
+.lect{font:400 18px/1.58 var(--serif);max-width:var(--medida)}
+.lect p{margin:0 0 14px}
+.lect em,.dek em{font-style:italic}
+h2.sec{font:400 clamp(40px,6vw,72px)/1 var(--tit);letter-spacing:-.025em;margin:0 0 14px}
+h3{font:400 26px/1.15 var(--tit);letter-spacing:-.01em;margin:0 0 10px}
+h4{font:700 15px/1.3 var(--sans);margin:0 0 6px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.verde{color:var(--verde)}
+
+/* ---------- barra ---------- */
+.barra{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;gap:28px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.barra nav{display:flex;gap:18px;font:500 14px/1 var(--sans);color:var(--tinta-2);overflow-x:auto;scrollbar-width:none}
+.barra nav a{text-decoration:none;padding:6px 0;white-space:nowrap;border-bottom:2px solid transparent}
+.barra nav a:hover{color:var(--tinta);border-color:var(--tinta)}
+.barra .sp{flex:1}
+.barra .ver{font:400 12px var(--mono);color:var(--gris);white-space:nowrap}
+
+/* ---------- composición ---------- */
+.ancho{padding:0 var(--lado)}
+section{padding:0 var(--lado);margin-top:96px}
+.cab-sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 44px;border-top:1px solid var(--tinta);padding-top:14px;margin-bottom:36px}
+.cab-sec .n{font:400 64px/1 var(--tit);letter-spacing:-.03em}
+.fila{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 44px;border-top:1px solid var(--filete);padding:18px 0 30px}
+.fila>h3,.fila>.lado{margin:0}
+.fila>.lado h4{margin-bottom:4px}
+.fila>.lado p{font:400 13.5px/1.45 var(--sans);color:var(--gris);margin:0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{padding:9px 0;border-top:1px solid var(--filete);font:400 17px/1.45 var(--serif)}
+.lista li:first-child{border-top:0}
+.lista li b{font-weight:700}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;padding:10px 0;border-top:1px solid var(--filete);font:400 16.5px/1.45 var(--serif)}
+.par .si::before,.par .no::before{display:block;font:500 12px/1.6 var(--mono)}
+.par .si::before{content:"sí";color:var(--verde)}
+.par .no::before{content:"no";color:var(--gris)}
+.par .no{color:var(--gris)}
+.par .sit{grid-column:1/-1;font:600 13px/1.4 var(--sans);color:var(--tinta);margin-bottom:2px}
+.tabla{width:100%;border-collapse:collapse;font:400 15px/1.45 var(--sans)}
+.tabla th{text-align:left;font:500 12.5px/1.3 var(--mono);color:var(--gris);padding:0 12px 8px 0;border-bottom:1px solid var(--tinta)}
+.tabla td{padding:10px 12px 10px 0;border-bottom:1px solid var(--filete);vertical-align:top}
+.tabla td:first-child{font-weight:650}
+.tabla .serif{font-family:var(--serif);font-size:16px}
+.envoltura{overflow-x:auto}
+
+/* ---------- portada del libro ---------- */
+.portada{padding:72px var(--lado) 0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px 56px;align-items:end}
+.portada h1{font:400 clamp(52px,9vw,128px)/.96 var(--tit);letter-spacing:-.035em;margin:0;position:relative;padding-left:clamp(20px,3vw,40px)}
+.portada h1::before{content:"";position:absolute;left:0;top:.12em;bottom:.04em;width:clamp(4px,.06em,8px);background:var(--verde);transform-origin:top;animation:traza .6s var(--ease) .2s both}
+.portada h1 span{display:block;padding-left:1.2em}
+.portada .col{font:400 19px/1.5 var(--serif);color:var(--tinta-2)}
+.indice{margin:56px var(--lado) 0;border-top:1px solid var(--tinta);padding-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 32px;list-style:none;padding-left:0;counter-reset:i}
+.indice li{counter-increment:i;border-bottom:1px solid var(--filete);padding:8px 0}
+.indice a{display:flex;gap:12px;align-items:baseline;text-decoration:none;font:400 17px/1.3 var(--serif)}
+.indice a::before{content:counter(i);font:400 12.5px var(--mono);color:var(--gris);min-width:18px}
+.indice a:hover{color:var(--verde)}
+
+/* ---------- la idea ---------- */
+.gran-logo{display:flex;justify-content:center;padding:36px 0 20px;overflow:hidden}
+.constr{position:relative;display:inline-block;--t:clamp(64px,13vw,176px)}
+.constr .logo{--t:inherit;font-size:var(--t)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.tres>div{border-top:1px solid var(--filete);padding-top:12px}
+.demo{background:var(--hoja);border-top:1px solid var(--tinta);padding:20px 24px 24px 40px;margin-top:8px}
+.demo .pz{position:relative;padding:8px 0 10px}
+.demo .pz h4{font:400 24px/1.15 var(--tit);margin:4px 0 6px;letter-spacing:-.01em}
+.demo .pz p{font:400 17px/1.5 var(--serif);margin:0 0 8px;color:var(--tinta-2)}
+.demo .pz.ia::before{content:"";position:absolute;left:-16px;top:.6em;bottom:.6em;border-left:2px dashed var(--filete)}
+.demo .acc{display:flex;gap:18px;align-items:center;font:650 14px var(--sans)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;background:var(--verde);color:var(--papel);border:0;border-radius:2px;font:650 14px/1 var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:#163A2B}
+.enl{background:none;border:0;padding:0 0 1px;border-bottom:1px solid var(--tinta);font:650 14px/1.3 var(--sans);color:var(--tinta);cursor:pointer;text-decoration:none}
+.enl.suave{font-weight:500;color:var(--gris);border-color:transparent}
+
+/* ---------- logotipo ---------- */
+.versiones{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:1px;background:var(--filete);border:1px solid var(--filete)}
+.versiones>div{background:var(--papel);padding:28px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:190px}
+.versiones>div.osc{background:var(--sala)}
+.versiones>div.osc .mono{color:var(--sala-gris)}
+.versiones img{image-rendering:auto}
+.tamanos{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}
+.tamanos figure{margin:0}
+.tamanos figcaption{margin-top:8px}
+.prohibidos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prohibidos figure{margin:0;border-top:1px solid var(--filete);padding-top:14px}
+.prohibidos .caja{height:96px;display:grid;place-items:center;background:var(--hoja);position:relative;overflow:hidden}
+.prohibidos .caja::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(27,25,22,.55) 50%,transparent calc(50% + 1px))}
+.prohibidos figcaption{font:400 14px/1.4 var(--serif);margin-top:8px}
+
+/* ---------- caminos ---------- */
+.camino{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;border-top:1px solid var(--tinta);padding:22px 0 34px;position:relative}
+.camino.reco{padding-left:28px}
+.camino.reco::before{content:"";position:absolute;left:0;top:22px;bottom:34px;width:3px;background:var(--verde)}
+.camino .muestra{display:flex;flex-direction:column;gap:22px}
+.camino .muestra .grande{font-size:clamp(56px,8vw,112px)}
+.camino .mini{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ico{width:72px;height:72px;display:grid;place-items:center;background:var(--papel);border:1px solid var(--filete);flex:none}
+.ico.os{background:var(--sala);border-color:var(--sala)}
+.barra-m{flex:1;min-width:220px;height:44px;border:1px solid var(--filete);background:var(--papel);display:flex;align-items:center;gap:18px;padding:0 14px;font:500 13px var(--sans);color:var(--tinta-2)}
+.B .sub{position:relative;display:inline-block}
+.B .sub::after{content:"";position:absolute;left:0;right:0;bottom:-.12em;height:.07em;min-height:2px;background:var(--verde)}
+.C em{font:italic 400 1.04em/1 var(--serif);letter-spacing:-.02em}
+.camino dl{margin:0;font:400 15.5px/1.45 var(--serif)}
+.camino dt{font:500 12.5px/1.3 var(--mono);color:var(--gris);margin-top:12px}
+.camino dd{margin:2px 0 0}
+.etq{display:inline-block;font:500 12.5px/1 var(--mono);color:var(--verde);margin-bottom:8px}
+
+/* ---------- tipografía y color ---------- */
+.esp{border-top:1px solid var(--filete);padding-top:12px}
+.esp .g{font-size:64px;line-height:1;margin-bottom:10px;letter-spacing:-.02em}
+.escala{list-style:none;margin:20px 0 0;padding:0}
+.escala li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--filete);padding:9px 0}
+.escala li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.proporcion{display:flex;height:72px;border:1px solid var(--filete)}
+.proporcion>div{display:flex;align-items:flex-end;padding:8px;font:500 11.5px var(--mono)}
+.muestras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.muestras div{border-top:1px solid var(--filete);padding-top:8px;font:400 13px/1.4 var(--sans);color:var(--gris)}
+.muestras i{display:block;height:48px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.muestras b{display:block;color:var(--tinta);font-size:14px}
+.luces{display:flex;height:48px;margin-bottom:8px}
+.luces span{flex:1}
+.foto{margin:0}
+.foto img{filter:grayscale(1) contrast(1.08) brightness(.97);aspect-ratio:3/2;object-fit:cover;width:100%}
+.foto figcaption{font:400 12px/1.4 var(--sans);color:var(--gris);margin-top:6px}
+.signos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.signos div{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--filete);padding:10px 0}
+.signos b{font:400 26px/1 var(--serif);min-width:28px}
+.signos span{font:400 15px/1.3 var(--serif)}
+
+/* ---------- aplicaciones ---------- */
+.ap{border-top:1px solid var(--tinta);padding:16px 0 40px}
+.ap>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ap>header h3{margin:0}
+.lienzo{background:#E4DFD4;padding:clamp(16px,3vw,40px);display:flex;justify-content:center;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.app-barra{width:100%;max-width:1100px;background:var(--papel);border:1px solid var(--filete)}
+.app-barra .b{height:56px;display:flex;align-items:center;gap:26px;padding:0 24px;border-bottom:1px solid var(--filete);font:500 14px/1 var(--sans);color:var(--tinta-2)}
+.app-barra .b .on{color:var(--tinta);font-weight:700;border-bottom:2px solid var(--tinta);padding:6px 0}
+.app-barra .b .sp{flex:1}
+.cupo{display:inline-flex;gap:3px;align-items:center;margin-right:8px}
+.cupo i{display:block;width:2px;height:13px;background:var(--verde)}
+.cupo i.g{background:var(--filete)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font:700 13px var(--sans)}
+.app-barra .c{padding:30px 24px 34px 40px;position:relative}
+.app-barra .c h4{font:400 46px/1.02 var(--tit);letter-spacing:-.02em;margin:6px 0 10px;max-width:16ch}
+.app-barra .c p{font:400 19px/1.45 var(--serif);color:var(--tinta-2);margin:0;max-width:52ch}
+.app-barra .c::before{content:"";position:absolute;left:22px;top:30px;bottom:34px;width:3px;background:var(--verde)}
+.pestana{width:min(360px,100%);background:#DAD4C8;border-radius:8px 8px 0 0;padding:8px 10px 0}
+.pestana .t{background:var(--papel);border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:9px 12px;font:400 13px var(--sans)}
+.pestana .t img{width:16px;height:16px}
+.pub{width:100%;max-width:820px;background:var(--papel);border:1px solid var(--filete)}
+.pub .b{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid var(--tinta)}
+.pub article{padding:30px 28px 34px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 32px}
+.pub h4{grid-column:1/-1;font:400 clamp(32px,4.4vw,50px)/1.02 var(--tit);letter-spacing:-.02em;margin:8px 0 12px;max-width:18ch}
+.pub .ent{grid-column:1/-1;font:400 20px/1.45 var(--serif);color:var(--tinta-2);margin:0 0 22px;max-width:56ch}
+.pub .cu{font:400 17.5px/1.58 var(--serif)}
+.pub .cu h5{font:400 22px/1.1 var(--tit);margin:0 0 6px}
+.pub sup{font:600 11px var(--mono);color:var(--verde);margin-left:2px}
+.pub .marg{font:400 12px/1.5 var(--mono);color:var(--gris);border-top:1px solid var(--filete);padding-top:8px}
+.pub .ns{position:relative;margin-top:16px;font:400 17px/1.5 var(--serif)}
+.pub .ns::before{content:"";position:absolute;left:-16px;top:.3em;bottom:.3em;width:3px;background:var(--verde)}
+.pub .pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--tinta);padding:16px 28px 20px}
+.redes{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.redes figure{margin:0}
+.redes img{border:1px solid var(--filete)}
+.chrome{width:min(520px,100%);background:#DAD4C8;border-radius:8px;overflow:hidden;border:1px solid #C9C2B5}
+.chrome .tb{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#E8E3D9}
+.chrome .url{flex:1;background:var(--hoja);border-radius:14px;padding:6px 12px;font:400 12.5px var(--sans);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome .ic{width:28px;height:28px;display:grid;place-items:center;border-radius:4px;background:rgba(31,77,58,.12)}
+.chrome .ic img{width:16px;height:16px}
+.chrome .pag{background:#fff;height:230px;position:relative;padding:18px 22px;font:400 15px/1.5 Georgia,serif;color:#444}
+.chrome .pag .lin{height:8px;background:#E9E6E0;margin:10px 0;border-radius:2px}
+.aviso{position:absolute;right:14px;top:12px;width:280px;background:var(--hoja);border:1px solid var(--tinta);padding:14px 16px 14px 26px;box-shadow:0 10px 24px -14px rgba(27,25,22,.4)}
+.aviso::before{content:"";position:absolute;left:12px;top:16px;bottom:16px;width:3px;background:var(--verde);transform-origin:top;animation:traza .18s var(--ease) .4s both}
+.aviso b{display:block;font:400 21px/1.1 var(--tit);margin-bottom:4px}
+.aviso p{font:400 14.5px/1.4 var(--serif);margin:0 0 8px;color:var(--tinta-2)}
+.aviso .mono{font-size:11.5px}
+.aviso.abajo{top:auto;bottom:12px}
+.correo{width:min(600px,100%);background:var(--papel);border:1px solid var(--filete)}
+.correo .meta{background:var(--hoja);border-bottom:1px solid var(--filete);padding:10px 22px;font:400 13px/1.6 var(--sans);color:var(--gris)}
+.correo .meta b{color:var(--tinta)}
+.correo .cu{padding:26px 32px 30px}
+.correo h4{font:400 34px/1.05 var(--tit);letter-spacing:-.015em;margin:14px 0 8px}
+.correo .it{border-top:1px solid var(--filete);padding:14px 0 4px 18px;position:relative}
+.correo .it.nuevo::before{content:"";position:absolute;left:0;top:18px;bottom:10px;width:3px;background:var(--verde)}
+.correo .it h5{font:400 21px/1.15 var(--tit);margin:4px 0 6px}
+.correo .it p{font:400 16.5px/1.5 var(--serif);margin:0 0 8px;color:var(--tinta-2)}
+.correo .firma{border-top:1px solid var(--tinta);margin-top:18px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.capt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.capt figure{margin:0}
+.capt img{border:1px solid var(--filete)}
+.capt figcaption{margin-top:6px}
+
+/* ---------- producto ---------- */
+.ritos{counter-reset:r;list-style:none;margin:0;padding:0}
+.ritos li{counter-increment:r;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr);gap:0 28px;border-top:1px solid var(--filete);padding:14px 0}
+.ritos li::before{content:counter(r);font:400 40px/1 var(--tit);color:var(--verde)}
+.ritos h4{font:400 24px/1.1 var(--tit);margin:0 0 4px}
+.ritos p{font:400 16.5px/1.5 var(--serif);margin:0}
+.prio{display:inline-block;font:600 11.5px/1 var(--mono);padding:3px 0;margin-right:8px;color:var(--verde)}
+.nunca{columns:2;column-gap:44px;list-style:none;margin:0;padding:0}
+.nunca li{break-inside:avoid;border-top:1px solid var(--filete);padding:8px 0;font:400 16.5px/1.45 var(--serif)}
+.nunca li::before{content:"× ";color:var(--gris)}
+
+/* ---------- revisión ---------- */
+.urg{list-style:none;margin:0;padding:0;counter-reset:u}
+.urg li{counter-increment:u;display:grid;grid-template-columns:40px minmax(0,1fr) 260px;gap:0 24px;border-top:1px solid var(--filete);padding:16px 0;align-items:start}
+.urg li::before{content:counter(u);font:400 32px/1 var(--tit)}
+.urg h4{font:400 22px/1.15 var(--tit);margin:0 0 6px}
+.urg p{font:400 16px/1.5 var(--serif);margin:0}
+.urg img{border:1px solid var(--filete)}
+.niveles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.niveles div{border-top:1px solid var(--filete);padding-top:10px;font:400 15.5px/1.45 var(--serif)}
+.niveles b{display:block;font:600 14px var(--sans);margin-bottom:4px}
+
+footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px 0 48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+
+/* ---------- móvil ---------- */
+@media (max-width:900px){
+  .barra{gap:14px;padding:0 16px}
+  .barra nav,.barra .ver{display:none}
+  .portada{grid-template-columns:1fr;padding-top:40px}
+  .portada h1 span{padding-left:.6em}
+  .indice{grid-template-columns:1fr 1fr}
+  .cab-sec,.fila{grid-template-columns:1fr;gap:10px}
+  .cab-sec .n{font-size:44px}
+  section{margin-top:72px}
+  .dos,.tres,.niveles{grid-template-columns:1fr;gap:18px}
+  .versiones{grid-template-columns:1fr 1fr}
+  .versiones>div:nth-child(-n+2){grid-column:1/-1}
+  .prohibidos,.muestras,.signos{grid-template-columns:1fr 1fr}
+  .camino{grid-template-columns:1fr}
+  .par{grid-template-columns:1fr;gap:6px}
+  .pub article{grid-template-columns:1fr}
+  .pub .marg{margin-top:14px}
+  .capt{grid-template-columns:1fr}
+  .ritos li{grid-template-columns:40px minmax(0,1fr);gap:4px 16px}
+  .ritos li>p{grid-column:2}
+  .urg li{grid-template-columns:32px minmax(0,1fr)}
+  .urg li img{grid-column:2;margin-top:10px}
+  .nunca{columns:1}
+  .tabla{font-size:14px}
+  .aviso{position:static;width:auto;margin-top:12px}
+  .chrome .pag{height:auto}
+  .redes img{max-width:100%}
+  .app-barra .b{gap:14px;padding:0 14px}
+  .app-barra .b>span:nth-child(2),.app-barra .b>span:nth-child(3),.app-barra .b .mono{display:none}
+  .app-barra .c h4{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a href="#" class="logo" style="text-decoration:none" aria-label="and also, libro de marca">and<i></i>also</a>
+  <nav aria-label="Secciones del libro">
+    <a href="#idea">La idea</a><a href="#plataforma">Plataforma</a><a href="#voz">Voz</a><a href="#logotipo">Logotipo</a><a href="#caminos">Caminos</a><a href="#sistema">Sistema</a><a href="#aplicaciones">Aplicaciones</a><a href="#producto">Producto</a><a href="#revision">Revisión</a>
+  </nav>
+  <span class="sp"></span>
+  <span class="ver">Libro de marca · v1 · 30 nov 2026</span>
+</header>
+
+<main>
+<div class="portada">
+  <h1>Entre lo que te cuentan y lo que entiendes, <span>estás tú.</span></h1>
+  <div class="col">
+    <p>El libro de marca de and also. La idea, cómo hablamos, cómo nos vemos y cómo se porta el producto, con ejemplos reales de la app.</p>
+    <p class="mono">Lo mantiene el director de marca · manda el fundador · fuentes en <b>marca/*.md</b></p>
+  </div>
+</div>
+<ol class="indice">
+  <li><a href="#idea">La idea: la raya del lector</a></li>
+  <li><a href="#plataforma">Plataforma</a></li>
+  <li><a href="#voz">Voz</a></li>
+  <li><a href="#logotipo">Logotipo</a></li>
+  <li><a href="#caminos">Tres caminos para decidir</a></li>
+  <li><a href="#sistema">Tipografía, color y fotografía</a></li>
+  <li><a href="#aplicaciones">Aplicaciones</a></li>
+  <li><a href="#producto">La marca hecha producto</a></li>
+  <li><a href="#revision">Revisión de hoy</a></li>
+  <li><a href="#decisiones">Decisiones</a></li>
+</ol>
+
+<!-- 1 · LA IDEA -->
+<section id="idea">
+  <div class="cab-sec"><span class="n">1</span><div><h2 class="sec">La raya del lector</h2><p class="dek">El nombre ya es la promesa: <em>y también</em>. Todo lo que te llega es una parte, y and also es donde añades el resto. Quien lee con lápiz hace una raya en el margen cuando algo le importa. Esa raya es nuestro signo.</p></div></div>
+  <div class="gran-logo">
+    <span class="constr"><span class="logo">and<i></i>also</span>
+    </span>
+  </div>
+  <p class="mono" style="text-align:center;margin-bottom:40px">La raya cruza la línea entera: <b>1,02 em</b> de alto · <b>0,06 em</b> de grueso · <b>0,15 em</b> de aire a cada lado · verde botella <b>#1F4D3A</b></p>
+  <div class="tres">
+    <div><h4>Es el logotipo</h4><p class="lect" style="font-size:16.5px">Entre «and» y «also», justo donde empieza <em>lo demás</em>: lo que pones tú entre lo que te llega y lo que añades.</p></div>
+    <div><h4>Marca lo tuyo</h4><p class="lect" style="font-size:16.5px">Lo que guardaste, tus cifras, la pieza que colocaste y el tema que dejaste a medias. Sin cajas ni rotulador: una raya al margen.</p></div>
+    <div><h4>Es el momento</h4><p class="lect" style="font-size:16.5px">Se traza, de arriba abajo en 180 ms, cuando algo pasa a ser tuyo. <b>La IA nunca lleva raya</b>: propone en tinta y, cuando aceptas, la pieza se vuelve tuya.</p></div>
+  </div>
+  <div class="demo" id="demo">
+    <p class="rot">Pruébalo · 2. Por qué pasó</p>
+    <div class="pz ia" id="pz">
+      <span class="mono">La IA propone · 2.3 · entso-e · 3 oct 2025</span>
+      <h4>ENTSO-E publica su informe técnico</h4>
+      <p>El informe europeo completa al español: falló el control de tensión en varias subestaciones del sur. <span class="mono">amplía + 2.2</span></p>
+      <div class="acc" id="acc"><button class="btn" id="acepta" type="button">Aceptar la pieza <span aria-hidden="true">→</span></button><button class="enl suave" type="button" id="no">No</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PLATAFORMA -->
+<section id="plataforma">
+  <div class="cab-sec"><span class="n">2</span><div><h2 class="sec">Plataforma</h2><p class="dek">Que entender algo vuelva a ser cosa tuya.</p></div></div>
+  <div class="fila"><div class="lado"><h4>Promesa</h4><p>Lo que decimos y cumplimos cada vez.</p></div>
+    <div><p style="font:400 clamp(30px,4vw,46px)/1.05 var(--tit);letter-spacing:-.02em;margin:0 0 14px">Ves el asunto entero, y lo has montado tú.</p>
+    <p class="lect"><b>Para</b> quienes leen la noticia y luego van a la fuente, <b>and also es</b> la pestaña donde componen su propia información: guardan lo que leen donde sea, lo investigan con IA y con fuentes y lo relacionan hasta ver el asunto entero. <b>A diferencia de</b> la prensa, los agregadores, las notas y los chatbots, <b>lo que sale es suyo</b>: su edición, con sus fuentes, que crece cada vez que vuelven.</p></div></div>
+  <div class="fila"><div class="lado"><h4>La tensión</h4><p>Lo que pasa ahí fuera y lo que resolvemos.</p></div>
+    <div class="dos">
+      <p class="lect" style="font-size:17px">Las redes te dan más de lo que puedes leer. Los chatbots te lo resumen en un párrafo sin costuras que no sabes de dónde sale. Las dos cosas te dejan igual de lejos de entender.</p>
+      <p class="lect" style="font-size:17px">and also pone a la persona en medio: <b>ni ruido ni respuesta cerrada</b>, sino una composición propia, con fuentes, que crece.</p>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Frente a las alternativas</h4><p>Lo que hacen bien y lo que añadimos.</p></div>
+    <div class="envoltura"><table class="tabla">
+      <thead><tr><th>Alternativa</th><th>Dónde se queda corta</th><th>and also</th></tr></thead>
+      <tbody>
+        <tr><td>Prensa</td><td class="serif">Te da su edición, una cabecera cada vez.</td><td class="serif">La prensa es la fuente y la edición es tuya. Enlazamos, no copiamos.</td></tr>
+        <tr><td>Agregadores y redes</td><td class="serif">Más cantidad no es entender. Manda el algoritmo.</td><td class="serif">Menos y mejor, elegido por ti y relacionado con lo que ya sabías.</td></tr>
+        <tr><td>Notas y «leer luego»</td><td class="serif">Los recortes se mueren en una lista.</td><td class="serif">Cada recorte va a un tema, se investiga y se relaciona.</td></tr>
+        <tr><td>Chatbots</td><td class="serif">La respuesta se acaba en la conversación y no queda nada tuyo.</td><td class="serif">Cada respuesta es una pieza con su fuente al margen que se queda en tu tema. Se ve quién dice qué y qué falta.</td></tr>
+      </tbody></table></div></div>
+  <div class="fila"><div class="lado"><h4>Personalidad</h4><p>Cada rasgo con su contrario, para no pasarse.</p></div>
+    <div class="dos">
+      <ul class="lista">
+        <li><b>Culto</b>, no académico.</li><li><b>Curioso</b>, no morboso.</li><li><b>Con criterio</b>, no sentencioso.</li><li><b>Irónico</b>, no cínico.</li><li><b>Exigente</b>, no pedante.</li>
+      </ul>
+      <ul class="lista">
+        <li><b>Independiente</b>, no de vuelta de todo.</li><li><b>De Madrid</b>, no castizo de postal.</li><li><b>Neutral</b>, no tibio.</li><li><b>Moderno</b>, no de moda.</li><li>El oficio de un gran diario, «una gota más underground».</li>
+      </ul>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Valores</h4><p>Con un comportamiento que se puede comprobar.</p></div>
+    <ul class="lista">
+      <li><b>Fuente o no es.</b> Cada pieza enseña su fuente; si no la tiene, se dice.</li>
+      <li><b>Lo tuyo es tuyo.</b> Sin anuncios, sin vender datos; exportar y borrar en un clic.</li>
+      <li><b>Todas las partes.</b> Voces, «quién falta», preguntas de contraste. Nunca dar la razón a quien pregunta.</li>
+      <li><b>La máquina, a la vista.</b> La IA dice qué hace, cuánto te queda y cuándo duda.</li>
+      <li><b>Gusto.</b> Una cosa bien hecha mejor que tres.</li>
+      <li><b>Respeto por el tiempo.</b> Solo avisamos cuando algo tuyo cambia.</li>
+    </ul></div>
+  <div class="fila"><div class="lado"><h4>Referencias</h4><p>Qué principio tomamos de cada una. Nunca su marca.</p></div>
+    <ul class="lista">
+      <li><b>Jot Down</b>: confianza en el texto largo, titulares grandes, aire, casi blanco y negro.</li>
+      <li><b>Semafor</b>: separa hechos, análisis y otras visiones → Voces y «Lo que no se sabe».</li>
+      <li><b>FT Weekend</b>: la temperatura del domingo → el correo «Tu semana».</li>
+      <li><b>The Economist</b>: voz sin firma y un solo color con disciplina → el verde.</li>
+      <li><b>Monocle</b>: la marca como sistema total → lo de fuera también es marca.</li>
+      <li><b>Are.na · It's Nice That</b>: guardar y conectar como cultura, sin «me gusta».</li>
+      <li><b>Las librerías de barrio</b>: la mesa de novedades elegida a mano y el toldo verde.</li>
+    </ul></div>
+</section>
+
+<!-- 3 · VOZ -->
+<section id="voz">
+  <div class="cab-sec"><span class="n">3</span><div><h2 class="sec">Voz</h2><p class="dek">Alguien de Madrid que ha leído mucho y no necesita que se note. Dice lo justo y de vez en cuando suelta una línea seca. Nunca vende y nunca sermonea.</p></div></div>
+  <div class="fila"><div class="lado"><h4>Cuatro reglas</h4></div>
+    <ul class="lista">
+      <li><b>Corto y concreto.</b> Cifras, fuentes y verbos. Fuera los adjetivos de valor.</li>
+      <li><b>Tú, no «el usuario».</b> Castellano de España.</li>
+      <li><b>Humor seco, como mucho una vez por pantalla</b>, y nunca a costa de una de las partes.</li>
+      <li><b>Nunca vender humo.</b> Si algo falla, se dice. Si la IA duda, se dice.</li>
+    </ul></div>
+  <div class="fila"><div class="lado"><h4>Por situación</h4><p>Textos reales y propuestos.</p></div>
+    <div>
+      <div class="par"><span class="sit">IA trabajando</span><span class="si">Leyendo tu tema · buscando en cnmc.es, boe.es… · redactando</span><span class="no">Pensando… (30 segundos) · La magia está ocurriendo</span></div>
+      <div class="par"><span class="sit">Cupo agotado</span><span class="si">Hoy ya has preguntado lo tuyo. Mañana vuelves a tener 5. Mientras, relaciona lo que tienes: eso no gasta.</span><span class="no">Has alcanzado el límite. Pásate a Pro para desbloquear…</span></div>
+      <div class="par"><span class="sit">Coincidencia</span><span class="si">Dos de tus recortes de hoy hablan justo de eso. Casualidad, poca.</span><span class="no">¡Increíble coincidencia!</span></div>
+      <div class="par"><span class="sit">Falta equilibrio</span><span class="si">Solo habla una de las partes. Faltan inquilinos y propietarios.</span><span class="no">Solo habla el Gobierno… así cualquiera tiene razón. (Ironiza sobre una institución: rompe la neutralidad.)</span></div>
+      <div class="par"><span class="sit">Error</span><span class="si">La búsqueda se ha quedado a medias. No has gastado pregunta. Probar otra vez.</span><span class="no">¡Ups! Algo salió mal. · No he podido: TypeError…</span></div>
+      <div class="par"><span class="sit">Guardar desde fuera</span><span class="si">En tu bolsillo. Sigue leyendo.</span><span class="no">¡Guardado con éxito! ✓</span></div>
+      <div class="par"><span class="sit">Compartir</span><span class="si">Compuesta con and also. · Compón el tuyo.</span><span class="no">Hecho con IA · ¡Comparte y gana!</span></div>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Nuestras palabras</h4><p>Arquitectura de nombres.</p></div>
+    <div class="dos">
+      <ul class="lista">
+        <li><b>Tu edición</b>: la portada de quien ya tiene temas.</li>
+        <li><b>Bolsillo · recorte</b>: donde cae lo que te llevas y lo que hay en él.</li>
+        <li><b>Tema · apartado · pieza</b>: lo que compones, sus partes y lo que colocas.</li>
+        <li><b>Hueco · Lo que falta</b>: lo que aún no tiene respuesta.</li>
+      </ul>
+      <ul class="lista">
+        <li><b>Investigar</b>: preguntar a la IA dentro del tema.</li>
+        <li><b>explica → · contradice ≠ · consecuencia ⇢ · amplía + · ejemplo ·</b></li>
+        <li><b>Lo que no se sabe · Entre tus temas · Lo dejaste a medias</b></li>
+        <li><b>Tu noticia</b>: el resultado que compartes.</li>
+      </ul>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Retiradas</h4><p>Restos de etapas descartadas.</p></div>
+    <p class="lect" style="color:var(--gris)"><s>mesa</s> · <s>corcho</s> · <s>clavar</s> · <s>islas</s> · <s>cajón</s> · <s>Encajar</s> · <s>Tu composición</s> · <s>Chat</s> · <s>Pro para creadores</s> · <s>revolucionar</s> · <s>descubre</s> · <s>experiencia</s> · <s>contenido</s> · <s>usuario</s> · <s>magia</s> · <s>¡Ups!</s></p></div>
+</section>
+
+<!-- 4 · LOGOTIPO -->
+<section id="logotipo">
+  <div class="cab-sec"><span class="n">4</span><div><h2 class="sec">Logotipo</h2><p class="dek">Gloock en minúscula y una raya verde que cruza la línea. Solo tipografía: el signo es la idea.</p></div></div>
+  <div class="versiones">
+    <div><span class="logo" style="--t:64px">and<i></i>also</span><p class="mono">Principal · tinta sobre papel, raya verde botella.</p></div>
+    <div class="osc"><span class="logo inv" style="--t:64px">and<i></i>also</span><p class="mono">Inversa · sala oscura, redes y foto con velo. Raya verde claro.</p></div>
+    <div><img src="aplicaciones/icono-192.png" width="96" height="96" alt="Icono «a|a»"><p class="mono">Reducido «a|a» · icono y avatar, desde 48 px.</p></div>
+    <div><img src="aplicaciones/favicon-32.png" width="32" height="32" alt="Favicon «a|»" style="image-rendering:pixelated;width:64px;height:64px"><p class="mono">Mínimo «a|» · favicon de 16 y 32 px.</p></div>
+  </div>
+  <div class="fila" style="margin-top:32px"><div class="lado"><h4>Tamaños</h4><p>La raya crece con el logo. Nunca se queda en un hilo.</p></div>
+    <div class="tamanos">
+      <figure><span class="logo" style="--t:18px">and<i></i>also</span><figcaption class="mono">18 px · mínimo</figcaption></figure>
+      <figure><span class="logo" style="--t:27px">and<i></i>also</span><figcaption class="mono">27 px · barra</figcaption></figure>
+      <figure><span class="logo" style="--t:48px">and<i></i>also</span><figcaption class="mono">48 px · correo, redes</figcaption></figure>
+      <figure><span class="logo" style="--t:84px">and<i></i>also</span><figcaption class="mono">84 px · portadas</figcaption></figure>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Así no</h4><p>Lo que lo convierte en «un logo cualquiera».</p></div>
+    <div class="prohibidos">
+      <figure><div class="caja"><span style="font:400 34px var(--tit)">And Also</span></div><figcaption>Mayúsculas u otra tipografía.</figcaption></figure>
+      <figure><div class="caja"><span style="font:600 32px var(--sans)">and <b style="background:linear-gradient(transparent 55%,#FFE07A 55%)">also</b></span></div><figcaption>El rotulador o el flúor del logo anterior.</figcaption></figure>
+      <figure><div class="caja"><span style="font:400 48px var(--tit);display:inline-flex;align-items:baseline">and<i style="display:inline-block;width:1px;height:.7em;background:var(--verde);margin:0 .14em"></i>also</span></div><figcaption>La raya como un hilo de 1 px a gran tamaño.</figcaption></figure>
+      <figure><div class="caja"><span style="background:var(--verde);color:var(--papel);border-radius:999px;padding:8px 18px;font:400 26px var(--tit);box-shadow:0 6px 14px rgba(0,0,0,.25)">and also</span></div><figcaption>Píldora, sombra, degradado o cualquier caja.</figcaption></figure>
+    </div></div>
+</section>
+
+<!-- 5 · CAMINOS -->
+<section id="caminos">
+  <div class="cab-sec"><span class="n">5</span><div><h2 class="sec">Tres caminos para decidir</h2><p class="dek">El logotipo de Edición v2 tiene la idea correcta, pero le falta construcción. Su raya, de 2 a 3 px y 0,72 em, parece una barra de teclado a gran tamaño, y en «a|a» se puede leer «ala». Estos son los tres caminos. Decide el fundador.</p></div></div>
+  <div class="camino reco">
+    <div class="muestra">
+      <span class="etq">A · Recomendado</span>
+      <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and<i></i>also</span>
+      <div class="mini"><span class="ico"><img src="aplicaciones/extension-48.png" width="48" height="48" alt=""></span><span class="ico os"><img src="aplicaciones/avatar-redes.png" width="56" height="56" alt=""></span><span class="barra-m"><span class="logo" style="--t:20px">and<i></i>also</span><span>Tu edición</span><span>Temas</span></span></div>
+    </div>
+    <dl><dt>Qué es</dt><dd>La raya cruza la línea, de descendente a ascendente, con un grosor proporcional.</dd>
+      <dt>La idea</dt><dd>La raya del lector en el margen y el cursor donde escribes tú.</dd>
+      <dt>A favor</dt><dd>Es el sistema aprobado, ya construido. Un mismo signo hace de logo, de «lo tuyo» y de momento. El icono es propio.</dd>
+      <dt>En contra</dt><dd>Hay que rehacer los iconos, como con cualquier camino.</dd></dl>
+  </div>
+  <div class="camino B">
+    <div class="muestra">
+      <span class="etq" style="color:var(--gris)">B · El subrayado</span>
+      <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and&nbsp;<span class="sub">also</span></span>
+      <div class="mini"><span class="ico"><span class="B" style="font:400 40px/1 var(--tit)"><span class="sub">a</span></span></span><span class="barra-m"><span class="B" style="font:400 20px/1 var(--tit)">and <span class="sub">also</span></span><span>Tu edición</span><span>Temas</span></span></div>
+    </div>
+    <dl><dt>Qué es</dt><dd>Una raya verde horizontal bajo «also».</dd>
+      <dt>La idea</dt><dd>Lo que añades, subrayado. Recupera el primer gesto que eligió el fundador, el «also» marcado, sin el flúor.</dd>
+      <dt>A favor</dt><dd>Muy legible. La «a» subrayada funciona a 16 px.</dd>
+      <dt>En contra</dt><dd>En la interfaz, subrayado significa enlace y acción, así que «lo tuyo» se confundiría con un botón. Recuerda al rotulador retirado.</dd></dl>
+  </div>
+  <div class="camino C">
+    <div class="muestra">
+      <span class="etq" style="color:var(--gris)">C · Dos voces</span>
+      <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and<i></i><em>also</em></span>
+      <div class="mini"><span class="ico"><span class="logo" style="--t:34px">a<i></i><em style="font:italic 400 1.04em/1 var(--serif)">a</em></span></span><span class="barra-m"><span class="logo" style="--t:20px">and<i></i><em style="font:italic 400 1.04em/1 var(--serif)">also</em></span><span>Tu edición</span><span>Temas</span></span></div>
+    </div>
+    <dl><dt>Qué es</dt><dd>«and» en Gloock, la raya y «also» en Newsreader cursiva.</dd>
+      <dt>La idea</dt><dd>Lo que te llega, en titular, y lo que añades tú, con tu letra.</dd>
+      <dt>A favor</dt><dd>El más literario y elegante.</dd>
+      <dt>En contra</dt><dd>Dos familias en un logo. Pierde a tamaños pequeños y suena a revista de moda.</dd></dl>
+  </div>
+  <p class="lect" style="margin-top:6px"><b>Recomendación: A.</b> Respeta lo aprobado, corrige lo que falla y es el único camino en el que el logo y el comportamiento del producto son el mismo signo.</p>
+</section>
+
+<!-- 6 · SISTEMA -->
+<section id="sistema">
+  <div class="cab-sec"><span class="n">6</span><div><h2 class="sec">Tipografía, color y fotografía</h2><p class="dek">Edición v2, aprobado por el fundador: casi blanco y negro, mucho aire, un verde con mesura y fotos en blanco y negro.</p></div></div>
+  <div class="dos">
+    <div class="esp"><div class="g" style="font-family:var(--tit)">Gloock</div><p class="lect" style="font-size:16px"><b>Titulares</b>, números de apartado y el logotipo. Didona de alto contraste: culta, con algo de pose.</p></div>
+    <div class="esp"><div class="g" style="font-family:var(--serif)">Newsreader</div><p class="lect" style="font-size:16px"><b>Lo que se lee</b>: piezas, respuestas y Tu noticia. A 19/1,58 con un ancho de 64 caracteres.</p></div>
+    <div class="esp"><div class="g" style="font-family:var(--mono);font-size:48px">Spline Mono</div><p class="lect" style="font-size:16px"><b>Datos</b>: fechas, fuentes, cuentas y rótulos. Aire de archivo; alinea cifras.</p></div>
+    <div class="esp"><div class="g" style="font-family:var(--sans);font-weight:600;letter-spacing:-.03em">Instrument</div><p class="lect" style="font-size:16px"><b>Interfaz</b>: pestañas, botones y menús. Discreta, para que mande el texto.</p></div>
+  </div>
+  <ul class="escala">
+    <li><span class="mono">84 · lo nuevo</span><span style="font:400 clamp(36px,5.8vw,84px)/1 var(--tit);letter-spacing:-.03em">Tu manera de informarte.</span></li>
+    <li><span class="mono">46 · pieza grande</span><span style="font:400 clamp(28px,3.2vw,46px)/1.05 var(--tit);letter-spacing:-.02em">Dos recortes responden a lo pendiente</span></li>
+    <li><span class="mono">21 · entradilla</span><span style="font:400 21px/1.4 var(--serif);color:var(--tinta-2)">Qué pasó a las 12:33, por qué se cayó la red y qué dice cada parte.</span></li>
+    <li><span class="mono">12,5 · datos</span><span class="mono">7 piezas de 6 fuentes · 4 de 5 apartados · <b class="verde">2</b> de 5 preguntas hoy</span></li>
+  </ul>
+  <div class="fila" style="margin-top:36px"><div class="lado"><h4>Color en proporción</h4><p>El verde es escaso a propósito: si está, es tuyo o es la acción.</p></div>
+    <div>
+      <div class="proporcion" aria-label="Proporción de color">
+        <div style="flex:80;background:var(--papel)">papel 80 %</div>
+        <div style="flex:15;background:var(--tinta);color:var(--papel)">tinta 15</div>
+        <div style="flex:3;background:var(--filete)"></div>
+        <div style="flex:2;background:var(--verde)"></div>
+      </div>
+      <div class="muestras">
+        <div><i style="background:var(--papel)"></i><b>Papel</b>#F0ECE3 · fondo</div>
+        <div><i style="background:var(--tinta)"></i><b>Tinta</b>#1B1916 · texto, relaciones, IA</div>
+        <div><i style="background:var(--verde)"></i><b>Verde botella</b>#1F4D3A · lo tuyo, la acción, lo nuevo</div>
+        <div><span class="luces"><span style="background:#8AA8D0"></span><span style="background:#D0907C"></span><span style="background:#CDB06A"></span><span style="background:#8DBB9F"></span><span style="background:#AE9CCB"></span></span><b>Luces de relación</b>solo en la sala oscura</div>
+      </div>
+      <p class="lect" style="font-size:16px;margin-top:14px">Ningún color de estado: el error se dice con palabras y el éxito con la raya. Ningún segundo acento.</p>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Fotografía</h4><p>Solo lugares y objetos. Nunca personas.</p></div>
+    <div class="dos">
+      <figure class="foto"><img src="../mesa/diseno/dash-fotos/red.jpg" alt="Torres de alta tensión" loading="lazy"><figcaption>Ejemplo del tratamiento: blanco y negro, contraste 1,08. Al pie, siempre: «Foto: autor · Wikimedia Commons · licencia».</figcaption></figure>
+      <ul class="lista"><li>Un solo tratamiento para todas las fotos.</li><li>Solo donde aporta: si no hay buena foto, no hay foto.</li><li>Licencia abierta y crédito visible, siempre.</li><li>Nunca ilustraciones de relleno ni capturas con caras.</li></ul>
+    </div></div>
+  <div class="fila"><div class="lado"><h4>Signos</h4><p>En vez de iconos de librería.</p></div>
+    <div class="signos">
+      <div><b>→</b><span>abrir, ir, explica</span></div><div><b>↗</b><span>fuente externa</span></div><div><b>≠</b><span>contradice</span></div><div><b>⇢</b><span>consecuencia</span></div>
+      <div><b>+</b><span>añadir, amplía</span></div><div><b>·</b><span>separador, ejemplo</span></div><div><b>×</b><span>quitar</span></div><div><b>↺</b><span>deshacer</span></div>
+    </div></div>
+</section>
+
+<!-- 7 · APLICACIONES -->
+<section id="aplicaciones">
+  <div class="cab-sec"><span class="n">7</span><div><h2 class="sec">Aplicaciones</h2><p class="dek">Lo de fuera también es marca. Archivos listos en <span class="mono"><b>marca/aplicaciones/</b></span>.</p></div></div>
+
+  <div class="ap"><header><h3>La app</h3><span class="mono">barra de 56 px · cifras tuyas en verde · cupo en rayas</span></header>
+    <div class="lienzo"><div class="app-barra">
+      <div class="b"><span class="logo">and<i></i>also</span><span class="on">Tu edición</span><span>Temas ▾</span><span class="sp"></span><span>Bolsillo <b class="verde">5</b></span><span class="mono"><span class="cupo" aria-hidden="true"><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></span>quedan 2 de 5</span><span class="av">T</span></div>
+      <div class="c"><span class="mono"><span class="verde">De tu bolsillo</span> · hace 20 min</span><h4>Lo que guardaste hoy contesta a tu pregunta pendiente</h4><p>En «El apagón» te preguntabas quién pagaría las baterías. Dos de tus recortes de hoy hablan justo de eso. Casualidad, poca.</p></div>
+    </div></div>
+    <div class="capt" style="margin-top:20px">
+      <figure><img src="../mesa/diseno/rediseno/capturas/edicion2-escritorio-tema.png" alt="Tema en Edición v2, escritorio" loading="lazy"><figcaption class="mono">Real · maqueta Edición v2 · tema, escritorio</figcaption></figure>
+      <figure><img src="../mesa/diseno/rediseno/capturas/edicion2-movil-portada.png" alt="Tu edición en Edición v2, móvil" loading="lazy" style="max-height:520px;width:auto"><figcaption class="mono">Real · Tu edición, móvil</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="ap"><header><h3>Icono de la app y favicon</h3><span class="mono">icono-512 · maskable · 192 · apple-touch · favicon-32 · favicon-16</span></header>
+    <div class="lienzo" style="align-items:flex-end">
+      <figure style="margin:0"><img src="aplicaciones/icono-512.png" width="180" height="180" alt="Icono de la app" style="border-radius:40px"><figcaption class="mono" style="margin-top:8px">Pantalla de inicio</figcaption></figure>
+      <figure style="margin:0"><img src="aplicaciones/icono-512-maskable.png" width="140" height="140" alt="Icono adaptable" style="border-radius:50%"><figcaption class="mono" style="margin-top:8px">Adaptable (Android)</figcaption></figure>
+      <figure style="margin:0"><div class="pestana"><div class="t"><img src="aplicaciones/favicon-32.png" alt="">Tu edición · and also</div></div><figcaption class="mono" style="margin-top:8px">Pestaña del navegador</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="ap"><header><h3>«Tu noticia» pública</h3><span class="mono">andalso.news/n/… · lo que ve quien aún no nos conoce</span></header>
+    <div class="lienzo"><div class="pub">
+      <div class="b"><span class="logo" style="--t:24px">and<i></i>also</span><a class="btn" href="#aplicaciones">Compón el tuyo <span aria-hidden="true">→</span></a></div>
+      <article>
+        <span class="mono" style="grid-column:1/-1"><b>Compuesta con and also</b> · 30 nov 2026 · 5 fuentes</span>
+        <h4>Por qué se apagó la península el 28 de abril</h4>
+        <p class="ent">Los informes del Gobierno y de ENTSO-E apuntan al control de tensión. El operador y las eléctricas se reparten la culpa.</p>
+        <div class="cu"><h5>Qué pasó</h5><p>A las 12:33 del 28 de abril de 2025, en cinco segundos, se perdieron unos 15 GW de generación<sup>1</sup>.</p>
+          <div class="ns"><span class="mono">Lo que no se sabe</span><br>Quién pagará el refuerzo de la red.</div></div>
+        <div class="marg">1 Red Eléctrica, 28 abr 2025<br>2 ENTSO-E, 3 oct 2025</div>
+      </article>
+      <div class="pie"><span class="mono">Esto lo ha compuesto una persona, pieza a pieza y con sus fuentes.</span><a class="enl" href="#aplicaciones">Compón el tuyo →</a></div>
+    </div></div>
+  </div>
+
+  <div class="ap"><header><h3>Imagen para redes</h3><span class="mono">1080×1350 · 1080×1080 · 1200×630 (vista previa del enlace)</span></header>
+    <div class="lienzo"><div class="redes">
+      <figure><img src="aplicaciones/redes-vertical.png" width="216" height="270" alt="Imagen vertical de Tu noticia"><figcaption class="mono">Vertical</figcaption></figure>
+      <figure><img src="aplicaciones/redes-cuadrada.png" width="216" height="216" alt="Imagen cuadrada de Tu noticia"><figcaption class="mono">Cuadrada</figcaption></figure>
+      <figure><img src="aplicaciones/redes-enlace.png" width="412" height="216" alt="Vista previa del enlace"><figcaption class="mono">Vista previa del enlace</figcaption></figure>
+      <figure><img src="aplicaciones/avatar-redes.png" width="110" height="110" alt="Avatar para redes" style="border-radius:50%"><figcaption class="mono">Avatar</figcaption></figure>
+    </div></div>
+  </div>
+
+  <div class="ap"><header><h3>Extensión de Chrome</h3><span class="mono">extension-16/32/48/128 · el aviso sustituye al corcho de hoy</span></header>
+    <div class="lienzo">
+      <div class="chrome">
+        <div class="tb"><span class="url">elpais.com/economia/la-cnmc-estudia-como-retribuir-el-almacenamiento</span><span class="ic"><img src="aplicaciones/extension-32.png" alt="Icono de and also en la barra"></span></div>
+        <div class="pag"><div class="lin" style="width:70%"></div><div class="lin"></div><div class="lin" style="width:88%"></div><div class="lin" style="width:60%"></div>
+          <div class="aviso"><b>En tu bolsillo.</b><p>La CNMC estudia cómo retribuir el almacenamiento en baterías</p><span class="mono">elpais.com · <a href="#aplicaciones" class="enl suave" style="font-size:12px">Abrir mi bolsillo</a></span></div>
+        </div>
+      </div>
+      <div class="chrome">
+        <div class="tb"><span class="url">ree.es/es/sala-de-prensa/informe-incidente</span><span class="ic"><img src="aplicaciones/extension-32.png" alt=""></span></div>
+        <div class="pag"><div class="lin" style="width:50%"></div><div class="lin"></div><div class="lin" style="width:80%"></div>
+          <div class="aviso abajo"><b>Esto conecta con tu tema</b><p><em>El apagón del 28 de abril</em>, apartado «Por qué pasó».</p><span class="acc" style="display:flex;gap:14px;align-items:center"><a class="enl" href="#aplicaciones">Llevarlo →</a><a class="enl suave" href="#aplicaciones">Ahora no</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ap"><header><h3>Correo</h3><span class="mono">«Tu semana» · domingo, 9:00 · una columna de 600 px</span></header>
+    <div class="lienzo"><div class="correo">
+      <div class="meta"><b>and also</b> &lt;hola@andalso.news&gt;<br>Asunto: <b>Tu semana: el apagón tiene 2 novedades</b></div>
+      <div class="cu">
+        <span class="logo" style="--t:30px">and<i></i>also</span>
+        <h4>Tu semana</h4>
+        <p class="mono">domingo 29 nov · 3 temas activos · <b class="verde">4</b> recortes esperando sitio</p>
+        <div class="it nuevo"><span class="mono">El apagón del 28 de abril · 2 novedades</span><h5>La CNMC abre consulta sobre el almacenamiento</h5><p>Contesta a lo que te preguntabas: quién pagaría las baterías.</p><a class="enl" href="#aplicaciones">Llevar a «Qué cambia» →</a></div>
+        <div class="it"><span class="mono">Lo dejaste a medias</span><h5>El estoicismo</h5><p>Te falta «Qué dicen sus críticos». Dos preguntas para empezar.</p></div>
+        <div class="it"><span class="mono">Entre tus temas</span><h5>El Barroco y El estoicismo se tocan en una idea: todo pasa.</h5></div>
+        <div class="firma"><span class="logo" style="--t:20px">and<i></i>also</span><span class="mono">andalso.news · darte de baja de este correo</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 8 · PRODUCTO -->
+<section id="producto">
+  <div class="cab-sec"><span class="n">8</span><div><h2 class="sec">La marca hecha producto</h2><p class="dek">Una marca editorial se gana con lo que hace cada vez que vuelves, no con su logotipo.</p></div></div>
+  <div class="fila"><div class="lado"><h4>Rituales</h4><p>Por qué vuelve la gente.</p></div>
+    <ol class="ritos">
+      <li><div><h4>Tu edición</h4></div><p>Cada mañana, lo nuevo de tus temas, en grande. Si no hay nada real, no se inventa nada.</p></li>
+      <li><div><h4>Esto conecta con tu tema</h4></div><p>La extensión reconoce que lo que lees encaja con un tema tuyo. Es la pestaña que siempre está abierta.</p></li>
+      <li><div><h4>Lo dejaste a medias</h4></div><p>El tema donde te quedaste, con la pregunta y su respuesta sin colocar.</p></li>
+      <li><div><h4>Tu semana</h4></div><p>El correo del domingo: novedades, lo pendiente y una pregunta puente.</p></li>
+      <li><div><h4>Repaso</h4></div><p>Cinco preguntas sobre tus piezas. Racha suave, sin fuego ni confeti.</p></li>
+    </ol></div>
+  <div class="fila"><div class="lado"><h4>Propuestas</h4><p>Por prioridad. Detalle en PRODUCTO.md.</p></div>
+    <ul class="lista">
+      <li><span class="prio">P0</span><b>Página pública e imagen de Tu noticia</b> en la identidad, con «Compón el tuyo» que abre ese tema como punto de partida.</li>
+      <li><span class="prio">P0</span><b>Una sola marca en todos los sitios</b>: iconos, favicon, extensión, página de guardar y manifiesto.</li>
+      <li><span class="prio">P0</span><b>Fuera lo inventado</b>: la cinta de relleno y los textos de maqueta.</li>
+      <li><span class="prio">P1</span><b>La IA a la vista</b>: progreso real y la raya que se traza al aceptar.</li>
+      <li><span class="prio">P1</span><b>Esto conecta con tu tema</b> en la extensión.</li>
+      <li><span class="prio">P1</span><b>El cupo con dignidad</b>: cinco rayas y qué puedes hacer sin gastar.</li>
+      <li><span class="prio">P2</span><b>Tu semana</b> · <b>Repaso</b> · <b>salida digna</b> (exportar y borrar). <span class="prio" style="margin-left:8px">P3</span><b>Lanzamiento «Edición cero»</b>.</li>
+    </ul></div>
+  <div class="fila"><div class="lado"><h4>Nunca</h4><p>Lo que and also no haría.</p></div>
+    <ul class="nunca">
+      <li>Publicidad o contenido patrocinado.</li><li>Vender lo que investiga cada uno.</li><li>Feed infinito o «lo más leído».</li><li>Me gusta, seguidores, contadores públicos.</li>
+      <li>Rachas con culpa y notificaciones para engancharte.</li><li>Resúmenes sin fuentes.</li><li>Opinión editorial propia o sellos de «verificado».</li><li>Fotos de personas o nombres de personas privadas.</li>
+      <li>Escribir por ti en tus redes.</li><li>Trampas para cobrar o para no dejarte ir.</li><li>Puntos, medallas, confeti.</li><li>Noticias inventadas para llenar la portada.</li>
+    </ul></div>
+</section>
+
+<!-- 9 · REVISIÓN -->
+<section id="revision">
+  <div class="cab-sec"><span class="n">9</span><div><h2 class="sec">Revisión de hoy</h2><p class="dek">La app actual frente a la marca. Línea base para revisar el trabajo de Edición v2 cuando termine. Informe completo en REVISION-2026-11-30.md.</p></div></div>
+  <div class="niveles"><div><b>Bloqueante</b>No sale así: rompe un principio, una decisión del fundador o la confianza.</div><div><b>A corregir</b>Sale, pero se arregla en la siguiente entrega.</div><div><b>Sugerencia</b>Lo haría más fuerte.</div></div>
+  <ol class="urg" style="margin-top:28px">
+    <li><div><h4>Cuatro logotipos a la vez, dos con flúor</h4><p>Rotulador amarillo en la app, flúor en el icono, la extensión y la página de guardar. Se sustituyen por <span class="mono">marca/aplicaciones/</span>.</p></div><img src="capturas/revision/actual-escritorio-portada.png" alt="Portada actual" loading="lazy"></li>
+    <li><div><h4>El primer guardado es de corcho</h4><p>Chincheta roja, check verde y rojo saturado, justo en el momento de verdad más repetido. Se cambia por una hoja con raya: «En tu bolsillo.»</p></div><img src="capturas/revision/actual-escritorio-guardar.png" alt="Página de guardar actual" loading="lazy"></li>
+    <li><div><h4>La página pública de Tu noticia lleva la marca antigua</h4><p>Tarjeta con sombra, versalitas y ámbar. Es lo que ve quien aún no nos conoce. Plantilla nueva en el Worker.</p></div><img src="capturas/revision/actual-escritorio-publica.png" alt="Página pública actual" loading="lazy"></li>
+    <li><div><h4>La portada sigue siendo un lienzo de islas</h4><p>El fundador decidió una portada fija. Además hay cinco puertas e iconos de librería.</p></div><img src="capturas/revision/actual-movil-portada.png" alt="Portada móvil actual" loading="lazy" style="max-height:240px;width:auto"></li>
+    <li><div><h4>Ironía sobre una institución en la maqueta</h4><p>«Solo habla el Gobierno… así cualquiera tiene razón» → «Solo habla una de las partes. Faltan inquilinos y propietarios.»</p></div><img src="../mesa/diseno/rediseno/capturas/edicion2-escritorio-portada.png" alt="Tu edición en la maqueta" loading="lazy"></li>
+  </ol>
+</section>
+
+<!-- 10 · DECISIONES -->
+<section id="decisiones">
+  <div class="cab-sec"><span class="n">10</span><div><h2 class="sec">Decisiones</h2><p class="dek">Manda el fundador. Registro completo en DECISIONES.md.</p></div></div>
+  <ul class="lista">
+    <li><span class="mono">30 nov · fundador</span><br>Edición v2 como sistema visual. Portada fija de revista. Jot Down como referencia principal. «Una gota más underground».</li>
+    <li><span class="mono">30 nov · fundador</span><br>Fuera rotulador, píldoras, tarjetas con sombra, versalitas grises, iconos de librería y colores de estado. B (Hilo) y C (Sala) descartadas.</li>
+    <li><span class="mono">29 nov · fundador</span><br>Lema: «Otra manera de informarte. Tu manera de informarte.» Rechazados: corcho, flúor, diseño plano, paneles que no se tocan.</li>
+    <li><span class="mono">30 nov · director de marca · <b>pendiente</b></span><br>Logotipo camino A. La raya, solo de la persona. Nombres retirados.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <span class="logo" style="--t:22px">and<i></i>also</span>
+  <span class="mono">Libro de marca · v1 · 30 nov 2026 · marca/PLATAFORMA · VOZ · IDENTIDAD · PRODUCTO · REVISION · DECISIONES</span>
+</footer>
+
+<script>
+// La raya se traza cuando la pieza pasa a ser tuya.
+(function () {
+  const pz = document.getElementById('pz'), acc = document.getElementById('acc');
+  document.getElementById('acepta').onclick = () => {
+    pz.classList.remove('ia'); pz.classList.add('tuyo');
+    pz.querySelector('.mono').innerHTML = '<span class="verde">Tuya</span> · 2.3 · entso-e · 3 oct 2025';
+    acc.innerHTML = '<span class="mono">Añadida a «Por qué pasó». <button class="enl suave" type="button" id="deshace">Deshacer</button></span>';
+    document.getElementById('deshace').onclick = () => location.reload();
+  };
+  document.getElementById('no').onclick = () => { pz.style.opacity = .4; acc.innerHTML = '<span class="mono">Propuesta descartada.</span>'; };
+})();
+</script>
+</body>
+</html>
