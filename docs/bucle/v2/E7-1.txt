@@ -1,0 +1,130 @@
+<json>
+{
+  "titulo": "Madrid en diciembre: magia navideña para toda la familia",
+  "entradilla": "Con 5 y 8 años, la Navidad en Madrid es una aventura que cabe en una semana. Mercados centenarios, trenes encantados y luces que dejan sin palabras: aquí tienes la guía para no perderte nada.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Salís de casa un sábado por la mañana y el frío ya huele a canela y pino. El metro os deja en Sol y desde ahí, caminando, llegáis a la [Plaza Mayor]: decenas de casetas de madera llenas de figuras de belén, bolas de cristal y adornos que brillan incluso de día. Los de 5 años se paran delante de cada ángel. Los de 8 ya negocian el primer regalo.",
+        "Por la tarde, el plan cambia de registro: [Naturaleza Encendida], un recorrido de luces espectaculares con pista de hielo de más de 540 metros cuadrados y food trucks para recuperar fuerzas. Abre a las 18:00, justo cuando el cielo se pone índigo y las luces cobran toda su potencia. Eso sí, hay que abrigarse bien: el recinto es al aire libre.",
+        "Si queréis un momento más íntimo y con asiento, el [Tren de los Reyes Magos] que sale de [Príncipe Pío] es una hora de viaje con pajes reales, pintacaras y globoflexia a bordo. Para un niño de 5 años, es literalmente magia en movimiento. Para el de 8, la ilusión de que quizás, solo quizás, todo es verdad. Y para los padres, una sonrisa que vale lo que cueste la entrada."
+      ]
+    },
+    {
+      "tipo": "plan",
+      "titulo": "Itinerario navideño para un fin de semana con niños",
+      "pasos": [
+        {
+          "cuando": "Sábado mañana (cualquier sábado de diciembre)",
+          "titulo": "Mercado de Navidad en Plaza Mayor",
+          "texto": "Abierto del 27 de noviembre al 31 de diciembre. Horario: 10:00–21:00 h (hasta 22:00 h viernes y sábados). Figuras de belén, decoración y el ambiente más tradicional de Madrid. Entrada gratuita. Fuente: los40.com / nationalgeographic.com.es (nov 2026)"
+        },
+        {
+          "cuando": "Sábado tarde (a partir de 18:00 h)",
+          "titulo": "Naturaleza Encendida: luces y pista de hielo",
+          "texto": "Recorrido de luces con pista de hielo de +540 m². Fechas confirmadas: 24 nov 2026 – 10 ene 2027. Horario: 18:00–22:00 h. Precio desde 15 € según Instagram oficial del evento. Consulta precios actualizados antes de ir. Fuente: los40.com / instagram.com (dic 2026)"
+        },
+        {
+          "cuando": "Domingo (consultar fechas exactas)",
+          "titulo": "Tren de los Reyes Magos desde Príncipe Pío",
+          "texto": "Una hora de trayecto con pajes reales, pintacaras, globoflexia y canciones navideñas. Salida y llegada en estación de Príncipe Pío. Recomendado para niños de todas las edades. Precio y fechas: consulta myfamilytime.es para confirmar disponibilidad. Fuente: myfamilytime.es (nov 2026)"
+        },
+        {
+          "cuando": "26–27 dic o 2–3 ene (11:30–14:00 h)",
+          "titulo": "Aleluyas navideñas y El tesoro escondido en Matadero",
+          "texto": "En Nave Una de Matadero Madrid. Animación a la lectura vinculada a la Generación del 27. Dos propuestas distintas según el día. Gratuito o de bajo coste (confirmar). Fuente: diario.madrid.es (nov 2026)"
+        },
+        {
+          "cuando": "23, 28, 29 o 30 dic (15:30–17:00 h o 18:30–19:30 h)",
+          "titulo": "Juegos, manualidades y exploración sensorial en Matadero",
+          "texto": "Para niños de 0 a 9 años. Juegos de mesa, construcciones, lecturas y actividades sensoriales con personal especializado. Perfecto para el de 5. Fuente: diario.madrid.es (nov 2026)"
+        }
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Puntos navideños clave en Madrid",
+      "puntos": [
+        {
+          "n": "Mercado de Navidad – Plaza Mayor",
+          "lat": 40.4153,
+          "lon": -3.7074,
+          "cuando": "27 nov – 31 dic 2026, 10:00–21:00 h",
+          "d": "El mercadillo más tradicional de Madrid, con figuras de belén y decoración navideña."
+        },
+        {
+          "n": "Naturaleza Encendida",
+          "lat": 40.4168,
+          "lon": -3.6919,
+          "cuando": "24 nov 2026 – 10 ene 2027, 18:00–22:00 h",
+          "d": "Recorrido de luces con pista de hielo de +540 m² y food trucks para toda la familia."
+        },
+        {
+          "n": "Estación de Príncipe Pío – Tren de los Reyes Magos",
+          "lat": 40.4228,
+          "lon": -3.7194,
+          "cuando": "Diciembre 2026 (consultar fechas exactas)",
+          "d": "Punto de salida y llegada del Tren de los Reyes Magos con pajes y animadores a bordo."
+        },
+        {
+          "n": "Matadero Madrid – Nave Una",
+          "lat": 40.3938,
+          "lon": -3.7019,
+          "cuando": "26–27 dic y 2–3 ene (11:30–14:00 h); 23, 28–30 dic (tarde)",
+          "d": "Talleres de lectura, manualidades y juegos para niños de 0 a 9 años."
+        },
+        {
+          "n": "Mercado de Navidad Plaza de España – La Navideña",
+          "lat": 40.4238,
+          "lon": -3.7128,
+          "cuando": "21 nov 2026 – 7 ene 2027, 10:00–22:00 h",
+          "d": "Mercado familiar con pista de hielo, árbol gigante y actividades para niños."
+        }
+      ]
+    },
+    {
+      "tipo": "ficha",
+      "fichas": [
+        {
+          "tipo": "Espectáculo · Nov 2026 – Ene 2027",
+          "titulo": "Show de magia (dúo ilusionistas)",
+          "quien": "Dúo con 3 récords Guinness, reconocido por Forbes entre los diez ilusionistas que redefinen la magia",
+          "texto": "15 grandes ilusiones: levitaciones, vuelos y escapismos. Más de 100 m² de pantalla LED, música en directo y bailarines. Duración: 80 minutos. Recomendado a partir de 4 años, ideal para el de 5 y el de 8. Fechas: 21 nov – 10 ene. Consulta sala y precio exacto en myfamilytime.es. Fuente: myfamilytime.es (nov 2026)"
+        },
+        {
+          "tipo": "Taller · Diciembre 2026",
+          "titulo": "Urbaser Christmas Lab en el Terrario de Matadero",
+          "quien": "Organizado por ArtStories para Matadero Madrid",
+          "texto": "Talleres de artesanía navideña con materiales reciclados. Para niños de 4 a 12 años, duración aprox. 75 minutos. Técnicas artísticas variadas y segunda vida para materiales cotidianos. Perfecto para ambos niños. Fuente: diario.madrid.es (nov 2026)"
+        },
+        {
+          "tipo": "Museo · Diciembre 2026",
+          "titulo": "Talleres navideños en el Museo Lázaro Galdiano",
+          "quien": "Museo Lázaro Galdiano, Madrid",
+          "texto": "Actividades dirigidas a niños de 5 a 12 años, de 8:30 a 14:30 h, con un máximo de 20 participantes por jornada. Visitas familiares y propuestas culturales especiales de Navidad. Reserva con antelación por el aforo limitado. Fuente: eldiariodemadrid.es (nov 2026)"
+        }
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cuánto cuesta en total un fin de semana navideño en Madrid con dos niños?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué otros espectáculos de magia o circo hay en Madrid estas Navidades?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Qué barrios de Madrid tienen mejor ambiente navideño para pasear con niños?"
+    }
+  ],
+  "conecta": {
+    "tema": "Reyes Magos en Madrid: cabalgata y tradiciones",
+    "porque": "El Tren de los Reyes Magos y los talleres de Matadero son el calentamiento perfecto para la Cabalgata de Reyes del 5 de enero, el gran cierre de la Navidad madrileña.",
+    "q": "¿Cómo aprovechar al máximo el día de la Cabalgata de Reyes en Madrid con niños pequeños?"
+  }
+}
+</json>

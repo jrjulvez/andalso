@@ -1,0 +1,112 @@
+<json>
+{
+  "titulo": "Sábado 20: mañana y tarde en el corazón de Madrid",
+  "entradilla": "El 20 de diciembre cae en sábado y la ciudad está en su punto álgido navideño. Con las dos edades que tenéis en casa, este recorrido encadena magia, movimiento y chocolate sin apenas coger el metro.",
+  "formas": [
+    {
+      "tipo": "plan",
+      "titulo": "Sábado 20 de diciembre: de la Plaza Mayor al Retiro y vuelta",
+      "pasos": [
+        {
+          "cuando": "10:00 h — Mañana",
+          "titulo": "Mercado de Navidad de la Plaza Mayor",
+          "texto": "El [mercado de la Plaza Mayor] abre a las 10:00 h y los sábados cierra a las 22:00 h, así que tenéis toda la mañana por delante. Paseáis entre las casetas de [adornos y artesanía], dejáis que cada niño elija un pequeño regalo simbólico y disfrutáis del ambiente sin las aglomeraciones del mediodía. Fuente: los40.com (25 nov 2026)."
+        },
+        {
+          "cuando": "11:30 h — Mañana",
+          "titulo": "Callejeo por los Austrias hasta Sol",
+          "texto": "Desde la Plaza Mayor, cinco minutos a pie llevan a la [Puerta del Sol] y al árbol y los [adornos luminosos] del Ayuntamiento. Los de 5 y 8 años van a querer fotografiarse con todo. Es el momento de decidir si paráis a ver el [belén municipal] si está en el entorno de Cibeles o Sol —confirma horario en navidadmadrid.com antes del día—."
+        },
+        {
+          "cuando": "13:30 h — Comida",
+          "titulo": "Bocadillo o menú en la zona de los Austrias",
+          "texto": "La calle Cava Baja y los alrededores de la Plaza Mayor tienen decenas de opciones para comer rápido y bien sin salir de la zona. Recomendable reservar con antelación si queréis sentaros tranquilos: el sábado 20 es uno de los fines de semana con más afluencia del año."
+        },
+        {
+          "cuando": "15:30 h — Tarde",
+          "titulo": "Parque del Retiro: Teatro de Títeres y paseo",
+          "texto": "El [Teatro de Títeres del Retiro] aparece en la programación navideña municipal (guiadelocio.es, 1 dic 2026) como uno de los cuatro espacios activos estas fechas. Comprobad la cartelera exacta del 20 en madrid.es, porque las funciones infantiles suelen ser a las 12:00 y 17:00 h. El Retiro está a 15 minutos a pie desde Sol o dos paradas de metro desde Tirso de Molina."
+        },
+        {
+          "cuando": "17:30 h — Tarde",
+          "titulo": "Pista de hielo (ubicación a confirmar)",
+          "texto": "Cada año Madrid instala [pistas de hielo] en varios puntos del centro —habitualmente en Fernán Gómez/CentroCentro o en el entorno del Paseo de Recoletos—. No hemos podido confirmar la ubicación exacta para 2026: consultad navidadmadrid.com o el perfil @navidadmadrid en Instagram. Si hay pista cerca del Retiro, encadena perfectamente con el Teatro de Títeres."
+        },
+        {
+          "cuando": "19:30 h — Cierre",
+          "titulo": "Chocolate con churros y luces de Gran Vía",
+          "texto": "Terminad el día en la [Chocolatería San Ginés] (Pasadizo de San Ginés, junto a la calle Arenal) o en cualquier churrerí­a del centro, antes de dar el paseo de luces por [Gran Vía] de regreso. Los niños se quedarán dormidos en el metro de camino a casa —garantizado."
+        }
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "El circuito del sábado: todo a pie o muy cerca",
+      "puntos": [
+        {
+          "n": "Mercado de Navidad — Plaza Mayor",
+          "lat": 40.4153,
+          "lon": -3.7074,
+          "cuando": "10:00–12:30 h",
+          "d": "Casetas de adornos y artesanía; sábados hasta las 22:00 h (los40.com, 25 nov 2026)."
+        },
+        {
+          "n": "Puerta del Sol",
+          "lat": 40.4168,
+          "lon": -3.7038,
+          "cuando": "12:30–13:00 h",
+          "d": "Árbol, luces y ambiente navideño en el kilómetro cero de Madrid."
+        },
+        {
+          "n": "Parque del Retiro — Teatro de Títeres",
+          "lat": 40.4153,
+          "lon": -3.6845,
+          "cuando": "15:30–17:00 h",
+          "d": "Espacio activo en la programación navideña municipal; confirma función del día 20 en madrid.es."
+        },
+        {
+          "n": "Estanque Grande del Retiro",
+          "lat": 40.4148,
+          "lon": -3.6860,
+          "cuando": "17:00–17:30 h",
+          "d": "Paseo junto al agua antes de buscar la pista de hielo más cercana."
+        },
+        {
+          "n": "Chocolatería San Ginés",
+          "lat": 40.4172,
+          "lon": -3.7085,
+          "cuando": "19:30 h",
+          "d": "Cierre clásico e imbatible: chocolate con churros a dos pasos de Gran Vía."
+        }
+      ]
+    },
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Las 10:05 h del sábado 20 y la [Plaza Mayor] ya huele a canela y pino. Los puestos del [mercado navideño] llevan activos desde el 27 de noviembre y este fin de semana están en su momento más vistoso: las casetas rebosan de [adornos artesanales], y el de 8 años ya negocia el precio de una bola de cristal como si llevara años regateando en mercados.",
+        "Después de cruzar el Arco de Cuchilleros y subir por la calle Mayor, la [Puerta del Sol] aparece envuelta en luces. El de 5 años quiere saber dónde vive exactamente el oso del escudo. Buena pregunta. Alguien tendrá que inventarse una respuesta convincente.",
+        "Por la tarde, el [Teatro de Títeres del Retiro] es el plato fuerte: función a las 17:00 h, butacas de madera, y ese silencio mágico que hacen los niños cuando el telón sube. Luego, si la [pista de hielo] está cerca —confirmad ubicación en navidadmadrid.com—, unos patines torpes son el broche perfecto antes del [chocolate con churros] de rigor en San Ginés, donde el día termina exactamente como debe terminar un sábado de diciembre en Madrid."
+      ]
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué función tiene el Teatro de Títeres del Retiro el día 20?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Dónde está la pista de hielo más cercana al Retiro en 2026?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Qué hacer si llueve ese sábado: plan B bajo techo?"
+    }
+  ],
+  "conecta": {
+    "tema": "Mercados de Navidad en Europa con niños",
+    "porque": "El mercado de la Plaza Mayor tiene más de 50 años de historia y comparte ADN con los grandes mercados centroeuropeos que inspiraron la tradición en España.",
+    "q": "¿Qué mercados navideños europeos merecen un viaje especial con niños?"
+  }
+}
+</json>

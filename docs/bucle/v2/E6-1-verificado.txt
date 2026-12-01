@@ -1,0 +1,157 @@
+I'll verify this chapter data by data. Let me launch multiple searches simultaneously.
+<json>
+{
+  "titulo": "La bomba, el juicio y el hombre que lo inventó todo",
+  "entradilla": "Nolan convierte la física cuántica en thriller de suspense y la audiencia de seguridad de 1954 en el juicio más tenso del cine reciente. Pero detrás de cada escena hay un hombre real cuya historia es todavía más perturbadora que la ficción.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "En 1942, el ejército de Estados Unidos buscaba a alguien capaz de hacer lo imposible: coordinar a los mejores físicos del mundo para construir un arma que nadie había construido antes. Eligieron a J. Robert Oppenheimer, un teórico brillante, excéntrico y con simpatías comunistas que levantaban sospechas en el FBI. Oppenheimer aceptó y se trasladó con su equipo a [Los Álamos], un laboratorio secreto en el desierto de Nuevo México, donde vivieron aislados del mundo durante años.",
+        "La película de Nolan arranca precisamente ahí: en ese encierro voluntario donde los mejores cerebros del siglo XX debatían física y ética a partes iguales. Algunos, como el húngaro Edward Teller, ya soñaban con algo aún más destructor —la [bomba de hidrógeno]—. Otros, como el danés Niels Bohr, advertían en voz baja que lo que estaban fabricando cambiaría la humanidad para siempre. Oppenheimer escuchaba todo, tomaba decisiones y seguía adelante.",
+        "El 16 de julio de 1945, en un paraje llamado [Trinity], en el desierto de Jornada del Muerto, detonaron 'The Gadget': el primer artefacto nuclear de la historia. La explosión liberó una potencia estimada oficialmente en torno a 21 kilotones. Oppenheimer recordó después, en una entrevista televisiva, que pensó en una frase del Bhagavad Gita: 'Ahora me he convertido en la Muerte, el destructor de mundos'. Semanas después, dos bombas caían sobre Hiroshima y Nagasaki.",
+        "Pero la película de Nolan no termina con la guerra. Su verdadero giro es el [proceso de seguridad de 1954], cuando el gobierno de Eisenhower, instigado por Lewis Strauss —jefe de la Comisión de Energía Atómica—, abrió una audiencia para retirarle a Oppenheimer su acreditación de seguridad. Las acusaciones mezclaban espionaje, lealtades dudosas y una vieja historia con una mujer comunista. En la película, esta audiencia se narra desde dos puntos de vista: el del propio Oppenheimer (en blanco y negro subjetivo) y el de Strauss (en color). La trampa narrativa es brillante: no sabes de quién te fías hasta casi el final.",
+        "Lo que separa la película del documental es el pulso emocional. Nolan comprime, dramatiza y reorganiza el tiempo. La escena de la [manzana envenenada] —donde un joven Oppenheimer casi mata a su tutor en Cambridge— es recogida en la biografía 'American Prometheus', pero el nieto de Oppenheimer ha cuestionado su exactitud. El personaje de [Cillian Murphy] lleva el peso de un hombre que creó algo que no podía destruir y que luego fue destruido por aquello que creó."
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "De físico curioso a símbolo de la era nuclear",
+      "hitos": [
+        {
+          "a": "1927",
+          "t": "Göttingen, el joven genio",
+          "d": "Oppenheimer obtiene su doctorado en física teórica en Göttingen con 22 años, bajo la supervisión de Max Born. Entra en contacto con la mecánica cuántica recién nacida."
+        },
+        {
+          "a": "1942",
+          "t": "El Proyecto Manhattan arranca",
+          "d": "El ejército le nombra director científico del laboratorio secreto de Los Álamos. El proyecto llegó a emplear a cientos de miles de personas en su momento álgido."
+        },
+        {
+          "a": "16 julio 1945",
+          "t": "Prueba Trinity",
+          "d": "Primera detonación nuclear de la historia en el desierto de Nuevo México. Oppenheimer elige el nombre inspirado en los sonetos de John Donne."
+        },
+        {
+          "a": "Agosto 1945",
+          "t": "Hiroshima y Nagasaki",
+          "d": "Dos bombas caen sobre Japón. Oppenheimer, ya famoso, empieza a cuestionar en público el uso militar de la energía nuclear."
+        },
+        {
+          "a": "1954",
+          "t": "La audiencia que lo destruyó",
+          "d": "El gobierno le retira la acreditación de seguridad tras un proceso orquestado por Lewis Strauss. No fue condenado penalmente, pero su carrera quedó liquidada."
+        },
+        {
+          "a": "1963",
+          "t": "El Premio Fermi: la rehabilitación a medias",
+          "d": "Kennedy y luego Johnson le conceden el Premio Fermi como gesto de reparación simbólica. Oppenheimer lo acepta en silencio."
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Lo que pasó de verdad",
+        "sub": "Historia documentada en 'American Prometheus' (Bird & Sherwin, Pulitzer 2005)"
+      },
+      "b": {
+        "titulo": "Lo que cuenta Nolan",
+        "sub": "Película 'Oppenheimer' (2023), guion del propio Christopher Nolan"
+      },
+      "filas": [
+        {
+          "k": "Estructura temporal",
+          "a": "Cronología lineal de una vida: infancia, formación, guerra, caída.",
+          "b": "Tres líneas temporales entrelazadas y no lineales; el espectador reconstruye el puzzle."
+        },
+        {
+          "k": "La audiencia de 1954",
+          "a": "Proceso administrativo de semanas con decenas de testimonios.",
+          "b": "Hilo dramático central; narrado en blanco y negro desde el punto de vista de Oppenheimer."
+        },
+        {
+          "k": "Lewis Strauss",
+          "a": "Figura histórica real, rival político y personal de Oppenheimer.",
+          "b": "Antagonista explícito; su propia audiencia en el Senado funciona como contrapunto (en color)."
+        },
+        {
+          "k": "La escena de la manzana envenenada",
+          "a": "Recogida en la biografía, pero el nieto de Oppenheimer ha cuestionado su exactitud.",
+          "b": "Aparece al principio como metáfora de la culpa y la autodestrucción del protagonista."
+        },
+        {
+          "k": "Las bombas sobre Japón",
+          "a": "Decisión política de Truman; Oppenheimer no ordenó los bombardeos.",
+          "b": "No se muestran las bombas cayendo; solo la reacción de Oppenheimer ante el éxito y el horror."
+        },
+        {
+          "k": "La cita del Bhagavad Gita",
+          "a": "Pronunciada en una entrevista televisiva, no en el momento del test.",
+          "b": "Integrada en la escena del test Trinity como pensamiento interior del personaje."
+        }
+      ],
+      "puente": "Ambas versiones coinciden en lo esencial: un hombre brillante que creó la mayor arma de la historia y fue luego triturado por el mismo sistema que se la pidió."
+    },
+    {
+      "tipo": "red",
+      "titulo": "El universo humano de Oppenheimer",
+      "centro": "J. Robert Oppenheimer",
+      "nodos": [
+        {"id": "opp", "n": "Oppenheimer", "t": "protagonista"},
+        {"id": "grv", "n": "General Groves", "t": "militar"},
+        {"id": "str", "n": "Lewis Strauss", "t": "antagonista"},
+        {"id": "tel", "n": "Edward Teller", "t": "científico"},
+        {"id": "boh", "n": "Niels Bohr", "t": "científico"},
+        {"id": "tri", "n": "Trinity (1945)", "t": "evento"},
+        {"id": "audi", "n": "Audiencia 1954", "t": "evento"},
+        {"id": "kit", "n": "Kitty Oppenheimer", "t": "personaje"},
+        {"id": "pro", "n": "American Prometheus", "t": "fuente"}
+      ],
+      "enlaces": [
+        {"a": "opp", "b": "grv", "tipo": "amplia", "porque": "Colaboración obligada, tensión constante"},
+        {"a": "opp", "b": "str", "tipo": "contradice", "porque": "Rivalidad que destruye la carrera"},
+        {"a": "opp", "b": "tel", "tipo": "contradice", "porque": "Visiones opuestas sobre la bomba H"},
+        {"a": "opp", "b": "boh", "tipo": "amplia", "porque": "Mentor intelectual y ético"},
+        {"a": "opp", "b": "tri", "tipo": "consecuencia", "porque": "Dirige la primera detonación"},
+        {"a": "str", "b": "audi", "tipo": "explica", "porque": "Strauss orquesta el proceso"},
+        {"a": "opp", "b": "audi", "tipo": "consecuencia", "porque": "Pierde acreditación y reputación"},
+        {"a": "opp", "b": "kit", "tipo": "amplia", "porque": "Su mujer, clave en su resistencia"},
+        {"a": "pro", "b": "opp", "tipo": "ejemplo", "porque": "Biografía base del guion de Nolan"}
+      ]
+    }
+  ],
+  "puertas": [
+    {"tipo": "profundiza", "q": "¿Qué acusaciones concretas se hicieron contra Oppenheimer en la audiencia de 1954?"},
+    {"tipo": "contrasta", "q": "¿Cómo muestra Nolan la culpa moral de Oppenheimer frente a la historia real?"},
+    {"tipo": "relaciona", "q": "¿Qué debate sobre la bomba H enfrentó a Oppenheimer con Edward Teller?"}
+  ],
+  "conecta": {
+    "tema": "El Proyecto Manhattan y la carrera nuclear de la Guerra Fría",
+    "porque": "La audiencia de 1954 no fue solo una venganza personal: fue el primer gran episodio de la paranoia nuclear que moldearía las siguientes cuatro décadas.",
+    "q": "¿Cómo pasó el mundo de Trinity en 1945 al equilibrio del terror de la Guerra Fría?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Edad en el doctorado: '23 años' → '22 años' (Oppenheimer nació en 1904, se doctoró en mayo de 1927, aún no había cumplido 23)",
+      "Kilotones Trinity: '18,6 kilotones' eliminado como cifra definitiva; era la estimación radioquímica de 1945. La cifra oficial del DOE es 21 kilotones; estudios posteriores dan entre 22 y 25 kt. Se reformula como 'estimada oficialmente en torno a 21 kilotones'",
+      "Año de la entrevista Bhagavad Gita: se elimina '1965' por no poder confirmarse con las búsquedas disponibles; se reformula como 'en una entrevista televisiva'",
+      "130.000 personas en el Proyecto Manhattan: cifra no confirmada con las búsquedas disponibles; reformulado como 'cientos de miles de personas'"
+    ],
+    "quitados": [
+      "'en una entrevista de 1965': el año exacto de la entrevista no pudo confirmarse con las búsquedas realizadas; se mantiene la referencia genérica a 'entrevista televisiva'",
+      "'Más de 130.000 personas': cifra no verificable con las búsquedas disponibles; sustituida por formulación sin cifra concreta"
+    ],
+    "fuentes": [
+      "https://es-academic.com/dic.nsf/eswiki/623786",
+      "https://www.grunge.com/1142865/why-j-robert-oppenheimer-leaving-cambridge-was-the-best-thing-that-could-happen-for-him",
+      "https://www.sub.uni-goettingen.de/en/news/details/robert-oppenheimer-promotionsakte-im-bestand-des-universitaetsarchivs-goettingen",
+      "https://www.uni-goettingen.de/de/54088.html?id=7164",
+      "https://lkn-law.com/2026/10/26/trinity-test-16-july-1945",
+      "https://ourearthshistory.com/americas/contemporary/trinity-july-16-1945-groves-memo-july-18-frus-fifteen-to-twenty-thousand-tons",
+      "https://en.wikipedia.org/wiki/The_Gadget"
+    ]
+  }
+}
+</json>

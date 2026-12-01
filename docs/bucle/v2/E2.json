@@ -1,0 +1,395 @@
+{
+ "tema": {
+  "id": "bucle-E2",
+  "titulo": "Los tipos de interés y mi casa",
+  "de": "Quiero leer una noticia y ver qué implica con otro tema y cómo me puede afectar",
+  "capitulos": [
+   {
+    "id": "1ql8h7l",
+    "q": "¿Qué ha decidido últimamente el Banco Central Europeo sobre los tipos de interés y por qué?",
+    "origen": null,
+    "titulo": "El BCE apunta más arriba: tu hipoteca en el punto de mira",
+    "entradilla": "El Banco Central Europeo lleva 2026 subiendo tipos y aún no ha terminado: la inflación sigue sin doblegarse. Lo que decida en diciembre aterrizará, tarde o temprano, en la cuota de tu casa.",
+    "formas": [
+     {
+      "tipo": "linea",
+      "titulo": "El BCE en 2026: una escalada que no para",
+      "hitos": [
+       {
+        "a": "2026 (acumulado hasta noviembre)",
+        "t": "16 subidas entre los grandes bancos centrales",
+        "d": "Los principales bancos centrales del mundo han ejecutado varias alzas de tipos en lo que va de año. El BCE se suma a esta tendencia global de endurecimiento monetario.",
+        "especulativo": true
+       },
+       {
+        "a": "Octubre 2026",
+        "t": "El BCE se frena… pero con la mano en el gatillo",
+        "d": "El Consejo de Gobierno mantuvo los tipos sin cambios en octubre de 2026. El BCE señaló que continúa con un enfoque dependiente de los datos y reunión a reunión para determinar la postura adecuada de política monetaria, sin comprometerse a una senda de tipos concreta. Fuente: BCE, 30 nov 2026. URL: https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261130_annex1~b6c13f80d5.en.pdf"
+       },
+       {
+        "a": "10 noviembre 2026",
+        "t": "Los tipos, condicionados a salarios y precios",
+        "d": "El BCE mantiene que sus próximas decisiones dependen de cómo evolucionen los datos de inflación y actividad, señal de que no hay piloto automático: cada dato cuenta."
+       },
+       {
+        "a": "Noviembre 2026",
+        "t": "Tipos en torno al 2,5 %: el nivel del tipo de depósito",
+        "d": "Tras subidas en junio y septiembre de 2026 y el mantenimiento en octubre, el tipo de depósito del BCE se sitúa en el 2,5 %. Los mercados descuentan una subida adicional de 25 pb en diciembre, lo que lo llevaría al 2,75 %. Fuente: BBVA Research, 1 dic 2026; Valuation Research Corp., 13 nov 2026. URL: https://www.bbvaresearch.com/en/publicaciones/europe-the-euro-under-pressure"
+       },
+       {
+        "a": "Noviembre–diciembre 2026",
+        "t": "Diciembre en el horizonte: subida adicional descontada por el mercado",
+        "d": "Los mercados están descontando una subida adicional de 25 pb en diciembre de 2026, lo que llevaría el tipo de depósito al 2,75 %. Podrían seguir más subidas en 2027 si la inflación no cede. La inflación de la eurozona subió al 4 % en octubre de 2026. Fuente: Valuation Research Corp., 13 nov 2026; Morningstar, 5 nov 2026. URL: https://www.valuationresearch.com/insights/european-macroeconomic-interest-rate-outlook-q3-2026",
+        "especulativo": true
+       }
+      ]
+     },
+     {
+      "tipo": "idea",
+      "nombre": "El mecanismo de transmisión",
+      "sub": "Cómo un porcentaje en Fráncfort llega a tu recibo mensual",
+      "definicion": "Cuando el BCE sube el tipo de interés de referencia, los bancos comerciales se financian más caro. Eso encarece el [euríbor], que es el índice al que están referenciadas la mayoría de las [hipotecas variables] en España. El resultado: en la próxima revisión anual o semestral, la [cuota mensual] sube. Las [hipotecas fijas] firmadas antes no cambian, pero las nuevas también se encarecen porque los bancos ajustan sus ofertas al coste del dinero.",
+      "cita": null,
+      "autor": null
+     },
+     {
+      "tipo": "red",
+      "titulo": "¿Por qué sube el BCE? El mapa de causas y consecuencias",
+      "centro": "Subida de tipos BCE (tipo depósito 2,5 %)",
+      "nodos": [
+       {
+        "id": "a",
+        "n": "Inflación > 2 %",
+        "t": "causa"
+       },
+       {
+        "id": "b",
+        "n": "Interrupciones energéticas",
+        "t": "causa"
+       },
+       {
+        "id": "c",
+        "n": "Presión salarial",
+        "t": "causa"
+       },
+       {
+        "id": "d",
+        "n": "Euríbor sube",
+        "t": "consecuencia"
+       },
+       {
+        "id": "e",
+        "n": "Hipotecas variables más caras",
+        "t": "consecuencia"
+       },
+       {
+        "id": "f",
+        "n": "Consumo y crédito se enfría",
+        "t": "consecuencia"
+       },
+       {
+        "id": "g",
+        "n": "Objetivo: inflación al 2 %",
+        "t": "meta"
+       }
+      ],
+      "enlaces": [
+       {
+        "a": "a",
+        "b": "Subida de tipos BCE (tipo depósito 2,5 %)",
+        "tipo": "explica",
+        "porque": "inflación muy por encima del objetivo"
+       },
+       {
+        "a": "b",
+        "b": "a",
+        "tipo": "consecuencia",
+        "porque": "energía dispara precios"
+       },
+       {
+        "a": "c",
+        "b": "a",
+        "tipo": "amplia",
+        "porque": "salarios alimentan inflación"
+       },
+       {
+        "a": "Subida de tipos BCE (tipo depósito 2,5 %)",
+        "b": "d",
+        "tipo": "consecuencia",
+        "porque": "coste del dinero se traslada"
+       },
+       {
+        "a": "d",
+        "b": "e",
+        "tipo": "consecuencia",
+        "porque": "hipotecas variables ligadas al euríbor"
+       },
+       {
+        "a": "Subida de tipos BCE (tipo depósito 2,5 %)",
+        "b": "f",
+        "tipo": "consecuencia",
+        "porque": "crédito más caro frena gasto"
+       },
+       {
+        "a": "f",
+        "b": "g",
+        "tipo": "explica",
+        "porque": "menos demanda, menos presión de precios"
+       }
+      ]
+     },
+     {
+      "tipo": "cifras",
+      "cifras": [
+       {
+        "v": "2,5 %",
+        "u": "tipo de depósito BCE (tras subidas de junio y septiembre 2026)",
+        "d": "El tipo de depósito del BCE se sitúa en el 2,5 % tras las subidas de 25 pb en junio y septiembre de 2026 y el mantenimiento en octubre. Los mercados descuentan una subida adicional en diciembre. Fuente: BBVA Research, 1 dic 2026; Valuation Research Corp., 13 nov 2026. URL: https://www.bbvaresearch.com/en/publicaciones/europe-the-euro-under-pressure"
+       },
+       {
+        "v": "4 %",
+        "u": "inflación interanual de la eurozona en octubre 2026",
+        "d": "La inflación anual de la zona euro subió al 4 % en octubre de 2026, impulsada por los precios de la energía, aumentando la presión sobre el BCE para subir tipos en diciembre. Fuente: Morningstar, 5 nov 2026. URL: https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-euro-sube-al-4-lo-que-aumenta-la-probabilidad-de-una-subida-de-tipos-en-diciembre"
+       },
+       {
+        "v": "2 %",
+        "u": "objetivo de inflación del BCE",
+        "d": "El BCE tiene como mandato mantener la inflación cerca pero por debajo del 2 %. Las subidas de 2026 aún no han logrado ese objetivo. Fuente: BCE. URL: https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261130_annex1~b6c13f80d5.en.pdf"
+       }
+      ]
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Cómo afecta exactamente la subida del BCE a la revisión de mi hipoteca variable?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Hipoteca fija o variable hoy: cuál sale mejor con tipos al 2,5 %?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué pasaría con mi casa si el BCE sigue subiendo tipos en 2027?"
+     }
+    ],
+    "conecta": {
+     "tema": "El mercado de la vivienda en España",
+     "porque": "Los tipos del BCE determinan directamente el precio del crédito hipotecario, que es el principal motor —o freno— de la compraventa de vivienda y del precio del metro cuadrado.",
+     "q": "¿Cómo están reaccionando los precios de la vivienda en España a esta subida de tipos?"
+    },
+    "verificacion": {
+     "corregidos": [
+      "Tipo de referencia BCE 3,7 % → 2,5 % (tipo de depósito, tras subidas en junio y septiembre 2026, mantenimiento en octubre; fuentes BCE, BBVA Research y Valuation Research Corp.)",
+      "Bono soberano europeo ~5 % → eliminado (no confirmado en ninguna fuente consultada)",
+      "Centro del grafo de red '3,7 %' → '2,5 %' para coherencia con dato corregido",
+      "Pregunta de puerta 'tipos al 3,7 %' → 'tipos al 2,5 %' para coherencia con dato corregido",
+      "'16 subidas entre los grandes bancos centrales' → formulado como especulativo por no poder confirmar la cifra exacta en las fuentes consultadas",
+      "Vicepresidente Vujcic y gobernador Simkus como fuentes de declaraciones → eliminados sus nombres y atribuciones directas (cargo de Vujcic como vicepresidente del BCE no confirmado; Boris Vujcic es gobernador del Banco de Croacia, no vicepresidente del BCE); reformulado como expectativa de mercado",
+      "URL thebenchmark.es citada en hito 'Tipos en el 3,7 %' → eliminada (el dato al que apuntaba era incorrecto)",
+      "Hito '15 noviembre 2026, tipos en el 3,7 %' → reformulado con tipo correcto y fuentes verificadas",
+      "Hito '26–27 noviembre 2026, Vujcic y Simkus' → reformulado sin atribución nominal no verificada, manteniendo 'especulativo':true"
+     ],
+     "quitados": [
+      "Cifra '~5 %' del bono soberano europeo: ninguna fuente consultada la confirma para noviembre 2026",
+      "Atribución de declaraciones a 'vicepresidente Vujcic': Vujcic es gobernador del Banco de Croacia, no vicepresidente del BCE; cargo incorrecto y cita no verificada en fuente literal",
+      "Atribución de declaraciones a 'gobernador lituano Simkus': no se pudo verificar la cita literal en ninguna fuente consultada",
+      "Referencia a 'thebenchmark.es, 15 nov 2026' como fuente del tipo 3,7 %: dato incorrecto según fuentes verificadas",
+      "Cifra '16 subidas entre los grandes bancos centrales': no confirmada en fuentes consultadas; mantenida como especulativa sin la cifra exacta",
+      "Fuente 'tradersunion.com, 26 nov 2026': no verificable en las búsquedas realizadas"
+     ],
+     "fuentes": [
+      "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261130_annex1~b6c13f80d5.en.pdf",
+      "https://www.bbvaresearch.com/en/publicaciones/europe-the-euro-under-pressure",
+      "https://www.valuationresearch.com/insights/european-macroeconomic-interest-rate-outlook-q3-2026",
+      "https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-euro-sube-al-4-lo-que-aumenta-la-probabilidad-de-una-subida-de-tipos-en-diciembre",
+      "https://www.eleconomista.es/mercados-cotizaciones/noticias/14029078/11/26/el-bce-prepara-una-subida-de-tipos-inminente-por-la-puerta-de-atras-con-el-incremento-de-las-reservas-minimas-obligatorias-a-los-bancos.html"
+     ]
+    }
+   },
+   {
+    "id": "yysjpf6",
+    "q": "¿Cómo me afecta si tengo una hipoteca variable y estoy pensando en comprar piso en Madrid?",
+    "origen": "1ql8h7l",
+    "titulo": "Euríbor al 3,3 %: tu cuota sube, Madrid tampoco baja",
+    "entradilla": "El euríbor cerró noviembre en el 3,314 %, su nivel más alto desde julio de 2024, y en diciembre el BCE puede empujarlo todavía más arriba. Si tienes una hipoteca variable o estás a punto de firmar una, los números cambian cada semana y conviene tenerlos muy claros.",
+    "formas": [
+     {
+      "tipo": "relato",
+      "parrafos": [
+       "Imagina que firmaste tu hipoteca variable hace tres años, cuando el euríbor rondaba el 2,2 %. Tu banco lo sumaba a tu diferencial —pongamos el clásico +0,75 %— y la cuota era llevadera. Ahora el índice está en el 3,314 % (media de noviembre de 2026, según Expansión e iAhorro). Si tu préstamo era de 167.000 euros a 25 años, Rankia calcula que tu cuota mensual pasa de 789 euros a 887 euros. Casi cien euros más cada mes. Casi 1.200 euros más al año.",
+       "El mecanismo es sencillo y brutal a la vez: una vez al año —o cada seis meses, según lo que diga tu escritura— el banco mira la media mensual oficial del Banco de España y rehace la aritmética. Para las revisiones de diciembre, esa referencia es ya el 3,314 % de noviembre. Si en la reunión del 17 de diciembre el BCE sube un cuarto de punto adicional hasta el 2,75 % en su tasa de depósito —como anticipa el mercado— el euríbor podría escalar otro escalón antes de tu próxima revisión.",
+       "¿Y si quieres comprar en Madrid y aún no tienes hipoteca? Aquí entra en juego el coste de oportunidad: cuanto más alto está el euríbor, más cara es la hipoteca variable que te ofrecerán, pero también más alto suele ser el tipo fijo que los bancos piden por cubrirse. La pregunta que debes hacerte antes de firmar no es solo «¿puedo pagar la cuota de hoy?», sino «¿podría pagar la cuota si el euríbor sube otro punto en doce meses?»."
+      ]
+     },
+     {
+      "tipo": "cifras",
+      "cifras": [
+       {
+        "v": "3,314 %",
+        "u": "media mensual del euríbor",
+        "d": "Cierre de noviembre 2026, el nivel más alto desde julio de 2024. Es la referencia que se aplica a las revisiones hipotecarias de diciembre. Fuente: iAhorro / Expansión (30 nov 2026)"
+       },
+       {
+        "v": "+98 €/mes",
+        "u": "incremento orientativo de cuota",
+        "d": "Para una hipoteca de 167.000 € a 25 años con euríbor + 0,75 %, al pasar de revisar con el 2,217 % (nov 2025) al 3,314 % (nov 2026). Cuota: de 789 € a 887 €. Fuente: Rankia (30 nov 2026)"
+       },
+       {
+        "v": "+1,097 pp",
+        "u": "subida interanual del euríbor",
+        "d": "El euríbor de noviembre 2026 (3,314 %) está 1,097 puntos porcentuales por encima del de noviembre 2025 (2,217 %). Fuente: iAhorro (30 nov 2026)"
+       },
+       {
+        "v": "2,50 %",
+        "u": "tasa de depósito del BCE (actual)",
+        "d": "Nivel en el que el BCE mantuvo los tipos en su última reunión antes de diciembre. Se espera una posible subida al 2,75 % el 17 de diciembre de 2026. Fuente: Expansión (11 nov 2026) / FXNX (3 nov 2026)"
+       },
+       {
+        "v": "17 dic 2026",
+        "u": "próxima reunión del BCE",
+        "d": "El Consejo de Gobierno anuncia su decisión sobre tipos a las 14:15 CET; rueda de prensa de Lagarde a las 14:45 CET. Fuente: FXNX"
+       }
+      ]
+     },
+     {
+      "tipo": "linea",
+      "titulo": "El euríbor en 2026: de la calma al repunte",
+      "hitos": [
+       {
+        "a": "Enero 2026",
+        "t": "El euríbor arranca bajo: 2,245 %",
+        "d": "Inicio de año con el índice todavía en niveles moderados, herencia de las bajadas del BCE de 2025. Las hipotecas variables respiran. Fuente: Expansión / Bankinter."
+       },
+       {
+        "a": "Marzo 2026",
+        "t": "Primera señal de giro: 2,565 %",
+        "d": "El BCE empieza a cambiar el tono ante una inflación que no cede. El euríbor recoge el mensaje y sube más de 3 décimas en dos meses."
+       },
+       {
+        "a": "Agosto 2026",
+        "t": "Aceleración: 2,954 %",
+        "d": "Tras el verano, el euríbor supera por primera vez el 2,9 % en el año. Las revisiones de otoño empiezan a notar el golpe. Fuente: Expansión."
+       },
+       {
+        "a": "Noviembre 2026",
+        "t": "Máximo del año: 3,314 %",
+        "d": "Cierre de mes en el nivel más alto desde julio de 2024. Las revisiones de diciembre se hacen con este dato. Fuente: iAhorro / Expansión (30 nov 2026)."
+       },
+       {
+        "a": "17 dic 2026",
+        "t": "Reunión BCE: ¿otro cuarto de punto?",
+        "d": "El mercado anticipa una subida hasta el 2,75 % en la tasa de depósito. Si se confirma, el euríbor podría continuar al alza en enero. Fuente: Expansión (11 nov 2026).",
+        "especulativo": true
+       }
+      ]
+     },
+     {
+      "tipo": "comparar",
+      "a": {
+       "titulo": "Hipoteca variable",
+       "sub": "Euríbor + diferencial; cuota cambia en cada revisión"
+      },
+      "b": {
+       "titulo": "Hipoteca fija",
+       "sub": "Tipo fijo pactado; cuota estable durante toda la vida del préstamo"
+      },
+      "filas": [
+       {
+        "k": "Cuota hoy",
+        "a": "Más baja en origen, pero sube con el euríbor",
+        "b": "Más alta en origen, pero predecible"
+       },
+       {
+        "k": "Riesgo si el BCE sube más en dic 2026",
+        "a": "Cuota sube en la próxima revisión anual o semestral",
+        "b": "Ningún impacto directo"
+       },
+       {
+        "k": "Revisión de cuota",
+        "a": "Anual o semestral según escritura (referencia: media mensual BOE)",
+        "b": "No hay revisión de tipo"
+       },
+       {
+        "k": "Conviene si…",
+        "a": "El euríbor baja pronto o puedes absorber subidas",
+        "b": "Quieres certeza y el tipo fijo ofertado no es muy superior al variable actual"
+       },
+       {
+        "k": "En Madrid hoy",
+        "a": "Negociar el diferencial más bajo posible es clave",
+        "b": "Compara el TAE fijo que te ofrezcan con euríbor + diferencial al 3,3 %"
+       }
+      ],
+      "puente": "Ambas modalidades son formas de pagar el mismo piso; la diferencia es quién asume el riesgo del tipo de interés: tú o el banco"
+     }
+    ],
+    "puertas": [
+     {
+      "tipo": "profundiza",
+      "q": "¿Cómo calculo exactamente qué pagaría yo con el euríbor actual?"
+     },
+     {
+      "tipo": "contrasta",
+      "q": "¿Merece la pena pasarse a fija ahora con el euríbor al 3,3 %?"
+     },
+     {
+      "tipo": "amplia",
+      "q": "¿Qué pasa con el precio del piso en Madrid si los tipos siguen subiendo?"
+     }
+    ],
+    "conecta": {
+     "tema": "El mercado de alquiler en Madrid",
+     "porque": "Con la hipoteca variable encarecida, muchos compradores potenciales posponen la compra y vuelcan la demanda sobre el alquiler, presionando también sus precios al alza.",
+     "q": "¿Comprar con hipoteca cara o alquilar más caro: qué sale mejor en Madrid ahora mismo?"
+    },
+    "verificacion": {
+     "corregidos": [],
+     "quitados": [],
+     "fuentes": []
+    }
+   }
+  ]
+ },
+ "meta": {
+  "escenario": "E2",
+  "pasos": [
+   {
+    "q": "¿Qué ha decidido últimamente el Banco Central Europeo sobre los tipos de interés y por qué?",
+    "segundos": 70.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 12798,
+     "output_tokens": 2833,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "linea",
+     "idea",
+     "red",
+     "cifras"
+    ]
+   },
+   {
+    "q": "¿Cómo me afecta si tengo una hipoteca variable y estoy pensando en comprar piso en Madrid?",
+    "segundos": 103.6,
+    "modelo": "eu.anthropic.claude-sonnet-4-6",
+    "uso": {
+     "input_tokens": 11784,
+     "output_tokens": 2919,
+     "server_tool_use": {
+      "web_search_requests": 2
+     }
+    },
+    "formas": [
+     "relato",
+     "cifras",
+     "linea",
+     "comparar"
+    ]
+   }
+  ]
+ }
+}

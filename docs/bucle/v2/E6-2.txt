@@ -1,0 +1,126 @@
+<json>
+{
+  "titulo": "Cuatro pantallas para seguir mirando a Oppenheimer",
+  "entradilla": "Nolan te dejó con ganas de más: hay documentales que van más lejos que la ficción, con caras reales y archivos desclasificados. Aquí están los que de verdad merece la pena ver.",
+  "formas": [
+    {
+      "tipo": "ficha",
+      "fichas": [
+        {
+          "tipo": "Documental · 1981",
+          "titulo": "The Day After Trinity",
+          "quien": "Dir. Jon Else · Premio Oscar al mejor documental",
+          "texto": "El punto de partida obligatorio. Entrevistas con gente que estuvo allí —colegas de Los Álamos, familiares— e imágenes de archivo de la época. Lo que hace único a este documental es que captura el arrepentimiento en voz propia: Oppenheimer en sus últimos años, envejecido y lúcido. Disponible en Prime Video. Fuente: primevideo.com · moviewiser.com"
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "Oppenheimer: el dilema de la bomba atómica (To End All War: Oppenheimer & the Atomic Bomb)",
+          "quien": "Dir. Christopher Cassel · 87 min · Movistar Plus+",
+          "texto": "El complemento más directo a la película de Nolan: el propio director aparece como testimonio, junto a físicos cuánticos, historiadores, analistas militares y supervivientes de Hiroshima y Nagasaki. Ágil, sin academicismo, pensado para quien acaba de salir del cine con preguntas. Fuente: elconfidencial.com"
+        },
+        {
+          "tipo": "Documental · 2023",
+          "titulo": "Oppenheimer After Trinity",
+          "quien": "Con el nieto de Oppenheimer · Documentos desclasificados",
+          "texto": "Explora qué pasó después del 16 de julio de 1945: la carga moral, el juicio de seguridad de 1954 y el impacto global que todavía se debate. Incluye testimonios del nieto del físico y material de archivo rarísimo. Una mirada íntima a la parte que Nolan apenas rozó. Fuente: themoviedb.org"
+        },
+        {
+          "tipo": "Documental · emitido en RTVE",
+          "titulo": "El auténtico Oppenheimer",
+          "quien": "Dir. Poorabi Gaekwad · RTVE Play",
+          "texto": "Recorre el arco completo del hombre: del científico ambicioso al ser atormentado por los remordimientos. Incluye el momento en que, en 1965, recordó ante las cámaras de la NBC la frase del Bhagavad Gita: 'Ahora me he convertido en la Muerte, destructora de mundos'. Gratuito en RTVE Play. Fuente: rtve.es"
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "Del laboratorio a la pantalla: cómo el mundo fue procesando a Oppenheimer",
+      "hitos": [
+        {
+          "a": "1965",
+          "t": "La decisión de lanzar la bomba (NBC)",
+          "d": "Oppenheimer, enfermo y anciano, recita en televisión la frase del Bhagavad Gita. Es la primera vez que el mundo lo ve cargar con el peso en directo."
+        },
+        {
+          "a": "1981",
+          "t": "The Day After Trinity",
+          "d": "El documental de Jon Else recoge el testimonio de quienes estuvieron en Los Álamos. Gana el Oscar y se convierte en la referencia durante décadas."
+        },
+        {
+          "a": "1995",
+          "t": "Trinity and Beyond",
+          "d": "Imágenes militares desclasificadas de pruebas nucleares, algunas nunca vistas antes. El horror sin dramatización: solo las explosiones reales."
+        },
+        {
+          "a": "2023",
+          "t": "To End All War / Oppenheimer After Trinity",
+          "d": "El año de la película de Nolan dispara una oleada de documentales. Dos destacan: uno con Nolan como testimonio, otro con el nieto del físico y archivos desclasificados recientes."
+        },
+        {
+          "a": "2025",
+          "t": "El Proyecto Manhattan (Prime Video)",
+          "d": "Producción más reciente, 47 minutos, que sitúa a Oppenheimer en el contexto militar y político más amplio del Proyecto. Disponible en streaming."
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "The Day After Trinity (1981)",
+        "sub": "El testimonio humano, en primera persona"
+      },
+      "b": {
+        "titulo": "To End All War (2023)",
+        "sub": "El análisis contextualizado, con Nolan incluido"
+      },
+      "filas": [
+        {
+          "k": "Perspectiva",
+          "a": "Voces de quienes vivieron Los Álamos; el peso de la memoria",
+          "b": "Historiadores, físicos, víctimas y el propio director de la película"
+        },
+        {
+          "k": "Tono",
+          "a": "Íntimo, lento, casi elegíaco",
+          "b": "Ágil, contemporáneo, pensado para el espectador de Nolan"
+        },
+        {
+          "k": "Qué añade a la peli",
+          "a": "El arrepentimiento real; caras reales del juicio de 1954",
+          "b": "El contexto moral y político que la ficción comprime en escenas"
+        },
+        {
+          "k": "Dónde verlo",
+          "a": "Prime Video (confirmado en primevideo.com)",
+          "b": "Movistar Plus+ (confirmado en elconfidencial.com)"
+        },
+        {
+          "k": "Duración",
+          "a": "~80 min",
+          "b": "87 min"
+        }
+      ],
+      "puente": "Los dos giran en torno a la misma pregunta: ¿puede un hombre ser al mismo tiempo el mayor genio y el mayor destructor de su época?"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Qué dijo Oppenheimer realmente en el juicio de seguridad de 1954?"
+    },
+    {
+      "tipo": "relaciona",
+      "q": "¿Quiénes más del equipo de Los Álamos se arrepintieron públicamente?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué pasó con la carrera nuclear tras la muerte de Oppenheimer en 1967?"
+    }
+  ],
+  "conecta": {
+    "tema": "La Guerra Fría y la carrera nuclear soviético-americana",
+    "porque": "Oppenheimer no creó solo una bomba: creó el tablero de juego en el que el mundo vivió con miedo durante cuarenta años.",
+    "q": "¿Cómo respondió la URSS al Proyecto Manhattan y qué papel jugaron los espías dentro de Los Álamos?"
+  }
+}
+</json>

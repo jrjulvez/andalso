@@ -1,0 +1,88 @@
+I'll search for the key claims in this article to verify them.
+<json>
+{
+  "titulo": "Tres formas de desnudar un grano de café",
+  "entradilla": "Antes de llegar a tu taza, cada grano de café pasa por una operación quirúrgica que decide si sabrá a limón y jazmín, a arándanos fermentados o a caramelo y melocotón. El proceso no es un detalle técnico: es el alma de lo que bebes.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Todo empieza en la misma baya roja. La [cereza de café] tiene capas: piel exterior, pulpa jugosa, una capa pegajosa llamada [mucílago] y, dentro, el grano. Lo que el productor decida hacer con esas capas antes de secar el grano lo cambiará todo.",
+        "En el [proceso lavado] —el más habitual en América Central y África Oriental— la piel y la pulpa se retiran a máquina poco después de la cosecha. Luego los granos se fermentan en agua para disolver el mucílago, se lavan a fondo y se tienden al sol ya limpios. El resultado es un café quirúrgicamente claro: acidez brillante, notas cítricas y florales, cuerpo ligero. Lo que notas en taza es el grano en estado puro, sin interferencias de la fruta.",
+        "El [proceso natural] es el método más antiguo: las cerezas enteras, sin tocar, se tienden al sol durante semanas. El grano duerme dentro de la fruta mientras fermenta a su alrededor. Cuando al fin se pela, ha absorbido azúcares y compuestos aromáticos de la pulpa. El sabor resultante es audaz, casi escandaloso: bayas, fruta tropical, una punta de vino o mermelada. El cuerpo es denso, la acidez más suave. El riesgo es la inconsistencia: una cereza mal secada puede echar a perder un lote.",
+        "Entre medias vive el [proceso honey]. Se retira la piel exterior, pero se deja el mucílago pegado al grano durante el secado, como si lo bañaran en miel. Dependiendo de cuánto mucílago quede, el proceso se llama [yellow honey], red honey o black honey —a más mucílago, más dulzura y más cuerpo—. El sabor es el punto de encuentro: caramelo, fruta de hueso, panela, con una acidez equilibrada y una textura almibarada. No tiene nada de miel en el proceso, pero el nombre lo dice todo sobre la sensación en boca."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": { "titulo": "Lavado", "sub": "Washed · el más transparente" },
+      "b": { "titulo": "Natural", "sub": "El método más antiguo y salvaje" },
+      "filas": [
+        { "k": "Qué se seca", "a": "El grano solo, sin pulpa ni mucílago", "b": "La cereza entera, con todo dentro" },
+        { "k": "Tiempo de secado", "a": "1–2 semanas", "b": "3–6 semanas" },
+        { "k": "Acidez", "a": "Alta y brillante", "b": "Baja y suave" },
+        { "k": "Cuerpo", "a": "Ligero a medio", "b": "Pesado, sedoso" },
+        { "k": "Notas típicas en taza", "a": "Cítricos, floral, té", "b": "Arándano, fruta tropical, vino, mermelada" },
+        { "k": "Consistencia", "a": "Muy consistente lote a lote", "b": "Variable; requiere mucho control" },
+        { "k": "Agua necesaria", "a": "Alta (fermentación y lavado)", "b": "Casi ninguna" },
+        { "k": "Dónde es más habitual", "a": "Etiopía lavado, Guatemala, Colombia", "b": "Etiopía natural, Brasil, Yemen" }
+      ],
+      "puente": "El proceso honey es exactamente el puente entre los dos: retira la piel pero conserva el mucílago, negociando entre la claridad del lavado y la dulzura del natural"
+    },
+    {
+      "tipo": "red",
+      "titulo": "Cómo el proceso construye el sabor",
+      "centro": "Mucílago",
+      "nodos": [
+        { "id": "mu", "n": "Mucílago", "t": "componente" },
+        { "id": "lav", "n": "Proceso lavado", "t": "método" },
+        { "id": "nat", "n": "Proceso natural", "t": "método" },
+        { "id": "hon", "n": "Proceso honey", "t": "método" },
+        { "id": "acid", "n": "Acidez brillante", "t": "sabor" },
+        { "id": "dulz", "n": "Dulzura intensa", "t": "sabor" },
+        { "id": "equi", "n": "Equilibrio", "t": "sabor" },
+        { "id": "fer", "n": "Fermentación", "t": "proceso" },
+        { "id": "cri", "n": "Yellow / Red / Black", "t": "variante" }
+      ],
+      "enlaces": [
+        { "a": "lav", "b": "mu", "tipo": "contradice", "porque": "lo elimina por completo" },
+        { "a": "nat", "b": "mu", "tipo": "amplia", "porque": "lo conserva íntegro" },
+        { "a": "hon", "b": "mu", "tipo": "ejemplo", "porque": "conserva parte, varía según tipo" },
+        { "a": "mu", "b": "dulz", "tipo": "consecuencia", "porque": "aporta azúcares al grano" },
+        { "a": "lav", "b": "acid", "tipo": "consecuencia", "porque": "sin pulpa, brilla la acidez" },
+        { "a": "nat", "b": "dulz", "tipo": "consecuencia", "porque": "fruta fermenta con el grano" },
+        { "a": "hon", "b": "equi", "tipo": "consecuencia", "porque": "mitad dulce, mitad limpio" },
+        { "a": "nat", "b": "fer", "tipo": "explica", "porque": "fermentación larga y abierta" },
+        { "a": "hon", "b": "cri", "tipo": "amplia", "porque": "cantidad de mucílago = categoría" }
+      ]
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Qué ocurre exactamente durante la fermentación del café natural?" },
+    { "tipo": "relaciona", "q": "¿Qué países producen cada proceso y por qué clima o tradición?" },
+    { "tipo": "amplia", "q": "¿Existen procesos más allá de lavado, natural y honey, como el anaeróbico?" }
+  ],
+  "conecta": {
+    "tema": "La fermentación en gastronomía",
+    "porque": "El proceso natural del café es, en esencia, una fermentación controlada —igual que el vino, el queso o el pan— donde microorganismos transforman azúcares en aromas complejos.",
+    "q": "¿Qué tienen en común el café natural, el vino y el kimchi como alimentos fermentados?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "«el mismo día de la cosecha» → «poco después de la cosecha» (las fuentes indican 'dentro de las primeras horas' o 'poco después', no necesariamente el mismo día en todos los casos)",
+      "«inventado en Costa Rica» → eliminado; las fuentes consultadas no confirman que el proceso honey fuera inventado en Costa Rica, solo que es habitual allí"
+    ],
+    "quitados": [
+      "Atribución de invención del proceso honey a Costa Rica: ninguna fuente verificada en esta sesión lo confirma explícitamente como lugar de invención; se reformuló eliminando esa afirmación"
+    ],
+    "fuentes": [
+      "https://www.cafeteroschile.cl/blogs/blog-cafetero/la-fermentacion-del-cafe-explorando-los-procesos-natural-lavado-y-honey",
+      "https://umbralcafe.mx/publicaciones/lavado-honey-natural-que-es-el-proceso-del-cafe",
+      "https://cafeselmagnifico.com/los-procesos-del-cafe-natural-semi-lavado-y-lavado",
+      "https://sca.coffee/sca-news/25-magazine/issue-10/el-efecto-de-la-fermentacin",
+      "https://xorxios.com/procesos-del-cafe",
+      "https://sanjorge.cafe/blogs/cafe-de-bueno/procesos-beneficiado-cafe-lavado-natural-honey"
+    ]
+  }
+}
+</json>

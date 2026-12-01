@@ -1,0 +1,136 @@
+```json
+{
+  "titulo": "Euríbor al 3,3 %: tu cuota sube, Madrid tampoco baja",
+  "entradilla": "El euríbor cerró noviembre en el 3,314 %, su nivel más alto desde julio de 2024, y en diciembre el BCE puede empujarlo todavía más arriba. Si tienes una hipoteca variable o estás a punto de firmar una, los números cambian cada semana y conviene tenerlos muy claros.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Imagina que firmaste tu hipoteca variable hace tres años, cuando el euríbor rondaba el 2,2 %. Tu banco lo sumaba a tu diferencial —pongamos el clásico +0,75 %— y la cuota era llevadera. Ahora el índice está en el 3,314 % (media de noviembre de 2026, según Expansión e iAhorro). Si tu préstamo era de 167.000 euros a 25 años, Rankia calcula que tu cuota mensual pasa de 789 euros a 887 euros. Casi cien euros más cada mes. Casi 1.200 euros más al año.",
+        "El mecanismo es sencillo y brutal a la vez: una vez al año —o cada seis meses, según lo que diga tu escritura— el banco mira la media mensual oficial del Banco de España y rehace la aritmética. Para las revisiones de diciembre, esa referencia es ya el 3,314 % de noviembre. Si en la reunión del 17 de diciembre el BCE sube un cuarto de punto adicional hasta el 2,75 % en su tasa de depósito —como anticipa el mercado— el euríbor podría escalar otro escalón antes de tu próxima revisión.",
+        "¿Y si quieres comprar en Madrid y aún no tienes hipoteca? Aquí entra en juego el coste de oportunidad: cuanto más alto está el euríbor, más cara es la hipoteca variable que te ofrecerán, pero también más alto suele ser el tipo fijo que los bancos piden por cubrirse. La pregunta que debes hacerte antes de firmar no es solo «¿puedo pagar la cuota de hoy?», sino «¿podría pagar la cuota si el euríbor sube otro punto en doce meses?»."
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        {
+          "v": "3,314 %",
+          "u": "media mensual del euríbor",
+          "d": "Cierre de noviembre 2026, el nivel más alto desde julio de 2024. Es la referencia que se aplica a las revisiones hipotecarias de diciembre. Fuente: iAhorro / Expansión (30 nov 2026)"
+        },
+        {
+          "v": "+98 €/mes",
+          "u": "incremento orientativo de cuota",
+          "d": "Para una hipoteca de 167.000 € a 25 años con euríbor + 0,75 %, al pasar de revisar con el 2,217 % (nov 2025) al 3,314 % (nov 2026). Cuota: de 789 € a 887 €. Fuente: Rankia (30 nov 2026)"
+        },
+        {
+          "v": "+1,097 pp",
+          "u": "subida interanual del euríbor",
+          "d": "El euríbor de noviembre 2026 (3,314 %) está 1,097 puntos porcentuales por encima del de noviembre 2025 (2,217 %). Fuente: iAhorro (30 nov 2026)"
+        },
+        {
+          "v": "2,50 %",
+          "u": "tasa de depósito del BCE (actual)",
+          "d": "Nivel en el que el BCE mantuvo los tipos en su última reunión antes de diciembre. Se espera una posible subida al 2,75 % el 17 de diciembre de 2026. Fuente: Expansión (11 nov 2026) / FXNX (3 nov 2026)"
+        },
+        {
+          "v": "17 dic 2026",
+          "u": "próxima reunión del BCE",
+          "d": "El Consejo de Gobierno anuncia su decisión sobre tipos a las 14:15 CET; rueda de prensa de Lagarde a las 14:45 CET. Fuente: FXNX"
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El euríbor en 2026: de la calma al repunte",
+      "hitos": [
+        {
+          "a": "Enero 2026",
+          "t": "El euríbor arranca bajo: 2,245 %",
+          "d": "Inicio de año con el índice todavía en niveles moderados, herencia de las bajadas del BCE de 2025. Las hipotecas variables respiran. Fuente: Expansión / Bankinter."
+        },
+        {
+          "a": "Marzo 2026",
+          "t": "Primera señal de giro: 2,565 %",
+          "d": "El BCE empieza a cambiar el tono ante una inflación que no cede. El euríbor recoge el mensaje y sube más de 3 décimas en dos meses."
+        },
+        {
+          "a": "Agosto 2026",
+          "t": "Aceleración: 2,954 %",
+          "d": "Tras el verano, el euríbor supera por primera vez el 2,9 % en el año. Las revisiones de otoño empiezan a notar el golpe. Fuente: Expansión."
+        },
+        {
+          "a": "Noviembre 2026",
+          "t": "Máximo del año: 3,314 %",
+          "d": "Cierre de mes en el nivel más alto desde julio de 2024. Las revisiones de diciembre se hacen con este dato. Fuente: iAhorro / Expansión (30 nov 2026)."
+        },
+        {
+          "a": "17 dic 2026",
+          "t": "Reunión BCE: ¿otro cuarto de punto?",
+          "d": "El mercado anticipa una subida hasta el 2,75 % en la tasa de depósito. Si se confirma, el euríbor podría continuar al alza en enero. Fuente: Expansión (11 nov 2026).",
+          "especulativo": true
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Hipoteca variable",
+        "sub": "Euríbor + diferencial; cuota cambia en cada revisión"
+      },
+      "b": {
+        "titulo": "Hipoteca fija",
+        "sub": "Tipo fijo pactado; cuota estable durante toda la vida del préstamo"
+      },
+      "filas": [
+        {
+          "k": "Cuota hoy",
+          "a": "Más baja en origen, pero sube con el euríbor",
+          "b": "Más alta en origen, pero predecible"
+        },
+        {
+          "k": "Riesgo si el BCE sube más en dic 2026",
+          "a": "Cuota sube en la próxima revisión anual o semestral",
+          "b": "Ningún impacto directo"
+        },
+        {
+          "k": "Revisión de cuota",
+          "a": "Anual o semestral según escritura (referencia: media mensual BOE)",
+          "b": "No hay revisión de tipo"
+        },
+        {
+          "k": "Conviene si…",
+          "a": "El euríbor baja pronto o puedes absorber subidas",
+          "b": "Quieres certeza y el tipo fijo ofertado no es muy superior al variable actual"
+        },
+        {
+          "k": "En Madrid hoy",
+          "a": "Negociar el diferencial más bajo posible es clave",
+          "b": "Compara el TAE fijo que te ofrezcan con euríbor + diferencial al 3,3 %"
+        }
+      ],
+      "puente": "Ambas modalidades son formas de pagar el mismo piso; la diferencia es quién asume el riesgo del tipo de interés: tú o el banco"
+    }
+  ],
+  "puertas": [
+    {
+      "tipo": "profundiza",
+      "q": "¿Cómo calculo exactamente qué pagaría yo con el euríbor actual?"
+    },
+    {
+      "tipo": "contrasta",
+      "q": "¿Merece la pena pasarse a fija ahora con el euríbor al 3,3 %?"
+    },
+    {
+      "tipo": "amplia",
+      "q": "¿Qué pasa con el precio del piso en Madrid si los tipos siguen subiendo?"
+    }
+  ],
+  "conecta": {
+    "tema": "El mercado de alquiler en Madrid",
+    "porque": "Con la hipoteca variable encarecida, muchos compradores potenciales posponen la compra y vuelcan la demanda sobre el alquiler, presionando también sus precios al alza.",
+    "q": "¿Comprar con hipoteca cara o alquilar más caro: qué sale mejor en Madrid ahora mismo?"
+  }
+}
+```

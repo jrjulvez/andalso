@@ -1,0 +1,89 @@
+<json>
+{
+  "titulo": "La trampa de oro que el Madrid se guarda siempre",
+  "entradilla": "Cuando el Real Madrid cede o vende a un jugador joven, casi nunca suelta el hilo del todo. El caso de Nico Paz es el manual más completo —y más vivo— de cómo funciona ese mecanismo.",
+  "formas": [
+    {
+      "tipo": "idea",
+      "nombre": "La cláusula de recompra",
+      "sub": "El cordón umbilical que el Madrid no corta",
+      "definicion": "Una cláusula de recompra es una condición pactada en el contrato de venta de un jugador que permite al club vendedor recuperarlo en el futuro pagando una cantidad fija predeterminada, independientemente del valor de mercado que haya alcanzado. No es una opción del comprador: la activa quien vendió. Puede ser escalonada (precio distinto cada año), incluir un derecho de tanteo (igualar cualquier oferta de terceros) y combinarse con un porcentaje de futura reventa. El Madrid la usa sistemáticamente con canteranos cedidos o vendidos en prematura edad.",
+      "cita": "",
+      "autor": ""
+    },
+    {
+      "tipo": "linea",
+      "titulo": "El hilo de Nico Paz: de Valdebebas a Como y de vuelta… ¿o no?",
+      "hitos": [
+        {
+          "a": "Verano 2023",
+          "t": "El Madrid vende al Como por ~6 millones",
+          "d": "El Real Madrid traspasa a Nico Paz al recién ascendido Como 1907 por unos 6 millones de euros. En el contrato quedan inscritas cláusulas de recompra escalonadas y un porcentaje del 50 % sobre futura reventa. El Madrid no cierra la puerta; la entorna."
+        },
+        {
+          "a": "2024-2026",
+          "t": "Nico Paz se convierte en estrella de la Serie A",
+          "d": "El mediocampista argentino explota bajo las órdenes de Cesc Fàbregas. El Como clasifica por primera vez en su historia a la Champions League y Paz se consolida como uno de los centrocampistas más atractivos del mercado europeo."
+        },
+        {
+          "a": "Junio 2026",
+          "t": "El Madrid activa la recompra por 9 millones… y negocia",
+          "d": "El Real Madrid comunica formalmente al Como que ejercerá su cláusula de recompra por 9 millones de euros. El jugador prefiere quedarse en Italia. El Como contraataca: paga 60 millones (en cuatro años) para retenerlo y el Madrid acepta una nueva cláusula de recompra por 80 millones, válida solo para el verano de 2027. (Fuente: marca.com, transferfeed.com)"
+        },
+        {
+          "a": "1 diciembre 2026",
+          "t": "El Como avisa: no será fácil",
+          "d": "El director deportivo del Como, Ludi, declara a la Gazzetta que una cláusula de recompra no se ejecuta con un simple email certificado y que el club evaluará sus cartas cuando llegue el momento. El Madrid tiene el derecho, pero el Como tiene la voluntad del jugador y los argumentos económicos. (Fuente: goal.com, yahoo sports, beinsports.com — 1 dic. 2026)"
+        }
+      ]
+    },
+    {
+      "tipo": "red",
+      "titulo": "Anatomía de una cláusula de recompra: los engranajes del acuerdo Paz",
+      "centro": "Cláusula de recompra",
+      "nodos": [
+        { "id": "a", "n": "Real Madrid", "t": "club vendedor" },
+        { "id": "b", "n": "Como 1907", "t": "club comprador" },
+        { "id": "c", "n": "Nico Paz", "t": "jugador" },
+        { "id": "d", "n": "Precio escalonado", "t": "mecanismo" },
+        { "id": "e", "n": "Derecho de tanteo", "t": "mecanismo" },
+        { "id": "f", "n": "% de reventa (50 %)", "t": "mecanismo" },
+        { "id": "g", "n": "80 M€ (verano 2027)", "t": "precio actual" },
+        { "id": "h", "n": "60 M€ pagados por Como", "t": "precio de retención" },
+        { "id": "i", "n": "Voluntad del jugador", "t": "factor humano" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "d", "tipo": "ejemplo", "porque": "9 M€ en 2026, 10 M€ en 2027" },
+        { "a": "d", "b": "g", "tipo": "consecuencia", "porque": "tras negociación de junio 2026" },
+        { "a": "a", "b": "e", "tipo": "amplia", "porque": "iguala cualquier oferta externa" },
+        { "a": "a", "b": "f", "tipo": "amplia", "porque": "50 % de plusvalía futura" },
+        { "a": "b", "b": "h", "tipo": "ejemplo", "porque": "retención pactada verano 2026" },
+        { "a": "h", "b": "g", "tipo": "consecuencia", "porque": "nueva cláusula resultante" },
+        { "a": "c", "b": "i", "tipo": "amplia", "porque": "prefiere seguir en Italia" },
+        { "a": "i", "b": "g", "tipo": "contradice", "porque": "complica ejecución del Madrid" },
+        { "a": "b", "b": "g", "tipo": "explica", "porque": "Como avisó: no será automático" }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "cifras": [
+        { "v": "~6 M€", "u": "euros", "d": "Precio de venta original del Madrid al Como (verano 2023). Fuente: pasionfutbol.com / transferfeed.com" },
+        { "v": "9 M€", "u": "euros", "d": "Precio de la cláusula de recompra activada por el Madrid en junio 2026. Fuente: marca.com (25 jun. 2026)" },
+        { "v": "60 M€", "u": "euros (en 4 años)", "d": "Lo que pagó el Como al Madrid para retener a Paz tras la negociación de junio 2026. Fuente: goal.com / cronica.com.ar" },
+        { "v": "80 M€", "u": "euros", "d": "Nueva cláusula de recompra del Madrid, válida solo para el verano de 2027. Fuente: tufutbolero.com (1 dic. 2026) / transferfeed.com" },
+        { "v": "50 %", "u": "porcentaje", "d": "Participación del Madrid en cualquier futura reventa de Nico Paz. Fuente: transferfeed.com / pasionfutbol.com" }
+      ]
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Qué ocurre si el Como vende a Paz a Arsenal o Manchester United antes de que el Madrid active su cláusula?" },
+    { "tipo": "relaciona", "q": "¿Qué otros jugadores del Madrid tienen cláusulas de recompra activas ahora mismo?" },
+    { "tipo": "contrasta", "q": "¿La cláusula de recompra beneficia más al Madrid o al Como en este caso concreto?" }
+  ],
+  "conecta": {
+    "tema": "La cantera y el modelo de ventas del Real Madrid",
+    "porque": "La cláusula de recompra de Nico Paz no es un caso aislado: es la expresión más sofisticada de cómo el Madrid gestiona su producción de talento, vendiendo pero sin soltar nunca el control económico del jugador.",
+    "q": "¿Tiene el Madrid un modelo sistematizado para vender y recuperar canteranos, o es caso por caso?"
+  }
+}
+</json>

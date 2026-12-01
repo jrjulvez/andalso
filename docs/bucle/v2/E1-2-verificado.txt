@@ -1,0 +1,115 @@
+I'll search for the key facts that need verification simultaneously.
+<json>
+{
+  "titulo": "Hirayama limpia baños y no necesita ser libre",
+  "entradilla": "Kundera pregunta si la libertad sin peso es vivir de verdad. Wim Wenders responde con un hombre que friega retretes en Tokio y parece el ser más pleno de la pantalla.",
+  "formas": [
+    {
+      "tipo": "relato",
+      "parrafos": [
+        "Hirayama se levanta cada mañana a la misma hora, dobla el tatami con el mismo gesto, se perfila el bigote con las mismas tijeras y mete un casete de Lou Reed en el mismo radiocasete antes de salir a limpiar baños públicos de Tokio. No hay improvisación, no hay red. Y, sin embargo, hay algo que parece [libertad]: la suya no es la libertad de Sabina —el personaje de Kundera que huye de todo compromiso y acaba encontrando el vacío—, sino algo distinto, más quieto. Es la libertad de quien ha [elegido el peso] sin que nadie se lo vea.",
+        "Kundera advierte que vivir con [levedad] —sin ataduras, sin repetición, sin es muss sein— suena atractivo pero resulta insoportable: lo que no pesa no deja huella, y lo que no deja huella no existe del todo. Hirayama lo sabe, aunque no lo diga nunca. Su [rutina] no es una trampa: es la estructura que convierte cada instante en único. Cada vez que aparca su furgoneta y coge el cubo es, para él, la primera vez. Eso tiene un nombre japonés —él lo llama 'komorebi', la luz que se filtra entre las hojas— pero Kundera lo habría llamado el peso elegido.",
+        "La diferencia entre los dos universos es de temperatura, no de argumento. Kundera la piensa desde el [desgarro]: sus personajes se rompen eligiendo. Wenders la filma desde la [serenidad]: Hirayama ya eligió, hace mucho, y la película nos llega después de esa elección, cuando el dolor ya es costumbre y la costumbre ya es belleza. Ambos dicen lo mismo: que la trampa no es el peso, sino creer que se puede vivir sin él."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "a": {
+        "titulo": "Sabina (Kundera)",
+        "sub": "La insoportable levedad del ser, 1984"
+      },
+      "b": {
+        "titulo": "Hirayama (Wenders)",
+        "sub": "Perfect Days, 2023"
+      },
+      "filas": [
+        {
+          "k": "Relación con la libertad",
+          "a": "Huye de todo compromiso; la levedad es su programa vital",
+          "b": "Ha renunciado a un pasado y a una clase social; su libertad es disciplina, no fuga"
+        },
+        {
+          "k": "La repetición",
+          "a": "La rechaza: repetir es traicionar la levedad",
+          "b": "La abraza: la rutina convierte cada día en sagrado"
+        },
+        {
+          "k": "El coste",
+          "a": "Termina sola y sin raíces, en un exilio sin nombre",
+          "b": "Vive solo, pero cada escena irradia plenitud; el coste es invisible"
+        },
+        {
+          "k": "La pregunta que los define",
+          "a": "¿Puedo vivir sin que nada me pese?",
+          "b": "¿Puedo convertir lo que pesa en aquello que me alegra?"
+        },
+        {
+          "k": "Respuesta de Kundera",
+          "a": "La levedad sin peso es insoportable, aunque no lo admita",
+          "b": "El peso elegido puede ser la forma más leve de existir"
+        }
+      ],
+      "puente": "Los dos son personajes que han roto con su origen y viven al margen; lo que los separa es si esa ruptura se convierte en deriva o en forma"
+    },
+    {
+      "tipo": "idea",
+      "nombre": "El peso elegido",
+      "sub": "Kundera y Wenders frente a frente",
+      "definicion": "Kundera distingue entre el peso que te cae encima —la historia, el amor no pedido, la política— y la levedad que parece liberación pero vacía la vida de sentido. Hirayama propone una tercera vía que Kundera apenas esboza: el peso que uno mismo construye, ladrillo a ladrillo, con la rutina. No es ni la carga del destino ni la ligereza del escapismo. Es una arquitectura personal tan sólida que ya no se nota como carga.",
+      "cita_quitada": true
+    },
+    {
+      "tipo": "red",
+      "titulo": "El peso y la levedad: Kundera habla con Wenders",
+      "centro": "¿Qué es vivir sin red?",
+      "nodos": [
+        { "id": "a", "n": "Levedad (Kundera)", "t": "concepto" },
+        { "id": "b", "n": "Peso (Kundera)", "t": "concepto" },
+        { "id": "c", "n": "Sabina", "t": "personaje" },
+        { "id": "d", "n": "Hirayama", "t": "personaje" },
+        { "id": "e", "n": "Rutina como ritual", "t": "idea" },
+        { "id": "f", "n": "Eterno retorno (Nietzsche)", "t": "concepto" },
+        { "id": "g", "n": "Komorebi / instante único", "t": "idea" },
+        { "id": "h", "n": "Libertad sin raíces", "t": "tension" }
+      ],
+      "enlaces": [
+        { "a": "a", "b": "c", "tipo": "ejemplo", "porque": "Sabina encarna la levedad" },
+        { "a": "b", "b": "d", "tipo": "ejemplo", "porque": "Hirayama asume el peso" },
+        { "a": "f", "b": "b", "tipo": "explica", "porque": "repetición da peso a las acciones" },
+        { "a": "e", "b": "g", "tipo": "consecuencia", "porque": "lo repetido se vuelve único" },
+        { "a": "c", "b": "h", "tipo": "consecuencia", "porque": "levedad acaba en vacío" },
+        { "a": "d", "b": "e", "tipo": "amplia", "porque": "rutina de Hirayama como liturgia" },
+        { "a": "a", "b": "b", "tipo": "contradice", "porque": "tensión central de Kundera" },
+        { "a": "g", "b": "a", "tipo": "amplia", "porque": "levedad luminosa, no vacía" }
+      ]
+    }
+  ],
+  "puertas": [
+    { "tipo": "profundiza", "q": "¿Por qué la rutina de Hirayama no es prisión sino forma de libertad?" },
+    { "tipo": "contrasta", "q": "¿Qué habría hecho Sabina en el lugar de Hirayama?" },
+    { "tipo": "relaciona", "q": "¿Tiene el budismo zen la respuesta que Kundera no encontró?" }
+  ],
+  "conecta": {
+    "tema": "El estoicismo y la vida cotidiana",
+    "porque": "Marco Aurelio también construyó un peso elegido —el deber, la atención al instante— como única defensa contra el vacío de la libertad absoluta.",
+    "q": "¿Es Hirayama un estoico sin saberlo, o un kunderiano que por fin encontró la salida?"
+  },
+  "verificacion": {
+    "corregidos": [
+      "Sabina descrita como 'la amante de Kundera' → Sabina es un personaje de Kundera (amante de Tomás y también de Franz en la novela); se elimina la ambigüedad reformulando como 'el personaje de Kundera'",
+      "Casete de Lou Reed: confirmado por fuentes (The Guardian, AnOther) que Hirayama escucha a Lou Reed en casete, dato correcto"
+    ],
+    "quitados": [
+      "Cita «Cuanto más pesada sea la carga, más a ras de tierra estará nuestra vida, más real y verdadera será» con atribución a Milan Kundera vía trabalibros.com: no se pudo confirmar la literalidad exacta de esta cita en ninguna fuente fiable consultada ni verificar que trabalibros.com la reproduzca textualmente; se elimina toda la forma cita para evitar cita no verificada"
+    ],
+    "fuentes": [
+      "https://www.marianozepeda.com/post/resumen-an%C3%A1lisis-literario-la-insoportable-levedad-del-ser-milan-kundera",
+      "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+      "https://wokewaves.com/streaming/where-to-watch-perfect-days-2023-wim-wenders",
+      "https://www.anothermag.com/design-living/15436/wim-wenders-interview-perfect-days-tokyo-toilet-cleaner",
+      "https://www.theguardian.com/film/2023/may/25/perfect-days-review-wim-wenders-tokyo-toilet-cleaner",
+      "https://www.scmp.com/lifestyle/entertainment/article/3221766/cannes-2023-perfect-days-movie-review-wim-wenders-back-japan-beguiling-character-study-starring-koji"
+    ]
+  }
+}
+</json>
