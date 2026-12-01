@@ -209,6 +209,14 @@ main{padding:0 var(--lado) 160px}
   .pide input{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.forma,.f-tl .hito,.tiron .l,.f-red .arco,.f-pizarra .jug{transition:none!important;opacity:1;transform:none}}
+.espec{display:inline-block;margin:0 0 10px;font:500 11.5px var(--mono);color:#8A5A1E;background:#F3E6CC;padding:3px 8px}
+.sala .espec{margin:10px 24px 0;color:#F3E6CC;background:#4A3A20}
+.verif{font:400 12.5px var(--mono);color:var(--gris);margin:4px 0 8px;padding-left:12px;border-left:2px solid var(--acento-claro)}
+.f-tl .desliza{position:absolute;right:24px;top:24px;font:400 12px var(--mono);color:var(--sala-g)}
+.f-tl{position:relative}
+.f-tl .carril{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.leaflet-tooltip.etq-mapa{background:rgba(20,19,16,.85);border:0;color:#EDE6D8;font:500 12px 'Instrument Sans',sans-serif;box-shadow:none;padding:3px 7px}
+.leaflet-tooltip.etq-mapa::before{display:none}
 </style>
 </head>
 <body>
@@ -271,18 +279,19 @@ const FORMAS = {
   cifras: f => `<div class="cifras">${(f.cifras || []).map(x => `<div class="cifra"><div class="v">${esc(x.v)}</div><span class="u">${esc(x.u || '')}</span><p>${esc(x.d || '')}</p></div>`).join('')}</div>`,
   comparar: f => `<div class="comparar"><div class="lado"><h4>${esc(f.a && f.a.titulo)}</h4><span class="s">${esc(f.a && f.a.sub)}</span></div><div class="eje"></div><div class="lado" style="text-align:right"><h4>${esc(f.b && f.b.titulo)}</h4><span class="s">${esc(f.b && f.b.sub)}</span></div>${(f.filas || []).map(r => `<div class="par"><p>${esc(r.a)}</p><span class="k">${esc(r.k)}</span><p>${esc(r.b)}</p></div>`).join('')}${f.puente ? `<div class="puente"><b>El puente</b>${esc(f.puente)}</div>` : ''}</div>`,
   plan: f => `<div class="plan">${(f.pasos || []).map(x => `<div class="paso"><span class="c">${esc(x.cuando)}</span><div><h4>${esc(x.titulo)}</h4><p>${esc(x.texto || '')}</p></div></div>`).join('')}</div>`,
-  linea: f => `<div class="carril">${(f.hitos || []).map((h, i) => `<div class="hito" style="transition-delay:${i * 120}ms"><div class="a">${esc(h.a)}</div><h4>${tiras('[' + h.t + ']')}</h4><p>${esc(h.d)}</p></div>`).join('')}</div>`,
+  linea: f => `<span class="desliza">Desliza →</span><div class="carril">${(f.hitos || []).map((h, i) => `<div class="hito" style="transition-delay:${i * 120}ms"><div class="a">${esc(h.a)}</div><h4>${tiras('[' + h.t + ']')}</h4><p>${esc(h.d)}</p></div>`).join('')}</div>`,
   red: f => `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(f.titulo || 'Red de ideas')}"></svg><span class="pista">Toca una idea para tirar de ella</span>`,
   mapa: f => `<div class="lienzo"></div><div class="lista">${(f.puntos || []).map((p, i) => `<button data-mp="${i}"><b>${esc(p.cuando || p.tipo || '')}</b>${esc(p.n)}</button>`).join('')}</div>`,
   pizarra: f => `<svg viewBox="0 0 680 1000" role="img" aria-label="Pizarra táctica"></svg>`
 };
+const NOMBRE = { relato: 'relatos', idea: 'ideas', red: 'una red de ideas', linea: 'una línea del tiempo', mapa: 'un mapa', pizarra: 'una pizarra', comparar: 'un frente a frente', ficha: 'fichas', cifras: 'cifras', plan: 'un plan', cita: 'citas' };
 const OSCURAS = new Set(['red', 'linea', 'mapa', 'pizarra']);
 const TITULO = { relato: 'El relato', idea: 'La idea', cita: '', ficha: 'Las obras', cifras: 'Las cifras', comparar: 'Frente a frente', plan: 'El plan', linea: 'En el tiempo', red: 'Cómo se conecta', mapa: 'Dónde', pizarra: 'Sobre el campo' };
 
 function formaHTML(f, ci, fi) {
   const r = FORMAS[f.tipo]; if (!r) return '';
   const cab = TITULO[f.tipo] ? `<div class="cab"><b>${String(fi + 1).padStart(2, '0')}</b><span>${esc(f.titulo || TITULO[f.tipo])}</span></div>` : '';
-  return `<section class="forma f-${f.tipo === 'linea' ? 'tl' : f.tipo}${OSCURAS.has(f.tipo) ? ' sala' : ''}" data-c="${ci}" data-f="${fi}">${cab}${r(f)}</section>`;
+  return `<section class="forma f-${f.tipo === 'linea' ? 'tl' : f.tipo}${OSCURAS.has(f.tipo) ? ' sala' : ''}" data-c="${ci}" data-f="${fi}">${cab}${f.especulativo ? '<span class="espec">Hipótesis · no es un hecho</span>' : ''}${r(f)}</section>`;
 }
 function capHTML(c, i) {
   const origen = c.origen ? tema.capitulos.find(x => x.id === c.origen) : null;
@@ -290,12 +299,13 @@ function capHTML(c, i) {
 <div class="tiron"><span class="l"></span><span class="p"></span><div class="q"><small>${origen ? 'Tiraste del hilo de «' + esc(origen.titulo) + '»' : 'Preguntaste'}</small>${esc(c.q)}</div></div>
 <h2>${esc(c.titulo)}</h2><p class="ent">${esc(c.entradilla)}</p>
 ${(c.formas || []).map((f, fi) => formaHTML(f, i, fi)).join('')}
+${c.verificacion ? `<p class="verif">${c.verificacion.error ? 'Sin comprobar: tómalo con cautela.' : `Comprobado con búsqueda · ${(c.verificacion.corregidos || []).length} corregidos · ${(c.verificacion.quitados || []).length} quitados por no poder confirmarlos`}</p>` : ''}
 ${(c.puertas || []).length ? `<div class="puertas"><span>Tira de aquí</span>${c.puertas.map(p => `<button class="puerta" data-q="${esc(p.q)}" data-o="${c.id}"><i>${esc(p.tipo || 'sigue')}</i>${esc(p.q)}</button>`).join('')}</div>` : ''}
 ${c.conecta ? `<div class="conecta"><b>Conecta con</b><p><strong>${esc(c.conecta.tema)}.</strong> ${esc(c.conecta.porque)}</p><button data-q="${esc(c.conecta.q)}" data-o="${c.id}">Unirlos</button></div>` : ''}
 </article>`;
 }
 function pinta(ultimo) {
-  $('#main').innerHTML = `<header class="portada"><span class="de">${esc(tema.de || 'Tu tema')}</span><h1 id="tit" contenteditable="true" spellcheck="false">${esc(tema.titulo)}</h1><p>${tema.capitulos.length} ${tema.capitulos.length === 1 ? 'capítulo' : 'capítulos'}. Cada pregunta añade el suyo, con la forma que pide: un relato, una red, una línea del tiempo, un mapa, un campo de fútbol.</p></header>` + tema.capitulos.map(capHTML).join('');
+  $('#main').innerHTML = `<header class="portada"><span class="de">${esc(tema.de || 'Tu tema')}</span><h1 id="tit" contenteditable="true" spellcheck="false">${esc(tema.titulo)}</h1><p>${tema.capitulos.length ? `${tema.capitulos.length} ${tema.capitulos.length === 1 ? 'capítulo' : 'capítulos'}: ${[...new Set(tema.capitulos.flatMap(c => (c.formas || []).map(f => NOMBRE[f.tipo]).filter(Boolean)))].join(', ')}.` : 'Pregunta algo y empieza a montarlo.'}</p></header>` + tema.capitulos.map(capHTML).join('');
   $('#hilo').innerHTML = tema.capitulos.map((c, i) => (i ? '<i></i>' : '') + `<button data-ir="${c.id}">${esc(c.titulo.length > 26 ? c.titulo.slice(0, 25) + '…' : c.titulo)}</button>`).join('');
   $('#modo').innerHTML = codigo() ? 'IA <b>en vivo</b>' : 'demostración';
   $('#aviso').innerHTML = codigo() ? 'Cada pregunta gasta una de tus preguntas del día. <a href="#" id="reini">Empezar otro tema</a>' : 'Sin cuenta ves la demostración. <a href="../../">Entra en and also</a> para preguntar de verdad. <a href="#" id="reini">Volver a la demostración</a>';
@@ -322,9 +332,10 @@ function montaRed(sec) {
   const estrecho = svg.clientWidth && svg.clientWidth < 640, W = estrecho ? 560 : 1000, H = estrecho ? 860 : 560, N = f.nodos || [], E = (f.enlaces || []).filter(e => N.some(n => n.id === e.a) && N.some(n => n.id === e.b));
   const P = {}; N.forEach((n, i) => { const a = i / N.length * Math.PI * 2; P[n.id] = { x: W / 2 + Math.cos(a) * W * .26, y: H / 2 + Math.sin(a) * H * .32, vx: 0, vy: 0 }; });
   const cen = N.find(n => n.n === f.centro || n.id === f.centro); if (cen) { P[cen.id].x = W / 2; P[cen.id].y = H / 2; }
-  for (let it = 0; it < 260; it++) {
+  for (let it = 0; it < 420; it++) {
     N.forEach(a => N.forEach(b => { if (a === b) return; const p = P[a.id], q = P[b.id], dx = p.x - q.x, dy = p.y - q.y, d2 = Math.max(400, dx * dx + dy * dy), k = 16000 / d2; p.vx += dx * k / 30; p.vy += dy * k / 30; }));
     E.forEach(e => { const p = P[e.a], q = P[e.b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, k = (d - 190) * .012; p.vx += dx / d * k * 10; p.vy += dy / d * k * 10; q.vx -= dx / d * k * 10; q.vy -= dy / d * k * 10; });
+    N.forEach(a => N.forEach(b => { if (a === b) return; const p = P[a.id], q = P[b.id], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1, min = estrecho ? 120 : 165; if (d < min) { const k = (min - d) / d * .5; p.vx += dx * k; p.vy += dy * k * 1.4; } })); // que no se pisen nodos ni nombres
     N.forEach(n => { const p = P[n.id]; if (cen && n === cen) { p.vx = p.vy = 0; return; } p.vx += (W / 2 - p.x) * (estrecho ? .004 : .002); p.vy += (H / 2 - p.y) * (estrecho ? .0015 : .003); p.x = Math.min(W - 80, Math.max(80, p.x + p.vx * .5)); p.y = Math.min(H - 50, Math.max(50, p.y + p.vy * .5)); p.vx *= .6; p.vy *= .6; });
   }
   const arcos = E.map(e => { const p = P[e.a], q = P[e.b], mx = (p.x + q.x) / 2 + (q.y - p.y) * .18, my = (p.y + q.y) / 2 - (q.x - p.x) * .18; const len = Math.round(Math.hypot(q.x - p.x, q.y - p.y) * 1.15);
@@ -342,7 +353,8 @@ function montaMapa(sec) {
   if (!window.L || !(f.puntos || []).length) { el.style.display = 'none'; return; }
   const m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap · © CARTO', maxZoom: 18 }).addTo(m);
-  const ms = f.puntos.map(p => L.circleMarker([p.lat, p.lon], { radius: 9, color: '#8FC4A6', weight: 2, fillColor: '#1F4D3A', fillOpacity: .9 }).addTo(m).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.d || '')}`));
+  const ms = f.puntos.map(p => L.circleMarker([p.lat, p.lon], { radius: 9, color: '#8FC4A6', weight: 2, fillColor: '#1F4D3A', fillOpacity: .9 }).addTo(m).bindTooltip(esc(p.n), { permanent: true, direction: 'right', className: 'etq-mapa' }).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.cuando || '')} ${esc(p.d || '')}`));
+  if (f.ruta || f.puntos.some(p => p.cuando)) L.polyline(f.puntos.map(p => [p.lat, p.lon]), { color: '#8FC4A6', weight: 2, opacity: .6, dashArray: '4 6' }).addTo(m);
   m.fitBounds(L.featureGroup(ms).getBounds().pad(.25));
   sec.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => { const p = f.puntos[+b.dataset.mp]; m.flyTo([p.lat, p.lon], 15, { duration: .9 }); ms[+b.dataset.mp].openPopup(); });
 }
@@ -386,22 +398,25 @@ function montaPizarra(sec) {
   sec.querySelector('[data-compl]').onclick = () => pregunta(`Completa mi pizarra con la plantilla ACTUAL (búscala hoy y di la fecha y la fuente). Tengo: ${once() || 'nada'}. Devuelve una forma pizarra con mis jugadores donde los he puesto y propone el resto, marcando como «propuesta» lo que añadas.`, c.id);
 }
 // ---------- preguntar: la IA elige las formas ----------
-const { ESQUEMA, armaPrompt, cuerpo, leeCapitulo } = window.andalsoVivo;
+const { ESQUEMA, armaPrompt, cuerpo, leeCapitulo, verificaPrompt, aplicaVerificacion } = window.andalsoVivo;
 async function pregunta(q, origen) {
   q = String(q || '').trim(); if (!q) return;
   if (!codigo()) { aviso('Esto es la demostración. Para preguntar de verdad, entra en and also con tu cuenta.'); return; }
   const p = document.createElement('div'); p.className = 'pensando'; p.innerHTML = `<i></i><span>Montando el capítulo… <small id="est"></small></span>`; $('#main').appendChild(p); p.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const prompt = armaPrompt(tema, q, origen);
-  try {
-    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo(prompt)) });
+  const llama = async (pr, etapa) => {
+    const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo(pr)) });
     let fin = null, st = r.status;
     if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
       const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
-      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else { const e = $('#est'); if (e) e.textContent = o.e === 'busca' ? 'buscando «' + o.q + '»' : o.e === 'fuentes' ? 'leyendo ' + (o.de || []).join(', ') : o.e === 'redacta' ? 'redactando' : ''; } } catch (x) {} } }
+      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else { const e = $('#est'); if (e) e.textContent = etapa + (o.e === 'busca' ? ' · buscando «' + o.q + '»' : o.e === 'fuentes' ? ' · leyendo ' + (o.de || []).join(', ') : ''); } } catch (x) {} } }
     } else fin = await r.json();
     if (st >= 400 || !fin || fin.error) throw new Error((fin && fin.error && fin.error.message) || 'La IA no ha respondido');
-    const txt = (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    const cap = leeCapitulo(txt, q, origen, Object.keys(FORMAS));
+    return (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  };
+  try {
+    let cap = leeCapitulo(await llama(prompt, 'montando'), q, origen, Object.keys(FORMAS));
+    try { cap = aplicaVerificacion(cap, await llama(verificaPrompt(cap), 'comprobando cada dato')); cap.formas = cap.formas.filter(f => FORMAS[f.tipo]); } catch (e) { cap.verificacion = { error: 'sin comprobar' }; }
     tema.capitulos.push(cap); guarda(); pinta(cap.id);
   } catch (e) { p.remove(); aviso('No ha salido: ' + e.message); }
 }

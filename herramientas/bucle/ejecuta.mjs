@@ -43,9 +43,15 @@ for (const e of ESC) {
       const r = llamaIA(motor.armaPrompt(tema, q, origen));
       const txt = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
       fs.writeFileSync(path.join(dir, `${e.id}-${tema.capitulos.length + 1}.txt`), txt);
-      const cap = motor.leeCapitulo(txt, q, origen, TIPOS); tema.capitulos.push(cap); origen = cap.id;
+      let cap = motor.leeCapitulo(txt, q, origen, TIPOS);
+      if (!arg('sin-verificar')) { // pasada de verificación (metodología, vuelta 2)
+        const rv = llamaIA(motor.verificaPrompt(cap)), tv = (rv.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+        fs.writeFileSync(path.join(dir, `${e.id}-${tema.capitulos.length + 1}-verificado.txt`), tv);
+        cap = motor.aplicaVerificacion(cap, tv); cap.formas = cap.formas.filter(f => TIPOS.includes(f.tipo));
+      }
+      tema.capitulos.push(cap); origen = cap.id;
       meta.pasos.push({ q, segundos: Math.round((Date.now() - t0) / 100) / 10, modelo: r.model, uso: r.usage, formas: cap.formas.map(f => f.tipo) });
-      console.log(`${e.id} ✓ ${(Date.now() - t0) / 1000}s · ${cap.formas.map(f => f.tipo).join(', ')} · «${cap.titulo}»`);
+      console.log(`${e.id} ✓ ${(Date.now() - t0) / 1000}s · ${cap.formas.map(f => f.tipo).join(', ')} · «${cap.titulo}»${cap.verificacion ? ` · corregidos ${(cap.verificacion.corregidos || []).length}, quitados ${(cap.verificacion.quitados || []).length}` : ''}`);
     } catch (x) { meta.pasos.push({ q, error: String(x.message || x) }); console.log(`${e.id} ✗ ${x.message}`); break; }
   }
   fs.writeFileSync(path.join(dir, e.id + '.json'), JSON.stringify({ tema, meta }, null, 1));
