@@ -5,6 +5,7 @@
 <style>
 @font-face{font-family:'Gloock';src:url(../../fonts/gloock.woff2) format('woff2')}
 @font-face{font-family:'Newsreader';src:url(../../fonts/newsreader.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic}
 @font-face{font-family:'Spline Sans Mono';src:url(../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700}
 @font-face{font-family:'Instrument Sans';src:url(../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700}
 :root{--papel:#F0ECE3;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--verde:#1F4D3A;--verde-claro:#7FB89A;--sala:#161512}
@@ -25,7 +26,8 @@ svg text{font-family:'Gloock'}
 .red .pie{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--tinta);padding-top:26px}
 .red .pie .m{font:400 24px/1.4 'Spline Sans Mono';color:var(--gris)}
 .logo{display:inline-flex;align-items:baseline;font:400 var(--t,27px)/1 'Gloock';letter-spacing:-.01em;color:var(--tinta);white-space:nowrap}
-.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .15em;transform:translateY(.22em)}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 'Newsreader';font-variation-settings:'opsz' 24;letter-spacing:-.015em}
 #redes-cuadrada h1{font-size:88px}#redes-cuadrada p{font-size:34px}
 #redes-enlace{padding:56px 64px 48px}
 #redes-enlace h1{font-size:72px;margin-bottom:20px;max-width:17ch}
@@ -53,7 +55,7 @@ svg text{font-family:'Gloock'}
     <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa; los expertos piden baterías y compensadores síncronos.</p>
     <div class="ns"><span>Lo que no se sabe</span>Quién pagará el refuerzo de la red.</div>
   </div>
-  <div class="pie"><span class="logo" style="--t:52px">and<i></i>also</span><span class="m">Compuesta con and also<br>andalso.news</span></div>
+  <div class="pie"><span class="logo" style="--t:52px">and<i></i><em>also</em></span><span class="m">Compuesta con and also<br>andalso.news</span></div>
 </div>
 <div class="pieza red" id="redes-cuadrada" style="width:1080px;height:1080px">
   <div class="cab"><span><b>Tu noticia</b> · El apagón del 28 de abril</span><span>5 fuentes</span></div>
@@ -61,7 +63,7 @@ svg text{font-family:'Gloock'}
     <h1>Por qué se apagó la península el 28 de abril</h1>
     <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa.</p>
   </div>
-  <div class="pie"><span class="logo" style="--t:48px">and<i></i>also</span><span class="m">Compuesta con and also<br>andalso.news</span></div>
+  <div class="pie"><span class="logo" style="--t:48px">and<i></i><em>also</em></span><span class="m">Compuesta con and also<br>andalso.news</span></div>
 </div>
 <div class="pieza red" id="redes-enlace" style="width:1200px;height:630px">
   <div class="cab"><span><b>Tu noticia</b> · El apagón del 28 de abril</span><span>5 fuentes</span></div>
@@ -69,36 +71,35 @@ svg text{font-family:'Gloock'}
     <h1>Por qué se apagó la península el 28 de abril</h1>
     <p>Los informes apuntan al control de tensión. El operador y las eléctricas se reparten la culpa.</p>
   </div>
-  <div class="pie"><span class="logo" style="--t:38px">and<i></i>also</span><span class="m">Compuesta con and also · andalso.news</span></div>
+  <div class="pie"><span class="logo" style="--t:38px">and<i></i><em>also</em></span><span class="m">Compuesta con and also · andalso.news</span></div>
 </div>
 
 <script>
-// Construcción del signo: «a», raya, «a». La raya cruza la línea: de −0,22 em a +0,80 em; grosor 0,06 em.
-const A = 0.551;
-function signo(S, F, { doble = true, aire = 0.1, minW = 0, fondo = 'var(--papel)', tinta = 'var(--tinta)', raya = 'var(--verde)' } = {}) {
+// Camino C, «Dos voces»: «a» redonda en Gloock (lo que te llega), la raya y «a» cursiva en Newsreader (lo que añades).
+// La raya cruza la línea: de −0,22 em a +0,80 em; grosor 0,06 em. Por debajo de 48 px: «a|» en Gloock.
+const AR = 0.551, AI = 0.535;
+function signo(S, F, { seg = true, aire = 0.1, minW = 0, fondo = 'var(--papel)', tinta = 'var(--tinta)', raya = 'var(--verde)' } = {}) {
   const w = Math.max(minW, 0.06 * F), m = aire * F;
-  const total = doble ? 2 * A * F + 2 * m + w : A * F + m + w;
-  const x0 = (S - total) / 2;
-  const base = S / 2 + 0.29 * F;            // centro óptico: el centro de la raya en el centro del cuadro
-  const ry = base - 0.80 * F, rh = 1.02 * F;
-  const xr = Math.round((x0 + A * F + m) * 2) / 2;
+  const total = AR * F + m + w + (seg ? m + AI * F : 0);
+  const x0 = (S - total) / 2, base = S / 2 + 0.29 * F;
+  const xr = Math.round((x0 + AR * F + m) * 2) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><rect width="${S}" height="${S}" fill="${fondo}"/>
-<text x="${x0}" y="${base}" font-size="${F}" fill="${tinta}">a</text>
-<rect x="${xr}" y="${ry}" width="${w}" height="${rh}" fill="${raya}"/>
-${doble ? `<text x="${xr + w + m}" y="${base}" font-size="${F}" fill="${tinta}">a</text>` : ''}</svg>`;
+<text x="${x0}" y="${base}" font-size="${F}" fill="${tinta}" font-family="Gloock">a</text>
+<rect x="${xr}" y="${base - 0.80 * F}" width="${w}" height="${1.02 * F}" fill="${raya}"/>
+${seg ? `<text x="${xr + w + m}" y="${base}" font-size="${F}" fill="${tinta}" font-family="Newsreader" font-style="italic" font-weight="560" style="font-variation-settings:'opsz' 24">a</text>` : ''}</svg>`;
 }
 const pon = (id, html) => { document.getElementById(id).innerHTML = html; };
-document.fonts.load('100px Gloock').then(() => {
+Promise.all([document.fonts.load('100px Gloock'), document.fonts.load('italic 560 100px Newsreader')]).then(() => {
   pon('icono-512', signo(512, 236));
   pon('icono-512-maskable', signo(512, 176));
   pon('icono-192', signo(192, 88));
   pon('apple-touch-icon', signo(180, 80));
   pon('extension-128', signo(128, 58));
   pon('extension-48', signo(48, 22, { minW: 2, aire: .09 }));
-  pon('extension-32', signo(32, 23, { doble: false, minW: 3, aire: .08 }));
-  pon('extension-16', signo(16, 12, { doble: false, minW: 2, aire: .06 }));
-  pon('favicon-32', signo(32, 23, { doble: false, minW: 3, aire: .08 }));
-  pon('favicon-16', signo(16, 12, { doble: false, minW: 2, aire: .06 }));
+  pon('extension-32', signo(32, 23, { seg: false, minW: 3, aire: .08 }));
+  pon('extension-16', signo(16, 12, { seg: false, minW: 2, aire: .06 }));
+  pon('favicon-32', signo(32, 23, { seg: false, minW: 3, aire: .08 }));
+  pon('favicon-16', signo(16, 12, { seg: false, minW: 2, aire: .06 }));
   pon('avatar-redes', signo(400, 170, { fondo: '#161512', tinta: '#EEE9DF', raya: '#7FB89A' }));
   document.body.dataset.listo = '1';
 });

@@ -30,7 +30,8 @@ p{margin:0 0 12px}
 
 /* ---------- el signo ---------- */
 .logo{display:inline-flex;align-items:baseline;font:400 var(--t,27px)/1 var(--tit);letter-spacing:-.01em;white-space:nowrap;font-synthesis:none}
-.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .15em;transform:translateY(.22em)}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 var(--serif);font-variation-settings:'opsz' 24;letter-spacing:-.015em}
 .logo.inv{color:var(--sala-tx)}.logo.inv i{background:var(--verde-claro)}
 .tuyo{position:relative}
 .tuyo::before{content:"";position:absolute;left:-16px;top:.2em;bottom:.2em;width:3px;background:var(--verde);transform-origin:top;animation:traza .18s var(--ease) both}
@@ -123,7 +124,7 @@ section{padding:0 var(--lado);margin-top:96px}
 .tamanos{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}
 .tamanos figure{margin:0}
 .tamanos figcaption{margin-top:8px}
-.prohibidos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prohibidos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .prohibidos figure{margin:0;border-top:1px solid var(--filete);padding-top:14px}
 .prohibidos .caja{height:96px;display:grid;place-items:center;background:var(--hoja);position:relative;overflow:hidden}
 .prohibidos .caja::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(27,25,22,.55) 50%,transparent calc(50% + 1px))}
@@ -141,7 +142,6 @@ section{padding:0 var(--lado);margin-top:96px}
 .barra-m{flex:1;min-width:220px;height:44px;border:1px solid var(--filete);background:var(--papel);display:flex;align-items:center;gap:18px;padding:0 14px;font:500 13px var(--sans);color:var(--tinta-2)}
 .B .sub{position:relative;display:inline-block}
 .B .sub::after{content:"";position:absolute;left:0;right:0;bottom:-.12em;height:.07em;min-height:2px;background:var(--verde)}
-.C em{font:italic 400 1.04em/1 var(--serif);letter-spacing:-.02em}
 .camino dl{margin:0;font:400 15.5px/1.45 var(--serif)}
 .camino dt{font:500 12.5px/1.3 var(--mono);color:var(--gris);margin-top:12px}
 .camino dd{margin:2px 0 0}
@@ -292,9 +292,9 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
 </head>
 <body>
 <header class="barra">
-  <a href="#" class="logo" style="text-decoration:none" aria-label="and also, libro de marca">and<i></i>also</a>
+  <a href="#" class="logo" style="text-decoration:none" aria-label="and also, libro de marca">and<i></i><em>also</em></a>
   <nav aria-label="Secciones del libro">
-    <a href="#idea">La idea</a><a href="#plataforma">Plataforma</a><a href="#voz">Voz</a><a href="#logotipo">Logotipo</a><a href="#caminos">Caminos</a><a href="#sistema">Sistema</a><a href="#aplicaciones">Aplicaciones</a><a href="#producto">Producto</a><a href="#revision">Revisión</a>
+    <a href="#idea">La idea</a><a href="#plataforma">Plataforma</a><a href="#voz">Voz</a><a href="#logotipo">Logotipo</a><a href="#caminos">Dos voces</a><a href="#sistema">Sistema</a><a href="#aplicaciones">Aplicaciones</a><a href="#producto">Producto</a><a href="#revision">Revisión</a>
   </nav>
   <span class="sp"></span>
   <span class="ver">Libro de marca · v1 · 30 nov 2026</span>
@@ -313,7 +313,7 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
   <li><a href="#plataforma">Plataforma</a></li>
   <li><a href="#voz">Voz</a></li>
   <li><a href="#logotipo">Logotipo</a></li>
-  <li><a href="#caminos">Tres caminos para decidir</a></li>
+  <li><a href="#caminos">Dos voces: el logotipo elegido</a></li>
   <li><a href="#sistema">Tipografía, color y fotografía</a></li>
   <li><a href="#aplicaciones">Aplicaciones</a></li>
   <li><a href="#producto">La marca hecha producto</a></li>
@@ -325,12 +325,12 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
 <section id="idea">
   <div class="cab-sec"><span class="n">1</span><div><h2 class="sec">La raya del lector</h2><p class="dek">El nombre ya es la promesa: <em>y también</em>. Todo lo que te llega es una parte, y and also es donde añades el resto. Quien lee con lápiz hace una raya en el margen cuando algo le importa. Esa raya es nuestro signo.</p></div></div>
   <div class="gran-logo">
-    <span class="constr"><span class="logo">and<i></i>also</span>
+    <span class="constr"><span class="logo">and<i></i><em>also</em></span>
     </span>
   </div>
-  <p class="mono" style="text-align:center;margin-bottom:40px">La raya cruza la línea entera: <b>1,02 em</b> de alto · <b>0,06 em</b> de grueso · <b>0,15 em</b> de aire a cada lado · verde botella <b>#1F4D3A</b></p>
+  <p class="mono" style="text-align:center;margin-bottom:40px">La raya cruza la línea entera: <b>1,02 em</b> de alto · <b>0,06 em</b> de grueso · <b>0,15 / 0,13 em</b> de aire · verde botella <b>#1F4D3A</b></p>
   <div class="tres">
-    <div><h4>Es el logotipo</h4><p class="lect" style="font-size:16.5px">Entre «and» y «also», justo donde empieza <em>lo demás</em>: lo que pones tú entre lo que te llega y lo que añades.</p></div>
+    <div><h4>Es el logotipo</h4><p class="lect" style="font-size:16.5px">Entre «and», con voz de titular, y «<em>also</em>», con tu letra, justo donde empieza <em>lo demás</em>.</p></div>
     <div><h4>Marca lo tuyo</h4><p class="lect" style="font-size:16.5px">Lo que guardaste, tus cifras, la pieza que colocaste y el tema que dejaste a medias. Sin cajas ni rotulador: una raya al margen.</p></div>
     <div><h4>Es el momento</h4><p class="lect" style="font-size:16.5px">Se traza, de arriba abajo en 180 ms, cuando algo pasa a ser tuyo. <b>La IA nunca lleva raya</b>: propone en tinta y, cuando aceptas, la pieza se vuelve tuya.</p></div>
   </div>
@@ -436,66 +436,58 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
 
 <!-- 4 · LOGOTIPO -->
 <section id="logotipo">
-  <div class="cab-sec"><span class="n">4</span><div><h2 class="sec">Logotipo</h2><p class="dek">Gloock en minúscula y una raya verde que cruza la línea. Solo tipografía: el signo es la idea.</p></div></div>
+  <div class="cab-sec"><span class="n">4</span><div><h2 class="sec">Logotipo</h2><p class="dek">«and» en Gloock, la raya verde que cruza la línea y «<em>also</em>» en Newsreader cursiva. Solo tipografía: el signo es la idea.</p></div></div>
   <div class="versiones">
-    <div><span class="logo" style="--t:64px">and<i></i>also</span><p class="mono">Principal · tinta sobre papel, raya verde botella.</p></div>
-    <div class="osc"><span class="logo inv" style="--t:64px">and<i></i>also</span><p class="mono">Inversa · sala oscura, redes y foto con velo. Raya verde claro.</p></div>
-    <div><img src="aplicaciones/icono-192.png" width="96" height="96" alt="Icono «a|a»"><p class="mono">Reducido «a|a» · icono y avatar, desde 48 px.</p></div>
-    <div><img src="aplicaciones/favicon-32.png" width="32" height="32" alt="Favicon «a|»" style="image-rendering:pixelated;width:64px;height:64px"><p class="mono">Mínimo «a|» · favicon de 16 y 32 px.</p></div>
+    <div><span class="logo" style="--t:64px">and<i></i><em>also</em></span><p class="mono">Principal · tinta sobre papel, raya verde botella.</p></div>
+    <div class="osc"><span class="logo inv" style="--t:64px">and<i></i><em>also</em></span><p class="mono">Inversa · sala oscura, redes y foto con velo. Raya verde claro.</p></div>
+    <div><img src="aplicaciones/icono-192.png" width="96" height="96" alt="Icono «a|a»"><p class="mono">Reducido «a|<em>a</em>» · icono, avatar y extensión desde 48 px.</p></div>
+    <div><img src="aplicaciones/favicon-32.png" width="32" height="32" alt="Favicon «a|»" style="image-rendering:pixelated;width:64px;height:64px"><p class="mono">Mínimo «a|» en Gloock · favicon y extensión de 16 y 32 px.</p></div>
   </div>
   <div class="fila" style="margin-top:32px"><div class="lado"><h4>Tamaños</h4><p>La raya crece con el logo. Nunca se queda en un hilo.</p></div>
     <div class="tamanos">
-      <figure><span class="logo" style="--t:18px">and<i></i>also</span><figcaption class="mono">18 px · mínimo</figcaption></figure>
-      <figure><span class="logo" style="--t:27px">and<i></i>also</span><figcaption class="mono">27 px · barra</figcaption></figure>
-      <figure><span class="logo" style="--t:48px">and<i></i>also</span><figcaption class="mono">48 px · correo, redes</figcaption></figure>
-      <figure><span class="logo" style="--t:84px">and<i></i>also</span><figcaption class="mono">84 px · portadas</figcaption></figure>
+      <figure><span class="logo" style="--t:18px">and<i></i><em>also</em></span><figcaption class="mono">18 px · mínimo</figcaption></figure>
+      <figure><span class="logo" style="--t:27px">and<i></i><em>also</em></span><figcaption class="mono">27 px · barra</figcaption></figure>
+      <figure><span class="logo" style="--t:48px">and<i></i><em>also</em></span><figcaption class="mono">48 px · correo, redes</figcaption></figure>
+      <figure><span class="logo" style="--t:84px">and<i></i><em>also</em></span><figcaption class="mono">84 px · portadas</figcaption></figure>
     </div></div>
   <div class="fila"><div class="lado"><h4>Así no</h4><p>Lo que lo convierte en «un logo cualquiera».</p></div>
     <div class="prohibidos">
-      <figure><div class="caja"><span style="font:400 34px var(--tit)">And Also</span></div><figcaption>Mayúsculas u otra tipografía.</figcaption></figure>
+      <figure><div class="caja"><span style="font:400 34px var(--tit)">And Also</span></div><figcaption>Mayúsculas, otra tipografía o las dos palabras en la misma familia.</figcaption></figure>
       <figure><div class="caja"><span style="font:600 32px var(--sans)">and <b style="background:linear-gradient(transparent 55%,#FFE07A 55%)">also</b></span></div><figcaption>El rotulador o el flúor del logo anterior.</figcaption></figure>
       <figure><div class="caja"><span style="font:400 48px var(--tit);display:inline-flex;align-items:baseline">and<i style="display:inline-block;width:1px;height:.7em;background:var(--verde);margin:0 .14em"></i>also</span></div><figcaption>La raya como un hilo de 1 px a gran tamaño.</figcaption></figure>
+      <figure><div class="caja"><span style="font:400 40px/1 var(--tit);display:inline-flex;align-items:baseline">and<i style="display:inline-block;width:.06em;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)"></i><em style="font:italic 200 1em/1 var(--serif);font-variation-settings:'opsz' 72;letter-spacing:.02em">also</em></span></div><figcaption>La cursiva fina o de display: suena a revista de moda.</figcaption></figure>
       <figure><div class="caja"><span style="background:var(--verde);color:var(--papel);border-radius:999px;padding:8px 18px;font:400 26px var(--tit);box-shadow:0 6px 14px rgba(0,0,0,.25)">and also</span></div><figcaption>Píldora, sombra, degradado o cualquier caja.</figcaption></figure>
     </div></div>
 </section>
 
 <!-- 5 · CAMINOS -->
 <section id="caminos">
-  <div class="cab-sec"><span class="n">5</span><div><h2 class="sec">Tres caminos para decidir</h2><p class="dek">El logotipo de Edición v2 tiene la idea correcta, pero le falta construcción. Su raya, de 2 a 3 px y 0,72 em, parece una barra de teclado a gran tamaño, y en «a|a» se puede leer «ala». Estos son los tres caminos. Decide el fundador.</p></div></div>
+  <div class="cab-sec"><span class="n">5</span><div><h2 class="sec">Dos voces</h2><p class="dek">El fundador eligió el camino C el 1 de diciembre de 2026. «and» habla con voz de titular: es lo que te llega. «<em>also</em>» va en cursiva, con tu letra: es lo que añades. Entre las dos, la raya del lector.</p></div></div>
   <div class="camino reco">
     <div class="muestra">
-      <span class="etq">A · Recomendado</span>
-      <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and<i></i>also</span>
-      <div class="mini"><span class="ico"><img src="aplicaciones/extension-48.png" width="48" height="48" alt=""></span><span class="ico os"><img src="aplicaciones/avatar-redes.png" width="56" height="56" alt=""></span><span class="barra-m"><span class="logo" style="--t:20px">and<i></i>also</span><span>Tu edición</span><span>Temas</span></span></div>
-    </div>
-    <dl><dt>Qué es</dt><dd>La raya cruza la línea, de descendente a ascendente, con un grosor proporcional.</dd>
-      <dt>La idea</dt><dd>La raya del lector en el margen y el cursor donde escribes tú.</dd>
-      <dt>A favor</dt><dd>Es el sistema aprobado, ya construido. Un mismo signo hace de logo, de «lo tuyo» y de momento. El icono es propio.</dd>
-      <dt>En contra</dt><dd>Hay que rehacer los iconos, como con cualquier camino.</dd></dl>
-  </div>
-  <div class="camino B">
-    <div class="muestra">
-      <span class="etq" style="color:var(--gris)">B · El subrayado</span>
-      <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and&nbsp;<span class="sub">also</span></span>
-      <div class="mini"><span class="ico"><span class="B" style="font:400 40px/1 var(--tit)"><span class="sub">a</span></span></span><span class="barra-m"><span class="B" style="font:400 20px/1 var(--tit)">and <span class="sub">also</span></span><span>Tu edición</span><span>Temas</span></span></div>
-    </div>
-    <dl><dt>Qué es</dt><dd>Una raya verde horizontal bajo «also».</dd>
-      <dt>La idea</dt><dd>Lo que añades, subrayado. Recupera el primer gesto que eligió el fundador, el «also» marcado, sin el flúor.</dd>
-      <dt>A favor</dt><dd>Muy legible. La «a» subrayada funciona a 16 px.</dd>
-      <dt>En contra</dt><dd>En la interfaz, subrayado significa enlace y acción, así que «lo tuyo» se confundiría con un botón. Recuerda al rotulador retirado.</dd></dl>
-  </div>
-  <div class="camino C">
-    <div class="muestra">
-      <span class="etq" style="color:var(--gris)">C · Dos voces</span>
+      <span class="etq">C · Vigente</span>
       <span class="logo grande" style="--t:clamp(56px,8vw,112px)">and<i></i><em>also</em></span>
-      <div class="mini"><span class="ico"><span class="logo" style="--t:34px">a<i></i><em style="font:italic 400 1.04em/1 var(--serif)">a</em></span></span><span class="barra-m"><span class="logo" style="--t:20px">and<i></i><em style="font:italic 400 1.04em/1 var(--serif)">also</em></span><span>Tu edición</span><span>Temas</span></span></div>
+      <div class="mini"><span class="ico"><img src="aplicaciones/extension-48.png" width="48" height="48" alt="Reducido a 48 px"></span><span class="ico os"><img src="aplicaciones/avatar-redes.png" width="56" height="56" alt="Avatar"></span><span class="barra-m"><span class="logo" style="--t:20px">and<i></i><em>also</em></span><span>Tu edición</span><span>Temas</span></span></div>
     </div>
-    <dl><dt>Qué es</dt><dd>«and» en Gloock, la raya y «also» en Newsreader cursiva.</dd>
-      <dt>La idea</dt><dd>Lo que te llega, en titular, y lo que añades tú, con tu letra.</dd>
-      <dt>A favor</dt><dd>El más literario y elegante.</dd>
-      <dt>En contra</dt><dd>Dos familias en un logo. Pierde a tamaños pequeños y suena a revista de moda.</dd></dl>
+    <dl><dt>Construcción</dt><dd>«and» en Gloock 400. «<em>also</em>» en Newsreader cursiva a peso 560 y tamaño óptico 24, al mismo cuerpo: las dos tienen la misma altura de x. La raya cruza la línea: 1,02 em de alto y 0,06 em de grosor, con 0,15 em de aire antes y 0,13 em después.</dd>
+      <dt>Tamaños pequeños</dt><dd>«a|<em>a</em>» desde 48 px. Por debajo, «a|» en Gloock: probado a 16 y 32 px reales, la cursiva se empasta y el mínimo se lee.</dd>
+      <dt>Por qué no suena a moda</dt><dd>Es una cursiva de texto (tamaño óptico 24, no 72), de peso medio y apretada: la letra de quien anota, no una cabecera de moda. Y se queda en el logotipo: el resto sigue siendo Edición v2.</dd>
+      <dt>Así no</dt><dd>Cursiva fina o de display, las dos palabras en la misma familia, ni cursiva en titulares y botones para «hacer marca».</dd></dl>
   </div>
-  <p class="lect" style="margin-top:6px"><b>Recomendación: A.</b> Respeta lo aprobado, corrige lo que falla y es el único camino en el que el logo y el comportamiento del producto son el mismo signo.</p>
+  <div class="camino" style="opacity:.78">
+    <div class="muestra">
+      <span class="etq" style="color:var(--gris)">A · Descartado · La raya que cruza la línea</span>
+      <span class="logo grande" style="--t:clamp(44px,6vw,80px)">and<i></i>also</span>
+    </div>
+    <dl><dt>Qué se queda en C</dt><dd>La construcción de la raya y la regla de que la raya solo marca lo de la persona.</dd></dl>
+  </div>
+  <div class="camino B" style="opacity:.78">
+    <div class="muestra">
+      <span class="etq" style="color:var(--gris)">B · Descartado · El subrayado</span>
+      <span class="logo grande" style="--t:clamp(44px,6vw,80px)">and&nbsp;<span class="sub">also</span></span>
+    </div>
+    <dl><dt>Por qué no</dt><dd>En la interfaz, subrayado significa enlace y acción, y recordaba al rotulador retirado.</dd></dl>
+  </div>
 </section>
 
 <!-- 6 · SISTEMA -->
@@ -547,7 +539,7 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
 
   <div class="ap"><header><h3>La app</h3><span class="mono">barra de 56 px · cifras tuyas en verde · cupo en rayas</span></header>
     <div class="lienzo"><div class="app-barra">
-      <div class="b"><span class="logo">and<i></i>also</span><span class="on">Tu edición</span><span>Temas ▾</span><span class="sp"></span><span>Bolsillo <b class="verde">5</b></span><span class="mono"><span class="cupo" aria-hidden="true"><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></span>quedan 2 de 5</span><span class="av">T</span></div>
+      <div class="b"><span class="logo">and<i></i><em>also</em></span><span class="on">Tu edición</span><span>Temas ▾</span><span class="sp"></span><span>Bolsillo <b class="verde">5</b></span><span class="mono"><span class="cupo" aria-hidden="true"><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></span>quedan 2 de 5</span><span class="av">T</span></div>
       <div class="c"><span class="mono"><span class="verde">De tu bolsillo</span> · hace 20 min</span><h4>Lo que guardaste hoy contesta a tu pregunta pendiente</h4><p>En «El apagón» te preguntabas quién pagaría las baterías. Dos de tus recortes de hoy hablan justo de eso. Casualidad, poca.</p></div>
     </div></div>
     <div class="capt" style="margin-top:20px">
@@ -566,7 +558,7 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
 
   <div class="ap"><header><h3>«Tu noticia» pública</h3><span class="mono">andalso.news/n/… · lo que ve quien aún no nos conoce</span></header>
     <div class="lienzo"><div class="pub">
-      <div class="b"><span class="logo" style="--t:24px">and<i></i>also</span><a class="btn" href="#aplicaciones">Compón el tuyo <span aria-hidden="true">→</span></a></div>
+      <div class="b"><span class="logo" style="--t:24px">and<i></i><em>also</em></span><a class="btn" href="#aplicaciones">Compón el tuyo <span aria-hidden="true">→</span></a></div>
       <article>
         <span class="mono" style="grid-column:1/-1"><b>Compuesta con and also</b> · 30 nov 2026 · 5 fuentes</span>
         <h4>Por qué se apagó la península el 28 de abril</h4>
@@ -609,13 +601,13 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
     <div class="lienzo"><div class="correo">
       <div class="meta"><b>and also</b> &lt;hola@andalso.news&gt;<br>Asunto: <b>Tu semana: el apagón tiene 2 novedades</b></div>
       <div class="cu">
-        <span class="logo" style="--t:30px">and<i></i>also</span>
+        <span class="logo" style="--t:30px">and<i></i><em>also</em></span>
         <h4>Tu semana</h4>
         <p class="mono">domingo 29 nov · 3 temas activos · <b class="verde">4</b> recortes esperando sitio</p>
         <div class="it nuevo"><span class="mono">El apagón del 28 de abril · 2 novedades</span><h5>La CNMC abre consulta sobre el almacenamiento</h5><p>Contesta a lo que te preguntabas: quién pagaría las baterías.</p><a class="enl" href="#aplicaciones">Llevar a «Qué cambia» →</a></div>
         <div class="it"><span class="mono">Lo dejaste a medias</span><h5>El estoicismo</h5><p>Te falta «Qué dicen sus críticos». Dos preguntas para empezar.</p></div>
         <div class="it"><span class="mono">Entre tus temas</span><h5>El Barroco y El estoicismo se tocan en una idea: todo pasa.</h5></div>
-        <div class="firma"><span class="logo" style="--t:20px">and<i></i>also</span><span class="mono">andalso.news · darte de baja de este correo</span></div>
+        <div class="firma"><span class="logo" style="--t:20px">and<i></i><em>also</em></span><span class="mono">andalso.news · darte de baja de este correo</span></div>
       </div>
     </div></div>
   </div>
@@ -670,13 +662,14 @@ footer{margin:120px var(--lado) 0;border-top:1px solid var(--tinta);padding:18px
     <li><span class="mono">30 nov · fundador</span><br>Edición v2 como sistema visual. Portada fija de revista. Jot Down como referencia principal. «Una gota más underground».</li>
     <li><span class="mono">30 nov · fundador</span><br>Fuera rotulador, píldoras, tarjetas con sombra, versalitas grises, iconos de librería y colores de estado. B (Hilo) y C (Sala) descartadas.</li>
     <li><span class="mono">29 nov · fundador</span><br>Lema: «Otra manera de informarte. Tu manera de informarte.» Rechazados: corcho, flúor, diseño plano, paneles que no se tocan.</li>
-    <li><span class="mono">30 nov · director de marca · <b>pendiente</b></span><br>Logotipo camino A. La raya, solo de la persona. Nombres retirados.</li>
+    <li><span class="mono">1 dic · fundador</span><br>Logotipo «Dos voces» (camino C): «and» en Gloock, la raya y «<em>also</em>» en cursiva. Reducido «a|<em>a</em>» y mínimo «a|».</li>
+    <li><span class="mono">30 nov · director de marca · <b>pendiente</b></span><br>La raya, solo de la persona. Nombres retirados.</li>
   </ul>
 </section>
 </main>
 
 <footer>
-  <span class="logo" style="--t:22px">and<i></i>also</span>
+  <span class="logo" style="--t:22px">and<i></i><em>also</em></span>
   <span class="mono">Libro de marca · v1 · 30 nov 2026 · marca/PLATAFORMA · VOZ · IDENTIDAD · PRODUCTO · REVISION · DECISIONES</span>
 </footer>
 
