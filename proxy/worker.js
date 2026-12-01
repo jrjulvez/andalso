@@ -17,7 +17,7 @@ const PRECIO_TAVILY = 0.008; // por crédito; la búsqueda avanzada gasta 2
 // Cuentas: cupo diario por cuenta y tope diario de llamadas de todas las cuentas juntas (se cambian en /cfg)
 const CUPO_CUENTA = 5, CUPO_CUENTAS_DIA = 20; // tope global prudente (decisión del fundador, 01-12-2026)
 const MAX_BUSQUEDAS_CUENTA = 3;
-const ANON_DIA = 10, ANON_IP = 2; // desmontajes sin cuenta: tope global al día y por IP (prueba de dos semanas, 01-12-2026)
+const ANON_DIA = 10, ANON_IP = 1, ANON_HASTA = '2026-12-15', TECHO_SIN_CUPO = 40; // topes de finanzas (APROBACION-2026-12-01): prueba de 14 días; techo de seguridad de las cuentas sin cupo // desmontajes sin cuenta: tope global al día y por IP (prueba de dos semanas, 01-12-2026)
 const SIN_CUPO_HUELLAS = ['7cd3573cf2bd5aceb5e1fadfc0a974abc239d8757b78c40405b6dbfbd469e5a1']; // cuentas sin límite de preguntas: el fundador (01-12-2026)
 // Gasto: los 100 USD de créditos de AWS en total (no por mes) y 0 en la API de pago de Anthropic, también para el maestro.
 const PRESUPUESTO_AWS = 90; // margen del 10 % sobre los 100 USD (recargo regional de los perfiles eu.; decisión del fundador, 01-12-2026)
@@ -472,10 +472,10 @@ async function atender(req, env) {
     cuerpo.system = SISTEMA_APP;
   }
   let reembolso = null;
-  if (rol !== 'maestro' && !sinCupo) {
-    const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
+  if (rol !== 'maestro') {
+    const tope = sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', rol === 'cuenta' ? `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.` : 'Has llegado al límite de hoy de tu invitación.', 429);
-    if (rol === 'cuenta' && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
+    if (rol === 'cuenta' && !sinCupo && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
     reembolso = () => suma(claveCupo, -1, DIA * 2); // si la IA falla, la pregunta no cuenta
   }
   if (!MODELOS.includes(cuerpo.model)) cuerpo.model = MODELOS[0];
@@ -880,12 +880,13 @@ async function desmonta(req, env, kv, cors, c) {
   // cupos: sin cuenta, tope global y por IP; con cuenta, una pregunta del día
   let reembolso = null;
   if (!rol) {
+    if (hoy() > ANON_HASTA && !cfg.anon_siempre) return err('cupo_anon', 'Para desmontar crea tu cuenta gratis: tarda diez segundos.', 429);
     const ip = req.headers.get('CF-Connecting-IP') || 'x';
     if (!(await suma('da:' + hoy() + ':' + ip, 1, DIA * 2, cfg.anon_ip)).ok) return err('cupo_anon', 'Ya has desmontado lo que se puede sin cuenta hoy. Crea tu cuenta gratis y sigues.', 429);
     if (!(await suma('da:' + hoy(), 1, DIA * 2, cfg.anon_dia)).ok) { await suma('da:' + hoy() + ':' + ip, -1, DIA * 2); return err('cupo_anon', 'Hoy ya se han agotado los desmontajes sin cuenta. Crea tu cuenta gratis y sigues.', 429); }
     reembolso = async () => { await suma('da:' + hoy() + ':' + ip, -1, DIA * 2); await suma('da:' + hoy(), -1, DIA * 2); };
-  } else if (rol !== 'maestro' && !sinCupo) {
-    const tope = rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
+  } else if (rol !== 'maestro') {
+    const tope = sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.`, 429);
     reembolso = () => suma(claveCupo, -1, DIA * 2);
   }
@@ -917,7 +918,7 @@ Busca en la web (fuentes oficiales y medios de distinta línea) para contrastar 
 - «contradice»: 0–2 pares de piezas que chocan: «a» y «b» con la forma "nodice:0", "dice:1", "voces:0", y «porque» (máx. 10 palabras).
 - «foto»: 2–4 palabras para buscar la foto de un LUGAR u OBJETO relacionado (nunca personas).
 <json>{"titulo_tema":"","titular":"","frases":[{"cita":"","tipo":"","nota":"","sec":""}],"dice":[{"titulo":"","texto":"","fuente":"","url":""}],"nodice":[{"titulo":"","texto":"","fuente":"","url":""}],"voces":[{"titulo":"","texto":"","fuente":"","url":""}],"falta":[""],"andalso":"","contradice":[{"a":"","b":"","porque":""}],"foto":""}</json>`;
-      const r = await llamarIA({ model: MODELOS[0], max_tokens: 3500, system: SISTEMA_APP, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }] }, env, kv, cors, rol || 'anonimo', o => linea(o));
+      const r = await llamarIA({ model: MODELOS[0], max_tokens: rol ? 3500 : 2000, system: SISTEMA_APP, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }] }, env, kv, cors, rol || 'anonimo', o => linea(o));
       st = r.status; const d = JSON.parse(await r.text());
       if (st >= 400 || d.type === 'error' || d.error) { fin = d; throw 0; }
       const txt = (d.content || []).filter(x => x.type === 'text').map(x => x.text).join('');

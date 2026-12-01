@@ -22,6 +22,4 @@ Todo gasto que proponga cualquier agente (o cualquier cambio que pueda costar di
 
 | N.º | Fecha | Propone | Qué | Cuánto | Para qué | Alternativa gratis | Riesgo | Recomendación del CFO | Decisión del fundador | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | — | — | — |
-
-_Sin propuestas todavía._
+| A-001 | 01-12-2026 | Creativo y paneles (vía agente coordinador) | Desmontajes sin cuenta (prueba de 2 semanas), cron «Tira del hilo», cuenta del fundador sin cupo, «Ponte a prueba» | ≈ 45 USD en diciembre y ≈ 34 USD al mes después (prudente), con créditos de AWS; 0 € en dinero | Captar usuarios nuevos y ritual diario | Ninguna sin gasto de créditos | Pista de AWS de 6 a 2–4 meses; Tavily se agota sin topes | **Aprobar con topes** (ver `APROBACION-2026-12-01.md`) | Sí según el agente coordinador (01-12-2026); falta copiar el mensaje literal del fundador | Aprobado con topes |
