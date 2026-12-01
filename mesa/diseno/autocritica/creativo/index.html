@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desmonta esto</title>
+<meta name="description" content="Maqueta del director creativo: la primera visita es pegar lo que estás leyendo y verlo desmontarse en un tema tuyo.">
+<style>
+@font-face{font-family:'Gloock';src:url(../../../../fonts/gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../../../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(../../../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;
+  --acento:#1F4D3A;--acento-osc:#163A2B;--acento-claro:#8FC4A6;
+  --tit:'Gloock',Georgia,serif;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+  --lado:clamp(16px,3.6vw,52px);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+
+/* barra de maqueta (no es producto) */
+.maq{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:7px var(--lado);border-bottom:1px dashed var(--filete);font:400 11.5px/1.3 var(--mono);color:var(--gris);background:var(--papel)}
+.maq b{color:var(--tinta);font-weight:600}
+.maq button{border:0;background:none;padding:0;color:var(--gris);font:inherit}
+.maq button[aria-current]{color:var(--acento);border-bottom:1px solid var(--acento)}
+
+/* barra */
+.barra{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 var(--lado);border-bottom:1px solid var(--filete)}
+.logo{display:inline-flex;align-items:baseline;font:400 26px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.logo .raya{display:inline-block;width:3px;height:.72em;background:var(--acento);margin:0 .13em 0 .17em}
+.logo em{font:italic 400 1.04em/1 var(--serif)}
+.barra .der{display:flex;gap:18px;align-items:center;font:500 14px/1 var(--sans)}
+.cupo{font:500 12px/1 var(--mono);color:var(--gris);display:flex;gap:6px;align-items:center}
+.cupo i{display:inline-block;width:12px;height:3px;background:var(--acento)}
+.cupo i.g{background:var(--filete)}
+
+/* escena */
+.escena{position:relative;padding:28px var(--lado) 200px;min-height:calc(100vh - 92px)}
+.ante{font:400 12.5px/1.4 var(--mono);color:var(--gris);display:flex;gap:10px;align-items:center;min-height:18px}
+.ante b{color:var(--tinta);font-weight:600}
+.ante .vivo{width:7px;height:7px;border-radius:50%;background:var(--acento);animation:latido 1.6s var(--ease) infinite}
+@keyframes latido{50%{opacity:.25}}
+h1.tit{font:400 clamp(40px,6.2vw,92px)/.98 var(--tit);letter-spacing:-.02em;margin:14px 0 6px;max-width:16ch;min-height:1em}
+h1.tit .cursor{display:inline-block;width:.06em;height:.8em;background:var(--tinta);margin-left:.04em;transform:translateY(.06em);animation:latido 1s steps(1) infinite}
+.prog{font:400 13px/1.4 var(--mono);color:var(--gris);min-height:20px;margin:6px 0 0}
+.prog b{color:var(--acento);font-weight:600}
+
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;margin-top:26px;align-items:start}
+.comp{position:relative}
+.ap{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 24px;border-top:1px solid var(--tinta);padding:16px 0 18px;transition:opacity .4s var(--ease)}
+.ap+.ap{border-top-color:var(--filete)}
+.ap .num{font:400 44px/0.9 var(--tit);color:var(--filete);transition:color .3s}
+.ap.lleno .num{color:var(--tinta)}
+.ap .nom{font:500 12.5px/1.2 var(--mono);color:var(--gris);margin-bottom:6px}
+.ap .hueco{font:italic 400 20px/1.35 var(--serif);color:var(--gris);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.ap .hueco .acc{font:600 14px/1.3 var(--sans);font-style:normal;color:var(--tinta);border:0;background:none;border-bottom:1px solid var(--tinta);padding:0;white-space:nowrap}
+.pieza{position:relative;padding-left:18px;margin:4px 0 10px}
+.pieza::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:var(--acento);transform-origin:top;transform:scaleY(0);transition:transform .18s var(--ease)}
+.pieza.tuya::before{transform:scaleY(1)}
+.pieza h3{font:400 clamp(21px,2vw,27px)/1.15 var(--tit);margin:0 0 4px;letter-spacing:-.005em}
+.pieza p{font:400 17px/1.5 var(--serif);color:var(--tinta-2);margin:0 0 4px;max-width:62ch}
+.pieza .f{font:500 12px/1.3 var(--mono);color:var(--tinta-2)}
+.pieza .f span{color:var(--gris);font-weight:400}
+.pieza.entra{animation:entra .5s var(--ease) both}
+@keyframes entra{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.rel{position:absolute;left:-30px;top:0;width:24px;pointer-events:none;overflow:visible}
+.rel path{fill:none;stroke:#7a5a3a;stroke-width:1.5}
+.relet{position:absolute;font:500 11.5px/1.2 var(--mono);color:#7a5a3a;background:var(--papel);padding:2px 4px;opacity:0;transition:opacity .3s}
+
+/* cinta: lo que llega de fuera */
+.cinta{position:sticky;top:20px}
+.cinta .rot{font:500 12px/1.2 var(--mono);color:var(--tinta);border-top:1px solid var(--tinta);padding-top:10px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cinta .rot span{color:var(--gris);font-weight:400}
+.rec{background:var(--hoja);border:1px solid var(--filete);border-radius:2px;padding:10px 12px;margin-bottom:10px;font:400 15px/1.35 var(--serif);color:var(--tinta-2);box-shadow:0 1px 0 rgba(27,25,22,.04);animation:cae .45s var(--ease) both}
+.rec .de{font:500 11px/1.2 var(--mono);color:var(--gris);display:block;margin-bottom:4px}
+.rec.va{opacity:.0;transition:opacity .2s}
+@keyframes cae{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.vuela{position:fixed;z-index:30;pointer-events:none;background:var(--hoja);border:1px solid var(--acento);border-radius:2px;padding:10px 12px;font:400 15px/1.35 var(--serif);color:var(--tinta-2);box-shadow:0 18px 40px -16px rgba(27,25,22,.35)}
+
+/* and also: la sorpresa */
+.tambien{margin-top:30px;border-top:1px solid var(--tinta);padding-top:16px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 24px;opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.tambien.ve{opacity:1;transform:none}
+.tambien .marca{font:400 24px/1 var(--tit);white-space:nowrap}
+.tambien .marca em{font:italic 400 1.04em/1 var(--serif)}
+.tambien .marca .raya{display:inline-block;width:3px;height:.72em;background:var(--acento);margin:0 .13em 0 .17em}
+.tambien h3{font:400 clamp(24px,2.4vw,34px)/1.12 var(--tit);margin:0 0 8px;max-width:30ch}
+.tambien p{font:italic 400 19px/1.45 var(--serif);color:var(--tinta-2);margin:0 0 10px}
+.tambien .f{font:500 12px/1.3 var(--mono);color:var(--gris)}
+
+/* tu turno: tira fija abajo */
+.turno{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--papel);border-top:1px solid var(--tinta);padding:14px var(--lado) calc(14px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -24px rgba(27,25,22,.3);transition:transform .4s var(--ease)}
+.turno .lin{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+.turno .dice{font:400 clamp(18px,1.7vw,22px)/1.25 var(--tit)}
+.turno .dice em{font:italic 400 1.04em var(--serif);color:var(--gris)}
+.turno .letra{font:400 12px/1.3 var(--mono);color:var(--gris);white-space:nowrap}
+.turno form{display:flex;gap:12px;align-items:stretch}
+.turno input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--tinta);background:transparent;font:italic 400 clamp(22px,2.4vw,32px)/1.2 var(--serif);padding:6px 0;outline:0}
+.turno input::placeholder{color:#9a9186}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;background:var(--acento);color:#F5F1E8;border:0;border-radius:2px;font:600 15px/1.1 var(--sans);white-space:nowrap}
+.btn:hover{background:var(--acento-osc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--filete);background:var(--hoja);border-radius:2px;padding:6px 10px;font:500 12.5px/1.2 var(--mono);color:var(--tinta-2)}
+.chips button:hover{border-color:var(--tinta)}
+.turno.guardar .chips{display:none}
+
+/* guardar */
+.guardo{display:none;gap:14px;align-items:center;flex-wrap:wrap}
+.turno.guardar form{display:none}
+.turno.guardar .guardo{display:flex}
+.guardo .q{font:400 15px/1.4 var(--serif);color:var(--tinta-2);flex:1;min-width:220px}
+.guardo .q b{font:600 13px var(--mono);color:var(--acento)}
+.guardo .acc{font:600 14px/1.3 var(--sans);border:0;background:none;border-bottom:1px solid var(--tinta);padding:0}
+
+/* mañana y domingo */
+.pag{display:none;padding:30px var(--lado) 80px;max-width:1340px}
+.pag.ve{display:block;animation:entra .5s var(--ease) both}
+.pag h1{font:400 clamp(40px,6vw,88px)/1 var(--tit);letter-spacing:-.02em;margin:12px 0 18px;max-width:18ch}
+.pag h1 em{font:italic 400 1em var(--serif)}
+.pag .dek{font:400 21px/1.45 var(--serif);color:var(--tinta-2);max-width:56ch;margin:0 0 26px}
+.fila{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--filete);padding:16px 0}
+.fila:first-of-type{border-top-color:var(--tinta)}
+.fila .k{font:500 12.5px/1.3 var(--mono);color:var(--gris)}
+.fila .k b{color:var(--acento)}
+.fila h3{font:400 24px/1.2 var(--tit);margin:0 0 4px}
+.fila p{font:400 17px/1.5 var(--serif);color:var(--tinta-2);margin:0}
+.fin{font:italic 400 19px/1.4 var(--serif);color:var(--gris);border-top:1px solid var(--tinta);padding-top:14px;margin-top:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+
+@media (max-width:860px){
+  .mesa{grid-template-columns:1fr;gap:0}
+  .cinta{position:relative;top:0;order:-1;margin-bottom:14px;height:86px;overflow:hidden}
+  .cinta .rot{margin-bottom:8px}
+  .cinta .rec{position:absolute;left:0;right:0;top:30px;margin:0}
+  .ap{grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:12px 0 14px}
+  .ap .num{font-size:32px}
+  .ap .hueco{font-size:18px;flex-direction:column;gap:4px}
+  .tambien{grid-template-columns:1fr;gap:8px}
+  .rel{left:-14px}
+  .escena{padding-top:18px;padding-bottom:230px}
+  .barra .der .cupo{display:none}
+  .turno .letra{display:none}
+  .turno .dice{font-size:18px}
+  .turno form{flex-direction:row}
+  .turno input{font-size:22px}
+  .btn{padding:0 14px}
+  .fila{grid-template-columns:1fr;gap:6px}
+  .dos{grid-template-columns:1fr;gap:0}
+  .maq{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v2 · Desmonta esto ===== */
+.escena{padding-bottom:120px}
+.campo{display:block;width:100%;border:0;background:transparent;resize:none;outline:0;overflow:hidden;
+  font:400 clamp(40px,6.2vw,92px)/1.0 var(--tit);letter-spacing:-.02em;color:var(--tinta);padding:0;margin:14px 0 4px;caret-color:var(--acento);min-height:1.05em}
+.campo::placeholder{color:#B5ACA0}
+.campo.url{font:500 clamp(15px,1.3vw,18px)/1.4 var(--mono);color:var(--gris);letter-spacing:0;transition:all .35s var(--ease)}
+.acciones{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.acciones .nota{font:400 13px/1.4 var(--mono);color:var(--gris)}
+.acciones .acc{font:600 14px/1.3 var(--sans);border:0;background:none;border-bottom:1px solid var(--tinta);padding:0}
+.vale{font:400 12.5px/1.6 var(--mono);color:var(--gris);margin-top:18px;border-top:1px solid var(--tinta);padding-top:10px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.vale b{color:var(--tinta);font-weight:600}
+.molde .ap .nom{color:#A79E92}
+.molde .ap .hueco span{color:#B5ACA0}
+.titnoticia{font:400 clamp(36px,5.2vw,78px)/1.0 var(--tit);letter-spacing:-.02em;margin:10px 0 6px;max-width:20ch;animation:entra .5s var(--ease) both}
+.origen{font:500 13px/1.4 var(--mono);color:var(--tinta-2)}
+.origen span{color:var(--gris);font-weight:400}
+.noticia{margin:22px 0 0;max-width:780px;border-left:1px solid var(--filete);padding:4px 0 4px 22px;position:relative}
+.noticia .r{font:500 11.5px/1.2 var(--mono);color:var(--gris);margin-bottom:8px}
+.noticia p{font:400 19px/1.62 var(--serif);color:var(--tinta-2);margin:0}
+.fr{background-image:linear-gradient(var(--c,var(--acento-claro)),var(--c,var(--acento-claro)));background-repeat:no-repeat;background-size:0% 38%;background-position:0 88%;transition:background-size .6s var(--ease);padding:0 1px}
+.fr.on{background-size:100% 38%}
+.fr.otra{--c:#E3CBB0}
+.fr.op{--c:#D9D3C7}
+.marg{position:absolute;right:-250px;width:230px;font:500 11.5px/1.35 var(--mono);color:var(--tinta-2);opacity:0;transform:translateX(-6px);transition:all .35s var(--ease)}
+.marg.on{opacity:1;transform:none}
+.marg i{font-style:normal;color:var(--gris);font-weight:400;display:block}
+.falta{display:inline-block;font:italic 400 15px/1.3 var(--serif);color:#7a5a3a;border:1px dashed #C9AE8E;padding:1px 6px;margin-left:4px;opacity:0;transition:opacity .4s}
+.falta.on{opacity:1}
+.encaja{border-top:1px solid var(--tinta);margin-top:24px;padding-top:12px;font:400 20px/1.4 var(--serif);color:var(--tinta-2);animation:entra .5s var(--ease) both}
+.encaja b{font:400 24px/1.2 var(--tit);color:var(--tinta)}
+.encaja .meta{font:500 12px/1.3 var(--mono);color:var(--acento);display:block;margin-bottom:6px}
+@media (max-width:1180px){.marg{position:static;width:auto;display:block;margin:4px 0 10px;transform:none}.marg:not(.on){display:none}}
+@media (max-width:860px){
+  .campo{font-size:42px;min-height:3.05em}
+  .noticia{padding-left:14px}
+  .noticia p{font-size:17.5px}
+  .titnoticia{font-size:36px}
+}
+</style>
+</head>
+<body>
+<nav class="maq" aria-label="Pasos de la maqueta">
+  <b>Maqueta · creativo · «Desmonta esto»</b>
+  <button data-ir="llega" aria-current="true">1 · Llegas</button>
+  <button data-ir="desmonta">2 · Pegas algo</button>
+  <button data-ir="otra">3 · Pegas otra cosa</button>
+  <button data-ir="manana">4 · Mañana</button>
+  <button data-ir="domingo">5 · Domingo</button>
+  <span>textos y medio de prueba inventados · «Pegar» usa un enlace de prueba</span>
+</nav>
+<header class="barra">
+  <a class="logo" href="#">and<span class="raya"></span><em>also</em></a>
+  <div class="der"><span class="cupo" id="cupo">la primera va de nuestra parte</span><a href="#" style="color:inherit">Entrar</a></div>
+</header>
+
+<main>
+<section class="escena" id="escena">
+  <div class="ante" id="ante"><span>Para lo que estás leyendo ahora mismo</span></div>
+  <div id="cabeza">
+    <textarea class="campo" id="campo" rows="1" aria-label="Pega aquí lo que estás leyendo" placeholder="Pega aquí lo que estás leyendo."></textarea>
+    <div class="acciones" id="acciones">
+      <button class="btn" id="pegar">Pegar lo que has copiado</button>
+      <span class="nota">Un enlace, un post, un párrafo o una pregunta. Lo desmontamos contigo. Sin cuenta.</span>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div id="noticiaw"></div>
+  <div class="mesa" style="grid-template-columns:1fr">
+    <div class="comp molde" id="comp"></div>
+  </div>
+  <div class="tambien" id="tambien"></div>
+  <div id="encaja"></div>
+  <div class="vale" id="vale"><b>Vale todo:</b><span>un periódico</span><span>x.com</span><span>instagram</span><span>boe.es</span><span>un pdf</span><span>tus apuntes</span><span>una foto de una página</span><span>o lo que te ronda</span></div>
+</section>
+
+<section class="pag" id="manana">
+  <div class="ante"><b>Martes 2 de diciembre</b> · tu edición</div>
+  <h1>Lo que pegaste ayer <em>ha cambiado.</em></h1>
+  <p class="dek">La cifra del 11 % era de anuncios. Hoy han salido los contratos firmados, y no dicen lo mismo. Te quedan 5 de 5 preguntas.</p>
+  <div class="fila"><div class="k">En <b>El alquiler</b></div><div><h3>«Lo que no dice» tiene ya su respuesta</h3><p>Un dato oficial nuevo encaja en el apartado 2. Entra con un toque; lo antiguo queda debajo, tachado, para que veas qué cambió.</p></div></div>
+  <div class="fila"><div class="k">Tu hilo abierto</div><div><h3>¿Se parecen Madrid y Lisboa?</h3><p>Lo dejaste ayer al final del tema. Una pregunta y lo sabes.</p></div></div>
+  <div class="fila"><div class="k">Pega lo de hoy</div><div><h3>Lo que leas de esto caerá en su sitio</h3><p>Desde aquí, desde «Compartir» en el móvil o con la extensión.</p></div></div>
+  <p class="fin">Eso es todo por hoy. Lo demás puede esperar.</p>
+</section>
+
+<section class="pag" id="domingo">
+  <div class="ante"><b>Domingo 7 de diciembre</b> · tu semana en una página</div>
+  <h1>Esta semana desmontaste <em>once</em> cosas.</h1>
+  <div class="dos">
+    <div>
+      <div class="fila"><div class="k">El alquiler · <b>7</b> pegadas</div><div><h3>Que la cifra depende de qué se cuente</h3><p>Anuncios, contratos o renovaciones: tres números, tres titulares. Te falta la voz de los propietarios.</p></div></div>
+      <div class="fila"><div class="k">El apagón · <b>3</b></div><div><h3>Que el informe final no cerró la discusión</h3><p>Operador y eléctricas siguen sin contar lo mismo.</p></div></div>
+      <div class="fila"><div class="k">Estoicismo · <b>1</b></div><div><h3>Que Séneca escribía cartas a un amigo, no un manual</h3><p>Lo pegaste de tus apuntes de clase.</p></div></div>
+    </div>
+    <div>
+      <div class="fila"><div class="k">Lo que más se repitió</div><div><h3>4 de tus 11 pegadas daban una cifra sin decir de dónde salía.</h3><p>No es un reproche. Es tu ojo afinándose.</p></div></div>
+      <div class="fila"><div class="k">Para compartir</div><div><p>Una página vertical con tus tres frases y la firma: «Contrastado con 23 fuentes. Montado en and also».</p><p style="margin-top:10px"><button class="btn">Hacer la imagen</button></p></div></div>
+    </div>
+  </div>
+  <p class="fin">Hasta el domingo que viene. Sin prisa.</p>
+</section>
+</main>
+
+<div class="turno" id="turno" style="display:none">
+  <div class="guardo" style="display:flex">
+    <div class="q"><b>3 piezas · 6 fuentes · 1 hilo abierto.</b> Esto ya es un tema, y es tuyo. Lo próximo que leas de esto, pégalo aquí: caerá en su sitio.</div>
+    <button class="btn">Guárdalo con tu correo</button>
+    <button class="acc" id="otrabtn">Pega otra cosa</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esp=ms=>new Promise(r=>setTimeout(r,(quieto||window.RAPIDO)?0:ms));
+let corrida=0;
+const URL1='https://undiario.example/economia/vivienda/el-alquiler-sube-un-11-en-un-ano';
+const URL2='https://x.com/… · hilo de una asociación de propietarios';
+const MOLDE=[['Lo que dice'],['Lo que no dice'],['Quién lo ve distinto'],['Lo que falta saber']];
+
+function pintaMolde(huecos){
+  $('#comp').innerHTML=MOLDE.map((a,i)=>`<div class="ap" data-i="${i}"><div class="num">${i+1}</div><div><div class="nom">${a[0]}</div><div class="piezas"></div><div class="hueco"><span>${(huecos&&huecos[i])||'…'}</span>${huecos&&huecos[i]?'<button class="acc">Preguntar</button>':''}</div></div></div>`).join('');
+}
+function htmlPieza(p,n){return `<h3>${p.h}</h3><p>${p.p}</p><div class="f">${n} · ${p.f} <span>· ${p.fd}</span></div>`}
+async function vuela(desde,ap,p){
+  const cont=ap.querySelector('.piezas');
+  const pz=document.createElement('div');pz.className='pieza';pz.innerHTML=htmlPieza(p,`${+ap.dataset.i+1}.${cont.children.length+1}`);
+  pz.style.visibility='hidden';cont.append(pz);
+  const h=ap.querySelector('.hueco');if(!p.dejaHueco)h.style.display='none';
+  if(desde&&!quieto&&!window.RAPIDO){
+    const a=desde.getBoundingClientRect(),b=pz.getBoundingClientRect();
+    const v=document.createElement('div');v.className='vuela';v.textContent=desde.textContent;
+    Object.assign(v.style,{left:a.left+'px',top:a.top+'px',width:Math.min(a.width,520)+'px'});document.body.append(v);
+    await v.animate([{transform:'none',opacity:1},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`,opacity:.1}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'}).finished;v.remove();
+  }
+  pz.style.visibility='';pz.classList.add('entra');ap.classList.add('lleno');
+  await esp(240);pz.classList.add('tuya');return pz;
+}
+function relaciona(a,b,txt){
+  const comp=$('#comp'),r=comp.getBoundingClientRect(),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  const y1=ra.top-r.top+ra.height/2,y2=rb.top-r.top+rb.height/2;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','rel');svg.style.height=comp.offsetHeight+'px';svg.setAttribute('height',comp.offsetHeight);
+  svg.innerHTML=`<path d="M22 ${y1} C2 ${y1}, 2 ${y2}, 22 ${y2}"/>`;comp.append(svg);
+  const p=svg.firstChild,L=p.getTotalLength();p.style.strokeDasharray=L;
+  p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:quieto?0:700,fill:'forwards'});
+  const et=document.createElement('div');et.className='relet';et.textContent=txt;comp.append(et);
+  et.style.left=(innerWidth<860?-12:-38)+'px';et.style.top=((y1+y2)/2-9)+'px';setTimeout(()=>et.style.opacity=1,quieto?0:450);
+}
+function tambien(t){const el=$('#tambien');el.className='tambien';
+  el.innerHTML=`<div class="marca">and<span class="raya"></span><em>also</em></div><div><h3>${t.h}</h3><p>${t.p}</p><div class="f">${t.f}</div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ve')));}
+
+function llega(){
+  corrida++;muestra('llega');
+  $('#ante').innerHTML='<span>Para lo que estás leyendo ahora mismo</span>';
+  $('#cabeza').style.display='';const c=$('#campo');c.value='';c.className='campo';c.disabled=false;
+  $('#acciones').style.display='';$('#prog').textContent='';$('#noticiaw').innerHTML='';$('#encaja').innerHTML='';
+  $('#tambien').className='tambien';$('#comp').className='comp molde';pintaMolde();$('#vale').style.display='';$('#turno').style.display='none';
+  $('#cupo').textContent='la primera va de nuestra parte';
+  if(innerWidth>860)c.focus();
+}
+async function desmonta(txt){
+  const id=++corrida;muestra('desmonta');
+  const c=$('#campo');c.value=txt||URL1;c.className='campo url';c.disabled=true;$('#acciones').style.display='none';$('#vale').style.display='none';
+  $('#ante').innerHTML='<span class="vivo"></span><span><b>Desmontando</b> · lo que has pegado</span>';
+  await esp(450);if(id!==corrida)return;
+  $('#cabeza').style.display='none';
+  $('#noticiaw').innerHTML=`<div class="origen">undiario.example <span>· economía · hace 2 h · 1.240 palabras</span></div>
+   <h1 class="titnoticia">El alquiler sube un 11 % en un año y marca otro récord</h1>
+   <div class="noticia" id="noticia"><div class="r">lo leemos contigo</div><p>
+   <span class="fr" id="f1">El precio medio del alquiler subió un 11 % en el último año</span>, según los datos del sector.
+   <span class="marg" id="m1">dato · coincide con 2 fuentes<i>pero es el precio de anuncios</i></span>
+   <span class="fr otra" id="f2">La subida se explica sobre todo por la falta de oferta</span>, aseguran fuentes del mercado,
+   <span class="marg" id="m2">opinión de una parte<i>hay otras dos explicaciones</i></span>
+   <span class="fr op" id="f3">mientras las familias destinan ya casi la mitad de su sueldo a la vivienda</span>.<span class="falta" id="fa">no dice de dónde sale «casi la mitad»</span>
+   <span class="marg" id="m3">dato · la fuente oficial da otra cifra ≠</span></p></div>`;
+  $('#comp').className='comp';pintaMolde(['','','¿Qué dicen los propietarios?','¿Por qué sube más en Madrid que en Valencia?']);
+  $('#prog').innerHTML='leyendo · 1.240 palabras · <b>4</b> afirmaciones';
+  await esp(900);if(id!==corrida)return;
+  const pasos=[
+    ['f1','m1',0,{h:'Sube un 11 % en un año, en precio de anuncios',p:'Es lo que piden los portales, no lo que se firma. Dos fuentes más dan cifras parecidas para anuncios.',f:'la noticia · 2 portales',fd:'nov. 2026'}],
+    ['f2','m2',2,{h:'«Falta oferta», dicen fuentes del mercado',p:'Es una de tres explicaciones. Las otras dos, con sus fuentes, en este mismo apartado cuando preguntes.',f:'1 voz',fd:'la noticia',dejaHueco:true}],
+    ['f3','m3',1,{h:'Lo que se firma sube menos que lo que se anuncia',p:'La estadística oficial de contratos da una subida menor. La noticia no lo dice.',f:'ine.es · contratos',fd:'2026'}]
+  ];
+  const pz=[];
+  for(const [f,m,ap,p] of pasos){
+    if(id!==corrida)return;
+    $('#'+f).classList.add('on');await esp(380);$('#'+m).classList.add('on');
+    $('#prog').innerHTML=`<b>${pz.length+1}</b> de 3 · ${['un dato, comprobado','una opinión, con nombre','un dato que no cuadra'][pz.length]}`;
+    await esp(650);
+    pz.push(await vuela($('#'+f),$(`.ap[data-i="${ap}"]`),p));
+    await esp(350);
+  }
+  $('#fa').classList.add('on');await esp(500);
+  relaciona(pz[0],pz[2],'contradice ≠');
+  $('#prog').innerHTML='<b>3</b> piezas · <b>6</b> fuentes · 1 contradicción · 2 preguntas esperan';
+  await esp(700);if(id!==corrida)return;
+  tambien({h:'Lisboa vivió una subida parecida entre 2015 y 2019.',p:'¿Se parecen los dos casos, o solo se parecen las cifras?',f:'déjalo abierto: mañana te espera aquí'});
+  await esp(600);if(id!==corrida)return;
+  $('#ante').innerHTML='<span><b>Tu tema</b> · El alquiler · empezado hace un minuto</span>';
+  $('#turno').style.display='';
+  $('#cupo').innerHTML='<i></i><i></i><i></i><i></i><i></i> quedan 5 de 5';
+}
+async function otra(){
+  window.RAPIDO=true;await desmonta();window.RAPIDO=false;
+  const id=++corrida;muestra('otra');
+  $('#turno').style.display='none';
+  $('#encaja').innerHTML=`<div class="encaja"><span class="meta">Vuelves y pegas · ${URL2}</span><b>Esto va con tu tema El alquiler.</b> Es la voz que te faltaba: cae en «Quién lo ve distinto».</div>`;
+  $('#encaja').scrollIntoView({block:'center'});
+  await esp(1300);if(id!==corrida)return;
+  const ap=$('.ap[data-i="2"]');
+  await vuela($('#encaja .encaja b'),ap,{h:'Los propietarios leen el mismo dato al revés',p:'Para ellos, la subida de anuncios refleja costes y riesgo, no solo escasez. Ya tienes dos voces en este apartado.',f:'x.com · asociación de propietarios',fd:'hoy'});
+  ap.querySelector('.hueco').style.display='none';
+  $('#prog').innerHTML='<b>4</b> piezas · <b>7</b> fuentes · <b>2</b> voces';
+  await esp(300);ap.scrollIntoView({block:'center',behavior:quieto?'auto':'smooth'});
+}
+function muestra(cual){
+  document.querySelectorAll('.maq button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.ir===cual));
+  const pag=cual==='manana'||cual==='domingo';
+  $('#escena').style.display=pag?'none':'';if(pag)$('#turno').style.display='none';
+  $('#manana').classList.toggle('ve',cual==='manana');$('#domingo').classList.toggle('ve',cual==='domingo');
+}
+const campo=$('#campo');
+campo.addEventListener('input',()=>{campo.style.height='auto';campo.style.height=campo.scrollHeight+'px'});
+campo.addEventListener('paste',e=>{setTimeout(()=>desmonta(campo.value),60)});
+campo.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();desmonta(campo.value)}});
+$('#pegar').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}desmonta(/^https?:/.test(t)?t:URL1)};
+$('#otrabtn').onclick=()=>otra();
+document.querySelectorAll('.maq button').forEach(b=>b.onclick=()=>{const k=b.dataset.ir;
+  if(k==='llega')llega();else if(k==='desmonta')desmonta();else if(k==='otra')otra();else{corrida++;muestra(k);scrollTo(0,0)}});
+const pa=new URLSearchParams(location.search).get('paso');
+if(pa==='manana'||pa==='domingo')muestra(pa);else if(pa==='desmonta')desmonta();else if(pa==='otra')otra();else llega();
+</script>
+</body>
+</html>
