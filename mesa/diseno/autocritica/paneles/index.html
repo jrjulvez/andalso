@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ponte a prueba</title>
+<link rel="stylesheet" href="../../../../andalso.css">
+<style>
+/* Prototipo «Ponte a prueba»: estudiar recomponiendo tu propio tema.
+   Piel Edición v2 (papel, tinta, verde botella). Sin IA para jugar; la IA solo corrige respuestas libres (opcional). */
+:root{--sombra:0 1px 0 rgba(27,25,22,.06),0 2px 4px -2px rgba(27,25,22,.12),0 22px 50px -24px rgba(27,25,22,.42);--sombra-alta:0 1px 0 rgba(27,25,22,.06),0 30px 60px -20px rgba(27,25,22,.5);--ok:#1F4D3A;--mal:#8C2F1C;--trama:repeating-linear-gradient(135deg,var(--tinta) 0 1.5px,transparent 1.5px 6px)}
+html,body{min-height:100%}
+body{background:var(--papel);overflow-x:hidden}
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:56px;padding:0 var(--lado);background:rgba(240,236,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--filete)}
+.barra .tema{font:400 15px/1.2 var(--serif);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .tema b{font-weight:500;color:var(--tinta)}
+.barra .sale{margin-left:auto;background:none;border:0;font:500 14px var(--sans);color:var(--gris);padding:8px 0}
+.barra .sale:hover{color:var(--tinta)}
+.k{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.k b{color:var(--tinta);font-weight:600}
+main{padding:0 var(--lado) 80px}
+.pliego{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hoja);font:600 15px/1 var(--sans);padding:15px 22px;border-radius:2px;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--acento);border-color:var(--acento)}
+.btn:active{transform:translateY(1px)}
+.btn.suave{background:transparent;color:var(--tinta)}
+.btn.suave:hover{background:var(--hoja);color:var(--tinta);border-color:var(--tinta)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.fl{font-family:var(--serif)}
+
+/* ---------- portada del modo ---------- */
+.portada{padding:clamp(28px,6vw,72px) 0 0}
+.portada h1{font:400 clamp(44px,7.4vw,104px)/.95 var(--tit);letter-spacing:-.02em;margin:14px 0 0;max-width:13ch}
+.portada h1 em{font:italic 400 1em/1 var(--serif);letter-spacing:-.03em}
+.entra{font:400 clamp(19px,2vw,23px)/1.45 var(--serif);color:var(--tinta-2);max-width:46ch;margin:22px 0 0}
+.fila-entra{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:30px 0 0}
+.meta{font:400 13px/1.4 var(--mono);color:var(--gris)}
+.dominio{margin:clamp(40px,6vw,72px) 0 0;border-top:1px solid var(--tinta);padding-top:14px}
+.dominio-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--gris)}
+.leyenda i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--tinta)}
+.leyenda .l3{background:var(--tinta)}.leyenda .l2{background:var(--trama)}.leyenda .l0{background:transparent}
+.tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:18px}
+.mini{position:relative;background:var(--hoja);box-shadow:var(--sombra);padding:0 0 12px}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mini .t{font:400 15px/1.15 var(--tit);padding:10px 12px 0;min-height:3.6em}
+.mini .s{padding:6px 12px 0}
+.nivel{display:flex;gap:3px;padding:10px 12px 0}
+.nivel span{flex:1;height:6px;border:1px solid var(--tinta)}
+.nivel span.on{background:var(--tinta)}
+.tipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(40px,6vw,64px) 0 0;border-top:1px solid var(--filete)}
+.tipos div{padding:18px 20px 0 0;border-right:1px solid var(--filete);margin-right:20px}
+.tipos div:last-child{border-right:0}
+.tipos h3{font:400 22px/1.1 var(--tit);margin:8px 0 6px}
+.tipos p{font:400 15.5px/1.45 var(--serif);color:var(--tinta-2);margin:0}
+
+/* ---------- sesión ---------- */
+.sesion{padding:clamp(20px,3.5vw,40px) 0 0}
+.prog{display:flex;gap:6px;align-items:flex-end}
+.prog i{flex:1;height:3px;background:var(--filete);transition:background .3s,height .3s}
+.prog i.ya{background:var(--tinta);height:5px}
+.prog i.ok{background:var(--ok)}
+.prog i.mal{background:var(--mal)}
+.prog i.hueco{background:var(--trama)}
+.cab-q{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0}
+.pregunta{font:400 clamp(30px,4.4vw,58px)/1.02 var(--tit);letter-spacing:-.015em;margin:clamp(18px,3vw,34px) 0 0;max-width:20ch}
+.pregunta em{font:italic 400 1em/1 var(--serif)}
+.ayuda{font:400 18px/1.45 var(--serif);color:var(--gris);margin:12px 0 0;max-width:52ch}
+.escena{margin:clamp(24px,4vw,44px) 0 0;position:relative}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:clamp(22px,3vw,36px) 0 0;padding-top:18px;border-top:1px solid var(--filete)}
+.pie .k{max-width:60ch}
+
+/* tarjeta-pieza (papel con foto) */
+.pz{position:relative;background:var(--hoja);box-shadow:var(--sombra);display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s var(--ease),outline-color .2s;outline:2px solid transparent;outline-offset:3px;user-select:none;-webkit-user-select:none}
+.pz img{width:100%;aspect-ratio:16/10;object-fit:cover;pointer-events:none}
+.pz .cu{padding:12px 14px 14px}
+.pz h4{font:400 clamp(17px,1.6vw,21px)/1.12 var(--tit);margin:6px 0 0}
+.pz p{font:400 15px/1.4 var(--serif);color:var(--tinta-2);margin:8px 0 0}
+
+/* cadena: ordenar arrastrando */
+.cadena{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);touch-action:pan-y}
+.cadena .pz{cursor:grab;touch-action:none}
+.cadena .pz .num{position:absolute;top:-12px;left:-12px;width:30px;height:30px;border-radius:50%;background:var(--tinta);color:var(--hoja);font:500 14px/30px var(--mono);text-align:center;z-index:2}
+.cadena .pz.arrastra{cursor:grabbing;box-shadow:var(--sombra-alta);z-index:10;transition:none}
+.cadena .pz.sel{outline-color:var(--acento)}
+.cadena .pz.ok{outline-color:var(--ok)}
+.cadena .pz.mal{outline-color:var(--mal)}
+.flecha{position:absolute;top:28%;right:calc(-1 * clamp(22px,3vw,40px));width:clamp(22px,3vw,40px);height:2px;background:var(--tinta);opacity:0;transition:opacity .4s .2s}
+.flecha::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--tinta);border-right:0}
+.porque{position:absolute;top:calc(28% + 10px);right:calc(-1 * clamp(22px,3vw,40px) - 50px);width:calc(clamp(22px,3vw,40px) + 100px);font:italic 400 13px/1.2 var(--serif);text-align:center;color:var(--tinta-2);opacity:0;transition:opacity .4s .35s;z-index:3;background:var(--papel);padding:3px 4px}
+.cadena.vista .flecha,.cadena.vista .porque{opacity:1}
+.cadena .pz:last-child .flecha,.cadena .pz:last-child .porque{display:none}
+
+/* opciones */
+.cita{font:italic 400 clamp(26px,3.4vw,44px)/1.18 var(--serif);letter-spacing:-.01em;margin:0;max-width:30ch;padding-left:clamp(18px,2.4vw,28px);border-left:3px solid var(--acento)}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:clamp(24px,3.4vw,40px)}
+.op{text-align:left;background:var(--hoja);border:1px solid var(--filete);box-shadow:0 1px 0 rgba(27,25,22,.05);padding:16px 18px;font:400 18px/1.25 var(--serif);border-radius:2px;transition:border-color .15s,transform .15s var(--ease),box-shadow .15s;min-height:64px}
+.op small{display:block;font:400 11.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--gris);margin-top:6px}
+.op:hover{border-color:var(--tinta);transform:translateY(-1px);box-shadow:var(--sombra)}
+.op.ok{border-color:var(--ok);background:#E7EEE9;box-shadow:inset 3px 0 0 var(--ok)}
+.op.mal{border-color:var(--mal);background:#F3E6E1;box-shadow:inset 3px 0 0 var(--mal)}
+.op.apaga{opacity:.42}
+.ops.cerradas .op{pointer-events:none}
+.op.nolodice{font-style:italic;border-style:dashed}
+
+/* par de piezas */
+.par{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,30px);align-items:center;max-width:980px}
+.par .une{font:italic 400 clamp(22px,2.6vw,32px)/1 var(--serif);color:var(--gris);text-align:center;min-width:6ch;transition:color .3s}
+.par .une.dicha{color:var(--tinta)}
+
+/* respuesta libre */
+.libre textarea{width:100%;max-width:760px;min-height:120px;resize:vertical;background:var(--hoja);border:1px solid var(--filete);border-bottom:2px solid var(--tinta);padding:16px 18px;font:400 21px/1.45 var(--serif);border-radius:2px;outline:none;box-shadow:inset 0 1px 3px rgba(27,25,22,.06)}
+.libre textarea:focus{border-color:var(--tinta)}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:980px;margin-top:22px;border-top:1px solid var(--tinta)}
+.contraste>div{padding:14px 20px 0 0}
+.contraste>div+div{padding-left:20px;border-left:1px solid var(--filete)}
+.contraste p{font:400 20px/1.45 var(--serif);margin:8px 0 0}
+.autoeval{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* revelado: la explicación con su fuente */
+.revela{margin-top:clamp(20px,3vw,32px);max-width:760px;background:var(--hoja);box-shadow:var(--sombra);padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;animation:sube .35s var(--ease)}
+.revela .marca{grid-row:span 3;font:400 44px/1 var(--tit);width:44px;text-align:center}
+.revela.ok .marca{color:var(--ok)}.revela.mal .marca{color:var(--mal)}.revela.hueco .marca{color:var(--tinta)}
+.revela h5{font:400 24px/1.15 var(--tit);margin:0}
+.revela p{font:400 17px/1.45 var(--serif);color:var(--tinta-2);margin:4px 0 0}
+.revela .de{font:400 12.5px/1.4 var(--mono);color:var(--gris);margin-top:8px}
+.revela .de a{color:var(--tinta)}
+.revela .lleva{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--tinta);border-radius:2px;font:500 13.5px/1 var(--sans);padding:10px 14px}
+.chip:hover{background:var(--tinta);color:var(--hoja)}
+.chip.hecho{background:var(--acento);border-color:var(--acento);color:var(--hoja);pointer-events:none}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.entra-q{animation:sube .4s var(--ease)}
+
+/* ---------- resultado: el mapa de lo que sabes ---------- */
+.res{padding:clamp(28px,5vw,64px) 0 0}
+.res h1{font:400 clamp(40px,6.4vw,88px)/.98 var(--tit);letter-spacing:-.02em;margin:14px 0 0;max-width:16ch}
+.res .entra{max-width:56ch}
+.cifras{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin:30px 0 0;padding:18px 0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete)}
+.cifras div b{display:block;font:400 clamp(36px,4vw,52px)/1 var(--tit)}
+.cifras div span{font:400 12px var(--mono);color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.mapa{margin-top:clamp(36px,5vw,56px)}
+.mapa h2,.vuelve h2,.llevar h2{font:400 clamp(26px,3vw,36px)/1.1 var(--tit);margin:8px 0 0}
+.lienzo{position:relative;margin-top:24px}
+.lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fila-m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,3vw,44px);position:relative}
+.fila-m+.fila-m{margin-top:clamp(40px,6vw,70px)}
+.fila-m .pz .cu{padding:10px 12px 12px}
+.fila-m .pz h4{font-size:clamp(15px,1.3vw,18px)}
+.pz.n3{}
+.pz.n2 img{opacity:.85}
+.pz.n0{opacity:.62}
+.pz.n0 img{filter:grayscale(1) contrast(.8) brightness(1.15)}
+.pz .est{font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-top:8px;display:flex;justify-content:space-between;gap:6px}
+.pz .est .ma{color:var(--mal)}
+.pz.hueco-m{background:transparent;box-shadow:none;border:1.5px dashed var(--tinta);justify-content:center;padding:18px 16px;min-height:160px}
+.pz.hueco-m h4{font:italic 400 19px/1.2 var(--serif)}
+.pz.hueco-m .chip{margin-top:12px;align-self:flex-start}
+.vuelve,.llevar{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--tinta);padding-top:14px}
+.calendario{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.dia{background:var(--hoja);box-shadow:var(--sombra);padding:14px 16px}
+.dia b{display:block;font:400 26px/1 var(--tit);margin-top:6px}
+.dia p{font:400 15px/1.35 var(--serif);color:var(--tinta-2);margin:8px 0 0}
+.dia.hoy{background:var(--tinta);color:var(--hoja)}
+.dia.hoy p,.dia.hoy .k{color:#CFC8BC}
+.acciones{margin-top:18px;display:grid;gap:0;max-width:900px}
+.accion{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--filete)}
+.accion p{font:400 19px/1.35 var(--serif);margin:0}
+.accion p small{display:block;font:400 12px/1.4 var(--mono);color:var(--gris);margin-top:4px}
+.nota{font:400 13px/1.5 var(--mono);color:var(--gris);margin-top:40px;max-width:80ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tinta);color:var(--hoja);font:500 14px var(--sans);padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .tira{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tipos{grid-template-columns:1fr 1fr}
+  .tipos div:nth-child(2){border-right:0}
+  .calendario{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .barra{gap:12px}
+  .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px calc(-1 * var(--lado)) 0;padding:4px var(--lado) 18px;gap:12px}
+  .tira .mini{flex:0 0 42%;scroll-snap-align:start}
+  .tipos{grid-template-columns:1fr}
+  .tipos div{border-right:0;margin-right:0;border-bottom:1px solid var(--filete);padding-bottom:16px}
+  .cadena{grid-template-columns:1fr;gap:34px}
+  .cadena .pz{flex-direction:row;align-items:stretch}
+  .cadena .pz img{width:34%;aspect-ratio:auto;min-height:92px}
+  .cadena .pz .cu{flex:1}
+  .cadena .pz p{display:none}
+  .flecha{top:auto;bottom:-34px;right:auto;left:50%;width:2px;height:34px;transform:translateX(-1px)}
+  .flecha::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--tinta);border-bottom:0}
+  .porque{top:auto;bottom:-29px;right:auto;left:calc(50% + 12px);width:auto;text-align:left;background:none}
+  .par{grid-template-columns:1fr 1fr;gap:12px}
+  .par .une{grid-column:1/-1;grid-row:2;padding:4px 0}
+  .par .pz:nth-child(3){grid-column:2;grid-row:1}
+  .par .pz p{display:none}
+  .contraste{grid-template-columns:1fr}
+  .contraste>div+div{padding-left:0;border-left:0;border-top:1px solid var(--filete);margin-top:14px}
+  .fila-m{grid-template-columns:1fr 1fr}
+  .lienzo svg{display:none}
+  .calendario{display:flex;overflow-x:auto;margin:20px calc(-1 * var(--lado)) 0;padding:4px var(--lado) 18px}
+  .calendario .dia{flex:0 0 56%}
+  .accion{grid-template-columns:1fr}
+  .accion .chip{justify-self:start}
+  .pie .btn{width:100%;justify-content:center}
+  .revela{grid-template-columns:1fr}.revela .marca{grid-row:auto;text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="barra"><a class="logo" href="#" aria-label="and also">and<span class="raya"></span><em>also</em></a><span class="tema"><b>El apagón del 28 de abril</b> · Ponte a prueba</span><button class="sale" id="sale">Volver al tema</button></header>
+<main><div class="pliego" id="app"></div></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+/* ---------- datos: el tema de ejemplo tal como lo guarda la app (temaEjemplo + vrEjemplo) ---------- */
+const F = '../../dash-fotos/';
+const T = {
+  titulo: 'El apagón del 28 de abril',
+  bloques: [
+    { id: 'e1', sec: 'Qué pasó', fecha: '2025-04-28', titulo: 'A las 12:33 la península se quedó sin luz', texto: 'En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.', foto: 'apagon', fuente: ['Red Eléctrica', 'https://www.ree.es'] },
+    { id: 'e2', sec: 'Por qué pasó', fecha: '2025-04-28', titulo: 'Oscilaciones de tensión minutos antes', texto: 'Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.', foto: 'red', fuente: ['ENTSO-E', 'https://www.entsoe.eu'] },
+    { id: 'e3', sec: 'Por qué pasó', fecha: '2025-06-17', titulo: 'El informe del Gobierno apunta al control de tensión', texto: 'El comité de análisis concluye que faltó capacidad de control de tensión y reparte responsabilidades entre operador y generadoras.', foto: 'informe', fuente: ['La Moncloa', 'https://www.lamoncloa.gob.es'] },
+    { id: 'e4', sec: 'Quién dice qué', fecha: '2025-06-18', titulo: 'Las eléctricas niegan haber incumplido', texto: 'Las grandes empresas sostienen que cumplieron sus obligaciones y señalan la programación del operador del sistema.', foto: 'central', fuente: ['Aelec', 'https://aelec.es'] },
+    { id: 'e5', sec: 'Quién dice qué', fecha: '2025-06-19', titulo: 'Red Eléctrica defiende su operación', texto: 'El operador afirma que programó suficientes centrales y que algunas no respondieron como debían.', foto: 'control', fuente: ['Red Eléctrica', 'https://www.ree.es'] },
+    { id: 'e6', sec: 'Qué cambia', fecha: '2025-10-03', titulo: 'ENTSO-E publica su informe técnico', texto: 'El informe europeo confirma una secuencia de sobretensiones y desconexiones en cadena, y pide revisar las normas de control de tensión.', foto: 'solar', fuente: ['ENTSO-E', 'https://www.entsoe.eu'] },
+    { id: 'e7', sec: 'Qué cambia', fecha: '', titulo: 'Más baterías y compensadores síncronos', texto: 'Expertos y operador piden almacenamiento y equipos que den estabilidad a una red con mucha renovable.', foto: 'baterias', fuente: ['CNMC', 'https://www.cnmc.es'] }
+  ],
+  cadena: ['e2', 'e1', 'e3', 'e6'],
+  porque: { e2: 'preceden al colapso', e1: 'lleva a', e3: 'el europeo lo completa' },
+  actores: { gob: 'Gobierno', ree: 'Red Eléctrica', elec: 'Eléctricas (Aelec)', entsoe: 'ENTSO-E', cnmc: 'CNMC' },
+  partes: ['gob', 'ree', 'elec'],
+  faltan: [{ entre: ['e6', 'e7'], q: '¿Qué medidas se han aprobado ya tras los informes?' }]
+};
+const P = id => T.bloques.find(b => b.id === id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fechaC = f => { if (!f) return 'sin fecha'; const [y, m, d] = f.split('-'); return `${+d} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][m - 1]} ${y}`; };
+const baraja = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+/* ---------- las preguntas salen de la composición: cadena, rel, voces, tarjetas y huecos ---------- */
+const RONDAS = [
+  { tipo: 'cadena', k: 'Causa y efecto', q: 'Pon en orden <em>cómo pasó</em>.', ayuda: 'Arrastra las piezas de causa a efecto. En el móvil, o si prefieres, toca dos para cambiarlas de sitio.', piezas: T.cadena },
+  { tipo: 'quien', k: 'Voces', q: '¿Quién lo dijo?', cita: 'Defiende que programó centrales suficientes.', ops: ['gob', 'ree', 'elec', 'entsoe'], bien: 'ree', pieza: 'e5', porque: 'Es la defensa del operador del sistema frente al informe del Gobierno. Es parte implicada: el asunto le afecta directamente.' },
+  { tipo: 'rel', k: 'Conexiones', q: '¿Qué une estas dos piezas?', a: 'e5', b: 'e4', bien: 'contradice', porque: 'Operador y eléctricas se culpan entre sí: cada uno señala la programación o la respuesta del otro.' },
+  { tipo: 'libre', k: 'Recuerda', q: '¿Cuánta generación se perdió en cinco segundos a las 12:33?', r: 'Unos 15 GW. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.', clave: [/15/], pieza: 'e1' },
+  { tipo: 'quien', k: 'Voces', q: '¿Y esto?', cita: 'Hay que revisar las normas de control de tensión.', ops: ['cnmc', 'gob', 'entsoe', 'elec'], bien: 'entsoe', pieza: 'e6', porque: 'Lo pide el informe técnico europeo de octubre, la única voz de tu tema que no es parte implicada en el reparto de culpas.' },
+  { tipo: 'sesgo', k: 'Fuentes', q: '¿En qué cuestión de tu tema <em>solo hablan las partes</em>?', ops: [['¿Qué causó el apagón?', 'Gobierno, Red Eléctrica, Eléctricas, ENTSO-E'], ['¿Quién es responsable del apagón?', 'Gobierno, Red Eléctrica, Eléctricas'], ['¿Qué hay que cambiar en la red?', 'ENTSO-E, CNMC']], bien: 1, porque: 'En la responsabilidad solo opinan quienes podrían cargar con ella. Te falta una voz independiente (la CNMC o ENTSO-E) justo donde más importa.', lleva: '¿Qué dice la CNMC sobre quién es responsable del apagón?' },
+  { tipo: 'libre', k: 'Recuerda', q: '¿Qué dos equipos se piden para dar estabilidad a una red con mucha renovable?', r: 'Almacenamiento con baterías y compensadores síncronos.', clave: [/bater|almacen/i, /compensador|s[ií]ncron/i], pieza: 'e7' },
+  { tipo: 'hueco', k: 'Lo que falta', q: '¿Qué medidas se han aprobado ya tras los informes?', ops: ['Una subasta de compensadores síncronos', 'Nuevas normas europeas de control de tensión', 'Un plan estatal de baterías', 'Tu tema no lo dice'], bien: 3, entre: ['e6', 'e7'] }
+];
+const REL = { explica: 'la explica', contradice: 'la contradice', consecuencia: 'es consecuencia de', amplia: 'la amplía', ejemplo: 'es un ejemplo de' };
+
+/* ---------- estado: dominio por pieza (lo guardaría t.repaso en la app) ---------- */
+let S = { i: 0, res: [], dom: {}, llevado: new Set() };
+const ALMACEN = 'aa_prueba_proto';
+try { const g = JSON.parse(localStorage.getItem(ALMACEN) || 'null'); if (g && g.dom) S.domPrevio = g.dom; } catch (e) {}
+const suma = (id, v) => { S.dom[id] = S.dom[id] || { ok: 0, mal: 0 }; S.dom[id][v ? 'ok' : 'mal']++; };
+const nivel = id => { const d = S.dom[id]; if (!d) return 0; if (d.mal && !d.ok) return 1; if (d.mal) return 2; return 3; };
+
+const $ = s => document.querySelector(s), app = $('#app');
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
+const foto = b => `<img src="${F}${b.foto}.jpg" alt="" loading="lazy">`;
+const pz = (b, extra = '') => `<article class="pz" data-id="${b.id}">${foto(b)}<div class="cu"><span class="k">${esc(b.sec)} · ${fechaC(b.fecha)}</span><h4>${esc(b.titulo)}</h4><p>${esc(b.texto)}</p>${extra}</div></article>`;
+const deP = id => { const b = P(id); return `De «${esc(b.titulo)}» · <a href="${esc(b.fuente[1])}" target="_blank" rel="noopener">${esc(b.fuente[0])}</a>`; };
+
+/* ---------- portada del modo ---------- */
+function portada() {
+  const prev = S.domPrevio || {};
+  const n = id => { const d = prev[id]; return !d ? 0 : d.mal && !d.ok ? 1 : d.mal ? 2 : 3; };
+  app.innerHTML = `<section class="portada entra-q">
+  <span class="k"><b>Ponte a prueba</b> · tema de ejemplo · 7 piezas</span>
+  <h1>¿Lo has entendido o <em>solo lo has guardado?</em></h1>
+  <p class="entra">Ocho preguntas sacadas de lo que has compuesto: la cadena, quién dice qué, cómo se relacionan tus piezas y lo que tu tema todavía no responde. Lo que falles vuelve; lo que no sepas, lo investigas.</p>
+  <div class="fila-entra"><button class="btn" id="empieza">Empezar <span class="fl">→</span></button><span class="meta">unos 4 minutos · sin gastar preguntas de IA</span></div>
+  <div class="dominio"><div class="dominio-cab"><span class="k"><b>Lo que sabes de este tema</b></span><span class="leyenda"><span><i class="l3"></i>lo sabes</span><span><i class="l2"></i>a medias</span><span><i class="l0"></i>sin probar</span></span></div>
+  <div class="tira">${T.bloques.map(b => `<div class="mini">${foto(b)}<div class="t">${esc(b.titulo)}</div><div class="nivel">${[1, 2, 3].map(x => `<span class="${n(b.id) >= x ? 'on' : ''}"></span>`).join('')}</div></div>`).join('')}</div></div>
+  <div class="tipos">
+    <div><span class="k">Causa y efecto</span><h3>Recompón la cadena</h3><p>Ordenas tus piezas de causa a efecto y ves por qué va cada una donde va.</p></div>
+    <div><span class="k">Voces</span><h3>¿Quién lo dijo?</h3><p>Una frase, cuatro voces. Y qué interés tiene cada una en decirla.</p></div>
+    <div><span class="k">Conexiones</span><h3>¿Qué las une?</h3><p>Dos piezas tuyas: ¿una explica, contradice o amplía a la otra?</p></div>
+    <div><span class="k">Lo que falta</span><h3>¿Tu tema lo dice?</h3><p>A veces la respuesta buena es «no lo sé». Ahí empieza la siguiente investigación.</p></div>
+  </div></section>`;
+  $('#empieza').onclick = () => { S = { i: 0, res: [], dom: {}, llevado: new Set() }; ronda(); };
+}
+
+/* ---------- una ronda ---------- */
+function marco(r, cuerpo) {
+  app.innerHTML = `<section class="sesion">
+  <div class="prog" aria-label="Pregunta ${S.i + 1} de ${RONDAS.length}">${RONDAS.map((x, j) => `<i class="${j < S.i ? (S.res[j] === 'hueco' ? 'hueco' : S.res[j] ? 'ok' : 'mal') : j === S.i ? 'ya' : ''}"></i>`).join('')}</div>
+  <div class="cab-q"><span class="k"><b>${esc(r.k)}</b></span><span class="k">${S.i + 1} de ${RONDAS.length}</span></div>
+  <div class="entra-q"><h2 class="pregunta">${r.q}</h2>${r.ayuda ? `<p class="ayuda">${r.ayuda}</p>` : ''}<div class="escena">${cuerpo}</div><div id="revela"></div>
+  <div class="pie"><span class="k" id="pista">${r.tipo === 'cadena' ? 'Cuando lo tengas, comprueba.' : r.tipo === 'libre' ? 'Escribe lo que recuerdes, aunque sea a medias.' : 'Elige una.'}</span><span id="acc"></span></div></div></section>`;
+  scrollTo({ top: 0 });
+}
+function siguiente(txt = 'Siguiente') {
+  $('#acc').innerHTML = `<button class="btn" id="sig">${S.i + 1 < RONDAS.length ? txt : 'Ver lo que sabes'} <span class="fl">→</span></button>`;
+  $('#sig').onclick = () => { S.i++; S.i < RONDAS.length ? ronda() : resultado(); };
+  $('#sig').focus({ preventScroll: true });
+}
+function revela(cls, marca, h, p, de, lleva) {
+  $('#revela').innerHTML = `<div class="revela ${cls}" role="status"><span class="marca">${marca}</span><h5>${h}</h5><p>${p}</p>${de ? `<div class="de">${de}</div>` : ''}${lleva ? `<div class="lleva">${lleva}</div>` : ''}</div>`;
+  $('#revela').querySelectorAll('[data-lleva]').forEach(b => b.onclick = () => { S.llevado.add(b.dataset.lleva); b.classList.add('hecho'); b.textContent = 'En «Lo que falta» de tu tema'; toast('Llevado a tu tema: aparecerá en «Lo que falta» y en Conexiones.'); });
+}
+function ronda() {
+  const r = RONDAS[S.i];
+  ({ cadena: rCadena, quien: rQuien, rel: rRel, libre: rLibre, sesgo: rSesgo, hueco: rHueco })[r.tipo](r);
+}
+
+/* cadena: arrastrar con ratón, trackpad o dedo; o tocar dos para cambiarlas */
+function rCadena(r) {
+  let orden = baraja(r.piezas); while (orden.join() === r.piezas.join()) orden = baraja(r.piezas);
+  marco(r, `<div class="cadena" id="cad"></div>`);
+  const cad = $('#cad'); let sel = null, hecho = false;
+  const pinta = () => {
+    cad.innerHTML = orden.map((id, j) => { const b = P(id); return `<article class="pz" data-id="${id}" tabindex="0" aria-label="${esc(b.titulo)}, posición ${j + 1}"><span class="num">${j + 1}</span>${foto(b)}<div class="cu"><span class="k">${esc(b.sec)}</span><h4>${esc(b.titulo)}</h4><p>${esc(b.texto)}</p></div><span class="flecha"></span><span class="porque">${esc(T.porque[id] || '')}</span></article>`; }).join('');
+    cad.querySelectorAll('.pz').forEach(engancha);
+  };
+  const cambia = (a, b) => { const i = orden.indexOf(a), j = orden.indexOf(b); [orden[i], orden[j]] = [orden[j], orden[i]]; };
+  function engancha(el) {
+    el.onkeydown = e => { if (hecho) return; const i = orden.indexOf(el.dataset.id); if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (i > 0) { cambia(orden[i], orden[i - 1]); pinta(); cad.querySelector(`[data-id="${el.dataset.id}"]`).focus(); } e.preventDefault(); } if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { if (i < orden.length - 1) { cambia(orden[i], orden[i + 1]); pinta(); cad.querySelector(`[data-id="${el.dataset.id}"]`).focus(); } e.preventDefault(); } };
+    el.onpointerdown = e => {
+      if (hecho || e.button > 0) return;
+      const x0 = e.clientX, y0 = e.clientY; let mov = false;
+      const rects = [...cad.children].map(c => ({ id: c.dataset.id, r: c.getBoundingClientRect() }));
+      el.setPointerCapture(e.pointerId);
+      const move = ev => {
+        const dx = ev.clientX - x0, dy = ev.clientY - y0;
+        if (!mov && Math.hypot(dx, dy) < 6) return;
+        mov = true; el.classList.add('arrastra'); el.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-2, Math.min(2, dx / 80))}deg)`;
+        const c = rects.find(o => o.id !== el.dataset.id && ev.clientX > o.r.left && ev.clientX < o.r.right && ev.clientY > o.r.top && ev.clientY < o.r.bottom);
+        cad.querySelectorAll('.pz').forEach(p => p.classList.toggle('sel', !!c && p.dataset.id === c.id));
+        el._sobre = c && c.id;
+      };
+      const up = () => {
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        if (!mov) { // toque: seleccionar y cambiar
+          if (!sel) { sel = el.dataset.id; el.classList.add('sel'); }
+          else if (sel === el.dataset.id) { sel = null; el.classList.remove('sel'); }
+          else { const otra = sel; sel = null; mueve(el.dataset.id, otra); }
+          return;
+        }
+        el.style.transform = ''; el.classList.remove('arrastra');
+        if (el._sobre) mueve(el.dataset.id, el._sobre, true); else pinta();
+      };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    };
+  }
+  function mueve(a, b, insertar) { // FLIP para que se vea el movimiento
+    const antes = {}; cad.querySelectorAll('.pz').forEach(p => antes[p.dataset.id] = p.getBoundingClientRect());
+    if (insertar) { const i = orden.indexOf(a), j = orden.indexOf(b); orden.splice(i, 1); orden.splice(j, 0, a); } else cambia(a, b);
+    pinta();
+    cad.querySelectorAll('.pz').forEach(p => { const r0 = antes[p.dataset.id], r1 = p.getBoundingClientRect(); if (!r0) return; p.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+  }
+  pinta();
+  $('#acc').innerHTML = `<button class="btn" id="comp">Comprobar</button>`;
+  $('#comp').onclick = () => {
+    hecho = true; const bien = orden.map((id, j) => id === r.piezas[j]), todo = bien.every(Boolean);
+    if (!todo) { orden = r.piezas.slice(); }
+    pinta(); cad.classList.add('vista');
+    cad.querySelectorAll('.pz').forEach((p, j) => p.classList.add(todo || bien[j] ? 'ok' : 'mal'));
+    r.piezas.forEach((id, j) => suma(id, bien[j]));
+    S.res[S.i] = todo;
+    const nb = bien.filter(Boolean).length;
+    revela(todo ? 'ok' : 'mal', todo ? '✓' : `${nb}/4`, todo ? 'La cadena es tuya.' : 'Así va la cadena.', todo ? 'Las oscilaciones del sur desencadenan el cero; el informe del Gobierno lo atribuye al control de tensión y el europeo lo confirma y lo amplía.' : 'Lo que falla casi siempre es el principio: las oscilaciones del sur son anteriores al cero, no su consecuencia. Las piezas en rojo son las que tenías fuera de sitio.', 'Cadena de tu panel Causa y efecto · 4 piezas', '');
+    siguiente();
+  };
+}
+
+function opciones(lista, alElegir) {
+  return { html: `<div class="ops" id="ops">${lista.map((o, j) => `<button class="op ${o.cls || ''}" data-j="${j}">${o.t}${o.s ? `<small>${o.s}</small>` : ''}</button>`).join('')}</div>`, engancha: () => $('#ops').querySelectorAll('.op').forEach(b => b.onclick = () => { $('#ops').classList.add('cerradas'); alElegir(+b.dataset.j, b); }) };
+}
+function marcaOps(bien, elegida) { $('#ops').querySelectorAll('.op').forEach((b, j) => b.classList.add(j === bien ? 'ok' : j === elegida ? 'mal' : 'apaga')); }
+
+function rQuien(r) {
+  const o = opciones(r.ops.map(a => ({ t: esc(T.actores[a]), s: T.partes.includes(a) ? 'parte implicada' : 'independiente' })), j => {
+    const ok = r.ops[j] === r.bien; marcaOps(r.ops.indexOf(r.bien), j); suma(r.pieza, ok); S.res[S.i] = ok;
+    revela(ok ? 'ok' : 'mal', ok ? '✓' : '✗', ok ? `Sí: ${esc(T.actores[r.bien])}.` : `Lo dice ${esc(T.actores[r.bien])}.`, r.porque, deP(r.pieza)); siguiente();
+  });
+  marco(r, `<blockquote class="cita">«${esc(r.cita)}»</blockquote>${o.html}`); o.engancha();
+}
+function rRel(r) {
+  const A = P(r.a), B = P(r.b), tipos = Object.keys(REL);
+  const o = opciones(tipos.map(k => ({ t: `<em>${REL[k]}</em>` })), j => {
+    const ok = tipos[j] === r.bien; marcaOps(tipos.indexOf(r.bien), j); suma(r.a, ok); suma(r.b, ok); S.res[S.i] = ok;
+    const u = $('#une'); u.textContent = REL[r.bien]; u.classList.add('dicha');
+    revela(ok ? 'ok' : 'mal', ok ? '✓' : '✗', ok ? 'Exacto: se contradicen.' : 'Se contradicen.', r.porque + ' Cuando dos partes implicadas se culpan, ninguna de las dos es la que decide: por eso pesa el informe independiente.', 'Relación de tu panel Conexiones');
+    siguiente();
+  });
+  marco(r, `<div class="par">${pz(A)}<div class="une" id="une">¿…?</div>${pz(B)}</div><p class="ayuda" style="margin-top:22px">La de la izquierda… a la de la derecha.</p>${o.html}`); o.engancha();
+}
+function rLibre(r) {
+  marco(r, `<div class="libre"><label class="sr" for="resp">Tu respuesta</label><textarea id="resp" placeholder="Con tus palabras…"></textarea></div>`);
+  const ta = $('#resp'); setTimeout(() => ta.focus({ preventScroll: true }), 50);
+  $('#acc').innerHTML = `<button class="btn suave" id="nose">No me acuerdo</button> <button class="btn" id="ver">Comparar</button>`;
+  const compara = () => {
+    const txt = ta.value.trim(), parece = txt && r.clave.every(re => re.test(txt));
+    $('.escena').innerHTML = `<div class="contraste"><div><span class="k">Lo que has escrito</span><p>${txt ? esc(txt) : '<em style="color:var(--gris)">Nada.</em>'}</p></div><div><span class="k">Lo que dicen tus piezas</span><p>${esc(r.r)}</p></div></div>
+    <div class="autoeval" id="ae"><span class="k" style="align-self:center;margin-right:6px">${parece ? 'Parece que lo tienes. ¿Tú qué dices?' : '¿Cómo lo llevas?'}</span><button class="op" data-v="1">Lo sabía</button><button class="op" data-v="2">A medias</button><button class="op" data-v="0">No</button></div>`;
+    $('#acc').innerHTML = ''; $('#pista').textContent = 'Tú decides. Lo que no sabías vuelve antes.';
+    $('#ae').querySelectorAll('.op').forEach(b => b.onclick = () => {
+      const v = +b.dataset.v; $('#ae').querySelectorAll('.op').forEach(x => x.classList.add(x === b ? (v ? 'ok' : 'mal') : 'apaga')); $('#ae').classList.add('cerradas');
+      suma(r.pieza, v === 1); if (v === 2) suma(r.pieza, false); S.res[S.i] = v === 1;
+      revela(v === 1 ? 'ok' : 'mal', v === 1 ? '✓' : v === 2 ? '½' : '✗', v === 1 ? 'Vuelve dentro de una semana.' : v === 2 ? 'Vuelve en tres días.' : 'Vuelve mañana.', v === 1 ? 'Con la cifra y lo que supuso, la tienes.' : 'La cifra es lo que se olvida. Léela en su pieza: una vez basta para que mañana salga mejor.', deP(r.pieza));
+      siguiente();
+    });
+  };
+  $('#ver').onclick = compara; $('#nose').onclick = () => { ta.value = ''; compara(); };
+}
+function rSesgo(r) {
+  const o = opciones(r.ops.map(([q, s]) => ({ t: esc(q), s: 'hablan: ' + s })), j => {
+    const ok = j === r.bien; marcaOps(r.bien, j); ['e3', 'e4', 'e5'].forEach(id => suma(id, ok)); S.res[S.i] = ok;
+    revela(ok ? 'ok' : 'mal', ok ? '✓' : '✗', ok ? 'Eso es: solo las partes.' : 'En la responsabilidad.', r.porque, 'De tu panel Voces · 3 cuestiones, 5 voces', `<button class="chip" data-lleva="${esc(r.lleva)}">Preguntarlo: «${esc(r.lleva)}»</button>`);
+    siguiente();
+  });
+  marco(r, o.html); o.engancha();
+}
+function rHueco(r) {
+  const o = opciones(r.ops.map((t, j) => ({ t: esc(t), cls: j === r.bien ? 'nolodice' : '' })), j => {
+    const ok = j === r.bien; marcaOps(r.bien, j); S.res[S.i] = 'hueco';
+    const [a, b] = r.entre.map(P);
+    revela('hueco', '?', ok ? 'Exacto: tu tema no lo dice.' : 'Puede que sea verdad, pero no lo has comprobado.', `Ninguna de tus piezas cuenta qué se ha aprobado. Es un hueco entre «${esc(a.titulo)}» y «${esc(b.titulo)}». Saber lo que no sabes también es estudiar: llévalo a tu tema y la respuesta caerá justo ahí.`, 'Hueco detectado en tu cadena de Causa y efecto', `<button class="chip" data-lleva="${esc(r.q)}">Investigarlo en mi tema</button>`);
+    siguiente();
+  });
+  marco(r, `<p class="ayuda" style="margin-top:-8px">Responde con lo que dicen tus piezas, no con lo que te suena.</p>${o.html}`); o.engancha();
+}
+
+/* ---------- resultado: el mapa de lo que sabes, y de vuelta a componer ---------- */
+function resultado() {
+  try { localStorage.setItem(ALMACEN, JSON.stringify({ dom: S.dom, cuando: Date.now() })); } catch (e) {}
+  const ok = S.res.filter(x => x === true).length, mal = S.res.filter(x => x === false).length;
+  const fallaVoces = [1, 4, 5].some(j => S.res[j] === false), fallaCad = S.res[0] === false, fallaRec = [3, 6].some(j => S.res[j] === false);
+  const titular = !mal ? 'Te lo sabes. Ahora sabes también lo que falta.' : fallaCad && fallaVoces ? 'Tienes las piezas. Te falta cómo encajan y quién habla.' : fallaCad ? 'Sabes quién dice qué. La cadena aún no.' : fallaVoces ? 'Te sabes la cadena. Te fallan las voces.' : fallaRec ? 'Entiendes la historia. Se te escapan los datos.' : 'Casi. Un par de cosas vuelven mañana.';
+  const est = id => { const n = nivel(id); return n === 3 ? ['lo sabes', 'n3', ''] : n === 2 ? ['a medias', 'n2', ''] : n === 1 ? ['vuelve mañana', 'n2', 'ma'] : ['sin probar', 'n0', '']; };
+  const tarjeta = id => { const b = P(id), [e, c, m] = est(id), n = nivel(id); return `<article class="pz ${c}" data-id="${id}">${foto(b)}<div class="cu"><span class="k">${esc(b.sec)}</span><h4>${esc(b.titulo)}</h4><div class="nivel" style="padding:10px 0 0">${[1, 2, 3].map(x => `<span class="${n >= x ? 'on' : ''}"></span>`).join('')}</div><div class="est"><span class="${m}">${e}</span></div></div></article>`; };
+  const hueco = `<article class="pz hueco-m"><span class="k">Hueco</span><h4>${esc(T.faltan[0].q)}</h4><button class="chip ${S.llevado.has(T.faltan[0].q) ? 'hecho' : ''}" data-lleva="${esc(T.faltan[0].q)}">${S.llevado.has(T.faltan[0].q) ? 'En tu tema' : 'Investigar'}</button></article>`;
+  const fuera = T.bloques.map(b => b.id).filter(id => !T.cadena.includes(id) && id !== 'e7');
+  const hoy = new Date(), dia = n => { const d = new Date(hoy.getTime() + n * 864e5); return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' }); };
+  const flojas = T.bloques.filter(b => nivel(b.id) && nivel(b.id) < 3);
+  app.innerHTML = `<section class="res entra-q">
+  <span class="k"><b>Ponte a prueba</b> · resultado</span>
+  <h1>${titular}</h1>
+  <p class="entra">Así queda tu tema después de ponerte a prueba: cada pieza con lo que sabes de ella, y el hueco que ha salido a la luz en su sitio.</p>
+  <div class="cifras"><div><b>${ok}</b><span>a la primera</span></div><div><b>${mal}</b><span>vuelven pronto</span></div><div><b>1</b><span>hueco en tu tema</span></div><div><b>${T.bloques.filter(b => nivel(b.id) === 3).length}/7</b><span>piezas que dominas</span></div></div>
+  <div class="mapa"><span class="k">El mapa de lo que sabes</span><h2>Tu cadena, pieza a pieza</h2>
+  <div class="lienzo" id="lienzo"><svg id="hilos" aria-hidden="true"></svg>
+    <div class="fila-m" id="f1">${T.cadena.map(tarjeta).join('')}${hueco}</div>
+    <div class="fila-m" id="f2">${fuera.map(tarjeta).join('')}${tarjeta('e7')}</div>
+  </div></div>
+  <div class="vuelve"><span class="k">Lo que vuelve</span><h2>Sin rachas ni medallas: vuelve cuando toca</h2>
+  <div class="calendario">
+    <div class="dia hoy"><span class="k">hoy</span><b>Hecho</b><p>${ok} de ${RONDAS.length - 1} a la primera.</p></div>
+    <div class="dia"><span class="k">${dia(1)}</span><b>${Math.max(1, mal)} ${mal === 1 ? 'pregunta' : 'preguntas'}</b><p>Las que fallaste hoy, para que no se enfríen.</p></div>
+    <div class="dia"><span class="k">${dia(3)}</span><b>2 preguntas</b><p>Lo que sabías a medias.</p></div>
+    <div class="dia"><span class="k">${dia(7)}</span><b>4 preguntas</b><p>Lo que ya sabes, para comprobarlo.</p></div>
+    <div class="dia"><span class="k">cuando añadas piezas</span><b>Nuevas</b><p>Cada pieza nueva trae sus preguntas.</p></div>
+  </div></div>
+  <div class="llevar"><span class="k">De vuelta a componer</span><h2>Lo que esta prueba deja en tu tema</h2>
+  <div class="acciones">
+    <div class="accion"><p>${esc(T.faltan[0].q)}<small>hueco entre «ENTSO-E publica su informe técnico» y «Más baterías…»</small></p><button class="chip ${S.llevado.has(T.faltan[0].q) ? 'hecho' : ''}" data-lleva="${esc(T.faltan[0].q)}">${S.llevado.has(T.faltan[0].q) ? 'En tu tema' : 'Investigar'}</button></div>
+    <div class="accion"><p>¿Qué dice la CNMC sobre quién es responsable del apagón?<small>en la responsabilidad solo hablan las partes implicadas</small></p><button class="chip ${S.llevado.has(RONDAS[5].lleva) ? 'hecho' : ''}" data-lleva="${esc(RONDAS[5].lleva)}">${S.llevado.has(RONDAS[5].lleva) ? 'En tu tema' : 'Preguntarlo'}</button></div>
+    ${flojas.length ? `<div class="accion"><p>Marcar como dudosas en Conexiones: ${flojas.map(b => '«' + esc(b.titulo) + '»').join(', ')}<small>se verán con trama en el mapa hasta que las domines</small></p><button class="chip" data-marca>Marcarlas</button></div>` : ''}
+  </div></div>
+  <div class="fila-entra"><button class="btn suave" id="otra">Repetir la prueba</button><button class="btn" id="vuelta">Volver a mi tema <span class="fl">→</span></button></div>
+  <p class="nota">Prototipo. Las preguntas salen de la composición (cadena de Causa y efecto, relaciones de Conexiones, posturas de Voces, tarjetas y huecos del análisis); no gastan preguntas de IA. Lo que sabes de cada pieza se guarda en este navegador.</p>
+  </section>`;
+  scrollTo({ top: 0 });
+  app.querySelectorAll('[data-lleva]').forEach(b => b.onclick = () => { S.llevado.add(b.dataset.lleva); app.querySelectorAll(`[data-lleva="${CSS.escape(b.dataset.lleva)}"]`).forEach(x => { x.classList.add('hecho'); x.textContent = 'En tu tema'; }); toast('Llevado a «Lo que falta» de tu tema.'); });
+  const m = app.querySelector('[data-marca]'); if (m) m.onclick = () => { m.classList.add('hecho'); m.textContent = 'Marcadas'; toast('Marcadas como dudosas en Conexiones.'); };
+  $('#otra').onclick = () => { S = { i: 0, res: [], dom: {}, llevado: S.llevado }; ronda(); };
+  $('#vuelta').onclick = () => toast('En la app, aquí vuelves a Apartados con lo llevado en «Lo que falta».');
+  hilos(); addEventListener('resize', hilos);
+}
+function hilos() { // flechas de la cadena entre tarjetas del mapa
+  const svg = $('#hilos'), L = $('#lienzo'); if (!svg || !L || innerWidth <= 760) return;
+  const r0 = L.getBoundingClientRect(), cs = [...$('#f1').children];
+  let d = '';
+  for (let i = 0; i < cs.length - 1; i++) { const a = cs[i].getBoundingClientRect(), b = cs[i + 1].getBoundingClientRect(), y = a.top - r0.top + a.height * .3; d += `<path d="M${a.right - r0.left + 4} ${y} L${b.left - r0.left - 8} ${y}" stroke="#1B1916" stroke-width="1.5" ${i === cs.length - 2 ? 'stroke-dasharray="4 4"' : ''} marker-end="url(#pt)"/>`; }
+  svg.innerHTML = `<defs><marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1B1916"/></marker></defs>${d}`;
+}
+
+$('#sale').onclick = () => toast('En la app, vuelve al tema.');
+/* ?r=N abre directamente la ronda N (para revisar), ?r=fin el resultado con respuestas simuladas */
+const q = new URLSearchParams(location.search).get('r');
+if (q === 'fin') { S.res = [false, true, true, true, false, true, true, 'hueco']; T.cadena.forEach((id, j) => suma(id, j > 1)); ['e5', 'e4', 'e1', 'e7'].forEach(id => suma(id, true)); suma('e6', false); suma('e6', true); S.llevado.add(T.faltan[0].q); resultado(); }
+else if (q != null && RONDAS[+q]) { S.i = +q; ronda(); }
+else portada();
+</script>
+</body>
+</html>

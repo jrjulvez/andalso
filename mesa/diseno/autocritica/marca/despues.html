@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Después · autocrítica de marca</title>
+<style>
+@font-face{font-family:'Gloock';src:url(../../../../fonts/gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../../../../fonts/newsreader-italic.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(../../../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../../../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  /* tres planos de luz: papel, hoja y noche (la noche ya no es solo de los paneles) */
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta2:#3B3732;--grafito:#665F57;--filete:#D5CEC2;
+  --noche:#161512;--noche2:#201E1A;--noche3:#2A2722;--sobre:#EEE9DF;--sobre2:#B9B2A6;--sobre3:#8D857A;
+  --verde:#1F4D3A;--raya-osc:#7FB89A;
+  --tit:'Gloock',Georgia,serif;--lee:'Newsreader',Georgia,serif;--mono:'Spline Sans Mono',ui-monospace,monospace;--ui:'Instrument Sans',system-ui,sans-serif;
+  --m:clamp(16px,3.6vw,52px);--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.55 var(--lee);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.vista{display:none}.vista.on{display:block}
+
+/* barra */
+.barra{height:56px;display:flex;align-items:center;gap:28px;padding:0 var(--m);border-bottom:1px solid var(--filete);background:var(--papel);position:relative;z-index:5}
+.barra.osc{background:var(--noche);border-color:#2E2B26;color:var(--sobre)}
+.logo{display:inline-flex;align-items:baseline;font:400 26px/1 var(--tit);letter-spacing:-.01em}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.osc .logo i{background:var(--raya-osc)}
+.logo em{font:italic 560 1em/1 var(--lee);font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+.barra nav{display:flex;gap:22px;font:500 15px var(--ui)}
+.barra nav b{font-weight:600;box-shadow:inset 0 -2px 0 currentColor;padding-bottom:4px}
+.barra .der{margin-left:auto;display:flex;align-items:center;gap:22px;font:500 15px var(--ui)}
+.barra .der .n{font:600 14px var(--mono);color:var(--verde);margin-left:4px}
+.osc .der .n{color:var(--raya-osc)}
+.btn{background:var(--verde);color:#F5F1E8;padding:9px 16px;border-radius:2px;font:600 15px var(--ui)}
+.osc .btn{background:var(--sobre);color:var(--noche)}
+
+/* ========== BIENVENIDA ========== */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+.hero .izq{padding:clamp(40px,6vh,72px) var(--m) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.lema{font:400 clamp(50px,7vw,102px)/.9 var(--tit);letter-spacing:-.025em}
+.lema span{display:block;overflow:hidden;padding-bottom:.08em}
+.lema span>s{display:block;text-decoration:none;animation:sube .9s var(--ease) both}
+.lema span:nth-child(2)>s{animation-delay:.08s}
+.lema .tu{position:relative;padding-left:.5em}
+.lema .tu>s{animation-delay:.22s}
+.lema .tu::before{content:"";position:absolute;left:.12em;top:.12em;bottom:.12em;width:.05em;background:var(--verde);transform-origin:top;animation:traza .5s var(--ease) .9s both}
+.lema .tu:nth-child(4)>s{animation-delay:.3s}
+.lema .tu:nth-child(4)::before{display:none}
+.lema .tu:nth-child(3)::before{bottom:-1em}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+@keyframes traza{from{transform:scaleY(0)}to{transform:none}}
+@keyframes funde{from{opacity:0}to{opacity:1}}
+@keyframes acerca{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
+.entr{font:400 22px/1.45 var(--lee);color:var(--tinta2);max-width:31ch;animation:funde .8s var(--ease) .5s both}
+.abrir{border-top:2px solid var(--tinta);padding-top:18px;animation:funde .8s var(--ease) .6s both}
+.abrir .campo{display:flex;align-items:center;gap:20px}
+.abrir .q{flex:1;font:italic 400 clamp(26px,2.6vw,38px)/1.2 var(--lee);color:var(--grafito)}
+.abrir .modo{margin-top:12px;font:400 14px var(--mono);color:var(--grafito)}
+.abrir .modo u{color:var(--tinta);text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
+
+/* el cartel: la noche entra en la portada con la foto del tema de ejemplo */
+.cartel{text-decoration:none;position:relative;background:var(--noche);color:var(--sobre);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px}
+.cartel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;animation:acerca 1.6s var(--ease) both}
+.cartel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,21,18,0) 30%,rgba(22,21,18,.55) 58%,var(--noche) 92%)}
+.cartel .pie{position:relative;z-index:1;padding:0 clamp(24px,3vw,44px) clamp(28px,4vh,44px)}
+.ante{font:400 13px var(--mono);letter-spacing:.01em}
+.ante b{font-weight:600}
+.cartel .ante{color:var(--sobre2)}
+.cartel h2{font:400 clamp(40px,4.4vw,66px)/.98 var(--tit);letter-spacing:-.02em;margin:12px 0 18px}
+.cartel .cifras{display:flex;gap:28px;border-top:1px solid #3A362F;padding-top:16px;margin-bottom:22px}
+.cifras div{font:400 13px/1.3 var(--mono);color:var(--sobre3)}
+.cifras b{display:block;font:400 40px/1 var(--tit);color:var(--sobre);margin-bottom:4px;letter-spacing:-.01em}
+.cartel .ir{display:inline-flex;gap:10px;align-items:center;font:600 16px var(--ui);background:var(--sobre);color:var(--noche);padding:12px 18px;border-radius:2px}
+.cred{font:400 11.5px var(--ui);color:var(--sobre3);margin-top:16px}
+.cred em{font-style:normal;border-bottom:1px dotted currentColor}
+
+.gestos{background:var(--hoja);border-top:1px solid var(--filete);padding:56px var(--m) 64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.gestos h3{grid-column:1/-1;font:400 13px var(--mono);margin-bottom:28px}
+.gesto{padding-right:40px;border-left:1px solid var(--filete);padding-left:24px}
+.gesto:first-of-type{border-left:0;padding-left:0}
+.gesto .num{font:400 120px/.8 var(--tit);color:var(--verde);letter-spacing:-.04em;display:block;margin-bottom:18px}
+.gesto h4{font:400 30px/1.05 var(--tit);margin-bottom:10px}
+.gesto p{font-size:18px;color:var(--tinta2);max-width:30ch}
+
+/* ========== TEMA ========== */
+.tcab{position:relative;background:var(--noche);color:var(--sobre);overflow:hidden}
+.tcab img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;opacity:.62;animation:acerca 1.6s var(--ease) both}
+.tcab::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noche) 34%,rgba(22,21,18,.82) 52%,rgba(22,21,18,.15) 100%);z-index:1}
+.tcab .dentro{position:relative;z-index:2;padding:44px var(--m) 0}
+.tcab .fila{display:flex;justify-content:space-between;align-items:baseline}
+.tcab .fila .acc{display:flex;gap:22px;font:500 15px var(--ui);color:var(--sobre2)}
+.tcab h1{font:400 clamp(56px,8vw,118px)/.9 var(--tit);letter-spacing:-.03em;margin:22px 0 22px;max-width:9.5em;animation:funde .9s var(--ease) both}
+.tcab .entr2{font:400 23px/1.45 var(--lee);color:var(--sobre2);max-width:38ch}
+.tcab .cifras{display:flex;gap:44px;margin:38px 0 0;padding:20px 0 26px;border-top:1px solid #3A362F;max-width:760px}
+.tcab .cifras b{font-size:52px}
+.tcab .cred{position:absolute;right:var(--m);bottom:70px;z-index:2}
+.pest{position:relative;z-index:2;display:flex;align-items:center;gap:26px;padding:0 var(--m);height:54px;border-top:1px solid #2E2B26;font:500 15px var(--ui);color:var(--sobre2);background:rgba(22,21,18,.92)}
+.pest b{color:var(--sobre);font-weight:600;box-shadow:inset 0 -2px 0 var(--sobre);height:100%;display:flex;align-items:center}
+.pest .sep{width:1px;height:20px;background:#3A362F}
+.pest .preg{margin-left:auto;display:flex;align-items:center;gap:14px;font:italic 400 17px var(--lee);color:var(--sobre3);border-bottom:1px solid #4A453D;min-width:320px;padding:6px 0}
+.pest .preg .falta{font:500 13px var(--mono);font-style:normal;color:var(--sobre2);margin-left:auto}
+.pest .preg .falta b{all:unset;color:var(--raya-osc);font-weight:600}
+
+.cuerpo{padding:0 var(--m)}
+.ap{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:0 48px;padding:56px 0 8px}
+.ap .no{font:400 120px/.78 var(--tit);letter-spacing:-.04em}.ap .no>*{letter-spacing:normal}
+.ap .no h2{font:400 30px/1.05 var(--tit);letter-spacing:-.01em;margin-top:18px}
+.ap .no p{font:italic 400 17px var(--lee);color:var(--grafito);margin-top:4px}
+.pz{border-top:1px solid var(--tinta);padding-top:14px}
+.pz+.pz{border-top-color:var(--filete);margin-top:34px}
+.pz .k{font:400 13px var(--mono);color:var(--grafito)}
+.pz h3{font:400 34px/1.06 var(--tit);letter-spacing:-.015em;margin:6px 0 10px}
+.pz.lead h3{font-size:54px;line-height:1}
+.pz p{font-size:19px;line-height:1.58;color:var(--tinta2);max-width:64ch}
+.pz.lead p{font-size:22px;line-height:1.5}
+.pz .meta{margin-top:12px;font:400 13px var(--mono);color:var(--grafito);display:flex;gap:16px}
+.pz .meta b{color:var(--tinta);font-weight:600}
+.pz .meta u{font:500 14px var(--ui);text-decoration:none;color:var(--grafito)}
+.margen{padding-top:16px}
+.dato{border-left:2px solid var(--verde);padding-left:16px}
+.dato b{display:block;font:400 92px/.85 var(--tit);letter-spacing:-.04em}
+.dato span{font:400 13px/1.4 var(--mono);color:var(--grafito);display:block;margin-top:8px}
+.rel{border-left:1px solid var(--tinta);padding-left:12px;margin-top:22px;font-size:15.5px}
+.rel i{display:block;font-size:16px}
+.rel .k{font:400 13px var(--mono);color:var(--grafito)}
+
+/* el choque: una franja de noche donde las fuentes no están de acuerdo */
+.choque{margin:56px calc(-1*var(--m)) 0;background:var(--noche);color:var(--sobre);padding:44px var(--m) 48px;display:grid;grid-template-columns:200px minmax(0,1fr) 60px minmax(0,1fr);gap:0 48px;align-items:start}
+.choque .rot{font:400 13px/1.5 var(--mono);color:var(--sobre3)}
+.choque .rot b{display:block;font:400 30px/1.05 var(--tit);color:var(--sobre);margin-bottom:8px}
+.choque .v .k{font:400 13px var(--mono);color:var(--sobre3)}
+.choque .v h3{font:400 32px/1.08 var(--tit);margin:8px 0 10px}
+.choque .v p{font-size:18px;color:var(--sobre2)}
+.choque .ne{font:400 88px/1 var(--tit);color:#D0907C;text-align:center;padding-top:8px}
+.choque .sig{grid-column:2/-1;margin-top:26px;border-top:1px solid #3A362F;padding-top:16px;font:italic 400 20px var(--lee);color:var(--sobre)}
+.choque .sig u{font:500 15px var(--ui);font-style:normal;text-decoration:none;color:var(--sobre2);margin-left:14px}
+
+/* ========== SALA ========== */
+.sala{background:var(--noche);color:var(--sobre);min-height:calc(100vh - 56px - 110px);position:relative;overflow:hidden}
+.salacab{background:var(--noche);color:var(--sobre);padding:26px var(--m) 0}
+.salacab h1{font:400 44px/1 var(--tit);letter-spacing:-.02em;margin:10px 0 18px}
+.salacab .ante{color:var(--sobre3)}
+.salacab+.pest{background:var(--noche)}
+.lienzo{position:relative;height:640px}
+.lienzo svg{position:absolute;inset:0;width:100%;height:100%}
+.nodo{position:absolute;width:230px;background:var(--noche2);border-top:2px solid var(--c);padding:12px 14px 14px;transition:transform .3s var(--ease)}
+.nodo .k{font:400 12px var(--mono);color:var(--sobre3)}
+.nodo h4{font:400 21px/1.12 var(--tit);margin-top:6px}
+.nodo.foco{background:var(--noche3);box-shadow:inset 3px 0 0 var(--raya-osc);transform:translateY(-3px)}
+.nodo.ia{border-top-style:dashed;background:transparent;outline:1px dashed #4A453D}
+.etq{position:absolute;font:400 12.5px var(--mono);color:var(--sobre2);background:var(--noche);padding:2px 8px;transform:translate(-50%,-50%)}
+.etq.p{color:var(--sobre3)}
+.ficha{position:absolute;right:var(--m);top:40px;width:330px;border-left:1px solid #3A362F;padding-left:24px}
+.ficha .k{font:400 12.5px var(--mono);color:var(--sobre3)}
+.ficha h3{font:400 30px/1.05 var(--tit);margin:8px 0 12px}
+.ficha p{font-size:17px;color:var(--sobre2)}
+.ficha .acc{display:flex;gap:18px;margin-top:22px;font:500 15px var(--ui);color:var(--sobre2);align-items:center}
+.ficha .acc .btn{background:var(--sobre);color:var(--noche)}
+.leyenda{position:absolute;left:var(--m);bottom:26px;display:flex;gap:22px;font:400 12.5px var(--mono);color:var(--sobre3)}
+.leyenda i{display:inline-block;width:18px;height:2px;background:var(--c);vertical-align:middle;margin-right:7px}
+.herr{position:absolute;right:var(--m);bottom:22px;display:flex;gap:20px;font:500 14px var(--ui);color:var(--sobre2)}
+
+/* ========== MÓVIL ========== */
+@media (max-width:760px){
+  .barra{gap:14px}.barra nav{display:none}.barra .der{gap:14px}.barra .der .t{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .izq{padding:28px var(--m) 28px;gap:24px}
+  .lema{font-size:50px}
+  .entr{font-size:19px}
+  .abrir .q{font-size:24px}
+  .cartel{min-height:0;padding-top:230px}.cartel img{height:300px;bottom:auto}.cartel::after{background:linear-gradient(180deg,rgba(22,21,18,0) 0,rgba(22,21,18,.6) 160px,var(--noche) 290px)}
+  .cartel h2{font-size:42px}
+  .cifras b{font-size:32px}
+  .cartel .cifras{gap:20px}
+  .gestos{grid-template-columns:1fr;padding:40px var(--m)}
+  .gesto,.gesto:first-of-type{border-left:0;padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--filete);display:grid;grid-template-columns:70px 1fr;gap:0 14px}
+  .gesto .num{font-size:72px;grid-row:span 2;margin:0}
+  .tcab img{width:100%;height:300px;top:0;opacity:.55}
+  .tcab::before{background:linear-gradient(180deg,rgba(22,21,18,.1) 0,rgba(22,21,18,.75) 170px,var(--noche) 290px)}
+  .tcab .dentro{padding-top:200px}
+  .tcab .fila .acc{display:none}
+  .tcab h1{font-size:58px;margin:14px 0}
+  .tcab .entr2{font-size:19px}
+  .tcab .cifras{gap:22px;margin-top:24px}
+  .tcab .cifras b{font-size:34px}
+  .tcab .cred{position:static;padding:0 var(--m) 12px}
+  .pest{overflow-x:auto;white-space:nowrap;gap:20px}
+  .pest .preg{display:none}
+  .ap{grid-template-columns:1fr;padding-top:40px}
+  .ap .no{font-size:76px;display:flex;align-items:baseline;gap:14px}
+  .ap .no h2{margin:0}
+  .ap .no p{display:none}
+  .pz{margin-top:22px}
+  .pz.lead h3{font-size:38px}.pz h3{font-size:28px}
+  .pz.lead p{font-size:19px}
+  .margen{display:flex;gap:18px;flex-direction:column}
+  .dato b{font-size:72px}
+  .choque{grid-template-columns:1fr;gap:18px}
+  .choque .ne{text-align:left;font-size:56px;padding:0;line-height:.8}
+  .choque .sig{grid-column:1}
+  .barramov{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px;background:var(--noche);border-top:1px solid #2E2B26;z-index:6}
+  .barramov span{flex:1;font:italic 400 17px var(--lee);color:var(--sobre3);border-bottom:1px solid #4A453D;padding:10px 4px}
+  .barramov .btn{background:var(--sobre);color:var(--noche)}
+}
+@media (min-width:761px){.barramov{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BIENVENIDA ============ -->
+<section class="vista" id="v-bienvenida">
+  <header class="barra">
+    <span class="logo">and<i></i><em>also</em></span>
+    <nav><b>Tu edición</b><span>Temas ▾</span></nav>
+    <div class="der"><span class="t">Bolsillo<span class="n">0</span></span><span class="t">Entrar</span><button class="btn">Crear cuenta</button></div>
+  </header>
+  <div class="hero">
+    <div class="izq">
+      <h1 class="lema"><span><s>Otra manera</s></span><span><s>de informarte.</s></span><span class="tu"><s>Tu manera</s></span><span class="tu"><s>de informarte.</s></span></h1>
+      <p class="entr">Para los que leen la noticia y luego van a la fuente. Guarda lo que lees donde sea, móntalo en un tema y tira del hilo con la IA hasta ver el asunto entero.</p>
+      <div class="abrir">
+        <div class="campo"><span class="q">¿Qué quieres entender?</span><button class="btn">Abrir tema →</button></div>
+        <p class="modo">Para <u>informarme</u> · estudiar — qué ha pasado, por qué y quién dice qué</p>
+      </div>
+    </div>
+    <a class="cartel" href="#tema">
+      <img src="foto-noche.jpg" alt="">
+      <div class="pie">
+        <p class="ante"><b>Un tema ya montado</b> · 7 piezas de 5 fuentes</p>
+        <h2>El apagón del 28 de abril</h2>
+        <div class="cifras"><div><b>12:33</b>la hora del cero</div><div><b>15 GW</b>perdidos en 5 s</div><div><b>≠ 2</b>versiones enfrentadas</div></div>
+        <span class="ir">Cotillea uno ya montado →</span>
+        <p class="cred">Foto provisional · en producción: foto de Commons en B/N con <em>autor · licencia</em></p>
+      </div>
+    </a>
+  </div>
+  <section class="gestos">
+    <h3>Tres gestos, nada más</h3>
+    <div class="gesto"><span class="num">1</span><div><h4>Guárdalo sin pensar</h4><p>Una noticia, un post de Instagram o de X, una frase subrayada. Al bolsillo y sigues con tu vida.</p></div></div>
+    <div class="gesto"><span class="num">2</span><div><h4>Móntalo tú</h4><p>Lo guardado va a su sitio: qué pasó, por qué, quién dice qué, qué cambia. El orden es tuyo.</p></div></div>
+    <div class="gesto"><span class="num">3</span><div><h4>Pregunta lo que falta</h4><p>La IA busca y cita de dónde lo saca. Lo que no te convence, no entra.</p></div></div>
+  </section>
+</section>
+
+<!-- ============ TEMA ============ -->
+<section class="vista" id="v-tema">
+  <header class="barra osc">
+    <span class="logo">and<i></i><em>also</em></span>
+    <nav><span>Tu edición</span><span>Temas ▾</span></nav>
+    <div class="der"><span class="t">Bolsillo<span class="n">0</span></span><span class="t">Entrar</span><button class="btn">Crear cuenta</button></div>
+  </header>
+  <section class="tcab">
+    <img src="foto-noche.jpg" alt="">
+    <div class="dentro">
+      <div class="fila"><span class="ante" style="color:var(--sobre3)"><b style="color:var(--sobre)">Tema de ejemplo</b> · para informarte · ya montado</span><span class="acc"><span>Compartir</span><span>Nuevo tema</span></span></div>
+      <h1>El apagón del 28 de abril</h1>
+      <p class="entr2">Qué pasó, por qué, quién dice qué y qué cambia. Siete piezas de cinco fuentes, y dos que no se ponen de acuerdo.</p>
+      <div class="cifras"><div><b>7</b>piezas</div><div><b>5</b>fuentes</div><div><b>4/5</b>apartados</div><div><b>8</b>cosas por saber</div></div>
+    </div>
+    <p class="cred">Foto provisional · Commons, B/N, con crédito</p>
+    <nav class="pest"><b>Apartados</b><span>Conexiones</span><span>Tiempo</span><span>Causa y efecto</span><span>Voces</span><span>Repaso</span><span class="sep"></span><span>Tu noticia</span>
+      <span class="preg">Pregunta sobre el tema…<span class="falta">Lo que falta <b>8</b></span></span></nav>
+  </section>
+  <div class="cuerpo">
+    <section class="ap">
+      <div class="no">1<h2>Qué pasó</h2><p>¿Qué pasó exactamente?</p></div>
+      <article class="pz lead"><span class="k">1.1</span><h3>A las 12:33 la península se quedó sin luz</h3><p>En cinco segundos se perdieron unos 15 GW de generación. España y Portugal quedaron a oscuras y el suministro tardó horas en volver.</p><div class="meta"><b>red eléctrica</b><span>28 abr 2025</span><u>Ver la fuente ↗</u></div></article>
+      <aside class="margen"><div class="dato"><b>15 GW</b><span>en cinco segundos · red eléctrica</span></div><div class="rel"><i>lo explica ←</i><span class="k">2.1</span> Oscilaciones de tensión minutos antes</div></aside>
+    </section>
+    <section class="ap">
+      <div class="no">2<h2>Por qué pasó</h2><p>¿Por qué se cayó la red?</p></div>
+      <div>
+        <article class="pz"><span class="k">2.1</span><h3>Oscilaciones de tensión minutos antes</h3><p>Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.</p><div class="meta"><b>entso-e</b><span>28 abr 2025</span><u>Ver la fuente ↗</u></div></article>
+        <article class="pz"><span class="k">2.2</span><h3>El informe del Gobierno apunta al control de tensión</h3><p>El comité de análisis concluye que faltó capacidad de control de tensión y reparte responsabilidades entre operador y generadoras.</p><div class="meta"><b>la moncloa</b><span>17 jun 2025</span><u>Ver la fuente ↗</u></div></article>
+      </div>
+      <aside class="margen"><div class="rel"><i>explica →</i><span class="k">1.1</span> A las 12:33 la península se quedó sin luz</div><div class="rel"><i>amplía +</i><span class="k">2.1</span> detalla qué falló</div></aside>
+    </section>
+    <section class="choque">
+      <div class="rot"><b>Aquí no se ponen de acuerdo</b>3 · Quién dice qué</div>
+      <div class="v"><span class="k">3.1 · aelec · 18 jun 2025</span><h3>Las eléctricas niegan haber incumplido</h3><p>Sostienen que cumplieron sus obligaciones y señalan la programación del operador.</p></div>
+      <div class="ne" aria-label="contradice">≠</div>
+      <div class="v"><span class="k">3.2 · red eléctrica · 19 jun 2025</span><h3>Red Eléctrica defiende su operación</h3><p>Afirma que programó suficientes centrales y que algunas no respondieron como debían.</p></div>
+      <p class="sig">¿Qué obligación de control de tensión dicen haber cumplido las eléctricas? <u>Preguntar →</u></p>
+    </section>
+    <div style="height:90px"></div>
+  </div>
+  <div class="barramov"><span>Pregunta sobre el tema…</span><button class="btn">Investigar</button></div>
+</section>
+
+<!-- ============ SALA (Conexiones) ============ -->
+<section class="vista" id="v-sala">
+  <header class="barra osc">
+    <span class="logo">and<i></i><em>also</em></span>
+    <nav><span>Tu edición</span><span>Temas ▾</span></nav>
+    <div class="der"><span class="t">Bolsillo<span class="n">0</span></span><button class="btn">Crear cuenta</button></div>
+  </header>
+  <div class="salacab"><p class="ante"><b style="color:var(--sobre)">Tema de ejemplo</b> · 7 piezas · 6 relaciones · 3 por revisar</p><h1>El apagón del 28 de abril</h1></div>
+  <nav class="pest"><span>Apartados</span><b>Conexiones</b><span>Tiempo</span><span>Causa y efecto</span><span>Voces</span><span>Repaso</span><span class="sep"></span><span>Tu noticia</span><span class="preg">Pregunta sobre el tema…<span class="falta">Lo que falta <b>8</b></span></span></nav>
+  <div class="sala">
+    <div class="lienzo">
+      <svg viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke-width="1.6">
+          <path d="M290 150 C 330 150, 350 150, 400 150" stroke="#8AA8D0"/>
+          <path d="M515 195 C 515 260, 515 340, 515 400" stroke="#8DBB9F"/>
+          <path d="M780 195 C 700 270, 650 340, 600 400" stroke="#D0907C"/>
+          <path d="M870 470 C 870 380, 820 300, 800 195" stroke="#D0907C" stroke-dasharray="5 6" opacity=".7"/>
+          <path d="M290 440 C 330 440, 360 440, 400 440" stroke="#AE9CCB" stroke-dasharray="5 6" opacity=".7"/>
+          <path d="M630 470 C 690 470, 710 520, 770 520" stroke="#CDB06A" stroke-dasharray="5 6" opacity=".7"/>
+        </g>
+      </svg>
+      <div class="nodo" style="left:60px;top:110px;--c:#8AA8D0"><span class="k">1.1 · 28 abr</span><h4>A las 12:33 la península se quedó sin luz</h4></div>
+      <div class="nodo foco" style="left:400px;top:110px;--c:#CDB06A"><span class="k">2.1 · 28 abr · entso-e</span><h4>Oscilaciones de tensión minutos antes</h4></div>
+      <div class="nodo" style="left:660px;top:110px;--c:#8DBB9F"><span class="k">3.1 · 18 jun · aelec</span><h4>Las eléctricas niegan haber incumplido</h4></div>
+      <div class="nodo" style="left:400px;top:400px;--c:#CDB06A"><span class="k">2.2 · 17 jun · la moncloa</span><h4>El informe del Gobierno apunta al control de tensión</h4></div>
+      <div class="nodo" style="left:770px;top:470px;--c:#8DBB9F"><span class="k">3.2 · 19 jun</span><h4>Red Eléctrica defiende su operación</h4></div>
+      <div class="nodo ia" style="left:60px;top:400px;--c:#AE9CCB"><span class="k">hueco · lo que no sabemos</span><h4>¿Qué sigue sin aclararse?</h4></div>
+      <span class="etq" style="left:345px;top:150px">explica</span>
+      <span class="etq" style="left:515px;top:300px">amplía</span>
+      <span class="etq" style="left:690px;top:300px">contradice</span>
+      <span class="etq p" style="left:850px;top:340px">¿contradice?</span>
+      <span class="etq p" style="left:700px;top:560px">¿consecuencia?</span><span class="etq p" style="left:345px;top:440px">hueco</span>
+      <div class="ficha"><span class="k">en foco · 2.1 · entso-e</span><h3>Oscilaciones de tensión minutos antes</h3><p>Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.</p><p style="margin-top:12px;font:400 13px var(--mono);color:var(--sobre3)">explica 1.1 · ampliada por 2.2</p><div class="acc"><button class="btn">Relacionar</button><span>Preguntar</span><span>Ver la fuente ↗</span></div></div>
+      <div class="leyenda"><span><i style="--c:#8AA8D0"></i>explica</span><span><i style="--c:#D0907C"></i>contradice</span><span><i style="--c:#CDB06A"></i>consecuencia</span><span><i style="--c:#8DBB9F"></i>amplía</span><span>- - - propuesta de la IA</span></div>
+      <div class="herr"><span>Lazo</span><span>Nota</span><span>Ordenar</span><span>Filtrar</span><span>− 73 % +</span><span>Pantalla completa</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+function ruta(){const h=(location.hash||'#bienvenida').slice(1);document.querySelectorAll('.vista').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));document.body.style.background=h==='sala'?'#161512':'';}
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>
