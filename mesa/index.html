@@ -10,7 +10,7 @@ if (/^\/mesa\/?(index\.html)?$/.test(location.pathname)) history.replaceState(nu
 <title>and also · otra manera de informarte</title>
 <meta name="description" content="Guarda lo que lees en cualquier sitio, ábrelo como un tema y compón tu propia información con ayuda de la IA, a tu ritmo.">
 <meta name="theme-color" content="#F0ECE3">
-<link rel="icon" type="image/png" sizes="32x32" href="../marca/aplicaciones/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../marca/aplicaciones/favicon-16.png"><link rel="apple-touch-icon" href="../marca/aplicaciones/apple-touch-icon.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../marca/aplicaciones/favicon-32.png?v=c2"><link rel="icon" type="image/png" sizes="16x16" href="../marca/aplicaciones/favicon-16.png?v=c2"><link rel="apple-touch-icon" href="../marca/aplicaciones/apple-touch-icon.png?v=c2"><link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../andalso.css">
 <style>
@@ -2921,11 +2921,12 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
       return y + pila.reverse().map(c => c === '{' ? '}' : ']').join('');
     };
     let sano = '', dentro = false, es = false;
-    for (const c of t) { if (dentro) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') dentro = false; else if (c === '\n') { sano += '\\n'; continue; } else if (c === '\r' || c === '\t') { sano += ' '; continue; } } else if (c === '"') dentro = true; sano += c; }
+    // dentro de una cadena, una comilla que no cierra de verdad (no le sigue } ] : ni una coma con otra clave o valor) es una comilla del texto («dijo "no"»): se escapa
+    for (let i = 0; i < t.length; i++) { const c = t[i]; if (dentro) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') { if (!/^\s*(?:[}\]:]|,\s*["{\[\]}\d\-tfn]|$)/.test(t.slice(i + 1, i + 40))) { sano += '\\"'; continue; } dentro = false; } else if (c === '\n') { sano += '\\n'; continue; } else if (c === '\r' || c === '\t') { sano += ' '; continue; } } else if (c === '"') dentro = true; sano += c; }
     const limpio = sano.replace(/,\s*([}\]])/g, '$1');
     let r = prueba(limpio) || prueba(cierra(limpio)); if (r) return r;
     // cortada a medias: probar a cortar en cada cierre de objeto, desde el final
-    for (let k = limpio.length - 1, n = 0; k > 0 && n < 400; k--) { if (limpio[k] !== '}') continue; n++; r = prueba(cierra(limpio.slice(0, k + 1))); if (r && (r.piezas || []).length) return r; }
+    for (let k = limpio.length - 1, n = 0; k > 0 && n < 400; k--) { if (limpio[k] !== '}') continue; n++; r = prueba(cierra(limpio.slice(0, k + 1))); if (r && ((r.piezas || []).length || r.respuesta || r.titulo)) return r; }
     return null;
   }
   // ---------- el bolsillo: lo que te llevas mientras lees ----------
@@ -3533,7 +3534,7 @@ ${ab ? `<div class="det">${puntos.length ? `<ul>${puntos.map(p => `<li>${esc(p.t
 </div><div class="margen">${marg}</div></article>`;
     };
     const apartados = !t.bloques.length && !t.secciones
-      ? `<div class="ancho vacio-tema"><div>${t.hilo.some(h => h.cargando) ? `<p>La IA está leyendo y buscando para proponerte los apartados de este tema.</p>${progresoHTML(t.hilo.find(h => h.cargando))}` : `<p>Aún no hay nada. Pregunta lo que quieras saber de este tema y lo que te sirva irá a su apartado.</p><button class="btn" data-abreinv>Investigar <span class="fl">→</span></button>`}</div></div>`
+      ? `<div class="ancho vacio-tema"><div>${t.hilo.some(h => h.cargando) ? `<p>La IA está buscando para proponerte los apartados de este tema. Cuando termine, los verás aquí.</p><button class="acc" data-abreinv>Ver cómo va →</button>` : `<p>Aún no hay nada. Pregunta lo que quieras saber de este tema y lo que te sirva irá a su apartado.</p><button class="btn" data-abreinv>Investigar <span class="fl">→</span></button>`}</div></div>`
       : `<div class="ancho">${secs.map(([k, n, q], i) => { const bs = t.bloques.filter(b => b.sec === k), cg = cargandoEn(k); return `<section class="ap tv-sec${bs.length ? '' : ' vacio'}" id="sec-${esc(k)}"><div class="ap-et"><span class="n">${i + 1}</span><h2>${esc(n)}</h2><p>${esc(q)}</p></div><div class="ap-cuerpo">${bs.length ? bs.map(piezaHTML).join('') : `<div class="hueco">${cg ? `<p>${esc(q)} De momento, silencio. Lo estoy buscando:</p>${progresoHTML(cg)}` : `<p>${esc(q)} De momento, silencio.</p><button class="acc" data-preg="${esc(q)}" data-hueco="${esc(k)}">Investigarlo →</button>`}</div>`}</div></section>`; }).join('')}</div>`;
     const comp = dash ? `<div class="tv-comp dx-modo"><div class="vx" id="vxSlot"></div></div>` : vistaComp === 'noticia' ? `<div class="tv-comp ancho">${noticiaHTML(t)}</div>` : `<div class="tv-comp">${apartados}</div>`;
     // ---- la capa de investigar ----

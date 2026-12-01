@@ -603,7 +603,7 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
       ESPERA(sumar(kv, 'e:' + hoy() + ':bedrock_fallo'));
       if (kv) ESPERA(kv.put('bedrock:ultimo_error', String(e && e.message || e).slice(0, 400), { expirationTtl: 86400 * 3 }));
       // solo se pasa al respaldo si el fallo es de capacidad o de disponibilidad (429, 5xx, 403, tiempo); un 400 se repetiría igual
-      if (e && e.estado && e.estado < 500 && e.estado !== 429 && e.estado !== 403) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no ha podido responder a esto. Prueba a reformular la pregunta.' } }, 502);
+      if (e && e.estado && e.estado < 500 && e.estado !== 429 && e.estado !== 403) return salida({ type: 'error', error: { type: 'api_error', message: e.mensaje || 'La IA no ha podido responder a esto. Prueba a reformular la pregunta.' } }, 502);
       if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no está disponible ahora mismo.' } }, 503);
     }
   }
@@ -654,9 +654,9 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
   const uso = { input_tokens: 0, output_tokens: 0, server_tool_use: { web_search_requests: 0 } };
   const textos = [];
   let fin = null;
-  for (let vuelta = 0; vuelta <= maxBusq + 1; vuelta++) {
+  for (let vuelta = 0; vuelta <= maxBusq + 2; vuelta++) {
+    // las herramientas se quedan siempre definidas: si el historial lleva tool_use y se quitan, Bedrock da 400
     const peticion = Object.assign({}, base, { messages: mensajes });
-    if (ws && uso.server_tool_use.web_search_requests >= maxBusq) delete peticion.tools; // sin más búsquedas: que responda
     if (avisa) avisa({ e: vuelta ? 'redacta' : 'piensa' });
     let r;
     try { r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) }); }
@@ -672,6 +672,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
     mensajes.push({ role: 'assistant', content: d.content });
     const resultados = [];
     for (const ll of llamadas) {
+      if (uso.server_tool_use.web_search_requests >= maxBusq) { resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: 'Ya no quedan búsquedas. Responde ahora con lo que tienes, en el formato pedido (el JSON dentro de <json></json>).' }); continue; }
       uso.server_tool_use.web_search_requests++;
       const q = String((ll.input && ll.input.consulta) || '').slice(0, 120);
       if (avisa) avisa({ e: 'busca', q });
@@ -681,7 +682,38 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa) {
     }
     mensajes.push({ role: 'user', content: resultados });
   }
-  return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: textos.join('\n') }], stop_reason: fin && fin.stop_reason, usage: uso };
+  let texto = textos.join('\n'), parada = fin && fin.stop_reason;
+  // si se pidió JSON y no viene bien formado, una pasada barata con Haiku lo deja en JSON válido (sin buscar)
+  const pideJSON = /<json>/.test(JSON.stringify(cuerpo.messages).slice(-6000)) || /JSON/.test(typeof cuerpo.system === 'string' ? cuerpo.system : '');
+  if (pideJSON && !jsonSano(texto)) {
+    try {
+      const fijo = await reparaJSON(texto, cuerpo, env, uso);
+      if (fijo) { texto = fijo; parada = 'end_turn'; }
+    } catch (e) {}
+    // sigue sin servir: error, para que la pregunta no cuente en el cupo
+    if (!jsonSano(texto)) { const x = new Error('respuesta sin JSON válido'); x.estado = 422; x.mensaje = 'La IA ha respondido con un formato que no se puede leer. No te ha contado como pregunta: prueba otra vez.'; throw x; }
+  }
+  return { id: fin && fin.id, type: 'message', role: 'assistant', model: modelo, content: [{ type: 'text', text: texto }], stop_reason: parada, usage: uso };
+}
+// ¿trae un objeto JSON que se pueda leer? (el último bloque <json>, o del primer { al último })
+function bloqueJSON(txt) {
+  const bl = [...String(txt || '').matchAll(/<json>([\s\S]*?)(?:<\/json>|$)/g)].map(m => m[1]);
+  const t = bl.length ? bl[bl.length - 1] : String(txt || '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  return a >= 0 && b > a ? t.slice(a, b + 1) : '';
+}
+function jsonSano(txt) { const b = bloqueJSON(txt); if (!b) return false; try { const o = JSON.parse(b); return !!o && typeof o === 'object'; } catch (e) { return false; } }
+async function reparaJSON(texto, cuerpo, env, uso) {
+  const pedido = typeof cuerpo.messages[0].content === 'string' ? cuerpo.messages[0].content : '';
+  const esquema = (pedido.match(/<json>[\s\S]*?<\/json>/g) || []).pop() || '';
+  const prompt = `Este texto debía ser un objeto JSON válido y no lo es (comillas sin escapar, texto suelto, JSON cortado o sin JSON). Rehazlo como JSON válido con este esquema, conservando todo el contenido y las URL tal cual, sin inventar nada. Dentro de las cadenas usa «» en vez de comillas dobles. Si falta algo, déjalo vacío.\nEsquema: ${esquema}\n\nTexto:\n${String(texto).slice(-14000)}\n\nResponde SOLO con <json>{...}</json>.`;
+  const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(BEDROCK_EQUIV['claude-haiku-5-5'])}/invoke`, { method: 'POST', signal: AbortSignal.timeout(40000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify({ anthropic_version: 'bedrock-2023-05-31', max_tokens: Math.min(cuerpo.max_tokens || 4000, 6000), messages: [{ role: 'user', content: prompt }] }) });
+  if (!r.ok) return null;
+  const d = await r.json();
+  // el coste de Haiku se cuenta como tokens de salida/entrada del total (aproximación prudente: se cobra al precio del modelo pedido)
+  uso.input_tokens += (d.usage && d.usage.input_tokens) || 0; uso.output_tokens += (d.usage && d.usage.output_tokens) || 0;
+  const t = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  return jsonSano(t) ? t : null;
 }
 
 // Tavily en modo avanzado: más resultados, varios fragmentos por fuente y modo noticias con plazo,
