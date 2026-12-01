@@ -7,7 +7,7 @@
 <title>Cuadro de mando · and also</title>
 <link rel="icon" href="../../icons/icon-192.png">
 <style>
-/* Identidad provisional: Edición v2 (mesa/diseno/rediseno/edicion2). Cuando exista marca/IDENTIDAD.md, manda esa. */
+/* Identidad: Edición v2, la de marca/IDENTIDAD.md. Cuando la marca cambie algo, se ajusta aquí. */
 @font-face{font-family:'Gloock';src:url(../../mesa/diseno/rediseno/fuentes/gloock-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(../../mesa/diseno/fuentes/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(../../mesa/diseno/fuentes/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
@@ -340,7 +340,7 @@ footer{padding:24px var(--lado) 40px;max-width:1240px;margin:0 auto;border-top:1
     $('actualizado').textContent = 'Datos de ' + (act.length ? fechaCorta(act[0].dia) + ' a ' + fechaCorta(act[act.length - 1].dia) : '—') + ' · actualizado a las ' + S.cuando.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
     // aviso honesto: la mesa no manda eventos todavía
     var navegador = suma(act, 'abre') + suma(act, 'pregunta') + suma(act, 'pieza');
-    if (navegador === 0 && suma(act, 'llamada') > 0) avisa('Hay llamadas a la IA pero ninguna apertura, pregunta ni pieza: la mesa (la app actual) aún no manda esos eventos; solo los manda la app antigua. Lo que ves de uso sale del servidor. El encargo está en comunidad/DATOS.md.', 'Ojo con el embudo.');
+    if (navegador === 0 && suma(act, 'llamada') > 0) avisa('Hay llamadas a la IA pero ninguna apertura, pregunta ni pieza: la app actual aún no manda esos eventos; solo los manda la app antigua. Lo que ves de uso sale del servidor. El encargo está en comunidad/DATOS.md.', 'Ojo con el embudo.');
     var ult = S.dias[S.dias.length - 1];
     if (ult && ult.dia !== hoyUTC()) avisa('El último día con datos es ' + nombreDia(ult.dia) + ', no hoy.', 'Datos atrasados.');
     if (!S.cfg) avisa('No ha llegado /cfg: el gasto no se puede enseñar ahora.', 'Sin gasto.');
@@ -374,7 +374,7 @@ footer{padding:24px var(--lado) 40px;max-width:1240px;margin:0 auto;border-top:1
       var nom = el('div', 'nom'); nom.appendChild(el('b', null, EV[ev].n)); nom.appendChild(el('span', null, EV[ev].d)); e.appendChild(nom);
       var pista = el('div', 'pista');
       if (medido) { var b = el('div', 'barra-e'); b.style.width = (v / max * 100) + '%'; b.title = EV[ev].n + ': ' + fmt.format(v); pista.appendChild(b); }
-      else pista.appendChild(el('div', 'sin', 'sin medir en la mesa'));
+      else pista.appendChild(el('div', 'sin', 'sin medir en la app actual'));
       e.appendChild(pista);
       var val = el('div', 'val'); val.appendChild(el('b', 'num', medido ? fmt.format(v) : '—'));
       val.appendChild(el('span', null, i && medido && tot[i - 1] ? pct(v, tot[i - 1]) + ' del anterior' : i ? '' : 'punto de partida'));
@@ -399,7 +399,7 @@ footer{padding:24px var(--lado) 40px;max-width:1240px;margin:0 auto;border-top:1
       svg.appendChild(svgEl('line', { x1: izq, x2: W, y1: y, y2: y, class: t === 0 ? 'base' : 'rej' }));
       var tx = svgEl('text', { x: izq - 6, y: y + 4, 'text-anchor': 'end', class: 'eje' }); tx.textContent = fmt.format(Math.round(esc * t)); svg.appendChild(tx);
     });
-    if (!filas.length || max === 0) { var vt = svgEl('text', { x: izq + pw / 2, y: arriba + ph / 2, 'text-anchor': 'middle', class: 'vacia' }); vt.textContent = EV[ev].o === 'antigua' ? 'sin datos: la mesa no lo manda aún' : 'sin actividad en el periodo'; svg.appendChild(vt); }
+    if (!filas.length || max === 0) { var vt = svgEl('text', { x: izq + pw / 2, y: arriba + ph / 2, 'text-anchor': 'middle', class: 'vacia' }); vt.textContent = EV[ev].o === 'antigua' ? 'sin datos: la app actual no lo manda aún' : 'sin actividad en el periodo'; svg.appendChild(vt); }
     var n = filas.length, paso = pw / Math.max(n, 1), gap = Math.min(6, paso * .25), bw = Math.max(2, paso - gap), marcas = [];
     filas.forEach(function (f, i) {
       var v = vals[i], h = esc ? v / esc * ph : 0, x = izq + i * paso + gap / 2, y = arriba + ph - h, r = Math.min(4, bw / 2, h);
@@ -476,7 +476,7 @@ footer{padding:24px var(--lado) 40px;max-width:1240px;margin:0 auto;border-top:1
 
   function pintaFalta() {
     var l = $('falta'); l.innerHTML = '';
-    [['Eventos de la mesa', 'La app actual no manda abre, pregunta, pieza, tema ni noticia. Sin eso no hay embudo real.', 'encargo técnico · prioridad 1'],
+    [['Eventos de la app actual', 'La app actual no manda abre, pregunta, pieza, tema ni noticia. Sin eso no hay embudo real.', 'encargo técnico · prioridad 1'],
      ['Visitas a las páginas públicas', 'Cuántas veces se abre cada «Tu noticia» (/n/…) y de dónde llegan: un contador por día en el Worker, sin cookies.', 'encargo técnico · prioridad 1'],
      ['Altas por canal', 'Saber si una alta llega de Instagram, de X, de una noticia compartida o de Google, con ?de= en los enlaces propios.', 'encargo técnico · prioridad 2'],
      ['Retención real', 'Cuentas con actividad a los 7 y 30 días (hoy solo hay «vuelta7» de la app antigua).', 'encargo técnico · prioridad 2'],

@@ -1,6 +1,6 @@
 # SEO de andalso.news: auditoría y plan
 
-Borrador del community manager, 1-12-2026. Lo marcado «pendiente de marca» espera a `marca/` (PLATAFORMA, VOZ e IDENTIDAD).
+Borrador del community manager, 1-12-2026. Revisado ya con `marca/` (PLATAFORMA, VOZ e IDENTIDAD). Lo que aún necesita una pieza de marca va marcado «pendiente de marca».
 
 **Cómo se ha medido.** Copia local del repositorio servida con `python3 -m http.server` y recorrida con Playwright (Chromium) con JavaScript y sin él. Con JavaScript se ve lo mismo que Googlebot, que ejecuta JS. Sin JavaScript se ve lo que leen Bing (en parte), los rastreadores de IA y las vistas previas de WhatsApp, X e Instagram. La página «Tu noticia» se ha revisado en el código de `paginaNoticia` (`proxy/worker.js`), sin llamar al servidor real. Repetir la auditoría tras cada cambio de la portada.
 
@@ -30,7 +30,7 @@ Nota sobre la documentación interna: el repositorio es público, así que `robo
    **Arreglo (encargo técnico, `index.html` + `mesa/index.html`):** servir la app en la raíz. `mesa/index.html` ya lleva `<base href="/mesa/">`, así que `index.html` puede ser el mismo archivo, generado en el despliegue o copiado. La app antigua pasaría a `/app/`. Mientras tanto, en `mesa/index.html`: `<link rel="canonical" href="https://andalso.news/">`, y en `index.html` el mismo título y la misma descripción que la mesa, más un párrafo `<noscript>` con qué es and also y enlaces a `empresa.html`.
 2. **Sin `robots.txt` ni `sitemap.xml`.** Google no sabía qué rastrear y rastreaba maquetas y documentación.
    **Arreglo: hecho en esta rama** (`/robots.txt`, `/sitemap.xml`). Bloquea maquetas, herramientas y documentación, pero no los JS, CSS ni fuentes que necesita la app. También bloquea las URL con `?c=` para que no se indexen invitaciones. Falta darlo de alta en Search Console y Bing (sección 4).
-3. **Sin vista previa al compartir andalso.news.** Ninguna página propia tiene `og:image`, `og:title` ni `twitter:card`. Un enlace a andalso.news en WhatsApp, X o LinkedIn sale sin imagen. Para un producto que crece cuando la gente comparte, cuesta clics en cada mención. **Pendiente de marca** (la imagen).
+3. **Sin vista previa al compartir andalso.news.** Ninguna página propia tiene `og:image`, `og:title` ni `twitter:card`. Un enlace a andalso.news en WhatsApp, X o LinkedIn sale sin imagen. Para un producto que crece cuando la gente comparte, cuesta clics en cada mención. La marca ya tiene la plantilla de imagen para enlaces (`marca/aplicaciones/redes-enlace.png`, 1200×630), pero es la de «Tu noticia». **Pendiente de marca:** la versión de portada, con el logotipo, el lema y la raya.
    **Arreglo:** una imagen 1200×630 con la identidad (`og-portada.png` en la raíz) y estas etiquetas en `mesa/index.html`, `index.html`, `empresa.html` y `about.html`: `og:type=website`, `og:site_name=and also`, `og:title`, `og:description`, `og:image`, `og:locale=es_ES`, `twitter:card=summary_large_image`.
 4. **Prototipos y documentación interna indexables.** Hay 11 prototipos en `/mesa/diseno/`, la app antigua en `/?app=1` y `CLAUDE.md` y `docs/` en texto plano. Diluyen la marca y pueden salir antes que la portada en búsquedas de «and also apagón».
    **Arreglo:** `robots.txt` (hecho). Además, encargo técnico: `<meta name="robots" content="noindex">` en las páginas de `mesa/diseno/` y en la app antigua. A medio plazo, publicar en Pages solo lo público: un workflow que despliegue `index.html`, `mesa/`, `fonts/`, `icons/`, las páginas y los estáticos, y deje fuera `CLAUDE.md`, `docs/`, `proxy/` y `herramientas/`.
@@ -39,7 +39,7 @@ Nota sobre la documentación interna: el repositorio es público, así que `robo
    - **Por defecto, `noindex`.** Solo se indexa si quien la publica marca «que se pueda encontrar en buscadores» y la noticia tiene un mínimo: al menos 300 palabras, 3 fuentes y un apartado de «lo que no se sabe».
    - **Servirlas en `andalso.news/n/<id>`** con una ruta del Worker en el dominio principal, o en `noticias.andalso.news`, con `<link rel="canonical">`.
    - **JSON-LD `Article`** con `headline`, `datePublished`, `inLanguage: es`, `isPartOf` (WebSite and also) y `citation` (las fuentes). Sin `author` con nombre, porque nunca se nombra a personas privadas.
-   - Identidad Edición v2 (**pendiente de marca**).
+   - Identidad Edición v2, según `marca/REVISION-2026-11-30.md` R3 y la especificación de `marca/libro.html` (Aplicaciones · Tu noticia pública).
    - Un `sitemap-noticias.xml` generado por el Worker solo con las indexables.
 
 ## 3. Plan priorizado
@@ -50,7 +50,7 @@ Nota sobre la documentación interna: el repositorio es público, así que `robo
 3. Pedir al equipo técnico el arreglo 1, en su versión mínima: canonical y `<noscript>`.
 
 **P1, este mes:**
-1. Imagen social y etiquetas og y twitter (problema 3). **Pendiente de marca.**
+1. Imagen social y etiquetas og y twitter (problema 3). La imagen de portada está **pendiente de marca**; las etiquetas se pueden poner ya.
 2. Datos estructurados en la portada:
    ```json
    {"@context":"https://schema.org","@graph":[
@@ -110,7 +110,7 @@ Nada de esto lo puedo hacer yo: necesita tu cuenta de Google o de Microsoft y ac
 | # | Archivo | Qué | Prioridad |
 |---|---|---|---|
 | T1 | `mesa/index.html`, `index.html` | canonical a `https://andalso.news/`, mismo título y descripción en la raíz, `<noscript>` con texto y enlaces. Después, servir la app en la raíz | P0 |
-| T2 | `mesa/index.html`, `index.html`, `empresa.html`, `about.html` | og, twitter y JSON-LD (P1-1 y P1-2) | P1 (imagen pendiente de marca) |
+| T2 | `mesa/index.html`, `index.html`, `empresa.html`, `about.html` | og, twitter y JSON-LD (P1-1 y P1-2) | P1 (la imagen de portada, pendiente de marca) |
 | T3 | `mesa/diseno/*.html`, app antigua | `noindex`. Desplegar solo lo público | P1 |
 | T4 | `proxy/worker.js` | `/robots.txt` del subdominio. `X-Robots-Tag: noindex` en `/v/`, `/p/` e `/i/`. `/n/` con canonical, `Article` e indexación opcional. Contador `vista_noticia` (ver DATOS.md) | P1-P2 |
 | T5 | páginas legales | descripciones al día y hreflang (agente legal) | P1 |
