@@ -472,6 +472,87 @@ select.sel{font:400 13px var(--sans);border:0;border-bottom:1px solid var(--tint
   .turno .ph{aspect-ratio:21/8}
 }
 .ph.sin-foto{display:none!important}
+
+#cuenta{display:inline-flex;align-items:center;gap:18px}
+#cuenta .txt-esc{border:0;background:none;padding:0;font:500 14px/1 var(--sans);color:var(--tinta);cursor:pointer}
+.dm-molde.espera{opacity:.55;margin-top:6px;padding:0 var(--lado);box-sizing:border-box}
+.dm-solo{padding-bottom:60px}
+/* ===== «Desmonta esto»: el titular es el campo ===== */
+.dm-llega{padding-top:clamp(28px,6vh,72px);padding-bottom:64px}
+.dm-campo{margin:14px 0 0;border-bottom:2px solid var(--tinta)}
+.dm-campo textarea{display:block;width:100%;border:0;background:transparent;resize:none;outline:0;padding:0;font:400 clamp(42px,7vw,104px)/.98 var(--tit);letter-spacing:-.02em;color:var(--tinta);caret-color:var(--acento);min-height:1.05em;max-height:4.2em;overflow:hidden}
+.dm-campo textarea::placeholder{color:#8f877c;opacity:1}
+.dm-campo:focus-within{border-bottom-color:var(--acento)}
+.dm-campo.llama{animation:dmLlama .5s var(--ease)}
+@keyframes dmLlama{30%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+.dm-acc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 0 16px}
+.dm-acc .btn{min-height:48px;padding:0 22px;font-size:15px}
+.dm-molde{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.dm-molde li{display:grid;grid-template-columns:auto 1fr;gap:14px;border-top:1px solid var(--tinta);padding:14px 0 0}
+.dm-molde .n{font:400 46px/.85 var(--tit);color:var(--filete)}
+.dm-molde b{display:block;font:400 22px/1.15 var(--tit);color:var(--tinta);margin-bottom:4px}
+.dm-molde i{font:italic 400 16px/1.4 var(--serif);color:var(--gris)}
+.dm-otro{margin-top:40px;border-top:1px solid var(--filete);padding-top:14px}
+.dm-otro summary{cursor:pointer;font:400 17px/1.4 var(--serif);color:var(--tinta-2);list-style:none}
+.dm-otro summary::-webkit-details-marker{display:none}
+.dm-otro summary u{text-underline-offset:3px;color:var(--tinta)}
+.dm-otro[open] summary{margin-bottom:14px}
+.dm-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:baseline;margin:26px 0 0}
+.dm-lema{font:400 17px/1.3 var(--tit);color:var(--gris)}
+.dm-lema em{font:italic 400 1.05em var(--serif);color:var(--tinta)}
+.dm-llega .captura{margin-top:18px}
+/* desmontando */
+.dm-vivo{padding-top:8px;padding-bottom:28px}
+.dm-vivo .ante{display:flex;gap:10px;align-items:center}
+.dm-vivo .ante b{color:var(--tinta);font-weight:600}
+.vivo{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acento);animation:dmLatido 1.6s var(--ease) infinite}
+@keyframes dmLatido{50%{opacity:.25}}
+.dm-tit{font:400 clamp(30px,4.4vw,60px)/1.02 var(--tit);letter-spacing:-.015em;margin:12px 0 14px;max-width:22ch;overflow-wrap:anywhere}
+.dm-pasos{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--tinta);font:400 13.5px/1.9 var(--mono);color:var(--gris)}
+.dm-pasos li{animation:dmPaso .35s var(--ease) both}
+.dm-pasos li.ahora{color:var(--acento);font-weight:600}
+.dm-pasos li.ahora::after{content:"…"}
+@keyframes dmPaso{from{opacity:0;transform:translateY(-6px)}}
+.dm-error .lect{margin:6px 0 14px;max-width:60ch}
+/* leído: las frases subrayadas, con su nota al margen */
+.dm-leido{padding-top:4px;padding-bottom:34px}
+.dm-leido .rot{border-top:1px solid var(--tinta);padding-top:10px;color:var(--gris)}
+.dm-leido .rot a{color:var(--tinta)}
+.dm-titular{font:italic 400 21px/1.35 var(--serif);color:var(--tinta-2);margin:10px 0 0;max-width:60ch}
+.dm-frases{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:1px solid var(--filete)}
+.dm-frases li{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:4px 32px;align-items:baseline;padding:6px 0}
+.dm-frases q{quotes:none;font:400 19px/1.55 var(--serif);color:var(--tinta);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:rgba(31,77,58,.45);text-decoration-skip-ink:none}
+.dm-frases q.t-opinion{text-decoration-color:rgba(176,122,62,.5)}
+.dm-frases q.t-afirmacion{text-decoration-color:rgba(102,95,87,.35)}
+.dm-frases .nota{font:400 12.5px/1.45 var(--mono);color:var(--gris)}
+.dm-frases .nota b{color:var(--tinta);font-weight:600}
+.dm-tambien{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:baseline;margin-top:26px;border-top:1px solid var(--tinta);padding-top:14px}
+.dm-tambien .marca{font:400 24px/1 var(--tit);white-space:nowrap}
+.dm-tambien .marca em{font:italic 400 1.04em var(--serif)}
+.dm-tambien .marca .raya{display:inline-block;width:3px;height:.72em;background:var(--acento);margin:0 .13em 0 .17em}
+.dm-tambien p{font:400 clamp(22px,2.3vw,30px)/1.18 var(--tit);margin:0 0 10px;max-width:34ch}
+.dm-guarda{display:flex;margin:0 var(--lado) 28px;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--hoja);border:1px solid var(--tinta);padding:16px 18px}
+.dm-guarda p{margin:0;font:400 16px/1.4 var(--serif);color:var(--tinta-2);flex:1;min-width:240px}
+.dm-guarda p b{font:600 13px var(--mono);color:var(--acento)}
+.dm-guarda .botones{display:flex;gap:18px;align-items:center}
+/* recién desmontado: cada cosa entra en su sitio, en orden */
+.dm-recien .dm-frases li{animation:dmFrase .6s var(--ease) both;animation-delay:calc(var(--i) * 260ms)}
+@keyframes dmFrase{from{opacity:0;transform:translateX(-10px)}}
+.dm-recien .dm-frases q{animation:dmSub 1s var(--ease) both;animation-delay:calc(var(--i) * 260ms + 200ms)}
+@keyframes dmSub{from{text-decoration-color:transparent}}
+.dm-recien .ap .ap-pz{animation:dmPieza .6s var(--ease) both}
+.dm-recien .ap:nth-of-type(1) .ap-pz{animation-delay:1.2s}.dm-recien .ap:nth-of-type(2) .ap-pz{animation-delay:1.6s}.dm-recien .ap:nth-of-type(3) .ap-pz{animation-delay:2s}.dm-recien .ap:nth-of-type(4) .ap-pz{animation-delay:2.4s}
+@keyframes dmPieza{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.dm-recien .dm-tambien{animation:dmFrase .7s var(--ease) 2.8s both}
+@media (prefers-reduced-motion:reduce){.dm-recien *{animation:none!important}}
+@media (max-width:860px){
+  .dm-molde{grid-template-columns:1fr 1fr;gap:18px 18px}
+  .dm-molde .n{font-size:32px}.dm-molde b{font-size:18px}.dm-molde i{font-size:14.5px}
+  .dm-frases li{grid-template-columns:1fr}
+  .dm-frases q{font-size:17.5px}
+  .dm-tambien{grid-template-columns:1fr}
+  .dm-acc .btn{flex:1}
+}
 </style>
 <style id="dash-css">
 /* paneles del tema (Conexiones, Tiempo, Causa y efecto): piel Mesa/Papel, todo acotado a #temaV .vx */
@@ -3015,7 +3096,7 @@ Responde SOLO con un objeto JSON dentro de <json></json>, sin texto fuera.`;
   const sinAcento = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // «Nuevo tema» desde dentro de un tema: a la portada, con el campo listo
   function llamaArranque() {
-    setTimeout(() => { const q = $('#ntq'), f = q && q.closest('.abrir'); if (!q) return; f.scrollIntoView({ block: 'center', behavior: 'smooth' }); q.focus({ preventScroll: true }); f.classList.remove('llama'); void f.offsetWidth; f.classList.add('llama'); setTimeout(() => f.classList.remove('llama'), 1900); }, 60);
+    setTimeout(() => { const q = $('#ntq'), f = q && q.closest('.abrir'); if (!q) return; const dt = q.closest('details'); if (dt) dt.open = true; f.scrollIntoView({ block: 'center', behavior: 'smooth' }); q.focus({ preventScroll: true }); f.classList.remove('llama'); void f.offsetWidth; f.classList.add('llama'); setTimeout(() => f.classList.remove('llama'), 1900); }, 60);
   }
 
   // ---------- tu cuenta: alta, entrar, invitación, cupo y borrar ----------
@@ -3280,7 +3361,7 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     return u ? `Lo último que preguntaste: «${comillas(u.q)}».` : 'Completo. Repásalo o compártelo.';
   }
   function campoHTML(grande) {
-    return `<form class="abrir" id="fnt"><label class="sr" for="ntq">Abre un tema</label><input id="ntq" autocomplete="off" enterkeyhint="go" placeholder="${grande ? '¿Qué quieres entender?' : (movil ? '¿Qué quieres entender?' : 'Abre un tema: ¿qué quieres entender?')}"><button class="btn" type="submit">Abrir tema <span class="fl">→</span></button>
+    return `<form class="abrir" id="fnt"><label class="sr" for="ntq">Abre un tema</label><input id="ntq" autocomplete="off" enterkeyhint="go" placeholder="${grande ? '¿Qué quieres entender?' : (movil ? 'Pega un enlace o pregunta' : 'Pega lo que estás leyendo o abre un tema: ¿qué quieres entender?')}"><button class="btn" type="submit">Abrir tema <span class="fl">→</span></button>
 <div class="para">Para <button type="button" data-modo="noticia" aria-pressed="true">informarme</button><button type="button" data-modo="estudio" aria-pressed="false">estudiar</button><span class="ayuda" id="modoAyuda" aria-live="polite">${AYUDA_MODO.noticia}</span></div></form>`;
   }
   function casa() {
@@ -3293,16 +3374,17 @@ ${primera ? '- «secciones»: 5–6 apartados que tenga sentido componer para ES
     const captura = `<p class="captura">Para guardar desde cualquier web: <a href="../extension/andalso-extension.zip" download>la extensión de Chrome</a>, «Compartir» en el móvil o <button type="button" data-verbol>otras formas</button>.</p>`;
     let html;
     if (!mis.length) {
-      // ---- primera visita: el lema, el campo y un tema ya montado ----
-      html = `<section class="ancho bienv">
-<div class="intro"><h1><span>Otra manera de informarte.</span><em>Tu manera<br>de informarte.</em></h1><p class="dek">Para los que leen la noticia y luego van a la fuente. Guarda lo que lees donde sea, móntalo en un tema y tira del hilo con la IA hasta ver el asunto entero.</p></div>
-${campoHTML(true)}
-<div class="como"><div><div class="rot" style="margin-bottom:12px">Tres gestos, nada más</div><ol class="pasos">
-<li><b>Guárdalo sin pensar</b><span>Una noticia, un post de Instagram o de X, una frase subrayada. Al bolsillo y sigues con tu vida.</span></li>
-<li><b>Móntalo tú</b><span>Lo guardado va a su sitio: qué pasó, por qué, quién dice qué, qué cambia. El orden es tuyo.</span></li>
-<li><b>Pregunta lo que falta</b><span>La IA busca y cita de dónde lo saca. Lo que no te convence, no entra.</span></li></ol>${captura}</div>
-${muestra}</div>
-${bo.length ? `<section class="seccion"><header><span class="rot">En tu bolsillo</span><span class="meta"><span class="cuenta-tuya">${bo.length}</span> ${bo.length === 1 ? 'recorte esperando sitio' : 'recortes esperando sitio'}</span></header><ul class="recortes-sueltos">${bo.slice(0, 4).map(r => `<li class="tuyo"><div><span class="fuente">${esc(deDe(r))}</span> <span class="meta">· ${hace(r.cuando) || 'ahora'}</span><p>${esc((r.titulo || r.t || '').slice(0, 140))}</p></div><button class="acc" data-nuevo-de="${esc(r.id)}">Abrir como tema →</button></li>`).join('')}</ul></section>` : ''}
+      // ---- primera visita: «Desmonta esto». El titular es el campo: pegas lo que estás leyendo y se desmonta en un tema tuyo ----
+      html = `<section class="ancho dm-llega">
+<div class="ante"><b>and also</b> · lo que te llega es una parte</div>
+<form class="dm-campo" id="fdm"><label class="sr" for="dmq">Pega lo que estás leyendo</label>
+<textarea id="dmq" rows="1" autocomplete="off" enterkeyhint="go" placeholder="Pega aquí lo que estás leyendo."></textarea>
+<div class="dm-acc"><button class="btn" type="submit">Desmontar <span class="fl">→</span></button>${navigator.clipboard && navigator.clipboard.readText ? '<button type="button" class="acc" data-pegar>Pegar lo que has copiado</button>' : ''}<span class="meta">Un enlace, un post o un párrafo.${conIA() ? '' : ' El primero va de nuestra parte, sin cuenta.'}</span></div></form>
+<ol class="dm-molde" aria-label="Lo que vas a ver">${DM_SECS.map(([k, n, q], i) => `<li><span class="n">${i + 1}</span><div><b>${n}</b><i>${q}</i></div></li>`).join('')}</ol>
+<details class="dm-otro"><summary>¿Prefieres empezar por una pregunta? <u>Abre un tema</u></summary>${campoHTML(true)}</details>
+<p class="dm-pie"><button type="button" data-ejemplo class="acc suave">Mira uno ya montado →</button><span class="dm-lema">Otra manera de informarte. <em>Tu manera de informarte.</em></span></p>
+${captura}
+${bo.length ? `<section class="seccion"><header><span class="rot">En tu bolsillo</span><span class="meta"><span class="cuenta-tuya">${bo.length}</span> ${bo.length === 1 ? 'recorte esperando sitio' : 'recortes esperando sitio'}</span></header><ul class="recortes-sueltos">${bo.slice(0, 4).map(r => `<li class="tuyo"><div><span class="fuente">${esc(deDe(r))}</span> <span class="meta">· ${hace(r.cuando) || 'ahora'}</span><p>${esc((r.titulo || r.t || '').slice(0, 140))}</p></div><button class="acc" data-desmonta-url="${esc(r.url || '')}" data-nuevo-de="${esc(r.id)}">Desmontarlo →</button></li>`).join('')}</ul></section>` : ''}
 </section>`;
     } else {
       // ---- tu edición ----
@@ -3358,14 +3440,24 @@ ${captura}
     pinta(); meta();
     const f = $('#fnt'); let modo = 'noticia';
     f.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { modo = b.dataset.modo; f.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#modoAyuda').textContent = AYUDA_MODO[modo]; });
-    f.onsubmit = e => { e.preventDefault(); const q = $('#ntq').value.trim(); if (!q) { $('#ntq').focus(); return; } nuevoTema(q, modo); };
+    f.onsubmit = e => { e.preventDefault(); const q = $('#ntq').value.trim(); if (!q) { $('#ntq').focus(); return; } if (esPegado(q)) desmontar(q); else nuevoTema(q, modo); };
+    autoPegar($('#ntq'));
+    const fd = $('#fdm');
+    if (fd) {
+      const ta = $('#dmq');
+      fd.onsubmit = e => { e.preventDefault(); const q = ta.value.trim(); if (q.length < 8) { ta.focus(); fd.classList.remove('llama'); void fd.offsetWidth; fd.classList.add('llama'); return; } desmontar(q); };
+      const crece = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, innerHeight * .5) + 'px'; }; ta.addEventListener('input', crece); requestAnimationFrame(crece); addEventListener('resize', crece);
+      ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); fd.requestSubmit(); } };
+      autoPegar(ta);
+      fd.querySelectorAll('[data-pegar]').forEach(b => b.onclick = async () => { try { const x = (await navigator.clipboard.readText()).trim(); if (x) { ta.value = x; fd.requestSubmit(); } else ta.focus(); } catch (e) { ta.focus(); toast('Mantén pulsado el campo y elige «Pegar».'); } });
+    }
     I.querySelectorAll('[data-ejemplo]').forEach(b => b.onclick = () => abreEjemplo());
     I.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => abreTema(b.dataset.tema));
     I.querySelectorAll('[data-noticia]').forEach(b => b.onclick = () => { abreTema(b.dataset.noticia); cambiaVistaComp('noticia'); });
     I.querySelectorAll('[data-investiga]').forEach(b => b.onclick = () => { abreTema(b.dataset.investiga); const t = tema(), s = secsDe(t).find(x => x[0] === b.dataset.k); if (s) preguntaTema(s[2], { hueco: s[0] }); });
     I.querySelectorAll('[data-puente]').forEach(b => b.onclick = () => { abreTema(b.dataset.puente); preguntaTema(b.dataset.q); });
     I.querySelectorAll('[data-llevar]').forEach(b => b.onclick = () => llevaRecorte(b.dataset.llevar, b.dataset.a));
-    I.querySelectorAll('[data-nuevo-de]').forEach(b => b.onclick = () => { const r = rec(b.dataset.nuevoDe); if (r) temaDeRecorte(r); });
+    I.querySelectorAll('[data-nuevo-de]').forEach(b => b.onclick = () => { if (b.dataset.desmontaUrl) { desmontar(b.dataset.desmontaUrl); return; } const r = rec(b.dataset.nuevoDe); if (r) temaDeRecorte(r); });
     I.querySelectorAll('[data-verbol]').forEach(b => b.onclick = abreBolsillo);
     I.querySelectorAll('[data-buscatemas]').forEach(b => b.onclick = () => { scrollTo({ top: 0 }); abreMenuTemas(); });
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -3396,6 +3488,68 @@ ${captura}
     return t;
   }
   function abreEjemplo() { let t = temas.find(x => x.id === 'ej-apagon'); if (!t) { t = temaEjemplo(); temas.push(t); guardaTemas(); } desdeTema = false; abreTema(t.id); }
+  // =====================================================================
+  //  «DESMONTA ESTO»: lo que dice, lo que no dice, quién lo ve distinto y lo que falta saber.
+  //  Se puede sin cuenta (con tope en el servidor). El resultado es un tema tuyo, local hasta que lo guardes.
+  // =====================================================================
+  const DM_SECS = [['dice', 'Lo que dice', 'Lo que cuenta, comprobado con otras fuentes.'], ['nodice', 'Lo que no dice', 'Lo que deja fuera y otra fuente sí cuenta.'], ['voces', 'Quién lo ve distinto', 'La otra parte, con sus palabras y su fuente.'], ['falta', 'Lo que falta saber', 'Lo que todavía no sabe nadie.']];
+  const esPegado = q => /^https?:\/\/\S+$/i.test(String(q).trim()) || String(q).trim().length > 140;
+  function autoPegar(el) { if (!el) return; el.addEventListener('paste', () => setTimeout(() => { const v = el.value.trim(); if (/^https?:\/\/\S+$/i.test(v)) { const f = el.closest('form'); if (f) f.requestSubmit(); } }, 60)); }
+  let desmontando = false;
+  const PASOS_DM = { lee: () => 'Leyendo la página', leido: o => `Leído: ${o.palabras ? o.palabras.toLocaleString('es-ES') + ' palabras' : 'el titular'}${o.sitio ? ' de ' + o.sitio : ''}`, piensa: () => 'Separando los datos de las opiniones', busca: o => `Contrastando: «${o.q}»`, fuentes: o => o.de && o.de.length ? 'Mirando en ' + o.de.slice(0, 3).join(', ') : '', redacta: () => 'Montando tu tema' };
+  async function desmontar(entrada) {
+    entrada = String(entrada || '').trim(); if (!entrada) return;
+    if (desmontando) { toast('Espera a que termine el desmontaje anterior.'); return; }
+    const url = /^https?:\/\//i.test(entrada) ? entrada.split(/\s/)[0] : '';
+    const ahora = new Date().toISOString();
+    const t = { id: nid('t'), titulo: '', modo: 'noticia', creado: ahora, actualizado: ahora, secciones: DM_SECS.map(x => x.slice()), bloques: [], hilo: [], caminos: [], fuentes: [], origen: entrada.slice(0, 300), desmonte: { estado: 'cargando', url, pegado: url ? '' : entrada.slice(0, 1200), pasos: [] } };
+    temas.push(t); guardaTemas(); abreTema(t.id); desmontando = true;
+    const paso = o => { const f = PASOS_DM[o.e]; if (o.e === 'leido') Object.assign(t.desmonte, { titular: o.titulo || '', sitio: o.sitio || '', palabras: o.palabras || 0 }); const txt = f && f(o); if (txt && t.desmonte.pasos[t.desmonte.pasos.length - 1] !== txt) t.desmonte.pasos.push(txt); const el = document.getElementById('dmVivo'); if (el && temaAct === t.id) el.outerHTML = desmonteHTML(t); };
+    try {
+      const r = await fetch(API + '/desmonta', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, codigo() ? { 'x-andalso-codigo': codigo() } : {}), body: JSON.stringify(url ? { url } : { texto: entrada }) });
+      if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) {} const x = new Error((j && j.error && j.error.message) || 'No he podido desmontarlo (' + r.status + ')'); x.tipo = j && j.error && j.error.type; throw x; }
+      const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '', fin = null, st = 200;
+      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i;
+        while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i).trim(); resto = resto.slice(i + 1); if (!l) continue; let o; try { o = JSON.parse(l); } catch (e) { continue; } if (o.fin) { fin = o.fin; st = o.status; } else paso(o); } }
+      if (!fin || st >= 400 || fin.error) { const x = new Error((fin && fin.error && fin.error.message) || 'No he podido desmontarlo.'); x.tipo = fin && fin.error && fin.error.type; throw x; }
+      aplicaDesmonte(t, fin);
+      document.body.classList.add('dm-recien'); setTimeout(() => document.body.classList.remove('dm-recien'), 4500);
+    } catch (e) {
+      t.desmonte.estado = 'error'; t.desmonte.error = /failed to fetch|load failed/i.test(e.message) ? 'Se ha cortado la conexión. Prueba otra vez.' : e.message; t.desmonte.tipo = e.tipo || '';
+    }
+    desmontando = false; t.actualizado = new Date().toISOString(); guardaTemas(); if (temaAct === t.id) pintaTema(); cargaCupo();
+  }
+  function aplicaDesmonte(t, fin) {
+    const d = limpiaTxt(fin.desmonte || {}), p = fin.pagina || {}, ahora = new Date().toISOString(), ids = {};
+    t.titulo = d.titulo_tema || p.titulo || d.titular || 'Lo que pegaste';
+    ['dice', 'nodice', 'voces'].forEach(sec => (Array.isArray(d[sec]) ? d[sec] : []).filter(x => x && (x.titulo || x.texto)).slice(0, 3).forEach((x, i) => {
+      const u = urlSegura(x.url) ? x.url : '';
+      const b = { id: nid('b'), sec, titulo: x.titulo || x.texto.slice(0, 80), texto: x.titulo ? x.texto || '' : '', puntos: u ? [{ texto: x.texto || x.titulo, fuente: x.fuente || dominio(u), url: u }] : [], fuentes: u ? [[x.fuente || dominio(u), u]] : [], fecha: '', foto: null, cuando: ahora, de: 'desmonte', pregunta: '', rel: [] };
+      ids[sec + ':' + i] = b.id; t.bloques.push(b);
+    }));
+    (Array.isArray(d.contradice) ? d.contradice : []).forEach(c => { const a = t.bloques.find(b => b.id === ids[c && c.a]), bb = ids[c && c.b]; if (a && bb && a.id !== bb) a.rel.push({ con: bb, tipo: 'contradice', porque: c.porque || '' }); });
+    const primera = t.bloques[0]; if (primera && d.foto) primera.foto = fotoDe(d.foto);
+    t.bloques.forEach(b => { try { D.colocaNueva(t, b); } catch (e) {} });
+    const falta = (Array.isArray(d.falta) ? d.falta : []).map(q => typeof q === 'string' ? q : q && q.q).filter(Boolean).slice(0, 3);
+    if (falta[0]) t.secciones[3][2] = falta[0];
+    t.caminos = falta.map(q => ({ tipo: 'profundiza', q })).concat(d.andalso ? [{ tipo: 'relaciona', q: d.andalso }] : []);
+    t.desmonte = { estado: 'ok', url: p.url || t.desmonte.url, titular: d.titular || p.titulo || '', sitio: p.sitio || '', palabras: p.palabras || 0, pegado: p.pegado || '', frases: (Array.isArray(d.frases) ? d.frases : []).filter(f => f && f.cita).slice(0, 5), andalso: d.andalso || '', cuando: ahora };
+  }
+  const TIPO_FRASE = { dato: 'dato', opinion: 'opinión', afirmacion: 'afirmación' };
+  function desmonteHTML(t) {
+    const d = t.desmonte; if (!d) return '';
+    const corto = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').slice(0, 70);
+    if (d.estado === 'cargando') return `<section class="ancho dm-vivo" id="dmVivo" aria-live="polite"><div class="ante"><i class="vivo" aria-hidden="true"></i><b>Desmontando</b> · ${esc(d.sitio || (d.url ? dominio(d.url) : 'lo que has pegado'))}</div>
+<h2 class="dm-tit">${esc(d.titular || (d.url ? corto(d.url) : (d.pegado || '').slice(0, 110) + ((d.pegado || '').length > 110 ? '…' : '')))}</h2>
+<ol class="dm-pasos">${(d.pasos.length ? d.pasos : ['Empezando']).map((p, i, l) => `<li class="${i === l.length - 1 ? 'ahora' : ''}">${esc(p)}</li>`).join('')}</ol></section>`;
+    if (d.estado === 'error') return `<section class="ancho dm-vivo dm-error"><div class="ante"><b>No ha salido</b></div><p class="lect">${esc(d.error || 'No he podido desmontarlo.')}</p><div class="botones">${d.tipo === 'cupo_anon' ? '<button class="btn" data-dmalta>Crear cuenta gratis <span class="fl">→</span></button>' : `<button class="btn" data-dmreintenta>Reintentar <span class="fl">→</span></button>`}<button class="acc suave" data-dmotra>Pegar otra cosa</button></div></section>`;
+    const fr = d.frases || [], n = t.bloques.length, nf = fuentesTema(t).length;
+    return `<section class="ancho dm-leido"><div class="rot">Lo leemos contigo · ${d.url && urlSegura(d.url) ? `<a href="${esc(urlSegura(d.url))}" target="_blank" rel="noopener">${esc(d.sitio || dominio(d.url))} ↗</a>` : 'lo que pegaste'}${d.palabras ? ` · ${d.palabras.toLocaleString('es-ES')} palabras` : ''}</div>
+${d.titular && d.titular !== t.titulo ? `<p class="dm-titular">${esc(d.titular)}</p>` : ''}
+${fr.length ? `<ul class="dm-frases">${fr.map((f, i) => `<li style="--i:${i}"><q class="sub t-${esc(f.tipo || 'afirmacion')}">${esc(f.cita)}</q><span class="nota"><b>${esc(TIPO_FRASE[f.tipo] || 'afirmación')}</b>${f.nota ? ' · ' + esc(f.nota) : ''}</span></li>`).join('')}</ul>` : ''}
+${d.andalso ? `<div class="dm-tambien"><span class="marca" aria-label="and also">and<span class="raya"></span><em>also</em></span><div><p>${esc(d.andalso)}</p><button class="acc" data-dmq="${esc(d.andalso)}">Tirar de este hilo →</button></div></div>` : ''}
+</section>${conIA() ? '' : `<div class="dm-guarda"><p><b class="num">${n} ${n === 1 ? 'pieza' : 'piezas'} · ${nf} ${nf === 1 ? 'fuente' : 'fuentes'}.</b> Esto ya es un tema, y es tuyo. Lo próximo que leas de esto, pégalo aquí.</p><div class="botones"><button class="btn" data-dmalta>Guárdalo con tu correo</button><button class="acc" data-dmotra>Pega otra cosa</button></div></div>`}`;
+  }
   function nuevoTema(q, modo, sinPreguntar) {
     const t = { id: nid('t'), titulo: '', modo: modo || 'noticia', creado: new Date().toISOString(), actualizado: new Date().toISOString(), bloques: [], hilo: [], caminos: [], fuentes: [], origen: q };
     if (q.length <= 70 && !/^https?:/.test(q)) t.titulo = q.replace(/[¿?]/g, '').replace(/^./, c => c.toUpperCase());
@@ -3503,6 +3657,13 @@ ${captura}
   }
   function pintaTema() {
     const t = tema(), V = $('#temaV'); if (!t || V.hidden) return;
+    if (t.desmonte && t.desmonte.estado !== 'ok' && !t.bloques.length) {
+      V.innerHTML = `<div class="tv dm-solo">${desmonteHTML(t)}<ol class="ancho dm-molde espera" aria-hidden="true">${secsDe(t).map(([k, n, q], i) => `<li><span class="n">${i + 1}</span><div><b>${esc(n)}</b><i>${esc(q)}</i></div></li>`).join('')}</ol></div>`;
+      V.querySelectorAll('[data-dmalta]').forEach(b => b.onclick = () => activaIA(null, 'alta'));
+      V.querySelectorAll('[data-dmotra]').forEach(b => b.onclick = () => { casa(); setTimeout(() => { const x = $('#dmq') || $('#ntq'); if (x) x.focus(); }, 80); });
+      V.querySelectorAll('[data-dmreintenta]').forEach(b => b.onclick = () => { const o = t.desmonte; temas = temas.filter(x => x !== t); guardaTemas(); desmontar(o.url || o.pegado || t.origen); });
+      return;
+    }
     const keep = V.querySelector('#tv-hilo'), top = keep ? keep.scrollTop : null;
     const secs = secsDe(t), c = cubiertas(t), byId = id => t.bloques.find(b => b.id === id), num = {};
     secs.forEach(([k], i) => t.bloques.filter(b => b.sec === k).forEach((b, j) => num[b.id] = `${i + 1}.${j + 1}`));
@@ -3553,7 +3714,7 @@ ${invTab === 'fuentes' ? `<div class="cuerpo">${sugeridos.length ? `<h3 class="r
 <form class="preg" id="tvbarra"><label class="sr" for="tvq">Pregunta sobre el tema</label><input id="tvq" autocomplete="off" enterkeyhint="send" placeholder="${preguntando ? 'Buscando…' : 'Pregunta sobre el tema'}" ${preguntando ? 'disabled' : ''}><button class="btn" type="submit" ${preguntando ? 'disabled' : ''}>Preguntar</button></form>
 <div class="preg-pie meta num"><span>${esc(cupoFrase())}</span></div></div>`}</aside>` : '';
     const pide = !dash && vistaComp !== 'noticia' ? `<button type="button" class="pidebar" data-abreinv><span>Pregunta sobre el tema…</span><small class="num">${esc(cupoTxt(true))}</small><span class="btn peq">Investigar</span></button>` : '';
-    V.innerHTML = `<div class="tv${dash ? ' es-dash' : ''}${dash && dxAncho ? ' dx-ancho' : ''}${invAbierto ? ' con-inv dx-chat' : ''}">${cabecera}${pest}${comp}<div class="pie-tema"></div>${pide}${inv}</div>`;
+    V.innerHTML = `<div class="tv${dash ? ' es-dash' : ''}${dash && dxAncho ? ' dx-ancho' : ''}${invAbierto ? ' con-inv dx-chat' : ''}">${cabecera}${t.desmonte ? desmonteHTML(t) : ''}${pest}${comp}<div class="pie-tema"></div>${pide}${inv}</div>`;
     const nh = V.querySelector('#tv-hilo'); if (nh && top != null) nh.scrollTop = top;
     document.body.classList.toggle('dx-lleno-on', dash && movil);
     bindTema(V); pinta();
@@ -3567,6 +3728,10 @@ ${invTab === 'fuentes' ? `<div class="cuerpo">${sugeridos.length ? `<h3 class="r
     V.querySelectorAll('[data-nuevotema]').forEach(b => b.onclick = () => { casa(); llamaArranque(); });
     V.querySelectorAll('[data-fuentes]').forEach(b => b.onclick = () => abreInv('fuentes'));
     V.querySelectorAll('[data-abreinv]').forEach(b => b.onclick = () => muestraChat());
+    V.querySelectorAll('[data-dmq]').forEach(b => b.onclick = () => preguntaTema(b.dataset.dmq));
+    V.querySelectorAll('[data-dmalta]').forEach(b => b.onclick = () => activaIA(null, 'alta'));
+    V.querySelectorAll('[data-dmotra]').forEach(b => b.onclick = () => { casa(); setTimeout(() => { const x = $('#dmq') || $('#ntq'); if (x) x.focus(); }, 80); });
+    V.querySelectorAll('[data-dmreintenta]').forEach(b => b.onclick = () => { const o = t.desmonte; temas = temas.filter(x => x !== t); guardaTemas(); desmontar(o.url || o.pegado || t.origen); });
     V.querySelectorAll('[data-cierrainv]').forEach(b => b.onclick = () => cierraInv());
     V.querySelectorAll('[data-tvtab]').forEach(b => b.onclick = () => { invTab = b.dataset.tvtab; pintaTema(); bajaHilo(); });
     V.querySelectorAll('[data-falta]').forEach(b => b.onclick = () => { faltaAbierto = !faltaAbierto; pintaTema(); });
