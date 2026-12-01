@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>and also · Déjate una pregunta</title>
+<link rel="stylesheet" href="../../../mesa/diseno/rediseno/edicion2/estilo.css">
+<link rel="stylesheet" href="../comun.css">
+<style>
+/* tema (de Edición v2) */
+.tema-cab{padding-top:28px;padding-bottom:22px}
+.tema-cab h1{font:400 var(--t7)/1 var(--tit);letter-spacing:-.012em;margin:10px 0 12px}
+.tema-cab .dek{margin:0;max-width:52ch}
+.pest{position:sticky;top:var(--barra);z-index:10;background:var(--papel);border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete);display:flex;align-items:center;gap:24px}
+.pest .tabs{display:flex;gap:24px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pest .tabs a{padding:13px 0 12px;font:500 15px/1 var(--sans);color:var(--gris);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.pest .tabs a.on{color:var(--tinta);font-weight:700;border-bottom-color:var(--tinta)}
+.pest .falta{font:400 12.5px var(--mono);white-space:nowrap}
+.pest .falta b{color:var(--almagre);font-weight:600}
+.ap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 56px;padding-top:44px}
+.ap-et .n{display:block;font:400 var(--t7)/.8 var(--tit)}
+.ap-et h2{margin:12px 0 4px;font:400 23px/1.1 var(--tit)}
+.ap-et p{margin:0;font:italic 400 16px/1.35 var(--serif);color:var(--gris)}
+.ap-cuerpo{border-top:1px solid var(--tinta)}
+.pz{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(200px,1fr);gap:0 44px;padding:18px 0 22px;border-bottom:1px solid var(--filete)}
+.pz .pn{font:400 12px var(--mono);color:var(--gris);margin-bottom:6px;display:block}
+.pz h3{margin:0 0 8px;font:400 var(--t4)/1.14 var(--tit);letter-spacing:-.01em}
+.pz .lect{margin:0 0 12px}
+.pz .de{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.margen{display:flex;flex-direction:column;gap:14px;padding-top:24px}
+.nota{border-left:1px solid var(--azul);padding:0 0 0 12px;font:400 15px/1.4 var(--serif);color:var(--tinta-2)}
+.nota em{display:block;font:italic 500 15px/1.3 var(--serif);color:var(--azul);margin-bottom:2px}
+.nota.tuya{border-left:3px solid var(--almagre)}
+.nota.tuya em{color:var(--almagre)}
+.hueco{padding:18px 0 6px}
+.hueco p{margin:0 0 12px;font:italic 400 var(--t3)/1.4 var(--serif);color:var(--tinta-2)}
+.relleno{height:340px}
+/* portada (de Edición v2) */
+.edic{padding-top:22px}
+.edic-cab{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:14px}
+.edic-cab h1{margin:0;font:400 12.5px/1 var(--mono)}
+.reticula{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:0 64px;margin-top:40px}
+.lead{padding-left:14px}
+.lead h2{font:400 clamp(44px,5.6vw,80px)/.98 var(--tit);letter-spacing:-.015em;margin:12px 0 18px;max-width:18ch;text-wrap:balance}
+.lead h2 q{quotes:"«" "»"}
+.lead .dek{margin:0 0 18px;max-width:var(--medida)}
+.rec-par{border-top:1px solid var(--filete);margin-bottom:18px;padding:12px 0}
+.rec-par p{margin:4px 0 0;font:600 18px/1.3 var(--serif)}
+.lead .botones{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.lista{list-style:none;margin:28px 0 0;padding:0}
+.lista li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--filete)}
+.lista li p{margin:0;font:400 19px/1.4 var(--serif)}
+.sigue h3{font:400 var(--t5)/1.04 var(--tit);letter-spacing:-.012em;margin:10px 0 8px}
+.sigue img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.sigue .cred{font:400 11.5px var(--sans);color:var(--gris);margin-top:5px}
+.sigue p{margin:0 0 12px;font:400 18px/1.45 var(--serif);color:var(--tinta-2)}
+.sigue .prs{border-top:1px solid var(--tinta);margin-top:28px;padding-top:10px}
+.sigue .prs li{font:italic 400 17px/1.35 var(--serif);padding:8px 0;border-top:1px solid var(--filete)}
+.sigue .prs li:first-child{border-top:0}
+.sigue .prs ul{list-style:none;margin:6px 0 0;padding:0}
+@media (max-width:860px){
+  .tema-cab h1{font-size:38px}.tema-cab .dek{font-size:18px}
+  .pest .falta{display:none}
+  .ap{grid-template-columns:1fr;padding-top:24px}
+  .ap-et{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;margin-bottom:10px}
+  .ap-et .n{font-size:34px;grid-row:span 2}.ap-et h2{margin:0}
+  .pz{grid-template-columns:1fr}.pz h3{font-size:23px}.lect{font-size:18px}
+  .reticula{grid-template-columns:1fr;margin-top:22px}
+  .lead h2{font-size:36px}
+  .lista li{grid-template-columns:1fr;gap:4px}
+  .sigue{margin-top:28px}
+  .sigue img{aspect-ratio:16/9}
+  .edic-cab .meta{display:none}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="#salir" aria-label="and also">and<i class="raya"></i>also</a>
+  <nav><a href="#manana" data-v="manana">Tu edición</a><a href="#salir">Temas ▾</a></nav>
+  <span class="sp"></span>
+  <div class="der"><a href="#manana"><span class="txt">Bolsillo</span><span class="cuenta-tuya">3</span></a><span class="cupo num" id="cupo">quedan 4 de 5 preguntas</span><span class="av">T</span></div>
+</header>
+<div class="estados">
+  <b>Maqueta · Déjate una pregunta</b>
+  <a href="#salir" data-e="salir">1 · Al salir del tema</a>
+  <a href="#manana" data-e="manana">2 · Al día siguiente</a>
+  <a href="#respondida" data-e="respondida">3 · Respondida</a>
+</div>
+
+<!-- ============ TEMA (estados 1 y 3) ============ -->
+<main class="vista" id="v-tema">
+  <div class="ancho tema-cab">
+    <span class="ante">Tema · para informarte · <span id="actu">actualizado hace 4 min</span></span>
+    <h1>El apagón del 28 de abril</h1>
+    <p class="dek">Qué pasó a las 12:33, por qué se cayó la red y qué dice cada parte.</p>
+  </div>
+  <div class="pest ancho">
+    <div class="tabs"><a class="on" href="#salir">Apartados</a><a href="#salir">Conexiones</a><a href="#salir">Tiempo</a><a href="#salir">Causa y efecto</a><a href="#salir">Voces</a><a href="#salir">Tu noticia</a></div>
+    <span class="falta">Lo que falta <b>3</b></span>
+  </div>
+  <div class="ancho">
+    <section class="ap" id="ap-nueva" hidden>
+      <div class="ap-et"><span class="n">3</span><h2>Qué cambia</h2><p>¿Qué se hará para que no se repita?</p></div>
+      <div class="ap-cuerpo">
+        <article class="pz recien">
+          <div>
+            <span class="pn num">3.2 · <span class="sello">nueva · respondía a la pregunta que te dejaste ayer</span></span>
+            <h3>Quién paga el almacenamiento: el debate sigue abierto</h3>
+            <p class="lect">Hay dos vías sobre la mesa: que las baterías cobren por estar disponibles, a través de un mercado de capacidad, o que se paguen como parte de la red, en la factura. El regulador aún no ha decidido, y eléctricas y consumidores tiran cada uno hacia un lado.</p>
+            <div class="de"><span class="fuente">3 fuentes</span><span class="sep">·</span><span class="meta">texto de maqueta</span><a class="acc suave" href="#respondida">Ver las fuentes ↗</a></div>
+          </div>
+          <aside class="margen">
+            <div class="nota tuya"><em>tu pregunta, 30 nov · 23:14</em>¿Quién pagará las baterías que piden los expertos?</div>
+            <div class="nota"><em>amplía +</em>3.1 Los expertos piden baterías y compensadores</div>
+          </aside>
+        </article>
+      </div>
+    </section>
+    <section class="ap">
+      <div class="ap-et"><span class="n">2</span><h2>Por qué pasó</h2><p>¿Por qué se cayó la red?</p></div>
+      <div class="ap-cuerpo">
+        <article class="pz">
+          <div>
+            <span class="pn num">2.1</span>
+            <h3>Oscilaciones de tensión minutos antes</h3>
+            <p class="lect">Antes del cero se registraron oscilaciones en el sur que el sistema no consiguió amortiguar.</p>
+            <div class="de"><span class="fuente">entso-e</span><span class="sep">·</span><span class="meta">28 abr 2025</span><a class="acc suave" href="#salir">Ver la fuente ↗</a></div>
+          </div>
+          <aside class="margen"><div class="nota"><em>explica →</em>1.1 A las 12:33 la península se quedó sin luz</div></aside>
+        </article>
+        <div class="hueco"><p>Falta qué dicen las eléctricas del informe europeo.</p><a class="acc" href="#salir">Preguntarlo</a></div>
+      </div>
+    </section>
+    <div class="relleno"></div>
+  </div>
+</main>
+
+<!-- ============ PORTADA DEL DÍA SIGUIENTE (estado 2) ============ -->
+<main class="vista ancho edic" id="v-manana">
+  <div class="edic-cab"><h1>Tu edición · martes 1 de diciembre</h1><span class="meta">5 temas · <span class="cuenta-tuya">3</span> recortes esperando sitio</span></div>
+  <form class="abrir" onsubmit="return false"><input placeholder="Abre un tema: ¿qué quieres entender?" aria-label="Abrir un tema"><a class="btn" href="#manana">Abrir tema <span class="fl">→</span></a></form>
+  <div class="reticula">
+    <div>
+      <div class="lead tuyo">
+        <span class="ante"><span class="al">Te la dejaste ayer, 23:14</span> · en <b>El apagón del 28 de abril</b></span>
+        <h2><q>¿Quién pagará las baterías que piden los expertos?</q></h2>
+        <p class="dek">Desde entonces guardaste un recorte que va justo de eso. Casualidad, poca.</p>
+        <div class="rec-par"><span class="meta">prensa económica · hace 9 h · de tu bolsillo</span><p>El regulador estudia cómo retribuir el almacenamiento en baterías</p></div>
+        <div class="botones"><a class="btn" href="#respondida">Preguntar ahora <span class="fl">→</span></a><span class="meta">gasta 1 de tus 5 de hoy, y usa tu recorte</span><a class="acc suave" href="#manana">Otro día</a></div>
+      </div>
+      <ul class="lista">
+        <li><span class="meta">Ayer</span><p>Guardaste una frase de las <i>Meditaciones</i>. Encaja en <i>El estoicismo</i>, apartado «Las ideas».</p><a class="acc" href="#manana">Llevar</a></li>
+        <li><span class="meta">Hace 3 días</span><p>En <i>La ley de vivienda en Madrid</i> solo habla el Gobierno. Así cualquiera tiene razón.</p><a class="acc" href="#manana">Investigar</a></li>
+      </ul>
+    </div>
+    <aside class="sigue">
+      <span class="rot">Tus otras preguntas pendientes</span>
+      <div class="prs"><ul>
+        <li>¿Qué tenía de nuevo Sevilla en el Barroco? <span class="meta" style="display:block;font-style:normal">El Barroco · hace 6 días</span></li>
+        <li>¿Por qué baja la oferta de alquiler? <span class="meta" style="display:block;font-style:normal">La ley de vivienda · hace 9 días</span></li>
+      </ul></div>
+      <p class="meta" style="margin-top:12px">Te las dejaste tú. No caducan ni avisan.</p>
+    </aside>
+  </div>
+  <div class="hasta"><div><p>Hasta aquí por hoy.</p><p class="meta">Tres cosas, y una era tuya. Mañana, más.</p></div></div>
+</main>
+
+<!-- ============ FRANJA ============ -->
+<div class="franja" id="franja" role="dialog" aria-labelledby="fr-t">
+  <div class="dentro">
+    <div>
+      <span class="ante" id="fr-a">Antes de irte</span>
+      <h2 id="fr-t">¿Qué querrás saber la próxima vez?</h2>
+      <p class="dek" id="fr-d">Déjatela aquí. Mañana te espera en la portada, con tus palabras.</p>
+    </div>
+    <div>
+      <ul class="opciones" id="opc">
+        <li><label><input type="radio" name="p" checked><span>¿Quién pagará las baterías que piden los expertos?<span class="de">sale de un hueco de «Qué cambia»</span></span></label></li>
+        <li><label><input type="radio" name="p"><span>¿Qué dicen las eléctricas del informe europeo?<span class="de">sale de «Lo que falta»</span></span></label></li>
+        <li class="libre"><label><input type="radio" name="p"><input type="text" placeholder="O escríbela tú…" aria-label="Tu pregunta"></label></li>
+      </ul>
+      <div class="botones"><a class="btn" href="#manana" id="fr-ok">Me la dejo <span class="fl">→</span></a><a class="acc suave" href="#manana">Ahora no</a><span class="nota-baja" id="fr-n">Sin avisos. Solo la verás cuando vuelvas.</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function ruta(){
+  const e=(location.hash||'#salir').slice(1);
+  document.querySelectorAll('.estados a').forEach(a=>a.classList.toggle('on',a.dataset.e===e));
+  $('#v-tema').classList.toggle('on',e!=='manana');
+  $('#v-manana').classList.toggle('on',e==='manana');
+  document.querySelector('.barra nav a').classList.toggle('on',e==='manana');
+  $('#ap-nueva').hidden=e!=='respondida';
+  $('#cupo').textContent=e==='respondida'?'quedan 4 de 5 preguntas':e==='manana'?'tienes 5 preguntas hoy':'quedan 2 de 5 preguntas';
+  $('#actu').textContent=e==='respondida'?'actualizado ahora':'actualizado hace 4 min';
+  const f=$('#franja'); f.classList.remove('on');
+  if(e==='respondida'){
+    $('#fr-a').textContent='Hecho · está en «Qué cambia», 3.2';
+    $('#fr-t').textContent='¿Te dejas otra para la próxima vez?';
+    $('#fr-d').textContent='Tienes 4 preguntas más hoy. O lo dejas aquí, que ya has hecho lo tuyo.';
+    $('#opc').children[0].querySelector('span').firstChild.textContent='¿Puede volver a pasar este invierno?';
+    $('#opc').children[0].querySelector('.de').textContent='sale de la causa que aún no has relacionado';
+    $('#fr-ok').innerHTML='Me la dejo <span class="fl">→</span>';
+    $('#fr-n').textContent='Hasta aquí por hoy, si quieres.';
+  } else {
+    $('#fr-a').textContent='Antes de irte';
+    $('#fr-t').textContent='¿Qué querrás saber la próxima vez?';
+    $('#fr-d').textContent='Déjatela aquí. La próxima vez te espera en la portada, con tus palabras.';
+    $('#opc').children[0].querySelector('span').firstChild.textContent='¿Quién pagará las baterías que piden los expertos?';
+    $('#opc').children[0].querySelector('.de').textContent='sale de un hueco de «Qué cambia»';
+    $('#fr-n').textContent='Sin avisos. Solo la verás cuando vuelvas.';
+  }
+  if(e!=='manana') setTimeout(()=>f.classList.add('on'),e==='respondida'?900:250);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>
