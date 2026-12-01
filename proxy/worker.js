@@ -760,6 +760,7 @@ sup a{font:600 10.5px var(--mono);color:var(--acento);text-decoration:none;margi
   if (!o) return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>and also</title><style>${css}</style></head><body><header class="cab">${logo}</header><div class="fin"><div><p>Esta noticia ya no está publicada. Quien la compuso la ha retirado.</p><a class="btn" href="${app}">Monta la tuya →</a></div></div></body></html>`;
   const n = o.noticia, fu = Array.isArray(n.fuentes) ? n.fuentes : [];
   const dom = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const segura = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()) ? String(u).trim() : ''; // solo http y https: nada de javascript: ni data:
   const cita = c => (Array.isArray(c) ? c : []).filter(x => fu.some(f => f.n === x)).map(x => `<sup><a href="#f${x}">${x}</a></sup>`).join('');
   const notas = cs => [...new Set(cs)].map(x => fu.find(f => f.n === x)).filter(Boolean).map(f => `<p><b>${f.n}</b>${escH(f.t || dom(f.u))}${f.u ? ' · ' + escH(dom(f.u)) : ''}</p>`).join('');
   const desc = String(n.entradilla || '').slice(0, 220);
@@ -774,7 +775,7 @@ ${conImg ? `<meta property="og:image" content="${escH(imgUrl)}"><meta property="
 <article class="art"><div class="titulo"><div class="ante"><b>Compuesta con and also</b> · ${escH(o.tema || 'un tema')}</div><h1>${escH(n.titular)}</h1>${n.entradilla ? `<p class="dek">${escH(n.entradilla)}</p>` : ''}</div>
 ${cuerpo}
 ${(n.nosabe || []).length ? `<div class="b"><h2>Lo que no se sabe</h2><div class="c"><ul class="ns">${n.nosabe.map(x => `<li>${escH(x)}</li>`).join('')}</ul></div><aside></aside></div>` : ''}
-${nf ? `<div class="b"><h2>Fuentes</h2><div class="c"><ol class="fu">${fu.map(f => `<li id="f${f.n}"><span>${escH(String(f.t || dom(f.u)).toLowerCase())}${f.u ? ` · <a href="${escH(f.u)}" rel="noopener nofollow" target="_blank">${escH(dom(f.u))}</a>` : ''}</span></li>`).join('')}</ol></div><aside></aside></div>` : ''}
+${nf ? `<div class="b"><h2>Fuentes</h2><div class="c"><ol class="fu">${fu.map(f => `<li id="f${f.n}"><span>${escH(String(f.t || dom(f.u)).toLowerCase())}${segura(f.u) ? ` · <a href="${escH(segura(f.u))}" rel="noopener nofollow" target="_blank">${escH(dom(f.u))}</a>` : ''}</span></li>`).join('')}</ol></div><aside></aside></div>` : ''}
 </article>
 <div class="fin"><div><p>Esto lo ha montado alguien con criterio a partir de ${nf} ${nf === 1 ? 'fuente' : 'fuentes'}. La IA redactó; la persona eligió, relacionó y corrigió. Las fuentes están arriba, por si no te fías.</p><a class="btn" href="${app}">Monta el tuyo →</a></div></div>
 </body></html>`;

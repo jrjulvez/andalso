@@ -2,7 +2,7 @@
 const API = 'https://api.andalso.news/bolsillo', WEB = 'https://andalso.news/mesa/';
 async function guardar(r, tabId) {
   const { codigo } = await chrome.storage.local.get('codigo');
-  const aviso = (ok, texto) => { if (tabId) chrome.tabs.sendMessage(tabId, { tipo: 'aviso', ok, texto }).catch(() => {}); chrome.action.setBadgeBackgroundColor({ color: ok ? '#141414' : '#C8102E' }); chrome.action.setBadgeText({ text: ok ? '✓' : '!' }); setTimeout(() => chrome.action.setBadgeText({ text: '' }), 2500); };
+  const aviso = (ok, texto) => { if (tabId) chrome.tabs.sendMessage(tabId, { tipo: 'aviso', ok, texto }).catch(() => {}); chrome.action.setBadgeBackgroundColor({ color: ok ? '#1F4D3A' : '#8C2F1C' }); chrome.action.setBadgeText({ text: ok ? '✓' : '!' }); setTimeout(() => chrome.action.setBadgeText({ text: '' }), 2500); };
   if (!codigo) {
     // sin invitación guardada: se abre la página de guardar, que lo deja en tu navegador y te explica cómo activarla
     const q = new URLSearchParams({ t: r.t || '', url: r.url || '', title: r.titulo || '', popup: '1' });
