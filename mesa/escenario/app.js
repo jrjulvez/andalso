@@ -230,12 +230,13 @@ const NS = 'http://www.w3.org/2000/svg';
 const VCampo = (() => {
   let svg, g, apaisado = false, borr = [];
   const dims = () => apaisado ? { W: 122, H: 68 } : { W: 68, H: 122 };
-  const aPx = (x, y) => apaisado ? [y / 100 * 105, (100 - x) / 100 * 68] : [x / 100 * 68, 105 - y / 100 * 105];
-  const dePx = (X, Y) => apaisado ? { x: 100 - Y / 68 * 100, y: X / 105 * 100 } : { x: X / 68 * 100, y: (105 - Y) / 105 * 100 };
+  // apaisado: se ataca hacia la derecha, así que la banda izquierda (x = 0) queda arriba
+  const aPx = (x, y) => apaisado ? [y / 100 * 105, x / 100 * 68] : [x / 100 * 68, 105 - y / 100 * 105];
+  const dePx = (X, Y) => apaisado ? { x: Y / 68 * 100, y: X / 105 * 100 } : { x: X / 68 * 100, y: (105 - Y) / 105 * 100 };
   const enCampo = (X, Y) => apaisado ? X <= 106 : Y <= 106;
   const punto = ev => { const p = svg.createSVGPoint(); const s = ev.sourceEvent || ev; p.x = s.clientX; p.y = s.clientY; const r = p.matrixTransform(g.getScreenCTM().inverse()); return [r.x, r.y]; };
   function cesped() {
-    const { W, H } = dims(); svg.setAttribute('viewBox', `-2 -2 ${W + 4} ${H + 4}`);
+    const { W, H } = dims(); svg.setAttribute('viewBox', `-7 -2 ${W + 14} ${H + 4}`);
     let h = '';
     if (apaisado) {
       h += `<rect class="cesped" x="0" y="0" width="105" height="68"/>` + d3.range(0, 105, 10.5).filter((x, i) => i % 2).map(x => `<rect class="franja" x="${x}" y="0" width="10.5" height="68"/>`).join('');
@@ -371,6 +372,7 @@ const VConst = (() => {
     borradores(capa) { borr.forEach(b => b.remove()); borr = capa.elementos.map((e, i) => g.append('circle').attr('cx', (Math.random() - .5) * 300).attr('cy', (Math.random() - .5) * 220).attr('r', 5).attr('fill', '#F2EEE6').style('animation', `respira 1.6s ${i * .12}s infinite`).node()); },
     quitaBorradores() { borr.forEach(b => b.remove()); borr = []; },
     nuevoMio(pos, n) { return { id: 'm-' + nid(), n, x: pos.x, y: pos.y, tipo: 'idea', a: 'tuya' }; },
+    posiciones: () => cache,
     herramientas() { return [{ id: 'mio', txt: '＋ Pon una idea', ayuda: 'Toca un hueco para ponerla.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos para relacionarlos.' }]; },
     extraPuertas(t) { return (t.lazos || []).length ? [{ q: '¿Están bien mis relaciones?', tipo: 'decide', pregunta: `Estas son las relaciones que he hecho yo: ${t.lazos.map(l => `${l.de} ${l.tipo} ${l.a}${l.porque ? ' (' + l.porque + ')' : ''}`).join('; ')}. Dime con criterio cuáles se sostienen, cuáles no y por qué, y qué relación importante me falta. Añádela como capa.` }] : []; }
   };
@@ -537,7 +539,7 @@ function pintaPuertas() {
   const ult = t.capas[t.capas.length - 1], ps = ((ult && ult.puertas) || []).filter(p => !p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)).map(p => Object.assign({}, p));
   if (vista.extraPuertas && !t.demo) ps.unshift(...vista.extraPuertas(t));
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
-  const hs = vista.herramientas(t);
+  const hs = vista.herramientas(t).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); pregunta(p.pregunta || p.q, p.q); });
   z.querySelectorAll('[data-h]').forEach(b => b.onclick = ev => {
@@ -618,6 +620,91 @@ async function pintaBolsillo() {
   } catch (e) {}
 }
 
+// ---------- Tu noticia: el escenario se convierte en pieza para compartir (sin gastar IA) ----------
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+function noticiaDe(t) {
+  const fuentes = [], cita = u => { u = urlSegura(u || ''); if (!u) return []; let f = fuentes.find(x => x.u === u); if (!f) { f = { n: fuentes.length + 1, u, t: host(u) }; fuentes.push(f); } return [f.n]; };
+  const corta = (x, n) => String(x || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const P = todos(t), nombre = id => (P.find(e => e.id === id) || {}).n || id;
+  const apartados = t.capas.filter(c => !t.off[c.id]).map(c => ({ titulo: corta(c.titulo, 80), parrafos: [c.resumen ? { texto: corta(c.resumen, 400), citas: [] } : null].concat(c.elementos.filter(e => !e.especulativo && e.rol !== 'propuesta').map(e => ({ texto: corta(`${e.n}${e.pos ? ' (' + e.pos + ')' : e.a ? ' (' + e.a + ')' : ''}. ${e.t ? e.t + '. ' : ''}${e.d || ''}`, 600), citas: cita(e.fuente) }))).filter(Boolean) })).filter(a => a.parrafos.length);
+  const mio = [];
+  if (t.mios.length) mio.push({ texto: corta('He puesto: ' + t.mios.map(m => m.n).join(', ') + '.', 600), citas: [] });
+  if ((t.lazos || []).length) mio.push({ texto: corta('Mis relaciones: ' + t.lazos.map(l => `${nombre(l.de)} ${l.tipo || '—'} ${nombre(l.a)}${l.porque ? ' (' + l.porque + ')' : ''}`).join('; ') + '.', 800), citas: [] });
+  if (t.escenario === 'campo' && Object.keys(t.pos || {}).length) mio.push({ texto: 'El once lo he colocado yo' + (t.formacion ? ', en ' + t.formacion : '') + '.', citas: [] });
+  if (mio.length) apartados.push({ titulo: 'Lo que he puesto yo', parrafos: mio });
+  const nosabe = P.filter(e => e.especulativo || e.leyenda || e.rol === 'propuesta').slice(0, 8).map(e => corta(`${e.n}: ${e.t || e.d || ''}${e.leyenda ? ' (en parte leyenda)' : ' (hipótesis o propuesta)'}`, 240));
+  const n = { titular: corta(t.titulo || 'Mi tema', 140), entradilla: corta(t.sub || '', 300), apartados, fuentes, nosabe };
+  while (JSON.stringify(n).length > 55000 && n.apartados.some(a => a.parrafos.length > 2)) n.apartados.forEach(a => { if (a.parrafos.length > 2) a.parrafos.pop(); });
+  return n;
+}
+// el cartel: 1200 × 630, el título a la izquierda y el escenario dibujado a la derecha
+async function cartel(t) {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1200, H = 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  x.fillStyle = '#0B0D12'; x.fillRect(0, 0, W, H);
+  const zona = { x0: 470, y0: 50, x1: 1160, y1: 580 }, P = todos(t).filter(e => !t.off[e.capa]);
+  const brillo = (px, py, r, c) => { x.save(); x.shadowColor = c; x.shadowBlur = 16; x.fillStyle = c; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.restore(); };
+  const rot = (s, px, py, tam, col, alin) => { x.font = `600 ${tam}px 'Instrument Sans', sans-serif`; x.textAlign = alin || 'left'; x.lineWidth = 4; x.strokeStyle = '#0B0D12'; x.strokeText(s, px, py); x.fillStyle = col || '#F2EEE6'; x.fillText(s, px, py); };
+  const puestos = [], ponRot = (s, px, py, tam) => { // pone el rótulo a la derecha o a la izquierda si cabe; si no, lo deja
+    x.font = `600 ${tam}px 'Instrument Sans', sans-serif`; const w = x.measureText(s).width;
+    for (const [lx, al] of [[px + 11, 'left'], [px - 11, 'right']]) { const l = al === 'left' ? lx : lx - w, R = { l: l - 3, r: l + w + 3, t: py - tam, b: py + 5 }; if (R.l < zona.x0 - 30 || R.r > W - 12 || R.t < 8 || R.b > H - 8 || puestos.some(q => !(R.r < q.l || R.l > q.r || R.b < q.t || R.t > q.b))) continue; puestos.push(R); rot(s, lx, py, tam, '#F2EEE6', al); return; } };
+  const encaja = pts => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), k = Math.min((zona.x1 - zona.x0) / Math.max(b - a, 1e-6), (zona.y1 - zona.y0) / Math.max(d - c, 1e-6)) * .82; return p => [(zona.x0 + zona.x1) / 2 + (p[0] - (a + b) / 2) * k, (zona.y0 + zona.y1) / 2 + (p[1] - (c + d) / 2) * k]; };
+  const esc_ = t.escenario || 'mapa';
+  if ((esc_ === 'mapa' || esc_ === 'plan') && P.length) {
+    const fc = { type: 'MultiPoint', coordinates: P.map(e => [e.lon, e.lat]) }, pr = d3.geoMercator().fitExtent([[zona.x0 + 40, zona.y0 + 40], [zona.x1 - 40, zona.y1 - 40]], fc), path = d3.geoPath(pr, x);
+    const anchoKm = d3.geoDistance(...(() => { const b = d3.geoBounds(fc); return [b[0], b[1]]; })()) * 6371;
+    if (mundoGeo && anchoKm > 300) { x.save(); x.beginPath(); x.rect(zona.x0 - 20, 0, W, H); x.clip(); x.beginPath(); path(topojson.feature(mundoGeo, mundoGeo.objects.countries)); x.fillStyle = '#15181E'; x.fill(); x.strokeStyle = '#262A33'; x.lineWidth = .8; x.stroke(); x.restore(); }
+    const porId = new Map(P.map(e => [e.id, e]));
+    enlacesDe(t).forEach(r => { const a = porId.get(r.de), b = porId.get(r.a); if (!a || !b) return; x.beginPath(); path({ type: 'LineString', coordinates: [[a.lon, a.lat], [b.lon, b.lat]] }); x.strokeStyle = r.mio ? LUZ : colorDe(t, r.capa); x.lineWidth = 2.2; x.globalAlpha = .85; x.stroke(); x.globalAlpha = 1; });
+    if (!(mundoGeo && anchoKm > 300)) { x.fillStyle = 'rgba(255,255,255,.05)'; for (let gx = zona.x0; gx < W; gx += 28) for (let gy = 14; gy < H; gy += 28) x.fillRect(gx, gy, 1.5, 1.5); } // ciudad: retícula discreta en vez de países
+    P.forEach(e => { const [px, py] = pr([e.lon, e.lat]); brillo(px, py, 6, colorDe(t, e.capa)); puestos.push({ l: px - 7, r: px + 7, t: py - 7, b: py + 7 }); });
+    [...P].reverse().forEach(e => { const [px, py] = pr([e.lon, e.lat]); ponRot(e.n, px, py + 5, 15); });
+  } else if (esc_ === 'campo') {
+    const cx0 = 520, cy0 = 95, cw = 620, ch = 402; x.fillStyle = '#0F1914'; x.fillRect(cx0, cy0, cw, ch); x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 1.5; x.strokeRect(cx0, cy0, cw, ch); x.beginPath(); x.moveTo(cx0 + cw / 2, cy0); x.lineTo(cx0 + cw / 2, cy0 + ch); x.stroke(); x.beginPath(); x.arc(cx0 + cw / 2, cy0 + ch / 2, 54, 0, 7); x.stroke(); x.strokeRect(cx0, cy0 + ch * .2, cw * .157, ch * .6); x.strokeRect(cx0 + cw * .843, cy0 + ch * .2, cw * .157, ch * .6);
+    P.forEach(e => { const p = e.capa === 'mio' ? [e.x, e.y] : (t.pos[e.id] && !t.pos[e.id].banco ? [t.pos[e.id].x, t.pos[e.id].y] : (e.px != null && e.rol !== 'suplente' && !(t.pos[e.id] || {}).banco ? [e.px, e.py] : null)); if (!p) return; const px = cx0 + p[1] / 100 * cw, py = cy0 + p[0] / 100 * ch; brillo(px, py, 13, e.capa === 'mio' ? LUZ : colorDe(t, e.capa)); if (e.dorsal) { x.font = "700 13px 'Instrument Sans', sans-serif"; x.textAlign = 'center'; x.fillStyle = '#0B0D12'; x.fillText(e.dorsal, px, py + 5); } rot(String(e.n).split(' ').slice(-1)[0], px, py + 30, 13, '#F2EEE6', 'center'); });
+  } else if (esc_ === 'constelacion') {
+    const c = VConst.posiciones ? VConst.posiciones() : new Map(), con = P.filter(e => c.get(e.id)); const pts = con.map(e => [c.get(e.id).x, c.get(e.id).y]);
+    const f = pts.length ? encaja(pts) : null, pos = new Map(con.map((e, i) => [e.id, f(pts[i])]));
+    enlacesDe(t).forEach(r => { const a = pos.get(r.de), b = pos.get(r.a); if (!a || !b) return; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.strokeStyle = COLOR_REL[r.tipo] || 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.globalAlpha = .7; x.stroke(); x.globalAlpha = 1; });
+    con.forEach(e => { const [px, py] = pos.get(e.id); brillo(px, py, 9, colorDe(t, e.capa)); rot(e.n, px, py + 28, 15, '#F2EEE6', 'center'); });
+  } else if (esc_ === 'museo') {
+    const salas = P.filter(e => e.tipo === 'sala').sort((a, b) => (a.y ?? 9e9) - (b.y ?? 9e9)).slice(0, 4), w = (zona.x1 - zona.x0) / Math.max(salas.length, 1);
+    salas.forEach((s_, i) => { const px = zona.x0 + i * w; x.strokeStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.moveTo(px, 120); x.lineTo(px, 520); x.stroke(); x.save(); x.shadowColor = colorDe(t, s_.capa); x.shadowBlur = 24; x.font = "650 44px 'Instrument Sans', sans-serif"; x.textAlign = 'left'; x.fillStyle = colorDe(t, s_.capa); x.fillText(String(s_.a || s_.y || '').slice(0, 9), px + 16, 200); x.restore(); x.font = "600 19px 'Instrument Sans', sans-serif"; x.fillStyle = '#F2EEE6'; envuelve(x, s_.n, px + 16, 240, w - 30, 24, 3); });
+  }
+  // texto a la izquierda
+  const g = x.createLinearGradient(0, 0, 560, 0); g.addColorStop(0, 'rgba(11,13,18,1)'); g.addColorStop(.75, 'rgba(11,13,18,.85)'); g.addColorStop(1, 'rgba(11,13,18,0)'); x.fillStyle = g; x.fillRect(0, 0, 560, H);
+  x.textAlign = 'left'; x.fillStyle = '#F2EEE6'; x.font = "400 30px 'Gloock', serif"; x.fillText('and', 56, 78); const wa = x.measureText('and ').width; x.fillStyle = LUZ; x.fillRect(56 + wa - 6, 54, 3, 30); x.fillStyle = '#F2EEE6'; x.font = "italic 500 31px 'Newsreader', serif"; x.fillText('also', 56 + wa + 2, 78);
+  x.font = "500 14px 'Spline Sans Mono', monospace"; x.fillStyle = COLOR_ESC[esc_] || '#F2B544'; x.fillText((NOMBRE_ESC[esc_] || 'mapa').toUpperCase() + ' · ' + t.capas.length + ' CAPA' + (t.capas.length === 1 ? '' : 'S'), 56, 196);
+  x.fillStyle = '#F2EEE6'; x.font = "650 54px 'Instrument Sans', sans-serif"; const yy = envuelve(x, t.titulo || 'Mi tema', 56, 256, 440, 58, 4);
+  x.fillStyle = '#A3A8B2'; x.font = "400 22px 'Instrument Sans', sans-serif"; envuelve(x, t.sub || '', 56, yy + 18, 420, 30, 3);
+  x.fillStyle = '#5B606B'; x.font = "500 15px 'Spline Sans Mono', monospace"; x.fillText('andalso.news', 56, 580);
+  return await new Promise(r => cv.toBlob(r, 'image/jpeg', .86));
+}
+function envuelve(x, txt, px, py, ancho, alto, max) {
+  const pal = String(txt).split(/\s+/); let lin = '', n = 0;
+  for (let i = 0; i < pal.length; i++) { const prueba = lin ? lin + ' ' + pal[i] : pal[i]; if (x.measureText(prueba).width > ancho && lin) { if (++n >= max) { x.fillText(lin + '…', px, py); return py + alto; } x.fillText(lin, px, py); py += alto; lin = pal[i]; } else lin = prueba; }
+  if (lin) { x.fillText(lin, px, py); py += alto; } return py;
+}
+async function comparte(t) {
+  if (!codigo()) return abrePanel('Para publicar tu noticia necesitas tu cuenta.');
+  const f = $('#ficha'); f.style.setProperty('--c', 'var(--luz)');
+  const pinta_ = (cuerpo) => { f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu noticia</span><h2>${esc(t.titulo || 'Tu tema')}</h2>${cuerpo}`; f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha; };
+  pinta_('<p>Componiendo la pieza con tus capas, tus fuentes y lo que has puesto tú…</p>');
+  try {
+    const r = await fetch(API + '/n', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id: t.compartida && t.compartida.id, tema: t.titulo, noticia: noticiaDe(t) }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.id) throw new Error((j.error && j.error.message) || 'No se ha podido publicar.');
+    t.compartida = { id: j.id, url: j.url }; guarda(t);
+    try { const b = await cartel(t); if (b) await fetch(API + '/ni/' + j.id, { method: 'PUT', headers: { 'content-type': 'image/jpeg', 'x-andalso-codigo': codigo() }, body: b }); } catch (e) {}
+    const u = j.url, txt = (t.titulo || '') + ' · compuesto con and also';
+    pinta_(`<p>Publicada. Se actualiza cada vez que la vuelves a compartir.</p><input id="nurl" readonly value="${esc(u)}"><div class="acc" style="flex-wrap:wrap"><button class="si" id="ncopia">Copiar enlace</button>${navigator.share ? '<button id="nshare">Compartir…</button>' : ''}<a class="red" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + u)}">WhatsApp</a><a class="red" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(u)}">X</a><a class="red" href="mailto:?subject=${encodeURIComponent(t.titulo || 'and also')}&body=${encodeURIComponent(u)}">Correo</a></div><button class="tira" id="nver">Ver la página</button><button class="tira" id="nretira">Retirarla</button>`);
+    $('#ncopia').onclick = async () => { try { await navigator.clipboard.writeText(u); aviso('Enlace copiado.'); } catch (e) { $('#nurl').select(); } };
+    if ($('#nshare')) $('#nshare').onclick = () => navigator.share({ title: t.titulo, text: txt, url: u }).catch(() => {});
+    $('#nver').onclick = () => window.open(u, '_blank', 'noopener');
+    $('#nretira').onclick = async () => { if (!confirm('¿Retirar tu noticia? El enlace dejará de funcionar.')) return; await fetch(API + '/n/borrar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id: t.compartida.id }) }).catch(() => {}); delete t.compartida; guarda(t); cierraFicha(); pintaPuertas(); aviso('Retirada.'); };
+    pintaPuertas();
+  } catch (e) { pinta_(`<p>No ha salido: ${esc(e.message)}</p>`); }
+}
+
 // ---------- preguntar: la IA añade una capa, se comprueba y se enciende ----------
 function estado(txt, det) { const p = $('#pensando'); p.classList.toggle('on', !!txt); $('#pt').innerHTML = txt ? esc(txt) + (det ? ` <small>· ${esc(det)}</small>` : '') : ''; $('#enviar').disabled = !!txt; midePie(); }
 async function llama(cuerpo, etapa) {
@@ -666,5 +753,5 @@ if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { ls.set('aa_codigo', qs.ge
 midePie(); pintaCuenta();
 if (tema()) abre(est.actual); else muestraInicio();
 sincroniza(true);
-window.andalsoApp = { est, tema, pinta, abre }; // para pruebas
+window.andalsoApp = { est, tema, pinta, abre, noticiaDe, cartel }; // para pruebas
 })();

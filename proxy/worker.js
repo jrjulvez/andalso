@@ -1074,6 +1074,7 @@ ${conImg ? `<meta property="og:image" content="${escH(imgUrl)}"><meta property="
 <style>${css}</style></head><body>
 <header class="cab">${logo}<a class="btn" href="${app}">Compón el tuyo →</a></header>
 <article class="art"><div class="titulo"><div class="ante"><b>Compuesta con and also</b> · ${escH(o.tema || 'un tema')}</div><h1>${escH(n.titular)}</h1>${n.entradilla ? `<p class="dek">${escH(n.entradilla)}</p>` : ''}</div>
+${conImg ? `<figure><img src="${escH(imgUrl)}" alt="El escenario de este tema" width="1200" height="630"></figure>` : ''}
 ${cuerpo}
 ${(n.nosabe || []).length ? `<div class="b"><h2>Lo que no se sabe</h2><div class="c"><ul class="ns">${n.nosabe.map(x => `<li>${escH(x)}</li>`).join('')}</ul></div><aside></aside></div>` : ''}
 ${nf ? `<div class="b"><h2>Fuentes</h2><div class="c"><ol class="fu">${fu.map(f => `<li id="f${f.n}"><span>${escH(String(f.t || dom(f.u)).toLowerCase())}${segura(f.u) ? ` · <a href="${escH(segura(f.u))}" rel="noopener nofollow" target="_blank">${escH(dom(f.u))}</a>` : ''}</span></li>`).join('')}</ol></div><aside></aside></div>` : ''}
