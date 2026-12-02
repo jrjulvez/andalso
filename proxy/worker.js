@@ -227,10 +227,10 @@ async function atender(req, env) {
 
   const desdeExtension = /^chrome-extension:\/\//.test(origen) && ruta.startsWith('/bolsillo');
   // Bucle de evaluación (docs/METODOLOGIA.md §8): una invitación cuyo nombre empieza por «bucle» puede llamar
-  // sin origen web, con «Authorization: Bearer <código>». Solo la IA y /yo; con su cupo; revocable borrando la invitación.
+  // sin origen web, con «Authorization: Bearer <código>». Solo la IA, /yo y /lee; con su cupo; revocable borrando la invitación.
   const bearer = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
   let evaluacion = false;
-  if (!origen && bearer && kv && /^[A-Za-z0-9_-]{6,64}$/.test(bearer) && (ruta === '/' || ruta === '/yo')) {
+  if (!origen && bearer && kv && /^[A-Za-z0-9_-]{6,64}$/.test(bearer) && (ruta === '/' || ruta === '/yo' || ruta === '/lee')) {
     const v = await kv.get('inv:' + bearer); if (v && /^bucle/i.test(JSON.parse(v).nombre || '')) evaluacion = true;
   }
   if (!permitidos.includes(origen) && !desdeExtension && !evaluacion) return err('origen', 'Origen no permitido.', 403);
@@ -318,6 +318,17 @@ async function atender(req, env) {
 
   // ---- «Desmonta esto»: pegas un enlace o un texto y vuelve desmontado (también sin cuenta, con tope) ----
   if (req.method === 'POST' && ruta === '/desmonta') return await desmonta(req, env, kv, cors, { rol, sinCupo, claveCupo, cupo, cfg, json, err });
+
+  // ---- leer un enlace para separarlo (motor/separar.js): título, medio y texto del artículo. No gasta IA ni cupo de preguntas ----
+  if (req.method === 'POST' && ruta === '/lee') {
+    if (!kv) return sinKV();
+    if (rol !== 'maestro' && !(await suma('lee:' + hoy() + ':' + codigo, 1, DIA * 2, 80)).ok) return err('cupo', 'Has leído muchos enlaces hoy. Mañana sigues.', 429);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const url = urlPublica(String(b.url || '').trim().slice(0, 1000));
+    if (!url) return err('peticion', 'Ese enlace no se puede leer.', 400);
+    const o = await leePagina(url);
+    return json({ url, titulo: o.titulo || '', sitio: o.sitio || '', desc: o.desc || '', texto: o.texto || '' });
+  }
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;

@@ -11,6 +11,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 
 ## Cómo está montado
 - **Web**: GitHub Pages desde la rama `main` de este repo (dominio andalso.news). La app actual es `mesa/index.html` (un solo archivo grande con CSS y JS). `index.html` de la raíz redirige a `mesa/escenario/` (la app de escenarios, ver `docs/REPLANTEAMIENTO.md`; la mesa anterior sigue en `mesa/`); con `?c=CODIGO` guarda la invitación en `localStorage.aa_codigo` y entra en la mesa. La app antigua sigue en `/?app=1` (`app.js`, `motor.js`).
+- **Motor (en construcción, `docs/MOTOR.md`)**: separar el grano de la paja de lo que te llega (paso M1), sobre ERA. `motor/separar.js` y `motor/memoria.js` (hechos que se juntan y se guardan); página de prueba `mesa/separa/`; banco de pruebas en `herramientas/banco/` (`BUCLE_CODIGO=… node herramientas/banco/separar.mjs`, informes en `docs/banco/`). Después vendrán investigar, relacionar y construir tu noticia; los gráficos, al final.
 - **Service worker**: `sw.js`, constante `V = 'andalso-vNN'`. Súbela en uno en cada cambio de la app para que los móviles cojan la versión nueva.
 - **Intermediario de IA**: Cloudflare Worker en `proxy/worker.js` (api.andalso.news). Se publica solo con un workflow de GitHub Actions al hacer push a `proxy/**`. KV: binding `PIEZAS`.
   - El navegador hace POST a `https://api.andalso.news/` con la cabecera `x-andalso-codigo` y un cuerpo de mensajes de Anthropic (con la herramienta `web_search` si busca).

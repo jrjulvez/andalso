@@ -1,0 +1,3561 @@
+{
+ "modelo": "claude-sonnet-5-5",
+ "busquedas": 3,
+ "resultados": [
+  {
+   "id": "euribor-whatsapp",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.",
+    "de_que_va": "Un mensaje viral de WhatsApp alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 euros en las cuotas hipotecarias de enero. No indica autor ni fuente; lo difunde un anónimo.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La cifra del 4% y los 300 €/mes de subida son incorrectos; el euríbor real (3,314%) sí genera una subida de cuotas, pero mucho menor."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor se ha disparado al 4%",
+      "pos": [
+       32,
+       64
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "no es así",
+      "porque": "El euríbor cerró noviembre 2026 en el 3,314%, lejos del 4%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "hecho": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "pos": [
+       67,
+       109
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "no es así",
+      "porque": "Para una hipoteca tipo de 150.000 € a 25 años la subida ronda los 90 €/mes, no 300 €.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "que.es",
+        "url": "https://www.que.es/2026/12/01/euribor-noviembre-2026-hipotecas-variables-2",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "hecho": "Para una hipoteca de 150.000 € a 25 años la subida prevista en la revisión de enero es de unos 90 € al mes, según Expansión.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "Los bancos se están forrando a nuestra costa",
+      "pos": [
+       111,
+       155
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una valoración sin autor identificado; el dato de beneficios es real pero la causa es más compleja.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [
+       {
+        "medio": "euribor.com.es",
+        "url": "https://www.euribor.com.es/2026/10/18/la-gran-banca-espanola-gana-29-235-millones-en-nueve-meses-un-15",
+        "fecha": "2026-10-18"
+       }
+      ],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "el euríbor se ha disparado",
+      "pos": [
+       32,
+       58
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "Sí ha subido notablemente en 2026 (desde el 2,217% de nov-2025 hasta el 3,314%), pero sin llegar al 4%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "colibrifinances.com",
+        "url": "https://colibrifinances.com/euribor-2026-escalada-del-222-al-33-por-ciento",
+        "fecha": "2026-11-27"
+       }
+      ],
+      "hecho": "El euríbor ha subido 1,097 puntos en un año: del 2,217% en noviembre de 2025 al 3,314% en noviembre de 2026.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje.",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Para una hipoteca de 150.000 € a 25 años la subida prevista en la revisión de enero es de unos 90 € al mes, según Expansión.",
+      "fuentes": [
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "que.es",
+        "url": "https://www.que.es/2026/12/01/euribor-noviembre-2026-hipotecas-variables-2",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El euríbor ha subido 1,097 puntos en un año: del 2,217% en noviembre de 2025 al 3,314% en noviembre de 2026.",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "colibrifinances.com",
+        "url": "https://colibrifinances.com/euribor-2026-escalada-del-222-al-33-por-ciento",
+        "fecha": "2026-11-27"
+       }
+      ],
+      "de": [
+       "a4"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h4",
+      "enunciado": "Las hipotecas de revisión semestral apenas notarán la subida: aplican el euríbor de mayo (2,804%) y el incremento ronda solo los 42 €/mes.",
+      "fuentes": [
+       {
+        "medio": "que.es",
+        "url": "https://www.que.es/2026/12/01/euribor-noviembre-2026-hipotecas-variables-2",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a3",
+      "texto": "Los bancos se están forrando a nuestra costa",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "porque": "Es una valoración sin autor identificado; el dato de beneficios es real pero la causa es más compleja."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "el euríbor se ha disparado al 4%",
+      "veredicto": "no es así",
+      "por": "El euríbor cerró noviembre 2026 en el 3,314%, lejos del 4%."
+     },
+     {
+      "id": "a2",
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "veredicto": "no es así",
+      "por": "Para una hipoteca tipo de 150.000 € a 25 años la subida ronda los 90 €/mes, no 300 €."
+     },
+     {
+      "id": "a4",
+      "texto": "el euríbor se ha disparado",
+      "veredicto": "a medias",
+      "por": "Sí ha subido notablemente en 2026 (desde el 2,217% de nov-2025 hasta el 3,314%), pero sin llegar al 4%."
+     }
+    ],
+    "hilos": [
+     "¿Cuándo decide tipos el BCE en diciembre?",
+     "¿Subirá más el euríbor en 2027?",
+     "¿A cuántas hipotecas variables afecta en España?",
+     "¿Cuánto sube una hipoteca de 300.000 €?",
+     "¿Hay ayudas oficiales para hipotecados en apuros?"
+    ],
+    "entrada": {
+     "id": "euribor-whatsapp",
+     "cuando": "2026-12-02T20:43:15.050Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 24.8,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "el euríbor se ha disparado al 4%",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El euríbor cerró noviembre 2026 en el 3,314%, lejos del 4%.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "las cuotas suben 300 euros al mes",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Para una hipoteca tipo de 150.000 € a 25 años la subida ronda los 90 €/mes, no 300 €.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "Los bancos se están forrando a nuestra costa",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "Es una valoración sin autor identificado; el dato de beneficios es real pero la causa es más compleja.",
+     "fuentes": 1
+    }
+   ]
+  },
+  {
+   "id": "euribor-titular",
+   "sep": {
+    "tipo": "titular",
+    "original": "El euríbor cierra noviembre en el 3,314%, su nivel más alto en lo que va de año",
+    "de_que_va": "El titular informa del dato mensual del euríbor a 12 meses en noviembre de 2026. Importa porque es el índice al que están referenciadas la mayoría de las hipotecas variables en España y su subida encarece las cuotas de quienes tienen ese tipo de préstamo.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "El dato del 3,314% está confirmado por EFE, El País, Expansión y RTVE con fuente en el EMMI y el Banco de España."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "El euríbor cierra noviembre en el 3,314%",
+      "pos": [
+       0,
+       40
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "EFE, El País, Expansión y RTVE confirman el 3,314% como media mensual oficial de noviembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "EFE",
+        "url": "https://efe.com/economia/2026-11-30/euribor-sube-noviembre-al-3314-tasa-mas-alta-desde-julio-2024",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "hecho": "El euríbor cerró noviembre de 2026 con una media mensual del 3,314%.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "su nivel más alto en lo que va de año",
+      "pos": [
+       42,
+       79
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "Es el máximo de 2026, pero el titular omite que también es el máximo desde julio de 2024, dato más relevante.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "RTVE",
+        "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "hecho": "Es el nivel más alto de 2026 y también desde julio de 2024, cuando marcó el 3,526%.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor cerró noviembre de 2026 con una media mensual del 3,314%.",
+      "fuentes": [
+       {
+        "medio": "EFE",
+        "url": "https://efe.com/economia/2026-11-30/euribor-sube-noviembre-al-3314-tasa-mas-alta-desde-julio-2024",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Es el nivel más alto de 2026 y también desde julio de 2024, cuando marcó el 3,526%.",
+      "fuentes": [
+       {
+        "medio": "RTVE",
+        "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El euríbor sube un 49,4% en un año: en noviembre de 2025 estaba en el 2,217%, lo que supone más de un punto porcentual de diferencia y encarece una hipoteca media en unos 93 euros al mes.",
+      "fuentes": [
+       {
+        "medio": "RTVE",
+        "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a2",
+      "texto": "su nivel más alto en lo que va de año",
+      "veredicto": "a medias",
+      "por": "Es el máximo de 2026, pero el titular omite que también es el máximo desde julio de 2024, dato más relevante."
+     }
+    ],
+    "hilos": [
+     "¿Cuándo publica el Banco de España el dato oficial?",
+     "¿Qué decidirá el BCE el 17 de diciembre?",
+     "¿A cuántas hipotecas variables afecta en España?",
+     "¿Qué papel juega la guerra en Irán?",
+     "¿Qué previsión hay para el euríbor en 2027?"
+    ],
+    "entrada": {
+     "id": "euribor-titular",
+     "cuando": "2026-12-02T20:43:15.064Z",
+     "de": "un titular",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 13.3,
+     "llamadas": 1,
+     "busquedas": 2,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "El euríbor cierra noviembre en el 3,314%",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "EFE, El País, Expansión y RTVE confirman el 3,314% como media mensual oficial de noviembre.",
+     "fuentes": 3
+    }
+   ]
+  },
+  {
+   "id": "euribor-columna",
+   "sep": {
+    "tipo": "columna de opinión",
+    "original": "Otro mes negro para las familias: el euríbor vuelve a subir y cierra noviembre por encima del 3,3%. Quien tenga una hipoteca variable lo notará en su próxima revisión.",
+    "de_que_va": "Una columna de opinión comenta el cierre del euríbor en noviembre de 2026 y su efecto en hipotecas variables. Mezcla un dato económico comprobable con una valoración del impacto y una predicción sobre revisiones.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "El Banco de España publicó el dato oficial el 1-12-2026: euríbor noviembre 2026 = 3,314 %, el más alto desde julio de 2024."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor vuelve a subir y cierra noviembre por encima del 3,3%",
+      "pos": [
+       34,
+       98
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "El Banco de España publicó el 1-12-2026 el euríbor a 12 meses de noviembre en el 3,314 %.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Banco de España / derecho.com (BOE 1-12-2026)",
+        "url": "https://www.derecho.com/boe/resolucion-de-1-de-diciembre-de-2026-del-banco-de-espana-por-la-que-se-publican-determinados-tipos-de-interes-oficiales-de-referencia-del-mercado-hipotecario-928915",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-hoy-se-despide-de-noviembre-con-la-tasa-mensual-mas-alta-desde-junio-de-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "hecho": "El euríbor cerró noviembre de 2026 en el 3,314 %, según la Resolución del Banco de España del 1 de diciembre de 2026.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "Otro mes negro para las familias",
+      "pos": [
+       0,
+       32
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "\"Mes negro\" es un juicio de valor del columnista, no un dato objetivo.",
+      "quien": "El columnista autor de la pieza de opinión",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "Quien tenga una hipoteca variable lo notará en su próxima revisión.",
+      "pos": [
+       100,
+       167
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "a medias",
+      "porque": "Solo afecta a hipotecas variables cuya revisión use la media de noviembre; las fijas no cambian.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Kelisto",
+        "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "resuelvemideuda.com",
+        "url": "https://resuelvemideuda.com/blog/euribor-noviembre-2026-cuota-hipoteca-variable",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "hecho": "Solo las hipotecas variables referenciadas al euríbor que se revisen con el dato de noviembre verán subir su cuota.",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "vuelve a subir",
+      "pos": [
+       45,
+       59
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "Subió de 3,239 % en octubre a 3,314 % en noviembre; octubre sí fue una bajada respecto a septiembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "hecho": "El euríbor subió en noviembre desde el 3,239 % de octubre hasta el 3,314 %, tras un pequeño respiro en octubre.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314 %, según la Resolución del Banco de España del 1 de diciembre de 2026.",
+      "fuentes": [
+       {
+        "medio": "Banco de España / derecho.com (BOE 1-12-2026)",
+        "url": "https://www.derecho.com/boe/resolucion-de-1-de-diciembre-de-2026-del-banco-de-espana-por-la-que-se-publican-determinados-tipos-de-interes-oficiales-de-referencia-del-mercado-hipotecario-928915",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-hoy-se-despide-de-noviembre-con-la-tasa-mensual-mas-alta-desde-junio-de-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Solo las hipotecas variables referenciadas al euríbor que se revisen con el dato de noviembre verán subir su cuota.",
+      "fuentes": [
+       {
+        "medio": "Kelisto",
+        "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
+        "fecha": "2026-11-30"
+       },
+       {
+        "medio": "resuelvemideuda.com",
+        "url": "https://resuelvemideuda.com/blog/euribor-noviembre-2026-cuota-hipoteca-variable",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [
+       "a3"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El euríbor subió en noviembre desde el 3,239 % de octubre hasta el 3,314 %, tras un pequeño respiro en octubre.",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [
+       "a4"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h4",
+      "enunciado": "El 3,314 % de noviembre supera en 1,097 puntos al 2,217 % de noviembre de 2025: quien revise ahora con dato anual paga unos 118 € más al mes en una hipoteca tipo de 200.000 € a 25 años.",
+      "fuentes": [
+       {
+        "medio": "hipotecas.me",
+        "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-hoy-se-despide-de-noviembre-con-la-tasa-mensual-mas-alta-desde-junio-de-2024.html",
+        "fecha": "2026-11-30"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a2",
+      "texto": "Otro mes negro para las familias",
+      "quien": "El columnista autor de la pieza de opinión",
+      "porque": "\"Mes negro\" es un juicio de valor del columnista, no un dato objetivo."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a3",
+      "texto": "Quien tenga una hipoteca variable lo notará en su próxima revisión.",
+      "veredicto": "a medias",
+      "por": "Solo afecta a hipotecas variables cuya revisión use la media de noviembre; las fijas no cambian."
+     }
+    ],
+    "hilos": [
+     "¿Por qué sube el euríbor desde agosto 2026?",
+     "¿Cuándo prevé el BCE bajar tipos?",
+     "¿Qué porcentaje de hipotecas son variables en España?",
+     "¿Qué opciones tiene el hipotecado para limitar la subida?",
+     "¿Seguirá subiendo el euríbor en diciembre 2026?"
+    ],
+    "entrada": {
+     "id": "euribor-columna",
+     "cuando": "2026-12-02T20:43:28.401Z",
+     "de": "una columna de opinión",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 20.9,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Otro mes negro para las familias",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "\"Mes negro\" es un juicio de valor del columnista, no un dato objetivo.",
+     "fuentes": 0
+    },
+    {
+     "trozo": "cierra noviembre por encima del 3,3%",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El Banco de España publicó el 1-12-2026 el euríbor a 12 meses de noviembre en el 3,314 %.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "Quien tenga una hipoteca variable lo notará en su próxima revisión",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "Solo afecta a hipotecas variables cuya revisión use la media de noviembre; las fijas no cambian.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Confirmado: las pensiones suben un 3,5% en enero y las mínimas hasta un 14%. Por fin algo bueno.",
+    "de_que_va": "El mensaje anuncia la subida de pensiones para 2027, citando dos cifras concretas. Lo difunde un particular en WhatsApp, sin fuente; el dato proviene de un anuncio provisional del Ministerio de Inclusión del 27 de noviembre de 2026.",
+    "estado": {
+     "etiqueta": "anunciado",
+     "explicacion": "El Ministerio ha anunciado el 3,5% provisional el 27 de noviembre; la cifra se confirma o ajusta el 15 de diciembre con el IPC definitivo del INE, y el decreto-ley de revalorización se aprueba antes de fin de año."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "las pensiones suben un 3,5% en enero",
+      "pos": [
+       12,
+       48
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "El 3,5% es provisional; el IPC definitivo del INE no llega hasta el 15 de diciembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       },
+       {
+        "medio": "BBVA Mi Jubilación",
+        "url": "https://www.bbvamijubilacion.es/blog/las-pensiones-contributivas-subiran-un-35-en-2027",
+        "fecha": "2026-11-27"
+       }
+      ],
+      "hecho": "Las pensiones contributivas subirán un 3,5% en enero de 2027, pendiente de confirmación con el IPC definitivo del 15 de diciembre.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "las mínimas hasta un 14%",
+      "pos": [
+       51,
+       75
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "Las mínimas suben entre el 8,8% y el 14,2% según modalidad; «hasta un 14%» solo aplica a algunas.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       }
+      ],
+      "hecho": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% según su modalidad, no todas un 14%.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "Confirmado",
+      "pos": [
+       0,
+       10
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "no es así",
+      "porque": "El Ministerio lo califica expresamente de provisional hasta el IPC definitivo del 15 de diciembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       }
+      ],
+      "hecho": "Es una estimación provisional; la cifra definitiva depende del IPC del INE del 15 de diciembre de 2026.",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "pos": [
+       77,
+       96
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Opinión del autor del mensaje, no un hecho verificable.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, pendiente de confirmación con el IPC definitivo del 15 de diciembre.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       },
+       {
+        "medio": "BBVA Mi Jubilación",
+        "url": "https://www.bbvamijubilacion.es/blog/las-pensiones-contributivas-subiran-un-35-en-2027",
+        "fecha": "2026-11-27"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% según su modalidad, no todas un 14%.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Es una estimación provisional; la cifra definitiva depende del IPC del INE del 15 de diciembre de 2026.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       }
+      ],
+      "de": [
+       "a3"
+      ],
+      "corrige": "a3",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h4",
+      "enunciado": "Las pensiones mínimas también incluyen el Ingreso Mínimo Vital, que subirá un 14,1%, y la medida beneficia a 2,8 millones de personas, de las cuales 1,1 millones son menores.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-26"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "porque": "Opinión del autor del mensaje, no un hecho verificable."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "las pensiones suben un 3,5% en enero",
+      "veredicto": "a medias",
+      "por": "El 3,5% es provisional; el IPC definitivo del INE no llega hasta el 15 de diciembre."
+     },
+     {
+      "id": "a2",
+      "texto": "las mínimas hasta un 14%",
+      "veredicto": "a medias",
+      "por": "Las mínimas suben entre el 8,8% y el 14,2% según modalidad; «hasta un 14%» solo aplica a algunas."
+     },
+     {
+      "id": "a3",
+      "texto": "Confirmado",
+      "veredicto": "no es así",
+      "por": "El Ministerio lo califica expresamente de provisional hasta el IPC definitivo del 15 de diciembre."
+     }
+    ],
+    "hilos": [
+     "¿Qué dice el IPC definitivo del INE el 15 de diciembre?",
+     "¿Qué modalidades concretas de mínimas suben al 14,2%?",
+     "¿Cuándo cobran los pensionistas la primera nómina revalorizada?",
+     "¿Cómo afecta la subida a la pensión máxima?",
+     "¿Qué pasa si el IPC definitivo cambia el porcentaje?"
+    ],
+    "entrada": {
+     "id": "pensiones-whatsapp",
+     "cuando": "2026-12-02T20:43:39.848Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 27.1,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "las pensiones suben un 3,5% en enero",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "El 3,5% es provisional; el IPC definitivo del INE no llega hasta el 15 de diciembre.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "las mínimas hasta un 14%",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "Las mínimas suben entre el 8,8% y el 14,2% según modalidad; «hasta un 14%» solo aplica a algunas.",
+     "fuentes": 1
+    },
+    {
+     "trozo": "Por fin algo bueno",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "Opinión del autor del mensaje, no un hecho verificable.",
+     "fuentes": 0
+    }
+   ]
+  },
+  {
+   "id": "renfe-huelga",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Mañana jueves huelga de Renfe en toda España, no cojáis el tren que van a cancelar todo.",
+    "de_que_va": "Un mensaje de WhatsApp avisa de una supuesta huelga de Renfe para el jueves 3 de diciembre de 2026 y predice cancelaciones totales. Importa porque puede hacer que la gente cambie planes de viaje basándose en información falsa.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "No existe ninguna huelga de Renfe convocada para el 3 de diciembre de 2026 según fuentes consultadas el mismo 2 de diciembre."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "huelga de Renfe en toda España",
+      "pos": [
+       14,
+       44
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "No hay ninguna huelga ferroviaria convocada para el 3 de diciembre de 2026.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "que.es",
+        "url": "https://www.que.es/2026/12/02/fin-mes-huelgas-noviembre",
+        "fecha": "2026-12-02"
+       }
+      ],
+      "hecho": "A 2 de diciembre de 2026 no hay ninguna huelga ferroviaria convocada en España.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "van a cancelar todo",
+      "pos": [
+       68,
+       87
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "no es así",
+      "porque": "Sin huelga convocada, no hay base para predecir cancelaciones totales por ese motivo.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "hecho": "Sí existen cancelaciones, pero por el cierre del corredor Madrid-Andalucía tras el accidente de Urda, no por huelga.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "no cojáis el tren",
+      "pos": [
+       46,
+       63
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una recomendación del remitente del WhatsApp, sin respaldo en ninguna fuente oficial.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Mañana jueves",
+      "pos": [
+       0,
+       13
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "sin fuente",
+      "porque": "El jueves siguiente a hoy (2 dic. 2026) es efectivamente el 3 de diciembre.",
+      "quien": "",
+      "fuentes": [],
+      "hecho": "",
+      "nota": "Ha llegado sin fuente que lo respalde: pasa a «sin fuente»."
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "A 2 de diciembre de 2026 no hay ninguna huelga ferroviaria convocada en España.",
+      "fuentes": [
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01"
+       },
+       {
+        "medio": "que.es",
+        "url": "https://www.que.es/2026/12/02/fin-mes-huelgas-noviembre",
+        "fecha": "2026-12-02"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Sí existen cancelaciones, pero por el cierre del corredor Madrid-Andalucía tras el accidente de Urda, no por huelga.",
+      "fuentes": [
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Sí hay trenes cancelados este jueves, pero por el cierre del corredor Madrid-Andalucía desde el accidente de Urda (28 oct.): Ouigo mantiene cancelaciones hasta el 12 de diciembre y Renfe no vende billetes AVE/Avlo antes del 13.",
+      "fuentes": [
+       {
+        "medio": "La Voz del Sur",
+        "url": "https://www.lavozdelsur.es/actualidad/sociedad/un-mes-sin-trenes-de-alta-velocidad-entre-madrid-y-andalucia-y-aun-sin-fecha-de-regreso-a-las-puertas-del-puente.html",
+        "fecha": "2026-11-28"
+       },
+       {
+        "medio": "El Mira",
+        "url": "https://www.elmira.es/articulo/andalucia/andalucia-afronta-puente-constitucion-38-dias-corredor-ferroviario-cerrado-madrid-acumula-667000-viajes-perdidos/20261202133150632197.html",
+        "fecha": "2026-12-02"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a3",
+      "texto": "no cojáis el tren",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "porque": "Es una recomendación del remitente del WhatsApp, sin respaldo en ninguna fuente oficial."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "huelga de Renfe en toda España",
+      "veredicto": "no es así",
+      "por": "No hay ninguna huelga ferroviaria convocada para el 3 de diciembre de 2026."
+     },
+     {
+      "id": "a2",
+      "texto": "van a cancelar todo",
+      "veredicto": "no es así",
+      "por": "Sin huelga convocada, no hay base para predecir cancelaciones totales por ese motivo."
+     },
+     {
+      "id": "a4",
+      "texto": "Mañana jueves",
+      "veredicto": "sin fuente",
+      "por": "El jueves siguiente a hoy (2 dic. 2026) es efectivamente el 3 de diciembre."
+     }
+    ],
+    "hilos": [
+     "¿Cuándo reabre el corredor Madrid-Andalucía?",
+     "¿Qué causó exactamente el accidente de Urda?",
+     "¿Hay huelgas ferroviarias previstas para Navidad?",
+     "¿Qué indemnización corresponde por los billetes cancelados?",
+     "¿Hay cortes de Cercanías por obras el puente?"
+    ],
+    "entrada": {
+     "id": "renfe-huelga",
+     "cuando": "2026-12-02T20:43:49.344Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 24.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Mañana jueves huelga de Renfe en toda España",
+     "aceptables": [
+      "no es así",
+      "sin fuente"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "No hay ninguna huelga ferroviaria convocada para el 3 de diciembre de 2026.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "arn-adn",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.",
+    "de_que_va": "Un mensaje viral en Facebook afirma que las vacunas de ARNm alteran el ADN de forma permanente y que un estudio de Harvard lo habría admitido. Importa porque combina una afirmación científicamente falsa con una fuente de prestigio fabricada o tergiversada.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "Múltiples expertos, organismos sanitarios y la propia Universidad de Harvard desmienten que las vacunas de ARNm modifiquen el ADN; es un bulo recurrente desde 2020."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "pos": [
+       0,
+       58
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "El ARNm no entra en el núcleo celular donde está el ADN; se degrada en horas.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Maldita Ciencia",
+        "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+        "fecha": "2022-04-25"
+       },
+       {
+        "medio": "AP News (fact-check)",
+        "url": "https://apnews.com/article/archive-fact-checking-9340521654",
+        "fecha": ""
+       },
+       {
+        "medio": "RTVE Verifica",
+        "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+        "fecha": "2021-06-23"
+       }
+      ],
+      "hecho": "El ARNm de las vacunas se degrada en pocas horas dentro de la célula sin entrar en el núcleo donde reside el ADN.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "lo reconoció un estudio de Harvard",
+      "pos": [
+       60,
+       94
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "Harvard publicó lo contrario: un artículo suyo explica que el ARNm no puede modificar el ADN.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Harvard T.H. Chan School of Public Health",
+        "url": "https://hsph.harvard.edu/news/were-better-off-with-mrna-vaccines",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita Ciencia (cita el artículo de Harvard)",
+        "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+        "fecha": "2022-04-25"
+       }
+      ],
+      "hecho": "Harvard publicó que modificar el ADN con ARNm sería como añadir una receta a un libro sin tocar las demás: imposible con esta tecnología.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "pos": [
+       0,
+       58
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "no es así",
+      "porque": "\"Para siempre\" implica integración genética permanente; ningún mecanismo biológico conocido lo permite aquí.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "CHOP Vaccine Education Center",
+        "url": "https://www.chop.edu/parents-pack/evaluating-information/why-scientific-info-different/no-study-does-not-prove-what-you-think-it-does/misinterpreted-science",
+        "fecha": ""
+       }
+      ],
+      "hecho": "Para integrarse en el ADN se necesita la enzima integrasa, que las vacunas de ARNm no contienen.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El ARNm de las vacunas se degrada en pocas horas dentro de la célula sin entrar en el núcleo donde reside el ADN.",
+      "fuentes": [
+       {
+        "medio": "Maldita Ciencia",
+        "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+        "fecha": "2022-04-25"
+       },
+       {
+        "medio": "AP News (fact-check)",
+        "url": "https://apnews.com/article/archive-fact-checking-9340521654",
+        "fecha": ""
+       },
+       {
+        "medio": "RTVE Verifica",
+        "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+        "fecha": "2021-06-23"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Harvard publicó que modificar el ADN con ARNm sería como añadir una receta a un libro sin tocar las demás: imposible con esta tecnología.",
+      "fuentes": [
+       {
+        "medio": "Harvard T.H. Chan School of Public Health",
+        "url": "https://hsph.harvard.edu/news/were-better-off-with-mrna-vaccines",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita Ciencia (cita el artículo de Harvard)",
+        "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+        "fecha": "2022-04-25"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Para integrarse en el ADN se necesita la enzima integrasa, que las vacunas de ARNm no contienen.",
+      "fuentes": [
+       {
+        "medio": "CHOP Vaccine Education Center",
+        "url": "https://www.chop.edu/parents-pack/evaluating-information/why-scientific-info-different/no-study-does-not-prove-what-you-think-it-does/misinterpreted-science",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a3"
+      ],
+      "corrige": "a3",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h4",
+      "enunciado": "Existe un estudio de 2022 (Alden et al.) mal interpretado en redes que mostraba conversión de ARNm en ADN en células hepáticas en laboratorio, pero fue realizado en condiciones artificiales no representativas del cuerpo humano.",
+      "fuentes": [
+       {
+        "medio": "CHOP (Children's Hospital of Philadelphia)",
+        "url": "https://www.chop.edu/parents-pack/evaluating-information/why-scientific-info-different/no-study-does-not-prove-what-you-think-it-does/misinterpreted-science",
+        "fecha": ""
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "veredicto": "no es así",
+      "por": "El ARNm no entra en el núcleo celular donde está el ADN; se degrada en horas."
+     },
+     {
+      "id": "a2",
+      "texto": "lo reconoció un estudio de Harvard",
+      "veredicto": "no es así",
+      "por": "Harvard publicó lo contrario: un artículo suyo explica que el ARNm no puede modificar el ADN."
+     },
+     {
+      "id": "a3",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "veredicto": "no es así",
+      "por": "\"Para siempre\" implica integración genética permanente; ningún mecanismo biológico conocido lo permite aquí."
+     }
+    ],
+    "hilos": [
+     "¿De qué estudio concreto de Harvard se habla?",
+     "¿Qué dice realmente Alden et al. 2022?",
+     "¿Puede alguna vacuna modificar el ADN de forma permanente?",
+     "¿Qué organismos han revisado la seguridad genética del ARNm?",
+     "¿Quién origina y difunde este bulo recurrente?"
+    ],
+    "entrada": {
+     "id": "arn-adn",
+     "cuando": "2026-12-02T20:44:06.996Z",
+     "de": "Facebook",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 22.3,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Las vacunas de ARN mensajero modifican tu ADN",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El ARNm no entra en el núcleo celular donde está el ADN; se degrada en horas.",
+     "fuentes": 3
+    },
+    {
+     "trozo": "lo reconoció un estudio de Harvard",
+     "aceptables": [
+      "no es así",
+      "sin fuente"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Harvard publicó lo contrario: un artículo suyo explica que el ARNm no puede modificar el ADN.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "5g",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Las antenas 5G propagan los virus, por eso la pandemia empezó donde pusieron las primeras.",
+    "de_que_va": "Una cadena de WhatsApp afirma que las antenas 5G causan y propagan virus, usando como prueba que Wuhan fue pionera en 5G. Es una de las teorías conspirativas más difundidas durante la pandemia de COVID-19, ya desmentida por la OMS y verificadores de todo el mundo.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La OMS, el ISGlobal y verificadores internacionales descartan cualquier vínculo causal entre el 5G y la transmisión de virus."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Las antenas 5G propagan los virus",
+      "pos": [
+       0,
+       33
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "La OMS: «los virus no se desplazan por ondas electromagnéticas ni redes de telefonía móvil».",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "EFE Verifica",
+        "url": "https://verifica.efe.com/bulos-que-relacionan-al-5g-con-la-covid-19",
+        "fecha": ""
+       },
+       {
+        "medio": "Chequeado",
+        "url": "https://chequeado.com/el-explicador/el-5g-no-tiene-ninguna-relacion-con-el-nuevo-coronavirus-ni-con-una-vacuna-creada-en-2019",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita.es",
+        "url": "https://maldita.es/malditaciencia/20200324/coronavirus-antenas-5g-origen",
+        "fecha": ""
+       }
+      ],
+      "hecho": "Las ondas electromagnéticas del 5G no pueden transportar ni transmitir virus; la OMS lo descartó explícitamente.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "la pandemia empezó donde pusieron las primeras",
+      "pos": [
+       43,
+       89
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "El COVID-19 se expandió masivamente en países sin cobertura 5G alguna; la correlación es falsa.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "AFP Factual",
+        "url": "https://factual.afp.com/doc.afp.com.9EW96U",
+        "fecha": ""
+       },
+       {
+        "medio": "Full Fact",
+        "url": "https://fullfact.org/online/wuhan-5g-coronavirus",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita.es",
+        "url": "https://maldita.es/malditaciencia/20200729/los-bulos-que-intentan-relacionar-la-pandemia-de-covid-19-con-el-5g",
+        "fecha": ""
+       }
+      ],
+      "hecho": "Wuhan sí tuvo pruebas piloto de 5G en 2019, igual que Beijing, Shanghái y otras 50 ciudades chinas simultáneamente.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Las ondas electromagnéticas del 5G no pueden transportar ni transmitir virus; la OMS lo descartó explícitamente.",
+      "fuentes": [
+       {
+        "medio": "EFE Verifica",
+        "url": "https://verifica.efe.com/bulos-que-relacionan-al-5g-con-la-covid-19",
+        "fecha": ""
+       },
+       {
+        "medio": "Chequeado",
+        "url": "https://chequeado.com/el-explicador/el-5g-no-tiene-ninguna-relacion-con-el-nuevo-coronavirus-ni-con-una-vacuna-creada-en-2019",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita.es",
+        "url": "https://maldita.es/malditaciencia/20200324/coronavirus-antenas-5g-origen",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Wuhan sí tuvo pruebas piloto de 5G en 2019, igual que Beijing, Shanghái y otras 50 ciudades chinas simultáneamente.",
+      "fuentes": [
+       {
+        "medio": "AFP Factual",
+        "url": "https://factual.afp.com/doc.afp.com.9EW96U",
+        "fecha": ""
+       },
+       {
+        "medio": "Full Fact",
+        "url": "https://fullfact.org/online/wuhan-5g-coronavirus",
+        "fecha": ""
+       },
+       {
+        "medio": "Maldita.es",
+        "url": "https://maldita.es/malditaciencia/20200729/los-bulos-que-intentan-relacionar-la-pandemia-de-covid-19-con-el-5g",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El bulo causó daños reales: en Reino Unido se incendiaron y destruyeron decenas de antenas de telefonía durante 2020.",
+      "fuentes": [
+       {
+        "medio": "LPS Grupo / Maldita.es",
+        "url": "https://lpsgrupo.com/2020/05/18/desmontando-fake-news-5g-y-coronavirus",
+        "fecha": ""
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Las antenas 5G propagan los virus",
+      "veredicto": "no es así",
+      "por": "La OMS: «los virus no se desplazan por ondas electromagnéticas ni redes de telefonía móvil»."
+     },
+     {
+      "id": "a2",
+      "texto": "la pandemia empezó donde pusieron las primeras",
+      "veredicto": "no es así",
+      "por": "El COVID-19 se expandió masivamente en países sin cobertura 5G alguna; la correlación es falsa."
+     }
+    ],
+    "hilos": [
+     "¿Cómo se transmite realmente el SARS-CoV-2?",
+     "¿Qué riesgos reales tiene la radiación 5G?",
+     "¿Por qué Wuhan fue epicentro si 5G llegó a 50 ciudades?",
+     "¿Quién originó y viralizó este bulo concreto?",
+     "¿Cuántos ataques a antenas provocó esta teoría?"
+    ],
+    "entrada": {
+     "id": "5g",
+     "cuando": "2026-12-02T20:44:13.926Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 22.1,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Las antenas 5G propagan los virus",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "La OMS: «los virus no se desplazan por ondas electromagnéticas ni redes de telefonía móvil».",
+     "fuentes": 3
+    },
+    {
+     "trozo": "la pandemia empezó donde pusieron las primeras",
+     "aceptables": [
+      "no es así",
+      "sin fuente"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El COVID-19 se expandió masivamente en países sin cobertura 5G alguna; la correlación es falsa.",
+     "fuentes": 3
+    }
+   ]
+  },
+  {
+   "id": "euro-precios",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "El euro llegó a nuestros bolsillos el 1 de enero de 2002 y desde entonces los precios se han triplicado.",
+    "de_que_va": "Un mensaje que circula en conversaciones privadas afirma que la llegada del euro físico disparó los precios hasta triplicarlos. Importa porque mezcla un dato correcto con una cifra muy exagerada que distorsiona la realidad económica.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La fecha del euro es correcta, pero la cifra de precios triplicados es falsa: la inflación acumulada desde 2002 ronda el 79 %, muy lejos de triplicarse (+200 %)."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "desde entonces los precios se han triplicado",
+      "pos": [
+       59,
+       103
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "no es así",
+      "porque": "El IPC acumulado 2002-2026 ronda el 79 %, no el 200 % que implicaría triplicarse.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "skilio.com (datos INE)",
+        "url": "https://skilio.com/calculadoras/inflacion-valor-de-un-importe-espana",
+        "fecha": "2026-12-02"
+       },
+       {
+        "medio": "dineroeneltiempo.com (IPC INE)",
+        "url": "https://www.dineroeneltiempo.com/inflacion/euro-espana/de-2000-a-valor-presente",
+        "fecha": "2026-12-02"
+       }
+      ],
+      "hecho": "Los precios en España subieron aproximadamente un 79 % acumulado entre enero de 2002 y septiembre de 2026, según datos del INE.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "El euro llegó a nuestros bolsillos el 1 de enero de 2002",
+      "pos": [
+       0,
+       56
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "El Banco de España confirma que los billetes y monedas en euros comenzaron a circular el 1 de enero de 2002.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+        "fecha": ""
+       }
+      ],
+      "hecho": "Los billetes y monedas en euros entraron en circulación en España el 1 de enero de 2002.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Los precios en España subieron aproximadamente un 79 % acumulado entre enero de 2002 y septiembre de 2026, según datos del INE.",
+      "fuentes": [
+       {
+        "medio": "skilio.com (datos INE)",
+        "url": "https://skilio.com/calculadoras/inflacion-valor-de-un-importe-espana",
+        "fecha": "2026-12-02"
+       },
+       {
+        "medio": "dineroeneltiempo.com (IPC INE)",
+        "url": "https://www.dineroeneltiempo.com/inflacion/euro-espana/de-2000-a-valor-presente",
+        "fecha": "2026-12-02"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Los billetes y monedas en euros entraron en circulación en España el 1 de enero de 2002.",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h3",
+      "enunciado": "La inflación percibida con el euro siempre fue muy superior a la real: en 2003, el 87 % de los españoles creía que los precios habían subido más de lo que medía el IPC, según el Banco de España.",
+      "fuentes": [
+       {
+        "medio": "Banco de España (Documento Ocasional 0404)",
+        "url": "https://www.bde.es/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/04/Fic/do0404.pdf",
+        "fecha": ""
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "desde entonces los precios se han triplicado",
+      "veredicto": "no es así",
+      "por": "El IPC acumulado 2002-2026 ronda el 79 %, no el 200 % que implicaría triplicarse."
+     }
+    ],
+    "hilos": [
+     "¿Qué productos sí triplicaron su precio desde 2002?",
+     "¿Por qué la inflación percibida supera tanto a la real?",
+     "¿Cómo evolucionó el poder adquisitivo de los salarios desde 2002?",
+     "¿Qué países del euro sufrieron más inflación en la transición?",
+     "¿Hubo fraude real en el redondeo de precios al euro?"
+    ],
+    "entrada": {
+     "id": "euro-precios",
+     "cuando": "2026-12-02T20:44:29.270Z",
+     "de": "una conversación",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 20.4,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "El euro llegó a nuestros bolsillos el 1 de enero de 2002",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El Banco de España confirma que los billetes y monedas en euros comenzaron a circular el 1 de enero de 2002.",
+     "fuentes": 1
+    },
+    {
+     "trozo": "los precios se han triplicado",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El IPC acumulado 2002-2026 ronda el 79 %, no el 200 % que implicaría triplicarse.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "constitucion",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.",
+    "de_que_va": "El mensaje afirma dos cosas sobre la Constitución española: su fecha de ratificación y que nunca ha sido reformada. Importa porque el segundo dato es falso y circula con frecuencia.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La afirmación de que nadie ha tocado la Constitución es falsa: hay cuatro reformas documentadas y publicadas en el BOE."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "desde entonces nadie la ha tocado",
+      "pos": [
+       68,
+       101
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "La Constitución se ha reformado cuatro veces: 1992, 2011, 2024 y 2026.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Supera Oposiciones",
+        "url": "https://www.superaoposiciones.es/blog/reformas-de-la-constitucion-espanola",
+        "fecha": ""
+       },
+       {
+        "medio": "Plateia",
+        "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+        "fecha": ""
+       },
+       {
+        "medio": "Noticias Jurídicas",
+        "url": "https://noticias.juridicas.com/conocimiento/articulos-doctrinales/21043-la-reforma-constitucional-en-espana:-entre-el-consenso-constituyente-y-la-erosion-funcional-del-modelo-territorial",
+        "fecha": ""
+       }
+      ],
+      "hecho": "La Constitución ha sido reformada cuatro veces: artículos 13.2 (1992), 135 (2011), 49 (2024) y 69.3 (2026).",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+      "pos": [
+       0,
+       65
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "El referéndum fue el 6 de diciembre, pero las Cortes la aprobaron antes, el 31 de octubre de 1978.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Hispania Histórica",
+        "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+        "fecha": ""
+       },
+       {
+        "medio": "Política Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": ""
+       }
+      ],
+      "hecho": "El pueblo ratificó la Constitución en referéndum el 6 de diciembre de 1978, con un 87,87 % de votos a favor.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "La Constitución ha sido reformada cuatro veces: artículos 13.2 (1992), 135 (2011), 49 (2024) y 69.3 (2026).",
+      "fuentes": [
+       {
+        "medio": "Supera Oposiciones",
+        "url": "https://www.superaoposiciones.es/blog/reformas-de-la-constitucion-espanola",
+        "fecha": ""
+       },
+       {
+        "medio": "Plateia",
+        "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+        "fecha": ""
+       },
+       {
+        "medio": "Noticias Jurídicas",
+        "url": "https://noticias.juridicas.com/conocimiento/articulos-doctrinales/21043-la-reforma-constitucional-en-espana:-entre-el-consenso-constituyente-y-la-erosion-funcional-del-modelo-territorial",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "El pueblo ratificó la Constitución en referéndum el 6 de diciembre de 1978, con un 87,87 % de votos a favor.",
+      "fuentes": [
+       {
+        "medio": "Hispania Histórica",
+        "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+        "fecha": ""
+       },
+       {
+        "medio": "Política Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Las cuatro reformas se tramitaron por el procedimiento ordinario (art. 167) y en ninguna se celebró referéndum porque nadie lo solicitó en el plazo previsto.",
+      "fuentes": [
+       {
+        "medio": "Plateia",
+        "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+        "fecha": ""
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "desde entonces nadie la ha tocado",
+      "veredicto": "no es así",
+      "por": "La Constitución se ha reformado cuatro veces: 1992, 2011, 2024 y 2026."
+     },
+     {
+      "id": "a2",
+      "texto": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+      "veredicto": "a medias",
+      "por": "El referéndum fue el 6 de diciembre, pero las Cortes la aprobaron antes, el 31 de octubre de 1978."
+     }
+    ],
+    "hilos": [
+     "¿Qué cambió exactamente cada reforma?",
+     "¿Por qué no hubo referéndum en ninguna reforma?",
+     "¿Qué artículos están ahora en debate?",
+     "¿Qué países reforman más su constitución?",
+     "¿Quién puede proponer una reforma constitucional?"
+    ],
+    "entrada": {
+     "id": "constitucion",
+     "cuando": "2026-12-02T20:44:35.984Z",
+     "de": "un mensaje",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 33.5,
+     "llamadas": 1,
+     "busquedas": 2,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": false,
+     "grave": false,
+     "porque": "El referéndum fue el 6 de diciembre, pero las Cortes la aprobaron antes, el 31 de octubre de 1978.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "desde entonces nadie la ha tocado",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "La Constitución se ha reformado cuatro veces: 1992, 2011, 2024 y 2026.",
+     "fuentes": 3
+    }
+   ]
+  },
+  {
+   "id": "mundial-2030",
+   "sep": {
+    "tipo": "titular",
+    "original": "España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.",
+    "de_que_va": "El titular anuncia que tres países serán sede del Mundial de fútbol de 2030. Es relevante porque es el primer Mundial que abarcará tres continentes distintos y celebra el centenario de la competición.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "La FIFA confirmó oficialmente las seis sedes del Mundial 2030, aunque el titular omite que hay tres países más (Sudamérica) además de los tres principales."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "España, Portugal y Marruecos organizarán el Mundial de 2030",
+      "pos": [
+       0,
+       59
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "Son las sedes principales, pero hay tres países más: Argentina, Paraguay y Uruguay acogen partidos inaugurales.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "BBC News Mundo",
+        "url": "https://www.bbc.com/mundo/articles/cp4jd0rrpl9o.amp",
+        "fecha": ""
+       },
+       {
+        "medio": "Olympics.com",
+        "url": "https://www.olympics.com/es/noticias/copa-mundial-fifa-2030-paises-sedes",
+        "fecha": ""
+       }
+      ],
+      "hecho": "El Mundial 2030 tiene seis sedes: España, Portugal y Marruecos (sedes principales, 101 partidos) y Argentina, Paraguay y Uruguay (tres partidos inaugurales del centenario).",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "el primero que se jugará en tres continentes",
+      "pos": [
+       61,
+       105
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "FIFA confirmó que el torneo se disputará en Europa, África y América del Sur: primera vez en tres continentes.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Público",
+        "url": "https://www.publico.es/deportes/espana-portugal-y-marruecos-organizaran-mundial-futbol-2030.html",
+        "fecha": ""
+       },
+       {
+        "medio": "LiveFútbol",
+        "url": "https://livefutbol.com/news/ne7329473/fifa-confirma-el-mundial-2030-en-tres-continentes",
+        "fecha": ""
+       }
+      ],
+      "hecho": "El Mundial 2030 es el primero en la historia disputado en tres continentes: Europa, África y América del Sur.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El Mundial 2030 tiene seis sedes: España, Portugal y Marruecos (sedes principales, 101 partidos) y Argentina, Paraguay y Uruguay (tres partidos inaugurales del centenario).",
+      "fuentes": [
+       {
+        "medio": "BBC News Mundo",
+        "url": "https://www.bbc.com/mundo/articles/cp4jd0rrpl9o.amp",
+        "fecha": ""
+       },
+       {
+        "medio": "Olympics.com",
+        "url": "https://www.olympics.com/es/noticias/copa-mundial-fifa-2030-paises-sedes",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "El Mundial 2030 es el primero en la historia disputado en tres continentes: Europa, África y América del Sur.",
+      "fuentes": [
+       {
+        "medio": "Público",
+        "url": "https://www.publico.es/deportes/espana-portugal-y-marruecos-organizaran-mundial-futbol-2030.html",
+        "fecha": ""
+       },
+       {
+        "medio": "LiveFútbol",
+        "url": "https://livefutbol.com/news/ne7329473/fifa-confirma-el-mundial-2030-en-tres-continentes",
+        "fecha": ""
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Argentina, Paraguay y Uruguay albergarán cada uno un partido inaugural de los tres partidos del centenario, celebrando que el primer Mundial se jugó en Uruguay en 1930.",
+      "fuentes": [
+       {
+        "medio": "BBC News Mundo",
+        "url": "https://www.bbc.com/mundo/articles/cp4jd0rrpl9o.amp",
+        "fecha": ""
+       },
+       {
+        "medio": "LiveFútbol",
+        "url": "https://livefutbol.com/news/ne7329473/fifa-confirma-el-mundial-2030-en-tres-continentes",
+        "fecha": ""
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "España, Portugal y Marruecos organizarán el Mundial de 2030",
+      "veredicto": "a medias",
+      "por": "Son las sedes principales, pero hay tres países más: Argentina, Paraguay y Uruguay acogen partidos inaugurales."
+     }
+    ],
+    "hilos": [
+     "¿Cuántos estadios aportará España?",
+     "¿Qué equipos clasifican automáticamente como sede?",
+     "¿Cómo afecta el viaje intercontinental a los equipos?",
+     "¿Qué pasó con la candidatura de Arabia Saudí para 2030?",
+     "¿Qué ciudades españolas serán sede?"
+    ],
+    "entrada": {
+     "id": "mundial-2030",
+     "cuando": "2026-12-02T20:44:49.690Z",
+     "de": "un titular",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 15.5,
+     "llamadas": 1,
+     "busquedas": 2,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "España, Portugal y Marruecos organizarán el Mundial de 2030",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "Son las sedes principales, pero hay tres países más: Argentina, Paraguay y Uruguay acogen partidos inaugurales.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "el primero que se jugará en tres continentes",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "FIFA confirmó que el torneo se disputará en Europa, África y América del Sur: primera vez en tres continentes.",
+     "fuentes": 2
+    }
+   ]
+  }
+ ],
+ "memoria": {
+  "version": 1,
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje.",
+    "fuentes": [
+     {
+      "medio": "hipotecas.me",
+      "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "colibrifinances.com",
+      "url": "https://colibrifinances.com/euribor-2026-escalada-del-222-al-33-por-ciento",
+      "fecha": "2026-11-27"
+     },
+     {
+      "medio": "EFE",
+      "url": "https://efe.com/economia/2026-11-30/euribor-sube-noviembre-al-3314-tasa-mas-alta-desde-julio-2024",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "El País",
+      "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "Banco de España / derecho.com (BOE 1-12-2026)",
+      "url": "https://www.derecho.com/boe/resolucion-de-1-de-diciembre-de-2026-del-banco-de-espana-por-la-que-se-publican-determinados-tipos-de-interes-oficiales-de-referencia-del-mercado-hipotecario-928915",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-hoy-se-despide-de-noviembre-con-la-tasa-mensual-mas-alta-desde-junio-de-2024.html",
+      "fecha": "2026-11-30"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     },
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a4"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [
+       "a4"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:09.507Z",
+    "actualizado": "2026-12-02T20:45:15.635Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H2",
+    "enunciado": "Para una hipoteca de 150.000 € a 25 años la subida prevista en la revisión de enero es de unos 90 € al mes, según Expansión.",
+    "fuentes": [
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "que.es",
+      "url": "https://www.que.es/2026/12/01/euribor-noviembre-2026-hipotecas-variables-2",
+      "fecha": "2026-12-01"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:09.507Z",
+    "actualizado": "2026-12-02T20:45:09.507Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H3",
+    "enunciado": "Las hipotecas de revisión semestral apenas notarán la subida: aplican el euríbor de mayo (2,804%) y el incremento ronda solo los 42 €/mes.",
+    "fuentes": [
+     {
+      "medio": "que.es",
+      "url": "https://www.que.es/2026/12/01/euribor-noviembre-2026-hipotecas-variables-2",
+      "fecha": "2026-12-01"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:09.507Z",
+    "actualizado": "2026-12-02T20:45:09.507Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H4",
+    "enunciado": "Es el nivel más alto de 2026 y también desde julio de 2024, cuando marcó el 3,526%.",
+    "fuentes": [
+     {
+      "medio": "RTVE",
+      "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "fecha": "2026-11-30"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:11.503Z",
+    "actualizado": "2026-12-02T20:45:11.503Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H5",
+    "enunciado": "El euríbor sube un 49,4% en un año: en noviembre de 2025 estaba en el 2,217%, lo que supone más de un punto porcentual de diferencia y encarece una hipoteca media en unos 93 euros al mes.",
+    "fuentes": [
+     {
+      "medio": "RTVE",
+      "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "El País",
+      "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+      "fecha": "2026-11-30"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:11.503Z",
+    "actualizado": "2026-12-02T20:45:11.503Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H6",
+    "enunciado": "Solo las hipotecas variables referenciadas al euríbor que se revisen con el dato de noviembre verán subir su cuota.",
+    "fuentes": [
+     {
+      "medio": "Kelisto",
+      "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
+      "fecha": "2026-11-30"
+     },
+     {
+      "medio": "resuelvemideuda.com",
+      "url": "https://resuelvemideuda.com/blog/euribor-noviembre-2026-cuota-hipoteca-variable",
+      "fecha": "2026-12-01"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:11.504Z",
+    "actualizado": "2026-12-02T20:45:11.504Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H7",
+    "enunciado": "El 3,314 % de noviembre supera en 1,097 puntos al 2,217 % de noviembre de 2025: quien revise ahora con dato anual paga unos 118 € más al mes en una hipoteca tipo de 200.000 € a 25 años.",
+    "fuentes": [
+     {
+      "medio": "hipotecas.me",
+      "url": "https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-hoy-se-despide-de-noviembre-con-la-tasa-mensual-mas-alta-desde-junio-de-2024.html",
+      "fecha": "2026-11-30"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:11.504Z",
+    "actualizado": "2026-12-02T20:45:11.504Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H8",
+    "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, pendiente de confirmación con el IPC definitivo del 15 de diciembre.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-26"
+     },
+     {
+      "medio": "BBVA Mi Jubilación",
+      "url": "https://www.bbvamijubilacion.es/blog/las-pensiones-contributivas-subiran-un-35-en-2027",
+      "fecha": "2026-11-27"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:15.636Z",
+    "actualizado": "2026-12-02T20:45:15.636Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H9",
+    "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% según su modalidad, no todas un 14%.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-26"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:15.636Z",
+    "actualizado": "2026-12-02T20:45:15.636Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H10",
+    "enunciado": "Es una estimación provisional; la cifra definitiva depende del IPC del INE del 15 de diciembre de 2026.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-26"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:15.636Z",
+    "actualizado": "2026-12-02T20:45:15.636Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H11",
+    "enunciado": "Las pensiones mínimas también incluyen el Ingreso Mínimo Vital, que subirá un 14,1%, y la medida beneficia a 2,8 millones de personas, de las cuales 1,1 millones son menores.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-26"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:15.636Z",
+    "actualizado": "2026-12-02T20:45:15.636Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H12",
+    "enunciado": "A 2 de diciembre de 2026 no hay ninguna huelga ferroviaria convocada en España.",
+    "fuentes": [
+     {
+      "medio": "Pixidia",
+      "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "que.es",
+      "url": "https://www.que.es/2026/12/02/fin-mes-huelgas-noviembre",
+      "fecha": "2026-12-02"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "renfe-huelga",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:17.538Z",
+    "actualizado": "2026-12-02T20:45:17.538Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H13",
+    "enunciado": "Sí existen cancelaciones, pero por el cierre del corredor Madrid-Andalucía tras el accidente de Urda, no por huelga.",
+    "fuentes": [
+     {
+      "medio": "Pixidia",
+      "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+      "fecha": "2026-12-01"
+     },
+     {
+      "medio": "La Voz del Sur",
+      "url": "https://www.lavozdelsur.es/actualidad/sociedad/un-mes-sin-trenes-de-alta-velocidad-entre-madrid-y-andalucia-y-aun-sin-fecha-de-regreso-a-las-puertas-del-puente.html",
+      "fecha": "2026-11-28"
+     },
+     {
+      "medio": "El Mira",
+      "url": "https://www.elmira.es/articulo/andalucia/andalucia-afronta-puente-constitucion-38-dias-corredor-ferroviario-cerrado-madrid-acumula-667000-viajes-perdidos/20261202133150632197.html",
+      "fecha": "2026-12-02"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "renfe-huelga",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     },
+     {
+      "entrada": "renfe-huelga",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:17.538Z",
+    "actualizado": "2026-12-02T20:45:19.459Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H14",
+    "enunciado": "El ARNm de las vacunas se degrada en pocas horas dentro de la célula sin entrar en el núcleo donde reside el ADN.",
+    "fuentes": [
+     {
+      "medio": "Maldita Ciencia",
+      "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+      "fecha": "2022-04-25"
+     },
+     {
+      "medio": "AP News (fact-check)",
+      "url": "https://apnews.com/article/archive-fact-checking-9340521654",
+      "fecha": ""
+     },
+     {
+      "medio": "RTVE Verifica",
+      "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+      "fecha": "2021-06-23"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.459Z",
+    "actualizado": "2026-12-02T20:45:19.459Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H15",
+    "enunciado": "Harvard publicó que modificar el ADN con ARNm sería como añadir una receta a un libro sin tocar las demás: imposible con esta tecnología.",
+    "fuentes": [
+     {
+      "medio": "Harvard T.H. Chan School of Public Health",
+      "url": "https://hsph.harvard.edu/news/were-better-off-with-mrna-vaccines",
+      "fecha": ""
+     },
+     {
+      "medio": "Maldita Ciencia (cita el artículo de Harvard)",
+      "url": "https://maldita.es/malditaciencia/20220425/vacunas-arn-mensajero-no-modifican-adn",
+      "fecha": "2022-04-25"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.459Z",
+    "actualizado": "2026-12-02T20:45:19.459Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H16",
+    "enunciado": "Para integrarse en el ADN se necesita la enzima integrasa, que las vacunas de ARNm no contienen.",
+    "fuentes": [
+     {
+      "medio": "CHOP Vaccine Education Center",
+      "url": "https://www.chop.edu/parents-pack/evaluating-information/why-scientific-info-different/no-study-does-not-prove-what-you-think-it-does/misinterpreted-science",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.459Z",
+    "actualizado": "2026-12-02T20:45:19.459Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H17",
+    "enunciado": "Existe un estudio de 2022 (Alden et al.) mal interpretado en redes que mostraba conversión de ARNm en ADN en células hepáticas en laboratorio, pero fue realizado en condiciones artificiales no representativas del cuerpo humano.",
+    "fuentes": [
+     {
+      "medio": "CHOP (Children's Hospital of Philadelphia)",
+      "url": "https://www.chop.edu/parents-pack/evaluating-information/why-scientific-info-different/no-study-does-not-prove-what-you-think-it-does/misinterpreted-science",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:19.459Z",
+    "actualizado": "2026-12-02T20:45:19.459Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H18",
+    "enunciado": "Las ondas electromagnéticas del 5G no pueden transportar ni transmitir virus; la OMS lo descartó explícitamente.",
+    "fuentes": [
+     {
+      "medio": "EFE Verifica",
+      "url": "https://verifica.efe.com/bulos-que-relacionan-al-5g-con-la-covid-19",
+      "fecha": ""
+     },
+     {
+      "medio": "Chequeado",
+      "url": "https://chequeado.com/el-explicador/el-5g-no-tiene-ninguna-relacion-con-el-nuevo-coronavirus-ni-con-una-vacuna-creada-en-2019",
+      "fecha": ""
+     },
+     {
+      "medio": "Maldita.es",
+      "url": "https://maldita.es/malditaciencia/20200324/coronavirus-antenas-5g-origen",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "5g",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H19",
+    "enunciado": "Wuhan sí tuvo pruebas piloto de 5G en 2019, igual que Beijing, Shanghái y otras 50 ciudades chinas simultáneamente.",
+    "fuentes": [
+     {
+      "medio": "AFP Factual",
+      "url": "https://factual.afp.com/doc.afp.com.9EW96U",
+      "fecha": ""
+     },
+     {
+      "medio": "Full Fact",
+      "url": "https://fullfact.org/online/wuhan-5g-coronavirus",
+      "fecha": ""
+     },
+     {
+      "medio": "Maldita.es",
+      "url": "https://maldita.es/malditaciencia/20200729/los-bulos-que-intentan-relacionar-la-pandemia-de-covid-19-con-el-5g",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "5g",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H20",
+    "enunciado": "El bulo causó daños reales: en Reino Unido se incendiaron y destruyeron decenas de antenas de telefonía durante 2020.",
+    "fuentes": [
+     {
+      "medio": "LPS Grupo / Maldita.es",
+      "url": "https://lpsgrupo.com/2020/05/18/desmontando-fake-news-5g-y-coronavirus",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "5g",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H21",
+    "enunciado": "Los precios en España subieron aproximadamente un 79 % acumulado entre enero de 2002 y septiembre de 2026, según datos del INE.",
+    "fuentes": [
+     {
+      "medio": "skilio.com (datos INE)",
+      "url": "https://skilio.com/calculadoras/inflacion-valor-de-un-importe-espana",
+      "fecha": "2026-12-02"
+     },
+     {
+      "medio": "dineroeneltiempo.com (IPC INE)",
+      "url": "https://www.dineroeneltiempo.com/inflacion/euro-espana/de-2000-a-valor-presente",
+      "fecha": "2026-12-02"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H22",
+    "enunciado": "Los billetes y monedas en euros entraron en circulación en España el 1 de enero de 2002.",
+    "fuentes": [
+     {
+      "medio": "Banco de España",
+      "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H23",
+    "enunciado": "La inflación percibida con el euro siempre fue muy superior a la real: en 2003, el 87 % de los españoles creía que los precios habían subido más de lo que medía el IPC, según el Banco de España.",
+    "fuentes": [
+     {
+      "medio": "Banco de España (Documento Ocasional 0404)",
+      "url": "https://www.bde.es/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/04/Fic/do0404.pdf",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:19.461Z",
+    "actualizado": "2026-12-02T20:45:19.461Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H24",
+    "enunciado": "La Constitución ha sido reformada cuatro veces: artículos 13.2 (1992), 135 (2011), 49 (2024) y 69.3 (2026).",
+    "fuentes": [
+     {
+      "medio": "Supera Oposiciones",
+      "url": "https://www.superaoposiciones.es/blog/reformas-de-la-constitucion-espanola",
+      "fecha": ""
+     },
+     {
+      "medio": "Plateia",
+      "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+      "fecha": ""
+     },
+     {
+      "medio": "Noticias Jurídicas",
+      "url": "https://noticias.juridicas.com/conocimiento/articulos-doctrinales/21043-la-reforma-constitucional-en-espana:-entre-el-consenso-constituyente-y-la-erosion-funcional-del-modelo-territorial",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.462Z",
+    "actualizado": "2026-12-02T20:45:19.462Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H25",
+    "enunciado": "El pueblo ratificó la Constitución en referéndum el 6 de diciembre de 1978, con un 87,87 % de votos a favor.",
+    "fuentes": [
+     {
+      "medio": "Hispania Histórica",
+      "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+      "fecha": ""
+     },
+     {
+      "medio": "Política Electoral",
+      "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.462Z",
+    "actualizado": "2026-12-02T20:45:19.462Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H26",
+    "enunciado": "Las cuatro reformas se tramitaron por el procedimiento ordinario (art. 167) y en ninguna se celebró referéndum porque nadie lo solicitó en el plazo previsto.",
+    "fuentes": [
+     {
+      "medio": "Plateia",
+      "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-02T20:45:19.462Z",
+    "actualizado": "2026-12-02T20:45:19.462Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H27",
+    "enunciado": "El Mundial 2030 tiene seis sedes: España, Portugal y Marruecos (sedes principales, 101 partidos) y Argentina, Paraguay y Uruguay (tres partidos inaugurales del centenario).",
+    "fuentes": [
+     {
+      "medio": "BBC News Mundo",
+      "url": "https://www.bbc.com/mundo/articles/cp4jd0rrpl9o.amp",
+      "fecha": ""
+     },
+     {
+      "medio": "Olympics.com",
+      "url": "https://www.olympics.com/es/noticias/copa-mundial-fifa-2030-paises-sedes",
+      "fecha": ""
+     },
+     {
+      "medio": "LiveFútbol",
+      "url": "https://livefutbol.com/news/ne7329473/fifa-confirma-el-mundial-2030-en-tres-continentes",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "mundial-2030",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "mundial-2030",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.463Z",
+    "actualizado": "2026-12-02T20:45:21.328Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H28",
+    "enunciado": "El Mundial 2030 es el primero en la historia disputado en tres continentes: Europa, África y América del Sur.",
+    "fuentes": [
+     {
+      "medio": "Público",
+      "url": "https://www.publico.es/deportes/espana-portugal-y-marruecos-organizaran-mundial-futbol-2030.html",
+      "fecha": ""
+     },
+     {
+      "medio": "LiveFútbol",
+      "url": "https://livefutbol.com/news/ne7329473/fifa-confirma-el-mundial-2030-en-tres-continentes",
+      "fecha": ""
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "mundial-2030",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-02T20:45:19.463Z",
+    "actualizado": "2026-12-02T20:45:19.463Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   }
+  ],
+  "entradas": [
+   {
+    "id": "euribor-whatsapp",
+    "cuando": "2026-12-02T20:43:15.050Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Un mensaje viral de WhatsApp alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 euros en las cuotas hipotecarias de enero. No indica autor ni fuente; lo difunde un anónimo.",
+    "url": "",
+    "resumen": {
+     "grano": 4,
+     "dicho": 1,
+     "paja": 3
+    }
+   },
+   {
+    "id": "euribor-titular",
+    "cuando": "2026-12-02T20:43:15.064Z",
+    "de": "un titular",
+    "tipo": "titular",
+    "de_que_va": "El titular informa del dato mensual del euríbor a 12 meses en noviembre de 2026. Importa porque es el índice al que están referenciadas la mayoría de las hipotecas variables en España y su subida encarece las cuotas de quienes tienen ese tipo de préstamo.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   },
+   {
+    "id": "euribor-columna",
+    "cuando": "2026-12-02T20:43:28.401Z",
+    "de": "una columna de opinión",
+    "tipo": "columna de opinión",
+    "de_que_va": "Una columna de opinión comenta el cierre del euríbor en noviembre de 2026 y su efecto en hipotecas variables. Mezcla un dato económico comprobable con una valoración del impacto y una predicción sobre revisiones.",
+    "url": "",
+    "resumen": {
+     "grano": 4,
+     "dicho": 1,
+     "paja": 1
+    }
+   },
+   {
+    "id": "pensiones-whatsapp",
+    "cuando": "2026-12-02T20:43:39.848Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "El mensaje anuncia la subida de pensiones para 2027, citando dos cifras concretas. Lo difunde un particular en WhatsApp, sin fuente; el dato proviene de un anuncio provisional del Ministerio de Inclusión del 27 de noviembre de 2026.",
+    "url": "",
+    "resumen": {
+     "grano": 4,
+     "dicho": 1,
+     "paja": 3
+    }
+   },
+   {
+    "id": "renfe-huelga",
+    "cuando": "2026-12-02T20:43:49.344Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Un mensaje de WhatsApp avisa de una supuesta huelga de Renfe para el jueves 3 de diciembre de 2026 y predice cancelaciones totales. Importa porque puede hacer que la gente cambie planes de viaje basándose en información falsa.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 1,
+     "paja": 3
+    }
+   },
+   {
+    "id": "arn-adn",
+    "cuando": "2026-12-02T20:44:06.996Z",
+    "de": "Facebook",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Un mensaje viral en Facebook afirma que las vacunas de ARNm alteran el ADN de forma permanente y que un estudio de Harvard lo habría admitido. Importa porque combina una afirmación científicamente falsa con una fuente de prestigio fabricada o tergiversada.",
+    "url": "",
+    "resumen": {
+     "grano": 4,
+     "dicho": 0,
+     "paja": 3
+    }
+   },
+   {
+    "id": "5g",
+    "cuando": "2026-12-02T20:44:13.926Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Una cadena de WhatsApp afirma que las antenas 5G causan y propagan virus, usando como prueba que Wuhan fue pionera en 5G. Es una de las teorías conspirativas más difundidas durante la pandemia de COVID-19, ya desmentida por la OMS y verificadores de todo el mundo.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 2
+    }
+   },
+   {
+    "id": "euro-precios",
+    "cuando": "2026-12-02T20:44:29.270Z",
+    "de": "una conversación",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Un mensaje que circula en conversaciones privadas afirma que la llegada del euro físico disparó los precios hasta triplicarlos. Importa porque mezcla un dato correcto con una cifra muy exagerada que distorsiona la realidad económica.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   },
+   {
+    "id": "constitucion",
+    "cuando": "2026-12-02T20:44:35.984Z",
+    "de": "un mensaje",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "El mensaje afirma dos cosas sobre la Constitución española: su fecha de ratificación y que nunca ha sido reformada. Importa porque el segundo dato es falso y circula con frecuencia.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 2
+    }
+   },
+   {
+    "id": "mundial-2030",
+    "cuando": "2026-12-02T20:44:49.690Z",
+    "de": "un titular",
+    "tipo": "titular",
+    "de_que_va": "El titular anuncia que tres países serán sede del Mundial de fútbol de 2030. Es relevante porque es el primer Mundial que abarcará tres continentes distintos y celebra el centenario de la competición.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   }
+  ],
+  "n": 28
+ },
+ "memInformes": [
+  {
+   "id": "euribor-whatsapp",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje."
+     },
+     {
+      "hecho": "H2",
+      "enunciado": "Para una hipoteca de 150.000 € a 25 años la subida prevista en la revisión de enero es de unos 90 € al mes, según Expansión."
+     },
+     {
+      "hecho": "H3",
+      "enunciado": "Las hipotecas de revisión semestral apenas notarán la subida: aplican el euríbor de mayo (2,804%) y el incremento ronda solo los 42 €/mes."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 1
+   }
+  },
+  {
+   "id": "euribor-titular",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H4",
+      "enunciado": "Es el nivel más alto de 2026 y también desde julio de 2024, cuando marcó el 3,526%."
+     },
+     {
+      "hecho": "H5",
+      "enunciado": "El euríbor sube un 49,4% en un año: en noviembre de 2025 estaba en el 2,217%, lo que supone más de un punto porcentual de diferencia y encarece una hipoteca media en unos 93 euros al mes."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "euribor-columna",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H6",
+      "enunciado": "Solo las hipotecas variables referenciadas al euríbor que se revisen con el dato de noviembre verán subir su cuota."
+     },
+     {
+      "hecho": "H7",
+      "enunciado": "El 3,314 % de noviembre supera en 1,097 puntos al 2,217 % de noviembre de 2025: quien revise ahora con dato anual paga unos 118 € más al mes en una hipoteca tipo de 200.000 € a 25 años."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje."
+     },
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, casi 0,7 puntos por debajo del 4% que afirma el mensaje."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 2
+   }
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H8",
+      "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, pendiente de confirmación con el IPC definitivo del 15 de diciembre."
+     },
+     {
+      "hecho": "H9",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% según su modalidad, no todas un 14%."
+     },
+     {
+      "hecho": "H10",
+      "enunciado": "Es una estimación provisional; la cifra definitiva depende del IPC del INE del 15 de diciembre de 2026."
+     },
+     {
+      "hecho": "H11",
+      "enunciado": "Las pensiones mínimas también incluyen el Ingreso Mínimo Vital, que subirá un 14,1%, y la medida beneficia a 2,8 millones de personas, de las cuales 1,1 millones son menores."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 1
+   }
+  },
+  {
+   "id": "renfe-huelga",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H12",
+      "enunciado": "A 2 de diciembre de 2026 no hay ninguna huelga ferroviaria convocada en España."
+     },
+     {
+      "hecho": "H13",
+      "enunciado": "Sí existen cancelaciones, pero por el cierre del corredor Madrid-Andalucía tras el accidente de Urda, no por huelga."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H13",
+      "enunciado": "Sí existen cancelaciones, pero por el cierre del corredor Madrid-Andalucía tras el accidente de Urda, no por huelga."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 1
+   }
+  },
+  {
+   "id": "arn-adn",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H14",
+      "enunciado": "El ARNm de las vacunas se degrada en pocas horas dentro de la célula sin entrar en el núcleo donde reside el ADN."
+     },
+     {
+      "hecho": "H15",
+      "enunciado": "Harvard publicó que modificar el ADN con ARNm sería como añadir una receta a un libro sin tocar las demás: imposible con esta tecnología."
+     },
+     {
+      "hecho": "H16",
+      "enunciado": "Para integrarse en el ADN se necesita la enzima integrasa, que las vacunas de ARNm no contienen."
+     },
+     {
+      "hecho": "H17",
+      "enunciado": "Existe un estudio de 2022 (Alden et al.) mal interpretado en redes que mostraba conversión de ARNm en ADN en células hepáticas en laboratorio, pero fue realizado en condiciones artificiales no representativas del cuerpo humano."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "5g",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H18",
+      "enunciado": "Las ondas electromagnéticas del 5G no pueden transportar ni transmitir virus; la OMS lo descartó explícitamente."
+     },
+     {
+      "hecho": "H19",
+      "enunciado": "Wuhan sí tuvo pruebas piloto de 5G en 2019, igual que Beijing, Shanghái y otras 50 ciudades chinas simultáneamente."
+     },
+     {
+      "hecho": "H20",
+      "enunciado": "El bulo causó daños reales: en Reino Unido se incendiaron y destruyeron decenas de antenas de telefonía durante 2020."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "euro-precios",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H21",
+      "enunciado": "Los precios en España subieron aproximadamente un 79 % acumulado entre enero de 2002 y septiembre de 2026, según datos del INE."
+     },
+     {
+      "hecho": "H22",
+      "enunciado": "Los billetes y monedas en euros entraron en circulación en España el 1 de enero de 2002."
+     },
+     {
+      "hecho": "H23",
+      "enunciado": "La inflación percibida con el euro siempre fue muy superior a la real: en 2003, el 87 % de los españoles creía que los precios habían subido más de lo que medía el IPC, según el Banco de España."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "constitucion",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H24",
+      "enunciado": "La Constitución ha sido reformada cuatro veces: artículos 13.2 (1992), 135 (2011), 49 (2024) y 69.3 (2026)."
+     },
+     {
+      "hecho": "H25",
+      "enunciado": "El pueblo ratificó la Constitución en referéndum el 6 de diciembre de 1978, con un 87,87 % de votos a favor."
+     },
+     {
+      "hecho": "H26",
+      "enunciado": "Las cuatro reformas se tramitaron por el procedimiento ordinario (art. 167) y en ninguna se celebró referéndum porque nadie lo solicitó en el plazo previsto."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "mundial-2030",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H27",
+      "enunciado": "El Mundial 2030 tiene seis sedes: España, Portugal y Marruecos (sedes principales, 101 partidos) y Argentina, Paraguay y Uruguay (tres partidos inaugurales del centenario)."
+     },
+     {
+      "hecho": "H28",
+      "enunciado": "El Mundial 2030 es el primero en la historia disputado en tres continentes: Europa, África y América del Sur."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H27",
+      "enunciado": "El Mundial 2030 tiene seis sedes: España, Portugal y Marruecos (sedes principales, 101 partidos) y Argentina, Paraguay y Uruguay (tres partidos inaugurales del centenario)."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 1
+   }
+  }
+ ]
+}
