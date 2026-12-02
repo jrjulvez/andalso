@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>and also · ¿y esto a mí qué me hace?</title>
+<link rel="icon" href="../../marca/aplicaciones/favicon-32.png">
+<link rel="stylesheet" href="../../andalso.css">
+<style>
+/* and also · FASE 1 (docs/FASES.md): una noticia o una duda → en segundos, cómo te afecta, en claro y con fuentes. Nada más. */
+:root{--fondo:#0B0D12;--blanco:#F2EEE6;--gris:#8A8F99;--gris2:#5B606B;--borde:rgba(255,255,255,.1);--luz:#8FD1A0;--ambar:#F2B544;--ui:'Instrument Sans',system-ui,sans-serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--blanco);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.hoja{max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 80px}
+.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.logo{font:400 21px 'Gloock',serif;color:var(--blanco);text-decoration:none;display:inline-flex;align-items:center}
+.logo i{font:italic 560 21px var(--leer)}.logo b{display:inline-block;width:2px;height:1.02em;background:var(--luz);margin:0 .15em;transform:translateY(.12em)}
+.cab button{border:0;background:none;color:var(--gris);font:500 13px var(--ui)}
+h1{font:650 clamp(34px,6vw,52px)/1.02 var(--ui);letter-spacing:-.035em;margin:0 0 12px}
+.intro{font:400 18px/1.5 var(--leer);color:#B9B4AA;margin:0 0 26px;max-width:46ch}
+form{display:flex;gap:6px;border-radius:16px;padding:6px;background:#14161C;border:1px solid rgba(255,255,255,.16)}
+form:focus-within{border-color:rgba(143,209,160,.6)}
+textarea{flex:1;min-width:0;border:0;background:none;color:var(--blanco);padding:12px;font:400 17px/1.4 var(--ui);resize:none;height:52px;max-height:180px}
+textarea:focus{outline:none}textarea::placeholder{color:var(--gris2)}
+form button{flex:none;border:0;border-radius:11px;background:var(--blanco);color:var(--fondo);padding:0 20px;font:600 15px var(--ui)}
+form button:disabled{opacity:.35}
+.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ejemplos button{border:1px solid var(--borde);background:none;border-radius:99px;padding:8px 13px;font:500 14px var(--ui);color:#CFCAC0}
+.ejemplos button:hover{border-color:var(--luz);color:var(--blanco)}
+/* respuesta */
+.resp{margin-top:44px;padding-top:28px;border-top:1px solid var(--borde)}
+.resp .q{font:400 12.5px var(--dato);color:var(--gris);margin:0 0 14px}
+.resp h2{font:650 clamp(26px,4.2vw,36px)/1.12 var(--ui);letter-spacing:-.025em;margin:0 0 20px}
+.dato{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+.dato b{font:650 clamp(44px,8vw,68px)/1 var(--ui);letter-spacing:-.04em;color:var(--luz)}
+.dato span{font:500 16px/1.35 var(--ui);color:#CFCAC0;max-width:28ch}
+.claro{font:400 20px/1.55 var(--leer);margin:0 0 22px;color:#ECE7DE}
+.corrige{font:500 15px/1.45 var(--ui);background:rgba(242,181,68,.1);border-left:3px solid var(--ambar);padding:10px 14px;margin:0 0 20px;border-radius:0 8px 8px 0}
+.resp h3{font:500 11px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin:24px 0 10px}
+.resp ul{margin:0;padding:0;list-style:none}
+.resp li{font:400 17px/1.5 var(--leer);padding:8px 0 8px 22px;position:relative;border-top:1px solid rgba(255,255,255,.06)}
+.resp li::before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--luz)}
+.resp li.dep::before{background:var(--ambar)}
+.tucaso{display:flex;flex-direction:column;gap:6px}
+.tucaso button{text-align:left;border:1px solid var(--borde);background:rgba(255,255,255,.03);border-radius:12px;padding:11px 14px;font:500 15px/1.35 var(--ui)}
+.tucaso button:hover{border-color:var(--luz)}
+.tucaso button::before{content:"→  ";color:var(--luz)}
+.fuentes{display:flex;flex-wrap:wrap;gap:6px}
+.fuentes a{font:500 12.5px var(--dato);color:var(--gris);text-decoration:none;border:1px solid var(--borde);border-radius:99px;padding:5px 10px}
+.fuentes a:hover{color:var(--blanco)}
+.estado{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--dato);color:var(--gris);margin-top:22px}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--gris2)}
+.estado.vivo i{background:var(--ambar);animation:latido 1.2s infinite}
+.estado.ok{color:var(--luz)}.estado.ok i{background:var(--luz)}
+@keyframes latido{50%{opacity:.3}}
+.cargando{margin-top:44px;padding-top:28px;border-top:1px solid var(--borde)}
+.cargando p{font:500 16px var(--ui);color:#CFCAC0;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.cargando p i{width:9px;height:9px;border-radius:50%;background:var(--luz);animation:latido 1.1s infinite}
+.cargando small{font:400 12px var(--dato);color:var(--gris)}
+.barra{height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-top:14px}
+.barra b{display:block;height:100%;width:0;background:var(--luz);transition:width .9s linear}
+.anteriores{margin-top:60px}
+.anteriores h3{font:500 11px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin:0 0 8px}
+.anteriores button{display:block;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.06);background:none;padding:11px 0;font:500 15px/1.35 var(--ui);color:#CFCAC0}
+.anteriores button small{display:block;font:400 11.5px var(--dato);color:var(--gris2);margin-top:2px}
+.aviso{font:500 15px/1.45 var(--ui);color:#F5C9BC;margin-top:20px}
+.aviso a{color:var(--luz)}
+/* entrar */
+.panel{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(5,6,9,.7);padding:16px}
+.panel.on{display:flex}
+.panel form{flex-direction:column;width:min(380px,100%);padding:22px;gap:10px;background:#14161C}
+.panel h2{font:650 22px var(--ui);margin:0}
+.panel p{font:400 14px/1.45 var(--ui);color:var(--gris);margin:0}
+.panel input{border:1px solid var(--borde);border-radius:10px;background:rgba(0,0,0,.3);color:var(--blanco);padding:12px;font:400 16px var(--ui)}
+.panel .fila{display:flex;gap:8px;align-items:center}
+.panel .fila button{padding:11px 16px}
+.panel .no{background:none;color:var(--gris)}
+.panel .alt{border:0;background:none;color:var(--luz);font:500 13px var(--ui);padding:0;text-align:left}
+.panel .er{color:#F07A5A;font:500 13px var(--ui);min-height:1em}
+@media (max-width:600px){.cab{margin-bottom:36px}.claro{font-size:18.5px}.resp li{font-size:16.5px}}
+</style>
+</head>
+<body>
+<main class="hoja">
+  <header class="cab"><a class="logo" href="./">and<b></b><i>also</i></a><button id="bcuenta"></button></header>
+  <h1>¿Y esto a mí qué me hace?</h1>
+  <p class="intro">Escribe o pega una noticia. En unos segundos te lo explico en claro: cómo te afecta, de qué depende y de dónde sale cada dato.</p>
+  <form id="f"><textarea id="q" rows="1" placeholder="La subida del euríbor, una huelga, el precio de la luz…" aria-label="Tu noticia o tu duda"></textarea><button id="ir">Explícamelo</button></form>
+  <div class="ejemplos" id="ejemplos"></div>
+  <section id="salida"></section>
+  <section class="anteriores" id="anteriores"></section>
+</main>
+<div class="panel" id="panel"><form id="fc"><h2 id="ctit">Entra en and also</h2><p>Con tu cuenta tienes 5 explicaciones al día.</p><input id="cmail" type="email" autocomplete="email" placeholder="Tu correo" required><input id="cclave" type="password" autocomplete="current-password" placeholder="Contraseña (8 caracteres o más)" minlength="8" required><div class="er" id="cerr"></div><div class="fila"><button id="cok">Entrar</button><button type="button" class="no" id="cno">Ahora no</button></div><button type="button" class="alt" id="calt">¿No tienes cuenta? Créala</button></form></div>
+<script>
+(() => {
+const API = 'https://api.andalso.news', $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const urlSegura = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const codigo = () => ls.get('aa_codigo') || '';
+const hoyTxt = () => new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+const EJEMPLOS = ['La subida del euríbor', 'El precio de la luz este invierno', 'Lo que decida el BCE el 17 de diciembre', 'La subida del salario mínimo'];
+let historia = []; try { historia = JSON.parse(ls.get('aa_claro') || '[]'); } catch (e) {}
+const guarda = () => ls.set('aa_claro', JSON.stringify(historia.slice(0, 30)));
+let ocupado = false;
+
+// ---------- lo que se le pide a la IA ----------
+const FORMA = `Devuelve SOLO JSON dentro de <json></json>:
+{"titular":"lo esencial en una frase (máx. 14 palabras)","correccion":"si lo que pregunta no es cierto o no ha pasado, dilo aquí en una frase con la fuente; si no, vacío","dato":"la cifra o hecho que más importa, muy corto (p. ej. «+98 €»); vacío si no hay cifra clara","dato_que":"qué es esa cifra (máx. 10 palabras)","claro":"2-3 frases en llano: qué pasa y cómo le afecta a una persona normal en España","puntos":["3 frases cortas con lo que hay que saber, cada una con un dato comprobado"],"depende":["2-3 cosas de la situación de cada uno que cambian la respuesta"],"preguntas":["3 preguntas que la persona querría hacerte a continuación, escritas como las haría ella, en primera persona y concretas (p. ej. «¿Cuánto me sube si debo 200.000 €?»)"],"fuentes":[{"t":"medio","u":"url exacta de donde sale el dato"}]}`;
+const REGLAS = `Reglas: solo datos que confirme tu búsqueda de estos días, con su fuente (prensa, organismos oficiales; nada de vídeos ni foros). Nada inventado: si no sabes una cifra, no la pongas. Las fechas relativas («en enero», «la semana que viene», «el jueves», «este verano») son siempre las próximas a hoy, nunca las pasadas. Neutralidad política. Castellano de España, tono de buen periodista que se lo explica a un amigo, sin jerga.`;
+const pide = (q, antes) => `Hoy es ${hoyTxt()}. ${antes ? `Antes le has explicado esto: «${antes.titular}. ${antes.claro}». Ahora te pregunta, sobre lo mismo: ` : 'Alguien en España te escribe o te pega esto: '}«${q}».
+${antes ? 'Contesta SOLO a esta nueva pregunta, sin repetir lo que ya le explicaste: el titular y el dato tienen que ser la respuesta a esto.' : 'Contesta a «¿y esto a mí qué me hace?».'} Busca lo publicado estos días.
+${REGLAS}
+${FORMA}`;
+const comprueba = r => `Hoy es ${hoyTxt()}. Eres el verificador de and also. Comprueba con búsqueda cada dato de esta explicación (cifras, fechas, quién decide qué, a quién afecta). Lo confirmado se queda; lo erróneo con dato bueno, se corrige; lo que no puedas confirmar, se quita. Para darle la vuelta a lo principal (el titular o si algo pasa o no) necesitas al menos DOS fuentes fiables (prensa española de referencia u organismos oficiales) que lo digan explícitamente y que hablen de España; si no las tienes, deja lo principal como está y apunta la duda en "cambios". Fechas relativas: siempre las próximas a hoy. No toques "preguntas", no cambies el tono ni añadas cosas nuevas.
+Devuelve el MISMO JSON corregido dentro de <json></json>, con un campo más "cambios":["qué has corregido o quitado, en una frase cada uno"] (vacío si todo estaba bien).
+Explicación: ${JSON.stringify(r)}`;
+const cuerpo = (prompt, busquedas) => ({ model: 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: prompt }], tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: busquedas }] });
+function json(txt) { const m = txt.match(/<json>([\s\S]*?)(<\/json>|$)/) || txt.match(/```(?:json)?\s*([\s\S]*?)(```|$)/), raw = (m ? m[1] : txt.slice(txt.indexOf('{'))).trim(); return JSON.parse(raw.slice(0, raw.lastIndexOf('}') + 1)); }
+const limpia = o => ({ titular: String(o.titular || ''), correccion: String(o.correccion || ''), dato: String(o.dato || ''), dato_que: String(o.dato_que || ''), claro: String(o.claro || o.contenido || ''), puntos: (o.puntos || []).map(String).slice(0, 4), depende: (o.depende || []).map(String).slice(0, 3), preguntas: (o.preguntas || []).map(String).slice(0, 3), fuentes: (o.fuentes || []).map(f => ({ t: String(f.t || f.nombre || ''), u: urlSegura(f.u || f.url || '') })).filter(f => f.u && !/youtube|youtu\.be|tiktok|facebook|instagram|x\.com|twitter/.test(f.u)).slice(0, 6), cambios: (o.cambios || []).map(String) });
+async function llama(c) {
+  const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify(c) });
+  const j = await r.json().catch(() => null);
+  if (r.status === 401) { abrePanel(); throw new Error('Hace falta entrar en tu cuenta.'); }
+  if (r.status === 429) throw new Error((j && j.error && j.error.message) || 'Has llegado a las explicaciones de hoy. Vuelve mañana.');
+  if (!r.ok || !j || j.error) throw new Error((j && j.error && j.error.message) || 'No ha respondido. Prueba otra vez.');
+  return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+}
+
+// ---------- pintar ----------
+function pinta(r, estado) {
+  const s = $('#salida');
+  s.innerHTML = `<article class="resp"><p class="q">${esc(r.q)}</p><h2>${esc(r.titular)}</h2>${r.correccion ? `<p class="corrige">${esc(r.correccion)}</p>` : ''}${r.duda ? `<p class="corrige">${esc(r.duda)}</p>` : ''}${r.dato ? `<div class="dato"><b>${esc(r.dato)}</b><span>${esc(r.dato_que)}</span></div>` : ''}<p class="claro">${esc(r.claro)}</p>
+  ${r.puntos.length ? `<h3>Lo que hay que saber</h3><ul>${r.puntos.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+  ${r.depende.length ? `<h3>Depende de tu caso</h3><ul>${r.depende.map(p => `<li class="dep">${esc(p)}</li>`).join('')}</ul>` : ''}
+  ${r.preguntas.length ? `<h3>Sigue preguntando</h3><div class="tucaso">${r.preguntas.map((p, i) => `<button data-p="${i}">${esc(p)}</button>`).join('')}</div>` : ''}
+  ${r.fuentes.length ? `<h3>De dónde sale</h3><div class="fuentes">${r.fuentes.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.t || host(f.u))}</a>`).join('')}</div>` : ''}
+  <div class="estado ${estado === 'comprobando' ? 'vivo' : estado === 'ok' ? 'ok' : ''}" id="est"><i></i>${estado === 'comprobando' ? 'Comprobando cada dato…' : estado === 'ok' ? (r.cambios && r.cambios.length ? `Comprobado · ${r.cambios.length} ${r.cambios.length === 1 ? 'dato corregido' : 'datos corregidos'}` : 'Comprobado: todo cuadra') : 'Sin comprobar'}</div></article>`;
+  s.querySelectorAll('[data-p]').forEach(b => b.onclick = () => explica(r.preguntas[+b.dataset.p], r));
+  if (r.cambios && r.cambios.length) $('#est').title = r.cambios.join('\n');
+}
+function pintaAnteriores() {
+  const z = $('#anteriores'), ant = historia.slice(1, 12);
+  z.innerHTML = ant.length ? `<h3>Lo que te has explicado</h3>` + ant.map((r, i) => `<button data-h="${i + 1}">${esc(r.titular)}<small>${esc(r.q)} · ${esc(new Date(r.cuando).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }))}</small></button>`).join('') : '';
+  z.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const r = historia.splice(+b.dataset.h, 1)[0]; historia.unshift(r); guarda(); pinta(r, r.comprobado ? 'ok' : ''); pintaAnteriores(); scrollTo({ top: $('#salida').offsetTop - 20, behavior: 'smooth' }); });
+}
+function cargando() {
+  const t0 = Date.now(), s = $('#salida');
+  s.innerHTML = `<div class="cargando"><p><i></i><span id="cpaso">Buscando en la prensa de hoy…</span></p><small id="ct">0 s</small><div class="barra"><b id="cb"></b></div></div>`;
+  scrollTo({ top: s.offsetTop - 20, behavior: 'smooth' });
+  const pasos = [[0, 'Buscando en la prensa de hoy…'], [5, 'Leyendo lo que ha salido…'], [9, 'Escribiéndotelo en claro…']];
+  const iv = setInterval(() => { const seg = (Date.now() - t0) / 1000, p = $('#cpaso'); if (!p) return clearInterval(iv); $('#ct').textContent = Math.round(seg) + ' s'; $('#cb').style.width = Math.min(95, seg / 14 * 100) + '%'; p.textContent = pasos.filter(x => seg >= x[0]).pop()[1]; }, 500);
+  return () => clearInterval(iv);
+}
+
+// ---------- explicar: respuesta rápida y, detrás, la comprobación ----------
+async function explica(q, antes) {
+  q = String(q || '').trim(); if (!q || ocupado) return;
+  if (!codigo()) { pendiente = [q, antes]; return abrePanel(); }
+  ocupado = true; $('#ir').disabled = true; const para = cargando(), t0 = Date.now();
+  try {
+    const r = Object.assign(limpia(json(await llama(cuerpo(pide(q, antes), 2)))), { q, cuando: Date.now(), seg: Math.round((Date.now() - t0) / 1000) });
+    if (!r.titular || !r.claro) throw new Error('No ha salido una explicación clara. Prueba a decirlo de otra forma.');
+    para(); historia.unshift(r); guarda(); pinta(r, 'comprobando'); pintaAnteriores();
+    ocupado = false; $('#ir').disabled = false;
+    try { // la comprobación va detrás y no te hace esperar
+      const v = limpia(json(await llama(cuerpo(comprueba(r), 2))));
+      // la comprobación no puede darle la vuelta a la respuesta con menos de dos fuentes: si lo intenta, se queda lo original con un aviso
+      const vuelta = v.titular && v.titular !== r.titular && (v.correccion || '') !== (r.correccion || '');
+      if (vuelta && v.fuentes.length < 2) { r.duda = 'Ojo: al comprobarlo ha salido una versión distinta, pero con una sola fuente. Tómatelo con cautela y míralo en la fuente oficial.'; r.cambios = v.cambios; r.comprobado = true; }
+      else if (v.titular && v.claro) { const pr = r.preguntas, fu = r.fuentes; Object.assign(r, v, { q: r.q, cuando: r.cuando, seg: r.seg, comprobado: true, preguntas: pr }); if (!v.fuentes.length) r.fuentes = fu; }
+      else r.comprobado = true;
+      guarda(); if (historia[0] === r) pinta(r, 'ok');
+    } catch (e) { if (historia[0] === r) { const x = $('#est'); if (x) { x.className = 'estado'; x.innerHTML = '<i></i>No se ha podido comprobar'; } } }
+  } catch (e) { para(); $('#salida').innerHTML = `<p class="aviso">${esc(e.message)}</p>`; ocupado = false; $('#ir').disabled = false; }
+}
+
+// ---------- cuenta ----------
+let pendiente = null, alta = false;
+function pintaCuenta() { const b = $('#bcuenta'); b.textContent = codigo() ? 'Salir' : 'Entrar'; b.onclick = () => { if (codigo()) { if (confirm('¿Salir de tu cuenta en este dispositivo?')) { localStorage.removeItem('aa_codigo'); pintaCuenta(); } } else abrePanel(); }; }
+function abrePanel() { $('#panel').classList.add('on'); $('#cerr').textContent = ''; setTimeout(() => $('#cmail').focus(), 50); }
+$('#cno').onclick = () => $('#panel').classList.remove('on');
+$('#calt').onclick = () => { alta = !alta; $('#ctit').textContent = alta ? 'Crea tu cuenta' : 'Entra en and also'; $('#cok').textContent = alta ? 'Crear cuenta' : 'Entrar'; $('#calt').textContent = alta ? '¿Ya tienes cuenta? Entra' : '¿No tienes cuenta? Créala'; };
+$('#fc').onsubmit = async ev => {
+  ev.preventDefault(); $('#cerr').textContent = '';
+  try { const r = await fetch(API + (alta ? '/cuenta/alta' : '/cuenta/entrar'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: $('#cmail').value.trim(), clave: $('#cclave').value }) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'No ha salido.');
+    ls.set('aa_codigo', j.token); ls.set('aa_email', j.email || ''); $('#panel').classList.remove('on'); pintaCuenta(); if (pendiente) { const [q, a] = pendiente; pendiente = null; explica(q, a); } }
+  catch (e) { $('#cerr').textContent = e.message; }
+};
+
+// ---------- arranque ----------
+$('#ejemplos').innerHTML = EJEMPLOS.map((e, i) => `<button data-e="${i}">${esc(e)}</button>`).join('');
+$('#ejemplos').querySelectorAll('[data-e]').forEach(b => b.onclick = () => { $('#q').value = EJEMPLOS[+b.dataset.e]; explica(EJEMPLOS[+b.dataset.e]); });
+$('#f').onsubmit = ev => { ev.preventDefault(); explica($('#q').value); };
+$('#q').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); explica($('#q').value); } });
+$('#q').addEventListener('input', () => { const t = $('#q'); t.style.height = '52px'; t.style.height = Math.min(180, t.scrollHeight) + 'px'; });
+pintaCuenta();
+if (historia[0]) pinta(historia[0], historia[0].comprobado ? 'ok' : ''); pintaAnteriores();
+})();
+</script>
+</body>
+</html>
