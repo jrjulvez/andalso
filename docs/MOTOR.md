@@ -95,3 +95,44 @@ Además: el tiempo de cada paso y el coste. Hay que arreglar que cada llamada ga
 1. **¿Es esta la idea?** La frase de arriba, con tus palabras.
 2. **¿Empezamos a separar con lo que te llega?** Mensajes, titulares, enlaces. Es donde hay paja de verdad y donde ERA era fuerte. Las preguntas vendrían después, como hilos.
 3. **Pásame 10 o 20 cosas reales que te hayan llegado**, tal cual: mensajes de grupos, titulares, enlaces, capturas. Con ellas se monta el banco de pruebas, y el motor se medirá con tu mundo, no con ejemplos míos.
+
+## Estado del paso M1: separar con memoria (02-12-2026)
+**Hecho:**
+- **`motor/separar.js`.** Lo que llega (texto, enlace o captura) se separa en grano, lo dicho y paja.
+  - Usa las nueve reglas de ERA más una sobre fuentes, y los cinco veredictos.
+  - El código comprueba tres cosas: que cada trozo esté de verdad en el original, que no haya veredicto comprobado sin enlace y que las valoraciones vayan como «dicho».
+- **`motor/memoria.js`.** Guarda los hechos y junta lo mismo dicho en sitios distintos.
+  - Si se parecen pero alguna cifra difiere, decide la IA rápida: el mismo, una actualización (el viejo queda superado) o una contradicción (los dos en disputa).
+  - Solo compara con lo que llegó antes.
+- **`/lee` en el intermediario.** Lee un enlace entero. Funciona cuando se fusione.
+- **Página de prueba:** `mesa/separa/`.
+- **Banco:** `herramientas/banco/separar.json` y `separar.mjs`, con informes en `docs/banco/`.
+
+**Primera medida** (Sonnet 4.6, hasta 3 búsquedas; 10 entradas de la semilla; antes de los últimos arreglos):
+
+| Medida | Resultado |
+|---|---|
+| Afirmaciones marcadas que encuentra | 21 de 21 |
+| Veredictos aceptables | 20 de 21 (el fallo, leve: puso «a medias» a «la Constitución se aprobó en referéndum el 6-12-1978») |
+| Errores graves | 0 |
+| Trozos literales · veredictos con fuente | 100 % · 100 % |
+| Grano con 2 o más medios | 65 % |
+| Tiempo por entrada | 22 s de mediana |
+| Coste | 0,72 USD las 10 |
+
+**Vistos en las pruebas y arreglados:**
+- el árbitro juntaba hechos distintos que compartían una cifra;
+- había hechos que hablaban «del mensaje» en vez del mundo;
+- la memoria comparaba hechos de la misma entrada;
+- la IA a veces olvida los enlaces (una pasada perdió dos veredictos por eso): ahora son obligatorios en las instrucciones.
+
+**Pendiente:**
+- repetir el banco con los arreglos y dos pasadas por entrada, para medir la estabilidad;
+- comparar con Haiku (más rápido y barato);
+- probar enlaces cuando se fusione `/lee`;
+- **las cosas reales del fundador**, que sustituyen a la semilla.
+
+**Límites:**
+- Cada separación cuesta 1 llamada, más como mucho 1 de arbitraje.
+- La invitación de evaluación tiene 60 llamadas al día; hoy se agotó.
+- Hechos de 2026 que el motor da por confirmados con sus fuentes no los puedo comprobar yo por mi cuenta (por ejemplo, una reforma constitucional de 2026). Eso solo lo arregla mirar las fuentes o tu criterio.
