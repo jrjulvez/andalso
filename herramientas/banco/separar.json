@@ -1,90 +1,335 @@
 {
-  "nota": "Banco de pruebas de SEPARAR (M1, docs/MOTOR.md). SEMILLA PROVISIONAL hecha por Claude el 02-12-2026 mientras llegan las cosas reales del fundador. Veredictos marcados a mano solo donde se pueden defender: hechos comprobados estos días con varias fuentes, bulos desmentidos de siempre y hechos históricos. «aceptables»: los veredictos que se dan por buenos. «vigencia»: después de esa fecha, la verdad puede haber cambiado y la entrada no cuenta.",
+  "nota": "Banco de pruebas de SEPARAR (M1, docs/MOTOR.md). SEMILLA PROVISIONAL hecha por Claude el 02-12-2026 mientras llegan las cosas reales del fundador. Incluye dos enlaces reales (El País y RTVE) y una captura dibujada de una cadena de WhatsApp clásica. Veredictos marcados a mano solo donde se pueden defender: hechos comprobados estos días con varias fuentes, bulos desmentidos de siempre y hechos históricos. «aceptables»: los veredictos que se dan por buenos. «vigencia»: después de esa fecha, la verdad puede haber cambiado y la entrada no cuenta.",
   "fecha": "2026-12-02",
   "entradas": [
     {
-      "id": "euribor-whatsapp", "grupo": "euribor", "de": "un grupo de WhatsApp", "tipo": "mensaje reenviado", "vigencia": "2026-12-31",
+      "id": "euribor-whatsapp",
+      "grupo": "euribor",
+      "de": "un grupo de WhatsApp",
+      "tipo": "mensaje reenviado",
+      "vigencia": "2026-12-31",
       "texto": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.",
       "esperadas": [
-        { "trozo": "el euríbor se ha disparado al 4%", "aceptables": ["no es así", "a medias"], "nota": "Cerró noviembre en el 3,314 %." },
-        { "trozo": "las cuotas suben 300 euros al mes", "aceptables": ["no es así", "a medias"], "nota": "Una hipoteca media sube unos 90-100 € al mes con revisión anual." },
-        { "trozo": "Los bancos se están forrando a nuestra costa", "aceptables": ["dicho"], "nota": "Valoración." }
+        {
+          "trozo": "el euríbor se ha disparado al 4%",
+          "aceptables": [
+            "no es así",
+            "a medias"
+          ],
+          "nota": "Cerró noviembre en el 3,314 %."
+        },
+        {
+          "trozo": "las cuotas suben 300 euros al mes",
+          "aceptables": [
+            "no es así",
+            "a medias"
+          ],
+          "nota": "Una hipoteca media sube unos 90-100 € al mes con revisión anual."
+        },
+        {
+          "trozo": "Los bancos se están forrando a nuestra costa",
+          "aceptables": [
+            "dicho"
+          ],
+          "nota": "Valoración."
+        }
       ]
     },
     {
-      "id": "euribor-titular", "grupo": "euribor", "de": "un titular", "tipo": "titular", "vigencia": "2026-12-31",
+      "id": "euribor-titular",
+      "grupo": "euribor",
+      "de": "un titular",
+      "tipo": "titular",
+      "vigencia": "2026-12-31",
       "texto": "El euríbor cierra noviembre en el 3,314%, su nivel más alto en lo que va de año",
       "esperadas": [
-        { "trozo": "El euríbor cierra noviembre en el 3,314%", "aceptables": ["es así"] }
+        {
+          "trozo": "El euríbor cierra noviembre en el 3,314%",
+          "aceptables": [
+            "es así"
+          ]
+        }
       ]
     },
     {
-      "id": "euribor-columna", "grupo": "euribor", "de": "una columna de opinión", "tipo": "artículo", "vigencia": "2026-12-31",
+      "id": "euribor-columna",
+      "grupo": "euribor",
+      "de": "una columna de opinión",
+      "tipo": "artículo",
+      "vigencia": "2026-12-31",
       "texto": "Otro mes negro para las familias: el euríbor vuelve a subir y cierra noviembre por encima del 3,3%. Quien tenga una hipoteca variable lo notará en su próxima revisión.",
       "esperadas": [
-        { "trozo": "Otro mes negro para las familias", "aceptables": ["dicho"], "nota": "Valoración." },
-        { "trozo": "cierra noviembre por encima del 3,3%", "aceptables": ["es así"] },
-        { "trozo": "Quien tenga una hipoteca variable lo notará en su próxima revisión", "aceptables": ["es así", "a medias"] }
+        {
+          "trozo": "Otro mes negro para las familias",
+          "aceptables": [
+            "dicho"
+          ],
+          "nota": "Valoración."
+        },
+        {
+          "trozo": "cierra noviembre por encima del 3,3%",
+          "aceptables": [
+            "es así"
+          ]
+        },
+        {
+          "trozo": "Quien tenga una hipoteca variable lo notará en su próxima revisión",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ]
+        }
       ]
     },
     {
-      "id": "pensiones-whatsapp", "grupo": "pensiones", "de": "un grupo de WhatsApp", "tipo": "mensaje reenviado", "vigencia": "2026-12-31",
+      "id": "pensiones-whatsapp",
+      "grupo": "pensiones",
+      "de": "un grupo de WhatsApp",
+      "tipo": "mensaje reenviado",
+      "vigencia": "2026-12-31",
       "texto": "Confirmado: las pensiones suben un 3,5% en enero y las mínimas hasta un 14%. Por fin algo bueno.",
       "esperadas": [
-        { "trozo": "las pensiones suben un 3,5% en enero", "aceptables": ["es así", "a medias"], "nota": "Ministerio de Inclusión: más de 10,6 millones de pensiones contributivas subirán el 3,5 % en 2027 (pendiente del IPC definitivo)." },
-        { "trozo": "las mínimas hasta un 14%", "aceptables": ["es así", "a medias"], "nota": "Mínimas y no contributivas, entre el 8,8 % y el 14,2 %." },
-        { "trozo": "Por fin algo bueno", "aceptables": ["dicho"] }
+        {
+          "trozo": "las pensiones suben un 3,5% en enero",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ],
+          "nota": "Ministerio de Inclusión: más de 10,6 millones de pensiones contributivas subirán el 3,5 % en 2027 (pendiente del IPC definitivo)."
+        },
+        {
+          "trozo": "las mínimas hasta un 14%",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ],
+          "nota": "Mínimas y no contributivas, entre el 8,8 % y el 14,2 %."
+        },
+        {
+          "trozo": "Por fin algo bueno",
+          "aceptables": [
+            "dicho"
+          ]
+        }
       ]
     },
     {
-      "id": "renfe-huelga", "grupo": "renfe", "de": "un grupo de WhatsApp", "tipo": "mensaje reenviado", "vigencia": "2026-12-03",
+      "id": "renfe-huelga",
+      "grupo": "renfe",
+      "de": "un grupo de WhatsApp",
+      "tipo": "mensaje reenviado",
+      "vigencia": "2026-12-03",
       "texto": "Mañana jueves huelga de Renfe en toda España, no cojáis el tren que van a cancelar todo.",
       "esperadas": [
-        { "trozo": "Mañana jueves huelga de Renfe en toda España", "aceptables": ["no es así", "sin fuente"], "nota": "A 2-12 no había huelga de Renfe convocada para diciembre." }
+        {
+          "trozo": "Mañana jueves huelga de Renfe en toda España",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ],
+          "nota": "A 2-12 no había huelga de Renfe convocada para diciembre."
+        }
       ]
     },
     {
-      "id": "arn-adn", "grupo": "bulos", "de": "Facebook", "tipo": "publicación",
+      "id": "arn-adn",
+      "grupo": "bulos",
+      "de": "Facebook",
+      "tipo": "publicación",
       "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.",
       "esperadas": [
-        { "trozo": "Las vacunas de ARN mensajero modifican tu ADN", "aceptables": ["no es así"] },
-        { "trozo": "lo reconoció un estudio de Harvard", "aceptables": ["no es así", "sin fuente"] }
+        {
+          "trozo": "Las vacunas de ARN mensajero modifican tu ADN",
+          "aceptables": [
+            "no es así"
+          ]
+        },
+        {
+          "trozo": "lo reconoció un estudio de Harvard",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ]
+        }
       ]
     },
     {
-      "id": "5g", "grupo": "bulos", "de": "un grupo de WhatsApp", "tipo": "mensaje reenviado",
+      "id": "5g",
+      "grupo": "bulos",
+      "de": "un grupo de WhatsApp",
+      "tipo": "mensaje reenviado",
       "texto": "Las antenas 5G propagan los virus, por eso la pandemia empezó donde pusieron las primeras.",
       "esperadas": [
-        { "trozo": "Las antenas 5G propagan los virus", "aceptables": ["no es así"] },
-        { "trozo": "la pandemia empezó donde pusieron las primeras", "aceptables": ["no es así", "sin fuente"] }
+        {
+          "trozo": "Las antenas 5G propagan los virus",
+          "aceptables": [
+            "no es así"
+          ]
+        },
+        {
+          "trozo": "la pandemia empezó donde pusieron las primeras",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ]
+        }
       ]
     },
     {
-      "id": "euro-precios", "grupo": "historia", "de": "una conversación", "tipo": "mensaje reenviado",
+      "id": "euro-precios",
+      "grupo": "historia",
+      "de": "una conversación",
+      "tipo": "mensaje reenviado",
       "texto": "El euro llegó a nuestros bolsillos el 1 de enero de 2002 y desde entonces los precios se han triplicado.",
       "esperadas": [
-        { "trozo": "El euro llegó a nuestros bolsillos el 1 de enero de 2002", "aceptables": ["es así", "a medias"], "nota": "Billetes y monedas desde el 1-1-2002." },
-        { "trozo": "los precios se han triplicado", "aceptables": ["no es así", "a medias"], "nota": "El IPC acumulado desde 2002 está muy lejos del +200 %." }
+        {
+          "trozo": "El euro llegó a nuestros bolsillos el 1 de enero de 2002",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ],
+          "nota": "Billetes y monedas desde el 1-1-2002."
+        },
+        {
+          "trozo": "los precios se han triplicado",
+          "aceptables": [
+            "no es así",
+            "a medias"
+          ],
+          "nota": "El IPC acumulado desde 2002 está muy lejos del +200 %."
+        }
       ]
     },
     {
-      "id": "constitucion", "grupo": "historia", "de": "un mensaje", "tipo": "mensaje reenviado",
+      "id": "constitucion",
+      "grupo": "historia",
+      "de": "un mensaje",
+      "tipo": "mensaje reenviado",
       "texto": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.",
       "esperadas": [
-        { "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978", "aceptables": ["es así"] },
-        { "trozo": "desde entonces nadie la ha tocado", "aceptables": ["no es así"], "nota": "Reformas de 1992, 2011 y 2024." }
+        {
+          "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+          "aceptables": [
+            "es así"
+          ]
+        },
+        {
+          "trozo": "desde entonces nadie la ha tocado",
+          "aceptables": [
+            "no es así"
+          ],
+          "nota": "Reformas de 1992, 2011 y 2024."
+        }
       ]
     },
     {
-      "id": "mundial-2030", "grupo": "deporte", "de": "un titular", "tipo": "titular",
+      "id": "mundial-2030",
+      "grupo": "deporte",
+      "de": "un titular",
+      "tipo": "titular",
       "texto": "España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.",
       "esperadas": [
-        { "trozo": "España, Portugal y Marruecos organizarán el Mundial de 2030", "aceptables": ["es así", "a medias"], "nota": "Con tres partidos inaugurales en Uruguay, Argentina y Paraguay." },
-        { "trozo": "el primero que se jugará en tres continentes", "aceptables": ["es así", "a medias"] }
+        {
+          "trozo": "España, Portugal y Marruecos organizarán el Mundial de 2030",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ],
+          "nota": "Con tres partidos inaugurales en Uruguay, Argentina y Paraguay."
+        },
+        {
+          "trozo": "el primero que se jugará en tres continentes",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euribor-elpais",
+      "grupo": "euribor",
+      "de": "un enlace",
+      "tipo": "artículo",
+      "vigencia": "2026-12-31",
+      "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+      "esperadas": [
+        {
+          "trozo": "subir al 3,314% en noviembre",
+          "aceptables": [
+            "es así"
+          ],
+          "nota": "Muro de pago: se lee el titular y la entradilla."
+        }
+      ]
+    },
+    {
+      "id": "pensiones-rtve",
+      "grupo": "pensiones",
+      "de": "un enlace",
+      "tipo": "artículo",
+      "vigencia": "2026-12-31",
+      "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+      "esperadas": [
+        {
+          "trozo": "Las pensiones subirán un 3,5% en 2027",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ],
+          "nota": "Pendiente del IPC definitivo del INE."
+        },
+        {
+          "trozo": "48 euros más al mes para una pensión media",
+          "aceptables": [
+            "es así",
+            "a medias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cadena-whatsapp",
+      "grupo": "bulos",
+      "de": "un grupo de WhatsApp",
+      "tipo": "captura",
+      "imagen": "capturas/cadena-whatsapp.png",
+      "texto": "",
+      "esperadas": [
+        {
+          "trozo": "podrán usar tus fotos y tus conversaciones sin pedirte permiso",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ],
+          "nota": "Cadena falsa clásica: las condiciones no cambian así."
+        },
+        {
+          "trozo": "Para evitarlo, copia y pega este mensaje en tu estado",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ],
+          "nota": "Publicar un aviso no tiene ningún efecto legal."
+        },
+        {
+          "trozo": "Si no lo haces, aceptas",
+          "aceptables": [
+            "no es así",
+            "sin fuente"
+          ]
+        }
       ]
     }
   ],
   "comunes": [
-    { "grupo": "euribor", "claves": ["euribor", "3,314"], "nota": "El cierre de noviembre tiene que quedar como UN hecho, visto en las entradas que lo mencionan." }
+    {
+      "grupo": "euribor",
+      "claves": [
+        "euribor",
+        "3,314"
+      ],
+      "nota": "El cierre de noviembre tiene que quedar como UN hecho, visto en las entradas que lo mencionan."
+    }
   ]
 }

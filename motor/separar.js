@@ -25,7 +25,7 @@ REGLAS QUE NO SE ROMPEN
 7. Neutralidad política total: el mismo trato a todos los partidos y a todos los bandos.
 8. Lo que siga abierto (en investigación, sin confirmar, pendiente de un dato oficial) nunca se da por cerrado.
 9. No opinas.
-10. Fuentes: prensa de referencia y organismos oficiales, y la fuente original cuando exista (BOE, INE, el tribunal, el comunicado). Nada de vídeos, foros ni redes como prueba. Para decir «no es así» hacen falta pruebas claras.
+10. Fuentes: busca primero la fuente original (el organismo: BOE, INE, Banco de España, el ministerio, el tribunal, el club, el comunicado) y la prensa de referencia; pon su nombre en la búsqueda («Banco de España euríbor noviembre», «INE IPC»). Comparadores, blogs, agregadores, vídeos, foros y redes no sirven como prueba principal. Para decir «no es así» hacen falta pruebas claras.
 
 Responde SOLO con JSON válido entre <json> y </json>.`;
 
@@ -69,8 +69,16 @@ Sé breve en todo: la respuesta tiene que caber entera.
     i = no.indexOf(nt, d); if (i < 0) return null;
     return [mapa[i], mapa[i + nt.length - 1] + 1];
   }
-  const fuentesOK = l => { const vistas = new Set(); return (Array.isArray(l) ? l : []).map(f => ({ medio: limpia(f && (f.medio || f.t || f.fuente)), url: urlOK(f && (f.url || f.u)), fecha: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(limpia(f && f.fecha)) ? limpia(f.fecha) : '' })).filter(f => f.url && !vistas.has(f.url) && vistas.add(f.url)).map(f => Object.assign(f, { medio: f.medio || medioDe(f.url) })).slice(0, 6); };
+  const fuentesOK = l => { const vistas = new Set(); return (Array.isArray(l) ? l : []).map(f => ({ medio: limpia(f && (f.medio || f.t || f.fuente)), url: urlOK(f && (f.url || f.u)), fecha: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(limpia(f && f.fecha)) ? limpia(f.fecha) : '' })).filter(f => f.url && !vistas.has(f.url) && vistas.add(f.url)).map(f => Object.assign(f, { medio: f.medio || medioDe(f.url), tipo: tipoFuente(f.url) })).slice(0, 6); };
   const mediosDistintos = fs => new Set(fs.map(f => medioDe(f.url))).size;
+  // ---------- separar también las fuentes: oficial, de referencia u otra ----------
+  // Referencia: lista amplia y equilibrada (todas las líneas editoriales), agencias, verificadores y prensa especializada seria.
+  const OFICIAL = ['gob.es', 'boe.es', 'ine.es', 'bde.es', 'seg-social.es', 'poderjudicial.es', 'congreso.es', 'senado.es', 'lamoncloa.gob.es', 'aemet.es', 'cnmc.es', 'cis.es', 'csic.es', 'isciii.es', 'sepe.es', 'dgt.es', 'agenciatributaria.es', 'europa.eu', 'who.int', 'un.org', 'imf.org', 'oecd.org', 'worldbank.org', 'madrid.es', 'comunidad.madrid', 'gencat.cat', 'bcn.cat', 'juntadeandalucia.es', 'xunta.gal', 'euskadi.eus', 'gva.es', 'fifa.com', 'uefa.com', 'rfef.es', 'laliga.com', 'olympics.com', 'esa.int', 'gov.uk', 'gouv.fr'];
+  const REFERENCIA = ['elpais.com', 'elmundo.es', 'abc.es', 'lavanguardia.com', 'elconfidencial.com', 'eldiario.es', 'larazon.es', 'publico.es', 'elperiodico.com', '20minutos.es', 'elespanol.com', 'vozpopuli.com', 'theobjective.com', 'infolibre.es', 'efe.com', 'europapress.es', 'rtve.es', 'cadenaser.com', 'cope.es', 'ondacero.es', 'lasexta.com', 'antena3.com', 'telecinco.es', 'expansion.com', 'eleconomista.es', 'lavozdegalicia.es', 'elcorreo.com', 'diariovasco.com', 'heraldo.es', 'levante-emv.com', 'lasprovincias.es', 'ideal.es', 'diariodesevilla.es', 'lanuevaespana.es', 'elnortedecastilla.es', 'diariodenavarra.es', 'ara.cat', 'elnacional.cat', 'vilaweb.cat', 'naciodigital.cat', 'eitb.eus', 'ccma.cat', '3cat.cat', 'newtral.es', 'maldita.es', 'verificat.cat', 'chequeado.com', 'fullfact.org', 'politifact.com', 'reuters.com', 'apnews.com', 'afp.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'nytimes.com', 'washingtonpost.com', 'ft.com', 'economist.com', 'bloomberg.com', 'wsj.com', 'lemonde.fr', 'spiegel.de', 'as.com', 'marca.com', 'mundodeportivo.com', 'sport.es', 'relevo.com', 'idealista.com', 'agenciasinc.es', 'nature.com', 'science.org', 'thelancet.com', 'nejm.org', 'bmj.com', 'noticias.juridicas.com', 'wikipedia.org'];
+  const es = (host, l) => l.some(d => host === d || host.endsWith('.' + d));
+  const tipoFuente = u => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
+  // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
+  const estadoFuentes = fs => { const buenas = new Set(fs.filter(f => tipoFuente(f.url) !== 'otra').map(f => medioDe(f.url))); return fs.some(f => tipoFuente(f.url) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
 
   // ---------- lo que llega ----------
   function contenido(entrada, leido) {
@@ -95,15 +103,19 @@ Sé breve en todo: la respuesta tiene que caber entera.
     if (!brutas.length) { const e = new Error('No he podido separar las afirmaciones. Vuelve a probar.'); e.codigo = 'formato'; throw e; }
     if (!brutas.some(a => localizar(original, a.texto, 0))) original = brutas.map(a => a.texto).join(' '); // si nada cuadra, el original son las afirmaciones
     let pos = 0;
-    const afirmaciones = brutas.map((a, i) => {
+    let afirmaciones = brutas.map((a, i) => {
       const clase = CLASES.includes(limpia(a.clase).toLowerCase()) ? limpia(a.clase).toLowerCase() : 'hecho';
       let veredicto = verOK(a.veredicto), nota = '';
       const fuentes = fuentesOK(a.fuentes);
       if (clase === 'valoración' && veredicto !== 'dicho' && veredicto !== 'no es así') { veredicto = 'dicho'; nota = 'Es una valoración: va como «dicho».'; } // regla 3 de ERA
       if (COMPROBADOS.includes(veredicto) && !fuentes.length) { nota = 'Ha llegado sin fuente que lo respalde: pasa a «sin fuente».'; veredicto = 'sin fuente'; } // regla 2 de ERA, comprobada aquí
+      if (COMPROBADOS.includes(veredicto) && fuentes.length && fuentes.every(f => f.tipo === 'otra')) nota = nota || 'Solo fuentes menores: tómatelo con cautela.';
       const p = localizar(original, a.texto, pos) || localizar(original, a.texto, 0); if (p && p[0] >= pos) pos = p[1];
       return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? limpia(a.quien) : '', fuentes, hecho: COMPROBADOS.includes(veredicto) ? limpia(a.hecho) : '', nota };
     });
+    // un trozo que está dentro de otro (con otro veredicto) confunde: se queda el más largo
+    const dentro = (a, b) => a !== b && a.texto.length < b.texto.length && ((a.pos && b.pos && a.pos[0] >= b.pos[0] && a.pos[1] <= b.pos[1]) || (!a.pos && sinAcentos(b.texto).includes(sinAcentos(a.texto))));
+    afirmaciones = afirmaciones.filter(a => !afirmaciones.some(b => dentro(a, b)));
     // el grano: un hecho limpio por cada afirmación comprobada (si dos dicen lo mismo, uno solo)
     const hechos = [];
     afirmaciones.filter(a => a.hecho && a.fuentes.length).forEach(a => {
@@ -113,7 +125,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     });
     const al = j.also || {}, fAlso = fuentesOK(al.fuentes);
     if (limpia(al.hecho) && fAlso.length) hechos.push({ id: 'h' + (hechos.length + 1), enunciado: limpia(al.hecho), fuentes: fAlso, de: [], corrige: '', also: true });
-    hechos.forEach(h => { h.estado = mediosDistintos(h.fuentes) >= 2 ? 'confirmado' : 'una fuente'; });
+    hechos.forEach(h => { h.estado = estadoFuentes(h.fuentes); });
     const e = j.estado || {};
     return {
       tipo: limpia(j.tipo) || (entrada.imagen ? 'captura' : entrada.url ? 'artículo' : 'mensaje reenviado'),
@@ -158,6 +170,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, mediosDistintos, textoDe };
+  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, mediosDistintos, tipoFuente, estadoFuentes, textoDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

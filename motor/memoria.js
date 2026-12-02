@@ -2,11 +2,11 @@
 // El grano de cada cosa que te llega se guarda aquí como HECHOS, uno solo aunque lo digan diez medios.
 // Al llegar uno nuevo: si es claramente el mismo, se juntan las fuentes; si se parece pero choca una cifra,
 // decide la IA (rápida, sin buscar) si es el mismo, una actualización (el viejo queda «superado») o una contradicción (los dos «en disputa»).
-// Estados de un hecho: confirmado (2 o más medios distintos), una fuente, en disputa, superado.
+// Estados de un hecho: confirmado (un organismo oficial o dos medios de referencia), una fuente, fuentes menores, en disputa, superado.
 (function (raiz) {
   const S = typeof module !== 'undefined' && module.exports ? require('./separar.js') : raiz.andalsoMotor.separar;
   const vacia = () => ({ version: 1, hechos: [], entradas: [], n: 0 });
-  const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : (S.mediosDistintos(h.fuentes) >= 2 ? 'confirmado' : 'una fuente');
+  const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : S.estadoFuentes(h.fuentes);
 
   const PIDE_ARBITRAJE = (a, b) => `Dos hechos de la memoria de and also. Sin buscar nada, di qué relación tienen:
 - «mismo»: afirman EXACTAMENTE el mismo dato, aunque con otras palabras o con la cifra redondeada («unos 100 €» y «89,6 €» para el mismo cálculo). Si uno añade un dato que el otro no tiene (una variación, una comparación, otra fecha, otro grupo de personas), NO son el mismo: son «distintos».
