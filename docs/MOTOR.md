@@ -1,92 +1,97 @@
-# El motor de and also (borrador para pensarlo juntos, 02-12-2026)
+# El motor de and also (borrador para decidir, 02-12-2026)
+
+> **Separar el grano de la paja. Con el grano, construir tu noticia: relacionar los hechos e investigarlos. Y entonces, representarlo.** (el fundador)
 
 Sin código ni pantallas nuevas hasta cerrar esto.
 
-## Por qué nos paramos
-- Cada dibujo (mapa, campo, constelación, museo) le pedía a la IA que se inventara sus propios datos desde cero. No había nada debajo.
-- De ahí salen los fallos que hemos visto:
-  - **Incoherencia:** una cifra sale como +98 € y a los pocos segundos pasa a +90 €.
-  - **Nada se acumula:** cada pregunta vuelve a buscar todo.
-  - **Las conexiones eran de mentira:** Tu mundo unía temas por palabras sueltas.
-  - **La verificación reescribía el texto entero:** una vez le dio la vuelta a la respuesta con una sola web extranjera.
-- **Las cuentas no salen:**
-  - Cada explicación gasta dos de las 5 preguntas diarias (responder y comprobar), así que en la práctica son 2 explicaciones al día por persona.
-  - Las búsquedas tienen un tope de 1.000 créditos al mes (Tavily gratis). Como está ahora, dan para unas 150–250 preguntas al mes en total.
-- **Ya hay piezas de motor sueltas que funcionan:**
-  - búsqueda con caché;
-  - lectura de artículos enteros (`leePagina`);
-  - «Desmonta esto»;
-  - la noticia del día, que se genera sola cada mañana;
-  - la verificación;
-  - una base SQLite dentro del intermediario, la del contador de gasto.
+## De dónde venimos
+- **ERA** (la primera and also, sigue en `/?app=1`, motor en `motor.js`) separaba el grano de la paja y lo hacía bien:
+  - Te llegaba algo (un mensaje de un grupo, un titular, un enlace, una captura) o preguntabas por un tema.
+  - Lo partía en **afirmaciones copiadas palabra por palabra**.
+  - A cada una le ponía **uno de cinco veredictos**: «es así», «a medias», «no es así», «sin fuente», «dicho». Con su porqué y su fuente.
+  - Daba el **estado** de lo principal: asentado, confirmado, anunciado, en revisión, en discusión, desmentido, opinión.
+  - Sacaba el **«also»**: lo que también es verdad y no se cuenta.
+  - Abría **cinco hilos** para seguir investigando.
+  - Tenía **reglas que no se rompen**:
+    - las valoraciones son «dicho», con nombre;
+    - coincidir no es causar;
+    - lo abierto no se da por cerrado;
+    - nunca personas privadas.
+- **Lo que le faltaba a ERA:** cada lectura moría sola. No había memoria ni nada con qué construir, y era lenta (6 búsquedas y respuestas largas).
+- **La mesa** añadió construir:
+  - temas, piezas y relaciones (explica, contradice, consecuencia, amplía, ejemplo);
+  - Tiempo, Conexiones y Causa;
+  - Tu noticia.
 
-  Ninguna pantalla las usa como una sola pieza.
+  Pero lo montó sobre trozos de texto sueltos, no sobre hechos comprobados.
+- **Los escenarios** añadieron dibujos sin motor debajo. Por eso no aguantaban.
 
-## La idea que el motor tiene que sostener (confírmala o corrígela)
-> **Sigues los temas que te importan; and also sabe lo que se sabe de cada uno, con fuentes, lo mantiene al día y te dice qué te hace a ti.**
+**Conclusión:** el motor es la separación de ERA, convertida en algo que se guarda, se cruza y se puede construir.
 
-Sale de lo que has ido diciendo:
-- el diario de temas que crecen;
-- la verdad por encima de todo;
-- «cómo me afecta»;
-- conectar unos temas con otros;
-- la pestaña que siempre tienes abierta.
+## Las piezas (lo que el motor guarda)
+| Pieza | Qué es |
+|---|---|
+| **Lo que llega** | Un mensaje, un titular, un enlace, una captura, un texto pegado, un recorte del bolsillo o tu pregunta. Se guarda tal cual, con de dónde viene. |
+| **Afirmación** | Un trozo literal de lo que llegó, con su veredicto ERA, su porqué y su fuente. **El grano** es lo que se sostiene; **la paja**, lo «dicho» sin respaldo, las valoraciones, el relleno y lo que no es así. La paja no se tira: se ve y se sabe por qué es paja. |
+| **Hecho** | Lo comprobado, en limpio y una sola vez aunque lo digan diez medios. Ejemplo: *euríbor, media de noviembre, 3,314 %*. Lleva su estado ERA y todas sus fuentes. Afirmaciones de cosas distintas que te llegan apuntan al mismo hecho. |
+| **Relación** | Entre dos hechos: explica, contradice, consecuencia, amplía o ejemplo. Con su porqué y quién la sostiene: una fuente, o tú. La regla de ERA manda: las de and also solo existen si una fuente las establece. |
+| **Hilo** | Una investigación que sale de un hecho (contexto, causas, comparación, a quién afecta, qué dicen otros, qué falta por saber) y vuelve con hechos nuevos enganchados al de partida. |
+| **Tu noticia** | Los hechos que eliges, en tu orden, con tus relaciones y tu opinión aparte, marcada como tuya. and also redacta solo con esos hechos, y la revisión de ERA impide que el texto diga más que los veredictos. |
+| **Tema** | Donde se acumula todo. Cada día vuelve a mirar si algún hecho ha cambiado. |
 
-## La pieza central: el hecho
-and also no guarda textos: guarda **hechos**. Cada hecho lleva:
-- **qué se afirma**, con su cifra y su unidad si la tiene;
-- **cuándo**: la fecha del hecho y la de la publicación;
-- **dónde**, si tiene lugar;
-- **quién lo dice**;
-- **de dónde sale**: el enlace y la frase literal que lo respalda;
-- **su estado**: confirmado (dos o más fuentes), una sola fuente, en disputa, desmentido o superado por otro más nuevo.
+## Lo que el motor hace (tus verbos)
+1. **Separar.** Lo que llega → afirmaciones con veredicto → hechos, fusionados con los que ya existen, y la paja a la vista.
+2. **Investigar.** Un hecho → sus hilos → hechos nuevos y sus relaciones. Primero mira lo que ya sabe; solo busca lo que falta.
+3. **Relacionar.** Propone relaciones con fuente y guarda las tuyas.
+4. **Construir tu noticia.** Componer con hechos → texto con cada frase citada → revisión → publicar en `/n`, que ya funciona.
+5. **Representar** (al final). Las vistas son maneras de mirar hechos y relaciones. Se dibujan, no se le piden a la IA:
+   - lo que llegó, marcado como en ERA;
+   - Tiempo;
+   - Conexiones;
+   - Causa y efecto;
+   - el mapa cuando haya lugares.
 
-> Ejemplo: *Euríbor · media de noviembre de 2026 · 3,314 % · publicado el 30-11 · El País, EFE, Expansión · confirmado.*
+## Reglas
+- **Las nueve de ERA, sin tocar:**
+  1. solo cinco veredictos;
+  2. nada inventado;
+  3. las valoraciones son «dicho»;
+  4. coincidir no es causar;
+  5. los motivos se citan con nombre;
+  6. nunca personas privadas;
+  7. neutralidad;
+  8. lo abierto sigue abierto;
+  9. no opinamos.
+- **Lo aprendido estos días:**
+  - comprobar es contar fuentes por hecho, no reescribir textos;
+  - para darle la vuelta a algo hacen falta dos fuentes fiables;
+  - «en enero» es el enero que viene.
 
-Con eso, lo que fallaba se resuelve solo:
-- **Coherencia:** el texto, el dato grande y cualquier gráfico salen de los mismos hechos.
-- **Verificación:** comprobar es contar fuentes por hecho, no reescribir párrafos. Para cambiar algo hacen falta fuentes, y queda a la vista.
-- **«Esto ha cambiado»:** un hecho nuevo que sustituye a otro es justo el aviso para quien sigue el tema.
-- **Conexiones:** dos temas se tocan cuando comparten algo concreto (el BCE, Mbappé, el Retiro), no una palabra.
-- **Ahorro:** lo que ya se sabe no se vuelve a buscar.
+## Cómo sabremos que funciona (antes de dibujar nada)
+| Verbo | Prueba (con cosas reales marcadas a mano) |
+|---|---|
+| Separar | 20 cosas que de verdad llegan: mensajes de grupos, titulares, artículos. ¿Saca las afirmaciones que importan? ¿Acierta el veredicto? ¿Junta lo mismo dicho por varios medios? |
+| Investigar | ¿Llega a la fuente original (BOE, INE, el tribunal, el comunicado)? ¿Trae hechos nuevos y no repetidos? |
+| Relacionar | ¿Las relaciones que propone se sostienen con su fuente? |
+| Construir | ¿Tu noticia dice solo lo que dicen tus hechos, con cada frase citada? |
 
-## El motor en cinco piezas
-1. **Fuentes.** Busca y lee artículos enteros de prensa de referencia y organismos oficiales, no fragmentos. También lo que guardas en el bolsillo o pegas. Cada fuente se guarda con su medio y su fecha.
-2. **Hechos.** Saca los hechos de cada fuente, cada uno con la frase literal que lo respalda: si no hay frase, no hay hecho. Después cruza las fuentes entre sí.
-3. **Tema (memoria).** Cada tema guarda sus hechos, sus protagonistas y su historia. Ante una pregunta, primero mira lo que ya sabe y solo busca lo que falta. Cada mañana repasa los temas que sigues y detecta lo que ha cambiado.
-4. **Tu caso.** Tus datos (hipoteca variable de 180.000 €, Madrid, dos hijos) se guardan aparte y en privado. Las cuentas (cuota, pensión, factura) las hace una calculadora, no la IA.
-5. **Respuesta.** La IA redacta solo con hechos confirmados y citando cada uno. Lo que no está en los hechos no se dice.
-
-**Los gráficos, después,** son maneras de mirar los mismos hechos; se dibujan, no se le piden a la IA:
-- el mapa: los hechos con lugar;
-- la línea del tiempo: los hechos con fecha;
-- el campo: los jugadores con su posición;
-- las relaciones: las causas y contradicciones entre hechos.
-
-## Cómo sabremos que el motor es bueno (antes de dibujar nada)
-- **Banco de pruebas:** 30 preguntas reales con la respuesta buena comprobada a mano. Mezcla economía doméstica, servicios y huelgas, sucesos y tribunales, deporte, cultura y planes.
-- **Cinco números en cada cambio:**
-  1. datos correctos (%);
-  2. datos con dos o más fuentes (%);
-  3. detecta lo que ha cambiado de un día a otro;
-  4. tiempo hasta la respuesta (objetivo: menos de 15 s);
-  5. coste en búsquedas y en dinero por pregunta.
-- **Un informe corto a la semana** con esos números, nada más.
+Además: el tiempo de cada paso y el coste. Hay que arreglar que cada llamada gaste una pregunta del cupo, y que las búsquedas tienen un tope de 1.000 al mes; la memoria y la caché de «Desmonta esto» ayudan.
 
 ## Orden de trabajo
 | Paso | Qué | Cómo se ve |
 |---|---|---|
-| M1 | Fuentes enteras → hechos con frase literal → cruce de fuentes | Una página austera de depuración: la lista de hechos con su estado |
-| M2 | Banco de 30 preguntas y medición | El informe semanal |
-| M3 | Temas con memoria y repaso diario de lo que cambia | «Lo que ha cambiado» en la lista |
-| M4 | Tu caso con 2 o 3 calculadoras (hipoteca, pensión, luz) | La cifra personal |
-| M5 | Respuesta compuesta desde los hechos | La página de la fase 1, alimentada por el motor |
+| M1 | **Separar con memoria** (ERA que guarda): lo que llega → afirmaciones → hechos | Una página de prueba austera: lo que llegó, marcado, y la lista de hechos con su estado |
+| M2 | Banco de 20 entradas reales y medición | Un informe corto |
+| M3 | Investigar (hilos) y relacionar | Los hechos nuevos colgando del de partida |
+| M4 | Construir tu noticia sobre hechos | La pieza con cada frase citada |
+| M5 | Representar: Tiempo, Conexiones y Causa sobre los hechos | Las vistas que ya te gustaron, ahora con motor debajo |
 
-Solo después vienen los gráficos.
-
-**Dónde vive:** en el intermediario de Cloudflare, con la base SQLite como la del contador de gasto que ya funciona. Hay que confirmar con finanzas que cabe en los límites gratuitos. Lo que ya existe (escenarios y la fase 1) se queda como está, congelado: no se borra nada.
+**Lo que ya existe** se queda congelado y no se borra:
+- los escenarios;
+- la página de la fase 1 (`/mesa/claro/`, «¿y esto a mí qué me hace?»), que pasará a ser uno de los hilos;
+- la mesa.
 
 ## Lo que tienes que decidir tú
-1. **¿Es esa la idea?** La frase de arriba define el motor entero. Si no es, corrígela.
-2. **¿Por dónde empieza el banco de pruebas?** Propuesta: la actualidad que te toca el bolsillo y la vida (economía doméstica, servicios, huelgas, sucesos, tribunales) más el deporte. Cultura y planes, después.
-3. **¿Aceptas unas semanas sin nada nuevo que ver,** solo el motor y sus cinco números?
+1. **¿Es esta la idea?** La frase de arriba, con tus palabras.
+2. **¿Empezamos a separar con lo que te llega?** Mensajes, titulares, enlaces. Es donde hay paja de verdad y donde ERA era fuerte. Las preguntas vendrían después, como hilos.
+3. **Pásame 10 o 20 cosas reales que te hayan llegado**, tal cual: mensajes de grupos, titulares, enlaces, capturas. Con ellas se monta el banco de pruebas, y el motor se medirá con tu mundo, no con ejemplos míos.
