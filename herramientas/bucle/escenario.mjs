@@ -20,15 +20,15 @@ function llama(cuerpo) {
     return { txt: (j.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), modelo: j.model, uso: j.usage };
   } finally { fs.rmSync(tmp, { force: true }); }
 }
-const tema = { id: 'b-' + nombre, titulo: '', sub: '', capas: [], mios: [], off: {}, creado: Date.now() };
+const tema = { id: 'b-' + nombre, esc: 1, titulo: '', sub: '', escenario: '', capas: [], mios: [], off: {}, pos: {}, lazos: [], ajustes: {}, creado: Date.now(), mod: Date.now() };
 for (const q of args) {
   const t0 = Date.now();
   const a = llama(M.cuerpo(M.armaPrompt(tema, q))); fs.writeFileSync(path.join(dir, `${nombre}-${tema.capas.length + 1}-capa.txt`), a.txt);
-  let capa = M.leeCapa(a.txt, q); const antes = capa.elementos.length;
+  let capa = M.leeCapa(a.txt, q, tema.escenario); if (!tema.escenario) tema.escenario = capa.escenario; const antes = capa.elementos.length;
   const v = llama(M.cuerpo(M.verificaPrompt(capa))); fs.writeFileSync(path.join(dir, `${nombre}-${tema.capas.length + 1}-verif.txt`), v.txt);
   capa = M.aplicaVerificacion(capa, v.txt);
   if (!tema.titulo) { tema.titulo = capa.titulo_tema || q; tema.sub = capa.subtitulo || ''; }
   tema.capas.push(capa);
-  console.log(`${nombre} · «${q}» · ${((Date.now() - t0) / 1000).toFixed(0)} s · ${a.modelo} · ${antes}→${capa.elementos.length} elementos · tiempo ${capa.tiempo} · rutas ${capa.rutas.length} · quitados ${(capa.verificacion.quitados || []).length}`);
+  console.log(`${nombre} [${tema.escenario}] · «${q}» · ${((Date.now() - t0) / 1000).toFixed(0)} s · ${a.modelo} · ${antes}→${capa.elementos.length} elementos · tiempo ${capa.tiempo} · rutas ${capa.rutas.length} · quitados ${(capa.verificacion.quitados || []).length}`);
 }
 fs.writeFileSync(path.join(dir, nombre + '.json'), JSON.stringify(tema, null, 1));

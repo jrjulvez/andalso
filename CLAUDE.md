@@ -10,7 +10,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Proyecto independiente. Neutralidad política. Nunca nombrar a personas privadas. Sin fotos de personas.
 
 ## Cómo está montado
-- **Web**: GitHub Pages desde la rama `main` de este repo (dominio andalso.news). La app actual es `mesa/index.html` (un solo archivo grande con CSS y JS). `index.html` de la raíz redirige a `mesa/`; con `?c=CODIGO` guarda la invitación en `localStorage.aa_codigo` y entra en la mesa. La app antigua sigue en `/?app=1` (`app.js`, `motor.js`).
+- **Web**: GitHub Pages desde la rama `main` de este repo (dominio andalso.news). La app actual es `mesa/index.html` (un solo archivo grande con CSS y JS). `index.html` de la raíz redirige a `mesa/escenario/` (la app de escenarios, ver `docs/REPLANTEAMIENTO.md`; la mesa anterior sigue en `mesa/`); con `?c=CODIGO` guarda la invitación en `localStorage.aa_codigo` y entra en la mesa. La app antigua sigue en `/?app=1` (`app.js`, `motor.js`).
 - **Service worker**: `sw.js`, constante `V = 'andalso-vNN'`. Súbela en uno en cada cambio de la app para que los móviles cojan la versión nueva.
 - **Intermediario de IA**: Cloudflare Worker en `proxy/worker.js` (api.andalso.news). Se publica solo con un workflow de GitHub Actions al hacer push a `proxy/**`. KV: binding `PIEZAS`.
   - El navegador hace POST a `https://api.andalso.news/` con la cabecera `x-andalso-codigo` y un cuerpo de mensajes de Anthropic (con la herramienta `web_search` si busca).
@@ -31,6 +31,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - `aa_codigo`: invitación. Con código, temas y bolsillo se guardan en el servidor.
 - Sincronización de temas: cada tema lleva `mod` (ms). `guardaTemas` compara una firma por tema, sube a `mod` los cambiados y los sube a `/temas` a los 2,5 s. `sincronizaTemas` (al arrancar, al volver a la pestaña, al activar la invitación) trae los del servidor y gana el `mod` mayor. El borrado deja una marca (`borrado:true`) que se sincroniza; se borra desde la barra con deshacer.
 - `aa_estilo`: preferencias de cómo entiende las cosas el usuario.
+- `aa_escenarios` (app de escenarios): `{temas:[{id, esc:1, escenario:'mapa'|'plan'|'campo'|'constelacion'|'museo', titulo, sub, capas:[{id, q, escenario, titulo, tiempo, elementos, rutas, puertas, verificacion}], mios, pos, lazos, ajustes, off, mod}], actual}`. Se sincronizan en `/temas` junto a los de la mesa, que ignora los que llevan `esc`.
 - Tema de ejemplo ya compuesto: `temaEjemplo()` (id `ej-apagon`, el apagón del 28-04-2025), se abre con `abreEjemplo()`.
 
 ## Funciones clave en mesa/index.html

@@ -1,0 +1,181 @@
+<json>
+{
+  "escenario": "constelacion",
+  "titulo_tema": "Levedad y días perfectos",
+  "subtitulo": "Kundera y Wenders se encuentran en la misma pregunta: ¿cuánto pesa vivir sin historia?",
+  "capa": {
+    "titulo": "El mismo abismo, dos formas",
+    "resumen": "Kundera y Wenders parten del mismo nudo filosófico —el eterno retorno de Nietzsche— y llegan a respuestas casi opuestas: donde Kundera ve la levedad como vértigo insoportable, Wenders la convierte en gracia. Dos obras, cuatro décadas de distancia, una sola pregunta.",
+    "tiempo": "anos",
+    "elementos": [
+      {
+        "id": "nietzsche",
+        "tipo": "concepto",
+        "n": "El eterno retorno",
+        "a": "1881",
+        "y": 1881,
+        "t": "¿Vivirías tu rutina infinitas veces?",
+        "d": "Nietzsche propone el eterno retorno no como cosmología sino como prueba existencial: si aceptas revivir tu vida tal cual, afirmas la existencia por completo. Es el amor fati. Tanto Kundera como Wenders arrancan aquí, aunque llegan a puertos distintos.",
+        "fuente": "https://www.unprofesor.com/ciencias-sociales/eterno-retorno-nietzsche-resumen-3130.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿El eterno retorno es una condena o una liberación?"]
+      },
+      {
+        "id": "kundera_libro",
+        "tipo": "obra",
+        "n": "La insoportable levedad",
+        "a": "1984",
+        "y": 1984,
+        "t": "La vida sin peso es insoportable",
+        "d": "Kundera invierte a Nietzsche: si la vida no se repite, cada acto ocurre una sola vez y por tanto no pesa nada. Esa levedad —ausencia de consecuencias eternas— debería ser libertad, pero resulta angustiante. Tomás y Tereza encarnan esa tensión entre compromiso y fuga.",
+        "fuente": "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La libertad total es siempre una carga?"]
+      },
+      {
+        "id": "levedad_peso",
+        "tipo": "concepto",
+        "n": "Levedad vs. peso",
+        "a": "Kundera, 1984",
+        "y": 1984,
+        "t": "La dicotomía que lo gobierna todo",
+        "d": "Para Kundera, la levedad es vivir sin raíces, sin repetición, sin responsabilidad duradera. El peso es el compromiso, la memoria, la carga amorosa. Ninguno de los dos polos es cómodo: esa es la trampa que hace insoportable la vida.",
+        "fuente": "https://www.vigelalloret.com/insoportable-levedad-del-ser-vacaciones",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Con qué polo te identificas más tú?"]
+      },
+      {
+        "id": "perfect_days",
+        "tipo": "obra",
+        "n": "Perfect Days",
+        "a": "2023",
+        "y": 2023,
+        "t": "La rutina como forma de gracia",
+        "d": "Wim Wenders filma a Hirayama, limpiador de baños públicos en Tokio, repitiendo cada día con precisión ritualista: los mismos cassettes, el mismo parque, la misma luz entre las ramas. Wenders no condena esa repetición: la convierte en poesía budista sin declararlo.",
+        "fuente": "https://www.fotogramas.es/peliculas-criticas/a45296470/perfect-days-critica-wim-wenders",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La rutina puede ser una forma de libertad?"]
+      },
+      {
+        "id": "hirayama",
+        "tipo": "idea",
+        "n": "Hirayama y la levedad elegida",
+        "a": "Personaje, 2023",
+        "y": 2023,
+        "t": "Un hombre que eligió no tener historia",
+        "d": "Hirayama viene de un pasado familiar acaudalado y lo abandonó. Su levedad no es el vértigo de Tomás sino una decisión: quedarse con lo mínimo para ver mejor. Su trauma no lo aplasta; lo usa como lente. Ahí diverge radicalmente de los personajes de Kundera.",
+        "fuente": "https://www.espinof.com/criticas/perfect-days-retorno-wim-wenders-que-creiamos-olvidado-este-elogio-nipon-rutina-esconde-mucho-que-parece-festival-san-sebastian-2023",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Puede uno elegir ser leve sin pagarlo con soledad?"]
+      },
+      {
+        "id": "komorebi",
+        "tipo": "escena",
+        "n": "La luz entre las ramas",
+        "a": "Escena central, 2023",
+        "y": 2023,
+        "t": "El instante que justifica la jornada",
+        "d": "Komorebi es la palabra japonesa para la luz que se filtra entre hojas. Hirayama la fotografía cada día con una cámara analógica. Es el equivalente visual del «peso» de Kundera: ese instante acumula significado precisamente porque se repite y se atesora, no porque sea único.",
+        "fuente": "https://hypercritic.org/collection/wim-wenders-perfect-days-the-resistance-of-everyday-life-2023-review",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué pequeño detalle cotidiano tiene ese peso para ti?"]
+      },
+      {
+        "id": "tomas",
+        "tipo": "idea",
+        "n": "Tomás y la fuga continua",
+        "a": "Personaje, 1984",
+        "y": 1984,
+        "t": "La levedad como incapacidad de quedarse",
+        "d": "Tomás acumula amantes porque ninguna relación «pesa» lo suficiente para retenerlo. No es crueldad: es vértigo. La levedad de Kundera no es paz zen, es el mareo del que sabe que nada deja huella permanente. Es la cara oscura de lo que Hirayama ha convertido en virtud.",
+        "fuente": "https://www.mardefondope.com/2024/04/milan-kundera-explica-que-significa-el-peso-y-la-levedad-del-ser.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La infidelidad de Tomás es libertad o miedo disfrazado?"]
+      },
+      {
+        "id": "amor_fati",
+        "tipo": "concepto",
+        "n": "Amor fati: amar lo que es",
+        "a": "Nietzsche / Wenders",
+        "t": "Decir sí a la vida exactamente como viene",
+        "d": "El último plano de Perfect Days —el rostro de Hirayama llorando y sonriendo mientras suena Feeling Good de Nina Simone— es la imagen más pura del amor fati nietzscheano en el cine reciente. Kundera lo anheló para sus personajes pero nunca se lo concedió: los dejó atrapados entre la levedad y el peso.",
+        "fuente": "https://www.elespanol.com/el-cultural/cine/20240112/wim-wenders-capta-alma-japon-perfect-days-pelicula-permite-inventar-lenguaje/823667994_0.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Se puede llegar al amor fati sin haber sufrido primero?"]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "nietzsche",
+        "a": "kundera_libro",
+        "tipo": "explica",
+        "porque": "Kundera invierte su premisa central"
+      },
+      {
+        "de": "nietzsche",
+        "a": "perfect_days",
+        "tipo": "amplia",
+        "porque": "Wenders lo encarna sin citarlo"
+      },
+      {
+        "de": "levedad_peso",
+        "a": "tomas",
+        "tipo": "ejemplo",
+        "porque": "Tomás vive la levedad como angustia"
+      },
+      {
+        "de": "levedad_peso",
+        "a": "hirayama",
+        "tipo": "contradice",
+        "porque": "Hirayama convierte la levedad en paz"
+      },
+      {
+        "de": "komorebi",
+        "a": "levedad_peso",
+        "tipo": "juega-con",
+        "porque": "El instante leve que acumula peso"
+      },
+      {
+        "de": "hirayama",
+        "a": "amor_fati",
+        "tipo": "consecuencia",
+        "porque": "Su último plano es amor fati puro"
+      },
+      {
+        "de": "tomas",
+        "a": "amor_fati",
+        "tipo": "contradice",
+        "porque": "Tomás nunca logra ese sí total"
+      },
+      {
+        "de": "kundera_libro",
+        "a": "perfect_days",
+        "tipo": "relaciona",
+        "porque": "Misma pregunta, respuesta opuesta"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Qué pesa más en tu vida ahora mismo: la levedad o el compromiso?",
+        "tipo": "decide"
+      },
+      {
+        "q": "¿Hay más películas o novelas que respondan a Nietzsche sin nombrarlo?",
+        "tipo": "amplia"
+      },
+      {
+        "q": "¿Podría Hirayama haber sido un personaje de Kundera, o son mundos incompatibles?",
+        "tipo": "profundiza"
+      }
+    ]
+  }
+}
+</json>

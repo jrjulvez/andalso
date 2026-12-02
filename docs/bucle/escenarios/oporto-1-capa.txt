@@ -1,0 +1,277 @@
+<json>
+{
+  "escenario": "plan",
+  "titulo_tema": "Un finde en Oporto",
+  "subtitulo": "Dos días para perderse entre azulejos, vino del Duero y librerías de cuento",
+  "capa": {
+    "titulo": "Ruta de 48 horas",
+    "resumen": "Un plan compacto que cubre el corazón medieval, el río y Vila Nova de Gaia sin correr. Dos pasos, un puente y muchas capas.",
+    "tiempo": "pasos",
+    "elementos": [
+      {
+        "id": "saobento",
+        "tipo": "parada",
+        "n": "Estación de São Bento",
+        "a": "Día 1 · mañana",
+        "t": "El andén más bonito del mundo",
+        "d": "Inaugurada en 1916 sobre un antiguo convento, su vestíbulo está revestido con más de 20.000 azulejos pintados por Jorge Colaço que narran escenas de la historia de Portugal. Es el primer golpe de belleza que da Oporto y el mejor punto de partida para orientarse en el centro.",
+        "fuente": "https://www.rumbo.es/ideas-para-viajar/cultura/que-ver-en-oporto",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué episodios históricos cuentan exactamente esos azulejos?"],
+        "lat": 41.1455,
+        "lon": -8.6103,
+        "paso": 1,
+        "hora": "09:30",
+        "orden": 1
+      },
+      {
+        "id": "lello",
+        "tipo": "parada",
+        "n": "Livraria Lello",
+        "a": "Día 1 · mañana",
+        "t": "La librería que inspiró Hogwarts",
+        "d": "Abierta en 1906 en la Rua das Carmelitas, es un prodigio neogótico de madera tallada, vidriera art nouveau y una escalera roja de caracol que J.K. Rowling frecuentó mientras vivía en Oporto. La entrada (en torno a 8-16 €, confirmar en livrarialello.pt) se descuenta de cualquier compra de libros, así que sale prácticamente gratis si eliges bien.",
+        "fuente": "https://www.theportugalguides.com/es/actividades/livraria-lello-tickets",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué edición de libro merece la pena comprar aquí como recuerdo?"],
+        "lat": 4.1151,
+        "lon": -8.6150,
+        "paso": 1,
+        "hora": "10:15",
+        "orden": 2
+      },
+      {
+        "id": "clerigos",
+        "tipo": "parada",
+        "n": "Torre dos Clérigos",
+        "a": "Día 1 · mediodía",
+        "t": "El faro barroco de la ciudad",
+        "d": "Con 76 metros y más de 200 escalones, esta torre barroca del siglo XVIII es el hito visual de Oporto desde cualquier punto de la ciudad. Desde lo alto se entiende la topografía accidentada que hace a Oporto tan fotogénica: colinas, tejados de teja árabe y el Duero al fondo.",
+        "fuente": "https://randomtrip.es/que-ver-oporto-fin-de-semana",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuándo se construyó y quién la encargó?"],
+        "lat": 41.1457,
+        "lon": -8.6147,
+        "paso": 1,
+        "hora": "11:00",
+        "orden": 3
+      },
+      {
+        "id": "palacioBolsa",
+        "tipo": "parada",
+        "n": "Palácio da Bolsa",
+        "a": "Día 1 · tarde",
+        "t": "El salón árabe que no está en Sevilla",
+        "d": "Monumento Nacional de estilo neoclásico construido sobre las ruinas de un convento franciscano. Su joya es el Salón Árabe, cuya decoración dorada imita la Alhambra de Granada y tardó 18 años en terminarse. Solo se visita con guía, lo que lo hace más íntimo de lo que parece desde fuera.",
+        "fuente": "https://www.organizotuviaje.com/oporto-en-un-fin-de-semana",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Por qué hay un salón árabe en un palacio de la bolsa portugués?"],
+        "lat": 41.1409,
+        "lon": -8.6155,
+        "paso": 1,
+        "hora": "15:00",
+        "orden": 4
+      },
+      {
+        "id": "ribeira",
+        "tipo": "parada",
+        "n": "Cais da Ribeira",
+        "a": "Día 1 · atardecer",
+        "t": "El Patrimonio que huele a río",
+        "d": "El antiguo muelle del Duero, declarado Patrimonio de la Humanidad por la UNESCO, es el mejor sitio para ver el atardecer reflejado en las fachadas de colores. Las embarcaciones tradicionales rabelo, que antaño transportaban barricas de vino desde el Douro interior, siguen amarradas aquí como escenografía perfecta.",
+        "fuente": "https://www.organizotuviaje.com/oporto-en-un-fin-de-semana",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué es exactamente un barco rabelo y cómo funcionaba la ruta del vino?"],
+        "lat": 41.1402,
+        "lon": -8.6131,
+        "paso": 1,
+        "hora": "18:30",
+        "orden": 5
+      },
+      {
+        "id": "fado",
+        "tipo": "parada",
+        "n": "Fado en Miragaia",
+        "a": "Día 1 · noche",
+        "t": "Coimbra y Lisboa en la misma noche",
+        "d": "A diez minutos a pie de la Ribeira, en la Rua de Miragaia 54, una taberna centenaria ofrece fado todas las noches desde las 18:00 h con la particularidad única de alternar el fado de Coimbra (capas negras, universitario) con el fado tradicional lisboeta. Entrada desde 15 €.",
+        "fuente": "https://oportoando.com/que-ver",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿En qué se diferencian el fado de Coimbra y el de Lisboa?"],
+        "lat": 41.1413,
+        "lon": -8.6198,
+        "paso": 1,
+        "hora": "20:00",
+        "orden": 6
+      },
+      {
+        "id": "puente",
+        "tipo": "parada",
+        "n": "Puente Dom Luís I",
+        "a": "Día 2 · mañana",
+        "t": "Cruzar el río a pie, piso de arriba",
+        "d": "El puente metálico de doble tablero construido en 1886 —a menudo atribuido a discípulos de Gustave Eiffel— conecta la Ribeira con Vila Nova de Gaia. Cruzar el piso superior (a 60 metros de altura) es uno de los momentos más memorables de la ciudad; el tranvía histórico también lo usa.",
+        "fuente": "https://www.civitatis.com/blog/que-ver-oporto-2-dias",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Realmente lo diseñó un ingeniero de Eiffel o es solo leyenda?"],
+        "lat": 41.1402,
+        "lon": -8.6098,
+        "paso": 2,
+        "hora": "10:00",
+        "orden": 1
+      },
+      {
+        "id": "bodega",
+        "tipo": "parada",
+        "n": "Bodega en Vila Nova de Gaia",
+        "a": "Día 2 · mañana-mediodía",
+        "t": "El vino que viajó en barco",
+        "d": "Cruzado el puente, Vila Nova de Gaia es técnicamente otra ciudad pero es donde envejecen todos los grandes vinos de Oporto. Las bodegas Ferreira ofrecen visita guiada en español con cata de tres vinos desde 22 € por persona. Alternativa bohemia: el Mercado A Beira Rio, en la ribera de Gaia, con varios puestos y mesas al sol.",
+        "fuente": "https://pasaportepalentino.com/fin-de-semana-en-oporto",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Cuál es la diferencia entre un Oporto tawny y un ruby?"],
+        "lat": 41.1372,
+        "lon": -8.6076,
+        "paso": 2,
+        "hora": "11:00",
+        "orden": 2
+      },
+      {
+        "id": "morro",
+        "tipo": "parada",
+        "n": "Jardín del Morro",
+        "a": "Día 2 · tarde",
+        "t": "El mirador favorito de los locales",
+        "d": "Justo encima de las bodegas, el Jardín del Morro es el punto de encuentro de locales y viajeros para contemplar la silueta completa de Oporto al otro lado del Duero. Al atardecer suele haber música en directo. Es el broche perfecto del fin de semana antes de volver al aeropuerto.",
+        "fuente": "https://www.civitatis.com/blog/que-ver-oporto-2-dias",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Hay algún bar o chiringuito fijo en el jardín del Morro?"],
+        "lat": 41.1368,
+        "lon": -8.6095,
+        "paso": 2,
+        "hora": "18:00",
+        "orden": 3
+      },
+      {
+        "id": "serralves",
+        "tipo": "parada",
+        "n": "Fundação Serralves",
+        "a": "Día 2 · opción alternativa",
+        "t": "Arte contemporáneo con jardines art déco",
+        "d": "Si el plan de Gaia no convence, Serralves es la alternativa: el museo de arte contemporáneo más importante de Portugal, con exposiciones temporales en continua rotación de pintura, escultura e instalación, y un parque art déco de 18 hectáreas que merece la visita por sí solo.",
+        "fuente": "https://www.rumbo.es/ideas-para-viajar/cultura/que-ver-en-oporto",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": ["¿Qué exposición hay en Serralves ahora mismo?"],
+        "lat": 41.1575,
+        "lon": -8.6632,
+        "paso": 2,
+        "hora": "15:00",
+        "orden": 4
+      },
+      {
+        "id": "cedofeita",
+        "tipo": "parada",
+        "n": "Barrio de Cedofeita",
+        "a": "Día 2 · mañana temprano",
+        "t": "El Soho que aún no está masificado",
+        "d": "El barrio más bohemio de Oporto, con galerías de arte en la Rua de Miguel Bombarda, tiendas vintage y cafeterías de especialidad. Es el antídoto perfecto al turismo de Ribeira: aquí el café lo toman los de siempre. La Rua de Cedofeita es su columna vertebral.",
+        "fuente": "https://nomada.co/es/portugal/mejores-barrios-vivir-oporto",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Hay alguna galería o tienda de Cedofeita que no haya que perderse?"],
+        "lat": 41.1510,
+        "lon": -8.6240,
+        "paso": 2,
+        "hora": "09:00",
+        "orden": 1
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "saobento",
+        "a": "lello",
+        "tipo": "ruta",
+        "porque": "12 minutos a pie, mismo barrio"
+      },
+      {
+        "de": "lello",
+        "a": "clerigos",
+        "tipo": "ruta",
+        "porque": "6 minutos a pie, visión desde lo alto"
+      },
+      {
+        "de": "clerigos",
+        "a": "palacioBolsa",
+        "tipo": "ruta",
+        "porque": "bajando hacia el río"
+      },
+      {
+        "de": "palacioBolsa",
+        "a": "ribeira",
+        "tipo": "ruta",
+        "porque": "son prácticamente adyacentes"
+      },
+      {
+        "de": "ribeira",
+        "a": "fado",
+        "tipo": "ruta",
+        "porque": "10 minutos a pie al oeste"
+      },
+      {
+        "de": "ribeira",
+        "a": "puente",
+        "tipo": "ruta",
+        "porque": "el puente arranca en la Ribeira"
+      },
+      {
+        "de": "puente",
+        "a": "bodega",
+        "tipo": "consecuencia",
+        "porque": "al cruzar, llegas directo a Gaia"
+      },
+      {
+        "de": "bodega",
+        "a": "morro",
+        "tipo": "ruta",
+        "porque": "subiendo desde las bodegas"
+      },
+      {
+        "de": "cedofeita",
+        "a": "lello",
+        "tipo": "amplia",
+        "porque": "mismo universo bohemio-literario"
+      },
+      {
+        "de": "morro",
+        "a": "serralves",
+        "tipo": "decide",
+        "porque": "dos cierres posibles del domingo"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Tienes ya fechas concretas para el viaje a Oporto?",
+        "tipo": "decide"
+      },
+      {
+        "q": "¿Qué te apetece más: bodegas y río o arte y barrios locales?",
+        "tipo": "decide"
+      },
+      {
+        "q": "¿Qué hay en Oporto más allá de los circuitos turísticos habituales?",
+        "tipo": "profundiza"
+      }
+    ]
+  }
+}
+</json>

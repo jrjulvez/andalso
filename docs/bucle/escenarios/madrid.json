@@ -1,0 +1,377 @@
+{
+ "id": "b-madrid",
+ "esc": 1,
+ "titulo": "El Madrid del futuro",
+ "sub": "Once titulares, banco y un mercado de verano que ya tiene nombre propio",
+ "escenario": "campo",
+ "capas": [
+  {
+   "id": "6y3hfs",
+   "q": "¿Cómo podría formar el Real Madrid la temporada que viene?",
+   "escenario": "campo",
+   "titulo": "Plantilla 2027-28 proyectada",
+   "resumen": "Sobre el bloque que juega hoy con un 4-2-3-1 como sistema favorito, el Madrid apunta a refuerzos puntuales: Olise por la banda y Nico Paz como recompra pactada son los nombres más sonados. El once de fondo ya existe; la pregunta es quién llega para elevar el techo.",
+   "tiempo": "ninguno",
+   "elementos": [
+    {
+     "id": "courtois",
+     "tipo": "jugador",
+     "n": "Thibaut Courtois",
+     "a": "POR · titular",
+     "t": "El guardián que nunca se rindió",
+     "d": "Volvió de su grave lesión de rodilla y recuperó el nivel de élite. Sigue siendo el primer portero del proyecto y da seguridad bajo palos con su enorme envergadura. Referencia indiscutible en el Bernabéu.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Cuánto tiempo más puede rendir Courtois al máximo nivel?"
+     ],
+     "y": null,
+     "dorsal": 1,
+     "pos": "POR",
+     "rol": "titular",
+     "px": 50,
+     "py": 5
+    },
+    {
+     "id": "valverde",
+     "tipo": "jugador",
+     "n": "Federico Valverde",
+     "a": "MC/LD · titular",
+     "t": "El motor que nunca para",
+     "d": "Valverde figura en el mediocampo del Real Madrid con el dorsal 8, aunque ha actuado también como lateral derecho en determinados esquemas. Su capacidad física lo convierte en uno de los jugadores más completos de la plantilla. Pieza táctica indispensable.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Seguirá Valverde de lateral o volverá al centro en el futuro?"
+     ],
+     "y": null,
+     "dorsal": 8,
+     "pos": "MC/LD",
+     "rol": "titular",
+     "px": 85,
+     "py": 25
+    },
+    {
+     "id": "militao",
+     "tipo": "jugador",
+     "n": "Éder Militão",
+     "a": "DFC · titular",
+     "t": "El central que volvió del abismo",
+     "d": "Superó dos lesiones de ligamento cruzado y regresó para ser titular indiscutible. Su velocidad y contundencia en el uno contra uno lo hacen insustituible en la zaga blanca. Liderazgo silencioso.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Pueden Militão y Konaté ser la mejor pareja de centrales de Europa?"
+     ],
+     "y": null,
+     "dorsal": 3,
+     "pos": "DFC",
+     "rol": "titular",
+     "px": 60,
+     "py": 15
+    },
+    {
+     "id": "konate",
+     "tipo": "jugador",
+     "n": "Ibrahima Konaté",
+     "a": "DFC · titular",
+     "t": "El gigante que vino del Liverpool",
+     "d": "Fichado el pasado verano para dar músculo a una defensa que necesitaba altura y presencia física. Con Militão forma una pareja imponente que combina velocidad y poder aéreo. Todavía en proceso de adaptación plena al estilo blanco.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Desplazará Konaté definitivamente a Rüdiger como titular?"
+     ],
+     "y": null,
+     "dorsal": 4,
+     "pos": "DFC",
+     "rol": "titular",
+     "px": 40,
+     "py": 15
+    },
+    {
+     "id": "cucurella",
+     "tipo": "jugador",
+     "n": "Marc Cucurella",
+     "a": "LI · titular",
+     "t": "De la Premier al corazón del Madrid",
+     "d": "La sorpresa del mercado que se convirtió en solución. Cucurella ha dado consistencia al lateral izquierdo, posición que el Madrid no cubría con garantías desde hace temporadas. Su juego posicional ha convencido al cuerpo técnico.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Podría Álvaro Carreras quitarle el puesto a Cucurella la próxima temporada?"
+     ],
+     "y": null,
+     "dorsal": 5,
+     "pos": "LI",
+     "rol": "titular",
+     "px": 15,
+     "py": 25
+    },
+    {
+     "id": "tchouameni",
+     "tipo": "jugador",
+     "n": "Aurélien Tchouaméni",
+     "a": "MCD · titular",
+     "t": "El escudo delante de la defensa",
+     "d": "Mediocentro defensivo de primera línea mundial. Tchouaméni es el filtro que protege a los cuatro defensas y el primero en recuperar el balón. Su lectura del juego ha madurado notablemente esta temporada.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Puede Tchouaméni ser también líder en ataque con más libertad?"
+     ],
+     "y": null,
+     "dorsal": 18,
+     "pos": "MCD",
+     "rol": "titular",
+     "px": 40,
+     "py": 38
+    },
+    {
+     "id": "bellingham",
+     "tipo": "jugador",
+     "n": "Jude Bellingham",
+     "a": "MC · titular",
+     "t": "El motor creativo del proyecto",
+     "d": "Regresa de las lesiones con su mejor versión combinativa. Bellingham conecta defensa y ataque con una fluidez excepcional, y su capacidad goleadora desde la segunda línea lo hace diferencial. El cerebro blanco.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Puede Bellingham alcanzar el nivel Balón de Oro en la próxima temporada?"
+     ],
+     "y": null,
+     "dorsal": 5,
+     "pos": "MC",
+     "rol": "titular",
+     "px": 60,
+     "py": 45
+    },
+    {
+     "id": "guler",
+     "tipo": "jugador",
+     "n": "Arda Güler",
+     "a": "MP · titular",
+     "t": "El joya turco que ya es titular",
+     "d": "La revelación de la temporada. Güler ha pasado de promesa a pieza fija en el mediocampo, con su talento para el regate en espacios reducidos y su disparo de media distancia. El Bernabéu le adora.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Puede Güler convertirse en el mejor jugador del Madrid en dos temporadas?"
+     ],
+     "y": null,
+     "dorsal": 15,
+     "pos": "MP",
+     "rol": "titular",
+     "px": 55,
+     "py": 60
+    },
+    {
+     "id": "vinicius",
+     "tipo": "jugador",
+     "n": "Vinícius Júnior",
+     "a": "EI · titular",
+     "t": "El zurdo que aterra a toda Europa",
+     "d": "Mejor jugador del mundo en activo para muchos. Vinícius sigue siendo el desequilibrio puro en la banda izquierda, con una velocidad y un uno contra uno que ningún lateral del mundo resuelve con comodidad. Messi-Cristiano de su generación.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Puede Vinícius ganar el Balón de Oro la temporada que viene?"
+     ],
+     "y": null,
+     "dorsal": 7,
+     "pos": "EI",
+     "rol": "titular",
+     "px": 10,
+     "py": 75
+    },
+    {
+     "id": "mbappe",
+     "tipo": "jugador",
+     "n": "Kylian Mbappé",
+     "a": "DC · titular",
+     "t": "El nueve que París no supo retener",
+     "d": "Ha tardado en encontrar su mejor versión en el Madrid, pero los datos de este año apuntan a su consolidación como delantero centro letal. Velocidad, remate y galones de capitán. El proyecto blanco gira en torno a él.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Puede Mbappé terminar como máximo goleador histórico del Madrid?"
+     ],
+     "y": null,
+     "dorsal": 9,
+     "pos": "DC",
+     "rol": "titular",
+     "px": 50,
+     "py": 85
+    },
+    {
+     "id": "rodrygo",
+     "tipo": "jugador",
+     "n": "Rodrygo Goes",
+     "a": "ED · suplente",
+     "t": "El brasileño de los momentos grandes",
+     "d": "Protagonista de noches europeas épicas, Rodrygo compite por un puesto en el once con Güler y otros atacantes. Su polivalencia le da valor desde el banquillo, aunque su continuidad en el club es uno de los interrogantes del próximo mercado.",
+     "fuente": "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Seguirá Rodrygo en el Madrid o buscará más protagonismo en otro club?"
+     ],
+     "y": null,
+     "dorsal": 11,
+     "pos": "ED",
+     "rol": "suplente",
+     "px": 88,
+     "py": 72
+    },
+    {
+     "id": "olise",
+     "tipo": "jugador",
+     "n": "Michael Olise",
+     "a": "ED · propuesta verano 2027",
+     "t": "El extremo que Mbappé y Konaté recomiendan",
+     "d": "Según medios especializados, tanto Mbappé como Konaté habrían hablado con Olise durante concentraciones de la selección francesa sobre la posibilidad de unirse al Real Madrid. El extremo del Bayern es uno de los objetivos para el próximo verano: desborde, gol y clase técnica de primer nivel.",
+     "fuente": "https://www.instagram.com/p/Dfp5qzEiLE5",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿Encajaría Olise en el sistema actual o obligaría a cambiar el esquema?"
+     ],
+     "y": null,
+     "dorsal": null,
+     "pos": "ED",
+     "rol": "propuesta",
+     "px": 85,
+     "py": 72
+    },
+    {
+     "id": "nicopaz",
+     "tipo": "jugador",
+     "n": "Nico Paz",
+     "a": "MC · recompra pactada",
+     "t": "El argentino que el Madrid no olvida",
+     "d": "Cedido al Como con una cláusula de recompra acordada para el verano de 2027. Mediapunta de 22 años con visión de juego, llegada y gol. El Madrid lo ve como el heredero natural del 10 en el futuro.",
+     "fuente": "https://www.fichajes.net/noticias/frentes-abiertos-real-madrid-2027-20261107.html",
+     "leyenda": false,
+     "especulativo": true,
+     "tira": [
+      "¿Puede Nico Paz convivir con Bellingham y Güler en el mismo once?"
+     ],
+     "y": null,
+     "dorsal": null,
+     "pos": "MC",
+     "rol": "propuesta",
+     "px": 45,
+     "py": 55
+    }
+   ],
+   "rutas": [
+    {
+     "de": "mbappe",
+     "a": "olise",
+     "tipo": "amplia",
+     "porque": "Mbappé influye en el interés de Olise"
+    },
+    {
+     "de": "konate",
+     "a": "olise",
+     "tipo": "amplia",
+     "porque": "Konaté también habría hablado con Olise para atraerle al Madrid"
+    },
+    {
+     "de": "guler",
+     "a": "nicopaz",
+     "tipo": "contradice",
+     "porque": "Compiten por el mismo espacio creativo"
+    },
+    {
+     "de": "vinicius",
+     "a": "mbappe",
+     "tipo": "juega-con",
+     "porque": "Dupla ofensiva titular del proyecto"
+    },
+    {
+     "de": "tchouameni",
+     "a": "bellingham",
+     "tipo": "explica",
+     "porque": "Tchouaméni libera a Bellingham hacia arriba"
+    },
+    {
+     "de": "valverde",
+     "a": "olise",
+     "tipo": "amplia",
+     "porque": "Olise liberaría a Valverde al centro"
+    },
+    {
+     "de": "nicopaz",
+     "a": "bellingham",
+     "tipo": "juega-con",
+     "porque": "Podrían ser el doble pivote creativo del futuro"
+    },
+    {
+     "de": "rodrygo",
+     "a": "olise",
+     "tipo": "contradice",
+     "porque": "Olise llegaría a ocupar su puesto"
+    }
+   ],
+   "puertas": [
+    {
+     "q": "¿Con qué sistema jugarías tú: 4-2-3-1 actual o un 4-3-3 más vertical?",
+     "tipo": "decide"
+    },
+    {
+     "q": "¿Quién debería ser el capitán del Madrid la próxima temporada?",
+     "tipo": "decide"
+    },
+    {
+     "q": "¿Qué posición es la más urgente de reforzar en el próximo mercado?",
+     "tipo": "profundiza"
+    }
+   ],
+   "titulo_tema": "El Madrid del futuro",
+   "subtitulo": "Once titulares, banco y un mercado de verano que ya tiene nombre propio",
+   "verificacion": {
+    "corregidos": [
+     "valverde · posición corregida a MC/LD: las fuentes confirman que es centrocampista (dorsal 8) aunque ha ejercido de lateral derecho; se elimina 'LD · titular' como única posición",
+     "valverde · dorsal confirmado como 8 (heredado de Kroos), no había error numérico pero se reafirma",
+     "konate · confirmado en plantilla UEFA 2026-27 procedente del Liverpool; fichaje real, no especulativo",
+     "cucurella · confirmado en plantilla UEFA 2026-27; fichaje real verificado",
+     "olise · fuente corregida: no solo Mbappé sino también Konaté han hablado con Olise según fuentes verificadas; descripción actualizada; sigue marcado especulativo:true",
+     "rodrygo · eliminada referencia a 'Diomande' en la descripción: el nombre Diomande no aparece entre los delanteros de la plantilla UEFA 2026-27 (figura como centrocampista, Yan Diomande); descripción ajustada",
+     "bellingham · dorsal 5 en la capa original es un error probable (el 5 aparece asignado a Cucurella en la misma capa); no se pudo confirmar el dorsal exacto de Bellingham con las búsquedas disponibles, se conserva el campo pero queda pendiente de confirmación",
+     "enlace mbappe→olise · ampliado con Konaté como nuevo enlace confirmado por fuentes"
+    ],
+    "quitados": [
+     "cifra de la cláusula de recompra de Nico Paz (80 millones): no se pudo confirmar con fuentes de estos días; la cifra se elimina de la descripción, el elemento se conserva como especulativo"
+    ],
+    "fuentes": [
+     "https://es.uefa.com/uefachampionsleague/clubs/50051--real-madrid/squad",
+     "https://sports.yahoo.com/articles/courtois-2028-real-madrid-confirm-112200728.html",
+     "https://www.statshub.com/es/player/federico-valverde/831808",
+     "https://www.fichajes.com/a119769628750263962-objetivo-central-para-el-real-madrid",
+     "https://sports.yahoo.com/soccer/articles/real-madrid-prioritise-centre-back-155000897.html",
+     "https://www.instagram.com/p/Dfp5qzEiLE5",
+     "https://www.instagram.com/reel/Dft-KG_A4Nt",
+     "https://www.fichajes.net/noticias/frentes-abiertos-real-madrid-2027-20261107.html"
+    ]
+   }
+  }
+ ],
+ "mios": [],
+ "off": {},
+ "pos": {},
+ "lazos": [],
+ "ajustes": {},
+ "creado": 1796170118776,
+ "mod": 1796170118776
+}

@@ -10,7 +10,7 @@ for (const n of process.argv.slice(2)) {
   for (const mov of [false, true]) {
     const c = await b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1440, height: 900 } }), p = await c.newPage();
     p.on('pageerror', e => { errores++; console.log('ERROR', n, e.message); });
-    await p.goto(url); await p.evaluate(t => localStorage.setItem('aa_escenarios', JSON.stringify({ actual: t.id, temas: [t] })), t); await p.reload(); await p.waitForTimeout(4500);
+    await p.route(/api\.andalso\.news/, r => r.abort()); await p.goto(url); await p.evaluate(t => localStorage.setItem('aa_escenarios', JSON.stringify({ actual: t.id, temas: [t] })), t); await p.reload(); await p.waitForTimeout(4500);
     await p.screenshot({ path: path.join(dir, `${n}-${mov ? 'movil' : 'escritorio'}.png`) });
     if (t.capas.length > 1) { await p.click(`[data-vuela="${t.capas[0].id}"]`); await p.waitForTimeout(3500); await p.screenshot({ path: path.join(dir, `${n}-${mov ? 'movil' : 'escritorio'}-capa1.png`) }); }
     await c.close();

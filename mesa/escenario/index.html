@@ -134,7 +134,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* inicio */
 .inicio{position:fixed;inset:0;z-index:700;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;background:radial-gradient(ellipse at 50% 55%,rgba(11,13,18,.35) 0%,rgba(11,13,18,.82) 70%)}
 .inicio.on{display:flex}
-body.en-inicio .cab,body.en-inicio .abajo,body.en-inicio .ficha,body.en-inicio .hilo{visibility:hidden}
+body.en-inicio .cab,body.en-inicio .abajo,body.en-inicio .ficha,body.en-inicio .hilo,body.en-inicio .agenda,body.en-inicio #lienzo,body.en-inicio #museo{visibility:hidden}
+body.en-inicio .leaflet-marker-pane,body.en-inicio .leaflet-overlay-pane{opacity:.12}
 .inicio .logo{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px}
 .inicio h1{font:650 clamp(40px,6.2vw,84px)/1 var(--ui);letter-spacing:-.04em;margin:0 0 16px;max-width:14ch;text-shadow:0 0 30px var(--fondo)}
 .inicio p{font:400 clamp(15px,1.4vw,18px)/1.5 var(--ui);color:var(--gris);max-width:44ch;margin:0 0 28px}
@@ -166,11 +167,113 @@ body.en-inicio .cab,body.en-inicio .abajo,body.en-inicio .ficha,body.en-inicio .
   .inicio{justify-content:flex-end;padding-bottom:max(32px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,13,18,.97) 0%,rgba(11,13,18,.85) 62%,rgba(11,13,18,.3) 100%)}
   .inicio form button{padding:0 16px}
 }
+
+/* ===== vistas que no son mapa ===== */
+#lienzo{position:fixed;inset:0;display:none}
+body[data-esc="campo"] #lienzo,body[data-esc="constelacion"] #lienzo{display:block}
+body[data-esc="campo"] #mapa,body[data-esc="constelacion"] #mapa,body[data-esc="museo"] #mapa{visibility:hidden}
+#lienzo svg{width:100%;height:100%;display:block;touch-action:none}
+body[data-esc="campo"] #lienzo{top:calc(var(--cab,120px) + 6px);bottom:calc(var(--abajo,160px) + 26px);left:0;right:0}
+@media (min-width:761px){body[data-esc="campo"] #lienzo{left:370px;right:40px}}
+@media (max-width:760px){body[data-esc="campo"] #lienzo{top:calc(var(--cab,120px) + 52px)}}
+.cesped{fill:#0F1914}.franja{fill:#122019}.raya{fill:none;stroke:rgba(255,255,255,.2);stroke-width:.25}
+.banco{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.08);stroke-width:.2}
+.banco-t{font:600 1.6px var(--ui);fill:var(--gris);letter-spacing:.1px}
+.jug{cursor:grab}.jug:active{cursor:grabbing}
+.jug circle.c{fill:var(--c);stroke:rgba(11,13,18,.9);stroke-width:.35;filter:drop-shadow(0 0 1.2px var(--c))}
+.jug text.dor{font:700 2.1px var(--ui);fill:#0B0D12;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.jug text.nom{font:600 1.95px var(--ui);fill:var(--blanco);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:.55px;pointer-events:none}
+.jug text.pos{font:400 1.45px var(--dato);fill:var(--gris);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:.45px;pointer-events:none}
+.jug.propuesta circle.c{fill:none;stroke:var(--c);stroke-width:.4;stroke-dasharray:.9 .6}
+.jug.propuesta text.dor{fill:var(--c)}
+.jug.baja{opacity:.4}.jug.baja text.nom{text-decoration:line-through}
+.jug.mio circle.c{fill:var(--blanco);stroke:var(--luz);stroke-width:.6}
+.jug.foco circle.c{stroke:var(--blanco);stroke-width:.6}
+.jug.marcado circle.c{stroke:var(--luz);stroke-width:.8}
+.jug.nace{animation:nace .7s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+.lazo-c{stroke:var(--c);stroke-width:.35;opacity:.7;stroke-linecap:round}
+.lazo-c.mio,.lazo-k.mio{stroke-dasharray:1 .8}
+/* constelación */
+.nodo{cursor:grab}
+.nodo circle.c{fill:var(--c);filter:drop-shadow(0 0 7px var(--c))}
+.nodo circle.aro{fill:none;stroke:var(--c);stroke-width:1.2;opacity:.35}
+.nodo text.nom{font:600 13px var(--ui);fill:var(--blanco);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:4px;pointer-events:none}
+.nodo text.sub{font:400 10px var(--dato);fill:var(--gris);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:3px;pointer-events:none}
+.nodo.mio circle.c{fill:var(--blanco);filter:drop-shadow(0 0 8px var(--luz))}
+.nodo.foco circle.aro,.nodo.marcado circle.aro{opacity:1;stroke-width:2}
+.nodo.nace{animation:nace .8s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+.lazo-k{stroke-width:1.6;opacity:.6;fill:none}
+.lazo-k:hover{opacity:1;stroke-width:2.4}
+.lazo-k-t{font:500 9px var(--dato);fill:var(--gris);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:3px;pointer-events:none;text-transform:uppercase;letter-spacing:.04em}
+.nodo.oculto,.lazo-k.oculto,.lazo-k-t.oculto,.nodo.apagado,.lazo-k.apagado,.lazo-k-t.apagado,.jug.apagado,.lazo-c.apagado{opacity:0;pointer-events:none}
+/* museo */
+#museo{position:fixed;left:0;right:0;top:calc(var(--cab,120px) + 10px);bottom:calc(var(--abajo,160px) + 26px);display:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#2A2E36 transparent}
+body[data-esc="museo"] #museo{display:flex}
+#museo .pasillo{display:flex;gap:0;padding:0 40px 0 300px;min-height:100%;align-items:stretch}
+@media (max-width:760px){#museo{top:calc(var(--cab,120px) + 54px)}#museo .pasillo{padding:0 16px}}
+.sala{flex:none;width:clamp(290px,34vw,480px);scroll-snap-align:start;padding:6px 26px 10px;border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;overflow-y:auto;box-sizing:border-box;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,transparent) 0%,transparent 45%)}
+.sala .ano{font:650 clamp(44px,5vw,76px)/1 var(--ui);letter-spacing:-.04em;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent);cursor:pointer}
+.sala h3{font:650 21px/1.15 var(--ui);letter-spacing:-.015em;margin:0;cursor:pointer}
+.sala .res{font:400 15px/1.5 var(--leer);color:#C9C3B8;margin:0}
+.pieza{border:1px solid var(--borde);background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s;text-align:left;width:100%;box-sizing:border-box}
+.pieza:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:rgba(255,255,255,.06)}
+.pieza b{display:block;font:600 15px/1.25 var(--ui)}
+.pieza small{display:block;font:400 10.5px var(--dato);color:var(--c);margin:3px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.pieza span{display:block;font:400 14.5px/1.45 var(--leer);color:#C9C3B8}
+.pieza.mio{border-color:rgba(143,209,160,.45)}
+.sala.nace,.pieza.nace{animation:sube .7s ease-out both;animation-delay:var(--d)}
+.sala.marcada{outline:1px dashed var(--luz);outline-offset:-4px}
+.sala.apagado,.pieza.apagado{display:none}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}}
+/* agenda del plan */
+.agenda{position:fixed;right:16px;top:max(14px,env(safe-area-inset-top));width:300px;max-height:calc(100vh - var(--abajo,160px) - 60px);overflow:auto;border-radius:16px;padding:14px 14px 8px;z-index:550;display:none;box-sizing:border-box}
+body[data-esc="plan"] .agenda.on{display:block}
+.agenda h4{font:500 10.5px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}
+.agenda h4:first-child{margin-top:0}
+.parada{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--borde)}
+.parada i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.parada button.n{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0;font:500 13.5px/1.25 var(--ui)}
+.parada button.n small{display:block;font:400 10px var(--dato);color:var(--gris)}
+.parada .mv{flex:none;border:0;background:rgba(255,255,255,.06);border-radius:7px;width:24px;height:24px;font-size:11px;color:var(--gris)}
+.parada .mv:hover{color:var(--blanco)}
+@media (max-width:760px){.agenda{left:16px;right:16px;width:auto;top:calc(var(--cab,120px) + 50px);max-height:42vh}}
+/* tu mundo */
+.mundo{width:min(980px,100%);height:min(44vh,420px);margin-top:22px;display:none}
+.mundo.on{display:block}
+.mundo svg{width:100%;height:100%;overflow:visible}
+.mundo .tm circle{filter:drop-shadow(0 0 10px var(--c));fill:var(--c);cursor:pointer}
+.mundo .tm text{font:650 14px var(--ui);fill:var(--blanco);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:4px;pointer-events:none}
+.mundo .tm text.s{font:400 10px var(--dato);fill:var(--gris)}
+.mundo line{stroke:rgba(255,255,255,.18);stroke-width:1.2;stroke-dasharray:3 4}
+.mundo .lt{font:500 9.5px var(--dato);fill:var(--luz);text-anchor:middle;paint-order:stroke;stroke:#0B0D12;stroke-width:3px}
+.inicio.con-mundo{justify-content:flex-start;padding-top:max(80px,10vh);overflow:auto}
+.inicio.con-mundo h1{font-size:clamp(34px,4.4vw,60px)}
+.bolsi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;max-width:760px}
+.bolsi button{border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:none;padding:8px 12px;font:500 13px var(--ui);color:var(--gris);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bolsi button:hover{color:var(--blanco);border-color:var(--luz)}
+/* cuenta */
+.bcuenta{border:0;background:none;color:var(--gris);font:500 12.5px var(--ui);padding:6px 4px}
+.bcuenta b{color:var(--blanco);font-weight:600}
+.panel{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(5,6,9,.6);padding:16px}
+.panel.on{display:flex}
+.panel form{width:min(400px,100%);border-radius:18px;padding:22px;background:rgba(18,20,26,.97);border:1px solid var(--borde);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.panel h2{font:650 24px/1.1 var(--ui);letter-spacing:-.02em;margin:0 0 6px}
+.panel p{font:400 14px/1.45 var(--ui);color:var(--gris);margin:0 0 14px}
+.panel input{display:block;width:100%;box-sizing:border-box;border:1px solid var(--borde);border-radius:10px;background:rgba(0,0,0,.25);padding:12px;font:400 16px var(--ui);margin:0 0 10px}
+.panel .acc{display:flex;gap:8px;align-items:center;margin-top:6px}
+.panel .acc button{border:0;border-radius:11px;padding:11px 18px;font:600 14px var(--ui)}
+.panel .si{background:var(--blanco);color:var(--fondo)}
+.panel .no{background:none;color:var(--gris)}
+.panel .alt{border:0;background:none;color:var(--luz);font:500 13px var(--ui);padding:0;margin-top:12px}
+.panel .er{color:#F07A5A;font:500 13px var(--ui);min-height:1em;margin:4px 0}
 </style>
 </head>
 <body>
 <div id="mapa" aria-label="Mapa del tema"></div>
-<header class="cab" id="cab"><div class="fila"><a class="logo" href="../../">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p></header>
+<div id="lienzo" aria-label="Escenario del tema"></div>
+<div id="museo" aria-label="Museo del tema"><div class="pasillo" id="pasillo"></div></div>
+<aside class="agenda vidrio" id="agenda" aria-label="Tu plan por días"></aside>
+<header class="cab" id="cab"><div class="fila"><a class="logo" href="../../">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button><button class="bcuenta" id="bcuenta"></button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p></header>
 <nav class="hilo" id="hilo" aria-label="Tus capas"></nav>
 <div class="abajo" id="abajo">
   <div class="tiempo vidrio" id="tiempo" aria-label="Línea del tiempo"><button id="play" aria-label="Recorrer el tiempo">▶</button><div class="riel" id="riel"><div class="barra"></div><div class="lleno" id="lleno"></div><input type="range" id="t" min="0" max="1" step="1" value="1" aria-label="Momento"></div><span class="val" id="tv"></span></div>
@@ -185,294 +288,16 @@ body.en-inicio .cab,body.en-inicio .abajo,body.en-inicio .ficha,body.en-inicio .
   <p>Un tema, un plan o una duda. Cada pregunta enciende una capa: lugares, rutas, fechas. Lo tuyo lo pones tú.</p>
   <form id="fini"><input id="qini" autocomplete="off" placeholder="¿De dónde viene el chocolate?" aria-label="Tu pregunta"><button>Empezar</button></form>
   <div class="chips" id="chips"></div>
+  <div class="bolsi" id="bolsi"></div>
+  <div class="mundo" id="mundo"></div>
   <button class="vuelve" id="vuelve" hidden>← Volver a tu tema</button>
 </section>
 <div class="aviso" id="aviso" role="alert"></div>
+<div class="panel" id="panel"><form id="fcuenta"><h2 id="ctit">Entra en and also</h2><p id="ctxt">Tus temas se guardan en tu cuenta y te siguen de un dispositivo a otro.</p><input id="cmail" type="email" autocomplete="email" placeholder="Tu correo" required><input id="cclave" type="password" autocomplete="current-password" placeholder="Contraseña (8 caracteres o más)" minlength="8" required><div id="ccaptcha"></div><div class="er" id="cerr"></div><div class="acc"><button class="si" id="cok">Entrar</button><button type="button" class="no" id="cno">Ahora no</button></div><button type="button" class="alt" id="calt">¿No tienes cuenta? Créala</button></form></div>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <script src="../../vendor/d3/d3.min.js"></script>
 <script src="../../vendor/d3/topojson-client.min.js"></script>
 <script src="motor.js"></script>
-<script>
-(async () => {
-const API = 'https://api.andalso.news', E = window.andalsoEscenario, $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const urlSegura = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
-const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } catch (e) { return ''; } };
-const nid = () => Math.random().toString(36).slice(2, 9);
-const COLORES = ['#F2B544', '#F07A5A', '#6FC3E8', '#8FD1A0', '#B79CF2', '#E8D3A0'];
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], SEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const diaCorto = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : `${SEM[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`; };
-const DIA = /^\d{4}-\d{2}-\d{2}$/;
-
-// ---------- el café: demostración sin cuenta (capas comprobadas a mano) ----------
-const el = (id, n, lat, lon, y, a, t, d, x) => Object.assign({ id, tipo: 'lugar', n, lat, lon, y, a, t, d, tira: [] }, x || {});
-const DEMO = {
-  origen: { id: 'd-origen', q: '¿De dónde viene el café?', titulo: 'El origen', resumen: 'Del bosque etíope a los sufíes de Yemen.', tiempo: 'anos', verificacion: { demo: true }, elementos: [
-    el('kaffa', 'Kaffa (Etiopía)', 7.2667, 36.2333, 800, 'origen', 'Donde crece silvestre', 'El Coffea arabica es originario de los bosques de las tierras altas del suroeste de Etiopía. La historia del pastor Kaldi y sus cabras inquietas es una leyenda que se escribió siglos después.', { leyenda: true, tira: ['¿Qué tiene de especial el arábica frente al robusta?'] }),
-    el('moca', 'Moca (Yemen)', 13.3194, 43.2500, 1450, 's. XV', 'El puerto que le dio nombre', 'En el siglo XV los sufíes de Yemen ya lo tostaban y lo bebían para velar en sus oraciones nocturnas. Por el puerto de Moca salió al mundo durante dos siglos.', { tira: ['¿Por qué los sufíes lo bebían de noche?'] })],
-    rutas: [{ de: 'kaffa', a: 'moca', porque: 'cruza el mar Rojo' }], puertas: [{ q: '¿Cómo viajó por el mundo?', tipo: 'amplia', demo: 'rutas' }, { q: '¿Dónde se cultiva hoy?', tipo: 'amplia', demo: 'hoy' }] },
-  rutas: { id: 'd-rutas', q: '¿Cómo viajó por el mundo?', titulo: 'Cómo viajó', resumen: 'De Moca a Estambul, Europa y las colonias.', tiempo: 'anos', verificacion: { demo: true }, elementos: [
-    el('estambul', 'Estambul', 41.0082, 28.9784, 1554, '1554', 'Las primeras cafeterías', 'Hacia 1554 abren en Estambul las primeras casas de café de las que hay noticia: lugares para conversar, jugar y escuchar. Las autoridades intentaron cerrarlas más de una vez.', { tira: ['¿Por qué se intentó prohibir el café?'] }),
-    el('venecia', 'Venecia', 45.4408, 12.3155, 1645, 'h. 1645', 'Entrada en Europa', 'Los comerciantes venecianos lo traen de Oriente; hacia 1645 ya se sirve en la ciudad. Al principio se vendía en las boticas como remedio.'),
-    el('londres', 'Londres', 51.5072, -0.1276, 1652, '1652', 'La «universidad de a penique»', 'En 1652 abre la primera casa de café de Londres. Por el precio de un café se podía pasar la tarde leyendo y discutiendo.', { tira: ['¿Qué tienen que ver las casas de café con la bolsa y los seguros?'] }),
-    el('amsterdam', 'Ámsterdam', 52.3676, 4.9041, 1616, '1616', 'Una planta sacada del monopolio', 'Yemen controlaba el comercio y no dejaba salir semillas fértiles. En 1616 un comerciante neerlandés llevó una planta viva a Ámsterdam.'),
-    el('java', 'Java', -6.2088, 106.8456, 1696, '1696', 'El café colonial', 'A finales del siglo XVII los neerlandeses llevan cafetos a Java, en la actual Indonesia. «Java» acabó siendo sinónimo de café en inglés.'),
-    el('paris', 'París', 48.8566, 2.3522, 1714, '1714', 'Un regalo al rey', 'En 1714 Ámsterdam regala un cafeto a Luis XIV. Se cuida en el Jardin des Plantes y de él descenderán buena parte de los cafetos de América.'),
-    el('martinica', 'Martinica', 14.6415, -61.0242, 1723, 'h. 1720', 'El cafeto que cruzó el Atlántico', 'Hacia 1720 el oficial Gabriel de Clieu lleva un esqueje a Martinica. Su relato del viaje, compartiendo su ración de agua con la planta, es en parte leyenda.', { leyenda: true }),
-    el('belem', 'Belém (Pará)', -1.4558, -48.4902, 1727, '1727', 'Llega a Brasil', 'En 1727 Francisco de Melo Palheta lleva semillas desde la Guayana Francesa al norte de Brasil. Dos siglos después, Brasil sería el mayor productor del mundo.')],
-    rutas: [{ de: 'moca', a: 'estambul' }, { de: 'estambul', a: 'venecia' }, { de: 'venecia', a: 'londres' }, { de: 'moca', a: 'amsterdam' }, { de: 'amsterdam', a: 'java' }, { de: 'amsterdam', a: 'paris' }, { de: 'paris', a: 'martinica' }, { de: 'martinica', a: 'belem' }],
-    puertas: [{ q: '¿Dónde se cultiva hoy?', tipo: 'amplia', demo: 'hoy' }, { q: '¿Qué tienen que ver las casas de café con la bolsa?', tipo: 'relaciona' }] },
-  hoy: { id: 'd-hoy', q: '¿Dónde se cultiva hoy?', titulo: 'Dónde se cultiva hoy', resumen: 'Los grandes productores y el origen, que sigue vivo.', tiempo: 'ninguno', verificacion: { demo: true }, elementos: [
-    el('brasil', 'Brasil', -18.5122, -44.5550, null, '1.º del mundo', 'El primer productor', 'Brasil es el mayor productor de café desde el siglo XIX, sobre todo de arábica, con Minas Gerais como gran región.'),
-    el('vietnam', 'Vietnam', 12.6667, 108.0500, null, '2.º · robusta', 'El gigante del robusta', 'Vietnam es el segundo productor del mundo y el primero de robusta, la especie más resistente y con más cafeína.'),
-    el('colombia', 'Colombia', 5.0689, -75.5174, null, 'arábica lavado', 'El eje cafetero', 'Su Paisaje Cultural Cafetero es Patrimonio de la Humanidad desde 2011.'),
-    el('etiopia', 'Etiopía hoy', 9.0300, 38.7400, null, '1.º de África', 'El origen sigue vivo', 'Etiopía es el mayor productor de África y bebe buena parte de lo que cultiva, con su ceremonia del café.', { tira: ['¿Cómo es la ceremonia del café etíope?'] })],
-    rutas: [], puertas: [{ q: '¿Dónde tomar un buen café de especialidad en Madrid?', tipo: 'decide' }, { q: '¿Por qué el café es tan sensible al cambio climático?', tipo: 'profundiza' }] }
-};
-const temaDemo = () => ({ id: 'demo-cafe', demo: true, titulo: 'El café', sub: 'Una semilla de las tierras altas de Etiopía que acabó en tu taza. Tira del hilo.', capas: [JSON.parse(JSON.stringify(DEMO.origen))], mios: [], off: {}, creado: Date.now() });
-
-// ---------- estado ----------
-const lee = () => { try { return JSON.parse(localStorage.getItem('aa_escenarios') || 'null'); } catch (e) { return null; } };
-const est = Object.assign({ temas: [], actual: null }, lee() || {});
-const guarda = () => { try { localStorage.setItem('aa_escenarios', JSON.stringify(est)); } catch (e) {} };
-const tema = () => est.temas.find(t => t.id === est.actual) || null;
-const colorDe = (t, capaId) => capaId === 'mio' ? '#8FD1A0' : COLORES[Math.max(0, t.capas.findIndex(c => c.id === capaId)) % COLORES.length];
-let ocupado = false, ponerMio = false, momento = null;
-
-// ---------- el mapa ----------
-const map = L.map('mapa', { zoomControl: false, attributionControl: false, worldCopyJump: true, minZoom: 2, maxZoom: 18, zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90 }).setView([28, 15], 2.5);
-L.control.attribution({ position: 'topright', prefix: false }).addTo(map);
-map.createPane('base').style.zIndex = 150;
-try { const mundo = await (await fetch('../../vendor/d3/countries-110m.json')).json(); L.geoJSON(topojson.feature(mundo, mundo.objects.countries), { pane: 'base', interactive: false, style: { color: '#262A33', weight: .7, fillColor: '#15181E', fillOpacity: 1 } }).addTo(map); } catch (e) {}
-// calles de OpenStreetMap (sin clave) solo al acercarte; oscurecidas para la noche. A medio plazo: teselas propias (Protomaps en R2).
-map.createPane('calles').style.zIndex = 200;
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { pane: 'calles', minZoom: 6, maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-const capaPuntos = L.layerGroup().addTo(map), capaRutas = L.layerGroup().addTo(map), capaBorrador = L.layerGroup().addTo(map);
-
-const todos = t => t.capas.flatMap((c, i) => c.elementos.map(e => Object.assign({}, e, { capa: c.id, orden: i }))).concat(t.mios.map(m => Object.assign({}, m, { capa: 'mio', orden: 999 })));
-const icono = (e, color, cls, d) => L.divIcon({ className: 'pt ' + cls, iconSize: null, html: `<i style="--c:${color};--d:${d || 0}s"></i><span class="et" style="--d:${d || 0}s"><b>${esc(e.n)}</b>${e.a ? `<small>${esc(e.a)}</small>` : ''}</span>` });
-function arco(a, b) {
-  const f = d3.geoInterpolate([a.lon, a.lat], [b.lon, b.lat]), n = d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]) > .02 ? 48 : 2, pts = []; let prev = null;
-  for (let i = 0; i <= n; i++) { let [lo, la] = f(i / n); if (prev !== null) { while (lo - prev > 180) lo -= 360; while (lo - prev < -180) lo += 360; } prev = lo; pts.push([la, lo]); }
-  return pts;
-}
-const marcadores = new Map();
-function pinta(nueva) {
-  const t = tema(); capaPuntos.clearLayers(); capaRutas.clearLayers(); capaBorrador.clearLayers(); marcadores.clear(); if (!t) return;
-  const P = todos(t), porId = new Map(P.map(e => [e.id, e])), n = P.filter(e => e.capa === nueva).length;
-  let k = 0;
-  P.forEach(e => {
-    const nace = e.capa === nueva, color = colorDe(t, e.capa), d = nace ? (k++ / Math.max(n, 1)) * 1.4 : 0;
-    const m = L.marker([e.lat, e.lon], { icon: icono(e, color, (e.capa === 'mio' ? 'mio ' : '') + (nace ? 'nace' : ''), d), draggable: e.capa === 'mio', keyboard: false, riseOnHover: true }).addTo(capaPuntos);
-    m.getElement().dataset.pr = e.capa === 'mio' ? 9999 : (e.orden * 100 + (nace ? 50 : 0));
-    m.on('click', ev => { L.DomEvent.stopPropagation(ev); abreFicha(e); });
-    if (e.capa === 'mio') m.on('dragend', () => { const ll = m.getLatLng(), x = t.mios.find(z => z.id === e.id); if (x) { x.lat = +ll.lat.toFixed(5); x.lon = +ll.lng.toFixed(5); guarda(); } });
-    marcadores.set(e.id, { m, e });
-  });
-  t.capas.forEach(c => (c.rutas || []).forEach((r, i) => {
-    const a = porId.get(r.de), b = porId.get(r.a); if (!a || !b) return;
-    const pl = L.polyline(arco(a, b), { className: 'ruta', color: colorDe(t, c.id), weight: 2.2, interactive: false }).addTo(capaRutas);
-    pl._fin = [a.id, b.id]; pl._capa = c.id; pl.getElement().style.color = colorDe(t, c.id);
-    if (c.id === nueva) { const p = pl.getElement(), Lg = p.getTotalLength(); p.style.strokeDasharray = Lg; p.style.strokeDashoffset = Lg; p.getBoundingClientRect(); p.style.transition = `stroke-dashoffset 1.8s cubic-bezier(.3,.6,.2,1) ${.5 + i * .35}s`; p.style.strokeDashoffset = 0; p.addEventListener('transitionend', () => { p.style.strokeDasharray = ''; p.style.transition = ''; }, { once: true }); }
-  }));
-  filtra(); pintaHilo(); pintaPuertas(); pintaTiempo(); setTimeout(despeja, 60);
-}
-// rótulos que no se pisan: los más nuevos y los tuyos mandan; si no cabe, se queda el punto
-function despeja() {
-  const pts = [...document.querySelectorAll('.leaflet-marker-pane .pt:not(.oculto):not(.apagado):not(.borrador)')].sort((a, b) => b.dataset.pr - a.dataset.pr);
-  const W = innerWidth, H = innerHeight, ocup = pts.map(p => { const r = p.getBoundingClientRect(); return { l: r.left - 8, t: r.top - 8, r: r.left + 8, b: r.top + 8 }; });
-  const choca = R => R.l < 0 || R.r > W || R.t < 0 || R.b > H || ocup.some(q => !(R.r < q.l || R.l > q.r || R.b < q.t || R.t > q.b));
-  for (const p of pts) {
-    let ok = false;
-    for (const c of ['der', 'izq', 'arr', 'aba']) { p.classList.remove('der', 'izq', 'arr', 'aba', 'sin'); p.classList.add(c); const r = p.querySelector('.et').getBoundingClientRect(), R = { l: r.left - 3, t: r.top - 1, r: r.right + 3, b: r.bottom + 1 }; if (!choca(R)) { ocup.push(R); ok = true; break; } }
-    if (!ok) { p.classList.remove('der', 'izq', 'arr', 'aba'); p.classList.add('sin'); }
-  }
-}
-map.on('zoomend moveend', () => despeja());
-addEventListener('resize', () => { midePie(); despeja(); });
-
-// ---------- capas encendidas y momento del tiempo ----------
-function escala(t) {
-  const vis = t.capas.filter(c => !t.off[c.id]), ult = [...vis].reverse().find(c => ['anos', 'dias', 'pasos'].includes(c.tiempo)); if (!ult) return null;
-  const P = vis.flatMap(c => c.elementos);
-  if (ult.tiempo === 'anos') { const ys = P.map(e => e.y).filter(y => typeof y === 'number'); if (ys.length < 2 || d3.min(ys) === d3.max(ys)) return null; return { tipo: 'anos', min: d3.min(ys), max: d3.max(ys) }; }
-  if (ult.tiempo === 'pasos') { const ps = [...new Set(P.map(e => e.paso).filter(x => typeof x === 'number'))].sort((a, b) => a - b); if (ps.length < 2) return null; return { tipo: 'pasos', marcas: ps, etq: x => 'Día ' + x }; }
-  const hoy = new Date().toISOString().slice(0, 10);
-  const ds = [...new Set(P.flatMap(e => [e.dia, e.desde && e.desde < hoy && (!e.hasta || e.hasta >= hoy) ? hoy : e.desde]).filter(d => DIA.test(d || '')))].sort(); if (ds.length < 2) return null;
-  return { tipo: 'dias', marcas: ds, etq: diaCorto };
-}
-const fueraDeTiempo = (e, s) => {
-  if (!s || momento === null) return false;
-  if (s.tipo === 'anos') return typeof e.y === 'number' && e.y > momento;
-  if (momento >= s.marcas.length) return false; const m = s.marcas[momento];
-  if (s.tipo === 'pasos') return typeof e.paso === 'number' && e.paso !== m;
-  if (DIA.test(e.dia || '')) return e.dia !== m;
-  if (DIA.test(e.desde || '')) return m < e.desde || (DIA.test(e.hasta || '') && m > e.hasta);
-  return false;
-};
-function filtra() {
-  const t = tema(); if (!t) return; const s = escala(t);
-  marcadores.forEach(({ m, e }) => { const x = m.getElement(); if (!x) return; x.classList.toggle('apagado', !!t.off[e.capa]); x.classList.toggle('oculto', fueraDeTiempo(e, s)); });
-  capaRutas.eachLayer(pl => { const p = pl.getElement(), [a, b] = pl._fin.map(id => marcadores.get(id)); if (!p || !a || !b) return; p.classList.toggle('apagado', !!t.off[pl._capa] || !!t.off[a.e.capa] || !!t.off[b.e.capa]); p.classList.toggle('oculto', fueraDeTiempo(a.e, s) || fueraDeTiempo(b.e, s)); });
-}
-const inp = $('#t');
-function pintaTiempo() {
-  const t = tema(), s = t && escala(t), z = $('#tiempo'); z.classList.toggle('on', !!s); $('#riel').querySelectorAll('.marca').forEach(m => m.remove()); if (!s) { momento = null; return midePie(); }
-  if (s.tipo === 'anos') {
-    const pad = Math.max(1, Math.round((s.max - s.min) * .03)); inp.min = s.min - pad; inp.max = s.max; inp.step = 1;
-    if (momento === null || momento > s.max || momento < +inp.min) momento = s.max;
-    $('#riel').insertAdjacentHTML('beforeend', d3.ticks(s.min, s.max, innerWidth < 760 ? 4 : 7).map(a => `<span class="marca" style="left:${(a - inp.min) / (inp.max - inp.min) * 100}%"><span>${a}</span></span>`).join(''));
-  } else {
-    inp.min = 0; inp.max = s.marcas.length; inp.step = 1; if (momento === null || momento > s.marcas.length) momento = s.marcas.length;
-    $('#riel').insertAdjacentHTML('beforeend', s.marcas.map((d, i) => `<span class="marca" style="left:${i / s.marcas.length * 100}%"><span>${esc(s.etq(d))}</span></span>`).join('') + `<span class="marca" style="left:100%"><span>todo</span></span>`);
-  }
-  sincT(); midePie();
-}
-function sincT() {
-  const t = tema(), s = t && escala(t); if (!s) return; inp.value = momento;
-  $('#tv').textContent = s.tipo === 'anos' ? momento : (momento >= s.marcas.length ? 'Todo' : s.etq(s.marcas[momento]));
-  $('#lleno').style.width = (momento - inp.min) / (inp.max - inp.min) * 100 + '%'; filtra(); despeja();
-}
-inp.oninput = () => { momento = +inp.value; sincT(); };
-let reloj = null;
-$('#play').onclick = () => {
-  if (reloj) { clearInterval(reloj); reloj = null; $('#play').textContent = '▶'; return; }
-  const s = escala(tema()); if (!s) return; $('#play').textContent = '❚❚';
-  if (s.tipo === 'anos') { momento = +inp.min; const paso = Math.max(1, Math.round((s.max - momento) / 120)); reloj = setInterval(() => { momento = Math.min(s.max, momento + paso); sincT(); if (momento >= s.max) $('#play').click(); }, 50); }
-  else { momento = 0; sincT(); reloj = setInterval(() => { momento++; sincT(); if (momento >= s.marcas.length) $('#play').click(); }, 1400); }
-};
-
-// ---------- cámara ----------
-const midePie = () => { const r = document.documentElement.style; r.setProperty('--abajo', $('#abajo').offsetHeight + 'px'); r.setProperty('--cab', $('#cab').getBoundingClientRect().bottom + 'px'); };
-function vuelaA(els) {
-  if (!els.length) return; const movil = innerWidth <= 760, arriba = $('#cab').getBoundingClientRect().bottom + (movil ? 64 : 24), abajo = $('#abajo').offsetHeight + 36, lado = movil ? 24 : 60, izq = movil ? 24 : Math.min(300, $('#hilo').getBoundingClientRect().right + 40);
-  if (els.length === 1) return map.flyTo([els[0].lat, els[0].lon], 13, { duration: 1.6 });
-  map.flyToBounds(L.latLngBounds(els.map(e => [e.lat, e.lon])), { paddingTopLeft: [izq, arriba], paddingBottomRight: [lado + (innerWidth > 1100 ? 120 : 0), abajo], maxZoom: 15, duration: 1.7 });
-}
-const vuela = id => { const t = tema(), c = t && t.capas.find(x => x.id === id); if (c) vuelaA(c.elementos); else if (id === 'mio' && t) vuelaA(t.mios); };
-
-// ---------- ficha ----------
-function abreFicha(e) {
-  const t = tema(), c = t.capas.find(x => x.id === e.capa), f = $('#ficha'); f.style.setProperty('--c', e.capa === 'mio' ? 'var(--luz)' : colorDe(t, e.capa));
-  document.querySelectorAll('.pt.foco').forEach(x => x.classList.remove('foco')); const mk = marcadores.get(e.id); if (mk) mk.m.getElement().classList.add('foco');
-  if (e.capa === 'mio') {
-    f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Lo tuyo</span><h2>${esc(e.n)}</h2><p>Arrástralo para moverlo. and also lo tiene en cuenta cuando preguntas.</p><div class="acc"><button data-quita>Quitar</button></div>`;
-    f.querySelector('[data-quita]').onclick = () => { t.mios = t.mios.filter(m => m.id !== e.id); guarda(); cierraFicha(); pinta(); };
-  } else {
-    const fu = urlSegura(e.fuente || ''), host = fu ? new URL(fu).hostname.replace(/^www\./, '') : '';
-    f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">${esc(c ? c.titulo : '')}${e.a ? ' · ' + esc(e.a) : ''}</span><h2>${esc(e.n)}</h2>${e.leyenda ? '<span class="marca-l">Parte de esto es leyenda</span>' : ''}${e.especulativo ? '<span class="marca-l esp">Hipótesis, no un hecho</span>' : ''}<p>${e.t ? '<b>' + esc(e.t) + '.</b> ' : ''}${esc(e.d)}</p>${host ? `<span class="fte">Fuente: <a href="${esc(fu)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></span>` : ''}${(e.tira || []).slice(0, 3).map(q => `<button class="tira" data-q="${esc(q)}">${esc(q)}</button>`).join('')}`;
-  }
-  f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
-}
-function cierraFicha() { $('#ficha').classList.remove('on'); document.querySelectorAll('.pt.foco').forEach(x => x.classList.remove('foco')); }
-function fichaNuevoPunto(ll) {
-  const t = tema(), f = $('#ficha'); f.style.setProperty('--c', 'var(--luz)');
-  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Un punto tuyo</span><h2>¿Qué es aquí para ti?</h2><input id="nmio" maxlength="40" placeholder="Aquí compro mi café"><div class="acc"><button class="si" id="gmio">Ponerlo</button><button id="cmio">Cancelar</button></div>`;
-  f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha; $('#cmio').onclick = cierraFicha; setTimeout(() => $('#nmio').focus(), 50);
-  const pon = () => { const n = $('#nmio').value.trim(); if (!n) return; const m = { id: 'm-' + nid(), n, lat: +ll.lat.toFixed(5), lon: +ll.lng.toFixed(5), a: 'tuyo' }; t.mios.push(m); guarda(); cierraFicha(); pinta('mio'); };
-  $('#gmio').onclick = pon; $('#nmio').onkeydown = ev => { if (ev.key === 'Enter') pon(); };
-}
-map.on('click', ev => { if (ponerMio) { ponerMio = false; pintaPuertas(); fichaNuevoPunto(ev.latlng); } else cierraFicha(); });
-
-// ---------- hilo, puertas y cabecera ----------
-function pintaCab() { const t = tema(); $('#tit').textContent = t ? (t.titulo || 'Tu tema') : ''; $('#sub').textContent = t ? (t.sub || '') : ''; document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
-function pintaHilo() {
-  const t = tema(), h = $('#hilo'); if (!t) { h.innerHTML = ''; return; }
-  const fila = (id, titulo, color, extra) => `<div class="cp${t.off[id] ? ' off' : ''}" style="--c:${color}"><button class="ojo" data-ojo="${id}" aria-label="Encender o apagar ${esc(titulo)}"></button><button class="vu" data-vuela="${id}">${esc(titulo)}</button>${extra || ''}</div>`;
-  const vf = c => { const v = c.verificacion || {}; if (v.demo) return ''; if (v.error) return '<small>sin comprobar</small>'; const n = (v.corregidos || []).length + (v.quitados || []).length; return `<small class="ok">✓ comprobado${n ? ' · ' + n + ' arreglos' : ''}</small>`; };
-  h.innerHTML = t.capas.map(c => fila(c.id, c.titulo || c.q, colorDe(t, c.id), vf(c))).join('') + (t.mios.length ? fila('mio', `Lo tuyo (${t.mios.length})`, '#8FD1A0') : '') + (t.capas.length > 1 ? `<button class="mas" id="mas">Ver las ${t.capas.length} capas</button>` : '');
-  h.classList.toggle('corto', t.capas.length + (t.mios.length ? 1 : 0) > 1 && !h.dataset.abierto);
-  h.querySelectorAll('[data-ojo]').forEach(b => b.onclick = () => { const id = b.dataset.ojo; if (id === 'mio') return; t.off[id] = !t.off[id]; guarda(); b.parentNode.classList.toggle('off', !!t.off[id]); pintaTiempo(); filtra(); despeja(); });
-  h.querySelectorAll('[data-vuela]').forEach(b => b.onclick = () => { if (t.off[b.dataset.vuela]) { delete t.off[b.dataset.vuela]; guarda(); pintaHilo(); filtra(); } vuela(b.dataset.vuela); });
-  const mas = $('#mas'); if (mas) mas.onclick = () => { h.dataset.abierto = 1; h.classList.remove('corto'); midePie(); };
-  midePie();
-}
-const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relaciona', decide: 'tú decides' };
-function pintaPuertas() {
-  const t = tema(), z = $('#puertas'); if (!t) { z.innerHTML = ''; return; }
-  const ult = t.capas[t.capas.length - 1], ps = ((ult && ult.puertas) || []).filter(p => !p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id));
-  if (t.mios.length && !t.demo) ps.push({ q: '¿Qué te parecen mis puntos?', tipo: 'decide', mios: true });
-  z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}</button>`).join('') + `<button class="bmio${ponerMio ? ' on' : ''}" id="bmio">${ponerMio ? 'Toca el mapa…' : '＋ Pon tu punto'}</button>`;
-  z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); pregunta(p.mios ? `Estos son MIS puntos en el mapa: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parecen respecto al tema, qué me falta cerca de ellos y qué cambiarías. Pon en el mapa lo que propongas.` : p.q, p.q); });
-  $('#bmio').onclick = ev => { ev.stopPropagation(); ponerMio = !ponerMio; pintaPuertas(); if (ponerMio) aviso('Toca el mapa donde quieras poner tu punto.'); };
-  midePie();
-}
-function ponDemo(k) { const t = tema(); if (t.capas.some(c => c.id === DEMO[k].id)) return; t.capas.push(JSON.parse(JSON.stringify(DEMO[k]))); momento = null; guarda(); enciende(DEMO[k].id, DEMO[k].elementos); }
-// la cámara vuela primero y, al llegar, nace la capa (así las rutas se dibujan a la escala buena)
-function enciende(id, els) { let hecho = false; const va = () => { if (hecho) return; hecho = true; pinta(id); }; pintaHilo(); setTimeout(() => { map.once('moveend', va); vuelaA(els); setTimeout(va, 2100); }, 30); }
-
-// ---------- temas ----------
-function pintaMenu() {
-  const m = $('#menu');
-  m.innerHTML = est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(t.titulo || 'Tu tema')}</button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(tema().titulo || 'este tema')}»</button>` : '');
-  m.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { m.classList.remove('on'); abre(b.dataset.abre); });
-  $('#mnuevo').onclick = () => { m.classList.remove('on'); muestraInicio(true); };
-  const bo = $('#mborra'); if (bo) bo.onclick = () => { if (!confirm('¿Borrar este tema y sus capas?')) return; est.temas = est.temas.filter(t => t.id !== est.actual); est.actual = est.temas[0] ? est.temas[0].id : null; guarda(); m.classList.remove('on'); est.actual ? abre(est.actual) : muestraInicio(); };
-}
-$('#btemas').onclick = ev => { ev.stopPropagation(); pintaMenu(); $('#menu').classList.toggle('on'); };
-document.addEventListener('click', ev => { if (!ev.target.closest('#menu')) $('#menu').classList.remove('on'); });
-function abre(id) { est.actual = id; guarda(); $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); cierraFicha(); momento = null; delete $('#hilo').dataset.abierto; pintaCab(); pinta(); const t = tema(); setTimeout(() => vuelaA(todos(t)), 100); }
-const CHIPS = [{ q: '¿De dónde viene el café?', demo: true }, { q: 'Navidad con niños en Madrid: qué hacer este mes' }, { q: 'Cuatro días en Lisboa en enero' }, { q: 'La Ruta de la Seda: por dónde pasaba' }];
-function muestraInicio(volver) {
-  $('#inicio').classList.add('on'); document.body.classList.add('en-inicio'); cierraFicha(); $('#vuelve').hidden = !(volver && tema());
-  $('#chips').innerHTML = CHIPS.map((c, i) => `<button data-chip="${i}"><i>${c.demo ? 'prueba' : 'pregunta'}</i>${esc(c.q)}</button>`).join('');
-  $('#chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const c = CHIPS[+b.dataset.chip]; if (c.demo) return abreDemo(); empieza(c.q); });
-  setTimeout(() => $('#qini').focus({ preventScroll: true }), 100);
-}
-$('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); };
-function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); setTimeout(() => vuela('d-origen'), 200); }
-function empieza(q) {
-  q = q.trim(); if (!q) return;
-  if (!codigo()) return aviso('Para preguntar de verdad, entra en and also con tu cuenta: <a href="../">crear cuenta o entrar</a>. Mientras, prueba el café.', true);
-  const t = { id: nid(), titulo: '', sub: '', capas: [], mios: [], off: {}, creado: Date.now() }; est.temas.unshift(t); abre(t.id); $('#tit').textContent = q; pregunta(q);
-}
-$('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; $('#qini').value = ''; empieza(q); };
-$('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = ''; pregunta(q); };
-document.addEventListener('click', ev => { const b = ev.target.closest('.ficha [data-q]'); if (b) { cierraFicha(); pregunta(b.dataset.q); } });
-
-// ---------- preguntar: la IA añade una capa, se comprueba y se enciende ----------
-function estado(txt, det) { const p = $('#pensando'); p.classList.toggle('on', !!txt); $('#pt').innerHTML = txt ? esc(txt) + (det ? ` <small>· ${esc(det)}</small>` : '') : ''; $('#enviar').disabled = !!txt; midePie(); }
-async function llama(cuerpo, etapa) {
-  const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo) });
-  let fin = null, st = r.status;
-  if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
-    const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
-    for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else if (o.e === 'busca') estado(etapa, 'buscando «' + o.q + '»'); else if (o.e === 'fuentes') estado(etapa, 'leyendo ' + (o.de || []).slice(0, 3).join(', ')); } catch (x) {} } }
-  } else fin = await r.json().catch(() => null);
-  if (st === 429) throw new Error((fin && fin.error && fin.error.message) || 'Has llegado al cupo de hoy.');
-  if (st >= 400 || !fin || fin.error) throw new Error((fin && fin.error && fin.error.message) || 'La IA no ha respondido');
-  return (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-}
-function borradores(capa) { capaBorrador.clearLayers(); capa.elementos.forEach((e, i) => L.marker([e.lat, e.lon], { icon: icono(e, '#F2EEE6', 'borrador', i * .15), interactive: false, keyboard: false }).addTo(capaBorrador)); }
-async function pregunta(q, etiqueta) {
-  q = String(q || '').trim(); if (!q || ocupado) return;
-  const t = tema(); if (!t) return empieza(q);
-  if (!codigo()) return aviso('En la demostración no se pregunta de verdad. <a href="../">Entra con tu cuenta</a> y esta pregunta se convierte en una capa nueva del mapa.', true);
-  ocupado = true; cierraFicha(); estado('Buscando', q);
-  try {
-    let capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q)), 'Buscando'), etiqueta || q);
-    if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner en el mapa con seguridad.');
-    if (!t.titulo) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); guarda(); }
-    borradores(capa); vuelaA(capa.elementos); estado('Comprobando cada dato antes de enseñártelo');
-    try { capa = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { capa.verificacion = { error: 'sin comprobar' }; }
-    if (!capa.elementos.length) throw new Error('no he podido comprobar nada de lo que encontré, así que no lo pinto.');
-    const ya = new Set(todos(t).map(e => e.id)), cambia = {};
-    capa.elementos.forEach(e => { if (ya.has(e.id)) { cambia[e.id] = e.id + '-' + capa.id; e.id = cambia[e.id]; } });
-    capa.rutas.forEach(r => { if (cambia[r.de]) r.de = cambia[r.de]; if (cambia[r.a]) r.a = cambia[r.a]; });
-    capa.q = etiqueta || q; t.capas.push(capa); t.actualizado = Date.now(); momento = null; guarda(); enciende(capa.id, capa.elementos);
-    const v = capa.verificacion || {}, nq = (v.quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`);
-  } catch (e) {
-    capaBorrador.clearLayers(); aviso('No ha salido: ' + esc(e.message), true);
-    if (!t.capas.length && !t.mios.length) { est.temas = est.temas.filter(x => x.id !== t.id); est.actual = est.temas[0] ? est.temas[0].id : null; guarda(); est.actual ? abre(est.actual) : muestraInicio(); }
-  }
-  ocupado = false; estado(null);
-}
-function aviso(html, largo) { const a = $('#aviso'); a.innerHTML = html; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
-
-// ---------- arranque ----------
-midePie();
-if (tema()) abre(est.actual); else muestraInicio();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
