@@ -1,0 +1,330 @@
+{
+ "id": "b-constantinopla",
+ "esc": 1,
+ "titulo": "La caída de Constantinopla",
+ "sub": "El día en que un mundo se cerró y otro, sin saberlo, empezó a abrirse",
+ "escenario": "museo",
+ "capas": [
+  {
+   "id": "9auux2",
+   "q": "La caída de Constantinopla",
+   "escenario": "museo",
+   "titulo": "El último asedio del mundo antiguo",
+   "resumen": "En 53 días, entre el 6 de abril y el 29 de mayo de 1453, Mehmed II deshizo mil años de Imperio Romano de Oriente. Lo que sigue es el recorrido por las salas del acontecimiento más decisivo del siglo XV.",
+   "tiempo": "anos",
+   "elementos": [
+    {
+     "id": "sala1",
+     "tipo": "sala",
+     "n": "La ciudad sitiada",
+     "a": "Abril 1453",
+     "y": 1453,
+     "desde": "1453",
+     "hasta": "1453",
+     "t": "Más de 80.000 otomanos frente a unos 7.000 defensores",
+     "d": "El 6 de abril de 1453 comenzó el asedio formal: el ejército otomano rodeó Constantinopla por tierra y se inició el bombardeo sistemático de las murallas Teodosias, que llevaban en pie mil años. Mehmed II había ofrecido la rendición; Constantino XI la rechazó.",
+     "fuente": "https://themuslimpost.org/features-perspectives/conquest-of-constantinople-1453-date-siege-timeline-aftermath",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Cómo era la vida dentro de la ciudad durante el asedio?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza1a",
+     "tipo": "pieza",
+     "sala": "sala1",
+     "n": "Murallas Teodosias",
+     "a": "s. V d.C.",
+     "y": 413,
+     "t": "El muro que resistió veinte siglos de ataques",
+     "d": "Construidas bajo Teodosio II a partir del año 413 d.C., estas murallas de triple línea habían resistido hunos, ávaros, árabes y cruzados durante más de mil años. Solo contaban con unos 7.000 defensores para guardarlas.",
+     "fuente": "https://es.wikipedia.org/wiki/Murallas_de_Constantinopla",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué técnica usaron los defensores para reparar las brechas cada noche?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza1b",
+     "tipo": "pieza",
+     "sala": "sala1",
+     "n": "Giovanni Giustiniani",
+     "a": "Comandante genovés",
+     "y": 1453,
+     "t": "El mercenario que sostuvo la ciudad",
+     "d": "El genovés Giovanni Giustiniani Longo lideró con maestría la defensa de las murallas terrestres, coordinando también la reparación nocturna de las brechas. Cuando fue herido gravemente durante el asalto final del 29 de mayo, su retirada desmoralizó a toda la guarnición y abrió el camino a la derrota. Murió de sus heridas pocas semanas después, en junio de 1453, en Quíos.",
+     "fuente": "https://the-epoch-institute.org/encyclopedia/giovanni-giustiniani-longo",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Sobrevivió Giustiniani al asedio?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "sala2",
+     "tipo": "sala",
+     "n": "La artillería de Urbano",
+     "a": "El arma que cambió la guerra",
+     "y": 1452,
+     "desde": "1452",
+     "hasta": "1453",
+     "t": "El cañón que fundió la Edad Media",
+     "d": "Urbano, ingeniero de origen húngaro o búlgaro (las fuentes discrepan), ofreció su diseño primero a Bizancio, que no pudo pagarlo. Mehmed II sí lo hizo. El resultado fue la bombarda conocida como Basílica, capaz de lanzar balas de piedra de gran tamaño. Tardaba horas en recargarse, pero cada disparo derrumbaba secciones enteras de muralla.",
+     "fuente": "https://islamicchronicles.com/islamic-history/ottoman-empire/siege-and-conquest-of-constantinople-6-april-29-may-1453",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Se conserva algún cañón de los usados en el asedio?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza2a",
+     "tipo": "pieza",
+     "sala": "sala2",
+     "n": "La bombarda Basílica",
+     "a": "1453",
+     "y": 1453,
+     "t": "Trasladada desde Edirne hasta Constantinopla",
+     "d": "Trasladar la Basílica desde Edirne hasta Constantinopla —unos 230 km— requirió reforzar caminos y puentes a su paso. Era tan lenta de recargar que solo disparaba un número reducido de veces al día, pero su impacto psicológico sobre los defensores fue tan devastador como su efecto sobre la piedra.",
+     "fuente": "https://islamicchronicles.com/islamic-history/ottoman-empire/siege-and-conquest-of-constantinople-6-april-29-may-1453",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué otras fortalezas fueron tomadas con artillería en esta misma campaña?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza2b",
+     "tipo": "pieza",
+     "sala": "sala2",
+     "n": "La flota por tierra",
+     "a": "22 de abril de 1453",
+     "y": 1453,
+     "t": "Barcos arrastrados colina arriba",
+     "d": "Bloqueada la entrada al Cuerno de Oro por una gran cadena, Mehmed ordenó una maniobra sin precedentes: arrastrar naves por tierra firme, sobre rodillos engrasados, cruzando la colina de Gálata. Al amanecer del 22 de abril, la flota otomana flotaba en las aguas interiores y el cerco era total.",
+     "fuente": "https://historyng.com/events/siege-of-constantinople-commences-1453",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Cuántos kilómetros recorrieron los barcos sobre tierra?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "sala3",
+     "tipo": "sala",
+     "n": "El último día de Bizancio",
+     "a": "29 de mayo de 1453",
+     "y": 1453,
+     "desde": "1453",
+     "hasta": "1453",
+     "t": "El asalto final y la muerte del último emperador",
+     "d": "En la madrugada del 29 de mayo, Mehmed lanzó tres oleadas consecutivas. Los bashi-bazuks irregulares agotaron a los defensores; los jenízaros de élite abrieron brecha. Una puerta secundaria, la Kerkoporta, fue hallada abierta. Constantino XI murió en combate; nadie encontró jamás su cuerpo con certeza.",
+     "fuente": "https://themuslimpost.org/features-perspectives/conquest-of-constantinople-1453-date-siege-timeline-aftermath",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué hay de legendario en la muerte de Constantino XI?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza3a",
+     "tipo": "pieza",
+     "sala": "sala3",
+     "n": "Constantino XI Paleólogo",
+     "a": "Último emperador",
+     "y": 1453,
+     "t": "El emperor que eligió morir en la brecha",
+     "d": "Constantino XI rechazó la rendición y según las crónicas se quitó las insignias imperiales antes del asalto final para morir como un soldado más. Su cuerpo nunca fue identificado con certeza. La leyenda griega dice que un ángel lo convirtió en mármol y lo aguarda bajo la Puerta Dorada, listo para despertar.",
+     "fuente": "https://turkishrepublic.org/history/fall-of-constantinople",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué dice la leyenda del 'rey de mármol' en la tradición griega?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza3b",
+     "tipo": "pieza",
+     "sala": "sala3",
+     "n": "El rey de mármol",
+     "a": "Leyenda griega",
+     "y": 1453,
+     "t": "Constantino petrificado, esperando resucitar",
+     "d": "La tradición popular griega recoge que Constantino no murió sino que fue encantado en mármol bajo la Puerta Dorada de Constantinopla, esperando el día en que un ángel lo despierte para reconquistar la ciudad. Este mito consoló a generaciones de griegos bajo dominación otomana.",
+     "fuente": "https://turkishrepublic.org/history/fall-of-constantinople",
+     "leyenda": true,
+     "especulativo": false,
+     "tira": [
+      "¿Existen mitos similares de 'reyes durmientes' en otras culturas?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "sala4",
+     "tipo": "sala",
+     "n": "El mundo que nació de las ruinas",
+     "a": "1453 y después",
+     "y": 1453,
+     "desde": "1453",
+     "hasta": "1500",
+     "t": "El fin de una era dispara otra hacia adelante",
+     "d": "La caída de Constantinopla clausuró las rutas terrestres del comercio con Oriente bajo control otomano, forzando a portugueses y castellanos a buscar nuevos caminos marítimos. Los eruditos griegos que huyeron a las cortes italianas llevaron manuscritos perdidos y avivaron el humanismo renacentista.",
+     "fuente": "https://congresodiario.com/caida-constantinopla-impacto-occidente",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué manuscritos concretos llegaron a Italia con los eruditos griegos?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza4a",
+     "tipo": "pieza",
+     "sala": "sala4",
+     "n": "Fuga de eruditos griegos",
+     "a": "Desde 1453",
+     "y": 1453,
+     "t": "Los textos griegos que encendieron el Renacimiento",
+     "d": "Intelectuales como Besarión de Nicea o Jorge de Trebisonda ya habían emigrado antes del asedio. Tras 1453, la oleada se hizo masiva: llevaron a las cortes de Florencia, Roma y Venecia obras de Platón, Aristóteles y Ptolomeo que Europa occidental apenas conocía, fertilizando directamente el humanismo de Ficino, Pico della Mirandola y el círculo de los Médicis.",
+     "fuente": "https://congresodiario.com/caida-constantinopla-impacto-occidente",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Qué biblioteca florentina conserva hoy esos manuscritos?"
+     ],
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pieza4b",
+     "tipo": "pieza",
+     "sala": "sala4",
+     "n": "Rutas marítimas alternativas",
+     "a": "Desde 1453 → 1492",
+     "y": 1453,
+     "t": "El cierre que abrió América",
+     "d": "El monopolio otomano sobre las rutas orientales encareció las especias y la seda hasta hacer insostenible el modelo comercial italiano. Portugal bordeó África (Bartolomeu Dias dobló el Cabo de Buena Esperanza en 1488); Castilla apostó por el Atlántico y en 1492 Colón llegó a América. La caída de Constantinopla está, indirectamente, en el origen del mundo moderno.",
+     "fuente": "https://congresodiario.com/caida-constantinopla-impacto-occidente",
+     "leyenda": false,
+     "especulativo": false,
+     "tira": [
+      "¿Cuánto encarecieron las especias tras el control otomano de las rutas?"
+     ],
+     "paso": null,
+     "orden": null
+    }
+   ],
+   "rutas": [
+    {
+     "de": "pieza1a",
+     "a": "pieza2a",
+     "tipo": "consecuencia",
+     "porque": "Las murallas mil años resistieron hasta el cañón"
+    },
+    {
+     "de": "pieza2a",
+     "a": "pieza2b",
+     "tipo": "amplia",
+     "porque": "Artillería y flota formaron el cerco total"
+    },
+    {
+     "de": "pieza1b",
+     "a": "sala3",
+     "tipo": "consecuencia",
+     "porque": "Su herida precipitó el derrumbe final"
+    },
+    {
+     "de": "sala3",
+     "a": "pieza3b",
+     "tipo": "amplia",
+     "porque": "La derrota se convirtió en mito de retorno"
+    },
+    {
+     "de": "sala3",
+     "a": "sala4",
+     "tipo": "consecuencia",
+     "porque": "Un mundo se cierra, otro empieza a abrirse"
+    },
+    {
+     "de": "pieza4a",
+     "a": "pieza4b",
+     "tipo": "consecuencia",
+     "porque": "Fuga intelectual y fuga comercial, mismo impulso"
+    },
+    {
+     "de": "sala2",
+     "a": "sala3",
+     "tipo": "consecuencia",
+     "porque": "La superioridad tecnológica decidió el asalto"
+    }
+   ],
+   "puertas": [
+    {
+     "q": "¿Podría Constantinopla haber resistido si Occidente hubiera enviado la flota prometida?",
+     "tipo": "decide"
+    },
+    {
+     "q": "¿Qué ciudad de hoy guardaría más huellas visibles de aquel asedio?",
+     "tipo": "relaciona"
+    },
+    {
+     "q": "¿Qué aspecto del asedio te gustaría explorar más: la tecnología, los personajes o las consecuencias?",
+     "tipo": "decide"
+    }
+   ],
+   "titulo_tema": "La caída de Constantinopla",
+   "subtitulo": "El día en que un mundo se cerró y otro, sin saberlo, empezó a abrirse",
+   "verificacion": {
+    "corregidos": [
+     "resumen: '55 días' corregido a '53 días' (6 abril – 29 mayo 1453, confirmado por themuslimpost.org e historyng.com)",
+     "sala1 d: 'El 5 de abril' corregido a 'El 6 de abril' como fecha de inicio del asedio formal, confirmada por múltiples fuentes",
+     "sala1 t: '80.000 otomanos' matizado a 'Más de 80.000 otomanos' (EBSCO cita ~120.000; la cifra exacta varía según fuente)",
+     "pieza1b d: eliminada la mención a 'culebrina' como arma que hirió a Giustiniani —las fuentes discrepan entre bala de cañón, flecha de ballesta o proyectil de mosquete— y se neutralizó la descripción; añadido que murió en junio de 1453 en Quíos, confirmado por the-epoch-institute.org e ime.gr",
+     "sala2 d y pieza2a: eliminadas las cifras no confirmadas de peso (18.000 kg) y longitud (7,3 metros) de la bombarda Basílica, y las balas de 550 kg, ya que no pudieron verificarse en las búsquedas disponibles; también el origen de Urbano se matizó a 'húngaro o búlgaro (las fuentes discrepan)'",
+     "pieza2b t: eliminado el número concreto '72 barcos' al no poder confirmarse en las búsquedas obtenidas",
+     "pieza2a a: eliminado '69 cañones' del campo 'a' al no poder confirmarse",
+     "pieza4b: referencia a 'Ruta de la Seda' cambiada a 'rutas orientales' por ser más precisa y menos verificable la denominación específica en este contexto"
+    ],
+    "quitados": [],
+    "fuentes": [
+     "https://themuslimpost.org/features-perspectives/conquest-of-constantinople-1453-date-siege-timeline-aftermath",
+     "https://historyng.com/events/siege-of-constantinople-commences-1453",
+     "https://www.ebsco.com/research-starters/history/siege-constantinople-1453",
+     "https://islamicchronicles.com/islamic-history/ottoman-empire/siege-and-conquest-of-constantinople-6-april-29-may-1453",
+     "https://turkishrepublic.org/history/fall-of-constantinople",
+     "https://es.wikipedia.org/wiki/Murallas_de_Constantinopla",
+     "https://the-epoch-institute.org/encyclopedia/giovanni-giustiniani-longo",
+     "https://www.ime.gr/chronos/10/en/glosari/part5/306gl.html",
+     "https://military-history.fandom.com/wiki/Giovanni_Giustiniani"
+    ]
+   }
+  }
+ ],
+ "mios": [],
+ "off": {},
+ "pos": {},
+ "lazos": [],
+ "ajustes": {},
+ "creado": 1796170217882,
+ "mod": 1796170217882
+}

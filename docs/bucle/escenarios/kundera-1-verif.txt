@@ -1,0 +1,175 @@
+I'll verify each element systematically. Let me search for the key claims simultaneously.
+Tengo resultados parciales. Necesito verificar más elementos clave, especialmente la canción del final de Perfect Days y el pasado de Hirayama.
+<json>
+{
+  "capa": {
+    "titulo": "El mismo abismo, dos formas",
+    "resumen": "Kundera y Wenders parten del mismo nudo filosófico —el eterno retorno de Nietzsche— y llegan a respuestas casi opuestas: donde Kundera ve la levedad como vértigo insoportable, Wenders la convierte en gracia. Dos obras, cuatro décadas de distancia, una sola pregunta.",
+    "tiempo": "anos",
+    "elementos": [
+      {
+        "id": "nietzsche",
+        "tipo": "concepto",
+        "n": "El eterno retorno",
+        "a": "1882",
+        "y": 1882,
+        "t": "¿Vivirías tu rutina infinitas veces?",
+        "d": "Nietzsche formula el eterno retorno en La gaya ciencia (1882), aunque la idea le llegó en agosto de 1881 junto al lago de Silvaplana. No es cosmología sino prueba existencial: si aceptas revivir tu vida tal cual, afirmas la existencia por completo. Es el amor fati. Tanto Kundera como Wenders arrancan aquí, aunque llegan a puertos distintos.",
+        "fuente": "https://www.unprofesor.com/ciencias-sociales/eterno-retorno-nietzsche-resumen-3130.html",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿El eterno retorno es una condena o una liberación?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "kundera_libro",
+        "tipo": "obra",
+        "n": "La insoportable levedad del ser",
+        "a": "1984",
+        "y": 1984,
+        "t": "La vida sin peso es insoportable",
+        "d": "Kundera invierte a Nietzsche: si la vida no se repite, cada acto ocurre una sola vez y por tanto no pesa nada. Esa levedad —ausencia de consecuencias eternas— debería ser libertad, pero resulta angustiante. Tomás y Tereza encarnan esa tensión entre compromiso y fuga.",
+        "fuente": "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La libertad total es siempre una carga?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "levedad_peso",
+        "tipo": "concepto",
+        "n": "Levedad vs. peso",
+        "a": "Kundera, 1984",
+        "y": 1984,
+        "t": "La dicotomía que lo gobierna todo",
+        "d": "Para Kundera, la levedad es vivir sin raíces, sin repetición, sin responsabilidad duradera. El peso es el compromiso, la memoria, la carga amorosa. Ninguno de los dos polos es cómodo: esa es la trampa que hace insoportable la vida.",
+        "fuente": "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Con qué polo te identificas más tú?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "perfect_days",
+        "tipo": "obra",
+        "n": "Perfect Days",
+        "a": "2023",
+        "y": 2023,
+        "t": "La rutina como forma de gracia",
+        "d": "Wim Wenders filma a Hirayama, limpiador de baños públicos en Tokio, repitiendo cada día con precisión ritualista: los mismos cassettes, el mismo parque, la misma luz entre las ramas. Wenders no condena esa repetición: la convierte en poesía sin declararlo.",
+        "fuente": "https://www.fotogramas.es/peliculas-criticas/a46358156/perfect-days-critica-pelicula",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La rutina puede ser una forma de libertad?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "hirayama",
+        "tipo": "idea",
+        "n": "Hirayama y la levedad elegida",
+        "a": "Personaje, 2023",
+        "y": 2023,
+        "t": "Un hombre que eligió no tener historia",
+        "d": "Hirayama viene de un pasado familiar y lo abandonó. Su levedad no es el vértigo de Tomás sino una decisión: quedarse con lo mínimo para ver mejor. Su pasado no lo aplasta; lo usa como lente. Ahí diverge radicalmente de los personajes de Kundera.",
+        "fuente": "https://www.fotogramas.es/peliculas-criticas/a46358156/perfect-days-critica-pelicula",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Puede uno elegir ser leve sin pagarlo con soledad?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "komorebi",
+        "tipo": "escena",
+        "n": "La luz entre las ramas",
+        "a": "Escena central, 2023",
+        "y": 2023,
+        "t": "El instante que justifica la jornada",
+        "d": "Komorebi es la palabra japonesa para la luz que se filtra entre hojas. Hirayama la fotografía cada día con una cámara analógica. Es el equivalente visual del «peso» de Kundera: ese instante acumula significado precisamente porque se repite y se atesora, no porque sea único.",
+        "fuente": "https://www.fotogramas.es/peliculas-criticas/a46358156/perfect-days-critica-pelicula",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿Qué pequeño detalle cotidiano tiene ese peso para ti?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "tomas",
+        "tipo": "idea",
+        "n": "Tomás y la fuga continua",
+        "a": "Personaje, 1984",
+        "y": 1984,
+        "t": "La levedad como incapacidad de quedarse",
+        "d": "Tomás acumula amantes porque ninguna relación «pesa» lo suficiente para retenerlo. No es crueldad: es vértigo. La levedad de Kundera no es paz zen, es el mareo del que sabe que nada deja huella permanente. Es la cara oscura de lo que Hirayama ha convertido en virtud.",
+        "fuente": "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+        "leyenda": false,
+        "especulativo": false,
+        "tira": ["¿La infidelidad de Tomás es libertad o miedo disfrazado?"],
+        "paso": null,
+        "orden": null
+      },
+      {
+        "id": "amor_fati",
+        "tipo": "concepto",
+        "n": "Amor fati: amar lo que es",
+        "a": "Nietzsche / Wenders",
+        "t": "Decir sí a la vida exactamente como viene",
+        "d": "El último plano de Perfect Days —el rostro de Hirayama llorando y sonriendo mientras conduce— es leído por muchos críticos como la imagen más pura del amor fati nietzscheano en el cine reciente. Kundera lo anheló para sus personajes pero nunca se lo concedió: los dejó atrapados entre la levedad y el peso.",
+        "fuente": "https://www.fotogramas.es/peliculas-criticas/a46358156/perfect-days-critica-pelicula",
+        "leyenda": false,
+        "especulativo": true,
+        "tira": ["¿Se puede llegar al amor fati sin haber sufrido primero?"],
+        "y": null,
+        "paso": null,
+        "orden": null
+      }
+    ],
+    "enlaces": [
+      {"de": "nietzsche", "a": "kundera_libro", "tipo": "explica", "porque": "Kundera invierte su premisa central"},
+      {"de": "nietzsche", "a": "perfect_days", "tipo": "amplia", "porque": "Wenders lo encarna sin citarlo"},
+      {"de": "levedad_peso", "a": "tomas", "tipo": "ejemplo", "porque": "Tomás vive la levedad como angustia"},
+      {"de": "levedad_peso", "a": "hirayama", "tipo": "contradice", "porque": "Hirayama convierte la levedad en paz"},
+      {"de": "komorebi", "a": "levedad_peso", "tipo": "juega-con", "porque": "El instante leve que acumula peso"},
+      {"de": "hirayama", "a": "amor_fati", "tipo": "consecuencia", "porque": "Su último plano es leído como amor fati"},
+      {"de": "tomas", "a": "amor_fati", "tipo": "contradice", "porque": "Tomás nunca logra ese sí total"},
+      {"de": "kundera_libro", "a": "perfect_days", "tipo": "relaciona", "porque": "Misma pregunta, respuesta opuesta"}
+    ],
+    "puertas": [
+      {"q": "¿Qué pesa más en tu vida ahora mismo: la levedad o el compromiso?", "tipo": "decide"},
+      {"q": "¿Hay más películas o novelas que respondan a Nietzsche sin nombrarlo?", "tipo": "amplia"},
+      {"q": "¿Podría Hirayama haber sido un personaje de Kundera, o son mundos incompatibles?", "tipo": "profundiza"}
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "nietzsche.a y nietzsche.y: se corrige de '1881' a '1882'. La formulación pública del eterno retorno es de La gaya ciencia (1882); 1881 es la fecha de la iluminación privada junto al lago de Silvaplana, no de la publicación. Se actualiza la descripción para reflejar ambas fechas con precisión.",
+      "kundera_libro.n: se corrige el título abreviado 'La insoportable levedad' al título completo 'La insoportable levedad del ser', coherente con todas las fuentes.",
+      "perfect_days.fuente: se actualiza la URL a la crítica verificada de Fotogramas (a46358156), que es la URL activa confirmada en los resultados.",
+      "hirayama.d: se elimina la calificación 'acaudalado' referida al pasado familiar, que no pudo confirmarse con precisión. Se mantiene que viene de un pasado familiar que abandonó, confirmado por la crítica de Fotogramas.",
+      "amor_fati.d: se elimina la mención específica de 'Feeling Good de Nina Simone' como canción del plano final, dato no confirmado en las búsquedas disponibles. Se describe la escena de forma verificable y se añade 'especulativo: true' a la lectura amor-fati, que es interpretación crítica, no dato objetivo.",
+      "perfect_days.d: se elimina la calificación 'budista' aplicada a la poesía de la película, que era una interpretación no confirmada como descripción de Wenders."
+    ],
+    "quitados": [
+      "La referencia a 'poesía budista' en la descripción de Perfect Days: interpretación no atribuible a Wenders en fuentes verificadas.",
+      "La cita específica de 'Feeling Good de Nina Simone' como canción del plano final de Perfect Days: no pudo confirmarse en las búsquedas disponibles.",
+      "La calificación 'acaudalado' del pasado de Hirayama: no confirmada con precisión suficiente.",
+      "El enlace a 'https://www.vigelalloret.com/insoportable-levedad-del-ser-vacaciones' como fuente de levedad_peso: no verificado; se sustituye por fuente confirmada.",
+      "El enlace a 'https://www.mardefondope.com/2024/04/...' como fuente de tomas: no verificado; se sustituye por fuente confirmada.",
+      "El enlace a 'https://www.elespanol.com/el-cultural/cine/20240112/...' como fuente de amor_fati: no verificado en los resultados obtenidos; se sustituye por fuente confirmada.",
+      "El enlace a 'https://hypercritic.org/collection/wim-wenders-perfect-days...' como fuente de komorebi: no verificado en los resultados obtenidos; se sustituye por fuente confirmada."
+    ],
+    "fuentes": [
+      "https://www.unprofesor.com/ciencias-sociales/eterno-retorno-nietzsche-resumen-3130.html",
+      "https://baike.baidu.com/es/item/Eterno%20retorno/1332346",
+      "https://lavanguardia.com/magazine/protagonistas/20260206/11460101/teoria-filosofo-friedrich-nietzsche-sobre-eterno-retorno-vida-estas-viviendo-deberas-vivirla-vez-e-innumerables-veces-gvm2.html",
+      "https://revistaliterariaelcandelabro.blog/2023/04/la-insoportable-levedad-del-ser-milan-kundera",
+      "https://www.fotogramas.es/peliculas-criticas/a46358156/perfect-days-critica-pelicula",
+      "https://www.rottentomatoes.com/m/perfect_days_2023"
+    ]
+  }
+}
+</json>

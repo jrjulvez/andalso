@@ -3230,7 +3230,7 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
       try { const r = await fetch(API + '/temas', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; remotos = limpiaTxt((await r.json()).temas || []); } catch (e) { return; }
       let cambia = false, cambiaAct = false;
       remotos.forEach(rt => {
-        if (!rt || !rt.id) return; rt.analizando = false;
+        if (!rt || !rt.id || rt.esc) return; rt.analizando = false; // los temas de escenarios (esc) son de mesa/escenario/
         if (rt.borrado) { // borrado en otro dispositivo: gana si es posterior al último cambio de aquí
           const i = temas.findIndex(t => t.id === rt.id);
           if (i >= 0 && modDe(temas[i]) <= rt.mod) { temas.splice(i, 1); cambia = true; if (rt.id === temaAct) cambiaAct = 'borrado'; }

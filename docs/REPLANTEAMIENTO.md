@@ -69,4 +69,21 @@ Después, la pasada de verificación (ya hecha en la vuelta 2) comprueba cada da
 - Los apartados fijos.
 - Los paneles genéricos como punto de llegada. Conexiones, Tiempo y Causa se reinterpretan como escenarios.
 
-La prueba de concepto del café está en `mesa/escenario/` (capas preparadas a mano).
+## Estado (02-12-2026)
+- Fases 1 a 4 montadas en `mesa/escenario/`:
+  - `motor.js` (prompt, lectura y verificación);
+  - `app.js` (lo común y las cinco vistas);
+  - `index.html` (estructura y look «Noche»).
+- En la primera pregunta, la IA elige el escenario (mapa, plan, campo, constelación o museo).
+- Herramientas de cada escenario para poner lo tuyo:
+  - el campo: jugadores que se arrastran, banquillo, formaciones, relacionar y «¿qué te parece mi once?»;
+  - la constelación: mover ideas, añadir y relacionar con tipo;
+  - el museo: tu nota en una sala;
+  - el plan: agenda por días, reordenar y cambiar de día.
+- Tu mundo es la portada: los temas se unen por lo que comparten.
+- Fase 5:
+  - andalso.news entra ya en los escenarios;
+  - cuenta, sincronización (temas con `esc:1` en `/temas`), bolsillo y cupo;
+  - la mesa anterior sigue en `/mesa/` e ignora estos temas.
+  - Falta **Tu noticia** (compartir un escenario).
+- Pruebas con IA real: `docs/bucle/escenarios/` (café, Navidad, Lisboa, Madrid, Kundera y Perfect Days, Constantinopla, Oporto).
