@@ -28,3 +28,16 @@ Sustituye a Edición v2 en todo lo que es escenario. Decisión del fundador: «n
   - CARTO ya pide clave.
   - A medio plazo: teselas propias (Protomaps en R2, sin coste por petición).
 - **Nunca:** papel, sepia, tipografía de revista a gran tamaño tapando el escenario, flúor, plantillas de «startup».
+
+## Ambientes (02-12-2026)
+El fondo se adapta a la pregunta: cambia al instante por las palabras que escribes y luego lo confirma la IA (campo `ambiente`). Siempre sobrio, sin flúor ni neón ni grano.
+
+| Ambiente | Para qué | Cómo se ve |
+|---|---|---|
+| estadio | deporte | focos de noche sobre la grada y césped en penumbra |
+| cielo | filosofía, ideas, literatura | estrellas que derivan despacio, nebulosa lila |
+| cine | cine y series | sala a oscuras y el haz del proyector |
+| galeria | historia y arte | muro cálido con focos de sala |
+| archivo | sucesos, tribunales, actualidad | pautado de expediente con margen y un barrido lento |
+| ciencia | ciencia y tecnología | retícula de plano |
+| mundo / ciudad | lugares, rutas, planes | el mapa |

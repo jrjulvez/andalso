@@ -227,14 +227,16 @@ function despeja() {
 // VISTA CAMPO: tú pones a los jugadores; and also da la base y opina
 // =====================================================================
 const NS = 'http://www.w3.org/2000/svg';
+const ETQ_FORM = { '4-3-3': 'POR LD DFC DFC LI MCD MC MC EI DC ED', '4-4-2': 'POR LD DFC DFC LI MD MC MC MI DC DC', '4-2-3-1': 'POR LD DFC DFC LI MCD MCD EI MP ED DC', '3-5-2': 'POR DFC DFC DFC CAD MC MCD MC CAI DC DC' };
 const VCampo = (() => {
-  let svg, g, apaisado = false, borr = [];
+  let svg, g, apaisado = false, borr = [], cogido = null; const hist = [];
   const dims = () => apaisado ? { W: 122, H: 68 } : { W: 68, H: 122 };
   // apaisado: se ataca hacia la derecha, así que la banda izquierda (x = 0) queda arriba
   const aPx = (x, y) => apaisado ? [y / 100 * 105, x / 100 * 68] : [x / 100 * 68, 105 - y / 100 * 105];
   const dePx = (X, Y) => apaisado ? { x: Y / 68 * 100, y: X / 105 * 100 } : { x: X / 68 * 100, y: (105 - Y) / 105 * 100 };
   const enCampo = (X, Y) => apaisado ? X <= 106 : Y <= 106;
-  const punto = ev => { const p = svg.createSVGPoint(); const s = ev.sourceEvent || ev; p.x = s.clientX; p.y = s.clientY; const r = p.matrixTransform(g.getScreenCTM().inverse()); return [r.x, r.y]; };
+  const lim = v => Math.max(0, Math.min(100, v));
+  const punto = ev => { const p = svg.createSVGPoint(); const s = ev.sourceEvent || ev; const tt = s.changedTouches ? s.changedTouches[0] : s; p.x = tt.clientX; p.y = tt.clientY; const r = p.matrixTransform(g.getScreenCTM().inverse()); return [r.x, r.y]; };
   function cesped() {
     const { W, H } = dims(); svg.setAttribute('viewBox', `-7 -2 ${W + 14} ${H + 4}`);
     let h = '';
@@ -247,41 +249,68 @@ const VCampo = (() => {
       h += `<rect class="raya" x="0" y="0" width="68" height="105"/><line class="raya" x1="0" y1="52.5" x2="68" y2="52.5"/><circle class="raya" cx="34" cy="52.5" r="9.15"/><rect class="raya" x="13.84" y="0" width="40.32" height="16.5"/><rect class="raya" x="13.84" y="88.5" width="40.32" height="16.5"/><rect class="raya" x="24.84" y="0" width="18.32" height="5.5"/><rect class="raya" x="24.84" y="99.5" width="18.32" height="5.5"/>`;
       h += `<rect class="banco" x="0" y="108" width="68" height="14" rx="1.5"/><text class="banco-t" x="2" y="110.6">BANQUILLO</text>`;
     }
-    g.innerHTML = h + '<g class="lazos"></g><g class="jugs"></g>';
+    g.innerHTML = h + '<g class="huecos"></g><g class="lazos"></g><g class="jugs"></g>';
   }
-  const posDe = (t, e) => { const p = t.pos[e.id]; if (p && p.banco) return null; if (p) return [p.x, p.y]; if (e.px != null && e.py != null && e.rol !== 'suplente') return [e.px, e.py]; return null; };
+  // dónde está cada uno: lo que has movido tú manda; si no, lo que dijo and also; los suplentes, al banquillo
+  const posDe = (t, e) => { const p = t.pos[e.id]; if (p && p.banco) return null; if (p) return [p.x, p.y]; if (e.capa === 'mio') return e.x != null ? [e.x, e.y] : null; if (e.px != null && e.py != null && e.rol !== 'suplente' && e.rol !== 'baja') return [e.px, e.py]; return null; };
+  const apunta = t => { hist.push(JSON.stringify(t.pos)); if (hist.length > 40) hist.shift(); };
+  const pon = (t, id, p) => { t.pos[id] = p ? { x: lim(p[0]), y: lim(p[1]) } : { banco: true }; };
+  const huecosLibres = t => {
+    const F = FORMACIONES[t.formacion || '4-3-3'], et = ETQ_FORM[t.formacion || '4-3-3'].split(' '), en = todos(t).map(e => posDe(t, e)).filter(Boolean);
+    if (en.length >= 11) return [];
+    return F.map(([x, y], i) => ({ x, y, et: et[i] })).filter(h => !en.some(p => Math.hypot(p[0] - h.x, (p[1] - h.y) * 1.3) < 9));
+  };
+  function suelta(t, destino) { // mueve al cogido a un sitio del campo ([x, y]) o al banquillo (null)
+    const id = cogido; if (!id) return; apunta(t); pon(t, id, destino); cogido = null; guarda(); pinta();
+  }
+  function tocaJugador(t, e) {
+    if (modo === 'conecta') return toca(e);
+    if (!cogido) { cogido = e.id; cierraFicha(); pinta(); return aviso(`${esc(e.n)}: toca su sitio en el campo, un hueco, el banquillo u otro jugador para cambiarlos. Tócalo otra vez para ver su ficha.`); }
+    if (cogido === e.id) { cogido = null; pinta(); return abreFicha(e); }
+    // cambiar a dos jugadores de sitio
+    const a = todos(t).find(x => x.id === cogido); if (!a) { cogido = null; return pinta(); }
+    apunta(t); const pa = posDe(t, a), pb = posDe(t, e); pon(t, a.id, pb); pon(t, e.id, pa); cogido = null; guarda(); pinta();
+  }
   return {
     muestra() {
       const z = $('#lienzo'); z.innerHTML = ''; svg = document.createElementNS(NS, 'svg'); g = document.createElementNS(NS, 'g'); svg.appendChild(g); z.appendChild(svg);
-      svg.addEventListener('click', ev => { if (ev.target.closest('.jug')) return; const [X, Y] = punto(ev); if (enCampo(X, Y)) fondo(dePx(X, Y)); });
+      svg.addEventListener('click', ev => {
+        if (ev.target.closest('.jug')) return; const t = tema(), [X, Y] = punto(ev), h = ev.target.closest('.hueco');
+        if (h) { if (cogido) return suelta(t, [+h.dataset.x, +h.dataset.y]); return aviso('Elige primero a un jugador (del banquillo o del campo) y luego toca este hueco.'); }
+        if (cogido) { if (enCampo(X, Y)) { const q = dePx(X, Y); return suelta(t, [q.x, q.y]); } return suelta(t, null); }
+        if (enCampo(X, Y)) fondo(dePx(X, Y));
+      });
     },
-    oculta() { $('#lienzo').innerHTML = ''; },
+    oculta() { $('#lienzo').innerHTML = ''; cogido = null; },
     pinta(t, nueva) {
       const z = $('#lienzo').getBoundingClientRect(); apaisado = z.width > z.height * 1.15; cesped();
       const P = todos(t), sinSitio = [], n = P.filter(e => e.capa === nueva).length; let k = 0;
-      const jg = g.querySelector('.jugs'), lg = g.querySelector('.lazos'), donde = new Map();
-      P.forEach(e => { const p = e.capa === 'mio' ? [e.x, e.y] : posDe(t, e); if (p) donde.set(e.id, aPx(p[0], p[1])); else sinSitio.push(e); });
-      const { W, H } = dims(); sinSitio.forEach((e, i) => { const fila = Math.floor(i / 8), col = i % 8; donde.set(e.id, apaisado ? [111 + fila * 7, 8 + col * 7.6] : [5 + col * 8.2, 113 + fila * 6.5]); });
+      const jg = g.querySelector('.jugs'), lg = g.querySelector('.lazos'), hg = g.querySelector('.huecos'), donde = new Map();
+      P.forEach(e => { const p = posDe(t, e); if (p) donde.set(e.id, aPx(p[0], p[1])); else sinSitio.push(e); });
+      sinSitio.forEach((e, i) => { const fila = Math.floor(i / 8), col = i % 8; donde.set(e.id, apaisado ? [111.5 + fila * 6.5, 8.5 + col * 7.6] : [4.5 + col * 8.4, 113.5 + fila * 6.2]); });
+      huecosLibres(t).forEach(h => { const [X, Y] = aPx(h.x, h.y), gg = document.createElementNS(NS, 'g'); gg.setAttribute('class', 'hueco' + (cogido ? ' listo' : '')); gg.dataset.x = h.x; gg.dataset.y = h.y; gg.setAttribute('transform', `translate(${X},${Y})`); gg.innerHTML = `<circle r="2.5"/><text y=".7">${esc(h.et)}</text>`; hg.appendChild(gg); });
       enlacesDe(t).filter(r => r.mio || /juega|entiend|combina|asocia/.test(r.tipo || '')).forEach(r => { // en el campo solo se dibuja quién juega con quién (y lo tuyo)
         const a = donde.get(r.de), b = donde.get(r.a); if (!a || !b) return;
         const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'lazo-c' + (r.mio ? ' mio' : '')); l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]); l.style.setProperty('--c', r.mio ? LUZ : colorDe(t, r.capa)); lg.appendChild(l); LAZOS.push({ el: l, de: r.de, a: r.a, capa: r.capa });
       });
       P.forEach(e => {
-        const [X, Y] = donde.get(e.id), nace = e.capa === nueva, gg = document.createElementNS(NS, 'g');
-        gg.setAttribute('class', `jug ${e.capa === 'mio' ? 'mio' : ''} ${e.rol || ''} ${nace ? 'nace' : ''}`); gg.setAttribute('transform', `translate(${X},${Y})`); gg.style.setProperty('--c', colorDe(t, e.capa)); gg.style.setProperty('--d', (nace ? (k++ / Math.max(n, 1)) * 1.2 : 0) + 's');
-        gg.innerHTML = `<circle class="c" r="2.5"/><text class="dor">${esc(e.dorsal || (e.capa === 'mio' ? '★' : ''))}</text><text class="nom" y="4.6">${esc(e.n)}</text><text class="pos" y="6.6">${esc(e.pos || e.a || '')}</text>`;
+        const [X, Y] = donde.get(e.id), nace = e.capa === nueva, enBanco = sinSitio.includes(e), gg = document.createElementNS(NS, 'g');
+        gg.setAttribute('class', `jug ${e.capa === 'mio' ? 'mio' : ''} ${e.rol || ''} ${nace ? 'nace' : ''} ${enBanco ? 'enbanco' : ''} ${cogido === e.id ? 'cogido' : ''}`); gg.setAttribute('transform', `translate(${X},${Y})`); gg.style.setProperty('--c', colorDe(t, e.capa)); gg.style.setProperty('--d', (nace ? (k++ / Math.max(n, 1)) * 1.2 : 0) + 's');
+        const partes = String(e.n).split(' '), nom = !enBanco || partes.length < 2 ? e.n : /^(j[uú]nior|jr\.?|goes|filho|neto|santos|silva)$/i.test(partes[partes.length - 1]) ? partes[0] : partes[partes.length - 1]; // en el banquillo, el nombre corto
+        gg.innerHTML = `<circle class="toque" r="4.2"/><circle class="c" r="2.5"/><text class="dor">${esc(e.dorsal || (e.capa === 'mio' ? '★' : ''))}</text><text class="nom" y="4.6">${esc(nom)}</text>${enBanco ? '' : `<text class="pos" y="6.6">${esc(e.pos || e.a || '')}</text>`}`;
         jg.appendChild(gg); NODOS.set(e.id, { els: [gg], e });
         let movido = false;
-        d3.select(gg).call(d3.drag().clickDistance(4)
+        d3.select(gg).call(d3.drag().clickDistance(5)
           .on('start', () => { movido = false; })
           .on('drag', ev => { if (!movido) gg.parentNode.appendChild(gg); movido = true; const [x, y] = punto(ev); gg.setAttribute('transform', `translate(${x},${y})`); })
           .on('end', ev => {
-            if (!movido) return; const [x, y] = punto(ev);
-            if (e.capa === 'mio') { const m = t.mios.find(z => z.id === e.id), q = dePx(x, y); if (m) { m.x = Math.max(0, Math.min(100, q.x)); m.y = Math.max(0, Math.min(100, q.y)); } }
-            else t.pos[e.id] = enCampo(x, y) ? (q => ({ x: Math.max(0, Math.min(100, q.x)), y: Math.max(0, Math.min(100, q.y)) }))(dePx(x, y)) : { banco: true };
-            guarda(); pinta();
+            if (!movido) return; const [x, y] = punto(ev); apunta(t);
+            const otro = P.find(o => o.id !== e.id && Math.hypot(donde.get(o.id)[0] - x, donde.get(o.id)[1] - y) < 3.2); // soltarlo encima de otro = cambiarlos
+            if (otro) { const pa = posDe(t, e), pb = posDe(t, otro); pon(t, e.id, pb); pon(t, otro.id, pa); }
+            else if (enCampo(x, y)) { const q = dePx(x, y); pon(t, e.id, [q.x, q.y]); } else pon(t, e.id, null);
+            cogido = null; guarda(); pinta();
           }));
-        gg.addEventListener('click', ev => { ev.stopPropagation(); toca(e); });
+        gg.addEventListener('click', ev => { ev.stopPropagation(); tocaJugador(t, e); });
       });
       borr.forEach(b => b.remove()); borr = [];
     },
@@ -291,20 +320,22 @@ const VCampo = (() => {
     quitaBorradores() { borr.forEach(b => b.remove()); borr = []; },
     nuevoMio(pos, n) { return { id: 'm-' + nid(), n, x: pos.x, y: pos.y, a: 'tuyo' }; },
     formacion(t, nombre) {
-      const F = FORMACIONES[nombre], P = todos(t).filter(e => e.capa !== 'mio' && e.rol !== 'baja');
-      const enJuego = P.filter(e => posDe(t, e)).sort((a, b) => { const pa = posDe(t, a), pb = posDe(t, b); return pa[1] - pb[1] || pa[0] - pb[0]; }).slice(0, 11);
-      const huecos = F.map(([x, y]) => ({ x, y })).sort((a, b) => a.y - b.y || a.x - b.x);
-      // por filas: el más retrasado al hueco más retrasado; dentro de la fila, de izquierda a derecha
-      enJuego.forEach((e, i) => { if (huecos[i]) t.pos[e.id] = huecos[i]; });
-      t.formacion = nombre; guarda(); pinta();
+      apunta(t); const F = FORMACIONES[nombre];
+      const enJuego = todos(t).filter(e => posDe(t, e)).sort((a, b) => { const pa = posDe(t, a), pb = posDe(t, b); return pa[1] - pb[1] || pa[0] - pb[0]; }).slice(0, 11);
+      const huecos = F.map(([x, y]) => [x, y]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+      enJuego.forEach((e, i) => { if (huecos[i]) pon(t, e.id, huecos[i]); }); // el más retrasado al hueco más retrasado; dentro de la línea, de izquierda a derecha
+      t.formacion = nombre; guarda(); pinta(); aviso('Formación ' + nombre + (enJuego.length < 11 ? ': rellena los huecos con tu gente.' : '.'));
     },
     herramientas(t) {
       const sig = Object.keys(FORMACIONES), act = t.formacion || '4-3-3';
-      return [{ id: 'mio', txt: '＋ Pon un jugador', ayuda: 'Toca el campo donde lo quieras.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos jugadores para unirlos.' }, { id: 'forma', txt: 'Formación ' + act + ' ⟳', fn: () => VCampo.formacion(t, sig[(sig.indexOf(act) + 1) % sig.length]) }];
+      return [{ id: 'vacia', txt: 'Empieza tu once', fn: () => { if (!confirm('¿Mandar a todos al banquillo para montar tu once desde cero?')) return; apunta(t); todos(t).forEach(e => pon(t, e.id, null)); cogido = null; guarda(); pinta(); aviso('Toca a un jugador del banquillo y luego su hueco en el campo.'); } },
+        { id: 'forma', txt: 'Formación ' + act + ' ⟳', fn: () => VCampo.formacion(t, sig[(sig.indexOf(act) + 1) % sig.length]) },
+        { id: 'mio', txt: '＋ Pon un jugador', ayuda: 'Toca el campo donde lo quieras.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos jugadores para unirlos.' }]
+        .concat(hist.length ? [{ id: 'deshaz', txt: '↶ Deshacer', fn: () => { t.pos = JSON.parse(hist.pop()); cogido = null; guarda(); pinta(); } }] : []);
     },
     extraPuertas(t) {
-      const once = todos(t).filter(e => e.capa === 'mio' || posDe(t, e)).map(e => { const p = e.capa === 'mio' ? [e.x, e.y] : posDe(t, e); return `${e.n} (x ${Math.round(p[0])}, y ${Math.round(p[1])})`; });
-      return once.length ? [{ q: '¿Qué te parece mi once?', tipo: 'decide', pregunta: `Este es MI once tal como lo he colocado en el campo (x: banda izq→der; y: portería propia→ataque): ${once.join(', ')}. Mis relaciones: ${(t.lazos || []).map(l => l.de + '–' + l.a).join(', ') || 'ninguna'}. Opina con criterio táctico: qué funciona, qué falla, compenetraciones y una alternativa. Comprueba que todos siguen hoy en la plantilla y dilo si alguno no. Devuelve tu propuesta como capa (rol "propuesta" para lo que cambies).` }] : [];
+      const once = todos(t).filter(e => posDe(t, e)).map(e => { const p = posDe(t, e); return `${e.n} (x ${Math.round(p[0])}, y ${Math.round(p[1])})`; });
+      return once.length ? [{ q: '¿Qué te parece mi once?', tipo: 'decide', pregunta: `Este es MI once tal como lo he colocado en el campo (x: banda izq→der; y: portería propia→ataque)${t.formacion ? ', en ' + t.formacion : ''}: ${once.join(', ')}. Mis relaciones: ${(t.lazos || []).map(l => l.de + '–' + l.a).join(', ') || 'ninguna'}. Opina con criterio táctico: qué funciona, qué falla, compenetraciones y una alternativa. Comprueba que todos siguen hoy en la plantilla y dilo si alguno no. Devuelve tu propuesta como capa (rol "propuesta" para lo que cambies).` }] : [];
     }
   };
 })();
@@ -391,11 +422,11 @@ const VMuseo = {
     piezas.forEach(p => { if (en.has(p.sala)) en.get(p.sala).push(p); else if (p.y != null && salas.length) { const s = salas.reduce((m, s) => (s.y ?? 9e9) <= p.y ? s : m, salas[0]); en.get(s.id).push(p); } else sueltas.push(p); });
     const todas = salas.concat(sueltas.length ? [{ id: '_otras', n: 'Lo que traes tú', a: '', capa: 'mio', tipo: 'sala' }] : []); if (sueltas.length) en.set('_otras', sueltas);
     let k = 0;
-    $('#pasillo').innerHTML = todas.map(s => `<section class="sala${s.capa === nueva ? ' nace' : ''}" data-sala="${esc(s.id)}" style="--c:${colorDe(t, s.capa)};--d:${s.capa === nueva ? (k++) * .25 : 0}s"><div class="ano" data-id="${esc(s.id)}">${esc(s.a || (s.y != null ? s.y : ''))}</div><h3 data-id="${esc(s.id)}">${esc(s.n)}</h3>${s.t ? `<p class="res">${esc(s.t)}</p>` : ''}${(en.get(s.id) || []).sort((a, b) => (a.y ?? 9e9) - (b.y ?? 9e9)).map(p => `<button class="pieza${p.capa === 'mio' ? ' mio' : ''}${p.capa === nueva ? ' nace' : ''}" data-id="${esc(p.id)}" style="--c:${colorDe(t, p.capa)};--d:${p.capa === nueva ? (k++) * .12 : 0}s"><b>${esc(p.n)}</b>${p.a ? `<small>${esc(p.a)}</small>` : ''}${p.t ? `<span>${esc(p.t)}</span>` : ''}</button>`).join('')}</section>`).join('');
+    $('#pasillo').innerHTML = todas.map(s => `<section class="sala${s.capa === nueva ? ' nace' : ''}" data-sala="${esc(s.id)}" style="--c:${colorDe(t, s.capa)};--d:${s.capa === nueva ? (k++) * .25 : 0}s"><div class="ano" data-id="${esc(s.id)}">${esc(s.a && String(s.a).length <= 16 ? s.a : (s.y != null ? s.y : s.a || ''))}</div><h3 data-id="${esc(s.id)}">${esc(s.n)}</h3>${s.a && String(s.a).length > 16 ? `<p class="res"><i>${esc(s.a)}</i></p>` : ''}${s.t ? `<p class="res">${esc(s.t)}</p>` : ''}${(en.get(s.id) || []).sort((a, b) => (a.y ?? 9e9) - (b.y ?? 9e9)).map(p => `<button class="pieza${p.capa === 'mio' ? ' mio' : ''}${p.capa === nueva ? ' nace' : ''}" data-id="${esc(p.id)}" style="--c:${colorDe(t, p.capa)};--d:${p.capa === nueva ? (k++) * .12 : 0}s"><b>${esc(p.n)}</b>${p.a ? `<small>${esc(p.a)}</small>` : ''}${p.t ? `<span>${esc(p.t)}</span>` : ''}</button>`).join('')}</section>`).join('');
     $('#pasillo').querySelectorAll('[data-id]').forEach(x => { const e = P.find(z => z.id === x.dataset.id); if (!e) return; const prev = NODOS.get(e.id); NODOS.set(e.id, { els: (prev ? prev.els : []).concat(x), e }); x.onclick = ev => { ev.stopPropagation(); toca(e); }; });
     $('#pasillo').querySelectorAll('.sala').forEach(s => s.onclick = () => { if (modo === 'mio') fondo({ sala: s.dataset.sala }); });
   },
-  vuela(els) { const id = (els.find(e => e.tipo === 'sala') || els[0] || {}).id, e = els.find(x => x.id === id), sid = e && (e.tipo === 'sala' ? e.id : e.sala); const s = sid && $(`#pasillo [data-sala="${CSS.escape(sid)}"]`); if (s) $('#museo').scrollTo({ left: s.offsetLeft - (innerWidth > 760 ? 300 : 16), behavior: 'smooth' }); },
+  vuela(els) { const ss = [...new Set(els.map(e => e.tipo === 'sala' ? e.id : e.sala).filter(Boolean))].map(id => $(`#pasillo [data-sala="${CSS.escape(id)}"]`)).filter(Boolean).sort((a, b) => a.offsetLeft - b.offsetLeft); if (ss[0]) $('#museo').scrollTo({ left: Math.max(0, ss[0].offsetLeft - (innerWidth > 760 ? 300 : 16)), behavior: 'smooth' }); }, // a la primera sala de las que tocan
   enciende(id, els, hecho) { hecho(); setTimeout(() => VMuseo.vuela(els), 100); },
   momento(m) { const ss = [...document.querySelectorAll('#pasillo .sala')], t = tema(), P = todos(t); let mejor = ss[0]; ss.forEach(s => { const e = P.find(z => z.id === s.dataset.sala); if (e && e.y != null && e.y <= m) mejor = s; }); if (mejor) $('#museo').scrollTo({ left: mejor.offsetLeft - (innerWidth > 760 ? 300 : 16), behavior: 'smooth' }); },
   borradores() {}, quitaBorradores() {},
@@ -408,11 +439,31 @@ $('#museo').addEventListener('wheel', ev => { // la rueda recorre el pasillo; de
   if (s && s.scrollHeight > s.clientHeight + 4 && ((ev.deltaY > 0 && s.scrollTop + s.clientHeight < s.scrollHeight - 2) || (ev.deltaY < 0 && s.scrollTop > 0))) return;
   $('#museo').scrollLeft += ev.deltaY; ev.preventDefault(); }, { passive: false });
 
+// ---------- ambientes: el fondo se adapta a la pregunta; al instante por las palabras, luego lo confirma la IA ----------
+const AMB_DEF = { campo: 'estadio', constelacion: 'cielo', museo: 'galeria', plan: 'ciudad', mapa: 'mundo' };
+function adivina(q) {
+  q = ' ' + norm(q) + ' ';
+  if (/futbol|liga |laliga|real madrid|barca|barcelona|atletico|fichaj|alineaci| once |champions|mundial|seleccion|nba|baloncesto|tenis|formula 1| f1 |entrenador|plantilla|partido| gol|ciclismo|tour de/.test(q)) return 'estadio';
+  if (/pelicula|cine |series? |director|actriz|actor |oscar|netflix|hbo|filmograf|documental/.test(q)) return 'cine';
+  if (/filosof|kundera|nietzsche|sentido de|existenc|novela|poes|poema|literatura|ensayo|etica|moral|pensamiento|libro/.test(q)) return 'cielo';
+  if (/historia|imperio|caida de|guerra|siglo|antigua|medieval|roma |revolucion|dinastia|faraon|batalla|constantinopla|renacimiento|pintura|museo|arte /.test(q)) return 'galeria';
+  if (/suceso|accidente|incendio|apagon|terremoto|dana|inundacion|crimen|asesinato|atentado|juicio|detenid|explosion|tiroteo|desaparec|tribunal|sentencia|corrupcion|caso /.test(q)) return 'archivo';
+  if (/ciencia|fisica|quimica|biologia|espacio|planeta|cuantic|genetic|vacuna|inteligencia artificial| ia |clima|evolucion|universo|cerebro/.test(q)) return 'ciencia';
+  if (/viaje|dias en|fin de semana|finde|escapada|que hacer|planes|navidad|vacaciones|restaurante|donde comer|cafe /.test(q)) return 'ciudad';
+  return '';
+}
+const ambEf = t => { if (!t) return ''; const def = AMB_DEF[t.escenario] || ''; let a = t.ambiente || def; if (t.escenario && !['mapa', 'plan'].includes(t.escenario) && ['mundo', 'ciudad', ''].includes(a)) a = def; return a; };
+const ponAmbiente = a => { document.body.dataset.amb = a || ''; };
+$('#qini').addEventListener('input', () => ponAmbiente(adivina($('#qini').value)));
+$('#q').addEventListener('input', () => { const t = tema(); if (t && !t.capas.length) ponAmbiente(adivina($('#q').value) || ambEf(t)); });
+
 const VISTAS = { mapa: VMapa, plan: VMapa, campo: VCampo, constelacion: VConst, museo: VMuseo };
 function ponVista(t) {
   const esc_ = (t && VISTAS[t.escenario]) ? t.escenario : 'mapa', v = VISTAS[esc_];
   if (vista && vista !== v) vista.oculta();
-  if (vista !== v || document.body.dataset.esc !== esc_) { document.body.dataset.esc = esc_; vista = v; v.muestra(); }
+  if (vista !== v || (document.body.dataset.esc !== esc_ && document.body.dataset.esc !== 'espera')) { document.body.dataset.esc = esc_; vista = v; v.muestra(); }
+  if (t && !t.escenario && t.ambiente && !['mundo', 'ciudad'].includes(t.ambiente)) document.body.dataset.esc = 'espera'; else if (document.body.dataset.esc === 'espera') document.body.dataset.esc = esc_;
+  ponAmbiente(ambEf(t));
 }
 
 // ---------- pintar: la vista dibuja, lo común filtra y rellena ----------
@@ -564,6 +615,7 @@ function pintaMenu() {
     est.actual = null; guarda(null); sube(); m.classList.remove('on'); muestraInicio();
   };
 }
+$('#alogo').onclick = ev => { ev.preventDefault(); muestraInicio(true); }; // el logotipo lleva a Tu mundo
 $('#btemas').onclick = ev => { ev.stopPropagation(); pintaMenu(); $('#menu').classList.toggle('on'); };
 document.addEventListener('click', ev => { if (!ev.target.closest('#menu')) $('#menu').classList.remove('on'); });
 function abre(id) {
@@ -572,18 +624,18 @@ function abre(id) {
 }
 const CHIPS = [{ q: '¿De dónde viene el café?', demo: true }, { q: 'Navidad con niños en Madrid: qué hacer este mes' }, { q: '¿Cómo podría formar el Real Madrid la temporada que viene?' }, { q: 'La insoportable levedad del ser y Perfect Days' }, { q: 'La caída de Constantinopla' }, { q: 'Un fin de semana en Oporto' }];
 function muestraInicio(volver) {
-  $('#inicio').classList.add('on'); document.body.classList.add('en-inicio'); cierraFicha(); $('#vuelve').hidden = !(volver && tema());
+  $('#inicio').classList.add('on'); document.body.classList.add('en-inicio'); ponAmbiente(adivina($('#qini').value)); $('#aviso').classList.remove('on'); modo = null; primero = null; cierraFicha(); $('#vuelve').hidden = !(volver && tema());
   $('#chips').innerHTML = CHIPS.map((c, i) => `<button data-chip="${i}"><i>${c.demo ? 'prueba' : 'pregunta'}</i>${esc(c.q)}</button>`).join('');
   $('#chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const c = CHIPS[+b.dataset.chip]; if (c.demo) return abreDemo(); empieza(c.q); });
   pintaMundo(); pintaBolsillo();
   if (innerWidth > 760) setTimeout(() => $('#qini').focus({ preventScroll: true }), 100);
 }
-$('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); };
+$('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); };
 function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); }
 function empieza(q) {
   q = String(q || '').trim(); if (!q) return;
   if (!codigo()) { pendiente = q; return abrePanel('Para preguntar de verdad necesitas tu cuenta (5 preguntas al día). Mientras, puedes probar el café.'); }
-  const t = temaNuevo(); est.temas.unshift(t); abre(t.id); $('#tit').textContent = q; pregunta(q);
+  const t = temaNuevo({ ambiente: adivina(q) }); est.temas.unshift(t); abre(t.id); $('#tit').textContent = q; pregunta(q);
 }
 $('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; $('#qini').value = ''; empieza(q); };
 $('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = ''; pregunta(q); };
@@ -727,7 +779,7 @@ async function pregunta(q, etiqueta) {
   try {
     let capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q)), 'Buscando'), etiqueta || q, t.escenario);
     if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner aquí con seguridad.');
-    if (!t.escenario) { t.escenario = capa.escenario; ponVista(t); }
+    if (!t.escenario) { t.escenario = capa.escenario; if (capa.ambiente) t.ambiente = capa.ambiente; ponVista(t); }
     if (!t.titulo) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); guarda(); }
     vista.borradores(capa); estado('Comprobando cada dato antes de enseñártelo');
     try { capa = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { capa.verificacion = { error: 'sin comprobar' }; }

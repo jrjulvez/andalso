@@ -21,7 +21,7 @@
 - "constelacion": ideas, obras, autores, conceptos, películas o causas (filosofía, cine, literatura, ciencia, por qué pasa algo). Elementos con "tipo" (idea, obra, autor, concepto, escena, hecho) y "y" (año) si lo tienen. Lo importante son los enlaces.
 - "museo": la historia de una época, una ciudad, un imperio, un objeto o una figura pública contada en salas. Elementos "tipo":"sala" (con "y" = año de inicio y "a" = «1453–1461») y "tipo":"pieza" (con "sala" = id de su sala, "y" si tiene año). 3-5 salas con 2-4 piezas cada una.`;
   const forma = esc => `Devuelve SOLO esto dentro de <json></json>:
-{${esc ? '' : '"escenario":"mapa|plan|campo|constelacion|museo","titulo_tema":"1-4 palabras","subtitulo":"una frase que enganche",'}
+{${esc ? '' : '"escenario":"mapa|plan|campo|constelacion|museo","ambiente":"mundo|ciudad|estadio|cielo|cine|galeria|archivo|ciencia","titulo_tema":"1-4 palabras","subtitulo":"una frase que enganche",'}
  "capa":{"titulo":"nombre corto de esta capa (2-5 palabras)","resumen":"1-2 frases",
    "tiempo":"anos|dias|pasos|ninguno",
    "elementos":[{"id":"id corto único","tipo":"…","n":"nombre visible (máx. 4 palabras)","a":"etiqueta corta (año, fecha, posición…)",
@@ -31,7 +31,7 @@
    "puertas":[{"q":"pregunta concreta de este tema (máx. 12 palabras)","tipo":"amplia|profundiza|relaciona|decide"}]}}
 - 4 a 12 elementos que cuenten algo juntos. En "enlaces" puedes usar ids que ya existen.
 - Tiempo de cada elemento, solo uno: "y" (año), "dia" (+ "hora"), "desde"/"hasta" (periodos), "paso" (planes sin fechas). "tiempo" dice la escala de la capa.
-- 3 puertas; al menos una invita a la persona a decidir o a poner algo suyo.`;
+- 3 puertas; al menos una invita a la persona a decidir o a poner algo suyo.${esc ? '' : '\n- "ambiente" es el fondo que acompaña al tema: estadio (deporte), cielo (filosofía, ideas, literatura), cine (cine y series), galeria (historia, arte), archivo (sucesos, tribunales, actualidad), ciencia (ciencia y tecnología), ciudad (planes y lugares cercanos), mundo (lugares y rutas por el mundo).'}`;
   function lineaTema(tema) {
     const ya = (tema.capas || []).map(c => `- Capa «${c.titulo}»: ${c.elementos.map(e => `${e.id}=${e.n}`).join(', ')}`).join('\n');
     const mios = (tema.mios || []).map(m => m.lat != null ? `${m.n} (${(+m.lat).toFixed(3)}, ${(+m.lon).toFixed(3)})` : m.x != null ? `${m.n} (x ${Math.round(m.x)}, y ${Math.round(m.y)})` : m.n).join('; ');
@@ -62,7 +62,7 @@ ${forma(esc)}`;
     if (esc === 'campo') { const cuenta = {}; els.forEach(e => { if (e.dorsal != null && e.dorsal !== '') cuenta[e.dorsal] = (cuenta[e.dorsal] || 0) + 1; }); els.forEach(e => { if (cuenta[e.dorsal] > 1) e.dorsal = ''; }); } // dorsal repetido = uno está mal: mejor ninguno
     if (esc === 'museo') { const salas = new Set(els.filter(e => e.tipo === 'sala').map(e => e.id)); els = els.filter(e => e.tipo === 'sala' || (e.tipo === 'pieza' && (salas.has(e.sala) || e.sala))); }
     const enl = (c.enlaces || c.rutas || []).filter(r => r && r.de && r.a).map(r => ({ de: String(r.de), a: String(r.a), tipo: r.tipo || '', porque: r.porque || '' }));
-    return { id: Math.random().toString(36).slice(2, 8), q, escenario: esc, titulo: c.titulo || q, resumen: c.resumen || '', tiempo: c.tiempo || 'ninguno', elementos: els, rutas: enl, puertas: (c.puertas || []).filter(p => p && p.q).slice(0, 4), titulo_tema: o.titulo_tema || '', subtitulo: o.subtitulo || '' };
+    return { id: Math.random().toString(36).slice(2, 8), q, escenario: esc, titulo: c.titulo || q, resumen: c.resumen || '', tiempo: c.tiempo || 'ninguno', elementos: els, rutas: enl, puertas: (c.puertas || []).filter(p => p && p.q).slice(0, 4), titulo_tema: o.titulo_tema || '', subtitulo: o.subtitulo || '', ambiente: ['mundo', 'ciudad', 'estadio', 'cielo', 'cine', 'galeria', 'archivo', 'ciencia'].includes(o.ambiente) ? o.ambiente : '' };
   }
   function verificaPrompt(capa) {
     const limpio = { titulo: capa.titulo, resumen: capa.resumen, tiempo: capa.tiempo, elementos: capa.elementos.map(e => { const x = Object.assign({}, e); if (capa.escenario === 'campo') { x.x = e.px; x.y = e.py; delete x.px; delete x.py; } return x; }), enlaces: capa.rutas, puertas: capa.puertas };
@@ -77,7 +77,7 @@ Capa:
 ${JSON.stringify(limpio)}`;
   }
   function aplicaVerificacion(capa, txt) {
-    try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
+    try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.ambiente = capa.ambiente; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
     catch (e) { capa.verificacion = { error: 'sin comprobar' }; return capa; }
   }
   const api = { SISTEMA, TIPOS, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };
