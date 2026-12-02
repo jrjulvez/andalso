@@ -85,5 +85,9 @@ Después, la pasada de verificación (ya hecha en la vuelta 2) comprueba cada da
   - andalso.news entra ya en los escenarios;
   - cuenta, sincronización (temas con `esc:1` en `/temas`), bolsillo y cupo;
   - la mesa anterior sigue en `/mesa/` e ignora estos temas.
-  - Falta **Tu noticia** (compartir un escenario).
+  - **Tu noticia** sale del propio escenario, sin gastar IA:
+    - cada capa es un apartado, cada elemento un párrafo con su fuente;
+    - hipótesis y leyendas van a «Lo que no se sabe»;
+    - lo tuyo tiene apartado propio;
+    - un cartel de 1200×630 dibujado con el escenario sirve de imagen para redes y encabeza la página pública (`/n/<id>`).
 - Pruebas con IA real: `docs/bucle/escenarios/` (café, Navidad, Lisboa, Madrid, Kundera y Perfect Days, Constantinopla, Oporto).
