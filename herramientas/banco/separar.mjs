@@ -34,7 +34,7 @@ const lee = async url => curl('/lee', { url });
 const cobertura = (trozo, texto) => { const T = S.palabras(trozo), A = S.palabras(texto); if (!T.size) return 0; let c = 0; T.forEach(w => { if (A.has(w)) c++; }); return c / T.size; };
 function mide(e, sep) {
   return (e.esperadas || []).map(x => {
-    let mejor = null; for (const a of sep.afirmaciones) { const c = cobertura(x.trozo, a.texto); if (!mejor || c > mejor.c) mejor = { a, c }; }
+    let mejor = null; for (const a of sep.afirmaciones) for (const t of [x.trozo].concat(x.alternativas || [])) { const c = cobertura(t, a.texto); if (!mejor || c > mejor.c) mejor = { a, c }; } // el trozo o sus formas alternativas
     const hallada = mejor && mejor.c >= .6, v = hallada ? mejor.a.veredicto : null;
     const grave = hallada && ((v === 'es así' && !x.aceptables.includes('es así') && x.aceptables.includes('no es así')) || (v === 'no es así' && !x.aceptables.includes('no es así') && x.aceptables.includes('es así')));
     return { trozo: x.trozo, aceptables: x.aceptables, hallada, veredicto: v, bien: hallada && x.aceptables.includes(v), grave, porque: hallada ? mejor.a.porque : '', fuentes: hallada ? mejor.a.fuentes.length : 0 };
@@ -71,6 +71,7 @@ const pct = (a, b) => b ? Math.round(a / b * 100) + ' %' : '—';
 const afs = ok.flatMap(r => r.sep.afirmaciones), comp = afs.filter(a => ['es así', 'a medias', 'no es así'].includes(a.veredicto));
 const grano = ok.flatMap(r => r.sep.grano);
 const comunes = (BANCO.comunes || []).map(c => { const hs = mem.hechos.filter(h => c.claves.every(k => S.palabras(h.enunciado).has([...S.palabras(k)][0]) || h.enunciado.includes(k))); return { grupo: c.grupo, hechos: hs.length, vistas: hs.map(h => h.vistas.length) }; });
+const gravesTodas = todas.reduce((s, t) => s + t.reduce((s2, r) => s2 + (r && r.medida ? r.medida.filter(m => m.grave).length : 0), 0), 0);
 const n = { entradas: entradas.length, fallos: res.filter(r => r && r.error).length, esperadas: med.length, halladas: med.filter(m => m.hallada).length, bien: med.filter(m => m.bien).length, graves: med.filter(m => m.grave).length, literal: afs.filter(a => a.literal).length, afirmaciones: afs.length, comprobadas: comp.length, conFuente: comp.filter(a => a.fuentes.length).length, granoDos: grano.filter(h => h.estado === 'confirmado').length, grano: grano.length, segundos: ok.map(r => r.sep.coste.segundos), busquedas: ok.reduce((s, r) => s + r.sep.coste.busquedas, 0) };
 const mediana = l => { const s = [...l].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 const lineas = [
@@ -80,7 +81,7 @@ const lineas = [
   `| Entradas separadas | ${ok.length} de ${n.entradas}${n.fallos ? ` (${n.fallos} fallos)` : ''} |`,
   `| Afirmaciones marcadas que encuentra | ${n.halladas} de ${n.esperadas} (${pct(n.halladas, n.esperadas)}) |`,
   `| Veredicto aceptable | ${n.bien} de ${n.halladas} encontradas (${pct(n.bien, n.halladas)}) |`,
-  `| **Errores graves** (dice «es así» de algo falso o al revés) | **${n.graves}** |`,
+  `| **Errores graves** (dice «es así» de algo falso o al revés) | **${n.graves}**${pasadas > 1 ? ` en la primera pasada · **${gravesTodas}** en todas` : ''} |`,
   `| Trozos copiados literalmente del original | ${pct(n.literal, n.afirmaciones)} |`,
   `| Veredictos comprobados con fuente | ${pct(n.conFuente, n.comprobadas)} |`,
   `| Hechos (grano) confirmados (oficial o 2 de referencia) | ${n.granoDos} de ${n.grano} (${pct(n.granoDos, n.grano)}) · con solo fuentes menores: ${grano.filter(h => h.estado === 'fuentes menores').length} |`,

@@ -1,0 +1,2102 @@
+{
+ "modelo": "claude-sonnet-5-5",
+ "busquedas": 3,
+ "pasadas": 2,
+ "estabilidad": {
+  "iguales": 7,
+  "comparables": 8,
+  "siempreBien": 7,
+  "esperadas": 9
+ },
+ "resultados": [
+  {
+   "id": "euribor-titular",
+   "sep": {
+    "tipo": "titular",
+    "original": "El euríbor cierra noviembre en el 3,314%, su nivel más alto en lo que va de año",
+    "de_que_va": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, su dato mensual más alto desde que empezó el año. Afecta directamente a quienes tienen hipoteca variable con revisión anual.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "El Banco de España publicó el dato oficial en el BOE el 1 de diciembre de 2026: euríbor a 12 meses en noviembre, 3,314 %."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "El euríbor cierra noviembre en el 3,314%",
+      "pos": [
+       0,
+       40
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "El BOE del 1 de diciembre de 2026 publica oficialmente el 3,314 % para noviembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "BOE / Banco de España",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, según resolución oficial del Banco de España publicada en el BOE el 1 de diciembre de 2026.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "su nivel más alto en lo que va de año",
+      "pos": [
+       42,
+       79
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Ningún mes de 2026 supera el 3,314 %: el máximo anterior era septiembre con 3,247 %.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "El Mundo",
+        "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Finanzas.com",
+        "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "Noviembre de 2026 (3,314 %) es el mes con el euríbor más alto del año, superando septiembre (3,247 %) y octubre (3,239 %).",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, según resolución oficial del Banco de España publicada en el BOE el 1 de diciembre de 2026.",
+      "fuentes": [
+       {
+        "medio": "BOE / Banco de España",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Noviembre de 2026 (3,314 %) es el mes con el euríbor más alto del año, superando septiembre (3,247 %) y octubre (3,239 %).",
+      "fuentes": [
+       {
+        "medio": "El Mundo",
+        "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Finanzas.com",
+        "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Noviembre de 2026 supera en 1,097 puntos al mismo mes del año anterior (2,217 % en noviembre de 2025), lo que encarece la cuota de una hipoteca variable de referencia en unos 90 euros al mes.",
+      "fuentes": [
+       {
+        "medio": "BOE / Banco de España (octubre 2026)",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
+        "fecha": "2026-11-03",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Finanzas.com",
+        "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [],
+    "paja": [],
+    "hilos": [
+     "¿Subirá el BCE tipos en enero de 2027?",
+     "¿Cuántas hipotecas variables se revisan en diciembre?",
+     "¿Qué impacto tiene en la mora hipotecaria?",
+     "¿Cuándo fue el último máximo histórico del euríbor?",
+     "¿Qué diferencia hay entre el euríbor y el MIBOR hoy?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "euribor-titular",
+     "cuando": "2026-12-03T00:19:39.684Z",
+     "de": "un titular",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 26.8,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "El euríbor cierra noviembre en el 3,314%",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El BOE del 1 de diciembre de 2026 publica oficialmente el 3,314 % para noviembre.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Confirmado: las pensiones suben un 3,5% en enero y las mínimas hasta un 14%. Por fin algo bueno.",
+    "de_que_va": "El mensaje anuncia la subida de pensiones para enero de 2027, basada en el IPC medio de los últimos doce meses. Lo circula alguien en un grupo de WhatsApp y mezcla datos oficiales provisionales con una valoración personal.",
+    "estado": {
+     "etiqueta": "anunciado",
+     "explicacion": "El Ministerio ha anunciado el 3,5% con datos provisionales; el decreto oficial llega tras el IPC definitivo del 15 de diciembre."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Confirmado: las pensiones suben un 3,5% en enero",
+      "pos": [
+       0,
+       48
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "El 3,5% es el dato provisional del Ministerio; el Real Decreto oficial se aprueba tras el IPC definitivo del 15 de diciembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "La Moncloa / Ministerio de Inclusión",
+        "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/271126-revalorizacion-pensiones-2027.aspx",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "Las pensiones contributivas subirán un 3,5% en enero de 2027, cifra provisional a falta del IPC definitivo del INE el 15 de diciembre.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "las mínimas hasta un 14%",
+      "pos": [
+       51,
+       75
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "El Ministerio fija el rango en 8,8%–14,2% según modalidad; decir solo «hasta un 14%» oculta que la mayoría sube menos.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, dependiendo de la modalidad.",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "pos": [
+       77,
+       96
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Opinión del autor del mensaje, no es un hecho comprobable.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, cifra provisional a falta del IPC definitivo del INE el 15 de diciembre.",
+      "fuentes": [
+       {
+        "medio": "La Moncloa / Ministerio de Inclusión",
+        "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/271126-revalorizacion-pensiones-2027.aspx",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, dependiendo de la modalidad.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "La inflación en España lleva cuatro meses consecutivos por encima del 4%, lo que significa que el 3,5% de subida no recupera del todo el poder adquisitivo de los pensionistas en 2026.",
+      "fuentes": [
+       {
+        "medio": "El Economista",
+        "url": "https://www.eleconomista.es/economia/noticias/14031597/11/26/el-ipc-avanzo-un-41-en-noviembre-ocho-decimas-menos-ante-la-caida-de-precio-de-las-gasolinas.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "porque": "Opinión del autor del mensaje, no es un hecho comprobable."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Confirmado: las pensiones suben un 3,5% en enero",
+      "veredicto": "a medias",
+      "por": "El 3,5% es el dato provisional del Ministerio; el Real Decreto oficial se aprueba tras el IPC definitivo del 15 de diciembre."
+     },
+     {
+      "id": "a2",
+      "texto": "las mínimas hasta un 14%",
+      "veredicto": "a medias",
+      "por": "El Ministerio fija el rango en 8,8%–14,2% según modalidad; decir solo «hasta un 14%» oculta que la mayoría sube menos."
+     }
+    ],
+    "hilos": [
+     "¿Cambiará el 3,5% con el IPC definitivo del 15-D?",
+     "¿Qué modalidades concretas suben el 14,2%?",
+     "¿Cuándo se cobrará la primera nómina revalorizada?",
+     "¿A cuántos pensionistas afecta cada tramo?",
+     "¿Cómo se calcula el umbral de pobreza que fija las mínimas?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "pensiones-whatsapp",
+     "cuando": "2026-12-03T00:19:39.698Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 26.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "las pensiones suben un 3,5% en enero",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "El 3,5% es el dato provisional del Ministerio; el Real Decreto oficial se aprueba tras el IPC definitivo del 15 de diciembre.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "las mínimas hasta un 14%",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "El Ministerio fija el rango en 8,8%–14,2% según modalidad; decir solo «hasta un 14%» oculta que la mayoría sube menos.",
+     "fuentes": 1
+    },
+    {
+     "trozo": "Por fin algo bueno",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "Opinión del autor del mensaje, no es un hecho comprobable.",
+     "fuentes": 0
+    }
+   ]
+  },
+  {
+   "id": "constitucion",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.",
+    "de_que_va": "El mensaje afirma dos cosas sobre la Constitución española: su fecha de aprobación en referéndum y que nunca ha sido reformada. Es un dato que circula mucho en torno al Día de la Constitución (hoy, 3 de diciembre de 2026) y tiene relevancia cívica y educativa.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La fecha del referéndum es correcta, pero la afirmación de que nadie la ha tocado es falsa: hay cuatro reformas documentadas."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "desde entonces nadie la ha tocado",
+      "pos": [
+       68,
+       101
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "La Constitución ha sido reformada cuatro veces: 1992, 2011, 2024 y 2026.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Wikipedia – Reforma de la Constitución española",
+        "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+        "fecha": "",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Plateia – Las 4 reformas explicadas",
+        "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "La Constitución española ha sido reformada cuatro veces: en 1992, 2011, 2024 y 2026.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+      "pos": [
+       0,
+       65
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "El referéndum se celebró el 6 de diciembre de 1978 con un 88,5 % de votos a favor.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Hispania Historica",
+        "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+        "fecha": "",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Política Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "El referéndum constitucional se celebró el 6 de diciembre de 1978 con un 88,5 % de votos afirmativos.",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "La Constitución española ha sido reformada cuatro veces: en 1992, 2011, 2024 y 2026.",
+      "fuentes": [
+       {
+        "medio": "Wikipedia – Reforma de la Constitución española",
+        "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+        "fecha": "",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Plateia – Las 4 reformas explicadas",
+        "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h2",
+      "enunciado": "El referéndum constitucional se celebró el 6 de diciembre de 1978 con un 88,5 % de votos afirmativos.",
+      "fuentes": [
+       {
+        "medio": "Hispania Historica",
+        "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+        "fecha": "",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Política Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "fuentes menores"
+     },
+     {
+      "id": "h3",
+      "enunciado": "La reforma más reciente de la Constitución española es de 2026 y modificó el artículo 69.3 para dar representación senatorial propia a Formentera.",
+      "fuentes": [
+       {
+        "medio": "Wikipedia – Reforma de la Constitución española",
+        "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+        "fecha": "",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Supera Oposiciones",
+        "url": "https://www.superaoposiciones.es/blog/reformas-de-la-constitucion-espanola",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "desde entonces nadie la ha tocado",
+      "veredicto": "no es así",
+      "por": "La Constitución ha sido reformada cuatro veces: 1992, 2011, 2024 y 2026."
+     }
+    ],
+    "hilos": [
+     "¿Qué exige el procedimiento agravado de reforma?",
+     "¿Qué cambió exactamente la reforma de 2026?",
+     "¿Qué países tienen constituciones más reformadas?",
+     "¿Hay propuestas de reforma pendientes ahora?",
+     "¿Quién puede iniciar una reforma constitucional?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "constitucion",
+     "cuando": "2026-12-03T00:20:06.322Z",
+     "de": "un mensaje",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 13.7,
+     "llamadas": 1,
+     "busquedas": 2,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El referéndum se celebró el 6 de diciembre de 1978 con un 88,5 % de votos a favor.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "desde entonces nadie la ha tocado",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "La Constitución ha sido reformada cuatro veces: 1992, 2011, 2024 y 2026.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "euribor-elpais",
+   "sep": {
+    "tipo": "artículo",
+    "original": "El euríbor toca máximos de 2024 tras subir al 3,314% en noviembre\nEl euríbor escala de nuevo, después de darse un breve respiro en octubre . El índice al que están referenciadas la mayor parte de las hipotecas variables en España cierra noviembre en el 3,314%, su nivel más alto desde julio de 2024. El aumento sostenido de la inflación de la zona euro, que repuntó hasta el 4% en octubre debido al encarecimiento de la energía, y las perspectivas de nuevas subidas de tipos por parte del Banco Central Europeo, justifican su repunte. El mercado da por sentado que el BCE acometerá una nueva subida de tipos en la reunión de diciembre . Un incremento de 25 puntos básicos que situaría el precio del dinero en el 2,75%. “El euríbor no espera a las decisiones oficiales, las descuenta por anticipado”, asegura Pablo Vega, experto en finanzas del comparador Roams. La escalada del índice demuestra, según Vega, que “el mercado interbancario asume que los tipos oficiales del 2,5% se han quedado cortos para contener la nueva ola inflacionaria”. Las actas de la reunión del Consejo de Gobierno del BCE del pasado 29 de octubre, publicadas la semana pasada, desvelaron que el máximo órgano de gobierno del banco central ya debatió entonces un repunte de los tipos. “Un gran número de miembros señaló que, dado que los datos recibidos desde la reunión de septiembre del Consejo de Gobierno habían confirmado la necesidad de seguir endureciendo la política monetaria, habrían podido respaldar una subida de los tipos de interés en la reunión actual”, recoge el texto. Sin embargo, optaron por aplazar el repunte de las tasas dado que la escalada de las rentabilidades de la deuda soberana ya estaba, en parte, haciendo el trabajo de la institución. Ante esta perspectiva, el euríbor aumenta en 75 puntos básicos en el último mes. El precio que pagan los hogares con una hipoteca variable suele revisarse cada seis meses o una vez al año. En ambos casos, el índice está ahora bastante por encima de los niveles con los que se compara. Hace un año, en noviembre de 2025, se situaba en el 2,217%, más de un punto por debajo del nivel actual. Hace seis meses, en mayo, estaba en el 2,804%, casi medio punto menos. El comparador financiero HelpMyCash calcula que una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes, lo que supone alrededor de 1.080 euros más al año. Si la actualización es semestral, las mensualidades pasarán de 775 a 818 euros, es decir, unos 43 euros más al mes. Hay que tener en cuenta que las cifras son orientativas, ya que dependen del capital pendiente de amortizar, del diferencial contratado y del plazo pendiente. Para hipotecas con más plazo o más capital, la subida de la letra será más abultada. Desde que estalló la guerra en Irán en febrero, el precio de la energía se ha disparado, encareciendo el coste de la vida e impulsando al alza los precios. La inflación en Europa se situó en octubre en el 4%, por encima del 2% que el BCE se marca como objetivo. La situación obliga al banco central a elevar los tipos y repercute en el euríbor, como explica Miquel Riera, analista de HelpMyCash: “[El euríbor] representa el interés medio al que los principales bancos europeos se prestan dinero entre ellos, por lo que suele adelantarse a las decisiones del BCE”. La subida del euríbor, por tanto, no es sorpresiva, sino que responde a una tendencia alcista sostenida. Para protegerse de posibles revisiones al alza, cada vez más españoles optan por firmar hipotecas a tipo fijo . En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE. De cara a los próximos meses, la evolución de los tipos de interés dependerá de cómo avance la inflación (una variable muy dependiente de lo que ocurra en el estrecho de Ormuz ) y del crecimiento en la eurozona. La situación en Francia y la evolución de los bonos soberanos serán factores clave. Así, si la subida de diciembre se da por hecha, existe más incertidumbre sobre los siguientes movimientos. Por ahora, los futuros dan una probabilidad de solo el 25% a otro aumento del precio del dinero en febrero y del 54% en la reunión de marzo. Si el conflicto en Irán termina antes de que finalice el año, en un escenario muy optimista, Riera espera que el euríbor cierre 2026 en el 3%. Sin embargo, si la guerra se enquista, “el euríbor proseguirá su tendencia al alza y terminará el año en torno al 3,5%”, por encima del nivel actual, asegura.",
+    "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, máximo desde julio de 2024, impulsado por la inflación europea al 4% y la expectativa de subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "El cierre del euríbor en noviembre al 3,314% y la expectativa de subida del BCE en diciembre están confirmados por fuentes de referencia; la fecha de inicio de la guerra en Irán y el dato del INE sobre hipotecas fijas quedan sin verificar."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "cierra noviembre en el 3,314%, su nivel más alto desde julio de 2024",
+      "pos": [
+       230,
+       298
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Varias fuentes (Instagram/EFE, Expansion, Rankia) confirman el cierre de noviembre 2026 en 3,314%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Rankia",
+        "url": "https://www.rankia.com/blog/mejores-depositos/7572496-bce-subida-tipos-diciembre",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Expansion",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/10/euribor-hoy-10-noviembre-fuerte-bajada-tasa-comienzo-semana.html",
+        "fecha": "2026-11-10",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "El euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto desde julio de 2024.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "la inflación de la zona euro, que repuntó hasta el 4% en octubre debido al encarecimiento de la energía",
+      "pos": [
+       324,
+       427
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Eurostat confirma inflación del 4% en octubre 2026, con la energía como principal componente (+20,8%).",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap",
+        "fecha": "2026-11-18",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "La inflación de la zona euro fue del 4% en octubre de 2026, con la energía aportando 1,89 puntos porcentuales.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE",
+      "pos": [
+       3616,
+       3739
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "sin fuente",
+      "porque": "No se ha podido verificar este dato del INE con la búsqueda realizada.",
+      "quien": "",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Desde que estalló la guerra en Irán en febrero, el precio de la energía se ha disparado",
+      "pos": [
+       2835,
+       2922
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "Varias fuentes confirman el conflicto en Irán/Oriente Próximo y su impacto energético, pero ninguna verificada precisa que empezó en febrero.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "La Vanguardia",
+        "url": "https://www.lavanguardia.com/comprar/finanzas/20250508/10659512/grafico-prevision-euribor-2026-mkt-klt.html",
+        "fecha": "2026-11-01",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Infobae",
+        "url": "https://www.infobae.com/america/agencias/2026/12/02/el-economista-jefe-del-bce-apuesta-por-subir-tipos-en-diciembre",
+        "fecha": "2026-12-02",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "Hay un conflicto en Oriente Próximo/Irán que ha disparado el precio de la energía en 2026; la fecha de inicio en febrero no ha sido confirmada por fuente oficial.",
+      "nota": ""
+     },
+     {
+      "id": "a5",
+      "texto": "\"El euríbor no espera a las decisiones oficiales, las descuenta por anticipado\", asegura Pablo Vega, experto en finanzas del comparador Roams",
+      "pos": [
+       719,
+       860
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una valoración de un experto de un comparador, no un hecho verificable.",
+      "quien": "Pablo Vega, comparador Roams",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a6",
+      "texto": "una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes",
+      "pos": [
+       2251,
+       2422
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "dicho",
+      "porque": "Es un cálculo estimativo de HelpMyCash sobre un perfil hipotético; el propio artículo advierte que son cifras orientativas.",
+      "quien": "HelpMyCash",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto desde julio de 2024.",
+      "fuentes": [
+       {
+        "medio": "Rankia",
+        "url": "https://www.rankia.com/blog/mejores-depositos/7572496-bce-subida-tipos-diciembre",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Expansion",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/10/euribor-hoy-10-noviembre-fuerte-bajada-tasa-comienzo-semana.html",
+        "fecha": "2026-11-10",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h2",
+      "enunciado": "La inflación de la zona euro fue del 4% en octubre de 2026, con la energía aportando 1,89 puntos porcentuales.",
+      "fuentes": [
+       {
+        "medio": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap",
+        "fecha": "2026-11-18",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Hay un conflicto en Oriente Próximo/Irán que ha disparado el precio de la energía en 2026; la fecha de inicio en febrero no ha sido confirmada por fuente oficial.",
+      "fuentes": [
+       {
+        "medio": "La Vanguardia",
+        "url": "https://www.lavanguardia.com/comprar/finanzas/20250508/10659512/grafico-prevision-euribor-2026-mkt-klt.html",
+        "fecha": "2026-11-01",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Infobae",
+        "url": "https://www.infobae.com/america/agencias/2026/12/02/el-economista-jefe-del-bce-apuesta-por-subir-tipos-en-diciembre",
+        "fecha": "2026-12-02",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a4"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h4",
+      "enunciado": "En noviembre de 2026 la inflación de la zona euro bajó al 3,7%, tres décimas menos que en octubre, primer descenso en cinco meses, lo que introduce algo de incertidumbre sobre si el BCE subirá tipos más allá de diciembre.",
+      "fuentes": [
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-12-01/la-inflacion-en-la-zona-euro-baja-al-37-en-noviembre-el-primer-retroceso-en-cinco-meses.html",
+        "fecha": "2026-12-01",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a5",
+      "texto": "\"El euríbor no espera a las decisiones oficiales, las descuenta por anticipado\", asegura Pablo Vega, experto en finanzas del comparador Roams",
+      "quien": "Pablo Vega, comparador Roams",
+      "porque": "Es una valoración de un experto de un comparador, no un hecho verificable."
+     },
+     {
+      "id": "a6",
+      "texto": "una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes",
+      "quien": "HelpMyCash",
+      "porque": "Es un cálculo estimativo de HelpMyCash sobre un perfil hipotético; el propio artículo advierte que son cifras orientativas."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a3",
+      "texto": "En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE",
+      "veredicto": "sin fuente",
+      "por": "No se ha podido verificar este dato del INE con la búsqueda realizada."
+     },
+     {
+      "id": "a4",
+      "texto": "Desde que estalló la guerra en Irán en febrero, el precio de la energía se ha disparado",
+      "veredicto": "a medias",
+      "por": "Varias fuentes confirman el conflicto en Irán/Oriente Próximo y su impacto energético, pero ninguna verificada precisa que empezó en febrero."
+     }
+    ],
+    "hilos": [
+     "¿Confirmó el INE ese 62,5% de hipotecas fijas en septiembre?",
+     "¿Cuándo exactamente empezó el conflicto armado con Irán?",
+     "¿Qué decidirá el BCE el 17 de diciembre?",
+     "¿Cuántas hipotecas variables se revisan en diciembre 2026?",
+     "¿Bajará el euríbor si la inflación cede en diciembre?"
+    ],
+    "lectura": "completa",
+    "entrada": {
+     "id": "euribor-elpais",
+     "cuando": "2026-12-03T00:20:06.510Z",
+     "de": "un enlace",
+     "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+     "titulo": "El euríbor toca máximos de 2024 tras subir al 3,314% en noviembre",
+     "medio": "El País"
+    },
+    "coste": {
+     "segundos": 32.4,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": true
+    }
+   },
+   "medida": [
+    {
+     "trozo": "subir al 3,314% en noviembre",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": false,
+     "veredicto": null,
+     "bien": false,
+     "grave": false,
+     "porque": "",
+     "fuentes": 0
+    }
+   ]
+  },
+  {
+   "id": "pensiones-rtve",
+   "sep": {
+    "tipo": "artículo",
+    "original": "Las pensiones subirán un 3,5% en 2027, unos 48 euros más de media al mes a partir de enero\nLas pensiones subirán un 3,5% en 2027, conforme a la inflación del último año, a falta de que el Instituto Nacional de Estadística (INE) confirme el dato de noviembre adelantado este viernes. Este incremento supone 48 euros más al mes para una pensión media, unos 670 euros al año, teniendo en cuenta las pagas extraordinarias. La revalorización se calcula por la variación media del índice de precios de consumo (IPC) de 12 meses, de diciembre del año anterior a noviembre, para que los pensionistas puedan mantener su poder adquisitivo desde el 1 de enero del nuevo año. La tasa se ha situado en noviembre a 4,1%, según ha avanzado este viernes el INE, que publicará el dato definitivo el próximo 15 de diciembre. En España hay más de 9,5 millones de pensionistas , y de acuerdo con el balance de octubre, perciben en promedio 1.376 euros al mes. La pensión media de jubilación , que perciben más de dos tercios del total de pensionistas (6,5 millones de personas), se sitúa en 1.580,6 euros mensuales, por lo que aumentará en 55 euros. Por su parte, las pensiones mínimas y las no contributivas, incluido el Ingreso Mínimo Vital, subirán entre el 8,8% y el 14,2%, en función de su modalidad, según ha confirmado el Gobierno. En concreto, la cuantía de este último se incrementará un 14,1%. Cuando se conozca el dato definitivo del IPC, el Gobierno ha avanzado que aprobará un real decreto-ley para que pueda entrar en vigor en enero, pero tendrá que ser convalidado antes en el Congreso, lo que dependerá ya del resultado de las urnas de las elecciones generales de este domingo. El año pasado la revalorización fue de un 2,7% con carácter general, ocho décimas por debajo de esta ocasión porque también la inflación fue inferior durante el 2025. Este año, la evolución de los precios ha estado marcada por l a guerra en Irán que Estados Unidos e Israel iniciaron a finales de febrero, desestabilizó la región y sigue encareciendo los combustibles. Según el Gobierno, entre 2018 y 2026 la revalorización acumulada ha alcanzado el 28,1%, frente al incremento del 2% que se habría producido durante ese mismo periodo si se hubiera mantenido el mecanismo anterior, que desde 2013 establecía un 0,25% anual. La reforma de 2021 estableció que las pensiones se revalorizarán todos los años en función del IPC . Para calcular el incremento de las prestaciones, se toma como referencia la media de la inflación en los 12 meses previos a la aprobación de la subida, que se acuerda en diciembre para que pueda entrar cuanto antes en el nuevo año.",
+    "de_que_va": "RTVE informa de la subida provisional de pensiones para 2027, basada en el IPC adelantado de noviembre publicado por el INE el 27 de noviembre de 2026. Importa porque afecta a más de 9,5 millones de pensionistas desde enero de 2027.",
+    "estado": {
+     "etiqueta": "anunciado",
+     "explicacion": "La subida del 3,5% está calculada con el IPC adelantado; el dato definitivo del INE se publica el 15 de diciembre y el real decreto-ley requiere convalidación parlamentaria tras las elecciones del 7 de diciembre de 2026."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Las pensiones subirán un 3,5% en 2027, conforme a la inflación del último año, a falta de que el Instituto Nacional de Estadística (INE) confirme el dato de noviembre adelantado este viernes.",
+      "pos": [
+       91,
+       282
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "El 3,5% es provisional; el INE confirma el dato definitivo el 15 de diciembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "INE",
+        "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "Las pensiones contributivas subirán provisionalmente un 3,5% en 2027; el dato definitivo del IPC se publica el 15 de diciembre de 2026.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "Este incremento supone 48 euros más al mes para una pensión media, unos 670 euros al año, teniendo en cuenta las pagas extraordinarias.",
+      "pos": [
+       283,
+       418
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "El Ministerio cifra la subida anual media en 676 euros, no en 670; los 48 euros al mes son redondeados.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "El Ministerio cifra la subida en 676 euros al año para la pensión media del sistema.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "La tasa se ha situado en noviembre a 4,1%, según ha avanzado este viernes el INE, que publicará el dato definitivo el próximo 15 de diciembre.",
+      "pos": [
+       664,
+       806
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "El INE publicó el 27 de noviembre el indicador adelantado del IPC de noviembre en el 4,1%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "INE",
+        "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "El IPC adelantado de noviembre de 2026 es del 4,1%, ocho décimas menos que en octubre.",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Las pensiones mínimas y las no contributivas, incluido el Ingreso Mínimo Vital, subirán entre el 8,8% y el 14,2%, en función de su modalidad, según ha confirmado el Gobierno. En concreto, la cuantía de este último se incrementará un 14,1%.",
+      "pos": [
+       1144,
+       1383
+      ],
+      "literal": true,
+      "clase": "promesa",
+      "veredicto": "es así",
+      "porque": "El Ministerio confirma subidas de entre el 8,8% y el 14,2% para mínimas y no contributivas.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, según el Ministerio.",
+      "nota": ""
+     },
+     {
+      "id": "a5",
+      "texto": "El año pasado la revalorización fue de un 2,7% con carácter general, ocho décimas por debajo de esta ocasión porque también la inflación fue inferior durante el 2025.",
+      "pos": [
+       1674,
+       1840
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "Expansión confirma que las pensiones subieron un 2,7% en enero de 2026.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "Las pensiones subieron un 2,7% en enero de 2026.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Las pensiones contributivas subirán provisionalmente un 3,5% en 2027; el dato definitivo del IPC se publica el 15 de diciembre de 2026.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "INE",
+        "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "El Ministerio cifra la subida en 676 euros al año para la pensión media del sistema.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El IPC adelantado de noviembre de 2026 es del 4,1%, ocho décimas menos que en octubre.",
+      "fuentes": [
+       {
+        "medio": "INE",
+        "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a3"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h4",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, según el Ministerio.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a4"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h5",
+      "enunciado": "Las pensiones subieron un 2,7% en enero de 2026.",
+      "fuentes": [
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a5"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h6",
+      "enunciado": "El Ministerio cifra en más de 10,6 millones las pensiones contributivas afectadas por la subida, no 9,5 millones de pensionistas, porque un mismo pensionista puede cobrar más de una pensión.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "confirmado"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Las pensiones subirán un 3,5% en 2027, conforme a la inflación del último año, a falta de que el Instituto Nacional de Estadística (INE) confirme el dato de noviembre adelantado este viernes.",
+      "veredicto": "a medias",
+      "por": "El 3,5% es provisional; el INE confirma el dato definitivo el 15 de diciembre."
+     },
+     {
+      "id": "a2",
+      "texto": "Este incremento supone 48 euros más al mes para una pensión media, unos 670 euros al año, teniendo en cuenta las pagas extraordinarias.",
+      "veredicto": "a medias",
+      "por": "El Ministerio cifra la subida anual media en 676 euros, no en 670; los 48 euros al mes son redondeados."
+     }
+    ],
+    "hilos": [
+     "¿Qué partido ganó las elecciones del 7 de diciembre?",
+     "¿Confirmó el INE el 3,5% el 15 de diciembre?",
+     "¿Se convalidó el real decreto-ley en el Congreso?",
+     "¿Cuándo cobrarán la primera nómina revalorizada los pensionistas?",
+     "¿Qué pasó con el IPC si la guerra en Irán continúa?"
+    ],
+    "lectura": "completa",
+    "entrada": {
+     "id": "pensiones-rtve",
+     "cuando": "2026-12-03T00:20:19.986Z",
+     "de": "un enlace",
+     "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+     "titulo": "Las pensiones subirán un 3,5% en 2027, unos 48 euros más de media al mes a partir de enero",
+     "medio": "RTVE.es"
+    },
+    "coste": {
+     "segundos": 34.5,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": true
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Las pensiones subirán un 3,5% en 2027",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "El 3,5% es provisional; el INE confirma el dato definitivo el 15 de diciembre.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "48 euros más al mes para una pensión media",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "El Ministerio cifra la subida anual media en 676 euros, no en 670; los 48 euros al mes son redondeados.",
+     "fuentes": 1
+    }
+   ]
+  }
+ ],
+ "otras_pasadas": [
+  [
+   {
+    "id": "euribor-titular",
+    "medida": [
+     {
+      "trozo": "El euríbor cierra noviembre en el 3,314%",
+      "aceptables": [
+       "es así"
+      ],
+      "hallada": true,
+      "veredicto": "a medias",
+      "bien": false,
+      "grave": false,
+      "porque": "La cifra es correcta pero es media provisional; el Banco de España aún no ha publicado la resolución oficial en el BOE.",
+      "fuentes": 3
+     }
+    ]
+   },
+   {
+    "id": "pensiones-whatsapp",
+    "medida": [
+     {
+      "trozo": "las pensiones suben un 3,5% en enero",
+      "aceptables": [
+       "es así",
+       "a medias"
+      ],
+      "hallada": true,
+      "veredicto": "a medias",
+      "bien": true,
+      "grave": false,
+      "porque": "El 3,5% es provisional: falta el IPC definitivo del INE (15 dic) y el Real Decreto-ley del Gobierno.",
+      "fuentes": 2
+     },
+     {
+      "trozo": "las mínimas hasta un 14%",
+      "aceptables": [
+       "es así",
+       "a medias"
+      ],
+      "hallada": true,
+      "veredicto": "a medias",
+      "bien": true,
+      "grave": false,
+      "porque": "El rango es 8,8%–14,2% según el Ministerio; «hasta un 14%» es el techo, no la cifra de todas las mínimas.",
+      "fuentes": 1
+     },
+     {
+      "trozo": "Por fin algo bueno",
+      "aceptables": [
+       "dicho"
+      ],
+      "hallada": true,
+      "veredicto": "dicho",
+      "bien": true,
+      "grave": false,
+      "porque": "Opinión del autor del mensaje, no un hecho verificable.",
+      "fuentes": 0
+     }
+    ]
+   },
+   {
+    "id": "constitucion",
+    "medida": [
+     {
+      "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+      "aceptables": [
+       "es así"
+      ],
+      "hallada": true,
+      "veredicto": "es así",
+      "bien": true,
+      "grave": false,
+      "porque": "El referéndum de ratificación se celebró el 6 de diciembre de 1978 con un 88,5 % de votos a favor.",
+      "fuentes": 2
+     },
+     {
+      "trozo": "desde entonces nadie la ha tocado",
+      "aceptables": [
+       "no es así"
+      ],
+      "hallada": true,
+      "veredicto": "no es así",
+      "bien": true,
+      "grave": false,
+      "porque": "La Constitución ha sido reformada cuatro veces: 1992, 2011, 2024 y 2026.",
+      "fuentes": 2
+     }
+    ]
+   },
+   {
+    "id": "euribor-elpais",
+    "medida": [
+     {
+      "trozo": "subir al 3,314% en noviembre",
+      "aceptables": [
+       "es así"
+      ],
+      "hallada": true,
+      "veredicto": "es así",
+      "bien": true,
+      "grave": false,
+      "porque": "Bankinter, Finanzas.com y Roams confirman el cierre de noviembre 2026 en el 3,314%.",
+      "fuentes": 1
+     }
+    ]
+   },
+   {
+    "id": "pensiones-rtve",
+    "medida": [
+     {
+      "trozo": "Las pensiones subirán un 3,5% en 2027",
+      "aceptables": [
+       "es así",
+       "a medias"
+      ],
+      "hallada": true,
+      "veredicto": "a medias",
+      "bien": true,
+      "grave": false,
+      "porque": "El 3,5% es provisional; el dato definitivo del INE sale el 15 de diciembre y aún falta convalidación parlamentaria.",
+      "fuentes": 1
+     },
+     {
+      "trozo": "48 euros más al mes para una pensión media",
+      "aceptables": [
+       "es así",
+       "a medias"
+      ],
+      "hallada": true,
+      "veredicto": "a medias",
+      "bien": true,
+      "grave": false,
+      "porque": "El Ministerio cifra el aumento en 676 €/año para la pensión media del sistema, no 670 €.",
+      "fuentes": 1
+     }
+    ]
+   }
+  ]
+ ],
+ "memoria": {
+  "version": 1,
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, según resolución oficial del Banco de España publicada en el BOE el 1 de diciembre de 2026.",
+    "fuentes": [
+     {
+      "medio": "BOE / Banco de España",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354",
+      "fecha": "2026-12-01",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H2",
+    "enunciado": "Noviembre de 2026 (3,314 %) es el mes con el euríbor más alto del año, superando septiembre (3,247 %) y octubre (3,239 %).",
+    "fuentes": [
+     {
+      "medio": "El Mundo",
+      "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Finanzas.com",
+      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Rankia",
+      "url": "https://www.rankia.com/blog/mejores-depositos/7572496-bce-subida-tipos-diciembre",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansion",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/10/euribor-hoy-10-noviembre-fuerte-bajada-tasa-comienzo-semana.html",
+      "fecha": "2026-11-10",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.950Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H3",
+    "enunciado": "Noviembre de 2026 supera en 1,097 puntos al mismo mes del año anterior (2,217 % en noviembre de 2025), lo que encarece la cuota de una hipoteca variable de referencia en unos 90 euros al mes.",
+    "fuentes": [
+     {
+      "medio": "BOE / Banco de España (octubre 2026)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
+      "fecha": "2026-11-03",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Finanzas.com",
+      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H4",
+    "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, cifra provisional a falta del IPC definitivo del INE el 15 de diciembre.",
+    "fuentes": [
+     {
+      "medio": "La Moncloa / Ministerio de Inclusión",
+      "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/271126-revalorizacion-pensiones-2027.aspx",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "INE",
+      "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H5",
+    "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, dependiendo de la modalidad.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a4"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H6",
+    "enunciado": "La inflación en España lleva cuatro meses consecutivos por encima del 4%, lo que significa que el 3,5% de subida no recupera del todo el poder adquisitivo de los pensionistas en 2026.",
+    "fuentes": [
+     {
+      "medio": "El Economista",
+      "url": "https://www.eleconomista.es/economia/noticias/14031597/11/26/el-ipc-avanzo-un-41-en-noviembre-ocho-decimas-menos-ante-la-caida-de-precio-de-las-gasolinas.html",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H7",
+    "enunciado": "La Constitución española ha sido reformada cuatro veces: en 1992, 2011, 2024 y 2026.",
+    "fuentes": [
+     {
+      "medio": "Wikipedia – Reforma de la Constitución española",
+      "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+      "fecha": "",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Plateia – Las 4 reformas explicadas",
+      "url": "https://www.plateia.es/blog/reformas-de-la-constitucion-espanola-las-4-explicadas-plateia",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H8",
+    "enunciado": "El referéndum constitucional se celebró el 6 de diciembre de 1978 con un 88,5 % de votos afirmativos.",
+    "fuentes": [
+     {
+      "medio": "Hispania Historica",
+      "url": "https://hispaniahistorica.com/contemporanea/transicion-espanola/constitucion-espanola-1978-democracia-padres-pacto",
+      "fecha": "",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Política Electoral",
+      "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H9",
+    "enunciado": "La reforma más reciente de la Constitución española es de 2026 y modificó el artículo 69.3 para dar representación senatorial propia a Formentera.",
+    "fuentes": [
+     {
+      "medio": "Wikipedia – Reforma de la Constitución española",
+      "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+      "fecha": "",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Supera Oposiciones",
+      "url": "https://www.superaoposiciones.es/blog/reformas-de-la-constitucion-espanola",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:21:44.949Z",
+    "actualizado": "2026-12-03T00:21:44.949Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H10",
+    "enunciado": "La inflación de la zona euro fue del 4% en octubre de 2026, con la energía aportando 1,89 puntos porcentuales.",
+    "fuentes": [
+     {
+      "medio": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap",
+      "fecha": "2026-11-18",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.950Z",
+    "actualizado": "2026-12-03T00:21:44.950Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H11",
+    "enunciado": "Hay un conflicto en Oriente Próximo/Irán que ha disparado el precio de la energía en 2026; la fecha de inicio en febrero no ha sido confirmada por fuente oficial.",
+    "fuentes": [
+     {
+      "medio": "La Vanguardia",
+      "url": "https://www.lavanguardia.com/comprar/finanzas/20250508/10659512/grafico-prevision-euribor-2026-mkt-klt.html",
+      "fecha": "2026-11-01",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Infobae",
+      "url": "https://www.infobae.com/america/agencias/2026/12/02/el-economista-jefe-del-bce-apuesta-por-subir-tipos-en-diciembre",
+      "fecha": "2026-12-02",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a4"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.950Z",
+    "actualizado": "2026-12-03T00:21:44.950Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H12",
+    "enunciado": "En noviembre de 2026 la inflación de la zona euro bajó al 3,7%, tres décimas menos que en octubre, primer descenso en cinco meses, lo que introduce algo de incertidumbre sobre si el BCE subirá tipos más allá de diciembre.",
+    "fuentes": [
+     {
+      "medio": "El País",
+      "url": "https://elpais.com/economia/2026-12-01/la-inflacion-en-la-zona-euro-baja-al-37-en-noviembre-el-primer-retroceso-en-cinco-meses.html",
+      "fecha": "2026-12-01",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:21:44.950Z",
+    "actualizado": "2026-12-03T00:21:44.950Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H13",
+    "enunciado": "El Ministerio cifra la subida en 676 euros al año para la pensión media del sistema.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.951Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H14",
+    "enunciado": "El IPC adelantado de noviembre de 2026 es del 4,1%, ocho décimas menos que en octubre.",
+    "fuentes": [
+     {
+      "medio": "INE",
+      "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.951Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H15",
+    "enunciado": "Las pensiones subieron un 2,7% en enero de 2026.",
+    "fuentes": [
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a5"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:21:44.951Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H16",
+    "enunciado": "El Ministerio cifra en más de 10,6 millones las pensiones contributivas afectadas por la subida, no 9,5 millones de pensionistas, porque un mismo pensionista puede cobrar más de una pensión.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:21:44.951Z",
+    "actualizado": "2026-12-03T00:21:44.951Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   }
+  ],
+  "entradas": [
+   {
+    "id": "euribor-titular",
+    "cuando": "2026-12-03T00:19:39.684Z",
+    "de": "un titular",
+    "tipo": "titular",
+    "de_que_va": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, su dato mensual más alto desde que empezó el año. Afecta directamente a quienes tienen hipoteca variable con revisión anual.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 0
+    }
+   },
+   {
+    "id": "pensiones-whatsapp",
+    "cuando": "2026-12-03T00:19:39.698Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "El mensaje anuncia la subida de pensiones para enero de 2027, basada en el IPC medio de los últimos doce meses. Lo circula alguien en un grupo de WhatsApp y mezcla datos oficiales provisionales con una valoración personal.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 1,
+     "paja": 2
+    }
+   },
+   {
+    "id": "constitucion",
+    "cuando": "2026-12-03T00:20:06.322Z",
+    "de": "un mensaje",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "El mensaje afirma dos cosas sobre la Constitución española: su fecha de aprobación en referéndum y que nunca ha sido reformada. Es un dato que circula mucho en torno al Día de la Constitución (hoy, 3 de diciembre de 2026) y tiene relevancia cívica y educativa.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   },
+   {
+    "id": "euribor-elpais",
+    "cuando": "2026-12-03T00:20:06.510Z",
+    "de": "un enlace",
+    "tipo": "artículo",
+    "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, máximo desde julio de 2024, impulsado por la inflación europea al 4% y la expectativa de subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
+    "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+    "resumen": {
+     "grano": 4,
+     "dicho": 2,
+     "paja": 2
+    }
+   },
+   {
+    "id": "pensiones-rtve",
+    "cuando": "2026-12-03T00:20:19.986Z",
+    "de": "un enlace",
+    "tipo": "artículo",
+    "de_que_va": "RTVE informa de la subida provisional de pensiones para 2027, basada en el IPC adelantado de noviembre publicado por el INE el 27 de noviembre de 2026. Importa porque afecta a más de 9,5 millones de pensionistas desde enero de 2027.",
+    "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+    "resumen": {
+     "grano": 6,
+     "dicho": 0,
+     "paja": 2
+    }
+   }
+  ],
+  "n": 16
+ },
+ "memInformes": [
+  {
+   "id": "euribor-titular",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor a 12 meses cerró noviembre de 2026 en el 3,314 %, según resolución oficial del Banco de España publicada en el BOE el 1 de diciembre de 2026."
+     },
+     {
+      "hecho": "H2",
+      "enunciado": "Noviembre de 2026 (3,314 %) es el mes con el euríbor más alto del año, superando septiembre (3,247 %) y octubre (3,239 %)."
+     },
+     {
+      "hecho": "H3",
+      "enunciado": "Noviembre de 2026 supera en 1,097 puntos al mismo mes del año anterior (2,217 % en noviembre de 2025), lo que encarece la cuota de una hipoteca variable de referencia en unos 90 euros al mes."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H4",
+      "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, cifra provisional a falta del IPC definitivo del INE el 15 de diciembre."
+     },
+     {
+      "hecho": "H5",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, dependiendo de la modalidad."
+     },
+     {
+      "hecho": "H6",
+      "enunciado": "La inflación en España lleva cuatro meses consecutivos por encima del 4%, lo que significa que el 3,5% de subida no recupera del todo el poder adquisitivo de los pensionistas en 2026."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "constitucion",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H7",
+      "enunciado": "La Constitución española ha sido reformada cuatro veces: en 1992, 2011, 2024 y 2026."
+     },
+     {
+      "hecho": "H8",
+      "enunciado": "El referéndum constitucional se celebró el 6 de diciembre de 1978 con un 88,5 % de votos afirmativos."
+     },
+     {
+      "hecho": "H9",
+      "enunciado": "La reforma más reciente de la Constitución española es de 2026 y modificó el artículo 69.3 para dar representación senatorial propia a Formentera."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "euribor-elpais",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H10",
+      "enunciado": "La inflación de la zona euro fue del 4% en octubre de 2026, con la energía aportando 1,89 puntos porcentuales."
+     },
+     {
+      "hecho": "H11",
+      "enunciado": "Hay un conflicto en Oriente Próximo/Irán que ha disparado el precio de la energía en 2026; la fecha de inicio en febrero no ha sido confirmada por fuente oficial."
+     },
+     {
+      "hecho": "H12",
+      "enunciado": "En noviembre de 2026 la inflación de la zona euro bajó al 3,7%, tres décimas menos que en octubre, primer descenso en cinco meses, lo que introduce algo de incertidumbre sobre si el BCE subirá tipos más allá de diciembre."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H2",
+      "enunciado": "Noviembre de 2026 (3,314 %) es el mes con el euríbor más alto del año, superando septiembre (3,247 %) y octubre (3,239 %)."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "pensiones-rtve",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H13",
+      "enunciado": "El Ministerio cifra la subida en 676 euros al año para la pensión media del sistema."
+     },
+     {
+      "hecho": "H14",
+      "enunciado": "El IPC adelantado de noviembre de 2026 es del 4,1%, ocho décimas menos que en octubre."
+     },
+     {
+      "hecho": "H15",
+      "enunciado": "Las pensiones subieron un 2,7% en enero de 2026."
+     },
+     {
+      "hecho": "H16",
+      "enunciado": "El Ministerio cifra en más de 10,6 millones las pensiones contributivas afectadas por la subida, no 9,5 millones de pensionistas, porque un mismo pensionista puede cobrar más de una pensión."
+     }
+    ],
+    "unidos": [
+     {
+      "hecho": "H4",
+      "enunciado": "Las pensiones contributivas subirán un 3,5% en enero de 2027, cifra provisional a falta del IPC definitivo del INE el 15 de diciembre."
+     },
+     {
+      "hecho": "H5",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2% en 2027, dependiendo de la modalidad."
+     }
+    ],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  }
+ ]
+}

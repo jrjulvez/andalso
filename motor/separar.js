@@ -26,6 +26,7 @@ REGLAS QUE NO SE ROMPEN
 8. Lo que siga abierto (en investigación, sin confirmar, pendiente de un dato oficial) nunca se da por cerrado.
 9. No opinas.
 10. Fuentes: busca primero la fuente original (el organismo: BOE, INE, Banco de España, el ministerio, el tribunal, el club, el comunicado) y la prensa de referencia; pon su nombre en la búsqueda («Banco de España euríbor noviembre», «INE IPC»). Comparadores, blogs, agregadores, vídeos, foros y redes no sirven como prueba principal. Para decir «no es así» hacen falta pruebas claras.
+11. Criterio: provisional no es falso. Si una cifra o un anuncio es correcto pero falta el dato definitivo o la confirmación oficial, es «es así» (y lo dices en el porqué); si lo que llegó lo da por cerrado («confirmado», «ya es oficial») cuando aún no lo es, «a medias». «No es así» es SOLO cuando las fuentes dicen lo contrario. No seas puntilloso: si lo esencial es correcto, es «es así» aunque admita matices.
 
 Responde SOLO con JSON válido entre <json> y </json>.`;
 
@@ -87,7 +88,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
       c.push({ type: 'image', source: { type: 'base64', media_type: entrada.imagen.tipo, data: entrada.imagen.datos } });
       c.push({ type: 'text', text: 'Esto es una captura que le ha llegado a la persona. Retecléala: solo el texto del mensaje o de la noticia, sin nombres de personas privadas, teléfonos, horas de chat ni interfaz.' + (entrada.texto ? '\nComentario de quien la comparte: «' + entrada.texto + '»' : '') + de });
     } else if (leido && (leido.texto || leido.titulo)) {
-      c.push({ type: 'text', text: `Esto es un enlace que le ha llegado: ${leido.url}\nMedio: ${leido.sitio || medioDe(leido.url)}\nTitular: «${leido.titulo}»\nTexto del artículo (puede venir incompleto):\n«${String(leido.texto || leido.desc || '').slice(0, 7000)}»` + (entrada.texto && !/^https?:\/\/\S+$/.test(entrada.texto.trim()) ? `\nLo que acompañaba al enlace: «${entrada.texto}»` : '') + de });
+      const corto = String(leido.texto || '').length < 400;
+      c.push({ type: 'text', text: (corto ? 'OJO: del enlace solo se ha podido leer el titular y la entradilla (puede tener muro de pago). Separa eso.\n' : '') + 'Las afirmaciones salen SOLO de lo que dice el enlace (titular, entradilla y texto que te paso), copiadas tal cual: usa tu búsqueda para comprobarlas, no para añadir otras.\n' + `Esto es un enlace que le ha llegado: ${leido.url}\nMedio: ${leido.sitio || medioDe(leido.url)}\nTitular: «${leido.titulo}»\nTexto del artículo (puede venir incompleto):\n«${String(leido.texto || leido.desc || '').slice(0, 7000)}»` + (entrada.texto && !/^https?:\/\/\S+$/.test(entrada.texto.trim()) ? `\nLo que acompañaba al enlace: «${entrada.texto}»` : '') + de });
     } else {
       c.push({ type: 'text', text: 'Esto es lo que le ha llegado a la persona (texto reenviado, titular, enlace o trozo de artículo):\n«' + entrada.texto + '»' + (/https?:\/\//.test(entrada.texto || '') ? '\nSi es un enlace que no puedes abrir, busca esa noticia y trabaja con su titular y lo que afirma.' : '') + de });
     }
@@ -97,10 +99,15 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const busquedasDe = r => (r && r.usage && r.usage.server_tool_use && r.usage.server_tool_use.web_search_requests) || 0;
 
   // ---------- separar ----------
-  function normaliza(j, entrada) {
+  function normaliza(j, entrada, base) {
     let original = limpia(j.original) || limpia(entrada.texto);
-    const brutas = (Array.isArray(j.afirmaciones) ? j.afirmaciones : []).map(a => Object.assign({}, a, { texto: limpia(a && a.texto) })).filter(a => a.texto);
+    let brutas = (Array.isArray(j.afirmaciones) ? j.afirmaciones : []).map(a => Object.assign({}, a, { texto: limpia(a && a.texto) })).filter(a => a.texto);
     if (!brutas.length) { const e = new Error('No he podido separar las afirmaciones. Vuelve a probar.'); e.codigo = 'formato'; throw e; }
+    if (base) { // un enlace: lo que te llegó es el artículo (su titular y los párrafos que tienen algo marcado), y las afirmaciones tienen que estar en él
+      const parr = String(base).split('\n').map(limpia).filter(Boolean), estan = a => parr.some(p => localizar(p, a.texto, 0));
+      const dentro = brutas.filter(estan); if (dentro.length) brutas = dentro;
+      original = parr.filter((p, k) => k === 0 || brutas.some(a => localizar(p, a.texto, 0))).join('\n');
+    }
     if (!brutas.some(a => localizar(original, a.texto, 0))) original = brutas.map(a => a.texto).join(' '); // si nada cuadra, el original son las afirmaciones
     let pos = 0;
     let afirmaciones = brutas.map((a, i) => {
@@ -146,9 +153,11 @@ Sé breve en todo: la respuesta tiene que caber entera.
     let leido = null;
     if (url && !entrada.imagen && o.lee) { try { leido = await o.lee(url); if (leido && !leido.url) leido.url = url; } catch (e) { leido = null; } }
     const largo = ((leido && leido.texto) || entrada.texto || '').length > 900;
-    const cuerpo = { model: o.modelo || 'claude-sonnet-5-5', max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }] };
+    const cuerpo = { model: o.modelo || 'claude-sonnet-5-5', max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: OFICIAL.concat(REFERENCIA) })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
     const r = await o.llama(cuerpo);
-    const sep = normaliza(sacarJSON(textoDe(r)), entrada);
+    const base = leido && (leido.texto || leido.titulo) ? [leido.titulo, leido.desc && !String(leido.texto || '').includes(String(leido.desc).slice(0, 60)) ? leido.desc : '', leido.texto].map(limpia).filter(Boolean).join('\n') : null;
+    const sep = normaliza(sacarJSON(textoDe(r)), entrada, base);
+    sep.lectura = leido ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '' };
     sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, leyo_enlace: !!(leido && leido.texto) };
     return sep;

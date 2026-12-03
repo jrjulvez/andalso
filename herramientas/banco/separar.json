@@ -259,7 +259,10 @@
           "aceptables": [
             "es así"
           ],
-          "nota": "Muro de pago: se lee el titular y la entradilla."
+          "nota": "Muro de pago: se lee el titular y la entradilla.",
+          "alternativas": [
+            "cierra noviembre en el 3,314%"
+          ]
         }
       ]
     },

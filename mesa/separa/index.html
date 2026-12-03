@@ -148,7 +148,7 @@ function pinta(sep, inf) {
   $('#salida').innerHTML = `<article class="res">
     <p class="etq">${esc(sep.tipo)}${sep.entrada.de ? ' · ' + esc(sep.entrada.de) : ''}${sep.entrada.medio ? ' · ' + esc(sep.entrada.medio) : ''}</p>
     <p class="dequeva">${esc(sep.de_que_va)}</p>${sep.estado ? `<span class="estado">Estado: ${esc(sep.estado.etiqueta)}${sep.estado.explicacion ? ' · ' + esc(sep.estado.explicacion) : ''}</span>` : ''}
-    <p class="etq">Lo que te llegó</p><div class="original">${marcado(sep)}</div>
+    <p class="etq">Lo que te llegó${sep.lectura && sep.lectura !== 'completa' ? ' · ' + esc(sep.lectura) : ''}</p><div class="original">${marcado(sep).replace(/\n/g, '<br>')}</div>
     <div class="leyenda"><span class="si">es así</span><span class="medias">a medias</span><span class="no">no es así</span><span class="dicho">dicho</span><span class="sin">sin fuente</span></div>
     <div class="afs">${sep.afirmaciones.map(a => `<div class="af" id="af-${a.id}" style="--c:${COLOR[CLASE[a.veredicto]]}"><div class="v">${esc(a.veredicto)}${a.quien ? ' · ' + esc(a.quien) : ''}</div><div class="t">«${esc(a.texto)}»</div><div class="p">${esc(a.porque)}</div>${a.nota ? `<div class="n">${esc(a.nota)}</div>` : ''}${fuentes(a.fuentes)}</div>`).join('')}</div>
     <h2>El grano</h2><p class="sub">Lo comprobado, en limpio. «Confirmado» quiere decir un organismo oficial o dos medios de referencia. Se guarda en tu memoria.</p>
