@@ -35,7 +35,7 @@ function aceptables(etq) {
 }
 const hoyTxt = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 const pide = `Hoy es ${hoyTxt}. Busca verificaciones publicadas en los últimos 30 días por verificadores españoles (Maldita.es, Newtral, EFE Verifica, Verificat, AFP Factual) sobre mensajes, publicaciones o titulares que circularon en España.
-Varía los temas (economía, salud, sucesos, ciencia, tecnología, deporte, política de todos los bandos por igual) y que haya también alguna que el verificador da por VERDADERA o ENGAÑOSA, no solo bulos.
+Solo contenidos VIRALES (mensajes de WhatsApp, vídeos de TikTok, publicaciones de X, Facebook o Instagram), cada uno desmentido en su PROPIO artículo: nunca recopilaciones ni directos. Nada de declaraciones de políticos ni de campaña: un banco político tiene que montarse aparte y equilibrado entre partidos. Varía los temas: salud, ciencia, economía doméstica, consumo y timos, sucesos, tecnología, deporte. Que haya también alguna que el verificador da por VERDADERA o ENGAÑOSA, no solo bulos.
 Devuelve ${N} dentro de <json></json>:
 {"items":[{"url":"enlace exacto del artículo del verificador","verificador":"","fecha":"AAAA-MM-DD","circulo_por":"WhatsApp, X, TikTok, Facebook…","texto":"el mensaje o la publicación tal como circuló, copiado de la verificación, sin nombres de personas privadas","afirmacion":"la afirmación central, copiada EXACTAMENTE de «texto»","etiqueta":"la calificación que le da el verificador (bulo, falso, engañoso, falta contexto, verdadero…)"}]}
 Solo verificaciones que hayas visto en esta búsqueda, con su url real. Nada inventado.`;
