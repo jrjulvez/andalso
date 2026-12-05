@@ -70,13 +70,14 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | Fase | Pieza | Quién (tipo de agente) | Entrega | Encargo | Estado (05-12, 09:55 UTC) |
 |---|---|---|---|---|---|
 | 1 | Rescate de lo que el fundador tiene en la cabeza | `general-purpose` | `01-LO-QUE-TIENES-EN-LA-CABEZA.md` | `01-rescate.md` | **Terminado** (10:03 UTC) |
-| 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | En curso (capturas subidas) |
+| 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | **Terminado** (10:2x UTC) |
 | 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | En curso |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
 | 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente |
+| 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | Pendiente. Se publica al fusionar a `main`: con el PR final, o antes si el fundador lo pide |
 | 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
 | 3 | Construcción de las vistas | `paneles` | `app/vistas/` | Por escribir | Pendiente |
 | 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
@@ -171,3 +172,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Siguiente paso: revisar las entregas de la fase 1 cuando terminen y lanzar al creativo.
 - 2026-12-05 09:57 · cuenta principal · El fundador pidió un resumen de lo que hemos entendido, para corregirlo antes de seguir. Se le envió la definición (`docs/equipo/DEFINICION.md`). **Pendiente de sus correcciones:** cuando lleguen, se anotan en ese archivo y mandan sobre todo lo demás. La fase 2 parte de ahí.
 - 2026-12-05 10:03 · cuenta principal · Rescate terminado (`01-LO-QUE-TIENES-EN-LA-CABEZA.md`, revisado: sin datos personales). El creativo y la fase 2 esperan a las correcciones del fundador a la definición: si empezamos mal, todo se tuerce.
+- 2026-12-05 10:07 · cuenta principal · Auditoría terminada (`02-DONDE-ESTAMOS.md`, 40 capturas; 4 llamadas reales, 0,35 USD). Lo esencial:
+  - **Seis apps sin datos compartidos.** ERA y Separa dan 400 con una cuenta normal.
+  - **El motor M1 es la mejor pieza:** hoy, fuentes oficiales o de referencia y 0 errores graves. Pero el veredicto cambia entre pasadas (12-19 %) y da «confirmado» con as.com y en.as.com, que son el mismo diario.
+  - **No sabe empezar por cualquier cosa.**
+  - **Coste:** unos 0,09 USD por separación y unos 2,5 USD por persona activa al mes; con Haiku, búsqueda básica y caché, unos 0,5 USD.
+  - **Fugas:**
+    - el hilo del día gasta a diario y ninguna página lo muestra;
+    - «Desmonta esto» queda fuera del tope global;
+    - las altas no tienen captcha;
+    - 0 de 8 pruebas pasan.
+  - Las acciones que propone están en su apartado final. Quedan en la tabla como «Arreglos urgentes».

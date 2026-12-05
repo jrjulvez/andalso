@@ -1,10 +1,28 @@
 # 02 · Dónde estamos: auditoría técnica de and also
 
-Estado: en curso (05-12, 10:03 UTC). Hecho: apartados 1 a 7 (estado, inventario, pruebas, motor, costes, deuda y riesgos, arquitectura para crecer sin mantenimiento). Falta: lista de acciones, resumen en una página y anexos para reproducir las pruebas.
+Estado: terminado (05-12, 10:06 UTC). Apartados 1 a 8, resumen en una página y anexos A (cómo reproducir) y B (números y método). Llamadas reales a la IA usadas: 4.
 
 *Tecnología (CTO) · 5 de diciembre de 2026 · código de `main` en `bf80192` (incluye el PR #18).*
 
 **Cómo está hecha.** He leído el código y la documentación, he recorrido cada página en local con Playwright en escritorio (1440x900) y móvil (390x844, táctil), con el **código real del intermediario** ejecutándose en la propia prueba (así los rechazos y los cupos son los de verdad) y respuestas de IA grabadas. Aparte, **4 llamadas reales a la IA** con la invitación de evaluación (más 3 lecturas de enlaces con `/lee` y 2 consultas a `/yo`, que no usan IA). No he probado andalso.news en vivo ni he tocado el código. Las capturas están en `capturas/auditoria/` (sufijo `-d` escritorio, `-m` móvil). Lo que no he podido medir lo marco como **hipótesis**.
+
+## En una página
+
+**Cinco conclusiones**
+
+1. **Hay seis puertas y ninguna es la buena.** La portada lleva a escenarios. ERA y Separa, justo las que encarnan la idea, **fallan con una cuenta normal** (400, «Petición no válida»): solo funcionan con el código maestro. El modo estudio funciona, pero está escondido en la mesa. Lo que haces en una app no aparece en las otras.
+2. **El motor M1 es la mejor pieza y ya trae fuentes fiables** (hoy, todas oficiales o de referencia; ningún error grave en ninguna medición), pero no está listo para el público: **cambia de veredicto entre pasadas** (del 12 al 19 % de las veces), con fuentes fiables deja más cosas «sin fuente», da «confirmado» con dos enlaces del mismo diario y no sabe leer medios con muro.
+3. **No sabe empezar por cualquier cosa**: a una pregunta la juzga como si fuera un bulo. Le faltan reconocer qué llega, desgranar preguntas y temas, ofrecer caminos concretos y unirse a lo que la mesa ya hace (relacionar, representar, estudiar, compartir).
+4. **Tal como está, no escala con poca inversión**: unos 0,09 USD, 27 segundos y 6 créditos de Tavily por separación, es decir, unos **2,5 USD por persona activa al mes**. Tavily gratis da para **unas 5 separaciones al día para todo el mundo**, y con 100 personas activas los 90 USD de AWS durarían medio mes. Con Haiku, búsqueda básica y caché bajaría a **unos 0,5 USD** (hay que medir la calidad).
+5. **Hoy necesita manos y tiene agujeros**: cupos a mano (20 llamadas al día para todo el público), altas sin captcha ni verificación con «Desmonta esto» fuera del tope global (riesgo de gasto), KV gratis con 1.000 escrituras al día, pruebas rotas (0 de 8) y la web publicada sin probar, sin alertas, un cron que gasta cada día en algo que nadie ve, y todo apoyado en Bedrock 4.x con el plan gratuito de AWS hasta ≈ 28-05-2027.
+
+**Cinco acciones, en orden**
+
+1. **Esta semana, 0 €**: pausar el hilo (`/cfg`); contar «Desmonta esto» en el tope global y activar Turnstile; quitar la reescritura de la dirección en la mesa; arreglar «confirmado» y la etiqueta de lectura del motor.
+2. **El motor en el servidor** (`POST /separa`, con las instrucciones y los dominios en el Worker) para que funcione con cuentas, con caché por entrada.
+3. **Una sola puerta**: portada «pega o escribe lo que sea» (de la casa de la mesa) hacia el motor; retirar escenarios de la portada, ERA, Claro, Vivo y las páginas viejas, guardando sus ideas como caminos.
+4. **Medir antes de crecer**: banco ampliado (preguntas, ideas, partidos, citas, dudas; 2 pasadas) y comparativa de modelos y búsqueda (unos 3,4 USD, con el «sí» de finanzas y del fundador).
+5. **Construir el motor M2** (reconocer → separar o desgranar → caminos) unido a temas, paneles, modo estudio y compartir, y **dejarlo funcionando solo**: cupos que salen del presupuesto, parte de salud diario, pruebas en cada cambio, datos en D1.
 
 ---
 
@@ -12,7 +30,7 @@ Estado: en curso (05-12, 10:03 UTC). Hecho: apartados 1 a 7 (estado, inventario,
 
 - **`main` = `bf80192`**: el PR #18 está fusionado desde el 05-12 a las 09:30 UTC y el Worker se publicó a las 09:31 UTC con GitHub Actions. Trae la **búsqueda en fuentes fiables**: el motor pide 116 dominios (oficiales y prensa de referencia de todas las líneas), el intermediario se los pasa a Tavily y, si no sale nada fiable, busca en abierto y lo avisa.
 - **IA**: Amazon Bedrock en Irlanda con **Sonnet 4.6** (cuando se pide `claude-sonnet-5-5`) y **Haiku 4.5** (cuando se pide `claude-haiku-5-5`). Las 4 llamadas de hoy respondieron con `eu.anthropic.claude-sonnet-4-6`. Los modelos 5.5 siguen sin estar disponibles en Bedrock (caso abierto con AWS Support). Anthropic de pago, a 0.
-- **Accesos**: las **invitaciones están en pausa** (`/yo` devuelve `pausa: true`); las **cuentas** con correo y contraseña están abiertas (5 preguntas al día por cuenta y, **entre todas las cuentas juntas, 20 preguntas al día**: es un tope global prudente que decidió el fundador el 01-12); sin cuenta solo funciona «Desmonta esto» (hasta el 15-12); el equipo usa una invitación de evaluación con 60 llamadas al día (hoy llevaba 4, las mías).
+- **Accesos**: las **invitaciones están en pausa** (`/yo` devuelve `pausa: true`); las **cuentas** con correo y contraseña están abiertas (5 llamadas a la IA al día por cuenta y, **entre todas las cuentas juntas, 20 al día**: un tope global prudente que decidió el fundador el 01-12); sin cuenta solo funciona «Desmonta esto» (hasta el 15-12); el equipo usa una invitación de evaluación con 60 llamadas al día (hoy llevaba 4, las mías).
 - **Turnstile sigue sin activar**: el paso del workflow avisa «No he podido crear el widget de Turnstile» en las publicaciones del 02-12 y del 05-12.
 - **Qué ve quien entra en andalso.news**: la raíz redirige a `mesa/escenario/` (la app de escenarios). Captura: [portada en escritorio](capturas/auditoria/01-portada-d.jpg) · [en móvil](capturas/auditoria/01-portada-m.jpg).
 
@@ -86,7 +104,7 @@ Un único Worker de Cloudflare con unas 25 rutas. Publicado y sano. Lo agrupo:
 
 ### 3.1 Recorrido página por página
 
-Con una cuenta normal (salvo donde digo otra cosa), en escritorio y en móvil. Las dos pantallas se comportan igual; las diferencias van en la última columna.
+Con una cuenta normal (salvo donde digo otra cosa), en escritorio y en móvil. Las dos pantallas se comportan igual; donde no, lo digo en «Lo que falla o confunde».
 
 | Página | Resultado | Errores en consola | Lo que falla o confunde | Capturas |
 |---|---|---|---|---|
@@ -127,7 +145,7 @@ Comprobado con el código real del intermediario.
 2. **La recarga de la mesa lleva a escenarios.** La línea 9 de `mesa/index.html` cambia la dirección a `/` y la raíz redirige a escenarios. También rompe las pruebas automáticas (3.5).
 3. **Etiqueta de lectura engañosa en el motor**: si `/lee` devuelve un texto vacío, `motor/separar.js` dice «solo el titular y la entradilla» en vez de «no se pudo leer el enlace».
 4. **«Confirmado» con dos enlaces del mismo medio**: `as.com` y `en.as.com` cuentan como dos medios distintos (el motor compara el nombre completo del servidor). Hoy pasó con un hecho de fútbol.
-5. **Cupos que confunden**: escenarios y Claro gastan 2 por pregunta; con 5 al día, son 2 preguntas y media. Y el tope global de 20 preguntas al día para todas las cuentas se agotaría con 4 personas activas.
+5. **Cupos que confunden**: escenarios y Claro gastan 2 por pregunta; con 5 al día, son 2 preguntas y media. Y el tope global de 20 llamadas al día para todas las cuentas se agotaría con 4 personas activas.
 6. **Mensajes de error que no ayudan** («Petición no válida. Ha fallado a los 0 s»).
 7. Detalles: texto de ejemplo cortado en la portada móvil; ERA pide `/c/…` y recibe un 404 (ruido en consola); `mesa/v3.html` y `mesa/v4.html` siguen publicados.
 
@@ -259,7 +277,7 @@ Lo estimado sale de los tokens que piden esas apps y de lo medido en el motor; p
 | 3 | **KV en el plan gratuito: 1.000 escrituras al día para todo** (`finanzas/INVENTARIO.md`) | Media hoy, alta con 100 personas activas | La sincronización de temas (se guarda a los 2,5 s de cada cambio), el bolsillo, las altas, lo compartido y las cachés comparten ese límite; al pasarlo, fallan las escrituras | Workers Paid (5 USD al mes; pasa por finanzas) o llevar los temas a D1 |
 | 4 | **Dependencia de un solo proveedor sin respaldo real** | Alta (continuidad) | Si Bedrock falla, el respaldo es Anthropic con presupuesto 0: el producto se para. En Bedrock solo hay modelos 4.x. El plan gratuito de AWS caduca hacia el 28-05-2027. Hay que comprobar si la clave de Bedrock caduca | Decidir antes de marzo de 2027 el proveedor de después (anexo B, escenarios); comprobar la caducidad de la clave en la consola de AWS |
 | 5 | **Sin alertas** | Media | Nadie se entera de una caída, de que se acabaron los créditos de Tavily (la IA sigue, pero «sin fuente») o de que el gasto se dispara | Un aviso diario automático (cron del propio Worker o workflow de GitHub) con gasto, créditos y errores |
-| 6 | **Datos del fundador en público**: `CLAUDE.md` lleva el número de la cuenta de AWS y el correo de contacto; `proxy/worker.js` lleva la huella SHA-256 de un correo (la lista `SIN_CUPO_HUELLAS`), que se puede adivinar probando correos | Media | Facilita suplantaciones y ataques dirigidos a la cuenta de AWS | Quitar el número de cuenta de `CLAUDE.md`; pasar la lista a un secreto del Worker |
+| 6 | **Datos del fundador en público**: `CLAUDE.md` lleva el número de la cuenta de AWS y el correo con el que se entra en ella; `proxy/worker.js` lleva la huella SHA-256 de un correo (la lista `SIN_CUPO_HUELLAS`), que se puede adivinar probando correos | Media | Facilita suplantaciones y ataques dirigidos a la cuenta de AWS | Quitar el número de cuenta de `CLAUDE.md`; pasar la lista a un secreto del Worker |
 | 7 | **Privacidad**: lo que la gente pega (mensajes de grupos con nombres de terceros) viaja a Bedrock y a Tavily; las teselas del mapa se piden a OpenStreetMap y las fotos a Wikimedia desde el navegador, y la política de privacidad (01-12) nombra a AWS, Anthropic, Tavily y Cloudflare, pero no a esos dos | Media | Incumplir el deber de informar del RGPD; datos de terceros en proveedores fuera de la UE (Tavily) | Completar la política; no mandar a Tavily más que la consulta; valorar quitar nombres propios antes de buscar |
 | 8 | **OpenStreetMap**: escenarios pide las teselas directamente a `tile.openstreetmap.org` | Baja hoy, alta con uso | Su política de uso no admite tráfico intenso de una app; pueden cortarlo | Si los mapas se quedan, un proveedor con plan gratuito o teselas propias en R2 |
 | 9 | **ERA guarda una clave de Anthropic propia en el navegador** (`aa_clave`) | Baja | Cualquier fallo de XSS en el dominio (que publica 15 maquetas, `v3.html`, `v4.html`…) la expone | Retirar ERA como app; si vuelve la opción, que la clave no viva en `localStorage` |
@@ -314,4 +332,172 @@ Incluye Cloudflare (5 USD al mes con Workers Paid, que hará falta hacia las 100
 - **Con B, el mismo motor cuesta cinco veces menos** (≈ 0,5 USD por persona): con 100 personas, unos 47 USD al mes y los créditos de AWS durarían unos 3 meses. El 03-12, Haiku 4.5 acertó el 100 % de los veredictos en 6 entradas, pero con menos hechos confirmados; hay que medirlo con las fuentes fiables.
 - **C es el más barato y quita Tavily**, pero exige pagar a Anthropic (hoy la política es 0) y su calidad no está medida.
 - **Antes de elegir, medir B, C y D con el banco** (13 entradas, 2 pasadas): unos 3,4 USD en total, de los que unos 2,9 serían de pago en Anthropic (C y D); pasa por finanzas y por el «sí» del fundador. Es la comparativa que ya estaba pendiente («4.6 + Tavily frente a 5.5 + búsqueda de Anthropic»), ampliada a Haiku.
-- En todos los casos, **la búsqueda pesa tanto o más que el modelo**: cada búsqueda que se ahorra (caché, básica en vez de avanzada, 2 en vez de 3) baja el coste más que cambiar de modelo.
+- **Las búsquedas pesan dos veces**: cuestan créditos de Tavily y engordan la entrada del modelo. La petición del motor son unos 2.000 tokens, pero cada separación acaba leyendo unos 18.800: en cada vuelta de búsqueda se reenvían las instrucciones y todo lo encontrado hasta ese momento. Con Sonnet 4.6 (A) pesa más el modelo (176 frente a 88 USD con 100 personas); con un modelo barato (C), la búsqueda es casi todo (0,020 de 0,023 USD por operación). En los dos casos, lo que más ahorra sin cambiar de proveedor es la caché por entrada y buscar menos (2 en vez de 3, básica en vez de avanzada, menos resultados).
+- **Un ahorro gratis**: el intermediario solo marca las instrucciones para la caché de prompts en el camino de Anthropic, no en Bedrock. Activarla también en Bedrock abarataría las vueltas de búsqueda (hipótesis: del orden de un 15–20 % de la entrada; hay que medirlo).
+
+## 8. Qué hacer, en orden
+
+### 8.1 Arreglar ya (esta semana, 0 €, sin cambiar el producto)
+
+| # | Qué | Quién | Por qué |
+|---|---|---|---|
+| 1 | **Pausar el cron del hilo**: `POST /cfg {"hilo": false}` con el código maestro | Fundador (no hace falta tocar código) | Ahorra 3–6 USD al mes de AWS y unos 120 créditos de Tavily al mes en algo que nadie ve |
+| 2 | **Contar «Desmonta esto» de las cuentas en el tope global** (una línea en `proxy/worker.js`) y **activar Turnstile** (el workflow no consigue crear el widget: probablemente al token de Cloudflare le falta el permiso de Turnstile; se puede crear a mano y guardar sus claves como secretos del Worker) | Tecnología (código) y fundador (Cloudflare) | Cierra el agujero de gasto por abuso (riesgo 1) |
+| 3 | **Quitar la reescritura de la dirección en la mesa** (línea 9 de `mesa/index.html`) | Quien lleve la mesa (coordinar con diseño) | Recargar deja de mandar a escenarios y vuelven a pasar las pruebas (`int2`, `int3`, `vdrag`) |
+| 4 | **Motor**: contar medios por dominio y no por servidor (`as.com` = `en.as.com`) y decir «no se pudo leer el enlace» cuando `/lee` vuelve vacío | Tecnología | Que «confirmado» signifique de verdad dos medios distintos, y no engañar con la lectura |
+| 5 | **El motor en el servidor**: una ruta (`POST /separa`) que reciba solo la entrada y monte las instrucciones y los dominios en el Worker, con los mismos cupos | Tecnología | Separa (y lo que venga) funciona para el público sin abrir un chat gratis; además, base del motor único |
+| 6 | Quitar el número de la cuenta de AWS de `CLAUDE.md` y pasar `SIN_CUPO_HUELLAS` a un secreto | Tecnología, con el «sí» del fundador | Datos del fundador fuera del repositorio público |
+| 7 | **Caché de prompts también en Bedrock** (hoy solo se marca en el camino de Anthropic) | Tecnología, midiendo antes y después | Abarata cada vuelta de búsqueda sin cambiar nada más (7.3) |
+
+### 8.2 Retirar (tras el «sí» del fundador)
+
+- **Escenarios como portada.** Su dibujo de mapa y constelación se guarda como forma de representar.
+- **ERA, Claro y Vivo como apps**: sus ideas pasan a ser caminos del motor (ERA: entender lo que te llega; Claro: «¿y a mí qué?»; Vivo: el tema por capítulos). Sus textos y pantallas, a `docs/`.
+- **Páginas viejas y maquetas publicadas** (`mesa/v3.html`, `mesa/v4.html`, las 15 de `mesa/diseno/`): a una rama o fuera de lo que publica GitHub Pages.
+- **El cron del hilo**, salvo que vaya a la portada.
+
+### 8.3 Conservar
+
+El motor M1 y su memoria; el intermediario (cuentas, cupos, contador de gasto, caché, lectura de enlaces, fuentes fiables); el bolsillo y la captura (extensión, `mesa/guardar/`, compartir desde el móvil); la sincronización de temas; los paneles Conexiones, Tiempo y Causa; el **modo estudio y el repaso**; el banco de pruebas.
+
+### 8.4 Construir (cada paso, medido con el banco antes de publicarlo)
+
+1. **Una sola puerta**: la casa de la mesa («Pega aquí lo que estás leyendo») convertida en «pega o escribe lo que sea» y puesta como portada.
+2. **Medir antes de crecer**: banco ampliado con preguntas, ideas, partidos, citas y dudas, en 2 pasadas; y comparativa de los escenarios B, C y D de 7.3 (unos 3,4 USD; pasa por finanzas y por el fundador).
+3. **Motor M2**: reconocer lo que llega → separar o desgranar → 3–5 caminos concretos, con un solo formato de salida; caché por entrada y el modelo y la búsqueda que ganen la comparativa.
+4. **Unirlo a lo que ya funciona**: lo separado entra en tus temas y se relaciona con lo que tienes (relacionar), se ve en Conexiones, Tiempo y Causa (representar), se estudia (modo estudio) y se comparte como una página con imagen (compartir).
+5. **Que funcione solo**: cupos que salen del presupuesto, parte de salud diario, pruebas en cada cambio y datos en D1.
+
+---
+
+## Anexo A. Cómo reproducir cada prueba
+
+Los scripts de esta auditoría se quedaron fuera del repositorio. Aquí está lo esencial para repetirlo todo. Desde la raíz del repo, con Playwright ya instalado (`require('playwright')`) y el servidor local:
+
+```bash
+python3 -m http.server 8767   # en otra terminal, desde la raíz del repo
+```
+
+### A.1 Las 4 llamadas reales al motor (gastan IA: pasan por el presupuesto del equipo)
+
+Se usa el motor del repositorio tal cual contra el intermediario publicado, con la invitación de evaluación (`Authorization: Bearer`, sin navegador). El código de evaluación no se imprime ni se copia: se lee del archivo que indique el encargo, solo como `BUCLE_CODIGO="$(cat <archivo>)"`.
+
+- Euríbor (cadena de WhatsApp) y pensiones (enlace de RTVE): `BUCLE_CODIGO="$(cat <archivo>)" node separa-real.mjs euribor-whatsapp,pensiones-rtve` (2 llamadas).
+- Repetición del euríbor, para ver si cambia el veredicto: `… node separa-real.mjs euribor-whatsapp` (1 llamada).
+- Una pregunta en vez de algo que llega: `ENTRADA_TEXTO='Si Nico Paz vuelve al Madrid el año que viene, ¿cómo quedaría la alineación?' ENTRADA_DE='una pregunta' … node separa-real.mjs pregunta-libre` (1 llamada).
+- `/yo` y `/lee` no gastan IA: `curl -sS https://api.andalso.news/yo -H "Authorization: Bearer $(cat <archivo>)"` y `curl -sS -X POST https://api.andalso.news/lee -H "Authorization: Bearer $(cat <archivo>)" -H 'content-type: application/json' -d '{"url":"<enlace>"}'`.
+
+<details><summary>Lo esencial de <code>separa-real.mjs</code></summary>
+
+```js
+// node separa-real.mjs <ids del banco separados por comas>   (variables: BUCLE_CODIGO, TOPE=4, ENTRADA_TEXTO, ENTRADA_DE)
+import { createRequire } from 'module'; import { execFile } from 'child_process'; import fs from 'fs'; import path from 'path';
+const require = createRequire(import.meta.url), RAIZ = '<raíz del repo>';
+const S = require(path.join(RAIZ, 'motor/separar.js')), M = require(path.join(RAIZ, 'motor/memoria.js'));
+const BANCO = JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas/banco/separar.json'), 'utf8'));
+const COD = process.env.BUCLE_CODIGO; let llamadas = 0; const registro = [];
+const curl = (ruta, cuerpo) => new Promise((ok, ko) => { // el cuerpo va en un archivo temporal; la respuesta, con el código HTTP al final
+  const f = '/tmp/peticion-' + Date.now() + '.json'; fs.writeFileSync(f, JSON.stringify(cuerpo)); const t0 = Date.now();
+  execFile('curl', ['-sS', '--max-time', '200', '-X', 'POST', 'https://api.andalso.news' + ruta, '-H', 'content-type: application/json',
+    '-H', 'Authorization: Bearer ' + COD, '--data-binary', '@' + f, '-w', '\n%{http_code}'], { maxBuffer: 30e6 }, (e, out) => {
+    fs.rmSync(f, { force: true }); if (e) return ko(new Error('curl falló'));
+    const k = out.lastIndexOf('\n'), st = +out.slice(k + 1), j = JSON.parse(out.slice(0, k));
+    st >= 400 || j.error ? ko(new Error('HTTP ' + st)) : ok({ j, ms: Date.now() - t0 }); }); });
+const llama = async c => { if (++llamadas > +(process.env.TOPE || 4)) throw new Error('tope'); const { j, ms } = await curl('/', c);
+  const u = j.usage || {}, p = c.model === 'claude-haiku-5-5' ? [1, 5] : [3, 15];   // USD por millón (Haiku 4.5, Sonnet 4.6)
+  registro.push({ modelo: j.model, s: ms / 1000, ent: u.input_tokens, sal: u.output_tokens, usd: (u.input_tokens * p[0] + u.output_tokens * p[1]) / 1e6 }); return j; };
+const lee = async url => (await curl('/lee', { url })).j;
+for (const id of process.argv[2].split(',')) {
+  const e = process.env.ENTRADA_TEXTO ? { id, texto: process.env.ENTRADA_TEXTO, de: process.env.ENTRADA_DE } : BANCO.entradas.find(x => x.id === id);
+  const sep = await S.separar({ id: e.id, texto: e.texto || e.url, de: e.de, url: e.url }, { llama, lee, modelo: 'claude-sonnet-5-5', busquedas: 3 });
+  // se compara cada afirmación esperada del banco (e.esperadas) con la más parecida (≥ 60 % de palabras) y su veredicto
+  console.log(id, JSON.stringify(sep.afirmaciones.map(a => [a.texto, a.veredicto, a.fuentes.map(f => f.medio + ' (' + f.tipo + ')')])));
+}
+console.log(registro);
+```
+</details>
+
+Para probar la memoria sin IA: `M.incorpora(M.vacia(), sep, {})` con tres separaciones guardadas y un `entrada.id` distinto en cada una; el euríbor de dos mensajes distintos queda en un solo hecho «visto en 2».
+
+### A.2 El recorrido de las páginas (sin IA real)
+
+Playwright abre cada página en escritorio (1440x900) y en móvil (390x844, `isMobile`, `hasTouch`). Todas las peticiones a `https://api.andalso.news/**` se pasan, dentro de la propia prueba, al **código real** de `proxy/worker.js` (`(await import('proxy/worker.js')).default.fetch(req, env, ctx)`), con un KV en memoria y un `fetch` global simulado: Bedrock devuelve respuestas grabadas (las de A.1, `docs/banco/separar-2026-12-03-sonnet-x2.json` y `docs/bucle/escenarios/cafe-1-*.txt`), Tavily devuelve vacío, RTVE devuelve el texto que leyó `/lee` hoy y El País, nada. Las cuentas se crean con `POST /cuenta/alta` contra ese mismo Worker. Se simulan también las teselas de OpenStreetMap, Commons y Turnstile.
+
+<details><summary>Lo esencial del recorrido</summary>
+
+```js
+const { chromium } = require('playwright');
+const datos = new Map(); // KV en memoria
+const PIEZAS = { async get(k) { return datos.has(k) ? datos.get(k).v : null; }, async getWithMetadata(k) { const v = datos.get(k); return { value: v ? v.v : null, metadata: v ? v.meta : null }; },
+  async put(k, v, o = {}) { datos.set(k, { v, meta: o.metadata }); }, async delete(k) { datos.delete(k); },
+  async list({ prefix = '' } = {}) { return { keys: [...datos.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }; } };
+const env = { PIEZAS, CODIGO: 'maestro-de-prueba', BEDROCK_API_KEY: 'x', TAVILY_API_KEY: 'x' };
+globalThis.fetch = async (url, op = {}) => { url = String(url);
+  if (url.includes('bedrock-runtime')) { /* devuelve {content:[{type:'text',text:'<json>…</json>'}], usage:{…}} según el prompt */ }
+  if (url.startsWith('https://api.tavily.com')) return new Response('{"results":[]}');
+  return new Response('', { status: 403 }); };
+const worker = (await import('<raíz>/proxy/worker.js')).default;
+await page.route('https://api.andalso.news/**', async q => {
+  const r = q.request(); if (r.method() === 'OPTIONS') return q.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } });
+  const h = { ...r.headers(), origin: 'https://andalso.news' };
+  const w = await worker.fetch(new Request(r.url(), { method: r.method(), headers: h, body: r.method() !== 'GET' ? r.postDataBuffer() : undefined }), env, { waitUntil: p => p });
+  q.fulfill({ status: w.status, headers: { 'content-type': w.headers.get('content-type') || 'application/json', 'access-control-allow-origin': '*' }, body: Buffer.from(await w.arrayBuffer()) });
+});
+// Pasos: portada (/), ERA (/?app=1, rellenar #tin y enviar #fin), mesa (/mesa/ con aa_codigo = token de la cuenta;
+// ejemplo con [data-ejemplo]; estudio: abrir «details.dm-otro summary» y elegir «estudiar»; recargar y mirar la dirección),
+// escenarios (/mesa/escenario/, pulsar el ejemplo «¿De dónde viene el café?»), Claro, Vivo, Separa (con cuenta y con el
+// papel de maestro), Guardar. En cada página: errores de consola, peticiones a la API con su estado y capturas.
+```
+</details>
+
+### A.3 Las pruebas del repositorio
+
+```bash
+mkdir -p /tmp/pruebas && cp herramientas/pruebas/*.js /tmp/pruebas/ && cd /tmp/pruebas
+for t in int2 int3 int4 vdrag vvr vej vpinch vc; do timeout 120 node $t.js > log-$t.txt 2>&1; echo "$t $?"; done   # tal como están: fallan
+sed -i "s#await p.reload()#await p.goto('http://localhost:' + (process.env.PUERTO || 8767) + '/mesa/')#g" *.js     # el parche de una línea
+for t in int2 int3 int4 vdrag vvr vej vpinch; do timeout 120 node $t.js > log-$t.txt 2>&1; echo "$t $?"; done
+```
+
+En `vvr.js`, la recarga que abre un tema concreto tiene que ir a `…/mesa/#tema-t1`.
+
+### A.4 Comprobaciones en el código (sin ejecutar nada)
+
+- Rechazo a las cuentas: `proxy/worker.js`, bloque `if (rol === 'cuenta')` de la ruta `/` (mensaje único de texto con `<json>`, `MAX_ENTRADA_CUENTA` y `cuerpo.system = SISTEMA_APP`).
+- Tope global: `suma('qc:' + hoy(), …, cfg.cupo_cuentas_dia)` solo en la ruta `/`; en `desmonta()` no aparece.
+- Hilo sin páginas que lo pidan: `grep -rn "/hilo" --include=*.js --include=*.html . | grep -v proxy/` no devuelve ninguna página publicada.
+- Mismo medio contado dos veces: `medioDe` en `motor/separar.js` compara el servidor completo.
+- Etiqueta de lectura: `sep.lectura = leido ? (… >= 400 ? 'completa' : 'solo el titular y la entradilla') : …` en `motor/separar.js` (un `/lee` vacío es un objeto, así que entra por la primera rama).
+- Seis almacenes: `grep -o "'aa_[a-z_]*'"` en cada app.
+
+## Anexo B. Números y método de los cálculos
+
+**Llamadas reales de hoy** (Sonnet 4.6 en Bedrock, `eu.anthropic.claude-sonnet-4-6`, 3 búsquedas cada una):
+
+| Entrada | Segundos | Tokens de entrada | Tokens de salida | USD (3 y 15 por millón) |
+|---|---|---|---|---|
+| Euríbor, cadena de WhatsApp (1.ª) | 26,6 | 16.714 | 1.705 | 0,0757 |
+| Pensiones, enlace de RTVE (leído con `/lee`) | 39,5 (40,3 con la lectura) | 18.047 | 3.370 | 0,1047 |
+| Euríbor, cadena de WhatsApp (2.ª) | 27,1 | 23.076 | 1.975 | 0,0989 |
+| Pregunta sobre un fichaje | 26,2 | 17.240 | 1.451 | 0,0735 |
+| **Total / media** | mediana 26,9 | media 18.769 | media 2.125 | **0,353 / 0,088** |
+
+Aciertos de hoy: de las 8 afirmaciones marcadas en el banco, las 8 se encuentran y 6 tienen un veredicto aceptable (75 %); fallan «las cuotas suben 300 euros al mes» (1.ª pasada) y «48 euros más al mes para una pensión media», las dos como «sin fuente». 15 de 15 afirmaciones copiadas literalmente. Hechos «confirmados»: 5 de 10.
+
+**Banco anterior** (de `docs/banco/*.md`): coste por entrada = coste total ÷ (entradas × pasadas): 0,717 ÷ 10 = 0,072 (02-12, Sonnet); 0,120 ÷ 6 = 0,020 (03-12, Haiku); 2,170 ÷ 26 = 0,083 (03-12, Sonnet, dos pasadas); 0,937 ÷ 10 = 0,094 (03-12, con arreglos). Gasto total del banco: 3,94 USD.
+
+**Tavily**: 3 búsquedas avanzadas × 2 créditos = 6 por separación; 1.000 ÷ 6 = 166 separaciones al mes; con la reserva del hilo (4 créditos × 30 días = 120), (1.000 − 120) ÷ 6 = 146.
+
+**Escala (7.3)**, con `operaciones = personas × 20 × (1 − caché)`:
+
+- IA por operación: A = 0,088 USD (medido); B = 0,020 (Haiku 4.5, medido el 03-12); C = (18.769 × 0,10 + 2.125 × 0,50) ÷ 10⁶ + 2 × 0,01 = 0,0229 (Haiku 5.5: 0,10 y 0,50 USD por millón; búsqueda web de Anthropic: 10 USD por 1.000); D = (18.769 × 2 + 2.125 × 10) ÷ 10⁶ + 3 × 0,01 = 0,0888 (Sonnet 5.5: 2 y 10 USD por millón).
+- Créditos de Tavily por operación: A = 6, B = 2, C y D = 0. Precio: 1.000 gratis al mes; después, el más barato entre los planes (4.000 por 30 USD, 15.000 por 100, 38.000 por 220, 100.000 por 500, y 0,008 USD por crédito por encima) y el pago por uso a 0,008.
+- Cloudflare: 5 USD al mes (Workers Paid) con 100 y 1.000 personas; unos 20 con 10.000 (excesos de escrituras de KV y de peticiones).
+- Caché: 30 % en B y C (hipótesis: el mismo enlace o el mismo texto en 24 h).
+- Resultado: A = 269 / 2.425 / 26.920 USD al mes; B = 47 / 501 / 4.760; C = 37 / 326 / 3.232; D = 183 / 1.781 / 17.778 (100 / 1.000 / 10.000 personas).
+- Duración de los 90 USD de AWS con 100 personas: A, 90 ÷ (100 × 20 × 0,088) = 0,5 meses; B, 90 ÷ (100 × 20 × 0,7 × 0,020) = 3,2 meses.
+- Comparativa propuesta (13 entradas × 2 pasadas = 26 por escenario): B 26 × 0,020 = 0,52 USD (créditos de AWS); C 26 × 0,0229 = 0,60 USD y D 26 × 0,0888 = 2,31 USD (de pago en Anthropic); total ≈ 3,4 USD, más 52 créditos de Tavily para B.
+
+**Precios**: Sonnet 4.6, 3 y 15 USD por millón; Haiku 4.5, 1 y 5; Sonnet 5.5, 2 y 10; Haiku 5.5, 0,10 y 0,50 (hasta 100.000 tokens por petición) (tabla de modelos de Anthropic, noviembre de 2026; en Bedrock, Sonnet 4.6 y Haiku 4.5 al mismo precio de lista con recargo en los perfiles `eu.`). Búsqueda web de Anthropic, 10 USD por 1.000 búsquedas. Tavily y Cloudflare, de sus páginas de precios consultadas en esta auditoría y de `finanzas/INVENTARIO.md`. Todos los precios hay que volver a mirarlos antes de decidir.
+
+**Lo que es hipótesis**: 20 operaciones por persona activa y mes; 30 % de caché; que B, C y D den la misma calidad que A (sin medir con fuentes fiables); que El País y otros medios con muro fallen a menudo en `/lee` (visto con un solo enlace).

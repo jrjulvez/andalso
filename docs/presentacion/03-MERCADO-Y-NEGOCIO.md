@@ -2,7 +2,7 @@
 
 Plan de negocio · 05-12-2026 · director de producto y negocio
 
-> Estado: en curso (05-12, 10:02 UTC). Hecho: cómo leer, resumen en una página, 1 mercado, 2 qué usa la gente, 3 chat-cuaderno-proyecto, 4 para quién primero (con estudiantes). Falta: 5 modelo de ingresos, 6 precios, 7 cuentas, 8 hoja de ruta, 9 marketing, 10 riesgos, 11 nombre, 12 propuesta, fuentes y anexo de cálculo.
+> Estado: en curso (05-12, 10:08 UTC). Hecho: cómo leer, resumen, 1 mercado, 2 qué usa la gente, 3 chat-cuaderno-proyecto, 4 para quién primero (con estudiantes), 5 modelo de ingresos, 6 precios, 7 cuentas, 8 hoja de ruta, 9 marketing. Falta: 10 riesgos, 11 nombre, 12 propuesta, fuentes y anexo A de cálculo.
 
 ## Cómo leer este documento
 
@@ -446,5 +446,146 @@ Dinero gratis que pedir: AWS Activate Founders (hasta 1.000 USD en créditos; `f
 | | Revisión legal y fiscal, una vez al año |
 
 En total, unas 2–4 horas a la semana del fundador (estimación), sin contar el desarrollo de producto. «Sin mantenimiento» es posible en el cobro y la infraestructura; no en la calidad: un motor que dice qué es verdad necesita que alguien mire sus errores.
+
+## 8. Hoja de ruta de 12 meses, vista desde el negocio
+
+El principio: cada etapa se construye para desbloquear una medida (uso, vuelta o pago) y no se pasa a la siguiente sin cumplir su puerta. El orden: que el núcleo funcione y se use; que crezca; cobrar; el segmento que paga con fecha (estudiantes, para mayo y junio); que vuelva solo; y escalar. El desarrollo lo hace el equipo, así que su coste en euros es el de las pruebas con IA y los servicios.
+
+| Etapa | Cuándo | Qué se construye | Por qué en este orden | Coste | Qué desbloquea | Puerta para seguir |
+|---|---|---|---|---|---|---|
+| **E0. Separar de verdad** | Diciembre de 2026 y enero de 2027 | Fusionar la búsqueda en fuentes fiables (PR #18). Elegir Haiku o Sonnet con la comparación (H4). «Tus hechos»: la memoria de hechos, visible para la persona. Tarjeta para compartir que se ve sin gastar IA. Cupos en unidades de la persona. Puerta de precio honesta, sin cobro. Eventos de medida (`separa`, `util`, `marca_error`, `quiere_pase`, `compartida`, `receptor_crea`). Beta de 5 adultos y 5 estudiantes. | Sin un núcleo que acierte y se use, lo demás no importa. Y es lo más barato de probar. | Créditos; 12–35 USD de búsqueda si la beta pasa de 5 personas (pasa por finanzas) | H1 a H6 | Vuelve a los 7 días ≥40 %; ≥2 separaciones por persona y semana; 0 errores graves sin corregir; ≥60 % de hechos confirmados; ≥15 % pide el pase o «avísame» |
+| **E1. El tema que crece** | Febrero y marzo de 2027 | Investigar (M3) desde los huecos del tema, que son las «opciones». Relaciones entre hechos. Vistas Tiempo y Conexiones sobre hechos. Las instrucciones de la IA pasan al servidor. | Es lo que convierte un uso puntual en un proyecto al que se vuelve. Y sin instrucciones en el servidor no se puede cobrar: cualquiera podría usar el intermediario como IA gratis. | Créditos | Retención a 30 días | Vuelve a los 30 días ≥20 % |
+| **E2. Cobrar sin mantenimiento** | Marzo y abril de 2027 | Alta de autónomo (fundador). Vendedor registrado; aviso de pago que cambia el plan en la cuenta del Worker; pantalla «Tu plan»; campaña de socios fundadores. Tu noticia (M4) pública solo tras la revisión legal. Registro de la marca. | Hay que cobrar antes de la temporada de mayo y junio, y los socios pagan la revisión legal y el registro. | Inversión inicial (7.6) y 80–88 €/mes de cuota | Primeros ingresos; precio validado | ≥25 socios fundadores en 4 semanas |
+| **E3. Estudiar con hechos** | Abril y mayo de 2027 | Pase de exámenes. Repaso sin IA (tarjetas con los propios hechos). Línea del tiempo y mapa para estudiar. Exportar con fuentes. Plantillas públicas (PAU, oposiciones, asignaturas de actualidad). Paso a la pila prevista antes del 28-05-2027, fin del plan gratuito de AWS. | Mayo y junio es el primer gran momento de pago. Las plantillas públicas captan gratis. | 50 USD de primera recarga de la API; búsqueda de pago según uso | El pase; el segmento de estudiantes | Mes 6: 1.000 MAU y 70 de pago, cerca del equilibrio con tarifa plana |
+| **E4. Que vuelva solo** | De junio a septiembre de 2027 | Avisos cuando cambia un hecho. Fuentes oficiales gratuitas (API del BOE y del INE) para buscar menos. Resumen semanal de tus temas. «Esto conecta con tu tema» en la extensión. Dos academias de prueba. | Volver sin esfuerzo es lo que retiene a quien paga, y las fuentes oficiales bajan la búsqueda, que es el 75–85 % del coste. | Créditos y búsqueda | Retención de quien paga; menos coste por usuario | Bajas mensuales ≤8 %; 1 academia paga |
+| **E5. Aula y escala** | De octubre a diciembre de 2027 | Temas compartidos entre varias personas. Códigos de aula para profesores. Memoria colectiva de hechos. Páginas públicas de hechos para buscadores, solo con ≥2 fuentes fiables y tras la revisión legal. | Con el curso empieza la venta a centros y academias, y la memoria colectiva es la defensa que crece con el uso. | Más búsqueda y KV (Workers de pago) | Canal de centros y academias; tráfico de buscadores | Mes 12: 3.000 MAU y 200 de pago, equilibrio con cuota normal |
+
+**Lo que no se construye en estos 12 meses, y por qué:**
+- Museo, escenarios y constelaciones: son bonitos, pero no desbloquean ni uso ni pago.
+- App nativa: la web instalable basta, y las tiendas se quedan una comisión de cada pago (de memoria: 15–30 %).
+- Bot de WhatsApp: Meta veta desde el 15-01-2026 los chatbots de IA de uso general en la API de WhatsApp Business (TechCrunch, 18-10-2025); la Comisión Europea dictó medidas cautelares el 09-06-2026 y Meta las recurre. Terreno inestable, y además cada mensaje de servicio se cobra (`06-MARKETING-AUTOGESTIONADO.md`).
+- API pública, *feed* de noticias, planes de equipo y para redacciones.
+
+Las funcionalidades que proponga el director creativo en `07-FUNCIONALIDADES-Y-ROADMAP.md` las ordenaré después con números (efecto en uso o en pago, coste y esfuerzo) y las colocaré en estas etapas.
+
+## 9. Marketing y publicidad gratis: con qué cuenta el plan
+
+El detalle es del community manager (`06-MARKETING-AUTOGESTIONADO.md`). Desde el negocio, el plan cuenta con cinco mecanismos y con un límite.
+
+1. **Lo compartido es el anuncio.** Cada tarjeta y cada Tu noticia lleva «hecho con and also» y una forma de empezar el tuyo. Verlo no gasta IA. Medida: al menos un receptor que crea algo por cada 10 compartidas (H2).
+2. **Plantillas públicas para estudiar** (PAU, oposiciones, asignaturas de actualidad): captan en temporada sin pagar anuncios. Las hacen personas, no la máquina.
+3. **Páginas públicas de hechos para buscadores**, solo con dos fuentes fiables o más y tras la revisión legal (E5).
+4. **Un hecho al día en canales gratuitos** (Telegram, Bluesky, RSS), con un control de calidad en código: si no lo pasa, ese día no sale. Hoy no lo pasaría: de las 8 piezas de la noticia del día del 05-12, solo una se apoyaba en una fuente oficial o de referencia (06, anexo A).
+5. **Alianzas** (verificadores, bibliotecas, profesores, academias, boletines) y una nota de prensa de lanzamiento, que envía el fundador.
+
+Sin anuncios de pago ni *influencers* en estos 12 meses. El coste de captar es la IA de quien prueba gratis: unos 0,05 € al mes por usuario gratis, o unos 0,08 USD por cada separación sin cuenta.
+
+**El límite:** si el marketing funciona, lo primero que se acaba no es el dinero, sino las 20 llamadas diarias del tope global y las búsquedas gratis de Tavily. Antes de empujar la difusión hay que tener el cobro y la pila prevista (E2 y E3) o un presupuesto aprobado.
+
+## 10. Riesgos
+
+### 10.1 Derechos de los editores de prensa
+
+Esto no es asesoramiento jurídico: es lo que hay que llevar a un abogado de propiedad intelectual antes de publicar nada más.
+
+**Lo que dice la norma.** El artículo 129 bis de la Ley de Propiedad Intelectual, introducido por el Real Decreto-ley 24/2021 (que transpone el artículo 15 de la Directiva (UE) 2019/790), reconoce a los editores de publicaciones de prensa y a las agencias de noticias establecidos en España derechos exclusivos sobre la reproducción y la puesta a disposición en línea de sus publicaciones por prestadores de servicios de la sociedad de la información. No alcanza a los hipervínculos ni al uso de palabras sueltas o de extractos muy breves, y dura dos años contados desde el 1 de enero siguiente a la publicación. La directiva excluye los usos privados o no comerciales de usuarios individuales (hay que confirmar cómo lo recoge el texto español en el BOE). El mismo real decreto-ley suprimió la compensación irrenunciable del antiguo artículo 32.2 (el llamado «canon AEDE»); Google News volvió a España el 22-06-2022. En diciembre de 2025, la CNMC aceptó catorce compromisos de Google sobre su relación con los editores, por cinco años, tras una denuncia de CEDRO.
+
+**Dónde nos toca:**
+
+| Uso | Riesgo |
+|---|---|
+| Leer un artículo completo para separarlo, y guardar trozos literales en la memoria privada de cada persona | Bajo, mientras sea privado y no se publique |
+| Tu noticia pública y la tarjeta compartida (la página pública de Tu noticia ya existe, según `06-MARKETING-AUTOGESTIONADO.md`) | Medio: el texto es nuestro y lleva enlaces, pero puede incluir citas literales |
+| Páginas públicas de hechos y un periódico compuesto | Alto si reproducen trozos de noticias |
+| Contenido de pago de los medios | Alto si se salta el muro de pago |
+
+**Medidas:** enlazar siempre a la fuente; lo público, con nuestras palabras y el enlace; los trozos literales, solo en lo privado y muy breves en lo público; no guardar el texto completo de los artículos; respetar los muros de pago; y revisión de un abogado antes de abrir nada público más allá de lo que ya existe (300–800 €, estimación). La excepción de minería de textos (artículo 4 de la directiva) importa menos, porque no entrenamos modelos.
+
+### 10.2 El resto de riesgos
+
+| Riesgo | Probabilidad | Impacto | Qué hacemos |
+|---|---|---|---|
+| **Reputación: el motor se equivoca** en algo sensible y se comparte | Media: hubo 2 errores graves en una pasada antes de los arreglos; la estabilidad está entre el 81 % y el 88 %; el sector falla mucho (45 % en el estudio de la UER y la BBC; Grok, entre un tercio y un 40 %) | Muy alto: el daño es asimétrico, un error compartido pesa más que cien aciertos | Enseñar la evidencia, no sellos de «verdadero»; usar «a medias» y «sin fuente» sin miedo; dos fuentes fiables para dar la vuelta a algo; doble pasada solo en lo disputado; botón «esto está mal» y registro público de correcciones; nada de afirmaciones políticas en abierto hasta tener un banco de pruebas equilibrado; enlazar a Maldita y Newtral cuando haya verificación; nunca nombrar a personas privadas |
+| **Neutralidad política** puesta en duda | Media | Alto | Banco de pruebas con temas de todo el espectro y medidas publicadas; las mismas reglas para todos; fuentes oficiales primero |
+| **Que no se pague** o que un gigante lo copie | Alta | Muy alto | Precio bajo y momentos de pago con fecha; los socios fundadores como prueba temprana; foco en España, en castellano y en fuentes oficiales; memoria colectiva de hechos; marca |
+| **Costes que se disparan** (búsqueda, usuarios gratis, abusos del intermediario) | Media | Medio | Cupos por plan; instrucciones en el servidor (E1); caché; fuentes oficiales gratuitas; tope global en el Worker; banco mensual |
+| **Proveedores** | Alta | Medio-alto | Ver abajo |
+| **Calidad de lo que ya se publica solo** (la noticia del día, con fuentes débiles) | Alta hoy | Alto | Control de calidad en código antes de publicar nada en nombre de and also; si no lo pasa, no sale |
+| **Menores** | Media, en bachillerato | Alto | Entrar por el profesor y el centro; sin venta directa ni datos de menores de 14 años sin la familia |
+| **Depender de una sola persona** | Alta | Alto | Automatizar lo automatizable (7.7), documentarlo y mantener el banco mensual |
+
+**Proveedores, uno a uno:**
+- **AWS (Bedrock).** Sonnet 5.5 y Haiku 5.5 dan error 403 en esta cuenta (hay un caso abierto con AWS); los créditos se acaban entre febrero y abril de 2027, y el plan gratuito caduca hacia el 28-05-2027.
+- **Anthropic.** Dependemos de su modelo y de su precio. La pila prevista se apoya en Haiku 5.5, cuya calidad para separar no está medida.
+- **Tavily.** La compró Nebius el 10-02-2026: su plan gratuito puede cambiar. Alternativas: la API de Brave Search (unos 5 USD por 1.000 búsquedas [tercero]), Exa, la búsqueda de Anthropic (10 USD por 1.000) y las API abiertas del BOE y del INE, que además son las mejores fuentes.
+- **Cloudflare.** El plan gratuito de KV admite 1.000 escrituras al día; con usuarios de verdad habrá que pasar a Workers de pago (5 USD al mes).
+- **Google.** Su Modo IA puede añadir verificación, y NotebookLM puede aprender a comprobar fuentes.
+- **WhatsApp.** No construir encima (ver 8).
+
+## 11. ¿Cambiar «and also» por «ERA project»? La vista del negocio
+
+La valoración de marca la hace el director de marca. Desde el negocio:
+
+- **Para que te encuentren, es mal nombre.** «Era» es una de las palabras más frecuentes del castellano (del verbo ser) y en inglés significa «época». Además ya la usan ERA Real Estate (inmobiliarias, también en España), la Equal Rights Amendment de Estados Unidos, una estadística del béisbol y una startup de IA llamada Era que levantó 11 millones de dólares en 2026. Una búsqueda de «ERA» no nos encontraría nunca.
+- **«Project» suena a provisional:** a algo en pruebas o a una startup, justo lo que el fundador quiere evitar (que parezca muy profesional y no «hecho con IA»). Y mete inglés en una marca en castellano.
+- **Registro de la marca:** el término está muy ocupado; habría que buscar en la OEPM y en la EUIPO antes de nada.
+- **«and also» tampoco es fácil de buscar**, pero «andalso» junto y el dominio .news son distintivos y ya están a nuestro nombre.
+- **Coste del cambio:** en dinero, bajo ahora, porque no hay usuarios ni ventas. En trabajo, se pierde lo hecho en marca (el logotipo «Dos voces», el dominio, el correo y las cuentas asociadas).
+
+**Recomendación:** mantener «and also» y usar ERA como nombre del motor y del método («el motor ERA», «comprobado con ERA»). Si el fundador decide cambiar, que sea antes de abrir la beta: después, cada semana cuesta más.
+
+## 12. Lo que propongo
+
+### 12.1 El modelo para empezar (de diciembre a mayo)
+
+1. **Diciembre y enero (E0).** Beta cerrada de 5 adultos y 5 estudiantes si finanzas y el fundador aprueban 12–35 USD de búsqueda; si no, de 5 personas. Con la puerta de precio honesta y la encuesta de precio. Se elige el modelo con H4.
+2. **Febrero y marzo (E1).** El tema que crece; instrucciones de la IA en el servidor.
+3. **Marzo y abril (E2).** Cobro con vendedor registrado y campaña de socios fundadores (objetivo: 50; puerta: 25 en cuatro semanas).
+4. **Abril y mayo (E3).** Pase de exámenes para la temporada de mayo y junio, plantillas públicas y paso a la pila prevista antes del 28-05-2027.
+
+### 12.2 Lo que no haría
+
+- Abrir al público sin el cobro y la pila prevista: cada usuario gratis de más es un coste sin salida.
+- Vender a menores o a centros antes de un piloto con profesores.
+- Publicar en abierto (páginas de hechos, periódico compuesto) antes de la revisión legal.
+- Construir para redacciones, una API, una app nativa, un bot de WhatsApp o el museo este año.
+- Poner publicidad, o afiliación que decida qué fuente se enseña.
+- Pelear con NotebookLM en «estudiar con tus apuntes» o con ChatGPT en «responder». La pelea es «comprobar y construir sobre hechos».
+- Usar el cupo diario como unidad de precio.
+
+### 12.3 Qué medir en las primeras semanas
+
+| Medida | Umbral | Cómo se mide |
+|---|---|---|
+| Activación: separa algo en la primera visita | ≥60 % | Evento `separa` |
+| Vuelve a los 7 días | ≥40 % | Cohortes por semana de alta |
+| Separaciones por persona y semana | ≥2 | `separa` |
+| «Me ha sido útil» | ≥70 % | Botón `util` |
+| «Me ha cambiado algo» (lo que creía o lo que iba a reenviar) | ≥25 % | Pregunta de una línea |
+| Errores graves sin corregir en 48 horas | 0 | `marca_error` y revisión |
+| Hechos confirmados (oficial o dos de referencia) | ≥60 % | Motor |
+| Estabilidad entre pasadas | ≥85 % | Banco mensual |
+| Tiempo de una separación (mediana) | ≤20 s | Motor |
+| Separaciones que se comparten | ≥15 % | `compartida` |
+| Receptores que crean algo, por cada compartida | ≥0,1 | `receptor_crea` |
+| Coste por separación | ≤0,08 USD | Worker |
+| Búsquedas por persona y semana | ≤15 | Worker |
+| Puerta de precio (pide el pase o «avísame») | ≥15–20 % | `quiere_pase` |
+
+Hoy la app no manda ningún evento (`06-MARKETING-AUTOGESTIONADO.md`): hay que añadirlos en E0. Las cifras de `/stats` las pasa el fundador; yo no uso el código maestro.
+
+### 12.4 Decisiones para el fundador
+
+| Decisión | Opciones | Recomendación |
+|---|---|---|
+| Primer usuario y primer cliente | Público general; estudiantes; los dos | Usuario: quien recibe algo por WhatsApp. Cliente: quien prepara un examen con fuentes |
+| Combinación de ingresos | Las de 5.1 | Suscripción barata + pase de exámenes + socios fundadores, sin publicidad |
+| Precios | 4,99 € y 39 €, o 6,99 € y 60 € | 4,99 € y 39 €; pase a 9,99 €; socio a 29 €; confirmar con H8 |
+| Gasto de la beta | 0 € (beta de 5) o 12–35 USD de búsqueda y unos 3 USD de pruebas | Aprobar 12–35 USD, por finanzas |
+| Modelo para separar | Sonnet o Haiku | Decidir con H4: Haiku si da ≥90 % de veredictos iguales y 0 graves |
+| Forma jurídica | Autónomo con tarifa plana o sociedad | Autónomo antes de abril de 2027 para poder cobrar en E2; que lo valore finanzas |
+| Nombre | «and also» o «ERA project» | Mantener «and also»; ERA, para el motor |
+| Su propio uso de la búsqueda durante la beta | Igual o limitado | Limitarlo; si no, la beta no cabe en Tavily gratis |
+| Revisión legal | Antes o después de publicar más | Antes de abrir nada público más allá de lo que ya existe |
 
 <!-- continúa -->
