@@ -44,7 +44,7 @@ const prim = ['https://www.bde.es/x', 'https://www.ine.es/x', 'https://revista.s
 ok(prim.every(u => S.tipoFuente(u) === 'oficial'), 'BdE, INE, Seguridad Social, BCE, BOE, Congreso, Cervantes Virtual y esmadrid.com son fuente oficial');
 ok(S.tipoFuente('https://www.realmadrid.com/n', 'El Real Madrid anunció que Nico Paz seguirá en el Como') === 'oficial' && S.tipoFuente('https://www.realmadrid.com/n', 'El euríbor sube') === 'otra' && S.tipoFuente('https://www.realmadrid.com/n') === 'otra', 'realmadrid.com: primaria de lo que dice el club de sí mismo, no medio de referencia');
 ok(S.tipoFuente('https://www.perfectdays-movie.jp/en/collection', 'En Perfect Days, Hirayama lee a Faulkner') === 'oficial' && S.tipoFuente('https://www.perfectdays-movie.jp/en/collection', 'Borges tradujo a Faulkner') === 'otra', 'perfectdays-movie.jp: solo para lo que dice de la película');
-ok(S.estadoFuentes([{ url: 'https://www.realmadrid.com/n' }], 'El Real Madrid conserva una opción de recompra') === 'confirmado' && S.estadoFuentes([{ url: 'https://www.realmadrid.com/n' }], 'Nico Paz es el mejor') === 'fuentes menores', 'el estado tiene en cuenta de qué habla el hecho');
+ok(S.estadoFuentes([{ url: 'https://www.realmadrid.com/n' }], 'El Real Madrid conserva una opción de recompra') === 'confirmado' && S.estadoFuentes([{ url: 'https://www.realmadrid.com/n' }], 'Nico Paz es el mejor') === 'sin confirmar', 'el estado tiene en cuenta de qué habla el hecho (una sola web menor: «sin confirmar», no «fuentes menores»)');
 ok(S.FIABLES().includes('realmadrid.com') && S.FIABLES().includes('perfectdays-movie.jp'), 'se busca también en las webs propias');
 
 // memoria: copia los campos y, con o.completa, guarda la entrada entera

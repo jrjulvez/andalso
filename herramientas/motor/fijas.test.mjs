@@ -42,7 +42,8 @@ const A = { texto: 'Un diputado del partido A dijo ayer en el Congreso que el pa
 const B = { texto: 'Una diputada del partido B dijo ayer en el Congreso que el paro juvenil está igual que en 2020.', ia: separaIA('el paro juvenil está igual que en 2020', 'no es así', 'Bajó del 33 % al 23,3 %.', hecho('Tasa de paro de menores de 25 años en el tercer trimestre de 2026: 23,3 %.', 23.3, '2026-09', [EP]), hecho('El paro juvenil rondaba el 33 % en 2020.', 33, '2020', [RTVE])) };
 const corre = async (g, ia, o) => E.empezar(null, { texto: g.texto }, Object.assign({ hoy: HOY, lee, maxArbitrajes: 0, llama: async c => (c.system === F.SISTEMA ? ia.llama(c) : json(g.ia)) }, o));
 const clave = r => { const h = r.proyecto.hechos.filter(x => x.serie === 'paro-menores-25' && x.estado !== 'superado').sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0]; return h ? `${h.cifra.valor}|${h.fecha}|${h.fuentes.map(f => f.medio).join(',')}` : ''; };
-const datoBueno = t => (/El dato bueno, [^.]*?\), [^.]+\./.exec(t) || [])[0];
+// el dato bueno: la frase de la nota con su paréntesis (fase 4: «<el hecho> (<periodo>, <organismo>, confirmado)…»)
+const datoBueno = t => (/(?:^|\. )([^.]*?\d[^.]*?\([^)]*(?:confirmado|por comprobar)\)[^.]*\.)/.exec(t) || [])[1];
 
 // sin caché: la IA de la consulta fija cambia de periodo y los gemelos NO coinciden (por eso hace falta la caché del día)…
 const sin = fijasIA();
@@ -60,7 +61,7 @@ ok(clave(a) && clave(a) === clave(b), `GEMELOS: la misma cifra clave, del mismo 
 ok(con.cuerpos.length === 2 && memo.has(`serie:paro-menores-25:${HOY}`) && memo.has(`serie:paro-menores-25:2020:${HOY}`), `la consulta se hace una vez al día: el segundo gemelo sale de la caché (claves serie:paro-menores-25:${HOY} y serie:paro-menores-25:2020:${HOY})`);
 const na = E.nota(a.proyecto, a.entrada.id).texto, nb = E.nota(b.proyecto, b.entrada.id).texto;
 ok(datoBueno(na) && datoBueno(na) === datoBueno(nb), `GEMELOS: la nota da el mismo dato bueno («${datoBueno(na)}»)`);
-ok(/23,3 % \(tercer trimestre de 2026, el último publicado, INE\), está confirmado\. El de 2020, 40,13 % \(INE\), está confirmado\./.test(na) && /El de 2020, 40,13 %/.test(nb), `la nota dice cuál es cuál: el último publicado y el de 2020 («${na}»)`);
+ok(/23,3 % en el tercer trimestre de 2026 \(el último publicado, INE, confirmado\)\. El de 2020 fue el 40,13 % \(INE, confirmado\)\./.test(na) && /El de 2020 fue el 40,13 %/.test(nb), `la nota dice cuál es cuál: el último publicado y el de 2020 («${na}»)`);
 const ha = a.proyecto.hechos.find(h => h.fija === 'ultimo');
 ok(ha && ha.verificada === true && ha.estado === 'confirmado' && ha.fuentes.length === 1 && ha.fuentes[0].tipo === 'oficial' && ha.enunciado === 'Paro de los menores de 25 (EPA): 23,3 % en el tercer trimestre de 2026, según el INE.', 'el hecho de la consulta: escrito siempre igual, con la página del INE como fuente, verificado en ella y confirmado');
 ok(a.entrada.afirmaciones[0].hecho === ha.id && !/24,54/.test(a.entrada.afirmaciones[0].porque) && /23,3 %/.test(a.entrada.afirmaciones[0].porque) && !/33 %/.test(b.entrada.afirmaciones[0].porque), 'la afirmación apunta al hecho de la consulta y su porqué ya no da la cifra de la IA');
@@ -72,7 +73,7 @@ const C = { texto: 'Ojo: el paro juvenil fue del 30 % en el primer trimestre. Pa
 const c = await corre(C, fijasIA(), { cache });
 const nc = E.nota(c.proyecto, c.entrada.id).texto, hc = c.proyecto.hechos.find(h => h.fija === 'citado');
 ok(hc && hc.cifra.valor === 24.54 && hc.fecha === '2026-03' && c.proyecto.hechos.some(h => h.fija === 'ultimo' && h.cifra.valor === 23.3), 'cita el primer trimestre: su dato (24,54 %, de la consulta fija de ese periodo) y además el último (23,3 %)');
-ok(/El dato bueno, 24,54 % \(primer trimestre de 2026, INE\), [^.]+\. El último publicado, 23,3 % \(tercer trimestre de 2026, INE\), está confirmado\./.test(nc), `la nota dice cuál es cuál («${nc}»)`);
+ok(/24,54 % en el primer trimestre de 2026 \(INE, [^)]+\), no 30 %\. El último publicado es el 23,3 % \(tercer trimestre de 2026, INE, confirmado\)\./.test(nc), `la nota dice cuál es cuál («${nc}»)`);
 
 // ---------- el IPC: un mes que el definitivo aún no tiene es del adelantado ----------
 const ipc = fijasIA(); let pedida = '';

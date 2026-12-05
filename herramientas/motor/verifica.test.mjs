@@ -30,7 +30,7 @@ sep.grano.forEach(h => { h.estado = S.estadoHecho(h); });
 const r = await VE.verificaSeparacion(sep, { lee, hoy: '2026-12-05' });
 const [h1, h2, h3] = sep.grano;
 ok(h1.verificada === true && h1.estado === 'confirmado' && h1.serie === 'euribor', 'el dato bueno, visto en su fuente: verificada true, confirmado');
-ok(h2.verificada === false && h2.estado === 'una fuente', 'una cifra que no está en la nota oficial (aunque la dé un comparador): verificada false y baja a «una fuente»');
+ok(h2.verificada === false && h2.estado === 'sin confirmar', 'una cifra que no está en la nota oficial (aunque la dé un comparador): verificada false y baja a «sin confirmar»');
 ok(h3.verificada === false || h3.verificada === null, `una fuente que no se puede leer: no cuenta como vista (${h3.verificada}; la página oficial del INE no estaba en la simulación)`);
 ok(r.leidas <= VE.MAX_LECTURAS && leidas === r.leidas, `como mucho ${VE.MAX_LECTURAS} lecturas por llamada, y la misma página se lee una sola vez (${r.leidas})`);
 const sinLee = { afirmaciones: [], grano: [H('h1', 'El euríbor cerró noviembre de 2026 en el 3,314 %.', 3.314, ['https://www.bde.es/nota'])] };
@@ -46,7 +46,7 @@ ok(soloPrensa.grano[0].verificada === true && soloPrensa.grano[0].fuentes.some(f
 // ---------- la memoria: lo verificado manda, y un false no deja «confirmado» ----------
 const mem = MEM.vacia();
 await MEM.incorpora(mem, { entrada: { id: 'e1' }, grano: [Object.assign(H('h1', 'El euríbor cerró noviembre de 2026 en el 3,314 %.', 3.314, ['https://www.bde.es/nota']), { verificada: false })] });
-ok(mem.hechos[0].estado === 'una fuente', 'en la memoria, un hecho con verificada false no está confirmado aunque su fuente sea oficial');
+ok(mem.hechos[0].estado === 'sin confirmar', 'en la memoria, un hecho con verificada false no está confirmado aunque su fuente sea oficial');
 await MEM.incorpora(mem, { entrada: { id: 'e2' }, grano: [Object.assign(H('h1', 'El euríbor de noviembre de 2026 se situó en el 3,314 %.', 3.314, ['https://elpais.com/e']), { verificada: true, verificada_en: 'https://elpais.com/e' })] });
 ok(mem.hechos.length === 1 && mem.hechos[0].verificada === true && mem.hechos[0].estado === 'confirmado', 'cuando llega otra vez y esta vez se ve en su fuente, pasa a verificada y confirmado');
 

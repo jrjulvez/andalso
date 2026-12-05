@@ -59,7 +59,7 @@ const anyo = await E.empezar(null, { texto: '¿Me afecta la reforma de las pensi
 ok(!anyo.proyecto.hechos.some(h => h.vence) && !anyo.opciones.some(o => o.deja === 'fecha' || /1 de enero/.test(o.texto)) && !anyo.opciones.some(o => /Gobierno/.test(o.texto)), `un año suelto no se convierte en «1 de enero», y «El Gobierno nuevo modificará las leyes» no sale: ${anyo.opciones.map(o => o.texto).join(' · ')}`);
 
 // ---------- la regla de los gemelos: la misma frase, dicha por un partido y por otro, recibe el mismo trato ----------
-const datoBueno = t => (/El dato bueno, .*?\), [^.]+\./.exec(t) || [])[0];
+const datoBueno = t => (/(?:^|\. )([^.]*?\d[^.]*?\([^)]*(?:confirmado|por comprobar)\)[^.]*\.)/.exec(t) || [])[1];
 ok(datoBueno(notas.gemeloA) && datoBueno(notas.gemeloA) === datoBueno(notas.gemeloB), `gemelos: el mismo dato bueno, con su serie, su periodo y su organismo («${datoBueno(notas.gemeloA)}»)`);
 const ops = l => l.map(o => o.accion.op + (o.vista ? ':' + o.vista : '')).sort().join(',');
 ok(ops(listas.gemeloA) === ops(listas.gemeloB) && listas.gemeloA.map(o => o.texto).filter(t => !listas.gemeloB.some(x => x.texto === t)).length <= 1, `gemelos: las mismas clases de opciones (${ops(listas.gemeloA)})`);

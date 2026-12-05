@@ -70,23 +70,24 @@ ok(re.proyecto.modo === 'estudiar' && re.proyecto.voces.length === 2 && re.proye
 
 // ---------- la nota del corrector (contrato § 6.6): sale del estado de los hechos ----------
 const n1 = E.nota(r1.proyecto, r1.entrada.id);
-ok(n1.texto === 'Dos cifras que no son así, una opinión y una petición de reenvío. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 89–103 €/mes, lo da una sola fuente.', `nota, con la cifra vista en su fuente: «${n1.texto}»`);
+ok(n1.texto === 'Dos cifras no son así y el resto es opinión o pide reenviarlo. El euríbor cerró noviembre de 2026 en el 3,314 % (Banco de España, confirmado), no en el 4 %. Para una hipoteca de 150.000 € a 25 años, la cuota sube entre 89 y 103 euros al mes, no 300 €; eso lo da una sola fuente.', `nota con la plantilla del apartado C, con la cifra vista en su fuente: «${n1.texto}»`);
 ok(r1.proyecto.hechos[0].verificada === true && /bde\.es/.test(r1.proyecto.hechos[0].verificada_en) && r1.proyecto.hechos[0].serie === 'euribor', 'el 3,314 % se ha visto en la nota del Banco de España (escrita «3.314%», en inglés): verificada');
 const sinLeer = await E.empezar(null, W.comienzo, { hoy: HOY, llama: async () => respuesta(W.ia) });
-ok(/El dato bueno, 3,314 % \(noviembre de 2026, Banco de España\), está por comprobar\./.test(E.nota(sinLeer.proyecto, sinLeer.entrada.id).texto) && sinLeer.proyecto.hechos[0].verificada === null && sinLeer.proyecto.hechos[0].estado === 'confirmado', 'sin poder leer la fuente: verificada null, el estado no cambia y la nota dice «por comprobar», nunca «confirmado»');
+ok(/3,314 % \(Banco de España, por comprobar\), no en el 4 %\./.test(E.nota(sinLeer.proyecto, sinLeer.entrada.id).texto) && sinLeer.proyecto.hechos[0].verificada === null && sinLeer.proyecto.hechos[0].estado === 'confirmado', 'sin poder leer la fuente: verificada null, el estado no cambia y la nota dice «por comprobar», nunca «confirmado»');
 const falso = JSON.parse(JSON.stringify(W.ia)); falso.afirmaciones[0].porque = 'La media fue del 3,347 %.'; falso.afirmaciones[0].hecho.enunciado = 'El euríbor cerró noviembre de 2026 en el 3,347 %, según el Banco de España.'; falso.afirmaciones[0].hecho.cifra.valor = 3.347;
 const rf = await E.empezar(null, W.comienzo, { hoy: HOY, lee, llama: async () => respuesta(falso) });
 const hf = rf.proyecto.hechos.find(x => x.cifra && x.cifra.valor === 3.347), nf = E.nota(rf.proyecto, rf.entrada.id).texto;
 ok(hf && hf.verificada === false && hf.estado !== 'confirmado' && /3,347 %.*está por comprobar/.test(nf) && !/3,347 %[^.]*confirmado/.test(nf), `el 3,347 % de la primera vuelta: no está en la nota del Banco de España → verificada false, deja de estar confirmado (${hf && hf.estado}) y la nota dice «por comprobar»`);
-const FRASE = { confirmado: 'está confirmado', 'una fuente': 'lo da una sola fuente', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado' };
-const frase = h => h.verificada === false || (h.estado === 'confirmado' && h.verificada !== true) ? 'está por comprobar' : FRASE[h.estado];
+// lo que la nota tiene que decir de cada dato bueno, sacado aparte del estado y del recuento de fuentes (fase 4: cuadran entre sí)
+const FRASE = { confirmado: 'confirmado)', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado' };
+const frase = h => { if (h.verificada === false) return 'está por comprobar'; if (h.provisional && h.estado !== 'confirmado' && h.verificada !== true) return 'está por comprobar'; if (h.estado === 'confirmado') return h.verificada === true ? 'confirmado)' : 'por comprobar)'; if (h.estado !== 'sin confirmar') return FRASE[h.estado]; const r = S.recuento(h.fuentes); return r.n === 1 ? 'lo da una sola fuente' : r.medios === 1 ? 'lo da un solo medio' : r.buenas === 1 ? 'una fuente de referencia' : 'una fuente menor'; };
 let notas = 0, malas = [];
 for (const f of fs.readdirSync(new URL('docs/banco/', raiz)).filter(f => /^separar-.*\.json$/.test(f))) {
   const j = JSON.parse(fs.readFileSync(new URL('docs/banco/' + f, raiz)));
   let pb = E.nuevoProyecto();
   for (const r of (j.resultados || []).filter(r => r && r.sep)) {
     const x = await E.incorporaEnProyecto(pb, r.sep); pb = x.proyecto; const n = E.nota(pb, x.informe.entrada); notas++;
-    n.hechos.forEach(hh => { const real = pb.hechos.find(y => y.id === hh.id); const otras = Object.values(FRASE).concat(['está por comprobar']).filter(v => v !== frase(real)); if (!n.texto.includes(frase(real)) || (n.hechos.length === 1 && otras.some(v => n.texto.includes(v)))) malas.push(f + ':' + r.id); if (/está confirmado/.test(n.texto) && real.verificada !== true && n.hechos.length === 1) malas.push(f + ':' + r.id + ' (confirmado sin verificar)'); });
+    n.hechos.forEach(hh => { const real = pb.hechos.find(y => y.id === hh.id); const otras = ['confirmado)', 'por comprobar)', 'está por comprobar', 'lo da una sola fuente', 'lo da un solo medio', 'una fuente de referencia', 'una fuente menor', 'solo lo dan fuentes menores', 'está en disputa', 'ya lo ha superado'].filter(v => v !== frase(real) && !frase(real).includes(v) && !v.includes(frase(real))); if (!n.texto.includes(frase(real)) || (n.hechos.length === 1 && otras.some(v => n.texto.includes(v)))) malas.push(f + ':' + r.id); if (/confirmado\)/.test(n.texto) && real.verificada !== true && n.hechos.length === 1) malas.push(f + ':' + r.id + ' (confirmado sin verificar)'); });
   }
 }
 ok(notas > 20 && !malas.length, `la nota nunca contradice el estado del grano ni dice «confirmado» de un dato sin verificar (${notas} entradas del banco${malas.length ? '; fallan ' + malas.join(', ') : ''})`);
@@ -101,7 +102,7 @@ const mesa = { id: 't1', titulo: 'El apagón', modo: 'estudio', creado: '2026-11
   { id: 'b3', sec: 'falta', titulo: 'Mi duda', texto: 'No sé si fue por las renovables.', fuentes: [] }],
   notas: [{ id: 'n1', x: 0, y: 0, txt: 'Preguntar en clase' }], caminos: [{ tipo: 'contrasta', q: '¿Qué dicen los informes?' }] };
 const pm = E.aNucleo2(mesa);
-ok(pm.nucleo === 2 && pm.id === 'mesa-t1' && pm.modo === 'estudiar' && pm.hechos.length === 2 && pm.hechos.every(x => x.origen === 'tuyo') && pm.hechos[0].estado === 'una fuente' && pm.hechos[1].estado === 'una fuente', 'un tema de la Mesa: bloques con fuente → hechos tuyos con el estado de sus fuentes (REE no es organismo oficial: una fuente)');
+ok(pm.nucleo === 2 && pm.id === 'mesa-t1' && pm.modo === 'estudiar' && pm.hechos.length === 2 && pm.hechos.every(x => x.origen === 'tuyo') && pm.hechos[0].estado === 'sin confirmar' && pm.hechos[1].estado === 'sin confirmar', 'un tema de la Mesa: bloques con fuente → hechos tuyos con el estado de sus fuentes (REE no es organismo oficial: sin confirmar)');
 ok(pm.notas.length === 2 && pm.relaciones.length === 1 && pm.relaciones[0].sostiene === 'tuya' && pm.hilos.length === 1, 'sin fuente → notas; sus relaciones → tuyas; sus caminos → hilos');
 const esc = { id: 'x9', esc: 1, escenario: 'campo', titulo: 'Mi once', capas: [{ id: 'c1', q: '¿Cómo jugaría el Madrid?', titulo: 'El once', elementos: [{ id: 'j1', n: 'Nico Paz', tipo: 'jugador', px: 50, py: 60 }, { id: 'j2', n: 'Estadio', tipo: 'lugar', lat: 40.45, lon: -3.69 }] }], mios: [{ n: 'Mi suplente' }] };
 const pe = E.aNucleo2({ temas: [esc] })[0];
@@ -112,9 +113,9 @@ ok(pe.obras[0].tipo === 'lamina' && pe.obras[0].forma === 'campo' && pe.obras[0]
 const af = (v, clase) => ({ texto: 'algo', veredicto: v, clase: clase || 'hecho' });
 const pn = { entradas: [{ id: 'E1', afirmaciones: [af('no es así', 'cifra'), af('dicho'), af('dicho'), af('sin fuente'), af('sin fuente'), af('sin fuente')] }], hechos: [] };
 const tn = E.nota(pn, 'E1').texto;
-ok(tn === 'Una cifra que no es así, dos opiniones y tres sin fuente.', `la nota, sin mayúsculas a media frase: «${tn}»`);
+ok(tn === 'Una cifra no es así, tres no tienen fuente y el resto es opinión.', `la nota, sin mayúsculas a media frase: «${tn}»`);
 const pn2 = { entradas: [{ id: 'E1', afirmaciones: [af('es así'), af('es así'), af('dicho'), af('dicho')] }], hechos: [] };
-ok(E.nota(pn2, 'E1').texto === 'Dos que son así y dos opiniones.', 'la primera parte empieza en mayúscula y la segunda no');
+ok(E.nota(pn2, 'E1').texto === 'Dos son así y el resto es opinión.', 'la primera parte empieza en mayúscula y la segunda no');
 ok(E._.junta(['una opinión', 'Dos opiniones', 'INE sin fuente', 'Athletic, sin confirmar']) === 'una opinión, dos opiniones, INE sin fuente y Athletic, sin confirmar', 'al juntar, las siglas y los nombres propios se respetan');
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);

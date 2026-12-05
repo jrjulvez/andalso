@@ -130,9 +130,6 @@ async function recorrido(b, movil) {
   const despues = await p.evaluate(pid => window.__app.proyectos.find(x => x.id === pid).relaciones.filter(r => r.sostiene === 'tuya').length, pid);
   ok(par && despues === antes + 1, `${nom} · relación tuya guardada (alRelacionar → relacionar.tuya)`);
   ok(await p.evaluate(() => /1 (relación )?tuya/.test(document.querySelector('.sala-pie .tuya').textContent)), `${nom} · el pie de la sala cuenta la tuya, en verde`);
-  await p.evaluate(() => document.querySelector('#sala').scrollIntoView({ block: 'start' }));
-  await p.waitForTimeout(400);
-  await captura(p, `${pre}-5-conexiones`);
   // el aviso trae «deshacer» (alQuitar → relacionar.quita)
   const des = p.locator('#avisos [data-a="deshacer"]');
   if (await des.count()) {
@@ -213,6 +210,17 @@ async function recorrido(b, movil) {
   ok(await sinDesborde(p), `${nom} · la lámina sin desborde horizontal`);
   await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; });
   await captura(p, `${pre}-11-lamina`);
+
+  // los paneles se enseñan con el ejemplo completo, no con el proyecto recién creado (revisión de la fase 3, § 9)
+  await p.goto(BASE + '#/');
+  await espera(p, () => document.querySelector('[data-accion="ejemplo"]'));
+  await pulsa(p, '[data-accion="ejemplo"]', movil);
+  await espera(p, () => document.querySelector('#pr-tit'));
+  await pulsa(p, '[data-vista="red"]', movil);
+  await espera(p, () => document.querySelectorAll('#vista [data-h]').length >= 5);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; document.querySelector('#sala').scrollIntoView({ block: 'start' }); });
+  await p.waitForTimeout(500);
+  await captura(p, `${pre}-5-conexiones`);
 
   ok(!reg.some(r => r.cuerpo && typeof r.cuerpo === 'object' && (r.cuerpo.messages || r.cuerpo.system || r.cuerpo.model)), `${nom} · ningún cuerpo de mensajes de la IA sale del navegador`);
   ok(!reg.some(r => ['/empezar', '/investigar', '/relaciones', '/redacta', '/'].includes(r.ruta)), `${nom} · sin invitación no se llama a la IA`);
