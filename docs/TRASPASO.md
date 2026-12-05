@@ -412,3 +412,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Así se confirma la causa de los 503 del banco.
   - Se piden dos subidas: Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto. Está anotado en `12-INTERMEDIARIO.md` § 3.1.
   - El 12b está terminado: caché `serie:` en KV, topes ajustados y `worker_motor` ampliado. Falta un retoque, la caché de los fallos de las series durante 1 h.
+- 2026-12-05 16:35 · cuenta principal · **La cuota de Bedrock queda para el fundador, en la lista final de la presentación.**
+  - Service Quotas no deja pedirla, porque lo aplicado (10) está por debajo del valor por defecto (10.000).
+  - Hay que abrir un caso de soporte *Service limit increase* desde la consola: Haiku 4.5 a 60 y Sonnet 4.6 a 20 (`L-CCA5DF70` y `L-00FF3314`). El texto está en `12-INTERMEDIARIO.md` § 3.1.
+  - No bloquea la propuesta: los bancos van con `--paralelo 1`. Para la fase 5, incluirlo en «Lo que tienes que hacer tú», con el texto del caso.
+  - Al fundador no se le vuelve a pedir nada hasta la presentación.

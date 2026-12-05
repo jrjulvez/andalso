@@ -129,7 +129,7 @@ async function recorrido(b, movil) {
   }
   const despues = await p.evaluate(pid => window.__app.proyectos.find(x => x.id === pid).relaciones.filter(r => r.sostiene === 'tuya').length, pid);
   ok(par && despues === antes + 1, `${nom} · relación tuya guardada (alRelacionar → relacionar.tuya)`);
-  ok(await p.evaluate(() => /1 tuya/.test(document.querySelector('.sala-pie .tuya').textContent)), `${nom} · el pie de la sala cuenta la tuya, en verde`);
+  ok(await p.evaluate(() => /1 (relación )?tuya/.test(document.querySelector('.sala-pie .tuya').textContent)), `${nom} · el pie de la sala cuenta la tuya, en verde`);
   await p.evaluate(() => document.querySelector('#sala').scrollIntoView({ block: 'start' }));
   await p.waitForTimeout(400);
   await captura(p, `${pre}-5-conexiones`);
@@ -146,7 +146,7 @@ async function recorrido(b, movil) {
   await pulsa(p, '[data-obra="noticia"]', movil);
   ok(await espera(p, () => /\/o\//.test(location.hash) && document.querySelector('#ed-tit')), `${nom} · el editor del relato`);
   const oid = await p.evaluate(() => location.hash.split('/o/')[1]);
-  await p.locator('#ed-tit').fill('El euríbor no se ha disparado al 4 %');
+  await p.locator('#ed-tit').fill('Lo que no cuenta el mensaje del euríbor');
   await p.locator('[data-par="0-0"]').fill('El euríbor cerró noviembre en el 3,314 %, y en enero llegará al 5 %, según el mensaje que corre por los grupos.');
   await p.waitForTimeout(500);
   const malo = await p.evaluate(([pid, oid]) => { const o = window.__app.proyectos.find(x => x.id === pid).obras.find(x => x.id === oid); return { ok: o.comprobacion && o.comprobacion.ok, problemas: (o.comprobacion && o.comprobacion.problemas || []).map(x => x.tipo + ': ' + x.texto) }; }, [pid, oid]);
@@ -243,7 +243,7 @@ async function conInvitacion(b) {
   });
   await p.goto(BASE);
   await espera(p, () => window.__app && window.__app.listo);
-  ok(await espera(p, () => /quedan 3 de 5/.test(document.querySelector('#ia').textContent)), 'invitación · la barra dice las operaciones que quedan (GET /yo)');
+  ok(await espera(p, () => /Preguntas de hoy: 3 de 5/.test(document.querySelector('#ia').textContent)), 'invitación · la barra dice las preguntas que quedan hoy (GET /yo)');
   ok(await p.evaluate(() => !window.__app.proyectos.some(x => x.id === 'mesa-vieja')), 'invitación · lo de la Mesa que trae /temas no entra (solo núcleo 2)');
 
   // /empezar en cola (503): se dice, no bloquea, y se enseña lo grabado
@@ -262,9 +262,9 @@ async function conInvitacion(b) {
   await espera(p, () => document.querySelector('#caja-t'));
   await p.locator('#caja-t').fill('¿Cuántos pisos turísticos hay en Lavapiés?');
   await p.locator('#traer button[type="submit"]').click();
-  ok(await espera(p, () => document.querySelector('.sin-ia') && /5 operaciones/.test(document.querySelector('.sin-ia').textContent)), 'invitación · sin cupo (429): el mensaje del servidor, sin bloquear');
+  ok(await espera(p, () => document.querySelector('.sin-ia') && /preguntado lo tuyo/.test(document.querySelector('.sin-ia').textContent)), 'invitación · sin cupo (429): la frase de VOZ, sin bloquear');
   ok(await p.locator('[data-accion="como-nota"]').count() === 1, 'invitación · y se puede guardar como nota sin IA');
-  ok(await espera(p, () => /hoy no quedan/.test(document.querySelector('#ia').textContent)), 'invitación · la barra pasa a «hoy no quedan»');
+  ok(await espera(p, () => /Preguntas de hoy: 0 de 5/.test(document.querySelector('#ia').textContent)), 'invitación · la barra pasa a «Preguntas de hoy: 0 de 5»');
   await captura(p, 'escritorio-10-sin-cupo');
 
   // /investigar: 409 (otra en marcha) y después, bien
@@ -274,7 +274,7 @@ async function conInvitacion(b) {
   ok(await hilo.count() > 0, 'invitación · hay hilos que investigar');
   await hilo.first().click();
   await p.locator('.capa [data-si]').click();
-  ok(await espera(p, () => /otra operación en marcha/.test(document.querySelector('#avisos').textContent)), 'invitación · 409: «ya tienes otra operación en marcha»');
+  ok(await espera(p, () => /otra pregunta en marcha/.test(document.querySelector('#avisos').textContent)), 'invitación · 409: «ya tienes otra pregunta en marcha»');
   ok(await p.locator('#avisos [data-a="reintenta"]').count() === 1, 'invitación · el aviso deja probar otra vez');
   estado.investigar = 'bien';
   await p.locator('#avisos [data-a="reintenta"]').click();

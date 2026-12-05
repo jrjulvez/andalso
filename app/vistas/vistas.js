@@ -87,9 +87,17 @@ const TIPOS_F = ['oficial', 'referencia', 'otra'];
 const cuentaF = fs => { const o = { oficial: 0, referencia: 0, otra: 0 }; lista(fs).forEach(f => { o[TIPOS_F.includes(f && f.tipo) ? f.tipo : 'otra']++; }); return o; };
 const palotes = fs => { const o = cuentaF(fs); let h = ''; TIPOS_F.forEach(t => { for (let i = 0; i < Math.min(o[t], 12); i++) h += `<i class="p-${t}"></i>`; }); return `<span class="av-pal" aria-hidden="true">${h}</span>`; };
 const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · ') || 'sin fuentes'; };
-const estadoHTML = (h, txt) => `<span class="av-el"><span class="av-est e-${slug(h.estado || 'sin estado')}">${esc(h.estado || 'sin estado')}</span>${palotes(h.fuentes)}${txt ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
+// el estado con el nombre que se enseña: «una fuente» es un estado, no un recuento (revisión de la fase 3, arreglo 3)
+const estadoVer = h => { const e = String(h.estado || 'sin estado'), n = lista(h.fuentes).length; return e === 'una fuente' || (e === 'fuentes menores' && n < 2) ? 'sin confirmar' : e; };
+const estadoHTML = (h, txt) => `<span class="av-el"><span class="av-est e-${slug(h.estado || 'sin estado')}">${esc(estadoVer(h))}</span>${palotes(h.fuentes)}${txt ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
 
 const NOMBRE = { tiempo: 'Tiempo', red: 'Conexiones', causa: 'Causa y efecto', mapa: 'Mapa' };
+// grados de las coordenadas, con coma decimal y sin restos de coma flotante («2,5°», nunca «2.5000001°»)
+const grados = v => String(+Math.abs(v).toFixed(3)).replace('.', ',');
+// la línea de uso de cada panel: una frase, solo hasta el primer gesto en este navegador (revisión de la fase 3, arreglo 2)
+const USO_V = { red: V => (V.movil ? 'Mantén pulsado un hecho y llévalo a otro para relacionarlos.' : 'Arrastra de un hecho a otro para relacionarlos.'), tiempo: V => (V.movil ? '' : 'Pellizca, o Ctrl y la rueda, para estirar el tiempo.') };
+const usoVisto = t => { try { return raiz.localStorage.getItem('aa_paneles_uso_' + t) === '1'; } catch (e) { return false; } };
+const usoHecho = t => { try { raiz.localStorage.setItem('aa_paneles_uso_' + t, '1'); } catch (e) { } };
 const VISTAS = {};
 const hoyISO = () => new Date().toISOString().slice(0, 10);
 
@@ -107,8 +115,8 @@ class Vista {
     r.setAttribute('aria-label', 'Panel ' + NOMBRE[tipo]);
     r.innerHTML = `<header class="av-cab"><h2 class="av-tit">${NOMBRE[tipo]}</h2>
       <div class="av-herr" role="toolbar" aria-label="Herramientas del panel">
-        <button type="button" class="av-z" data-acc="menos" aria-label="Alejar">${S('menos')}</button>
-        <button type="button" class="av-z" data-acc="mas" aria-label="Acercar">${S('mas')}</button>
+        <button type="button" class="av-z" data-acc="mas">Acercar</button>
+        <button type="button" class="av-z" data-acc="menos">Alejar</button>
         <button type="button" data-acc="encaja">Ver todo</button>
         <button type="button" data-acc="deshacer" hidden>Deshacer</button>
         <button type="button" data-acc="ampliar">Ampliar</button>
@@ -192,7 +200,9 @@ class Vista {
     this.anima = this.primera && !rehacer && !quieto();
     this.capa.innerHTML = ''; this.pant.innerHTML = ''; this.extra.innerHTML = '';
     this.def.monta(this);
-    this.sub.innerHTML = this.def.sub(this);
+    const uso = this.uso === undefined ? (this.uso = !usoVisto(this.tipo)) : this.uso;
+    const lineaUso = uso && USO_V[this.tipo] ? USO_V[this.tipo](this) : '';
+    this.sub.innerHTML = this.def.sub(this) + (lineaUso ? `<span class="av-uso">${esc(lineaUso)}</span>` : '');
     this.pintaFalta();
     this.pintaNota();
     if (cam) { if (this.primera || !this.tocado) this.encaja(false); else this.aplica(); }
@@ -305,7 +315,7 @@ class Vista {
       <h3>Relaciones · ${rels.length}</h3>
       ${rels.length ? `<ul class="fr">${rels.map(r => { const sale = r.de === id, otro = this.H[sale ? r.a : r.de], R = relDe(r.tipo); return `<li><button type="button" data-h="${esc(otro.id)}" aria-label="${esc((sale ? R.sale : R.entra) + ': ' + this.aria(otro))}"><span class="t" style="color:${colorRel(r)}">${S(R.sig)} ${esc(sale ? R.sale : R.entra)}${r.sostiene === 'tuya' ? '<em>tuya</em>' : ''}</span><span class="x">${cifraHTML(otro.cifra)}<span>${esc(corto(otro))}</span></span></button></li>`; }).join('')}</ul>` : '<p class="fs" style="border:0;margin:0;padding:0">Aún no se relaciona con nada.</p>'}
       <div class="fa"><button type="button" class="av-btn" data-pide="${inv}">Investigar desde aquí</button>${this.def.relaciona ? '<button type="button" class="av-acc" data-acc="relaciona">Relacionar con otro</button>' : ''}</div>
-      <p class="fs" style="border:0">Investigar gasta 1 pregunta del día. Mirar y relacionar no gastan.</p>`;
+      <p class="fg">Investigar gasta 1 de tus preguntas de hoy; mirar y relacionar, nada.</p>`;
   }
 
   /* ---------- relacionar tú: arrastrar de un hecho a otro y elegir el tipo ---------- */
@@ -402,7 +412,8 @@ class Vista {
     const ej = this.tema.ejemplo || rels.some(r => r.ejemplo);
     const usa = this.tipo !== 'tiempo';
     if (!usa) { this.nota.innerHTML = ''; return; }
-    this.nota.innerHTML = `<div>${ej ? '<b>Las relaciones de este tema son de ejemplo</b>: en el motor, una relación solo existe si una fuente la establece. ' : ''}Las que haces tú se dibujan en <span class="tuya">verde</span> y llevan tu nombre. Relaciones: ${Object.keys(REL).filter(k => k !== 'actualiza').map(k => `<span style="color:${REL[k].hex}">${S(REL[k].sig)} ${REL[k].nom}</span>`).join(' · ')}.</div>`;
+    // la clave de las relaciones, como dato; sin explicar el diseño (revisión de la fase 3, arreglo 2)
+    this.nota.innerHTML = `<div>${ej ? '<b>Relaciones de ejemplo</b> · ' : ''}${Object.keys(REL).filter(k => k !== 'actualiza').map(k => `<span style="color:${REL[k].hex}">${S(REL[k].sig)} ${REL[k].nom}</span>`).join(' · ')} · <span class="tuya">tuya</span></div>`;
   }
 
   /* ---------- avisos ---------- */
@@ -453,6 +464,8 @@ class Vista {
       const lu = t.closest('[data-lugar]'); if (lu && this.def.lugar) { this.def.lugar(this, lu.dataset.lugar); return; }
       if (t.closest('.av-lienzo') && !t.closest('.av-ficha,.av-elige')) { this.cierraElige(); if (this.relDesde) this.cancelaRel(); else if (this.focoId) this.foco(null); }
     });
+    // la línea de uso se dice hasta el primer gesto dentro del panel; desde ahí, ya no vuelve
+    L.addEventListener('pointerdown', () => { if (this.uso) { this.uso = false; usoHecho(this.tipo); } }, { passive: true });
     L.addEventListener('contextmenu', e => { if (e.target.closest('.av-capa,.av-pantalla')) e.preventDefault(); });
     r.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
@@ -585,11 +598,11 @@ VISTAS.tiempo = {
     const t = V.v, n = lista(V.tema.hechos).length, it = lista(t.items).filter(i => V.H[i.id]);
     if (!it.length) return n ? `Ninguno de los ${n} hechos tiene fecha todavía.` : 'El tema aún no tiene hechos.';
     const fut = it.filter(i => i.futuro).length, hu = lista(t.huecos);
-    const p = [`<b>${it.length}</b> de ${n} hechos tienen fecha`];
-    if (fut) p.push(`${fut} aún no ${fut > 1 ? 'han' : 'ha'} pasado y ${fut > 1 ? 'van' : 'va'} en hueco`);
-    if (hu.length) p.push(`la línea se corta donde no hay nada (${hu.map(h => tMeses(h.dias)).join(', ')} sin hechos)`);
-    if (lista(t.sinFecha).length) p.push(`${t.sinFecha.length} sin fecha, abajo`);
-    return p.join(' · ') + '.';
+    const p = [`<b>${it.length}</b> de ${n} hechos con fecha`];
+    if (fut) p.push(`${fut} aún no ${fut > 1 ? 'han' : 'ha'} pasado`);
+    if (hu.length) p.push(`${hu.map(h => tMeses(h.dias)).join(', ')} sin hechos`);
+    if (lista(t.sinFecha).length) p.push(`${t.sinFecha.length} sin fecha`);
+    return p.join(' · ');
   },
   falta(V) {
     const t = V.v, out = [];
@@ -926,12 +939,12 @@ VISTAS.red = {
     const n = lista(V.v.nodos).length, L = V.est.L;
     if (!n) return 'El tema aún no tiene hechos.';
     const m = L.aris.length, ej = V.tema.ejemplo || L.aris.some(r => r.ejemplo), tuyas = L.aris.filter(r => r.sostiene === 'tuya').length;
-    const p = [`<b>${n}</b> ${n === 1 ? 'hecho' : 'hechos'} y <b>${m}</b> ${m === 1 ? 'relación' : 'relaciones'}${ej ? ' de ejemplo' : ''}${tuyas ? `, ${tuyas} tuya${tuyas > 1 ? 's' : ''}` : ''}`];
-    if (m) p.push(V.movil ? 'de la causa, arriba, a lo que te toca, abajo' : 'de la causa, a la izquierda, a lo que te toca, a la derecha');
-    if (L.sueltos.length) p.push(`${L.sueltos.length} suelto${L.sueltos.length > 1 ? 's' : ''}, abajo`);
+    // «5 hechos · 1 relación tuya»: datos; cómo se relaciona se dice una vez, en la línea de uso (revisión de la fase 3, apartado C)
+    const rel = !m ? 'ninguna relación' : tuyas === m ? `<b>${m}</b> ${m === 1 ? 'relación tuya' : 'relaciones tuyas'}` : `<b>${m}</b> ${m === 1 ? 'relación' : 'relaciones'}${ej ? ' de ejemplo' : ''}${tuyas ? `, ${tuyas} tuya${tuyas > 1 ? 's' : ''}` : ''}`;
+    const p = [`<b>${n}</b> ${n === 1 ? 'hecho' : 'hechos'}`, rel];
+    if (L.sueltos.length) p.push(`${L.sueltos.length} suelto${L.sueltos.length > 1 ? 's' : ''}`);
     if (L.comps.length > 1) p.push(`${L.comps.length} grupos sin nada que los una`);
-    p.push(V.movil ? 'Toca un hecho para verlo con lo suyo; mantén pulsado y arrástralo hasta otro para relacionarlos tú' : 'Toca un hecho para verlo con lo suyo; arrastra de uno a otro para relacionarlos tú');
-    return p.join(' · ') + '.';
+    return p.join(' · ');
   },
   falta(V) {
     const L = V.est.L, out = [];
@@ -1061,10 +1074,10 @@ VISTAS.causa = {
     const C = V.v, cad = lista(C.cadenas);
     if (!lista(V.tema.hechos).length) return 'El tema aún no tiene hechos.';
     if (!cad.length) return 'Ningún hecho explica ni lleva a otro todavía.';
-    const p = ['La cadena se lee como una frase: de arriba abajo, de lo que lo explica a lo que te toca', `<b>${cad[0].hechos.length}</b> eslabones en la más larga`];
-    if (cad.length > 1) p.push(`${cad.length} cadenas en total`);
-    if (lista(C.fuera).length) p.push(`${C.fuera.length} hecho${C.fuera.length > 1 ? 's' : ''} fuera de la cadena, abajo`);
-    return p.join(' · ') + '.';
+    const p = [`<b>${cad[0].hechos.length}</b> eslabones en la más larga`];
+    if (cad.length > 1) p.push(`${cad.length} cadenas`);
+    if (lista(C.fuera).length) p.push(`${C.fuera.length} hecho${C.fuera.length > 1 ? 's' : ''} fuera de la cadena`);
+    return p.join(' · ');
   },
   falta(V) {
     const cad = lista(V.v.cadenas)[0]; if (!cad) return [];
@@ -1189,12 +1202,10 @@ VISTAS.mapa = {
     const M = V.v, n = lista(V.tema.hechos).length, lu = lista(M.lugares).filter(l => l.hechos.some(id => V.H[id]));
     if (!n) return 'El tema aún no tiene hechos.';
     const con = lu.reduce((s, l) => s + l.hechos.length, 0);
-    if (!con) return `Ninguno de los ${n} hechos tiene lugar todavía. Sin teselas: costas, fronteras, meridianos y paralelos dibujados aquí.`;
-    const p = [`<b>${con}</b> de ${n} hechos tienen lugar, en ${lu.length} sitio${lu.length > 1 ? 's' : ''}`, 'sin teselas: costas, fronteras, meridianos y paralelos dibujados aquí'];
-    const arcos = V.relaciones().filter(r => V.H[r.de].lugar && V.H[r.a].lugar).length;
-    if (arcos) p.push('los arcos son las relaciones entre lugares');
-    if (lista(M.sinLugar).length) p.push(`${M.sinLugar.length} sin lugar, abajo`);
-    return p.join(' · ') + '.';
+    if (!con) return `Ninguno de los ${n} hechos tiene lugar todavía.`;
+    const p = [`<b>${con}</b> de ${n} hechos con lugar, en ${lu.length} sitio${lu.length > 1 ? 's' : ''}`];
+    if (lista(M.sinLugar).length) p.push(`${M.sinLugar.length} sin lugar`);
+    return p.join(' · ');
   },
   falta(V) { return lista(V.v.sinLugar).filter(id => V.H[id]).map(id => { const h = V.H[id]; return { q: `¿Dónde pasó «${corto(h)}»?`, ctx: 'sin lugar: no está en el mapa', accion: { tipo: 'sin-lugar', id, pregunta: `¿Dónde pasó «${corto(h)}»?` }, verbo: 'Buscar el lugar' }; }); },
   monta(V) {
@@ -1274,8 +1285,8 @@ function mapaPinta(V) {
   const dentro = b => b.x >= 4 && b.y >= 4 && b.x + b.w <= W - 4 && b.y + b.h <= Hh - 4;
   // coordenadas en los bordes
   const lon0 = (-c.x) / (c.k * cs), lon1 = (W - c.x) / (c.k * cs), lat1 = c.y / c.k, lat0 = (c.y - Hh) / c.k;
-  for (let lo = Math.max(-180, Math.ceil(lon0 / pasoG) * pasoG); lo <= Math.min(180, lon1); lo += pasoG) { const x = P(lo, 0).x; if (x > 40 && x < W - 40) html += `<span class="av-coord" style="left:${x + 4}px;top:${Hh - 18}px">${Math.abs(lo)}°${lo < 0 ? ' O' : lo > 0 ? ' E' : ''}</span>`; }
-  for (let la = Math.max(-80, Math.ceil(lat0 / pasoG) * pasoG); la <= Math.min(80, lat1); la += pasoG) { const y = P(0, la).y; if (y > 20 && y < Hh - 30) html += `<span class="av-coord" style="left:6px;top:${y - 16}px">${Math.abs(la)}°${la < 0 ? ' S' : la > 0 ? ' N' : ''}</span>`; }
+  for (let lo = Math.max(-180, Math.ceil(lon0 / pasoG) * pasoG); lo <= Math.min(180, lon1); lo += pasoG) { const x = P(lo, 0).x; if (x > 40 && x < W - 40) html += `<span class="av-coord" style="left:${x + 4}px;top:${Hh - 18}px">${grados(lo)}°${lo < 0 ? ' O' : lo > 0 ? ' E' : ''}</span>`; }
+  for (let la = Math.max(-80, Math.ceil(lat0 / pasoG) * pasoG); la <= Math.min(80, lat1); la += pasoG) { const y = P(0, la).y; if (y > 20 && y < Hh - 30) html += `<span class="av-coord" style="left:6px;top:${y - 16}px">${grados(la)}°${la < 0 ? ' S' : la > 0 ? ' N' : ''}</span>`; }
   // lugares agrupados en pantalla: lo que cae encima se junta
   const umbral = V.movil ? 22 : 30;
   const grupos = [];

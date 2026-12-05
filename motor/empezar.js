@@ -126,7 +126,8 @@
     const de = o.hilo ? { hilo: o.hilo } : { entrada: ent.id };
     // voces, paja e hilos
     let nv = maxId(p.voces, 'V'), np = maxId(p.paja, 'P'), nl = maxId(p.hilos, 'L');
-    lista(s.dicho).forEach(d => { const dice = limpia(d.texto || d.dice); if (dice && !p.voces.some(v => v.dice === dice && v.quien === limpia(d.quien))) p.voces.push(Object.assign({ id: 'V' + (++nv), quien: limpia(d.quien) || 'sin firma', dice, sobre: o.desde && /^H/.test(o.desde) ? o.desde : '' }, de, { fuente: d.fuente || null })); });
+    // una voz sin nombre («el autor del mensaje», «Autor anónimo…») va sin firma: quien vacío (fase 4, arreglo 3)
+    lista(s.dicho).forEach(d => { const dice = limpia(d.texto || d.dice), quien = S.quienDe(d.quien); if (dice && !p.voces.some(v => v.dice === dice && S.quienDe(v.quien) === quien)) p.voces.push(Object.assign({ id: 'V' + (++nv), quien, dice, sobre: o.desde && /^H/.test(o.desde) ? o.desde : '' }, de, { fuente: d.fuente || null })); });
     lista(s.paja).forEach(x => { if (p.modo === 'estudiar' && x.veredicto === 'dicho') return; p.paja.push(Object.assign({ id: 'P' + (++np), texto: x.texto, veredicto: x.veredicto, por: x.por || '' }, de)); }); // en estudio, lo dicho nunca es paja
     lista(s.hilos).forEach(q => { if (!p.hilos.some(h => S.parecido(h.pregunta, q) >= .7)) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: o.desde || ent.id, estado: 'abierto', resultado: null }); });
     // las piezas: una por nombre; los hechos dicen de cuáles hablan
@@ -214,36 +215,83 @@
   }
 
   // ---------- la nota del corrector: sale del estado de los hechos, nunca por su cuenta ----------
-  const ESTADO_FRASE = { confirmado: 'está confirmado', 'una fuente': 'lo da una sola fuente', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado un dato más nuevo' };
-  // nunca «confirmado» sin haber visto la cifra en su fuente (verificada: true): si no, está por comprobar
-  const fraseDe = h => h.verificada === false ? 'está por comprobar: no aparece en sus fuentes' : h.provisional && h.estado !== 'confirmado' && h.verificada !== true ? 'está por comprobar: cambia a menudo y no hay dos fuentes' : h.estado === 'confirmado' && h.verificada !== true ? 'está por comprobar' : (ESTADO_FRASE[h.estado] || 'está por comprobar');
-  // el dato de una serie oficial dice su periodo y su organismo: «3,314 % (noviembre de 2026, Banco de España)»
-  const conSerie = (h, dato, papel) => { const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (!s || !dato) return dato; const per = x.periodoDe(s, h.fecha); return `${dato} (${[per, papel, s.organismo].filter(Boolean).join(', ')})`; };
+  // Fase 4 (apartado C de la revisión de marca): frases de corrector, no de ficha. Del ejemplo del euríbor:
+  //   «Dos cifras no son así y el resto es opinión. El euríbor cerró noviembre de 2026 en el 3,314 % (Banco de España, confirmado), no en el 4 %.
+  //    Para una hipoteca de 150.000 € a 25 años, la cuota sube entre 89 y 103 euros al mes, no 300 €; eso lo da una sola fuente.»
+  // Lo que se dice de cada dato cuadra con su estado y con su recuento de fuentes (arreglo 3): nunca «una sola fuente» si tiene dos.
+  // Nunca «confirmado» sin haber visto la cifra en su fuente (verificada: true): si no, «por comprobar».
+  function estadoNota(h) {
+    const e = S.estadoNorm(h.estado), r = S.recuento(h.fuentes);
+    if (e === 'superado') return { marca: '', cola: 'ya lo ha superado un dato más nuevo' };
+    if (e === 'en disputa') return { marca: '', cola: 'está en disputa: las fuentes no coinciden' };
+    if (h.verificada === false) return { marca: '', cola: 'está por comprobar: no aparece en sus fuentes' };
+    if (h.provisional && e !== 'confirmado' && h.verificada !== true) return { marca: '', cola: 'está por comprobar: cambia a menudo y no hay dos fuentes' };
+    if (e === 'confirmado') return { marca: h.verificada === true ? 'confirmado' : 'por comprobar', cola: '' };
+    if (e === 'fuentes menores') return { marca: '', cola: 'eso solo lo dan fuentes menores' };
+    // sin confirmar: lo que se dice sale del recuento
+    return { marca: '', cola: !r.n ? 'eso no lo respalda ninguna fuente' : r.n === 1 ? 'eso lo da una sola fuente' : r.medios === 1 ? 'eso lo da un solo medio' : r.buenas === 1 ? 'eso solo lo respalda una fuente de referencia' : 'eso solo lo da una fuente menor' };
+  }
+  const fraseDe = h => { const x = estadoNota(h); return x.cola || x.marca; };
   const numES = n => String(n).replace('.', ',');
   const cifraES = c => c ? numES(c.valor) + (c.hasta != null ? '–' + numES(c.hasta) : '') + (c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : '') : '';
-  const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][n] || n} ${varios}`;
+  const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
+  const num = n => NUM[n] || String(n);
   // al juntar las partes de la nota, de la segunda en adelante van en minúscula; las siglas (INE, BCE) y los nombres propios se respetan:
   // solo se baja la primera palabra si es una palabra común de las que empiezan las partes
   const COMUNES = /^(una?|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|que|sin|cifras?|afirmaci[oó]n|afirmaciones|opini[oó]n|opiniones|petici[oó]n|peticiones|el|la|los|las|lo|y|ninguna?|todas?|varias?|algunas?)$/i;
   const aMinuscula = t => { const m = /^([A-ZÁÉÍÓÚÑ])([a-záéíóúñü]*)(?=[^A-Za-zÁÉÍÓÚÑáéíóúñü]|$)/.exec(t || ''); return m && COMUNES.test(m[1] + m[2]) ? m[1].toLowerCase() + t.slice(1) : t; };
   const junta = partes => { const ps = partes.map((x, i) => i ? aMinuscula(x) : x); return ps.length > 1 ? ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1] : (ps[0] || ''); };
+  const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
+  // quién lo da, para el paréntesis: el organismo de su serie, la fuente oficial o hasta dos medios de referencia
+  function quienDa(h) {
+    const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (s) return s.organismo;
+    const fs = lista(h.fuentes).filter(f => f && f.url), of = fs.find(f => f.tipo === 'oficial'); if (of) return of.medio || S.medioDe(of.url);
+    return [...new Map(fs.filter(f => f.tipo === 'referencia').map(f => [S.dominioDe(f.url), f.medio || S.medioDe(f.url)])).values()].slice(0, 2).join(' y ');
+  }
+  // el hecho dicho como frase: sin la atribución («, según…», «publicado por…»), que va entre paréntesis, y con «3,314 %» a la española
+  const fraseHecho = h => limpia(h.enunciado).split(/;\s/)[0].replace(/,?\s+(seg[uú]n|de acuerdo con|publicad[oa]s?(?: oficialmente)? por)\b.*$/i, '').replace(/[.:]+$/, '').replace(/(\d)%/g, '$1 %') || limpia(h.corto);
+  // la cifra que llegó mal, con su unidad («4 %», «300 €»), si es de la misma clase que la buena; y su preposición («no en el 4 %»)
+  const UNI = /^\s*(%|por ciento|€|euros?|puntos(?: básicos)?|pb)/i;
+  const claseUni = u => { const t = sinAcentos(u || ''); return /^(%|por ciento)/.test(t) ? '%' : /^(€|eur)/.test(t) ? '€' : /^(puntos|pb)/.test(t) ? 'pb' : t ? 'otra' : ''; };
+  function loQueLlego(a, h, frase) {
+    if (!h.cifra || !a || !a.texto) return '';
+    const buenas = [h.cifra.valor, h.cifra.hasta].filter(v => typeof v === 'number'), cu = claseUni(h.cifra.unidad);
+    const rx = /\d+(?:[.,]\d+)*/g; let m;
+    while ((m = rx.exec(a.texto))) {
+      const v = S.numero(m[0]); if (v === null || buenas.some(b => Math.abs(b - v) < 1e-9) || (Number.isInteger(v) && v >= 1900 && v <= 2100)) continue;
+      const u = UNI.exec(a.texto.slice(m.index + m[0].length)), cl = claseUni(u && u[1]);
+      if (cu && cu !== 'otra' && cl !== cu) continue;
+      const dato = numES(v) + (cl === '%' ? ' %' : cl === '€' ? ' €' : cl === 'pb' ? ' puntos' : '');
+      const i = frase.search(new RegExp('(^|\\D)' + numES(h.cifra.valor).replace(/[.,]/g, '[.,]') + '(\\D|$)'));
+      const prep = i >= 0 ? (/(?:^|\s)((?:en|a|de|hasta|desde|sobre) (?:el|la|los|las|un|una|unos)|al|del|un|una|unos|el|los)\s+$/i.exec(frase.slice(0, i + 1)) || [])[1] : '';
+      return 'no ' + (prep ? prep.toLowerCase() + ' ' : '') + dato;
+    }
+    return '';
+  }
+  // el dato bueno de una corrección, en una frase: «<el hecho> (<quién>, confirmado), no <lo que llegó>; <lo que falta>.»
+  function fraseDato(h, a, papel) {
+    const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)), frase = fraseHecho(h), en = estadoNota(h);
+    const per = s ? x.periodoDe(s, h.fecha) : '', perDicho = per && sinAcentos(frase).includes(sinAcentos(per));
+    const par = en.marca ? [perDicho ? '' : per, papel, quienDa(h), en.marca] : [perDicho ? '' : per, papel];
+    const p = par.filter(Boolean), no = a && (a.veredicto === 'no es así' || a.veredicto === 'a medias') ? loQueLlego(a, h, frase) : '';
+    return `${frase}${p.length ? ' (' + p.join(', ') + ')' : ''}${no ? ', ' + no : ''}${en.cola ? '; ' + en.cola : ''}.`;
+  }
   function nota(proyecto, idEntrada) {
     const e = lista(proyecto && proyecto.entradas).find(x => x.id === idEntrada) || lista(proyecto && proyecto.entradas).slice(-1)[0];
     if (!e) return { texto: '', hechos: [] };
     const afs = lista(e.afirmaciones).concat(e.premisa ? [e.premisa] : []);
     const por = v => afs.filter(a => a.veredicto === v);
-    const partes = [];
-    const pon = (n, uno, varios) => { if (n) partes.push(cuenta(n, uno, varios)); };
     const noEs = por('no es así'), aMedias = por('a medias'), dicho = por('dicho'), sinF = por('sin fuente'), esAsi = por('es así');
     const reenvio = sinF.filter(a => a.clase === 'relleno' || /pasad|compart|difund|reenv|avisad/i.test(a.texto));
-    pon(noEs.length, noEs[0] && /cifra|prediccion|predicción/.test(noEs[0].clase) ? 'una cifra que no es así' : 'una afirmación que no es así', noEs.every(a => /cifra|predicción/.test(a.clase)) ? 'cifras que no son así' : 'afirmaciones que no son así');
-    pon(aMedias.length, 'una que es así a medias', 'que son así a medias');
-    pon(esAsi.length, 'una que es así', 'que son así');
-    pon(dicho.length, 'una opinión', 'opiniones');
-    pon(sinF.length - reenvio.length, 'una sin fuente', 'sin fuente');
-    pon(reenvio.length, 'una petición de reenvío', 'peticiones de reenvío');
-    let texto = partes.length ? junta(partes) + '.' : '';
-    texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+    // el resumen: «Dos cifras no son así y el resto es opinión.»
+    const partes = [];
+    if (noEs.length) { const cif = noEs.every(a => /cifra|predicci[oó]n/.test(a.clase)); partes.push(noEs.length === 1 ? (cif ? 'una cifra no es así' : 'una afirmación no es así') : `${num(noEs.length)} ${cif ? 'cifras' : 'afirmaciones'} no son así`); }
+    if (aMedias.length) partes.push(aMedias.length === 1 ? 'una es así a medias' : `${num(aMedias.length)} son así a medias`);
+    if (esAsi.length) partes.push(esAsi.length === 1 ? 'una es así' : `${num(esAsi.length)} son así`);
+    const sinF2 = sinF.length - reenvio.length; if (sinF2) partes.push(sinF2 === 1 ? 'una no tiene fuente' : `${num(sinF2)} no tienen fuente`);
+    const op = dicho.length, re = reenvio.length;
+    if (op || re) partes.push(partes.length ? 'el resto ' + (op && re ? 'es opinión o pide reenviarlo' : op ? 'es opinión' : 'pide reenviarlo') : op && re ? 'es opinión o pide reenviarlo' : op ? (op === 1 ? 'es una opinión' : 'todo es opinión') : 'solo pide reenviarlo');
+    let texto = partes.length ? mayus(junta(partes)) + '.' : '';
     // el dato bueno: el hecho de cada corrección, con SU estado
     const hechos = [];
     // los datos de una serie con consulta fija que trajo esta entrada: el último publicado y el del periodo que cita la frase (11c)
@@ -252,20 +300,36 @@
     const conCitado = h => h.fija === 'ultimo' && fijos.some(x => x.fija === 'citado' && x.serie === h.serie);
     noEs.concat(aMedias).forEach(a => {
       const h = lista(proyecto.hechos).find(x => x.id === a.hecho); if (!h || hechos.some(x => x.id === h.id)) return;
-      hechos.push({ id: h.id, estado: h.estado });
-      hechos[hechos.length - 1].verificada = h.verificada === undefined ? null : h.verificada;
-      const dato = h.cifra ? conSerie(h, cifraES(h.cifra), conCitado(h) ? 'el último publicado' : '') : (h.corto || '');
-      texto += ` ${hechos.length > 1 ? 'Y el' : 'El'} dato bueno${dato ? ', ' + dato + ',' : ''} ${fraseDe(h)}.`;
+      hechos.push({ id: h.id, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada });
+      texto += ' ' + fraseDato(h, a, conCitado(h) ? 'el último publicado' : '');
     });
     // y, de la misma serie que un dato bueno, el otro periodo: cuál es cuál
     const series = new Set(hechos.map(x => (lista(proyecto.hechos).find(h => h.id === x.id) || {}).serie).filter(Boolean));
     const x = SER();
     fijos.filter(h => series.has(h.serie) && !hechos.some(y => y.id === h.id) && h.cifra).sort((a, b) => (a.fija === 'ultimo' ? -1 : 1) - (b.fija === 'ultimo' ? -1 : 1)).forEach(h => {
-      const s = x && x.POR_ID.get(h.serie), per = s ? x.periodoDe(s, h.fecha) : h.fecha, org = s ? s.organismo : '';
+      const s = x && x.POR_ID.get(h.serie), per = s ? x.periodoDe(s, h.fecha) : h.fecha, org = s ? s.organismo : '', en = estadoNota(h);
       hechos.push({ id: h.id, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada });
-      texto += h.fija === 'ultimo' ? ` El último publicado, ${cifraES(h.cifra)} (${[per, org].filter(Boolean).join(', ')}), ${fraseDe(h)}.` : ` El ${/trimestre/.test(per) ? 'del' : 'de'} ${per}, ${cifraES(h.cifra)}${org ? ' (' + org + ')' : ''}, ${fraseDe(h)}.`;
+      const par = (h.fija === 'ultimo' ? [per] : []).concat(en.marca ? [org, en.marca] : []).filter(Boolean), cola = en.cola ? '; ' + en.cola : '';
+      texto += h.fija === 'ultimo' ? ` El último publicado es el ${cifraES(h.cifra)}${par.length ? ' (' + par.join(', ') + ')' : ''}${cola}.` : ` El ${/trimestre/.test(per) ? 'del' : 'de'} ${per} fue el ${cifraES(h.cifra)}${par.length ? ' (' + par.join(', ') + ')' : ''}${cola}.`;
     });
     return { texto: texto.trim(), hechos };
+  }
+
+  // ---------- lo guardado antes de la fase 4: estados, voces y preguntas al día ----------
+  // «una fuente» pasa a «sin confirmar» (o a lo que digan sus fuentes); una voz sin nombre queda sin firma; cada hecho, con su pregunta si sale
+  function alDia(p) {
+    lista(p.hechos).forEach(h => {
+      if (h.estado !== 'superado' && h.estado !== 'en disputa') h.estado = S.estadoHecho(h);
+      if (h.pregunta === undefined) { const q = S.preguntaDe(h); if (q) h.pregunta = q; }
+    });
+    lista(p.voces).forEach(v => { v.quien = S.quienDe(v.quien); });
+    return p;
+  }
+  // las voces de un proyecto, contadas bien: «2 voces con nombre», «2 opiniones sin firma», «1 voz con nombre y 2 opiniones sin firma»
+  function cuentaVoces(p) {
+    const vs = lista(p && p.voces).filter(v => v && v.dice), con = vs.filter(v => S.quienDe(v.quien)).length, sin = vs.length - con;
+    const t = [con ? `${con} ${con === 1 ? 'voz con nombre' : 'voces con nombre'}` : '', sin ? `${sin} ${sin === 1 ? 'opinión sin firma' : 'opiniones sin firma'}` : ''].filter(Boolean);
+    return { conNombre: con, sinFirma: sin, texto: t.join(' y ') };
   }
 
   // ---------- la migración al núcleo 2 (contrato § 7) ----------
@@ -285,6 +349,7 @@
     ['para', 'forma'].forEach(k => { if (typeof p[k] !== 'string') p[k] = ''; });
     p.cerrado = !!p.cerrado; p.nucleo = 2;
     p.hechos.forEach(h => { if (!h.origen) h.origen = 'separar'; });
+    alDia(p);
     moverRelaciones(p);
     return p;
   }
@@ -310,7 +375,7 @@
     lista(t.notas).forEach(n => { const tx = limpia(n && (n.txt || n.texto)); if (tx) p.notas.push({ id: 'N' + (++nn), texto: tx, sobre: '', cuando: ahora }); });
     lista(t.caminos).forEach(c => { const q = limpia(c && c.q); if (q) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: '', estado: 'abierto', resultado: null }); });
     p.n = nh;
-    return p;
+    return alDia(p);
   }
   function deEscenario(t) {
     const ahora = new Date().toISOString();
@@ -337,6 +402,6 @@
     return p;
   }
 
-  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fraseDe, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona, junta, aMinuscula } };
+  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, alDia, cuentaVoces, nota, fraseDe, estadoNota, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona, junta, aMinuscula } };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).empezar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

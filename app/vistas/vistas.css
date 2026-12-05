@@ -32,13 +32,12 @@
 .av-tit{font:400 62px/1 var(--tit);letter-spacing:-.02em;grid-column:1}
 .av-sub{grid-column:1/-1;font:400 12.5px/1.55 var(--dato);color:var(--sala-gris);max-width:60em}
 .av-sub b{color:var(--sala-tinta);font-weight:600}
+.av-sub .av-uso{display:block;font:400 16.5px/1.45 var(--leer);color:var(--sala-gris);margin-top:6px}
 .av-herr{grid-column:2;grid-row:1;display:flex;align-items:center;gap:20px;font:500 14px var(--ui);color:var(--sala-tinta);justify-self:end;padding-bottom:8px}
 .av-herr button{border-bottom:1px solid var(--sala-gris);padding-bottom:1px;white-space:nowrap;line-height:1.2}
 .av-herr button:hover{border-color:var(--sala-tinta)}
 .av-herr button[hidden]{display:none}
-.av-herr .av-z{border:0;width:28px;height:28px;display:inline-grid;place-items:center;border:1px solid var(--sala-filete);padding:0}
-.av-herr .av-z:hover{border-color:var(--sala-gris)}
-.av-herr .av-z .sg{width:12px;height:12px}
+/* acercar y alejar, con palabras, como «Ver todo» y «Ampliar» (sin cuadrados de librería) */
 
 /* ---------- el lienzo: donde se toca ---------- */
 .av-lienzo{position:relative;overflow:hidden;margin:0 auto;max-width:1600px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0}
@@ -126,6 +125,7 @@
 .av-ficha .fn{font:400 21px/1.25 var(--leer);color:var(--sala-tinta)}
 .av-ficha .fe{font:400 16px/1.5 var(--leer);color:#D9D3C8;margin-top:12px}
 .av-ficha .fs{margin-top:16px;padding-top:12px;border-top:1px solid var(--sala-filete);font:400 12px/1.5 var(--dato);color:var(--sala-gris)}
+.av-ficha .fg{margin-top:14px;font:400 15px/1.45 var(--leer);color:var(--sala-gris)}
 .av-ficha h3{font:600 12px var(--dato);color:var(--sala-tinta);margin:22px 0 6px}
 .av-ficha .ff li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--sala-filete);font:400 12px/1.4 var(--dato);color:var(--sala-tinta)}
 .av-ficha .ff li span{color:var(--sala-gris);white-space:nowrap}
