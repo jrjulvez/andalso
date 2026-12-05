@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Articular · B · El corte</title>
+<style>
+@font-face{font-family:'Instrument Sans';src:url('../../../fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../../fonts/newsreader.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../../fonts/newsreader-italic.woff2') format('woff2');font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url('../../../fonts/spline-sans-mono.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Gloock';src:url('../../../fonts/gloock.woff2') format('woff2');font-display:swap}
+:root{
+  --noche:#0B0D12;--hueso:#F2EEE6;--gris:#8A8F99;--gris2:#5A5F69;--linea:#232733;
+  --ambar:#F2B544;--coral:#F07A5A;--celeste:#6FC3E8;--salvia:#8FD1A0;--lila:#B79CF2;--arena:#E8D3A0;
+  --ui:'Instrument Sans',system-ui,sans-serif;--leer:'Newsreader',Georgia,serif;--mono:'Spline Sans Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--noche);color:var(--hueso);font-family:var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+/* cabecera */
+#cab{position:fixed;left:0;right:0;top:0;height:60px;display:flex;align-items:center;gap:28px;padding:0 24px;z-index:20;background:var(--noche)}
+.logo{font-family:'Gloock',serif;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.logo i{display:inline-block;width:1.5px;height:20px;background:var(--salvia)}
+.logo em{font-family:var(--leer);font-style:italic;font-size:21px}
+#lema{font-size:13px;color:var(--gris);white-space:nowrap}
+#casos{display:flex;gap:18px;align-items:baseline;margin-left:auto;font-size:13.5px}
+#casos .et{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2)}
+#casos button{color:var(--gris);padding:4px 0;border-bottom:1.5px solid transparent;white-space:nowrap}
+#casos button.on{color:var(--hueso);border-color:var(--salvia)}
+#tu{font-size:12.5px;color:var(--gris);text-align:right;line-height:1.35;white-space:nowrap;border-left:1px solid var(--linea);padding-left:18px}
+#tu b{color:var(--salvia);font-weight:600}
+/* escenario */
+#esc{position:fixed;inset:0;touch-action:none}
+#lin{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#capa{position:absolute;inset:0;pointer-events:none}
+.n{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;will-change:transform;--c:var(--ambar)}
+.n .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 16%,transparent),0 0 22px color-mix(in srgb,var(--c) 55%,transparent);color:var(--c)}
+.n .lab{position:absolute;width:max-content;max-width:200px;line-height:1.18}
+.n .lab b{display:block;font-weight:600;font-size:15px;letter-spacing:-.005em}
+.n .lab small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gris);margin-top:3px;letter-spacing:.02em}
+.n.l-r .lab{left:16px;top:-10px}
+.n.l-l .lab{right:16px;top:-10px;text-align:right}
+.n.l-t .lab{bottom:15px;left:0;transform:translateX(-50%);text-align:center}
+.n.l-b .lab{top:15px;left:0;transform:translateX(-50%);text-align:center}
+.n.dudoso .dot{background:transparent;border:1.5px dashed var(--c);box-shadow:none}
+.n.dudoso .lab b{color:#C9C5BD;font-weight:500;font-style:normal}
+.n.dudoso .lab small{color:var(--coral)}
+.n.tu{--c:var(--salvia)}
+.n.nota{--c:var(--salvia)}
+.n.nota .dot{border-radius:0;transform:rotate(45deg) scale(.75)}
+.n.nota .lab b{font-family:var(--leer);font-style:italic;font-weight:400;font-size:16px;color:var(--salvia)}
+.n.visto .dot{outline:1px solid color-mix(in srgb,var(--c) 60%,transparent);outline-offset:6px}
+.n.sel .dot{outline:1.5px solid var(--hueso);outline-offset:6px}
+.n.nace .dot{animation:brota .75s cubic-bezier(.2,.9,.3,1.35) both}
+.n.nace .dot::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1.5px solid currentColor;animation:onda 1.5s ease-out both}
+.n.nace .lab{animation:sube .7s .18s both}
+@keyframes brota{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@keyframes sube{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+.n.apaga{opacity:.18}
+.n.prueba .lab b{color:transparent;background:repeating-linear-gradient(90deg,#2A2E38 0 10px,transparent 10px 13px);border-radius:2px}
+/* el centro */
+.n.c{cursor:default}
+.n.c .bloque{position:absolute;left:0;top:0;width:520px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%;text-align:left}
+.bloque .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.bloque h1{font-weight:620;font-size:34px;line-height:1.06;letter-spacing:-.022em;margin:8px 0 14px;text-wrap:balance}
+.bloque h1 .cur{display:inline-block;width:2px;height:.9em;background:var(--salvia);margin-left:3px;vertical-align:-2px;animation:parpa 1s steps(2) infinite}
+@keyframes parpa{50%{opacity:0}}
+.ver{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--linea);padding-top:12px}
+.sello{flex:none;width:38px;height:38px}
+.ver .v{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--salvia);font-weight:600}
+.ver .lin{font-size:13.5px;color:var(--hueso);margin-top:3px}
+.ver .qui{font-size:12.5px;color:var(--gris);margin-top:4px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--linea);padding-top:12px}
+.dos h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;margin-bottom:5px}
+.dos p{font-size:13.5px;line-height:1.4;color:#D9D5CD}
+.dos .s h4{color:var(--salvia)}
+.dos .no{border-left:1.5px dashed #4A4F5A;padding-left:14px}
+.dos .no h4{color:var(--coral)}
+.fu{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--gris);text-decoration:none;border-bottom:1px solid #333845}
+.fu:hover{color:var(--hueso)}
+.n.c.compacto .bloque{width:250px}
+.n.c.compacto .bloque h1{font-size:19px;margin:4px 0 6px}
+.n.c.compacto .ver,.n.c.compacto .dos,.n.c.compacto .fu{display:none}
+.n.c.compacto .k{font-size:9.5px}
+.n.c.compacto .bloque::after{content:'';position:absolute;left:-14px;top:4px;bottom:4px;width:2px;background:var(--hueso)}
+.n.c .pin{display:none}
+.n.c.enmapa .bloque{display:none}
+.n.c.enmapa .pin{display:block}
+.n.c.enmapa .pin .dot{--c:#F2EEE6;background:#F2EEE6;width:18px;height:18px;left:-9px;top:-9px;box-shadow:0 0 0 7px rgba(242,238,230,.12),0 0 30px rgba(242,238,230,.6)}
+.n.c.enmapa .pin .lab{left:18px;top:-12px;max-width:250px;white-space:normal!important}
+.n.c.enmapa .pin .lab b{font-size:16px}
+body.v-tiempo .n .lab,body.v-mapa .n .lab{max-width:none;white-space:nowrap}
+body.v-tiempo .ln{opacity:.4}
+body.v-tiempo .n .lab small{display:none}
+body.v-tiempo .n .lab b{font-size:14px}
+body.v-tiempo .n .lab{top:-9px}
+.v-ideas .n .lab{max-width:180px}
+#sello{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(980px,calc(100% - 48px));z-index:12;pointer-events:auto}
+#sello .bloque{position:static;transform:none;width:auto;display:grid;grid-template-columns:1.1fr 1fr;column-gap:36px;align-items:end}
+#sello .bloque .k{grid-column:1/3}
+#sello h1{font-size:30px;margin:6px 0 0}
+#sello .ver,#sello .dos{border-top:0;padding-top:0;border-left:1px solid var(--linea);padding-left:22px}
+#sello .dos{grid-template-columns:1fr 1fr}
+#sello .fu{grid-column:2}
+#sello{transition:none}
+.n.c .pin .lab{display:none}
+#sello.plegado .k,#sello.plegado .fu{display:none}
+#sello.plegado h1{font-size:21px;margin:0}
+#sello.plegado .bloque{align-items:center}
+#sello.plegado .sello{width:26px;height:26px}
+#sello.plegado .qui,#sello.plegado .dos p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#sello.plegado .dos h4{margin-bottom:2px}
+@media (max-width:759px){#sello{top:108px;left:16px;right:16px;width:auto;transform:none}#sello .bloque{display:block}#sello h1{font-size:22px;margin:4px 0 8px}#sello .ver,#sello .dos{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:8px}#sello .qui,#sello .fu,#sello .dos p{font-size:12px}#sello .dos{grid-template-columns:1fr 1fr;gap:12px}#sello .dos .no{border-top:0;border-left:1.5px dashed #4A4F5A;padding:0 0 0 10px}}
+body.v-llaves #lns{opacity:.5}
+body.v-llaves .n.c .pin .lab b{font-size:22px;line-height:1.1}
+body.v-llaves .n.c .pin .lab{max-width:210px!important;white-space:normal!important}
+#sello{transition:opacity .4s}
+/* anillos y extras */
+svg text{font-family:var(--mono)}
+.anillo{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.rel{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+/* barra de abajo */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:0 24px 18px;pointer-events:none}
+#dock>*{pointer-events:auto}
+#vistas{display:flex;align-items:baseline;gap:20px;font-size:13.5px;margin-bottom:12px;min-height:22px}
+#vistas .et{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+#vistas button{color:var(--gris);border-bottom:1.5px solid transparent;padding:2px 0}
+#vistas button.on{color:var(--hueso);border-color:var(--hueso)}
+#vistas .der{margin-left:auto;display:flex;gap:20px;align-items:baseline}
+#vistas .der button.on{border-color:var(--coral)}
+#cuenta{font-family:var(--mono);font-size:11px;color:var(--gris)}
+#cuenta b{color:var(--salvia);font-weight:600}
+#vistas.oculto .vs{opacity:.0;pointer-events:none}
+#pista{font-size:12.5px;color:var(--gris)}
+#ops{display:flex;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:rgba(11,13,18,.88);backdrop-filter:blur(8px)}
+#ops .et{flex:none;width:150px;padding:12px 16px 12px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);line-height:1.45}
+#ops .et b{color:var(--salvia);font-weight:600}
+.op{flex:1;text-align:left;padding:12px 18px;border-left:1px solid var(--linea);transition:background .2s}
+.op:hover{background:#12151C}
+.op .t{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--salvia);margin-bottom:5px}
+.op .q{display:block;font-size:14.5px;line-height:1.25;font-weight:550}
+.op.hecha{opacity:.42}
+.op.hecha .t::after{content:' · ya en tu esquema';color:var(--gris)}
+/* ficha */
+#ficha{position:fixed;right:20px;top:78px;width:350px;max-height:calc(100% - 240px);overflow:auto;z-index:25;background:rgba(20,23,31,.82);backdrop-filter:blur(16px) saturate(1.2);border:1px solid #2A2F3B;border-radius:14px;padding:20px 22px 18px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.28s}
+#ficha.on{opacity:1;transform:none;pointer-events:auto}
+#ficha .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+#ficha h3{font-size:21px;font-weight:620;letter-spacing:-.015em;line-height:1.12;margin:7px 0 4px}
+#ficha .a{font-family:var(--mono);font-size:11px;color:var(--gris)}
+#ficha p{font-family:var(--leer);font-size:16.5px;line-height:1.48;color:#E6E2DA;margin:12px 0}
+#ficha .duda{font-family:var(--mono);font-size:10.5px;color:var(--coral);letter-spacing:.06em;border-left:1.5px dashed var(--coral);padding-left:9px;margin:10px 0}
+#ficha .fuente{display:block;font-size:12.5px;color:var(--gris);text-decoration:none;border-top:1px solid #2A2F3B;padding-top:10px}
+#ficha .fuente span{color:var(--hueso);border-bottom:1px solid #444a57}
+#ficha .acc{display:flex;gap:18px;margin-top:14px;font-size:13px}
+#ficha .acc button{color:var(--salvia);border-bottom:1px solid rgba(143,209,160,.35);padding-bottom:1px}
+#ficha .x{position:absolute;right:14px;top:12px;color:var(--gris);font-size:18px;line-height:1}
+#ficha .rels{margin-top:12px;font-size:12.5px;color:var(--gris);line-height:1.5}
+#ficha .rels b{color:var(--hueso);font-weight:550}
+/* reflexiona */
+#refl{position:fixed;left:20px;top:78px;width:330px;z-index:24;background:rgba(20,23,31,.86);backdrop-filter:blur(16px);border:1px solid #2A2F3B;border-radius:14px;padding:18px 20px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.28s;max-height:calc(100% - 240px);overflow:auto}
+#refl.on{opacity:1;transform:none;pointer-events:auto}
+#refl h5{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 6px}
+#refl h5:first-child{margin-top:0}
+#refl p{font-family:var(--leer);font-size:15px;line-height:1.42;color:#E6E2DA;margin-bottom:7px;cursor:pointer}
+#refl p:hover{color:#fff}
+/* aviso y nota */
+#aviso{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:30;font-size:13px;background:#1A1E27;border:1px solid #2F3542;padding:8px 14px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none}
+#aviso.on{opacity:1}
+#tipos{position:fixed;z-index:31;background:#1A1E27;border:1px solid #2F3542;border-radius:10px;padding:6px 0;display:none;font-size:13.5px}
+#tipos button{display:block;width:100%;text-align:left;padding:6px 16px}
+#tipos button:hover{background:#232836}
+#notain{position:fixed;z-index:31;display:none;background:transparent;border:0;border-bottom:1.5px solid var(--salvia);color:var(--salvia);font-family:var(--leer);font-style:italic;font-size:16px;outline:none;width:220px;padding:3px 0}
+/* movil */
+@media (max-width:759px){
+  #cab{height:auto;flex-wrap:wrap;gap:0;padding:10px 16px 0}
+  #lema{display:none}
+  #tu{margin-left:auto;font-size:11px;border:0;padding:0}
+  #tu .largo{display:none}
+  #casos{order:3;width:100%;margin:10px -16px 0;padding:0 16px 8px;overflow-x:auto;gap:16px;scrollbar-width:none;border-bottom:1px solid var(--linea)}
+  #casos::-webkit-scrollbar{display:none}
+  #dock{padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--noche);border-top:1px solid var(--linea)}
+  #ops{background:none}
+  #vistas{padding:0 16px;gap:14px;font-size:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-bottom:8px}
+  #vistas .der{gap:14px}
+  #vistas #cuenta{display:none}
+  #ops{overflow-x:auto;scrollbar-width:none}
+  #ops::-webkit-scrollbar{display:none}
+  #ops .et{display:none}
+  .op{flex:0 0 232px;padding:10px 14px}
+  .op:first-of-type{border-left:0}
+  .op .q{font-size:13.5px}
+  #ficha{left:10px;right:10px;width:auto;top:auto;bottom:150px;max-height:52%;transform:translateY(10px)}
+  #refl{left:10px;right:10px;width:auto;top:auto;bottom:150px;max-height:52%}
+  .n .lab{max-width:150px}
+  .n .lab b{font-size:13.5px}
+  .n .lab small{font-size:9.5px}
+  .n.c .bloque{width:340px}
+  .bloque h1{font-size:25px}
+  .dos{grid-template-columns:1fr;gap:10px}
+  .dos .no{border-left:0;border-top:1.5px dashed #4A4F5A;padding:10px 0 0}
+  #pista{display:none}
+}
+</style>
+</head>
+<body>
+<header id="cab">
+  <div class="logo">and<i></i><em>also</em></div>
+  <div id="lema">Trae algo que te interese y míralo crecer.</div>
+  <nav id="casos"><span class="et">Trae</span></nav>
+  <div id="tu"></div>
+</header>
+<div id="esc">
+  <svg id="lin"><g id="tierra"></g><g id="ext"></g><g id="lns"></g><g id="ext2"></g></svg>
+  <div id="capa"></div>
+</div>
+<div id="dock">
+  <div id="vistas" class="oculto"></div>
+  <div id="ops"></div>
+</div>
+<aside id="sello"></aside><aside id="ficha"></aside>
+<aside id="refl"></aside>
+<div id="aviso"></div>
+<div id="tipos"></div>
+<input id="notain" placeholder="Tu nota y Enter">
+<script>
+/* Datos comprobados con búsqueda web el 05-12-2026. Cada pieza lleva su fuente. dudoso:true = no se sabe o leyenda. */
+const TU = {
+  quien: '2.º de Bachillerato · Madrid',
+  estudias: 'Historia de España, Griego II e Historia de la Filosofía',
+  temas: ['La Reconquista', 'Los Reyes Católicos'],
+  bolsillo: '«Ágora» (Amenábar, 2009)'
+};
+
+const ROLES = {
+  /* la gramática común: cinco anillos que valen para cualquier cosa; cada caso los nombra a su manera */
+  r1: { c: '#F2B544' }, r2: { c: '#F07A5A' }, r3: { c: '#6FC3E8' }, r4: { c: '#8A8F99' }, r5: { c: '#B79CF2' }, tu: { c: '#8FD1A0' }
+};
+
+const CASOS = {
+cons: {
+  tipo: 'Un hecho histórico', corto: 'Un hecho', titulo: 'La caída de Constantinopla',
+  entrada: 'Constantinopla cayó el 29 de mayo de 1453',
+  centro: {
+    forma: 'hecho', veredicto: 'Es así',
+    linea: 'martes 29 de mayo de 1453 · calendario juliano, el de la época',
+    quien: 'Lo cuentan testigos de los dos bandos; nadie discute la fecha.',
+    d: 'Tras un asedio que empezó el 6 de abril, el ejército otomano de Mehmed II entró en la ciudad el 29 de mayo de 1453. Con ella acabó el Imperio romano de Oriente.',
+    f: 'https://www.britannica.com/event/Fall-of-Constantinople-1453', fn: 'Britannica · Fall of Constantinople',
+    y: 1453.41, geo: [28.98, 41.01]
+  },
+  anillos: { r1: 'Lo explica', r2: 'Lo que provocó', r3: 'Quién dice qué', r4: 'Lo que no se sabe', r5: 'Lo que vino después' },
+  nodos: [
+    { id: 'e1', rol: 'r1', n: 'Una ciudad casi sin imperio', a: '1453', y: 1453, geo: [28.98, 41.01],
+      d: 'En 1453 al Imperio bizantino le quedaban la ciudad y poco más. Jorge Sfrantzes hizo el recuento por orden del emperador: menos de 5.000 griegos capaces de empuñar un arma y unos 200 extranjeros.',
+      f: 'https://www.deremilitari.org/RESOURCES/SOURCES/constantinople2.htm', fn: 'De Re Militari · Sfrantzes, el asedio' },
+    { id: 'e2', rol: 'r1', n: 'Los cañones de Orbán', a: 'enero 1453', y: 1453.02, geo: [25.59, 45.65],
+      d: 'Orbán, fundidor de Brassó (hoy Brașov), en el reino de Hungría, ofreció primero sus cañones a Constantino XI, que no pudo pagarlos. Mehmed II sí: en enero de 1453 probó en Edirne una bombarda gigante. Las murallas, que aguantaban desde hacía mil años, no estaban hechas para la pólvora.',
+      f: 'https://en.wikipedia.org/wiki/Orban', fn: 'Wikipedia · Orban' },
+    { id: 'e3', rol: 'r1', n: 'Barcos por tierra', a: '22 abr 1453', y: 1453.3, geo: [28.97, 41.04],
+      d: 'Una cadena cerraba el Cuerno de Oro, el puerto. Los otomanos la rodearon arrastrando barcos sobre troncos engrasados por la colina de Gálata y los botaron dentro. Desde entonces los defensores tuvieron que vigilar también las murallas del puerto.',
+      f: 'https://en.wikipedia.org/wiki/Golden_Horn', fn: 'Wikipedia · Golden Horn' },
+    { id: 'p1', rol: 'r2', n: 'Fin del Imperio romano de Oriente', a: '330 – 1453', y: 1453.41,
+      d: 'Con la ciudad cayó el último resto del Imperio romano, el que Constantino había refundado en el 330. Mehmed II se presentó como su heredero.',
+      f: 'https://www.britannica.com/event/Fall-of-Constantinople-1453', fn: 'Britannica · Fall of Constantinople' },
+    { id: 'p2', rol: 'r2', n: 'Una nueva capital', a: '1453 – 1923', y: 1453.5, geo: [26.56, 41.68],
+      d: 'Mehmed II trasladó a la ciudad la capital otomana, que estaba en Edirne (Adrianópolis). Lo siguió siendo hasta 1923.',
+      f: 'https://www.britannica.com/event/Fall-of-Constantinople-1453', fn: 'Britannica · Fall of Constantinople' },
+    { id: 'p3', rol: 'r2', n: 'Santa Sofía, mezquita', a: 'junio 1453', y: 1453.42, geo: [28.98, 41.0],
+      d: 'La gran iglesia de Justiniano se convirtió en mezquita a los pocos días de la conquista. Fue museo de 1934 a 2020 y hoy vuelve a ser mezquita.',
+      f: 'https://www.britannica.com/topic/Hagia-Sophia', fn: 'Britannica · Hagia Sophia' },
+    { id: 'p4', rol: 'r2', n: 'A quién le tocó: la gente de la ciudad', a: '29 may 1453', y: 1453.415,
+      d: 'Hubo saqueo, y los cronistas hablan de miles de muertos y de cautivos vendidos como esclavos. Las cifras exactas no se conocen.',
+      f: 'https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/', fn: 'World History Encyclopedia · 1453' },
+    { id: 'v1', rol: 'r3', n: 'Sfrantzes', a: 'testigo griego', y: 1477, geo: [28.98, 41.01],
+      d: 'Cortesano y amigo del emperador. Escribió años después una crónica breve; de él sale la cifra de defensores. Es de los pocos relatos de dentro.',
+      f: 'https://www.deremilitari.org/RESOURCES/SOURCES/constantinople2.htm', fn: 'De Re Militari · Sfrantzes' },
+    { id: 'v2', rol: 'r3', n: 'Nicolò Barbaro', a: 'testigo veneciano', y: 1453.45, geo: [12.33, 45.44],
+      d: 'Médico de las galeras venecianas. Llevó un diario del asedio día a día. Escribe como veneciano y carga contra los genoveses.',
+      f: 'https://en.wikipedia.org/wiki/Nicol%C3%B2_Barbaro', fn: 'Wikipedia · Nicolò Barbaro' },
+    { id: 'v3', rol: 'r3', n: 'Critóbulo de Imbros', a: 'cronista del sultán', y: 1467, geo: [25.85, 40.17],
+      d: 'Griego que entró al servicio de Mehmed II y le dedicó su historia. Cuenta lo mismo desde el lado del vencedor.',
+      f: 'https://en.wikipedia.org/wiki/Michael_Critobulus', fn: 'Wikipedia · Michael Critobulus' },
+    { id: 'n1', rol: 'r4', dudoso: true, n: 'Cómo murió el último emperador', a: 'no se sabe', y: 1453.416,
+      d: 'Constantino XI murió en la defensa, pero no hay un testimonio fiable de cómo, y su cuerpo nunca se identificó con seguridad. Lo demás son relatos posteriores y leyendas, como la del «emperador de mármol» que volverá.',
+      f: 'https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos', fn: 'Wikipedia · Constantine XI' },
+    { id: 'n2', rol: 'r4', dudoso: true, n: 'Cuántos atacaban', a: 'no se sabe', y: 1453.2,
+      d: 'Los cronistas dan cifras de hasta 200.000 hombres; los cálculos modernos prefieren entre 60.000 y 80.000. No hay una lista fiable de ninguno de los dos ejércitos.',
+      f: 'https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/', fn: 'World History Encyclopedia · 1453' },
+    { id: 'n3', rol: 'r4', dudoso: true, n: 'La puerta que quedó abierta', a: 'leyenda', y: 1453.417,
+      d: 'El cronista Ducas cuenta que una poterna, la Kerkoporta, quedó abierta y que por ahí entraron los primeros otomanos. Muchos historiadores lo dudan.',
+      f: 'https://en.wikipedia.org/wiki/Fall_of_Constantinople', fn: 'Wikipedia · Fall of Constantinople' },
+    { id: 'd1', rol: 'r5', n: 'Libros griegos hacia Italia', a: '1468', y: 1468, geo: [12.33, 45.44],
+      d: 'El cardenal Besarión, griego, donó su biblioteca a Venecia en 1468: cientos de manuscritos griegos, origen de la Biblioteca Marciana. Ojo: muchos sabios griegos ya estaban en Italia antes de 1453.',
+      f: 'https://bibliotecanazionalemarciana.cultura.gov.it/en/library/history/cardinal-bessarion/', fn: 'Biblioteca Marciana · Bessarion' },
+    { id: 'd2', rol: 'r5', n: '«El fin de la Edad Media»', a: 'convención', y: 1500,
+      d: 'Muchos manuales usan 1453 para cerrar la Edad Media. Es una convención de los historiadores, no algo que se viviera así en 1453.',
+      f: 'https://www.britannica.com/event/Fall-of-Constantinople-1453', fn: 'Britannica · Fall of Constantinople' }
+  ],
+  enlaces: [['e2', 'e1', 'explica'], ['e3', 'e1', 'explica'], ['v1', 'e1', 'ejemplo'], ['v2', 'v1', 'contradice', 'Barbaro y Sfrantzes no dan las mismas cifras'], ['p1', 'd2', 'consecuencia'], ['p2', 'p3', 'amplia']],
+  opciones: [
+    { id: 'o1', tag: 'España', q: '¿Hubo españoles en la muralla?',
+      nodos: [
+        { id: 's1', rol: 'tu', n: 'Los catalanes de la muralla', a: '1453', y: 1453.35, geo: [28.95, 41.0],
+          d: 'La colonia catalana de la ciudad, con su cónsul Pere Julià al frente, defendió un tramo de la muralla junto al mar de Mármara. Se sabe poco más de ellos.',
+          f: 'https://revistas.iea.es/index.php/ARG/article/view/1744/1740', fn: 'Revista del IEA · Alfonso V y Bizancio' },
+        { id: 's2', rol: 'tu', n: 'Las galeras que no llegaron', a: 'principios de 1453', y: 1453.05, geo: [14.27, 40.85],
+          d: 'Alfonso V de Aragón, también rey de Nápoles, mandó armar diez galeras a principios de 1453 para socorrer la ciudad. No tuvieron ningún efecto.',
+          f: 'https://revistas.iea.es/index.php/ARG/article/view/1744/1740', fn: 'Revista del IEA · Alfonso V y Bizancio' },
+        { id: 's3', rol: 'tu', n: 'Lepanto', a: '7 oct 1571', y: 1571, geo: [21.1, 38.25],
+          d: '118 años después, la Liga Santa (la Monarquía Hispánica, Venecia y el Papado) derrotó a la flota otomana en Lepanto. Cervantes perdió allí el uso de la mano izquierda.',
+          f: 'https://www.britannica.com/event/Battle-of-Lepanto-1571', fn: 'Britannica · Battle of Lepanto' }
+      ],
+      enlaces: [['s1', 'e1', 'amplia', 'los pocos defensores incluían catalanes'], ['s2', 'e1', 'explica', 'la ayuda de fuera no llegó'], ['p2', 's3', 'consecuencia', 'el poder otomano llega al Mediterráneo occidental']] },
+    { id: 'o2', tag: 'Tu tema · Los Reyes Católicos', q: 'Se cruza con tu tema: ¿qué pasa en 1492?',
+      nodos: [
+        { id: 'k1', rol: 'tu', n: 'Granada', a: '2 ene 1492', y: 1492, geo: [-3.6, 37.18],
+          d: 'Treinta y nueve años después, los Reyes Católicos toman Granada. En los dos extremos del Mediterráneo cae una ciudad y se mueve una frontera religiosa.',
+          f: 'https://www.britannica.com/place/Granada-Spain', fn: 'Britannica · Granada' },
+        { id: 'k2', rol: 'tu', n: 'La expulsión de los judíos', a: '31 mar 1492', y: 1492.2, geo: [-3.7, 40.42],
+          d: 'El decreto del 31 de marzo de 1492 obliga a los judíos de Castilla y Aragón a convertirse o a marcharse antes de agosto.',
+          f: 'https://en.wikipedia.org/wiki/Alhambra_Decree', fn: 'Wikipedia · Alhambra Decree' },
+        { id: 'k3', rol: 'tu', n: 'Sefardíes en Estambul', a: 'desde 1492', y: 1493, geo: [22.94, 40.64],
+          d: 'Muchos expulsados se instalaron en el Imperio otomano, sobre todo en Estambul y Salónica, con el permiso de Bayezid II. El judeoespañol se habló allí durante siglos.',
+          f: 'https://en.wikipedia.org/wiki/History_of_the_Jews_in_the_Ottoman_Empire', fn: 'Wikipedia · Jews in the Ottoman Empire' }
+      ],
+      enlaces: [['k1', 'c', 'amplia', 'la otra punta del Mediterráneo'], ['k2', 'k3', 'consecuencia'], ['p2', 'k3', 'explica', 'la nueva capital acoge a los expulsados']] },
+    { id: 'o3', tag: 'Tu examen · Historia', q: '¿Por qué 1453 cierra la Edad Media… o no?',
+      nodos: [
+        { id: 'x1', rol: 'tu', n: '1453, la fecha de muchos manuales', a: 'convención', y: 1453.6,
+          d: 'Es la fecha que usan muchos libros para cerrar la Edad Media: cae el último imperio romano.',
+          f: 'https://www.britannica.com/event/Fall-of-Constantinople-1453', fn: 'Britannica · Fall of Constantinople' },
+        { id: 'x2', rol: 'tu', n: '1492, la otra fecha', a: 'convención', y: 1492.8,
+          d: 'Otros, sobre todo en España, prefieren 1492, con la llegada de Colón a América. Las dos son fronteras que ponen los historiadores mirando atrás.',
+          f: 'https://www.britannica.com/event/Middle-Ages', fn: 'Britannica · Middle Ages' }
+      ],
+      enlaces: [['x1', 'd2', 'amplia'], ['x2', 'x1', 'contradice', 'dos maneras de poner la frontera']] },
+    { id: 'o4', tag: 'Lo que no has abierto', q: '¿De verdad la pólvora tumbó las murallas?',
+      nodos: [
+        { id: 'g1', rol: 'tu', n: 'Lo que caía de día se tapaba de noche', a: 'abr–may 1453', y: 1453.25,
+          d: 'Más que una sola bombarda, lo decisivo fue el bombardeo continuo de decenas de piezas durante semanas. Los defensores tapaban de noche con tierra y madera lo que caía de día.',
+          f: 'https://historynet.com/the-guns-of-constantinople/', fn: 'HistoryNet · The Guns of Constantinople' },
+        { id: 'g2', rol: 'tu', n: 'Giustiniani, herido', a: '29 may 1453', y: 1453.414,
+          d: 'Giovanni Giustiniani, el genovés que dirigía la defensa de tierra, cayó herido en el asalto final y se retiró. Su salida desmoralizó a los defensores.',
+          f: 'https://en.wikipedia.org/wiki/Giovanni_Giustiniani', fn: 'Wikipedia · Giovanni Giustiniani' }
+      ],
+      enlaces: [['e2', 'g1', 'amplia'], ['g2', 'c', 'explica', 'el último empujón'], ['v2', 'g2', 'ejemplo', 'Barbaro culpa a los genoveses']] }
+  ],
+  vistas: ['ideas', 'tiempo', 'causa', 'mapa'],
+  reflexiona: {
+    escapa: ['No has unido «Las galeras que no llegaron» con «Una ciudad casi sin imperio»: la soledad de la ciudad explica media caída.', 'Todavía no has abierto «Barcos por tierra».'],
+    contradice: [['v2', 'v1', 'Barbaro y Sfrantzes no cuentan lo mismo: cada testigo defiende a los suyos.']],
+    nosabe: ['n1', 'n2', 'n3']
+  }
+},
+
+alej: {
+  tipo: 'Una pregunta de historia', corto: 'Una pregunta', titulo: 'La Biblioteca de Alejandría',
+  entrada: '¿Por qué se perdió la Biblioteca de Alejandría?',
+  centro: {
+    forma: 'pregunta',
+    sabe: 'No hubo un único gran incendio: se fue apagando durante siglos, entre falta de dinero, guerras e incendios parciales.',
+    nosabe: 'Cuántos rollos tuvo, dónde estaba exactamente y cuándo dejó de existir.',
+    d: 'La fundaron los primeros Ptolomeos a comienzos del siglo III a. C. La mayoría de los historiadores ve hoy un declive largo, no una catástrofe.',
+    f: 'https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria', fn: 'Britannica · The fate of the Library',
+    y: -280, geo: [29.92, 31.2]
+  },
+  anillos: { r1: 'Los hechos que la sostienen', r2: 'Las posturas', r3: 'De qué depende', r4: 'Lo que sigue abierto', r5: 'Lo que vino después' },
+  nodos: [
+    { id: 'h1', rol: 'r1', n: 'Los libros de los barcos', a: 's. III a. C.', y: -240, geo: [29.9, 31.2],
+      d: 'Según Galeno, todo libro que llegaba en barco al puerto se copiaba: la biblioteca se quedaba el original y devolvía la copia.',
+      f: 'https://www.britannica.com/topic/Library-of-Alexandria', fn: 'Britannica · Library of Alexandria' },
+    { id: 'h2', rol: 'r1', n: 'Los originales de Atenas', a: 's. III a. C.', y: -235, geo: [23.73, 37.98],
+      d: 'Ptolomeo III pidió prestadas las copias oficiales de Esquilo, Sófocles y Eurípides, dejó una fianza de 15 talentos y se quedó con los originales. También lo cuenta Galeno.',
+      f: 'https://ancphil.lsa.umich.edu/-/downloads/faculty/schironi/enlightened-king.pdf', fn: 'Univ. de Michigan · Schironi' },
+    { id: 'q1', rol: 'r2', n: 'El incendio de César', a: '48 a. C.', y: -48, geo: [29.88, 31.21], apoyo: 'parcial',
+      d: 'En la guerra de Alejandría, el fuego llegó al puerto. Séneca, citando a Tito Livio, habla de 40.000 rollos quemados. Hoy se cree que ardieron almacenes de libros junto al puerto, no la biblioteca entera.',
+      f: 'https://www.worldhistory.org/article/207/what-happened-to-the-great-library-at-alexandria/', fn: 'World History Encyclopedia' },
+    { id: 'q2', rol: 'r2', n: 'La guerra de Aureliano', a: '272–273', y: 272, geo: [29.93, 31.2], apoyo: 'probable para el edificio',
+      d: 'Aureliano recuperó Alejandría de manos de Palmira y el barrio del palacio, el Bruquión, quedó arrasado. Si quedaba algo de la biblioteca, probablemente se perdió entonces.',
+      f: 'https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria', fn: 'Britannica · The fate of the Library' },
+    { id: 'q3', rol: 'r2', n: 'El Serapeo', a: '391', y: 391, geo: [29.9, 31.18], apoyo: 'poco apoyo',
+      d: 'Los cristianos, con el obispo Teófilo, destruyeron el templo de Serapis, que había tenido una biblioteca «hija». Los relatos antiguos lo cuentan, pero ninguno menciona libros.',
+      f: 'https://www.worldhistory.org/article/207/what-happened-to-the-great-library-at-alexandria/', fn: 'World History Encyclopedia' },
+    { id: 'q4', rol: 'r2', dudoso: true, n: 'Amr y el califa Omar', a: '642, contado en el s. XIII', y: 642, apoyo: 'leyenda',
+      d: 'Según Ibn al-Qifti y otros autores del siglo XIII, el conquistador árabe Amr quemó los libros por orden del califa. Aparece seis siglos después de los hechos; casi todos los historiadores lo tienen por leyenda.',
+      f: 'https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria', fn: 'Britannica · The fate of the Library' },
+    { id: 'q5', rol: 'r2', n: 'Un declive de siglos', a: 'desde el 145 a. C.', y: -145, apoyo: 'mayoritaria',
+      d: 'La postura con más apoyo: sin el dinero ni la protección de los reyes, la institución se vació. En el 145 a. C. Ptolomeo VIII expulsó a los intelectuales de la ciudad, entre ellos al bibliotecario Aristarco.',
+      f: 'https://www.worldhistory.org/Library_of_Alexandria/', fn: 'World History Encyclopedia · Library of Alexandria' },
+    { id: 'm1', rol: 'r3', n: 'Qué llamas «la Biblioteca»', a: 'depende',
+      d: '¿El edificio, los rollos o la comunidad de sabios del Museo? Cada postura responde a una de las tres cosas.',
+      f: 'https://www.open.edu/openlearn/history-the-arts/library-alexandria/content-section-3', fn: 'The Open University' },
+    { id: 'm2', rol: 'r3', n: 'Cómo leas a Plutarco y a Dion Casio', a: 'depende', y: 120,
+      d: 'Plutarco dice que ardió la gran biblioteca; Dion Casio habla de almacenes con libros. Según a quién creas, César quemó mucho o poco.',
+      f: 'https://www.worldhistory.org/article/207/what-happened-to-the-great-library-at-alexandria/', fn: 'World History Encyclopedia' },
+    { id: 'a1', rol: 'r4', dudoso: true, n: 'Cuántos rollos', a: 'de 40.000 a 700.000',
+      d: 'Las cifras antiguas van de 40.000 (Séneca) a 700.000 (Aulo Gelio). Ninguna se considera fiable.',
+      f: 'https://www.worldhistory.org/article/207/what-happened-to-the-great-library-at-alexandria/', fn: 'World History Encyclopedia' },
+    { id: 'a2', rol: 'r4', dudoso: true, n: 'Dónde estaba', a: 'sin restos', geo: [29.91, 31.21],
+      d: 'Se cree que en el barrio real, junto al Museo, pero nunca se han encontrado restos que se le puedan atribuir con seguridad.',
+      f: 'https://ils.unc.edu/dpr/path/alexandria/geography.htm', fn: 'Univ. de Carolina del Norte' },
+    { id: 'a3', rol: 'r4', dudoso: true, n: 'Cuándo dejó de existir', a: 'sin fecha',
+      d: 'No hay una fecha. Por eso la pregunta sigue abierta.',
+      f: 'https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria', fn: 'Britannica · The fate of the Library' },
+    { id: 'b1', rol: 'r5', n: 'La Bibliotheca Alexandrina', a: '16 oct 2002', y: 2002, geo: [29.91, 31.21],
+      d: 'Egipto inauguró una nueva gran biblioteca junto al antiguo puerto, con apoyo de la UNESCO. No es la antigua: es un homenaje.',
+      f: 'https://www.britannica.com/topic/Bibliotheca-Alexandrina-research-institution-Alexandria-Egypt', fn: 'Britannica · Bibliotheca Alexandrina' }
+  ],
+  enlaces: [['m2', 'q1', 'explica'], ['q5', 'q1', 'contradice', 'un incendio frente a un declive'], ['q4', 'q3', 'contradice', 'la leyenda llega seis siglos tarde'], ['h1', 'a1', 'explica']],
+  opciones: [
+    { id: 'o1', tag: 'Tu bolsillo · «Ágora»', q: 'Guardaste «Ágora»: ¿qué pasó de verdad en el Serapeo?',
+      nodos: [
+        { id: 'ag1', rol: 'tu', n: 'Lo que cuenta la película', a: 'Amenábar, 2009', y: 2009,
+          d: '«Ágora» sitúa la gran biblioteca en el Serapeo y hace de su destrucción en el 391 el centro de la historia.',
+          f: 'https://www.worldhistory.org/article/656/historical-accuracy-in-the-film-agora/', fn: 'World History Encyclopedia · Agora' },
+        { id: 'ag2', rol: 'tu', n: 'Lo que dicen las fuentes', a: '391', y: 391.5,
+          d: 'Los relatos antiguos del 391 hablan del templo y de sus estatuas, no de libros. Si quedaba algo de la biblioteca hija, no lo cuentan.',
+          f: 'https://www.worldhistory.org/article/656/historical-accuracy-in-the-film-agora/', fn: 'World History Encyclopedia · Agora' },
+        { id: 'ag3', rol: 'tu', n: 'Hipatia', a: '415', y: 415,
+          d: 'La filósofa y matemática Hipatia murió a manos de una turba cristiana en el 415, veinticuatro años después del Serapeo. La película junta los dos hechos.',
+          f: 'https://www.worldhistory.org/article/656/historical-accuracy-in-the-film-agora/', fn: 'World History Encyclopedia · Agora' }
+      ],
+      enlaces: [['ag1', 'q3', 'ejemplo'], ['ag2', 'ag1', 'contradice', 'la película y las fuentes no cuentan lo mismo'], ['ag3', 'q3', 'amplia', '24 años después']] },
+    { id: 'o2', tag: 'Tu tema · La Reconquista', q: 'Se cruza con tu tema: ¿cómo volvió a Europa lo que se sabía allí?',
+      nodos: [
+        { id: 'to1', rol: 'tu', n: 'El Almagesto, escrito en Alejandría', a: 'hacia 150', y: 150, geo: [29.92, 31.2],
+          d: 'Claudio Ptolomeo escribió en Alejandría su gran tratado de astronomía hacia el año 150. Sobrevivió en griego y en traducciones al árabe.',
+          f: 'https://www.britannica.com/biography/Ptolemy', fn: 'Britannica · Ptolemy' },
+        { id: 'to2', rol: 'tu', n: 'Toledo', a: '1085', y: 1085, geo: [-4.02, 39.86],
+          d: 'Alfonso VI conquista Toledo. La ciudad, con sus libros en árabe, se convierte en un taller de traducción al latín.',
+          f: 'https://www.britannica.com/place/Toledo-Spain', fn: 'Britannica · Toledo' },
+        { id: 'to3', rol: 'tu', n: 'Gerardo de Cremona', a: 'hacia 1175', y: 1175, geo: [-4.02, 39.86],
+          d: 'Llegó a Toledo para leer el Almagesto, aprendió árabe y lo tradujo al latín. Fue la versión que leyó Europa hasta el Renacimiento.',
+          f: 'https://www.britannica.com/biography/Gerard-of-Cremona', fn: 'Britannica · Gerard of Cremona' }
+      ],
+      enlaces: [['to1', 'c', 'contradice', 'no todo se perdió'], ['to2', 'to3', 'explica'], ['to1', 'to3', 'consecuencia']] },
+    { id: 'o3', tag: 'Tu asignatura · Griego II', q: '¿La Ilíada que traduces pasó por Alejandría?',
+      nodos: [
+        { id: 'gr1', rol: 'tu', n: 'Aristarco edita a Homero', a: 's. II a. C.', y: -160, geo: [29.92, 31.2],
+          d: 'Aristarco de Samotracia, bibliotecario, preparó una edición crítica de la Ilíada y marcó en el margen los versos dudosos. Es el mismo al que expulsaron en el 145 a. C.',
+          f: 'https://en.wikipedia.org/wiki/Venetus_A', fn: 'Wikipedia · Venetus A' },
+        { id: 'gr2', rol: 'tu', n: 'El Venetus A', a: 's. X', y: 950, geo: [12.33, 45.44],
+          d: 'Un códice de la Ilíada copiado en el siglo X, probablemente en Constantinopla, conserva marcas y comentarios que remontan a Aristarco. Llegó a Venecia con los libros del cardenal Besarión: el mismo de tu tema de Constantinopla.',
+          f: 'https://en.wikipedia.org/wiki/Venetus_A', fn: 'Wikipedia · Venetus A' }
+      ],
+      enlaces: [['gr1', 'q5', 'ejemplo', 'el bibliotecario expulsado'], ['gr1', 'gr2', 'consecuencia', 'sus marcas sobreviven'], ['gr2', 'c', 'contradice', 'no todo se perdió']] }
+  ],
+  vistas: ['ideas', 'tiempo', 'posturas', 'mapa'],
+  reflexiona: {
+    escapa: ['La postura con más apoyo, «Un declive de siglos», todavía no la has unido con ninguna pieza tuya.', 'Si te preguntan «¿quién la quemó?», la respuesta de examen es: nadie en concreto.'],
+    contradice: [['q5', 'q1', 'Un incendio único frente a un declive de siglos.'], ['q4', 'q3', 'La historia de Omar aparece seis siglos después.']],
+    nosabe: ['a1', 'a2', 'a3', 'q4']
+  }
+},
+
+libre: {
+  tipo: 'Una pregunta filosófica', corto: 'Filosofía', titulo: '¿Tenemos libre albedrío?',
+  entrada: '¿Tenemos libre albedrío?',
+  centro: {
+    forma: 'filosofica',
+    sabe: 'No tiene una respuesta comprobada: tiene posturas. Lo que sí se sabe es qué defiende cada una y en qué se apoya.',
+    nosabe: 'Cómo produce el cerebro la experiencia de decidir.',
+    d: 'Es una de las preguntas más antiguas de la filosofía. La encuesta PhilPapers de 2020 muestra que entre filósofos tampoco hay unanimidad.',
+    f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia of Philosophy · Free Will', y: null
+  },
+  anillos: { r1: 'En qué se apoya', r2: 'Las posturas', r3: 'De qué depende', r4: 'Lo que nadie sabe', r5: 'Lo que implica' },
+  nodos: [
+    { id: 'l1', rol: 'r2', n: 'Determinismo', a: 'no hay libertad', y: 1677, ax: -0.85,
+      d: 'Si todo lo que pasa tiene una causa anterior, también tus decisiones: no hay libertad en sentido fuerte. Spinoza lo defendió en la «Ética» (1677).',
+      f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' },
+    { id: 'l2', rol: 'r2', n: 'Compatibilismo', a: 'las dos cosas a la vez', y: 1748, ax: 0,
+      d: 'Libertad y causas pueden convivir: eres libre si actúas según tus razones y nadie te obliga. Es la postura de Hume y la más extendida hoy entre filósofos.',
+      f: 'https://plato.stanford.edu/entries/compatibilism/', fn: 'Stanford Encyclopedia · Compatibilism' },
+    { id: 'l3', rol: 'r2', n: 'Libertarismo', a: 'decides de verdad', ax: 0.85,
+      d: 'Algunas decisiones no están fijadas de antemano: tú eres el origen real de lo que haces. (No tiene que ver con el libertarismo político.)',
+      f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' },
+    { id: 'lx1', rol: 'r1', n: 'El experimento de Libet', a: '1983', y: 1983, ax: -0.5,
+      d: 'Benjamin Libet midió una actividad cerebral, el «potencial de preparación», que empieza antes de que la persona diga haber decidido moverse. Se citó como prueba contra el libre albedrío; el propio Libet era más prudente.',
+      f: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467', fn: 'PubMed Central · revisión sobre Libet' },
+    { id: 'lx2', rol: 'r1', n: 'Lo que se discute de Libet', a: '2012', y: 2012, ax: 0.2,
+      d: 'Schurger, Sitt y Dehaene (PNAS, 2012) proponen que ese potencial puede ser ruido que se acumula hasta un umbral, no una decisión ya tomada.',
+      f: 'https://ui.adsabs.harvard.edu/abs/2012PNAS..109E2904S', fn: 'PNAS · Schurger et al. 2012' },
+    { id: 'lx3', rol: 'r1', n: 'La encuesta a filósofos', a: '2020', y: 2020, ax: 0,
+      d: 'PhilPapers 2020 (1.758 respuestas): compatibilismo, 59 %; libertarismo, 19 %; no hay libre albedrío, 11 %.',
+      f: 'https://survey2020.philpeople.org/survey/results/4838', fn: 'PhilPapers Survey 2020' },
+    { id: 'ld1', rol: 'r3', n: 'Qué significa «libre»', a: 'depende',
+      d: '¿Poder haber hecho otra cosa, o hacer lo que quieres? Media discusión depende de esta definición.',
+      f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' },
+    { id: 'ld2', rol: 'r3', n: 'Si el azar ayuda', a: 'depende', ax: 0.5,
+      d: 'Aunque el mundo tenga azar, una decisión al azar tampoco parece tuya. El azar no basta para la libertad.',
+      f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' },
+    { id: 'ln1', rol: 'r4', dudoso: true, n: 'Qué es la conciencia', a: 'nadie lo sabe',
+      d: 'Nadie sabe aún cómo la actividad del cerebro produce la experiencia de decidir.',
+      f: 'https://plato.stanford.edu/entries/consciousness/', fn: 'Stanford Encyclopedia · Consciousness' },
+    { id: 'li1', rol: 'r5', n: 'La culpa y el castigo', a: 'lo que implica',
+      d: 'Si no somos libres, ¿tiene sentido culpar a alguien? Cada postura responde distinto.',
+      f: 'https://plato.stanford.edu/entries/moral-responsibility/', fn: 'Stanford Encyclopedia · Moral Responsibility' }
+  ],
+  enlaces: [['lx2', 'lx1', 'contradice', 'otra lectura del mismo dato'], ['lx1', 'l1', 'explica'], ['lx3', 'l2', 'ejemplo'], ['ld2', 'l3', 'contradice'], ['li1', 'l1', 'consecuencia']],
+  opciones: [
+    { id: 'o1', tag: 'Tu examen · Historia de la Filosofía', q: '¿Qué dirían Hume, Kant y Nietzsche?',
+      nodos: [
+        { id: 'fh', rol: 'tu', n: 'Hume', a: '1748', y: 1748.5, ax: 0.05,
+          d: 'En la «Investigación sobre el entendimiento humano» (1748) concilia libertad y necesidad: eres libre si nada externo te impide actuar según tu voluntad.',
+          f: 'https://plato.stanford.edu/entries/hume-freewill/', fn: 'Stanford Encyclopedia · Hume on Free Will' },
+        { id: 'fk', rol: 'tu', n: 'Kant', a: '1788', y: 1788.5, ax: 0.6,
+          d: 'En la naturaleza todo tiene causa; pero como seres que actúan por deber tenemos que pensarnos libres. La libertad es un postulado de la razón práctica.',
+          f: 'https://plato.stanford.edu/entries/kant-moral/', fn: 'Stanford Encyclopedia · Kant’s Moral Philosophy' },
+        { id: 'fn', rol: 'tu', n: 'Nietzsche', a: '1888', y: 1888, ax: -0.6,
+          d: 'En «Crepúsculo de los ídolos» (1888) llama al libre albedrío uno de los «cuatro grandes errores»: un invento para poder culpar.',
+          f: 'https://plato.stanford.edu/entries/nietzsche/', fn: 'Stanford Encyclopedia · Nietzsche' }
+      ],
+      enlaces: [['fh', 'l2', 'ejemplo'], ['fk', 'l3', 'amplia'], ['fn', 'li1', 'contradice', 'la culpa como invento']] },
+    { id: 'o2', tag: 'España', q: '¿Qué hace el Código Penal con esto?',
+      nodos: [
+        { id: 'cp', rol: 'tu', n: 'Artículo 20 del Código Penal', a: '1995', y: 1995, ax: 0.3,
+          d: 'No resuelve la filosofía: da por hecho que puedes actuar de otro modo y exime a quien, por una alteración psíquica, no puede comprender que algo es ilícito o actuar conforme a esa comprensión.',
+          f: 'https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444', fn: 'BOE · Código Penal' }
+      ],
+      enlaces: [['cp', 'li1', 'ejemplo'], ['cp', 'l2', 'amplia', 'la ley piensa como un compatibilista']] },
+    { id: 'o3', tag: 'Se cruza con tu otra pregunta', q: 'Preguntaste por la IA: ¿una máquina decide?',
+      nodos: [
+        { id: 'ia', rol: 'tu', n: '¿Decide una IA?', a: 'tu otro tema', ax: -0.3,
+          d: 'Si decidir es procesar razones y causas, un programa también «decide». Compatibilistas y libertaristas se dividen igual que con nosotros.',
+          f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' }
+      ],
+      enlaces: [['ia', 'ld1', 'explica', 'depende de qué es decidir']] }
+  ],
+  vistas: ['ideas', 'espectro', 'tiempo'],
+  reflexiona: {
+    escapa: ['Libet no prueba que no seas libre: mide cuándo empieza una actividad, no qué la causa.', 'No has unido «Qué significa libre» con ninguna postura: casi todo depende de ahí.'],
+    contradice: [['lx2', 'lx1', 'Dos lecturas del mismo potencial cerebral.'], ['ld2', 'l3', 'El azar no da la libertad que pide el libertarismo.']],
+    nosabe: ['ln1']
+  }
+},
+
+ia: {
+  tipo: 'Una pregunta sobre la IA', corto: 'La IA', titulo: '¿Qué hará la IA con los trabajos?',
+  entrada: '¿Qué hará la IA con los trabajos cuando yo termine la carrera?',
+  centro: {
+    forma: 'futuro',
+    sabe: 'Lo que ya ha pasado y lo que dicen los estudios: muchas tareas están expuestas, y más en los países ricos.',
+    nosabe: 'Si «expuesto» significa «perdido» o «cambiado». Nadie conoce 2031.',
+    d: 'Aquí separamos tres cosas que un chat mezcla: lo que ya es, lo que son previsiones (con su autor y su fecha) y lo que nadie sabe.',
+    f: 'https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity', fn: 'FMI · blog de enero de 2024', y: 2026.9
+  },
+  anillos: { r1: 'Lo que ya es', r2: 'Lo que se prevé', r3: 'Las reglas', r4: 'Lo que nadie sabe', r5: 'Lo que implica para ti' },
+  nodos: [
+    { id: 'y1', rol: 'r1', n: 'El transformer', a: '2017', y: 2017,
+      d: 'El artículo «Attention Is All You Need» presentó la arquitectura sobre la que se construyen los grandes modelos de lenguaje de hoy.',
+      f: 'https://arxiv.org/abs/1706.03762', fn: 'arXiv · Vaswani et al. 2017' },
+    { id: 'y2', rol: 'r1', n: 'ChatGPT', a: '30 nov 2022', y: 2022.9,
+      d: 'Su lanzamiento llevó la IA generativa al gran público.',
+      f: 'https://openai.com/index/chatgpt/', fn: 'OpenAI · anuncio' },
+    { id: 'y3', rol: 'r1', n: 'Abogados multados', a: 'jun 2023', y: 2023.47,
+      d: 'Un juez de Nueva York sancionó a dos abogados que presentaron sentencias inventadas por ChatGPT (caso Mata contra Avianca). La IA inventa con aplomo.',
+      f: 'https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54', fn: 'Justia · Mata v. Avianca' },
+    { id: 'z1', rol: 'r2', n: 'El 40 % del empleo, expuesto', a: 'FMI · ene 2024', y: 2024.04, fc: [2024, 2035],
+      d: 'Según el FMI, casi el 40 % del empleo mundial está expuesto a la IA; en las economías avanzadas, en torno al 60 %. Expuesto no es perdido: la mitad podría ganar productividad.',
+      f: 'https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity', fn: 'FMI · Georgieva, 14-01-2024' },
+    { id: 'z2', rol: 'r2', n: 'Más complemento que sustituto', a: 'OIT · 2023', y: 2023.6, fc: [2023, 2033],
+      d: 'La OIT concluye que la IA generativa tiende más a cambiar tareas que a destruir empleos. Lo más expuesto: el trabajo administrativo.',
+      f: 'https://www.ilo.org/resource/news/generative-ai-likely-augment-rather-destroy-jobs', fn: 'OIT · 2023' },
+    { id: 'w1', rol: 'r3', n: 'La ley europea de IA', a: 'en vigor desde 1 ago 2024', y: 2024.58,
+      d: 'Entró en vigor el 1 de agosto de 2024 y se aplica por fases: prohibiciones desde febrero de 2025 y reglas para los modelos de uso general desde agosto de 2025.',
+      f: 'https://ai-act-service-desk.ec.europa.eu/en/faq', fn: 'Comisión Europea · AI Act' },
+    { id: 'u1', rol: 'r4', dudoso: true, n: 'Expuesto, ¿perdido o cambiado?', a: 'nadie lo sabe', y: 2031, fc: [2027, 2036],
+      d: 'Los estudios miden tareas expuestas, no empleos que desaparecen. Cuántos se pierden y cuántos nacen no lo sabe nadie.',
+      f: 'https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure', fn: 'OIT · Working Paper 140' },
+    { id: 'u2', rol: 'r4', dudoso: true, n: 'A qué ritmo', a: 'nadie lo sabe', y: 2033, fc: [2028, 2036],
+      d: 'Las previsiones de fechas cambian cada año. Una previsión es una opinión con autor y fecha, no un hecho.',
+      f: 'https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity', fn: 'FMI · 2024' },
+    { id: 'i1', rol: 'r5', n: 'Las tareas, no los títulos', a: 'para ti',
+      d: 'Lo que cambia son tareas dentro de cada trabajo. Mirar qué tareas de lo que quieres estudiar son rutinarias es más útil que mirar listas de «profesiones en peligro».',
+      f: 'https://www.ilo.org/resource/news/generative-ai-likely-augment-rather-destroy-jobs', fn: 'OIT · 2023' }
+  ],
+  enlaces: [['y1', 'y2', 'consecuencia'], ['y2', 'z1', 'explica'], ['z2', 'z1', 'amplia', 'expuesto no es destruido'], ['z1', 'u1', 'explica'], ['z2', 'i1', 'consecuencia']],
+  opciones: [
+    { id: 'o1', tag: 'España', q: '¿Quién vigila la IA en España?',
+      nodos: [
+        { id: 'es1', rol: 'tu', n: 'AESIA, en A Coruña', a: 'desde 2023', y: 2023.7,
+          d: 'España fue el primer país de la UE en crear una agencia de supervisión de la IA, la AESIA, con sede en A Coruña. Es la autoridad que aplica aquí la ley europea.',
+          f: 'https://one.gob.es/en/contents/eu-artificial-intelligence-act-moves-forward-new-obligations-companies-and-providers', fn: 'Gobierno de España · ONE' }
+      ],
+      enlaces: [['es1', 'w1', 'ejemplo', 'quién la aplica aquí']] },
+    { id: 'o2', tag: 'Tu tema · Libre albedrío', q: 'Se cruza con tu otra pregunta: ¿una IA decide?',
+      nodos: [
+        { id: 'la1', rol: 'tu', n: '¿Decide una IA?', a: 'tu otro tema', y: 2026.5,
+          d: 'Si decidir es procesar razones, un modelo «decide». Pero no sabemos si hay alguien ahí: es la misma pregunta que te hiciste sobre nosotros.',
+          f: 'https://plato.stanford.edu/entries/freewill/', fn: 'Stanford Encyclopedia · Free Will' }
+      ],
+      enlaces: [['la1', 'u1', 'amplia']] },
+    { id: 'o3', tag: 'Lo que estudias · Historia', q: '¿Me puedo fiar de una IA para un dato de historia?',
+      nodos: [
+        { id: 'hi1', rol: 'tu', n: 'Pide la fuente, siempre', a: 'para ti', y: 2026.8,
+          d: 'Los modelos inventan fechas, citas y fuentes con el mismo tono que los datos verdaderos. Por eso aquí cada pieza lleva su enlace y lo dudoso va marcado.',
+          f: 'https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54', fn: 'Justia · Mata v. Avianca' }
+      ],
+      enlaces: [['hi1', 'y3', 'ejemplo'], ['hi1', 'i1', 'amplia']] }
+  ],
+  vistas: ['ideas', 'abanico', 'causa'],
+  reflexiona: {
+    escapa: ['El 40 % del FMI habla de empleos expuestos, no perdidos: es fácil leerlo al revés.', 'Las dos previsiones son de 2023 y 2024: mira de cuándo es cada una.'],
+    contradice: [['z2', 'z1', 'La OIT ve sobre todo complemento; el FMI avisa de que la mitad de lo expuesto tiene riesgo.']],
+    nosabe: ['u1', 'u2']
+  }
+},
+
+meninas: {
+  tipo: 'Un cuadro (fuera de los seis tipos)', corto: 'Un cuadro', titulo: 'Las Meninas',
+  entrada: 'Las Meninas',
+  centro: {
+    forma: 'obra', veredicto: 'Diego Velázquez, 1656',
+    linea: 'óleo sobre lienzo · 318 × 276 cm · Museo del Prado (P01174)',
+    quien: 'La autoría y la fecha no se discuten. Lo que se discute es qué estamos mirando.',
+    d: 'Pintado en el Alcázar de Madrid. En el espejo del fondo aparecen reflejados Felipe IV y Mariana de Austria.',
+    f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas (ficha del Prado P01174)', y: 1656, geo: [-3.69, 40.41]
+  },
+  anillos: { r1: 'Cómo se hizo', r2: 'Lo que provocó', r3: 'Quién dice qué', r4: 'Lo que no se sabe', r5: 'Lo que vino después' },
+  nodos: [
+    { id: 'mm1', rol: 'r1', n: 'El Alcázar de Madrid', a: '1656', y: 1656, geo: [-3.71, 40.42],
+      d: 'Velázquez era pintor de la corte de Felipe IV y lo pintó en una sala del Alcázar, el palacio que ardió en 1734.',
+      f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas' },
+    { id: 'mm2', rol: 'r4', dudoso: true, n: 'Qué refleja el espejo', a: 'se discute',
+      d: '¿A los reyes de pie donde estás tú, o el lienzo que Velázquez está pintando? Las dos lecturas tienen defensores.',
+      f: 'https://smarthistory.org/diego-velazquez-las-meninas', fn: 'Smarthistory · Las Meninas' },
+    { id: 'mm3', rol: 'r4', dudoso: true, n: 'Quién pintó la cruz', a: 'después de 1659', y: 1660,
+      d: 'Velázquez lleva en el pecho la cruz de Santiago, que no recibió hasta noviembre de 1659. Se pintó después; se atribuye a Martínez del Mazo por orden del rey, sin prueba documental.',
+      f: 'https://revistas.uam.es/anuario/article/download/anuario2017-2018.29-30.07/10987/26411', fn: 'Anuario del Dpto. de Historia del Arte · UAM' },
+    { id: 'mm4', rol: 'r5', n: 'El nombre llega en 1843', a: '1843', y: 1843, geo: [-3.69, 40.41],
+      d: 'En los inventarios antiguos se describe como retrato de la infanta con sus damas; el catálogo del Prado de 1843 la llama por primera vez «Las Meninas».',
+      f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas' },
+    { id: 'mm5', rol: 'r2', n: 'Picasso, 58 lienzos', a: 'ago–dic 1957', y: 1957, geo: [7.01, 43.55],
+      d: 'En Cannes, entre agosto y diciembre de 1957, Picasso pintó una serie de 58 obras sobre el cuadro. La donó al Museu Picasso de Barcelona en 1968.',
+      f: 'https://museupicassobcn.cat/en/collection/artwork/las-meninas-2', fn: 'Museu Picasso Barcelona' },
+    { id: 'mm7', rol: 'r3', n: 'Palomino', a: '1724', y: 1724,
+      d: 'Antonio Palomino, pintor y primer gran biógrafo de Velázquez, describe el cuadro en «El museo pictórico y escala óptica» (1724) y da nombre a casi todos los que aparecen en él.',
+      f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas' },
+    { id: 'mm8', rol: 'r5', n: 'Al Museo del Prado', a: '1819', y: 1819, geo: [-3.69, 40.41],
+      d: 'Sale de las colecciones reales y entra en el Prado, que abrió sus puertas en 1819.',
+      f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas' },
+    { id: 'mm6', rol: 'r3', n: 'Foucault', a: '1966', y: 1966,
+      d: '«Las palabras y las cosas» (1966) abre con un análisis del cuadro como juego de miradas y de representación.',
+      f: 'https://museupicassobcn.cat/microsite/oblidant-velazquez-las-meninas/lectura_en.htm', fn: 'Museu Picasso · Olvidando a Velázquez' }
+  ],
+  enlaces: [['mm6', 'mm2', 'explica'], ['mm5', 'mm6', 'amplia'], ['mm7', 'mm1', 'explica'], ['mm8', 'mm4', 'consecuencia']],
+  opciones: [
+    { id: 'o1', tag: 'Tu examen · Historia del Arte', q: '¿Qué tienes que saber decir en un comentario?',
+      nodos: [
+        { id: 'mx1', rol: 'tu', n: 'Ficha: autor, fecha, técnica, lugar', a: 'para el comentario', y: 1656.2,
+          d: 'Velázquez, 1656, óleo sobre lienzo, Museo del Prado. Y la clave: el cuadro incluye al pintor pintando y al espectador en el lugar de los reyes.',
+          f: 'https://en.wikipedia.org/wiki/Las_Meninas', fn: 'Wikipedia · Las Meninas' }
+      ],
+      enlaces: [['mx1', 'mm2', 'explica']] },
+    { id: 'o2', tag: 'Tu tema · Los Reyes Católicos', q: '¿Qué queda de aquella monarquía en 1656?',
+      nodos: [
+        { id: 'mr1', rol: 'tu', n: 'Los Austrias', a: 'siglo XVII', y: 1650,
+          d: 'Felipe IV, el rey del espejo, desciende de Isabel y Fernando: su nieto Carlos I trajo a los Austrias, que reinan hasta 1700.',
+          f: 'https://www.britannica.com/biography/Philip-IV-king-of-Spain', fn: 'Britannica · Philip IV' }
+      ],
+      enlaces: [['mr1', 'mm1', 'explica']] }
+  ],
+  vistas: ['ideas', 'tiempo'],
+  reflexiona: {
+    escapa: ['La cruz se pintó después: el cuadro que ves no es exactamente el de 1656.'],
+    contradice: [],
+    nosabe: ['mm2', 'mm3']
+  }
+}
+};
+
+const MAPA={W:2000,H:1150,d:"M51.3,1119.9L51.4,1122.9L50.6,1131.3L50.4,1196.4L-75.7,1194.2L-74.5,1302.5L-110.6,1306.3L-120.0,1327.8L-112.7,1387.7L-263.3,1387.4L-271.6,1401.2L-270.0,1383.8L-269.3,1383.8L-182.7,1380.5L-178.2,1365.6L-162.4,1346.9L-149.6,1289.2L-96.2,1243.8L-78.1,1190.1L-66.2,1186.9L-53.6,1153.4L-21.1,1148.8L-7.3,1154.4L10.1,1154.4L22.6,1144.6L46.4,1143.2L45.5,1119.9ZM3600,159.8L3583.9,155.9L3556.2,255.9L3536.4,268.0L3460.2,289.8L3494.8,382.7L3468.5,396.4L3471.6,426.3L3447.9,418.6L3428.5,399.8L3371.5,394.3L3307.6,392.9L3293.8,398.7L3239.0,376.5L3217.1,387.4L3211.1,418.4L3147.9,400.3L3122.5,407.8L3113.9,430.7L3091.9,440.2L3041.1,476.2L3024.3,512.6L3009.9,512.9L2999.4,488.8L2950.5,487.2L2942.6,445.0L2924.0,444.7L2926.9,392.3L2880.8,353.7L2814.8,357.9L2769.7,365.6L2733.0,317.4L2701.6,297.0L2641.9,258.0L2634.7,253.2L2535.7,285.5L2537.2,480.0L2517.6,482.5L2490.6,442.2L2464.5,427.6L2420.9,438.4L2403.9,455.6L2401.8,443.0L2411.2,421.4L2403.9,403.2L2359.3,385.2L2342.0,337.6L2320.7,324.0L2319.4,306.5L2356.8,311.6L2358.3,271.9L2391.0,263L2424.7,271.1L2431.6,217.4L2424.7,182.9L2386.2,185.5L2353.5,171.8L2309.0,196.5L2273.2,208.3L2253.5,199.2L2257.5,170.3L2233.0,132.3L2204.4,133.9L2171.8,94.9L2194.0,50.6L2182.8,38.6L2213.5,-27.0L2253.0,7.8L2257.8,-36.1L2337.2,-102.8L2397.2,-104.4L2482.0,-61.7L2527.5,-37.1L2568.4,-62.8L2629.3,-64.0L2678.6,-32.5L2689.7,-50.5L2743.8,-47.9L2753.4,-76.9L2691.1,-119.4L2728.0,-150.0L2720.8,-167.3L2757.7,-183.8L2730.0,-227.9L2747.6,-250.2L2819.2,-262.5L2891.4,-273.0L2910.2,-289.4L3006.5,-314.0L3041.1,-341.9L3110.2,-327.4L3122.4,-258.5L3162.5,-274.6L3211.8,-252.1L3208.6,-216.6L3245.6,-220.2L3342.0,-282.1L3327.9,-261.4L3377.0,-211.1L3462.9,-51.9L3483.3,-84.0L3536.4,-48.7L3591.6,-64.3L3600,-60.0L3600,159.8ZM2537.2,480.0L2535.7,285.5L2634.7,253.2L2641.9,258.0L2701.6,297.0L2733.0,317.4L2769.7,365.6L2814.8,357.9L2880.8,353.7L2926.9,392.3L2924.0,444.7L2942.6,445.0L2950.5,487.2L2999.4,488.8L3009.9,512.9L3024.3,512.6L3041.1,476.2L3091.9,440.2L3113.9,430.7L3125.4,435.8L3093.0,469.1L3121.4,488.5L3148.8,475.7L3194.4,502.6L3145.2,539.0L3115.9,534.1L3100.1,535.3L3094.5,521.3L3102.6,497.8L3051.2,509.6L3038.9,542.1L3020.6,569.7L2988.5,567.3L2978.5,589.3L3006.8,601.0L3015.1,637.6L2993.5,686.8L2964.4,676.7L2943.1,676.4L2944.0,646.6L2892.9,625.6L2852.6,601.5L2827.6,578.2L2783.7,543.7L2764.7,491.5L2751.8,482.1L2710.2,484.5L2695.5,474.0L2691.3,432.9L2639.6,405.3L2607.2,435.6L2574.3,453.4L2580.6,479.3ZM1109.9,2050L1112.7,2046.2L1133.4,2033.8L1165.1,2046.9L1170.4,2050L1109.9,2050ZM1257.4,2050L1257.8,2049.2L1263.1,2046.2L1280.3,2050L1257.4,2050ZM1280.9,2050L1323.5,2030.8L1338.7,2039.0L1351.2,2037.8L1356.8,2028.5L1371.2,2025.1L1400.2,2029.2L1424.8,2030.1L1437.4,2026.0L1455.0,2050L1280.9,2050ZM2047.0,2050L2063.8,2036.6L2113.9,2034.9L2222.6,1918.8L2249.5,1886.3L2266.8,1862.4L2266.8,1842.0L2266.8,1802.6L2266.9,1786.4L2267.2,1785.8L2279.6,1785.0L2297.3,1779.1L2317.6,1775.2L2335.9,1761.8L2350.4,1761.7L2351.3,1772.5L2347.8,1795.3L2347.9,1815.9L2339.8,1830.1L2329.0,1872.3L2310.4,1915.7L2286.6,1965.2L2253.7,2021.9L2232.3,2050L2047.0,2050ZM1706.8,2050L1716.1,2040.9L1742.2,2015.5L1762.3,2021.9L1762.3,2043.6L1768.9,2050L1706.8,2050ZM1329.6,1909.9L1300.2,1893.0L1286.9,1881.8L1284.4,1869.6L1290.6,1853.4L1290.5,1837.5L1268.4,1813.1L1264.1,1796.3L1264.5,1786.8L1250.4,1775.2L1249.9,1752.4L1241.9,1737.2L1228.3,1739.5L1232.2,1725.0L1242.2,1708.5L1237.8,1692.1L1250.5,1680.0L1242.5,1670.7L1252.6,1646.2L1270.2,1616.8L1303.4,1619.6L1301.4,1459.4L1301.9,1442.2L1346.2,1442.1L1346.2,1359.8L1500.8,1359.8L1650.0,1359.8L1802.5,1359.8L1815.0,1400.4L1806.6,1407.8L1812.1,1450.1L1826.2,1498.7L1840.9,1508.7L1861.9,1523.7L1842.4,1546.7L1814.2,1553.3L1802.0,1565.7L1798.3,1592.4L1781.6,1651.0L1785.8,1666.9L1779.6,1701.0L1764.1,1739.9L1740.8,1759.4L1724.3,1789.4L1720.4,1805.4L1702.2,1816.4L1690.8,1857.2L1691.4,1892.2L1690.9,1861.9L1685.5,1861.1L1686.2,1841.7L1681.7,1828.3L1661.9,1812.9L1657.2,1784.6L1661.9,1755.6L1644.0,1752.9L1641.4,1761.7L1618.3,1763.7L1627.5,1775.2L1630.7,1798.7L1609.7,1820.2L1590.6,1848.4L1570.6,1852.4L1538.4,1829.6L1523.8,1837.7L1519.8,1849.0L1500.0,1856.4L1498.8,1864.5L1460.4,1864.5L1455.1,1856.4L1427.4,1855.1L1413.6,1861.8L1402.9,1858.4L1383.1,1835.7L1376.5,1824.9L1348.8,1830.3L1338.3,1848.4L1328.3,1883.2L1315.2,1890.5L1303.4,1894.8ZM1301.4,1459.4L1303.4,1619.6L1270.2,1616.8L1252.6,1646.2L1242.5,1670.7L1250.5,1680.0L1237.8,1692.1L1242.2,1708.5L1232.2,1725.0L1228.3,1739.5L1241.9,1737.2L1249.9,1752.4L1250.4,1775.2L1264.5,1786.8L1264.1,1796.3L1239.7,1803.0L1220.2,1818.8L1192.3,1861.5L1156.2,1879.5L1119.0,1877.1L1108.2,1880.6L1112.0,1894.3L1092.0,1908.0L1075.6,1923.1L1027.2,1937.9L1017.6,1929.1L1011.2,1928.4L1004.0,1938.4L972.3,1941.3L978.3,1930.8L966.2,1904.0L960.8,1887.9L944.1,1881.3L921.4,1858.5L929.7,1840.1L947.3,1844.1L958.1,1841.3L979.5,1841.7L958.6,1806.2L960.0,1780.1L957.5,1754.0L942.1,1728.8L946.0,1710.1L921.4,1709.3L921.4,1683.8L905.4,1669.1L922.1,1616.7L971.1,1578.9L973.2,1526.5L988.0,1444.0L996.3,1426.3L980.2,1412.2L979.7,1399.1L965.3,1388.5L955.8,1323.9L994.6,1301.0L1148.0,1380.8ZM1258.9,-271.3L1188.2,-270.3L1140.8,-277.8L1149.6,-307.1L1202.6,-328.8L1242.9,-317.0L1259.9,-306.4L1255.8,-288.1ZM3600,-60.0L3591.6,-64.3L3536.4,-48.7L3483.3,-84.0L3462.9,-51.9L3377.0,-211.1L3327.9,-261.4L3342.0,-282.1L3245.6,-220.2L3208.6,-216.6L3211.8,-252.1L3162.5,-274.6L3122.4,-258.5L3110.2,-327.4L3041.1,-341.9L3006.5,-314.0L2910.2,-289.4L2891.4,-273.0L2819.2,-262.5L2747.6,-250.2L2730.0,-227.9L2757.7,-183.8L2720.8,-167.3L2728.0,-150.0L2691.1,-119.4L2753.4,-76.9L2743.8,-47.9L2689.7,-50.5L2678.6,-32.5L2629.3,-64.0L2568.4,-62.8L2527.5,-37.1L2482.0,-61.7L2397.2,-104.4L2337.2,-102.8L2257.8,-36.1L2253.0,7.8L2213.5,-27.0L2182.8,38.6L2194.0,50.6L2171.8,94.9L2204.4,133.9L2233.0,132.3L2257.5,170.3L2253.5,199.2L2273.2,208.3L2255.6,241.1L2218.3,250.2L2180.1,306.5L2215.0,357.3L2211.3,393.0L2253.2,454.3L2230.3,475.0L2223.6,488.0L2206.7,484.6L2180.3,453.4L2169.5,451.6L2145.2,439.6L2133.5,418.3L2097.6,407.3L2074.2,415.6L2067.6,405.8L2015.2,380.7L1958.6,372.1L1926.1,363.0L1921.3,369.3L1872.3,324.2L1828.4,303.9L1795.2,272.0L1823.2,263.2L1855.2,217.0L1833.6,194.9L1890.3,172.0L1889.2,159.6L1854.7,168.7L1856.0,143.6L1875.8,127.6L1913.0,123.5L1919.1,104.3L1910.5,72.2L1926.2,41.4L1925.8,24.1L1869.0,4.8L1846.6,5.4L1822.8,-22.8L1793.3,-13.2L1744.5,-34.4L1745.4,-46.3L1731.7,-72.8L1700.9,-75.8L1697.7,-94.9L1707.4,-107.5L1682.8,-142.9L1642.9,-136.8L1631.3,-140.0L1621.6,-125.8L1607.2,-128.2L1597.8,-168.7L1588.6,-189.8L1596.1,-195.8L1627.1,-193.6L1642.1,-207.7L1631.0,-224.8L1605.1,-236.3L1607.3,-248.1L1591.7,-260.1L1567.6,-303.4L1575.9,-321.5L1572.1,-353.2L1534.5,-369.4L1514.3,-361.3L1508.9,-378.2L1468.3,-395.6L1456.0,-436.6L1452.6,-470.9L1434.1,-487.3L1450.7,-510.1L1439.2,-578.3L1466.6,-621.4L1460.8,-634.5L1504.6,-676.8L1464.3,-713.6L1546.5,-815.4L1582.3,-862.8L1594.9,-900L3600,-900ZM1670.6,232.0L1680.7,218.3L1708.1,230.2L1720.4,232.3L1725.4,243.3L1731.2,245.0L1731.5,249.7L1750.3,262.9L1789.7,259.7L1782.1,279.1L1740.0,288.6L1687.8,319.9L1666.4,308.8L1674.9,283.4L1632.8,267.4L1639.7,257.0L1676.4,238.6ZM844.1,-900L845.9,-817.1L870.4,-776.1L857.7,-683.7L825.7,-631.3L808.8,-588.1L782.9,-634.2L707.0,-548.0L655.7,-530.9L602.5,-568.3L588.8,-648.8L576.6,-830.9L612.0,-884.2L634.5,-900L844.1,-900ZM-1253.0,-900L-1262.3,-889.9L-1246.8,-825.2L-1264.1,-758.6L-1283.8,-682.2L-1337.9,-677.5L-1394.7,-741.1L-1471.7,-741.5L-1508.9,-785.2L-1534.7,-864.9L-1556.9,-900L-1253.0,-900ZM622.6,32.2L640.7,47.7L696.1,58.6L676.7,98.4L671.9,139.3L661.2,149.1L643.7,143.9L645.0,158.3L616.9,190.0L616.2,215.2L634.6,206.6L647.8,230.9L646.2,246.5L657.6,267.2L644.2,283.8L654.1,325.6L675.0,332.4L670.6,355.5L635.7,385.5L559.8,371.2L503.9,388.3L499.5,419.8L454.9,426.6L411.5,403.0L397.6,414.3L326.8,390.5L311.4,369.9L331.4,338.0L338.7,229.6L299.0,170.9L270.6,142.2L211.9,120.3L208.0,78.1L257.9,65.3L322.4,80.3L310.2,13.7L346.6,39.1L436.1,-7.3L447.7,-56.9L481.3,-69.2L486.9,-47.8L504.7,-46.8L522.6,-22.5L549.5,5.9L569.3,1.2L602.9,28.3L611.5,33.5ZM721.0,411.8L745.8,391.7L752.3,436.5L739.6,476.3L722.1,465.9L713.3,431.1ZM-258.2,1699.7L-274.1,1668.8L-293.2,1654.7L-276.3,1647.2L-257.8,1619.2L-248.6,1598.6L-235.4,1585.8L-216.2,1589.2L-197.6,1580.5L-176.1,1580.1L-157.7,1591.8L-132.2,1602.5L-108.9,1631.9L-83.5,1659.2L-81.7,1683.9L-74.2,1706.5L-59.8,1717.6L-56.5,1732.9L-58.3,1745.2L-63.8,1747.4L-84.7,1744.3L-87.6,1748.7L-96.1,1749.5L-123.8,1739.9L-142.3,1739.5L-213.3,1737.9L-223.7,1742.3L-236.5,1741.1L-256.8,1747.5L-263.2,1717.2L-228.2,1718.1L-218.9,1712.6L-212.0,1712.2L-197.7,1703.1L-181.2,1711.4L-164.5,1712.2L-147.8,1703.3L-155.6,1691.9L-168.3,1698.5L-180.2,1698.3L-195.5,1688.6L-207.7,1689.2L-216.4,1698.6ZM-58.3,1745.2L-56.5,1732.9L-59.8,1717.6L-74.2,1706.5L-81.7,1683.9L-83.5,1659.2L-70.6,1652.0L-64.1,1628.5L-51.9,1627.5L-25.0,1638.7L-3.3,1630.8L11.5,1633.4L17.3,1624.6L171.6,1624.0L180.2,1596.0L173.5,1591.0L155.0,1415.9L136.4,1235.8L195.3,1235.1L325.0,1326.9L454.7,1417.2L463.9,1436.4L487.8,1448.1L505.7,1454.8L506.1,1480.7L548.8,1476.7L548.9,1569.9L527.9,1596.6L524.5,1621.3L490.3,1627.6L437.9,1631.1L423.7,1645.2L399.1,1646.8L374.4,1647.0L364.7,1639.3L343.6,1645.0L307.7,1661.5L300.4,1673.9L270.5,1691.7L265.2,1701.8L249.1,1709.9L230.6,1704.6L220.1,1714.2L214.4,1741.3L183.8,1773.9L184.7,1787.2L174.2,1803.8L176.7,1826.5L160.9,1832.3L151.9,1837.2L146.0,1820.5L134.9,1824.9L128.3,1824.2L121.2,1835.6L91.4,1835.2L80.8,1829.3L75.8,1832.9L64.0,1821.7L66.1,1810.0L61.2,1805.4L53.1,1809.3L54.6,1796.5L62.5,1786.5L46.7,1770.0L42.1,1759.1L33.5,1750.5L25.9,1749.5L16.6,1755.0L4.2,1760.3L-6.3,1768.8L-22.8,1765.6L-33.5,1755.6L-39.8,1754.3L-50.0,1759.5L-56.0,1759.6ZM-271.6,1401.2L-263.3,1387.4L-112.7,1387.7L-120.0,1327.8L-110.6,1306.3L-74.5,1302.5L-75.7,1194.2L50.4,1196.4L50.6,1131.3L195.3,1235.1L136.4,1235.8L155.0,1415.9L173.5,1591.0L180.2,1596.0L171.6,1624.0L17.3,1624.6L11.5,1633.4L-3.3,1630.8L-25.0,1638.7L-51.9,1627.5L-64.1,1628.5L-70.6,1652.0L-83.5,1659.2L-108.9,1631.9L-132.2,1602.5L-157.7,1591.8L-176.1,1580.1L-197.6,1580.5L-216.2,1589.2L-235.4,1585.8L-248.6,1598.6L-252.0,1577.0L-241.2,1557.2L-236.5,1519.2L-240.6,1479.1L-245.3,1458.8L-241.4,1438.4L-251.4,1418.9ZM488.1,1986.3L456.4,1990.9L446.9,1964.2L448.7,1875.0L440.9,1866.9L439.4,1847.8L426.1,1834.1L414.3,1822.6L419.2,1802.0L432.5,1797.5L440.2,1780.4L459.0,1776.7L467.5,1765.0L480.4,1753.5L494.2,1753.3L523.6,1776.0L522.0,1789.0L530.6,1812.3L523.1,1828.0L527.2,1838.5L508.5,1862.7L496.6,1874.6L489.4,1899.2L490.3,1923.9ZM955.8,1323.9L965.3,1388.5L979.7,1399.1L980.2,1412.2L996.3,1426.3L988.0,1444.0L973.2,1526.5L971.1,1578.9L922.1,1616.7L905.4,1669.1L921.4,1683.8L921.4,1709.3L946.0,1710.1L942.1,1728.8L931.3,1731.1L930.1,1743.6L922.9,1744.5L896.9,1701.2L887.9,1699.6L857.8,1721.8L828.0,1710.2L807.3,1707.9L796.2,1713.5L773.6,1712.3L750.9,1729.1L731.4,1730.1L684.7,1709.7L666.6,1719.4L646.9,1718.7L632.5,1703.8L593.9,1689.0L552.6,1693.7L542.7,1702.2L537.3,1725.0L526.2,1740.9L523.6,1776.0L494.2,1753.3L480.4,1753.5L467.5,1765.0L468.3,1738.0L424.0,1729.1L422.8,1709.9L401.2,1684.1L396.0,1666.0L399.1,1646.8L423.7,1645.2L437.9,1631.1L490.3,1627.6L524.5,1621.3L527.9,1596.6L548.9,1569.9L548.8,1476.7L603.0,1458.6L714.4,1377.8L846.2,1298.5L907.0,1316.5L928.6,1339.4ZM600.0,2050L590.9,2039.3L578.3,2011.4L551.0,1985.9L522.0,1986.4L488.1,1986.3L488.1,1986.3L490.3,1923.9L489.4,1899.2L496.6,1874.6L508.5,1862.7L527.2,1838.5L523.1,1828.0L530.6,1812.3L522.0,1789.0L523.6,1776.0L526.2,1740.9L537.3,1725.0L542.7,1702.2L552.6,1693.7L593.9,1689.0L632.5,1703.8L646.9,1718.7L666.6,1719.4L684.7,1709.7L731.4,1730.1L750.9,1729.1L773.6,1712.3L796.2,1713.5L807.3,1707.9L828.0,1710.2L857.8,1721.8L887.9,1699.6L896.9,1701.2L922.9,1744.5L930.1,1743.6L945.3,1759.3L941.0,1766.4L939.1,1779.4L906.7,1809.7L896.4,1834.7L891.0,1855.0L882.9,1863.7L875.1,1891.0L854.6,1907.0L848.7,1926.6L840.0,1942.3L836.4,1958.4L809.9,1971.5L788.3,1955.5L773.8,1956.2L750.9,1978.8L739.7,1979.2L721.4,2016.5L711.6,2043.8L693.8,2050L600.0,2050ZM711.3,2050L711.6,2043.8L721.4,2016.5L739.7,1979.2L750.9,1978.8L773.8,1956.2L788.3,1955.5L809.9,1971.5L836.4,1958.4L840.0,1942.3L848.7,1926.6L854.6,1907.0L875.1,1891.0L882.9,1863.7L891.0,1855.0L896.4,1834.7L906.7,1809.7L939.1,1779.4L941.0,1766.4L945.3,1759.3L930.1,1743.6L931.3,1731.1L942.1,1728.8L942.1,1728.8L957.5,1754.0L960.0,1780.1L958.6,1806.2L979.5,1841.7L958.1,1841.3L947.3,1844.1L929.7,1840.1L921.4,1858.5L944.1,1881.3L960.8,1887.9L966.2,1904.0L978.3,1930.8L972.3,1941.3L952.9,1980.6L943.7,1987.6L940.8,2017.5L944.6,2033.8L941.4,2045.3L945.7,2050L711.3,2050ZM419.2,1802.0L414.3,1822.6L426.1,1834.1L439.4,1847.8L440.9,1866.9L448.7,1875.0L446.9,1964.2L456.4,1990.9L425.4,1999.1L416.8,1985.5L406.6,1961.0L403.5,1941.7L412.0,1906.7L402.4,1892.6L398.7,1861.8L398.8,1833.5L382.7,1813.3L385.5,1801.1ZM385.5,1801.1L382.7,1813.3L398.8,1833.5L398.7,1861.8L402.4,1892.6L412.0,1906.7L403.5,1941.7L406.6,1961.0L416.8,1985.5L425.4,1999.1L365.0,2021.7L343.7,2035.0L309.1,2046.2L274.7,2035.2L276.5,2020.0L259.8,1986.7L269.9,1942.9L286.1,1910.3L275.9,1854.9L270.6,1825.6L271.6,1803.3L338.3,1801.5L355.3,1804.4L367.8,1798.0ZM88.9,2050L91.0,2027.7L94.6,2022.9L93.5,2007.7L77.2,1991.5L65.0,1988.9L53.8,1978.3L62.1,1961.1L58.2,1942.3L60.0,1931.0L66.1,1931.0L68.4,1914.1L65.4,1906.6L69.1,1901.2L83.4,1896.5L73.8,1865.3L65.0,1849.2L68.2,1836.0L75.8,1832.9L75.8,1832.9L80.8,1829.3L91.4,1835.2L121.2,1835.6L128.3,1824.2L134.9,1824.9L146.0,1820.5L151.9,1837.2L160.9,1832.3L176.7,1826.5L194.0,1835.0L200.8,1847.9L218.1,1856.2L231.5,1846.3L249.5,1844.9L275.9,1854.9L286.1,1910.3L269.9,1942.9L259.8,1986.7L276.5,2020.0L274.7,2035.2L257.3,2035.7L230.4,2028.1L205.8,2028.5L160.2,2035.3L133.5,2046.4L123.8,2050L88.9,2050ZM-142.3,1739.5L-123.8,1739.9L-96.1,1749.5L-87.6,1748.7L-84.7,1744.3L-63.8,1747.4L-58.3,1745.2L-56.0,1759.6L-50.0,1759.5L-39.8,1754.3L-33.5,1755.6L-22.8,1765.6L-6.3,1768.8L4.2,1760.3L16.6,1755.0L25.9,1749.5L33.5,1750.5L42.1,1759.1L46.7,1770.0L62.5,1786.5L54.6,1796.5L53.1,1809.3L61.2,1805.4L66.1,1810.0L64.0,1821.7L75.8,1832.9L68.2,1836.0L65.0,1849.2L73.8,1865.3L83.4,1896.5L69.1,1901.2L65.4,1906.6L68.4,1914.1L66.1,1931.0L60.0,1931.0L49.2,1930.1L41.3,1945.7L30.5,1945.5L22.9,1937.2L25.5,1921.6L9.4,1897.8L-0.7,1902.2L-8.8,1903.1L-19.5,1905.3L-19.1,1891.1L-25.2,1880.8L-23.9,1869.6L-32.2,1853.1L-43.0,1839.2L-73.8,1839.1L-82.8,1846.5L-93.3,1847.4L-99.9,1855.8L-104.4,1866.6L-124.9,1883.7L-141.8,1860.7L-156.7,1845.4L-166.5,1840.4L-176.1,1832.6L-180.5,1815.3L-186.2,1806.7L-197.3,1800.3L-180.2,1781.1L-168.6,1781.9L-158.5,1775.3L-150.1,1775.2L-144.0,1770.0L-147.3,1757.0L-143.0,1752.9ZM-256.8,1747.5L-236.5,1741.1L-223.7,1742.3L-213.3,1737.9L-142.3,1739.5L-143.0,1752.9L-147.3,1757.0L-144.0,1770.0L-150.1,1775.2L-158.5,1775.3L-168.6,1781.9L-180.2,1781.1L-197.3,1800.3L-217.9,1783.9L-234.1,1781.3L-242.8,1770.2L-242.7,1764.3L-254.3,1755.9ZM56.6,2050L38.3,2041.5L3.4,2012.1L-29.5,1990.9L-55.4,1966.0L-46.2,1953.6L-44.1,1942.3L-26.7,1921.3L-8.8,1903.1L-0.7,1902.2L9.4,1897.8L25.5,1921.6L22.9,1937.2L30.5,1945.5L41.3,1945.7L49.2,1930.1L60.0,1931.0L60.0,1931.0L58.2,1942.3L62.1,1961.1L53.8,1978.3L65.0,1988.9L77.2,1991.5L93.5,2007.7L94.6,2022.9L91.0,2027.7L88.9,2050L56.6,2050ZM-124.9,1883.7L-104.4,1866.6L-99.9,1855.8L-93.3,1847.4L-82.8,1846.5L-73.8,1839.1L-43.0,1839.2L-32.2,1853.1L-23.9,1869.6L-25.2,1880.8L-19.1,1891.1L-19.5,1905.3L-8.8,1903.1L-26.7,1921.3L-44.1,1942.3L-46.2,1953.6L-55.4,1966.0L-65.7,1963.1L-93.4,1947.5L-113.4,1926.7L-120.2,1912.5ZM176.7,1826.5L174.2,1803.8L184.7,1787.2L183.8,1773.9L214.4,1741.3L220.1,1714.2L230.6,1704.6L249.1,1709.9L265.2,1701.8L270.5,1691.7L300.4,1673.9L307.7,1661.5L343.6,1645.0L364.7,1639.3L374.4,1647.0L399.1,1646.8L396.0,1666.0L401.2,1684.1L422.8,1709.9L424.0,1729.1L468.3,1738.0L467.5,1765.0L459.0,1776.7L440.2,1780.4L432.5,1797.5L419.2,1802.0L385.5,1801.1L367.8,1798.0L355.3,1804.4L338.3,1801.5L271.6,1803.3L270.6,1825.6L275.9,1854.9L249.5,1844.9L231.5,1846.3L218.1,1856.2L200.8,1847.9L194.0,1835.0ZM1280.3,2050L1263.1,2046.2L1257.8,2049.2L1257.4,2050L1170.4,2050L1170.4,2050L1165.1,2046.9L1133.4,2033.8L1112.7,2046.2L1109.9,2050L945.7,2050L945.7,2050L941.4,2045.3L944.6,2033.8L940.8,2017.5L943.7,1987.6L952.9,1980.6L972.3,1941.3L1004.0,1938.4L1011.2,1928.4L1017.6,1929.1L1027.2,1937.9L1075.6,1923.1L1092.0,1908.0L1112.0,1894.3L1108.2,1880.6L1119.0,1877.1L1156.2,1879.5L1192.3,1861.5L1220.2,1818.8L1239.7,1803.0L1264.1,1796.3L1268.4,1813.1L1290.5,1837.5L1290.6,1853.4L1284.4,1869.6L1286.9,1881.8L1300.2,1893.0L1329.6,1909.9L1350.6,1925.7L1350.9,1938.3L1376.8,1958.5L1392.8,1975.2L1402.5,1998.4L1431.3,2013.8L1437.4,2026.0L1437.4,2026.0L1424.8,2030.1L1400.2,2029.2L1371.2,2025.1L1356.8,2028.5L1351.2,2037.8L1338.7,2039.0L1323.5,2030.8L1280.9,2050L1280.3,2050ZM1758.5,895.0L1751.7,909.4L1737.9,903.1L1729.9,933.4L1739.4,938.4L1729.6,944.6L1727.9,956.5L1746.1,950.4L1747.0,968.0L1727.8,1039.1L1724.0,1027.7L1702.6,962.6L1713.7,947.8L1711.0,945.2L1721.3,924.0L1729.0,889.6L1734.6,878.1L1735.7,877.6L1748.5,877.7L1752.0,869.6L1762.4,869.0L1762.9,887.8L1757.7,894.7ZM1762.4,869.0L1752.0,869.6L1748.5,877.7L1735.7,877.6L1749.4,840.0L1768.5,807.2L1769.2,805.5L1786.5,808.0L1792.7,826.2L1771.8,843.7ZM1746.1,950.4L1727.9,956.5L1729.6,944.6L1739.4,938.4L1729.9,933.4L1737.9,903.1L1751.7,909.4L1751.7,937.2ZM-258.2,1699.7L-216.4,1698.6L-207.7,1689.2L-195.5,1688.6L-180.2,1698.3L-168.3,1698.5L-155.6,1691.9L-147.8,1703.3L-164.5,1712.2L-181.2,1711.4L-197.7,1703.1L-212.0,1712.2L-218.9,1712.6L-228.2,1718.1L-263.2,1717.2ZM749.3,1003.4L732.9,922.6L709.2,904.3L708.8,893.3L677.4,865.9L674.1,831.1L697.7,805.1L706.7,766.3L700.7,721.0L708.5,696.4L750.4,676.9L777.4,682.7L776.1,707.1L808.8,689.4L811.6,698.6L792.3,722.2L792.0,744.2L805.3,756.0L800.4,796.7L775.0,820.2L782.4,845.5L802.1,846.3L811.8,868.3L826.5,875.4L824.3,910.6L805.6,923.6L793.7,938.1L767.3,955.5L771.4,974.1L768.1,993.1ZM50.6,1131.3L51.4,1122.9L51.3,1119.9L51.0,1068.2L113.2,1035.7L151.5,1029.0L182.9,1017.0L197.8,994.8L242.6,977.1L244.3,943.7L266.6,939.8L284.0,923.0L334.3,915.4L341.3,897.7L331.2,888.0L317.9,839.3L315.6,811.1L301.2,781.0L338.2,755.2L379.7,747.0L403.9,727.3L441.0,712.8L506.3,704.3L569.8,700.4L589.2,707.4L625.5,688.5L666.6,688.1L682.2,699.3L708.5,696.4L700.7,721.0L706.7,766.3L697.7,805.1L674.1,831.1L677.4,865.9L708.8,893.3L709.2,904.3L732.9,922.6L749.3,1003.4L761.7,1042.6L763.8,1063.0L757.0,1098.7L759.9,1118.6L754.9,1142.3L758.3,1169.4L743.0,1187.3L765.7,1218.5L767.3,1236.7L781.0,1260.3L799.0,1252.5L829.3,1272.1L846.2,1298.5L714.4,1377.8L603.0,1458.6L548.8,1476.7L506.1,1480.7L505.7,1454.8L487.8,1448.1L463.9,1436.4L454.7,1417.2L325.0,1326.9L195.3,1235.1ZM1751.7,909.4L1758.5,895.0L1801.3,913.1L1876.6,864.3L1892.1,920.0L1884.8,926.9L1807.8,949.5L1846.2,994.4L1833.4,1002.0L1827.1,1016.9L1797.7,1023.0L1788.6,1039.0L1771.9,1052.6L1729.0,1045.6L1727.8,1039.1L1747.0,968.0L1746.1,950.4L1751.7,937.2ZM2368.4,1265.9L2375.2,1263.9L2376.8,1275.4L2406.8,1268.8L2438.6,1269.9L2461.9,1271.1L2488.2,1242.5L2516.9,1215.3L2541.2,1189.0L2548.4,1203.6L2553.7,1237.2L2534.0,1237.4L2530.9,1264.9L2537.8,1270.7L2520.3,1279.1L2520.2,1296.2L2509.0,1313.6L2508.0,1330.4L2500.3,1339.2L2384.6,1318.2L2370.0,1275.6ZM2338.8,1244.4L2336.3,1213.5L2346.7,1191.1L2357.2,1186.4L2368.9,1199.8L2369.6,1224.8L2361.1,1249.8L2350.4,1252.8ZM2229.8,1018.1L2237.9,1037.7L2234.4,1047.8L2246.7,1080.9L2219.6,1082.1L2210.0,1061.2L2175.7,1056.9L2203.9,1014.5ZM1892.1,920.0L1876.6,864.3L1961.8,816.1L1976.3,759.3L1972.7,724.6L1993.8,712.8L2013.4,682.7L2029.9,675.2L2074.8,681.5L2088.2,693.8L2106.6,685.6L2131.5,742.7L2156.7,757.0L2159.6,784.5L2140.4,800.7L2131.4,837.1L2158.1,880.9L2205.2,906.0L2225.0,940.5L2218.6,973.1L2230.9,973.1L2231.4,996.9L2252.5,1020.3L2229.8,1018.1L2203.9,1014.5L2175.7,1056.9L2104.3,1053.4L1995.7,963.9L1938.5,932.3ZM2508.0,1330.4L2509.0,1313.6L2520.2,1296.2L2520.3,1279.1L2537.8,1270.7L2530.9,1264.9L2534.0,1237.4L2553.7,1237.2L2571.0,1266.1L2592.5,1281.3L2620.6,1286.9L2643.4,1294.5L2660.7,1318.5L2671.1,1332.4L2685.0,1337.6L2684.8,1346.9L2670.8,1371.7L2664.8,1383.3L2648.6,1396.5L2634.2,1424.6L2616.7,1422.5L2608.7,1432.2L2602.6,1453.0L2607.3,1480.3L2603.7,1485.2L2586.0,1485.1L2561.9,1500.3L2558.1,1520.1L2549.4,1528.6L2525.5,1528.3L2510.4,1538.5L2510.5,1554.7L2492.0,1565.9L2470.8,1562.1L2445.0,1575.7L2427.3,1578.0L2414.7,1549.9L2384.6,1483.0L2500.0,1442.2L2525.6,1359.8ZM2548.4,1203.6L2541.2,1189.0L2552.3,1174.4L2557.2,1178.1L2553.6,1195.8ZM3600,1522.9L3584.1,1536.9L3545.9,1563.3L3545.8,1581.7L3526.7,1591.6L3491.9,1606.0L3474.1,1608.1L3462.4,1638.5L3470.5,1690.2L3472.5,1723.0L3456.2,1760.4L3456.1,1827.0L3436.1,1828.9L3418.7,1858.7L3430.3,1871.5L3395.3,1882.6L3382.4,1909.0L3366.9,1920.2L3330.5,1883.9L3312.8,1829.3L3297.9,1789.8L3284.5,1771.2L3264.0,1733.4L3254.5,1683.9L3247.8,1659.2L3212.8,1604.4L3196.9,1526.5L3185.4,1474.6L3185.5,1425.0L3178.0,1386.5L3122.1,1411.1L3095.0,1406.2L3044.8,1356.2L3063.3,1341.1L3051.9,1324.7L3006.8,1289.2L3032.4,1261.1L3117.1,1261.2L3109.4,1224.9L3087.8,1203.2L3083.5,1170.3L3058.3,1150.9L3100.6,1105.5L3145.4,1108.8L3185.5,1062.9L3209.6,1018.1L3247.0,973.4L3246.4,941.3L3279.1,915.0L3248.1,892.5L3234.8,861.4L3221.1,820.9L3240.1,800.7L3298.4,812.1L3341.3,805.1L3378.4,765.7L3419.7,820.6L3415.8,858.4L3431.1,882.0L3429.9,905.3L3402.2,899.2L3413.0,949.2L3450.8,977.7L3504.3,1008.9L3479.9,1029.0L3464.9,1070.3L3502.2,1086.9L3538.5,1108.2L3588.6,1132.6L3600,1133.9L3600,1522.9ZM3600,1133.9L3588.6,1132.6L3538.5,1108.2L3502.2,1086.9L3464.9,1070.3L3479.9,1029.0L3504.3,1008.9L3520.2,998.3L3551.1,1012.0L3589.8,1040.9L3600,1043.8L3600,1133.9ZM3378.4,765.7L3341.3,805.1L3298.4,812.1L3240.1,800.7L3221.1,820.9L3234.8,861.4L3248.1,892.5L3279.1,915.0L3246.4,941.3L3247.0,973.4L3209.6,1018.1L3185.5,1062.9L3145.4,1108.8L3100.6,1105.5L3058.3,1150.9L3083.5,1170.3L3087.8,1203.2L3109.4,1224.9L3117.1,1261.2L3032.4,1261.1L3006.8,1289.2L2978.6,1278.6L2967.2,1248.3L2937.4,1215.9L2866.5,1223.9L2804.0,1224.7L2749.9,1230.7L2764.4,1181.1L2819.8,1158.9L2816.6,1139.0L2798.2,1132.0L2797.3,1093.7L2760.4,1074.5L2744.9,1047.9L2726.0,1024.7L2790.3,1047.2L2828.8,1040.6L2851.8,1046.2L2859.6,1036.6L2886.4,1040.5L2936.4,1022.1L2937.8,984.1L2959.1,958.8L2987.8,958.8L2992.1,946.2L3021.4,940.3L3035.7,944.5L3050.7,931.8L3048.6,904.5L3064.9,876.9L3089.4,865.2L3074.2,834.7L3110.9,836.1L3121.4,819.4L3119.7,801.4L3139.0,781.7L3134.6,758.2L3125.4,738.2L3148.0,717.3L3189.3,707.3L3233.4,701.7L3252.9,692.9L3275.4,687.4L3303.8,709.9L3315.1,746.5ZM2943.1,676.4L2964.4,676.7L2993.5,686.8L3005.2,692.7L3033.1,677.3L3045.9,686.6L3058.4,664.4L3081.4,665.4L3087.3,658.3L3091.4,638.6L3108.0,621.6L3128.7,632.7L3124.6,647.7L3136.2,650.0L3132.6,690.7L3147.9,706.5L3161.3,696.3L3178.3,691.6L3202.3,669.9L3228.9,673.5L3268.5,673.6L3275.4,687.4L3252.9,692.9L3233.4,701.7L3189.3,707.3L3148.0,717.3L3125.4,738.2L3134.6,758.2L3139.0,781.7L3119.7,801.4L3121.4,819.4L3110.9,836.1L3074.2,834.7L3089.4,865.2L3064.9,876.9L3048.6,904.5L3050.7,931.8L3035.7,944.5L3021.4,940.3L2992.1,946.2L2987.8,958.8L2959.1,958.8L2937.8,984.1L2936.4,1022.1L2886.4,1040.5L2859.6,1036.6L2851.8,1046.2L2828.8,1040.6L2790.3,1047.2L2726.0,1024.7L2760.8,984.3L2757.7,955.4L2728.6,947.8L2725.5,919.0L2712.9,882.6L2729.4,857.4L2712.7,850.6L2723.2,816.8L2738.8,758.3L2778.2,776.2L2807.1,769.9L2815.1,748.5L2845.4,741.3L2867.2,726.8L2874.8,688.5L2907.2,679.1L2913.3,661.8L2931.4,674.8ZM2993.5,686.8L3015.1,637.6L3006.8,601.0L2978.5,589.3L2988.5,567.3L3020.6,569.7L3038.9,542.1L3051.2,509.6L3102.6,497.8L3094.5,521.3L3100.1,535.3L3115.9,534.1L3101.9,549.5L3059.9,541.2L3056.3,570.0L3098.0,566.1L3145.5,582.3L3218.3,574.8L3228.0,620.6L3240.6,615.6L3264.0,626.8L3262.6,645.8L3268.5,673.6L3228.9,673.5L3202.3,669.9L3178.3,691.6L3161.3,696.3L3147.9,706.5L3132.6,690.7L3136.2,650.0L3124.6,647.7L3128.7,632.7L3108.0,621.6L3091.4,638.6L3087.3,658.3L3081.4,665.4L3058.4,664.4L3045.9,686.6L3033.1,677.3L3005.2,692.7ZM3113.9,430.7L3122.5,407.8L3147.9,400.3L3211.1,418.4L3217.1,387.4L3239.0,376.5L3293.8,398.7L3307.6,392.9L3371.5,394.3L3428.5,399.8L3447.9,418.6L3471.6,426.3L3466.2,438.0L3405.5,466.0L3391.8,486.3L3342.5,492.4L3328.0,524.8L3287.3,518.0L3260.7,527.9L3223.9,551.7L3229.3,563.4L3218.3,574.8L3145.5,582.3L3098.0,566.1L3056.3,570.0L3059.9,541.2L3101.9,549.5L3115.9,534.1L3145.2,539.0L3194.4,502.6L3148.8,475.7L3121.4,488.5L3093.0,469.1L3125.4,435.8ZM2403.9,455.6L2420.9,438.4L2464.5,427.6L2490.6,442.2L2517.6,482.5L2537.2,480.0L2580.6,479.3L2574.3,453.4L2607.2,435.6L2639.6,405.3L2691.3,432.9L2695.5,474.0L2710.2,484.5L2751.8,482.1L2764.7,491.5L2783.7,543.7L2827.6,578.2L2852.6,601.5L2892.9,625.6L2944.0,646.6L2943.1,676.4L2931.4,674.8L2913.3,661.8L2907.2,679.1L2874.8,688.5L2867.2,726.8L2845.4,741.3L2815.1,748.5L2807.1,769.9L2778.2,776.2L2738.8,758.3L2735.5,718.2L2706.8,716.5L2662.8,673.9L2632.2,668.6L2589.6,643.9L2562.3,639.4L2545.4,648.5L2519.6,647.1L2492.4,674.9L2458.6,684.2L2451.4,650.0L2456.9,598.6L2427.0,581.8L2436.8,547.6L2411.4,544.7L2419.8,502.1L2456.1,514.6L2489.9,498.3L2461.9,467.6L2450.8,438.0L2419.8,451.3L2415.9,488.9ZM2252.5,1020.3L2231.4,996.9L2230.9,973.1L2218.6,973.1L2225.0,940.5L2205.2,906.0L2158.1,880.9L2131.4,837.1L2140.4,800.7L2159.6,784.5L2156.7,757.0L2131.5,742.7L2106.6,685.6L2085.6,646.7L2093.2,631.6L2081.1,574.9L2107.4,560.7L2113.5,579.6L2133.1,602.5L2159.4,609.0L2173.3,607.6L2218.6,571.0L2233.0,567.2L2244.4,581.9L2231.2,606.4L2255.2,632.1L2264.7,629.7L2276.9,665.7L2313.3,675.8L2340.1,699.9L2394.8,708.2L2454.8,695.5L2458.6,684.2L2492.4,674.9L2519.6,647.1L2545.4,648.5L2562.3,639.4L2589.6,643.9L2632.2,668.6L2662.8,673.9L2706.8,716.5L2735.5,718.2L2738.8,758.3L2723.2,816.8L2712.7,850.6L2729.4,857.4L2712.9,882.6L2725.5,919.0L2728.6,947.8L2757.7,955.4L2760.8,984.3L2726.0,1024.7L2744.9,1047.9L2760.4,1074.5L2797.3,1093.7L2798.2,1132.0L2816.6,1139.0L2819.8,1158.9L2764.4,1181.1L2749.9,1230.7L2677.5,1217.8L2635.5,1208.0L2592.2,1202.5L2575.9,1149.8L2557.4,1142.2L2527.8,1149.9L2489.0,1170.8L2442.1,1156.5L2403.2,1123.3L2366.2,1110.9L2340.5,1069.4L2312.1,1010.5L2291.5,1017.7L2266.9,1002.9ZM1758.5,895.0L1757.7,894.7L1762.9,887.8L1762.4,869.0L1771.8,843.7L1792.7,826.2L1786.5,808.0L1769.2,805.5L1765.6,769.6L1775.0,750.1L1785.2,739.8L1795.6,729.3L1797.7,702.6L1810.3,712.0L1852.7,698.6L1873.0,707.7L1904.7,707.5L1949.0,689.4L1969.7,690.2L2013.4,682.7L1993.8,712.8L1972.7,724.6L1976.3,759.3L1961.8,816.1L1876.6,864.3L1801.3,913.1ZM2173.3,607.6L2159.4,609.0L2143.7,580.3L2143.9,572.6L2126.8,572.8L2115.5,559.4L2107.4,560.7L2092.3,546.1L2063.7,533.6L2067.4,509.0L2060.9,491.1L2114.4,483.1L2122.3,496.5L2136.9,505.4L2129.2,518.1L2149.7,535.3L2138.9,551.4L2155.2,565.0L2172.4,573.2ZM1075.7,-900L1071.0,-895.4L1043.1,-779.9L1070.5,-724.0L1107.2,-680.9L1071.9,-595.4L1031.9,-578.0L1017.2,-456.5L995.4,-391.1L948.8,-397.7L926.9,-343.5L882.5,-340.4L870.1,-405.1L838.0,-485.0L808.8,-588.1L808.8,-588.1L825.7,-631.3L857.7,-683.7L870.4,-776.1L845.9,-817.1L844.1,-900L1075.7,-900ZM1468.3,-395.6L1508.9,-378.2L1514.3,-361.3L1534.5,-369.4L1572.1,-353.2L1575.9,-321.5L1567.6,-303.4L1591.7,-260.1L1607.3,-248.1L1605.1,-236.3L1631.0,-224.8L1642.1,-207.7L1627.1,-193.6L1596.1,-195.8L1588.6,-189.8L1597.8,-168.7L1607.2,-128.2L1574.1,-124.5L1562.3,-110.9L1559.8,-79.7L1544.5,-85.6L1509.8,-82.7L1499.7,-97.1L1485.3,-86.4L1470.8,-95.4L1440.6,-96.6L1397.7,-111.4L1358.8,-116.4L1329.0,-114.9L1308.0,-98.1L1289.5,-95.7L1288.7,-123.4L1276.9,-152.5L1299.9,-165.5L1300.2,-190.8L1289.5,-215.3L1287.9,-244.0L1325.0,-243.6L1366.8,-268.3L1375.7,-305.7L1407.2,-327.3L1403.6,-357.5L1427.0,-369.1ZM1607.2,-128.2L1621.6,-125.8L1631.3,-140.0L1642.9,-136.8L1682.8,-142.9L1707.4,-107.5L1697.7,-94.9L1700.9,-75.8L1731.7,-72.8L1745.4,-46.3L1744.5,-34.4L1793.3,-13.2L1822.8,-22.8L1846.6,5.4L1869.0,4.8L1925.8,24.1L1926.2,41.4L1910.5,72.2L1919.1,104.3L1913.0,123.5L1875.8,127.6L1856.0,143.6L1854.7,168.7L1824.0,173.3L1798.4,191.5L1762.4,194.5L1729.3,215.2L1731.2,245.0L1725.4,243.3L1720.4,232.3L1708.1,230.2L1680.7,218.3L1670.6,232.0L1665.3,226.0L1605.5,211.9L1602.9,191.0L1567.3,198.0L1553.0,228.6L1523.3,269.3L1505.8,259.9L1487.7,268.7L1470.5,258.6L1480.2,252.7L1487.0,233.7L1497.5,216.1L1494.7,206.1L1502.8,201.7L1506.5,209.3L1529.2,211.0L1539.5,206.9L1532.3,201.2L1534.9,192.8L1521.5,178.6L1515.9,154.9L1501.9,145.6L1504.7,126.3L1487.4,110.8L1471.5,108.7L1443.2,90.7L1417.6,96.3L1408.5,104.9L1392.1,104.9L1382.6,118.4L1354.2,123.8L1341.0,132.7L1323.2,118.7L1298.5,118.4L1274.7,112.1L1258.1,124.4L1255.5,109.0L1234.0,93.2L1241.6,69.8L1252.3,54.5L1260.6,58.0L1250.8,31.4L1285.7,-18.2L1304.8,-25.2L1308.8,-42.2L1289.5,-95.7L1308.0,-98.1L1329.0,-114.9L1358.8,-116.4L1397.7,-111.4L1440.6,-96.6L1470.8,-95.4L1485.3,-86.4L1499.7,-97.1L1509.8,-82.7L1544.5,-85.6L1559.8,-79.7L1562.3,-110.9L1574.1,-124.5ZM1287.9,-244.0L1289.5,-215.3L1300.2,-190.8L1299.9,-165.5L1276.9,-152.5L1288.7,-123.4L1289.5,-95.7L1308.8,-42.2L1304.8,-25.2L1285.7,-18.2L1250.8,31.4L1260.6,58.0L1252.3,54.5L1215.7,31.8L1188.0,40.2L1169.9,34.1L1147.1,46.8L1127.7,25.8L1111.9,33.9L1109.7,30.3L1092.1,1.0L1063.4,-2.6L1059.8,-21.4L1033.4,-28.2L1027.7,-12.6L1006.8,-25.0L1009.2,-41.7L980.5,-47.0L962.2,-66.7L946.4,-106.1L949.5,-127.6L939.9,-161.3L925.9,-183.9L936.6,-201.0L927.7,-233.9L953.9,-253.1L1014.0,-283.5L1062.5,-306.0L1100.8,-294.8L1103.7,-278.6L1140.8,-277.8L1188.2,-270.3L1258.9,-271.3L1278.6,-264.2ZM1037.7,110.5L1034.8,133.9L1013.2,134.1L1020.5,146.5L1007.8,182.9L1000.4,192.4L966.8,193.7L947.4,206.4L915.7,202.1L860.6,187.6L852.0,168.1L814.1,177.8L809.6,188.6L786.2,180.6L766.6,179.1L749.3,168.7L755.1,154.8L753.7,144.8L765.2,141.7L784.7,157.4L790.1,142.4L824.0,144.8L851.6,134.6L870.0,136.3L882.0,148.0L885.6,138.4L880.1,100.9L894.0,93.6L907.5,66.8L936.0,85.5L957.8,61.6L971.4,57.3L1001.1,75.1L1019.3,72.1L1037.0,83.1L1033.8,90.5ZM1234.0,93.2L1255.5,109.0L1258.1,124.4L1234.6,136.3L1216.4,174.9L1193.2,212.9L1162.3,223.3L1138.3,220.9L1108.8,235.4L1094.4,243.7L1062.7,233.1L1033.9,209.3L1021.8,202.4L1014.3,183.4L1007.8,182.9L1020.5,146.5L1013.2,134.1L1034.8,133.9L1037.7,110.5L1057.2,125.2L1071.5,131.5L1103.7,124.4L1106.8,113.0L1122.1,111.2L1140.8,102.2L1145.0,105.9L1163.0,98.7L1172.1,85.0L1184.7,81.5L1225.8,99.2ZM1408.5,104.9L1417.6,96.3L1443.2,90.7L1471.5,108.7L1487.4,110.8L1504.7,126.3L1501.9,145.6L1515.9,154.9L1521.5,178.6L1534.9,192.8L1532.3,201.2L1539.5,206.9L1529.2,211.0L1506.5,209.3L1502.8,201.7L1494.7,206.1L1497.5,216.1L1487.0,233.7L1480.2,252.7L1470.5,258.6L1463.6,233.5L1467.7,209.8L1466.5,185.2L1444.3,151.6L1432.0,127.5L1420.1,110.5ZM1470.5,258.6L1487.7,268.7L1505.8,259.9L1523.3,269.3L1524.1,283.3L1505.4,295.1L1493.8,290.0L1483.0,354.8L1460.4,349.2L1432.4,329.8L1387.2,342.3L1368.0,355.8L1311.6,353.0L1282.1,344.7L1267.1,348.6L1256.0,326.6L1249.0,317.2L1258.0,308.2L1248.4,301.4L1236.4,313.6L1213.9,297.9L1210.9,275.4L1187.5,262.5L1183.2,245.1L1162.3,223.3L1193.2,212.9L1216.4,174.9L1234.6,136.3L1258.1,124.4L1274.7,112.1L1298.5,118.4L1323.2,118.7L1341.0,132.7L1354.2,123.8L1382.6,118.4L1392.1,104.9L1408.5,104.9L1420.1,110.5L1432.0,127.5L1444.3,151.6L1466.5,185.2L1467.7,209.8L1463.6,233.5ZM1403.6,-357.5L1407.2,-327.3L1375.7,-305.7L1366.8,-268.3L1325.0,-243.6L1287.9,-244.0L1278.6,-264.2L1258.9,-271.3L1255.8,-288.1L1259.9,-306.4L1242.9,-317.0L1202.6,-328.8L1194.4,-386.0L1238.4,-407.2L1303.0,-402.8L1340.8,-409.7L1346.2,-395.3L1366.7,-390.8ZM1434.1,-487.3L1452.6,-470.9L1456.0,-436.6L1468.3,-395.6L1427.0,-369.1L1403.6,-357.5L1366.7,-390.8L1346.2,-395.3L1340.8,-409.7L1303.0,-402.8L1238.4,-407.2L1194.4,-386.0L1195.8,-438.4L1214.6,-482.9L1250.9,-507.4L1281.5,-454.0L1312.4,-455.5L1319.7,-510.2L1352.5,-523.1L1369.3,-514.1L1402.4,-487.5ZM1460.8,-634.5L1466.6,-621.4L1439.2,-578.3L1450.7,-510.1L1434.1,-487.3L1402.4,-487.5L1369.3,-514.1L1352.5,-523.1L1319.7,-510.2L1324.2,-553.2L1310.0,-543.9L1285.7,-570.0L1282.3,-612.9L1330.9,-633.8L1379.4,-644.8L1421.1,-632.4ZM927.7,-233.9L936.6,-201.0L925.9,-183.9L939.9,-161.3L949.5,-127.6L946.4,-106.1L962.2,-66.7L945.0,-60.3L934.9,-67.3L925.2,-55.6L897.6,-43.9L883.3,-28.8L855.3,-15.6L862.1,2.2L866.3,27.3L885.8,41.5L907.5,66.8L894.0,93.6L880.1,100.9L885.6,138.4L882.0,148.0L870.0,136.3L851.6,134.6L824.0,144.8L790.1,142.4L784.7,157.4L765.2,141.7L753.7,144.8L712.4,127.3L704.5,139.7L671.9,139.3L676.7,98.4L696.1,58.6L640.7,47.7L622.6,32.2L624.8,6.2L617.0,-7.3L621.5,-48.2L614.9,-112.7L638.1,-112.7L647.8,-136.2L657.3,-194.3L650.3,-216.1L657.7,-229.8L689.9,-233.3L697.1,-219.0L723.1,-251.1L714.4,-275.8L712.6,-313.5L741.6,-304.7L766.3,-314.9L766.8,-289.1L805.8,-273.7L805.3,-250.3L844.5,-262.6L866.1,-280.7L909.5,-254.7ZM1256.0,326.6L1267.1,348.6L1282.1,344.7L1311.6,353.0L1368.0,355.8L1387.2,342.3L1432.4,329.8L1460.4,349.2L1483.0,354.8L1463.0,376.8L1449.0,414.3L1461.4,444.0L1428.3,437.1L1389.1,453.4L1388.7,478.9L1353.8,483.8L1326.6,465.9L1295.9,480.0L1267.4,478.5L1264.6,444.4L1245.4,427.8L1251.7,420.4L1247.6,414.3L1254.1,397.6L1268.6,381.1L1249.9,358.2L1246.6,338.8ZM1395.7,774.8L1390.9,788.7L1335.5,792.7L1335.9,784.9L1289.0,775.7L1296.2,755.7L1317.2,771.6L1347.1,768.9L1375.8,772.2L1374.8,780.4ZM1267.4,478.5L1295.9,480.0L1326.6,465.9L1353.8,483.8L1388.7,478.9L1389.1,453.4L1407.8,467.0L1395.9,499.0L1386.7,504.8L1363.3,503.3L1343.3,498.5L1296.7,511.7L1323.3,540.1L1303.8,548.3L1282.5,548.4L1262.1,522.4L1254.9,533.5L1263.5,563.4L1282.8,586.8L1268.2,597.6L1289.7,620.4L1308.6,634.6L1309.2,662.2L1273.6,649.2L1285.0,674.1L1260.6,679.1L1275.1,721.5L1249.7,722.2L1218.1,701.3L1203.7,662.6L1196.9,630.2L1182.0,607.6L1162.2,579.3L1159.7,565.1L1177.5,540.8L1179.7,524.4L1192.3,517.1L1193.0,503.8L1218.2,499.3L1232.9,488.1L1253.7,489.2L1260.0,480.2ZM2106.6,685.6L2088.2,693.8L2074.8,681.5L2029.9,675.2L2013.4,682.7L1969.7,690.2L1949.0,689.4L1904.7,707.5L1873.0,707.7L1852.7,698.6L1810.3,712.0L1797.7,702.6L1795.6,729.3L1785.2,739.8L1775.0,750.1L1760.9,728.6L1775.4,710.6L1752.0,714.7L1719.7,703.7L1693.3,731.2L1635.0,736.5L1603.9,710.9L1562.3,709.3L1553.5,729.1L1526.9,734.8L1489.8,709.4L1447.8,710.3L1425.0,662.2L1396.8,635.2L1415.5,596.9L1391.2,573.2L1433.8,525.2L1493.1,523.2L1509.3,484.6L1582.5,491.3L1628.8,458.1L1673.6,443.5L1737.2,442.3L1804.3,478.7L1859.6,498.4L1904.3,490.5L1937.4,495.1L1982.8,468.4L2023.8,465.9L2060.9,491.1L2067.4,509.0L2063.7,533.6L2092.3,546.1L2107.4,560.7L2081.1,574.9L2093.2,631.6L2085.6,646.7ZM1389.1,453.4L1428.3,437.1L1461.4,444.0L1465.9,463.9L1499.6,480.4L1492.5,493.0L1446.8,495.8L1430.5,511.5L1398.4,538.7L1386.3,515.2L1386.7,504.8L1395.9,499.0L1407.8,467.0ZM1193.0,503.8L1192.3,517.1L1179.7,524.4L1177.5,540.8L1159.7,565.1L1153.0,561.7L1152.3,550.6L1131,533.7L1127.7,509.7L1130.9,474.9L1136.1,458.9L1129.6,450.7L1127.1,434.3L1143.7,408.6L1146.2,418.4L1156.6,413.8L1164.8,427.8L1173.9,433.1L1176.6,451.9L1171.7,469.4L1177.1,491.4ZM1021.8,202.4L1033.9,209.3L1062.7,233.1L1094.4,243.7L1108.8,235.4L1118.1,256.8L1130.4,272.4L1115.6,292.9L1098.2,280.8L1071.6,281.6L1038.5,272.5L1020.5,273.7L1012.2,285.1L998.5,272.5L990.3,295.1L1009.2,320.4L1017.6,337.0L1035.2,357.0L1049.9,368.7L1064.4,390.7L1098.5,410.6L1094.2,419.5L1058.0,400.2L1035.7,381.2L1000.6,365.4L968.3,326.2L976.1,322.2L958.5,299.5L957.8,281.1L933.0,272.5L921.2,296.0L909.9,277.8L910.7,258.8L912.1,258.0L939.0,259.8L946.0,250.6L959.0,259.6L974.1,260.6L974.0,245.2L987.4,239.6L991.2,217.2ZM753.7,144.8L755.1,154.8L749.3,168.7L766.6,179.1L786.2,180.6L783.2,203.5L766.3,213.0L737.8,205.9L729.5,228.4L711.2,230.2L704.5,221.4L682.9,240.1L664.4,242.7L647.8,230.9L634.6,206.6L616.2,215.2L616.9,190.0L645.0,158.3L643.7,143.9L661.2,149.1L671.9,139.3L704.5,139.7L712.4,127.3ZM617.0,-7.3L624.8,6.2L622.6,32.2L611.5,33.5L602.9,28.3L607.1,-5.1ZM621.5,-48.2L617.0,-7.3L607.1,-5.1L602.9,28.3L569.3,1.2L549.5,5.9L522.6,-22.5L504.7,-46.8L486.9,-47.8L481.3,-69.2L512.1,-81.4L540.3,-76.5L575.9,-89.3L600.3,-62.4ZM650.3,-216.1L657.3,-194.3L647.8,-136.2L638.1,-112.7L614.9,-112.7L621.5,-48.2L600.3,-62.4L575.9,-89.3L540.3,-76.5L512.1,-81.4L531.9,-98.3L565.7,-190.9L618.3,-217.9ZM37.1,450.6L51.1,437.4L66.8,429.9L76.5,455.2L99.2,455.2L105.7,448.6L128.1,450.5L138.9,476.3L121.1,490.1L120.6,529.7L114.4,537.0L112.9,560.8L96.3,564.9L111.6,594.8L101.0,627.1L114.3,641.6L109.0,654.9L94.7,673.2L97.9,689.1L82.4,701.6L62.2,694.8L42.4,700.1L48.2,662.3L44.6,632.3L27.4,627.8L18.2,609.1L21.2,576.8L36.6,558.6L39.4,538.3L47.4,507.9L46.6,486.4L38.8,468.0ZM97.9,689.1L94.7,673.2L109.0,654.9L114.3,641.6L101.0,627.1L111.6,594.8L96.3,564.9L112.9,560.8L114.4,537.0L120.6,529.7L121.1,490.1L138.9,476.3L128.1,450.5L105.7,448.6L99.2,455.2L76.5,455.2L66.8,429.9L51.1,437.4L37.1,450.6L39.1,413.6L23.3,390.8L77.7,352.7L124.8,362.2L176.4,361.9L217.4,371.0L249.3,368.2L311.4,369.9L326.8,390.5L397.6,414.3L411.5,403.0L454.9,426.6L499.5,419.8L501.5,450.0L465.1,484.2L415.8,495.0L412.4,512.2L388.7,540.1L373.9,580.8L388.8,609.1L366.7,631.0L358.4,662.7L329.3,672.4L302.0,709.5L253.3,710.2L216.6,709.3L192.5,726.2L177.8,744.2L159.0,740.3L144.7,724.2L133.8,696.6ZM146.3,-241.1L152.6,-194.9L123.5,-138.2L55.3,-101.3L0.9,-110.7L32.0,-176.4L11.9,-242.0L64.3,-293.6L93.4,-324.9L101.3,-289.0L93.4,-253.6L117.2,-254.6ZM3530.3,1937.4L3524.5,1977.8L3508.4,1988.8L3474.9,1997.6L3456.6,1966.8L3449.8,1911.1L3467.3,1847.9L3493.9,1869.5L3511.7,1896.9ZM3600,1043.8L3589.8,1040.9L3551.1,1012.0L3520.2,998.3L3504.3,1008.9L3450.8,977.7L3413.0,949.2L3402.2,899.2L3429.9,905.3L3431.1,882.0L3415.8,858.4L3419.7,820.6L3378.4,765.7L3315.1,746.5L3303.8,709.9L3275.4,687.4L3268.5,673.6L3262.6,645.8L3264.0,626.8L3240.6,615.6L3228.0,620.6L3218.3,574.8L3229.3,563.4L3223.9,551.7L3260.7,527.9L3287.3,518.0L3328.0,524.8L3342.5,492.4L3391.8,486.3L3405.5,466.0L3466.2,438.0L3471.6,426.3L3471.6,426.3L3468.5,396.4L3494.8,382.7L3460.2,289.8L3536.4,268.0L3556.2,255.9L3583.9,155.9L3600,159.8L3600,1043.8ZM786.2,180.6L809.6,188.6L814.1,177.8L852.0,168.1L860.6,187.6L915.7,202.1L911.4,229.5L920.7,253.0L890.1,245.0L858.8,264.5L860.9,291.5L856.2,306.9L868.8,334.3L904.9,361.2L924.3,404.8L967.1,446.7L997.1,446.4L1006.5,457.8L995.7,468.1L1030.2,486.6L1058.4,502.0L1091.4,528.4L1095.4,537.9L1088.2,555.8L1066.9,532.4L1033.4,524.1L1017.3,556.6L1045.0,575.1L1040.4,601.0L1024.4,604.0L1003.9,646.0L987.8,649.8L988.0,634.8L995.9,608.5L1004.2,597.9L989.2,569.2L977.4,543.9L961.5,537.6L950.2,515.8L925.4,506.7L908.8,486.1L880.2,482.8L850.2,459.6L815.0,426.0L788.9,395.9L777.0,343.5L757.8,337.3L726.5,319.6L708.8,326.9L686.5,351.7L670.6,355.5L675.0,332.4L654.1,325.6L644.2,283.8L657.6,267.2L646.2,246.5L647.8,230.9L664.4,242.7L682.9,240.1L704.5,221.4L711.2,230.2L729.5,228.4L737.8,205.9L766.3,213.0L783.2,203.5ZM952.4,638.3L981.6,634.1L967.8,672.4L973.4,687.4L965.4,712.1L935.9,694L916.4,688.8L862.8,664.2L868.1,639.1L913.1,643.6ZM719.6,500.9L738.9,485.1L761.9,521.2L756.5,587.5L739.0,584.3L723.4,600.8L708.8,587.7L707.3,527.3L698.4,498.3ZM766.3,-314.9L741.6,-304.7L712.6,-313.5L696.9,-351.0L695.8,-421.3L702.2,-440.2L713.3,-461.3L747.0,-465.8L760.6,-485.4L791.5,-505.7L790.2,-468.9L778.9,-445.9L783.5,-426.2L804.4,-415.7L795.0,-389.5L783.5,-397.0L755.8,-347.8ZM860.4,-391.5L872.6,-357.2L849.6,-302.7L809.4,-340.5L804.0,-368.9ZM146.3,-241.1L117.2,-254.6L93.4,-253.6L101.3,-289.0L93.4,-324.9L125.6,-327.6L166.9,-286.3ZM265.6,-211.1L265.7,-211.1L271.3,-248.8L245.5,-289.4L245.0,-290.3L198.3,-302.0L189.2,-320.1L203.2,-350.3L190.4,-369.1L169.8,-337.0L167.4,-402.9L148.1,-438.4L162.0,-512.0L191.9,-571.4L222.7,-565.5L269.1,-571.6L227.9,-492.9L267.1,-502.8L309.2,-502.4L299.3,-444.5L264.6,-382.1L304.4,-377.7L307.4,-370.5L341.8,-290.9L368.1,-280.3L391.7,-205.9L402.7,-180.6L449.3,-168.5L444.6,-128.1L425.0,-109.8L440.3,-77.9L405.7,-45.8L354.4,-46.4L288.9,-29.7L270.9,-41.6L245.5,-13.4L209.9,-20.2L182.9,2.7L162.5,-9.2L218.8,-73.0L253.3,-86.3L253.0,-86.4L192.9,-96.6L182.0,-121.3L222.3,-140.8L201.2,-174.9L208.4,-217.0ZM2169.5,451.6L2180.3,453.4L2206.7,484.6L2223.6,488.0L2230.3,475.0L2253.2,454.3L2273.5,481.4L2293.0,517.5L2311.0,519.9L2322.8,533.5L2291.2,537.5L2284.4,576.4L2277.8,593.7L2263.8,605.3L2264.7,629.7L2255.2,632.1L2231.2,606.4L2244.4,581.9L2233.0,567.2L2218.6,571.0L2173.3,607.6L2172.4,573.2L2155.2,565.0L2138.9,551.4L2149.7,535.3L2129.2,518.1L2136.9,505.4L2122.3,496.5L2114.4,483.1L2123.8,474.8L2152.4,489.4L2173.1,492.5L2178.3,486.5L2159.5,458.8ZM2159.4,609.0L2133.1,602.5L2113.5,579.6L2107.4,560.7L2115.5,559.4L2126.8,572.8L2143.9,572.6L2143.7,580.3ZM1921.3,369.3L1926.1,363.0L1958.6,372.1L2015.2,380.7L2067.6,405.8L2074.2,415.6L2097.6,407.3L2133.5,418.3L2145.2,439.6L2169.5,451.6L2159.5,458.8L2178.3,486.5L2173.1,492.5L2152.4,489.4L2123.8,474.8L2114.4,483.1L2060.9,491.1L2023.8,465.9L1982.8,468.4L1988.6,446.4L1978.9,410.9L1956.8,391.5L1935.5,385.5ZM915.7,202.1L947.4,206.4L966.8,193.7L1000.4,192.4L1007.8,182.9L1014.3,183.4L1021.8,202.4L991.2,217.2L987.4,239.6L974.0,245.2L974.1,260.6L959.0,259.6L946.0,250.6L939.0,259.8L912.1,258.0L920.7,253.0L911.4,229.5ZM1594.9,-900L1582.3,-862.8L1546.5,-815.4L1464.3,-713.6L1394.5,-707.4L1326.8,-679.0L1264.2,-662.8L1241.9,-705.0L1204.7,-730.5L1213.2,-809.2L1194.6,-883.5L1200.7,-900L1594.9,-900ZM1252.3,54.5L1241.6,69.8L1234.0,93.2L1225.8,99.2L1184.7,81.5L1172.1,85.0L1163.0,98.7L1145.0,105.9L1140.8,102.2L1122.1,111.2L1106.8,113.0L1103.7,124.4L1071.5,131.5L1057.2,125.2L1037.7,110.5L1033.8,90.5L1037.0,83.1L1042.4,70.3L1059.4,71.2L1072.6,65.2L1073.5,59.8L1081.0,57.0L1083.5,43.6L1092.4,41.0L1098.3,30.4L1109.7,30.3L1111.9,33.9L1127.7,25.8L1147.1,46.8L1169.9,34.1L1188.0,40.2L1215.7,31.8ZM962.2,-66.7L980.5,-47.0L1009.2,-41.7L1006.8,-25.0L1027.7,-12.6L1033.4,-28.2L1059.8,-21.4L1063.4,-2.6L1092.1,1.0L1109.7,30.3L1098.3,30.4L1092.4,41.0L1083.5,43.6L1081.0,57.0L1073.5,59.8L1072.6,65.2L1059.4,71.2L1042.4,70.3L1037.0,83.1L1019.3,72.1L1001.1,75.1L971.4,57.3L957.8,61.6L936.0,85.5L907.5,66.8L885.8,41.5L866.3,27.3L862.1,2.2L855.3,-15.6L883.3,-28.8L897.6,-43.9L925.2,-55.6L934.9,-67.3L945.0,-60.3ZM1785.8,1666.9L1781.6,1651.0L1798.3,1592.4L1802.0,1565.7L1814.2,1553.3L1842.4,1546.7L1861.9,1523.7L1884.2,1570.4L1894.9,1607.1L1915.9,1626.6L1968.4,1664.2L1989.7,1686.8L2010.7,1709.6L2022.7,1723.2L2041.5,1735.1L2030.0,1744.7L2013.6,1741.3L2000.4,1728.5L1984.6,1705.4L1967.5,1692.7L1957.6,1679.0L1924.1,1663.1L1897.7,1662.6L1888.4,1654.2L1865.8,1663.6L1842.6,1645.6L1830.5,1675.2ZM2384.6,1483.0L2414.7,1549.9L2427.3,1578.0L2399.5,1588.7L2392.0,1606.5L2391.2,1620.1L2352.8,1636.9L2291.3,1655.5L2256.8,1683.5L2239.9,1685.8L2228.5,1683.4L2205.9,1699.8L2181.4,1707.5L2149.1,1709.5L2139.4,1711.7L2131.0,1722.2L2120.9,1725.0L2114.9,1735.1L2095.9,1734.2L2083.6,1739.5L2057.0,1737.5L2047.1,1714.5L2048.2,1692.9L2041.8,1681.2L2034.3,1651.8L2023.3,1635.4L2031.0,1633.5L2027.0,1615.2L2031.7,1607.5L2030.0,1590.1L2046.8,1577.3L2042.9,1560.3L2053.2,1540.6L2068.9,1551.0L2079.3,1547.4L2123.8,1546.4L2130.7,1550.5L2167.9,1554.6L2182.6,1552.5L2192.3,1565.9L2210.3,1559.2L2237.9,1516.8L2273.7,1498.6ZM1729.0,1045.6L1771.9,1052.6L1788.6,1039.0L1797.7,1023.0L1827.1,1016.9L1833.4,1002.0L1846.2,994.4L1807.8,949.5L1884.8,926.9L1892.1,920.0L1938.5,932.3L1995.7,963.9L2104.3,1053.4L2175.7,1056.9L2210.0,1061.2L2219.6,1082.1L2246.7,1080.9L2261.8,1118.6L2280.8,1128.5L2287.3,1143.6L2313.6,1161.8L2315.8,1179.5L2312.1,1193.8L2316.9,1208.1L2328.0,1220.0L2333.1,1234.0L2338.8,1244.4L2350.4,1252.8L2361.1,1249.8L2368.4,1265.9L2370.0,1275.6L2384.6,1318.2L2500.3,1339.2L2508.0,1330.4L2525.6,1359.8L2500.0,1442.2L2384.6,1483.0L2273.7,1498.6L2237.9,1516.8L2210.3,1559.2L2192.3,1565.9L2182.6,1552.5L2167.9,1554.6L2130.7,1550.5L2123.8,1546.4L2079.3,1547.4L2068.9,1551.0L2053.2,1540.6L2042.9,1560.3L2046.8,1577.3L2030.0,1590.1L2024.9,1573.0L2013.4,1560.9L2010.4,1544.8L1990.6,1530.3L1970.1,1496.4L1959.1,1463.2L1932.6,1435.1L1915.4,1428.4L1889.9,1389.2L1885.5,1360.4L1887.1,1335.7L1865.1,1289.4L1847.1,1272.9L1826.4,1264.2L1813.6,1240.0L1815.7,1230.4L1805.0,1208.4L1793.8,1198.8L1778.9,1166.9L1755.3,1132.1L1735.8,1102.3L1716.6,1102.5L1722.7,1078.5L1724.3,1063.2ZM1643.6,782.4L1646.2,782.1L1651.8,770.7L1679.5,771.4L1714.5,757.3L1688.5,777.3L1691.4,786.2L1687.2,784.5L1679.9,788.1L1674.1,787.1L1672.1,788.9L1671.4,784.2L1668.7,781.2L1661.2,780.8L1650.8,784.8ZM1643.6,782.4L1650.8,784.8L1661.2,780.8L1668.7,781.2L1671.4,784.2L1672.1,788.9L1674.1,787.1L1679.9,788.1L1687.2,784.5L1691.4,786.2L1692.5,790.0L1653.0,809.0L1634.2,802.9L1625.3,784.1ZM301.2,781.0L315.6,811.1L317.9,839.3L331.2,888.0L341.3,897.7L334.3,915.4L284.0,923.0L266.6,939.8L244.3,943.7L242.6,977.1L197.8,994.8L182.9,1017.0L151.5,1029.0L113.2,1035.7L51.0,1068.2L51.3,1119.9L45.5,1119.9L46.4,1143.2L22.6,1144.6L10.1,1154.4L-7.3,1154.4L-21.1,1148.8L-53.6,1153.4L-66.2,1186.9L-78.1,1190.1L-96.2,1243.8L-149.6,1289.2L-162.4,1346.9L-178.2,1365.6L-182.7,1380.5L-269.3,1383.8L-270.0,1383.8L-268.2,1364.6L-253.5,1353.3L-240.9,1331.6L-243.4,1317.5L-230.1,1287.9L-208.6,1261.1L-195.8,1254.3L-185.5,1229.6L-184.7,1206.9L-170.8,1180.5L-145.2,1164.8L-120.7,1120.7L-120.0,1120.1L-100.8,1103.4L-64.9,1098.6L-34.7,1068.7L-15.3,1056.9L16.8,1020.0L7.1,964.5L21.8,925.6L26.9,901.6L51.7,870.7L90.2,849.6L118.7,830.5L144.5,782.0L156.5,753.1L184.9,753.3L208.0,773.4L244.6,770.1L284.4,780.5ZM1802.5,1359.8L1650.0,1359.8L1500.8,1359.8L1346.2,1359.8L1346.2,1205.0L1346.2,1050.8L1334.7,1015.1L1344.5,987.6L1338.6,968.4L1352.5,946.8L1403.6,946.1L1440.7,958.0L1478.8,971.3L1496.7,978.3L1526.3,964.0L1542.1,951.1L1576.0,947.4L1603.4,953.1L1613.8,975.4L1622.8,960.7L1653.6,971.4L1683.6,973.9L1702.6,962.6L1724.0,1027.7L1727.8,1039.1L1717.0,1056.9L1708.7,1090.0L1698.3,1112.7L1689.3,1120.3L1676.4,1106.3L1659.1,1086.8L1631.7,1023.7L1627.7,1027.7L1643.6,1074.2L1667.3,1118.1L1696.3,1185.3L1710.5,1208.5L1722.9,1232.6L1757.4,1279.3L1749.8,1286.7L1751.0,1313.9L1795.8,1351.3ZM1346.2,1359.8L1346.2,1442.1L1301.9,1442.2L1301.4,1459.4L1148.0,1380.8L994.6,1301.0L955.8,1323.9L928.6,1339.4L907.0,1316.5L846.2,1298.5L829.3,1272.1L799.0,1252.5L781.0,1260.3L767.3,1236.7L765.7,1218.5L743.0,1187.3L758.3,1169.4L754.9,1142.3L759.9,1118.6L757.0,1098.7L763.8,1063.0L761.7,1042.6L749.3,1003.4L768.1,993.1L771.4,974.1L767.3,955.5L793.7,938.1L805.6,923.6L824.3,910.6L826.5,875.4L871.7,891.2L887.9,887.3L920.0,894.9L970.9,915.3L988.9,955.5L1023.6,964.2L1077.7,983.1L1118.7,1005.2L1137.5,993.7L1155.9,973.1L1146.9,938.6L1159.0,916.5L1186.7,895.1L1213.2,888.9L1265.2,898.3L1278.3,918.6L1292.7,918.8L1304.9,926.6L1343.1,931.9L1352.5,946.8L1338.6,968.4L1344.5,987.6L1334.7,1015.1L1346.2,1050.8L1346.2,1205.0ZM1768.9,2050L1762.3,2043.6L1762.3,2021.9L1742.2,2015.5L1719.5,1973.4L1701.9,1964.4L1695.2,1948.9L1675.7,1930.0L1652.0,1927.2L1665.2,1905.1L1685.5,1904.2L1691.4,1892.2L1690.8,1857.2L1702.2,1816.4L1720.4,1805.4L1724.3,1789.4L1740.8,1759.4L1764.1,1739.9L1779.6,1701.0L1785.8,1666.9L1830.5,1675.2L1842.6,1645.6L1865.8,1663.6L1888.4,1654.2L1897.7,1662.6L1924.1,1663.1L1957.6,1679.0L1967.5,1692.7L1984.6,1705.4L2000.4,1728.5L2013.6,1741.3L2000.0,1758.7L1987.0,1777.1L1990.0,1787.9L1990.6,1799.9L2012.0,1800.5L2021.3,1797.7L2029.9,1804.8L2021.5,1818.6L2035.7,1840.1L2049.8,1858.9L2064.5,1872.8L2190.4,1919.0L2222.6,1918.8L2222.6,1918.8L2113.9,2034.9L2063.8,2036.6L2047.0,2050L1768.9,2050ZM2013.6,1741.3L2030.0,1744.7L2041.5,1735.1L2050.7,1747.3L2049.4,1763.6L2027.5,1773.0L2044.0,1783.7L2029.9,1804.8L2021.3,1797.7L2012.0,1800.5L1990.6,1799.9L1990.0,1787.9L1987.0,1777.1L2000.0,1758.7ZM2267.2,1785.8L2266.9,1786.4L2266.8,1802.6L2266.8,1842.0L2266.8,1862.4L2249.5,1886.3L2222.6,1918.8L2190.4,1919.0L2064.5,1872.8L2049.8,1858.9L2035.7,1840.1L2021.5,1818.6L2029.9,1804.8L2044.0,1783.7L2056.6,1791.0L2064.1,1807.2L2081.4,1823.6L2100.5,1823.7L2136.8,1813.7L2178.6,1809.1L2212.5,1796.9L2231.6,1794.3L2245.3,1787.1ZM1098.5,410.6L1064.4,390.7L1049.9,368.7L1035.2,357.0L1017.6,337.0L1009.2,320.4L990.3,295.1L998.5,272.5L1012.2,285.1L1020.5,273.7L1038.5,272.5L1071.6,281.6L1098.2,280.8L1115.6,292.9L1129.5,292.7L1119.9,316.5L1138.5,337.1L1132.8,362.2L1123.8,364.6L1116.6,369.4L1104.1,381.7ZM1245.4,427.8L1264.6,444.4L1267.4,478.5L1260.0,480.2L1253.7,489.2L1232.9,488.1L1218.2,499.3L1193.0,503.8L1177.1,491.4L1171.7,469.4L1176.6,451.9L1181.4,452.3L1183.2,441.7L1205.9,433.7L1214.5,431.7L1227.6,428.6ZM1108.8,235.4L1138.3,220.9L1162.3,223.3L1183.2,245.1L1187.5,262.5L1210.9,275.4L1213.9,297.9L1236.4,313.6L1248.4,301.4L1258.0,308.2L1249.0,317.2L1256.0,326.6L1246.6,338.8L1249.9,358.2L1268.6,381.1L1254.1,397.6L1247.6,414.3L1251.7,420.4L1245.4,427.8L1227.6,428.6L1214.5,431.7L1213.2,427.8L1217.8,421.6L1222.1,408.9L1216.7,409.2L1209.2,399.5L1202.9,397.0L1197.9,388.6L1190.7,385.4L1185.1,377.9L1178.2,380.8L1173.0,398.3L1163.8,402.1L1166.9,397.6L1152.2,386.6L1139.6,381.0L1134.0,373.7L1123.8,364.6L1132.8,362.2L1138.5,337.1L1119.9,316.5L1129.5,292.7L1115.6,292.9L1130.4,272.4L1118.1,256.8ZM1156.6,413.8L1146.2,418.4L1143.7,408.6L1127.1,434.3L1129.6,450.7L1121.6,446.7L1110.8,429.9L1094.2,419.5L1098.5,410.6L1104.1,381.7L1116.6,369.4L1123.8,364.6L1134.0,373.7L1139.6,381.0L1152.2,386.6L1166.9,397.6L1163.8,402.1ZM1176.6,451.9L1173.9,433.1L1164.8,427.8L1156.6,413.8L1163.8,402.1L1173.0,398.3L1178.2,380.8L1185.1,377.9L1190.7,385.4L1197.9,388.6L1202.9,397.0L1209.2,399.5L1216.7,409.2L1222.1,408.9L1217.8,421.6L1213.2,427.8L1214.5,431.7L1205.9,433.7L1183.2,441.7L1181.4,452.3ZM1455.0,2050L1437.4,2026.0L1431.3,2013.8L1402.5,1998.4L1392.8,1975.2L1376.8,1958.5L1350.9,1938.3L1350.6,1925.7L1329.6,1909.9L1303.4,1894.8L1315.2,1890.5L1328.3,1883.2L1338.3,1848.4L1348.8,1830.3L1376.5,1824.9L1383.1,1835.7L1402.9,1858.4L1413.6,1861.8L1427.4,1855.1L1455.1,1856.4L1460.4,1864.5L1498.8,1864.5L1500.0,1856.4L1519.8,1849.0L1523.8,1837.7L1538.4,1829.6L1570.6,1852.4L1590.6,1848.4L1609.7,1820.2L1630.7,1798.7L1627.5,1775.2L1618.3,1763.7L1641.4,1761.7L1644.0,1752.9L1661.9,1755.6L1657.2,1784.6L1661.9,1812.9L1681.7,1828.3L1686.2,1841.7L1685.5,1861.1L1690.9,1861.9L1691.4,1892.2L1685.5,1904.2L1665.2,1905.1L1652.0,1927.2L1675.7,1930.0L1695.2,1948.9L1701.9,1964.4L1719.5,1973.4L1742.2,2015.5L1716.1,2040.9L1706.8,2050L1455.0,2050Z",s:2203.683827426243,tx:384.6153846153845,ty:2227.5701377259456};
+function proyecta(lon,lat){const l=lon*Math.PI/180,f=lat*Math.PI/180;return [MAPA.s*l+MAPA.tx, MAPA.ty-MAPA.s*Math.log(Math.tan(Math.PI/4+f/2))];}
+
+const MAQ='b';const VISTAS={cons:['corte','causa','ideas'],alej:['corte','posturas','ideas']};function vistasDe(id){return VISTAS[id]}
+const $=s=>document.querySelector(s);
+const COL={r1:'#F2B544',r2:'#F07A5A',r3:'#6FC3E8',r4:'#8A8F99',r5:'#B79CF2',tu:'#8FD1A0',nota:'#8FD1A0',c:'#F2EEE6'};
+const TIPCOL={explica:'#F2B544',contradice:'#F07A5A',consecuencia:'#B79CF2',amplia:'#6FC3E8',ejemplo:'#E8D3A0',tuyo:'#8FD1A0'};
+const TIPNOM={explica:'explica',contradice:'contradice',consecuencia:'consecuencia',amplia:'amplía',ejemplo:'ejemplo'};
+const VNOM={corte:'El corte en el tiempo',llaves:'Esquema de llaves',ideas:'Mapa de ideas',tiempo:'Línea del tiempo',causa:'Causa y efecto',mapa:'Mapa',posturas:'Posturas y apoyo',espectro:'Espectro de posturas',abanico:'Abanico de futuros'};
+const st={caso:null,vista:'ideas',N:new Map(),E:[],cabs:[],elegidas:[],cam:{x:0,y:0,k:1},tcam:{x:0,y:0,k:1},sel:null,rel:null,prueba:false,refl:false,ext:[],mov:true,notas:0};
+const ancho=()=>innerWidth>=760;
+const esc=$('#esc'),capa=$('#capa'),lns=$('#lns'),ext=$('#ext'),ext2=$('#ext2'),tierra=$('#tierra');
+const NS='http://www.w3.org/2000/svg';
+function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+/* ---------- cabecera ---------- */
+function cabecera(){
+  const c=$('#casos');
+  for(const id in VISTAS){const b=document.createElement('button');b.textContent=CASOS[id].corto;b.dataset.caso=id;b.onclick=()=>monta(id);c.appendChild(b)}
+  $('#tu').innerHTML=`<b>Tú</b> · ${TU.quien}<br><span class="largo">tus temas: ${TU.temas.join(', ')}</span>`;
+}
+/* ---------- área útil ---------- */
+function area(){
+  const top=$('#cab').getBoundingClientRect().bottom+8;
+  let bot=$('#dock').getBoundingClientRect().top-6;
+  const sr=$('#sello').getBoundingClientRect();
+  if(MAQ==='c'&&ancho()&&st.vista!=='llaves')return {l:sr.right+20,r:innerWidth-16,t:top,b:bot,cx:(sr.right+20+innerWidth-16)/2,cy:(top+bot)/2};
+  if(MAQ==='b'||!ancho())return {l:16,r:innerWidth-16,t:Math.max(top,sr.bottom+10),b:bot,cx:innerWidth/2,cy:(Math.max(top,sr.bottom+10)+bot)/2};
+  return {l:16,r:innerWidth-16,t:top,b:bot,cx:innerWidth/2,cy:(top+bot)/2};
+}
+const A={};
+function aPant(x,y){const c=st.cam;return [(x-c.x)*c.k+A.cx,(y-c.y)*c.k+A.cy]}
+function aMundo(sx,sy){const c=st.cam;return [(sx-A.cx)/c.k+c.x,(sy-A.cy)/c.k+c.y]}
+
+/* ---------- nodos ---------- */
+function nodoEl(n){
+  const d=n.d,el=document.createElement('div');
+  el.className='n';n.el=el;
+  if(n.id==='c'){el.classList.add('c');el.innerHTML=bloqueCentro();}
+  else{
+    el.innerHTML=`<i class="dot"></i><div class="lab"><b>${d.n}</b>${d.a?`<small>${d.a}</small>`:''}</div>`;
+    el.style.setProperty('--c',COL[n.rol]||'#F2B544');
+    if(d.dudoso)el.classList.add('dudoso');
+    if(n.rol==='tu')el.classList.add('tu');
+    if(n.rol==='nota')el.classList.add('nota');
+  }
+  capa.appendChild(el);
+  arrastre(n);
+  return el;
+}
+function bloqueCentro(){
+  const C=CASOS[st.caso],c=C.centro;
+  const sello=`<svg class="sello" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="none" stroke="#8FD1A0" stroke-width="1.5"/><circle cx="19" cy="19" r="12.5" fill="none" stroke="#8FD1A0" stroke-width=".8" stroke-dasharray="2 2.4"/><path d="M12.5 19.5l4.3 4.2 8.7-9.4" fill="none" stroke="#8FD1A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let cuerpo='';
+  if(c.forma==='hecho'||c.forma==='obra'){
+    cuerpo=`<div class="ver">${sello}<div><div class="v">${c.veredicto}</div><div class="lin">${c.linea}</div><div class="qui">${c.quien}</div><a class="fu" href="${c.f}" target="_blank" rel="noopener">${c.fn} ↗</a></div></div>`;
+  }else{
+    cuerpo=`<div class="dos"><div class="s"><h4>Se sabe</h4><p>${c.sabe}</p></div><div class="no"><h4>No se sabe</h4><p>${c.nosabe}</p></div></div><a class="fu" href="${c.f}" target="_blank" rel="noopener">${c.fn} ↗</a>`;
+  }
+  return `<div class="pin"><i class="dot"></i><div class="lab"><b>${C.entrada}</b><small>lo que has traído</small></div></div><div class="bloque"><div class="k">${C.tipo} · lo has traído tú</div><h1>${C.entrada}</h1>${cuerpo}</div>`;
+}
+function nuevoNodo(id,d,rol,opt,origen,retardo){
+  const n={id,d,rol,opt,x:0,y:0,tx:0,ty:0,lado:'r'};
+  if(origen){const o=st.N.get(origen);if(o){n.x=o.x;n.y=o.y}}
+  st.N.set(id,n);nodoEl(n);
+  n.el.style.visibility='hidden';
+  setTimeout(()=>{n.el.style.visibility='';n.el.classList.add('nace');n.vivo=true;despierta()},retardo||0);
+  return n;
+}
+function nuevoEnlace(a,b,tipo,porque,tu,retardo){
+  const e={a,b,tipo,porque,tu,vivo:false};
+  e.p=sv('path',{class:'ln','pathLength':1,fill:'none'},lns);
+  e.t=sv('text',{class:'rel','text-anchor':'middle'},lns);
+  e.t.textContent=tu?'tuyo · '+TIPNOM[tipo]:(TIPNOM[tipo]||'');
+  const col=tu?TIPCOL.tuyo:(TIPCOL[tipo]||'#8A8F99');
+  e.p.setAttribute('stroke',col);e.t.setAttribute('fill',col);
+  e.p.style.strokeDasharray='1';e.p.style.strokeDashoffset='1';e.p.style.opacity=0;e.t.style.opacity=0;
+  setTimeout(()=>{e.vivo=true;e.p.style.transition='stroke-dashoffset 1.1s ease, opacity .4s';e.p.style.opacity=1;e.p.style.strokeDashoffset='0';setTimeout(()=>{e.t.style.transition='opacity .5s';e.t.style.opacity=1;if(tu||tipo==='contradice')e.p.style.strokeDasharray='';},1000);despierta()},retardo||0);
+  st.E.push(e);return e;
+}
+
+/* ---------- montar un caso ---------- */
+let gen=0;
+function monta(id){
+  gen++;const g=gen;
+  st.caso=id;st.vista=vistasDe(id)[0];st.N.clear();st.E=[];st.cabs=[];st.elegidas=[];st.sel=null;st.rel=null;st.prueba=false;st.refl=false;st.notas=0;
+  capa.innerHTML='';lns.innerHTML='';ext.innerHTML='';ext2.innerHTML='';tierra.innerHTML='';
+  $('#ficha').classList.remove('on');$('#refl').classList.remove('on');
+  document.querySelectorAll('#casos button').forEach(b=>b.classList.toggle('on',b.dataset.caso===id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  const C=CASOS[id];
+  const c=nuevoNodo('c',C.centro,'c',null,null,0);
+  const sl=$('#sello');sl.classList.remove('plegado');sl.innerHTML=c.el.querySelector('.bloque').outerHTML;
+  const h=sl.querySelector('h1'),txt=C.entrada;
+  const resto=[...sl.querySelectorAll('.ver,.dos,.fu,.k')];resto.forEach(e=>{e.style.opacity=0;e.style.transition='opacity .6s'});
+  let i=0;h.innerHTML='<span class="cur"></span>';
+  const vel=Math.max(18,Math.min(38,1100/txt.length));
+  const tip=setInterval(()=>{if(g!==gen)return clearInterval(tip);i++;h.innerHTML=txt.slice(0,i)+'<span class="cur"></span>';if(i>=txt.length){clearInterval(tip);setTimeout(()=>{if(g!==gen)return;h.innerHTML=txt;resto.forEach(e=>e.style.opacity=1);crece(g)},250)}},vel);
+  pintaOps();pintaVistas();layout();ajusta(true);
+}
+function crece(g){
+  const C=CASOS[st.caso];
+  C.nodos.forEach((d,i)=>nuevoNodo(d.id,d,d.rol,null,'c',350+i*150));
+  layout();
+  const t0=350+C.nodos.length*150;
+  C.nodos.forEach((d,i)=>{const e=nuevoEnlace('c',d.id,'eje','',false,300+i*150);e.eje=true;e.t.textContent=''});
+  C.enlaces.forEach((l,i)=>nuevoEnlace(l[0],l[1],l[2],l[3],false,t0+i*160));
+  st.anillosVivos=Date.now()+300;
+  setTimeout(()=>{if(g===gen)rehaz()},400);
+}
+
+/* ---------- elegir una opción ---------- */
+function elige(oid){$('#sello').classList.add('plegado');
+  const C=CASOS[st.caso],o=C.opciones.find(x=>x.id===oid);
+  if(!o||st.elegidas.includes(oid))return;
+  st.elegidas.push(oid);
+  {const p0=vistasDe(st.caso)[0];if(st.vista!==p0){st.vista=p0;pintaVistas()}}
+  layout();
+  o.nodos.forEach((d,i)=>{const n=nuevoNodo(d.id,Object.assign({},d,{a:(o.tag.split(' · ')[0]+(d.a?' · '+d.a:'')).toLowerCase()}),'tu',oid,null,250+i*260);});
+  layout();st.N.forEach(n=>{if(n.opt===oid){const lig=o.enlaces.map(l=>l[0]===n.id?l[1]:l[1]===n.id?l[0]:null).filter(x=>x&&st.N.has(x)&&!o.nodos.some(d=>d.id===x));const m=st.N.get(lig[0]||'c');n.x=m.x;n.y=m.y}});
+  o.enlaces.forEach((l,i)=>nuevoEnlace(l[0],l[1],l[2],l[3],false,250+o.nodos.length*260+i*220));
+  layout();
+  pintaOps();pintaVistas();
+  enfoca(o.nodos.map(d=>d.id).concat(o.enlaces.flat().filter(x=>st.N.has(x))).concat(['c']));
+  setTimeout(()=>rehaz(),2600);
+}
+
+/* ---------- maquetación: mapa de ideas ---------- */
+function base(){return [...st.N.values()].filter(n=>n.id!=='c'&&!n.opt&&n.rol!=='nota')}
+function por(r){return base().filter(n=>n.rol===r)}
+function pon(n,x,y,lado){if(!n)return;n.tx=x;n.ty=y;n.lado=lado}
+function fila(ns,cx,y,dx,lado){const w=(ns.length-1)*dx;ns.forEach((n,i)=>pon(n,cx-w/2+i*dx,y,lado))}
+function col(ns,x,cy,dy,lado){const h=(ns.length-1)*dy;ns.forEach((n,i)=>pon(n,x+((i%2)?18:0)*(lado==='l'?-1:1),cy-h/2+i*dy,lado))}
+function layIdeas(){
+  const c=st.N.get('c');pon(c,0,0,'r');
+  st.anillos=[];
+  const C=CASOS[st.caso];
+  if(ancho()){
+    const SEC={r3:-90,r2:-6,r5:56,r4:124,r1:186};
+    const Rx=455,Ry=290;
+    const lado=(a)=>{const co=Math.cos(a),si=Math.sin(a);return co>.42?'r':co<-.42?'l':(si<0?'t':'b')};
+    for(const r in SEC){const ns=por(r);if(!ns.length)continue;const a0=SEC[r]*Math.PI/180;const paso=(15+15*Math.abs(Math.sin(a0)))*Math.PI/180;
+      ns.forEach((n,i)=>{const a=a0+(i-(ns.length-1)/2)*paso;const f=(i%2?1.13:1);pon(n,Math.cos(a)*Rx*f,Math.sin(a)*Ry*f,lado(a));n.ang=a});
+      const ar=a0;st.anillos.push([r,Math.cos(ar)*Rx*.66,Math.sin(ar)*Ry*.66+(Math.sin(ar)<-.5?-4:Math.sin(ar)>.5?14:0),Math.cos(ar)>.4?'start':Math.cos(ar)<-.4?'end':'middle'])}
+    // lo nuevo nace junto a lo que toca: ángulo medio de aquello con lo que se relaciona
+    const nuevos=[...st.N.values()].filter(n=>n.opt||n.rol==='nota'&&!n.fijo?.ideas);
+    const ang=n=>{const vs=[];st.E.forEach(e=>{if(e.eje)return;const o=e.a===n.id?e.b:e.b===n.id?e.a:null;if(!o)return;const m=st.N.get(o);if(m&&m.ang!==undefined&&!m.opt)vs.push(m.ang)});
+      if(!vs.length){const ord=C.opciones.findIndex(o=>o.id===n.opt);return [200,-30,140,20][ord%4]*Math.PI/180}
+      const sx=vs.reduce((s,a)=>s+Math.cos(a),0),sy=vs.reduce((s,a)=>s+Math.sin(a),0);return Math.atan2(sy,sx)};
+    const lista=nuevos.map(n=>({n,a:ang(n)})).sort((p,q)=>p.a-q.a);
+    // separarlos para que no se pisen
+    for(let it=0;it<60;it++){for(let i=0;i<lista.length;i++){const p=lista[i],q=lista[(i+1)%lista.length];if(lista.length<2)break;let d=q.a-p.a;if(i===lista.length-1)d+=Math.PI*2;const min=(12+16*Math.abs(Math.sin((p.a+q.a)/2)))*Math.PI/180;if(d<min){const m=(min-d)/2;p.a-=m;q.a+=m}}}
+    const K=st.tcam.k||1;const fx=1+(230/K)/Rx;lista.forEach(({n,a},i)=>{const f=Math.max(1.55,fx)+(i%2)*.08;pon(n,Math.cos(a)*Rx*f,Math.sin(a)*Ry*f,lado(a));n.ang2=a});
+  }else{
+    const C2=CASOS[st.caso];let y=0;const grupos=['r1','r2','r3','r4','r5'].map(r=>[C2.anillos[r],COL[r],por(r)]);
+    st.elegidas.forEach(oid=>{const o=C2.opciones.find(x=>x.id===oid);grupos.push([o.tag,COL.tu,[...st.N.values()].filter(n=>n.opt===oid)])});
+    grupos.push(['Tus notas',COL.tu,[...st.N.values()].filter(n=>n.rol==='nota'&&!n.fijo?.ideas)]);
+    y=listaV(grupos,c0y());
+    st.anillos=st.ext.filter(e=>e.t==='texto').map(e=>['r1',e.x,e.y,'start',e.lab,e.c]);st.ext=[];
+  }
+  notasEnSitio();
+}
+
+function c0y(){const c=st.N.get('c');return ((c&&c.lh)||300)/2+60}
+function listaV(grupos,y0){let y=y0||0;grupos.forEach(([lab,col,ns])=>{if(!ns||!ns.length)return;st.ext.push({t:'texto',x:-122,y,lab:(lab||'').toUpperCase(),c:col});y+=36;ns.forEach(n=>{pon(n,-108,y,'r');y+=Math.max(52,(n.lh||34)+20)});y+=22});return y}
+function notasEnSitio(){[...st.N.values()].filter(n=>n.rol==='nota').forEach(n=>{if(n.fijo&&n.fijo[st.vista]){pon(n,...n.fijo[st.vista],'r')}else{n.lado='r'}})}
+
+/* ---------- vistas de recompensa ---------- */
+function todos(){return [...st.N.values()].filter(n=>n.id!=='c')}
+function anioDe(n){const d=n.d;if(n.id==='c')return d.y;return (typeof d.y==='number')?d.y:null}
+function fmtAnio(y){y=Math.floor(y);return y<0?(-y)+' a. C.':String(y)}
+function layTiempo(){
+  mide();
+  const ns=todos().filter(n=>anioDe(n)!==null);ns.push(st.N.get('c'));
+  const sin=todos().filter(n=>anioDe(n)===null);
+  ns.sort((a,b)=>anioDe(a)-anioDe(b));
+  // el año con más cosas se amplía mes a mes: una lupa sobre la regla
+  const cuenta={};ns.forEach(n=>{const y=Math.floor(anioDe(n));cuenta[y]=(cuenta[y]||0)+1});
+  let foco=null;for(const y in cuenta)if(cuenta[y]>=5&&(foco===null||cuenta[y]>cuenta[foco]))foco=+y;
+  const vpos=[];let v=0,prev=null;const saltos=[];
+  ns.forEach(n=>{const t=anioDe(n);if(prev!==null){const g=t-prev;let dv;
+      if(foco!==null&&Math.floor(t)===foco&&Math.floor(prev)===foco)dv=0.3+g*16;else dv=g<0.001?0.3:(0.7+Math.min(1.7,Math.log10(1+g)*0.7));
+      if(g>150&&!(foco!==null&&Math.floor(t)===foco&&Math.floor(prev)===foco))saltos.push([v+dv/2,g]);v+=dv}vpos.push(v);prev=t});
+  const NOM=CASOS[st.caso].anillos;
+  const orden=[['r1',NOM.r1],['r2',NOM.r2],['r5',NOM.r5],['tu','Lo tuyo'],['r3',NOM.r3],['r4',NOM.r4],['nota','Tus notas'],['c','']];
+  st.ext=[];
+  if(ancho()){
+    const W=Math.max(900,Math.min(1500,innerWidth-420));const k=W/(v||1);const X=i=>vpos[i]*k-W/2;
+    // carriles con subfilas: si una etiqueta pisa a la anterior, baja una fila
+    let y=40;const pos={};
+    orden.forEach(([r,nom])=>{if(r==='c')return;const del=ns.map((n,i)=>[n,i]).filter(([n])=>n.rol===r);if(!del.length)return;
+      const K=1;const filas=[];del.forEach(([n,i])=>{const x=X(i);const w=((n.lw||160)+30);let f=0;while(filas[f]!==undefined&&filas[f]>x)f++;filas[f]=x+w;pos[n.id]=[x,y+f*31]});
+      st.ext.push({t:'carril',x:-W/2-60,y:y+4,lab:nom,c:COL[r]});
+      y+=filas.length*31+20});
+    ns.forEach((n,i)=>{if(n.id==='c'){pon(n,X(i),-120,'r');st.ext.push({t:'tallo',x:X(i),y1:-85,y2:0,c:'#F2EEE6'});return}const [x,yy]=pos[n.id];pon(n,x,yy,'r');st.ext.push({t:'tallo',x,y1:0,y2:yy-8,c:COL[n.rol]})});
+    st.ext.push({t:'eje',x1:-W/2-70,x2:W/2+70,y:0});
+    let ult=null,ux=-1e9;ns.forEach((n,i)=>{const t=anioDe(n),y0=Math.floor(t);let lab='';if(y0!==ult&&y0!==foco&&X(i)-ux>62){lab=fmtAnio(y0);ux=X(i)}st.ext.push({t:'tick',x:X(i),y:0,lab,arriba:true});ult=y0});
+    if(foco!==null){const idx=ns.map((n,i)=>[n,i]).filter(([n])=>Math.floor(anioDe(n))===foco).map(([,i])=>i);const a=X(idx[0])-14,b=X(idx[idx.length-1])+14;st.ext.push({t:'lupa',x1:a,x2:b,y:-34,lab:fmtAnio(foco)+', mes a mes'})}
+    saltos.forEach(([sv,g])=>st.ext.push({t:'salto',x:sv*k-W/2,y:0,lab:'≈ '+Math.round(g)+' años'}));
+    sin.forEach((n,i)=>pon(n,W/2+150,90+i*60,'r'));
+    if(sin.length)st.ext.push({t:'texto',x:W/2+140,y:50,lab:'SIN FECHA',c:'#8A8F99'});
+  }else{
+    const k=110;let ymax=0;
+    ns.forEach((n,i)=>{const y=vpos[i]*k;ymax=y;pon(n,-110,y,'r')});
+    st.ext.push({t:'ejev',x:-130,y1:-40,y2:ymax+50});
+    let ult=null;ns.forEach((n,i)=>{const yy=Math.floor(anioDe(n));st.ext.push({t:'tickv',x:-130,y:vpos[i]*k,lab:ult===yy?'':fmtAnio(yy)});ult=yy});
+    saltos.forEach(([sv,g])=>st.ext.push({t:'saltov',x:-130,y:sv*k,lab:'≈'+Math.round(g)}));
+    sin.forEach((n,i)=>pon(n,-110,ymax+140+i*64,'r'));
+    if(sin.length)st.ext.push({t:'texto',x:-170,y:ymax+100,lab:'SIN FECHA',c:'#8A8F99'});
+  }
+}
+
+function layCausa(){
+  const C=CASOS[st.caso],c=st.N.get('c');
+  const cols=[[],[c],[],[]];const margen=[];
+  const exp=new Set(),con=new Set();
+  st.E.forEach(e=>{if(e.eje)return;if(e.tipo==='explica'){exp.add(e.a)}if(e.tipo==='consecuencia'){con.add(e.b)}});
+  todos().forEach(n=>{
+    if(n.rol==='r1')cols[0].push(n);else if(n.rol==='r2')cols[2].push(n);else if(n.rol==='r5')cols[3].push(n);
+    else if(n.rol==='tu'||n.rol==='nota'){(exp.has(n.id)?cols[0]:con.has(n.id)?cols[3]:cols[3]).push(n)}
+    else margen.push(n);
+  });
+  st.ext=[];
+  const NOM=C.anillos;
+  if(ancho()){
+    const X=[-560,-60,330,700];
+    cols.forEach((cs,i)=>{if(i===1){pon(c,X[1]-40,-40,'r');return}const h=(cs.length-1)*74;cs.forEach((n,j)=>pon(n,X[i],-40-h/2+j*74,i===0?'l':'r'))});
+    st.ext.push({t:'texto',x:X[0],y:-60-(cols[0].length*37)-40,lab:(NOM.r1||'').toUpperCase(),c:COL.r1,a:'end'});
+    st.ext.push({t:'texto',x:X[2],y:-60-(cols[2].length*37)-40,lab:(NOM.r2||'').toUpperCase(),c:COL.r2});
+    st.ext.push({t:'texto',x:X[3],y:-60-(cols[3].length*37)-40,lab:(NOM.r5||'').toUpperCase()+' · LO TUYO',c:COL.r5});
+    margen.forEach((n,i)=>pon(n,-520+i*215,380+(i%2)*40,'b'));
+    st.ext.push({t:'texto',x:-560,y:330,lab:'AL MARGEN: '+(NOM.r3||'').toUpperCase()+' Y '+(NOM.r4||'').toUpperCase(),c:'#8A8F99'});
+    st.ext.push({t:'flecha',x1:X[0]+30,x2:X[1]-70,y:-40});st.ext.push({t:'flecha',x1:X[1]+270,x2:X[2]-30,y:-40});st.ext.push({t:'flecha',x1:X[2]+230,x2:X[3]-30,y:-40});
+  }else{
+    let y=-10;pon(c,0,0,'r');
+    const sec=(cs,lab,cl)=>{if(!cs.length)return;y+=110;st.ext.push({t:'texto',x:-170,y:y-36,lab,c:cl});st.ext.push({t:'flechav',x:-100,y1:y-90,y2:y-50});cs.forEach((n,j)=>{pon(n,-160,y+j*64,'r')});y+=(cs.length-1)*64};
+    y=120;sec(cols[0],(NOM.r1||'').toUpperCase(),COL.r1);
+    // en el móvil la causa va encima del hecho: lo reordenamos
+    const yc=y+130;pon(c,0,yc+60,'r');y=yc+180;
+    sec(cols[2],(NOM.r2||'').toUpperCase(),COL.r2);sec(cols[3],(NOM.r5||'').toUpperCase(),COL.r5);
+    y+=60;st.ext.push({t:'texto',x:-170,y:y+30,lab:'AL MARGEN',c:'#8A8F99'});margen.forEach((n,j)=>pon(n,-160,y+70+j*64,'r'));
+  }
+}
+function layMapa(){
+  const ns=todos();const con=ns.filter(n=>n.d.geo);const sin=ns.filter(n=>!n.d.geo);
+  const c=st.N.get('c');const cg=CASOS[st.caso].centro.geo;
+  const sitio={};
+  const P=(g)=>{const [x,y]=proyecta(g[0],g[1]);return [x-1000,y-575]};
+  if(cg){const [x,y]=P(cg);pon(c,x,y,'r');c.mapa=true}
+  con.forEach(n=>{const key=n.d.geo.map(v=>Math.round(v*2)/2).join(',');(sitio[key]=sitio[key]||[]).push(n)});
+  st.ext=[{t:'tierra'}];
+  Object.values(sitio).forEach(gr=>{const [x,y]=P(gr[0].d.geo);
+    st.ext.push({t:'lugar',x,y});
+    if(gr.length===1){pon(gr[0],x,y,'r');gr[0].lugar=[x,y];return}
+    const K=st.tcam.k||1;gr.forEach((n,i)=>{const ang=-Math.PI/2+i*(Math.PI*2/gr.length)+.3;const r=(70+gr.length*9)/K;pon(n,x+Math.cos(ang)*r*1.25,y+Math.sin(ang)*r,Math.cos(ang)<0?'l':'r');n.lugar=[x,y]});
+  });
+  // lo que no tiene lugar, a un margen
+  const bx=ancho()?1080:-60,by=ancho()?-430:620;
+  st.ext.push({t:'texto',x:bx-10,y:by-40,lab:'SIN LUGAR EN EL MAPA',c:'#8A8F99'});
+  const K2=st.tcam.k||1;sin.forEach((n,i)=>pon(n,bx+(ancho()?0:(i%2)*170/K2),by+(ancho()?i*50/K2:Math.floor(i/2)*60/K2),'r'));
+  if(c.d.geo===undefined||!cg)pon(c,bx,by-130,'r');
+}
+function layPosturas(){
+  // cuándo (x) contra cuánto apoyo (altura): las hipótesis como mástiles
+  const AP={leyenda:.12,'poco apoyo':.3,parcial:.5,'probable para el edificio':.66,mayoritaria:.92};
+  const ns=todos();const post=ns.filter(n=>n.d.apoyo);const resto=ns.filter(n=>!n.d.apoyo);
+  const W=ancho()?1250:300,H=ancho()?430:380;const y0=-300,y1=800;
+  const X=y=>-W/2+(y-y0)/(y1-y0)*W;
+  st.ext=[{t:'eje',x1:-W/2-40,x2:W/2+40,y:60}];
+  [-300,-145,-48,0,272,391,642,800].forEach(y=>st.ext.push({t:'tick',x:X(y),y:60,lab:fmtAnio(y===0?1:y).replace(/^1$/,'1 d. C.')}));
+  post.forEach(n=>{const h=AP[n.d.apoyo]||.4;const x=X(n.d.y);pon(n,x,60-h*H,'t');st.ext.push({t:'mastil',x,y1:60,y2:60-h*H,lab:n.d.apoyo,c:n.d.dudoso?'#8A8F99':'#F07A5A'})});
+  st.ext.push({t:'niebla',x1:X(-48),x2:X(642),y:100,lab:'cuándo dejó de existir: en algún punto de aquí'});
+  const c=st.N.get('c');pon(c,ancho()?-W/2+40:-150,ancho()?-H-150:-H-260,'r');
+  st.ext.push({t:'texto',x:ancho()?W/2+20:-170,y:ancho()?60-H-10:60-H-30,lab:'MÁS APOYO ENTRE HISTORIADORES ↑',c:'#8A8F99',a:ancho()?'end':'start'});
+  resto.forEach((n,i)=>{if(ancho()){const yy=anioDe(n);if(yy!==null&&yy<800){pon(n,X(yy),190+(i%3)*70,'b')}else pon(n,W/2+120,-300+((i)%8)*62,'r')}else pon(n,-150,190+i*62,'r')});
+}
+function layEspectro(){
+  const ns=todos();const W=ancho()?1100:320;
+  const X=a=>a*W/2;
+  st.ext=[{t:'eje',x1:-W/2-30,x2:W/2+30,y:0}];
+  st.ext.push({t:'texto',x:-W/2,y:-26,lab:'TODO ESTÁ DETERMINADO',c:'#F07A5A'});
+  st.ext.push({t:'texto',x:0,y:-26,lab:'LAS DOS COSAS',c:'#F2B544',a:'middle'});
+  st.ext.push({t:'texto',x:W/2,y:-26,lab:'DECIDES DE VERDAD',c:'#6FC3E8',a:'end'});
+  const fil={r2:0,r1:1,tu:-1,r3:2,r5:2,r4:3,nota:-2};
+  const usados={};
+  ns.forEach(n=>{const f=fil[n.rol]??2;let x=(typeof n.d.ax==='number')?X(n.d.ax):null;
+    if(x===null){x=-W/2+((usados['sin']=(usados['sin']||0)+1)-1)*(ancho()?250:0);pon(n,ancho()?x:-150,ancho()?340:300+usados['sin']*62,'r');return}
+    const k=f+':'+Math.round(x/120);usados[k]=(usados[k]||0)+1;
+    const yy=f===0?0:(f<0?-120-(usados[k]-1)*60:100+(f-1)*80+(usados[k]-1)*55);pon(n,x,yy,f===0?'b':(f<0?'t':'b'))});
+  st.ext.push({t:'texto',x:-W/2,y:300,lab:'SIN SITIO EN EL EJE',c:'#8A8F99'});
+  const c=st.N.get('c');pon(c,ancho()?-W/2-30:-150,ancho()?-330:-420,'r');
+}
+function layAbanico(){
+  const ns=todos();const W=ancho()?1100:320;const a0=2016,a1=2036,hoy=2026.93;
+  const X=y=>-W/2+(y-a0)/(a1-a0)*W;
+  const c=st.N.get('c');
+  if(!ancho()){const s2=ns.slice().sort((a,b)=>(anioDe(a)??3000)-(anioDe(b)??3000));s2.forEach((n,i)=>pon(n,-150,60+i*66,'r'));pon(c,0,-90,'r');st.ext=[{t:'ejev',x:-162,y1:40,y2:60+s2.length*66},{t:'texto',x:-170,y:22,lab:'DE 2017 A LO QUE NADIE SABE ↓',c:'#B79CF2'}];return}
+  st.ext=[{t:'eje',x1:X(a0),x2:X(a1),y:0},{t:'hoy',x:X(hoy)}];
+  for(let i=0;i<11;i++){const dy=(i-5)*46;st.ext.push({t:'rayo',x1:X(hoy),y1:0,x2:X(a1),y2:dy*1.15})}
+  [2017,2020,2022,2024,2026,2030,2033,2036].forEach(y=>st.ext.push({t:'tick',x:X(y),y:0,lab:String(y)}));
+  st.ext.push({t:'texto',x:X(hoy)+16,y:-250,lab:'LO QUE SE PREVÉ: CADA PREVISIÓN CON AUTOR Y FECHA',c:'#B79CF2'});
+  st.ext.push({t:'texto',x:X(a0),y:-250,lab:'LO QUE YA HA PASADO',c:'#F2B544'});
+  let kf=0,kp={};
+  ns.slice().sort((a,b)=>(anioDe(a)??0)-(anioDe(b)??0)).forEach(n=>{const d=n.d;const y=anioDe(n);
+    if(d.fc){kf++;const yy=-40-kf*48;pon(n,X(Math.max(d.fc[0],hoy))+8,yy,'r');st.ext.push({t:'rango',x1:X(Math.max(d.fc[0],hoy)),x2:X(d.fc[1]),y:yy+22,c:d.dudoso?'#8A8F99':'#F07A5A'});return}
+    if(y!==null){const fila=n.rol==='r1'?0:n.rol==='r3'?1:2;kp[fila]=(kp[fila]||0)+1;pon(n,X(y),70+fila*80+((kp[fila]%2)?0:36),'r');return}
+    kp.s=(kp.s||0)+1;pon(n,X(hoy)+20+(kp.s-1)*250,330,'r')});
+  pon(c,X(a0)+90,-200,'r');
+}
+function vistaMovil(v){
+  const C=CASOS[st.caso],N=C.anillos,c=st.N.get('c'),ns=todos();st.ext=[];
+  if(v==='tiempo'){const lista=ns.filter(n=>anioDe(n)!==null).concat([c]).sort((a,b)=>anioDe(a)-anioDe(b));let y=10,ult=null;
+    lista.forEach(n=>{pon(n,-100,y,'r');const yy=Math.floor(anioDe(n));if(yy!==ult)st.ext.push({t:'tickv',x:-118,y,lab:fmtAnio(yy)});ult=yy;y+=Math.max(50,(n.lh||30)+18)});
+    st.ext.push({t:'ejev',x:-118,y1:-20,y2:y-30});const sin=ns.filter(n=>anioDe(n)===null);if(sin.length){listaV([['Sin fecha','#8A8F99',sin]],y+30)}return}
+  if(v==='causa'){const exp=new Set(),con=new Set();st.E.forEach(e=>{if(!e.eje&&e.tipo==='explica')exp.add(e.a)});
+    const g0=ns.filter(n=>n.rol==='r1'||((n.rol==='tu'||n.rol==='nota')&&exp.has(n.id))),g2=ns.filter(n=>n.rol==='r2'),g3=ns.filter(n=>n.rol==='r5'||((n.rol==='tu'||n.rol==='nota')&&!exp.has(n.id))),gm=ns.filter(n=>n.rol==='r3'||n.rol==='r4');
+    listaV([[N.r1+' ↓',COL.r1,g0],['Lo que has traído ↓','#F2EEE6',[c]],[N.r2+' ↓',COL.r2,g2],[N.r5+' y lo tuyo',COL.r5,g3],['Al margen','#8A8F99',gm]],0);return}
+  pon(c,-100,-10,'r');
+  if(v==='posturas'){const AP={leyenda:1,'poco apoyo':2,parcial:3,'probable para el edificio':4,mayoritaria:5};const ps=ns.filter(n=>n.d.apoyo).sort((a,b)=>AP[b.d.apoyo]-AP[a.d.apoyo]);
+    listaV([['De más a menos apoyo','#F07A5A',ps],['Lo demás','#8A8F99',ns.filter(n=>!n.d.apoyo)]],70);ps.forEach(n=>st.ext.push({t:'barra',x:-108,y:n.ty+28,w:AP[n.d.apoyo]*34,c:'#F07A5A'}));return}
+  if(v==='espectro'){const e=ns.filter(n=>typeof n.d.ax==='number').sort((a,b)=>a.d.ax-b.d.ax);listaV([['Todo está determinado ↓','#F07A5A',e],['… decides de verdad','#6FC3E8',[]],['Sin sitio en el eje','#8A8F99',ns.filter(n=>typeof n.d.ax!=='number')]],70);return}
+  if(v==='abanico'){const hoy=2026.93;listaV([['Lo que ya ha pasado','#F2B544',ns.filter(n=>anioDe(n)!==null&&!n.d.fc&&anioDe(n)<=hoy&&n.rol!=='tu')],['Lo que se prevé (autor y fecha)','#B79CF2',ns.filter(n=>n.d.fc&&!n.d.dudoso)],['Lo que nadie sabe','#8A8F99',ns.filter(n=>n.d.dudoso)],['Para ti','#8FD1A0',ns.filter(n=>!n.d.dudoso&&!n.d.fc&&(anioDe(n)===null||n.rol==='tu'))]],70);return}
+}
+function layCorte(){
+  mide();const C=CASOS[st.caso];
+  const ns=todos().filter(n=>anioDe(n)!==null);const c=st.N.get('c');ns.push(c);
+  const sin=todos().filter(n=>anioDe(n)===null);
+  ns.sort((a,b)=>anioDe(a)-anioDe(b));
+  const cuenta={};ns.forEach(n=>{const y=Math.floor(anioDe(n));cuenta[y]=(cuenta[y]||0)+1});
+  let foco=null;for(const y in cuenta)if(cuenta[y]>=5&&(foco===null||cuenta[y]>cuenta[foco]))foco=+y;
+  const vpos=[];let v=0,prev=null;const saltos=[];
+  ns.forEach(n=>{const t=anioDe(n);if(prev!==null){const g=t-prev;const enF=foco!==null&&Math.floor(t)===foco&&Math.floor(prev)===foco;const dv=enF?0.3+g*16:(g<0.001?0.3:(0.7+Math.min(1.7,Math.log10(1+g)*0.7)));if(g>150&&!enF)saltos.push([v+dv/2,g]);v+=dv}vpos.push(v);prev=t});
+  const W=Math.max(700,Math.min(1200,innerWidth-700));const k=W/(v||1);const X=i=>vpos[i]*k-W/2;
+  const ic=ns.indexOf(c),xc=X(ic);
+  const N=C.anillos;const orden=[['r1',N.r1],['r2',N.r2],['r5',N.r5],['tu','Lo tuyo'],['r3',N.r3],['r4',N.r4],['nota','Tus notas']];
+  st.ext=[];let y=40;const pos={};const xs=W/2+70;
+  orden.forEach(([r,nom])=>{const del=ns.map((n,i)=>[n,i]).filter(([n])=>n.rol===r);const sn=sin.filter(n=>n.rol===r);if(!del.length&&!sn.length)return;
+    const filas=[];del.forEach(([n,i])=>{const x=X(i);const w=(n.lw||160)+30;let f=0;while(filas[f]!==undefined&&filas[f]>x)f++;filas[f]=x+w;pos[n.id]=[x,y+f*30]});
+    sn.forEach(n=>{let f=0;while(filas[f]!==undefined&&filas[f]>xs)f++;filas[f]=xs+400;pos[n.id]=[xs,y+f*30]});
+    st.ext.push({t:'carril',x:-W/2-60,y:y+4,lab:nom,c:COL[r]});y+=filas.length*30+12});
+  ns.forEach((n,i)=>{if(n===c){pon(c,xc,-84,'r');return}const [x,yy]=pos[n.id];pon(n,x,yy,'r');st.ext.push({t:'tallo',x,y1:0,y2:yy-8,c:COL[n.rol]})});
+  st.ext.push({t:'eje',x1:-W/2-70,x2:W/2+70,y:0});
+  st.ext.push({t:'corte',x:xc,y1:-84,y2:y-8});
+  st.ext.push({t:'texto',x:xc-20,y:-80,lab:'← ANTES',c:'#F2EEE6',a:'end'});st.ext.push({t:'texto',x:xc+20,y:-80,lab:'DESPUÉS →',c:'#F2EEE6'});
+  let ult=null,ux=-1e9;ns.forEach((n,i)=>{const y0=Math.floor(anioDe(n));let lab='';if(y0!==ult&&y0!==foco&&X(i)-ux>(y0<0?92:62)){lab=fmtAnio(y0);ux=X(i)}st.ext.push({t:'tick',x:X(i),y:0,lab,arriba:true});ult=y0});
+  if(foco!==null){const idx=ns.map((n,i)=>[n,i]).filter(([n])=>Math.floor(anioDe(n))===foco).map(([,i])=>i);st.ext.push({t:'lupa',x1:X(idx[0])-14,x2:X(idx[idx.length-1])+14,y:-34,lab:fmtAnio(foco)+', mes a mes'})}
+  if(C.centro.forma!=='hecho'){const ps=ns.map((n,i)=>[n,i]).filter(([n])=>n.d.apoyo);if(ps.length){const xf=X(ps[ps.length-1][1]);st.ext.push({t:'niebla',x1:xc+40,x2:Math.max(xf,xc+420),y:-62,lab:'mientras existió… y el final no tiene fecha'})}}
+  saltos.forEach(([sv,g])=>st.ext.push({t:'salto',x:sv*k-W/2,y:0,lab:'≈ '+Math.round(g)+' años'}));
+  sin.forEach(n=>{if(pos[n.id])pon(n,pos[n.id][0],pos[n.id][1],'r')});if(sin.length){st.ext.push({t:'texto',x:xs+10,y:-12,lab:'SIN FECHA →',c:'#8A8F99'})}
+}
+function layout(){
+  const v=st.vista;const c=st.N.get('c');if(c){c.mapa=false;c.el.classList.toggle('compacto',v!=='ideas')}
+  if(MAQ==='c'){const o=(v==='llaves'&&ancho())?0:1;$('#sello').style.opacity=o;$('#sello').style.pointerEvents=o?'':'none'}
+  st.ext=[];document.body.className='v-'+v;st.N.forEach(n=>n.lugar=null);mide();
+  if(!ancho()&&v!=='ideas'&&v!=='mapa')vistaMovil(v==='corte'?'tiempo':v);else if(v==='corte')layCorte();else if(v==='ideas')layIdeas();else if(v==='tiempo')layTiempo();else if(v==='causa')layCausa();else if(v==='mapa')layMapa();else if(v==='posturas')layPosturas();else if(v==='espectro')layEspectro();else if(v==='abanico')layAbanico();
+  notasEnSitio();
+  st.N.forEach(n=>{n.el.classList.remove('l-r','l-l','l-t','l-b');n.el.classList.add('l-'+n.lado)});
+  if(c)c.el.classList.toggle('enmapa',v!=='ideas'||!ancho());if(c)c.el.classList.toggle('compacto',false);
+  mide();separa();
+  if(v==='mapa')st.N.forEach(n=>{if(n.lugar&&st.N.get(n.id)){const e={t:'pata',x1:n.lugar[0],y1:n.lugar[1],n:n.id};st.ext.push(e)}});
+  if(v==='ideas'&&ancho())anillosFuera();
+  pintaExt();despierta();
+}
+
+
+function cajaN(n,K){const lw=(n.lw||160),lh=(n.lh||34);const x=n.tx,y=n.ty;
+  if(n.id==='c'){if(n.el.classList.contains('enmapa'))return [x-9/K,y-12/K,x+(18+200)/K,y+30/K];const w=lw/K/2,h=lh/K/2;return [x-w,y-h,x+w,y+h]}
+  if(n.lado==='r')return [x-9/K,y-12/K,x+(18+lw)/K,y+(lh-8)/K];
+  if(n.lado==='l')return [x-(18+lw)/K,y-12/K,x+9/K,y+(lh-8)/K];
+  if(n.lado==='t')return [x-lw/2/K,y-(15+lh)/K,x+lw/2/K,y+9/K];
+  return [x-lw/2/K,y-9/K,x+lw/2/K,y+(15+lh)/K]}
+function separa(){
+  const K=ESC1.includes(st.vista)?1:(st.tcam.k||1)*.9;const ns=[...st.N.values()].filter(n=>!(n.fijo&&n.fijo[st.vista]));
+  for(let it=0;it<50;it++){let mov=false;ns.sort((a,b)=>a.ty-b.ty);
+    for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],b=ns[j];const A1=cajaN(a,K),B1=cajaN(b,K);
+      const ox=Math.min(A1[2],B1[2])-Math.max(A1[0],B1[0]),oy=Math.min(A1[3],B1[3])-Math.max(A1[1],B1[1]);
+      if(ox>2/K&&oy>-3/K){const d=oy+5/K;if(b.id==='c'){a.ty-=d}else b.ty+=d;mov=true}}
+    if(!mov)break}
+}
+function anillosFuera(){
+  const K=st.tcam.k||1;st.anillos=[];
+  ['r1','r2','r3','r4','r5'].forEach(r=>{const ns=por(r);if(!ns.length)return;
+    const cs=ns.map(n=>cajaN(n,K));const top=Math.min(...cs.map(c=>c[1])),bot=Math.max(...cs.map(c=>c[3]));
+    const lados=ns.map(n=>n.lado);const abajo=lados.filter(l=>l==='b').length>ns.length/2||(r==='r4'||r==='r5');
+    const izq=lados.filter(l=>l==='l').length>ns.length/2,der=lados.filter(l=>l==='r').length>ns.length/2;
+    let x,an;if(izq){x=Math.max(...ns.map(n=>n.tx));an='end'}else if(der){x=Math.min(...ns.map(n=>n.tx));an='start'}else{x=ns.reduce((s,n)=>s+n.tx,0)/ns.length;an='middle'}
+    st.anillos.push([r,x,abajo?bot+20/K:top-12/K,an])});
+}
+const ESC1=['tiempo','corte','llaves'];
+function rehaz(){if(ESC1.includes(st.vista))st.tcam.k=1;layout();ajusta();layout();ajusta();layout();ajusta()}
+/* ---------- cámara ---------- */
+function caja(ids){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const k=st.tcam.k||1;
+  const mete=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
+  st.N.forEach(n=>{if(ids&&!ids.includes(n.id))return;const w=(n.lw||170)/k,h=(n.lh||36)/k;
+    if(n.id==='c'&&n.el.classList.contains('enmapa')){mete(n.tx-12/k,n.ty-14/k);mete(n.tx+230/k,n.ty+40/k);return}
+    if(n.id==='c'){const bw=(n.lw||520)/k/2,bh=(n.lh||220)/k/2;mete(n.tx-bw,n.ty-bh);mete(n.tx+bw,n.ty+bh);return}
+    mete(n.tx,n.ty);if(n.lado==='r')mete(n.tx+w+16/k,n.ty+h);if(n.lado==='l')mete(n.tx-w-16/k,n.ty+h);if(n.lado==='t'){mete(n.tx-w/2,n.ty-h-16/k);mete(n.tx+w/2,n.ty)}if(n.lado==='b'){mete(n.tx-w/2,n.ty+h+16/k);mete(n.tx+w/2,n.ty)}});
+  st.cabs.forEach(cb=>{if(ids&&!ids.includes(cb.id))return;if(st.vista==='ideas'){mete(cb.tx,cb.ty-10);mete(cb.tx+240/k,cb.ty+40/k)}});
+  st.ext.forEach(e=>{if(e.t==='tierra')return;if(ids)return;if(e.t==='texto')mete(e.x,e.y-12/k);if(e.t==='carril')mete(e.x-150/k,e.y)});
+  if(st.vista==='ideas'&&!ids)(st.anillos||[]).forEach(a=>{mete(a[1],a[2]-12/k);mete(a[1],a[2]+6/k)});
+  return [x0,y0,x1,y1];
+}
+function mide(){st.N.forEach(n=>{if(n.id==='c'){const b=n.el.querySelector('.bloque');n.lw=b.offsetWidth*(parseFloat(n.el.style.getPropertyValue('--s'))||1);n.lh=b.offsetHeight}else{const l=n.el.querySelector('.lab');n.lw=l.offsetWidth;n.lh=l.offsetHeight}})}
+function ajusta(inst,ids){
+  Object.assign(A,area());mide();
+  const W=A.r-A.l-40,H=A.b-A.t-30;
+  for(let p=0;p<3;p++){
+    const [x0,y0,x1,y1]=caja(ids);
+    let k=Math.min(W/(x1-x0||1),H/(y1-y0||1),1.08);
+    if(!ancho()){k=Math.min(1,W/(x1-x0||1));k=Math.max(k,st.vista==='mapa'?0.2:0.55)}
+    if(ESC1.includes(st.vista)&&ancho())k=Math.max(Math.min(1,k),.82);
+    k=Math.max(k,0.22);
+    st.tcam.k=k;st.tcam.x=(x0+x1)/2;st.tcam.y=(y0+y1)/2;
+    if(!ancho()&&(y1-y0)*k>H){st.tcam.y=y0+H/2/k-10/k}
+    if(!ancho()&&st.vista!=='mapa'){k=1;st.tcam.k=1;st.tcam.x=-108+(A.cx-84);st.tcam.y=(y1-y0)>H?y0+H/2-8:(y0+y1)/2}
+  }
+  if(inst)Object.assign(st.cam,st.tcam);
+  despierta();
+}
+function enfoca(ids){setTimeout(()=>{ajusta(false,ids)},60)}
+
+/* ---------- dibujo continuo ---------- */
+let corre=false;
+function despierta(){if(!corre){corre=true;requestAnimationFrame(paso)}}
+function paso(){
+  let mov=false;const c=st.cam,t=st.tcam;
+  for(const k of ['x','y','k']){const d=t[k]-c[k];if(Math.abs(d)>(k==='k'?0.0005:0.1)){c[k]+=d*0.1;mov=true}else c[k]=t[k]}
+  st.N.forEach(n=>{if(n.arr)return;const dx=n.tx-n.x,dy=n.ty-n.y;if(Math.abs(dx)>.2||Math.abs(dy)>.2){n.x+=dx*0.11;n.y+=dy*0.11;mov=true}else{n.x=n.tx;n.y=n.ty}});
+  st.cabs.forEach(cb=>{cb.x+=(cb.tx-cb.x)*.11;cb.y+=(cb.ty-cb.y)*.11});
+  pinta();
+  if(mov||Date.now()<(st.hasta||0))requestAnimationFrame(paso);else corre=false;
+}
+function pinta(){
+  Object.assign(A,area());
+  const k=st.cam.k;
+  const s=Math.max(.8,Math.min(1,k));
+  st.N.forEach(n=>{const [sx,sy]=aPant(n.x,n.y);n.sx=sx;n.sy=sy;n.el.style.transform=`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`;if(n.id==='c')n.el.style.setProperty('--s',(st.vista==='ideas'?s:1).toFixed(3))});
+  st.cabs.forEach(cb=>{const [sx,sy]=aPant(cb.x,cb.y);cb.el.style.transform=`translate(${sx}px,${sy}px)`});
+  const c=st.N.get('c');
+  st.E.forEach(e=>{const a=st.N.get(e.a),b=st.N.get(e.b);if(!a||!b||!a.vivo&&a.id!=='c'||!b.vivo){e.p.setAttribute('d','');return}
+    let [x1,y1]=[a.sx,a.sy],[x2,y2]=[b.sx,b.sy];
+    if(a.id==='c')[x1,y1]=borde(a,x2,y2);if(b.id==='c')[x2,y2]=borde(b,x1,y1);
+    const ocultaEje=e.eje&&(st.vista!=='ideas'||!ancho());
+    e.p.style.visibility=ocultaEje?'hidden':'';e.t.style.visibility=ocultaEje?'hidden':'';
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+    const cv=e.eje?0.06:0.16;let qx=mx-dy/L*L*cv,qy=my+dx/L*L*cv;
+    if(!ancho()&&!e.eje){qx=Math.min(x1,x2)-Math.min(Math.min(x1,x2)-10,Math.max(26,Math.abs(y2-y1)*.38))*1.6;qy=my}
+    e.p.setAttribute('d',`M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
+    e.p.setAttribute('stroke-width',e.eje?0.8:(e.tu?1.6:1.2));
+    e.p.setAttribute('opacity',e.eje?(st.vista==='ideas'?0.32:0):((e.a===st.sel||e.b===st.sel)?1:0.75));
+    if(e.eje&&!e.tu)e.p.setAttribute('stroke',(COL[b.rol]||'#888'));
+    if(e.tipo==='contradice'&&!e.tu)e.p.setAttribute('stroke-dasharray','5 4');
+    e.t.style.display=(e.tu||e.tipo==='contradice'||e.a===st.sel||e.b===st.sel)&&!e.eje?'':'none';e.t.setAttribute('x',((mx+qx)/2).toFixed(1));e.t.setAttribute('y',((my+qy)/2-4).toFixed(1));
+  });
+  pintaExtPos();
+}
+function borde(n,x,y){const pin=n.id==='c'&&n.el.classList.contains('enmapa');const w=pin?10:(n.lw||520)/2+10,h=pin?10:(n.lh||220)/2+10;const dx=x-n.sx,dy=y-n.sy;const t=Math.min(w/Math.abs(dx||1e-6),h/Math.abs(dy||1e-6),1);return [n.sx+dx*t,n.sy+dy*t]}
+
+/* ---------- extras de cada vista ---------- */
+function pintaExt(){
+  ext.innerHTML='';ext2.innerHTML='';tierra.innerHTML='';
+  st.extEl=[];
+  if(st.vista==='ideas'){(st.anillos||[]).forEach(([r,x,y,an,txt,col])=>{const t=sv('text',{class:'anillo','text-anchor':an,fill:col||COL[r]},ext2);t.textContent=txt||CASOS[st.caso].anillos[r];t.style.opacity=.85;st.extEl.push([{t:'pt',x,y},t])});return}
+  st.ext.forEach(e=>{
+    if(e.t==='tierra'){const p=sv('path',{d:MAPA.d,fill:'#151922',stroke:'#2A303C','stroke-width':.8,'vector-effect':'non-scaling-stroke'},tierra);st.extEl.push([e,p]);return}
+    let el;
+    if(e.t==='eje'||e.t==='flecha'){el=sv('line',{stroke:'#3A404D','stroke-width':e.t==='eje'?1.5:1},ext)}
+    else if(e.t==='ejev'){el=sv('line',{stroke:'#3A404D','stroke-width':1.5},ext)}
+    else if(e.t==='tick'||e.t==='tickv'){el=sv('g',{},ext);sv('line',{stroke:'#4A505D'},el);const t=sv('text',{fill:'#8A8F99','font-size':11,'text-anchor':e.t==='tick'?'middle':'end'},el);t.textContent=e.lab}
+    else if(e.t==='salto'||e.t==='saltov'){el=sv('g',{},ext);sv('path',{stroke:'#8A8F99',fill:'none'},el);const t=sv('text',{fill:'#5A5F69','font-size':10,'text-anchor':'middle'},el);t.textContent=e.lab;e.dy=-30}
+    else if(e.t==='carril'||e.t==='texto'){el=sv('text',{fill:e.c||'#8A8F99',class:'anillo','text-anchor':e.a||(e.t==='carril'?'end':'start')},ext2);el.textContent=e.lab}
+    else if(e.t==='tallo'){el=sv('line',{stroke:e.c,'stroke-width':.8,opacity:.45},ext)}
+    else if(e.t==='lupa'){el=sv('g',{},ext);sv('path',{stroke:'#F2EEE6',fill:'none','stroke-width':1},el);const t=sv('text',{fill:'#F2EEE6','font-size':11,'text-anchor':'middle'},el);t.textContent=e.lab.toUpperCase()}
+    else if(e.t==='lugar'){el=sv('circle',{r:3,fill:'#F2EEE6',opacity:.5},ext)}
+    else if(e.t==='corte'){el=sv('g',{},ext);sv('line',{stroke:'#F2EEE6','stroke-width':8,opacity:.08},el);sv('line',{stroke:'#F2EEE6','stroke-width':1.6},el)}
+    else if(e.t==='llave'){el=sv('path',{fill:'none',stroke:e.c,'stroke-width':1.6,pathLength:1,'stroke-linecap':'round'},ext);el.style.strokeDasharray=1;el.style.strokeDashoffset=1;el.style.transition='stroke-dashoffset 1.2s ease .2s';requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.strokeDashoffset=0))}
+    else if(e.t==='barra'){el=sv('line',{stroke:e.c,'stroke-width':3,'stroke-linecap':'round'},ext)}
+    else if(e.t==='pata'){el=sv('line',{stroke:'#F2EEE6','stroke-width':.7,opacity:.35,'stroke-dasharray':'2 3'},ext)}
+    else if(e.t==='mastil'){el=sv('g',{},ext);sv('line',{stroke:e.c,'stroke-width':3,'stroke-linecap':'round',opacity:.85},el);const t=sv('text',{fill:e.c,'font-size':10,'text-anchor':'start'},el);t.textContent=e.lab.toUpperCase()}
+    else if(e.t==='niebla'){el=sv('g',{},ext);sv('rect',{fill:'none',stroke:'#5A5F69','stroke-dasharray':'3 5'},el);const t=sv('text',{fill:'#8A8F99','font-size':10.5,'text-anchor':'middle'},el);t.textContent=e.lab}
+    else if(e.t==='hoy'){el=sv('g',{},ext);sv('line',{stroke:'#F2EEE6','stroke-width':1,'stroke-dasharray':'2 3'},el);const t=sv('text',{fill:'#F2EEE6','font-size':11,'text-anchor':'middle'},el);t.textContent='HOY · DIC 2026'}
+    else if(e.t==='rayo'){el=sv('line',{stroke:'#B79CF2','stroke-width':.8,opacity:.35},ext)}
+    else if(e.t==='rango'){el=sv('line',{stroke:e.c,'stroke-width':2,'stroke-dasharray':'1 5','stroke-linecap':'round',opacity:.9},ext)}
+    if(el){el.style.opacity=0;el.style.transition='opacity .8s .3s';requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.opacity='')) ;st.extEl.push([e,el])}
+  });
+}
+function pintaExtPos(){
+  const k=st.cam.k;
+  (st.extEl||[]).forEach(([e,el])=>{
+    const P=(x,y)=>aPant(x,y);
+    if(e.t==='pt'){const [x,y]=P(e.x,e.y);el.setAttribute('x',x);el.setAttribute('y',y);return}
+    if(e.t==='tierra'){const [ox,oy]=P(-1000,-575);el.setAttribute('transform',`translate(${ox},${oy}) scale(${k})`);return}
+    if(e.t==='eje'||e.t==='flecha'){const [a,b]=P(e.x1,e.y),[c]=P(e.x2,e.y);el.setAttribute('x1',a);el.setAttribute('x2',c);el.setAttribute('y1',b);el.setAttribute('y2',b);if(e.t==='flecha'){el.setAttribute('marker-end','url(#pf)')}return}
+    if(e.t==='ejev'){const [a,b]=P(e.x,e.y1),[,d]=P(e.x,e.y2);el.setAttribute('x1',a);el.setAttribute('x2',a);el.setAttribute('y1',b);el.setAttribute('y2',d);return}
+    if(e.t==='tick'){const [x,y]=P(e.x,e.y);const [l,t]=el.children;l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y-5);l.setAttribute('y2',y+5);t.setAttribute('x',x);t.setAttribute('y',e.arriba?y-10:y+20);return}
+    if(e.t==='tickv'){const [x,y]=P(e.x,e.y);const [l,t]=el.children;l.setAttribute('x1',x-5);l.setAttribute('x2',x+5);l.setAttribute('y1',y);l.setAttribute('y2',y);t.setAttribute('x',x-12);t.setAttribute('y',y+4);return}
+    if(e.t==='salto'){const [x,y]=P(e.x,e.y);const [p,t]=el.children;p.setAttribute('d',`M${x-6},${y+7}l5,-14M${x+1},${y+7}l5,-14`);t.setAttribute('x',x);t.setAttribute('y',y+24);return}
+    if(e.t==='saltov'){const [x,y]=P(e.x,e.y);const [p,t]=el.children;p.setAttribute('d',`M${x-7},${y-3}l14,-5M${x-7},${y+4}l14,-5`);t.setAttribute('x',x-14);t.setAttribute('y',y+4);t.setAttribute('text-anchor','end');return}
+    if(e.t==='carril'||e.t==='texto'){const [x,y]=P(e.x,e.y);el.setAttribute('x',x);el.setAttribute('y',y);return}
+    if(e.t==='tallo'){const [x,a]=P(e.x,e.y1),[,b]=P(e.x,e.y2);el.setAttribute('x1',x);el.setAttribute('x2',x);el.setAttribute('y1',a);el.setAttribute('y2',b);return}
+    if(e.t==='lupa'){const [a,y]=P(e.x1,e.y),[b]=P(e.x2,e.y);const [p,t]=el.children;p.setAttribute('d',`M${a},${y+8}V${y}H${b}V${y+8}`);t.setAttribute('x',(a+b)/2);t.setAttribute('y',y-8);return}
+    if(e.t==='barra'){const [x,y]=P(e.x+16,e.y);el.setAttribute('x1',x);el.setAttribute('x2',x+e.w);el.setAttribute('y1',y);el.setAttribute('y2',y);return}
+    if(e.t==='corte'){const [x,a]=P(e.x,e.y1),[,b]=P(e.x,e.y2);for(const l of el.children){l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',a);l.setAttribute('y2',b)}return}
+    if(e.t==='llave'){const [x,a]=P(e.x,e.y0),[,b]=P(e.x,e.y1);const w=e.w,m=(a+b)/2;el.setAttribute('d',`M${x+w},${a} C${x+w*.15},${a} ${x+w*.75},${m} ${x},${m} C${x+w*.75},${m} ${x+w*.15},${b} ${x+w},${b}`);return}
+    if(e.t==='lugar'){const [x,y]=P(e.x,e.y);el.setAttribute('cx',x);el.setAttribute('cy',y);return}
+    if(e.t==='pata'){const n=st.N.get(e.n);const [a,b]=P(e.x1,e.y1);el.setAttribute('x1',a);el.setAttribute('y1',b);if(n){el.setAttribute('x2',n.sx);el.setAttribute('y2',n.sy)}return}
+    if(e.t==='mastil'){const [x,y1]=P(e.x,e.y1),[,y2]=P(e.x,e.y2);const [l,t]=el.children;l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y1);l.setAttribute('y2',y2);t.setAttribute('x',x+8);t.setAttribute('y',(y1+y2)/2);return}
+    if(e.t==='niebla'){const [a,y]=P(e.x1,e.y),[b]=P(e.x2,e.y);const [r,t]=el.children;r.setAttribute('x',a);r.setAttribute('y',y);r.setAttribute('width',Math.max(0,b-a));r.setAttribute('height',26);t.setAttribute('x',(a+b)/2);t.setAttribute('y',y+17);return}
+    if(e.t==='hoy'){const [x,y0]=P(e.x,-260),[,y1]=P(e.x,300);const [l,t]=el.children;l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y0);l.setAttribute('y2',y1);t.setAttribute('x',x);t.setAttribute('y',y0-8);return}
+    if(e.t==='rayo'){const [a,b]=P(e.x1,e.y1),[c,d]=P(e.x2,e.y2);el.setAttribute('x1',a);el.setAttribute('y1',b);el.setAttribute('x2',c);el.setAttribute('y2',d);return}
+    if(e.t==='rango'){const [a,y]=P(e.x1,e.y),[b]=P(e.x2,e.y);el.setAttribute('x1',a);el.setAttribute('x2',b);el.setAttribute('y1',y);el.setAttribute('y2',y);return}
+  });
+}
+
+/* ---------- barra de opciones y vistas ---------- */
+function pintaOps(){
+  const C=CASOS[st.caso],o=$('#ops');
+  o.innerHTML=`<div class="et">Sigue por aquí<br><b>pensado para ti</b></div>`+C.opciones.map(x=>`<button class="op${st.elegidas.includes(x.id)?' hecha':''}" data-op="${x.id}"><span class="t">${x.tag}</span><span class="q">${x.q}</span></button>`).join('');
+  o.querySelectorAll('.op').forEach(b=>b.onclick=()=>elige(b.dataset.op));
+}
+function pintaVistas(){
+  const C=CASOS[st.caso],v=$('#vistas');
+  const n=st.N.size-1,r=st.E.filter(e=>!e.eje).length;
+  v.classList.toggle('oculto',st.elegidas.length===0);
+  v.innerHTML=(st.elegidas.length?`<span class="et vs">Tu esquema, visto como</span>`+vistasDe(st.caso).map(x=>`<button class="vs${st.vista===x?' on':''}" data-v="${x}">${VNOM[x]}</button>`).join(''):`<span id="pista">Elige dos o tres caminos: cada uno añade ideas y las une con las que ya tienes. Arrastra para mover; doble clic para poner tu nota.</span>`)+
+    `<span class="der"><button id="brefl" class="${st.refl?'on':''}">Reflexiona</button><button id="bprueba" class="${st.prueba?'on':''}">Ponte a prueba</button><span id="cuenta"><b>${n}</b> ideas · <b>${r}</b> relaciones</span></span>`;
+  v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>cambiaVista(b.dataset.v));
+  $('#brefl').onclick=()=>reflexiona(!st.refl);
+  $('#bprueba').onclick=()=>prueba(!st.prueba);
+}
+function cambiaVista(v){st.vista=v;pintaVistas();rehaz();st.hasta=Date.now()+1200}
+setInterval(()=>{if(st.caso){const c=$('#cuenta');if(c){const n=[...st.N.values()].filter(n=>n.vivo).length-0,r=st.E.filter(e=>!e.eje&&e.vivo).length;c.innerHTML=`<b>${n}</b> ideas · <b>${r}</b> relaciones`}}},300);
+
+/* ---------- ficha ---------- */
+function abre(id){
+  const n=st.N.get(id);if(!n)return;const C=CASOS[st.caso];
+  if(st.rel&&st.rel!==id){return eligeTipo(st.rel,id)}
+  st.sel=id;st.N.forEach(m=>m.el.classList.toggle('sel',m.id===id));n.el.classList.add('visto');n.visto=true;
+  const d=n.d,f=$('#ficha');
+  if(id==='c'){f.innerHTML=`<button class="x" onclick="cierra()">×</button><div class="k" style="color:#F2EEE6">Lo que has traído</div><h3>${C.entrada}</h3><p>${d.d}</p><a class="fuente" href="${d.f}" target="_blank" rel="noopener">Fuente: <span>${d.fn}</span> ↗</a>`;f.classList.add('on');return}
+  const anillo=n.rol==='tu'?('Lo tuyo · '+(C.opciones.find(o=>o.id===n.opt)||{}).tag):n.rol==='nota'?'Tu nota':C.anillos[n.rol];
+  const rels=st.E.filter(e=>!e.eje&&(e.a===id||e.b===id)).map(e=>{const o=st.N.get(e.a===id?e.b:e.a);return o?`<div>${TIPNOM[e.tipo]||e.tipo} · <b>${o.id==='c'?'lo que has traído':o.d.n}</b>${e.porque?': '+e.porque:''}</div>`:''}).join('');
+  f.innerHTML=`<button class="x" onclick="cierra()">×</button><div class="k" style="color:${COL[n.rol]}">${anillo}</div><h3>${d.n}</h3><div class="a">${d.a||''}</div>${d.dudoso?`<div class="duda">NO SE SABE CON SEGURIDAD · ESTÁ MARCADO ASÍ A PROPÓSITO</div>`:''}<p>${d.d||''}</p>${d.f?`<a class="fuente" href="${d.f}" target="_blank" rel="noopener">Fuente: <span>${d.fn}</span> ↗</a>`:''}${rels?`<div class="rels">${rels}</div>`:''}<div class="acc"><button onclick="relDesde('${id}')">Relacionar con…</button><button onclick="notaJunto('${id}')">Poner tu nota aquí</button></div>`;
+  f.classList.add('on');
+}
+function cierra(){$('#ficha').classList.remove('on');st.sel=null;st.N.forEach(m=>m.el.classList.remove('sel'));despierta()}
+function aviso(t,ms){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);if(ms)a._t=setTimeout(()=>a.classList.remove('on'),ms)}
+function relDesde(id){st.rel=id;aviso('Toca la idea con la que se relaciona');$('#ficha').classList.remove('on')}
+function eligeTipo(a,b){
+  const t=$('#tipos'),nb=st.N.get(b);t.innerHTML=Object.keys(TIPNOM).map(k=>`<button data-t="${k}" style="color:${TIPCOL[k]}">${TIPNOM[k]}</button>`).join('');
+  t.style.display='block';t.style.left=Math.min(innerWidth-160,nb.sx+20)+'px';t.style.top=Math.min(innerHeight-200,nb.sy+10)+'px';
+  t.querySelectorAll('button').forEach(x=>x.onclick=()=>{t.style.display='none';nuevoEnlace(a,b,x.dataset.t,'lo has unido tú',true,0);st.rel=null;aviso('Relación añadida a tu esquema',1600);pintaVistas()});
+  $('#aviso').classList.remove('on');
+}
+function notaJunto(id){const n=st.N.get(id);pideNota(n.sx+30,n.sy+40,id)}
+function pideNota(sx,sy,junto){
+  const i=$('#notain');i.style.display='block';i.style.left=Math.min(innerWidth-240,sx)+'px';i.style.top=sy+'px';i.value='';i.focus();
+  i.onkeydown=ev=>{if(ev.key==='Enter'&&i.value.trim()){creaNota(i.value.trim(),sx,sy,junto);i.style.display='none'}if(ev.key==='Escape')i.style.display='none'};
+  i.onblur=()=>setTimeout(()=>i.style.display='none',150);
+}
+function creaNota(txt,sx,sy,junto){
+  const id='nota'+(++st.notas);const [x,y]=aMundo(sx,sy);
+  const n=nuevoNodo(id,{n:txt,a:'tu nota',d:'Esto lo has escrito tú. Se queda en tu esquema y entra en el repaso.'},'nota',null,null,0);
+  n.x=n.tx=x;n.y=n.ty=y;n.fijo={};n.fijo[st.vista]=[x,y];n.el.classList.add('l-r');
+  if(junto)nuevoEnlace(junto,id,'amplia','tu nota',true,200);
+  despierta();pintaVistas();return n;
+}
+
+/* ---------- arrastrar, mover la cámara, notas ---------- */
+function arrastre(n){
+  n.el.addEventListener('pointerdown',ev=>{
+    if(n.id==='c'&&ev.target.closest('a'))return;
+    ev.stopPropagation();const x0=ev.clientX,y0=ev.clientY;let mov=false;const nx=n.tx,ny=n.ty;
+    n.el.setPointerCapture(ev.pointerId);
+    const mv=e=>{const dx=e.clientX-x0,dy=e.clientY-y0;if(!mov&&Math.hypot(dx,dy)>5){mov=true;n.arr=true}if(mov){n.tx=n.x=nx+dx/st.cam.k;n.ty=n.y=ny+dy/st.cam.k;n.fijo=n.fijo||{};n.fijo[st.vista]=[n.tx,n.ty];despierta()}};
+    const up=()=>{n.el.removeEventListener('pointermove',mv);n.el.removeEventListener('pointerup',up);n.arr=false;if(!mov)abre(n.id)};
+    n.el.addEventListener('pointermove',mv);n.el.addEventListener('pointerup',up);
+  });
+}
+(function camara(){
+  const ps=new Map();let pinch=null,lp=null;
+  esc.addEventListener('pointerdown',ev=>{ps.set(ev.pointerId,[ev.clientX,ev.clientY]);esc.setPointerCapture(ev.pointerId);
+    if(ps.size===2){const [a,b]=[...ps.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:st.cam.k}}
+    lp=setTimeout(()=>{if(ps.size===1&&!st._movido)pideNota(ev.clientX,ev.clientY)},650);st._movido=false;
+    $('#tipos').style.display='none';
+  });
+  esc.addEventListener('pointermove',ev=>{if(!ps.has(ev.pointerId))return;const [px,py]=ps.get(ev.pointerId);ps.set(ev.pointerId,[ev.clientX,ev.clientY]);
+    if(ps.size===2&&pinch){const [a,b]=[...ps.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);st.cam.k=st.tcam.k=Math.max(.2,Math.min(2.5,pinch.k*d/pinch.d));st._movido=true;despierta();return}
+    const dx=ev.clientX-px,dy=ev.clientY-py;if(Math.abs(dx)+Math.abs(dy)>1){st._movido=true;clearTimeout(lp)}
+    st.cam.x-=dx/st.cam.k;st.cam.y-=dy/st.cam.k;st.tcam.x=st.cam.x;st.tcam.y=st.cam.y;despierta()});
+  const fin=ev=>{ps.delete(ev.pointerId);if(ps.size<2)pinch=null;clearTimeout(lp)};
+  esc.addEventListener('pointerup',fin);esc.addEventListener('pointercancel',fin);
+  esc.addEventListener('dblclick',ev=>pideNota(ev.clientX,ev.clientY));
+  esc.addEventListener('wheel',ev=>{ev.preventDefault();if(ev.ctrlKey||Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&!ev.shiftKey&&ancho()){const [wx,wy]=aMundo(ev.clientX,ev.clientY);const f=Math.exp(-ev.deltaY*0.0015);const k=Math.max(.2,Math.min(2.5,st.cam.k*f));st.cam.k=st.tcam.k=k;const [sx,sy]=aPant(wx,wy);st.cam.x+=(sx-ev.clientX)/k;st.cam.y+=(sy-ev.clientY)/k}else{st.cam.x+=ev.deltaX/st.cam.k;st.cam.y+=ev.deltaY/st.cam.k}Object.assign(st.tcam,{x:st.cam.x,y:st.cam.y});despierta()},{passive:false});
+  esc.addEventListener('click',ev=>{if(ev.target===esc||ev.target.id==='lin'||ev.target.closest('svg')){if(!st._movido){cierra();if(st.rel){st.rel=null;$('#aviso').classList.remove('on')}}}});
+})();
+
+/* ---------- reflexiona y ponte a prueba ---------- */
+function reflexiona(on){
+  st.refl=on;const R=CASOS[st.caso].reflexiona,p=$('#refl');
+  if(on){
+    const nom=id=>{const n=st.N.get(id);return n?n.d.n:id};
+    const noVistos=[...st.N.values()].filter(n=>n.id!=='c'&&!n.visto&&n.rol!=='nota').slice(0,2).map(n=>n.d.n);
+    p.innerHTML=`<h5 style="color:#8FD1A0">Qué se te escapa</h5>${R.escapa.map(t=>`<p>${t}</p>`).join('')}${noVistos.length?`<p style="color:#8A8F99">Sin abrir todavía: ${noVistos.join(', ')}.</p>`:''}
+      ${R.contradice.length?`<h5 style="color:#F07A5A">Qué se contradice</h5>${R.contradice.map(c=>`<p data-f="${c[0]},${c[1]}">${nom(c[0])} ↔ ${nom(c[1])}. ${c[2]}</p>`).join('')}`:''}
+      <h5 style="color:#C9C5BD">Qué no se sabe</h5>${R.nosabe.filter(id=>st.N.has(id)).map(id=>`<p data-f="${id}">${nom(id)}: ${st.N.get(id).d.d.split('. ')[0]}.</p>`).join('')}`;
+    p.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const ids=x.dataset.f.split(',');enfoca(ids);abre(ids[0])});
+    const marcados=new Set([...R.nosabe,...R.contradice.flat().filter(x=>typeof x==='string'&&st.N.has(x))]);
+    st.N.forEach(n=>n.el.classList.toggle('apaga',n.id!=='c'&&!marcados.has(n.id)));
+  }else st.N.forEach(n=>n.el.classList.remove('apaga'));
+  p.classList.toggle('on',on);pintaVistas();
+}
+function prueba(on){st.prueba=on;st.N.forEach(n=>{if(n.id!=='c')n.el.classList.toggle('prueba',on)});pintaVistas();aviso(on?'Toca cada punto y di qué es antes de mirarlo':'',on?2400:1)}
+document.addEventListener('click',ev=>{const n=ev.target.closest('.n.prueba');if(n){n.classList.remove('prueba')}},true);
+
+/* ---------- arranque ---------- */
+addEventListener('resize',()=>{if(!st.caso)return;layout();ajusta(true)});
+cabecera();
+(function(){const s=sv('defs',{},$('#lin'));const m=sv('marker',{id:'pf',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},s);sv('path',{d:'M0,0 L10,5 L0,10',fill:'none',stroke:'#5A606D','stroke-width':1.5},m)})();
+const inicial=(location.hash||'').slice(1);
+document.fonts.ready.then(()=>monta(VISTAS[inicial]?inicial:'cons'));
+window.AA={st,monta,elige,cambiaVista,abre,creaNota,reflexiona,prueba,ajusta,relaciona:(a,b,t)=>nuevoEnlace(a,b,t,'lo has unido tú',true,0)};
+</script>
+</body>
+</html>

@@ -5,11 +5,11 @@
   "centro": {
     "texto": "Es así: el Guernica se presentó al público en el pabellón de la República Española de la Exposición Internacional de París, que abrió el 12 de julio de 1937.",
     "estado": "confirmado",
-    "nota": "La Exposición (oficialmente, de las Artes y las Técnicas en la Vida Moderna) se inauguró el 25 de mayo y cerró el 25 de noviembre de 1937; el pabellón español abrió casi dos meses tarde, el 12 de julio.",
+    "nota": "La Exposición (oficialmente, de las Artes y las Técnicas en la Vida Moderna) duró del 25 de mayo al 25 de noviembre de 1937 (un pasaje de la misma fuente dice que se inauguró el 24); el pabellón español abrió casi dos meses tarde, el 12 de julio.",
     "fuentes": [
-      { "medio": "Museo Reina Sofía: Repensar Guernica, The Spanish Pavilion at the Exhibition", "url": "https://guernica.museoreinasofia.es/en/document/spanish-pavilion-exhibition", "fecha": "05-12-2026" },
-      { "medio": "Museo Reina Sofía: nota «35 años de la llegada del Guernica a España»", "url": "https://recursos.museoreinasofia.es/35_anos_llegada_guernica.pdf", "fecha": "05-12-2026" },
-      { "medio": "Wikipedia (inglés): Pavelló de la República CRAI Library", "url": "https://en.wikipedia.org/wiki/Pavell%C3%B3_de_la_Rep%C3%BAblica_CRAI_Library", "fecha": "05-12-2026" }
+      { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Pavelló de la República CRAI Library", "url": "https://en.wikipedia.org/wiki/Pavell%C3%B3_de_la_Rep%C3%BAblica_CRAI_Library", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
     ]
   },
   "piezas": [
@@ -30,38 +30,39 @@
       "id": "encargo",
       "papel": "explica",
       "titulo": "Un encargo de la República",
-      "texto": "A comienzos de 1937 el Gobierno de la República encargó a Picasso una obra para su pabellón en París. El Reina Sofía dice que el encargo llegó a través de Josep Renau; la Wikipedia en español lo atribuye a Max Aub, entonces director general de Bellas Artes.",
-      "fecha": "1937",
+      "texto": "A principios de enero de 1937 visitó a Picasso en París una delegación de la República: el director general de Bellas Artes, Josep Renau, el arquitecto Luis Lacasa y los escritores Juan Larrea, Max Aub y José Bergamín. El Gobierno republicano le encargó una gran obra para su pabellón de la Exposición. La Wikipedia en español atribuye el encargo a Max Aub y lo llama director general de Bellas Artes, aunque en otro pasaje da ese cargo a Renau.",
+      "fecha": "01-1937",
       "lugar": "París",
       "estado": "matizado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Sala 205.10, Guernica", "url": "https://www.museoreinasofia.es/colecciones/sala-205010/", "fecha": "05-12-2026" },
-        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "taller",
       "papel": "explica",
       "titulo": "Grands-Augustins, 7",
-      "texto": "Picasso empezó los bocetos el 1 de mayo de 1937 y pintó el lienzo en su taller del número 7 de la rue des Grands-Augustins, en París. El museo fecha la obra entre el 1 de mayo y el 4 de junio.",
+      "texto": "Picasso hizo los primeros bocetos el 1 de mayo de 1937, empezó a pintar sobre el lienzo el 11 de mayo y dio el cuadro por terminado el 4 de junio. Lo pintó en el ático del número 7 de la rue des Grands-Augustins, en París, un taller que le encontró Dora Maar.",
       "fecha": "01-05-1937",
       "lugar": "París",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Repensar Guernica, Picasso's Studio, 7 rue Grands Augustins", "url": "https://guernica.museoreinasofia.es/en/agente/picassos-studio-7-rue-grands-augustins-paris-5936", "fecha": "05-12-2026" },
-        { "medio": "Museo Reina Sofía: Room 205.10", "url": "https://www.museoreinasofia.es/en/collections/room-20510/", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "maar",
       "papel": "voces",
       "titulo": "Dora Maar lo fotografía",
-      "texto": "La fotógrafa Dora Maar documentó el cuadro mientras nacía, del 11 de mayo al 4 de junio de 1937. El Reina Sofía conserva 28 de esas fotografías, que enseñan cómo cambió de una fase a otra.",
+      "texto": "La fotógrafa Dora Maar acompañó a Picasso en el taller durante los 36 días de trabajo. A petición del pintor hizo siete fotografías, cada una con el lienzo en un estado distinto; gracias a ellas los críticos distinguen seis fases en la obra.",
       "fecha": "11-05-1937",
       "lugar": "París",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Repensar Guernica, Dora Maar's report on Guernica's progression", "url": "https://guernica.museoreinasofia.es/en/document/dora-maars-report-guernicas-progression", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (inglés): Dora Maar", "url": "https://en.wikipedia.org/wiki/Dora_Maar", "fecha": "05-12-2026" }
       ]
     },
@@ -69,22 +70,22 @@
       "id": "lienzo",
       "papel": "explica",
       "titulo": "Casi ocho metros en grises",
-      "texto": "El lienzo mide 349,3 por 776,6 centímetros. Según el museo, el formato apaisado y la grisalla, sin más tonos que blancos, negros y grises, remiten al cine y a la fotografía de prensa.",
+      "texto": "El lienzo mide 349,3 por 776,6 centímetros, sin más tonos que blancos, negros y grises. Según el historiador del arte John Richardson, las fotos de Dora Maar ayudaron a Picasso a renunciar al color y a dar a la obra la inmediatez en blanco y negro de una fotografía.",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Guernica (ficha de la obra)", "url": "https://www.museoreinasofia.es/colecciones/obra/guernica/", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "pabellon",
       "papel": "explica",
       "titulo": "El pabellón de Sert y Lacasa",
-      "texto": "Los arquitectos Josep Lluís Sert y Luis Lacasa diseñaron el pabellón de la República, un edificio de líneas sencillas y materiales básicos. El Guernica estaba en la planta baja, frente a la Fuente de mercurio de Calder.",
+      "texto": "Los arquitectos Josep Lluís Sert y Luis Lacasa diseñaron el pabellón de la República: tres plantas, casi sin muros y con materiales prefabricados. Pasada la entrada había un pórtico con la Fuente de Mercurio de Calder en el centro, y el Guernica en una pared lateral.",
       "fecha": "12-07-1937",
       "lugar": "París, avenida del Trocadero",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Repensar Guernica, The Endurance of the Pavilion of 1937", "url": "https://guernica.museoreinasofia.es/en/story/endurance-pavilion-1937", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
       ]
     },
@@ -92,7 +93,7 @@
       "id": "victimas",
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos murieron?",
-      "texto": "No hay recuento definitivo. El Gobierno vasco dio 1.654 muertos; la asociación Gernikazarra cuenta 126, revisados a 153 y aún provisionales; otros historiadores dan entre 250 y 300, y el historiador Xabier Irujo defiende la cifra de 1.654.",
+      "texto": "No hay recuento definitivo, y las estimaciones van de 126 a unos 2.000 muertos. El Gobierno vasco dio 1.654 muertos y 889 heridos; la asociación Gernikazarra contaba 153 en mayo de 2012, provisionales; Corum y Beevor hablan de unos 300, Solé i Sabaté y Villarroya de 250 a 300, Hugh Thomas de quizá un millar, y Xabier Irujo (2017) acepta los 1.654 y los eleva a unos 2.000. Según la Wikipedia en inglés, los historiadores sitúan hoy la cifra entre 170 y 300.",
       "fecha": "26-04-1937",
       "estado": "en disputa",
       "fuentes": [
@@ -104,22 +105,22 @@
       "id": "versiones",
       "papel": "voces",
       "titulo": "Dos relatos enfrentados",
-      "texto": "El periodista George Steer publicó el 28 de abril en The Times y The New York Times que había visto casquillos de bomba con el águila alemana. El bando sublevado negó el bombardeo y culpó a los propios republicanos de incendiar la villa.",
+      "texto": "El periodista George Steer publicó el 28 de abril en The Times y The New York Times que había visto casquillos de bomba con el águila imperial alemana. El bando sublevado negó el bombardeo y culpó a los «rojos» de incendiar la villa.",
       "fecha": "28-04-1937",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Bombing of Guernica", "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Bombing of Guernica", "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Bombardeo de Guernica", "url": "https://es.wikipedia.org/wiki/Bombardeo_de_Guernica", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "pago",
       "papel": "no-se-sabe",
       "titulo": "¿Lo cobró Picasso?",
-      "texto": "El Reina Sofía indica que el Estado español adquirió la obra a Picasso en 1937. Una nota de Max Aub de mayo de 1937 acredita un segundo pago de 150.000 francos, y la Wikipedia en español discute que fuera una suma simbólica.",
+      "texto": "Picasso recibió de la República un primer pago de 50.000 francos y un segundo de 150.000 en concepto de gastos. Una nota de Max Aub del 28 de mayo de 1937 al embajador Luis Araquistáin lo presenta como un pago simbólico, porque el pintor no quería cobrar; Joaquín de la Puente discute que la suma fuera simbólica. El recibo sirvió después para que el Estado reclamara la propiedad.",
       "fecha": "1937",
       "estado": "matizado",
       "fuentes": [
-        { "medio": "Museo Reina Sofía: Guernica (ficha de la obra, inglés)", "url": "https://www.museoreinasofia.es/en/collections/artwork/guernica-0/", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
       ]
     },
@@ -127,37 +128,36 @@
       "id": "simbolos",
       "papel": "no-se-sabe",
       "titulo": "Picasso no lo explicó",
-      "texto": "Preguntado por las figuras, Picasso respondió, según la Wikipedia en inglés: «...this bull is a bull and this horse is a horse...». El museo recuerda que el cuadro ha suscitado numerosas y polémicas interpretaciones.",
+      "texto": "Preguntado por las figuras, Picasso respondió, según la Wikipedia en inglés: «...this bull is a bull and this horse is a horse...». La Wikipedia en español recuerda que su interpretación es objeto de controversia.",
       "estado": "matizado",
-      "nota": "La cita figura en Wikipedia sin que la búsqueda haya localizado la entrevista original.",
+      "nota": "La cita está literal en la Wikipedia en inglés; no se ha consultado la entrevista original.",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
-        { "medio": "Museo Reina Sofía: Guernica (ficha de la obra)", "url": "https://www.museoreinasofia.es/colecciones/obra/guernica/", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "gira",
       "papel": "provoco",
       "titulo": "El cuadro sale de viaje",
-      "texto": "De enero a abril de 1938 recorrió Oslo, Copenhague, Estocolmo y Gotemburgo; a finales de septiembre se expuso en la Whitechapel de Londres, y el 1 de mayo de 1939 llegó a Nueva York.",
+      "texto": "De enero a abril de 1938 recorrió Oslo, Copenhague, Estocolmo y Gotemburgo; desde finales de septiembre se expuso en la Whitechapel de Londres, y en mayo de 1939 se mostró en Nueva York, en la Valentine Gallery.",
       "fecha": "1938-1939",
       "lugar": "Escandinavia, Reino Unido, Estados Unidos",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
-        { "medio": "Museo Reina Sofía: Los viajes de Guernica (PDF)", "url": "https://www.museoreinasofia.es/sites/default/files/los_viajes_de_guernica.pdf", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "condicion",
       "papel": "despues",
       "titulo": "Hasta que hubiera democracia",
-      "texto": "Picasso confió el cuadro al Museo de Arte Moderno de Nueva York y dejó dicho que no se entregara a España hasta que se restablecieran la libertad y la democracia. En 1958 prorrogó el préstamo por tiempo indefinido.",
-      "fecha": "1958",
+      "texto": "Con la dictadura de Franco, Picasso dejó el cuadro bajo custodia del Museo de Arte Moderno de Nueva York y quiso que volviera a España cuando se restaurara la república. Su abogado, Roland Dumas, lo puso por escrito el 14 de noviembre de 1970, con otra condición: el restablecimiento de las libertades públicas en España.",
+      "fecha": "14-11-1970",
       "lugar": "Nueva York",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "MoMA: Adiós Guernica (MoMA through Time)", "url": "https://www.moma.org/interactives/moma_through_time/1980/adios-guernica/", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     },
@@ -166,11 +166,10 @@
       "papel": "voces",
       "titulo": "Leyenda: «No, ustedes»",
       "leyenda": true,
-      "texto": "Se repite que un oficial alemán, ante una foto del cuadro, preguntó a Picasso si lo había hecho él y que este contestó que no, que habían sido ellos. Es una anécdota sin fuente original conocida: Wikipedia la da como historia muy repetida y otras fuentes, como algo que «supuestamente» ocurrió.",
+      "texto": "Se repite que un oficial alemán, ante una foto del cuadro, preguntó a Picasso si lo había hecho él y que este contestó que no, que habían sido ellos. La Wikipedia en inglés la da como una historia muy repetida, sin fuente original.",
       "estado": "no se sabe",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
-        { "medio": "Taylor & Francis (capítulo de libro académico)", "url": "https://www.taylorfrancis.com/books/9780203098806/chapters/10.4324/9780203098806-10", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
       ]
     }
   ],
@@ -205,39 +204,37 @@
           "id": "viaje-1981",
           "papel": "despues",
           "titulo": "Septiembre de 1981",
-          "texto": "El 9 de septiembre de 1981 lo descolgaron en secreto en el MoMA, lo enrollaron y voló a España esa misma noche en un vuelo comercial. Se expuso en el Casón del Buen Retiro, a tiempo para el centenario del nacimiento de Picasso.",
-          "fecha": "09-09-1981",
+          "texto": "Tras nuevas negociaciones, el cuadro llegó a Madrid el 10 de septiembre de 1981 en un vuelo de Iberia. Se expuso tras cristales a prueba de bombas y balas en el Casón del Buen Retiro, a tiempo para el centenario del nacimiento de Picasso, el 25 de octubre.",
+          "fecha": "10-09-1981",
           "lugar": "Madrid",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "MoMA: Adiós Guernica (MoMA through Time)", "url": "https://www.moma.org/interactives/moma_through_time/1980/adios-guernica/", "fecha": "05-12-2026" },
-            { "medio": "Museo Reina Sofía: nota «35 años de la llegada del Guernica a España»", "url": "https://recursos.museoreinasofia.es/35_anos_llegada_guernica.pdf", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "prado",
           "papel": "no-se-sabe",
-          "titulo": "¿Al Prado o al Casón?",
-          "texto": "Una nota de prensa del MoMA de 1981 anunciaba que el cuadro iba al Museo del Prado; otras fuentes cuentan que se expuso en el Casón del Buen Retiro.",
+          "titulo": "Del Prado, en el Casón",
+          "texto": "Se expuso primero en el Casón del Buen Retiro, que gestionaba el Museo del Prado: por eso unas fuentes dicen que fue al Prado y otras al Casón.",
           "fecha": "1981",
-          "estado": "matizado",
-          "nota": "Las dos versiones no se contradicen necesariamente, pero las fuentes consultadas no aclaran la relación entre el Prado y el Casón.",
+          "estado": "confirmado",
           "fuentes": [
-            { "medio": "MoMA: nota de prensa «Guernica to go to Madrid's Museo del Prado» (1981)", "url": "https://www.moma.org/docs/press_archives/5928/releases/MOMA_1981_0059_60.pdf", "fecha": "05-12-2026" },
-            { "medio": "MoMA: Adiós Guernica (MoMA through Time)", "url": "https://www.moma.org/interactives/moma_through_time/1980/adios-guernica/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "reina-sofia",
           "papel": "despues",
           "titulo": "Al Reina Sofía, en 1992",
-          "texto": "En 1992 el cuadro pasó al Museo Reina Sofía, donde está hoy, en la sala 205.10.",
+          "texto": "En 1992 el cuadro pasó al Museo Reina Sofía, donde está en exposición permanente.",
           "fecha": "1992",
           "lugar": "Madrid",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
-            { "medio": "Museo Reina Sofía: Sala 205.10, Guernica", "url": "https://www.museoreinasofia.es/colecciones/sala-205010/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
           ]
         }
       ],
@@ -254,54 +251,55 @@
           "id": "calder",
           "papel": "explica",
           "titulo": "La fuente de mercurio",
-          "texto": "Alexander Calder hizo una fuente para mostrar el mercurio de las minas de Almadén. Estaba en el patio de la planta baja, frente al Guernica.",
+          "texto": "Alexander Calder hizo una Fuente de Mercurio con el mercurio de Almadén. Ocupaba el centro del pórtico de la entrada, el mismo espacio en cuya pared lateral colgaba el Guernica.",
           "fecha": "1937",
           "lugar": "París",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
-            { "medio": "Museo Reina Sofía: Pabellón Español. Exposición Internacional de París 1937", "url": "https://www.museoreinasofia.es/exposicion/pabellon-espanol-exposicion-internacional-paris-1937/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (inglés): Mercury Fountain", "url": "https://en.wikipedia.org/wiki/Mercury_Fountain", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "miro",
           "papel": "explica",
           "titulo": "El segador de Miró",
-          "texto": "En la planta superior estaba el mural de Joan Miró Payés catalán en rebeldía, o El segador, junto a fotomontajes de Josep Renau.",
+          "texto": "En la segunda planta estaba el gran mural de Joan Miró El campesino catalán en rebeldía, también llamado El segador, hoy desaparecido. La primera planta se dedicaba a la propaganda, con fotomontajes y documentos; la terminó una comisión de la que formaba parte Josep Renau.",
           "fecha": "1937",
           "lugar": "París",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Museo Reina Sofía: Pabellón Español. Exposición Internacional de París 1937", "url": "https://www.museoreinasofia.es/exposicion/pabellon-espanol-exposicion-internacional-paris-1937/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "montserrat",
           "papel": "explica",
           "titulo": "La Montserrat de González",
-          "texto": "Ante la entrada se colocaron esculturas de Alberto Sánchez, la Montserrat de Julio González y la Dama oferente de Picasso.",
+          "texto": "A la entrada estaban la gran escultura de doce metros de Alberto Sánchez, La Montserrat de Julio González y la Cabeza de mujer de Picasso, que puso otra escultura, la Dama oferente, en el jardín lateral.",
           "fecha": "1937",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Museo Reina Sofía: Pabellón Español. Exposición Internacional de París 1937", "url": "https://www.museoreinasofia.es/exposicion/pabellon-espanol-exposicion-internacional-paris-1937/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "enfrente",
           "papel": "explica",
           "titulo": "Alemania frente a la URSS",
-          "texto": "El día de la inauguración solo estaban terminados los pabellones alemán y soviético, colocados uno enfrente del otro; la Exposición se volvió una competencia entre dos rivales ideológicos. El español estaba cerca de ambos.",
+          "texto": "El día de la inauguración solo estaban terminados los pabellones alemán y soviético, colocados uno enfrente del otro; la Exposición se volvió una competencia entre dos rivales ideológicos. El español estaba en la avenida del Trocadero, cerca de ambos.",
           "fecha": "25-05-1937",
           "lugar": "París",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Wikipedia (inglés): Exposition Internationale des Arts et Techniques dans la Vie Moderne", "url": "https://en.wikipedia.org/wiki/Exposition_Internationale_des_Arts_et_Techniques_dans_la_Vie_Moderne_(1937)", "fecha": "05-12-2026" },
-            { "medio": "Wikipedia (inglés): Pavelló de la República CRAI Library", "url": "https://en.wikipedia.org/wiki/Pavell%C3%B3_de_la_Rep%C3%BAblica_CRAI_Library", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (inglés): Exposition Internationale des Arts et Techniques dans la Vie Moderne (1937)", "url": "https://en.wikipedia.org/wiki/Exposition_Internationale_des_Arts_et_Techniques_dans_la_Vie_Moderne_(1937)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
           ]
         }
       ],
       "relaciones": [
-        { "de": "calder", "a": "pabellon", "tipo": "amplia", "porque": "La fuente y el cuadro compartían la planta baja, cara a cara." },
+        { "de": "calder", "a": "pabellon", "tipo": "amplia", "porque": "La fuente y el cuadro compartían el pórtico de la entrada." },
         { "de": "enfrente", "a": "pabellon", "tipo": "explica", "porque": "El pabellón de la República habló en medio de esa pugna." }
       ]
     },
@@ -312,18 +310,18 @@
           "id": "caballo",
           "papel": "postura",
           "titulo": "El caballo, la gente indefensa",
-          "texto": "En la lectura del Reina Sofía, el caballo herido, figura central, representa a la población indefensa.",
+          "texto": "El caballo agonizante ocupa con la mujer del quinqué el centro del cuadro. La Wikipedia en español lo lee como símbolo de las víctimas inocentes de la guerra.",
           "estado": "matizado",
           "nota": "Es una interpretación, no algo que dijera Picasso.",
           "fuentes": [
-            { "medio": "Museo Reina Sofía: Guernica (ficha de la obra)", "url": "https://www.museoreinasofia.es/colecciones/obra/guernica/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "toro",
           "papel": "postura",
           "titulo": "El toro: varias lecturas",
-          "texto": "Según la Wikipedia en español, Picasso dijo que el toro simbolizaba brutalidad y oscuridad; otros lo leen como la muerte o como un autorretrato, porque en los bocetos aparece coronado de laurel.",
+          "texto": "Preguntado por el toro, Picasso dijo que simbolizaba «brutalidad y oscuridad». Otros lo leen como un autorretrato, como en la Minotauromaquia de 1935; para José Arturo Visedo, en algunos bocetos está coronado de laureles, como un artista.",
           "estado": "en disputa",
           "fuentes": [
             { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
@@ -344,17 +342,16 @@
           "id": "quinque",
           "papel": "postura",
           "titulo": "La mujer del quinqué",
-          "texto": "Una mujer se asoma a la ventana con una lámpara encendida. El museo la sitúa, con la flor, en el polo de la esperanza, frente a la destrucción.",
+          "texto": "Una mujer se asoma con una lámpara encendida; se interpreta como una alegoría de la República. Abajo, la flor junto a la espada rota se ha leído como un rayo de esperanza.",
           "estado": "matizado",
           "fuentes": [
-            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
-            { "medio": "Museo Reina Sofía: Guernica (ficha de la obra)", "url": "https://www.museoreinasofia.es/colecciones/obra/guernica/", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
           ]
         }
       ],
       "relaciones": [
         { "de": "simbolos", "a": "toro", "tipo": "explica", "porque": "Como Picasso no fijó significados, cada figura tiene varias lecturas." },
-        { "de": "bombilla", "a": "quinque", "tipo": "contradice", "porque": "Dos luces en el cuadro: una se lee como destrucción, la otra como esperanza." },
+        { "de": "bombilla", "a": "quinque", "tipo": "amplia", "porque": "Dos luces en el cuadro, y cada una con varias lecturas." },
         { "de": "caballo", "a": "bombardeo", "tipo": "ejemplo", "porque": "La gente indefensa del cuadro es la de Gernika." }
       ]
     },
@@ -378,11 +375,12 @@
           "id": "cinturon",
           "papel": "explica",
           "titulo": "El Cinturón de Hierro",
-          "texto": "Los defensores vascos intentaron resistir en la línea fortificada de Bilbao. Según la Wikipedia en inglés, la defendían 30.000 soldados, aunque estaba pensada para 70.000.",
-          "fecha": "1937",
+          "texto": "Para defender Bilbao, el Gobierno vasco levantó el Cinturón de Hierro, una línea de fortines y reductos de cemento con puntos débiles. Un desertor, Alejandro Goicoechea, entregó sus planos a los sublevados, que llegaron a la línea el 11 de junio de 1937 y la asaltaron el 12.",
+          "fecha": "12-06-1937",
           "lugar": "Bilbao",
           "estado": "matizado",
           "fuentes": [
+            { "medio": "Wikipedia (español): Campaña de Vizcaya", "url": "https://es.wikipedia.org/wiki/Campa%C3%B1a_de_Vizcaya", "fecha": "05-12-2026" },
             { "medio": "Wikipedia (inglés): Biscay Campaign", "url": "https://en.wikipedia.org/wiki/Biscay_Campaign", "fecha": "05-12-2026" }
           ]
         },

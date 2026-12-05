@@ -79,7 +79,9 @@ const respuestaDe = (archivo) => { const t = JSON.parse(fs.readFileSync(path.joi
     // 4 · con cuenta, algo nuevo: UNA llamada (motor/articular.js) deja el esquema entero; la comprobación, si queda cupo
     await p.evaluate(() => localStorage.setItem('aa_codigo', 'prueba-123456'));
     for (const [id, txt, n] of [['filosofica', '¿Tenemos libre albedrío?', '10-filosofica'], ['noticia', 'Me llega por WhatsApp: «El euríbor se dispara, cierra noviembre en el 3,3 %. Las hipotecas van a subir 95 euros al mes»', '11-whatsapp']]) {
-      esquema = caso(id).r; const l0 = llamadas;
+      esquema = Object.assign({}, caso(id).r, id === 'filosofica' ? { hilos: [
+        { tipo: 'acercar', pregunta: '¿Qué dice el Código Penal español de la culpa?', porque: 'Porque vives en España: el Código Penal da por hecho que eliges cuando juzga la culpa de alguien.', anade: { lado: 'depende', rama: 'La culpa en el Derecho', cuelga: [] } },
+        { tipo: 'escapa', pregunta: '¿Quieres saber más sobre el libre albedrío?', porque: 'Te falta contexto.' }] } : {}); const l0 = llamadas;
       await p.evaluate(() => window.andalsoApp.est.actual = null);
       await p.locator('#tmundo, [data-ir="mundo"]').first().click().catch(() => {});
       await p.evaluate(() => { document.querySelector('#inicio').classList.remove('on'); });
@@ -88,6 +90,8 @@ const respuestaDe = (archivo) => { const t = JSON.parse(fs.readFileSync(path.joi
       await p.waitForTimeout(1600); await p.screenshot({ path: path.join(dir, `${n}-borrador-${nom}.png`) });
       await p.waitForTimeout(2600); await p.screenshot({ path: path.join(dir, `${n}-${nom}.png`) });
       const info = await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && { esc: t.escenario, forma: t.formaLibre && t.formaLibre.nombre, piezas: document.querySelectorAll('#articula .pz:not(.centro)').length, borr: document.querySelectorAll('#articula .pz.borr').length, rot: [...document.querySelectorAll('#articula .rot, #articula .rotulo')].map(x => x.textContent).slice(0, 8) }; });
+      const porq = await p.locator('#puertas .puerta small.porque').allTextContents();
+      ok(porq.length >= 3 && porq.every(x => /^(Porque estudias|Porque vives en|Se cruza con tu tema|Te falta|Porque preguntaste)/.test(x)) && !(await p.locator('#puertas').textContent()).includes('saber más'), `${nom}: los hilos son personales, cada uno con su porqué (${porq.length}: ${porq.map(x => x.split(/[:,]/)[0]).join(' · ')})`);
       ok(info && info.piezas >= 5 && !info.borr && llamadas - l0 === 2, `${nom}: «${txt.slice(0, 30)}…» nace con forma propia (${info && info.forma}, ${info && info.esc}, ${info && info.piezas} piezas) en ${llamadas - l0} llamadas (esquema + comprobación)`);
     }
     // 5 · sin cupo para la comprobación: el esquema llega entero igualmente, con una sola operación

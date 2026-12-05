@@ -557,3 +557,11 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
 
   Los precios salen del buscador y van marcados como tales.
 - 2026-12-05 22:46 · cuenta principal · **Contenido (docs/contenido/) entregado, con 6 temas.** Se escribió solo con extractos del buscador, porque la red bloqueaba Wikipedia. El fundador aprobó añadir al entorno es/en.wikipedia.org, www.britannica.com y andalso.news. Se ha lanzado un verificador que abre cada fuente, corrige o quita lo que no se sostenga, y resuelve las dudas apuntadas en el LEEME (las cifras de 1453 y de Gernika, las citas, Renau o Aub, Teodosio). Nada de este contenido se publica sin esa verificación.
+- 2026-12-05 23:18 · cuenta principal · **Vuelta de las 23:17.** Las capturas del 16 van bien encaminadas: el esquema alrededor del centro y los hilos con su «porque» (el libre albedrío es lo mejor hasta ahora). Pero no se enseñan todavía. La crítica, mandada al constructor:
+  1. el esquema es pequeño e ilegible;
+  2. hay ocho pastillas mezcladas (los ejemplos y los hilos);
+  3. la primera visita no pasa la pregunta 1;
+  4. hay que integrar el visor del esquema (`esquema/`) como vista central;
+  5. las fichas son todas iguales.
+
+  Al visor se le pide una API estable. Entregados ya: el mercado (16d), el contenido (en verificación) y los hilos (16f). En curso: la integración, las maquetas, el laboratorio (espera a las 00:00 UTC), el visor y el verificador.

@@ -34,8 +34,9 @@
 .esq-fondo .escala{stroke:var(--gris);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 
 /* rótulos del fondo (en pantalla, no se escalan) */
-.esq-rotulos .r{position:absolute;white-space:nowrap;pointer-events:none;transition:opacity .6s}
-.esq-rotulos .r.off{opacity:0}
+.esq-rotulos .r{position:absolute;white-space:nowrap;pointer-events:none}
+.esq-rotulos-f{transition:opacity .6s}
+.esq-rotulos-f.off{opacity:0}
 .esq-rotulos .grupo{font:500 10.5px/1 var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--c);transform:translate(0,-50%)}
 .esq-rotulos .grupo i{font-style:normal;color:var(--gris2);margin-left:.6em}
 .esq-rotulos .grupo.izq{transform:translate(-100%,-50%)}
@@ -98,7 +99,8 @@
 .esq-idea.centro .p{background:var(--hueso);box-shadow:0 0 0 3px rgba(11,13,18,.95),0 0 26px 6px rgba(242,238,230,.42)}
 .esq-idea.centro .p i{position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(242,238,230,.35)}
 .esq-idea.centro .p i+i{inset:-17px;border:1px dashed rgba(242,238,230,.18);animation:esq-gira 60s linear infinite}
-.esq-idea.centro .et{--ancho:290px;top:-13px}
+.esq-idea.centro .et{--ancho:290px}
+.esq-idea.centro.der .et,.esq-idea.centro.izq .et{top:-13px}
 .esq-idea.centro .et b{font:650 21px/1.12 var(--ui);letter-spacing:-.022em}
 .esq-idea.centro .et small{font-size:11px;color:#B8B3AA;white-space:normal}
 .esq-idea.mayor{--r:8px}
@@ -159,11 +161,14 @@
 .esq[data-forma=actores] .esq-idea.actor .p::after{opacity:.5;inset:-7px;border-width:1px;animation:none}
 
 /* ponte a prueba */
-.esq-idea.hueco .et b{color:transparent!important;text-shadow:none;border-bottom:1.5px dashed rgba(143,209,160,.6);min-width:120px;cursor:pointer}
-.esq-idea.hueco .et b::after{content:attr(data-pista);position:absolute;left:0;right:0;top:0;color:rgba(143,209,160,.7);font:500 10.5px/1.75 var(--dato);letter-spacing:.06em;text-transform:uppercase}
-.esq-idea.hueco .et{min-width:120px}
+.esq-idea.hueco .et b{position:relative;font-size:0!important;line-height:0;height:21px;width:150px;border-bottom:1.5px dashed rgba(143,209,160,.65);cursor:pointer}
+.esq-idea.hueco .et b::after{content:attr(data-pista);position:absolute;left:0;right:0;top:4px;color:rgba(143,209,160,.75);font:500 10px/1.2 var(--dato);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.esq-idea.hueco.izq .et b{margin-left:auto}
 .esq-idea.hueco.izq .et b::after{text-align:right}
-.esq-idea.hueco .et b{position:relative}
+.esq-idea.hueco.arr .et b,.esq-idea.hueco.aba .et b{margin:0 auto}
+.esq-idea.hueco.arr .et b::after,.esq-idea.hueco.aba .et b::after{text-align:center}
+.esq-idea.hueco .et{width:auto;min-width:150px}
+.esq-idea.hueco .et em{display:none}
 .esq-idea.hueco .p{background:transparent;box-shadow:inset 0 0 0 1.6px var(--luz),0 0 10px 1px rgba(143,209,160,.5)}
 .esq-idea.hueco.listo .p{animation:esq-respira 1.3s ease-in-out infinite}
 .esq-idea.falla .et{animation:esq-tiembla .45s}
@@ -228,7 +233,7 @@
 .esq-ficha .cierra:hover{color:var(--hueso)}
 
 /* aviso: un hilo nuevo, un acierto */
-.esq-aviso{position:absolute;left:50%;top:calc(var(--arriba) + 50px);transform:translate(-50%,-8px);z-index:25;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;text-align:center;max-width:calc(100% - 32px)}
+.esq-aviso{position:absolute;left:50%;top:calc(var(--arriba) + 50px);transform:translate(-50%,-8px);z-index:25;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;text-align:center;max-width:calc(100% - 32px);padding:10px 18px 12px;background:rgba(11,13,18,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(143,209,160,.5);border-bottom:1px solid var(--borde)}
 .esq-aviso.on{opacity:1;transform:translate(-50%,0)}
 .esq-aviso .k{font:500 10.5px var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--luz)}
 .esq-aviso .q{font:600 19px/1.2 var(--ui);letter-spacing:-.015em;margin-top:4px;text-shadow:0 0 12px var(--fondo),0 0 4px var(--fondo)}
@@ -238,10 +243,10 @@
 .esq-banco{position:absolute;left:50%;bottom:var(--abajo);transform:translateX(-50%);z-index:22;width:min(760px,calc(100% - 32px));display:none;padding:12px 14px 12px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--borde);border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 2px 0 var(--luz)}
 .esq.prueba .esq-banco{display:block}
 .esq.prueba .esq-leyenda,.esq.prueba .esq-zoom{display:none}
-.esq-banco .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
-.esq-banco .cab b{font:600 14px var(--ui)}
-.esq-banco .cab span{font:400 11px var(--dato);color:var(--gris);white-space:nowrap}
-.esq-banco .cab span b{font:500 11px var(--dato);color:var(--luz)}
+.esq-banco .bcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
+.esq-banco .bcab b{font:600 14px var(--ui)}
+.esq-banco .bcab span{font:400 11px var(--dato);color:var(--gris);white-space:nowrap}
+.esq-banco .bcab span b{font:500 11px var(--dato);color:var(--luz)}
 .esq-banco .fichas{display:flex;flex-wrap:wrap;gap:6px}
 .esq-banco .fichas button{font:500 13.5px/1.2 var(--ui);padding:8px 11px;border:1px solid rgba(242,238,230,.16);border-radius:2px;background:rgba(255,255,255,.025);touch-action:none;transition:border-color .2s,color .2s,opacity .3s}
 .esq-banco .fichas button:hover{border-color:rgba(143,209,160,.6)}
@@ -259,7 +264,7 @@
 
 /* ---------- móvil ---------- */
 @media (max-width:760px){
-  .esq-formas{left:0;right:0;overflow-x:auto;scrollbar-width:none;padding:0 12px;-webkit-overflow-scrolling:touch}
+  .esq-formas{left:0;right:0;overflow-x:auto;scrollbar-width:none;padding:0 12px 14px;-webkit-overflow-scrolling:touch;background:linear-gradient(to bottom,var(--fondo) 0,var(--fondo) 62%,rgba(11,13,18,0) 100%)}
   .esq-formas::-webkit-scrollbar{display:none}
   .esq-formas .k{display:none}
   .esq-formas button{font-size:14px;padding:10px 9px 11px}
@@ -281,3 +286,5 @@
 @media (prefers-reduced-motion:reduce){
   .esq *,.esq *::before,.esq *::after{animation:none!important;transition-duration:.01s!important}
 }
+.esq-ficha p.matiz{font:400 13.5px/1.5 var(--ui);color:var(--gris);margin:-6px 0 14px;padding-left:10px;border-left:1px solid rgba(255,255,255,.14)}
+.esq-ficha .estado span a+a,.esq-ficha .estado span a{white-space:nowrap}

@@ -343,6 +343,11 @@ body.en-inicio #articula{visibility:hidden}
 @media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
 
 
+/* los hilos: cada uno dice por qué es para ti */
+.puerta small.porque{display:block;font:400 11.5px/1.35 var(--ui);color:var(--gris);margin-top:3px;white-space:normal;text-align:left;max-width:46ch}
+.puerta.conporque{text-align:left;border-radius:14px;padding-top:8px;padding-bottom:8px;white-space:normal;max-width:350px;flex:0 1 350px}
+.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:760px){.puerta.conporque{white-space:normal;max-width:74vw;width:74vw;flex:none;display:block}.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* las ideas clave (para estudiar) */
 .ficha .idea{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(242,238,230,.1);color:var(--blanco);font:400 15px/1.4 var(--leer);padding:10px 0;cursor:pointer}
 .ficha .idea i{font:500 11px var(--dato);color:var(--luz);font-style:normal;min-width:14px}
@@ -447,6 +452,8 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <script src="../../motor/desgranar.js"></script>
 <script src="../../motor/empezar.js"></script>
 <script src="../../motor/articular.js"></script>
+<script src="../../motor/opciones.js"></script>
+<script src="../../motor/hilos.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
 </body>

@@ -759,17 +759,18 @@ function pintaHilo() {
   h.querySelectorAll('[data-vuela]').forEach(b => b.onclick = () => { const id = b.dataset.vuela; if (t.off[id]) { delete t.off[id]; guarda(); pintaHilo(); filtra(); } const c = t.capas.find(x => x.id === id); vista.vuela(c ? c.elementos : t.mios); });
   midePie();
 }
-const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relaciona', decide: 'tú decides', estudia: 'para estudiar', escapa: 'se te escapa' };
+const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relaciona', decide: 'tú decides', estudia: 'para estudiar', escapa: 'se te escapa', acercar: 'a tu mundo', cruzar: 'cruza', postura: 'la otra postura', despues: 'después', prueba: 'ponte a prueba' };
 function pintaPuertas() {
   const t = tema(), z = $('#puertas'); if (!t) { z.innerHTML = ''; return; }
-  const ult = t.capas[t.capas.length - 1], ps = ((ult && ult.puertas) || []).filter(p => !p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)).map(p => Object.assign({}, p));
+  const ult = t.capas[t.capas.length - 1], hechas = new Set(t.capas.map(c => c.q)), ps = ((ult && ult.puertas) || []).filter(p => (!p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)) && !hechas.has(p.q)).map(p => Object.assign({}, p));
+  if (ps.length < 3 && !t.demo && E.LADOS[t.escenario] && t.capas.length) { const hs = hilosPara(t, null, null) || []; hs.filter(h => !ps.some(p => p.q === h.q)).slice(0, 4 - ps.length).forEach(h => ps.push(h)); }
   if (vista.extraPuertas && !t.demo) ps.unshift(...vista.extraPuertas(t));
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
   const hs = vista.herramientas(t).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
-  z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
+  z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
-  z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada); pregunta(p.pregunta || p.q, p.q); });
+  z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada); if (p.tipo === 'prueba') return fichaPrueba(t, p); pregunta(p.pregunta || p.q, p.q); });
   [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {
     ev.stopPropagation(); const h = hs[+b.dataset.h]; if (h.fn) return h.fn();
     if (primero) { marca(primero.id, false); primero = null; }
@@ -1143,6 +1144,36 @@ function capaDeEsquema(es, t, q) {
 }
 const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k => (k.elementos || []).forEach(e => { if (e.lado !== 'centro') ideas.push({ id: e.id, papel: e.lado, n: e.n }); })); return ideas.length ? { centro: c ? { n: c.n } : null, ideas: ideas.slice(-30), escenario: { principal: (t.formaLibre && t.formaLibre.ver) || 'ideas' } } : null; };
 const centroDe_ = t => { for (const c of t.capas) { const e = (c.elementos || []).find(x => x.lado === 'centro'); if (e) return e; } return null; };
+// los hilos para seguir (motor/hilos.js): personales, cada uno con su «porque». La IA los afina en la MISMA llamada que crea la capa
+const HI = () => (window.andalsoMotor || {}).hilos;
+const PAISES = /^(espa[nñ]a|m[eé]xico|argentina|chile|colombia|per[uú]|uruguay|venezuela|ecuador|bolivia|paraguay|cuba|portugal|francia|italia|alemania|reino unido|estados unidos)$/i;
+function perfilH(t) {
+  const p = perfil(), d = String(p.donde || 'España').trim();
+  return { pais: PAISES.test(d) ? d : 'España', ciudad: PAISES.test(d) ? '' : d, estudia: p.estudia || '', temas: est.temas.filter(x => x.id !== (t && t.id) && !x.demo && x.titulo).slice(0, 8).map(x => ({ id: x.id, titulo: x.titulo })) };
+}
+const historialDe = t => t.capas.map(c => c.q).filter(Boolean);
+function anexoHilos(t, capaNueva) { // lo que se añade al prompt de la capa para que traiga también los hilos (sin otra operación)
+  const H = HI(); if (!H || !H.prompt) return '';
+  try {
+    const tt = capaNueva ? Object.assign({}, t, { capas: t.capas.concat([capaNueva]) }) : t, pr = H.prompt(tt, perfilH(t), historialDe(t));
+    const reglas = pr.sistema.split('\n').slice(1, -1).join('\n'), us = pr.usuario.split('\n').filter(l => /^(PERFIL|YA HA PREGUNTADO)/.test(l)).join('\n');
+    return `\n\nHILOS PARA SEGUIR. Añade al mismo objeto JSON la clave "hilos" (de 3 a 5), que sustituye a "sigue":\n${reglas}\n${us}\nFormato: "hilos":[{"tipo":"acercar|cruzar|escapa|postura|despues|prueba","pregunta":"¿…?","porque":"…","anade":{"lado":"id de uno de tus papeles, o lazo o repaso","rama":"2 a 5 palabras","cuelga":["id de idea"]}}]`;
+  } catch (e) { return ''; }
+}
+function hilosPara(t, capa, iaHilos) { // reglas + lo que ha dicho la IA (manda la IA si pasa las reglas) → puertas
+  const H = HI(); if (!H) return null;
+  try {
+    const tt = capa ? Object.assign({}, t, { capas: t.capas.filter(c => c.id !== capa.id).concat([capa]) }) : t, P = perfilH(t), hist = historialDe(t);
+    const base = H.hilos(tt, P, hist), ia = iaHilos && iaHilos.length ? H.deIA({ hilos: iaHilos }, tt, P, hist) : [];
+    return H.afina(base, ia, tt, P, hist).map(h => ({ q: h.pregunta, tipo: h.tipo, porque: h.porque, anade: h.anade || null, gasta: h.gasta, hilo: true, de: h.de || 'reglas' }));
+  } catch (e) { return null; }
+}
+function fichaPrueba(t, p) { // «ponte a prueba»: con lo que ya tienes, sin gastar nada
+  const f = $('#ficha'), ids = new Set(((p.anade || {}).cuelga) || []); f.style.setProperty('--c', 'var(--luz)');
+  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Ponte a prueba</span><h2>${esc(p.q)}</h2><p>${esc(p.porque || '')}</p><p class="nota">Piénsalo sin mirar. Cuando lo tengas, enciende las piezas que lo contestan.</p><div class="acc"><button class="si" id="pver">Ver las piezas</button></div>`;
+  f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
+  $('#pver').onclick = () => { const a = document.querySelector('#articula'); document.querySelectorAll('#articula .pz').forEach(x => x.classList.toggle('foco', ids.has(x.dataset.id) || (!ids.size && !x.classList.contains('centro')))); if (a) a.classList.add('estudia'); };
+}
 // cuántas operaciones te quedan hoy (sin gastar ninguna): para no cortar el primer tema antes de verlo entero
 async function quedan() { try { const r = await fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return null; const y = await r.json(); return y.operaciones && y.operaciones.quedan != null ? y.operaciones.quedan : y.cupo ? Math.max(0, y.cupo - y.usadas) : null; } catch (e) { return null; } }
 async function articula(t, q, etiqueta) {
@@ -1156,10 +1187,13 @@ async function articula(t, q, etiqueta) {
     const AR = (window.andalsoMotor || {}).articular; let capa;
     if (AR && AR.cuerpo && AR.lee) { // el motor común: una sola operación deja el esquema entero (centro, ideas, relaciones, reflexión y opciones)
       const previo = primera ? null : previoDe(t), entrada = leido ? { texto: q, url, leido } : q;
-      const es = AR.lee(await llama(AR.cuerpo(entrada, { perfil: perfilDe(t), previo, max_tokens: 5000 }), 'Buscando'), { entrada, previo });
+      const cu = AR.cuerpo(entrada, { perfil: perfilDe(t), previo, max_tokens: 5000 }), anexo = anexoHilos(t);
+      if (anexo && cu.messages[0].content.length + anexo.length < 15500) cu.messages[0].content += anexo;
+      const txt = await llama(cu, 'Buscando'), es = AR.lee(txt, { entrada, previo }), crudo = (AR.jsonTolerante && AR.jsonTolerante(txt)) || {};
       const FL = formaDeEsquema(es, t.formaLibre ? t : Object.assign({}, t, { formaLibre: t.capas.length ? { lados: E.formaDe(t.forma, t.escenario).lados } : null }));
       if (!primera) FL.esc = t.escenario; else { t.escenario = FL.esc; if (FL.amb) t.ambiente = FL.amb; }
       t.formaLibre = FL; capa = capaDeEsquema(es, t, etiqueta || q);
+      const hs = hilosPara(t, capa, Array.isArray(crudo.hilos) ? crudo.hilos : null); if (hs && hs.length >= 3) capa.puertas = hs;
     } else capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q, { escenario: t.escenario, tipo: sem.tipo, leido, perfil: perfilDe(t) })), 'Buscando'), etiqueta || q, t.escenario);
     if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner aquí con seguridad.');
     if (primera) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); }
@@ -1173,7 +1207,7 @@ async function articula(t, q, etiqueta) {
       estado('Comprobando cada dato antes de darlo por bueno');
       try { v = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { v = capa; v.verificacion = { error: 'sin comprobar' }; }
     }
-    if (capa.esquema) { v.esquema = capa.esquema; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; }
+    if (capa.esquema) { v.esquema = capa.esquema; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.puertas = capa.puertas; }
     const cen0 = capa.elementos.find(e => e.lado === 'centro');
     if (cen0 && !v.elementos.some(e => e.lado === 'centro')) v.elementos.unshift(Object.assign({}, cen0, t.escenario === 'hecho' ? { marca: 'sin confirmar' } : {})); // el centro no desaparece: si no se pudo comprobar, se dice
     const m = await motorP; if (m) mezclaMotor(v, m);

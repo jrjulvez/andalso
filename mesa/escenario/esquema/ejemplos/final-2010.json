@@ -1,0 +1,34 @@
+{
+  "id": "esq-final2010", "titulo": "La final de 2010", "sub": "El once que dio a España su primer Mundial y lo que lo explica.",
+  "forma": "futbol", "visualizacion": "campo",
+  "centro": { "id": "final", "titulo": "España gana el Mundial de 2010", "texto": "El 11 de julio de 2010, en el Soccer City de Johannesburgo, España ganó 1-0 a los Países Bajos en la prórroga, con gol de Iniesta en el minuto 116. Fue su primer Mundial.", "fecha": "2010-07-11", "lugar": { "n": "Johannesburgo", "lat": -26.2348, "lon": 27.9825 }, "fuente": { "n": "FIFA", "url": "https://www.fifa.com/en/tournaments/mens/worldcup/2010south-africa" }, "estado": "comprobado" },
+  "ideas": [
+    { "id": "casillas", "papel": "jugadores", "titulo": "Casillas", "dorsal": "1", "px": 50, "py": 6, "sub": "portero · capitán", "texto": "Paró un mano a mano a Robben en la segunda parte, con 0-0." },
+    { "id": "ramos", "papel": "jugadores", "titulo": "Sergio Ramos", "dorsal": "15", "px": 85, "py": 26, "sub": "lateral derecho" },
+    { "id": "pique", "papel": "jugadores", "titulo": "Piqué", "dorsal": "3", "px": 62, "py": 20, "sub": "central" },
+    { "id": "puyol", "papel": "jugadores", "titulo": "Puyol", "dorsal": "5", "px": 38, "py": 20, "sub": "central" },
+    { "id": "capdevila", "papel": "jugadores", "titulo": "Capdevila", "dorsal": "11", "px": 15, "py": 26, "sub": "lateral izquierdo" },
+    { "id": "busquets", "papel": "jugadores", "titulo": "Busquets", "dorsal": "16", "px": 38, "py": 42, "sub": "mediocentro" },
+    { "id": "alonso", "papel": "jugadores", "titulo": "Xabi Alonso", "dorsal": "14", "px": 62, "py": 42, "sub": "mediocentro" },
+    { "id": "xavi", "papel": "jugadores", "titulo": "Xavi", "dorsal": "8", "px": 50, "py": 62, "sub": "centrocampista" },
+    { "id": "iniesta", "papel": "jugadores", "titulo": "Iniesta", "dorsal": "6", "px": 22, "py": 68, "sub": "autor del gol, 116'" },
+    { "id": "pedro", "papel": "jugadores", "titulo": "Pedro", "dorsal": "18", "px": 78, "py": 68, "sub": "extremo" },
+    { "id": "villa", "papel": "jugadores", "titulo": "Villa", "dorsal": "7", "px": 50, "py": 86, "sub": "delantero" },
+    { "id": "fabregas", "papel": "jugadores", "titulo": "Cesc Fàbregas", "dorsal": "10", "sub": "entró en la segunda parte", "texto": "Salió desde el banquillo y dio el pase del gol a Iniesta." },
+    { "id": "euro2008", "papel": "explica", "titulo": "La Eurocopa de 2008", "fecha": "2008-06-29", "lugar": { "n": "Viena", "lat": 48.2082, "lon": 16.3738 }, "texto": "España ganó la Eurocopa en Viena, 1-0 a Alemania. Fue el primer gran título de esa generación.", "estado": "comprobado" },
+    { "id": "delbosque", "papel": "explica", "titulo": "Vicente del Bosque", "sub": "seleccionador", "texto": "Heredó el equipo campeón de Europa en 2008 y mantuvo su juego de toque.", "estado": "comprobado" },
+    { "id": "dura", "papel": "voces", "titulo": "Una final muy dura", "texto": "El árbitro, Howard Webb, mostró 14 tarjetas amarillas, un récord en una final, y expulsó a Heitinga en la prórroga.", "estado": "comprobado" },
+    { "id": "euro2012", "papel": "viene", "titulo": "La Eurocopa de 2012", "fecha": "2012-07-01", "lugar": { "n": "Kiev", "lat": 50.4501, "lon": 30.5234 }, "texto": "Dos años después, España volvió a ganar la Eurocopa, 4-0 a Italia en Kiev.", "estado": "comprobado" }
+  ],
+  "relaciones": [
+    { "a": "xavi", "b": "iniesta", "tipo": "amplia", "porque": "se entienden de memoria" },
+    { "a": "busquets", "b": "alonso", "tipo": "amplia", "porque": "el doble pivote" },
+    { "a": "pique", "b": "puyol", "tipo": "amplia", "porque": "la pareja de centrales" },
+    { "a": "fabregas", "b": "iniesta", "tipo": "provoca", "porque": "el pase del gol" },
+    { "a": "iniesta", "b": "final", "tipo": "provoca", "porque": "el gol del 116'" },
+    { "a": "euro2008", "b": "final", "tipo": "explica", "porque": "un equipo que ya sabía ganar" },
+    { "a": "delbosque", "b": "final", "tipo": "explica", "porque": "mantuvo el estilo" },
+    { "a": "final", "b": "euro2012", "tipo": "despues", "porque": "el tercer título seguido" },
+    { "a": "dura", "b": "final", "tipo": "amplia", "porque": "la final de las tarjetas" }
+  ]
+}

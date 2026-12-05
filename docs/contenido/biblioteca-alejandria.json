@@ -5,9 +5,8 @@
   "centro": {
     "texto": "Lo que se sabe: no se perdió en un gran incendio, sino poco a poco, durante siglos, entre falta de dinero, purgas y guerras; lo último pudo desaparecer con el Serapeo en 391. Lo que no se sabe: cuántos libros tuvo ni cuándo dejó de existir exactamente.",
     "estado": "matizado",
-    "nota": "La mayoría de los historiadores actuales cree que ya no existía mucho antes de la conquista árabe de Egipto. La imagen de un solo incendio es la parte más falsa de la historia popular.",
+    "nota": "Historiadores como Roy MacLeod sostienen que la gran biblioteca probablemente había desaparecido mucho antes de la conquista árabe de Egipto. La imagen de un solo incendio es la parte más falsa de la historia popular.",
     "fuentes": [
-      { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
       { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
       { "medio": "Wikipedia (español): Biblioteca de Alejandría", "url": "https://es.wikipedia.org/wiki/Biblioteca_de_Alejandr%C3%ADa", "fecha": "05-12-2026" }
     ]
@@ -22,8 +21,7 @@
       "lugar": "Alejandría",
       "estado": "matizado",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria", "url": "https://www.britannica.com/topic/Library-of-Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     },
     {
@@ -42,11 +40,11 @@
       "id": "rollos",
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos rollos tenía?",
-      "texto": "Nadie lo sabe. Las estimaciones modernas van de 40.000 a 400.000; los autores antiguos dan 700.000 (Aulo Gelio, Amiano Marcelino), unos 54.800 (Epifanio) o unos 490.000 (Tzetzes), y hay historiadores que no se fían de ninguna cifra antigua.",
+      "texto": "Nadie lo sabe. Las estimaciones modernas van de 40.000 a 700.000 rollos. De los autores antiguos, Aulo Gelio da 700.000 y Tzetzes, 490.000 en la biblioteca principal y 40.000 en la del Serapeo. La historiadora Diana Delia advierte que ninguna cifra antigua es fiable.",
       "estado": "en disputa",
       "fuentes": [
-        { "medio": "Wikipedia (español): Biblioteca de Alejandría", "url": "https://es.wikipedia.org/wiki/Biblioteca_de_Alejandr%C3%ADa", "fecha": "05-12-2026" },
-        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Biblioteca de Alejandría", "url": "https://es.wikipedia.org/wiki/Biblioteca_de_Alejandr%C3%ADa", "fecha": "05-12-2026" }
       ]
     },
     {
@@ -70,7 +68,7 @@
       "lugar": "Puerto de Alejandría",
       "estado": "en disputa",
       "fuentes": [
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (español): Pérdida de libros en la Antigüedad tardía", "url": "https://es.wikipedia.org/wiki/P%C3%A9rdida_de_libros_en_la_Antig%C3%BCedad_tard%C3%ADa", "fecha": "05-12-2026" }
       ]
     },
@@ -89,26 +87,25 @@
       "id": "aureliano",
       "papel": "sostiene",
       "titulo": "Guerra en el palacio",
-      "texto": "Wikipedia sitúa el final probable de la biblioteca principal entre 270 y 275, con la invasión de Palmira y el contraataque del emperador Aureliano.",
+      "texto": "La Wikipedia en inglés sitúa el final probable de la biblioteca principal entre 270 y 275, con la invasión de Palmira y el contraataque del emperador Aureliano, cuyas tropas destruyeron el Broucheion, el barrio donde estaba.",
       "fecha": "270-275",
       "lugar": "Alejandría",
       "estado": "matizado",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     },
     {
       "id": "serapeo",
       "papel": "sostiene",
       "titulo": "391: cae el Serapeo",
-      "texto": "Es el episodio mejor documentado: en 391 cristianos dirigidos por el obispo Teófilo destruyeron el templo del Serapeo. Britannica cree probable que la biblioteca «hija» que guardaba acabara entonces.",
+      "texto": "Es el episodio mejor documentado: en 391 el templo del Serapeo fue destruido por un decreto del obispo Teófilo. Si aún guardaba una biblioteca no consta: solo Orosio habla de libros destruidos, aunque un artículo reciente defiende que sí la había.",
       "fecha": "391",
       "lugar": "Serapeo de Alejandría",
       "estado": "matizado",
       "nota": "La destrucción del templo es segura; qué libros quedaban en él no se sabe.",
       "fuentes": [
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" }
       ]
     },
@@ -117,12 +114,12 @@
       "papel": "postura",
       "titulo": "Leyenda: los libros de Amr",
       "leyenda": true,
-      "texto": "Es una leyenda. El relato de que el general árabe Amr quemó los libros en 642 aparece por primera vez más de cinco siglos después, y Britannica lo considera hoy una invención.",
+      "texto": "Es una leyenda. El relato de que el general árabe Amr quemó los libros en 642 aparece por primera vez unos cinco siglos después (al-Qifti lo escribió antes de 1248), y los historiadores lo miran con escepticismo; Bernard Lewis cree que nació en tiempos de Saladino.",
       "fecha": "642",
       "estado": "confirmado",
-      "nota": "Lo confirmado es que se trata de una invención tardía.",
+      "nota": "Lo confirmado es que se trata de un relato tardío.",
       "fuentes": [
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     },
     {
@@ -132,7 +129,6 @@
       "texto": "La respuesta cambia según hables de la gran biblioteca del barrio del palacio o de la biblioteca «hija» del Serapeo: tuvieron finales distintos, separados por más de un siglo.",
       "estado": "matizado",
       "fuentes": [
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
         { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     },
@@ -140,10 +136,10 @@
       "id": "consenso",
       "papel": "sostiene",
       "titulo": "Mucho antes de los árabes",
-      "texto": "Según Britannica, la mayoría de los estudiosos actuales coincide en que la antigua biblioteca había dejado de existir mucho antes de la conquista árabe de Egipto.",
+      "texto": "Historiadores como Roy MacLeod recuerdan que el relato de Amr apareció 500 años después y que la gran biblioteca y el Museo probablemente habían desaparecido mucho antes de la conquista árabe de Egipto.",
       "estado": "confirmado",
       "fuentes": [
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     },
     {
@@ -153,8 +149,7 @@
       "texto": "Ninguna fuente cuenta el final de la biblioteca: lo que hay son pérdidas parciales y un declive. Por eso cada época ha podido ponerle su propio culpable.",
       "estado": "no se sabe",
       "fuentes": [
-        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
-        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
       ]
     }
   ],
@@ -182,8 +177,7 @@
           "lugar": "Alejandría",
           "estado": "matizado",
           "fuentes": [
-            { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" },
-            { "medio": "Encyclopaedia Britannica: Hypatia", "url": "https://www.britannica.com/biography/Hypatia", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" }
           ]
         },
         {
@@ -212,7 +206,7 @@
           "id": "anacronismo",
           "papel": "no-se-sabe",
           "titulo": "Una biblioteca que ya no estaba",
-          "texto": "La gran biblioteca ya no existía en vida de Hipatia: lo que se destruyó en su época fue el Serapeo, en 391. Asociar su muerte con el fin de la biblioteca es una invención posterior.",
+          "texto": "La gran biblioteca ya no existía en vida de Hipatia: lo que se destruyó en su época fue el Serapeo, en 391. Asociar su muerte con el fin de la biblioteca es ficción moderna.",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" },
@@ -233,34 +227,33 @@
           "id": "cordoba",
           "papel": "sostiene",
           "titulo": "La biblioteca de Córdoba",
-          "texto": "Britannica atribuye a la biblioteca del califa Alhakén II más de 400.000 libros; otros relatos hablan de 600.000, y las fuentes árabes, exageradas según la Wikipedia en español, de más de un millón.",
+          "texto": "La biblioteca del califa Alhakén II reunió, según la Wikipedia en español, más de 400.000 volúmenes; algunos relatos hablan de más de 600.000.",
           "fecha": "siglo X",
           "lugar": "Córdoba",
           "estado": "en disputa",
           "fuentes": [
-            { "medio": "Encyclopaedia Britannica: al-Ḥakam II", "url": "https://www.britannica.com/biography/al-Hakam-II", "fecha": "05-12-2026" },
-            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "catalogo44",
           "papel": "explica",
           "titulo": "Un catálogo de 44 tomos",
-          "texto": "Se dice que su catálogo ocupaba 44 volúmenes. Es un dato que transmiten las fuentes tradicionales, no algo comprobado.",
+          "texto": "Se dice que su catálogo ocupaba 44 volúmenes. Es un dato que se afirma en las fuentes, no algo comprobado.",
           "estado": "matizado",
           "fuentes": [
-            { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" },
-            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" }
           ]
         },
         {
           "id": "quema-cordoba",
           "papel": "postura",
-          "titulo": "¿Quién la purgó?",
-          "texto": "A la muerte del califa, parte de los libros de filosofía y astronomía se quemaron o se arrojaron a un pozo. La Wikipedia en inglés lo atribuye a Almanzor; la española, a la presión de los juristas malikíes.",
+          "titulo": "Almanzor purga la biblioteca",
+          "texto": "Tras la muerte del califa en 976, Almanzor mandó destruir los libros de «ciencias antiguas» de la biblioteca.",
           "fecha": "después de 976",
           "lugar": "Córdoba",
-          "estado": "en disputa",
+          "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" },
             { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
@@ -279,7 +272,7 @@
           "id": "raimundo",
           "papel": "explica",
           "titulo": "Traducir en Toledo",
-          "texto": "En el siglo XII, el arzobispo Raimundo de Toledo impulsó la traducción del árabe al latín de obras filosóficas y religiosas, con mozárabes, judíos de la ciudad y monjes cluniacenses. No fue una institución formal, sino un movimiento que duró dos siglos.",
+          "texto": "Raimundo, arzobispo de Toledo entre 1126 y 1151, puso en marcha las traducciones del árabe al latín con un equipo de mozárabes, sabios judíos, maestros de madrasa y monjes cluniacenses. No fue una escuela propiamente dicha, sino un movimiento que siguió en los siglos XII y XIII.",
           "fecha": "siglo XII",
           "lugar": "Toledo",
           "estado": "confirmado",
@@ -292,7 +285,7 @@
           "id": "gerardo",
           "papel": "sostiene",
           "titulo": "Gerardo y el Almagesto",
-          "texto": "Gerardo de Cremona llegó a Toledo buscando el Almagesto de Ptolomeo, astrónomo de Alejandría, y acabó traduciendo 87 libros, entre ellos obras de Aristóteles y el álgebra de al-Juarismi.",
+          "texto": "Gerardo de Cremona llegó a Toledo buscando el Almagesto de Ptolomeo, astrónomo de Alejandría, y acabó traduciendo del árabe 87 obras (otro pasaje de la misma fuente dice cerca de setenta), muchas de matemáticos griegos.",
           "fecha": "siglo XII",
           "lugar": "Toledo",
           "estado": "confirmado",
@@ -305,12 +298,13 @@
           "id": "alfonso-x",
           "papel": "despues",
           "titulo": "Alfonso X, en castellano",
-          "texto": "En el siglo XIII, con Alfonso X, los traductores dejaron el latín y tradujeron al castellano, para llegar a mucho más público. Tras su muerte, Sancho IV desmanteló casi todo el equipo.",
+          "texto": "En el siglo XIII, con Alfonso X, los traductores dejaron el latín como lengua final y tradujeron al castellano, con consecuencias importantes para la lengua. Tras su muerte, Sancho IV desmanteló casi todo el equipo.",
           "fecha": "siglo XIII",
           "lugar": "Toledo",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Wikipedia (español): Escuela de Traductores de Toledo", "url": "https://es.wikipedia.org/wiki/Escuela_de_Traductores_de_Toledo", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (español): Escuela de Traductores de Toledo", "url": "https://es.wikipedia.org/wiki/Escuela_de_Traductores_de_Toledo", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Toledo School of Translators", "url": "https://en.wikipedia.org/wiki/Toledo_School_of_Translators", "fecha": "05-12-2026" }
           ]
         }
       ],
@@ -326,12 +320,12 @@
           "id": "eratostenes",
           "papel": "sostiene",
           "titulo": "Eratóstenes mide la Tierra",
-          "texto": "Eratóstenes, director de la biblioteca según Britannica, calculó la circunferencia de la Tierra: en el solsticio el sol caía vertical en Siena (Asuán) y a unos 7,2 grados en Alejandría, y con 5.000 estadios de distancia obtuvo 250.000 estadios.",
+          "texto": "Eratóstenes, que llegó a bibliotecario jefe, calculó la circunferencia de la Tierra: en el solsticio el sol caía vertical en Siena (Asuán) y en Alejandría formaba un ángulo de unos 7 grados, una cincuentava parte del círculo; con 5.000 estadios de distancia obtuvo unos 250.000 estadios.",
           "fecha": "siglo III a. C.",
           "lugar": "Alejandría y Siena",
           "estado": "confirmado",
           "fuentes": [
-            { "medio": "Encyclopaedia Britannica: Eratosthenes", "url": "https://www.britannica.com/biography/Eratosthenes", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Eratosthenes", "url": "https://en.wikipedia.org/wiki/Eratosthenes", "fecha": "05-12-2026" },
             { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" }
           ]
         },
@@ -339,11 +333,10 @@
           "id": "acierto",
           "papel": "no-se-sabe",
           "titulo": "¿Cuánto acertó?",
-          "texto": "No hay acuerdo: según la fuente, el error se estima entre el 0,5 % y el 17 % del valor actual. Además supuso dos cosas falsas, que Siena estaba en el trópico y en el meridiano de Alejandría, y los errores se compensaron.",
+          "texto": "No hay acuerdo, porque depende de cuánto medía su estadio: con uno de 155 a 160 metros el error iría del −2,4 % al +0,8 %; con el estadio olímpico o el itálico, del 10 % o el 15 %. Además supuso dos cosas falsas: que Siena estaba justo en el trópico y en el mismo meridiano que Alejandría.",
           "estado": "en disputa",
           "fuentes": [
-            { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" },
-            { "medio": "Wikipedia (inglés): Eratosthenes", "url": "https://en.wikipedia.org/wiki/Eratosthenes", "fecha": "05-12-2026" }
+            { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" }
           ]
         },
         {
