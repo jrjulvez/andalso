@@ -1,4 +1,4 @@
-Estado: terminado lo prioritario (05-12, 15:00 UTC). El recorrido del euríbor funciona de punta a punta en escritorio y en móvil, con buen aspecto. También funcionan el plan en días (con la lámina), el modo estudio y las rutas del motor en el servidor, simuladas. La prueba da 105 bien y 0 mal. Falta lo que dice el § 5.
+Estado: fase 4 hecha en la app (05-12). Los arreglos 1, 2, 6, 7, 8 y 11 de la revisión, los textos del apartado C que caen en la app y los puntos B2, B6, B7, B8, B10 y B11. La prueba da 105 bien y 0 mal; capturas rehechas en escritorio y móvil. Lo que queda para el motor, las vistas y las láminas está en el § 6.
 
 # 09 · La app
 
@@ -120,3 +120,28 @@ También quité una contradicción: la nota decía «por comprobar» y el grano 
 - **Pruebas de lámina:** el campo, el mapa y los gestos de la lámina dentro de la app solo se han visto en capturas a mano, sin prueba automática.
 - **D1:** la sincronización va por KV, como decide 12 § 7.
 - **`sw.js`:** pasa a `andalso-v51`.
+
+## 6. Fase 4 (05-12)
+
+Encargo: `docs/equipo/REVISION-FASE3.md`, apartado D. Solo `app/` (app.js, cliente.js, estilo.css, index.html), la prueba y `sw.js` (pasa a `andalso-v53`).
+
+**Hecho en la app**
+- **Sin jerga de dentro.** Fuera «caché», «USD», «Haiku», «servidor», ids de hecho (H3) y fechas ISO en lo que ve la persona. Las capas dicen «¿Investigar esto?», «¿Proponer relaciones?», «¿Un borrador con tus hechos?» y cuánto gastan («gasta 1»). La barra: «Preguntas de hoy: N de T».
+- **Cada cosa se dice una vez.** Fuera las coletillas bajo cada título; la llegada ya no repite «de qué va» encima de la galerada; la paja no repite lo corregido ni lo dicho; «Desde la última vez» solo sale si hay cambios.
+- **Menos monoespaciada.** Las explicaciones van en Newsreader gris (`.linea`); la mono queda para datos.
+- **La primera pantalla enseña la marca.** Sin proyectos sale el lema, y el primer ejemplo se ve en miniatura de galerada con su tachado y su cifra.
+- **Llegada.** Galerada y leyenda en una columna; la nota del corrector y la glosa al margen. «also» marca lo que el mensaje no contaba.
+- **Cartel.** Esquinas de cita por afirmación aunque cruce líneas, aire entre dichos, lema «Corrige el mensaje, no a quien lo mandó.», sin botón Cerrar repetido.
+- **Avisos.** Se cierran solos (4 s, 8 s si tienen deshacer), no tapan el pie y no pasan de una pantalla a otra.
+- **Sin invitación o sin cupo.** Pantallas reescritas con salida que no gasta (guardar como nota, abrir uno ya separado).
+- **Editor y repaso.** Los problemas del revisor se reescriben en castellano llano; el repaso tapa la cifra con un hueco en vez de enseñarla.
+- **Recuentos (arreglo 3).** La entradilla y el pie de la sala cuentan lo mismo que el resto; un autor con `quien` vacío no cuenta como voz con nombre. «sin confirmar» entra en `FIRME` con el peso de «una fuente», que queda como sinónimo.
+- **Móvil.** Los hover solo con ratón; la barra de secciones del proyecto se desvanece al borde para que se vea que sigue.
+
+**Prueba.** Cambian las comparaciones de textos («Preguntas de hoy: 3 de 5», «preguntado lo tuyo», «otra pregunta en marcha», «1 relación tuya») y el titular de prueba deja de llevar el 4 (ver abajo). La captura de Conexiones se hace al final, desde el ejemplo.
+
+**Para otros**
+- **Motor:** los textos de `opciones.hace` y los avisos de `componer.comprueba` (ids H, fechas ISO, «La cifra 4» sin unidad) se arreglan hoy en la app con expresiones regulares; deberían salir bien del motor. La cifra negada (arreglo 4) es del motor. Falta el campo `pregunta` de cada hecho para el repaso (la app ya lo usa si llega).
+- **Láminas:** la página sintética (B9) vive en `app/laminas/index.html`; no sale en las capturas de la app, pero no la he tocado.
+- **Vistas:** en móvil, Conexiones abre con un zoom que corta piezas.
+- **Repaso:** la ficha y la pregunta enseñan el mismo enunciado tapado; se puede quitar uno.

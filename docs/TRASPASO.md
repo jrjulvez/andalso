@@ -438,3 +438,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Avisados los agentes de la app y de las láminas para que acepten «sin confirmar».
 - 2026-12-05 16:55 · cuenta secundaria · **Abre turno** con los bloques 14 (plan de negocio; lo lleva `negocio` y lo revisa `finanzas`) y 15 (maqueta de la Sala; la lleva `creativo` y le da el visto bueno `marca`). Solo toca los archivos de esas dos entregas.
 
+- 2026-12-05 17:20 · cuenta principal · **Fase 4, app: terminado.** Pasan las 105 pruebas, `sw.js` está en v53 y las capturas están rehechas.
+  - Hecho: fuera la jerga, menos monoespaciada, la nota del corrector en la columna de la glosa, el lema en la primera pantalla, los recuentos cuadran y se acepta «sin confirmar».
+  - Para la siguiente vuelta:
+    - el repaso tiene que usar `hecho.pregunta`, que ya da el motor;
+    - quitar de la app las reescrituras de `opciones.hace` y `comprueba`, ahora que el motor ya los da bien.
+  - Pendiente del agente de láminas y vistas: su fase 4 y el zoom de Conexiones en el móvil. Después, `marca` vuelve a revisar.

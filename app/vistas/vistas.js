@@ -970,7 +970,8 @@ VISTAS.red = {
     L.w = maxX; L.h = maxY;
     V.mundo = { w: L.w + pad * 2 + (V.movil ? 60 : 0), h: L.h + pad * 2 };
     const kfit = Math.min(1, (W - 20) / V.mundo.w);
-    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.8) + 20, 380, vh * 0.66) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
+    // en el móvil, el lienzo tiene la altura de todo lo que hay a la escala que cabe de ancho (con margen), para abrir viéndolo entero
+    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.25) + 32, 380, vh * 0.8) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
     const off = p => ({ x: p.x + pad, y: p.y + pad });
     Object.keys(L.pos).forEach(id => { L.pos[id] = off(L.pos[id]); });
     if (L.ySu != null) L.ySu += pad;
@@ -1013,14 +1014,14 @@ VISTAS.red = {
   },
   encaja(V, todo) {
     const W = V.lienzo.clientWidth, Hh = V.lienzo.clientHeight, m = V.mundo || { w: W, h: Hh };
-    let k = Math.min(1, (W - 20) / m.w, (Hh - 20) / m.h);
-    if (V.movil && !todo) k = Math.min(1, (W - 8) / m.w);
-    const legible = V.movil ? 0.66 : 0.34;
-    if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: V.movil && !todo ? 4 : (Hh - m.h * k) / 2 };
-    // muchos hechos (o el móvil): se empieza legible, cerca del más relacionado; «Ver todo» enseña la estructura entera
-    k = V.movil ? 0.8 : 0.5;
+    // al abrir se ve todo, con margen (en el móvil también: antes se abría cerca de un hecho y cortaba piezas)
+    const k = Math.min(1, (W - 24) / m.w, (Hh - 24) / m.h);
+    const legible = V.movil ? 0.25 : 0.34;
+    if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: (Hh - m.h * k) / 2 };
+    // muchos hechos: se empieza legible, cerca del más relacionado; «Ver todo» enseña la estructura entera
+    const k2 = V.movil ? 0.8 : 0.5;
     const L = V.est.L, id = Object.keys(L.grado).sort((a, b) => L.grado[b] - L.grado[a])[0], p = L.pos[id] || { x: 0, y: 0 };
-    return { k, x: clamp(W / 2 - (p.x + L.NW / 2) * k, Math.min(20, W - m.w * k - 20), 20), y: clamp(Hh / 2 - (p.y + L.NH / 2) * k, Math.min(20, Hh - m.h * k - 20), 20) };
+    return { k: k2, x: clamp(W / 2 - (p.x + L.NW / 2) * k2, Math.min(20, W - m.w * k2 - 20), 20), y: clamp(Hh / 2 - (p.y + L.NH / 2) * k2, Math.min(20, Hh - m.h * k2 - 20), 20) };
   },
   limites(V) { const W = V.lienzo.clientWidth, m = V.mundo || { w: W }; return { kMin: Math.min(0.3, (W - 20) / m.w * 0.8), kMax: 2.2 }; },
   centro(V, id) { const L = V.est.L, p = L.pos[id]; return p ? { x: p.x + L.NW / 2, y: p.y + L.NH / 2 } : null; },
