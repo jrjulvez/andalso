@@ -82,6 +82,7 @@ class Lamina {
     escucha(raiz, 'pointermove', e => this.mueve(e), { passive: false });
     escucha(raiz, 'pointerup', e => this.sube(e));
     escucha(raiz, 'pointercancel', () => this.cancela());
+    escucha(raiz, 'resize', () => { if (this.forma === 'mapa') this.ajustaMapa(); });
     this.render();
     const yo = this;
     this.handle = {
@@ -186,6 +187,20 @@ class Lamina {
     if (enfocado) { const e = this.el.querySelector(`[data-s="${CSS.escape(enfocado)}"],[data-z="${CSS.escape(enfocado)}"]`); if (e) e.focus({ preventScroll: true }); }
     if (this.pistaTxt) this.pista(this.pistaTxt, this.pistaDeshacer, true);
     this.el.dataset.sitios = L.sitios.length;
+    if (f === 'mapa') this.ajustaMapa();
+  }
+  /* que ningún nombre del mapa se salga: si no cabe a la derecha va a la izquierda; si tampoco, se parte en dos líneas */
+  ajustaMapa() {
+    const fr = this.el.querySelector('.al-mapa-f'); if (!fr) return;
+    const R = fr.getBoundingClientRect(); if (!R.width) return;
+    fr.querySelectorAll('.al-mp').forEach(b => {
+      b.classList.remove('izq', 'parte'); b.querySelector('.al-n').style.maxWidth = '';
+      if (b.getBoundingClientRect().right <= R.right - 2) return;
+      b.classList.add('izq');
+      if (b.getBoundingClientRect().left >= R.left + 2) return;
+      b.classList.remove('izq'); b.classList.add('parte');
+      const n = b.querySelector('.al-n'); n.style.maxWidth = Math.max(80, R.right - n.getBoundingClientRect().left - 4) + 'px';
+    });
   }
   cabecera() {
     const L = this.lam, c = L.cuenta, f = this.forma, fo = L.fondo || {};
@@ -315,14 +330,15 @@ class Lamina {
       const esc1 = Math.min(W / (dLon * cos * 1.9), H / (dLat * 1.9));
       const X = lo => W / 2 + (lo - cLon) * cos * esc1, Y = la => H / 2 - (la - cLat) * esc1;
       const metrosPx = 111320 / esc1; // metros por unidad de pantalla
-      const paso = [.0005, .001, .002, .005, .01, .02, .05].find(p => p * esc1 > 90) || .05;
+      const fs = this.movil() ? 21 : 12; // en unidades del dibujo: en el móvil el dibujo se encoge a la mitad
+      const paso = [.0005, .001, .002, .005, .01, .02, .05].find(p => p * esc1 > fs * 9) || .05;
       let g = '';
-      for (let lo = Math.floor((cLon - W / 2 / cos / esc1) / paso) * paso; X(lo) < W; lo += paso) g += `<line class="g" x1="${X(lo).toFixed(1)}" y1="0" x2="${X(lo).toFixed(1)}" y2="${H}"/><text class="gt" x="${(X(lo) + 4).toFixed(1)}" y="16">${Math.abs(lo).toFixed(3)}° ${lo < 0 ? 'O' : 'E'}</text>`;
-      for (let la = Math.floor((cLat - H / 2 / esc1) / paso) * paso; Y(la) > 0; la += paso) if (Y(la) > 30) g += `<line class="g" x1="0" y1="${Y(la).toFixed(1)}" x2="${W}" y2="${Y(la).toFixed(1)}"/><text class="gt" x="6" y="${(Y(la) - 4).toFixed(1)}">${la.toFixed(3)}° N</text>`;
+      for (let lo = Math.floor((cLon - W / 2 / cos / esc1) / paso) * paso; X(lo) < W; lo += paso) g += `<line class="g" x1="${X(lo).toFixed(1)}" y1="0" x2="${X(lo).toFixed(1)}" y2="${H}"/>${X(lo) > 0 && X(lo) < W - fs * 7 ? `<text class="gt" font-size="${fs}" x="${(X(lo) + 4).toFixed(1)}" y="${fs + 4}">${Math.abs(lo).toFixed(3)}° ${lo < 0 ? 'O' : 'E'}</text>` : ''}`;
+      for (let la = Math.floor((cLat - H / 2 / esc1) / paso) * paso; Y(la) > 0; la += paso) if (Y(la) > fs * 3 && Y(la) < H) g += `<line class="g" x1="0" y1="${Y(la).toFixed(1)}" x2="${W}" y2="${Y(la).toFixed(1)}"/><text class="gt" font-size="${fs}" x="6" y="${(Y(la) - 5).toFixed(1)}">${la.toFixed(3)}° N</text>`;
       const m = [50, 100, 200, 250, 500, 1000, 2000].find(v => v / metrosPx > 80) || 2000, px = m / metrosPx;
-      g += `<path class="esc" d="M${W - 30 - px} ${H - 30}v6h${px}v-6"/><text class="esct" x="${W - 30 - px}" y="${H - 38}">${m >= 1000 ? m / 1000 + ' km' : m + ' m'}</text>`;
+      g += `<path class="esc" d="M${W - 30 - px} ${H - 30}v6h${px}v-6"/><text class="esct" font-size="${fs}" x="${W - 30 - px}" y="${H - 38}">${m >= 1000 ? m / 1000 + ' km' : m + ' m'}</text>`;
       const orden = con.slice().sort((a, b) => String(a.s.dia || '').localeCompare(String(b.s.dia || '')) || ordenHora(a.s.hora) - ordenHora(b.s.hora));
-      html = `<div class="al-mapa-f" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>${orden.map((x, i) => `<button type="button" class="al-mp e-${x.s.estado.replace(' ', '-')}${X(+x.l.lon) / W > .55 ? ' izq' : ''}" data-s="${esc(x.s.id)}" style="left:${(X(+x.l.lon) / W * 100).toFixed(2)}%;top:${(Y(+x.l.lat) / H * 100).toFixed(2)}%" aria-label="${esc(`${i + 1}. ${x.s.nombre}, ${x.l.nombre || ''}${x.s.dia ? ', ' + fDiaL(x.s.dia) : ''}`)}"><span class="al-m">${i + 1}</span><span class="al-n">${esc(x.s.nombre)}${x.s.dia ? ` <span class="al-a">${esc(fDia(x.s.dia))}</span>` : ''}</span></button>`).join('')}</div>`;
+      html = `<div class="al-mapa-f" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>${orden.map((x, i) => `<button type="button" class="al-mp e-${x.s.estado.replace(' ', '-')}" data-s="${esc(x.s.id)}" style="left:${(X(+x.l.lon) / W * 100).toFixed(2)}%;top:${(Y(+x.l.lat) / H * 100).toFixed(2)}%" aria-label="${esc(`${i + 1}. ${x.s.nombre}, ${x.l.nombre || ''}${x.s.dia ? ', ' + fDiaL(x.s.dia) : ''}`)}"><span class="al-m">${i + 1}</span><span class="al-n">${esc(x.s.nombre)}${x.s.dia ? ` <span class="al-a">${esc(fDia(x.s.dia))}</span>` : ''}</span></button>`).join('')}</div>`;
     } else html = `<p class="al-dias-vacio">Ninguna pieza de esta lámina tiene lugar todavía. Pon una que lo tenga: su sitio sale de sus hechos.</p>`;
     return html + (sin.length ? `<p class="al-mapa-sin">Sin sitio en el mapa: ${sin.map(s => `<button type="button" data-s="${esc(s.id)}">${esc(s.nombre)}</button>`).join('')}</p>` : '');
   }

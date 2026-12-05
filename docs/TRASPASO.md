@@ -355,3 +355,17 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - la medida completa con `--verdad`;
     - comprobar el 11c con IA real;
     - después, el 13 (recorridos).
+- 2026-12-05 15:25 · cuenta principal · **Revisado el 09 (app): el recorrido del euríbor funciona de punta a punta.**
+  - Pruebas: 105 de 105 en la app y 116 de 116 en las vistas, con 0 errores de consola.
+  - Con invitación, la app ya usa solo las rutas del 12.
+  - **Arreglado por la principal:**
+    - la Mesa ignora al sincronizar los proyectos con `nucleo`, igual que ya hacía con `esc`;
+    - `sw.js` sube a v52;
+    - las vistas ponían «1 relaciones»; ahora concuerdan el singular y el plural.
+  - **Falta en la app:**
+    - «Síguelo tú»;
+    - los mensajes de progreso;
+    - probar `/redacta` y `/relaciones` en la prueba;
+    - la subida de capturas.
+
+    Va al pulido de la fase 4, junto con un detalle de las capturas: la franja vacía bajo la cabecera en el móvil.

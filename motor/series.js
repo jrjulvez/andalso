@@ -8,7 +8,7 @@
 //   periodoDe(serie, fecha) → texto      «noviembre de 2026», «tercer trimestre de 2026», «2027»
 // Tercera vuelta (11c): cada serie lleva su consulta fija (consulta, segun, corto) y su calendario (retraso: [meses tras el último mes del periodo, día]).
 //   clave(serie, fecha) → 'AAAA-MM' | 'AAAA-Tn' | 'AAAA' | 'AAAA-MM-DD';  compara(a, b);  fechaDe(serie, clave) → la fecha del hecho
-//   esperado(serie, hoy) → el último periodo que su calendario da por publicado hoy;  citados(serie, texto, hoy) → los periodos anteriores que cita la frase
+//   esperado(serie, hoy) → el último periodo que su calendario da por publicado hoy;  citados(serie, texto, hoy, todos?) → los periodos anteriores que cita la frase (con todos, también el último y los no publicados aún)
 //   enunciado(serie, cifra, clave) y cortoDe(serie, clave) → el hecho de la consulta fija, escrito siempre igual
 // `lee: false`: la página oficial existe, pero la ruta /lee no saca texto de ella (se comprobó el 05-12-2026); no se gasta una lectura en ella.
 // Sin dependencias. Funciona en el navegador (window.andalsoMotor.series) y en Node (require).
@@ -29,7 +29,7 @@
       organismo: 'INE', dominios: ['ine.es'], pagina: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176802&menu=ultiDatos&idp=1254735976607', lee: true,
       sale: 'hacia la mitad del mes siguiente (el de noviembre de 2026, el 15 de diciembre)', periodo: 'mes', unidad: '%',
       palabras: /\b(ipc|inflaci[oó]n|precios de consumo|subida de (los )?precios)\b/i, no: /zona euro|eurozona|eurostat|ipca\b/i },
-    { id: 'ipca-zona-euro', consulta: 'Eurostat euro area annual inflation HICP', segun: 'Eurostat', corto: 'Inflación de la zona euro', retraso: [1, 3], nombre: 'Inflación de la zona euro', sujeto: 'la inflación de la zona euro',
+    { id: 'ipca-zona-euro', consulta: 'Eurostat euro area annual inflation HICP', segun: 'Eurostat', corto: 'Inflación zona euro', retraso: [1, 3], nombre: 'Inflación de la zona euro', sujeto: 'la inflación de la zona euro',
       definicion: 'tasa anual del índice armonizado de precios de consumo (IPCA) de la zona euro, la que mira el BCE',
       organismo: 'Eurostat', dominios: ['europa.eu'], pagina: 'https://ec.europa.eu/eurostat/web/hicp', lee: true,
       sale: 'avance a final de mes; dato definitivo hacia la mitad del mes siguiente', periodo: 'mes', unidad: '%',
@@ -160,17 +160,17 @@
   const ahora = (s, hoy) => clave(s, hoyDe(hoy).slice(0, 7));
   // los periodos que cita una frase para una serie: solo en el trozo que la nombra («el euríbor se ha disparado al 4 %» | «en enero las cuotas…»),
   // y solo los que ya han pasado y son anteriores al último publicado. «desde 2020», «en el primer trimestre», «en noviembre de 2025».
-  const TRIM = { primer: 1, primero: 1, '1er': 1, '1º': 1, '1o': 1, segundo: 2, '2º': 2, '2o': 2, tercer: 3, tercero: 3, '3er': 3, '3º': 3, '3o': 3, cuarto: 4, '4º': 4, '4o': 4 };
-  function citados(s, texto, hoy) {
+  const TRIM_N = { primer: 1, primero: 1, '1er': 1, '1º': 1, '1o': 1, segundo: 2, '2º': 2, '2o': 2, tercer: 3, tercero: 3, '3er': 3, '3º': 3, '3o': 3, cuarto: 4, '4º': 4, '4o': 4 };
+  function citados(s, texto, hoy, todos) {
     if (!s) return [];
     const trozos = String(texto || '').split(/[.;:!?\n]|,\s|\s(?:y|pero|aunque|mientras)\s/i).filter(t => encaja(s, t) || s.palabras.test(t));
     const h = hoyDe(hoy), A = +h.slice(0, 4), hoyK = ahora(s, hoy), tope = esperado(s, hoy) || hoyK, out = [];
-    const pon = k => { if (k && compara(k, tope) < 0 && compara(k, hoyK) <= 0 && !out.includes(k)) out.push(k); };
+    const pon = k => { if (k && (todos || compara(k, tope) < 0) && compara(k, hoyK) <= 0 && !out.includes(k)) out.push(k); };
     // el año que toca si no lo dicen: el último en el que ese periodo ya ha pasado
     const anyo = (y, ultMes) => (y ? +y : (iso(A, ultMes, 1).slice(0, 7) <= h.slice(0, 7) ? A : A - 1));
     trozos.forEach(tr => {
       let t = plano(tr);
-      t = t.replace(/\b(primer|primero|1er|1º|1o|segundo|2º|2o|tercer|tercero|3er|3º|3o|cuarto|4º|4o)\s+trimestre(?:\s+(?:de|del)\s+(?:ano\s+)?(\d{4}))?/g, (x, n, y) => { const q = TRIM[n]; if (s.periodo !== 'año') pon(clave(s, `${anyo(y, 3 * q)}-T${q}`)); return ' '; });
+      t = t.replace(/\b(primer|primero|1er|1º|1o|segundo|2º|2o|tercer|tercero|3er|3º|3o|cuarto|4º|4o)\s+trimestre(?:\s+(?:de|del)\s+(?:ano\s+)?(\d{4}))?/g, (x, n, y) => { const q = TRIM_N[n]; if (s.periodo !== 'año') pon(clave(s, `${anyo(y, 3 * q)}-T${q}`)); return ' '; });
       t = t.replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b(?:\s+(?:de|del)\s+(\d{4}))?/g, (x, n, y) => { const mes = n === 'setiembre' ? 9 : MESES.indexOf(n) + 1; if (s.periodo === 'mes' || s.periodo === 'trimestre') pon(clave(s, iso(anyo(y, mes), mes, 1).slice(0, 7))); return ' '; });
       (t.match(/\b(19[5-9]\d|20\d\d)\b/g) || []).forEach(y => { if (+y < A || s.periodo === 'año') pon(String(y)); });
     });
@@ -183,7 +183,12 @@
     const cuando = s.periodo === 'dia' && /^\d{4}-\d{2}-\d{2}$/.test(k) ? `desde el ${per}` : /trimestre/.test(per) ? `en el ${per}` : `en ${per}`;
     return `${s.nombre}: ${cifra} ${cuando}, según ${s.segun || s.organismo}.`;
   }
-  function cortoDe(s, k) { const per = textoPeriodo(s, k); return (s.periodo === 'trimestre' && /trimestre/.test(per) ? `${s.corto}, ${per.replace(/ de (\d{4})$/, ' $1')}` : `${s.corto} de ${per}`).split(' ').slice(0, 6).join(' '); }
+  function cortoDe(s, k) {
+    const per = textoPeriodo(s, k);
+    let t = /trimestre/.test(per) ? `${s.corto}, ${per.replace(/ de (\d{4})$/, ' $1')}` : /^\d{1,2} de /.test(per) ? `${s.corto}, ${per.replace(/ de \d{4}$/, '')}` : `${s.corto} de ${per}`;
+    if (t.split(' ').length > 6) t = t.replace(/,? (de )?\d{4}$/, '');
+    return t.split(' ').slice(0, 6).join(' ');
+  }
 
   // el bloque de las instrucciones de separar y desgranar
   function instrucciones() {

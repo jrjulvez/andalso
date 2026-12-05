@@ -118,6 +118,8 @@
 .al-sem-c{font:400 11px var(--dato);color:var(--sala-gris);padding:8px 10px 6px;letter-spacing:.04em}
 .al-dia{border-bottom:1px solid var(--sala-filete);border-left:1px solid var(--sala-filete);min-height:190px;display:flex;flex-direction:column;min-width:0}
 .al-dia:nth-child(7n+1){border-left:0}
+/* las franjas a la misma altura en toda la semana: cada día ocupa cuatro filas de la rejilla común */
+@supports (grid-template-rows:subgrid){.al-dia{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-height:0}.al-dia.fuera{grid-template-rows:subgrid}.al-fr{min-height:52px}}
 .al-dia.fuera .al-dia-c{opacity:.32}
 .al-dia.fuera .al-fr{display:none}
 .al-dia-c{display:flex;align-items:baseline;gap:8px;padding:10px 10px 4px}
@@ -145,11 +147,12 @@
 .al-mapa-f{position:relative;width:100%;border-top:1px solid var(--sala-filete);border-bottom:1px solid var(--sala-filete);overflow:hidden}
 .al-mapa-f svg{position:absolute;inset:0;width:100%;height:100%}
 .al-mapa-f .g{stroke:var(--tenue);stroke-width:1;fill:none}
-.al-mapa-f .gt{font:400 10px var(--dato);fill:#6F685E}
+.al-mapa-f .gt{font-family:var(--dato);fill:#6F685E}
 .al-mapa-f .esc{stroke:var(--sala-gris);stroke-width:1.5;fill:none}
-.al-mapa-f .esct{font:400 11px var(--dato);fill:var(--sala-gris)}
+.al-mapa-f .esct{font-family:var(--dato);fill:var(--sala-gris)}
 .al-mp{position:absolute;transform:translate(-14px,-14px);display:flex;align-items:center;gap:8px;z-index:2}
 .al-mp.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 14px),-14px)}
+.al-mp.parte .al-n{white-space:normal;line-height:1.2;text-align:left}
 .al-mp .al-m{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sala-tinta);background:var(--sala);display:grid;place-items:center;font:500 11px var(--dato);flex:none}
 .al-mp .al-n{background:var(--sala);padding:0 4px;font-size:15.5px;white-space:nowrap}
 .al-mp.e-tuyo .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
@@ -196,6 +199,7 @@
   .al-cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:30px}
   .al-fondo,.al-guarda,.al-bandeja{grid-column:1;grid-row:auto}
   .al-dias .al-bandeja{order:-1}
+  .al-dias .al-guarda{order:-2} /* en un plan largo, lo que no cuadra va antes de los días: si no, queda al final de una agenda de dieciocho días */
   .al-tit{font-size:40px}
   .al-cab{grid-template-columns:minmax(0,1fr);padding-top:30px}
   .al-herr{grid-column:1;grid-row:auto;justify-self:start;gap:16px}
@@ -209,7 +213,8 @@
   /* los días, como agenda: un día por fila */
   .al-sem{grid-template-columns:minmax(0,1fr)}
   .al-sem-c{display:none}
-  .al-dia{border-left:0;min-height:0;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto}
+  .al-dia{border-left:0;min-height:0;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto;grid-row:auto}
+  .al-fr{min-height:38px}
   .al-dia.fuera{display:none}
   .al-dia-c{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0 10px;grid-row:1/span 3}
   .al-dia-c .hoy{margin-left:0}

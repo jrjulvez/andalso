@@ -106,7 +106,8 @@
   async function verificaHechos(hechos, o, buenos) {
     o = o || {}; buenos = buenos || new Set();
     const s = S(), comprobados = [];
-    const toca = h => buenos.has(h.id) || (h.cifra && s.estadoFuentes(h.fuentes, h.enunciado) === 'confirmado');
+    // lo que sale de la consulta fija de una serie (motor/fijas.js) ya viene comprobado: no se vuelve a leer
+    const toca = h => !h.fija && (buenos.has(h.id) || (h.cifra && s.estadoFuentes(h.fuentes, h.enunciado) === 'confirmado'));
     const orden = lista(hechos).filter(toca).sort((a, b) => (buenos.has(b.id) ? 1 : 0) - (buenos.has(a.id) ? 1 : 0));
     for (const h of orden) {
       const r = await verificaHecho(h, o);
@@ -122,10 +123,10 @@
     const malas = new Set(lista(sep.afirmaciones).concat(sep.premisa ? [sep.premisa] : []).filter(a => a && (a.veredicto === 'no es así' || a.veredicto === 'a medias')).map(a => a.id));
     const buenos = new Set(sep.grano.filter(h => h.corrige || lista(h.de).some(id => malas.has(id))).map(h => h.id));
     // la serie de cada hecho se apunta aunque no toque leerlo
-    const ser = SER(); if (ser) sep.grano.forEach(h => { const x = ser.deHecho(h); h.serie = x ? x.id : ''; });
+    const ser = SER(); if (ser) sep.grano.forEach(h => { if (h.fija) return; const x = ser.deHecho(h); h.serie = x ? x.id : ''; });
     return verificaHechos(sep.grano, o, buenos);
   }
 
-  const api = { verificaSeparacion, verificaHechos, verificaHecho, cifraEn, dichoEn, numerosTexto, desentidades, MAX_LECTURAS };
+  const api = { verificaSeparacion, verificaHechos, verificaHecho, cifraEn, dichoEn, numerosTexto, desentidades, leeTexto, deDominio, MAX_LECTURAS };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).verifica = api;
 })(typeof window !== 'undefined' ? window : globalThis);
