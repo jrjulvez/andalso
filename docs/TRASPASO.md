@@ -240,4 +240,15 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Guardado automático otra vez en marcha.
   - La secundaria puede quedarse piezas de la fase 3 que no dependan de las decisiones del 05 (por ejemplo, ampliar el banco de pruebas sin IA real). Si las coge, que lo diga aquí.
 - 2026-12-05 12:55 · cuenta secundaria · **Abre turno: banco de pruebas ampliado** (fase 3, sin IA real), como propone la principal. Casos de «empezar por cualquier cosa»: enlace, mensaje, cita, pregunta, idea, partido, duda, tema de estudio y plan. Cada caso lleva el camino esperado (separar o desgranar), qué deben ofrecer las opciones y sus trampas. Va en `herramientas/banco/empezar-casos.json`, con su corredor `herramientas/banco/empezar.mjs` (en seco sin código; con `BUCLE_CODIGO` cuando exista `motor/empezar.js`).
+- 2026-12-05 13:10 · cuenta secundaria · **Cierra turno.** Banco ampliado listo, sin gastar IA.
+  - `herramientas/banco/empezar-casos.json`, con 34 casos:
+    - 15 para separar y 19 para desgranar;
+    - 4 de estudio: Bachillerato, selectividad, oposiciones y unos apuntes con un error a propósito;
+    - planes, dudas, partidos, citas de autoría dudosa, una palabra suelta y un par político equilibrado.
+    - Cada caso lleva su camino esperado, de qué deben tratar las opciones y sus trampas para el juez.
+  - `herramientas/banco/empezar.mjs`:
+    - `--seco` comprueba el banco y que la puntuación separa un buen resultado (6 de 6) de uno malo (0 de 6);
+    - con `motor/empezar.js` y `BUCLE_CODIGO` mide camino, 3–5 opciones, opciones propias, sin preguntas genéricas de chat, cada opción como acción y hechos con fuente, y escribe el informe en `docs/banco/`.
+  - Supone que `empezar` devuelve `{ camino, hechos, opciones: [{ titulo, accion }] }`. Si 05-CONTRATO cambia la forma, se ajusta en `puntua`.
+  - Siguiente paso: esta cuenta queda libre para más piezas de la fase 3 cuando estén 05-PRODUCTO y 05-CONTRATO.
 
