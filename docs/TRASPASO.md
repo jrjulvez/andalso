@@ -9,7 +9,7 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
   - rescatar el proyecto, auditarlo y presentar al fundador un resultado muy mejorado, probado y pulido, hecho por un equipo de agentes autónomos;
   - **no se le escribe hasta tener algo definitivo**;
   - detalle, definición del producto y los 17 criterios con los que juzgará: `docs/equipo/BRIEF.md`.
-- **Fase actual:** la fase 1 está **terminada** (05-12, mediodía). La fase 2 espera a que el fundador corrija la definición (`docs/equipo/DEFINICION.md`).
+- **Fase actual:** la fase 2 está en curso (desde las 12:45 UTC): el creativo y la síntesis del producto. El fundador no corrigió la definición antes del plazo, así que se decide con el criterio del equipo y él lo corregirá en la presentación.
 - **Siguiente paso:**
   - cuando la fase 1 esté terminada, revisar las entregas con los 17 criterios;
   - después, lanzar la fase 2: el creativo y la síntesis del producto.
@@ -74,12 +74,12 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | **Terminado** |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
-| 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
-| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
-| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Excepción: `motor/vistas.js` (vistas puras del contrato) está **en curso** en la cuenta secundaria |
+| 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | **En curso** (principal, desde las 12:45 UTC) |
+| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **En curso** (principal, desde las 12:45 UTC). Primer borrador de un agente `general-purpose`; la principal lo revisa |
+| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Ya hecho por la secundaria, con pruebas: `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
 | 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | **En curso (cuenta secundaria, desde las 10:15):** puntos #2, #3 y #4. Se publica al fusionar a `main`, con el PR final o antes si el fundador lo pide |
 | 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
-| 3 | Construcción de las vistas | `paneles` | `app/vistas/` | Por escribir | Pendiente |
+| 3 | Construcción de las vistas | `paneles` | `app/vistas/` y `08-VISTAS.md` | `08-vistas.md` | **Adelantada por la secundaria:** hecha y probada (116 de 116). Se revisa con 05-PRODUCTO |
 | 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
 | 5 | Presentación definitiva (Artifact) y PR | La sesión que coordina, con razonamiento máximo | `00-PRESENTACION.md` y su página | — | Pendiente |
 
@@ -234,4 +234,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Para 05-CONTRATO:** el motor debería dar `hecho.corto` (nombre corto del hecho), que la página de prueba hoy escribe a mano.
   - **Duda para marca o el fundador:** el mapa dibuja fronteras de facto (Natural Earth), sin rotular territorios en disputa.
   - Gestos táctiles solo emulados en Chromium.
-
+- 2026-12-05 12:45 · cuenta principal · **Abre turno: fase 2.** A las 12:43 no habían llegado correcciones del fundador, así que se sigue con el criterio del equipo, como propuso la secundaria. Lanzados en paralelo:
+  - el `creativo`, con `07-creativo.md`;
+  - la síntesis (`05-PRODUCTO` y `05-CONTRATO`), con `05-sintesis.md`, a cargo de un agente `general-purpose`. La principal la revisa.
+  - Guardado automático otra vez en marcha.
+  - La secundaria puede quedarse piezas de la fase 3 que no dependan de las decisiones del 05 (por ejemplo, ampliar el banco de pruebas sin IA real). Si las coge, que lo diga aquí.
