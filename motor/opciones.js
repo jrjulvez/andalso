@@ -233,7 +233,7 @@
     if (p.modo === 'estudiar' && conFecha.length >= 3) pon('seguir', { verbo: 'Ordena', texto: 'Ordénalo en el tiempo', hace: 'Tiempo con tus hechos, y los huecos a la vista. Sin IA.', deja: 'vista', vista: 'tiempo', gasta: 0, nombra: conFecha.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'tiempo' } });
     const conLugar = vivos.filter(h => h.lugar && h.lugar.nombre), lugares = [...new Set(conLugar.map(h => h.lugar.nombre))];
     if (lugares.length >= 3 && !galerada) pon('seguir', { verbo: 'Mira', texto: p.forma === 'dias' || tipo === 'plan' ? 'Junta lo que está cerca' : 'Míralo en el mapa', hace: p.forma === 'dias' || tipo === 'plan' ? 'Agrupa lo que se puede hacer andando en una tarde. Sin IA: son distancias.' : 'El Mapa con los sitios que ya tienes.', deja: 'vista', vista: 'mapa', gasta: 0, nombra: conLugar.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'mapa' } });
-    const voces = lista(p.voces).filter(x => x.quien && !/sin firma|anonim|autor del mensaje|el mensaje|el texto/i.test(x.quien));
+    const voces = lista(p.voces).filter(x => S.quienDe ? S.quienDe(x.quien) : x.quien); // solo las que tienen nombre (fase 4: separar.quienDe)
     if (voces.length >= 2) pon('seguir', { verbo: 'Mira', texto: 'Quién dice qué', hace: 'Las voces con nombre, apartadas de los hechos.', deja: 'vista', vista: 'red', gasta: 0, nombra: voces.slice(0, 2).map(x => x.id).concat(vivos.slice(0, 1).map(h => h.id)), accion: { op: 'vista', vista: 'red', voces: voces.map(x => x.id) } });
     // 7. las preguntas para seguir: las escribe la IA; el código tira las de fuera, las de etiqueta, las políticas y las mal formadas
     abiertos.forEach(l => {

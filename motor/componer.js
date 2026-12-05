@@ -101,7 +101,7 @@
 
 Los hechos que puedes usar (y SOLO estos):
 ${hechos.map(h => `- ${h.id}: ${h.enunciado}${h.fecha ? ' (' + h.fecha + ')' : ''}${h.estado && h.estado !== 'confirmado' ? ' [' + h.estado + ']' : ''}${h.vence && h.vence > hoy ? ' [pendiente hasta ' + h.vence + ']' : ''}`).join('\n')}
-${voces.length ? `\nLo que dicen (siempre con su nombre, nunca como hecho):\n${voces.map(v => `- ${v.quien}: «${v.dice}»`).join('\n')}\n` : ''}${epigrafes.length ? `\nLos apartados ya están puestos, en este orden y con estos títulos: ${epigrafes.map(e => '«' + e + '»').join(', ')}.\n` : ''}${abiertos.length ? `\nLo que aún no se sabe: ${abiertos.join(' | ')}\n` : ''}
+${voces.length ? `\nLo que dicen (siempre con su nombre, nunca como hecho):\n${voces.map(v => `- ${v.quien || 'Sin firma (dilo como opinión de quien lo mandó, sin nombre)'}: «${v.dice}»`).join('\n')}\n` : ''}${epigrafes.length ? `\nLos apartados ya están puestos, en este orden y con estos títulos: ${epigrafes.map(e => '«' + e + '»').join(', ')}.\n` : ''}${abiertos.length ? `\nLo que aún no se sabe: ${abiertos.join(' | ')}\n` : ''}
 Reglas que no se rompen:
 1. Cada párrafo dice en «hechos» los ids en los que se apoya, y solo usa esos.
 2. Toda cifra (y en estudio, todo año) sale tal cual de un hecho que ese párrafo cita; puedes redondear, nunca inventar ni sumar.
