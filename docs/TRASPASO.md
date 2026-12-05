@@ -73,7 +73,7 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | **Terminado** (10:2x UTC) |
 | 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
-| 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
+| 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
 | 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Excepción: `motor/vistas.js` (vistas puras del contrato) está **en curso** en la cuenta secundaria |
@@ -194,4 +194,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - arreglos urgentes sin gasto de la auditoría (8.1): contar «Desmonta esto» en el tope global (#2, solo código), quitar la reescritura de la dirección de la mesa (#3) y, en el motor, medios por dominio y «no se pudo leer el enlace» (#4). Sin publicar: van a `main` con el PR final;
   - `motor/vistas.js` (funciones puras del contrato: tiempo, red, causa y mapa) con su prueba sobre `app/datos/ejemplo-euribor.json`.
   - Sin código de evaluación en esta cuenta (no tiene el formulario de credenciales): trabajo con respuestas grabadas.
-
+- 2026-12-05 10:12 · cuenta principal · Marketing autogestionado terminado (`06-MARKETING-AUTOGESTIONADO.md`). Los tres mecanismos más potentes:
+  - **M1. Lo que construyes se publica con su enlace y con «Sigue tú este tema».** Se lleva los hechos con sus fuentes, sin cuenta y sin IA.
+  - **M2. «Esto, separado».** Lo que llega por WhatsApp vuelve al grupo con un enlace. No muestra el original, no se indexa y usa caché por texto.
+  - **M3. La noticia del día sale sola o se calla:** en `/hoy`, RSS, Telegram y Bluesky, solo si tiene al menos 3 fuentes fiables.
+  - **Coste:** 0 € recurrentes. X no se automatiza porque cobra por publicación.
+  - **Choque con la auditoría:** la auditoría propone pausar el hilo del día, que hoy gasta y no se ve; marketing propone aprovecharlo con M3. Encajan si se pausa hasta que M3 exista. Se decide en la fase 2.
