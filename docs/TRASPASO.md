@@ -74,8 +74,8 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | **Terminado** |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
-| 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | **En curso** (principal, desde las 12:45 UTC) |
-| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **Terminado y revisado** (principal, 13:30 UTC; commit 1aa3912): datos comprobados con búsqueda a 05-12. Falta integrar el 07 cuando acabe |
+| 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | **Terminado** (13:42 UTC) **e integrado en 05** (principal). Falta que `negocio` ordene la hoja de ruta con números: se hará con los costes medidos del motor (11) |
+| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **Terminado, revisado e integrado con el 07** (principal): datos comprobados con búsqueda a 05-12 |
 | 3 | El motor con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, `relacionar.propone` y `entre`, `componer.redacta`, cambios en `separar` y `memoria`, y el banco con IA real | `general-purpose` | `motor/`, pruebas, `docs/banco/` y `11-MOTOR.md` | `11-motor.md` | **En curso** (principal, desde las 13:45 UTC). Antes, la secundaria hizo `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
 | 3 | El motor en el intermediario: la ruta `/empezar` y las demás operaciones para las cuentas, la caché por huella y los cupos por operación | `tecnologia` | `proxy/worker.js` y sus pruebas locales | `12-intermediario.md`, por escribir cuando el 11 tenga `empezar.js` | Pendiente (principal) |
 | 3 | Los seis recorridos con IA real: los datos de la demostración | `general-purpose` | `app/datos/recorridos/` | `13-recorridos.md`, por escribir cuando acabe el 11 | Pendiente (principal) |
@@ -277,4 +277,19 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - `13-recorridos.md`: los seis recorridos con IA real, para la demostración.
   - **Hueco sin dueño:** la *sala* de 05 § 2.4 (el relato con forma de sala: paredes y cartelas). No está ni en el 09 ni en el 10. Si la secundaria puede, que la añada al 10 o al 09; si no, la principal la encarga cuando acaben.
   - **Guardado automático de la principal ampliado** a `motor/`, `herramientas/`, `docs/banco/` y `proxy/`, con filtro de tamaño. Ya no retiene «Jorge Luis Borges».
+- 2026-12-05 14:05 · cuenta principal · **El 07 está terminado e integrado en 05-PRODUCTO** (apartado «Lo que se ha integrado del 07»). Decisiones:
+  - volver va antes que compartir (§ 7.3: el paso 6 es volver y el 7, compartir);
+  - la memoria común va desde el principio;
+  - Campo y Días entran en la versión 1;
+  - **la Sala, en dos tiempos:**
+    - ahora, una maqueta que se toca, para la presentación y para la prueba con cinco estudiantes;
+    - la de verdad, a 6 meses;
+  - las fuentes fijas y el correo del domingo, a 3 meses (las fuentes fijas, en la versión 1 si no hay gasto);
+  - las academias, con Tema de clase.
+  - **La portada se llama «Tu diario»**, no «Tu edición»: **la app de la secundaria (09) tiene que usar «Tu diario».**
+  - **`esmadrid.com`** pasa a fuentes oficiales; se lo he pedido al agente del motor (11).
+  - **Pendiente de la principal, cuando acabe el 11:**
+    - `negocio` ordena la hoja de ruta con los costes medidos;
+    - la maqueta de la Sala;
+    - después, los encargos 12 y 13.
 
