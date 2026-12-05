@@ -281,9 +281,10 @@ Nada bloquea; son avisos.
 ### 10.1 La caché de las series: `serie:<id>:<día>`
 
 - **Las claves se guardan tal cual.** Sin el prefijo `sep:`/`ivg:` y sin el modelo. Así las comparten empezar, investigar, Haiku y Sonnet, que es lo que garantiza la regla de los gemelos: dos entradas que dicen lo contrario sobre el paro juvenil reciben la misma cifra del INE ese día. El servidor solo acepta claves con la forma `serie:<id>:<día>` o `serie:<id>:<periodo>:<día>`; cualquier otra va por la caché normal.
-- **Vida de 36 h, y solo si salió bien.** Si la consulta no sale bien (`ok` distinto de `true`, por ejemplo por un error de Bedrock), no se guarda: la siguiente operación lo vuelve a intentar.
+- **Vida de 36 h si salió bien.**
+- **Un fallo se guarda 1 h aparte.** Si la consulta no sale bien (`ok` distinto de `true`: sin dato, otro periodo o un error de Bedrock), se guarda en `serie-fallo:<id>:<día>`, nunca en `serie:`. Mientras dure, no se vuelve a consultar y el motor sigue sin esa cifra, que queda «por comprobar». Pasada la hora, la siguiente operación lo intenta de nuevo. Así una serie que falla no cuesta hasta 3 llamadas de Haiku en cada operación.
 - **Un acierto ahí no hace «de caché» la operación.** El resto (separar, arbitrar) sí ha costado, así que gasta cupo y cuenta como operación con IA.
-- **En `/salud`, aparte.** Un bloque nuevo, `series: { aciertos, fallos, guardadas, porcentaje }`. Las escrituras también suman en `kv.escrituras_cache`. Como mucho son una por serie y periodo al día: 11 series, unas decenas como mucho; el plan gratuito admite 1.000.
+- **En `/salud`, aparte.** Un bloque nuevo, `series: { aciertos, fallos, guardadas, fallidas: { guardadas, consultas_evitadas }, porcentaje }`. Aquí `fallos` son las veces que no había nada guardado y hubo que consultar. Las escrituras también suman en `kv.escrituras_cache`. Como mucho son una por serie y periodo al día: 11 series, unas decenas como mucho; el plan gratuito admite 1.000.
 
 ### 10.2 Los topes por operación, con la cuenta
 
@@ -334,11 +335,12 @@ Nada bloquea; son avisos.
 - **Las claves** quedan tal cual, con 36 h de vida.
 - **El segundo gemelo cuenta como operación con IA** y gasta cupo.
 - **`/salud` cuenta aparte** 2 fallos, 2 guardadas y 2 aciertos.
+- **Una serie que falla.** Dos operaciones seguidas: la primera consulta (2 claves) y guarda el fallo 1 h en `serie-fallo:`; la segunda no consulta y se queda sin la cifra. `/salud` cuenta 2 fallidas guardadas y 2 consultas evitadas.
 - **Topes:** ninguna operación pasa de 45 peticiones externas (contadas por el servidor y por el `fetch` simulado), ni de 7 lecturas, ni de 8 llamadas. Lo mismo en el peor caso.
 
 ### 10.5 Qué vigilar
 
-- **Una serie que falla siempre.** Como lo fallido no se guarda, se reconsulta en cada operación: hasta 3 llamadas de Haiku más. Si `series.fallos` crece sin `guardadas`, conviene una caché negativa corta, de 1 h por ejemplo. No la he puesto porque 11-MOTOR pide guardar solo lo que salió bien.
+- **Una serie que falla siempre.** Con el fallo guardado 1 h, cuesta como mucho una consulta por clave y hora. Si `series.fallidas.guardadas` crece día tras día para la misma serie, hay que revisar su búsqueda fija en `motor/series.js`. Ojo: un error pasajero de Bedrock también deja la serie «por comprobar» durante esa hora.
 - **La consulta forzada** (cuando un hecho trae un periodo más nuevo que lo guardado) reescribe la clave del día. Es lo que se quiere, pero suma una escritura.
 - **El coste.** Las consultas fijas son Haiku con 2 búsquedas: unos 0,003-0,005 USD cada una. Con la caché del día, se pagan una vez por serie y día para todos.
 

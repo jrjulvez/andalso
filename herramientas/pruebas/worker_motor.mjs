@@ -265,7 +265,7 @@ const consultas = { ultimo: 0, y2020: 0 };
 fijasIA = t => /el dato de 2020/.test(t)
   ? resp(json(consultas.y2020++ === 0 ? { valor: 40.13, periodo: '2020', url: URL2020, frase: 'media de 2020: 40,13 %' } : { valor: 38.9, periodo: '2020-T4', url: URL2020, frase: 'Cuarto trimestre de 2020: 38,9 %' }), { input_tokens: 3000, output_tokens: 200 })
   : resp(json(consultas.ultimo++ === 0 ? { valor: 23.3, periodo: '2026-T3', url: PAGINA_INE, frase: 'Tercer trimestre de 2026. Tasa de paro de los menores de 25 años: 23,3 %' } : { valor: 25.1, periodo: '2026-T2', url: PAGINA_INE, frase: 'Segundo trimestre de 2026: 25,1 %' }), { input_tokens: 3000, output_tokens: 200 });
-for (const k of [...datos.keys()]) if (k.startsWith('serie:')) datos.delete(k);
+for (const k of [...datos.keys()]) if (/^serie(-fallo)?:/.test(k)) datos.delete(k);
 const saludAntes = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0].series;
 const tokG = await alta('gemelos@example.com');
 const fijasDe = () => peticiones.filter(p => /Das UN dato oficial/.test(textoDe(p.cuerpo)));
@@ -290,9 +290,26 @@ await espera();
 const saludDespues = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0];
 const dS = { aciertos: saludDespues.series.aciertos - saludAntes.aciertos, fallos: saludDespues.series.fallos - saludAntes.fallos, guardadas: saludDespues.series.guardadas - saludAntes.guardadas };
 ok(dS.aciertos === 2 && dS.fallos === 2 && dS.guardadas === 2, '/salud cuenta aparte las consultas fijas: ' + JSON.stringify(dS) + ' (el primero falla 2 y guarda 2; el segundo acierta 2)');
+// una serie que falla se guarda 1 h aparte (serie-fallo:): dos operaciones seguidas con la serie fallando hacen UNA consulta
+for (const k of [...datos.keys()]) if (/^serie(-fallo)?:/.test(k)) datos.delete(k);
+let consultasMal = 0;
+fijasIA = () => { consultasMal++; return resp('No he encontrado el dato en la web del organismo.', { input_tokens: 3000, output_tokens: 40 }); };
+const salud0 = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0].series;
+peticiones = []; separa = GA.ia;
+const f1 = await llamar('/empezar', { metodo: 'POST', codigo: env.CODIGO, cuerpo: { comienzo: { texto: GA.texto + ' Lo repitió en la radio.' } } });
+const mal1 = consultasMal;
+const f2 = await llamar('/empezar', { metodo: 'POST', codigo: env.CODIGO, cuerpo: { comienzo: { texto: GA.texto + ' Lo repitió en la tele.' } } });
+separa = null;
+const kFallo = [...datos.entries()].filter(([k]) => k.startsWith('serie-fallo:'));
+const u2 = f2.o.fijas && f2.o.fijas[0] && f2.o.fijas[0].ultimo;
+ok(f1.st === 200 && f2.st === 200 && mal1 >= 1 && consultasMal === mal1 && u2 && u2.ok === false && u2.cache === true && !f2.o.proyecto.hechos.some(h => h.fija), `una serie que falla: la primera operación consulta (${mal1}) y la segunda no (${consultasMal - mal1}); sigue sin la cifra, «por comprobar» (${u2 && u2.motivo})`);
+ok(kFallo.length >= 1 && kFallo.every(([k, v]) => /^serie-fallo:paro-menores-25:/.test(k) && v.ttl === 3600) && ![...datos.keys()].some(k => k.startsWith('serie:')), 'el fallo se guarda 1 h en serie-fallo:<id>:<día>, y nada en serie:: ' + kFallo.map(([k]) => k).join(', '));
+await espera();
+const salud1 = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0].series;
+ok(salud1.fallidas.guardadas - salud0.fallidas.guardadas === mal1 && salud1.fallidas.consultas_evitadas - salud0.fallidas.consultas_evitadas === mal1, '/salud cuenta los fallos guardados y las consultas evitadas: ' + JSON.stringify(salud1.fallidas));
 // el peor caso: la IA busca siempre hasta agotar, Tavily falla (cada búsqueda son 2 peticiones) y Bedrock da un 503 antes de
 // cada respuesta. La operación no pasa de 45 subpeticiones externas: deja de buscar y de leer antes, y termina.
-for (const k of [...datos.keys()]) if (k.startsWith('serie:')) datos.delete(k);
+for (const k of [...datos.keys()]) if (/^serie(-fallo)?:/.test(k)) datos.delete(k);
 const buscaSiempre = { ultimo: 0 };
 fijasIA = (t, c) => c.tools ? new Response(JSON.stringify({ id: 'm', content: [{ type: 'tool_use', id: 'tf' + Math.random(), name: 'buscar_web', input: { consulta: 'INE EPA paro menores de 25' } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 40 } }), { status: 200 }) : resp(json({ valor: 23.3, periodo: '2026-T3', url: PAGINA_INE, frase: 'Tasa de paro de los menores de 25 años: 23,3 %' }), { input_tokens: 3000, output_tokens: 200 });
 let alterna = 0;

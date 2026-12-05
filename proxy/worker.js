@@ -61,6 +61,7 @@ const MAX_CUERPO_MOTOR = 1000000;  // caracteres: un proyecto grande cabe; más,
 const MAX_LECTURAS_OP = 7;         // o.lee por operación (cada una son 2 subpeticiones): el enlace, la página oficial de 2 series y 4 comprobaciones (12b)
 const MAX_LLAMADAS_OP = 8;         // llamadas a la IA por operación: separar o investigar 1 + consultas fijas 3 + arbitrajes 2 (redacta 2)
 const VIDA_SERIE = 36 * 3600;      // s: la consulta fija de una serie (clave serie:<id>:<día>) vale para todos ese día y algo más
+const VIDA_SERIE_FALLO = 3600;     // s: una consulta fija que no salió bien se guarda 1 h (serie-fallo:<id>:<día>) y no se repite en cada operación
 const MAX_LLAMADAS_CACHE = 2;      // las que puede hacer una operación servida desde la caché (solo arbitrajes de la memoria; no gastan cupo)
 const OPS_A_LA_VEZ = 2;            // operaciones con IA a la vez en todo and also (se cambia en /cfg: ops_a_la_vez)
 const VIDA_CANDADO = 240;          // s: si una operación muere sin soltar su sitio, se libera solo
@@ -1474,20 +1475,32 @@ async function operaMotor(req, env, kv, cors, c) {
   const prefijo = tipo === 'investigar' ? 'ivg:' : 'sep:';
   const claveCache = async k => prefijo + (await huella(prefijo + k + '|' + (op.modelo || 'defecto'))).slice(0, 40);
   // Las consultas fijas de las series (motor/fijas.js, 11c) van aparte: la clave serie:<id>:<día> se guarda tal cual, sin prefijo
-  // ni modelo, para que la compartan empezar, investigar, Haiku y Sonnet (la neutralidad de los gemelos); solo si salió bien,
-  // unas 36 h; y un acierto ahí no hace «de caché» la operación: el resto sí ha costado (12b).
+  // ni modelo, para que la compartan empezar, investigar, Haiku y Sonnet (la neutralidad de los gemelos): 36 h si salió bien;
+  // si no, 1 h aparte (serie-fallo:…), para no repetir la consulta en cada operación. Un acierto ahí no hace «de caché»
+  // la operación: el resto sí ha costado (12b).
   const esSerie = k => typeof k === 'string' && /^serie:[a-z0-9-]{1,60}:[0-9A-Za-z:-]{4,40}$/.test(k);
   const cache = {
     get: async k => {
       try {
-        if (esSerie(k)) { const v = await kv.get(k); salud(v ? 'serie:acierto' : 'serie:fallo'); return v ? JSON.parse(v) : null; }
+        if (esSerie(k)) {
+          const v = await kv.get(k); if (v) { salud('serie:acierto'); return JSON.parse(v); }
+          // falló hace menos de 1 h: no se vuelve a consultar; el motor sigue sin esa cifra, que queda «por comprobar»
+          const f = await kv.get('serie-fallo:' + k.slice(6)); if (f) { salud('serie:fallo_evitado'); return JSON.parse(f); }
+          salud('serie:fallo'); return null;
+        }
         const v = await kv.get(await claveCache(k)); if (v) { ctx.deCache = true; return JSON.parse(v); }
       } catch (e) {}
       return null;
     },
     put: async (k, v) => {
       try {
-        if (esSerie(k)) { if (!v || v.ok !== true) return; salud('kv:cache'); salud('serie:guardada'); await kv.put(k, JSON.stringify(v), { expirationTtl: VIDA_SERIE }); return; }
+        if (esSerie(k)) {
+          if (!v || typeof v !== 'object') return;
+          salud('kv:cache');
+          if (v.ok === true) { salud('serie:guardada'); await kv.put(k, JSON.stringify(v), { expirationTtl: VIDA_SERIE }); }
+          else { salud('serie:fallo_guardado'); await kv.put('serie-fallo:' + k.slice(6), JSON.stringify(Object.assign({}, v, { ok: false })), { expirationTtl: VIDA_SERIE_FALLO }); }
+          return;
+        }
         salud('kv:cache'); await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) });
       } catch (e) {}
     }
@@ -1534,7 +1547,7 @@ async function parteDe(dia, cfg) {
   TIPOS_OP.forEach(t => ks.push('op:' + t, 'cache:' + t));
   ERRORES_SALUD.forEach(x => ks.push('err:' + x));
   CODIGOS_BEDROCK.forEach(x => ks.push('bedrock:' + x));
-  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache', 'serie:acierto', 'serie:fallo', 'serie:guardada', 'externas:limite', 'externas:sin_busqueda', 'externas:sin_lectura');
+  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache', 'serie:acierto', 'serie:fallo', 'serie:guardada', 'serie:fallo_guardado', 'serie:fallo_evitado', 'externas:limite', 'externas:sin_busqueda', 'externas:sin_lectura');
   const extra = ['tvc:' + dia, 'e:' + dia + ':llamada', 'e:' + dia + ':desmonta', 'e:' + dia + ':desmonta_cache'];
   const vals = await cuenta(ks.map(k => ({ k: 'sd:' + dia + ':' + k })).concat(extra.map(k => ({ k }))));
   const v = {}; ks.forEach((k, i) => { v[k] = vals[i].v; });
@@ -1554,7 +1567,7 @@ async function parteDe(dia, cfg) {
   return {
     dia, operaciones, cache: { aciertos: deCache, con_ia: conIA, porcentaje: conIA + deCache ? Math.round(100 * deCache / (conIA + deCache)) : 0 },
     // las consultas fijas de las series (12b), aparte de la caché de las operaciones: un acierto aquí no hace «de caché» la operación
-    series: { aciertos: v['serie:acierto'], fallos: v['serie:fallo'], guardadas: v['serie:guardada'], porcentaje: v['serie:acierto'] + v['serie:fallo'] ? Math.round(100 * v['serie:acierto'] / (v['serie:acierto'] + v['serie:fallo'])) : 0 },
+    series: { aciertos: v['serie:acierto'], fallos: v['serie:fallo'], guardadas: v['serie:guardada'], fallidas: { guardadas: v['serie:fallo_guardado'], consultas_evitadas: v['serie:fallo_evitado'] }, porcentaje: v['serie:acierto'] + v['serie:fallo'] ? Math.round(100 * v['serie:acierto'] / (v['serie:acierto'] + v['serie:fallo'])) : 0 },
     // veces que una operación llegó al tope de subpeticiones externas: sin búsqueda, sin lectura o, la peor, sin poder llamar a la IA
     presupuesto: { sin_busqueda: v['externas:sin_busqueda'], sin_lectura: v['externas:sin_lectura'], sin_ia: v['externas:limite'] },
     errores, bedrock: { llamadas_ok: v['bedrock:ok'], fallos, reintentos: v.reintento, tokens: v.tokens, usd },
