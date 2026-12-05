@@ -437,3 +437,41 @@ Cuando estén hechos, vuelvo a pasar la lista de `marca/REVISION.md` sobre las c
 Lo que queda en rojo es de datos (C14), que es justo lo que el fundador no perdona. Por eso no se enseña antes.
 
 Recomiendo arreglar también, antes de la presentación, el 1 (el 3,314 % repetido) y el 2 (Conexiones en el móvil): los dos se ven en los primeros diez segundos de uso. Lo demás puede ir en la lista de «lo siguiente» de la fase 5.
+
+---
+
+## Tercera pasada (05-12-2026, tras la última vuelta)
+
+Revisadas las capturas rehechas de `capturas/app/` (de 15:57 a 15:58) y `capturas/vistas/` (de 15:59 a 16:00). Todas son posteriores a los cambios de `app/app.js` (15:51), `app/datos/ejemplo-euribor.json` (15:48) y `app/vistas/vistas.js` (15:54).
+
+### Los dos rojos y los dos naranjas de la segunda pasada
+- **A. Causa y efecto con «una fuente»: hecho.** Causa dice «sin confirmar» en los mismos hechos en que lo dicen la galerada y el grano (`vistas/escritorio-ejemplo-causa.png`). En `vistas.js`, la línea de Causa usa ya `estadoVer(h)`. El ejemplo del euríbor no lleva «una fuente» en ningún sitio.
+- **B. La cifra escrita de tres maneras: hecho.**
+  - Es «89–103 €» en la corrección encima del tachado, en la glosa y en la nota del corrector.
+  - En la nota va entera en una línea («89–103 € al mes, no los 300 €»), sin partirse (`app/escritorio-2-galerada.png`).
+  - A tamaño cartel, la raya ya se lee (Causa y efecto).
+- **El 3,314 % repetido: hecho.** «La media más alta del año» se junta con «Euríbor de noviembre»: el ejemplo queda en 10 hechos y 9 relaciones, y Conexiones lo dice.
+- **Conexiones en el móvil: hecho.** Va en dos columnas, con los nombres enteros a 14 px, las cifras a 26 px y cada relación con su nombre (`app/movil-5-conexiones.png`). Ya no hay puntos suspensivos.
+- **«Por dónde tirar»**, en la grabación, sale limpio: «Queda apuntado en tu diario para el 17 de diciembre.», «gasta 1».
+
+### Veredicto
+**Se enseña al fundador. No queda nada en rojo.** La app y las láminas pasan la lista de `marca/REVISION.md`:
+- sin jerga de dentro;
+- sin coletillas;
+- sin datos que se contradigan;
+- con la marca en la primera pantalla;
+- con un cartel que se puede reenviar;
+- con paneles con nivel de revista, en escritorio y en el móvil.
+
+### Lo que queda en naranja (se dice en la presentación; no impide enseñarla)
+1. **Lo que escribe el motor en `motor/opciones.js` (`opciones.hace`)** sigue diciendo «la guarda comprueba», «Ese día se mira solo este hecho» y «sin IA» (09 § 6).
+   - En la demostración no se ve, porque la app lo reescribe o la grabación ya va limpia.
+   - Saldría con IA real y con invitación.
+   - Hay que arreglarlo antes de abrir la beta, no antes de enseñarla.
+2. **Para la página de la presentación, solo capturas de `capturas/app/`.**
+   - Las de `capturas/vistas/` llevan en la barra «página de prueba de app/vistas/».
+   - `laminas/escritorio-dias-lleno.png` es el plan sintético, con sus «(prueba)».
+3. **Del arreglo 4, conviene enseñar también el caso que pasa:** un titular que niega el 4 % y se publica. Es la mejor prueba de que la revisión entiende un desmentido.
+4. **Siguen pendientes del fundador:**
+   - «separado con ERA», el nombre y la unidad «proyecto» (04 § 13 y 05 § 4.1);
+   - el mapa de calles, que es de tecnología (10 § 7).

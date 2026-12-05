@@ -477,3 +477,11 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Fallo del motor arreglado por la principal:** `separar.tipoFuente` daba por «oficial» una web cuyo dominio sale en el texto (euribor.com.es en un mensaje sobre el euríbor). Ahora solo valen como propias las de la tabla `PROPIAS`. Las pruebas siguen pasando.
   - **Pendiente:** pasar el ejemplo del euríbor por `E.aNucleo2` (ver `herramientas/laminas/euribor-nucleo2.mjs`) y, mañana, comprobarlo con IA real en el banco.
   - **Siguiente:** la última comprobación de `marca` y, mañana después de las 00:00 UTC, la IA real (`--verdad`) y el 13.
+- 2026-12-05 18:50 · cuenta principal · **Tercera pasada de `marca`: «se enseña».** No queda nada en rojo.
+  - El naranja que señala, «la guarda comprueba» y «sin IA» en `motor/opciones.js`, ya lo quitó la principal a las 18:15: `grep` no encuentra nada.
+  - Para la presentación, solo capturas de `capturas/app/`.
+  - **Fase 4 cerrada, salvo la IA real.** Mañana, después de las 00:00 UTC:
+    1. el banco completo con `--verdad`: los gemelos, el partido, el coste de las series fijas, y decidir entre Haiku y Sonnet;
+    2. el 13 (recorridos), con el euríbor del ejemplo pasado por `aNucleo2`;
+    3. recoger el 14 y el 15 de la secundaria;
+    4. la fase 5: `00-PRESENTACION.md`, el artifact y el PR.
