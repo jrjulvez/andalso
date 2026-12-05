@@ -76,8 +76,8 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | **Terminado** (13:42 UTC) **e integrado en 05** (principal). Falta que `negocio` ordene la hoja de ruta con números: se hará con los costes medidos del motor (11) |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **Terminado, revisado e integrado con el 07** (principal): datos comprobados con búsqueda a 05-12 |
-| 3 | El motor con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, `relacionar.propone` y `entre`, `componer.redacta`, cambios en `separar` y `memoria`, y el banco con IA real | `general-purpose` | `motor/`, pruebas, `docs/banco/` y `11-MOTOR.md` | `11-motor.md` | **En curso** (principal, desde las 13:45 UTC). Antes, la secundaria hizo `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
-| 3 | El motor en el intermediario: la ruta `/empezar` y las demás operaciones para las cuentas, la caché por huella y los cupos por operación | `tecnologia` | `proxy/worker.js` y sus pruebas locales | `12-intermediario.md`, por escribir cuando el 11 tenga `empezar.js` | Pendiente (principal) |
+| 3 | El motor con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, `relacionar.propone` y `entre`, `componer.redacta`, cambios en `separar` y `memoria`, y el banco con IA real | `general-purpose` | `motor/`, pruebas, `docs/banco/` y `11-MOTOR.md` | `11-motor.md` y `11b-motor-calidad.md` | **Primera vuelta terminada** (14:20 UTC; 9 de 9 pruebas sin IA; banco con 45 llamadas y 1,25 USD). **Segunda vuelta en curso** (principal, desde las 14:25 UTC): cifras verificadas en su fuente, series oficiales fijas, opciones con voz de editor, neutralidad de los gemelos. Antes, la secundaria hizo `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
+| 3 | El motor en el intermediario: la ruta `/empezar` y las demás operaciones para las cuentas, la caché por huella y los cupos por operación | `tecnologia` | `proxy/worker.js` y sus pruebas locales | `12-intermediario.md` | **En curso** (principal, desde las 14:25 UTC): reintentos ante el 503 de Bedrock, rutas del motor, caché, cupos por operación y parte de salud |
 | 3 | Los seis recorridos con IA real: los datos de la demostración | `general-purpose` | `app/datos/recorridos/` | `13-recorridos.md`, por escribir cuando acabe el 11 | Pendiente (principal) |
 | 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | **En curso (cuenta secundaria, desde las 10:15):** puntos #2, #3 y #4. Se publica al fusionar a `main`, con el PR final o antes si el fundador lo pide |
 | 3 | La app del núcleo: una sola puerta, la galerada, las opciones, el proyecto, las vistas, el relato, compartir y estudiar | `disenador-web` | `app/` y `09-APP.md` | `09-app.md` | **En curso** (secundaria, desde las 13:40 UTC) |
@@ -292,6 +292,23 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - `negocio` ordena la hoja de ruta con los costes medidos;
     - la maqueta de la Sala;
     - después, los encargos 12 y 13.
+- 2026-12-05 14:23 · cuenta principal · **Primera vuelta del motor (11) terminada y revisada.**
+  - **Funciona y pasa sus 9 pruebas sin IA,** pero el banco con IA real (45 llamadas, 1,25 USD) sacó tres fallos graves:
+    - Haiku dio por confirmado un euríbor de noviembre del 3,347 %, que no está en ninguna fuente (el oficial es el 3,314 %);
+    - los dos casos políticos gemelos dieron cifras de paro juvenil distintas;
+    - las opciones suenan a plantilla («De X a Y, en el tiempo», «1 de enero: …»).
+  - **15 de 34 casos fallaron por un 503 de Bedrock** con solo dos peticiones a la vez.
+  - **El contrato se endurece** (§ 2.2): `verificada` (una cifra solo es confirmada si se ve en su fuente, con `o.lee`) y las series oficiales fijas (`motor/series.js`).
+  - **Lanzados en paralelo:**
+    - la segunda vuelta del motor (`11b-motor-calidad.md`), con un máximo de 10 llamadas hoy;
+    - el intermediario (`12-intermediario.md`), con los reintentos y la cuota de Bedrock que tiene que pedir el fundador a AWS.
+  - **Cupo de hoy:** quedan unas 12 llamadas (el creativo usó 3 y el motor 45). **Mañana, después de las 00:00 UTC:** la medida completa con verdad conocida (`--verdad`) y, después, el encargo 13 (los recorridos).
+  - **Para la secundaria:** las opciones de la app tienen que usar `opciones[].texto` tal cual. La voz de las opciones está cambiando en el 11b.
+- 2026-12-05 14:25 · cuenta principal · **Regla nueva, por un aviso del fundador.** La secundaria pasó horas esperando a la principal y gastando tokens. A partir de ahora:
+  - **Nunca se espera a la otra cuenta:** ni con sondeos, ni con pausas, ni releyendo el repositorio en bucle.
+  - **Si tu bloque depende de algo que no está hecho,** sube lo que tengas, apunta aquí qué queda y **cierra turno**.
+  - **Si la principal está activa** (commits de menos de una hora), la secundaria no abre turno salvo que el Registro le asigne un bloque concreto.
+  - **La principal se queda también con la app (09) y las láminas (10).** De la secundaria solo ha llegado la línea de estado de `10-LAMINAS.md`. Si la secundaria tiene trabajo sin subir, que lo suba tal cual y cierre turno; la principal lo retoma desde ahí.
 - 2026-12-05 14:30 · cuenta secundaria · **Cierra turno, por orden del fundador.** Los dos agentes de la fase 3 se pararon a las 13:50 UTC aproximadamente, al quedarse esta cuenta sin cuota. Lo que habían escrito está subido tal cual, a medias y sin revisar:
   - **App (`09-app.md`, `disenador-web`):** lo que haya en `app/index.html`, `app/app.js`, `app/estilo.css` y `app/cliente.js`. Según su último aviso, tenía un `reconoce` provisional en el cliente (33 de 34 casos del banco; el que falla sale como duda) y estaba con la hoja de estilo. Falta casi todo: pantallas, pruebas (`herramientas/pruebas/app.js`), capturas e informe (`09-APP.md`).
   - **Láminas (`10-laminas.md`, `paneles`):** apenas empezado. `10-LAMINAS.md` dice «en curso». Faltan `motor/laminas.js`, `motor/diario.js`, `vistas.huecos`, `app/laminas/`, los ejemplos `nucleo: 2` (euríbor, campo y días), las pruebas y las capturas.

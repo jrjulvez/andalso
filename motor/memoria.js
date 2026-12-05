@@ -38,7 +38,7 @@ B (nuevo, ${b.cuando ? b.cuando.slice(0, 10) : 'hoy'}): «${b.enunciado}»
     o = o || {}; const informe = { nuevos: [], unidos: [], actualiza: [], disputa: [], arbitrajes: 0 };
     const ahora = new Date().toISOString(), eid = sep.entrada && sep.entrada.id;
     informe.mapa = [];
-    mem.hechos = mem.hechos || []; mem.entradas = mem.entradas || []; if (!(mem.n >= 0)) mem.n = mem.hechos.reduce((x, h) => Math.max(x, +(String(h.id).match(/^H(\d+)$/) || [0, 0])[1]), 0);
+    mem.hechos = mem.hechos || []; mem.entradas = mem.entradas || []; mem.n = mem.hechos.reduce((x, h) => Math.max(x, +(String(h.id).match(/^H(\d+)$/) || [0, 0])[1]), mem.n >= 0 ? mem.n : 0); // nunca repite un id, aunque falte «n»
     // con o.completa se guarda la entrada entera (con sus afirmaciones); si no, un resumen, como antes. Al investigar (o.hilo) no hay entrada
     if (!o.hilo) mem.entradas.push(o.completa
       ? Object.assign({ cuando: ahora }, sep.entrada, { id: eid, tipo: (sep.entrada && sep.entrada.tipo) || sep.tipo, puerta: sep.puerta || (sep.entrada && sep.entrada.puerta) || 'separar', original: sep.original || '', lectura: sep.lectura || '', de_que_va: sep.de_que_va || '', estado: sep.estado || null, afirmaciones: (sep.afirmaciones || []).map(a => Object.assign({}, a)), premisa: sep.premisa || null, coste: sep.coste || null })

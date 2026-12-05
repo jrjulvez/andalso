@@ -85,6 +85,7 @@ Hecho {
   vence: 'AAAA-MM-DD' | '',              // NUEVO: el día que hay que volver a mirarlo (el BCE, el IPC definitivo)
   cambia: bool,                          // NUEVO: es de lo que cambia (plantillas, fichajes, horarios, precios, carteleras)
   comprobado: ISO | '',                  // NUEVO: la última vez que se buscó
+  verificada: true | false | null,       // NUEVO (05-12, tras el banco): la cifra se ha visto en el texto de su fuente (con o.lee); null = no se pudo leer
   huella,                                // NUEVO: firma del enunciado normalizado y su cifra; reconoce el mismo hecho en otro proyecto
   piezas: [idPieza],                     // NUEVO: de qué piezas habla
   fuentes: [Fuente],
@@ -97,7 +98,15 @@ Hecho {
 
 **`corto`** lo piden marca y las vistas. `app/vistas/vistas.js` ya lo usa si existe y, si no, corta el arranque del enunciado. Lo escribe la IA en la misma llamada que el hecho, sin coste aparte.
 
-**El estado sale de las fuentes**, como hoy: confirmado (un organismo oficial o dos medios de referencia distintos, contados por dominio), una fuente o fuentes menores; la memoria añade *en disputa* y *superado*. **Lo pendiente no es un estado, es una fecha:** un hecho con `vence` en el futuro se enseña como pendiente («Fechas que esperan», nombre del 07) y ese día se vuelve a mirar, solo ese hecho.
+**El estado sale de las fuentes**, como hoy: confirmado (un organismo oficial o dos medios de referencia distintos, contados por dominio), una fuente o fuentes menores; la memoria añade *en disputa* y *superado*.
+
+**Una cifra solo se da por confirmada si se ha visto en su fuente** (añadido el 05-12, tras el banco). En el banco con IA real, Haiku dio por confirmado un euríbor de noviembre del 3,347 % que no está en ninguna fuente: el dato oficial es el 3,314 % (nota del Banco de España del 01-12-2026). Así funciona la comprobación:
+- el motor lee con `o.lee(url)` hasta dos de las fuentes que cita y busca la cifra, normalizada (3,314 = 3.314);
+- si no aparece en ninguna, `verificada: false` y el hecho no puede estar *confirmado*: baja a *una fuente* o a *fuentes menores*, según sus fuentes;
+- si no se pudo leer ninguna, `verificada: null`;
+- el **dato bueno** de una galerada (`corrige`) solo se enseña como confirmado con `verificada: true`; si no, la nota del corrector dice que está por comprobar.
+
+**Los indicadores oficiales tienen su serie fija** (`motor/series.js`): el euríbor a un año (media mensual, del Banco de España), el IPC (del INE, adelantado y definitivo), el paro de la EPA (del INE, total y de menores de 25), la revalorización de las pensiones (de la Seguridad Social), el SMI (del BOE)… Si el texto habla de uno de ellos, el motor usa esa serie, dice su periodo y cita al organismo. Así el mismo dato sale igual, lo diga quien lo diga: es la neutralidad, comprobada con los casos gemelos del banco. **Lo pendiente no es un estado, es una fecha:** un hecho con `vence` en el futuro se enseña como pendiente («Fechas que esperan», nombre del 07) y ese día se vuelve a mirar, solo ese hecho.
 
 ### 2.3 Voz, Paja, Relacion, Hilo y Nota
 
