@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F0ECE3">
+<title>and also · La sala: las Cortes de Cádiz</title>
+<link rel="icon" href="../../../marca/aplicaciones/favicon-32.png">
+<style>
+/* ==========================================================================
+   and also · maqueta de idea: «La sala»
+   docs/presentacion/07-FUNCIONALIDADES-Y-ROADMAP.md, § 4.5 (idea 11) y
+   docs/presentacion/05-PRODUCTO.md, § 2.5 (recorrido 5).
+   Un tema de estudio que se recorre como un museo, sala a sala.
+   Aspecto: «Corregida y aumentada» (04-ASPECTO.md). La sala va en el pliego
+   oscuro; la tinta es del mundo; el verde, solo tuyo. No llama a la IA.
+   ========================================================================== */
+@font-face{font-family:'Gloock';src:url(../../../fonts/gloock.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(../../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:'Spline Sans Mono';src:url(../../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:block}
+
+:root{
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--filete-2:#E3DDD2;
+  --verde:#1F4D3A;--verde-osc:#163A2B;--sobre-verde:#F5F1E8;
+  --sala:#161512;--sala-2:#1F1D19;--sala-tinta:#EEE9DF;--sala-gris:#A39C90;--sala-filete:#36322C;--verde-claro:#7FB89A;
+  --tit:'Gloock',Georgia,serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,Menlo,monospace;--ui:'Instrument Sans',system-ui,sans-serif;
+  --e5:24px;--e6:32px;--e7:48px;--e8:64px;--e9:96px;
+  --lado:clamp(16px,3.6vw,52px);--medianil:24px;--barra:56px;--plano:104px;
+  --m-g:2px
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-variant-numeric:lining-nums;overflow-x:hidden}
+a{color:inherit}
+p,h1,h2,h3,ol,ul,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+code{font:400 .92em var(--dato)}
+::selection{background:#D7E3D9}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.pliego :focus-visible{outline-color:var(--verde-claro)}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ret{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:0 var(--lado);max-width:1600px;margin:0 auto}
+.nw{white-space:nowrap}
+
+/* ---------- barra ---------- */
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;white-space:nowrap;font-synthesis:none}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 var(--leer);font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+.barra{position:sticky;top:0;z-index:40;height:var(--barra);display:flex;align-items:center;gap:30px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.barra nav{display:flex;gap:24px;font:500 14.5px/1 var(--ui);color:var(--tinta-2)}
+.barra nav a{text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}
+.barra nav a.on{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
+.barra .sp{flex:1}
+.cupo{display:inline-flex;align-items:center;gap:10px;font:400 12.5px/1 var(--dato);color:var(--gris)}
+.cupo .rayas{display:inline-flex;gap:3px}
+.cupo .rayas i{display:block;width:2px;height:13px;background:var(--verde)}
+.cupo .rayas i.gastada{background:var(--filete)}
+.barra .cuenta{font:500 14.5px var(--ui);color:var(--tinta-2);text-decoration:none}
+
+.intro-maqueta{font:400 12.5px/1.5 var(--dato);color:var(--gris);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--filete-2)}
+.intro-maqueta span{grid-column:span 6}
+.intro-maqueta b{color:var(--tinta);font-weight:600}
+
+/* ---------- comunes ---------- */
+.kick{font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.kick b{font-weight:600;color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 20px;background:var(--verde);color:var(--sobre-verde);border-radius:2px;font:600 15px/1.1 var(--ui);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--verde-osc)}
+.btn svg{width:16px;height:12px}
+.acc{display:inline-flex;align-items:center;gap:7px;font:600 14px/1.3 var(--ui);color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:1px;white-space:nowrap}
+.acc:hover{color:var(--verde);border-color:var(--verde)}
+.pal{display:inline-flex;align-items:flex-end;gap:3px;height:15px;vertical-align:-2px;margin-right:2px}
+.pal i{display:block;width:2px;background:var(--sala-tinta)}
+.pal .p-oficial{height:15px;width:3px}
+.pal .p-referencia{height:10px}
+.pal .p-otra{height:5px;background:var(--sala-gris)}
+
+/* ---------- cabecera en papel ---------- */
+.cab{padding-top:var(--e8);padding-bottom:var(--e7);align-items:end}
+.cab .kick{grid-column:1/-1;margin-bottom:14px}
+.cab h1{grid-column:1/9;font:400 clamp(56px,6.6vw,100px)/.92 var(--tit);letter-spacing:-.03em}
+.cab .dek{grid-column:1/8;margin-top:26px;font:400 22px/1.45 var(--leer);color:var(--tinta-2);max-width:30em}
+.cab .visita{grid-column:9/-1;grid-row:2/4;align-self:end;border-top:1px solid var(--tinta);padding-top:6px}
+.cab .visita li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--filete-2);font:400 16px/1.3 var(--leer)}
+.cab .visita li b{font:400 12.5px/1.3 var(--dato);color:var(--tinta);font-weight:600;white-space:nowrap}
+.cab .visita li.tuyas{color:var(--verde)}
+.cab .visita li.tuyas b{color:var(--verde)}
+.cab .empezar{grid-column:1/-1;margin-top:30px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+
+/* ==========================================================================
+   EL PLIEGO OSCURO: la sala
+   ========================================================================== */
+.pliego{background:var(--sala);color:var(--sala-tinta);padding-bottom:var(--e9);touch-action:pan-y}
+
+/* el plano del recorrido: siempre a la vista */
+.plano{position:sticky;top:var(--barra);z-index:30;background:var(--sala);border-bottom:1px solid var(--sala-filete)}
+.plano>.ret{align-items:center;min-height:var(--plano)}
+.plano .rot{grid-column:1/3;font:400 12.5px/1.45 var(--dato);color:var(--sala-gris)}
+.plano .rot b{display:block;color:var(--sala-tinta);font-weight:600}
+.salas{grid-column:3/-1;display:flex;align-items:stretch;height:74px;position:relative;padding-left:14px}
+.salas::before{content:"entrada";position:absolute;left:0;top:50%;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:right center;font:400 10.5px/1 var(--dato);color:var(--sala-gris);letter-spacing:.02em;margin-left:6px}
+.sb{position:relative;flex:var(--peso,4) 1 0;min-width:148px;margin-left:-1px;border:1px solid var(--sala-gris);text-align:left;padding:9px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;transition:flex-grow .24s ease,background-color .18s linear}
+.sb:first-child{margin-left:0}
+/* las puertas: un hueco en la pared que comparten dos salas */
+.sb::after{content:"";position:absolute;right:-2px;top:50%;width:3px;height:26px;transform:translateY(-50%);background:var(--sala);z-index:2}
+.sb:last-child::after{display:none}
+.sb:first-child::before{content:"";position:absolute;left:-2px;top:50%;width:3px;height:26px;transform:translateY(-50%);background:var(--sala);z-index:2}
+.sb .n{display:flex;align-items:baseline;gap:8px;font:400 15.5px/1.15 var(--leer);color:var(--sala-gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .n b{font:400 21px/1 var(--tit);color:var(--sala-gris);flex:none}
+.sb .c{font:400 11.5px/1.2 var(--dato);color:var(--sala-gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb.vista .n,.sb.vista .n b{color:var(--sala-tinta)}
+.sb[aria-current="true"]{background:var(--sala-2);border-color:var(--sala-tinta);z-index:1;box-shadow:inset 0 -3px 0 var(--sala-tinta)}
+.sb[aria-current="true"] .n,.sb[aria-current="true"] .n b,.sb[aria-current="true"] .c{color:var(--sala-tinta)}
+.sb.tuya{border-color:var(--verde-claro)}
+.sb.tuya .n,.sb.tuya .n b{color:var(--verde-claro)}
+.sb.tuya[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--verde-claro)}
+.sb:hover{background:var(--sala-2)}
+.sb.diana{background:#2A2721;border-color:var(--sala-tinta)}
+.sb.llega{background:#26302A}
+.ayuda{grid-column:3/-1;display:flex;gap:18px;align-items:baseline;padding:16px 0 0 14px;font:400 15px/1.4 var(--leer);color:var(--sala-gris)}
+.ayuda button{font:600 13.5px var(--ui);color:var(--sala-tinta);border-bottom:1px solid var(--sala-gris)}
+.ayuda .tactil{display:none}
+
+/* el cuerpo de la sala */
+.cuerpo{outline:none}
+.sala-cab{padding-top:var(--e7)}
+.sala-cab .kick{grid-column:1/-1;color:var(--sala-gris);margin-bottom:12px}
+.sala-cab .kick b{color:var(--sala-tinta)}
+.sala-cab h2{grid-column:1/9;font:400 clamp(44px,4.6vw,68px)/.95 var(--tit);letter-spacing:-.025em;outline:none}
+.sala-cab .ent{grid-column:1/8;margin-top:20px;font:400 22px/1.45 var(--leer);color:var(--sala-gris);max-width:30em}
+.tuya-sala .sala-cab h2{color:var(--verde-claro)}
+
+/* la pieza grande y su cartela */
+.grande{margin-top:var(--e8);padding-top:22px;border-top:1px solid var(--sala-tinta);align-items:start}
+.grande .obj{grid-column:1/8}
+.grande .obj .sobre{font:400 12.5px/1.4 var(--dato);color:var(--sala-gris);margin-bottom:10px}
+.grande .obj .gr{font:400 clamp(104px,13vw,200px)/.84 var(--tit);letter-spacing:-.035em;color:var(--sala-tinta);white-space:nowrap}
+.grande .obj .gr.lugar{font-size:clamp(78px,8.6vw,138px);line-height:.9;white-space:normal}
+.grande .obj .gr.doc{font:italic 400 clamp(44px,4.6vw,70px)/1.06 var(--leer);letter-spacing:-.01em;white-space:normal;max-width:15em}
+.grande .obj .gr .u{font:400 15px/1 var(--dato);letter-spacing:0;color:var(--sala-gris);margin-left:.5em;vertical-align:.3em}
+.cartela{grid-column:9/-1;border-top:2px solid var(--sala-tinta);padding-top:12px;margin-top:6px}
+.cartela h3{font:600 20px/1.25 var(--leer);color:var(--sala-tinta)}
+.cartela .f{font:600 12.5px/1.4 var(--dato);color:var(--sala-tinta);margin-top:4px}
+.cartela p.t{font:400 18px/1.5 var(--leer);color:var(--sala-tinta);margin-top:12px}
+.cartela .matiz{font:400 16px/1.45 var(--leer);color:var(--sala-gris);margin-top:10px}
+.est-l{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:12px;font:400 12.5px/1.45 var(--dato);color:var(--sala-gris)}
+.est-l .e{font-weight:600;color:var(--sala-tinta);white-space:nowrap}
+.est-l .e.gris{color:var(--sala-gris)}
+.cartela .fu{margin-top:10px;font:400 12px/1.55 var(--dato);color:var(--sala-gris)}
+.cartela .fu a{color:var(--sala-gris);text-decoration-color:var(--sala-filete);text-underline-offset:3px}
+.cartela .fu a:hover{color:var(--sala-tinta)}
+
+/* las tres vigencias: el tiempo de la sala 5 */
+.vig{grid-column:1/-1;position:relative;height:150px;margin-top:44px}
+.vig .eje{position:absolute;left:0;right:0;top:40px;border-top:1px solid var(--sala-filete)}
+.vig .tr{position:absolute;top:34px;height:13px;background:var(--sala-tinta)}
+.vig .tr.disp{background:none;border:1px dashed var(--sala-tinta);border-right:0}
+.vig .et{position:absolute;top:8px;font:600 12px/1.2 var(--dato);color:var(--sala-tinta);white-space:nowrap}
+.vig .et.fin{transform:translateX(-100%)}
+.vig .an{position:absolute;top:58px;font:400 11px/1 var(--dato);color:var(--sala-gris);transform:translateX(-50%)}
+.vig .an::before{content:"";position:absolute;left:50%;top:-12px;height:6px;border-left:1px solid var(--sala-gris)}
+.vig .hueco{position:absolute;top:90px;text-align:center;font:400 12px/1.35 var(--dato);color:var(--sala-gris);transform:translateX(-50%);white-space:nowrap}
+.vig .leyenda{position:absolute;left:0;bottom:0;font:400 11.5px/1.3 var(--dato);color:var(--sala-gris)}
+.vig .leyenda i{display:inline-block;width:22px;height:9px;border:1px dashed var(--sala-tinta);vertical-align:-1px;margin-right:6px}
+
+/* lo que hay en la sala */
+.piezas{margin-top:var(--e8)}
+.piezas>header{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--sala-tinta);padding-bottom:12px}
+.piezas>header h3{font:400 34px/1 var(--tit);letter-spacing:-.01em}
+.piezas>header span{font:400 12.5px var(--dato);color:var(--sala-gris)}
+.lista{grid-column:1/-1}
+.pz{display:grid;grid-template-columns:150px minmax(0,1fr) 210px 150px;column-gap:var(--medianil);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--sala-filete);position:relative}
+.pz.raton{cursor:grab}
+.pz .fe{font:600 12.5px/1.45 var(--dato);color:var(--sala-tinta)}
+.pz .tx h4{margin:0;font:600 18px/1.3 var(--leer);color:var(--sala-tinta)}
+.pz .tx p{font:400 17px/1.5 var(--leer);color:var(--sala-tinta);margin-top:3px;max-width:40em}
+.pz .tx .matiz{color:var(--sala-gris);font-size:16px}
+.pz .es .ver{font:400 12.5px/1.45 var(--dato);color:var(--sala-gris);text-decoration:underline;text-decoration-color:var(--sala-filete);text-underline-offset:3px;padding:2px 0}
+.pz .es .ver:hover{color:var(--sala-tinta);text-decoration-color:var(--sala-gris)}
+.pz .tx .fu{display:none;margin-top:8px;font:400 12px/1.6 var(--dato);color:var(--sala-gris)}
+.pz .tx .fu a{color:var(--sala-gris);text-underline-offset:3px;text-decoration-color:var(--sala-filete)}
+.pz.abierta .tx .fu{display:block}
+.pz .es{font:400 12.5px/1.45 var(--dato);color:var(--sala-gris)}
+.pz .es .e{display:block;font-weight:600;color:var(--sala-tinta)}
+.pz .es .e.gris{color:var(--sala-gris)}
+.pz .ac{justify-self:end;text-align:right}
+.pz .ac .llevar-b{font:500 13.5px var(--ui);color:var(--sala-gris);border-bottom:1px solid var(--sala-filete);white-space:nowrap;padding:4px 0}
+.pz .ac .llevar-b:hover,.pz .ac .llevar-b[aria-expanded="true"]{color:var(--sala-tinta);border-color:var(--sala-tinta)}
+.pz.sinc .tx h4,.pz.sinc .tx p{color:var(--sala-gris)}
+.pz.sinc .tx h4{text-decoration:underline dotted var(--sala-gris);text-underline-offset:4px}
+/* la propuesta: una pieza fuera de su época */
+.fuera{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font:400 16px/1.4 var(--leer);color:var(--sala-gris)}
+.fuera button{font:600 13.5px var(--ui);color:var(--sala-tinta);border-bottom:1px solid var(--sala-tinta);padding:3px 0}
+/* el menú para llevar una pieza */
+.llevar{grid-column:2/-1;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;padding:10px 0 2px;border-top:1px dashed var(--sala-filete)}
+.llevar>span{font:400 12.5px var(--dato);color:var(--sala-gris);margin-right:4px}
+.llevar button{font:400 16px/1.3 var(--leer);color:var(--sala-tinta);border-bottom:1px solid var(--sala-gris);padding:6px 0}
+.llevar button b{font:400 15px var(--tit);margin-right:5px}
+.llevar button:hover{border-color:var(--sala-tinta)}
+.llevar button.tuya{color:var(--verde-claro);border-color:var(--verde-claro)}
+.llevar .cerrar{font:500 13px var(--ui);color:var(--sala-gris);border-bottom:0}
+.hecho-aviso{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--sala-filete);font:400 16px/1.4 var(--leer);color:var(--sala-tinta)}
+.hecho-aviso button{font:600 13.5px var(--ui);border-bottom:1px solid var(--sala-gris)}
+.vacia{padding:20px 0 0;font:400 18px/1.5 var(--leer);color:var(--sala-gris)}
+.otras li{padding:12px 0 12px 18px;position:relative;border-bottom:1px solid var(--sala-filete)}
+.otras li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--verde-claro)}
+.otras a{display:block;font:400 12.5px var(--dato);color:var(--verde-claro);text-decoration:none;margin-bottom:3px}
+.otras a:hover{text-decoration:underline}
+.otras p{font:400 18px/1.45 var(--leer);color:var(--sala-tinta)}
+
+/* lo dicho */
+.dicho{margin-top:var(--e7)}
+.dicho blockquote{grid-column:2/10;font:italic 400 clamp(26px,2.6vw,36px)/1.3 var(--leer);color:var(--sala-tinta)}
+.dicho .esq{display:inline-block;width:.32em;height:.42em;border:0 solid var(--sala-tinta);border-top-width:var(--m-g);vertical-align:.55em}
+.dicho .esq.a{border-left-width:var(--m-g);margin-right:.08em}
+.dicho .esq.c{border-right-width:var(--m-g);margin-left:.08em}
+.dicho .quien{grid-column:2/10;margin-top:12px;font:400 12.5px/1.5 var(--dato);color:var(--sala-gris)}
+.dicho .quien b{color:var(--sala-tinta);font-weight:600}
+
+/* lo que no se sabe y la sala a medias */
+.nose{margin-top:var(--e7)}
+.nose .in{grid-column:1/9;border-top:1px solid var(--sala-filete);padding-top:16px}
+.nose h3{font:400 26px/1.1 var(--tit);color:var(--sala-tinta)}
+.nose p{font:400 18px/1.5 var(--leer);color:var(--sala-gris);margin-top:8px;max-width:40em}
+.nose .acciones{margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nose .acciones .btn{background:var(--sala-tinta);color:var(--sala)}
+.nose .acciones .btn:hover{background:#fff}
+.nose .acciones .nota-maq{font:400 15px/1.4 var(--leer);color:var(--sala-gris)}
+
+/* tus notas: lo tuyo, en verde claro dentro de la sala */
+.notas{margin-top:var(--e7)}
+.notas .in{grid-column:1/9;border-top:1px solid var(--sala-filete);padding-top:16px}
+.notas h3{font:400 26px/1.1 var(--tit);color:var(--verde-claro)}
+.nota{position:relative;padding:12px 0 12px 18px;margin-top:10px}
+.nota::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--verde-claro);transform-origin:top}
+.nota.nueva::before{animation:raya .18s ease-out}
+@keyframes raya{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.nota p{font:400 19px/1.5 var(--leer);color:var(--sala-tinta)}
+.nota .m{margin-top:4px;font:400 12px var(--dato);color:var(--verde-claro);display:flex;gap:14px;align-items:baseline}
+.nota .m button{font:500 13px var(--ui);color:var(--sala-gris);border-bottom:1px solid var(--sala-filete)}
+.escribe{margin-top:16px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.escribe label{flex:1 1 320px;display:block}
+.escribe label span{display:block;font:400 12.5px var(--dato);color:var(--sala-gris);margin-bottom:6px}
+.escribe textarea{width:100%;min-height:52px;resize:vertical;background:transparent;border:0;border-bottom:2px solid var(--verde-claro);color:var(--sala-tinta);font:400 19px/1.45 var(--leer);padding:6px 0;outline:none}
+.escribe textarea::placeholder{color:#8C857A}
+.escribe textarea:focus{background:#1C201D}
+.escribe .btn{background:var(--verde-claro);color:var(--sala)}
+.escribe .btn:hover{background:#97C9AE}
+
+/* de sala en sala */
+.paso{margin-top:var(--e8);border-top:1px solid var(--sala-tinta)}
+.paso .ret{padding-top:18px;align-items:start}
+.paso a{display:block;text-decoration:none;padding:6px 0}
+.paso .ant{grid-column:1/6}
+.paso .sig{grid-column:8/-1;text-align:right}
+.paso small{display:flex;gap:8px;align-items:center;font:400 12.5px var(--dato);color:var(--sala-gris)}
+.paso .sig small{justify-content:flex-end}
+.paso small svg{width:16px;height:10px}
+.paso strong{display:block;font:400 clamp(30px,3vw,44px)/1.05 var(--tit);letter-spacing:-.01em;color:var(--sala-tinta);margin-top:6px}
+.paso a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.paso .sig.tuya strong{color:var(--verde-claro)}
+.paso .fin{grid-column:1/-1;margin-top:20px;font:400 12.5px var(--dato);color:var(--sala-gris)}
+
+.fantasma{position:fixed;z-index:60;pointer-events:none;background:var(--sala-tinta);color:var(--sala);font:600 14px/1.2 var(--leer);padding:8px 12px;max-width:260px;transform:translate(14px,10px)}
+body.arrastra,body.arrastra *{cursor:grabbing!important;user-select:none}
+
+/* ---------- colofón ---------- */
+.colofon{padding-top:var(--e7);padding-bottom:var(--e9)}
+.colofon h2{grid-column:1/4;font:400 34px/1.02 var(--tit);letter-spacing:-.01em}
+.colofon .fuentes{grid-column:4/-1;font:400 12.5px/1.7 var(--dato);color:var(--gris)}
+.colofon .fuentes li{padding:6px 0;border-bottom:1px solid var(--filete-2)}
+.colofon .fuentes li b{color:var(--tinta);font-weight:600}
+.colofon .fuentes a{color:var(--tinta-2);text-underline-offset:3px;text-decoration-color:var(--filete)}
+.colofon .pie{grid-column:4/-1;margin-top:22px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;font:400 16px/1.5 var(--leer);color:var(--gris)}
+
+/* ---------- movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ==========================================================================
+   MÓVIL (390): una columna; el plano, una tira de seis salas
+   ========================================================================== */
+@media (max-width:760px){
+  :root{--barra:52px;--lado:16px;--plano:60px}
+  .ret{display:block}
+  .barra{gap:16px;padding:0 16px}
+  .barra nav{gap:16px;font-size:14px}
+  .barra nav .esc,.barra .cuenta,.cupo .txt{display:none}
+  .logo{font-size:24px}
+  .intro-maqueta span{display:block;margin-bottom:4px}
+  .cab{padding-top:30px;padding-bottom:30px}
+  .cab h1{font-size:46px;line-height:.95}
+  .cab .dek{font-size:19px;margin-top:16px}
+  .cab .visita{margin-top:24px}
+  .cab .empezar{margin-top:22px}
+  .plano .ret{display:flex;align-items:center;padding:8px 16px}
+  .plano .rot{display:none}
+  .salas{height:44px;flex:1;padding-left:0}
+  .salas::before{display:none}
+  .sb{min-width:0;padding:4px 0;align-items:center;justify-content:center;flex-grow:1!important}
+  .sb .n{justify-content:center}
+  .sb .n span,.sb .c{display:none}
+  .sb .n b{font-size:20px}
+  .sb::after,.sb:first-child::before{height:16px}
+  .ayuda{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0 0;font-size:16px}
+  .ayuda .raton{display:none}
+  .ayuda .tactil{display:inline}
+  .sala-cab{padding-top:34px}
+  .sala-cab h2{font-size:42px}
+  .sala-cab .ent{font-size:19px;margin-top:14px}
+  .grande{margin-top:34px;padding-top:16px}
+  .grande .obj .gr{font-size:104px}
+  .grande .obj .gr.lugar{font-size:64px}
+  .grande .obj .gr.doc{font-size:36px}
+  .cartela{margin-top:26px}
+  .vig{height:170px;margin-top:30px}
+  .vig .hueco{top:62px;font-size:11px;white-space:normal;width:84px}
+  .vig{height:136px}
+  .vig .an{display:none}
+  .piezas{margin-top:44px}
+  .piezas>header h3{font-size:28px}
+  .pz{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:16px 0}
+  .pz .fe{grid-column:1/2;grid-row:1}
+  .pz .es{grid-column:1/-1;grid-row:3}
+  .pz .es .e{display:inline;margin-right:8px}
+  .pz .tx{grid-column:1/-1;grid-row:2}
+  .pz .ac{grid-column:2/3;grid-row:1}
+  .pz .ac .llevar-b{display:inline-block;padding:14px 0;margin:-14px 0}
+  .pz .es .ver,.nota .m button,.fuera button,.ayuda button{display:inline-block;padding:14px 0;margin:-14px 0}
+  .fuera{row-gap:14px}
+  .pz .ac .llevar-b,.fuera button,.nota .m button,.ayuda button{border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  .pz .ac .llevar-b,.nota .m button{text-decoration-color:var(--sala-filete)}
+  .fuera button,.ayuda button{text-decoration-color:var(--sala-gris)}
+  .fuera,.llevar{grid-column:1/-1}
+  .llevar button{padding:12px 0}
+  .llevar .cerrar{padding:12px 0}
+  .dicho blockquote{font-size:25px}
+  .nose .in,.notas .in{padding-top:14px}
+  .escribe{display:block}
+  .escribe .btn{margin-top:14px;width:100%}
+  .paso .ret{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .paso .ant{grid-column:1/2}
+  .paso .sig{grid-column:2/3}
+  .paso strong{font-size:24px}
+  .colofon .fuentes,.colofon .pie{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#pliego">Saltar a la sala</a>
+<header class="barra">
+  <a class="logo" href="#plano" aria-label="and also">and<i></i><em>also</em></a>
+  <nav aria-label="Principal"><a href="#plano">Tu diario</a><a class="on" href="#plano">Proyectos</a><a class="esc" href="#plano">Bolsillo</a></nav>
+  <span class="sp"></span>
+  <span class="cupo" title="Preguntas de hoy"><span class="rayas" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="gastada"></i></span><span class="txt">Preguntas de hoy: 4 de 5</span></span>
+  <a class="cuenta" href="#plano">Cuenta</a>
+</header>
+
+<main>
+<p class="intro-maqueta ret"><span>Maqueta de idea · <b>La sala</b> · § 4.5 de <code>07-FUNCIONALIDADES-Y-ROADMAP.md</code> y recorrido 5 de <code>05-PRODUCTO.md</code>. No llama a la IA.</span><span>Los hechos se miraron el 05-12-2026 en las fuentes del colofón. Lo que solo tiene una fuente dice «sin confirmar»; lo que no tiene ninguna, «sin comprobar».</span></p>
+
+<section class="cab ret" id="plano" aria-labelledby="t1">
+  <p class="kick"><b>Tema 7</b> · para estudiar · Historia de España</p>
+  <h1 id="t1">Las Cortes de Cádiz y la Constitución de 1812</h1>
+  <p class="dek">Cinco salas, de 1808 a 1837, y una sexta para lo tuyo.</p>
+  <ul class="visita" id="visita" aria-label="La visita, en cifras"></ul>
+  <div class="empezar"><a class="btn" href="#sala-1" data-ir="1">Entrar en la primera sala <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</section>
+
+<section class="pliego" id="pliego" aria-label="La sala">
+  <nav class="plano" aria-label="Plano de la visita">
+    <div class="ret">
+      <p class="rot"><b>Plano</b><span id="recorrido">has visto 0 de 6</span></p>
+      <div class="salas" id="salas"></div>
+    </div>
+  </nav>
+  <div class="ret"><p class="ayuda" id="ayuda" hidden><span class="raton">Arrastra una pieza a otra sala del plano, o usa «Llevar a otra sala». Con las flechas del teclado pasas de sala.</span><span class="tactil">Desliza a los lados para pasar de sala.</span><button type="button" id="ayuda-ok">Cerrar</button></p></div>
+  <div class="cuerpo" id="cuerpo"></div>
+  <p class="sr" aria-live="polite" id="vivo"></p>
+</section>
+
+<section class="colofon ret" aria-labelledby="c1">
+  <h2 id="c1">Fuentes</h2>
+  <ol class="fuentes" id="fuentes"></ol>
+  <p class="pie">Mirado el 5 de diciembre de 2026. <button type="button" class="acc" id="reinicia">Volver a la maqueta del principio</button></p>
+</section>
+</main>
+
+<script>
+'use strict';
+/* ==========================================================================
+   Datos: solo hechos con fuente, mirados el 05-12-2026.
+   Tipos de fuente (palotes): oficial (o el propio texto de 1812), referencia, otra.
+   ========================================================================== */
+const F = {
+  cg200: {n:'Congreso de los Diputados, «Hace 200 años»', t:'oficial', u:'https://www.congreso.es/cem/hace-200'},
+  cg1810:{n:'Congreso de los Diputados, crónica de septiembre de 1810', t:'oficial', u:'https://www.congreso.es/cem/h1810-9'},
+  cg1811:{n:'Congreso de los Diputados, crónica de febrero de 1811', t:'oficial', u:'https://www.congreso.es/cem/h1811-2'},
+  cgtri: {n:'Congreso de los Diputados, el Trienio Liberal', t:'oficial', u:'https://www.congreso.es/cem/trielib'},
+  texto: {n:'El texto de 1812, en la transcripción de la Universidad de Barcelona', t:'oficial', u:'https://www.ub.edu/ciudadania/hipertexto/evolucion/textos/ce1812.htm'},
+  bv1812:{n:'Biblioteca Virtual Miguel de Cervantes, cronología de la Constitución de 1812', t:'referencia', u:'https://cervantesvirtual.com/portales/constitucion_1812/cronologia/'},
+  bvtri: {n:'Biblioteca Virtual Miguel de Cervantes, cronología del Trienio Liberal', t:'referencia', u:'https://cervantesvirtual.com/portales/trienio_liberal/cronologia/'},
+  uc3mG: {n:'Universidad Carlos III, OCW: el motín de La Granja', t:'referencia', u:'https://ocw.uc3m.es/pluginfile.php/7622/mod_page/content/25/T2-1-1-3_Motin-Granja-rebelion-liberales.pdf'},
+  uc3m37:{n:'Universidad Carlos III, OCW: la Constitución de 1837', t:'referencia', u:'https://ocw.uc3m.es/pluginfile.php/7622/mod_page/content/25/T2-1-1-4_Constitucion-1837.pdf'},
+  vp:    {n:'Vozpópuli, sobre el Manifiesto de los Persas', t:'otra', u:'https://www.vozpopuli.com/historia/el-manifiesto-de-los-persas-los-69-diputados-que-devolvieron-espana-al-absolutismo-con-una-reverencia.html'},
+  wwJ:   {n:'Wikiwand (Wikipedia en inglés), «Junta Central»', t:'otra', u:'https://www.wikiwand.com/en/articles/Junta_Central'},
+  wwP:   {n:'Wikiwand (Wikipedia en inglés), «Manifiesto de los Persas»', t:'otra', u:'https://wikiwand.com/en/articles/Manifiesto_de_los_Persas'}
+};
+
+const SALAS = [
+  {id:1, nombre:'Antecedentes', de:1808, a:1810, epoca:'1808-1810',
+   ent:'La guerra empieza en 1808 y el poder pasa a las juntas.', medias:' Esta sala está a medias.',
+   grande:{tipo:'fecha', sobre:'2 may 1808', gr:'1808', pieza:'p1'},
+   nose:{t:'Lo que falta', p:'Las juntas de 1808, una por una, y cómo se pasó de ellas a convocar Cortes. El epígrafe sigue casi vacío.', llenar:true}},
+  {id:2, nombre:'Las Cortes', de:1810, a:1813, epoca:'1810-1813',
+   ent:'De la Isla de León a Cádiz: tres años de decretos.',
+   grande:{tipo:'lugar', sobre:'24 sep 1810 · hoy San Fernando', gr:'Isla de León', pieza:'p5'},
+   dicho:{q:'Amaneció por fin el 24 de septiembre tan deseado de los buenos', quien:'Agustín Argüelles, años después', f:'cg1810'},
+   nose:{t:'Lo que no se sabe', p:'Cuántos diputados había de verdad. El Diario de Sesiones da 102 en la primera sesión, y la propia web del Congreso avisa de que esas cifras son discutibles.'}},
+  {id:3, nombre:'La Constitución', de:1812, a:1812, epoca:'1812',
+   ent:'Un texto de 384 artículos que pone la soberanía en la Nación.',
+   grande:{tipo:'fecha', sobre:'19 mar 1812 · San José', gr:'1812', pieza:'p11'},
+   nose:{t:'Lo que no se sabe', p:'Desde cuándo se grita «¡Viva la Pepa!». El apodo viene del día de San José; el origen del grito está sin comprobar.'}},
+  {id:4, nombre:'La caída', de:1813, a:1814, epoca:'1813-1814',
+   ent:'Menos de ocho meses entre el cierre de las Cortes y la anulación de todo lo que hicieron.',
+   grande:{tipo:'doc', sobre:'4 may 1814 · el decreto de Valencia', gr:'nulos y de ningún valor ni efecto, ahora ni en tiempo alguno', pieza:'p20'},
+   nose:{t:'Lo que no se sabe', p:'Dónde se le entregó el Manifiesto al rey. La única fuente dice que fue durante su viaje por tierras valencianas, sin precisar el lugar.'}},
+  {id:5, nombre:'Vuelve dos veces', de:1820, a:1837, epoca:'1820-1837',
+   ent:'Vuelve con Riego en 1820 y tras un motín en 1836. Ninguna de las tres veces llega a cuatro años.',
+   grande:{tipo:'cifra'},
+   dicho:{q:'Marchemos francamente, y yo el primero, por la senda constitucional', quien:'Fernando VII, manifiesto del 10 de marzo de 1820', f:'bvtri'},
+   nose:{t:'Lo que no se sabe', p:'Cuánto rigió de verdad. La cuenta va de decreto a decreto y no dice dónde se llegó a aplicar.'}},
+  {id:6, nombre:'Tu sala', tuya:true, epoca:'lo que añadirías',
+   ent:'Lo que añadirías: tus notas y las piezas que traigas de otras salas.'}
+];
+
+/* las piezas: sala de partida, fecha, año (para ver si está fuera de su época), título, texto, fuentes */
+const PIEZAS = [
+  {id:'p1', sala:1, f:'2 may 1808', an:1808, h:'La sublevación de Madrid', t:'Madrid se levanta contra las tropas de Napoleón. Empieza la guerra de la Independencia.', fu:['bv1812']},
+  {id:'p2', sala:1, f:'29 ene 1810', an:1810, h:'La Junta deja paso a la Regencia', t:'La Junta Central se disuelve y la sustituye un Consejo de Regencia de cinco miembros.', m:'Una fuente da el día; la otra, solo «al final del mes».', fu:['wwJ','bv1812']},
+  {id:'p3', sala:2, f:'25 sep 1808', an:1808, h:'La Junta Central, en Aranjuez', t:'La Junta Suprema Central se reúne en Aranjuez y asume los poderes soberanos.', fu:['bv1812','wwJ']},
+  {id:'p4', sala:2, f:'22 may 1809', an:1809, h:'La convocatoria', t:'Un decreto de la Junta Central convoca Cortes y abre una consulta al país.', fu:['cg200','bv1812']},
+  {id:'p5', sala:2, f:'24 sep 1810', an:1810, h:'La primera sesión', t:'Las Cortes Generales y Extraordinarias se reúnen por primera vez en el Teatro Cómico de la Isla de León, hoy San Fernando.', fu:['cg1810','bv1812']},
+  {id:'p6', sala:2, f:'24 sep 1810', an:1810, h:'102 diputados', t:'Asisten 102 a la primera sesión, según el Diario de Sesiones: unos como propietarios y otros como suplentes.', fu:['cg1810','cg200']},
+  {id:'p7', sala:2, f:'10 nov 1810', an:1810, h:'La libertad de imprenta', t:'Un decreto establece por primera vez la libertad de imprenta en España.', fu:['bv1812']},
+  {id:'p8', sala:2, f:'24 feb 1811', an:1811, h:'A Cádiz, a San Felipe Neri', t:'Primera sesión en Cádiz, en el oratorio de San Felipe Neri. La última en la Isla de León había sido el 20.', fu:['cg1811','cg200']},
+  {id:'p9', sala:2, f:'6 ago 1811', an:1811, h:'El fin de los señoríos', t:'Un decreto extingue el régimen señorial.', fu:['bv1812']},
+  {id:'p10',sala:2, f:'22 feb 1813', an:1813, h:'El fin de la Inquisición', t:'Un decreto suprime el Tribunal de la Inquisición.', fu:['bv1812']},
+  {id:'p11',sala:3, f:'19 mar 1812', an:1812, h:'La promulgación', t:'Se promulga la Constitución. Por el día de San José la llamarán «la Pepa».', m:'El texto se cierra con la fecha del día antes: «Cádiz, dieciocho de marzo del año mil ochocientos doce».', fu:['bv1812','texto']},
+  {id:'p12',sala:3, f:'art. 384', an:1812, h:'384 artículos', t:'El último artículo del texto es el 384.', fu:['texto']},
+  {id:'p13',sala:3, f:'art. 3', an:1812, h:'La soberanía', t:'«La soberanía reside esencialmente en la Nación.»', fu:['texto']},
+  {id:'p14',sala:3, f:'arts. 15-17', an:1812, h:'Los tres poderes', t:'Hacer las leyes, a las Cortes con el Rey; hacerlas ejecutar, al Rey; aplicarlas, a los tribunales.', fu:['texto']},
+  {id:'p15',sala:3, f:'art. 12', an:1812, h:'La religión', t:'«La religión de la Nación española es y será perpetuamente la católica, apostólica, romana, única verdadera.»', fu:['texto']},
+  {id:'p16',sala:3, f:'1812', an:1812, h:'185 firmas', t:'Firman la Constitución 185 diputados.', fu:['cg200']},
+  {id:'p17',sala:4, f:'14 sep 1813', an:1813, h:'Se cierran las Cortes', t:'Sesión de clausura de las Cortes Generales y Extraordinarias, con 223 diputados.', fu:['cg200']},
+  {id:'p18',sala:4, f:'12 abr 1814', an:1814, h:'El Manifiesto de los Persas', t:'69 diputados piden al rey volver al Antiguo Régimen y anular lo legislado en Cádiz. Se publica el 12 de mayo.', fu:['bv1812','vp','wwP']},
+  {id:'p19',sala:4, f:'1814', an:1814, h:'Por qué «de los Persas»', t:'Empieza recordando una supuesta costumbre de los antiguos persas: cinco días de anarquía a la muerte del rey, para que el pueblo fuera más fiel al siguiente.', fu:['vp']},
+  {id:'p20',sala:4, f:'4 may 1814', an:1814, h:'El decreto de Valencia', t:'Fernando VII declara la Constitución y los decretos de las Cortes «nulos y de ningún valor ni efecto, ahora ni en tiempo alguno».', fu:['bv1812','vp']},
+  {id:'p21',sala:5, f:'1 ene 1820', an:1820, h:'Riego, en Las Cabezas de San Juan', t:'Rafael del Riego se subleva y proclama la Constitución de 1812.', m:'La provincia no coincide: Sevilla, para el Congreso; Cádiz, para la otra fuente.', fu:['cgtri','bvtri']},
+  {id:'p22',sala:5, f:'9 mar o 9 jul 1820', an:1820, h:'El rey la jura', t:'Fernando VII jura la Constitución.', m:'El 9 de marzo, en el palacio real, según la Biblioteca Cervantes; el 9 de julio, al abrir las Cortes, según el Congreso, que pone la aceptación el 6 de marzo. Pueden ser dos juramentos.', disputa:true, fu:['bvtri','cgtri']},
+  {id:'p23',sala:5, f:'7 abr 1823', an:1823, h:'Los Cien Mil Hijos de San Luis', t:'Un ejército francés, al mando del duque de Angulema, entra en España.', fu:['bvtri']},
+  {id:'p24',sala:5, f:'1 oct 1823', an:1823, h:'El final del Trienio', t:'En El Puerto de Santa María, el rey publica el decreto que deroga la Constitución.', m:'El Congreso pone el final el 29 de septiembre, cuando las Cortes acuerdan dejar libre al rey.', fu:['bvtri']},
+  {id:'p25',sala:5, f:'12-13 ago 1836', an:1836, h:'El motín de La Granja', t:'Un motín obliga a la regente a devolver la vigencia a la Constitución de 1812 mientras no se apruebe una reforma.', fu:['uc3mG']},
+  {id:'p26',sala:5, f:'18 jun 1837', an:1837, h:'La de 1837', t:'La regente acepta y jura, en nombre de su hija, la nueva Constitución.', fu:['uc3m37']},
+  {id:'p27',sala:5, f:'sin fecha', an:null, h:'Modelo de otras constituciones', t:'Se dice que sirvió de modelo a constituciones de Europa y de América.', fu:[]}
+];
+
+/* las tres vigencias, de decreto a decreto (los días salen de las piezas de arriba) */
+const VIG = [
+  {de:'1812-03-19', a:'1814-05-04', et:'1812-1814'},
+  {de:'1820-03-09', deAlt:'1820-07-09', a:'1823-10-01', et:'1820-1823'},
+  {de:'1836-08-13', a:'1837-06-18', et:'1836-1837'}
+];
+
+const NOTAS_INICIALES = [
+  {id:'n1', sala:3, txt:'Para el examen: el artículo 3 y los tres poderes, del 15 al 17.', f:'3 dic'},
+  {id:'n2', sala:6, txt:'¿Por qué en Cádiz y no en Madrid? Mirarlo.', f:'4 dic'}
+];
+
+/* ==========================================================================
+   Estado (en este navegador)
+   ========================================================================== */
+const CLAVE = 'aa_maqueta_sala_v1';
+const MOV = matchMedia('(prefers-reduced-motion: reduce)');
+let E = carga();
+let actual = 0;          // 0 = la entrada (cabecera); 1..6 = una sala
+let abierto = null;      // pieza con el menú «Llevar a» abierto
+let avisoT = null, ultimoMov = null;
+
+function base(){ return {sala:Object.fromEntries(PIEZAS.map(p=>[p.id,p.sala])), notas:NOTAS_INICIALES.map(n=>({...n})), vistas:[], ayuda:false}; }
+function carga(){
+  try{ const g = JSON.parse(localStorage.getItem(CLAVE)); if(g && g.sala && g.notas) return Object.assign(base(), g); }catch(e){}
+  return base();
+}
+function guarda(){ try{ localStorage.setItem(CLAVE, JSON.stringify(E)); }catch(e){} }
+
+/* ==========================================================================
+   Utilidades
+   ========================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sala = id => SALAS.find(s => s.id === id);
+const MESES = {ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,oct:10,nov:11,dic:12};
+/* orden de las piezas en la sala: por fecha; lo que no tiene fecha, al final */
+function orden(p){
+  if(p.an == null) return 1e9;
+  const art = p.f.match(/^arts?\. (\d+)/);
+  if(art) return p.an * 10000 + 1300 + +art[1] / 1000;
+  const m = p.f.match(/(\d{1,2})(?:-\d{1,2})? (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)/);
+  return p.an * 10000 + (m ? MESES[m[2]] * 100 + +m[1] : 0);
+}
+const enSala = id => PIEZAS.filter(p => E.sala[p.id] === id && !esGrande(p)).sort((a, b) => orden(a) - orden(b));
+const aMedias = id => PIEZAS.filter(p => E.sala[p.id] === id).length < 4;
+const esGrande = p => SALAS.some(s => s.grande && s.grande.pieza === p.id);
+const num = (x, d=1) => x.toLocaleString('es-ES', {minimumFractionDigits:d, maximumFractionDigits:d});
+const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const flecha = (izq) => `<svg viewBox="0 0 16 10" aria-hidden="true"><path d="${izq ? 'M16 5H2M6 1L2 5l4 4' : 'M0 5h14M10 1l4 4-4 4'}" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
+
+/* el estado de un hecho sale de sus fuentes, no se escribe a mano:
+   confirmado = una oficial (o el texto), o dos con al menos una de referencia */
+function estado(p){
+  const ts = p.fu.map(k => F[k].t);
+  const n = ts.length, of = ts.filter(t => t==='oficial').length, re = ts.filter(t => t==='referencia').length;
+  if(p.disputa) return {e:'en disputa', gris:false};
+  if(!n) return {e:'sin comprobar', gris:true};
+  if(of || (n >= 2 && re)) return {e:'confirmado', gris:false};
+  return {e:'sin confirmar', gris:true};
+}
+function palotes(p){
+  const orden = {oficial:0, referencia:1, otra:2};
+  const cls = {oficial:'p-oficial', referencia:'p-referencia', otra:'p-otra'};
+  return `<span class="pal" aria-hidden="true">${p.fu.map(k=>F[k].t).sort((a,b)=>orden[a]-orden[b]).map(t=>`<i class="${cls[t]}"></i>`).join('')}</span>`;
+}
+function recuento(p){
+  const n = p.fu.length;
+  if(!n) return 'ninguna fuente';
+  const ofTexto = p.fu.length === 1 && p.fu[0] === 'texto';
+  if(ofTexto) return 'en el texto';
+  return n === 1 ? '1 fuente' : n + ' fuentes';
+}
+function listaFuentes(p){
+  if(!p.fu.length) return 'Ninguna fuente todavía.';
+  return p.fu.map(k => `<a href="${F[k].u}" rel="noopener" target="_blank">${esc(F[k].n)}</a>`).join(' · ');
+}
+/* fuera de su época: la pieza es de antes o de después que la sala */
+function fueraDeEpoca(p, sid){
+  const s = sala(sid);
+  if(s.tuya || p.an == null) return null;
+  if(p.an >= s.de && p.an <= s.a) return null;
+  const buena = SALAS.find(x => !x.tuya && p.an >= x.de && p.an <= x.a && x.id !== sid);
+  return buena ? {antes: p.an < s.de, a: buena} : null;
+}
+
+/* ==========================================================================
+   Las tres vigencias, calculadas con sus fechas
+   ========================================================================== */
+function vigencias(){
+  const d1 = VIG.reduce((s,v) => s + dias(v.de, v.a), 0);
+  const d2 = VIG.reduce((s,v) => s + dias(v.deAlt || v.de, v.a), 0);
+  return {max: d1/365.25, min: d2/365.25,
+          h1: dias(VIG[0].a, VIG[1].de)/365.25, h2: dias(VIG[1].a, VIG[2].de)/365.25};
+}
+function pintaVig(){
+  const ini = Date.parse('1808-01-01'), fin = Date.parse('1840-01-01'), w = fin - ini;
+  const x = d => ((Date.parse(d) - ini) / w * 100);
+  const v = vigencias();
+  let h = '<div class="vig" aria-hidden="true"><div class="eje"></div>';
+  VIG.forEach((g, i) => {
+    if(g.deAlt) h += `<div class="tr disp" style="left:${x(g.de)}%;width:${x(g.deAlt)-x(g.de)}%"></div>`;
+    const de = g.deAlt || g.de;
+    h += `<div class="tr" style="left:${x(de)}%;width:${Math.max(x(g.a)-x(de),0.9)}%"></div>`;
+    h += i === 2 ? `<span class="et fin" style="left:${x(g.a)}%">${g.et}</span>` : `<span class="et" style="left:${x(g.de)}%">${g.et}</span>`;
+  });
+  h += `<div class="hueco" style="left:${(x(VIG[0].a)+x(VIG[1].de))/2}%">${num(v.h1)} años<br>sin ella</div>`;
+  h += `<div class="hueco" style="left:${(x(VIG[1].a)+x(VIG[2].de))/2}%">${num(v.h2)} años<br>sin ella</div>`;
+  [1810,1820,1830].forEach(a => h += `<div class="an" style="left:${x(a+'-01-01')}%">${a}</div>`);
+  h += `<p class="leyenda"><i></i>marzo a julio de 1820: según la fuente</p>`;
+  return h + '</div>';
+}
+
+/* ==========================================================================
+   Pintar
+   ========================================================================== */
+function pintaCabecera(){
+  const todas = PIEZAS.length;
+  const conf = PIEZAS.filter(p => estado(p).e === 'confirmado').length;
+  const disp = PIEZAS.filter(p => estado(p).e === 'en disputa').length;
+  const sinc = PIEZAS.filter(p => ['sin confirmar','sin comprobar'].includes(estado(p).e)).length;
+  const notas = E.notas.length;
+  $('#visita').innerHTML =
+    `<li>Piezas<b>${todas}</b></li>`+
+    `<li>Confirmadas<b>${conf}</b></li>`+
+    `<li>Con una sola fuente o ninguna<b>${sinc}</b></li>`+
+    `<li>En disputa<b>${disp}</b></li>`+
+    `<li class="tuyas">Notas tuyas<b>${notas}</b></li>`;
+}
+
+function pintaPlano(){
+  const cont = $('#salas');
+  cont.innerHTML = SALAS.map(s => {
+    const n = PIEZAS.filter(p => E.sala[p.id] === s.id).length + E.notas.filter(x => x.sala === s.id).length;
+    const piezas = PIEZAS.filter(p => E.sala[p.id] === s.id).length;
+    const notas = E.notas.filter(x => x.sala === s.id).length;
+    let c = piezas ? (piezas === 1 ? '1 pieza' : piezas + ' piezas') : '';
+    if(notas) c += (c ? ' · ' : '') + (notas === 1 ? '1 nota' : notas + ' notas');
+    if(!c) c = 'vacía';
+    if(s.medias && aMedias(s.id)) c += ' · a medias';
+    const cls = ['sb', s.tuya ? 'tuya' : '', E.vistas.includes(s.id) ? 'vista' : ''].join(' ').trim();
+    return `<button type="button" class="${cls}" data-sala="${s.id}" style="--peso:${Math.max(3, n + 2)}" ${actual===s.id?'aria-current="true"':''} aria-label="Sala ${s.id}, ${esc(s.nombre)}, ${c}"><span class="n"><b>${s.id}</b><span>${esc(s.nombre)}</span></span><span class="c">${c}</span></button>`;
+  }).join('');
+  const vistas = E.vistas.length;
+  $('#recorrido').textContent = `has visto ${vistas} de 6`;
+}
+
+function filaPieza(p, sid){
+  const st = estado(p);
+  const fuera = fueraDeEpoca(p, sid);
+  const otras = SALAS.filter(s => s.id !== sid);
+  return `<li class="pz${st.gris ? ' sinc' : ''}${matchMedia('(pointer:fine)').matches ? ' raton' : ''}" data-p="${p.id}">
+    <span class="fe">${esc(p.f)}</span>
+    <div class="tx"><h4>${esc(p.h)}</h4><p>${esc(p.t)}</p>${p.m ? `<p class="matiz">${esc(p.m)}</p>` : ''}
+      <p class="fu" id="fu-${p.id}">${listaFuentes(p)}</p></div>
+    <span class="es"><span class="e${st.gris ? ' gris' : ''}">${st.e}</span>${p.fu.length ? palotes(p) + ` <button type="button" class="ver" aria-expanded="false" aria-controls="fu-${p.id}" data-ver="${p.id}">${recuento(p)}</button>` : recuento(p)}</span>
+    <span class="ac"><button type="button" class="llevar-b" data-llevar="${p.id}" aria-expanded="${abierto===p.id}" aria-controls="ll-${p.id}">Llevar a otra sala</button></span>
+    ${fuera ? `<p class="fuera">Es de ${p.an}, de ${fuera.antes ? 'antes' : 'después'} de esta sala.<button type="button" data-mueve="${p.id}" data-a="${fuera.a.id}">Llevar a «${esc(fuera.a.nombre)}»</button></p>` : ''}
+    ${abierto === p.id ? `<div class="llevar" id="ll-${p.id}" role="group" aria-label="Llevar «${esc(p.h)}» a"><span>a la sala</span>${otras.map(s => `<button type="button" class="${s.tuya?'tuya':''}" data-mueve="${p.id}" data-a="${s.id}"><b>${s.id}</b>${esc(s.nombre)}</button>`).join('')}<button type="button" class="cerrar" data-cierra="1">Cancelar</button></div>` : ''}
+  </li>`;
+}
+
+function pintaSala(dir){
+  const s = sala(actual);
+  const cuerpo = $('#cuerpo');
+  const lista = enSala(s.id);
+  const notas = E.notas.filter(n => n.sala === s.id);
+  let h = `<article class="${s.tuya ? 'tuya-sala' : ''}" aria-labelledby="sala-t">`;
+  h += `<header class="sala-cab ret"><p class="kick"><b>Sala ${s.id} de 6</b> · ${esc(s.epoca)}</p><h2 id="sala-t" tabindex="-1">${esc(s.nombre)}</h2><p class="ent">${esc(s.ent)}${s.medias && aMedias(s.id) ? esc(s.medias) : ''}</p></header>`;
+
+  /* la pieza grande */
+  if(s.grande){
+    const g = s.grande;
+    if(g.tipo === 'cifra'){
+      const v = vigencias();
+      h += `<div class="grande ret"><div class="obj"><p class="sobre">en vigor, en tres veces</p><p class="gr">${num(v.max)}<span class="u">años</span></p></div>
+        <div class="cartela"><h3>Cuánto estuvo en vigor</h3><p class="f">${VIG.map(g=>g.et).join(' · ')}</p>
+        <p class="t">Sumando sus tres vigencias, de decreto a decreto, salen ${num(v.max)} años. Si la segunda se cuenta desde la jura ante las Cortes, el 9 de julio de 1820, salen ${num(v.min)}.</p>
+        <p class="est-l"><span class="e">calculado</span> con las fechas de las salas 3, 4 y 5</p></div>${pintaVig()}</div>`;
+    } else {
+      const p = PIEZAS.find(x => x.id === g.pieza), st = estado(p);
+      const cls = g.tipo === 'lugar' ? ' lugar' : g.tipo === 'doc' ? ' doc' : '';
+      const gr = g.tipo === 'doc' ? `«${esc(g.gr)}»` : esc(g.gr);
+      h += `<div class="grande ret"><div class="obj"><p class="sobre">${esc(g.sobre)}</p><p class="gr${cls}">${gr}</p></div>
+        <div class="cartela" data-p="${p.id}"><h3>${esc(p.h)}</h3><p class="f">${esc(p.f)}</p><p class="t">${esc(p.t)}</p>${p.m ? `<p class="matiz">${esc(p.m)}</p>` : ''}
+        <p class="est-l"><span class="e${st.gris?' gris':''}">${st.e}</span>${palotes(p)} ${recuento(p)}</p><p class="fu">${listaFuentes(p)}</p></div></div>`;
+    }
+  }
+
+  /* lo que hay en la sala */
+  h += `<section class="piezas ret" aria-labelledby="pz-t"><header><h3 id="pz-t">${s.tuya ? 'Lo que has traído' : 'En esta sala'}</h3><span>${lista.length === 1 ? '1 pieza' : lista.length + ' piezas'}</span></header>`;
+  h += `<div class="lista">`;
+  if(ultimoMov && ultimoMov.desde === s.id) h += `<p class="hecho-aviso" id="aviso">Llevada a «${esc(sala(ultimoMov.a).nombre)}».<button type="button" id="deshacer">Deshacer</button></p>`;
+  h += lista.length ? `<ol>${lista.map(p => filaPieza(p, s.id)).join('')}</ol>` : `<p class="vacia">${s.tuya ? 'Aún no has traído ninguna pieza. En cualquier sala, «Llevar a otra sala» y elige esta.' : 'No queda ninguna pieza en esta sala.'}</p>`;
+  h += `</div></section>`;
+  if(s.tuya){
+    const fuera = E.notas.filter(n => n.sala !== s.id);
+    if(fuera.length) h += `<section class="piezas ret otras" aria-labelledby="ot-t"><header><h3 id="ot-t">Lo tuyo en las otras salas</h3><span>${fuera.length === 1 ? '1 nota' : fuera.length + ' notas'}</span></header><ol class="lista">${fuera.map(n => `<li><a href="#sala-${n.sala}" data-ir="${n.sala}">sala ${n.sala} · ${esc(sala(n.sala).nombre)} · ${esc(n.f)}</a><p>${esc(n.txt)}</p></li>`).join('')}</ol></section>`;
+  }
+
+  /* lo dicho */
+  if(s.dicho){
+    h += `<section class="dicho ret" aria-label="Lo dicho"><blockquote><span class="esq a" aria-hidden="true"></span>${esc(s.dicho.q)}<span class="esq c" aria-hidden="true"></span></blockquote>
+      <p class="quien"><b>dicho</b> · ${esc(s.dicho.quien)} · <a href="${F[s.dicho.f].u}" rel="noopener" target="_blank">${esc(F[s.dicho.f].n)}</a></p></section>`;
+  }
+  /* lo que no se sabe */
+  if(s.nose){
+    h += `<section class="nose ret"><div class="in"><h3>${esc(s.nose.t)}</h3><p>${esc(s.nose.p)}</p>${s.nose.llenar ? `<div class="acciones"><button type="button" class="btn" id="llenar">Llenar «${esc(s.nombre)}»</button><span class="nota-maq" id="llenar-t">Gasta 1 de tus preguntas de hoy.</span></div>` : ''}</div></section>`;
+  }
+  /* tus notas */
+  h += `<section class="notas ret" aria-labelledby="nt-t"><div class="in"><h3 id="nt-t">${notas.length ? 'Tus notas' : 'Tu nota'}</h3>
+    ${notas.map(n => `<div class="nota${n.nueva ? ' nueva' : ''}" data-n="${n.id}"><p>${esc(n.txt)}</p><p class="m">tuya · ${esc(n.f)}<button type="button" data-quita="${n.id}">Quitar</button></p></div>`).join('')}
+    <form class="escribe" id="escribe"><label><span>${s.tuya ? 'Lo que añadirías' : 'Algo tuyo en esta sala'}</span><textarea id="nota-txt" rows="2" placeholder="${s.tuya ? 'Una pregunta, una idea, lo que te falta…' : 'Lo que quieres recordar de aquí…'}"></textarea></label><button class="btn" type="submit">Guardar nota</button></form></div></section>`;
+  E.notas.forEach(n => delete n.nueva);
+
+  /* de sala en sala */
+  const ant = sala(s.id - 1), sig = sala(s.id + 1);
+  h += `<nav class="paso" aria-label="De sala en sala"><div class="ret">`;
+  h += ant ? `<a class="ant" href="#sala-${ant.id}" data-ir="${ant.id}"><small>${flecha(true)} sala anterior</small><strong>${ant.id}&nbsp;· ${esc(ant.nombre)}</strong></a>` : `<a class="ant" href="#plano" data-ir="0"><small>${flecha(true)} la entrada</small><strong>El tema</strong></a>`;
+  h += sig ? `<a class="sig${sig.tuya?' tuya':''}" href="#sala-${sig.id}" data-ir="${sig.id}"><small>sala siguiente ${flecha(false)}</small><strong>${sig.id}&nbsp;· ${esc(sig.nombre)}</strong></a>` : `<a class="sig" href="#sala-1" data-ir="1"><small>otra vuelta ${flecha(false)}</small><strong>1&nbsp;· ${esc(SALAS[0].nombre)}</strong></a>`;
+  if(!sig) h += `<p class="fin">Has visto ${E.vistas.length} de las 6 salas.</p>`;
+  h += `</div></nav></article>`;
+
+  cuerpo.innerHTML = h;
+  if(dir && !MOV.matches && cuerpo.animate){
+    cuerpo.animate([{opacity:0, transform:`translateX(${dir*28}px)`},{opacity:1, transform:'none'}], {duration:240, easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+}
+
+function pintaTodo(dir){
+  pintaCabecera(); pintaPlano();
+  if(actual) pintaSala(dir); else pintaEntrada();
+}
+function pintaEntrada(){
+  $('#cuerpo').innerHTML = `<div class="sala-cab ret"><p class="kick"><b>La entrada</b> · 6 salas</p><h2 id="sala-t" tabindex="-1">El recorrido</h2><p class="ent">Elige una sala en el plano o empieza por la primera.</p></div>
+    <nav class="paso" aria-label="Empezar"><div class="ret"><a class="sig" href="#sala-1" data-ir="1"><small>primera sala ${flecha(false)}</small><strong>1&nbsp;· ${esc(SALAS[0].nombre)}</strong></a></div></nav>`;
+}
+function pintaFuentes(){
+  $('#fuentes').innerHTML = Object.values(F).map(f => `<li><b>${f.t === 'oficial' ? 'oficial' : f.t === 'referencia' ? 'de referencia' : 'otra'}</b> · <a href="${f.u}" rel="noopener" target="_blank">${esc(f.n)}</a></li>`).join('');
+}
+
+/* ==========================================================================
+   Moverse
+   ========================================================================== */
+function ir(n, opts={}){
+  n = Math.max(0, Math.min(6, n|0));
+  const dir = n > actual ? 1 : n < actual ? -1 : 0;
+  if(n === actual && !opts.forzar) return;
+  actual = n; abierto = null;
+  if(ultimoMov && ultimoMov.desde !== n) ultimoMov = null;
+  if(n && !E.vistas.includes(n)){ E.vistas.push(n); guarda(); }
+  if(!opts.sinHistoria){
+    const h = n ? '#sala-' + n : '#plano';
+    if(location.hash !== h) history.pushState({n}, '', h);
+  }
+  pintaTodo(opts.sinAnim ? 0 : dir);
+  if(n){
+    const top = $('#pliego').getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra'));
+    if(opts.desplaza !== false && (scrollY > top + 4 || scrollY < top - innerHeight * .5)) scrollTo({top, behavior: MOV.matches ? 'auto' : 'smooth'});
+    if(!opts.sinFoco) { const t = $('#sala-t'); t && t.focus({preventScroll:true}); }
+    $('#vivo').textContent = `Sala ${n}: ${sala(n).nombre}`;
+  }
+}
+
+function mueve(pid, a){
+  const desde = E.sala[pid];
+  if(desde === a) return;
+  E.sala[pid] = a; guarda();
+  ultimoMov = {pid, desde, a};
+  abierto = null;
+  pintaTodo(0);
+  const p = PIEZAS.find(x => x.id === pid);
+  $('#vivo').textContent = `«${p.h}» llevada a la sala ${a}, ${sala(a).nombre}`;
+  const b = document.querySelector(`.sb[data-sala="${a}"]`);
+  if(b){ b.classList.add('llega'); setTimeout(() => b.classList.remove('llega'), 700); }
+  clearTimeout(avisoT);
+  avisoT = setTimeout(() => { if(ultimoMov && ultimoMov.pid === pid){ ultimoMov = null; const av = $('#aviso'); av && av.remove(); } }, 6000);
+  const d = $('#deshacer'); d && d.focus({preventScroll:true});
+}
+
+/* ==========================================================================
+   Eventos
+   ========================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ir],[data-sala],[data-llevar],[data-mueve],[data-cierra],[data-ver],[data-quita],#deshacer,#llenar,#ayuda-ok,#reinicia');
+  if(!t) return;
+  if(t.dataset.ir !== undefined){ e.preventDefault(); ir(+t.dataset.ir); return; }
+  if(t.dataset.sala){ ir(+t.dataset.sala); return; }
+  if(t.dataset.llevar){
+    abierto = abierto === t.dataset.llevar ? null : t.dataset.llevar;
+    pintaSala(0);
+    const m = document.querySelector('.llevar button');
+    if(m) m.focus(); else { const b = document.querySelector(`[data-llevar="${t.dataset.llevar}"]`); b && b.focus(); }
+    return;
+  }
+  if(t.dataset.mueve){ mueve(t.dataset.mueve, +t.dataset.a); return; }
+  if(t.dataset.cierra){ const pid = abierto; abierto = null; pintaSala(0); const b = document.querySelector(`[data-llevar="${pid}"]`); b && b.focus(); return; }
+  if(t.dataset.ver){
+    const li = t.closest('.pz'); const ab = li.classList.toggle('abierta');
+    t.setAttribute('aria-expanded', ab); return;
+  }
+  if(t.dataset.quita){ E.notas = E.notas.filter(n => n.id !== t.dataset.quita); guarda(); pintaTodo(0); $('#vivo').textContent = 'Nota quitada'; return; }
+  if(t.id === 'deshacer' && ultimoMov){ const {pid, desde} = ultimoMov; E.sala[pid] = desde; ultimoMov = null; guarda(); pintaTodo(0); $('#vivo').textContent = 'Deshecho'; return; }
+  if(t.id === 'llenar'){ $('#llenar-t').textContent = 'En esta maqueta no se pregunta: en la app traería la guerra y las juntas, cada hecho con su fuente.'; return; }
+  if(t.id === 'ayuda-ok'){ E.ayuda = true; guarda(); $('#ayuda').hidden = true; return; }
+  if(t.id === 'reinicia'){ localStorage.removeItem(CLAVE); E = base(); ultimoMov = null; abierto = null; ir(0, {forzar:true}); muestraAyuda(); scrollTo({top:0}); return; }
+});
+
+document.addEventListener('submit', e => {
+  if(e.target.id !== 'escribe') return;
+  e.preventDefault();
+  const ta = $('#nota-txt'); const txt = ta.value.trim();
+  if(!txt){ ta.focus(); return; }
+  const f = new Date().toLocaleDateString('es-ES', {day:'numeric', month:'short'}).replace('.', '');
+  E.notas.push({id:'n' + Date.now(), sala:actual, txt, f, nueva:true});
+  guarda(); pintaTodo(0);
+  $('#vivo').textContent = 'Nota guardada';
+  const t2 = $('#nota-txt'); t2 && t2.focus({preventScroll:true});
+});
+
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if(e.key === 'Escape' && abierto){ const pid = abierto; abierto = null; pintaSala(0); const b = document.querySelector(`[data-llevar="${pid}"]`); b && b.focus(); return; }
+  if(tag === 'textarea' || tag === 'input' || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key === 'ArrowRight'){ e.preventDefault(); ir(actual >= 6 ? 6 : actual + 1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); ir(actual <= 0 ? 0 : actual - 1); }
+  else if(/^[1-6]$/.test(e.key)){ ir(+e.key); }
+});
+
+/* el dedo: deslizar a los lados en la sala */
+(function(){
+  let x0 = null, y0 = 0, t0 = 0;
+  const pl = $('#pliego');
+  pl.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'touch' || e.target.closest('button,a,textarea,.plano')) { x0 = null; return; }
+    x0 = e.clientX; y0 = e.clientY; t0 = performance.now();
+  });
+  pl.addEventListener('pointerup', e => {
+    if(x0 === null || e.pointerType !== 'touch') return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if(Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * .6 && performance.now() - t0 < 900){
+      ir(dx < 0 ? Math.min(6, actual + 1) : Math.max(1, actual - 1));
+    }
+  });
+  pl.addEventListener('pointercancel', () => { x0 = null; });
+})();
+
+/* el ratón: arrastrar una pieza hasta otra sala del plano */
+(function(){
+  let pid = null, x0 = 0, y0 = 0, fant = null, diana = null;
+  document.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    const li = e.target.closest('.pz');
+    if(!li || e.target.closest('button,a,.fu')) return;
+    pid = li.dataset.p; x0 = e.clientX; y0 = e.clientY;
+  });
+  document.addEventListener('pointermove', e => {
+    if(!pid) return;
+    if(!fant){
+      if(Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+      fant = document.createElement('div'); fant.className = 'fantasma';
+      fant.textContent = PIEZAS.find(p => p.id === pid).h;
+      document.body.appendChild(fant); document.body.classList.add('arrastra');
+      getSelection().removeAllRanges();
+    }
+    fant.style.left = e.clientX + 'px'; fant.style.top = e.clientY + 'px';
+    const b = document.elementFromPoint(e.clientX, e.clientY);
+    const sb = b && b.closest('.sb');
+    if(diana && diana !== sb) diana.classList.remove('diana');
+    diana = sb && +sb.dataset.sala !== E.sala[pid] ? sb : null;
+    if(diana) diana.classList.add('diana');
+  });
+  document.addEventListener('pointerup', () => {
+    if(!pid) return;
+    const p = pid, d = diana; pid = null;
+    if(fant){ fant.remove(); fant = null; document.body.classList.remove('arrastra'); }
+    if(d){ d.classList.remove('diana'); diana = null; mueve(p, +d.dataset.sala); }
+  });
+})();
+
+addEventListener('popstate', () => { const m = location.hash.match(/^#sala-([1-6])$/); ir(m ? +m[1] : 0, {sinHistoria:true, desplaza: !!m}); });
+
+function muestraAyuda(){ $('#ayuda').hidden = !!E.ayuda; }
+
+/* arranque */
+(function(){
+  pintaFuentes(); muestraAyuda();
+  const m = location.hash.match(/^#sala-([1-6])$/);
+  if(m){ ir(+m[1], {sinHistoria:true, sinAnim:true, sinFoco:true}); }
+  else { actual = 0; pintaTodo(0); }
+  document.fonts && document.fonts.ready.then(() => document.body.dataset.listo = '1');
+})();
+</script>
+</body>
+</html>
