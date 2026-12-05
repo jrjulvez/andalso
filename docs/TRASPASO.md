@@ -71,13 +71,13 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 |---|---|---|---|---|---|
 | 1 | Rescate de lo que el fundador tiene en la cabeza | `general-purpose` | `01-LO-QUE-TIENES-EN-LA-CABEZA.md` | `01-rescate.md` | **Terminado** (10:03 UTC) |
 | 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | **Terminado** (10:2x UTC) |
-| 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | En curso |
+| 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
-| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente |
-| 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | Pendiente. Se publica al fusionar a `main`: con el PR final, o antes si el fundador lo pide |
+| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Excepción: `motor/vistas.js` (vistas puras del contrato) está **en curso** en la cuenta secundaria |
+| 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | **En curso (cuenta secundaria, desde las 10:15):** puntos #2, #3 y #4. Se publica al fusionar a `main`, con el PR final o antes si el fundador lo pide |
 | 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
 | 3 | Construcción de las vistas | `paneles` | `app/vistas/` | Por escribir | Pendiente |
 | 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
@@ -183,6 +183,13 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - las altas no tienen captcha;
     - 0 de 8 pruebas pasan.
   - Las acciones que propone están en su apartado final. Quedan en la tabla como «Arreglos urgentes».
+- 2026-12-05 10:09 · cuenta principal · Plan de negocio terminado (`03-MERCADO-Y-NEGOCIO.md`, con anexo de cálculos reproducibles). En corto:
+  - **Diferencial:** hechos comprobados frase a frase, con fuente y estado, que crecen, se relacionan, se representan y se comparten.
+  - **Público:** para usar, quien recibe algo por WhatsApp; para pagar, opositores y universitarios en época de exámenes.
+  - **Coste:** 3,70 USD por usuario y mes con Sonnet y 1,15 con Haiku. El cuello de botella es Tavily gratis: unas 190 separaciones al mes.
+  - **Precio:** Plus a 4,99 €/mes o 39 €/año, pase de exámenes a 9,99 € y socios fundadores a 29 €; sin publicidad.
+  - **Equilibrio:** en el mes 12, con 3.000 usuarios activos y 200 de pago.
+  - **Nombre:** propone mantener and also y que ERA sea el motor.
 - 2026-12-05 10:15 · cuenta secundaria · **Abre turno** en paralelo (la principal sigue activa: no toco sus entregas ni la fase 2). Bloque independiente que me quedo:
   - arreglos urgentes sin gasto de la auditoría (8.1): contar «Desmonta esto» en el tope global (#2, solo código), quitar la reescritura de la dirección de la mesa (#3) y, en el motor, medios por dominio y «no se pudo leer el enlace» (#4). Sin publicar: van a `main` con el PR final;
   - `motor/vistas.js` (funciones puras del contrato: tiempo, red, causa y mapa) con su prueba sobre `app/datos/ejemplo-euribor.json`.

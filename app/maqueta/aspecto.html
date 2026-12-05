@@ -197,6 +197,7 @@ code{font:400 .92em var(--dato)}
 .ent-ultimo{grid-column:9/-1;padding-top:var(--e8)}
 .ent-ultimo .mini{font:400 25px/2.1 var(--leer);color:var(--tinta);margin:14px 0 16px;border-top:1px solid var(--filete);padding-top:10px}
 .ent-ultimo .mini .corr::before{font-size:.6em}
+.img-corr .corr::before{font-size:.64em}
 
 /* ======================================================================
    § 2 · LO QUE TE LLEGÓ, SEPARADO (la galerada)
@@ -247,15 +248,20 @@ code{font:400 .92em var(--dato)}
 .gestos li:first-child{padding-top:0}
 .gestos .kick{display:block;margin-top:5px}
 /* la imagen de la corrección, para contestar en el grupo */
-.img-corr{margin-top:26px;width:100%;max-width:400px;aspect-ratio:4/5;background:var(--papel);border:1px solid var(--tinta);padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+/* es una imagen (1080x1350 al exportarla): todo escala con su ancho */
+.img-corr{margin-top:26px;width:100%;max-width:400px;aspect-ratio:4/5;container-type:inline-size;background:var(--papel);border:1px solid var(--tinta);overflow:hidden}
+.img-corr .in{height:100%;padding:5.5cqi 5.5cqi 4.5cqi;display:flex;flex-direction:column;gap:3cqi}
 .img-corr .arr{display:flex;justify-content:space-between;align-items:baseline}
-.img-corr .arr .logo{font-size:21px}
-.img-corr .msg{font:400 19px/2.05 var(--leer);color:var(--tinta)}
+.img-corr .arr .logo{font-size:5.4cqi}
+.img-corr .arr .kick{font-size:3cqi}
+.img-corr .msg{font:400 4.6cqi/2.05 var(--leer);color:var(--tinta)}
 .img-corr .msg .ll{display:none}
-.img-corr .hay{border-top:1px solid var(--tinta);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline}
-.img-corr .hay .cifra{font-size:26px}
-.img-corr .hay p{font:400 14px/1.3 var(--leer)}
-.img-corr .pie{margin-top:auto;font:400 10.5px/1.5 var(--dato);color:var(--gris)}
+.img-corr .hay{border-top:1px solid var(--tinta);padding-top:2.5cqi;display:grid;grid-template-columns:auto 1fr;gap:1.5cqi 3.5cqi;align-items:baseline}
+.img-corr .hay .cifra{font-size:6.6cqi}
+.img-corr .hay p{font:400 3.4cqi/1.3 var(--leer)}
+.img-corr .hay p .kick{font-size:2.9cqi}
+.img-corr .pie{margin-top:auto;font:400 2.6cqi/1.5 var(--dato);color:var(--gris)}
+.nw{white-space:nowrap}
 
 /* ======================================================================
    § 3 · UN HECHO
@@ -381,7 +387,7 @@ code{font:400 .92em var(--dato)}
 .fut .cifra,.cifra.fut{color:transparent;-webkit-text-stroke:1px var(--sala-tinta)}
 .fut .cifra .u{-webkit-text-stroke:1px var(--sala-tinta)}
 /* tiempo */
-.tb{position:absolute;width:150px}
+.tb{position:absolute;width:150px;z-index:1;background:var(--sala);padding:0 4px 4px 0}
 .tb .cifra{font-size:34px}
 .tb .l{font:400 14px/1.28 var(--leer);color:var(--sala-tinta);margin-top:6px}
 .tb .f{font:400 11.5px var(--dato);color:var(--sala-gris);margin-top:4px}
@@ -419,6 +425,32 @@ code{font:400 .92em var(--dato)}
 .lugar .cs .cifra{font-size:30px}
 .lugar.izq{transform:translate(calc(-100% - 14px),-50%);text-align:right}
 .lugar.izq .cs{justify-content:flex-end}
+.lugares-m{display:none}
+.lugares-m li{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--sala-filete)}
+.lugares-m b{font:600 12.5px var(--dato);color:var(--sala-tinta)}
+.lugares-m .i{grid-column:2;font:400 12px var(--dato);color:var(--sala-gris)}
+.lugares-m .cs{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.lugares-m .cs .cifra{font-size:26px}
+/* tiempo en el móvil: en vertical, la línea se corta donde no hay nada */
+.tl-m li{position:relative;padding:0 0 24px 22px;border-left:1px solid var(--sala-tinta);margin-left:4px}
+.tl-m .tl-h::before{content:"";position:absolute;left:0;top:15px;width:12px;border-top:1px solid var(--sala-tinta)}
+.tl-mes{display:block;font:600 12px var(--dato);color:var(--sala-tinta);margin-bottom:6px}
+.tl-mes:empty{display:none}
+.tl-m .cifra{font-size:40px}
+.tl-m .l{font:400 16.5px/1.3 var(--leer);color:var(--sala-tinta);margin-top:6px}
+.tl-m .f{font:400 11.5px var(--dato);color:var(--sala-gris);margin-top:4px}
+.tl-m .tl-corte{border-left:1px dashed var(--sala-gris);font:400 12px var(--dato);color:var(--sala-gris);padding:4px 0 28px 22px}
+.tl-m .tl-hoy{padding-bottom:22px}
+.tl-m .tl-hoy span{display:block;border-top:1px dashed var(--sala-gris);margin-left:-22px;padding:6px 0 0 22px;font:600 12px var(--dato);color:var(--sala-tinta)}
+/* conexiones en el móvil: el hecho en foco en el centro, lo que entra arriba y lo que sale abajo */
+.rm li{padding:12px 0;border-bottom:1px solid var(--sala-filete)}
+.rm .rm-r{display:flex;align-items:center;gap:6px;font:500 12px var(--dato);margin-bottom:4px}
+.rm .cifra{font-size:34px}
+.rm .l{font:400 16px/1.3 var(--leer);color:#D9D3C8;margin-top:4px}
+.rm li.rm-sub{padding-left:22px}
+.nd.rm-foco{position:static;width:auto;margin:16px 0;padding:10px 0 12px 14px}
+.nd.rm-foco .cifra{font-size:58px}
+.nd.rm-foco .l{font-size:18px;color:var(--sala-tinta)}
 .nota-sala{grid-column:1/-1;margin-top:var(--e8);padding-top:14px;border-top:1px solid var(--sala-filete);font:400 12.5px/1.5 var(--dato);color:var(--sala-gris)}
 .nota-sala b{color:var(--sala-tinta);font-weight:600}
 .nota-sala .tuya{color:var(--verde-claro)}
@@ -534,13 +566,18 @@ code{font:400 .92em var(--dato)}
   .cupo .txt{display:none}
   .logo{font-size:24px}
   .intro-maqueta span{display:block;margin-bottom:4px}
+  .rot{display:block}
+  .rot b{margin-right:8px}
   .h-sec{font-size:30px}
   /* pestaña */
   .ent-kick{flex-direction:column;gap:4px;margin-bottom:14px}
-  .traer textarea{font-size:26px;min-height:128px}
+  .traer textarea{font-size:26px;min-height:112px}
   .traer .pie{flex-direction:column;align-items:stretch;gap:16px;margin-top:22px}
   .traer .pie .btn{justify-content:center}
-  .traer{background-position:0 calc(100% - 132px)}
+  .traer .pie .acc{order:3;align-self:center}
+  .traer{background:none}
+  .lugar{display:none}
+  .lugares-m{display:block;margin-top:8px}
   .ent-tema .tit{font-size:40px}
   .ent-tema .acciones{flex-wrap:wrap;gap:16px}
   .ent-ultimo .mini{font-size:21px}
@@ -552,6 +589,9 @@ code{font:400 .92em var(--dato)}
   .leyenda{gap:10px 18px}
   .grano-fila,.dos,.queda,.tirar,.hecho-fila,.voz-fila,.paja-fila,.ficha,.estudio,.apart,.not-cuerpo,.sis-bloque,.dia,.entrada-dia,.estados{display:block}
   .grano-fila .txt,.grano-fila .lado{margin-top:12px}
+  .queda>header,.sabes>header,.voces-t>header,.paja-t>header,.hilos-t>header,.repaso-cab,.sep-cab{display:block}
+  .queda>header .kick,.sabes>header .kick,.voces-t>header .kick,.hilos-t>header .kick,.repaso-cab .kick{margin-top:6px}
+  .h-sec small{display:block;margin:8px 0 0}
   .dos>div+div{margin-top:var(--e7)}
   .tirar>header h2{font-size:40px}
   .caminos li{grid-template-columns:34px 1fr;gap:12px}
@@ -582,6 +622,8 @@ code{font:400 .92em var(--dato)}
   .tema-nav .pregunta{margin:10px 16px 12px}
   .portada-tema .cartel{font-size:104px}
   .portada-tema .que{margin-top:20px}
+  .orden{flex-wrap:wrap;gap:8px 18px}
+  .orden span:last-child{margin-left:0!important;width:100%}
   .dia>h3{margin-bottom:16px}
   .entrada-dia .hora{margin-bottom:6px}
   .entrada-dia .recorte{font-size:19px}
@@ -808,13 +850,19 @@ const medioCorto = m => m.replace(/\s*\(.*?\)\s*/g, '').replace('Banco de Españ
 const fuenteA = f => `<a class="fu ${f.tipo}" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(medioCorto(f.medio))}${S('sale')}</a>`;
 
 /* ---------------- la galerada: lo que te llegó, con las marcas ---------------- */
+/* «dicho» va entre esquinas; la primera y la última palabra no se separan de su esquina */
+function esquinas(t) {
+  const p = String(t).split(' '), A = '<i class="esq a" aria-hidden="true"></i>', C = '<i class="esq c" aria-hidden="true"></i>';
+  if (p.length === 1) return `<span class="nw">${A}${esc(p[0])}${C}</span>`;
+  return `<span class="nw">${A}${esc(p[0])}</span> ${esc(p.slice(1, -1).join(' '))}${p.length > 2 ? ' ' : ''}<span class="nw">${esc(p[p.length - 1])}${C}</span>`;
+}
 function marcaHTML(seg, a, n, o) {
   let inner = esc(seg);
   if (a.veredicto === 'no es así' && o.correcciones && a.hecho && H[a.hecho] && H[a.hecho].cifra) {
     const re = /\d[\d.,]*\s?(?:%|euros?|€)?/g; let m, last = null; while ((m = re.exec(seg))) last = m;
     if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(H[a.hecho].cifra))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
   }
-  if (a.veredicto === 'dicho') inner = `<i class="esq a" aria-hidden="true"></i>${inner}<i class="esq c" aria-hidden="true"></i>`;
+  if (a.veredicto === 'dicho') inner = esquinas(seg);
   const ll = o.llamadas ? `<sup class="ll" id="ll-${o.pref}-${n}">${n}</sup>` : '';
   return `<span class="m m-${CL[a.veredicto]}" style="--i:${n}" title="${esc(a.veredicto)}">${inner}</span>${ll}`;
 }
@@ -889,12 +937,12 @@ function pintaSeparacion() {
           <div class="lado">${estado(h, false)}<span class="kick">${cuentaTxt(h.fuentes)}</span><span class="kick">${h.fuentes.slice(0, 3).map(fuenteA).join(' · ')}${h.fuentes.length > 3 ? ` · y ${h.fuentes.length - 3} más` : ''}</span></div></div>`; }).join('')}
       <div class="dos">
         <div><h2 class="h-sec">Lo dicho<small>${voces.length} · con nombre, no como hecho</small></h2><ul class="lista-voz">${voces.map(v => `<li><q>${esc(v.dice)}</q><p class="quien">${esc(v.quien)}</p></li>`).join('')}</ul></div>
-        <div><h2 class="h-sec">La paja<small>${paja.length} · y por qué</small></h2><ul class="lista-paja">${paja.map(p => `<li><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? '<i class="esq a"></i>' : ''}${esc(p.texto)}${p.veredicto === 'dicho' ? '<i class="esq c"></i>' : ''}</span></p><p class="v" style="margin-top:8px">${muestra(p.veredicto)}${esc(p.veredicto)}</p><p class="por">${esc(p.por)}</p></li>`).join('')}</ul></div>
+        <div><h2 class="h-sec">La paja<small>${paja.length} · y por qué</small></h2><ul class="lista-paja">${paja.map(p => `<li><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? esquinas(p.texto) : esc(p.texto)}</span></p><p class="v" style="margin-top:8px">${muestra(p.veredicto)}${esc(p.veredicto)}</p><p class="por">${esc(p.por)}</p></li>`).join('')}</ul></div>
       </div>
     </div>
     <div class="tirar">
-      <header><h2>Por dónde tirar</h2><p class="kick">caminos que salen de <b>este</b> mensaje · las preguntas investigan y gastan 1 de tus 5 de hoy; lo demás, no</p></header>
-      <ol class="caminos">${hilos.map(l => `<li><div><p class="preg">${esc(l.pregunta)}</p><span class="kick">investiga y trae hechos nuevos, enganchados a los que ya tienes</span></div><a class="acc" href="#tema">Investigar ${S('flecha')}</a></li>`).join('')}</ol>
+      <header><h2>Por dónde tirar</h2><p class="kick">caminos que salen de <b>este</b> mensaje · cada pregunta investiga, trae hechos nuevos enganchados a los que ya tienes y gasta 1 de tus 5 de hoy; lo demás, no gasta</p></header>
+      <ol class="caminos">${hilos.map(l => `<li><p class="preg">${esc(l.pregunta)}</p><a class="acc" href="#tema">Investigar ${S('flecha')}</a></li>`).join('')}</ol>
       <ul class="gestos">
         <li><a class="btn" href="#tema">Llevarlo a «${esc(T.titulo)}» ${S('flecha')}</a><span class="kick">se juntan ${grano.length} hechos con los ${T.hechos.length - grano.length} que ya tienes</span></li>
         <li><a class="acc" href="#v-tiempo">Ver cómo ha subido</a><span class="kick">Tiempo · sin IA</span></li>
@@ -908,10 +956,10 @@ function imagenCorreccion(e) {
   const g = galerada(e, { llamadas: false, pref: 'img' });
   const hs = e.afirmaciones.filter(a => a.veredicto === 'no es así' && a.hecho).map(a => H[a.hecho]);
   const fs = [...new Map(hs.flatMap(h => h.fuentes).filter(f => f.tipo !== 'otra').map(f => [medioCorto(f.medio), f])).values()].slice(0, 3);
-  return `<div class="arr"><span class="logo">and<i></i><em>also</em></span><span class="kick">me llegó esto</span></div>
+  return `<div class="in"><div class="arr"><span class="logo">and<i></i><em>also</em></span><span class="kick">me llegó esto</span></div>
     <div class="msg">${g.html}</div>
     <div class="hay">${hs.map(h => `${cifraIn(h.cifra)}<p>${esc(CORTO[h.id])} · <span class="kick">${esc(h.estado)}</span></p>`).join('')}</div>
-    <p class="pie">Fuentes: ${fs.map(f => esc(medioCorto(f.medio))).join(' · ')} y más · Separado con and also · andalso.news</p>`;
+    <p class="pie">Fuentes: ${fs.map(f => esc(medioCorto(f.medio))).join(' · ')} y más · Separado con and also · andalso.news</p></div>`;
 }
 
 /* ================= § 3 · Un hecho ================= */
@@ -992,7 +1040,7 @@ function pintaTema() {
   <section class="voces-t ret"><header><h2 class="h-sec">Lo dicho<small>quién dice qué · ${T.voces.length} voces</small></h2><p class="kick">opiniones, valoraciones y estimaciones: con nombre, nunca como hecho</p></header>
     <ul>${T.voces.map(v => `<li class="voz-fila"><p class="quien">${esc(v.quien)}<span>en ${esc(E[v.entrada].medio || E[v.entrada].de)}</span></p><q>${esc(v.dice)}</q></li>`).join('')}</ul></section>
   <section class="paja-t ret"><header><h2 class="h-sec">La paja<small>${T.paja.length} · no se tira: se ve y se sabe por qué</small></h2></header>
-    <ul>${T.paja.map(p => `<li class="paja-fila"><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? '<i class="esq a"></i>' : ''}${esc(p.texto)}${p.veredicto === 'dicho' ? '<i class="esq c"></i>' : ''}</span></p><div class="por">${etVer(p.veredicto)} <span class="kick">· en ${esc(E[p.entrada].medio || E[p.entrada].de)}</span><p>${esc(p.por)}</p></div></li>`).join('')}</ul></section>
+    <ul>${T.paja.map(p => `<li class="paja-fila"><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? esquinas(p.texto) : esc(p.texto)}</span></p><div class="por">${etVer(p.veredicto)} <span class="kick">· en ${esc(E[p.entrada].medio || E[p.entrada].de)}</span><p>${esc(p.por)}</p></div></li>`).join('')}</ul></section>
   <section class="hilos-t ret"><header><h2 class="h-sec">Tirar del hilo<small>${T.hilos.length} preguntas abiertas</small></h2><p class="kick">cada una sale de algo que te llegó; al investigarla, trae hechos y se cierra</p></header>
     <ol>${T.hilos.map(l => `<li><div><p class="preg">${esc(l.pregunta)}</p><span class="kick">sale de ${esc(E[l.desde].medio || E[l.desde].de)}</span></div><a class="acc" href="#tema">Investigar ${S('flecha')}</a></li>`).join('')}</ol></section>`;
 }
@@ -1127,11 +1175,24 @@ function pintaMapa() {
   // relaciones entre lugares
   const de = id => sitios.find(s => s.hs.some(h => h.id === id));
   T.relaciones.forEach(r => { const a = de(r.de), b = de(r.a); if (!a || !b || a === b) return; const [x1, y1] = P(a.lat, a.lon), [x2, y2] = P(b.lat, b.lon); const mx = (x1 + x2) / 2 - (y2 - y1) * .18, my = (y1 + y2) / 2 + (x2 - x1) * .18; svg += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${REL[r.tipo].hex}" stroke-width="1.5" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''}/>`; });
-  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#EEE9DF"/>`; });
+  sitios.forEach((s, i) => {
+    const [x, y] = P(s.lat, s.lon); svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#EEE9DF"/>`;
+    if (movil) { // en el móvil, el nombre junto al punto y lo demás en la lista de debajo
+      const cerca = sitios.some(o => o !== s && Math.abs(P(o.lat, o.lon)[0] - x) < 90 && Math.abs(P(o.lat, o.lon)[1] - y) < 50 && o.lat > s.lat);
+      svg += cerca ? `<text x="${x - 10}" y="${y + 16}" text-anchor="end" style="fill:#EEE9DF;font-weight:600">${i + 1} ${esc(s.ciudad)}</text>`
+                   : `<text x="${x}" y="${y - 12}" text-anchor="middle" style="fill:#EEE9DF;font-weight:600">${i + 1} ${esc(s.ciudad)}</text>`;
+    }
+  });
   svg += '</g></svg>';
   let html = svg;
-  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); const izq = !movil && s.ciudad !== 'Madrid'; const cls = izq ? '' : ''; html += `<div class="lugar ${s.ciudad === 'Luxemburgo' ? 'izq' : ''}" style="left:${x + ox}px;top:${y}px"><p class="n">${esc(s.ciudad)}</p><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></div>`; });
-  d.style.height = (ah + 20) + 'px'; d.innerHTML = html;
+  if (movil) {
+    html = html.replace('style="position:absolute;left:0;top:0"', 'style="position:relative;display:block"');
+    html += `<ol class="lugares-m">${sitios.map((s, i) => `<li><b>${i + 1}</b><b>${esc(s.ciudad)}</b><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></li>`).join('')}</ol>`;
+    d.style.height = ''; d.innerHTML = html;
+  } else {
+    sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); html += `<div class="lugar ${s.ciudad === 'Luxemburgo' ? 'izq' : ''}" style="left:${x + ox}px;top:${y}px"><p class="n">${esc(s.ciudad)}</p><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></div>`; });
+    d.style.height = (ah + 20) + 'px'; d.innerHTML = html;
+  }
   $('#nota-sala').innerHTML = `<b>Las relaciones de este tema son de ejemplo</b>: en el motor, una relación solo existe si una fuente la establece. Las que haces tú se dibujan en <span class="tuya">verde</span> y llevan tu nombre. Colores de relación: ${Object.entries(REL).filter(([k]) => k !== 'actualiza').map(([k, R]) => `<span style="color:${R.hex}">${S(R.sig)} ${R.nom}</span>`).join(' · ')}.`;
 }
 
