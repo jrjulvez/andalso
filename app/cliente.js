@@ -1,0 +1,464 @@
+/* and also · APP · cliente: la única capa entre las pantallas y el motor (encargo 09, 05-CONTRATO.md § 3)
+ *
+ *   andalsoCliente.reconoce(comienzo)                 → { puerta, tipo, duda }                  sin IA
+ *   andalsoCliente.empezar(proyecto|null, comienzo, o) → Promise<{ proyecto, puerta, tipo, duda, entrada, sep, informe, opciones, origen, aviso }>
+ *   andalsoCliente.opciones(proyecto, o)              → [Opcion]                                sin IA
+ *   andalsoCliente.investigar(proyecto, pedido, o)    → Promise<{ proyecto, hechos, informe } | { error }>
+ *   andalsoCliente.publicar(proyecto, obra)           → Promise<{ id, url } | { error }>
+ *   andalsoCliente.diario(proyectos, hoy)             → lo que ha cambiado, fechas, a medias, repaso, entre
+ *   andalsoCliente.migra(tema)                        → el proyecto en núcleo 2 (05-CONTRATO § 7)
+ *
+ * Si window.andalsoMotor.empezar existe y hay código de invitación, usa el motor real (la IA se inyecta: o.llama).
+ * Si no, usa RESPUESTAS GRABADAS: el ejemplo del euríbor (app/datos/ejemplo-euribor.json), los ejemplos de las láminas
+ * cuando existan, y las separaciones reales del banco de pruebas (docs/banco/*.json). Lo que necesita IA y no tiene
+ * grabación devuelve { error: 'sin IA' } y la pantalla lo dice; todo lo demás funciona igual.
+ * Cuando llegue el motor real, se enchufa aquí sin tocar las pantallas.
+ */
+(function (raiz) {
+'use strict';
+const API = 'https://api.andalso.news/';
+const M = () => raiz.andalsoMotor || {};
+const lista = x => (Array.isArray(x) ? x : []);
+const copia = o => JSON.parse(JSON.stringify(o));
+const ahoraISO = () => new Date().toISOString();
+
+/* ---------- texto ---------- */
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/\p{Extended_Pictographic}|️/gu, ' ').replace(/[^a-z0-9ñ%€ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const VACIAS = new Set('que los las del por con una para como mas pero sus este esta esto ese eso son hay han fue ser muy sin sobre entre desde hasta cuando donde quien cual tiene tienen todo todos'.split(' '));
+const palabras = s => new Set(norm(s).split(' ').filter(w => w.length > 2 && !VACIAS.has(w)));
+const jaccard = (a, b) => { const A = palabras(a), B = palabras(b); if (!A.size || !B.size) return 0; let c = 0; A.forEach(w => { if (B.has(w)) c++; }); return c / (A.size + B.size - c); };
+const cubre = (pide, en) => { const A = palabras(pide), B = palabras(en); if (!A.size) return 0; let c = 0; A.forEach(w => { if (B.has(w)) c++; }); return c / A.size; };
+function huella(s) { let h = 0x811c9dc5; const t = norm(s); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
+const huellaHecho = h => huella(h.enunciado + '|' + (h.cifra ? h.cifra.valor + (h.cifra.unidad || '') : ''));
+
+/* el nombre corto de un hecho: el del motor; si no, el arranque del enunciado (como hacen las vistas) */
+function corto(h) {
+  if (!h) return '';
+  if (h.corto) return h.corto;
+  let t = String(h.enunciado || '').replace(/\s+/g, ' ').trim();
+  const c = t.search(/[,;:(]/); if (c > 18 && c < 70) t = t.slice(0, c);
+  if (t.length > 64) t = t.slice(0, 64).replace(/\s+\S*$/, '') + '…';
+  return t.replace(/\.$/, '');
+}
+/* la cifra de un enunciado, para lo grabado que aún no la trae (05-CONTRATO § 2.2): solo % y €, que no engañan */
+function cifraDe(enunciado) {
+  const t = String(enunciado || '');
+  const m = t.match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s?(%|€|euros)/);
+  if (!m) return null;
+  const valor = Number(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2] : ''));
+  if (!isFinite(valor)) return null;
+  return { valor, unidad: m[3] === '%' ? '%' : '€' };
+}
+
+/* ---------- el código de invitación y la IA ---------- */
+const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } catch (e) { return ''; } };
+async function llama(cuerpo) {
+  const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify(cuerpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) { const e = new Error((j.error && (j.error.message || j.error)) || 'La IA no ha contestado.'); e.codigo = j.codigo || r.status; throw e; }
+  return j;
+}
+async function lee(url) {
+  const r = await fetch(API + 'lee', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ url }) });
+  return r.ok ? r.json() : { texto: '' };
+}
+const hayMotor = () => !!(M().empezar && typeof M().empezar.empezar === 'function' && codigo());
+
+/* ==========================================================================
+   RECONOCER: separar o desgranar, con reglas en código (05-CONTRATO § 3.2)
+   ========================================================================== */
+const FIRMA = /(?:^|[»"”.!…])\s*[—–-]\s*[A-ZÁÉÍÓÚÑ][\wáéíóúñ.]+(?:\s+(?:de\s+|del\s+)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+){0,3}\s*$/;
+const DIJO = /\b(dijo|dice|dicen|afirma|asegura|declar[oó]|seg[uú]n)\b/i;
+const REENVIO = /pasadlo|compart[ií]dlo|avisad|reenv|difund|que no lo quieren contar|⚠|urgente|importante/i;
+const PLAN = /\b(viaje|viajar|planes?|vacaciones|navidad|puente|fin de semana|escapada|ruta|itinerario|excursi[oó]n)\b/i;
+const ESTUDIO = /\b(tema\s+\d+|examen|selectividad|pau|ebau|oposici[oó]n|oposiciones|bachillerato|apuntes de|para estudiar|asignatura|temario)\b/i;
+const PARTIDO = /\b[A-ZÁÉÍÓÚ][\wáéíóú.]+(?:\s[A-Za-zÁÉÍÓÚáéíóú.]+){0,3}\s*(?:\d+\s*[-–]\s*\d+|[-–]|vs\.?|contra)\s*[A-ZÁÉÍÓÚ][\wáéíóú.]+/;
+function reconoce(comienzo) {
+  const m = M().empezar;
+  if (m && typeof m.reconoce === 'function') { try { return m.reconoce(comienzo); } catch (e) { /* sigue con las reglas de aquí */ } }
+  const c = typeof comienzo === 'string' ? { texto: comienzo } : (comienzo || {});
+  const t = String(c.texto || '').trim();
+  if (c.imagen) return { puerta: 'separar', tipo: 'captura', duda: false };
+  if (/^https?:\/\/\S+$/i.test(t) || c.url) return { puerta: 'separar', tipo: 'articulo', duda: false };
+  if (!t) return { puerta: 'desgranar', tipo: 'idea', duda: false };
+  const largo = t.length, interroga = /\?\s*$/.test(t) || /^¿/.test(t);
+  const comillas = /[«"“][^»"”]{12,}[»"”]/.test(t);
+  if (/https?:\/\//i.test(t)) return { puerta: 'separar', tipo: 'mensaje', duda: false };
+  if (/^apuntes\b/i.test(t) || (largo > 160 && /\d{3,4}/.test(t) && !interroga)) return { puerta: 'separar', tipo: largo > 400 ? 'articulo' : 'mensaje', duda: false };
+  if (REENVIO.test(t)) return { puerta: 'separar', tipo: 'mensaje', duda: false };
+  if (comillas && (FIRMA.test(t) || DIJO.test(t))) return { puerta: 'separar', tipo: 'cita', duda: interroga };
+  if (comillas && /\b(hilo|viral|visto en|comentario|me gusta|publicaci[oó]n)\b/i.test(t)) return { puerta: 'separar', tipo: 'comentario', duda: false };
+  if (DIJO.test(t) && largo > 40 && !interroga) return { puerta: 'separar', tipo: 'cita', duda: false };
+  if (ESTUDIO.test(t)) return { puerta: 'desgranar', tipo: 'tema', duda: false };
+  if (PLAN.test(t)) return { puerta: 'desgranar', tipo: 'plan', duda: false };
+  if (interroga) return { puerta: 'desgranar', tipo: /\b(me|mi|tengo|puedo|debo)\b/i.test(t) ? 'duda' : 'pregunta', duda: comillas };
+  if (PARTIDO.test(t) && /\b(jornada|partido|derbi|final|liga|copa)\b|\d+\s*[-–]\s*\d+/i.test(t)) return { puerta: 'desgranar', tipo: 'partido', duda: false };
+  // una afirmación con cifra que alguien te pasa: se comprueba; si es corta y sin firma, duda
+  const cifra = /\d/.test(t), verbo = /\b(es|son|est[aá]n?|ha|han|fue|sube|suben|baja|bajan|dispara|cae|caen|cierra|llega|multa|cura|propagan|modifican|tiene|tienen)\b/i.test(t);
+  if (largo > 50 && verbo) return { puerta: 'separar', tipo: largo > 300 ? 'articulo' : 'titular', duda: !cifra };
+  if (cifra && verbo) return { puerta: 'desgranar', tipo: 'idea', duda: true };
+  return { puerta: 'desgranar', tipo: largo < 40 ? 'tema' : 'idea', duda: false };
+}
+
+/* ==========================================================================
+   RESPUESTAS GRABADAS
+   ========================================================================== */
+const GRABADAS = {
+  ejemplo: 'datos/ejemplo-euribor.json',
+  laminas: ['datos/ejemplo-campo.json', 'datos/ejemplo-dias.json'],   // los hace el encargo 10; se leen si están en la lista de abajo
+  banco: ['../docs/banco/separar-2026-12-03-sonnet-x2-arreglos.json', '../docs/banco/separar-2026-12-03-sonnet-x2.json', '../docs/banco/separar-2026-12-03-haiku.json', '../docs/banco/separar-2026-12-02-sonnet.json']
+};
+let base = raiz.ANDALSO_BASE || '';
+const leidos = {};
+async function leeJSON(ruta) {
+  if (!(ruta in leidos)) leidos[ruta] = fetch(base + ruta).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  return leidos[ruta];
+}
+/* el ejemplo del euríbor, en núcleo 2 */
+async function ejemplo() { const j = await leeJSON(GRABADAS.ejemplo); return j ? migra(copia(j.tema || j)) : null; }
+/* las láminas de ejemplo solo se piden si la página dice que están (sin peticiones que den 404) */
+async function ejemplosLaminas() {
+  const hay = lista(raiz.ANDALSO_LAMINAS_EJEMPLOS);
+  const out = [];
+  for (const r of GRABADAS.laminas.filter(x => hay.includes(x))) { const j = await leeJSON(r); if (j) out.push(migra(copia(j.tema || j))); }
+  return out;
+}
+/* el banco: la separación más reciente de cada comienzo */
+async function banco() {
+  const vistos = new Set(), out = [];
+  for (const r of GRABADAS.banco) {
+    const j = await leeJSON(r); if (!j) continue;
+    lista(j.resultados).forEach(x => { if (x && x.sep && !vistos.has(x.id)) { vistos.add(x.id); out.push({ id: x.id, sep: x.sep, archivo: r.split('/').pop(), modelo: j.modelo || '' }); } });
+  }
+  return out;
+}
+
+/* una entrada del ejemplo como Separacion (los hechos son los del ejemplo, con su cifra, fecha, lugar y fuentes) */
+function sepDeEjemplo(T, e) {
+  const grano = T.hechos.filter(h => lista(h.vistas).some(v => v.entrada === e.id)).map(h => {
+    const v = h.vistas.find(x => x.entrada === e.id);
+    return { enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: lista(v.afirmaciones), corrige: v.corrige ? 'sí' : '', also: !!h.also, piezas: [] };
+  });
+  return {
+    tipo: e.tipo, original: e.original, de_que_va: e.de_que_va, estado: e.estado || null,
+    afirmaciones: copia(lista(e.afirmaciones)), premisa: null, grano,
+    dicho: T.voces.filter(v => v.entrada === e.id).map(v => ({ quien: v.quien, dice: v.dice, fuente: v.fuente || null })),
+    paja: T.paja.filter(p => p.entrada === e.id).map(p => ({ texto: p.texto, veredicto: p.veredicto, por: p.por })),
+    also: null, hilos: T.hilos.filter(l => l.desde === e.id).map(l => l.pregunta), piezas: [], obra: null,
+    entrada: { id: e.id, cuando: e.cuando, de: e.de, url: e.url || '', titulo: e.titulo || '', medio: e.medio || '', tipo: e.tipo, lectura: e.lectura || '' },
+    coste: Object.assign({ segundos: 0, llamadas: 0, busquedas: 0, modelo: '', usd: 0 }, e.coste || {}, { cache: true })
+  };
+}
+/* una separación del banco como Separacion del contrato (la cifra sale del enunciado si no viene) */
+function sepDeBanco(b) {
+  const s = copia(b.sep);
+  s.grano = lista(s.grano).map(g => Object.assign({ corto: '', cifra: cifraDe(g.enunciado), fecha: '', lugar: null, cambia: false, vence: '', piezas: [] }, g));
+  s.dicho = lista(s.dicho); s.paja = lista(s.paja); s.hilos = lista(s.hilos).filter(Boolean); s.piezas = []; s.obra = null; s.premisa = null;
+  s.entrada = Object.assign({ id: 'b-' + b.id, cuando: ahoraISO(), de: 'algo que te llegó' }, s.entrada || {}, { id: 'b-' + b.id });
+  s.coste = Object.assign({}, s.coste || {}, { cache: true });
+  return s;
+}
+
+/* busca una grabación para lo que llega; devuelve { sep, puerta, origen } o null */
+async function grabada(texto, puerta) {
+  const n = norm(texto); if (!n) return null;
+  const T = await ejemplo();
+  if (T) {
+    for (const e of T.entradas) if (e.original && (norm(e.original) === n || jaccard(e.original, texto) >= 0.72)) return { sep: sepDeEjemplo(T, e), puerta: 'separar', origen: 'el ejemplo del euríbor (separación real del 3 dic 2026)' };
+  }
+  for (const L of await ejemplosLaminas()) {
+    for (const e of lista(L.entradas)) if (e.original && (norm(e.original) === n || jaccard(e.original, texto) >= 0.6)) return { proyecto: L, puerta: e.puerta || 'desgranar', entrada: e, origen: `el ejemplo «${L.titulo}»` };
+    if (jaccard(L.titulo, texto) >= 0.5) return { proyecto: L, puerta: 'desgranar', entrada: lista(L.entradas)[0] || null, origen: `el ejemplo «${L.titulo}»` };
+  }
+  for (const b of await banco()) {
+    const o = b.sep.original || '';
+    if (norm(o) === n || jaccard(o, texto) >= 0.6) return { sep: sepDeBanco(b), puerta: 'separar', origen: `el banco de pruebas (${b.archivo.replace(/\.json$/, '')})` };
+  }
+  // una pregunta o una semilla sobre lo que ya hay en el ejemplo: se desgrana con sus hechos reales
+  if (T && puerta === 'desgranar') {
+    const hilo = T.hilos.find(l => jaccard(l.pregunta, texto) >= 0.55);
+    const rel = T.hechos.map(h => ({ h, s: cubre(texto, h.enunciado + ' ' + (h.corto || '')) })).filter(x => x.s >= 0.34).sort((a, b) => b.s - a.s);
+    if (hilo || rel.length >= 2) {
+      const usados = (rel.length ? rel : T.hechos.map(h => ({ h, s: 0 }))).slice(0, 5).map(x => x.h);
+      const id = 'd-' + huella(texto);
+      return { puerta: 'desgranar', origen: 'el ejemplo del euríbor: los hechos de partida son los suyos, con sus fuentes', sep: {
+        tipo: 'pregunta', original: texto, de_que_va: 'Lo que ya se sabe de esto en hechos comprobados, antes de investigar nada nuevo.', estado: null,
+        afirmaciones: [], premisa: null,
+        grano: usados.map(h => ({ enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: [], corrige: '', also: false, piezas: [] })),
+        dicho: [], paja: [], also: null,
+        hilos: [hilo ? hilo.pregunta : texto].concat(T.hilos.filter(l => l !== hilo && cubre(texto, l.pregunta) > 0.2).slice(0, 3).map(l => l.pregunta)),
+        piezas: [], obra: null,
+        entrada: { id, cuando: ahoraISO(), de: 'escrito', url: '', titulo: '', medio: '', tipo: 'pregunta' },
+        coste: { segundos: 0, llamadas: 0, busquedas: 0, modelo: '', usd: 0, cache: true }
+      } };
+    }
+  }
+  return null;
+}
+
+/* ==========================================================================
+   EL PROYECTO
+   ========================================================================== */
+function vacio(titulo) {
+  const t = Date.now();
+  return migra({ id: 'p' + t.toString(36) + Math.random().toString(36).slice(2, 5), titulo: titulo || 'Sin título', creado: new Date(t).toISOString(), actualizado: new Date(t).toISOString(), mod: t });
+}
+/* núcleo 1 → 2, y lo que falte (05-CONTRATO § 7) */
+function migra(t) {
+  if (!t) return t;
+  t.nucleo = 2;
+  t.modo = t.modo === 'estudiar' || t.modo === 'estudio' ? 'estudiar' : 'informarme';
+  t.para = t.para || ''; t.cerrado = !!t.cerrado; t.forma = t.forma || '';
+  ['entradas', 'hechos', 'voces', 'paja', 'relaciones', 'hilos', 'piezas', 'notas'].forEach(k => { t[k] = lista(t[k]); });
+  t.obras = lista(t.obras).length ? t.obras : lista(t.noticias).map(n => Object.assign({}, n, { tipo: 'relato', forma: 'noticia' }));
+  delete t.noticias;
+  t.n = t.n || t.hechos.reduce((m, h) => Math.max(m, +(String(h.id).match(/^H(\d+)$/) || [0, 0])[1]), 0);
+  t.hechos.forEach(h => {
+    h.fuentes = lista(h.fuentes); h.vistas = lista(h.vistas);
+    if (!h.huella) h.huella = huellaHecho(h);
+    if (!h.origen) h.origen = 'separar';
+  });
+  if (t.id === 'ejemplo-euribor') t.hechos.forEach(h => { if (!h.corto && CORTO_EJEMPLO[h.id]) h.corto = CORTO_EJEMPLO[h.id]; });
+  return t;
+}
+/* nombres cortos del ejemplo, los que escribió a mano la maqueta, hasta que el ejemplo los traiga (encargo 10) */
+const CORTO_EJEMPLO = {
+  H1: 'euríbor, media de noviembre de 2026', H2: 'lo que sube la cuota en la revisión (150.000 € a 25 años)', H3: 'lo que el mercado espera del BCE el 17 de diciembre',
+  H4: 'la media mensual más alta de 2026', H5: 'el euríbor un año antes', H6: 'hipotecas nuevas a tipo fijo en septiembre',
+  H28: 'inflación de la zona euro en octubre', H29: 'probabilidad de que el BCE suba el 17 de diciembre', H30: 'probabilidad de otra subida en marzo de 2027',
+  H31: 'cada una de las dos subidas del BCE en 2026', H32: 'IPC adelantado de noviembre en España'
+};
+const sigId = (arr, letra) => letra + (lista(arr).reduce((m, x) => Math.max(m, +(String(x.id || '').match(new RegExp('^' + letra + '(\\d+)$')) || [0, 0])[1]), 0) + 1);
+const sello = p => { const t = Date.now(); p.actualizado = new Date(t).toISOString(); p.mod = t; return p; };
+
+/* incorporaEnProyecto (05-CONTRATO § 3.9): la del motor si existe; si no, esta, sobre memoria.incorpora */
+async function incorpora(proyecto, sep, o) {
+  const me = M().empezar;
+  if (me && typeof me.incorporaEnProyecto === 'function') return me.incorporaEnProyecto(proyecto, sep, o || {});
+  const p = migra(copia(proyecto)); const e = copia(sep.entrada); const eid = e.id;
+  const informe = { nuevos: [], unidos: [], actualiza: [], disputa: [], arbitrajes: 0, repetida: false };
+  if (p.entradas.some(x => x.id === eid)) { informe.repetida = true; return { proyecto: p, informe }; }
+  const sepM = Object.assign({}, sep, { grano: lista(sep.grano).map(g => Object.assign({}, g, { fuentes: lista(g.fuentes) })) });
+  const mem = M().memoria;
+  if (mem && typeof mem.incorpora === 'function') Object.assign(informe, await mem.incorpora(p, sepM, { llama: o && o.llama }));
+  else lista(sepM.grano).forEach(g => { const h = { id: 'H' + (++p.n), enunciado: g.enunciado, fuentes: g.fuentes, vistas: [{ entrada: eid, afirmaciones: g.de || [], corrige: !!g.corrige }], desmiente: g.corrige ? 1 : 0, also: !!g.also, creado: ahoraISO(), actualizado: ahoraISO(), estado: g.estado || 'una fuente', relaciones: [] }; p.hechos.push(h); informe.nuevos.push({ hecho: h.id, enunciado: h.enunciado }); });
+  // la entrada completa, con sus afirmaciones (la memoria solo guarda un resumen)
+  const entrada = Object.assign(e, { puerta: sep.puerta || o && o.puerta || 'separar', original: sep.original || '', de_que_va: sep.de_que_va || '', estado: sep.estado || null, afirmaciones: copia(lista(sep.afirmaciones)), premisa: sep.premisa || null, huella: huella(sep.original || eid), coste: sep.coste || null });
+  p.entradas = p.entradas.filter(x => x.id !== eid).concat(entrada);
+  // los campos que la memoria aún no copia (05-CONTRATO § 5)
+  informe.nuevos.forEach(n => {
+    const h = p.hechos.find(x => x.id === n.hecho), g = lista(sepM.grano).find(x => x.enunciado === n.enunciado);
+    if (!h || !g) return;
+    ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'piezas'].forEach(k => { if (g[k] !== undefined && g[k] !== '' && g[k] !== null) h[k] = copia(g[k]); });
+    h.origen = entrada.puerta === 'desgranar' ? 'desgranar' : 'separar';
+    h.huella = huellaHecho(h);
+  });
+  // cada afirmación apunta a su hecho del proyecto
+  entrada.afirmaciones.forEach(a => { const h = p.hechos.find(x => lista(x.vistas).some(v => v.entrada === eid && lista(v.afirmaciones).includes(a.id))); a.hecho = h ? h.id : ''; });
+  // las relaciones que la memoria deja dentro de cada hecho pasan al proyecto
+  p.hechos.forEach(h => lista(h.relaciones).forEach(r => {
+    if (r.tipo !== 'actualiza' && r.tipo !== 'contradice') return;
+    if (p.relaciones.some(x => x.tipo === r.tipo && ((x.de === h.id && x.a === r.con) || (x.de === r.con && x.a === h.id)))) return;
+    p.relaciones.push({ id: sigId(p.relaciones, 'R'), de: h.id, a: r.con, tipo: r.tipo, porque: r.tipo === 'actualiza' ? 'es el mismo dato, más reciente' : 'dicen cosas que no pueden ser verdad a la vez', sostiene: 'fuente', fuentes: [] });
+  }));
+  lista(sep.dicho).forEach(v => { if (!p.voces.some(x => x.dice === v.dice && x.quien === v.quien)) p.voces.push({ id: sigId(p.voces, 'V'), quien: v.quien || '', dice: v.dice || '', sobre: '', entrada: eid, fuente: v.fuente || null }); });
+  lista(sep.paja).forEach(x => p.paja.push({ id: sigId(p.paja, 'P'), texto: x.texto || '', veredicto: x.veredicto || '', por: x.por || '', entrada: eid }));
+  lista(sep.hilos).forEach(q => { const pregunta = typeof q === 'string' ? q : q && q.pregunta; if (pregunta && !p.hilos.some(l => norm(l.pregunta) === norm(pregunta))) p.hilos.push({ id: sigId(p.hilos, 'L'), pregunta, desde: eid, estado: 'abierto', resultado: null }); });
+  lista(sep.piezas).forEach(z => { if (!p.piezas.some(x => x.nombre === z.nombre)) p.piezas.push(Object.assign({}, z, { id: sigId(p.piezas, 'Z'), origen: z.origen || 'motor' })); });
+  if (sep.obra && !p.obras.length) p.obras.push(Object.assign({}, sep.obra, { id: sigId(p.obras, 'O') }));
+  return { proyecto: sello(p), informe };
+}
+
+/* ==========================================================================
+   EMPEZAR (05-CONTRATO § 3.1)
+   ========================================================================== */
+const cache = new Map();
+function tituloDe(sep, texto) {
+  const g = lista(sep && sep.grano)[0];
+  if (sep && sep.puerta === 'desgranar') return String(texto).replace(/^¿|\?$/g, '').trim().replace(/^./, c => c.toUpperCase()).slice(0, 70);
+  if (g) { const c = corto(g); return c.replace(/^./, x => x.toUpperCase()).slice(0, 70); }
+  return String(texto).slice(0, 60);
+}
+async function empezar(proyecto, comienzo, o) {
+  o = o || {};
+  const c = typeof comienzo === 'string' ? { texto: comienzo } : (comienzo || {});
+  const r = reconoce(c), puerta = o.puerta || r.puerta;
+  const clave = huella((c.texto || c.url || '') + '|' + puerta);
+  const t0 = Date.now();
+  // 1 · el motor real
+  if (hayMotor()) {
+    try {
+      const res = await M().empezar.empezar(proyecto, c, { llama, lee, hoy: new Date().toISOString().slice(0, 10), puerta, cache: o.cache });
+      if (res && !res.error) return Object.assign({ tipo: r.tipo, origen: 'motor' }, res, { proyecto: migra(res.proyecto), opciones: res.opciones || opciones(res.proyecto, o) });
+      if (res && res.error) return { error: res.error, puerta, tipo: r.tipo, duda: r.duda };
+    } catch (e) { return { error: e.message || 'El motor no ha contestado.', puerta, tipo: r.tipo, duda: r.duda }; }
+  }
+  // 2 · respuestas grabadas
+  let g = cache.get(clave);
+  if (!g) { g = await grabada(c.texto || c.url || '', puerta); if (g) cache.set(clave, g); }
+  if (g && g.proyecto) {   // un ejemplo entero (las láminas): es el desgranado
+    const P = proyecto ? Object.assign(copia(proyecto), {}) : Object.assign(copia(g.proyecto), { id: vacio().id, ejemploDe: g.proyecto.id });
+    return { proyecto: migra(P), puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada: g.entrada, sep: null, informe: { nuevos: [], unidos: [] }, opciones: opciones(P, o), origen: 'grabada', de: g.origen };
+  }
+  if (g && g.sep) {
+    const sep = Object.assign({}, g.sep, { puerta: g.puerta });
+    const base = proyecto || Object.assign(vacio(tituloDe(sep, c.texto || '')), { provisional: true });
+    const res = await incorpora(base, sep, { puerta: g.puerta });
+    const entrada = res.proyecto.entradas.find(x => x.id === sep.entrada.id);
+    return { proyecto: res.proyecto, puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: opciones(res.proyecto, Object.assign({}, o, { entrada: entrada && entrada.id })), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
+  }
+  // 3 · sin IA y sin grabación: se dice, y se puede seguir sin IA
+  const base = proyecto || Object.assign(vacio(String(c.texto || '').replace(/^¿|\?$/g, '').slice(0, 70) || 'Sin título'), { provisional: true });
+  return { error: 'sin IA', puerta, tipo: r.tipo, duda: r.duda, proyecto: base, texto: c.texto || '' };
+}
+
+/* ==========================================================================
+   OPCIONES (05-CONTRATO § 3.4): en código, de 3 a 5, al menos una construye y una no gasta
+   ========================================================================== */
+const DIA = 864e5;
+const fechaMs = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(f || '')); return m ? Date.UTC(+m[1], (m[2] || 1) - 1, m[3] || 1) : NaN; };
+function opciones(p, o) {
+  const om = M().opciones;
+  if (om && typeof om.opciones === 'function') { try { const r = om.opciones(p, o || {}); if (Array.isArray(r) && r.length) return r; } catch (e) { /* las de aquí */ } }
+  o = o || {};
+  if (!p) return [];
+  const hoy = o.hoy ? fechaMs(o.hoy) : Date.now();
+  const vivos = p.hechos.filter(h => h.estado !== 'superado');
+  const out = [], usado = new Set();
+  const pon = op => { if (out.some(x => x.id === op.id)) return; out.push(op); };
+  // lo que vence o está por llegar
+  const fut = vivos.filter(h => { const t = fechaMs(h.vence || h.fecha); return isFinite(t) && t >= hoy - DIA; }).sort((a, b) => fechaMs(a.vence || a.fecha) - fechaMs(b.vence || b.fecha));
+  if (fut[0]) pon({ id: 'o-fecha', verbo: 'Sigue', texto: `Sigue «${corto(fut[0])}»`, hace: 'Queda en tus fechas: ese día tu diario abre con él y se mira solo ese hecho.', deja: 'fecha', vista: 'tiempo', forma: '', gasta: 0, usd: 0, nombra: [fut[0].id], accion: { op: 'vista', vista: 'tiempo', id: fut[0].id } });
+  // un hilo abierto
+  const hilo = p.hilos.find(l => l.estado === 'abierto');
+  if (hilo) pon({ id: 'o-hilo', verbo: 'Investiga', texto: hilo.pregunta, hace: 'Trae hechos nuevos con fuente y los engancha a los que ya tienes.', deja: 'hecho', vista: '', forma: '', gasta: 'hilo', usd: 0.02, nombra: [hilo.id], accion: { op: 'investigar', hilo: hilo.id } });
+  // los huecos de las vistas
+  const V = M().vistas;
+  if (V && vivos.length > 1) {
+    const hs = typeof V.huecos === 'function' ? lista(V.huecos(p)) : [];
+    const ti = V.tiempo(p, { hoy: new Date(hoy).toISOString() });
+    if (ti.items.length >= 2) {
+      const a = ti.items[0], b = ti.items[ti.items.length - 1], A = p.hechos.find(h => h.id === a.id), B = p.hechos.find(h => h.id === b.id);
+      pon({ id: 'o-tiempo', verbo: 'Ordénalo', texto: `Ordénalo en el tiempo, de «${corto(A)}» a «${corto(B)}»`, hace: ti.huecos.length ? `Tiempo, con ${ti.huecos.length === 1 ? 'un hueco' : ti.huecos.length + ' huecos'} a la vista. Mirarlo no gasta; llenarlo es investigar.` : 'Tiempo, con lo que ya tienes. Mirarlo no gasta.', deja: 'vista', vista: 'tiempo', forma: '', gasta: 0, usd: 0, nombra: [a.id, b.id], accion: { op: 'vista', vista: 'tiempo' } });
+    }
+    const ca = V.causa(p);
+    if (ca.cadenas.length) {
+      const z = ca.cadenas[0].hechos, Z = p.hechos.find(h => h.id === z[z.length - 1]);
+      pon({ id: 'o-causa', verbo: 'Sigue la cadena', texto: `Qué lleva a «${corto(Z)}»`, hace: 'Causa y efecto, paso a paso, con quién puso cada flecha.', deja: 'vista', vista: 'causa', forma: '', gasta: 0, usd: 0, nombra: z, accion: { op: 'vista', vista: 'causa' } });
+    }
+    const re = V.red(p);
+    if (re.sueltos.length >= 2 && !out.some(x => x.vista === 'red')) {
+      const S = p.hechos.find(h => h.id === re.sueltos[0]);
+      pon({ id: 'o-rel', verbo: 'Relaciona', texto: `Relaciona «${corto(S)}» con lo demás`, hace: 'Conexiones: dibuja tú la relación, desde el asa de un hecho a otro. Lo tuyo va en verde.', deja: 'vista', vista: 'red', forma: '', gasta: 0, usd: 0, nombra: [S.id], accion: { op: 'vista', vista: 'red' } });
+    }
+    usado.add(hs.length);
+  }
+  // construir
+  if (!p.obras.length && vivos.length) {
+    const prin = principal(p);
+    const tipo = (p.entradas[0] || {}).tipo;
+    const lam = raiz.andalsoLaminas && (tipo === 'partido' || tipo === 'fichaje' || tipo === 'plan');
+    if (lam) pon({ id: 'o-lamina', verbo: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', texto: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', hace: 'Una lámina tuya: pones tú las piezas y la guarda avisa de lo que no cuadra.', deja: 'obra', vista: '', forma: tipo === 'plan' ? 'dias' : 'campo', gasta: 0, usd: 0, nombra: [prin.id], accion: { op: 'lamina', forma: tipo === 'plan' ? 'dias' : 'campo' } });
+    else pon({ id: 'o-obra', verbo: 'Escribe', texto: p.modo === 'estudiar' ? `Tus apuntes, con «${corto(prin)}» y ${vivos.length - 1 > 0 ? 'lo demás que sabes' : 'lo que sabes'}` : `Tu noticia, a partir de «${corto(prin)}»`, hace: 'Eliges los hechos y escribes; cada cifra se revisa contra ellos antes de publicar.', deja: 'obra', vista: '', forma: p.modo === 'estudiar' ? 'apuntes' : 'noticia', gasta: 0, usd: 0, nombra: [prin.id], accion: { op: 'redactar', forma: p.modo === 'estudiar' ? 'apuntes' : 'noticia' } });
+  }
+  // la corrección, si lo que llegó traía algo que no es así
+  const conNo = p.entradas.filter(e => lista(e.afirmaciones).some(a => a.veredicto === 'no es así'));
+  const en = o.entrada ? conNo.find(e => e.id === o.entrada) : conNo[conNo.length - 1];
+  if (en) { const a = en.afirmaciones.find(x => x.veredicto === 'no es así' && x.hecho) || en.afirmaciones.find(x => x.veredicto === 'no es así'); const H = a && p.hechos.find(h => h.id === a.hecho); pon({ id: 'o-correccion', verbo: 'Manda', texto: H ? `Manda la corrección: «${corto(H)}»` : 'Manda la corrección', hace: 'La imagen de lo que te llegó, con las marcas y el dato bueno encima. Corrige el mensaje, no a quien lo mandó.', deja: 'obra', vista: '', forma: '', gasta: 0, usd: 0, nombra: [en.id].concat(H ? [H.id] : []), accion: { op: 'compartir', entrada: en.id } }); }
+  // repasar
+  if (p.modo === 'estudiar' && vivos.length >= 2) pon({ id: 'o-repaso', verbo: 'Ponte a prueba', texto: `Ponte a prueba con tus ${vivos.length} hechos`, hace: 'Preguntas sacadas de tus propios hechos. Sin IA.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: vivos.slice(0, 3).map(h => h.id), accion: { op: 'repasar' } });
+  // entre proyectos
+  lista(o.otros).forEach(q => { if (q.id === p.id) return; const comun = vivos.find(h => lista(q.huellas).includes(h.huella)); if (comun && !out.some(x => x.id === 'o-unir')) pon({ id: 'o-unir', verbo: 'Une', texto: `Une con «${q.titulo}»: los dos tienen «${corto(comun)}»`, hace: 'Conexiones entre tus dos proyectos, con el hecho que comparten en medio.', deja: 'vista', vista: 'red', forma: '', gasta: 0, usd: 0, nombra: [comun.id], accion: { op: 'unir', con: q.id } }); });
+  // tu nota, si faltan opciones
+  if (out.length < 3 && vivos.length) { const h = principal(p); pon({ id: 'o-nota', verbo: 'Apunta', texto: `Apunta lo tuyo sobre «${corto(h)}»`, hace: 'Queda como nota tuya, en verde. Sin IA.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: [h.id], accion: { op: 'nota', sobre: h.id } }); }
+  // orden: una de construir siempre dentro; como mucho 5
+  const obra = out.find(x => x.deja === 'obra');
+  let sel = out.slice(0, 5);
+  if (obra && !sel.includes(obra)) sel = sel.slice(0, 4).concat(obra);
+  return sel;
+}
+/* el hecho que manda: el que más veces te ha llegado; a igualdad, el más firme con cifra */
+const FIRME = { confirmado: 0, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };
+function principal(p) {
+  const vivos = lista(p && p.hechos).filter(h => h.estado !== 'superado');
+  return vivos.slice().sort((a, b) => lista(b.vistas).length - lista(a.vistas).length || (b.cifra ? 1 : 0) - (a.cifra ? 1 : 0) || (FIRME[a.estado] || 0) - (FIRME[b.estado] || 0))[0] || null;
+}
+
+/* ==========================================================================
+   INVESTIGAR (05-CONTRATO § 3.5): primero, lo que ya sabe el proyecto
+   ========================================================================== */
+async function investigar(p, pedido, o) {
+  const pregunta = pedido.pregunta || (pedido.hilo && (p.hilos.find(l => l.id === pedido.hilo) || {}).pregunta) || (pedido.hueco && pedido.hueco.pregunta) || '';
+  const ya = pregunta ? p.hechos.filter(h => h.estado !== 'superado' && cubre(pregunta, h.enunciado + ' ' + (h.corto || '')) >= 0.6).map(h => h.id) : [];
+  if (ya.length && !(o && o.aFondo)) return { proyecto: p, hechos: ya, conocido: true, usd: 0 };
+  const mi = M().investigar;
+  if (mi && typeof mi.investigar === 'function' && codigo()) {
+    try { const r = await mi.investigar(p, pedido, { llama, lee, hoy: new Date().toISOString().slice(0, 10) }); if (r && r.proyecto) r.proyecto = migra(r.proyecto); return r; }
+    catch (e) { return { error: e.message || 'No se pudo investigar.' }; }
+  }
+  return { error: 'sin IA' };
+}
+
+/* ==========================================================================
+   COMPARTIR (05-CONTRATO § 3.11): /n del intermediario
+   ========================================================================== */
+async function publicar(p, obra) {
+  if (!codigo()) return { error: 'sin código' };
+  const citados = new Set(lista(obra.apartados).flatMap(a => lista(a.parrafos).flatMap(x => lista(x.hechos))));
+  const hechos = p.hechos.filter(h => citados.has(h.id)).map(h => ({ id: h.id, enunciado: h.enunciado, corto: corto(h), cifra: h.cifra || null, fecha: h.fecha || '', estado: h.estado, fuentes: lista(h.fuentes) }));
+  const noticia = { titular: obra.titular || '', entradilla: obra.entradilla || '', forma: obra.forma || 'noticia', apartados: lista(obra.apartados), nosabe: lista(obra.nosabe), hechos, fuentes: [...new Map(hechos.flatMap(h => h.fuentes).map(f => [f.url, f])).values()], comprobado: (obra.comprobacion && obra.comprobacion.cuando) || ahoraISO() };
+  try {
+    const r = await fetch(API + 'n', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ id: obra.publicada && obra.publicada.id, noticia, tema: p.titulo }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.id) return { error: (j.error && (j.error.message || j.error)) || 'No se pudo publicar.' };
+    return { id: j.id, url: j.url };
+  } catch (e) { return { error: 'Sin conexión con el intermediario.' }; }
+}
+
+/* ==========================================================================
+   EL DIARIO (05-CONTRATO § 3.10): el del motor si existe; si no, este, en código
+   ========================================================================== */
+const REPASO = [1, 3, 7, 16, 35];
+function diario(proyectos, hoy) {
+  const md = M().diario;
+  if (md && typeof md.diario === 'function') { try { return md.diario(proyectos, hoy); } catch (e) { /* el de aquí */ } }
+  const H = fechaMs(hoy || new Date().toISOString().slice(0, 10)), out = { cambios: [], fechas: [], aMedias: [], repaso: [], entre: [], cerrar: [] };
+  proyectos.forEach(p => {
+    const visto = p.visto ? Date.parse(p.visto) : 0;
+    p.hechos.forEach(h => {
+      if ((h.estado === 'superado' || h.estado === 'en disputa') && Date.parse(h.actualizado || 0) > visto) out.cambios.push({ proyecto: p.id, hecho: h.id, que: h.estado });
+      const t = fechaMs(h.vence || (/^\d{4}-\d{2}-\d{2}$/.test(h.fecha || '') ? h.fecha : ''));
+      if (isFinite(t) && t >= H && t <= H + 7 * DIA && h.estado !== 'superado') out.fechas.push({ proyecto: p.id, hecho: h.id, vence: h.vence || h.fecha });
+    });
+    const sinPar = lista(p.obras).find(o => o.tipo === 'relato' && !lista(o.apartados).some(a => lista(a.parrafos).some(x => (x.texto || '').trim())));
+    if (sinPar) out.aMedias.push({ proyecto: p.id, que: 'obra', ids: [sinPar.id] });
+    const hilos = p.hilos.filter(l => l.estado === 'abierto');
+    if (hilos.length) out.aMedias.push({ proyecto: p.id, que: 'hueco', ids: hilos.map(l => l.id) });
+    if (p.modo === 'estudiar') { const toca = p.hechos.filter(h => h.estado !== 'superado' && (!p.repaso || !p.repaso[h.id] || Date.parse(p.repaso[h.id].proxima) <= H + DIA)).map(h => h.id); if (toca.length) out.repaso.push({ proyecto: p.id, hechos: toca }); }
+    if (p.para && fechaMs(p.para) < H && !p.cerrado) out.cerrar.push(p.id);
+  });
+  out.entre = entre(proyectos);
+  return out;
+}
+function entre(proyectos) {
+  const mr = M().relacionar;
+  if (mr && typeof mr.entre === 'function') { try { return mr.entre(proyectos); } catch (e) { /* el de aquí */ } }
+  const por = new Map();
+  proyectos.forEach(p => p.hechos.forEach(h => { if (h.estado === 'superado' || !h.huella) return; if (!por.has(h.huella)) por.set(h.huella, { huella: h.huella, corto: corto(h), en: [] }); const x = por.get(h.huella); if (!x.en.some(e => e.proyecto === p.id)) x.en.push({ proyecto: p.id, hecho: h.id }); }));
+  return [...por.values()].filter(x => x.en.length > 1);
+}
+/* las fechas que esperan, más allá de la semana (para decir «la próxima»): en código */
+function proximas(proyectos, hoy, dias) {
+  const H = fechaMs(hoy || new Date().toISOString().slice(0, 10)), out = [];
+  proyectos.forEach(p => p.hechos.forEach(h => { const f = h.vence || (/^\d{4}-\d{2}(-\d{2})?$/.test(h.fecha || '') ? h.fecha : ''); const t = fechaMs(f); if (isFinite(t) && t >= H && t <= H + (dias || 120) * DIA && h.estado !== 'superado') out.push({ proyecto: p.id, hecho: h.id, vence: f, t }); }));
+  return out.sort((a, b) => a.t - b.t);
+}
+
+raiz.andalsoCliente = {
+  reconoce, empezar, opciones, investigar, publicar, diario, proximas, entre, migra, vacio, incorpora, ejemplo, principal,
+  corto, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor, REPASO,
+  set base(b) { base = b; }, get base() { return base; },
+  _grabada: grabada, _banco: banco
+};
+})(typeof window !== 'undefined' ? window : globalThis);
