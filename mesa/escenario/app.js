@@ -575,8 +575,9 @@ const VArticula = (() => {
           .on('end', () => { n.el.classList.remove('cogida'); if (!n.el._movido) return; const x = parseFloat(n.el.style.left), y = parseFloat(n.el.style.top); if (n.e.capa === 'mio') { const m = t.mios.find(z => z.id === n.e.id); if (m) { m.x = x; m.y = y; } } else if (n.e.id !== '_semilla') t.pos[n.e.id] = { x: Math.round(x), y: Math.round(y) }; guarda(); setTimeout(() => { n.el._movido = false; pinta(); }, 0); }));
       });
       sello = null;
-      if (k0 === null || nueva || !t.capas.length) this.encuadra(t, !k0);
+      this._encuadra = k0 === null || nueva || !t.capas.length ? (k0 === null ? 'quieto' : 'vuela') : '';
     },
+    despues() { const t = tema(); if (this._encuadra && t) this.encuadra(t, this._encuadra === 'quieto'); this._encuadra = ''; },
     // encuadre: todo el tema en la zona libre (bajo la cabecera y sobre la barra); en el móvil, a lo ancho y desde arriba
     encuadra(t, quieto) {
       const els = [...plano.querySelectorAll('.pz,.rot')]; if (!els.length) return;
@@ -757,9 +758,11 @@ function pintaPuertas() {
   if (vista.extraPuertas && !t.demo) ps.unshift(...vista.extraPuertas(t));
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
   const hs = vista.herramientas(t).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
+  const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
   z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
+  if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
   z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); pregunta(p.pregunta || p.q, p.q); });
-  z.querySelectorAll('[data-h]').forEach(b => b.onclick = ev => {
+  [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {
     ev.stopPropagation(); const h = hs[+b.dataset.h]; if (h.fn) return h.fn();
     if (primero) { marca(primero.id, false); primero = null; }
     modo = modo === h.id ? null : h.id; pintaPuertas(); if (modo) aviso(h.ayuda);

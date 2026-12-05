@@ -343,6 +343,10 @@ body.en-inicio #articula{visibility:hidden}
 @media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
 
 
+/* tus herramientas, bajo el título (en el esquema) */
+.herr{display:flex;gap:6px;margin-top:12px;pointer-events:auto}
+.herr:empty{display:none}
+.herr .bmio{padding:6px 12px;font-size:12.5px}
 /* te espera: lo que ha crecido o se acerca */
 .espera{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;max-width:900px}
 .espera:empty{display:none}
@@ -403,7 +407,7 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <div id="articula" aria-label="El tema, articulado"></div>
 <div id="museo" aria-label="Museo del tema"><div class="pasillo" id="pasillo"></div></div>
 <aside class="agenda vidrio" id="agenda" aria-label="Tu plan por días"></aside>
-<header class="cab" id="cab"><div class="fila"><a class="logo" href="./" id="alogo" title="Tu mundo">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button><button class="bcuenta" id="bcuenta"></button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p></header>
+<header class="cab" id="cab"><div class="fila"><a class="logo" href="./" id="alogo" title="Tu mundo">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button><button class="bcuenta" id="bcuenta"></button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p><div class="herr" id="herr"></div></header>
 <nav class="hilo" id="hilo" aria-label="Tus capas"></nav>
 <div class="abajo" id="abajo">
   <div class="tiempo vidrio" id="tiempo" aria-label="Línea del tiempo"><button id="play" aria-label="Recorrer el tiempo">▶</button><div class="riel" id="riel"><div class="barra"></div><div class="lleno" id="lleno"></div><input type="range" id="t" min="0" max="1" step="1" value="1" aria-label="Momento"></div><span class="val" id="tv"></span></div>
