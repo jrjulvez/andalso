@@ -350,6 +350,7 @@ body.en-inicio #articula{visibility:hidden}
 .ficha .idea.on{color:#fff}.ficha .idea.on i{color:#fff}
 .ficha .nota{font-size:12.5px;color:var(--gris);margin-top:10px}
 #articula.estudia .pz:not(.foco):not(.centro){opacity:.28;transition:opacity .3s}
+@media (max-width:760px){#articula::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--cab,120px) + 58px);background:linear-gradient(180deg,rgba(11,13,18,.96) 0%,rgba(11,13,18,.9) 78%,rgba(11,13,18,0));z-index:2;pointer-events:none}}
 /* tus herramientas, bajo el título (en el esquema) */
 .herr{display:flex;gap:6px;margin-top:12px;pointer-events:auto}
 .herr:empty{display:none}

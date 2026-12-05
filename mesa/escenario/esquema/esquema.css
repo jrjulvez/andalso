@@ -159,7 +159,7 @@
 .esq[data-forma=actores] .esq-idea.actor .p::after{opacity:.5;inset:-7px;border-width:1px;animation:none}
 
 /* ponte a prueba */
-.esq-idea.hueco .et b{color:transparent!important;text-shadow:none;background:repeating-linear-gradient(90deg,rgba(143,209,160,.55) 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat;min-width:120px;cursor:pointer}
+.esq-idea.hueco .et b{color:transparent!important;text-shadow:none;border-bottom:1.5px dashed rgba(143,209,160,.6);min-width:120px;cursor:pointer}
 .esq-idea.hueco .et b::after{content:attr(data-pista);position:absolute;left:0;right:0;top:0;color:rgba(143,209,160,.7);font:500 10.5px/1.75 var(--dato);letter-spacing:.06em;text-transform:uppercase}
 .esq-idea.hueco .et{min-width:120px}
 .esq-idea.hueco.izq .et b::after{text-align:right}

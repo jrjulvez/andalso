@@ -64,7 +64,7 @@
   const generica = t => { const s = sinAcentos(limpia(t)); const m = NEGRA.find(([re]) => re.test(s)); return m ? m[1] : ''; };
 
   // ---------- palabras con contenido (para anclar un hilo a su tema o al perfil) ----------
-  const VACIAS = new Set('como cual cuales cuando donde quien quienes porque para pero sino desde hasta entre sobre tras ante bajo segun durante mediante contra hacia este esta estos estas ese esa esos esas aquel aquella todo toda todos todas otro otra otros otras mismo misma tiene tienen tenia habia hubo haber hacer hizo hace pasa paso pasar pasaba sabrias podrias habria seria eran fueron esto eso algo nada cosa cosas tema temas tuyo tuya tuyos tus mientras luego despues antes ahora aqui alli entonces tanto tantos tanta cada solo tambien vez veces mucho mucha muchos muchas poco poca pocos casi mas menos bien verdad exactamente decir dice dicen contar cuenta cuentan sale salen queda quedaba queria quedo sigue siguen anos siglo siglos'.split(' '));
+  const VACIAS = new Set('como cual cuales cuando donde quien quienes porque para pero sino desde hasta entre sobre tras ante bajo segun durante mediante contra hacia este esta estos estas ese esa esos esas aquel aquella todo toda todos todas otro otra otros otras mismo misma tiene tienen tenia habia hubo haber hacer hizo hace pasa paso pasar pasaba sabrias podrias habria seria eran fueron esto eso algo nada cosa cosas tema temas tuyo tuya tuyos tus mientras luego despues antes ahora aqui alli entonces tanto tantos tanta cada solo tambien vez veces mucho mucha muchos muchas poco poca pocos casi mas menos bien verdad exactamente decir dice dicen contar cuenta cuentan sale salen queda quedaba queria quedo sigue siguen anos siglo siglos historia historico historica asunto'.split(' '));
   const raiz5 = w => { const k = sinAcentos(w).replace(/[^a-z0-9ñ]/g, ''); return k.length > 5 ? k.slice(0, 5) : k.replace(/(es|s)$/, ''); };
   const raices = s => new Set(String(s || '').split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/).filter(w => (w.length > 3 || /^[A-ZÁÉÍÓÚÑ]{2,5}$/.test(w) || /^\d{3,4}$/.test(w)) && !VACIAS.has(sinAcentos(w))).map(raiz5).filter(Boolean));
   const parecido = (a, b) => { if (S && S.parecido) return S.parecido(a, b); const x = raices(a), y = raices(b); const c = [...x].filter(w => y.has(w)).length; return c / Math.max(1, Math.min(x.size, y.size)); };
@@ -178,7 +178,7 @@
     [1936, 1939, 'un país en guerra civil', 'la España de la guerra'], [1939, 1975, 'una dictadura, la de Franco', 'la España del franquismo'],
     [1975, 1982, 'la de la Transición', 'la España de la Transición'], [1982, 2100, 'la democracia que conoces, en la Unión Europea desde 1986', 'la España de hoy']
   ];
-  const espanaEn = a => { if (a == null) return null; const e = ESPANA.find(([d, h]) => a >= d && a < h); return e ? { que: e[2], de: e[3] } : null; };
+  const espanaEn = a => { if (a == null) return null; const e = ESPANA.find(([d, h]) => a >= d && a < h); return e ? { que: e[2], de: e[3], corta: e[3].replace(/^la España del /, 'el ').replace(/^la España de (la |los |las )?/, (m, x) => x || '') } : null; };
 
   // ---------- hilos escritos a mano para los asuntos que más salen ----------
   // Cada uno: q (la pregunta), por (el porque, con su apertura), rama (lo que añade), lado (opcional), vista (opcional).
@@ -189,12 +189,12 @@
       id: 'bizancio', obvia: 'cañones', re: /constantinopla|bizanc|otoman|mehmed|estambul/, anclas: 'Constantinopla Bizancio otomanos Mehmed murallas',
       espana: { q: '¿Qué hacían unos catalanes defendiendo las murallas en 1453?', por: 'Porque vives en España: el cónsul de los catalanes en la ciudad, Pere Julià, luchó en la defensa y lo pagó caro.', rama: 'Catalanes en las murallas', lado: 'voces', vista: 'mapa' },
       bach: { q: '¿Por qué unos manuales cierran la Edad Media en 1453 y otros en 1492?', por: 'Porque estudias 2.º de Bachillerato, y en Historia de España la Edad Moderna empieza con los Reyes Católicos, no con Mehmed II.', rama: '1453 o 1492', lado: 'voces', vista: 'tiempo' },
-      derecho: { q: '¿Qué fue del Corpus de Justiniano cuando cayó la ciudad donde se escribió?', por: 'Porque estudias Derecho, y el Derecho romano que te examinan se compiló en Constantinopla nueve siglos antes de 1453.', rama: 'El Derecho romano sobrevive', lado: 'provoca' },
+      derecho: { q: '¿Qué ley tenían los cristianos de Estambul al día siguiente de la caída?', por: 'Porque estudias Derecho: Mehmed II dejó que el patriarca ortodoxo juzgara a los suyos en lo civil, un derecho por comunidad y no por territorio.', rama: 'Un derecho para cada fe', lado: 'provoca' },
       historia: { q: '¿Cuánto pesaron los cañones y cuánto la falta de ayuda de Venecia?', por: 'Porque estudias Historia, y aquí la explicación de una sola causa no aprueba.', rama: 'Las causas, pesadas', lado: 'explica', vista: 'causa' },
       postura: { q: '¿Cómo contó la caída Tursun Beg, que la vio desde el bando de Mehmed?', por: 'Te falta la otra orilla: la caída también tiene cronistas otomanos, y no cuentan el mismo día.', rama: 'La versión otomana', lado: 'voces' },
       puentes: {
         reconquista: { q: '¿Por qué una ciudad cristiana cae en 1453 y una musulmana en 1492?', por: 'Se cruza con tu tema de la Reconquista: Constantinopla y Granada son la misma escena con los papeles cambiados, a 39 años de distancia.', rama: 'Constantinopla y Granada', vista: 'tiempo', quita: 'bach' },
-        romano: { q: '¿Cómo llegó el Derecho de Justiniano a Bolonia antes de que cayera la ciudad?', por: 'Se cruza con tu tema de Derecho romano: el Corpus se compiló aquí y en 1453 ya llevaba siglos estudiándose en Bolonia.', rama: 'De Constantinopla a Bolonia', vista: 'mapa', quita: 'derecho' },
+        romano: { q: '¿Cómo llegó el Derecho de Justiniano a Bolonia antes de que cayera la ciudad?', por: 'Se cruza con tu tema de Derecho romano: el Corpus se compiló aquí y en 1453 ya llevaba siglos estudiándose en Bolonia.', rama: 'De Constantinopla a Bolonia', vista: 'mapa' },
         rutaseda: { q: '¿Es verdad que la caída cerró la Ruta de la Seda y empujó a Colón?', por: 'Se cruza con tu tema de la Ruta de la Seda: lo cuentan muchos manuales y los historiadores llevan décadas matizándolo.', rama: 'El mito de la ruta cerrada', vista: 'mapa' },
         templarios: { q: '¿Por qué los cruzados saquearon Constantinopla en 1204 si iban a Jerusalén?', por: 'Se cruza con tu tema de los templarios: es la cruzada que se desvió, y Bizancio no volvió a levantar cabeza.', rama: 'La cruzada desviada', vista: 'tiempo' }
       }
@@ -310,7 +310,7 @@
   // el asunto, dicho dentro de una frase: «la caída de Constantinopla», «si tenemos libre albedrío», «por qué el cielo es azul»
   function asunto(T) {
     let t = limpia(T.titulo).replace(/»,\s+de\s/, '» de ');
-    if (/^¿|\?$/.test(t)) { t = t.replace(/^¿|\?$/g, ''); return /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) || !/^[A-ZÁÉÍÓÚÑ]{2}/.test(t) ? (/^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) ? '' : 'si ') + t.charAt(0).toLowerCase() + t.slice(1) : 'si ' + t; }
+    if (/^¿|\?$/.test(t)) { t = t.replace(/^¿|\?$/g, ''); const qe = /^qu[eé] (?:es|son|era|fue) ((?:el|la|los|las|un|una) .+)$/i.exec(t); if (qe) return qe[1]; return /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) || !/^[A-ZÁÉÍÓÚÑ]{2}/.test(t) ? (/^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) ? '' : 'si ') + t.charAt(0).toLowerCase() + t.slice(1) : 'si ' + t; }
     return enMinuscula(corto(t, 7), T.clase === 'obra');
   }
   // la palabra que pone todo el mundo: la del dominio o, si no, un nombre propio de lo que lo explica, o el nombre común que más se repite
@@ -320,9 +320,7 @@
     const expl = T.ideas.filter(i => ['explica', 'sostienen'].includes(i.lado));
     const veces = w => (sinAcentos(T.texto).match(new RegExp('\\b' + sinAcentos(w) + '\\b', 'g')) || []).length;
     for (const i of expl) { const w = limpia(i.n).split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).slice(1).find(x => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}/.test(x) && !tit.has(sinAcentos(x)) && veces(x) >= 2); if (w) return w; }
-    const cuenta = {}; sinAcentos(T.texto).split(/[^a-zñ]+/).filter(w => w.length >= 5 && !VACIAS.has(w) && !tit.has(w) && !/(o|aron|aba|ia|ado|ida|ando|endo|ar|er|ir)$/.test(w)).forEach(w => { cuenta[w] = (cuenta[w] || 0) + 1; });
-    const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1])[0];
-    return top && top[1] >= 2 ? top[0] : '';
+    return '';
   }
   const cita = x => '«' + limpia(x).replace(/«/g, '“').replace(/»/g, '”') + '»';
   const esPregunta = s => /^¿.+\?$/.test(limpia(s));
@@ -368,7 +366,7 @@
       if (excluido) { /* lo de España ya va en lo que estudias */ }
       else if (e && T.anio < 1982) pon('acercar', 'pais', 2.5, { pregunta: deAqui ? `¿Qué significaba ${asunto(T)} en ${e.de}?` : `¿Cómo llegó ${hecho ? 'la noticia de ' : ''}${asunto(T)} a ${e.de}?`, porque: deAqui ? `Porque vives en España, y en ${cuando} España era otro país: ${e.que}.` : `Porque vives en España, y en ${cuando} España era ${e.que}.`, anade: { lado: L('provoca', 'depende'), rama: e.de.charAt(0).toUpperCase() + e.de.slice(1), vista: deAqui ? 'tiempo' : 'mapa' } });
       else if (enEspana && T.clase === 'noticia') pon('acercar', 'pais', 2, { pregunta: `¿A quién le ha tocado en España ${asunto(T)}?`, porque: `Porque vives en España, y lo que lees de esto casi nunca baja a lo que pasa aquí.`, anade: { lado: L('provoca', 'depende'), rama: 'Aquí, en España', vista: 'mapa' } });
-      else if (!enEspana) pon('acercar', 'pais', 2, { pregunta: `¿Cómo llegó ${asunto(T)} a ${P.pais}?`, porque: `Porque vives en ${P.pais}${T.anio != null ? ', y en ' + siglo(T.anio) + ' aquello quedaba lejos o no tanto' : ''}.`, anade: { lado: L('provoca', 'depende'), rama: `En ${P.pais}`, vista: 'mapa' } });
+      else if (!enEspana && T.anio != null) pon('acercar', 'pais', 2, { pregunta: `¿Cómo llegó ${asunto(T)} a ${P.pais}?`, porque: `Porque vives en ${P.pais}${T.anio != null ? ', y en ' + siglo(T.anio) + ' aquello quedaba lejos o no tanto' : ''}.`, anade: { lado: L('provoca', 'depende'), rama: `En ${P.pais}`, vista: 'mapa' } });
     }
     // 3. lo que estudias: lo escrito a mano para tu área
     if (P.area) doms.forEach(d => { const h = d[P.area]; if (h && !puentesUsados.has(d.id + ':' + P.area)) { deKB(d, h, 'acercar', 'estudia', 4.5, L('explica', 'depende')); const c = out[out.length - 1]; if (P.area !== 'bach' && P.dicho && !/^Porque estudias /.test(c.porque)) c.porque = c.porque; } });
@@ -422,13 +420,17 @@
     const fuerte = T.ideas.filter(i => ['explica', 'sostienen'].includes(i.lado)).sort((a, b) => T.grado(b.id) - T.grado(a.id))[0];
     const clave = obvia(T, doms);
     const titulo = asunto(T);
+    const verbo = hecho ? 'contar' : /^(si|qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l)\b/i.test(titulo) ? 'contestar' : 'explicar';
     if (P.area === 'bach' || P.area === 'eso') {
-      if (!clave && fechas.length) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías contar ${titulo} en diez líneas, con su fecha y sin apuntes?`, porque: `Porque estudias ${P.dicho}: un comentario sin fecha baja nota, y en tu esquema ya hay ${num(fechas.length)}.`, anade: { lado: 'repaso', rama: 'Diez líneas con fecha', cuelga: fechas.slice(0, 3).map(i => i.id) }, gasta: 0 });
-      if (clave) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías contar ${titulo} en diez líneas sin decir «${clave}»?`, porque: `Porque estudias ${P.dicho}: diez líneas es lo que te dan en el examen, y «${clave}» es la palabra que pone todo el mundo.`, anade: { lado: 'repaso', rama: 'Diez líneas sin apuntes', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
+      if (!clave && fechas.length) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías ${verbo} ${titulo} en diez líneas, con su fecha y sin apuntes?`, porque: `Porque estudias ${P.dicho}: un comentario sin fecha baja nota, y en tu esquema ya hay ${num(fechas.length)}.`, anade: { lado: 'repaso', rama: 'Diez líneas con fecha', cuelga: fechas.slice(0, 3).map(i => i.id) }, gasta: 0 });
+      if (!clave && !fechas.length) pon('prueba', 'estudia', 3.4, { pregunta: `¿Sabrías ${verbo} ${titulo} en diez líneas y sin mirar el esquema?`, porque: `Porque estudias ${P.dicho}: diez líneas y sin apuntes es justo lo que te van a pedir.`, anade: { lado: 'repaso', rama: 'Diez líneas sin mirar', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
+      if (clave) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías ${verbo} ${titulo} en diez líneas sin decir «${clave}»?`, porque: `Porque estudias ${P.dicho}: diez líneas es lo que te dan en el examen, y «${clave}» es la palabra que pone todo el mundo.`, anade: { lado: 'repaso', rama: 'Diez líneas sin apuntes', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
     } else if (P.area === 'derecho') {
-      const afirma = T.ideas.filter(i => ['explica', 'provoca', 'sostienen'].includes(i.lado) && palabras(i.n) <= 8 && !esPregunta(i.n));
-      const floja = afirma.find(i => /sin confirmar|a medias/.test(i.marca)) || afirma.filter(i => !i.fuente).sort((a, b) => T.grado(a.id) - T.grado(b.id))[0];
-      const posts = T.ideas.filter(i => i.lado === 'posturas' && palabras(i.n) <= 6 && /^(el|la|los|las|un|una|porque)\s/i.test(i.n)).sort((a, b) => T.grado(a.id) - T.grado(b.id));
+      const juzgable = !['ciencia', 'obra', 'filosofia', 'arte'].includes(T.clase);
+      const afirma = juzgable ? T.ideas.filter(i => ['explica', 'provoca', 'sostienen'].includes(i.lado) && palabras(i.n) <= 10 && !esPregunta(i.n)) : [];
+      const cuantifica = i => /\b(mayor[ií]a|cientos|miles|millones|todos|todas|nunca|siempre|casi|m[aá]s|menos|\d)/i.test(i.n);
+      const floja = afirma.find(i => /sin confirmar|a medias/.test(i.marca)) || afirma.filter(i => !i.fuente).sort((a, b) => (cuantifica(b) - cuantifica(a)) || (T.grado(a.id) - T.grado(b.id)))[0];
+      const posts = T.ideas.filter(i => i.lado === 'posturas' && palabras(i.n) <= 6 && /^(el|la|los|las)\s/i.test(i.n)).sort((a, b) => T.grado(a.id) - T.grado(b.id));
       if (!hecho && posts.length >= 2) pon('prueba', 'estudia', 3.5, { pregunta: `¿Podrías defender «${posts[0].n}» cinco minutos sin creértelo?`, porque: 'Porque estudias Derecho, y te tocará defender la parte que no elegiste: esta es la que menos flechas tiene en tu esquema.', anade: { lado: 'repaso', rama: 'Defiende la otra', cuelga: [posts[0].id] }, gasta: 0 });
       else if (floja) pon('prueba', 'estudia', 3.5, { pregunta: `¿Aguanta «${floja.n}» un contrainterrogatorio?`, porque: /sin confirmar|a medias/.test(floja.marca) ? 'Porque estudias Derecho, y esto está sin confirmar: la otra parte empezaría por ahí.' : 'Porque estudias Derecho: si esto fuera un juicio, la otra parte empezaría por aquí, que no tiene fuente.', anade: { lado: 'repaso', rama: 'La prueba más débil', cuelga: [floja.id] }, gasta: 0 });
     } else if (P.area) {
@@ -436,18 +438,19 @@
     }
     if (!P.area || !out.some(c => c.tipo === 'prueba')) {
       if (fechas.length >= 3) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.7, { pregunta: `¿Ordenarías las ${fechas.length} fechas de tu esquema sin mirar?`, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas y ya tienes ${fechas.length} fechas: toca ver cuántas se han quedado.` : `Te falta comprobar que se te ha quedado: tienes ${fechas.length} fechas y ninguna repasada.`, anade: { lado: 'repaso', rama: 'Las fechas, sin mirar', cuelga: fechas.slice(0, 5).map(i => i.id), vista: 'tiempo' }, gasta: 0 });
-      else if (clave) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.5, { pregunta: `¿Podrías explicar ${titulo} sin decir «${clave}»?`, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas y ya puedes contestar una tú.` : `Te falta comprobar que lo entiendes: explicarlo sin la palabra fácil es la prueba.`, anade: { lado: 'repaso', rama: 'Sin la palabra fácil', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
+      else if (!clave && fuerte && ARTICULOS.test(fuerte.n) && palabras(fuerte.n) <= 8) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.5, { pregunta: `¿Podrías explicar ${enMinuscula(fuerte.n)} a alguien que no ha leído nada?`, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas, y la idea que más sostiene tu esquema es esta.` : 'Te falta comprobar que lo entiendes: es la idea que más sostiene tu esquema, y explicarla es la prueba.', anade: { lado: 'repaso', rama: 'Explícalo tú', cuelga: [fuerte.id] }, gasta: 0 });
+      else if (clave) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.5, { pregunta: `¿Podrías ${verbo} ${titulo} sin decir «${clave}»?`, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas y ya puedes contestar una tú.` : `Te falta comprobar que lo entiendes: explicarlo sin la palabra fácil es la prueba.`, anade: { lado: 'repaso', rama: 'Sin la palabra fácil', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
     }
     // 9. lo que estudias, sin nada escrito a mano: una pregunta del oficio sobre este tema
     if (P.area && !out.some(c => c.para === 'estudia' && c.tipo === 'acercar') && ![...puentesUsados].some(k => k.endsWith(':' + P.area))) {
       const OFICIO = {
-        derecho: () => (T.anio == null || T.anio >= 1978) && ({ q: `¿Qué norma española se aplica hoy a ${titulo}?`, por: 'Porque estudias Derecho, y bajar un asunto a su norma es la mitad del examen.', rama: 'La norma de hoy' }),
+        derecho: () => T.clase === 'obra' ? ({ q: `¿De quién son hoy los derechos de ${titulo}, y hasta cuándo?`, por: 'Porque estudias Derecho: propiedad intelectual de manual, y la cuenta de los setenta años empieza cuando muere el autor.', rama: 'Los derechos de autor' }) : (T.anio == null || T.anio >= 1978) && ({ q: `¿Qué norma española se aplica hoy a ${titulo}?`, por: 'Porque estudias Derecho, y bajar un asunto a su norma es la mitad del examen.', rama: 'La norma de hoy' }),
         historia: () => T.anio != null && ({ q: `¿Qué fuentes de ${T.anio < 0 ? -T.anio + ' a. C.' : T.anio} cuentan ${titulo}?`, por: 'Porque estudias Historia: antes de explicarlo, mira quién lo dejó escrito y cuándo.', rama: 'Las fuentes de época' }),
         filosofia: () => ({ q: `¿Qué autor del temario tiene algo que decir de ${titulo}?`, por: 'Porque estudias Filosofía, y casi todo lo que se pregunta hoy ya lo discutió alguien con peor letra.', rama: 'Un autor del temario' }),
         economia: () => ({ q: `¿Quién paga y quién cobra en ${titulo}?`, por: 'Porque estudias Economía: seguir el dinero ordena casi cualquier tema.', rama: 'Quién paga' }),
         ciencias: () => ({ q: `¿Qué se puede medir de ${titulo}, y con qué?`, por: 'Porque estudias Ciencias: lo que no se mide se queda en opinión.', rama: 'Lo que se mide' }),
         ingenieria: () => ({ q: `¿Qué falla primero en ${titulo} si lo miras como un sistema?`, por: 'Porque estudias Ingeniería, y cualquier tema tiene su punto único de fallo.', rama: 'El punto de fallo' }),
-        bach: () => T.anio != null && T.anio < 1982 && espanaEn(T.anio) && ({ q: `¿Qué pasaba en ${espanaEn(T.anio).de} en ${T.anio}?`, por: `Porque estudias 2.º de Bachillerato, y Historia de España es la asignatura en la que esto te va a servir.`, rama: `España en ${T.anio}`, vista: 'tiempo' })
+        bach: () => T.anio != null && T.anio >= 1808 && T.anio < 1982 && espanaEn(T.anio) && ({ q: `¿Qué pinta ${titulo} en tu temario sobre ${espanaEn(T.anio).corta}?`, por: `Porque estudias 2.º de Bachillerato, y en un comentario de Historia de España un ejemplo así vale más que un párrafo de manual.`, rama: `Para tu temario`, vista: 'tiempo' })
       };
       const f = OFICIO[P.area] && OFICIO[P.area]();
       if (f) pon('acercar', 'estudia', 3, { pregunta: f.q, porque: f.por, anade: { lado: L('explica', 'depende'), rama: f.rama, vista: f.vista || '' } });
@@ -491,7 +494,7 @@
     a.cuelga = lista(a.cuelga).filter(id => ids.has(id));
     if (!a.cuelga.length) {
       const r = raices(h.pregunta + ' ' + a.rama);
-      const mejor = T.ideas.map(i => ({ i, s: [...raices(i.n + ' ' + i.t + ' ' + i.d)].filter(w => r.has(w)).length })).filter(x => x.s >= 2).sort((x, y) => y.s - x.s)[0];
+      const mejor = T.ideas.map(i => ({ i, s: [...raices(i.n + ' ' + i.t + ' ' + i.d)].filter(w => r.has(w)).length, s1: [...raices(i.n)].filter(w => r.has(w)).length, k: raices(i.n).size })).filter(x => x.s >= 2 || (x.s1 >= 1 && x.k <= 2)).sort((x, y) => y.s - x.s)[0];
       a.cuelga = [mejor ? mejor.i.id : T.centro.id];
     }
     a.rama = limpia(a.rama).replace(/[.?]$/, '');
@@ -513,18 +516,19 @@
     cands.slice().sort((a, b) => b.peso - a.peso).forEach(c => {
       if (revisa(c, T, P, H).length) return;
       if (buenas.some(b => b.pregunta === c.pregunta || parecido(b.pregunta, c.pregunta) >= .6 || (b.anade.rama && b.anade.rama === c.anade.rama))) return;
-      const misma = id => { const i = T.ideas.find(x => x.id === id); if (!i) return false; const k = [...raices(i.n)]; return k.some(w => raices(c.pregunta).has(w)) && buenas.some(b => b.anade.cuelga[0] === id && k.some(w => raices(b.pregunta).has(w))); };
-      if (c.anade.cuelga[0] !== T.centro.id && misma(c.anade.cuelga[0])) return;
+      const misma = id => { const i = T.ideas.find(x => x.id === id); if (!i) return false; const k = [...raices(i.n)]; return k.some(w => raices(c.pregunta).has(w)) && buenas.some(b => b.tipo !== 'prueba' && b.anade.cuelga[0] === id && k.some(w => raices(b.pregunta).has(w))); };
+      if (c.tipo !== 'prueba' && c.anade.cuelga[0] !== T.centro.id && misma(c.anade.cuelga[0])) return;
       buenas.push(c);
     });
     const fin = [], tipos = new Set(), paras = new Set();
     const toma = c => { fin.push(c); tipos.add(c.tipo); paras.add(c.para.replace(/:.*/, '')); };
     // primero, lo que sale de quién eres: lo que estudias, tus temas, tu historial, dónde vives (uno de cada)
-    ['estudia', 'tema', 'historial', 'pais'].forEach(p => { const c = buenas.find(b => b.para.replace(/:.*/, '') === p && !tipos.has(b.tipo) && !fin.includes(b)); if (c && fin.length < max) toma(c); });
+    ['estudia', 'tema', 'historial', 'pais'].forEach(p => { const de = b => b.para.replace(/:.*/, '') === p && !tipos.has(b.tipo) && !fin.includes(b); const c = buenas.find(b => de(b) && b.tipo !== 'prueba') || buenas.find(de); if (c && fin.length < max) toma(c); });
     // quien estudia, se pone a prueba
     if (P.area && !tipos.has('prueba')) { const c = buenas.find(b => b.tipo === 'prueba'); if (c) { if (fin.length >= max) fin.splice(fin.findIndex(x => x.para === 'pais'), 1); toma(c); } }
     // luego, tipos que falten
     buenas.forEach(b => { if (fin.length < max && !tipos.has(b.tipo) && !fin.includes(b)) toma(b); });
+    buenas.forEach(b => { if (fin.length < max && b.para !== 'esquema' && !fin.includes(b)) toma(b); });
     buenas.forEach(b => { if (fin.length < 3 && !fin.includes(b)) toma(b); });
     return fin.slice(0, 5);
   }

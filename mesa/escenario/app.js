@@ -476,7 +476,7 @@ const VArticula = (() => {
     const m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)', preg = t.escenario === 'pregunta';
     x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
     const nombreF = t.formaLibre ? t.formaLibre.nombre : t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
-    const tipo = nombreF && (!t.semilla || !SEPARAR.includes(t.semilla.tipo)) ? nombreF : t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
+    const tipo = nombreF && (t.formaLibre || !t.semilla || !SEPARAR.includes(t.semilla.tipo)) ? nombreF : t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
     const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
     let pie = '';
     if (sem) pie = `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
@@ -575,9 +575,17 @@ const VArticula = (() => {
           .on('end', () => { n.el.classList.remove('cogida'); if (!n.el._movido) return; const x = parseFloat(n.el.style.left), y = parseFloat(n.el.style.top); if (n.e.capa === 'mio') { const m = t.mios.find(z => z.id === n.e.id); if (m) { m.x = x; m.y = y; } } else if (n.e.id !== '_semilla') t.pos[n.e.id] = { x: Math.round(x), y: Math.round(y) }; guarda(); setTimeout(() => { n.el._movido = false; pinta(); }, 0); }));
       });
       sello = null;
-      this._encuadra = k0 === null || nueva || !t.capas.length ? (k0 === null ? 'quieto' : 'vuela') : '';
+      this._encuadra = k0 === null || nueva || !t.capas.length ? (k0 === null ? 'quieto' : 'vuela') : ''; this._nueva = nueva && t.capas.length > 1 ? nueva : '';
     },
-    despues() { const t = tema(); if (this._encuadra && t) this.encuadra(t, this._encuadra === 'quieto'); this._encuadra = ''; },
+    despues() {
+      const t = tema(); if (!t) return;
+      // en el móvil, lo que acaba de crecer puede caer muy abajo: se baja hasta su primera pieza
+      const c = this._nueva && !ancho() && t.capas.find(x => x.id === this._nueva), ids = c ? new Set(c.elementos.map(e => e.id)) : null;
+      const el = ids && [...plano.querySelectorAll('.pz')].filter(x => ids.has(x.dataset.id)).sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top))[0];
+      if (el) { if (k0 === null) this.encuadra(t, true); const tr = d3.zoomTransform(caja), y = parseFloat(el.style.top); d3.select(caja).transition().duration(900).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate(tr.x, Math.max($('#cab').getBoundingClientRect().bottom, $('#hilo').getBoundingClientRect().bottom) + 60 - y * tr.k).scale(tr.k)); }
+      else if (this._encuadra) this.encuadra(t, this._encuadra === 'quieto');
+      this._encuadra = ''; this._nueva = '';
+    },
     // encuadre: todo el tema en la zona libre (bajo la cabecera y sobre la barra); en el móvil, a lo ancho y desde arriba
     encuadra(t, quieto) {
       const els = [...plano.querySelectorAll('.pz,.rot')]; if (!els.length) return;
