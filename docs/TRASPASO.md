@@ -169,3 +169,4 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Agentes avisados de guardar por partes en el repositorio.
   - Guardado automático cada 10 minutos mientras trabajan.
   - Siguiente paso: revisar las entregas de la fase 1 cuando terminen y lanzar al creativo.
+- 2026-12-05 09:57 · cuenta principal · El fundador pidió un resumen de lo que hemos entendido, para corregirlo antes de seguir. Se le envió la definición (`docs/equipo/DEFINICION.md`). **Pendiente de sus correcciones:** cuando lleguen, se anotan en ese archivo y mandan sobre todo lo demás. La fase 2 parte de ahí.

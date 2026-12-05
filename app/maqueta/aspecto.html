@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F0ECE3">
+<title>and also · Corregida y aumentada</title>
+<link rel="icon" href="../../marca/aplicaciones/favicon-32.png">
+<style>
+/* ==========================================================================
+   and also · aspecto del núcleo: «Corregida y aumentada»
+   Referencia visual para app/ (docs/presentacion/04-ASPECTO.md).
+   Suelo: Edición v2 (papel, Gloock, Newsreader, Spline Sans Mono,
+   Instrument Sans, un solo verde, la raya).
+   Lo nuevo: las marcas del corrector (cinco veredictos por su forma, en
+   tinta), la cifra como cartel, los palotes de fuentes y la sala como
+   pliego oscuro dentro de la página.
+   Dos manos: la tinta es del mundo y de la IA; el verde, solo tuyo.
+   ========================================================================== */
+@font-face{font-family:'Gloock';src:url(../../fonts/gloock.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:'Spline Sans Mono';src:url(../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:block}
+
+/* ---------- tokens ---------- */
+:root{
+  /* papel: donde se lee y se compone */
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--filete-2:#E3DDD2;
+  /* el único acento: lo tuyo, la acción principal y lo nuevo */
+  --verde:#1F4D3A;--verde-osc:#163A2B;--sobre-verde:#F5F1E8;
+  /* la sala: solo en las vistas */
+  --sala:#161512;--sala-2:#1F1D19;--sala-tinta:#EEE9DF;--sala-gris:#A39C90;--sala-filete:#36322C;--verde-claro:#7FB89A;
+  /* luces de relación: solo en la sala, sin saturar */
+  --l-explica:#8AA8D0;--l-consecuencia:#CDB06A;--l-contradice:#D0907C;--l-amplia:#B5AD9F;--l-ejemplo:#AE9CCB;--l-actualiza:#EEE9DF;
+  /* letra */
+  --tit:'Gloock',Georgia,serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,Menlo,monospace;--ui:'Instrument Sans',system-ui,sans-serif;
+  /* espacio y retícula */
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px;--e9:96px;--e10:128px;
+  --lado:clamp(16px,3.6vw,52px);--medianil:24px;--medida:64ch;--barra:56px;
+  /* marcas del corrector */
+  --m-g:2px;--m-t:3px;
+  --ease:cubic-bezier(.2,.7,.2,1)
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--barra) + 8px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-variant-numeric:lining-nums}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,h4,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+code{font:400 .92em var(--dato)}
+::selection{background:#D7E3D9}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* retícula: 12 columnas en escritorio, una sola en el móvil */
+.ret{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:0 var(--lado);max-width:1600px;margin:0 auto}
+.todo{grid-column:1/-1}
+
+/* ---------- signos propios (las fuentes no traen flechas ni ≠) ---------- */
+.sg{display:inline-block;width:1.05em;height:.66em;vertical-align:.04em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+
+/* ---------- logotipo «Dos voces» (IDENTIDAD §2) ---------- */
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;white-space:nowrap;font-synthesis:none}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 var(--leer);font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+.sala .logo,.inv .logo{color:var(--sala-tinta)}.sala .logo i,.inv .logo i{background:var(--verde-claro)}
+
+/* ---------- barra ---------- */
+.barra{position:sticky;top:0;z-index:30;height:var(--barra);display:flex;align-items:center;gap:30px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.barra nav{display:flex;gap:24px;font:500 14.5px/1 var(--ui);color:var(--tinta-2)}
+.barra nav a{text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}
+.barra nav a.on{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
+.barra .sp{flex:1}
+.cupo{display:inline-flex;align-items:center;gap:10px;font:400 12.5px/1 var(--dato);color:var(--gris)}
+.cupo .rayas{display:inline-flex;gap:3px}
+.cupo .rayas i{display:block;width:2px;height:13px;background:var(--verde)}
+.cupo .rayas i.gastada{background:var(--filete)}
+.barra .cuenta{font:500 14.5px var(--ui);color:var(--tinta-2);text-decoration:none}
+
+/* ---------- rótulos de la maqueta (no son interfaz) ---------- */
+.intro-maqueta{font:400 12.5px/1.5 var(--dato);color:var(--gris);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--filete-2)}
+.intro-maqueta span{grid-column:span 6}
+.intro-maqueta b{color:var(--tinta);font-weight:600}
+.rot{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font:400 12.5px/1.4 var(--dato);color:var(--gris);padding:22px var(--lado) 0;max-width:1600px;margin:0 auto}
+.rot b{font:600 12.5px var(--dato);color:var(--tinta)}
+.pant{padding-bottom:var(--e9);border-bottom:1px solid var(--tinta)}
+
+/* ---------- texto ---------- */
+.kick{font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.kick b{font-weight:600;color:var(--tinta)}
+.kick .verde,.verde-t{color:var(--verde)}
+.dek{font:400 22px/1.45 var(--leer);color:var(--tinta-2);max-width:40em}
+.lect{font:400 19px/1.58 var(--leer);color:var(--tinta)}
+.h-sec{font:400 34px/1.02 var(--tit);letter-spacing:-.01em}
+.h-sec small{font:400 12.5px var(--dato);color:var(--gris);letter-spacing:0;margin-left:12px;vertical-align:.5em}
+.preg{font:italic 400 21px/1.35 var(--leer)}
+
+/* ---------- acciones: una principal por bloque; lo demás, texto ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 20px;background:var(--verde);color:var(--sobre-verde);border-radius:2px;font:600 15px/1.1 var(--ui);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--verde-osc)}
+.acc{display:inline-flex;align-items:center;gap:7px;font:600 14px/1.3 var(--ui);color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:1px;white-space:nowrap}
+.acc:hover{color:var(--verde);border-color:var(--verde)}
+.acc.suave{font-weight:500;color:var(--gris);border-color:transparent}
+
+/* ---------- lo tuyo: la raya ---------- */
+.tuyo{position:relative;padding-left:18px}
+.tuyo::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;background:var(--verde);transform-origin:top;animation:raya .18s var(--ease) both}
+@keyframes raya{from{transform:scaleY(0)}}
+
+/* ======================================================================
+   LAS MARCAS DEL CORRECTOR: cinco veredictos, por su forma y en tinta
+   es así: subrayado entero · a medias: subrayado que se queda a medias
+   no es así: tachado + la cifra buena encima · sin fuente: en gris y
+   punteado · dicho: entre esquinas, con nombre al margen
+   ====================================================================== */
+.m{--c:var(--tinta);--off:.06em;background-repeat:no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.m-si{background-image:linear-gradient(var(--c),var(--c));background-size:100% var(--m-g);background-position:0 calc(100% - var(--off))}
+.m-medias{background-image:linear-gradient(var(--c),var(--c)),repeating-linear-gradient(90deg,var(--c) 0 var(--m-g),transparent var(--m-g) calc(var(--m-g) * 3));background-size:50% var(--m-g),50% var(--m-g);background-position:0 calc(100% - var(--off)),100% calc(100% - var(--off))}
+.m-no{background-image:linear-gradient(var(--c),var(--c));background-size:100% var(--m-t);background-position:0 58%}
+.m-sin{color:var(--gris);background-image:repeating-linear-gradient(90deg,var(--gris) 0 var(--m-g),transparent var(--m-g) calc(var(--m-g) * 2.5));background-size:100% var(--m-g);background-position:0 calc(100% - var(--off))}
+.m-dicho .esq{display:inline-block;width:.24em;height:.38em;border:0 solid var(--c);border-top-width:var(--m-g);vertical-align:.62em}
+.m-dicho .esq.a{border-left-width:var(--m-g);margin-right:.06em}
+.m-dicho .esq.c{border-right-width:var(--m-g);margin-left:.06em}
+.corr{position:relative;white-space:nowrap}
+.corr::before{content:attr(data-c);position:absolute;left:50%;bottom:calc(100% - .02em);transform:translateX(-50%);font:400 .54em/1 var(--tit);letter-spacing:-.005em;color:var(--tinta);white-space:nowrap}
+.ll{font:600 .34em/1 var(--dato);vertical-align:1.05em;margin-left:.1em;color:var(--tinta);letter-spacing:0}
+.emoji{filter:grayscale(1);font-size:.8em}
+
+/* las marcas se trazan una vez, cuando llega el veredicto */
+.trazar .m-si,.trazar .m-sin,.trazar .m-no{transition:background-size .26s var(--ease) calc(var(--i) * 140ms)}
+.trazar .m-medias{transition:background-size .26s var(--ease) calc(var(--i) * 140ms)}
+.trazar:not(.listo) .m-si,.trazar:not(.listo) .m-sin{background-size:0% var(--m-g)}
+.trazar:not(.listo) .m-no{background-size:0% var(--m-t)}
+.trazar:not(.listo) .m-medias{background-size:0% var(--m-g),0% var(--m-g)}
+.trazar .corr::before,.trazar .esq,.trazar .ll{transition:opacity .2s linear calc(var(--i) * 140ms + 200ms)}
+.trazar:not(.listo) .corr::before,.trazar:not(.listo) .esq,.trazar:not(.listo) .ll{opacity:0}
+
+/* muestra de cada marca (leyenda y etiquetas) */
+.mu{display:inline-block;position:relative;width:20px;height:11px;margin-right:8px;vertical-align:-1px;flex:none}
+.mu::before,.mu::after{content:"";position:absolute}
+.mu-si::before{left:0;right:0;bottom:0;border-bottom:2px solid currentColor}
+.mu-medias::before{left:0;width:50%;bottom:0;border-bottom:2px solid currentColor}
+.mu-medias::after{left:50%;right:0;bottom:0;border-bottom:2px dotted currentColor}
+.mu-no::before{left:0;right:0;top:4px;border-top:3px solid currentColor}
+.mu-sin{color:var(--gris)}.mu-sin::before{left:0;right:0;bottom:0;border-bottom:2px dotted currentColor}
+.mu-dicho::before{left:1px;top:0;width:5px;height:6px;border-left:2px solid currentColor;border-top:2px solid currentColor}
+.mu-dicho::after{right:1px;top:0;width:5px;height:6px;border-right:2px solid currentColor;border-top:2px solid currentColor}
+.v{font:600 12.5px var(--dato);color:var(--tinta);display:inline-flex;align-items:center}
+
+/* ---------- palotes de fuentes: una raya por fuente; la altura dice el tipo ---------- */
+.pal{display:inline-flex;align-items:flex-end;gap:3px;height:15px;vertical-align:-2px;margin-right:2px}
+.pal i{display:block;width:2px;background:var(--tinta)}
+.pal .p-oficial{height:15px;width:3px}
+.pal .p-referencia{height:10px}
+.pal .p-otra{height:5px;background:var(--gris)}
+.sala .pal i,.inv .pal i{background:var(--sala-tinta)}
+.sala .pal .p-otra,.inv .pal .p-otra{background:var(--sala-gris)}
+.est{font:600 12.5px var(--dato);color:var(--tinta);white-space:nowrap}
+.est-fuentes-menores,.est-superado{color:var(--gris)}
+.sala .est{color:var(--sala-tinta)}.sala .est-fuentes-menores{color:var(--sala-gris)}
+.est-linea{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.fu{color:var(--tinta-2);text-decoration:none;white-space:nowrap}
+.fu:hover{text-decoration:underline}
+.fu.otra{color:var(--gris)}
+.fu .sg{width:.8em;height:.8em;margin-left:2px;vertical-align:0}
+
+/* ---------- la cifra: el dato manda ---------- */
+.cifra{font:400 46px/.9 var(--tit);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums}
+.cifra .u{font-size:.72em;margin-left:.07em;letter-spacing:0}
+.cifra .ud{display:block;font:400 12.5px/1.3 var(--dato);letter-spacing:0;color:var(--gris);margin-top:8px;white-space:normal}
+.cartel{font-size:clamp(104px,14.2vw,212px);line-height:.82;letter-spacing:-.035em}
+.also-et{font:400 12.5px var(--dato);color:var(--tinta)}
+.also-et em{font:italic 560 15px/1 var(--leer);font-variation-settings:'opsz' 24;margin-right:4px}
+
+/* ======================================================================
+   § 1 · LA PESTAÑA
+   ====================================================================== */
+#entrada .ret{padding-top:var(--e7)}
+.ent-kick{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;margin-bottom:22px}
+.traer{grid-column:1/-1;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:26px 0 18px;background:linear-gradient(var(--filete-2),var(--filete-2)) 0 calc(100% - 64px)/100% 1px no-repeat}
+.traer textarea{display:block;width:100%;border:0;background:transparent;resize:none;outline:0;font:400 40px/1.22 var(--leer);color:var(--tinta);padding:0;min-height:104px}
+.traer textarea::placeholder{color:var(--gris);font-style:italic;opacity:1}
+.traer .pie{display:flex;align-items:center;gap:24px;margin-top:30px}
+.traer .admite{flex:1;font:400 12.5px/1.6 var(--dato);color:var(--gris)}
+.traer .admite b{font-weight:600;color:var(--tinta)}
+.ent-tema{grid-column:1/8;padding-top:var(--e8)}
+.ent-tema .tit{font:400 62px/1 var(--tit);letter-spacing:-.015em;margin:10px 0 22px}
+.ent-tema .fila{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.ent-tema .que{max-width:25em}
+.ent-tema .que p{font:400 18px/1.45 var(--leer);color:var(--tinta-2);margin-bottom:12px}
+.ent-tema .acciones{display:flex;gap:26px;align-items:center;margin-top:30px}
+.ent-ultimo{grid-column:9/-1;padding-top:var(--e8)}
+.ent-ultimo .mini{font:400 25px/2.1 var(--leer);color:var(--tinta);margin:14px 0 16px;border-top:1px solid var(--filete);padding-top:10px}
+.ent-ultimo .mini .corr::before{font-size:.6em}
+
+/* ======================================================================
+   § 2 · LO QUE TE LLEGÓ, SEPARADO (la galerada)
+   ====================================================================== */
+#separacion .ret{padding-top:var(--e7)}
+.sep-cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--tinta);padding-bottom:12px}
+.sep-dek{grid-column:1/9;margin-top:20px}
+.galerada{grid-column:1/9;margin-top:42px;font:400 47px/2.22 var(--leer);font-optical-sizing:auto;letter-spacing:-.006em;color:var(--tinta)}
+.glosa{grid-column:9/-1;margin-top:42px;position:relative}
+.glosa .nota{position:absolute;left:0;right:0;padding-left:16px;border-left:1px solid var(--tinta)}
+.glosa .nota .nv{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:400 12.5px/1.4 var(--dato);color:var(--gris)}
+.glosa .nota .nv b{font:600 12.5px var(--dato);color:var(--tinta);min-width:12px}
+.glosa .nota .np{font:400 16.5px/1.42 var(--leer);color:var(--tinta);margin-top:6px}
+.glosa .nota .nn{font:400 12.5px/1.4 var(--dato);color:var(--gris);margin-top:6px}
+.glosa .nota .nf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;font:400 12.5px/1.4 var(--dato)}
+.leyenda{grid-column:1/9;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:14px;border-top:1px solid var(--filete);font:400 12.5px var(--dato);color:var(--gris)}
+.leyenda .v{font-weight:500;color:var(--tinta)}
+.queda{grid-column:1/-1;margin-top:var(--e9);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil)}
+.queda>header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--tinta);padding-top:14px;margin-bottom:8px}
+.grano-fila{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:22px 0;border-bottom:1px solid var(--filete)}
+.grano-fila .cifra{grid-column:1/4}
+.grano-fila .txt{grid-column:4/10}
+.grano-fila .txt p{font:400 19px/1.45 var(--leer)}
+.grano-fila .txt .meta{margin-top:8px}
+.grano-fila .lado{grid-column:10/-1;display:flex;flex-direction:column;gap:6px}
+.corrige{font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.corrige .m{font:400 15px var(--leer);color:var(--tinta);--off:.02em}
+.dos{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);margin-top:var(--e8)}
+.dos>div:first-child{grid-column:1/6}.dos>div:last-child{grid-column:7/-1}
+.lista-voz li,.lista-paja li{padding:16px 0;border-bottom:1px solid var(--filete)}
+.lista-voz q{display:block;font:400 19px/1.45 var(--leer);quotes:"«" "»"}
+.lista-voz .quien{font:400 12.5px var(--dato);color:var(--gris);margin-top:6px}
+.lista-paja .t{font:400 19px/1.5 var(--leer)}
+.lista-paja .por{font:400 15px/1.42 var(--leer);color:var(--tinta-2);margin-top:6px}
+.lista-paja .v{margin-top:6px}
+
+/* por dónde tirar: caminos propios de este comienzo */
+.tirar{grid-column:1/-1;margin-top:var(--e9);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil)}
+.tirar>header{grid-column:1/-1;border-top:3px solid var(--tinta);padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.tirar>header h2{font:400 62px/1 var(--tit);letter-spacing:-.02em}
+.caminos{grid-column:1/8;margin-top:26px;counter-reset:c}
+.caminos li{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--filete)}
+.caminos li::before{counter-increment:c;content:counter(c);font:400 34px/1 var(--tit)}
+.caminos .preg{font-size:25px}
+.caminos .kick{display:block;margin-top:4px}
+.gestos{grid-column:9/-1;margin-top:26px}
+.gestos li{padding:14px 0;border-bottom:1px solid var(--filete)}
+.gestos li:first-child{padding-top:0}
+.gestos .kick{display:block;margin-top:5px}
+/* la imagen de la corrección, para contestar en el grupo */
+.img-corr{margin-top:26px;width:100%;max-width:400px;aspect-ratio:4/5;background:var(--papel);border:1px solid var(--tinta);padding:26px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.img-corr .arr{display:flex;justify-content:space-between;align-items:baseline}
+.img-corr .arr .logo{font-size:21px}
+.img-corr .msg{font:400 20.5px/2.08 var(--leer);color:var(--tinta)}
+.img-corr .msg .ll{display:none}
+.img-corr .hay{border-top:1px solid var(--tinta);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline}
+.img-corr .hay .cifra{font-size:30px}
+.img-corr .hay p{font:400 14px/1.3 var(--leer)}
+.img-corr .pie{margin-top:auto;font:400 10.5px/1.5 var(--dato);color:var(--gris)}
+
+/* ======================================================================
+   § 3 · UN HECHO
+   ====================================================================== */
+#hecho .ret{padding-top:var(--e7)}
+.hecho-cifra{grid-column:1/7;padding-top:6px}
+.hecho-cifra .ud{font:400 12.5px/1.5 var(--dato);color:var(--gris);margin-top:22px;max-width:30em}
+.hecho-cifra .antes{margin-top:30px;font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.hecho-cifra .antes .m{font:400 30px/1.4 var(--leer);color:var(--tinta);margin-right:6px}
+.hecho-cuerpo{grid-column:7/-1}
+.hecho-cuerpo .enun{font:400 27px/1.32 var(--leer);letter-spacing:-.005em}
+.hecho-cuerpo .est-linea{margin-top:16px}
+.hecho-cuerpo h3{font:500 12.5px var(--dato);color:var(--gris);margin:34px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--tinta)}
+.tabla-fu{width:100%;border-collapse:collapse;font:400 12.5px/1.35 var(--dato)}
+.tabla-fu td{padding:7px 0;border-bottom:1px solid var(--filete-2);vertical-align:baseline}
+.tabla-fu td:first-child{width:118px;color:var(--gris)}
+.tabla-fu td:first-child .pal{margin-right:8px}
+.tabla-fu td:last-child{text-align:right;color:var(--gris);white-space:nowrap}
+.vistas li{display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--filete-2)}
+.vistas .de{font:400 12.5px var(--dato);color:var(--gris)}
+.vistas .t{font:400 18px/1.5 var(--leer)}
+.rels li{display:grid;grid-template-columns:150px auto 1fr;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--filete-2);font:400 12.5px var(--dato);color:var(--gris)}
+.rels .cifra{font-size:21px;color:var(--tinta)}
+.rels .lab{font:400 16px/1.35 var(--leer);color:var(--tinta)}
+.estados{grid-column:1/-1;margin-top:var(--e9);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);border-top:1px solid var(--tinta);padding-top:16px}
+.estados>header{grid-column:1/4}
+.estados>header p{font:400 15px/1.45 var(--leer);color:var(--tinta-2);margin-top:10px}
+.estados ul{grid-column:4/-1}
+.estados li{display:grid;grid-template-columns:170px 120px 1fr;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--filete-2)}
+.estados li p{font:400 16px/1.4 var(--leer);color:var(--tinta-2)}
+.estados .ej{font:400 12.5px/1.4 var(--dato);color:var(--gris)}
+
+/* ======================================================================
+   § 4 · EL TEMA, COMO DIARIO
+   ====================================================================== */
+#tema .tema-cab{padding-top:var(--e7)}
+.tema-cab .kick-fila{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.tema-cab h1{grid-column:1/-1;font:400 clamp(46px,6.4vw,92px)/.96 var(--tit);letter-spacing:-.022em;margin:14px 0 18px}
+.tema-cab .dek{grid-column:1/9}
+.tema-cab .modo{grid-column:1/-1;margin-top:16px}
+.modo a{color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--tinta)}
+.tema-nav{margin-top:28px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete)}
+.tema-nav .ret{align-items:center;min-height:54px}
+.tema-nav nav{grid-column:1/9;display:flex;gap:26px;font:500 15px/1 var(--ui);color:var(--tinta-2);overflow-x:auto;scrollbar-width:none}
+.tema-nav nav a{text-decoration:none;padding:18px 0 16px;border-bottom:2px solid transparent;white-space:nowrap}
+.tema-nav nav a.on{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
+.tema-nav nav .sep{border-left:1px solid var(--filete);margin:14px 0}
+.tema-nav .pregunta{grid-column:9/-1;display:flex;align-items:center;border:1px solid var(--tinta);height:40px;padding:0 12px;gap:10px;background:var(--hoja)}
+.tema-nav .pregunta span:first-child{flex:1;font:italic 400 17px var(--leer);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tema-nav .pregunta span:last-child{font:400 12px var(--dato);color:var(--gris);white-space:nowrap}
+.portada-tema{padding-top:var(--e7);align-items:end}
+.portada-tema .cartel{grid-column:1/8}
+.portada-tema .que{grid-column:8/-1;padding-bottom:12px}
+.portada-tema .que p.enun{font:400 21px/1.4 var(--leer)}
+.portada-tema .que .est-linea{margin-top:12px}
+.portada-tema .que .antes{margin-top:14px;font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.portada-tema .que .antes .m{font:400 19px var(--leer);color:var(--tinta)}
+.orden{grid-column:1/-1;margin-top:var(--e8);display:flex;gap:18px;align-items:baseline;font:400 12.5px var(--dato);color:var(--gris);border-top:1px solid var(--tinta);padding-top:12px}
+.orden a{font:500 14px var(--ui);color:var(--tinta-2);text-decoration:none}
+.orden a.on{color:var(--tinta);font-weight:650;border-bottom:1px solid var(--tinta)}
+.dia{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding-top:26px}
+.dia>h3{grid-column:1/3;font:400 34px/1 var(--tit)}
+.dia>h3 small{display:block;font:400 12.5px var(--dato);color:var(--gris);margin-top:8px}
+.dia>ol{grid-column:3/-1}
+.entrada-dia{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--medianil);padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--filete)}
+.entrada-dia .hora{grid-column:1/2;font:400 12.5px var(--dato);color:var(--gris);padding-top:4px}
+.entrada-dia .cuerpo{grid-column:2/8}
+.entrada-dia .cuerpo .de{font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.entrada-dia .cuerpo .de b{color:var(--tinta);font-weight:600}
+.entrada-dia .cuerpo .tit{font:400 26px/1.15 var(--tit);margin:6px 0 4px}
+.entrada-dia .recorte{font:400 21px/2.05 var(--leer);margin-top:6px}
+.entrada-dia .recorte .corr::before{font-size:.6em}
+.entrada-dia .cuenta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;font:400 12.5px var(--dato);color:var(--gris)}
+.entrada-dia .dejo{grid-column:8/-1;font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.entrada-dia .dejo .cifra{font-size:30px;color:var(--tinta);display:block;margin:6px 0 2px}
+.entrada-dia.nota-dia .cuerpo p{font:400 21px/1.45 var(--leer)}
+.sabes,.voces-t,.paja-t,.hilos-t{padding-top:var(--e9)}
+.sabes>header,.voces-t>header,.paja-t>header,.hilos-t>header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--tinta);padding-top:14px;gap:20px;flex-wrap:wrap}
+.hecho-fila{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:24px 0;border-bottom:1px solid var(--filete)}
+.hecho-fila .cifra{grid-column:1/4}
+.hecho-fila .txt{grid-column:4/9}
+.hecho-fila .txt p.e{font:400 18.5px/1.45 var(--leer)}
+.hecho-fila .txt .kick{margin-top:8px}
+.hecho-fila .txt .tuyo{margin-top:16px;font:400 18px/1.4 var(--leer);color:var(--tinta)}
+.hecho-fila .txt .tuyo .kick{margin:0 0 2px}
+.hecho-fila .lado{grid-column:9/-1}
+.hecho-fila .lado .rel{display:flex;gap:8px;align-items:baseline;font:400 12.5px/1.45 var(--dato);color:var(--gris);margin-top:6px}
+.hecho-fila .lado .rel b{font:400 16px var(--tit);color:var(--tinta);font-weight:400;white-space:nowrap}
+.voces-t ul,.paja-t ul{grid-column:1/-1}
+.voz-fila{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:18px 0;border-bottom:1px solid var(--filete)}
+.voz-fila .quien{grid-column:1/4;font:600 12.5px/1.45 var(--dato)}
+.voz-fila .quien span{display:block;font-weight:400;color:var(--gris)}
+.voz-fila q{grid-column:4/10;font:400 19px/1.45 var(--leer);quotes:"«" "»"}
+.paja-fila{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:18px 0;border-bottom:1px solid var(--filete)}
+.paja-fila .t{grid-column:1/8;font:400 21px/1.6 var(--leer)}
+.paja-fila .por{grid-column:8/-1}
+.paja-fila .por p{font:400 15.5px/1.42 var(--leer);color:var(--tinta-2);margin-top:4px}
+.hilos-t ol{grid-column:1/-1;columns:2;column-gap:calc(var(--medianil) * 2)}
+.hilos-t li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--filete)}
+.hilos-t li .kick{display:block;margin-top:3px}
+
+/* ======================================================================
+   § 5 · LA SALA: las vistas, en un pliego oscuro dentro de la página
+   ====================================================================== */
+.sala{background:var(--sala);color:var(--sala-tinta);padding:0 0 var(--e9)}
+.sala .rot{color:var(--sala-gris)}.sala .rot b{color:var(--sala-tinta)}
+.sala-cab{border-bottom:1px solid var(--sala-filete);margin-top:18px}
+.sala-cab .ret{align-items:center;min-height:62px}
+.sala-cab .t{grid-column:1/5;font:400 12.5px var(--dato);color:var(--sala-gris)}
+.sala-cab .t b{color:var(--sala-tinta);font-weight:600}
+.sala-cab nav{grid-column:5/10;display:flex;gap:26px;font:500 15px var(--ui);color:var(--sala-gris)}
+.sala-cab nav a{text-decoration:none;padding:20px 0 18px;border-bottom:2px solid transparent}
+.sala-cab nav a.on{color:var(--sala-tinta);border-bottom-color:var(--sala-tinta)}
+.sala-cab .herr{grid-column:10/-1;justify-self:end;display:flex;gap:20px;font:500 14px var(--ui);color:var(--sala-tinta)}
+.sala-cab .herr span{border-bottom:1px solid var(--sala-gris)}
+.vista{padding-top:var(--e8)}
+.vista-cab{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.vista-cab h2{font:400 62px/1 var(--tit);letter-spacing:-.02em}
+.vista-cab p{font:400 12.5px/1.5 var(--dato);color:var(--sala-gris);max-width:44em}
+.lienzo{grid-column:1/-1;position:relative}
+.sala .cifra{color:var(--sala-tinta)}
+.sala .cifra .ud{color:var(--sala-gris)}
+.fut .cifra,.cifra.fut{color:transparent;-webkit-text-stroke:1px var(--sala-tinta)}
+.fut .cifra .u{-webkit-text-stroke:1px var(--sala-tinta)}
+/* tiempo */
+.tb{position:absolute;width:150px}
+.tb .cifra{font-size:34px}
+.tb .l{font:400 14px/1.28 var(--leer);color:var(--sala-tinta);margin-top:6px}
+.tb .f{font:400 11.5px var(--dato);color:var(--sala-gris);margin-top:4px}
+.tallo{position:absolute;width:1px;background:var(--sala-filete)}
+.regla{position:absolute;left:0;right:0;overflow:visible}
+.hoy{position:absolute;top:0;bottom:0;border-left:1px dashed var(--sala-gris)}
+.hoy span{position:absolute;top:-2px;left:8px;font:500 11.5px var(--dato);color:var(--sala-tinta);white-space:nowrap}
+.tiempo-m{display:none}
+/* conexiones */
+.nd{position:absolute;width:200px;padding:4px 0 6px 12px;background:var(--sala);border-left:1px solid var(--sala-filete)}
+.nd .cifra{font-size:31px}
+.nd .l{font:400 14px/1.28 var(--leer);color:#D9D3C8;margin-top:6px}
+.nd .e{margin-top:6px;font:400 11px var(--dato);color:var(--sala-gris);display:flex;align-items:center;gap:8px}
+.nd .e .est{font-size:11px}
+.nd.foco{border-left:3px solid var(--verde-claro);padding-left:11px}
+.nd.foco .cifra{color:var(--sala-tinta)}
+.rel-et{position:absolute;transform:translate(-50%,-50%);font:500 11px/1 var(--dato);padding:3px 6px;background:var(--sala);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.red-svg path{fill:none;stroke-width:1.5}
+.conex-m{display:none}
+/* causa: la cadena como una frase que baja */
+.cascada{grid-column:1/-1}
+.cascada li{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:22px;padding:14px 0;border-bottom:1px solid var(--sala-filete)}
+.cascada .con{font:500 12.5px var(--dato);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:150px}
+.cascada .cifra{font-size:62px}
+.cascada .l{font:400 24px/1.25 var(--leer);color:var(--sala-tinta);max-width:26em}
+.cascada .l small{display:block;font:400 12.5px var(--dato);color:var(--sala-gris);margin-top:6px}
+.cascada li.rama .cifra,.cascada li.contra .cifra{font-size:46px}
+.cascada li.rama .l,.cascada li.contra .l{font-size:20px}
+/* mapa */
+.mapa-svg text{font:400 11px var(--dato);fill:var(--sala-gris)}
+.lugar{position:absolute;transform:translate(14px,-50%);width:240px}
+.lugar .n{font:600 12.5px var(--dato);color:var(--sala-tinta)}
+.lugar .i{font:400 12px var(--dato);color:var(--sala-gris)}
+.lugar .cs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.lugar .cs .cifra{font-size:30px}
+.lugar.izq{transform:translate(calc(-100% - 14px),-50%);text-align:right}
+.lugar.izq .cs{justify-content:flex-end}
+.nota-sala{grid-column:1/-1;margin-top:var(--e8);padding-top:14px;border-top:1px solid var(--sala-filete);font:400 12.5px/1.5 var(--dato);color:var(--sala-gris)}
+.nota-sala b{color:var(--sala-tinta);font-weight:600}
+.nota-sala .tuya{color:var(--verde-claro)}
+
+/* ======================================================================
+   § 6 · PARA ESTUDIAR: REPASO
+   ====================================================================== */
+#repaso .ret{padding-top:var(--e7)}
+.repaso-cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--tinta);padding-bottom:12px}
+.repaso-cab h2{font:400 62px/1 var(--tit);letter-spacing:-.02em}
+.ficha{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:40px 0;border-bottom:1px solid var(--filete)}
+.ficha .num{grid-column:1/3;font:400 46px/1 var(--tit)}
+.ficha .num small{display:block;font:400 12.5px var(--dato);color:var(--gris);margin-top:10px}
+.ficha .q{grid-column:3/10;font:400 34px/1.38 var(--leer);letter-spacing:-.005em}
+.ficha .hueco{display:inline-block;width:3.4em;border-bottom:3px solid var(--tinta);vertical-align:-.08em}
+.ficha .resp{font:400 1.06em var(--tit);letter-spacing:-.01em;white-space:nowrap}
+.ficha .acciones{grid-column:3/10;display:flex;gap:24px;align-items:center;margin-top:26px}
+.ficha .lado{grid-column:10/-1;align-self:start;padding-top:8px}
+.estudio{grid-column:1/-1;margin-top:var(--e7);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil)}
+.estudio>div{grid-column:span 4;border-top:1px solid var(--tinta);padding-top:12px}
+.estudio h3{font:400 26px/1.1 var(--tit);margin:4px 0 8px}
+.estudio p{font:400 16.5px/1.45 var(--leer);color:var(--tinta-2)}
+
+/* ======================================================================
+   § 7 · TU NOTICIA
+   ====================================================================== */
+#noticia .ret{padding-top:var(--e7)}
+.not-barra{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--tinta);padding-bottom:14px}
+.not-barra .sp{flex:1}
+.orden-not{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--filete);font:400 12.5px var(--dato);color:var(--gris)}
+.orden-not .o{display:inline-flex;align-items:baseline;gap:6px}
+.orden-not .o b{color:var(--verde);font-weight:600}
+.orden-not .o .cifra{font-size:19px;color:var(--tinta)}
+.not-cab{grid-column:3/-1;padding-top:var(--e8)}
+.not-cab .kick{margin-bottom:16px}
+.not-cab h1{font:400 clamp(40px,5.2vw,76px)/1 var(--tit);letter-spacing:-.022em;max-width:14em}
+.not-cab .dek{margin-top:22px;max-width:36em;font-size:23px}
+.not-cuerpo{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);margin-top:var(--e8)}
+.apart{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding-top:30px;border-top:1px solid var(--filete);margin-top:10px}
+.apart>h3{grid-column:1/3;font:400 46px/1 var(--tit)}
+.apart>h3 span{display:block;font:400 21px/1.15 var(--tit);margin-top:10px}
+.apart .pars{grid-column:3/9}
+.apart .pars p{font:400 19px/1.62 var(--leer);margin-bottom:22px;color:var(--tinta)}
+.cita{font:600 .62em/1 var(--dato);color:var(--verde);vertical-align:.62em;margin-left:.08em;text-decoration:none}
+.apart .glosa-not{grid-column:9/-1;position:relative}
+.gn{position:absolute;left:0;right:0;display:grid;grid-template-columns:22px auto 1fr;gap:4px 10px;align-items:baseline;padding:2px 0 10px}
+.gn b{font:600 12.5px var(--dato);color:var(--verde)}
+.gn .cifra{font-size:21px}
+.gn .l{grid-column:2/-1;font:400 14px/1.3 var(--leer);color:var(--tinta-2)}
+.gn .est-linea{grid-column:2/-1;font-size:11.5px}
+.nosabe{grid-column:3/9;margin-top:var(--e5);padding-top:6px}
+.nosabe h3{font:400 34px/1 var(--tit);margin-bottom:14px}
+.nosabe li{font:400 19px/1.55 var(--leer);margin-bottom:10px}
+.not-fuentes{grid-column:3/-1;margin-top:var(--e7);border-top:1px solid var(--tinta);padding-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.not-fuentes h4{font:600 12.5px var(--dato);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.not-fuentes li{font:400 12.5px/1.5 var(--dato);color:var(--tinta-2)}
+.comprob{grid-column:3/-1;margin-top:var(--e6);font:400 12.5px/1.6 var(--dato);color:var(--gris)}
+.comprob b{color:var(--tinta);font-weight:600}
+.firma{grid-column:3/-1;margin-top:var(--e6);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* ======================================================================
+   § 8 · EL SISTEMA
+   ====================================================================== */
+#sistema .ret{padding-top:var(--e7)}
+.sis-bloque{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:28px 0;border-top:1px solid var(--tinta)}
+.sis-bloque>h3{grid-column:1/4;font:400 26px/1.1 var(--tit)}
+.sis-bloque>h3 small{display:block;font:400 12.5px/1.45 var(--dato);color:var(--gris);margin-top:8px;max-width:20em}
+.sis-bloque>.c{grid-column:4/-1}
+.muestras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.muestra{border-left:1px solid var(--filete);padding:0 12px 6px}
+.muestra .col{height:84px;margin-bottom:10px}
+.muestra b{display:block;font:600 12.5px var(--dato)}
+.muestra span{display:block;font:400 11.5px/1.45 var(--dato);color:var(--gris)}
+.esc li{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--filete-2)}
+.esc .k{font:400 12.5px/1.4 var(--dato);color:var(--gris)}
+.fam li{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--filete-2)}
+.fam .k{font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.marcas-sis li{display:grid;grid-template-columns:150px 1fr 1fr;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--filete-2)}
+.marcas-sis .ej{font:400 26px/1.9 var(--leer)}
+.marcas-sis .k{font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.rel-sis{display:flex;flex-wrap:wrap;gap:0;background:var(--sala);color:var(--sala-tinta);padding:18px 20px}
+.rel-sis div{flex:1 1 150px;padding:8px 14px 8px 0}
+.rel-sis b{display:flex;align-items:center;gap:8px;font:500 13px var(--dato)}
+.rel-sis span{display:block;font:400 11.5px/1.4 var(--dato);color:var(--sala-gris);margin-top:4px}
+.espacios{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.espacios div{font:400 11.5px var(--dato);color:var(--gris);text-align:center}
+.espacios i{display:block;background:var(--tinta);margin:0 auto 6px}
+.retis{display:grid;grid-template-columns:3fr 1fr;gap:30px;align-items:end}
+.reti{display:grid;gap:6px;height:120px}
+.reti i{background:#E4DED3;border-top:2px solid var(--tinta)}
+.reti.e{grid-template-columns:repeat(12,1fr)}
+.reti.m{grid-template-columns:1fr;width:90px}
+.retis p{font:400 12.5px/1.45 var(--dato);color:var(--gris);margin-top:8px}
+
+.colofon{padding:var(--e8) 0 var(--e9)}
+.colofon .ret>div{grid-column:1/8}
+.colofon p{font:400 15.5px/1.55 var(--leer);color:var(--tinta-2);margin-bottom:12px}
+.colofon .logo{font-size:62px;margin-bottom:22px}
+.colofon .lema{font:400 26px/1.25 var(--tit);color:var(--tinta);margin-bottom:22px}
+
+/* ======================================================================
+   MÓVIL (390): una columna, la glosa debajo, la sala se recompone
+   ====================================================================== */
+@media (max-width:760px){
+  :root{--barra:52px;--lado:16px}
+  .ret{display:block}
+  .barra{gap:16px;padding:0 16px}
+  .barra nav{gap:16px;font-size:14px}
+  .barra nav .esc{display:none}
+  .barra .cuenta{display:none}
+  .cupo .txt{display:none}
+  .logo{font-size:24px}
+  .intro-maqueta span{display:block;margin-bottom:4px}
+  .h-sec{font-size:30px}
+  /* pestaña */
+  .ent-kick{flex-direction:column;gap:4px;margin-bottom:14px}
+  .traer textarea{font-size:26px;min-height:128px}
+  .traer .pie{flex-direction:column;align-items:stretch;gap:16px;margin-top:22px}
+  .traer .pie .btn{justify-content:center}
+  .traer{background-position:0 calc(100% - 132px)}
+  .ent-tema .tit{font-size:40px}
+  .ent-tema .acciones{flex-wrap:wrap;gap:16px}
+  .ent-ultimo .mini{font-size:21px}
+  /* galerada */
+  .sep-cab{flex-direction:column;gap:4px}
+  .galerada{font-size:28px;line-height:2.12;margin-top:28px}
+  .glosa{margin-top:22px;border-top:1px solid var(--tinta);padding-top:6px}
+  .glosa .nota{position:static;padding:14px 0 14px 14px;border-left:1px solid var(--tinta);margin-top:10px}
+  .leyenda{gap:10px 18px}
+  .grano-fila,.dos,.queda,.tirar,.hecho-fila,.voz-fila,.paja-fila,.ficha,.estudio,.apart,.not-cuerpo,.sis-bloque,.dia,.entrada-dia,.estados{display:block}
+  .grano-fila .txt,.grano-fila .lado{margin-top:12px}
+  .dos>div+div{margin-top:var(--e7)}
+  .tirar>header h2{font-size:40px}
+  .caminos li{grid-template-columns:34px 1fr;gap:12px}
+  .caminos li::before{font-size:26px}
+  .caminos li .acc{grid-column:2;justify-self:start}
+  .caminos .preg{font-size:21px}
+  .gestos{margin-top:var(--e7)}
+  .img-corr{margin-left:auto;margin-right:auto}
+  /* hecho */
+  .hecho-cifra .cartel{font-size:104px}
+  .hecho-cuerpo{margin-top:30px}
+  .hecho-cuerpo .enun{font-size:22px}
+  .vistas li{grid-template-columns:1fr;gap:4px}
+  .rels li{grid-template-columns:1fr;gap:2px}
+  .estados ul{margin-top:16px}
+  .estados li{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .estados li p{grid-column:1/-1}
+  .tabla-fu td:first-child{width:96px}
+  /* tema */
+  .tema-nav .ret{display:block;padding:0}
+  .tema-nav nav{padding:0 16px;gap:22px}
+  .tema-nav .pregunta{margin:10px 16px 12px}
+  .portada-tema .cartel{font-size:104px}
+  .portada-tema .que{margin-top:20px}
+  .dia>h3{margin-bottom:16px}
+  .entrada-dia .hora{margin-bottom:6px}
+  .entrada-dia .recorte{font-size:19px}
+  .entrada-dia .dejo{margin-top:14px}
+  .hecho-fila .txt,.hecho-fila .lado{margin-top:12px}
+  .hecho-fila .cifra{font-size:40px}
+  .voz-fila q,.paja-fila .por{display:block;margin-top:8px}
+  .paja-fila .t{font-size:19px}
+  .hilos-t ol{columns:1}
+  .hilos-t li{flex-direction:column;align-items:flex-start;gap:8px}
+  /* sala */
+  .sala-cab .ret{display:flex;flex-wrap:wrap;gap:0 18px;padding:10px 16px 0}
+  .sala-cab .t{width:100%}
+  .sala-cab nav{gap:18px;overflow-x:auto}
+  .sala-cab .herr{display:none}
+  .vista-cab h2{font-size:40px}
+  .tiempo-d,.conex-d{display:none}
+  .tiempo-m,.conex-m{display:block}
+  .cascada li{grid-template-columns:1fr;row-gap:4px}
+  .cascada .cifra{font-size:44px}
+  .cascada li.rama .cifra,.cascada li.contra .cifra{font-size:36px}
+  .cascada .l{font-size:19px}
+  .lugar{width:150px}
+  .lugar .cs .cifra{font-size:22px}
+  /* repaso */
+  .repaso-cab h2{font-size:40px}
+  .ficha .q{font-size:25px;margin-top:12px}
+  .ficha .lado{margin-top:18px}
+  .ficha .acciones{flex-wrap:wrap}
+  .estudio>div{margin-bottom:22px}
+  /* noticia */
+  .not-barra{gap:14px}
+  .not-cab h1{font-size:38px}
+  .not-cab .dek{font-size:20px}
+  .apart>h3{margin-bottom:14px}
+  .apart>h3 span{display:inline;margin-left:10px;font-size:21px}
+  .apart .glosa-not{display:none}
+  .nosabe,.not-fuentes,.comprob,.firma{margin-left:0}
+  .not-fuentes{grid-template-columns:1fr;gap:16px}
+  /* sistema */
+  .sis-bloque>.c{margin-top:16px}
+  .muestras{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  .fam li,.marcas-sis li,.esc li{grid-template-columns:1fr;gap:4px}
+  .retis{grid-template-columns:1fr}
+  .colofon .logo{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#m">Saltar al contenido</a>
+<header class="barra">
+  <a class="logo" href="#entrada" aria-label="and also">and<i></i><em>also</em></a>
+  <nav aria-label="Principal"><a class="on" href="#entrada">Tu edición</a><a href="#tema">Temas</a><a href="#separacion">Bolsillo</a></nav>
+  <span class="sp"></span>
+  <span class="cupo" title="Preguntas de hoy"><span class="rayas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="txt">quedan 5 de 5</span></span>
+  <a class="cuenta" href="#sistema">Cuenta</a>
+</header>
+
+<main id="m">
+<p class="intro-maqueta ret"><span>Maqueta de aspecto · <b>Corregida y aumentada</b> · la referencia visual del núcleo para quien construya <code>app/</code>. Estática: no llama a la IA.</span><span>Datos reales del tema de ejemplo «El euríbor y tu hipoteca» (<code>app/datos/ejemplo-euribor.json</code>). Lo escrito a mano va dicho en el colofón.</span></p>
+
+<!-- ============================ § 1 ============================ -->
+<section class="pant" id="entrada">
+  <p class="rot"><b>§ 1</b> La pestaña siempre abierta · Tu edición · entra cualquier cosa; nada de chat</p>
+  <div class="ret">
+    <div class="ent-kick"><p class="kick"><b>Tu edición</b> · sábado 5 de diciembre de 2026</p><p class="kick" id="ent-cuenta"></p></div>
+    <form class="traer" onsubmit="return false">
+      <label class="sr" for="trae">Lo que te ha llegado</label>
+      <textarea id="trae" rows="2" placeholder="Pega o escribe lo que sea: un enlace, un mensaje, una cita, un partido, una duda…"></textarea>
+      <div class="pie">
+        <p class="admite"><b>Vale todo:</b> un enlace · un mensaje reenviado · un titular · una captura · una frase de un libro · un partido · una idea · una pregunta. <b>Se separa en el grano, lo dicho y la paja</b>, y de ahí sale por dónde tirar.</p>
+        <button type="button" class="acc suave">Subir captura</button>
+        <button type="button" class="btn">Tirar del hilo <span id="s-ent"></span></button>
+      </div>
+    </form>
+    <div class="ent-tema" id="ent-tema"></div>
+    <aside class="ent-ultimo" id="ent-ultimo"></aside>
+  </div>
+</section>
+
+<!-- ============================ § 2 ============================ -->
+<section class="pant" id="separacion">
+  <p class="rot"><b>§ 2</b> Lo que te llegó, separado · la galerada con las marcas del corrector · y por dónde tirar</p>
+  <div class="ret" id="sep"></div>
+</section>
+
+<!-- ============================ § 3 ============================ -->
+<section class="pant" id="hecho">
+  <p class="rot"><b>§ 3</b> Un hecho · su estado y sus fuentes, a la vista</p>
+  <div class="ret" id="hec"></div>
+</section>
+
+<!-- ============================ § 4 ============================ -->
+<section class="pant" id="tema">
+  <p class="rot"><b>§ 4</b> El tema, como diario · lo que te llegó, lo que sabes y lo tuyo</p>
+  <div id="tem"></div>
+</section>
+
+<!-- ============================ § 5 ============================ -->
+<section class="sala" id="sala">
+  <p class="rot"><b>§ 5</b> La sala · Tiempo, Conexiones, Causa y Mapa, en un pliego oscuro dentro de la página</p>
+  <div class="sala-cab"><div class="ret">
+    <p class="t"><b>La sala</b> · El euríbor y tu hipoteca</p>
+    <nav aria-label="Vistas"><a class="on" href="#v-tiempo">Tiempo</a><a href="#v-conexiones">Conexiones</a><a href="#v-causa">Causa</a><a href="#v-mapa">Mapa</a></nav>
+    <p class="herr"><span>Ver todo</span><span>Pantalla completa</span></p>
+  </div></div>
+  <div class="vista" id="v-tiempo"><div class="ret">
+    <header class="vista-cab"><h2>Tiempo</h2><p id="tiempo-sub"></p></header>
+    <div class="lienzo tiempo-d" id="tiempo-d"></div>
+    <div class="lienzo tiempo-m" id="tiempo-m"></div>
+  </div></div>
+  <div class="vista" id="v-conexiones"><div class="ret">
+    <header class="vista-cab"><h2>Conexiones</h2><p>De la causa, a la izquierda, a lo que te toca, a la derecha. Cada línea dice qué relación es. Toca un hecho para ponerlo en el centro; arrastra de uno a otro para relacionarlos tú.</p></header>
+    <div class="lienzo conex-d" id="conex-d"></div>
+    <div class="lienzo conex-m" id="conex-m"></div>
+  </div></div>
+  <div class="vista" id="v-causa"><div class="ret">
+    <header class="vista-cab"><h2>Causa</h2><p>La cadena se lee como una frase: de arriba abajo, de lo que lo explica a lo que te toca.</p></header>
+    <ol class="cascada" id="cascada"></ol>
+  </div></div>
+  <div class="vista" id="v-mapa"><div class="ret">
+    <header class="vista-cab"><h2>Mapa</h2><p>Solo los hechos que tienen lugar. Sin teselas de colores: meridianos, paralelos y lo que pasa en cada sitio.</p></header>
+    <div class="lienzo" id="mapa"></div>
+    <p class="nota-sala" id="nota-sala"></p>
+  </div></div>
+</section>
+
+<!-- ============================ § 6 ============================ -->
+<section class="pant" id="repaso">
+  <p class="rot"><b>§ 6</b> Para estudiar · Repaso con tus propios hechos; Tiempo y Mapa sirven igual</p>
+  <div class="ret" id="rep"></div>
+</section>
+
+<!-- ============================ § 7 ============================ -->
+<section class="pant" id="noticia">
+  <p class="rot"><b>§ 7</b> Tu noticia · solo con los hechos que eliges, cada párrafo con su cita</p>
+  <div class="ret" id="not"></div>
+</section>
+
+<!-- ============================ § 8 ============================ -->
+<section class="pant" id="sistema">
+  <p class="rot"><b>§ 8</b> El sistema · tokens para <code>app/estilo.css</code></p>
+  <div class="ret" id="sis"></div>
+</section>
+
+<footer class="colofon"><div class="ret"><div>
+  <p class="logo" aria-label="and also">and<i></i><em>also</em></p>
+  <p class="lema">Otra manera de informarte. Tu manera de informarte.</p>
+  <p><b>Colofón.</b> Los hechos, las voces, la paja, los hilos, las afirmaciones marcadas y sus fuentes salen tal cual de <code>app/datos/ejemplo-euribor.json</code>: separaciones reales del motor del 3 de diciembre de 2026. Las relaciones son de ejemplo (así lo marca el archivo). Escrito a mano para la maqueta, solo con lo que dicen esos hechos: los nombres cortos de cada hecho en las vistas y el texto de Tu noticia (sus cifras se comprueban en esta misma página contra los hechos citados).</p>
+  <p>Sin fotos: este tema no tiene ninguna buena, y si no hay foto buena no hay foto. Aquí la imagen protagonista es la cifra.</p>
+</div></div></footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+/* ---------------- utilidades ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => Number(v).toLocaleString('es-ES', { maximumFractionDigits: 3 });
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+const HOY = { y: 2026, m: 12, d: 5 };
+const fFecha = f => { if (!f) return ''; const [a, m, d] = f.split('-'); if (d) return `${+d} ${MES[+m - 1]} ${a}`; if (m) return `${MES[+m - 1]} ${a}`; return a; };
+const madrid = iso => { const d = new Date(iso); const p = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d); const g = t => (p.find(x => x.type === t) || {}).value; return { dia: `${g('day')} ${MES[+g('month') - 1]} ${g('year')}`, hora: `${g('hour')}:${g('minute')}`, d: +g('day'), m: +g('month'), y: +g('year') }; };
+
+/* signos dibujados (las fuentes del repositorio no traen → ⇢ ≠ ↗) */
+const SIG = {
+  flecha: '<path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5"/>',
+  izq: '<path d="M15 5H2M5.5 1.5 2 5l3.5 3.5"/>',
+  conse: '<path d="M1 5h2.6M5.7 5h2.6M10.4 5h3.6M10.5 1.5 14 5l-3.5 3.5"/>',
+  distinto: '<path d="M2 3.4h12M2 6.6h12M10.6 .6 5.4 9.4"/>',
+  mas: '<path d="M8 1v8M3.6 5h8.8"/>',
+  punto: '<circle cx="8" cy="5" r="1.5" fill="currentColor" stroke="none"/>',
+  sale: '<path d="M3.5 8.5 12 1.5M6.5 1.5H12v5.4"/>'
+};
+const S = (n, cl = '') => `<svg class="sg ${cl}" viewBox="0 0 16 10" aria-hidden="true">${SIG[n]}</svg>`;
+const REL = {
+  explica: { sig: 'flecha', nom: 'explica', luz: 'var(--l-explica)', hex: '#8AA8D0' },
+  consecuencia: { sig: 'conse', nom: 'consecuencia', luz: 'var(--l-consecuencia)', hex: '#CDB06A' },
+  contradice: { sig: 'distinto', nom: 'contradice', luz: 'var(--l-contradice)', hex: '#D0907C' },
+  amplia: { sig: 'mas', nom: 'amplía', luz: 'var(--l-amplia)', hex: '#B5AD9F' },
+  ejemplo: { sig: 'punto', nom: 'ejemplo', luz: 'var(--l-ejemplo)', hex: '#AE9CCB' },
+  actualiza: { sig: 'flecha', nom: 'actualiza', luz: 'var(--l-actualiza)', hex: '#EEE9DF' }
+};
+const CL = { 'es así': 'si', 'a medias': 'medias', 'no es así': 'no', 'sin fuente': 'sin', 'dicho': 'dicho' };
+const VEREDICTOS = ['es así', 'a medias', 'no es así', 'sin fuente', 'dicho'];
+const muestra = v => `<span class="mu mu-${CL[v]}" aria-hidden="true"></span>`;
+const etVer = v => `<span class="v">${muestra(v)}${esc(v)}</span>`;
+
+/* nombres cortos para las vistas: escritos a mano a partir de cada enunciado
+   (en la app los dará el motor junto al hecho: ver 04-ASPECTO, «Lo que pide al motor») */
+const CORTO = {
+  H1: 'euríbor, media de noviembre de 2026', H2: 'lo que sube la cuota en la revisión (150.000 € a 25 años)', H3: 'lo que el mercado espera del BCE el 17 de diciembre',
+  H4: 'la media mensual más alta de 2026', H5: 'el euríbor un año antes', H6: 'hipotecas nuevas a tipo fijo en septiembre',
+  H28: 'inflación de la zona euro en octubre', H29: 'probabilidad de que el BCE suba el 17 de diciembre', H30: 'probabilidad de otra subida en marzo de 2027',
+  H31: 'cada una de las dos subidas del BCE en 2026', H32: 'IPC adelantado de noviembre en España'
+};
+
+let T, H = {}, E = {};
+const cifraHTML = (c, cls = '', ud = '') => {
+  if (!c) return '';
+  const v = c.hasta != null ? `${num(c.valor)}–${num(c.hasta)}` : num(c.valor);
+  const u = c.unidad || '';
+  let big = esc(v), small = '';
+  if (u === '%') big += '<span class="u">%</span>';
+  else if (u.startsWith('€')) { big += '<span class="u">€</span>'; small = u.slice(1).replace(/^\//, 'al ').replace('mes', 'mes'); }
+  else small = u;
+  const sub = [small, ud].filter(Boolean).join(' · ');
+  return `<div class="cifra ${cls}">${big}${sub ? `<span class="ud">${esc(sub)}</span>` : ''}</div>`;
+};
+const cifraTxt = c => { if (!c) return ''; const v = c.hasta != null ? `${num(c.valor)}–${num(c.hasta)}` : num(c.valor); const u = c.unidad || ''; return u === '%' ? `${v} %` : u.startsWith('€') ? `${v} €` : `${v} ${u}`; };
+const cifraIn = c => { if (!c) return ''; const v = c.hasta != null ? `${num(c.valor)}–${num(c.hasta)}` : num(c.valor); const u = c.unidad || ''; return `<span class="cifra">${esc(v)}${u === '%' ? '<span class="u">%</span>' : u.startsWith('€') ? '<span class="u">€</span>' : ''}</span>`; };
+
+/* palotes: una raya por fuente; alta = oficial, media = de referencia, baja = menor */
+const TIPOS = ['oficial', 'referencia', 'otra'];
+const cuenta = fs => { const o = { oficial: 0, referencia: 0, otra: 0 }; (fs || []).forEach(f => o[f.tipo || 'otra']++); return o; };
+const palotes = fs => { const o = cuenta(fs); let h = ''; TIPOS.forEach(t => { for (let i = 0; i < o[t]; i++) h += `<i class="p-${t}"></i>`; }); return `<span class="pal" aria-hidden="true">${h}</span>`; };
+const cuentaTxt = fs => { const o = cuenta(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · '); };
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+const estado = (h, txt = true) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(h.estado)}</span>${palotes(h.fuentes)}${txt ? `<span>${cuentaTxt(h.fuentes)}</span>` : ''}</span>`;
+const medioCorto = m => m.replace(/\s*\(.*?\)\s*/g, '').replace('Banco de España / kelisto.es', 'Banco de España vía kelisto.es');
+const fuenteA = f => `<a class="fu ${f.tipo}" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(medioCorto(f.medio))}${S('sale')}</a>`;
+
+/* ---------------- la galerada: lo que te llegó, con las marcas ---------------- */
+function marcaHTML(seg, a, n, o) {
+  let inner = esc(seg);
+  if (a.veredicto === 'no es así' && o.correcciones && a.hecho && H[a.hecho] && H[a.hecho].cifra) {
+    const re = /\d[\d.,]*\s?(?:%|euros?|€)?/g; let m, last = null; while ((m = re.exec(seg))) last = m;
+    if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(H[a.hecho].cifra))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
+  }
+  if (a.veredicto === 'dicho') inner = `<i class="esq a" aria-hidden="true"></i>${inner}<i class="esq c" aria-hidden="true"></i>`;
+  const ll = o.llamadas ? `<sup class="ll" id="ll-${o.pref}-${n}">${n}</sup>` : '';
+  return `<span class="m m-${CL[a.veredicto]}" style="--i:${n}" title="${esc(a.veredicto)}">${inner}</span>${ll}`;
+}
+function galerada(e, o = {}) {
+  o = Object.assign({ llamadas: true, correcciones: true, pref: e.id, extracto: 0 }, o);
+  const og = e.original, afs = e.afirmaciones.filter(a => a.pos).sort((a, b) => a.pos[0] - b.pos[0]);
+  let h = '', pos = 0, n = 0; const notas = [];
+  if (o.extracto && og.length > o.extracto) {
+    afs.forEach((a, i) => { n++; h += (i ? ' ' : '') + '[…] ' + marcaHTML(og.slice(a.pos[0], a.pos[1]), a, n, o); notas.push({ n, a }); });
+    return { html: h + ' […]', notas };
+  }
+  for (const a of afs) { if (a.pos[0] < pos) continue; h += esc(og.slice(pos, a.pos[0])); n++; h += marcaHTML(og.slice(a.pos[0], a.pos[1]), a, n, o); notas.push({ n, a }); pos = a.pos[1]; }
+  h += esc(og.slice(pos));
+  h = h.replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emoji" aria-hidden="true">$1</span>');
+  return { html: h, notas };
+}
+const notaHTML = (n, a, pref) => `<li class="nota" data-pref="${esc(pref)}" data-n="${n}" id="nota-${esc(pref)}-${n}">
+  <p class="nv"><b>${n}</b>${etVer(a.veredicto)}${a.quien ? `<span>${esc(a.quien)}</span>` : ''}</p>
+  <p class="np">${esc(a.porque)}</p>${a.nota ? `<p class="nn">${esc(a.nota)}</p>` : ''}
+  ${a.fuentes && a.fuentes.length ? `<p class="nf">${palotes(a.fuentes)}${a.fuentes.map(fuenteA).join('')}</p>` : ''}</li>`;
+
+/* ---------------- relaciones ---------------- */
+const relDe = id => T.relaciones.filter(r => r.de === id || r.a === id).map(r => {
+  const sale = r.de === id, otro = sale ? r.a : r.de, R = REL[r.tipo];
+  const frase = sale ? { explica: 'explica', consecuencia: 'lleva a', contradice: 'contradice', amplia: 'amplía', ejemplo: 'es ejemplo de', actualiza: 'actualiza' }[r.tipo]
+                     : { explica: 'lo explica', consecuencia: 'viene de', contradice: 'lo contradice', amplia: 'lo amplía', ejemplo: 'ejemplo', actualiza: 'lo actualiza' }[r.tipo];
+  return { r, R, otro, frase, sale };
+});
+
+/* ================= § 1 · La pestaña ================= */
+function pintaEntrada() {
+  $('#s-ent').outerHTML = S('flecha');
+  const h1 = H.H1, wa = E['euribor-whatsapp'];
+  $('#ent-cuenta').innerHTML = `<b>1</b> tema · <b>${T.entradas.length}</b> cosas separadas · <span class="verde">1 nota tuya hoy</span>`;
+  const g = galerada(wa, { llamadas: false, pref: 'ent' });
+  const nota = T.notas[0], sobre = H[nota.sobre];
+  $('#ent-tema').innerHTML = `<p class="kick"><b>Tus temas</b> · lo que sigues, lo que estudias, lo que planeas</p>
+    <h2 class="tit">${esc(T.titulo)}</h2>
+    <div class="fila">${cifraHTML(h1.cifra, 'cartel')}
+      <div class="que"><p>${esc(CORTO.H1[0].toUpperCase() + CORTO.H1.slice(1))}. Te llegó ${h1.vistas.length} veces, con tres veredictos distintos; una de ellas decía otra cosa.</p>${estado(h1, false)}</div></div>
+    <p class="tuyo" style="margin-top:28px;font:400 19px/1.45 var(--leer)"><span class="kick" style="display:block">hoy, ${madrid(nota.cuando).hora} · tu nota sobre ${esc(cifraTxt(sobre.cifra))}</span>${esc(nota.texto)}</p>
+    <div class="acciones"><a class="btn" href="#tema">Abrir tema ${S('flecha')}</a><span class="kick">${T.hechos.length} hechos · ${T.voces.length} voces · ${T.hilos.length} hilos abiertos</span></div>`;
+  $('#ent-ultimo').innerHTML = `<p class="kick"><b>Lo último que separaste</b> · ${esc(wa.de)} · ${madrid(wa.cuando).dia}</p>
+    <div class="mini trazar">${g.html}</div>
+    <p class="kick">${resumenVer(wa)} · estado: <b>${esc(wa.estado.etiqueta)}</b></p>
+    <p style="margin-top:16px"><a class="acc" href="#separacion">Ver cómo se separó ${S('flecha')}</a></p>`;
+}
+const resumenVer = e => { const c = {}; e.afirmaciones.forEach(a => c[a.veredicto] = (c[a.veredicto] || 0) + 1); return VEREDICTOS.filter(v => c[v]).map(v => `${c[v]} ${v}`).join(' · '); };
+
+/* ================= § 2 · Separación ================= */
+function pintaSeparacion() {
+  const e = E['euribor-whatsapp'], g = galerada(e, { pref: 'wa' }), t = madrid(e.cuando);
+  const grano = T.hechos.filter(h => h.vistas.some(v => v.entrada === e.id));
+  const voces = T.voces.filter(v => v.entrada === e.id), paja = T.paja.filter(p => p.entrada === e.id);
+  const hilos = T.hilos.filter(l => l.desde === e.id);
+  const af = id => e.afirmaciones.find(a => a.hecho === id && a.pos);
+  $('#sep').innerHTML = `
+    <header class="sep-cab"><p class="kick">Te llegó de <b>${esc(e.de)}</b> · mensaje reenviado · ${t.dia}, ${t.hora}</p><p class="kick">estado: <b>${esc(e.estado.etiqueta)}</b> · separado en ${num(e.coste.segundos)} s · ${e.coste.busquedas} búsquedas</p></header>
+    <p class="dek sep-dek">${esc(e.de_que_va)}</p>
+    <div class="galerada trazar" id="gal-wa">${g.html}</div>
+    <ol class="glosa" id="glosa-wa">${g.notas.map(x => notaHTML(x.n, x.a, 'wa')).join('')}</ol>
+    <p class="leyenda">${VEREDICTOS.map(etVer).join('')}<span>la tinta es del corrector; el verde, solo tuyo</span></p>
+    <div class="queda">
+      <header><h2 class="h-sec">El grano<small>lo que queda en limpio · ${grano.length} hechos</small></h2><p class="kick">se guarda en tu tema; si ya lo tenías, se junta</p></header>
+      ${grano.map(h => { const a = af(h.id); const v = h.vistas.find(x => x.entrada === e.id);
+        return `<div class="grano-fila">${cifraHTML(h.cifra)}<div class="txt"><p>${esc(h.enunciado)}</p>
+          ${v && v.corrige && a ? `<p class="corrige" style="margin-top:10px">corrige lo que te llegó: <span class="m m-no">${esc(a.texto)}</span></p>` : ''}
+          ${h.also ? `<p class="also-et" style="margin-top:10px"><em>also</em> · lo que el mensaje no cuenta</p>` : ''}</div>
+          <div class="lado">${estado(h, false)}<span class="kick">${cuentaTxt(h.fuentes)}</span><span class="kick">${h.fuentes.slice(0, 3).map(fuenteA).join(' · ')}${h.fuentes.length > 3 ? ` · y ${h.fuentes.length - 3} más` : ''}</span></div></div>`; }).join('')}
+      <div class="dos">
+        <div><h2 class="h-sec">Lo dicho<small>${voces.length} · con nombre, no como hecho</small></h2><ul class="lista-voz">${voces.map(v => `<li><q>${esc(v.dice)}</q><p class="quien">${esc(v.quien)}</p></li>`).join('')}</ul></div>
+        <div><h2 class="h-sec">La paja<small>${paja.length} · y por qué</small></h2><ul class="lista-paja">${paja.map(p => `<li><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? '<i class="esq a"></i>' : ''}${esc(p.texto)}${p.veredicto === 'dicho' ? '<i class="esq c"></i>' : ''}</span></p><p class="v" style="margin-top:8px">${muestra(p.veredicto)}${esc(p.veredicto)}</p><p class="por">${esc(p.por)}</p></li>`).join('')}</ul></div>
+      </div>
+    </div>
+    <div class="tirar">
+      <header><h2>Por dónde tirar</h2><p class="kick">caminos que salen de <b>este</b> mensaje · las preguntas investigan y gastan 1 de tus 5 de hoy; lo demás, no</p></header>
+      <ol class="caminos">${hilos.map(l => `<li><div><p class="preg">${esc(l.pregunta)}</p><span class="kick">investiga y trae hechos nuevos, enganchados a los que ya tienes</span></div><a class="acc" href="#tema">Investigar ${S('flecha')}</a></li>`).join('')}</ol>
+      <ul class="gestos">
+        <li><a class="btn" href="#tema">Llevarlo a «${esc(T.titulo)}» ${S('flecha')}</a><span class="kick">se juntan ${grano.length} hechos con los ${T.hechos.length - grano.length} que ya tienes</span></li>
+        <li><a class="acc" href="#v-tiempo">Ver cómo ha subido</a><span class="kick">Tiempo · sin IA</span></li>
+        <li><a class="acc" href="#v-causa">Ver qué lo explica</a><span class="kick">Causa · sin IA</span></li>
+        <li><a class="acc" href="#sep-img">Contestar en el grupo con la corrección</a><span class="kick">una imagen con lo que te llegó, corregido, y sus fuentes</span>
+          <div class="img-corr" id="sep-img">${imagenCorreccion(e)}</div></li>
+      </ul>
+    </div>`;
+}
+function imagenCorreccion(e) {
+  const g = galerada(e, { llamadas: false, pref: 'img' });
+  const hs = e.afirmaciones.filter(a => a.veredicto === 'no es así' && a.hecho).map(a => H[a.hecho]);
+  const fs = [...new Map(hs.flatMap(h => h.fuentes).filter(f => f.tipo !== 'otra').map(f => [medioCorto(f.medio), f])).values()].slice(0, 4);
+  return `<div class="arr"><span class="logo">and<i></i><em>also</em></span><span class="kick">me llegó esto</span></div>
+    <div class="msg">${g.html}</div>
+    <div class="hay">${hs.map(h => `${cifraIn(h.cifra)}<p>${esc(CORTO[h.id])} · <span class="kick">${esc(h.estado)}</span></p>`).join('')}</div>
+    <p class="pie">Fuentes: ${fs.map(f => esc(medioCorto(f.medio))).join(' · ')} y más · Separado con and also · andalso.news</p>`;
+}
+
+/* ================= § 3 · Un hecho ================= */
+function pintaHecho() {
+  const h = H.H1, wa = E['euribor-whatsapp'], a = wa.afirmaciones.find(x => x.hecho === 'H1');
+  const fs = [...h.fuentes].sort((x, y) => TIPOS.indexOf(x.tipo) - TIPOS.indexOf(y.tipo));
+  const lugar = h.lugar ? h.lugar.nombre : '';
+  $('#hec').innerHTML = `
+    <div class="hecho-cifra">${cifraHTML(h.cifra, 'cartel')}<p class="ud">${esc(CORTO.H1)} · ${fFecha(h.fecha)} · ${esc(lugar)}</p>
+      <p class="antes">lo que te llegó decía<br><span class="m m-no">${esc(a.texto)}</span></p></div>
+    <div class="hecho-cuerpo">
+      <p class="enun">${esc(h.enunciado)}</p>
+      ${estado(h)}
+      <h3>Fuentes · por tipo</h3>
+      <table class="tabla-fu"><tbody>${fs.map(f => `<tr><td>${palotes([f])}${f.tipo === 'otra' ? 'menor' : f.tipo}</td><td>${fuenteA(f)}</td><td>${fFecha(f.fecha) || 'sin fecha'}</td></tr>`).join('')}</tbody></table>
+      <h3>Te llegó ${h.vistas.length} veces · un solo hecho</h3>
+      <ul class="vistas">${h.vistas.map(v => { const e = E[v.entrada], af = e.afirmaciones.find(x => v.afirmaciones.includes(x.id));
+        return `<li><span class="de">${esc(e.medio || e.de)}</span><span class="t"><span class="m m-${CL[af.veredicto]}">${esc(af.pos ? e.original.slice(af.pos[0], af.pos[1]) : af.texto)}</span></span>${etVer(af.veredicto)}</li>`; }).join('')}</ul>
+      <h3>Con qué se relaciona</h3>
+      <ul class="rels">${relDe('H1').map(x => `<li><span style="color:var(--tinta)">${S(x.R.sig)} ${esc(x.frase)}</span>${cifraIn(H[x.otro].cifra)}<span class="lab">${esc(CORTO[x.otro])}</span></li>`).join('')}</ul>
+    </div>
+    <div class="estados">
+      <header><h2 class="h-sec">Estados</h2><p>Lo que sabe el tema de cada hecho, contado en fuentes. <b>Confirmado</b>: una oficial o dos de referencia.</p></header>
+      <ul>${[
+        ['confirmado', 'Una fuente oficial o dos de referencia.', 'H32'],
+        ['una fuente', 'Una sola de referencia; el resto, menores.', 'H2'],
+        ['fuentes menores', 'Solo webs menores: con cautela. Va en gris.', 'H6'],
+        ['en disputa', 'Dos fuentes fiables dicen cosas distintas. Lleva ≠ y enlaza la otra versión.', ''],
+        ['superado', 'Un dato más nuevo lo sustituye. Se queda en gris, con la flecha al nuevo.', '']
+      ].map(([e, d, id]) => { const x = id ? H[id] : null; return `<li>${x ? estado(x, false) : `<span class="est est-${slug(e)}">${e}${e === 'en disputa' ? ' ' + S('distinto') : ''}</span>`}<span class="ej">${x ? esc(cifraTxt(x.cifra)) + ' · ' + esc(cuentaTxt(x.fuentes)) : 'ninguno en este tema'}</span><p>${d}</p></li>`; }).join('')}
+      <li><span class="est-linea"><span class="pal"><i class="p-oficial"></i></span><span class="est">oficial</span></span><span class="ej">BOE, INE, Banco de España</span><p>El organismo que da el dato. Raya alta.</p></li>
+      <li><span class="est-linea"><span class="pal"><i class="p-referencia"></i></span><span class="est">de referencia</span></span><span class="ej">Expansión, RTVE, El Mundo</span><p>Medios con oficio y firma. Raya media.</p></li>
+      <li><span class="est-linea"><span class="pal"><i class="p-otra"></i></span><span class="est est-fuentes-menores">menor</span></span><span class="ej">blogs, comparadores, agregadores</span><p>Se cuentan, pero no confirman. Raya baja y en gris.</p></li></ul>
+    </div>`;
+}
+
+/* ================= § 4 · El tema, como diario ================= */
+function pintaTema() {
+  const h1 = H.H1, wa = E['euribor-whatsapp'], a1 = wa.afirmaciones.find(x => x.hecho === 'H1');
+  const nota = T.notas[0], tn = madrid(nota.cuando);
+  const orden = [...T.hechos].sort((a, b) => ['confirmado', 'una fuente', 'fuentes menores', 'en disputa', 'superado'].indexOf(a.estado) - ['confirmado', 'una fuente', 'fuentes menores', 'en disputa', 'superado'].indexOf(b.estado) || b.vistas.length - a.vistas.length);
+  const entradas = [...T.entradas].sort((a, b) => b.cuando.localeCompare(a.cuando));
+  const deja = e => T.hechos.filter(h => h.vistas.some(v => v.entrada === e.id));
+  const tipoTxt = { mensaje: 'mensaje', titular: 'titular', articulo: 'artículo', captura: 'captura', pregunta: 'pregunta' };
+  $('#tem').innerHTML = `
+  <div class="tema-cab ret">
+    <div class="kick-fila"><p class="kick"><b>Tema</b> · desde el 3 dic · actualizado hoy, ${tn.hora} · ${T.entradas.length} cosas te llegaron</p><p class="kick"><a class="acc suave" href="#noticia">Compartir</a> &nbsp; <a class="acc suave" href="#entrada">Tema nuevo</a></p></div>
+    <h1>${esc(T.titulo)}</h1>
+    <p class="dek">${T.hechos.length} hechos, ${T.voces.length} voces y ${T.paja.length} trozos de paja, separados de ${T.entradas.length} cosas que te llegaron. Lo último: ${esc(CORTO.H1)}, ${esc(cifraTxt(h1.cifra))}.</p>
+    <p class="kick modo">Lo usas <a href="#tema">para informarte</a> · cambiar a <a href="#repaso" style="border-color:transparent;color:var(--gris)">para estudiar</a></p>
+  </div>
+  <div class="tema-nav"><div class="ret"><nav aria-label="Tema"><a class="on" href="#tema">Diario</a><a href="#t-sabes">Lo que sabes</a><a href="#v-tiempo">Tiempo</a><a href="#v-conexiones">Conexiones</a><a href="#v-causa">Causa</a><a href="#v-mapa">Mapa</a><a href="#repaso">Repaso</a><span class="sep"></span><a href="#noticia">Tu noticia</a></nav>
+    <div class="pregunta"><span>Pregunta sobre el tema…</span><span>5 de 5 hoy</span></div></div></div>
+  <div class="portada-tema ret">
+    ${cifraHTML(h1.cifra, 'cartel')}
+    <div class="que"><p class="kick" style="margin-bottom:10px"><b>La cifra del tema</b> · el hecho que más veces te ha llegado</p><p class="enun">${esc(h1.enunciado)}</p>${estado(h1)}
+      <p class="antes">te llegó ${h1.vistas.length} veces · una decía <span class="m m-no">${esc(a1.texto)}</span></p></div>
+    <p class="orden"><span>Ordenar</span><a class="on" href="#tema">por días</a><a href="#t-sabes">por lo que sabes</a><a href="#tema">por apartados tuyos</a><span style="margin-left:auto">tu orden se guarda en el tema</span></p>
+    <section class="dia"><h3>Hoy<small>sábado 5 dic</small></h3><ol>
+      <li class="entrada-dia nota-dia"><span class="hora">${tn.hora}</span><div class="cuerpo tuyo"><p class="de" style="font:400 12.5px var(--dato);color:var(--gris)">tu nota sobre <b>${esc(cifraTxt(H[nota.sobre].cifra))}</b> · ${esc(CORTO[nota.sobre])}</p><p>${esc(nota.texto)}</p></div><div class="dejo">solo la ves tú; en Tu noticia va aparte, marcada como tuya</div></li></ol></section>
+    <section class="dia"><h3>3 dic<small>jueves · ${entradas.length} cosas</small></h3><ol>
+      ${entradas.map(e => { const t = madrid(e.cuando), g = galerada(e, { llamadas: false, pref: 'd-' + e.id, extracto: 320 }), hs = deja(e), resumidas = e.afirmaciones.filter(a => !a.pos).length;
+        return `<li class="entrada-dia"><span class="hora">${t.hora}</span><div class="cuerpo">
+          <p class="de"><b>${esc(e.medio || e.de)}</b> · ${tipoTxt[e.tipo] || esc(e.tipo)}${e.medio ? '' : ''} · estado: <b>${esc(e.estado.etiqueta)}</b></p>
+          ${e.titulo ? `<p class="tit">${esc(e.titulo)}</p>` : ''}
+          <p class="recorte trazar">${g.html}</p>
+          <p class="cuenta">${resumenVer(e).split(' · ').map(s => { const v = VEREDICTOS.find(x => s.endsWith(x)); return `<span class="v" style="font-weight:400;color:var(--gris)">${muestra(v)}${s}</span>`; }).join('')}${resumidas ? `<span>y ${resumidas} más que dice con otras palabras</span>` : ''}</p></div>
+          <div class="dejo">dejó ${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'}${hs.slice(0, 3).map(h => cifraIn(h.cifra)).join('')}${hs.length > 3 ? `y ${hs.length - 3} más` : ''}</div></li>`; }).join('')}
+    </ol></section>
+  </div>
+  <section class="sabes ret" id="t-sabes"><header><h2 class="h-sec">Lo que sabes<small>${T.hechos.length} hechos · de más a menos firme</small></h2><p class="kick">un hecho, una sola vez, aunque te llegue de diez sitios</p></header>
+    ${orden.map(h => { const rs = relDe(h.id), n = T.notas.find(x => x.sobre === h.id);
+      return `<div class="hecho-fila">${cifraHTML(h.cifra, '', h.fecha ? fFecha(h.fecha) : 'sin fecha')}<div class="txt"><p class="e">${esc(h.enunciado)}</p>
+        <p class="kick">${h.lugar ? esc(h.lugar.nombre) + ' · ' : ''}te llegó ${h.vistas.length} ${h.vistas.length === 1 ? 'vez' : 'veces'}${h.desmiente ? ` · lo que te llegó decía otra cosa ${h.desmiente === 1 ? 'una vez' : h.desmiente + ' veces'}` : ''}</p>
+        ${h.also ? `<p class="also-et" style="margin-top:8px"><em>also</em> · lo que no te contaban</p>` : ''}
+        ${n ? `<div class="tuyo"><p class="kick">tu nota · hoy, ${madrid(n.cuando).hora}</p>${esc(n.texto)}</div>` : ''}</div>
+        <div class="lado">${estado(h, false)}<p class="kick" style="margin-top:4px">${cuentaTxt(h.fuentes)}</p>${rs.map(x => `<p class="rel"><span style="color:var(--tinta)">${S(x.R.sig)}</span><span>${esc(x.frase)}</span><b>${esc(cifraTxt(H[x.otro].cifra))}</b></p>`).join('')}</div></div>`; }).join('')}
+  </section>
+  <section class="voces-t ret"><header><h2 class="h-sec">Quién dice qué<small>${T.voces.length} voces</small></h2><p class="kick">opiniones, valoraciones y estimaciones: con nombre, nunca como hecho</p></header>
+    <ul>${T.voces.map(v => `<li class="voz-fila"><p class="quien">${esc(v.quien)}<span>en ${esc(E[v.entrada].medio || E[v.entrada].de)}</span></p><q>${esc(v.dice)}</q></li>`).join('')}</ul></section>
+  <section class="paja-t ret"><header><h2 class="h-sec">La paja<small>${T.paja.length} · no se tira: se ve y se sabe por qué</small></h2></header>
+    <ul>${T.paja.map(p => `<li class="paja-fila"><p class="t"><span class="m m-${CL[p.veredicto]}">${p.veredicto === 'dicho' ? '<i class="esq a"></i>' : ''}${esc(p.texto)}${p.veredicto === 'dicho' ? '<i class="esq c"></i>' : ''}</span></p><div class="por">${etVer(p.veredicto)} <span class="kick">· en ${esc(E[p.entrada].medio || E[p.entrada].de)}</span><p>${esc(p.por)}</p></div></li>`).join('')}</ul></section>
+  <section class="hilos-t ret"><header><h2 class="h-sec">Tirar del hilo<small>${T.hilos.length} preguntas abiertas</small></h2><p class="kick">cada una sale de algo que te llegó; al investigarla, trae hechos y se cierra</p></header>
+    <ol>${T.hilos.map(l => `<li><div><p class="preg">${esc(l.pregunta)}</p><span class="kick">sale de ${esc(E[l.desde].medio || E[l.desde].de)}</span></div><a class="acc" href="#tema">Investigar ${S('flecha')}</a></li>`).join('')}</ol></section>`;
+}
+
+/* ================= § 5 · La sala ================= */
+const mi = f => { const [y, m, d] = f.split('-').map(Number); const dm = new Date(y, m, 0).getDate(); return (y * 12 + m - 1) + (d ? (d - 1) / dm : 0.5); };
+function pintaTiempo() {
+  const hs = T.hechos.filter(h => h.fecha).map(h => ({ h, t: mi(h.fecha) })).sort((a, b) => a.t - b.t);
+  const hoyT = mi(`${HOY.y}-${HOY.m}-${HOY.d}`);
+  $('#tiempo-sub').textContent = `${hs.length} de ${T.hechos.length} hechos tienen fecha. Lo que aún no ha pasado va en hueco. La línea se corta donde no hay nada.`;
+  // tramos: meses con hechos, sin cortar si el hueco es de dos meses o menos
+  const meses = [...new Set(hs.map(x => Math.floor(x.t)).concat([Math.floor(hoyT)]))].sort((a, b) => a - b);
+  const tramos = []; meses.forEach(m => { const u = tramos[tramos.length - 1]; if (u && m - u[1] <= 3) u[1] = m; else tramos.push([m, m]); });
+  // escritorio
+  const d = $('#tiempo-d'), W = d.clientWidth || 1200, HUECO = 150, BW = 150;
+  const totalMeses = tramos.reduce((s, t) => s + t[1] - t[0] + 1, 0), MW = (W - HUECO * (tramos.length - 1)) / totalMeses;
+  const x0 = []; let acc = 0; tramos.forEach((t, i) => { x0.push(acc); acc += (t[1] - t[0] + 1) * MW + (i < tramos.length - 1 ? HUECO : 0); });
+  const X = t => { const i = tramos.findIndex(r => Math.floor(t) >= r[0] && Math.floor(t) <= r[1]); return x0[i] + (t - tramos[i][0]) * MW; };
+  const carriles = { arriba: [], abajo: [] }; const orden = [['arriba', 0], ['abajo', 0], ['arriba', 1], ['abajo', 1], ['arriba', 2], ['abajo', 2], ['arriba', 3]];
+  hs.forEach(o => { o.x = Math.min(X(o.t), W - BW); for (const [lado, n] of orden) { const c = carriles[lado][n] || (carriles[lado][n] = -1e9); if (o.x >= c + 12) { o.lado = lado; o.n = n; carriles[lado][n] = o.x + BW; break; } } });
+  const LH = 112, nArr = carriles.arriba.length, nAb = carriles.abajo.length, RY = 40 + nArr * LH + 20, alto = RY + 46 + nAb * LH;
+  let svg = `<svg class="regla" width="${W}" height="${alto}" style="top:0;position:absolute" aria-hidden="true">`;
+  tramos.forEach((t, i) => {
+    const a = x0[i], b = x0[i] + (t[1] - t[0] + 1) * MW;
+    svg += `<line x1="${a}" y1="${RY}" x2="${b}" y2="${RY}" stroke="#EEE9DF" stroke-width="1"/>`;
+    for (let m = t[0]; m <= t[1] + 1; m++) { const x = x0[i] + (m - t[0]) * MW; svg += `<line x1="${x}" y1="${RY - 5}" x2="${x}" y2="${RY + 5}" stroke="#EEE9DF"/>`; if (m <= t[1]) { const y = Math.floor(m / 12), mm = m % 12; svg += `<text x="${x + 6}" y="${RY + 20}" fill="#A39C90" font-family="Spline Sans Mono" font-size="11">${MES[mm]}${mm === 0 || m === t[0] ? ' ' + y : ''}</text>`; } }
+    if (i < tramos.length - 1) { const g0 = b, g1 = x0[i + 1]; svg += `<line x1="${g0 + 10}" y1="${RY}" x2="${g1 - 10}" y2="${RY}" stroke="#36322C" stroke-dasharray="2 5"/><path d="M${g0 + 4} ${RY + 7} l6 -14 M${g1 - 10} ${RY + 7} l6 -14" stroke="#EEE9DF"/><text x="${(g0 + g1) / 2}" y="${RY - 12}" text-anchor="middle" fill="#A39C90" font-family="Spline Sans Mono" font-size="11">${t[1] - t[0] >= 0 ? (tramos[i + 1][0] - t[1] - 1) : ''} meses sin hechos</text>`; }
+  });
+  svg += '</svg>';
+  let html = svg;
+  hs.forEach(o => {
+    const top = o.lado === 'arriba' ? RY - 22 - (o.n + 1) * LH + 8 : RY + 46 + o.n * LH;
+    const fut = o.t > hoyT;
+    const tallo = o.lado === 'arriba' ? `<span class="tallo" style="left:${o.x}px;top:${top + LH - 22}px;height:${RY - (top + LH - 22)}px"></span>` : `<span class="tallo" style="left:${o.x}px;top:${RY}px;height:${top - RY}px"></span>`;
+    html += tallo + `<div class="tb ${fut ? 'fut' : ''}" style="left:${o.x + 8}px;top:${top}px">${cifraIn(o.h.cifra)}<p class="l">${esc(CORTO[o.h.id])}</p><p class="f">${fFecha(o.h.fecha)}${fut ? ' · se espera' : ''}</p></div>`;
+  });
+  html += `<div class="hoy" style="left:${X(hoyT)}px"><span>hoy · 5 dic</span></div>`;
+  d.style.height = alto + 'px'; d.innerHTML = html;
+  // móvil: vertical
+  let mhtml = '<ol class="tl-m">', ultimoMes = null, hoyPuesto = false;
+  hs.forEach((o, i) => {
+    const m = Math.floor(o.t);
+    if (!hoyPuesto && o.t > hoyT) { mhtml += `<li class="tl-hoy"><span>hoy · 5 dic</span></li>`; hoyPuesto = true; }
+    if (ultimoMes != null && m - ultimoMes > 3) mhtml += `<li class="tl-corte">${m - ultimoMes - 1} meses sin hechos</li>`;
+    const nuevoMes = m !== ultimoMes; ultimoMes = m;
+    mhtml += `<li class="tl-h ${o.t > hoyT ? 'fut' : ''}"><span class="tl-mes">${nuevoMes ? MES[m % 12] + ' ' + Math.floor(m / 12) : ''}</span><div>${cifraIn(o.h.cifra)}<p class="l">${esc(CORTO[o.h.id])}</p><p class="f">${fFecha(o.h.fecha)}${o.t > hoyT ? ' · se espera' : ''}</p></div></li>`;
+  });
+  $('#tiempo-m').innerHTML = mhtml + '</ol>';
+}
+
+function capas() {
+  const ids = T.hechos.map(h => h.id), ent = {}, sal = {}; ids.forEach(i => { ent[i] = []; sal[i] = []; });
+  T.relaciones.forEach(r => { sal[r.de].push(r); ent[r.a].push(r); });
+  const prof = {}; const p = id => prof[id] != null ? prof[id] : (prof[id] = ent[id].length ? Math.max(...ent[id].map(r => p(r.de) + 1)) : 0);
+  ids.forEach(p);
+  // los que solo amplían o contradicen se acercan a su destino
+  ids.forEach(id => { if (!ent[id].length && sal[id].length) { const m = Math.min(...sal[id].map(r => prof[r.a])); prof[id] = Math.max(prof[id], m - 1); } });
+  return { prof, ent, sal, ids: ids.filter(i => ent[i].length || sal[i].length) };
+}
+function pintaConexiones() {
+  const d = $('#conex-d'), W = d.clientWidth || 1200, NW = 200, NH = 104;
+  const { prof, ids } = capas(); const L = Math.max(...ids.map(i => prof[i])) + 1;
+  const col = []; ids.forEach(i => (col[prof[i]] = col[prof[i]] || []).push(i));
+  const maxN = Math.max(...col.map(c => c.length)), alto = maxN * (NH + 46) + 40;
+  const pos = {}; const paso = (W - NW) / (L - 1);
+  col.forEach((c, k) => c.forEach((id, j) => { pos[id] = { x: k * paso, y: (alto / (c.length)) * (j + 0.5) - NH / 2 }; }));
+  // ajuste por baricentro: cada hecho se acerca a la altura media de sus vecinos
+  for (let it = 0; it < 6; it++) {
+    col.forEach((c, k) => {
+      if (c.length === maxN) return;
+      c.forEach(id => { const vs = T.relaciones.filter(r => r.de === id || r.a === id).map(r => pos[r.de === id ? r.a : r.de].y); if (vs.length) pos[id].y = vs.reduce((s, v) => s + v, 0) / vs.length; });
+      c.sort((a, b) => pos[a].y - pos[b].y);
+      for (let j = 1; j < c.length; j++) if (pos[c[j]].y < pos[c[j - 1]].y + NH + 36) pos[c[j]].y = pos[c[j - 1]].y + NH + 36;
+      const min = Math.min(...c.map(i => pos[i].y)), max = Math.max(...c.map(i => pos[i].y));
+      if (min < 10) c.forEach(i => pos[i].y += 10 - min);
+      if (max > alto - NH - 10) c.forEach(i => pos[i].y -= Math.min(max - (alto - NH - 10), Math.min(...c.map(z => pos[z].y)) - 10));
+    });
+  }
+  let svg = `<svg class="red-svg" width="${W}" height="${alto}" style="position:absolute;left:0;top:0" aria-hidden="true"><defs>${Object.entries(REL).map(([k, R]) => `<marker id="pf-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9" fill="none" stroke="${R.hex}" stroke-width="1.6"/></marker>`).join('')}</defs>`;
+  let ets = '';
+  T.relaciones.forEach(r => {
+    const a = pos[r.de], b = pos[r.a], R = REL[r.tipo];
+    const x1 = a.x + NW, y1 = a.y + 22, x2 = b.x - 6, y2 = b.y + 22, mx = (x1 + x2) / 2;
+    const foco = r.de === 'H1' || r.a === 'H1';
+    svg += `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="${R.hex}" stroke-opacity="${foco ? 1 : .62}" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#pf-${r.tipo})"/>`;
+    const px = (x1 + 3 * mx + 3 * mx + x2) / 8, py = (y1 + 3 * y1 + 3 * y2 + y2) / 8;
+    ets += `<span class="rel-et" style="left:${px}px;top:${py}px;color:${R.hex}">${S(R.sig)}${esc(R.nom)}</span>`;
+  });
+  svg += '</svg>';
+  d.style.height = alto + 'px';
+  d.innerHTML = svg + ets + ids.map(id => { const h = H[id]; return `<div class="nd ${id === 'H1' ? 'foco' : ''} ${mi(h.fecha || '1900-01') > mi('2026-12-05') ? 'fut' : ''}" style="left:${pos[id].x}px;top:${pos[id].y}px">${cifraIn(h.cifra)}<p class="l">${esc(CORTO[id])}</p><p class="e">${estado(h, false)}</p></div>`; }).join('');
+  // móvil: el foco en el centro, sus relaciones alrededor
+  const rs = relDe('H1'), entra = rs.filter(x => !x.sale), sale = rs.filter(x => x.sale);
+  const fila = x => `<li><span class="rm-r" style="color:${x.R.hex}">${S(x.R.sig)} ${esc(x.frase)}</span>${cifraIn(H[x.otro].cifra)}<p class="l">${esc(CORTO[x.otro])}</p></li>`;
+  const deH2 = relDe('H2').filter(x => !x.sale && x.otro !== 'H1');
+  $('#conex-m').innerHTML = `<ul class="rm">${entra.map(fila).join('')}</ul>
+    <div class="nd foco rm-foco">${cifraIn(H.H1.cifra)}<p class="l">${esc(CORTO.H1)}</p><p class="e">${estado(H.H1, false)}</p></div>
+    <ul class="rm">${sale.map(fila).join('')}${deH2.map(x => `<li class="rm-sub"><span class="rm-r" style="color:${x.R.hex}">${S(x.R.sig)} a ${esc(cifraTxt(H.H2.cifra))} ${esc(x.frase)}</span>${cifraIn(H[x.otro].cifra)}<p class="l">${esc(CORTO[x.otro])}</p></li>`).join('')}</ul>
+    <p class="kick" style="color:var(--sala-gris);margin-top:18px">Toca un hecho para ponerlo en el centro.</p>`;
+}
+function pintaCausa() {
+  const causal = T.relaciones.filter(r => r.tipo === 'explica' || r.tipo === 'consecuencia');
+  const sig = id => causal.filter(r => r.de === id);
+  let mejor = [];
+  const anda = (id, camino) => { const s = sig(id); if (!s.length) { if (camino.length > mejor.length) mejor = camino; return; } s.forEach(r => anda(r.a, camino.concat([r]))); };
+  T.hechos.forEach(h => { if (!causal.some(r => r.a === h.id)) anda(h.id, [{ a: h.id }]); });
+  const enCadena = new Set(mejor.map(x => x.a));
+  const ramas = causal.filter(r => enCadena.has(r.a) && !enCadena.has(r.de));
+  const contras = T.relaciones.filter(r => r.tipo === 'contradice' && enCadena.has(r.a));
+  const fila = (id, con, cls = '', extra = '') => `<li class="${cls}"><span class="con" style="color:${con ? con.R.hex : 'var(--sala-gris)'}">${con ? S(con.R.sig) + ' ' + esc(con.txt) : 'al principio'}</span>${cifraIn(H[id].cifra)}<p class="l">${esc(CORTO[id])}${extra}<small>${fFecha(H[id].fecha) || 'sin fecha'} · ${esc(H[id].estado)}</small></p></li>`;
+  let h = '', paso = 0;
+  mejor.forEach((x, i) => {
+    const con = x.tipo ? { R: REL[x.tipo], txt: x.tipo === 'explica' ? 'explica' : 'por eso' } : null;
+    h += fila(x.a, con).replace('<li class="">', `<li style="padding-left:${paso}px">`);
+    ramas.filter(r => r.a === x.a).forEach(r => { h += fila(r.de, { R: REL[r.tipo], txt: 'y también lo explica' }, 'rama').replace('<li class="rama">', `<li class="rama" style="padding-left:${paso}px">`); });
+    contras.filter(r => r.a === x.a).forEach(r => { h += fila(r.de, { R: REL.contradice, txt: 'salvo que' }, 'contra').replace('<li class="contra">', `<li class="contra" style="padding-left:${paso}px">`); });
+    paso += innerWidth > 760 ? Math.min(150, innerWidth * .08) : 10;
+  });
+  $('#cascada').innerHTML = h;
+}
+function pintaMapa() {
+  const d = $('#mapa'), W = d.clientWidth || 1200, movil = W < 700;
+  const conLugar = T.hechos.filter(h => h.lugar);
+  const sitios = []; conLugar.forEach(h => { const c = h.lugar.nombre.split(',').pop().trim(); let s = sitios.find(x => x.ciudad === c); if (!s) sitios.push(s = { ciudad: c, lat: h.lugar.lat, lon: h.lugar.lon, inst: new Set(), hs: [] }); s.inst.add(h.lugar.nombre.split(',')[0].trim()); s.hs.push(h); });
+  const lon0 = -9, lon1 = 13, lat0 = 37, lat1 = 53, k = Math.cos(45 * Math.PI / 180);
+  const aw = movil ? W : Math.min(W * .62, 820), ah = aw * (lat1 - lat0) / ((lon1 - lon0) * k) * (movil ? 1 : .86);
+  const P = (lat, lon) => [(lon - lon0) / (lon1 - lon0) * aw, (lat1 - lat) / (lat1 - lat0) * ah];
+  const ox = movil ? 0 : (W - aw) / 2 - 60;
+  let svg = `<svg class="mapa-svg" width="${W}" height="${ah}" style="position:absolute;left:0;top:0" aria-hidden="true"><g transform="translate(${ox},0)">`;
+  for (let lo = -5; lo <= lon1; lo += 5) { const [x] = P(lat0, lo); svg += `<line x1="${x}" y1="0" x2="${x}" y2="${ah}" stroke="#36322C"/><text x="${x + 4}" y="${ah - 6}">${Math.abs(lo)}° ${lo < 0 ? 'O' : lo > 0 ? 'E' : ''}</text>`; }
+  for (let la = 40; la <= lat1; la += 5) { const [, y] = P(la, lon0); svg += `<line x1="0" y1="${y}" x2="${aw}" y2="${y}" stroke="#36322C"/><text x="4" y="${y - 6}">${la}° N</text>`; }
+  // relaciones entre lugares
+  const de = id => sitios.find(s => s.hs.some(h => h.id === id));
+  T.relaciones.forEach(r => { const a = de(r.de), b = de(r.a); if (!a || !b || a === b) return; const [x1, y1] = P(a.lat, a.lon), [x2, y2] = P(b.lat, b.lon); const mx = (x1 + x2) / 2 - (y2 - y1) * .18, my = (y1 + y2) / 2 + (x2 - x1) * .18; svg += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${REL[r.tipo].hex}" stroke-width="1.5" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''}/>`; });
+  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#EEE9DF"/>`; });
+  svg += '</g></svg>';
+  let html = svg;
+  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); const izq = !movil && s.ciudad !== 'Madrid'; const cls = izq ? '' : ''; html += `<div class="lugar ${s.ciudad === 'Luxemburgo' ? 'izq' : ''}" style="left:${x + ox}px;top:${y}px"><p class="n">${esc(s.ciudad)}</p><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></div>`; });
+  d.style.height = (ah + 20) + 'px'; d.innerHTML = html;
+  $('#nota-sala').innerHTML = `<b>Las relaciones de este tema son de ejemplo</b>: en el motor, una relación solo existe si una fuente la establece. Las que haces tú se dibujan en <span class="tuya">verde</span> y llevan tu nombre. Colores de relación: ${Object.entries(REL).filter(([k]) => k !== 'actualiza').map(([k, R]) => `<span style="color:${R.hex}">${S(R.sig)} ${R.nom}</span>`).join(' · ')}.`;
+}
+
+/* ================= § 6 · Repaso ================= */
+function pintaRepaso() {
+  const conCifra = T.hechos.filter(h => h.cifra);
+  const hueco = (h, mostrar) => {
+    const t = h.enunciado, c = h.cifra, v = num(c.valor).replace('.', '\\.');
+    const re = new RegExp(v.replace(',', '[,.]') + (c.hasta != null ? '[-–]' + num(c.hasta) : '') + '\\s?(%|€/mes|€)?');
+    const m = t.match(re); if (!m) return esc(t);
+    return esc(t.slice(0, m.index)) + (mostrar ? `<span class="resp">${esc(m[0].replace(/(\d)(%)/, '$1 $2'))}</span>` : '<span class="hueco" aria-label="hueco"></span>') + esc(t.slice(m.index + m[0].length));
+  };
+  const f1 = H.H1, f2 = H.H5, f3 = H.H3;
+  $('#rep').innerHTML = `
+    <header class="repaso-cab"><h2>Repaso</h2><p class="kick">${esc(T.titulo)} · ${conCifra.length} hechos con cifra o fecha · sin IA: se tapa la cifra de tus propios hechos</p></header>
+    <div class="ficha"><p class="num">1<small>de ${conCifra.length}</small></p><p class="q">${hueco(f1, false)}</p>
+      <div class="acciones"><a class="btn" href="#repaso">Ver la cifra</a><a class="acc suave" href="#repaso">Saltar</a></div>
+      <div class="lado">${estado(f1, false)}<p class="kick" style="margin-top:6px">la respuesta sale del hecho, con sus fuentes</p></div></div>
+    <div class="ficha"><p class="num">2<small>de ${conCifra.length}</small></p><p class="q">${hueco(f2, true)}</p>
+      <div class="acciones tuyo" style="padding-left:16px"><span class="kick" style="color:var(--verde)">lo sabías</span><span class="kick">vuelve dentro de unos días; lo que fallas, antes</span></div>
+      <div class="lado">${estado(f2, false)}<p class="kick" style="margin-top:6px">${f2.fuentes.map(fuenteA).join(' · ')}</p></div></div>
+    <div class="ficha"><p class="num">3<small>de ${conCifra.length} · por fecha</small></p><p class="q">¿Cuándo se reúne el BCE, y qué descuenta el mercado? <span class="hueco"></span></p>
+      <div class="acciones"><a class="btn" href="#repaso">Ver la respuesta</a><a class="acc suave" href="#v-tiempo">Verlo en el tiempo</a></div>
+      <div class="lado">${estado(f3, false)}<p class="kick" style="margin-top:6px">respuesta: ${fFecha(f3.fecha)} · ${esc(cifraTxt(f3.cifra))}</p></div></div>
+    <div class="estudio">
+      <div><p class="kick">para estudiar</p><h3>Tiempo, para fijar el orden</h3><p>La misma línea del tiempo de la sala, con lo que aún no ha pasado en hueco. En un tema de historia es lo primero que abres.</p></div>
+      <div><p class="kick">para estudiar</p><h3>Mapa, para fijar el dónde</h3><p>Solo los hechos con lugar, y las relaciones viajando de un sitio a otro. Sin teselas de colores.</p></div>
+      <div><p class="kick">para estudiar</p><h3>Tus apuntes</h3><p>En modo estudio, Tu noticia se llama Tus apuntes: los mismos hechos elegidos, en tu orden, con cada párrafo citado. Pendiente de que lo decida el fundador.</p></div>
+    </div>`;
+}
+
+/* ================= § 7 · Tu noticia ================= */
+const NOTICIA = {
+  titular: 'El euríbor cierra noviembre en el 3,314 %, la media más alta del año',
+  entradilla: 'Hace un año estaba en el 2,217 %. Para una hipoteca de 150.000 euros a 25 años, la revisión anual sube la cuota entre 89 y 103 euros al mes, según varios medios especializados.',
+  entradillaHechos: ['H1', 'H4', 'H5', 'H2'],
+  apartados: [
+    { titulo: 'Qué ha pasado', parrafos: ['El euríbor cerró noviembre de 2026 en el 3,314 %, según el dato que el Banco de España publicó el 1 de diciembre{H1}. Es la media mensual más alta del año: supera el 3,247 % de septiembre{H4}. En noviembre de 2025 estaba en el 2,217 %, más de un punto por debajo{H5}.'] },
+    { titulo: 'Por qué sube', parrafos: ['La inflación de la zona euro fue del 4,0 % en octubre, con la energía un 20,8 % más cara que un año antes, según Eurostat{H28}. En España, el IPC adelantado de noviembre es del 4,1 %{H32}.', 'El BCE ya ha subido los tipos dos veces este año, en junio y en septiembre, 0,25 puntos cada vez: la facilidad de depósito ha pasado del 2,00 % al 2,50 %{H31}. Vuelve a reunirse el 17 de diciembre, y el mercado da un 93 % de probabilidad a otra subida de 25 puntos básicos, hasta el 2,75 %{H3}{H29}.'] },
+    { titulo: 'A quién le toca', parrafos: ['Para una hipoteca de 150.000 euros a 25 años con un diferencial del 1 %, la subida en la revisión anual ronda los 89 a 103 euros al mes, según varios medios especializados{H2}.', 'No le toca a todo el mundo: el 62,5 % de las hipotecas sobre vivienda firmadas en septiembre de 2026 fueron a tipo fijo, según datos del INE que recoge el comparador Roams{H6}.'] }
+  ],
+  nosabe: ['Qué decidirá el BCE el 17 de diciembre: el mercado casi lo da por hecho, pero aún no ha pasado.', 'Si habrá otra subida en marzo de 2027: los mercados le dan un 54 %{H30}.', 'Cuándo volverá a bajar el euríbor.']
+};
+function comprueba(n) {
+  // las guardas de componer(): cada párrafo cita; toda cifra está en algún hecho citado
+  const problemas = [], norm = s => s.replace(/\s/g, '').replace(/\./g, '').replace(/,/g, '.');
+  const nums = t => (t.replace(/\{H\d+\}/g, '').match(/\d[\d.,]*/g) || []).map(x => x.replace(/[.,]$/, ''));
+  const textos = [];
+  n.apartados.forEach(a => a.parrafos.forEach(p => textos.push(p)));
+  n.nosabe.forEach(p => textos.push(p));
+  let citas = 0, cifras = 0;
+  textos.forEach((p, i) => {
+    const ids = (p.match(/\{(H\d+)\}/g) || []).map(x => x.slice(1, -1)); citas += ids.length;
+    const esParrafo = i < textos.length - n.nosabe.length;
+    if (esParrafo && !ids.length) problemas.push('párrafo sin cita: ' + p.slice(0, 40));
+    const base = (ids.length ? ids : n.entradillaHechos).map(id => norm(H[id].enunciado + ' ' + cifraTxt(H[id].cifra)));
+    nums(p).forEach(x => { if (ids.length === 0 && !esParrafo) return; cifras++; if (!base.some(b => b.includes(norm(x)))) problemas.push(`cifra ${x} sin hecho citado`); });
+  });
+  [n.titular, n.entradilla].forEach(t => nums(t).forEach(x => { cifras++; if (!n.entradillaHechos.some(id => norm(H[id].enunciado + ' ' + cifraTxt(H[id].cifra)).includes(norm(x)))) problemas.push(`cifra ${x} del titular o la entradilla sin hecho`); }));
+  return { problemas, citas, cifras };
+}
+function pintaNoticia() {
+  const n = NOTICIA, orden = [];
+  const todo = n.apartados.flatMap(a => a.parrafos).concat(n.nosabe).join(' ');
+  (todo.match(/\{(H\d+)\}/g) || []).forEach(x => { const id = x.slice(1, -1); if (!orden.includes(id)) orden.push(id); });
+  n.entradillaHechos.forEach(id => { if (!orden.includes(id)) orden.push(id); });
+  const numDe = id => orden.indexOf(id) + 1;
+  const conCitas = t => esc(t).replace(/\{(H\d+)\}/g, (_, id) => `<a class="cita" href="#gn-${id}" data-h="${id}">${numDe(id)}</a>`);
+  const c = comprueba(n);
+  const fuentes = {}; orden.forEach(id => H[id].fuentes.forEach(f => { const k = medioCorto(f.medio); (fuentes[f.tipo] = fuentes[f.tipo] || new Map()).set(k, f); }));
+  $('#not').innerHTML = `
+    <div class="not-barra"><p class="kick"><b>Tu noticia</b> · ${orden.length} hechos elegidos de ${T.hechos.length}</p><span class="sp"></span><a class="acc suave" href="#noticia">Copiar texto</a><a class="acc suave" href="#sep-img">Imagen para redes</a><a class="btn" href="#noticia">Publicar enlace ${S('flecha')}</a></div>
+    <p class="orden-not"><span>en este orden:</span>${orden.map(id => `<span class="o"><b>${numDe(id)}</b>${cifraIn(H[id].cifra)}</span>`).join('')}<span style="margin-left:auto">arrastra para cambiarlo</span></p>
+    <header class="not-cab"><p class="kick"><b>Compuesta con and also</b> · 5 dic 2026 · redactada solo con tus hechos; la última palabra es tuya</p><h1>${esc(n.titular)}</h1><p class="dek">${esc(n.entradilla)}</p></header>
+    <div class="not-cuerpo">${n.apartados.map((a, i) => `<section class="apart"><h3>${i + 1}<span>${esc(a.titulo)}</span></h3><div class="pars">${a.parrafos.map(p => `<p data-ids="${(p.match(/\{(H\d+)\}/g) || []).map(x => x.slice(1, -1)).join(' ')}">${conCitas(p)}</p>`).join('')}</div><div class="glosa-not"></div></section>`).join('')}
+      <div class="nosabe tuyo"><h3>Lo que no se sabe</h3><ul>${n.nosabe.map(t => `<li>${conCitas(t)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="not-fuentes">${TIPOS.filter(t => fuentes[t]).map(t => `<div><h4><span class="pal"><i class="p-${t}"></i></span>${t === 'otra' ? 'Menores' : t === 'oficial' ? 'Oficiales' : 'De referencia'}</h4><ul>${[...fuentes[t].values()].map(f => `<li>${fuenteA(f)}${f.fecha ? ' · ' + fFecha(f.fecha) : ''}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="comprob" id="comprob">${c.problemas.length ? `<b>${c.problemas.length} problemas:</b> ${esc(c.problemas.join(' · '))}` : `<b>Comprobada</b> · cada párrafo cita al menos un hecho · ${c.cifras} cifras, todas en tus hechos · lo dicho no se da por hecho · lo abierto, abierto`}</p>
+    <div class="firma"><span class="logo" style="font-size:21px">and<i></i><em>also</em></span><span class="kick">Cualquiera con el enlace podrá leerla. La despublicas cuando quieras.</span><a class="acc" href="#entrada">Compón el tuyo ${S('flecha')}</a></div>`;
+  if (c.problemas.length) console.warn('Tu noticia: ', c.problemas);
+}
+function alineaNoticia() {
+  document.querySelectorAll('#not .apart').forEach(sec => {
+    const g = sec.querySelector('.glosa-not'); if (!g) return;
+    if (innerWidth <= 760) { g.innerHTML = ''; return; }
+    const base = g.getBoundingClientRect().top; let fin = 0, html = '';
+    const items = [];
+    sec.querySelectorAll('.cita').forEach(a => { const id = a.dataset.h; if (items.some(x => x.id === id)) return; items.push({ id, y: a.getBoundingClientRect().top - base - 8, n: a.textContent }); });
+    g.innerHTML = items.map(x => `<div class="gn" id="gn-${x.id}"><b>${x.n}</b>${cifraIn(H[x.id].cifra)}<span></span><p class="l">${esc(CORTO[x.id])}</p>${estado(H[x.id], false)}</div>`).join('');
+    [...g.children].forEach((el, i) => { const top = Math.max(items[i].y, fin); el.style.top = top + 'px'; fin = top + el.offsetHeight + 10; });
+    g.style.minHeight = fin + 'px';
+  });
+}
+
+/* ================= § 8 · Sistema ================= */
+function pintaSistema() {
+  const col = [['papel', '#F0ECE3', 'fondo · ~80 %'], ['hoja', '#F8F5EF', 'capas y campos'], ['tinta', '#1B1916', 'texto, marcas del corrector, IA · ~15 %'], ['gris', '#665F57', 'metadatos · 5,5:1'], ['verde', '#1F4D3A', 'lo tuyo, la acción principal, lo nuevo · 1–3 %'], ['sala', '#161512', 'solo las vistas']];
+  $('#sis').innerHTML = `
+    <div class="sis-bloque"><h3>Color<small>Papel y tinta. Un solo acento, y solo para lo tuyo. Ningún color de estado: los veredictos van por forma.</small></h3><div class="c"><div class="muestras">${col.map(([n, h, u]) => `<div class="muestra"><div class="col" style="background:${h};${n === 'papel' ? 'box-shadow:inset 0 0 0 1px #D5CEC2' : ''}"></div><b>--${n}</b><span>${h}</span><span>${u}</span></div>`).join('')}</div>
+      <div class="rel-sis" style="margin-top:18px">${Object.entries(REL).filter(([k]) => k !== 'actualiza').map(([k, R]) => `<div><b style="color:${R.hex}">${S(R.sig)} ${R.nom}</b><span>--l-${k} ${R.hex}</span></div>`).join('')}<div><b style="color:var(--verde-claro)">| lo tuyo en la sala</b><span>--verde-claro #7FB89A</span></div></div></div></div>
+    <div class="sis-bloque"><h3>Letra<small>Cuatro familias, cada una con su papel. Jerarquía por tamaño, no por cajas ni por color.</small></h3><div class="c"><ul class="fam">
+      <li><span class="k">Gloock · titulares y cifras</span><span style="font:400 46px/1 var(--tit)">3,314 % · El euríbor</span></li>
+      <li><span class="k">Newsreader · lo que se lee</span><span style="font:400 21px/1.45 var(--leer)">Lo que te llegó, los hechos y Tu noticia. <i>Las preguntas, en cursiva.</i></span></li>
+      <li><span class="k">Spline Sans Mono · datos</span><span style="font:400 12.5px var(--dato)">3 dic 2026 · confirmado · 1 oficial · 4 de referencia</span></li>
+      <li><span class="k">Instrument Sans · interfaz</span><span style="font:600 15px var(--ui)">Tirar del hilo · Llevar al tema · Publicar enlace</span></li></ul>
+      <ul class="esc" style="margin-top:18px">${[['cartel', 'clamp(104px, 14,2vw, 212px)', 'la cifra del tema'], ['84–92', 'título del tema', ''], ['62', 'titular de Tu noticia, secciones grandes', ''], ['46–47', 'la galerada; cifras de fila', ''], ['34', 'secciones; repaso', ''], ['26', 'subtítulos', ''], ['21–22', 'entradillas, preguntas', ''], ['19', 'lectura (1,58, 64 caracteres)', ''], ['16–18', 'listas, glosa', ''], ['12,5', 'datos en mono; nunca menos', '']].map(([k, u]) => `<li><span class="k">${k}</span><span style="font:400 15px var(--leer)">${u}</span></li>`).join('')}</ul></div></div>
+    <div class="sis-bloque"><h3>Marcas<small>Las del corrector van en tinta y dicen el veredicto por su forma. La raya verde es solo tuya.</small></h3><div class="c"><ul class="marcas-sis">
+      ${[['es así', 'subrayado entero', 'el euríbor vuelve a subir'], ['a medias', 'subrayado que se queda a medias', 'su nivel más alto en lo que va de año'], ['no es así', 'tachado, con la cifra del hecho encima', 'se ha disparado al 4%'], ['sin fuente', 'en gris y punteado', 'el 62,5% se constituyó a tipo fijo'], ['dicho', 'entre esquinas; quién lo dice, al margen', 'Otro mes negro para las familias']].map(([v, k, t]) => `<li>${etVer(v)}<span class="ej"><span class="m m-${CL[v]}">${v === 'dicho' ? '<i class="esq a"></i>' : ''}${v === 'no es así' ? 'se ha disparado al <span class="corr" data-c="3,314 %">4%</span>' : esc(t)}${v === 'dicho' ? '<i class="esq c"></i>' : ''}</span></span><span class="k">${k}</span></li>`).join('')}
+      <li><span class="v">palotes</span><span class="ej">${palotes(H.H1.fuentes)}</span><span class="k">una raya por fuente: alta oficial, media de referencia, baja menor</span></li>
+      <li><span class="v" style="color:var(--verde)">la raya</span><span class="ej"><span class="tuyo" style="font:400 21px var(--leer)">Mi revisión es en marzo</span></span><span class="k">lo tuyo: notas, selección, tus relaciones, tu cupo</span></li></ul></div></div>
+    <div class="sis-bloque"><h3>Espacio<small>Base 4. El aire va entre bloques; dentro, poco.</small></h3><div class="c"><div class="espacios">${[4, 8, 12, 16, 24, 32, 48, 64, 96, 128].map((v, i) => `<div><i style="width:${v}px;height:${v}px"></i>--e${i + 1} · ${v}</div>`).join('')}</div></div></div>
+    <div class="sis-bloque"><h3>Retícula<small>12 columnas, medianil 24, márgenes clamp(16px, 3,6vw, 52px). Móvil: una columna, márgenes 16.</small></h3><div class="c"><div class="retis"><div><div class="reti e">${'<i></i>'.repeat(12)}</div><p>Escritorio: texto en 1–8 y glosa en 9–12; la cifra y los pliegos rompen la retícula a sangre.</p></div><div><div class="reti m"><i></i></div><p>Móvil: la glosa baja, numerada, debajo del texto.</p></div></div></div></div>`;
+}
+
+/* ---------------- alinear la glosa con su marca ---------------- */
+function alineaGlosa() {
+  const gal = $('#gal-wa'), gl = $('#glosa-wa'); if (!gal || !gl) return;
+  const notas = [...gl.querySelectorAll('.nota')];
+  if (innerWidth <= 760) { notas.forEach(n => n.style.top = ''); gl.style.height = ''; return; }
+  const base = gl.getBoundingClientRect().top; let fin = 0;
+  notas.forEach(n => { const ll = document.getElementById('ll-wa-' + n.dataset.n); if (!ll) return; const y = ll.getBoundingClientRect().top - base - 4; const top = Math.max(y, fin); n.style.top = top + 'px'; fin = top + n.offsetHeight + 22; });
+  gl.style.height = fin + 'px';
+}
+
+/* ---------------- arranque ---------------- */
+function maqueta() { alineaGlosa(); pintaTiempo(); pintaConexiones(); pintaCausa(); pintaMapa(); alineaNoticia(); }
+fetch('../datos/ejemplo-euribor.json').then(r => r.json()).then(async j => {
+  T = j.tema; T.hechos.forEach(h => H[h.id] = h); T.entradas.forEach(e => E[e.id] = e);
+  pintaEntrada(); pintaSeparacion(); pintaHecho(); pintaTema(); pintaRepaso(); pintaNoticia(); pintaSistema();
+  await document.fonts.ready; maqueta();
+  // las marcas se trazan una vez al entrar en pantalla
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('listo'); io.unobserve(x.target); } }), { threshold: .2 });
+  document.querySelectorAll('.trazar').forEach(el => io.observe(el));
+  document.body.dataset.listo = '1';
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(maqueta, 120); });
+}).catch(err => { document.getElementById('m').insertAdjacentHTML('afterbegin', `<p class="ret" style="padding:40px var(--lado);font:400 19px var(--leer)">No se han podido leer los datos del tema (${esc(err.message)}). Sirve el repositorio con <code>python3 -m http.server 8767</code> y abre <code>/app/maqueta/aspecto.html</code>.</p>`); });
+})();
+</script>
+</body>
+</html>

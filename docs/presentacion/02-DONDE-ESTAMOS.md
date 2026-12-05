@@ -1,6 +1,6 @@
 # 02 · Dónde estamos: auditoría técnica de and also
 
-Estado: en curso (05-12, 10:00 UTC). Hecho: método, estado de producción e inventario (apartados 1 y 2). Falta: pruebas de verdad, motor, costes y límites, deuda y riesgos, arquitectura para crecer sin mantenimiento, lista de acciones y anexos.
+Estado: en curso (05-12, 09:57 UTC). Hecho: método, estado de producción, inventario y pruebas de verdad (apartados 1 a 3). Falta: motor, costes y límites, deuda y riesgos, arquitectura para crecer sin mantenimiento, lista de acciones y anexos.
 
 *Tecnología (CTO) · 5 de diciembre de 2026 · código de `main` en `bf80192` (incluye el PR #18).*
 
@@ -8,7 +8,7 @@ Estado: en curso (05-12, 10:00 UTC). Hecho: método, estado de producción e inv
 
 ---
 
-## 1. Estado de producción hoy (05-12-2026, 10:00 UTC)
+## 1. Estado de producción hoy (05-12-2026, 09:50 UTC)
 
 - **`main` = `bf80192`**: el PR #18 está fusionado desde el 05-12 a las 09:30 UTC y el Worker se publicó a las 09:31 UTC con GitHub Actions. Trae la **búsqueda en fuentes fiables**: el motor pide 116 dominios (oficiales y prensa de referencia de todas las líneas), el intermediario se los pasa a Tavily y, si no sale nada fiable, busca en abierto y lo avisa.
 - **IA**: Amazon Bedrock en Irlanda con **Sonnet 4.6** (cuando se pide `claude-sonnet-5-5`) y **Haiku 4.5** (cuando se pide `claude-haiku-5-5`). Las 4 llamadas de hoy respondieron con `eu.anthropic.claude-sonnet-4-6`. Los modelos 5.5 siguen sin estar disponibles en Bedrock (caso abierto con AWS Support). Anthropic de pago, a 0.
@@ -81,3 +81,68 @@ Un único Worker de Cloudflare con unas 25 rutas. Publicado y sano. Lo agrupo:
 | Motor M1 (`motor/`), intermediario, bolsillo, sincronización de temas, paneles, modo estudio, captura | **Conservar** |
 | Mesa (el archivo de 401 KB), ERA (la idea) | **Rehacer** por partes encima del motor único |
 | Escenarios como portada, Claro, Vivo, `mesa/v3.html`, `mesa/v4.html`, maquetas públicas, cron del hilo | **Retirar** (guardando lo aprovechable) |
+
+## 3. Pruebas de verdad
+
+### 3.1 Recorrido página por página
+
+Con una cuenta normal (salvo donde digo otra cosa), en escritorio y en móvil. Las dos pantallas se comportan igual; las diferencias van en la última columna.
+
+| Página | Resultado | Errores en consola | Lo que falla o confunde | Capturas |
+|---|---|---|---|---|
+| Portada (`andalso.news` → `mesa/escenario/`) | Carga bien | 0 | Es la app de escenarios, no la mesa ni ERA. En móvil el texto de ejemplo del campo se corta («¿De dónde viene el choco») | [d](capturas/auditoria/01-portada-d.jpg) · [m](capturas/auditoria/01-portada-m.jpg) |
+| Escenarios, una pregunta | Funciona: dibuja el mapa y la capa | 0 | Gasta **2 preguntas de 5**: tras la primera, la pantalla dice «3 preguntas hoy». Con el tope global de 20 al día, entre todo el público caben 10 preguntas de escenarios | [d](capturas/auditoria/04-escenario-respuesta-d.jpg) · [m](capturas/auditoria/04-escenario-respuesta-m.jpg) |
+| ERA (`/?app=1`) | **Falla**: «No he podido terminar. Petición no válida. Ha fallado a los 0 s» | 3 (dos 400 y un 404) | El mensaje no dice qué hacer. Tiene un tercer aspecto visual (blanco con «also» en amarillo flúor, un color que el fundador ha rechazado) | [entrada](capturas/auditoria/02-era-entrada-d.jpg) · [error d](capturas/auditoria/02-era-con-cuenta-d.jpg) · [error m](capturas/auditoria/02-era-con-cuenta-m.jpg) |
+| Mesa: casa, ejemplo y repaso | Funciona | 0 | La casa de la mesa («Pega aquí lo que estás leyendo» + Desmontar) es lo más parecido a la idea de «empezar por cualquier cosa», y no es la portada. La pregunta y el modo estudio quedan escondidos en «¿Prefieres empezar por una pregunta?» | [casa](capturas/auditoria/03-mesa-casa-d.jpg) · [ejemplo](capturas/auditoria/03-mesa-ejemplo-d.jpg) · [repaso](capturas/auditoria/03-mesa-repaso-d.jpg) |
+| Mesa: «Desmonta esto» | Funciona con cuenta y sin cuenta | 0 | Sin cuenta, solo hasta el 15-12 | [desmontado](capturas/auditoria/03-mesa-desmontado-d.jpg) · [sin cuenta](capturas/auditoria/03-mesa-anonimo-d.jpg) |
+| Mesa: modo estudio | Funciona | 0 | Escondido (ver 2.2) | [d](capturas/auditoria/03-mesa-estudio-d.jpg) · [m](capturas/auditoria/03-mesa-estudio-m.jpg) |
+| Mesa: recargar la página | **Falla** | 0 | La mesa cambia la dirección a `andalso.news/` y, al recargar, **te lleva a escenarios**: pierdes dónde estabas | — |
+| Claro | Funciona | 0 | Gasta **2 preguntas de 5** por pregunta | [inicio](capturas/auditoria/06-claro-inicio-d.jpg) · [respuesta](capturas/auditoria/06-claro-respuesta-d.jpg) |
+| Vivo | Sin cuenta, demostración fija | 0 | Prototipo sin enlace desde ningún sitio | [d](capturas/auditoria/05-vivo-d.jpg) · [m](capturas/auditoria/05-vivo-m.jpg) |
+| Separa, con cuenta | **Falla**: «No ha salido: Petición no válida» | 1 (400) | Pide crear cuenta para usarla y, con la cuenta, no funciona | [inicio](capturas/auditoria/07-separa-inicio-d.jpg) · [con cuenta](capturas/auditoria/07-separa-con-cuenta-d.jpg) |
+| Separa, con el papel de maestro (en local, con un código de prueba) y con la invitación de evaluación (IA real, sin navegador) | Funciona: texto, enlace de RTVE y enlace de El País; la memoria junta 10 hechos de 3 cosas separadas | 0 | Con El País pone «solo el titular y la entradilla» cuando en realidad **no ha podido leer nada** (ver 3.4) | [resultado](capturas/auditoria/07-separa-resultado-d.jpg) · [RTVE](capturas/auditoria/07-separa-enlace-rtve-d.jpg) · [El País](capturas/auditoria/07-separa-enlace-elpais-d.jpg) |
+| Guardar en el bolsillo | Funciona | 0 | — | [d](capturas/auditoria/08-guardar-d.jpg) · [m](capturas/auditoria/08-guardar-m.jpg) |
+
+Hay **tres aspectos visuales a la vez**: ERA (blanco y amarillo), la mesa (papel, Edición v2) y escenarios, Claro y Separa («Noche», oscuro).
+
+### 3.2 Qué funciona según quién entra
+
+Comprobado con el código real del intermediario.
+
+| | Maestro | Evaluación (equipo) | **Cuenta** (lo que tiene el público) | Invitación | Sin cuenta |
+|---|---|---|---|---|---|
+| Escenarios | Sí | No (solo `/`, `/yo`, `/lee` y sin navegador) | **Sí** (2 de 5 por pregunta) | En pausa | No |
+| Mesa: preguntar, estudiar | Sí | No | **Sí** | En pausa | No |
+| Mesa: «Desmonta esto» | Sí | No | **Sí** | En pausa | Sí, hasta el 15-12 (1 por IP y 10 al día en total) |
+| Claro | Sí | No | **Sí** (2 de 5) | En pausa | No |
+| ERA | Sí | No | **No (400)** | En pausa | No |
+| Separa (motor M1) | Sí | Sí (sin navegador) | **No (400)** | En pausa | No |
+| Bolsillo y temas sincronizados | Sí | No | **Sí** | En pausa | No (solo en ese navegador) |
+
+**La causa de los 400** está en el intermediario: a una cuenta solo le acepta un mensaje de texto que contenga `<json>` y le cambia las instrucciones de sistema por unas fijas. ERA y el motor M1 envían el contenido en bloques (texto más imagen o más el artículo leído) y sus propias instrucciones, así que se rechazan antes de llegar a la IA. Es una protección razonable (que nadie use la cuenta como un chat gratis), pero hoy deja fuera justo las dos piezas que encarnan la idea.
+
+### 3.3 Fallos encontrados, de más a menos grave
+
+1. **ERA y Separa no funcionan para el público** (3.2). Arreglo: que el intermediario acepte para las cuentas la forma exacta del motor (sus instrucciones, que viajen desde el servidor y no desde el navegador; bloques de texto e imagen; dominios fiables), con los mismos límites de tamaño.
+2. **La recarga de la mesa lleva a escenarios.** La línea 9 de `mesa/index.html` cambia la dirección a `/` y la raíz redirige a escenarios. También rompe las pruebas automáticas (3.5).
+3. **Etiqueta de lectura engañosa en el motor**: si `/lee` devuelve un texto vacío, `motor/separar.js` dice «solo el titular y la entradilla» en vez de «no se pudo leer el enlace».
+4. **«Confirmado» con dos enlaces del mismo medio**: `as.com` y `en.as.com` cuentan como dos medios distintos (el motor compara el nombre completo del servidor). Hoy pasó con un hecho de fútbol.
+5. **Cupos que confunden**: escenarios y Claro gastan 2 por pregunta; con 5 al día, son 2 preguntas y media. Y el tope global de 20 preguntas al día para todas las cuentas se agotaría con 4 personas activas.
+6. **Mensajes de error que no ayudan** («Petición no válida. Ha fallado a los 0 s»).
+7. Detalles: texto de ejemplo cortado en la portada móvil; ERA pide `/c/…` y recibe un 404 (ruido en consola); `mesa/v3.html` y `mesa/v4.html` siguen publicados.
+
+### 3.4 Leer enlaces (`/lee`, sin IA)
+
+| Enlace | Resultado | Tiempo |
+|---|---|---|
+| RTVE (pensiones 2027) | Título y 2.539 caracteres de texto | 0,8 s |
+| El País (euríbor, 30-11) | **Vacío**: ni título ni texto | — |
+
+El 03-12 el banco sí leyó ese artículo de El País; hoy no. **Hipótesis**: los medios con muro o con bloqueo a robots (El País, El Mundo, Expansión, El Confidencial…) fallarán a menudo. Hay que medirlo con 10–20 enlaces de medios distintos y, cuando no se pueda leer, decirlo claro y separar solo el titular que pegó la persona.
+
+### 3.5 Pruebas automáticas
+
+- **Tal como están, 7 de las 8 pruebas de `herramientas/pruebas/` fallan** (esperan 30 s a un botón que nunca aparece) y la octava (`vc.js`) termina sin comprobar nada visible. La causa común: entran en `/mesa/`, recargan y la recarga las lleva a escenarios (fallo 2 de 3.3).
+- **Con un parche de una línea** (ir a `/mesa/` en vez de recargar): `int2` 23 de 23, `int3` 9 de 9, `vdrag` 2 de 2; `vvr` pasa 9 comprobaciones y se cae en el repaso; `int4`, `vej` y `vpinch` buscan botones que ya no existen.
+- **No hay ninguna prueba** de escenarios, Separa, Claro, Vivo ni ERA.
+- **La integración continua solo prueba el intermediario** (sintaxis y una prueba simulada) antes de publicarlo. **La web se publica sin ninguna prueba.**
