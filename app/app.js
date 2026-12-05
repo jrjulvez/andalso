@@ -88,7 +88,13 @@ const palotes = fs => { const o = cuentaF(fs); let h = ''; TIPOS_F.forEach(t => 
 const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · ') || 'sin fuentes'; };
 // la cifra de un hecho confirmado se ha visto en su fuente (verificada: true) o está por comprobar (contrato § 2.2), como dice la nota
 const cifraVista = h => !h.cifra || h.estado !== 'confirmado' ? '' : h.verificada === true ? '<span class="vista">cifra vista en su fuente</span>' : '<span class="vista por">cifra por comprobar</span>';
-const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(h.estado || 'sin estado')}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>${cifraVista(h)}` : ''}</span>`;
+// el estado y el recuento no usan la misma palabra (revisión de la fase 3, § 3): «una fuente» es un estado, «2 fuentes» un recuento
+const estTxt = h => { const e = h && h.estado; if (e === 'una fuente' || (e === 'fuentes menores' && lista(h.fuentes).length < 2)) return 'sin confirmar'; return e || 'sin estado'; };
+const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(estTxt(h))}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>${cifraVista(h)}` : ''}</span>`;
+// el emoji del original, en gris (04 § 6.2)
+const grisEmoji = html => String(html).replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emoji" aria-hidden="true">$1</span>');
+// una frase con verbo, en Newsreader y en gris (no en mono)
+const linea = t => t ? `<p class="linea">${t}</p>` : '';
 const urlSegura = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
 const fuenteA = f => { const u = urlSegura(f.url), m = esc(String(f.medio || 'fuente').replace(/\s*\(.*?\)\s*/g, '')); return u ? `<a class="fu ${esc(f.tipo || 'otra')}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${m}${S('sale')}</a>` : `<span class="fu ${esc(f.tipo || 'otra')}">${m}</span>`; };
 
@@ -179,7 +185,7 @@ function galerada(e, p, o) {
   }
   // lo que no se pudo situar en el texto también tiene su nota, al final
   lista(e.afirmaciones).filter(a => !Array.isArray(a.pos)).forEach(a => { n++; notas.push({ n, a, fuera: true }); });
-  h = h.replace(/\n/g, '<br>').replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emoji" aria-hidden="true">$1</span>');
+  h = grisEmoji(h.replace(/\n/g, '<br>'));
   return { html: h, notas };
 }
 // la nota al margen: el veredicto, el porqué y las fuentes del HECHO enlazado (su estado manda; no la nota suelta de la IA)
@@ -190,16 +196,16 @@ function notaHTML(x, p, pref) {
     <p class="nv"><b>${x.n}</b>${etVer(a.veredicto)}${a.quien ? `<span>${esc(a.quien)}</span>` : ''}</p>
     ${x.fuera ? `<p class="nh">«${esc(a.texto)}»</p>` : ''}
     <p class="np">${duro(a.porque || '')}</p>
-    ${h ? `<p class="nh">${h.cifra ? `El dato bueno, <b>${duro(cifraTxt(h.cifra))}</b>: ` : ''}<button type="button" data-ficha="${esc(h.id)}">${esc(h.estado)}</button></p>` : ''}
+    ${h ? `<p class="nh">${h.cifra ? `<b>${duro(cifraTxt(h.cifra))}</b> · ` : ''}<button type="button" data-ficha="${esc(h.id)}">${esc(estTxt(h))}</button></p>` : ''}
     ${lista(fs).length ? `<p class="nf">${palotes(fs)}${lista(fs).slice(0, 4).map(fuenteA).join('')}${lista(fs).length > 4 ? `<span>y ${lista(fs).length - 4} más</span>` : ''}</p>` : ''}</li>`;
 }
 const leyendaHTML = () => `<p class="leyenda" aria-label="Las cinco marcas">${VEREDICTOS.map(etVer).join('')}</p>`;
 /* la glosa al margen: cada nota a la altura de su llamada, sin pisarse (en el móvil baja debajo del texto) */
 function colocaGlosa(raiz) {
   // el dato bueno va centrado sobre el tachado, salvo pegado al margen: ahí se alinea al borde para no salirse
-  $$('.galerada .corr, .recorte .corr', raiz || doc).forEach(c => {
+  $$('.galerada .corr, .recorte .corr, .mini-g .corr', raiz || doc).forEach(c => {
     c.className = 'corr';
-    const caja = c.closest('.galerada, .recorte'); if (!caja) return;
+    const caja = c.closest('.galerada, .recorte, .mini-g'); if (!caja) return;
     const r = c.getBoundingClientRect(), k = caja.getBoundingClientRect(), ancho = parseFloat(getComputedStyle(c, '::before').width) || 0;
     if (r.left + r.width / 2 - ancho / 2 < k.left) c.className = 'corr izq'; else if (r.left + r.width / 2 + ancho / 2 > k.right) c.className = 'corr der';
   });
@@ -225,12 +231,20 @@ window.addEventListener('resize', () => { clearTimeout(colocaGlosa.t); colocaGlo
 function aviso(texto, o) {
   o = o || {};
   const cont = $('#avisos'); cont.innerHTML = '';
-  const d = doc.createElement('div'); d.className = 'aviso' + (o.tuyo ? ' tuyo-a' : ''); d.setAttribute('role', 'status');
+  const d = doc.createElement('div'); d.className = 'aviso'; d.setAttribute('role', 'status');
   d.innerHTML = `<span>${o.html ? texto : duro(texto)}</span>${o.deshacer ? '<button type="button" data-a="deshacer">Deshacer</button>' : ''}${o.reintenta ? '<button type="button" data-a="reintenta">Prueba otra vez</button>' : ''}<button type="button" data-a="cerrar">Cerrar</button>`;
   cont.appendChild(d);
-  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'deshacer' && o.deshacer) o.deshacer(); if (b.dataset.a === 'reintenta' && o.reintenta) o.reintenta(); d.remove(); });
-  clearTimeout(aviso.t); aviso.t = setTimeout(() => d.remove(), o.ms || 7000);
+  const quita = () => { d.remove(); ajustaAviso(); };
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'deshacer' && o.deshacer) o.deshacer(); if (b.dataset.a === 'reintenta' && o.reintenta) o.reintenta(); quita(); });
+  // se cierra solo a los 4 s; con algo que pulsar (deshacer, probar otra vez), a los 8
+  clearTimeout(aviso.t); aviso.t = setTimeout(quita, o.ms || (o.deshacer || o.reintenta ? 8000 : 4000));
+  aviso.creado = Date.now();
+  ajustaAviso();
 }
+// mientras hay aviso, la página deja sitio abajo: el último bloque no queda tapado
+function ajustaAviso() { const d = $('#avisos .aviso'); doc.body.style.paddingBottom = d ? (d.offsetHeight + 28) + 'px' : ''; }
+// al cambiar de pantalla, el aviso de la anterior se va (el que acaba de salir con el cambio, se queda)
+function borraAvisos() { if (Date.now() - (aviso.creado || 0) < 700) return; clearTimeout(aviso.t); $('#avisos').innerHTML = ''; ajustaAviso(); }
 let antesDeCapa = null;
 function capa(html, o) {
   o = o || {};
@@ -255,16 +269,16 @@ doc.addEventListener('keydown', e => {
   }
 });
 
-/* la barra: la IA que queda hoy (solo con invitación) */
+/* la barra: las preguntas que quedan hoy (solo con invitación) */
 function pintaBarra(miga) {
   const cod = C.codigo();
   const cu = C.cupo;
-  if (!cod) $('#ia').innerHTML = '<span class="txt">sin invitación · lo grabado y lo que va sin IA funciona</span>';
-  else if (cu && cu.cupo == null && cu.quedan == null && cu.usadas != null) $('#ia').innerHTML = '<span class="txt">IA sin límite</span>';
+  if (!cod) $('#ia').innerHTML = '<span class="txt">Sin invitación: prueba con lo ya separado</span>';
+  else if (cu && cu.cupo == null && cu.quedan == null && cu.usadas != null) $('#ia').innerHTML = '<span class="txt">Preguntas sin límite</span>';
   else {
     const tope = cu && cu.cupo != null ? cu.cupo : 5, quedan = cu && cu.quedan != null ? cu.quedan : cu && cu.usadas != null ? Math.max(0, tope - cu.usadas) : null;
-    $('#ia').innerHTML = `<span class="rayas" aria-hidden="true">${Array.from({ length: Math.min(tope, 10) }, (_, i) => `<i${quedan != null && i >= quedan ? ' class="gastada"' : ''}></i>`).join('')}</span><span class="txt">${quedan == null ? `IA: ${tope} al día` : quedan ? `IA: te ${quedan === 1 ? 'queda 1' : 'quedan ' + quedan} de ${tope} hoy` : 'IA: hoy no quedan'}</span>`;
-    $('#ia').title = cu && cu.texto ? cu.texto : 'Las operaciones con IA que te quedan hoy. Lo que sale de la caché no cuenta.';
+    $('#ia').innerHTML = `<span class="rayas" aria-hidden="true">${Array.from({ length: Math.min(tope, 10) }, (_, i) => `<i${quedan != null && i >= quedan ? ' class="gastada"' : ''}></i>`).join('')}</span><span class="txt">Preguntas de hoy: ${quedan == null ? tope : quedan} de ${tope}</span>`;
+    $('#ia').title = 'Las preguntas que te quedan hoy. Lo ya separado no gasta.';
   }
   $('#miga').textContent = miga || '';
   $$('.barra nav a').forEach(a => a.classList.toggle('on', !miga));
@@ -275,12 +289,26 @@ function pintaBarra(miga) {
    ====================================================================== */
 const ETIQ = { investigar: 'Investigar', redactar: 'Escribir', lamina: 'Montar', vista: 'Ver', nota: 'Apuntar', compartir: 'Mandar', repasar: 'Repasar', unir: 'Unir' };
 const tusOps = () => { const cu = C.cupo; return cu && cu.cupo ? cu.cupo : 5; };
-const gastaTxt = o => o.gasta ? `gasta 1 de tus ${tusOps()} de hoy · unos ${String(o.usd || 0.02).replace('.', ',')} USD` : 'no gasta';
+const gastaTxt = o => o.gasta ? 'gasta 1' : '';
+const esInv = o => !!(o && o.accion && o.accion.op === 'investigar');
+/* lo que hace cada opción, sin palabras de dentro: el motor aún escribe «la guarda» o «sin IA» (pendiente en motor/opciones.js) */
+const HACE = [
+  [/^Guarda el (.+?) en tu diario\. Ese día se mira solo este hecho\.$/, 'Queda apuntado en tu diario para el $1.'],
+  [/^Escribes tú con tus hechos;/, 'Eliges los hechos y escribes;'],
+  [/la guarda comprueba cada cifra/g, 'cada cifra se revisa contra ellos mientras escribes'],
+  [/El borrador con IA/g, 'El borrador de la IA'],
+  [/la guarda avisa/g, 'se avisa'],
+  [/,? sin IA(?=[.,])/gi, ''],
+  [/\s*Sin IA\.\s*$/, '']
+];
+const haceTxt = t => HACE.reduce((x, [a, b]) => x.replace(a, b), String(t || '')).trim();
+// lo que hace investigar se dice una vez, en la cabecera; cada fila lleva solo «gasta 1»
+const invLinea = ops => lista(ops).some(esInv) ? linea('Investigar busca en fuentes fiables y engancha lo nuevo a lo que ya tienes.') : '';
 function opcionesHTML(ops) {
-  return `<ol class="opciones">${lista(ops).map((o, i) => `<li>
-    <p class="t${/^¿|\?$/.test(o.texto) || (o.accion && o.accion.op === 'investigar') ? ' preg' : ''}">${duro(o.texto)}</p>
-    <p class="gasta">${duro(o.hace || '')}${o.hace ? ' · ' : ''}<b>${gastaTxt(o)}</b></p>
-    <button class="acc" type="button" data-opcion="${i}">${esc(ETIQ[o.accion && o.accion.op] || o.verbo || 'Hacer')}${S('flecha')}</button></li>`).join('')}</ol>`;
+  return `<ol class="opciones">${lista(ops).map((o, i) => { const hace = esInv(o) ? '' : haceTxt(o.hace), g = gastaTxt(o); return `<li>
+    <p class="t${/^¿|\?$/.test(o.texto) || esInv(o) ? ' preg' : ''}">${duro(o.texto)}</p>
+    ${hace || g ? `<p class="hace">${duro(hace)}${hace && g ? ' · ' : ''}${g ? `<b class="gasta">${g}</b>` : ''}</p>` : ''}
+    <button class="acc" type="button" data-opcion="${i}">${esc(ETIQ[o.accion && o.accion.op] || o.verbo || 'Hacer')}${S('flecha')}</button></li>`; }).join('')}</ol>`;
 }
 async function haz(p, o) { // ejecuta una opción sobre un proyecto ya guardado
   const a = o.accion || {};
@@ -299,26 +327,26 @@ async function haz(p, o) { // ejecuta una opción sobre un proyecto ya guardado
     pon(sello(C.migra(r.proyecto))); aviso(`Unido con «${q.titulo}»: ${lista(r.hechos).length} hechos más, con sus fuentes.`, { tuyo: true });
     est.vista = 'red'; return ir(`#/p/${p.id}`, 'sala');
   }
-  aviso('Esta opción todavía no hace nada en la app.');
+  aviso('Esto todavía no está en la app.');
 }
 /* investigar nunca se lanza solo: antes, qué va a hacer y cuánto cuesta */
 function pideInvestigar(p, pedido, pregunta) {
   const q = pregunta || (pedido.hueco && pedido.hueco.pregunta) || (pedido.hilo && (lista(p.hilos).find(l => l.id === pedido.hilo) || {}).pregunta) || '';
   const s = capa(`<p class="kick"><b>Investigar</b> · ${esc(p.titulo)}</p>
-    <h2 id="capa-t">¿Lo investigo?</h2>
+    <h2 id="capa-t">¿Investigar esto?</h2>
     <p class="lect preg">${duro(q)}</p>
-    <p class="lect">Primero miro lo que ya sabe el proyecto: si está, no gasta nada. Si no, una búsqueda en fuentes fiables trae hechos nuevos, cada uno con su fuente, enganchados a los que ya tienes.</p>
-    <p class="gasta" style="margin-top:14px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> si no lo sabe ya · unos 0,02 USD con Haiku · de 15 a 30 segundos, sin bloquear la pantalla</p>
+    <p class="lect">Primero se mira lo que ya sabe el proyecto: si está, no gasta. Si no, se busca en fuentes fiables y lo nuevo llega con su fuente, enganchado a lo que tienes.</p>
+    <p class="gasta" style="margin-top:14px"><b>Gasta 1 de tus ${tusOps()} preguntas de hoy</b> si no lo sabe ya · tarda de 15 a 30 segundos y puedes seguir con lo tuyo</p>
     <div class="acciones"><button class="btn" type="button" data-si>Sí, investígalo${S('flecha')}</button><button class="acc suave" type="button" data-cierra>Ahora no</button></div>`, { centro: true });
   $('[data-si]', s).addEventListener('click', async () => {
     cierraCapa();
     aviso('Investigando… puedes seguir con lo tuyo.', { ms: 30000 });
     const r = await C.investigar(p, pedido, { hoy: hoyISO() });
-    if (r && r.error === 'sin IA') return aviso('Sin IA en esta sesión: no se ha gastado nada. Con tu invitación, esto trae hechos nuevos con su fuente.', { ms: 9000 });
+    if (r && r.error === 'sin IA') return aviso('Para investigar hace falta la invitación. No se ha gastado nada.', { ms: 6000 });
     if (!r || r.error) return aviso((r && r.error) || 'No se pudo investigar.', { ms: 12000, reintenta: r && r.reintentar ? () => pideInvestigar(P(p.id) || p, pedido, pregunta) : null });
     const q2 = pon(sello(C.migra(r.proyecto)));
     const n = lista(r.hechos).length;
-    aviso(r.informe && r.informe.yaLoSabia ? `Ya lo sabías: ${n === 1 ? 'un hecho' : n + ' hechos'} de este proyecto lo responden. No ha gastado nada.` : `${n === 1 ? 'Un hecho nuevo' : n + ' hechos nuevos'}, con sus fuentes.`, { tuyo: false, ms: 9000 });
+    aviso(r.informe && r.informe.yaLoSabia ? `Ya lo sabías: ${n === 1 ? 'un hecho' : n + ' hechos'} de este proyecto lo responden. No ha gastado nada.` : `${n === 1 ? 'Un hecho nuevo' : n + ' hechos nuevos'}, con sus fuentes.`, { ms: 6000 });
     if (location.hash.startsWith('#/p/' + q2.id)) render();
     const id = lista(r.hechos)[0]; if (id) setTimeout(() => { const el = $(`[data-hecho="${id}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: quieto() ? 'auto' : 'smooth' }); }, 60);
   });

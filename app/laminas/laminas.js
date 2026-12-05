@@ -286,73 +286,87 @@ class Lamina {
     </svg>`;
     const ss = L.sitios.filter(s => isFinite(+s.x) && isFinite(+s.y));
     const fuera = L.sitios.filter(s => !(isFinite(+s.x) && isFinite(+s.y)));
+    // el dorsal de cada puesto: si el dibujo repite un puesto (dos centrales), el de la derecha lleva el primero
+    const rep = {};
+    ss.slice().sort((a, b) => +b.x - +a.x).forEach(s => { const k = String(s.puesto || '').toUpperCase(), d = DORSAL[k]; if (!d) return; rep[k] = (rep[k] || 0) + 1; s._dorsal = d[Math.min(rep[k], d.length) - 1]; });
     const html = ss.map(s => {
       const n = nota(s), vac = s.estado === 'vacio';
-      const aria = vac ? `Puesto ${s.puesto || ''} vacío: toca para poner a alguien` : `${s.nombre}${s.puesto ? ', ' + s.puesto : ''}. ${ESTADO_TXT[s.estado] || ''}${n && n !== 'tuyo' ? ' ' + n : ''}`;
+      const aria = vac ? `Puesto ${s.puesto || ''}${s._dorsal ? ' (el ' + s._dorsal + ')' : ''}, vacío: toca para poner a alguien` : `${s.nombre}${s.puesto ? ', ' + s.puesto : ''}. ${ESTADO_TXT[s.estado] || ''}${n && n !== 'tuyo' ? ' ' + n : ''}`;
+      // un puesto vacío no es un botón de formulario: su dorsal, tenue, y el puesto debajo (revisión de la fase 3, arreglo 9)
+      const marca = vac ? `<span class="al-m al-vac"><b>${esc(s._dorsal || s.puesto || '·')}</b>${s._dorsal ? `<small>${esc(s.puesto || '')}</small>` : ''}</span>` : `<span class="al-m">${esc(s.puesto || '·')}</span>`;
       return `<button type="button" class="al-s e-${s.estado.replace(' ', '-')}" data-s="${esc(s.id)}" style="left:${clamp(+s.x, 0, 100)}%;top:${clamp(+s.y, 0, 100)}%" aria-label="${esc(aria)}">
-        <span class="al-m">${esc(s.puesto || '·')}</span><span class="al-n">${esc(vac ? 'Pon a alguien' : s.nombre)}</span>${n ? `<span class="al-a">${esc(n)}</span>` : ''}</button>`;
+        ${marca}<span class="al-n">${esc(vac ? 'Pon a alguien' : s.nombre)}</span>${n ? `<span class="al-a">${esc(n)}</span>` : ''}</button>`;
     }).join('');
-    const mirado = L.sitios.filter(s => s.comprobado && s.estado !== 'tuyo').map(s => s.comprobado).sort()[0];
     return `<div class="al-campo-f" data-campo="1">${svg}${html}</div>
-      <p class="al-pie">${fuera.length ? `${fuera.length} sin sitio en el campo · ` : ''}${mirado ? `comprobado el ${fDiaA(mirado)} · ` : ''}el campo es un dibujo: sin escudos ni colores de equipo</p>`;
+      ${fuera.length ? `<p class="al-pie">${fuera.length} sin sitio en el campo</p>` : ''}`;
   }
 
-  /* los días: semanas de lunes a domingo, tres franjas por día */
+  /* los días: la rejilla empieza el primer día del plan (las columnas, con sus nombres, desde ese día de la semana);
+     en el móvil, una agenda que solo pinta lo que hay: «20 dom · Las luces, 18:00» */
   dias() {
     const L = this.lam, fo = L.fondo || {};
     if (!L.dias.length) return `<p class="al-dias-vacio">El plan aún no tiene fechas: dile de qué día a qué día va.</p>`;
-    const ini = diaUTC(L.dias[0].dia), fin = diaUTC(L.dias[L.dias.length - 1].dia);
-    const lunes = ini - ((new Date(ini).getUTCDay() + 6) % 7) * DIA, domingo = fin + (6 - (new Date(fin).getUTCDay() + 6) % 7) * DIA;
-    const por = {};
-    L.sitios.forEach(s => { if (!s.dia) return; const k = s.dia + '|' + (franjaDe(s.hora) || 'tarde'); (por[k] = por[k] || []).push(s); });
+    const ini = diaUTC(L.dias[0].dia), fin = diaUTC(L.dias[L.dias.length - 1].dia), movil = this.movil();
+    const por = {}, porDia = {};
+    L.sitios.forEach(s => { if (!s.dia) return; const k = s.dia + '|' + (franjaDe(s.hora) || 'tarde'); (por[k] = por[k] || []).push(s); (porDia[s.dia] = porDia[s.dia] || []).push(s); });
     Object.values(por).forEach(l => l.sort((a, b) => ordenHora(a.hora) - ordenHora(b.hora)));
-    let html = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map(d => `<div class="al-sem-c" aria-hidden="true">${d}</div>`).join('');
-    for (let t = lunes; t <= domingo; t += DIA) {
-      const d = iso(t), dt = new Date(t), dentro = t >= ini && t <= fin, hoy = d === L.hoy;
-      const cab = `<div class="al-dia-c"><span class="num">${dt.getUTCDate()}</span><span class="sem">${SEM[dt.getUTCDay()]}${dt.getUTCDate() === 1 || t === ini ? ' · ' + MES[dt.getUTCMonth()] : ''}</span>${hoy ? '<span class="hoy">hoy</span>' : ''}</div>`;
-      const frs = dentro ? FRANJAS.map(fr => {
+    Object.values(porDia).forEach(l => l.sort((a, b) => ordenHora(a.hora) - ordenHora(b.hora)));
+    const d0 = new Date(ini).getUTCDay();
+    let html = movil ? '' : Array.from({ length: 7 }, (_, i) => `<div class="al-sem-c" aria-hidden="true">${SEM[(d0 + i) % 7]}</div>`).join('');
+    for (let t = ini; t <= fin; t += DIA) {
+      const d = iso(t), dt = new Date(t), hoy = d === L.hoy;
+      const mes = dt.getUTCDate() === 1 || t === ini ? MES[dt.getUTCMonth()] : '';
+      if (movil) {
+        const l = porDia[d] || [];
+        const cab = `<div class="al-dia-c"><span class="num">${dt.getUTCDate()}</span><span class="sem">${SEM[dt.getUTCDay()]}${mes ? ' · ' + mes : ''}</span>${hoy ? '<span class="hoy">hoy</span>' : ''}</div>`;
+        html += `<div class="al-dia al-agenda${l.length ? '' : ' nada'}${hoy ? ' es-hoy' : ''}" data-dia="${d}" data-zona="${d}|" aria-label="${esc(fDiaL(d))}">${cab}<div class="al-dl">${l.map(s => this.linDia(s, true)).join('')}</div></div>`;
+        continue;
+      }
+      const cab = `<div class="al-dia-c"><span class="num">${dt.getUTCDate()}</span>${mes ? `<span class="sem">${mes}</span>` : ''}${hoy ? '<span class="hoy">hoy</span>' : ''}</div>`;
+      const frs = FRANJAS.map(fr => {
         const l = por[d + '|' + fr] || [];
-        return `<div class="al-fr" data-zona="${d}|${fr}" aria-label="${esc(fDiaL(d) + ', por la ' + fr)}"><span class="r">${fr}</span>${l.map(s => this.linDia(s)).join('')}</div>`;
-      }).join('') : '';
-      html += `<div class="al-dia${dentro ? '' : ' fuera'}${hoy ? ' es-hoy' : ''}" ${dentro ? `data-dia="${d}"` : 'aria-hidden="true"'}>${cab}${frs}</div>`;
+        return `<div class="al-fr${l.length ? ' lleno' : ''}" data-zona="${d}|${fr}" aria-label="${esc(fDiaL(d) + ', por la ' + fr)}"><span class="r">${fr}</span>${l.map(s => this.linDia(s)).join('')}</div>`;
+      }).join('');
+      html += `<div class="al-dia${hoy ? ' es-hoy' : ''}" data-dia="${d}">${cab}${frs}</div>`;
     }
     const sinDia = L.sitios.filter(s => !s.dia || !L.dias.some(x => x.dia === s.dia));
-    return `<div class="al-sem" role="grid" aria-label="${esc('Del ' + fDiaL(fo.desde) + ' al ' + fDiaL(fo.hasta))}">${html}</div>
-      ${sinDia.length ? `<p class="al-pie" style="text-align:left">Fuera de los días del plan: ${sinDia.map(s => `<button type="button" data-s="${esc(s.id)}" style="border-bottom:1px solid var(--sala-filete)">${esc(s.nombre || 'sin nombre')}</button>`).join(' · ')}</p>` : ''}`;
+    return `<div class="al-sem${movil ? ' al-sem-agenda' : ''}" role="grid" aria-label="${esc('Del ' + fDiaL(fo.desde) + ' al ' + fDiaL(fo.hasta))}">${html}</div>
+      ${sinDia.length ? `<p class="al-pie al-pie-izq">Fuera de los días del plan: ${sinDia.map(s => `<button type="button" data-s="${esc(s.id)}">${esc(s.nombre || 'sin nombre')}</button>`).join(' · ')}</p>` : ''}`;
   }
-  linDia(s) {
-    const n = nota(s), h = s.hora && !FRANJAS.includes(String(s.hora).toLowerCase()) ? s.hora : '';
-    return `<button type="button" class="al-d e-${s.estado.replace(' ', '-')}" data-s="${esc(s.id)}" aria-label="${esc(`${s.nombre}${h ? ', a las ' + h : ''}. ${ESTADO_TXT[s.estado] || ''}${n && n !== 'tuyo' ? ' ' + n : ''}`)}">${h ? `<span class="al-h">${esc(h)}</span>` : ''}<span class="al-n">${esc(s.nombre)}</span>${n && n !== 'tuyo' ? `<span class="al-a">${esc(n)}</span>` : ''}</button>`;
+  linDia(s, agenda) {
+    const n = nota(s), fr = FRANJAS.includes(String(s.hora || '').toLowerCase()), h = s.hora && !fr ? s.hora : '';
+    // en la agenda del móvil, la hora (o la franja) va a la derecha del nombre: «Las luces, 18:00»
+    const cuando = agenda ? (h || (fr ? String(s.hora).toLowerCase() : '')) : h;
+    return `<button type="button" class="al-d e-${s.estado.replace(' ', '-')}" data-s="${esc(s.id)}" aria-label="${esc(`${s.nombre}${h ? ', a las ' + h : fr ? ', por la ' + s.hora : ''}. ${ESTADO_TXT[s.estado] || ''}${n && n !== 'tuyo' ? ' ' + n : ''}`)}">${cuando ? `<span class="al-h">${esc(cuando)}</span>` : ''}<span class="al-n">${esc(s.nombre)}</span>${n && n !== 'tuyo' ? `<span class="al-a">${esc(n)}</span>` : ''}</button>`;
   }
 
-  /* el mapa: los sitios con lugar, a escala, con meridianos y paralelos (sin teselas ni red) */
+  /* el mapa, de momento, como itinerario: sin capa de calles no se pinta un mapa (revisión de la fase 3, arreglo 9).
+     Una lista numerada por día, con el sitio de cada cosa (el de sus hechos) y la distancia en línea recta entre dos seguidos */
   mapa() {
     const L = this.lam;
     const lug = s => (s.pieza && s.pieza.lugar) || (s.hecho && s.hecho.lugar) || (s.hechos.find(h => h.lugar) || {}).lugar || null;
-    const con = L.sitios.map(s => ({ s, l: lug(s) })).filter(x => x.l && isFinite(+x.l.lat) && isFinite(+x.l.lon));
-    const sin = L.sitios.filter(s => !con.some(x => x.s === s) && s.estado !== 'vacio');
-    let html = '';
-    if (con.length) {
-      const W = this.movil() ? 750 : 1000, H = this.movil() ? 1000 : 750;
-      let la0 = Math.min(...con.map(x => +x.l.lat)), la1 = Math.max(...con.map(x => +x.l.lat)), lo0 = Math.min(...con.map(x => +x.l.lon)), lo1 = Math.max(...con.map(x => +x.l.lon));
-      const cos = Math.cos((la0 + la1) / 2 * Math.PI / 180);
-      let dLat = Math.max(la1 - la0, .004), dLon = Math.max((lo1 - lo0), .004 / cos);
-      const cLat = (la0 + la1) / 2, cLon = (lo0 + lo1) / 2;
-      // misma escala en los dos ejes, con margen
-      const esc1 = Math.min(W / (dLon * cos * 1.9), H / (dLat * 1.9));
-      const X = lo => W / 2 + (lo - cLon) * cos * esc1, Y = la => H / 2 - (la - cLat) * esc1;
-      const metrosPx = 111320 / esc1; // metros por unidad de pantalla
-      const fs = this.movil() ? 21 : 12; // en unidades del dibujo: en el móvil el dibujo se encoge a la mitad
-      const paso = [.0005, .001, .002, .005, .01, .02, .05].find(p => p * esc1 > fs * 9) || .05;
-      let g = '';
-      for (let lo = Math.floor((cLon - W / 2 / cos / esc1) / paso) * paso; X(lo) < W; lo += paso) g += `<line class="g" x1="${X(lo).toFixed(1)}" y1="0" x2="${X(lo).toFixed(1)}" y2="${H}"/>${X(lo) > 0 && X(lo) < W - fs * 7 ? `<text class="gt" font-size="${fs}" x="${(X(lo) + 4).toFixed(1)}" y="${fs + 4}">${Math.abs(lo).toFixed(3)}° ${lo < 0 ? 'O' : 'E'}</text>` : ''}`;
-      for (let la = Math.floor((cLat - H / 2 / esc1) / paso) * paso; Y(la) > 0; la += paso) if (Y(la) > fs * 3 && Y(la) < H) g += `<line class="g" x1="0" y1="${Y(la).toFixed(1)}" x2="${W}" y2="${Y(la).toFixed(1)}"/><text class="gt" font-size="${fs}" x="6" y="${(Y(la) - 5).toFixed(1)}">${la.toFixed(3)}° N</text>`;
-      const m = [50, 100, 200, 250, 500, 1000, 2000].find(v => v / metrosPx > 80) || 2000, px = m / metrosPx;
-      g += `<path class="esc" d="M${W - 30 - px} ${H - 30}v6h${px}v-6"/><text class="esct" font-size="${fs}" x="${W - 30 - px}" y="${H - 38}">${m >= 1000 ? m / 1000 + ' km' : m + ' m'}</text>`;
-      const orden = con.slice().sort((a, b) => String(a.s.dia || '').localeCompare(String(b.s.dia || '')) || ordenHora(a.s.hora) - ordenHora(b.s.hora));
-      html = `<div class="al-mapa-f" style="aspect-ratio:${W}/${H}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>${orden.map((x, i) => `<button type="button" class="al-mp e-${x.s.estado.replace(' ', '-')}" data-s="${esc(x.s.id)}" style="left:${(X(+x.l.lon) / W * 100).toFixed(2)}%;top:${(Y(+x.l.lat) / H * 100).toFixed(2)}%" aria-label="${esc(`${i + 1}. ${x.s.nombre}, ${x.l.nombre || ''}${x.s.dia ? ', ' + fDiaL(x.s.dia) : ''}`)}"><span class="al-m">${i + 1}</span><span class="al-n">${esc(x.s.nombre)}${x.s.dia ? ` <span class="al-a">${esc(fDia(x.s.dia))}</span>` : ''}</span></button>`).join('')}</div>`;
-    } else html = `<p class="al-dias-vacio">Ninguna pieza de esta lámina tiene lugar todavía. Pon una que lo tenga: su sitio sale de sus hechos.</p>`;
-    return html + (sin.length ? `<p class="al-mapa-sin">Sin sitio en el mapa: ${sin.map(s => `<button type="button" data-s="${esc(s.id)}">${esc(s.nombre)}</button>`).join('')}</p>` : '');
+    const conLugar = l => l && isFinite(+l.lat) && isFinite(+l.lon) && (l.lat !== null && l.lon !== null);
+    const orden = L.sitios.filter(s => s.estado !== 'vacio').map((s, i) => ({ s, l: lug(s), i }))
+      .sort((a, b) => String(a.s.dia || '9').localeCompare(String(b.s.dia || '9')) || ordenHora(a.s.hora) - ordenHora(b.s.hora) || a.i - b.i);
+    if (!orden.length) return `<p class="al-dias-vacio">El itinerario está vacío. Toca una pieza para añadirla: su sitio sale de sus hechos.</p>`;
+    let total = 0, tramos = 0, previo = null;
+    const filas = orden.map((x, k) => {
+      const s = x.s, l = conLugar(x.l) ? x.l : null, n = nota(s);
+      let tramo = '';
+      if (l && previo && previo.l) { const m = distancia(previo.l, l); total += m; tramos++; tramo = `<li class="al-tramo" aria-hidden="true"><span>${fDist(m)} en línea recta</span></li>`; }
+      previo = { l };
+      const cuando = s.dia ? `${SEM[new Date(diaUTC(s.dia)).getUTCDay()]} ${fDia(s.dia)}` : 'sin día';
+      const fr = s.hora ? (FRANJAS.includes(String(s.hora).toLowerCase()) ? String(s.hora).toLowerCase() : s.hora) : '';
+      const sitio = l ? esc(l.direccion || l.nombre || 'con sitio') : '<i>sin sitio todavía</i>';
+      return `${tramo}<li><button type="button" class="al-ip e-${s.estado.replace(' ', '-')}${l ? '' : ' sin-l'}" data-s="${esc(s.id)}" aria-label="${esc(`${k + 1}. ${s.nombre}, ${l ? (l.nombre || '') : 'sin sitio'}${s.dia ? ', ' + fDiaL(s.dia) : ''}`)}">
+        <span class="al-ic"><span class="num">${s.dia ? new Date(diaUTC(s.dia)).getUTCDate() : '—'}</span><span class="sem">${esc(cuando.split(' ')[0])}${s.dia ? ' · ' + MES[new Date(diaUTC(s.dia)).getUTCMonth()] : ''}</span></span>
+        <span class="al-m">${k + 1}</span>
+        <span class="al-ib"><span class="al-n">${esc(s.nombre)}</span><span class="al-il">${sitio}${fr ? ` · <span class="al-ih">${esc(fr)}</span>` : ''}</span>${n && n !== 'tuyo' ? `<span class="al-a">${esc(n)}</span>` : ''}</span>
+      </button></li>`;
+    }).join('');
+    const sin = orden.filter(x => !conLugar(x.l)).length;
+    return `<ol class="al-it" aria-label="Itinerario">${filas}</ol>
+      <p class="al-pie al-pie-izq">${tramos ? `${fDist(total)} en línea recta de un sitio a otro` : 'Sin dos sitios seguidos con lugar'}${sin ? ` · ${sin} sin sitio todavía` : ''}</p>`;
   }
 
   /* ---------- la ficha ---------- */
@@ -380,18 +394,21 @@ class Lamina {
     if (f.sitio && !s) { this.cierraFicha(); return; }
     let h = `<button type="button" class="cierra" data-acc="cierra">Cerrar</button>`;
     if (s && s.estado !== 'vacio') {
-      const donde = this.forma === 'dias' ? [fDiaL(s.dia), s.hora].filter(Boolean).join(' · ') : [s.puesto].filter(Boolean).join(' · ');
+      const lu = this.forma === 'mapa' ? ((s.pieza && s.pieza.lugar) || (s.hechos.find(x => x.lugar) || {}).lugar || null) : null;
+      const donde = this.forma === 'campo' ? [s.puesto].filter(Boolean).join(' · ') : [fDiaL(s.dia), s.hora, lu && lu.nombre].filter(Boolean).join(' · ');
+      // sin ningún hecho, una sola frase: no la del estado y además la del aviso (revisión de la fase 3, apartado C)
+      const nada = s.estado === 'sin comprobar' && !s.hechos.length;
       h += `<p class="k">${esc(donde || NOMBRE[this.forma])}${s.pieza ? ' · pieza del proyecto' : s.tuyo ? ' · tuya' : ' · escrita a mano'}</p>
-        <p class="fn">${esc(s.nombre)}</p><p class="fe">${esc(ESTADO_TXT[s.estado] || '')}</p>`;
-      const msg = s.problemas.map(x => ['problema', x]).concat(s.avisos.map(x => [x.tipo === 'sin comprobar' ? 'sin comprobar' : 'aviso', x]));
+        <p class="fn">${esc(s.nombre)}</p><p class="fe">${esc(nada ? 'Sin comprobar: no tienes ningún hecho de esto.' : ESTADO_TXT[s.estado] || '')}</p>`;
+      const msg = s.problemas.map(x => ['problema', x]).concat(s.avisos.filter(x => !(nada && x.tipo === 'sin comprobar' && !lista(x.hechos).length)).map(x => [x.tipo === 'sin comprobar' ? 'sin comprobar' : 'aviso', x]));
       if (msg.length) h += `<ul class="fg" style="margin-top:14px">${msg.map(([c, x]) => `<li>${sig(c)}<span>${esc(x.texto)}</span></li>`).join('')}</ul>`;
       const notas = lista(this.proyecto.notas).filter(n => n && s.pieza && n.sobre === s.pieza.id);
       notas.forEach(n => { h += `<p class="nota">${esc(n.texto)}</p>`; });
-      if (s.hechos.length) h += `<h3>Lo que se sabe · ${s.hechos.length} ${s.hechos.length === 1 ? 'hecho' : 'hechos'}</h3><ul class="fh">${s.hechos.map(x => `<li><button type="button" data-hecho="${esc(x.id)}"><span class="x">${esc(x.corto || x.enunciado)}</span><span class="y">${esc([x.estado, lista(x.fuentes).length + (lista(x.fuentes).length === 1 ? ' fuente' : ' fuentes'), x.fecha ? fDiaA(x.fecha) || x.fecha : '', x.comprobado ? 'mirado el ' + fDiaA(x.comprobado) : x.cambia ? 'sin mirar' : ''].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul>`;
-      else if (!s.tuyo) h += `<h3>Lo que se sabe</h3><p class="fe">Nada en tu proyecto. and also no se lo inventa: compruébalo y, si hay algo con fuente, aparecerá aquí.</p>`;
+      if (s.hechos.length) h += `<h3>Lo que se sabe · ${s.hechos.length} ${s.hechos.length === 1 ? 'hecho' : 'hechos'}</h3><ul class="fh">${s.hechos.map(x => `<li><button type="button" data-hecho="${esc(x.id)}"><span class="x">${esc(x.corto || x.enunciado)}</span><span class="y">${esc([estadoVer(x), lista(x.fuentes).length + (lista(x.fuentes).length === 1 ? ' fuente' : ' fuentes'), fFecha(x.fecha), x.comprobado ? 'mirado el ' + fDiaA(x.comprobado) : x.cambia ? 'sin mirar' : ''].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul>`;
+      else if (!s.tuyo) h += `<h3>Lo que se sabe</h3><p class="fe">Nada con fuente todavía. Compruébalo y lo que salga quedará aquí.</p>`;
       if (this.forma === 'dias') {
         const opts = this.lam.dias.map(d => `<option value="${d.dia}" ${d.dia === s.dia ? 'selected' : ''}>${esc(d.semana + ' ' + d.num + ' ' + d.mes)}</option>`).join('');
-        h += `<div class="fm"><label>Día<select data-cambia="dia">${opts}</select></label><label>Hora o franja<input type="text" data-cambia="hora" value="${esc(s.hora || '')}" placeholder="18:30, tarde…" maxlength="13"></label></div>`;
+        h += `<div class="fm"><label>Día<span class="al-sel"><select data-cambia="dia">${opts}</select></span></label><label>Hora o franja<input type="text" data-cambia="hora" value="${esc(s.hora || '')}" placeholder="18:30, tarde…" maxlength="13"></label></div>`;
       }
       const puesto = this.forma === 'campo' && s.puesto;
       h += `<div class="fa">
@@ -402,10 +419,10 @@ class Lamina {
     } else {
       // un puesto vacío: qué poner aquí
       const bs = this.lam.bandeja;
-      h += `<p class="k">${esc(s && s.puesto ? 'Puesto ' + s.puesto : 'Aquí')} · vacío</p><p class="fn">¿A quién pones?</p>
+      h += `<p class="k">${esc(s && s.puesto ? 'Puesto ' + s.puesto + (s._dorsal ? ', el ' + s._dorsal : '') : 'Aquí')} · vacío</p><p class="fn">¿A quién pones?</p>
         ${bs.length ? `<ul class="fp">${bs.map(b => `<li><button type="button" data-pon="${esc(b.id)}">${esc(b.nombre)}<small>${b.hechos} ${b.hechos === 1 ? 'hecho' : 'hechos'}</small></button></li>`).join('')}</ul>` : '<p class="fe">No quedan jugadores del proyecto fuera del campo.</p>'}
         <form class="al-escribe" data-aqui="1" autocomplete="off"><input type="text" name="t" maxlength="60" placeholder="Escribe un nombre…" aria-label="Escribe un nombre"><button type="submit">Ponlo</button>
-        <label><input type="checkbox" name="tuyo"> es tuyo: no se comprueba (si es un jugador de verdad, déjalo sin marcar)</label></form>`;
+        <label><input type="checkbox" name="tuyo"> Es cosa mía, no un jugador (no se comprueba)</label></form>`;
     }
     F.innerHTML = h;
     F.classList.toggle('e-tuyo', !!(s && s.estado === 'tuyo'));
@@ -444,7 +461,7 @@ class Lamina {
     this.render();
     if (this.mano) {
       const n = m.pieza ? (this.pieza(m.pieza) || {}).corto || (this.pieza(m.pieza) || {}).nombre : m.texto;
-      this.pista(this.forma === 'campo' ? `«${n}» en la mano: toca un puesto o el campo` : this.forma === 'dias' ? `«${n}» en la mano: toca un día y una franja` : `«${n}»: tócala otra vez para dejarla`, false, false, true);
+      this.pista(this.forma === 'campo' ? `«${n}» en la mano: toca un puesto o el campo` : this.forma === 'dias' ? `«${n}» en la mano: toca ${this.movil() ? 'su día' : 'un día y una franja'}` : `«${n}»: tócala otra vez para dejarla`, false, false, true);
       if (this.forma === 'mapa') { this.mano = null; this.hacer({ tipo: 'poner', sitio: Object.assign({ id: '', pieza: m.pieza || '', hecho: '', texto: m.texto || '', tuyo: !!m.tuyo }) }, `Puesto en el mapa: ${n}`); }
     } else this.pista('');
   }
@@ -476,7 +493,7 @@ class Lamina {
       : `¿Siguen siendo ciertos los sitios de tu mapa? ${nombres.join(', ')}`;
     if (!nombres.length) { this.pista(pregunta); return; }
     if (this.cb.alPedir) try { this.cb.alPedir({ tipo: 'comprobar', ids, sitios: del.map(s => s.id), pregunta }); } catch (e) { console.error(e); }
-    this.pista('Pedido: comprobar ' + (nombres.length === 1 ? nombres[0] : nombres.length + ' piezas') + ' (antes se te pregunta)');
+    this.pista('Comprobar ' + (nombres.length === 1 ? nombres[0] : nombres.length + ' piezas') + ': antes se te pide el sí');
   }
   quita(id) {
     const s = this.sitio(id); if (!s) return;
@@ -586,31 +603,37 @@ class Lamina {
     this.hacer({ tipo: 'mover', sitio: { id, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 } }, `${s.nombre}, movido`);
   }
   /* soltar en un día y una franja */
-  horaPara(pieza, fr) { const z = this.pieza(pieza), h = z && z.horario && lista(z.horario.horas)[0]; return h && franjaDe(h) === fr ? h : fr; }
+  // la hora de una pieza en una franja: la de su horario si cae en ella; sin franja (la agenda del móvil), la de su horario o ninguna
+  horaPara(pieza, fr) { const z = this.pieza(pieza), h = z && z.horario && lista(z.horario.horas)[0]; if (!fr) return h || ''; return h && franjaDe(h) === fr ? h : fr; }
+  cuandoTxt(hora) { const v = String(hora || '').toLowerCase(); return !v ? '' : FRANJAS.includes(v) ? `, por la ${v}` : `, a las ${v}`; }
   sueltaDias(zona, m) {
     m = m || this.mano; if (!m) return;
     const [dia, fr] = zona.split('|');
     const n = m.pieza ? ((this.pieza(m.pieza) || {}).corto || (this.pieza(m.pieza) || {}).nombre) : m.texto;
+    const hora = m.pieza ? this.horaPara(m.pieza, fr) : fr;
     this.mano = null;
-    this.hacer({ tipo: 'poner', sitio: { id: '', pieza: m.pieza || '', hecho: '', texto: m.pieza ? '' : m.texto, dia, hora: m.pieza ? this.horaPara(m.pieza, fr) : fr, tuyo: !!m.tuyo } }, `${n}: ${fDiaL(dia)}, por la ${fr}`);
+    this.hacer({ tipo: 'poner', sitio: { id: '', pieza: m.pieza || '', hecho: '', texto: m.pieza ? '' : m.texto, dia, hora, tuyo: !!m.tuyo } }, `${n}: ${fDiaL(dia)}${this.cuandoTxt(hora)}`);
   }
   mueveDias(id, zona) {
     const s = this.sitio(id); if (!s) return;
     const [dia, fr] = zona.split('|');
-    if (dia === s.dia && franjaDe(s.hora) === fr) { this.render(); return; }
-    const hora = franjaDe(s.hora) === fr ? s.hora : (s.pieza ? this.horaPara(s.pieza.id, fr) : fr);
-    this.hacer({ tipo: 'mover', sitio: { id, dia, hora } }, `${s.nombre}: ${fDiaL(dia)}, por la ${fr}`);
+    // sin franja (la agenda del móvil): cambia el día y se queda la hora
+    if (dia === s.dia && (!fr || franjaDe(s.hora) === fr)) { this.render(); return; }
+    const hora = !fr || franjaDe(s.hora) === fr ? s.hora : (s.pieza ? this.horaPara(s.pieza.id, fr) : fr);
+    this.hacer({ tipo: 'mover', sitio: { id, dia, hora } }, `${s.nombre}: ${fDiaL(dia)}${this.cuandoTxt(hora)}`);
   }
 
   /* ---------- la pista: lo que acaba de pasar, con «Deshacer» ---------- */
   pista(txt, conDeshacer, repinta, conDejar) {
-    clearTimeout(this.pistaT);
+    if (!repinta) clearTimeout(this.pistaT); // al repintar la lámina, la pista sigue con su cuenta atrás
     this.pistaTxt = txt; this.pistaDeshacer = !!conDeshacer;
     const P = this.pistaEl; if (!P) return;
-    if (!txt) { P.classList.remove('ver'); P.innerHTML = ''; this.pistaTxt = ''; return; }
+    if (!txt) { P.classList.remove('ver'); P.innerHTML = ''; this.pistaTxt = ''; this.el.classList.remove('con-pista'); return; }
     P.innerHTML = `<span>${esc(txt)}</span>${conDeshacer && this.pila.length ? '<button type="button" data-acc="deshacer">Deshacer</button>' : ''}${conDejar || this.mano ? '<button type="button" data-acc="mano-fuera">Déjala</button>' : ''}`;
     P.classList.add('ver');
-    if (!this.mano && !repinta) this.pistaT = setTimeout(() => { this.pistaTxt = ''; P.classList.remove('ver'); }, 6000);
+    // mientras se ve, la página deja sitio debajo para que no tape el último bloque; se cierra sola a los 4 s (revisión de la fase 3, arreglo 11)
+    this.el.classList.add('con-pista');
+    if (!this.mano && !repinta) this.pistaT = setTimeout(() => { this.pistaTxt = ''; if (this.pistaEl) this.pistaEl.classList.remove('ver'); this.el.classList.remove('con-pista'); }, 4000);
   }
 
   foco(id) {
