@@ -20,10 +20,13 @@
     viene: ['Lo que vino después', 4, 'luego', 'der'], falta: ['Lo que no se sabe', 3, 'abierto', 'der'], abierto: ['Lo que sigue abierto', 3, 'abierto', 'der'],
     jugadores: ['En el campo', 2, 'jugador', 'izq'], parada: ['Paradas', 0, 'parada', 'der'],
     conceptos: ['Los conceptos', 0, 'otro', 'izq'], obras: ['Las obras', 2, 'otro', 'izq'], ideas: ['Las ideas', 1, 'otro', 'der'], escenas: ['Las escenas', 4, 'otro', 'der'],
+    comprobacion: ['La comprobación', 4, 'antes', 'izq'], contexto: ['El contexto', 4, 'antes', 'izq'], medido: ['Lo medido', 4, 'antes', 'izq'],
+    contraargumento: ['Lo que se le objeta', 1, 'argumento', 'der'], contradice: ['Lo que lo contradice', 1, 'argumento', 'der'], opina: ['Quién opina qué', 2, 'voz', 'izq'],
+    escenario: ['Lo que puede pasar', 3, 'luego', 'der'], especula: ['Lo que se especula', 3, 'abierto', 'der'],
     mia: ['Lo tuyo', -1, 'mia', 'der']
   };
   const TIPO_PAPEL = { parada: 'parada', lugar: 'parada', jugador: 'jugadores', concepto: 'conceptos', obra: 'obras', idea: 'ideas', escena: 'escenas', autor: 'autores', postura: 'posturas', argumento: 'argumentos', actor: 'actores', interes: 'intereses' };
-  const TIPOS = { explica: ['explica', 'lo explica'], provoca: ['provocó', 'lo provocó'], despues: ['después', 'antes'], contradice: ['contradice', 'lo contradice'], amplia: ['amplía', 'lo amplía'], ejemplo: ['ejemplo', 'es su ejemplo'], ruta: ['ruta', 'ruta'], tuya: ['tuya', 'tuya'] };
+  const TIPOS = { explica: ['explica', 'lo explica'], provoca: ['provocó', 'lo provocó'], despues: ['después', 'antes'], sostiene: ['sostiene', 'lo sostiene'], responde: ['responde a', 'le responde'], depende: ['depende de', 'de ella depende'], contradice: ['contradice', 'lo contradice'], amplia: ['amplía', 'lo amplía'], ejemplo: ['ejemplo', 'es su ejemplo'], ruta: ['ruta', 'ruta'], tuya: ['tuya', 'tuya'] };
   const CAUSAL = new Set(['explica', 'provoca', 'despues']);
   const FORMAS = { ideas: 'Ideas', tiempo: 'Tiempo', causa: 'Causa y efecto', mapa: 'Mapa', constelacion: 'Constelación', actores: 'Actores', campo: 'Campo' };
   const FORMA_DE = { mapa: 'mapa', plan: 'mapa', viaje: 'mapa', lugar: 'mapa', ciudad: 'mapa', campo: 'campo', futbol: 'campo', deporte: 'campo', constelacion: 'constelacion', filosofia: 'constelacion', pregunta: 'constelacion', ideas_: 'constelacion', museo: 'tiempo', historia: 'tiempo', tiempo: 'tiempo', linea: 'tiempo', geopolitica: 'actores', actores: 'actores', ciencia: 'causa', ia: 'causa', causa: 'causa', hecho: 'ideas', noticia: 'ideas', decision: 'ideas', ideas: 'ideas', esquema: 'ideas' };
@@ -75,9 +78,9 @@
     if (/comprob|verific|^ok$|confirmad|^si$/.test(s)) return 'comprobado';
     if (/no es asi|falso/.test(s)) return 'falso';
     if (/no se sabe|nosesabe|abierto|sin respuesta/.test(s)) return 'nosesabe';
-    if (/medias|discut|opinion|sin confirmar|disputa|leyenda|interpreta/.test(s)) return 'discutido';
+    if (/medias|discut|opinion|sin confirmar|disputa|leyenda|interpreta/.test(s) && !/especula/.test(s)) return 'discutido';
     if (/matiz/.test(s)) return 'matizado';
-    if (/previsto/.test(s)) return 'previsto';
+    if (/previsto|especula/.test(s)) return 'previsto';
     if (!s && (papel === 'falta' || papel === 'abierto')) return 'nosesabe';
     return s ? 'otro' : '';
   }
@@ -111,7 +114,7 @@
     const u = urlSegura(x.url || x.href || ''); return { url: u, n: x.n || x.nombre || x.medio || (u ? u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '') };
   }
   function fuentesDe(f, fs) { const xs = [].concat(f ? [f] : [], Array.isArray(fs) ? fs : []); const v = new Set(); return xs.map(x => fuenteDe(x)).filter(x => x && (x.n || x.url) && !v.has(x.url + x.n) && v.add(x.url + x.n)); }
-  const ALIAS = { provoco: 'provoca', 'no-se-sabe': 'falta', nosesabe: 'falta', despues: 'viene', postura: 'posturas', sostiene: 'sostienen', voz: 'voces', causa: 'causas', efecto: 'efectos', actor: 'actores', interes: 'intereses', argumento: 'argumentos' };
+  const ALIAS = { provoco: 'provoca', 'no-se-sabe': 'falta', nosesabe: 'falta', nosabe: 'falta', despues: 'viene', postura: 'posturas', sostiene: 'sostienen', voz: 'voces', causa: 'causas', efecto: 'efectos', actor: 'actores', interes: 'intereses', argumento: 'argumentos' };
   const diaDe = s => { const m = String(s || '').match(/d[ií]a\s*(\d+)/i); return m ? +m[1] : null; };
   function normIdea(e, extra) {
     let papel = sinAc(e.papel || e.lado || TIPO_PAPEL[e.tipo] || (e.mia ? 'mia' : 'ideas')); papel = ALIAS[papel] || papel;
@@ -120,18 +123,18 @@
     else if (e.lat != null && isFinite(e.lat)) lugar = { n: typeof e.lugar === 'string' ? e.lugar : (e.donde || ''), lat: +e.lat, lon: +(e.lon ?? e.lng) };
     else if (typeof e.lugar === 'string' && e.lugar.trim()) lugar = lugarDe(e.lugar, extra && extra.lugares);
     const i = {
-      id: String(e.id), titulo: e.titulo || e.n || e.nombre || '', sub: e.sub || e.a || '', lema: e.lema || e.t || '', texto: e.texto || e.d || '',
+      id: String(e.id), titulo: e.titulo || e.n || e.nombre || '', sub: e.sub || (e.a && e.a !== e.fecha && e.a !== e.quien ? e.a : '') || '', lema: (e.lema || e.t || '') === (e.titulo || e.n) ? '' : e.lema || e.t || '', texto: e.texto || e.d || '',
       papel, fecha: e.fecha != null && e.fecha !== '' ? e.fecha : (e.y != null ? e.y : null), fechaTxt: e.fechaTxt || '', lugar,
       dia: e.dia != null && isFinite(e.dia) ? +e.dia : typeof e.paso === 'number' ? e.paso : diaDe(e.a || e.sub), orden: e.orden, hora: e.hora || '',
-      px: e.px, py: e.py, dorsal: e.dorsal || '', demarcacion: e.pos || e.demarcacion || '',
-      fuente: fuenteDe(e.fuente, e.fuentes), fuentes: fuentesDe(e.fuente, e.fuentes), quien: e.quien || '', estado: estadoDe(e.estado || e.marca, papel), estadoTxt: String(e.estado || e.marca || ''), leyenda: !!e.leyenda, matiz: e.nota && !e.mia ? String(e.nota) : '', nota: e.mia ? e.nota || '' : '', mia: !!e.mia || papel === 'mia',
+      px: e.px != null ? e.px : e.campo && e.campo.x, py: e.py != null ? e.py : e.campo && e.campo.y, cita: e.cita && e.cita.texto ? { texto: String(e.cita.texto), autor: e.cita.autor || '' } : null, dorsal: e.dorsal || '', demarcacion: e.pos || e.demarcacion || '',
+      fuente: fuenteDe(e.fuente, e.fuentes), fuentes: fuentesDe(e.fuente, e.fuentes), quien: e.quien || '', estado: estadoDe(e.estado || e.marca, papel), estadoTxt: String(e.estado || e.marca || ''), leyenda: !!e.leyenda || /leyenda/i.test(e.estado || e.marca || ''), matiz: e.nota && !e.mia ? String(e.nota) : '', nota: e.mia ? e.nota || '' : '', mia: !!e.mia || papel === 'mia',
       hilo: extra && extra.hilo, centro: !!(e.centro || e.lado === 'centro')
     };
     if (i.lugar && !i.lugar.n && typeof e.lugar === 'string') i.lugar.n = e.lugar;
     if (i.centro) i.papel = 'centro';
     return i;
   }
-  const normTipo = t => { const s = sinAc(t); if (/consecuen|provoc|causa de|lleva a/.test(s)) return 'provoca'; if (/despues|luego|sigue/.test(s)) return 'despues'; if (/explica/.test(s)) return 'explica'; if (/contradi|choca|opone|tension/.test(s)) return 'contradice'; if (/ampli/.test(s)) return 'amplia'; if (/ejemplo/.test(s)) return 'ejemplo'; if (/ruta|camino/.test(s)) return 'ruta'; return s || 'amplia'; };
+  const normTipo = t => { const s = sinAc(t); if (/consecuen|provoc|causa de|lleva a/.test(s)) return 'provoca'; if (/despues|luego|sigue|precede/.test(s)) return 'despues'; if (/explica/.test(s)) return 'explica'; if (/contradi|choca|opone|tension/.test(s)) return 'contradice'; if (/ampli/.test(s)) return 'amplia'; if (/ejemplo/.test(s)) return 'ejemplo'; if (/ruta|camino/.test(s)) return 'ruta'; return s || 'amplia'; };
   function normRel(r) {
     const a = r.de != null ? r.de : r.a, b = r.de != null ? r.a : (r.b != null ? r.b : r.hasta);
     return { a: String(a), b: String(b), tipo: normTipo(r.tipo), tipoTxt: r.tipo || '', porque: r.porque || '', mia: !!r.mia };
@@ -140,6 +143,11 @@
     if (!d || typeof d !== 'object') throw new Error('Esquema vacío');
     d = JSON.parse(JSON.stringify(d));
     const E = { id: d.id || 'esquema', tipo: d.tipo || '', titulo: d.titulo || d.titulo_tema || d.entrada || '', sub: d.sub || d.subtitulo || '', estudiar: d.para_estudiar || null, forma: d.forma || '', visualizacion: d.visualizacion || d.escenario || '', ideas: [], relaciones: [], epocas: d.epocas || [], hilos: [], rotulos: d.papeles || {}, centro: null };
+    if (Array.isArray(d.papeles)) { E.rotulos = {}; d.papeles.forEach(p => { if (p && p.id && p.nombre) E.rotulos[ALIAS[sinAc(p.id)] || sinAc(p.id)] = p.nombre; }); }
+    if (d.escenario && typeof d.escenario === 'object') { E.visualizacion = d.escenario.principal || ''; E.otras = d.escenario.otras || []; if (Array.isArray(d.escenario.salas) && !E.epocas.length) E.epocas = d.escenario.salas; }
+    if (Array.isArray(d.salas) && !E.epocas.length) E.epocas = d.salas;
+    E.epocas = E.epocas.map(e => ({ n: e.n || e.nombre, desde: e.desde, hasta: e.hasta, txt: e.txt || '' }));
+    E.sigue = (d.sigue || d.puertas || []).map(x => (typeof x === 'string' ? x : x && x.q)).filter(Boolean);
     if (Array.isArray(d.capas)) { // tema del escenario: cada capa es un hilo que ya está dentro
       d.capas.forEach((c, k) => { (c.elementos || []).forEach(e => E.ideas.push(normIdea(e, { hilo: k }))); (c.rutas || c.relaciones || []).forEach(r => E.relaciones.push(normRel(r))); if (!E.titulo) E.titulo = c.titulo_tema || c.titulo || ''; if (!E.sub) E.sub = c.subtitulo || c.resumen || ''; });
       (d.mios || []).forEach(e => E.ideas.push(normIdea(Object.assign({}, e, { mia: true, papel: 'mia' }))));
@@ -147,6 +155,7 @@
     } else {
       if (d.centro) { // el centro puede venir como «entrada» (contenido verificado): la frase corta es el título, el texto va en la ficha
         const c = Object.assign({ id: 'centro' }, d.centro, { centro: true });
+        if (!c.texto && (c.sabe || c.nosabe)) c.texto = [c.sabe, c.nosabe && 'Lo que no se sabe: ' + c.nosabe].filter(Boolean).join(' ');
         if (!c.titulo && d.entrada) c.titulo = d.entrada;
         if (!c.titulo && c.texto) { c.titulo = c.texto; c.texto = ''; }
         if (!/\?\s*$/.test(c.titulo)) { // un hecho: su fecha y su lugar salen de la propia frase si no vienen
@@ -156,6 +165,7 @@
         E.ideas.push(normIdea(c));
       }
       (d.ideas || d.piezas || d.elementos || d.nodos || []).forEach(e => E.ideas.push(normIdea(e)));
+      if (!E.ideas.some(i => i.centro)) { const c = (d.elementos || []).find(e => e.lado === 'centro'); if (c) c.centro = true; }
       (d.relaciones || d.rutas || d.rel || d.lazos || []).forEach(r => E.relaciones.push(normRel(r)));
       (d.hilos || d.opciones || []).forEach(h => E.hilos.push({ q: h.q || h.pregunta || h.texto || '', ideas: h.ideas || h.anade || h.elementos || [], relaciones: h.relaciones || h.rutas || [] }));
       if (!E.sub && d.entrada && d.centro) { const c = E.ideas.find(i => i.centro); const n = E.ideas.length - 1, est = c && c.estado; E.sub = (d.tipo === 'pregunta' ? (est === 'nosesabe' || est === 'discutido' ? 'Una pregunta abierta' : 'Una pregunta con respuesta') : (est === 'comprobado' ? 'Un hecho comprobado' : 'Un hecho, con matices')) + ` · ${n} ideas con su fuente`; }
@@ -795,13 +805,15 @@
       const N = S.nodos.get(id); if (!N) return;
       S.foco = id; const i = N.i, c = COLOR[i.papel] || HUESO;
       const rels = E.relaciones.filter(r => r.a === id || r.b === id);
-      const estado = { comprobado: ['ok', 'comprobado'], discutido: ['duda', /disputa/i.test(i.estadoTxt) ? 'en disputa' : 'se discute'], matizado: ['duda', 'con matices'], nosesabe: ['no', 'no se sabe'], falso: ['no', 'no es así'], previsto: ['duda', 'previsto'], otro: ['', i.estadoTxt] }[i.estado];
+      const estado = { comprobado: ['ok', 'comprobado'], discutido: ['duda', /disputa/i.test(i.estadoTxt) ? 'en disputa' : 'se discute'], matizado: ['duda', 'con matices'], nosesabe: ['no', 'no se sabe'], falso: ['no', 'no es así'], previsto: ['duda', /especula/i.test(i.estadoTxt) ? 'especulativo' : 'previsto'], otro: ['', i.estadoTxt] }[i.estado];
+      if (estado && i.estado === 'discutido' && /medias|opini|sin confirmar/i.test(i.estadoTxt)) estado[1] = sinAc(i.estadoTxt) === 'opinion' ? 'opinión' : i.estadoTxt;
       const fs = (i.fuentes && i.fuentes.length ? i.fuentes : i.fuente ? [i.fuente] : []).slice(0, 4), fl = f => f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || 'enlace')}</a>` : `<b>${esc(f.n)}</b>`;
       ficha.style.setProperty('--c', c);
       ficha.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button>
         <div class="k">${esc(i.centro ? (/\?\s*$/.test(i.titulo) ? 'La pregunta' : 'El centro') : rotulo(i.papel))}</div><h2>${esc(i.titulo)}</h2>
         ${[fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).length ? `<p class="dato">${esc([fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).join(' · '))}</p>` : ''}
         ${i.lema ? `<p class="t"><b>${esc(i.lema)}.</b> ${esc(i.texto)}</p>` : i.texto ? `<p class="t">${esc(i.texto)}</p>` : ''}
+        ${i.cita ? `<blockquote>«${esc(i.cita.texto)}»${i.cita.autor ? `<cite>${esc(i.cita.autor)}</cite>` : ''}</blockquote>` : ''}
         ${i.matiz ? `<p class="matiz">${esc(i.matiz)}</p>` : ''}
         ${estado || fs.length || i.quien || i.leyenda ? `<div class="estado">${estado ? `<span>Estado <b class="${estado[0]}">${esc(estado[1])}</b></span>` : ''}${i.leyenda ? `<span><b class="duda">Es una leyenda</b></span>` : ''}${fs.length ? `<span>${fs.length > 1 ? 'Fuentes' : 'Fuente'} ${fs.map(fl).join(' · ')}</span>` : ''}</div>${i.quien ? `<p class="dato">Lo dice: ${esc(i.quien)}</p>` : ''}` : ''}
         ${rels.length ? `<h3>Se une con</h3><ul>${rels.map((r, k) => { const otro = porId(r.a === id ? r.b : r.a), t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo, r.tipoTxt || r.tipo]; return `<li><button data-ir="${esc(otro.id)}" data-k="${k}" style="--c:${COLOR[otro.papel] || HUESO}"><i>${r.a === id ? '→ ' + esc(t[0]) : '← ' + esc(t[1])}</i>${esc(otro.titulo)}${r.porque ? `<small>${esc(r.porque)}</small>` : ''}</button></li>`; }).join('')}</ul>` : ''}

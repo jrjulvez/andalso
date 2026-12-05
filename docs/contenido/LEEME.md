@@ -87,3 +87,91 @@ En esta sesión **WebFetch no podía abrir** Wikipedia, Britannica ni otros siti
 - La postura de Yann LeCun se resume con Wikipedia; no se ha visto una entrevista suya.
 - Se dejó fuera a Geoffrey Hinton porque solo aparecieron fuentes débiles (blogs y LinkedIn), y la estimación de Chalmers de «<10 %» porque solo está, con interrogación, en unas diapositivas.
 - Es un campo que cambia rápido: la encuesta citada es de 2022. Conviene revisar este tema antes que los demás.
+
+## Verificación (05-12-2026)
+
+Una segunda pasada abrió cada fuente y comprobó, pieza a pieza y en cada centro, fechas, cifras, nombres y citas. Se revisaron las 156 piezas y los 6 centros.
+
+**Método y límites**
+- Solo se pudieron abrir es.wikipedia.org y en.wikipedia.org, en texto completo a través de su API. Britannica responde con un bloqueo de Cloudflare, y el resto de sitios (Stanford Encyclopedia, PNAS, arXiv, ACM, Reina Sofía, MoMA, RAH, World History, EBSCO, Gutenberg, Cervantes Virtual, IEA, UCV, PhilPapers, IEP, OUP, Santa Fe, consc.net, Taylor & Francis y un blog de Harvard) los rechaza el proxy. Ninguna de esas fuentes se ha podido abrir.
+- Por eso todas las fuentes de los JSON son ahora artículos de Wikipedia que sí se han leído. Cuando un dato solo estaba en una fuente cerrada, se corrigió con lo que dice Wikipedia o se quitó.
+- La forma de los JSON no cambia (mismos campos). Los seis pasan JSON.parse, todas las relaciones apuntan a piezas que existen, todas las ideas citan piezas que existen, cada opción tiene 3 o 4 piezas y cada título tiene entre 2 y 6 palabras.
+
+**Resumen**
+- 116 piezas corregidas en el texto, el título, la fecha, el estado o la nota; 12 con cambio solo de fuente; 22 sin cambios. Los 6 centros se tocaron (casi siempre solo las fuentes o la nota).
+- Se quitaron 2 piezas sin apoyo, con sus relaciones: `frase-bayezid` (Constantinopla) y `othello-dudas` (IA).
+- 4 piezas se sustituyeron por otras con apoyo, con id nuevo: `lybyer` pasa a `antes` (Portugal ya navegaba antes de 1453), `castigo-o-no` pasa a `eagleman`, `ng` pasa a `sutskever` y `anclaje-texto` pasa a `representaciones` (Goldstein y Levinstein).
+
+**Las seis dudas**
+1. Ejército de 1453: está en disputa. Los testigos occidentales dan 160.000 (Barbaro), 200.000 (Sfrantzés, Tedaldi) y 300.000 (Isidoro, Leonardo de Quíos); los estudios recientes y los archivos otomanos, 50.000-80.000. Los defensores no llegaban a 8.000 (4.773 griegos y 200 extranjeros según Sfrantzés, más unos 3.000 genoveses, venecianos y voluntarios).
+2. Víctimas de Gernika: se da el rango, de 126 a unos 2.000. El Gobierno vasco da 1.654 (con 889 heridos); Gernikazarra, 153 en 2012; Corum y Beevor, unos 300; Solé i Sabaté y Villarroya, 250-300; Thomas, quizá un millar; Irujo, unos 2.000. La Wikipedia en inglés dice que los historiadores la sitúan hoy entre 170 y 300.
+3. «...this bull is a bull and this horse is a horse...»: aparece literal en la Wikipedia en inglés y se mantiene, con nota de que no se ha visto la entrevista original.
+4. Renau o Max Aub: los dos formaban parte de la delegación que visitó a Picasso en enero de 1937. La Wikipedia en español atribuye el encargo a Aub y lo llama director general de Bellas Artes, pero en otro pasaje da ese cargo a Renau. La pieza lo cuenta así.
+5. Teodosio: la Wikipedia en español da «Cauca (actual Coca) o Itálica o sus alrededores» y la inglesa solo «Hispania». Sigue en disputa. La RAH y Britannica no se pudieron abrir.
+6. Las citas: la de Jones («common to both halves of the empire») está literal en la Wikipedia en inglés y se mantiene. La de Andrew Ng no aparece en ninguna fuente abierta (venía de arXiv), así que se quitó. Para mantener el equilibrio entre posturas, en su lugar entra Ilya Sutskever (predecir la palabra siguiente puede exigir razonar), que sí consta.
+
+**Cambios principales por tema**
+- Constantinopla:
+  - El asedio empieza entre el 2 y el 7 de abril según qué se cuente.
+  - Las murallas sí habían caído una vez, en 1204, por el Cuerno de Oro.
+  - Los cañones: «unos 70» en una fuente y de 12 a 62 en otra.
+  - Los barcos entran el 22 de abril.
+  - Se quita que la «luna de sangre» fuera un adorno.
+  - Giustiniani: Barbaro dice que fingió la herida; otros cronistas, que estaba herido.
+  - Kerkoporta: el relato es de Ducas, y las excavaciones no han encontrado la puerta.
+  - Barbaro no aparece como «noble».
+  - Critóbulo: se quita que no estuviera en el asedio.
+  - El saqueo lo frenó Mehmed el primer día, según fuentes posteriores.
+  - Mistrá cae el 29, el 30 o el 31 de mayo de 1460.
+  - Los catalanes y Pere Julià salen ahora de la Wikipedia en inglés; las «diez galeras» pasan a la petición de ayuda a Alfonso V, que prometía Lemnos.
+  - Pío II pidió la cruzada en Mantua en 1459, no en 1464.
+  - 1492 deja de ser «la frontera española».
+  - Cervantes recibió tres heridas, sin la palabra «arcabuzazos».
+- Guernica:
+  - Fechas del taller: 1 de mayo, 11 de mayo y 4 de junio.
+  - Dora Maar hizo siete fotos, que dan seis fases; no 28.
+  - Se quita la lectura «cine» del museo y se usa la de John Richardson.
+  - El Guernica estaba en el pórtico, con la fuente de Calder en el centro.
+  - El pago: 50.000 y 150.000 francos, con la nota de Aub del 28-05-1937.
+  - La gira llega a Nueva York en mayo de 1939, a la Valentine Gallery.
+  - La condición de Picasso queda por escrito con Dumas el 14-11-1970; se quita lo de 1958.
+  - Llegó a Madrid el 10-09-1981 (antes decía el 9).
+  - El Prado y el Casón quedan resueltos: el Casón lo gestionaba el Prado.
+  - Se quita la «sala 205.10».
+  - Cinturón de Hierro: se quitan las cifras de 30.000 y 70.000 y entran Goicoechea y el asalto del 12 de junio.
+  - La lectura del quinqué cambia de «contradice» a «amplia».
+- Biblioteca:
+  - Los rollos: de 40.000 a 700.000. Tzetzes da 490.000 más 40.000; se quitan Amiano y Epifanio.
+  - En vez de «la mayoría de los estudiosos», se cita a MacLeod.
+  - Serapeo: solo Orosio menciona libros.
+  - Amr: lo recoge al-Qifti antes de 1248; Lewis lo sitúa con Saladino.
+  - Córdoba: 400.000 o 600.000 volúmenes, no «más de un millón». La purga la ordenó Almanzor en las dos Wikipedias.
+  - Raimundo: entre 1126 y 1151.
+  - Eratóstenes: el error va del −2,4 % al +0,8 % o es del 10-15 % según el estadio; se quita que los errores se compensaran.
+- Roma y Constantinopla:
+  - Centro y piezas reescritos con Jones (geografía), McNeill (población) y la Historiografía (Heather, Persia).
+  - El 1204 cae el 12 de abril.
+  - Reparto del 1 de octubre: se quita «una cuarta parte».
+  - Mehmed reclamó el título de Qayser-i Rûm.
+  - «Seguían siendo romanos» pasa a Nepote, el Senado y los ostrogodos, sin atribuirlo a Heather.
+- Libre albedrío:
+  - La encuesta de 2020 (59,2 / 18,8 / 11,2) pierde el dato de 1.758 respuestas y la advertencia sobre 2009.
+  - Van Inwagen: 1975, no 1980.
+  - Frankfurt: se quita el «neurocirujano» y entra Black.
+  - Strawson: 9 de mayo de 1962.
+  - Libet: medio segundo, no 350 ms.
+  - Soon: se dan el 60 % de acierto y el equipo de Haynes.
+  - Sartre: 29 de octubre de 1945, no el 28. Se quitan «hiperbólica» y «se arrepintió».
+  - Hume, Kant, la Concordia, De auxiliis y Ortega quedan con lo que dice Wikipedia.
+  - Se quita a Caruso, que no consta.
+- IA:
+  - Se quitan el «480 investigadores» y el 67 % de la encuesta, Mitchell y Krakauer, Li y su equipo, Tetzlaff y Rey, Benj Edwards y el anclaje del texto según Chalmers: ninguno consta en las fuentes abiertas.
+  - Descartes se apoya en la cita del Discurso que recoge Wikipedia.
+  - Siguen presentes los dos bandos: Searle, Bender, LeCun y Harnad frente a la réplica del sistema, Sutskever, Othello y Goldstein y Levinstein.
+
+**Sin comprobar**
+- Las obras primarias (Barbaro, Ducas, el Discurso de Descartes, Turing 1950, la Investigación de Hume, Searle 1980, los artículos de PNAS y arXiv) solo se han visto a través de Wikipedia.
+- Algunas cifras dependen de una sola Wikipedia y se citan así: el diario de Barbaro como fuente «más útil», según Runciman, y las 68 + 17 sesiones de De auxiliis.
+- Que el MoMA alegara que la monarquía no era la república exigida por Picasso sigue constando solo en la Wikipedia en inglés.
+- Dos fuentes de Wikipedia se contradicen en algún dato, y la pieza lo indica: el 24 o el 25 de mayo para la apertura de la Exposición; 87 o «cerca de setenta» obras de Gerardo; 7 o 10 segundos en el estudio de 2008.
+- Britannica, la Stanford Encyclopedia y las webs de los museos no se pudieron abrir. Si se quieren como fuente, hay que volver a comprobarlas desde otra red.

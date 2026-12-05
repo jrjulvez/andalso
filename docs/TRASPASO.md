@@ -565,3 +565,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   5. las fichas son todas iguales.
 
   Al visor se le pide una API estable. Entregados ya: el mercado (16d), el contenido (en verificación) y los hilos (16f). En curso: la integración, las maquetas, el laboratorio (espera a las 00:00 UTC), el visor y el verificador.
+- 2026-12-05 23:19 · cuenta principal · **Contenido verificado** abriendo las fuentes. Se han comprobado 156 piezas y 6 centros:
+  - **116 piezas corregidas** en el texto, la fecha o el estado, y otras 12 solo en la fuente. Es la prueba de que sin abrir las fuentes no vale.
+  - 2 piezas quitadas y 4 sustituidas. La cita de Ng, fuera.
+  - Los ejércitos de 1453 quedan «en disputa». Gernika, con un rango de 126 a unos 2.000.
+  - Todas las fuentes son ahora artículos de Wikipedia leídos: Britannica siguió bloqueada.
+
+  Detalle en `docs/contenido/LEEME.md`.
