@@ -1150,7 +1150,9 @@ async function desmonta(req, env, kv, cors, c) {
   } else if (rol !== 'maestro') {
     const tope = sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.`, 429);
-    reembolso = async () => { if ((await suma('qf:' + hoy() + ':' + claveCupo, 1, DIA * 2, MAX_REEMBOLSOS)).ok) await suma(claveCupo, -1, DIA * 2); };
+    // las cuentas también cuentan en el tope global del día, igual que sus preguntas (auditoría 05-12, acción 8.1 #2)
+    if (rol === 'cuenta' && !sinCupo && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
+    reembolso = async () => { if ((await suma('qf:' + hoy() + ':' + claveCupo, 1, DIA * 2, MAX_REEMBOLSOS)).ok) { await suma(claveCupo, -1, DIA * 2); if (rol === 'cuenta' && !sinCupo) await suma('qc:' + hoy(), -1, DIA * 2); } };
   }
   ESPERA(sumar(kv, 'e:' + hoy() + ':desmonta'));
   const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();

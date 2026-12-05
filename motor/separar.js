@@ -71,7 +71,10 @@ Sé breve en todo: la respuesta tiene que caber entera.
     return [mapa[i], mapa[i + nt.length - 1] + 1];
   }
   const fuentesOK = l => { const vistas = new Set(); return (Array.isArray(l) ? l : []).map(f => ({ medio: limpia(f && (f.medio || f.t || f.fuente)), url: urlOK(f && (f.url || f.u)), fecha: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(limpia(f && f.fecha)) ? limpia(f.fecha) : '' })).filter(f => f.url && !vistas.has(f.url) && vistas.add(f.url)).map(f => Object.assign(f, { medio: f.medio || medioDe(f.url), tipo: tipoFuente(f.url) })).slice(0, 6); };
-  const mediosDistintos = fs => new Set(fs.map(f => medioDe(f.url))).size;
+  // el medio se cuenta por dominio registrable, no por servidor: as.com y en.as.com son el mismo diario
+  const SLD = /^(com|co|org|net|gob|gov|edu|ac|nom|info)$/;
+  const dominioDe = u => { const h = medioDe(u); if (!h || /^\d+(\.\d+){3}$/.test(h)) return h; const p = h.split('.'); return p.length > 2 && SLD.test(p[p.length - 2]) && p[p.length - 1].length === 2 ? p.slice(-3).join('.') : p.slice(-2).join('.'); };
+  const mediosDistintos = fs => new Set(fs.map(f => dominioDe(f.url))).size;
   // ---------- separar también las fuentes: oficial, de referencia u otra ----------
   // Referencia: lista amplia y equilibrada (todas las líneas editoriales), agencias, verificadores y prensa especializada seria.
   const OFICIAL = ['gob.es', 'boe.es', 'ine.es', 'bde.es', 'seg-social.es', 'poderjudicial.es', 'congreso.es', 'senado.es', 'lamoncloa.gob.es', 'aemet.es', 'cnmc.es', 'cis.es', 'csic.es', 'isciii.es', 'sepe.es', 'dgt.es', 'agenciatributaria.es', 'europa.eu', 'who.int', 'un.org', 'imf.org', 'oecd.org', 'worldbank.org', 'madrid.es', 'comunidad.madrid', 'gencat.cat', 'bcn.cat', 'juntadeandalucia.es', 'xunta.gal', 'euskadi.eus', 'gva.es', 'fifa.com', 'uefa.com', 'rfef.es', 'laliga.com', 'olympics.com', 'esa.int', 'gov.uk', 'gouv.fr'];
@@ -79,7 +82,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const es = (host, l) => l.some(d => host === d || host.endsWith('.' + d));
   const tipoFuente = u => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
   // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
-  const estadoFuentes = fs => { const buenas = new Set(fs.filter(f => tipoFuente(f.url) !== 'otra').map(f => medioDe(f.url))); return fs.some(f => tipoFuente(f.url) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
+  const estadoFuentes = fs => { const buenas = new Set(fs.filter(f => tipoFuente(f.url) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
 
   // ---------- lo que llega ----------
   function contenido(entrada, leido) {
@@ -157,7 +160,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const r = await o.llama(cuerpo);
     const base = leido && (leido.texto || leido.titulo) ? [leido.titulo, leido.desc && !String(leido.texto || '').includes(String(leido.desc).slice(0, 60)) ? leido.desc : '', leido.texto].map(limpia).filter(Boolean).join('\n') : null;
     const sep = normaliza(sacarJSON(textoDe(r)), entrada, base);
-    sep.lectura = leido ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
+    const leyoAlgo = !!(leido && (limpia(leido.texto) || limpia(leido.titulo)));
+    sep.lectura = leyoAlgo ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '' };
     sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, leyo_enlace: !!(leido && leido.texto) };
     return sep;
@@ -179,6 +183,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, mediosDistintos, tipoFuente, estadoFuentes, textoDe };
+  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, textoDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);
