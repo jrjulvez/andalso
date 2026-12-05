@@ -44,7 +44,7 @@ const textoDe = c => JSON.stringify(c.messages) + ' ' + JSON.stringify(c.system 
 // quién responde a cada llamada: si hay guion, el guion; si no, según lo que se pide
 let guion = [], peticiones = [], tavily = 0, paginas = 0, frena = null;
 // 12b: la consulta fija de una serie (motor/fijas.js) y lo que separa cada gemelo; null = como antes
-let fijasIA = null, separa = null, externasReales = 0, tavilyFalla = false;
+let fijasIA = null, separa = null, externasReales = 0, tavilyFalla = false, porTipo = { bedrock: 0, tavily: 0, paginas: 0 };
 const porDefecto = c => {
   const t = textoDe(c);
   if (fijasIA && /Das UN dato oficial/.test(t)) return fijasIA(t, c);
@@ -55,7 +55,7 @@ const porDefecto = c => {
   return resp(json(separa || W.ia)); // separar (y cualquier otra cosa): el mensaje de WhatsApp del euríbor
 };
 globalThis.fetch = async (url, op = {}) => {
-  url = String(url); externasReales++;
+  url = String(url); externasReales++; porTipo[url.includes('bedrock-runtime') ? 'bedrock' : url.includes('tavily') ? 'tavily' : 'paginas']++;
   if (url.startsWith('https://api.tavily.com/search') && tavilyFalla) return new Response('{"error":"prueba"}', { status: 500 });
   if (url.startsWith('https://www.ine.es/')) { paginas++; return new Response('<html><head><title>INE</title></head><body>' + (PAGINAS_INE[url] || '') + '</body></html>', { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } }); }
   if (url.startsWith('https://api.tavily.com/search')) { tavily++; return new Response(JSON.stringify({ results: [{ title: 'Euríbor', url: BDE.url, published_date: '2026-12-01', content: 'El euríbor a un año se situó en noviembre en el 3,314 %.' }] }), { status: 200 }); }
@@ -297,12 +297,12 @@ const buscaSiempre = { ultimo: 0 };
 fijasIA = (t, c) => c.tools ? new Response(JSON.stringify({ id: 'm', content: [{ type: 'tool_use', id: 'tf' + Math.random(), name: 'buscar_web', input: { consulta: 'INE EPA paro menores de 25' } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 40 } }), { status: 200 }) : resp(json({ valor: 23.3, periodo: '2026-T3', url: PAGINA_INE, frase: 'Tasa de paro de los menores de 25 años: 23,3 %' }), { input_tokens: 3000, output_tokens: 200 });
 let alterna = 0;
 const estres = (cuerpo) => { if (alterna++ % 2 === 0) return no(503)(); if (fijasIA && /Das UN dato oficial/.test(textoDe(cuerpo))) return fijasIA(textoDe(cuerpo), cuerpo); if (cuerpo.tools) return new Response(JSON.stringify({ id: 'm', content: [{ type: 'tool_use', id: 'ts' + Math.random(), name: 'buscar_web', input: { consulta: 'paro juvenil' } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 40 } }), { status: 200 }); return porDefecto(cuerpo); };
-guion = Array.from({ length: 200 }, () => estres); tavilyFalla = true; separa = GA.ia; externasReales = 0;
+guion = Array.from({ length: 200 }, () => estres); tavilyFalla = true; separa = GA.ia; externasReales = 0; porTipo = { bedrock: 0, tavily: 0, paginas: 0 };
 const pe = await llamar('/empezar', { metodo: 'POST', codigo: env.CODIGO, cuerpo: { comienzo: { url: 'https://www.ejemplo-medio.es/politica/paro-juvenil-congreso' } } });
 const realesE = externasReales;
 await espera();
 const presE = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0].presupuesto;
-console.log('      peor caso, lo que recortó el presupuesto: ' + JSON.stringify(presE) + (pe.o && pe.o.fijas ? '' : ''));
+console.log('      peor caso: ' + JSON.stringify(porTipo) + '; lo que recortó el presupuesto: ' + JSON.stringify(presE) + '; consultas fijas: ' + JSON.stringify(pe.o && pe.o.fijas));
 guion = []; tavilyFalla = false; separa = null; fijasIA = null;
 const se = pe.o && (pe.o.servidor || (pe.o.error && pe.o));
 ok(realesE <= 45 && (pe.st === 200 ? pe.o.servidor.externas <= 45 : pe.st === 503), `el peor caso no pasa de 45 subpeticiones externas: ${realesE} reales (${pe.st}${pe.st === 200 ? ', ' + pe.o.servidor.externas + ' contadas, ' + pe.o.servidor.lecturas + ' lecturas, ' + pe.o.servidor.llamadas + ' llamadas' : ': ' + (pe.o.error && pe.o.error.message)})`);

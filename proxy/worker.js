@@ -805,6 +805,7 @@ async function invocaBedrock(modelo, peticion, env, opc = {}) {
     }
     salud('bedrock:' + r.status);
     const saturada = r.status === 429 || r.status === 503 || (r.status === 500 && /too many/i.test(t));
+    if (saturada && intento < INTENTOS_BEDROCK && ext.n + 1 > LIMITE_EXTERNAS) salud('externas:limite'); // se queda sin reintento por el presupuesto
     if (!saturada || intento >= INTENTOS_BEDROCK || ext.n + 1 > LIMITE_EXTERNAS) return { estado: r.status, texto: t, intentos: intento, saturada };
     const ra = Number(r.headers.get('retry-after'));
     const espera = Math.min(ESPERA_MAX, ra > 0 ? ra * 1000 : ESPERAS_BEDROCK[intento - 1] * (0.7 + Math.random() * 0.6)) * escala;
