@@ -137,7 +137,8 @@
       if (forma === 'campo' && p && fondo.equipo && p.ahora && p.ahora.en && norm(p.ahora.en) !== norm(fondo.equipo)) {
         const h = p.ahora.hecho && H.get(p.ahora.hecho);
         const desde = p.ahora.desde ? ` desde el ${fDiaLargo(p.ahora.desde)}` : '';
-        ojo(s, 'equipo', `${nom} juega en ${conArticulo(p.ahora.en)}${desde}, no en ${conArticulo(fondo.equipo)}${h ? `: lo dice «${corto(h)}»` : ', y ningún hecho del proyecto lo dice'}.`, h ? [h.id] : []);
+        const cuando = h && /^\d{4}-\d{2}-\d{2}/.test(h.fecha || '') ? `, ${fDiaLargo(h.fecha)}` : '';
+        ojo(s, 'equipo', `${nom} juega hoy en ${conArticulo(p.ahora.en)}${desde}, no en ${conArticulo(fondo.equipo)}. ${h ? `Lo dice «${corto(h)}» (${h.estado || 'sin estado'}${cuando}).` : 'Ningún hecho del proyecto lo dice: compruébalo.'}`, h ? [h.id] : []);
       }
 
       // lo que está en disputa se pinta, pero con su aviso: hay fuentes que dicen otra cosa
