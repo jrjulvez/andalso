@@ -331,6 +331,18 @@ body.en-inicio #articula{visibility:hidden}
 .rot.nace{animation:aparece .6s ease-out both;animation-delay:var(--d)}
 @media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
 
+
+/* primera visita: el ejemplo vivo y la invitación a traer lo tuyo */
+.invita{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font:400 13px/1.4 var(--ui);color:var(--gris);text-align:center;max-width:100%}
+.invita[hidden]{display:none}
+.invita b{color:var(--blanco);font-weight:600}
+.invita button{border:1px solid var(--borde);background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:99px;padding:5px 11px;font:500 12.5px var(--ui);color:var(--blanco)}
+.invita button.act{border-color:var(--luz);color:var(--luz)}
+.invita button i{font:500 9.5px var(--dato);font-style:normal;color:var(--gris);margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
+.invita .lema{flex-basis:100%;font:500 14px/1.4 var(--ui);color:var(--blanco)}
+@media (max-width:760px){.invita{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);padding:0 16px;box-sizing:border-box}.invita::-webkit-scrollbar{display:none}.invita .lema{display:none}.invita button{flex:none}}
+.cab .k-ej{display:inline-block;font:500 10px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin-top:14px;pointer-events:none}
+
 /* ===== ambientes: el fondo se adapta a la pregunta (docs/LOOK.md) ===== */
 #fondo{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease;background:var(--fondo);overflow:hidden}
 #fondo::before,#fondo::after{content:"";position:absolute;inset:0}
@@ -377,8 +389,9 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <div class="abajo" id="abajo">
   <div class="tiempo vidrio" id="tiempo" aria-label="Línea del tiempo"><button id="play" aria-label="Recorrer el tiempo">▶</button><div class="riel" id="riel"><div class="barra"></div><div class="lleno" id="lleno"></div><input type="range" id="t" min="0" max="1" step="1" value="1" aria-label="Momento"></div><span class="val" id="tv"></span></div>
   <div class="pensando" id="pensando" role="status"><i></i><span id="pt"></span></div>
+  <div class="invita" id="invita" hidden></div>
   <div class="puertas" id="puertas"></div>
-  <form class="pide" id="pide"><input id="q" autocomplete="off" placeholder="Pregunta algo y mira qué se enciende…" aria-label="Pregunta"><button id="enviar">Preguntar</button></form>
+  <form class="pide" id="pide"><input id="q" autocomplete="off" placeholder="Pregunta algo y mira cómo crece…" aria-label="Pregunta"><button id="enviar">Preguntar</button></form>
 </div>
 <aside class="ficha" id="ficha" aria-live="polite"></aside>
 <section class="inicio" id="inicio">
@@ -396,6 +409,12 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <script src="../../vendor/d3/d3.min.js"></script>
 <script src="../../vendor/d3/topojson-client.min.js"></script>
+<script src="../../motor/separar.js"></script>
+<script src="../../motor/entidades.js"></script>
+<script src="../../motor/series.js"></script>
+<script src="../../motor/memoria.js"></script>
+<script src="../../motor/desgranar.js"></script>
+<script src="../../motor/empezar.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
 </body>

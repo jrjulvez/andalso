@@ -787,10 +787,21 @@ function muestraInicio(volver) {
 }
 $('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); };
 function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); }
+// lo que traes se reconoce sin IA (motor/empezar.js): lo que afirma algo nace como HECHO; una pregunta o una duda, como PREGUNTA
+const SEPARAR = ['articulo', 'titular', 'mensaje', 'captura', 'cita', 'comentario', 'fichaje'];
+function reconoce(q) { try { const me = (window.andalsoMotor || {}).empezar; return me && me.reconoce ? me.reconoce({ texto: q }) : null; } catch (e) { return null; } }
+function escenarioDe(q) {
+  const rc = reconoce(q) || { puerta: /\?\s*$|^¿/.test(q) ? 'desgranar' : 'desgranar', tipo: /\?\s*$|^¿/.test(q) ? 'pregunta' : 'tema', duda: false };
+  if (rc.puerta === 'separar') return { escenario: 'hecho', tipo: rc.tipo };
+  if (rc.tipo === 'pregunta' || rc.tipo === 'duda') return { escenario: 'pregunta', tipo: rc.tipo };
+  if (rc.tipo === 'tema' && rc.duda) return { escenario: 'hecho', tipo: 'hecho' }; // un dato escueto con verbo: «Constantinopla cayó en 1453»
+  return { escenario: '', tipo: rc.tipo };
+}
 function empieza(q) {
   q = String(q || '').trim(); if (!q) return;
-  if (!codigo()) { pendiente = q; return abrePanel('Para preguntar de verdad necesitas tu cuenta (5 preguntas al día). Mientras, puedes probar el café.'); }
-  const t = temaNuevo({ ambiente: adivina(q) }); est.temas.unshift(t); abre(t.id); $('#tit').textContent = q; pregunta(q);
+  if (!codigo()) { pendiente = q; return abrePanel('Para traer algo tuyo necesitas tu cuenta (5 al día). Mientras, mira los ejemplos: no gastan nada.'); }
+  const r = escenarioDe(q), t = temaNuevo({ ambiente: adivina(q), escenario: r.escenario, semilla: { texto: q.slice(0, 600), tipo: r.tipo }, _recien: true });
+  est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
 }
 $('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; $('#qini').value = ''; empieza(q); };
 $('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = ''; pregunta(q); };
@@ -930,6 +941,7 @@ async function pregunta(q, etiqueta) {
   q = String(q || '').trim(); if (!q || ocupado) return;
   const t = tema(); if (!t) return empieza(q);
   if (!codigo()) { pendiente = null; return abrePanel('En la demostración no se pregunta de verdad. Entra con tu cuenta y esta pregunta se convierte en una capa nueva.'); }
+  if (E.LADOS[t.escenario]) return articula(t, q, etiqueta);
   ocupado = true; cierraFicha(); estado('Buscando', etiqueta || q);
   try {
     let capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q)), 'Buscando'), etiqueta || q, t.escenario);
@@ -951,6 +963,74 @@ async function pregunta(q, etiqueta) {
     if (!t.capas.length && !t.mios.length) { est.temas = est.temas.filter(x => x.id !== t.id); est.actual = null; ls.set('aa_escenarios', JSON.stringify(est)); muestraInicio(); }
   }
   ocupado = false; estado(null);
+}
+// ---------- articular: un hecho o una pregunta; la capa nace como borrador, se comprueba y se sella ----------
+const VEREDICTO_MARCA = { 'es así': 'comprobado', 'no es así': 'no es así', 'a medias': 'a medias', 'sin fuente': 'sin confirmar', 'dicho': 'opinión' };
+const num = v => Number(v).toLocaleString('es-ES', { maximumFractionDigits: 3 });
+const cifraTxt = c => !c || c.valor == null ? '' : `${num(c.valor)}${c.hasta != null ? '–' + num(c.hasta) : ''}${c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : ''}`;
+const RANGO_FUENTE = { oficial: 0, referencia: 1 };
+// el motor del núcleo 2 por debajo: lo que hay que comprobar pasa por /empezar (separar, series fijas y verificación en su fuente)
+async function llamaMotor(q, url) {
+  const comienzo = url && q.trim() === url ? { url } : Object.assign({ texto: q.slice(0, 12000) }, url ? { url } : {});
+  const r = await fetch(API + '/empezar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ comienzo, puerta: 'separar' }) });
+  const j = await r.json().catch(() => null); return r.ok && j && !j.error ? j : null;
+}
+function mezclaMotor(capa, res) {
+  const p = res && res.proyecto; if (!p || !Array.isArray(p.entradas) || !p.entradas.length) return;
+  const idE = res.entrada && (res.entrada.id || res.entrada), en = p.entradas.find(x => x.id === idE) || p.entradas[p.entradas.length - 1];
+  const afs = (en.afirmaciones || []).filter(a => a.clase !== 'relleno' && a.texto), hecho = a => (p.hechos || []).find(h => h.id === a.hecho);
+  const prin = afs.find(a => ['es así', 'no es así', 'a medias', 'sin fuente'].includes(a.veredicto) && ['cifra', 'hecho', 'predicción'].includes(a.clase)) || afs.find(a => VEREDICTO_MARCA[a.veredicto] && a.veredicto !== 'dicho');
+  const mejor = l => [...(l || [])].sort((a, b) => (RANGO_FUENTE[a.tipo] ?? 2) - (RANGO_FUENTE[b.tipo] ?? 2))[0];
+  const dato = (a, e) => { const h = hecho(a), f = mejor((h && h.fuentes) || a.fuentes); e.marca = VEREDICTO_MARCA[a.veredicto] || e.marca; if (h && h.cifra && ['no es así', 'a medias'].includes(e.marca)) e.es = cifraTxt(h.cifra) + (h.fecha ? ' (' + fechaCorta(h.fecha) + ')' : ''); if (f && urlSegura(f.url || '')) { e.fuente = f.url; e.quien = f.medio || e.quien; e.fecha = f.fecha || e.fecha; } if (a.porque) e.porque = a.porque; e.motor = true; };
+  const c = capa.elementos.find(e => e.lado === 'centro'); if (c && prin) dato(prin, c);
+  const S = (window.andalsoMotor || {}).separar, pare = (a, b) => S && S.parecido ? S.parecido(a, b) : 0;
+  afs.filter(a => a !== prin).slice(0, 4).forEach((a, i) => {
+    const ya = capa.elementos.find(e => e.lado === 'voces' && pare(a.texto, `${e.n} ${e.d || ''}`) > .45);
+    const e = ya || { id: 'mt' + i, lado: 'voces', n: '«' + (a.texto.length > 48 ? a.texto.slice(0, 46).replace(/\s+\S*$/, '') + '…' : a.texto) + '»', t: 'Lo que dice lo que te ha llegado', d: a.porque || '', quien: a.quien || 'Lo que te ha llegado', tira: [] };
+    dato(a, e); if (a.veredicto === 'dicho') e.marca = 'opinión'; if (!ya) capa.elementos.push(e);
+  });
+}
+const renombra = (t, capa) => { // ids que ya existen en el tema: se renombran (y sus enlaces con ellos)
+  const ya = new Set(todos(t).map(e => e.id)), cambia = {};
+  capa.elementos.forEach(e => { if (ya.has(e.id)) { cambia[e.id] = e.id + '-' + capa.id; e.id = cambia[e.id]; } });
+  capa.rutas.forEach(r => { if (cambia[r.de] && !ya.has(r.de)) r.de = cambia[r.de]; if (cambia[r.a] && !ya.has(r.a)) r.a = cambia[r.a]; });
+};
+async function articula(t, q, etiqueta) {
+  if (!codigo()) { pendiente = null; return abrePanel('En los ejemplos no se pregunta de verdad. Entra con tu cuenta y esta pregunta hará crecer tu tema.'); }
+  ocupado = true; cierraFicha(); const primera = !t.capas.length, sem = t.semilla || {};
+  estado(primera ? (t.escenario === 'pregunta' ? 'Buscando lo que se sabe' : 'Buscando de dónde viene') : 'Buscando', etiqueta || q);
+  try {
+    const url = primera ? (q.match(/https?:\/\/[^\s"'<>]+/) || [])[0] : null; let leido = null;
+    if (url) { try { const r = await fetch(API + '/lee', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ url }) }); if (r.ok) { leido = await r.json(); if (leido && leido.titulo) { sem.titulo = leido.titulo; pinta(); } } } catch (e) {} }
+    const motorP = primera && SEPARAR.includes(sem.tipo) ? llamaMotor(q, url).catch(() => null) : Promise.resolve(null);
+    let capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q, { escenario: t.escenario, tipo: sem.tipo, leido, perfil: perfilDe(t) })), 'Buscando'), etiqueta || q, t.escenario);
+    if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner aquí con seguridad.');
+    if (primera) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); }
+    renombra(t, capa); capa.q = etiqueta || q; capa.comprobando = true; capa.tiempo = 'ninguno';
+    t.capas.push(capa); delete t._recien; momento = null; guarda(t); pinta(capa.id);
+    estado('Comprobando cada dato antes de darlo por bueno');
+    let v;
+    try { v = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { v = capa; v.verificacion = { error: 'sin comprobar' }; }
+    const cen0 = capa.elementos.find(e => e.lado === 'centro');
+    if (cen0 && !v.elementos.some(e => e.lado === 'centro')) v.elementos.unshift(Object.assign({}, cen0, t.escenario === 'hecho' ? { marca: 'sin confirmar' } : {})); // el centro no desaparece: si no se pudo comprobar, se dice
+    const m = await motorP; if (m) mezclaMotor(v, m);
+    v.id = capa.id; v.q = capa.q; v.tiempo = 'ninguno'; if (!v.puertas || v.puertas.length < 3) v.puertas = capa.puertas; delete v.comprobando;
+    const i = t.capas.findIndex(c => c.id === capa.id); if (i >= 0) t.capas[i] = v; guarda(t);
+    VArticula.sella(v.id); pinta();
+    const nq = ((v.verificacion || {}).quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`);
+    pintaCuenta();
+  } catch (e) {
+    aviso('No ha salido: ' + esc(e.message), true);
+    t.capas = t.capas.filter(c => !c.comprobando);
+    if (!t.capas.length && !t.mios.length) { est.temas = est.temas.filter(x => x.id !== t.id); est.actual = null; ls.set('aa_escenarios', JSON.stringify(est)); muestraInicio(); } else pinta();
+  }
+  ocupado = false; estado(null);
+}
+// quién eres (para que las opciones sean tuyas): dónde vives, qué estudias, tus otros temas y lo que ya has preguntado
+const perfil = () => { try { return Object.assign({ donde: 'España', estudia: '' }, JSON.parse(ls.get('aa_perfil') || '{}')); } catch (e) { return { donde: 'España', estudia: '' }; } };
+function perfilDe(t) {
+  const p = perfil(), otros = est.temas.filter(x => x.id !== t.id && !x.demo && x.titulo).slice(0, 8).map(x => x.titulo), antes = t.capas.map(c => c.q).filter(Boolean).slice(-6);
+  return { donde: p.donde, estudia: p.estudia, otros, antes };
 }
 function aviso(html, largo) { const a = $('#aviso'); a.innerHTML = html; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
 

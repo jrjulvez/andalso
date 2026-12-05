@@ -10,6 +10,8 @@ Página única y obligatoria para todos los agentes, desde el 05-12-2026 por la 
 
 > «Imagina que preguntas sobre un hecho histórico de algo que has leído: lo copias o preguntas aquí. Con lo que te devuelve, sugieres hilos por donde tirar, o preguntas que hacer: ¿cómo afectó eso a España en este siglo? Que te dé opciones personalizadas, no random. Que construyas algo que luego puedas visualizar de manera espectacular. Como cuando estudias y te creas un esquema que relaciona ideas y así te lo aprendes. Por eso tiene mucho que ver con quien estudia, y a eso debe servir.» (05-12, por la noche)
 
+> «Vale con una noticia de un hecho. O con una pregunta filosófica. O con una duda sobre un contexto geopolítico, o una sentencia de algo. O una pregunta sobre la IA y su futuro. Damos algo que un Claude en un chat no te hace: escala, evoluciona, reflexiona, compone, relaciona, crea. Otra manera de informarte o de estudiar. Usando lo bueno de la IA para llevarlo a un nivel nunca visto, en una app que engancha. Que te apetece siempre tenerla abierta para ir trayéndote lo que vas viendo que te interesa.» (05-12, por la noche)
+
 ## En una frase
 
 **Traes algo que te interesa y crece delante de ti: le preguntas, lo relacionas con lo tuyo, entiendes su contexto y lo compones a tu manera. Lo puedes ver de varias formas y todo es verdad.**
@@ -43,6 +45,23 @@ Alguien curioso o que estudia: le interesa la historia, la cultura o algo que ha
 
 Cada pieza nace a la vista, se toca, se puede relacionar con lo tuyo y se puede componer.
 
+## Lo que entra (los casos de prueba, todos)
+
+1. Una noticia de un hecho de actualidad.
+2. Un hecho histórico de algo que has leído («Constantinopla cayó en 1453»).
+3. Una pregunta filosófica («¿tenemos libre albedrío?»).
+4. Una duda sobre un contexto geopolítico («¿por qué importa Taiwán?»).
+5. Una sentencia o una decisión («qué dice la sentencia de…», «qué significa que…»).
+6. Una pregunta sobre la IA y su futuro.
+
+Cada tipo tiene que nacer y crecer bien, con su forma propia. No vale una plantilla única que sirva más o menos para todo.
+
+## Lo que damos que un chat no da
+
+El tema **escala** (crece con cada pregunta), **evoluciona** (vuelve cuando hay algo nuevo), **reflexiona** (te dice qué se te escapa, qué se contradice y qué no se sabe), **compone** (te deja tu esquema montado), **relaciona** (con tus otros temas) y **crea** (algo tuyo que se ve). Es otra manera de informarte o de estudiar.
+
+**Engancha y está siempre abierta:** te apetece tenerla abierta para ir trayendo lo que vas viendo que te interesa. Traer algo tiene que costar un gesto, y cada vez que vuelves hay algo que ha crecido o que te espera.
+
 ## Las tres claves del 05-12 por la noche
 
 1. **Opciones personalizadas, no al azar.** Los hilos y las preguntas que se sugieren salen de lo que acaba de devolver y de **quién eres tú**:
@@ -62,12 +81,14 @@ Cada pieza nace a la vista, se toca, se puede relacionar con lo tuyo y se puede 
 - El Madrid y las alineaciones quedan fuera: son el peor ejemplo y el más difícil.
 - Nada de corcho, flúor, diseño plano, paneles que no se tocan, ni nada que parezca «hecho con IA».
 
-## La prueba (la única vara: cinco preguntas)
+## La prueba (la única vara: siete preguntas)
 
 1. Alguien entra por primera vez: ¿entiende en 5 segundos que aquí se trae algo que te interesa y crece?
 2. Pega un hecho o una pregunta: ¿nace algo que se mira y se toca, y que da ganas de tirar del hilo?
 3. ¿Las opciones para seguir son personales (España, tus temas, lo que estudias) y no genéricas?
 4. ¿Al final queda un esquema tuyo que relaciona ideas y se ve de forma espectacular, claramente mejor que preguntárselo a un chat?
 5. ¿Se ve distinto a todo lo que hay, sin parecer hecho con IA?
+6. ¿Funciona bien con los seis tipos de entrada, y no solo con uno?
+7. ¿Te apetece dejarla abierta y volver a traer algo?
 
 Si una respuesta es «no», no se enseña.

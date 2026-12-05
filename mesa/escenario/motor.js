@@ -54,6 +54,7 @@
    "puertas":[{"q":"pregunta concreta de este tema (máx. 12 palabras)","tipo":"amplia|profundiza|relaciona|decide","lado":"el lado donde caería"}]}}
 - ${nuevo ? 'Entre 9 y 14 elementos, con el centro.' : 'Entre 4 y 8 elementos nuevos, cada uno en su lado; NO repitas el centro (ya existe; puedes enlazar con su id o con los que ya hay).'}
 - Nada de relleno: cada elemento dice algo concreto (una cifra, un nombre, una fecha) y comprobable.
+- Es un ESQUEMA que relaciona ideas, como el de quien estudia: en "enlaces", une las piezas entre sí (causa → consecuencia, quién dice qué → sobre qué)${nuevo ? '' : ' y cada pieza nueva con al menos una de las que ya había (usa sus ids)'}.
 - 4 puertas, distintas entre sí y propias de ESTE asunto (nada genérico); al menos una invita a la persona a decidir o a poner algo suyo.`;
   const forma = esc => `Devuelve SOLO esto dentro de <json></json>:
 {${esc ? '' : '"escenario":"mapa|plan|campo|constelacion|museo","ambiente":"mundo|ciudad|estadio|cielo|cine|galeria|archivo|ciencia","titulo_tema":"1-4 palabras","subtitulo":"una frase que enganche",'}
@@ -74,6 +75,15 @@
     const lazos = (tema.lazos || []).map(l => `${l.de} ${l.tipo || '—'} ${l.a}`).join('; ');
     return (ya ? 'Capas que ya tiene (no las repitas; puedes enlazar con sus ids):\n' + ya + '\n' : '') + (mios ? 'Lo que ha puesto la persona: ' + mios + '\n' : '') + (tema.escenario === 'campo' && pos ? 'Dónde ha colocado la persona a cada jugador: ' + pos + '\n' : '') + (lazos ? 'Relaciones que ha hecho la persona: ' + lazos + '\n' : '');
   }
+  // quién es la persona: las puertas salen de lo que acaba de salir Y de ella (CONCEPTO.md, «Las tres claves»)
+  function perfilTxt(p) {
+    p = p || {}; const l = [`Vive en ${p.donde || 'España'}.`];
+    if (p.estudia) l.push(`Estudia: ${p.estudia}.`);
+    if ((p.otros || []).length) l.push(`Sus otros temas: ${p.otros.map(x => '«' + x + '»').join(', ')}.`);
+    if ((p.antes || []).length) l.push(`Ya ha preguntado en este tema: ${p.antes.map(x => '«' + x + '»').join(', ')}.`);
+    return `QUIÉN ES LA PERSONA (para las puertas): ${l.join(' ')}
+PUERTAS PERSONALES, nunca genéricas («saber más», «contexto histórico», «profundiza» no valen): salen de lo que acabas de poner y de esta persona. Una la lleva a donde vive (p. ej. «¿Cómo afectó esto a ${p.donde || 'España'} en ese siglo?»); si tiene otros temas, una cruza este con uno de ellos por algo concreto que compartan; una va a lo que aún no ha entendido o a lo que no se sabe; y una le invita a decidir o a poner algo suyo.`;
+  }
   function armaPrompt(tema, q, o) {
     o = o || {};
     const esc = TIPOS.includes(tema.escenario) ? tema.escenario : (LADOS[o.escenario] ? o.escenario : '');
@@ -84,6 +94,7 @@
 Tema: «${tema.titulo || 'sin título aún'}». Escenario: ${esc} (fijo).
 ${lineaTema(tema)}${nuevo ? `Lo que ha traído la persona${o.tipo ? ' (' + o.tipo + ')' : ''}: «${q}»${traido}` : `Pregunta de la persona: «${q}»\nResponde añadiendo UNA capa nueva que conteste a esa pregunta, con piezas que caen en sus lados.`}
 ${ARTICULA[esc]}
+${perfilTxt(o.perfil)}
 ${REGLAS}
 ${formaArt(esc, nuevo)}`;
     }
@@ -127,6 +138,6 @@ ${JSON.stringify(limpio)}`;
     try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.ambiente = capa.ambiente; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
     catch (e) { capa.verificacion = { error: 'sin comprobar' }; return capa; }
   }
-  const api = { SISTEMA, TIPOS, LADOS, MARCAS, MODELO, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };
+  const api = { SISTEMA, TIPOS, LADOS, MARCAS, MODELO, perfilTxt, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.andalsoEscenario = api;
 })(typeof window !== 'undefined' ? window : globalThis);
