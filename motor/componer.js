@@ -81,7 +81,7 @@
       cifrasEn(texto, estudio).forEach(c => {
         if (disponibles.some(d => casa(c.n, d))) return;
         if (llegaron.some(d => Math.abs(d - c.n) < 1e-9) && negada(texto, c)) return; // se cita lo que llegó mal para desmentirlo
-        mal('cifra', donde, `${nombraCifra(c, estudio)} no sale de ningún hecho ${parrafo ? 'que cite este párrafo' : 'que hayas elegido'}.`);
+        const nom = nombraCifra(c, estudio); mal('cifra', donde, `${nom} ${/^Los /.test(nom) ? 'no salen' : 'no sale'} de ningún hecho ${parrafo ? 'que cite este párrafo' : 'que hayas elegido'}.`);
       });
     };
     miraCifras(noticia.titular, elegidos, 'en el titular');

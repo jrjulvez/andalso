@@ -1,4 +1,4 @@
-Estado: tercera vuelta (11c) terminada, 05-12-2026 15:30 UTC. La sección «Tercera vuelta», al final, manda sobre lo anterior donde se contradigan.
+Estado: fase 4 terminada, 05-12-2026. La sección «Fase 4», al final, manda sobre lo anterior donde se contradigan.
 
 # 11 · El motor del núcleo 2
 
@@ -158,3 +158,117 @@ Las nuevas son `fijas.test.mjs` (los gemelos: sin caché, con IA simulada que da
 - Que Haiku encuentre el paro de los menores de 25 en ine.es (la página de últimos datos solo da el total).
 - Pasar el banco con `--verdad` y ver los gemelos y el partido con IA de verdad.
 - Medir lo que cuesta cada consulta fija y cuántas acierta a la primera.
+
+## Fase 4 (05-12-2026): los arreglos de la revisión de marca
+
+Lo que `docs/equipo/REVISION-FASE3.md` pide al motor (apartado D): los arreglos 3, 4 y 10 y la plantilla de la nota del apartado C. Todo sin IA real.
+
+### Arreglo 4: la revisión de Tu noticia deja desmentir
+
+- `componer.comprueba` acepta una cifra de lo que te llegó si se cumplen dos cosas:
+  - **un hecho citado la corrige:** es la cifra original de una afirmación «no es así» de la que sale ese hecho. En el titular y la entradilla vale cualquier hecho elegido; en un párrafo, uno que el párrafo cite.
+  - **la frase la niega:** «no», «ni», «nunca», «lejos de», «en vez de», «frente al»… en el mismo inciso, o «es falso» o «es un bulo» justo detrás.
+- Así pasan «El euríbor no se ha disparado al 4 %», «cerró en el 3,314 %, no en el 4 %» y «La cuota no sube 300 euros».
+- Una cifra inventada sigue bloqueada aunque se niegue. Es el caso del «5 %» del ejemplo.
+- Lo que llegó, si no se niega, también sigue bloqueado: «El euríbor está en el 4 %».
+- **Los textos del problema llevan la cifra con su unidad:**
+  - «El 4 % no sale de ningún hecho que hayas elegido»;
+  - «Los 300 € no salen de ningún hecho que cite este párrafo»;
+  - en estudio, «El año 1810».
+- **El sitio se dice como lo diría una persona:** «en el titular» o «Qué ha pasado», primer párrafo.
+- **El aviso de lo que falta:** «Quedan preguntas abiertas: ponlas en «Lo que no se sabe»».
+- Los ids (H5) y las fechas ISO de los otros avisos siguen igual: el segundo intento de `redacta` los necesita para que la IA sepa qué arreglar, y la app ya los traduce.
+
+### Arreglo 3: el estado cuadra con el recuento, y «con nombre» es con nombre
+
+- **El estado «una fuente» pasa a llamarse «sin confirmar»** (en `separar.estadoFuentes` y `estadoHecho`, donde nace).
+  - «Fuentes menores» queda solo si hay más de una, de medios distintos, y ninguna es oficial ni de referencia. Con una sola web menor, el estado es «sin confirmar».
+  - Una cifra confirmada por sus fuentes pero que no se vio en ellas (`verificada: false`) también queda «sin confirmar».
+  - Lo guardado con «una fuente» se lee igual (`separar.estadoNorm`). `empezar.aNucleo2` lo pone al día con `alDia`.
+- **El recuento va aparte**, con `separar.recuento(fuentes)`: «1 fuente», «2 fuentes», «2 fuentes (mismo origen)» o «3 fuentes de 2 medios».
+  - La línea entera sale de `separar.lineaEstado(h)`, por ejemplo «sin confirmar · 2 fuentes (mismo origen)».
+  - Así el estado y el recuento ya no usan la misma palabra.
+- **Voces:** `separar.quienDe` deja `quien: ''` cuando no hay nombre.
+  - Cuenta como sin nombre lo anónimo («Autor anónimo del mensaje de WhatsApp») y lo genérico sin nombre propio («el autor del mensaje», «Autor de la columna de opinión»).
+  - Se aplica al separar y al incorporar, y `alDia` arregla lo guardado.
+  - `empezar.cuentaVoces(p)` las cuenta bien. En el ejemplo da «2 voces con nombre y 3 opiniones sin firma», y en el mensaje de WhatsApp, «2 opiniones sin firma».
+- En los 103 hechos del banco, ningún estado contradice ya su recuento (`fase4.test.mjs`).
+
+### La nota del corrector (apartado C)
+
+La de `empezar.nota` con el ejemplo del euríbor:
+
+> Dos cifras no son así y el resto es opinión. El euríbor cerró noviembre de 2026 en el 3,314 %, su máximo anual (Banco de España, confirmado), no en el 4 %. Para una hipoteca de 150.000 € a 25 años con diferencial del 1 %, la subida estimada en la revisión ronda los 89-103 €/mes, no los 300 €; eso solo lo respalda una fuente de referencia.
+
+- **El resumen va sin «que»:**
+  - «Dos cifras no son así», «una es así a medias», «tres no tienen fuente»;
+  - lo dicho y las peticiones de reenvío se juntan al final en «el resto es opinión» (o «… o pide reenviarlo»).
+- **Cada corrección es una frase:** el hecho, sin su «según…», y entre paréntesis quién lo da y su estado.
+  - Quién lo da es el organismo de su serie, la fuente oficial o hasta dos medios de referencia.
+  - El estado es «confirmado» solo con `verificada: true`; si no, «por comprobar».
+- **Detrás va lo que llegó, con su preposición:** «no en el 4 %», «no 300 €».
+  - Solo con «no es así»: lo que es «a medias» no se niega.
+- **Lo que falta va tras un punto y coma.** Sale del estado y del recuento, así que nunca dice «una sola fuente» de un hecho que tiene dos:
+  - «eso lo da una sola fuente»;
+  - «eso lo da un solo medio»;
+  - «eso solo lo respalda una fuente de referencia»;
+  - «eso solo lo dan fuentes menores»;
+  - «está por comprobar: no aparece en sus fuentes».
+- **Fuera de la nota:** «El dato bueno», «está confirmado» y los ids.
+- La propuesta de marca decía «eso lo da una sola fuente» para la cuota, pero ese hecho tiene tres fuentes (una de referencia). La nota dice lo que cuadra con el recuento.
+- **Las series con consulta fija:**
+  - «El último publicado es el 23,3 % (tercer trimestre de 2026, INE, confirmado)»;
+  - «El de 2020 fue el 40,13 % (INE, confirmado)».
+
+### Arreglo 10: la pregunta del hecho
+
+El contrato admite campos nuevos en el hecho (como `verificada`), así que el hecho lleva ahora `pregunta` (05 § 2.2). Sirve para el repaso y para «Ponte a prueba».
+
+- **La IA la escribe** en la misma llamada que el hecho (separar, desgranar e investigar), sin coste aparte: una línea más en las instrucciones.
+- **El código la valida** (`separar.preguntaOK`):
+  - tiene sus signos y de 3 a 24 palabras;
+  - no lleva la respuesta;
+  - es del mismo asunto que el enunciado;
+  - no lleva etiquetas ni ids.
+- **Si la de la IA no vale o no llega, se saca con reglas** (`separar.preguntaDe`). Ejemplos:
+  - «¿En cuánto cerró el euríbor en noviembre de 2026?»;
+  - «¿Cuánto sube la cuota para una hipoteca de 150.000 € a 25 años?»;
+  - «¿Cuántos diputados tuvieron las Cortes?»;
+  - «¿Cuándo se promulgó la Constitución?»;
+  - «¿Hasta cuándo funciona Cortylandia…?».
+- **Si las reglas no la sacan bien, queda vacía:** mejor ninguna que la plantilla «¿Qué cifra va con…?».
+- Las consultas fijas la escriben siempre igual: «¿Cuánto fue el paro juvenil en el tercer trimestre de 2026?».
+- La memoria la guarda, y `aNucleo2` la rellena en lo que ya existía. En el ejemplo, 5 de 11 hechos.
+
+### Cómo se prueba
+
+```
+for t in herramientas/motor/*.test.mjs; do node $t | tail -1; done
+node herramientas/pruebas/worker_motor.mjs
+node herramientas/banco/empezar.mjs --seco
+```
+
+- **Todo da «Todo bien».**
+- **La prueba nueva es `fase4.test.mjs`**, con 34 comprobaciones de los cuatro encargos.
+- **Las de antes se han puesto al día con los nombres y la nota nuevos:**
+  - `empezar`, `fijas`, `opciones`, `separar` y `verifica`;
+  - lo que comprueban no cambia: que la nota nunca diga «confirmado» de una cifra sin ver, que los gemelos den lo mismo y que el estado salga de las fuentes.
+
+### Lo que necesita la app (no se ha tocado `app/`)
+
+- **El orden de los estados:** añadir `'sin confirmar': 1` a `FIRME` (en `app.js` y en `cliente.js`) y a `PESO` (en `vistas/vistas.js`). Sin eso, «sin confirmar» se ordena como confirmado, aunque nada se rompe.
+- **Lo que ya da el motor:**
+  - `separar.lineaEstado(h)` para la línea de estado;
+  - `empezar.cuentaVoces(p).texto` en la entradilla del proyecto, en lugar de «N voces con nombre»;
+  - `h.pregunta` en el repaso, o `separar.preguntaDe(h)` para los hechos viejos.
+- **Lo que sobra:**
+  - los arreglos de `dice()` y `donde()` para «La cifra 4», «párrafo N de…» y «Hay preguntas abiertas…»: el motor ya da esos textos;
+  - el `'una fuente'` por defecto de `cliente.js` (línea 336);
+  - la mayúscula a media frase de la nota que arreglaba `cliente.nota`: ya no hace falta, aunque no estorba.
+- **El ejemplo (`app/datos/ejemplo-euribor.json`)** sigue con «una fuente» y con los autores anónimos como nombre. O se pasa por `empezar.aNucleo2` al cargarlo, o se regenera.
+
+### Lo que queda
+
+- Medir con IA real cuántas preguntas trae la IA y cuántas se quedan.
+- Comprobar que la línea más de las instrucciones no sube el coste de forma apreciable. Se espera menos de 30 fichas por hecho.
+

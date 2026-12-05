@@ -429,3 +429,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - mañana, el banco con IA real y el 13.
 
   **Regla de siempre: nadie espera a nadie.** Al terminar, o al quedarse sin cuota, la secundaria sube lo que tenga y cierra turno aquí.
+- 2026-12-05 17:00 · cuenta principal · **Fase 4, motor: terminado.** Pasan las 15 pruebas, `worker_motor` y el banco en seco.
+  - `comprueba` deja pasar un titular que desmiente («no se ha disparado al 4 %») y sigue bloqueando el «5 %» inventado.
+  - El estado «una fuente» pasa a «sin confirmar», con el recuento aparte. Está anotado en `05-CONTRATO.md`.
+  - Un autor anónimo ya no cuenta como voz con nombre.
+  - La nota sigue la plantilla de marca.
+  - El hecho lleva `pregunta`.
+  - Avisados los agentes de la app y de las láminas para que acepten «sin confirmar».

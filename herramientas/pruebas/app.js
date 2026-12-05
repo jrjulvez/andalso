@@ -95,6 +95,7 @@ async function recorrido(b, movil) {
   const pid = await p.evaluate(() => decodeURIComponent(location.hash.split('/')[2]));
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('aa_proyectos')).length === 1), `${nom} · guardado en este navegador`);
   ok(await sinDesborde(p), `${nom} · el proyecto sin desborde horizontal`);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; });
   await captura(p, `${pre}-4-proyecto`);
 
   // 5 · llega otra cosa al mismo proyecto: se junta con lo que ya tenía
@@ -195,6 +196,7 @@ async function recorrido(b, movil) {
   const r0 = p.locator('[data-resp^="0-"]');
   if (await r0.count()) { await r0.first().click(); await p.waitForTimeout(100); }
   ok(await sinDesborde(p), `${nom} · el repaso sin desborde horizontal`);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; });
   await captura(p, `${pre}-9-repaso`);
 
   // 10 · un plan grabado se desgrana y se monta en días: la lámina (app/laminas/) en su hueco

@@ -337,7 +337,7 @@ code{font:400 .92em var(--dato)}
 .pr-cab h1[contenteditable="true"]{border-bottom:1px dashed var(--gris)}
 .pr-cab .dek{grid-column:1/9}
 .pr-cab .modo{margin-top:16px;font:400 14px/1.6 var(--ui);color:var(--gris)}
-.pr-cab .modo button{font:inherit;font-weight:600;color:var(--tinta);border-bottom:1px solid var(--tinta);min-height:32px}
+.pr-cab .modo button{margin-left:4px;font:inherit;font-weight:600;color:var(--tinta);border-bottom:1px solid var(--tinta);min-height:32px}
 .pr-nav{margin-top:28px;border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete);position:sticky;top:var(--barra);z-index:20;background:var(--papel)}
 .pr-nav .ret{align-items:center;min-height:54px}
 .pr-nav nav{grid-column:1/8;display:flex;gap:26px;font:500 15px/1 var(--ui);color:var(--tinta-2);overflow-x:auto;scrollbar-width:none}
@@ -493,6 +493,7 @@ code{font:400 .92em var(--dato)}
 .rev li .kick{display:block}
 .rev .acciones{margin-top:18px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
 .rev .acciones .btn{width:100%}
+.rev .acciones .acc{align-self:flex-start}
 .rev .por-que{font:400 15.5px/1.45 var(--leer);color:var(--gris)}
 .publicada{margin-top:14px;border-top:1px solid var(--filete);padding-top:10px;font:400 12.5px/1.6 var(--dato);color:var(--gris);overflow-wrap:anywhere}
 .publicada a{color:var(--tinta)}
