@@ -1,4 +1,4 @@
-Estado: en curso (14:20 UTC). Hecho: todo el motor con sus pruebas sin IA; el banco con Haiku en marcha. Falta: el banco con Sonnet, los números y la decisión de modelo.
+Estado: terminado (14:20 UTC).
 
 # 11 · El motor del núcleo 2
 
@@ -29,3 +29,48 @@ node herramientas/banco/empezar.mjs --seco
 Las nueve dan «Todo bien». Las de las vistas (las que ya había) siguen pasando.
 
 Con IA real: `node herramientas/banco/empezar.mjs --modelo haiku --paralelo 2` con la invitación de evaluación en `BUCLE_CODIGO`. Se para solo si se acaba el cupo y nunca pasa de `--tope` llamadas (45 por defecto).
+
+## Lo que se ha medido con la IA real (05-12-2026)
+
+45 llamadas, ni una más: los 34 casos del banco con Haiku 4.5 (37 llamadas, contando tres repeticiones) y 8 de ellos con Sonnet 4.6. Gasto: 1,25 USD de créditos de AWS. Detalle en `docs/banco/empezar-2026-12-05.md`.
+
+| | Haiku · 34 casos | Haiku · los 8 | Sonnet · los 8 |
+|---|---|---|---|
+| Casos que respondieron | 19 de 34 | 8 de 8 | 8 de 8 |
+| Puerta acertada (separar o desgranar) | 100 % | 100 % | 100 % |
+| De 3 a 5 opciones, todas acciones del motor, ninguna genérica | 100 % | 100 % | 100 % |
+| Todos los hechos con fuente | 100 % | 100 % | 100 % |
+| Opciones que tocan lo que el banco espera | 26 % | 38 % | 63 % |
+| Hechos por caso | 4,4 | 4,4 | 5,3 |
+| Hechos confirmados | 56 % | 69 % | 29 % |
+| Afirmaciones que se quedan «sin fuente» | 7 | 4 | 1 |
+| Coste por caso | 0,024 USD | 0,025 USD | 0,098 USD |
+| Tiempo por caso | 17 s | 18 s | 28 s |
+
+**15 de los 34 casos con Haiku no respondieron**: Amazon Bedrock dijo «muy ocupada» (503) con dos peticiones a la vez, y como el respaldo de pago está a 0, no hay plan B. No era el cupo. Con una petición cada vez, las 11 siguientes salieron todas.
+
+## Haiku o Sonnet
+
+**Haiku por defecto, para separar y para desgranar** (ya está puesto en `separar.js` y `empezar.js`; Sonnet sigue disponible con `o.modelo`).
+
+- El contrato decía: si Haiku confirma mucho menos, Sonnet se queda para separar. No es así: en los mismos 8 casos Haiku confirma el 69 % de sus hechos y Sonnet el 29 %. Sonnet trae más hechos y más matices («a medias», «dicho»), pero de fuentes que no llegan a confirmar.
+- Cuesta cuatro veces menos (0,025 frente a 0,098 USD) y tarda un tercio menos. Con 100 USD de créditos son unas 4.000 separaciones con Haiku y unas 1.000 con Sonnet.
+- Lo que Sonnet hace mejor: deja menos afirmaciones sin fuente (1 frente a 4) y sus preguntas para seguir encajan más con el asunto (63 % frente a 38 %). Por eso queda como segunda opinión a petición, no por defecto.
+
+Ocho casos son pocos: la decisión es buena para empezar y hay que volver a medirla con más casos.
+
+## Lo que preocupa
+
+1. **La capacidad.** La mitad de los casos falló con solo dos peticiones a la vez. Con usuarios reales eso es una pantalla de error. Lo tiene que mirar tecnología (cola o reintento con espera en el intermediario, que yo no puedo tocar).
+2. **Cifras distintas para lo mismo.** El euríbor de noviembre: Haiku da por confirmado el 3,347 % y Sonnet el 3,314 %. Y en los dos casos políticos gemelos (la misma frase, dicha por un partido y por otro) Haiku da como «dato bueno» del paro juvenil un 33 % y un 40,13 %. Los dos traen fuente, pero no pueden ser los dos el dato bueno. Para la neutralidad es lo más delicado: el mismo hecho tiene que salir igual se diga quien lo diga. Propuesta: que la comprobación de una cifra oficial vaya siempre a la fuente del organismo (INE, Banco de España) y fije la serie exacta.
+3. **Hechos fuera del asunto.** En el partido Real Madrid–Atlético, Sonnet trajo hechos de otros partidos y una opción «Dónde pasa: San Mamés y Riazor». La regla de las opciones la deja pasar porque nombra hechos del proyecto; el fallo está en los hechos.
+4. Una pregunta para seguir con tono político («El Gobierno nuevo modificará las leyes»), que salió de la IA. Las opciones solo comprueban que hablen del asunto, no el tono.
+
+Después del banco se han arreglado dos cosas de las opciones que salían raras (no se ha vuelto a medir): «¿Cuándo fue…?» ya no sale para un desmentido ni cuando el proyecto no tiene línea del tiempo («Cuándo fue "Limón sin eficacia demostrada"»), y nunca salen dos de «escribe».
+
+## Lo que queda
+
+- Volver a pasar los 15 casos que no respondieron, de uno en uno (unas 15 llamadas).
+- `vistas.huecos`, `laminas.js` y `diario.js` son de la otra cuenta. Mientras no exista `vistas.huecos`, las opciones calculan los huecos con las mismas reglas.
+- Desviaciones del contrato, todas pequeñas: la huella de un hecho con cifra es «cifra, unidad y mes» (puede juntar dos datos distintos del mismo mes con la misma cifra); la memoria aún no junta hechos por huella, solo por parecido; `une` (juntar dos proyectos) es un añadido que el contrato pedía como opción; investigar deja un hilo también cuando comprueba un pendiente.
+- Que el intermediario ejecute el motor (`/empezar`) es de otro encargo.

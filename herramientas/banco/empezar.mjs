@@ -1,7 +1,8 @@
 // Banco de «empezar por cualquier cosa» (fase 3): pasa los casos de herramientas/banco/empezar-casos.json por motor/empezar.js y mide.
 // Uso:
 //   node herramientas/banco/empezar.mjs --seco                 → comprueba el banco y la puntuación con resultados de muestra (sin IA)
-//   BUCLE_CODIGO=… node herramientas/banco/empezar.mjs [--modelo sonnet|haiku] [--solo id1,id2] [--paralelo 3]
+//   BUCLE_CODIGO=… node herramientas/banco/empezar.mjs [--modelo sonnet|haiku] [--solo id1,id2] [--paralelo 3] [--tope 45] [--nombre archivo]
+//   (sin reintentos: si una llamada falla por cupo, para; nunca pasa de --tope llamadas a la IA)
 // Mide, por caso: camino (separar o desgranar) acertado; 3–5 opciones; opciones propias del asunto (no preguntas genéricas de chat);
 // cada opción es una acción del motor o una vista; los hechos llevan fuente; nada de cifras sin hecho. Las «trampas» las juzga después
 // una persona o un juez ciego con el informe delante. El código nunca se escribe en archivos ni en la salida.
