@@ -56,6 +56,20 @@ Cada pieza nace a la vista, se toca, se puede relacionar con lo tuyo y se puede 
 
 **Son solo ejemplos, la punta del iceberg: vale para todo** (el fundador, 05-12). Un cuadro, una canción, un concepto de física, un debate, una receta con historia, una frase que te ha removido… El motor no puede ser seis plantillas: tiene que articular **cualquier cosa** con la forma que le vaya. Los seis sirven para probar que lo hace bien. No es el catálogo.
 
+## La app se adapta al tema (el fundador, 05-12)
+
+> «Si pregunto por algo de viajes tienes que adaptarme el tema a un mapa, por ejemplo. Si es algo filosófico, pues a lo que te esté preguntando. Si es algo de fútbol, pues igual... La app se adapta al tema y te eleva al nirvana.»
+
+La forma sigue al tema, no al revés:
+- un viaje o un lugar, en un **mapa** con rutas y días;
+- la historia, en una **línea del tiempo** o un museo por épocas;
+- la filosofía o las ideas, en una **constelación de posturas y argumentos**;
+- el fútbol, en el **campo**;
+- la geopolítica, en un **mapa de actores e intereses**;
+- la ciencia, en una **cadena de causa y efecto** o un diagrama del fenómeno.
+
+La IA elige la forma al empezar y la persona puede cambiarla. El esquema de ideas es el mismo por debajo: solo cambia el escenario en que se pinta. (El Madrid no se usa como ejemplo de primera visita, pero el fútbol es un tema más y tiene su campo.)
+
 ## Lo que damos que un chat no da
 
 El tema **escala** (crece con cada pregunta), **evoluciona** (vuelve cuando hay algo nuevo), **reflexiona** (te dice qué se te escapa, qué se contradice y qué no se sabe), **compone** (te deja tu esquema montado), **relaciona** (con tus otros temas) y **crea** (algo tuyo que se ve). Es otra manera de informarte o de estudiar.

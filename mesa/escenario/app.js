@@ -455,10 +455,10 @@ const textoMarca = e => { const m = e.marca || ''; if (!m) return ''; if (m === 
 const VArticula = (() => {
   let caja, plano, svg, zoom, k0 = null, sello = null;
   const ancho = () => innerWidth > 760;
-  const ladosDe = t => (E.LADOS[t.escenario] || E.LADOS.hecho).map(l => l[0]);
+  const F_ = t => E.formaDe(t.forma, t.escenario), ladosDe = t => F_(t).lados.map(l => l[0]);
   // un hecho pasado se cuenta en pasado: «Lo que provocó», «Lo que vino después»
   const pasado = t => { const c = centroDe(t), f = String((c && c.fecha) || ''); return /^\d{3,4}/.test(f) ? f.slice(0, 10) < new Date().toISOString().slice(0, 10) : !!(c && /^\d{3,4}$/.test(String(c.a || '').trim())); };
-  const rotulo = (t, lado) => lado === 'provoca' && pasado(t) ? 'Lo que provocó' : lado === 'viene' ? (pasado(t) ? 'Lo que vino después' : 'Lo que viene') : ROTULO[lado] || lado;
+  const rotulo = (t, lado) => { const l = F_(t).lados.find(x => x[0] === lado), r = l ? l[1] : ROTULO[lado] || lado; return t.forma === 'noticia' || !t.forma ? (lado === 'provoca' && pasado(t) ? 'Lo que provocó' : lado === 'viene' && pasado(t) ? 'Lo que vino después' : r) : r; };
   // el centro: el de la primera capa que lo tenga; si aún no hay capa, la semilla (lo que has traído)
   const centroDe = t => { for (const c of t.capas) { const e = c.elementos.find(x => x.lado === 'centro'); if (e) return Object.assign({}, e, t.ajustes[e.id] || {}, { capa: c.id }); } return null; };
   function tarjeta(t, e, cls, nace, d) {
@@ -490,16 +490,18 @@ const VArticula = (() => {
       pos.set(centro.dataset.id, [-cw / 2, -ch / 2]);
       const W = 236, G = 12, colX = cw / 2 + 150 + W / 2;
       // hecho: izquierda «de dónde viene»; arriba «quién dice qué»; derecha «consecuencias» e «y después»; abajo «lo que no se sabe»
-      const sitio = t.escenario === 'pregunta' ? { sostienen: 'izq', posturas: 'arr', depende: 'der', abierto: 'aba' } : { explica: 'izq', voces: 'arr', provoca: 'der', viene: 'der', falta: 'aba' };
+      const sitio = Object.fromEntries(F_(t).lados.map(l => [l[0], l[2]]));
       const grupos = { izq: [], der: [], arr: [], aba: [] };
-      lados.forEach(l => grupos[sitio[l]].push(l));
+      // «dos»: un debate; la mitad de las piezas a la izquierda y la otra mitad a la derecha (se reparten como lados aparte)
+      lados.forEach(l => { if (sitio[l] === 'dos') { const ns = nodos.filter(n => n.e.lado === l); ns.forEach((n, i) => { n.e._lado = l + (i % 2 ? '·d' : '·i'); }); grupos.izq.unshift(l + '·i'); grupos.der.unshift(l + '·d'); } else (grupos[sitio[l] || 'aba'] || grupos.aba).push(l); });
+      const de = (n, l) => (n.e._lado || n.e.lado) === l;
       ['izq', 'der'].forEach(g => {
-        const bloques = grupos[g].map(l => ({ l, ns: nodos.filter(n => n.e.lado === l) })), alto = bloques.reduce((s, b) => s + 26 + b.ns.reduce((s2, n) => s2 + n.el.offsetHeight + G, 0) + 22, 0);
+        const bloques = grupos[g].map(l => ({ l, ns: nodos.filter(n => de(n, l)) })), alto = bloques.reduce((s, b) => s + 26 + b.ns.reduce((s2, n) => s2 + n.el.offsetHeight + G, 0) + 22, 0);
         let y = -alto / 2; const cx = g === 'izq' ? -colX : colX;
         bloques.forEach(b => { rot.push({ l: b.l, x: cx - W / 2, y, al: 'left' }); y += 26; b.ns.forEach(n => { pos.set(n.e.id, [cx - W / 2, y]); y += n.el.offsetHeight + G; }); y += 22; });
       });
       ['arr', 'aba'].forEach(g => grupos[g].forEach(l => {
-        const ns = nodos.filter(n => n.e.lado === l), por = Math.max(1, Math.min(3, ns.length)), filas = Math.ceil(ns.length / por) || 1;
+        const ns = nodos.filter(n => de(n, l)), por = Math.max(1, Math.min(3, ns.length)), filas = Math.ceil(ns.length / por) || 1;
         const altoF = r => Math.max(60, ...ns.slice(r * por, r * por + por).map(n => n.el.offsetHeight));
         const total = Array.from({ length: filas }, (_, r) => altoF(r) + G).reduce((a, b) => a + b, 0);
         let y = g === 'arr' ? -ch / 2 - 70 - total : ch / 2 + 70 + 26;
@@ -554,7 +556,7 @@ const VArticula = (() => {
       const { pos, rot } = coloca(t, nodos, cEl, P);
       const pon = (el, p) => { el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; };
       pon(cEl, pos.get(cEl.dataset.id));
-      rot.forEach(r => { const d = document.createElement('div'); d.className = 'rot' + (P.some(e => e.lado === r.l) ? '' : ' vacio') + (!t.capas.length || nace ? ' nace' : ''); d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.setProperty('--d', '.2s'); d.textContent = rotulo(t, r.l); plano.appendChild(d); });
+      rot.forEach(r => { if (r.l.endsWith('·d')) r = Object.assign({}, r, { l: r.l.slice(0, -2), frente: true }); else if (r.l.endsWith('·i')) r = Object.assign({}, r, { l: r.l.slice(0, -2) }); const d = document.createElement('div'); d.className = 'rot' + (P.some(e => e.lado === r.l) ? '' : ' vacio') + (!t.capas.length || nace ? ' nace' : ''); d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.setProperty('--d', '.2s'); d.textContent = r.frente ? 'Frente a…' : rotulo(t, r.l); plano.appendChild(d); });
       nodos.forEach(n => pon(n.el, pos.get(n.e.id)));
       // los hilos: del centro a cada pieza; los tuyos, entre las dos que has unido
       const C = caja_(cEl, pos.get(cEl.dataset.id)), movil = !ancho();
@@ -790,17 +792,26 @@ function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.
 // lo que traes se reconoce sin IA (motor/empezar.js): lo que afirma algo nace como HECHO; una pregunta o una duda, como PREGUNTA
 const SEPARAR = ['articulo', 'titular', 'mensaje', 'captura', 'cita', 'comentario', 'fichaje'];
 function reconoce(q) { try { const me = (window.andalsoMotor || {}).empezar; return me && me.reconoce ? me.reconoce({ texto: q }) : null; } catch (e) { return null; } }
+// ENGANCHE para motor/articular.js (otro carril): si está cargado y da reconoce(texto) → { escenario: 'hecho'|'pregunta'|…, forma, tipo }, manda él.
+// Si no, lo de aquí: reconoce de motor/empezar.js para la puerta y una forma provisional de mesa/escenario/motor.js.
 function escenarioDe(q) {
-  const rc = reconoce(q) || { puerta: /\?\s*$|^¿/.test(q) ? 'desgranar' : 'desgranar', tipo: /\?\s*$|^¿/.test(q) ? 'pregunta' : 'tema', duda: false };
-  if (rc.puerta === 'separar') return { escenario: 'hecho', tipo: rc.tipo };
-  if (rc.tipo === 'pregunta' || rc.tipo === 'duda') return { escenario: 'pregunta', tipo: rc.tipo };
-  if (rc.tipo === 'tema' && rc.duda) return { escenario: 'hecho', tipo: 'hecho' }; // un dato escueto con verbo: «Constantinopla cayó en 1453»
-  return { escenario: '', tipo: rc.tipo };
+  const AR = (window.andalsoMotor || {}).articular;
+  if (AR && typeof AR.reconoce === 'function') { try { const r = AR.reconoce(q); if (r && r.escenario) return { escenario: r.escenario, forma: r.forma || '', tipo: r.tipo || '' }; } catch (e) {} }
+  const rc = reconoce(q) || { puerta: 'desgranar', tipo: /\?\s*$|^¿/.test(q) ? 'pregunta' : 'tema', duda: false };
+  let escenario = '';
+  if (rc.puerta === 'separar') escenario = 'hecho';
+  else if (rc.tipo === 'pregunta' || rc.tipo === 'duda' || rc.tipo === 'idea') escenario = 'pregunta';
+  else if (rc.tipo === 'tema' && rc.duda) escenario = 'hecho'; // un dato escueto con verbo: «Constantinopla cayó en 1453»
+  else if (rc.tipo === 'tema' || rc.tipo === 'obra') escenario = 'pregunta'; // un tema suelto («Bizancio») se articula como lo que se sabe y lo que no
+  if (!escenario) return { escenario: '', tipo: rc.tipo };
+  let forma = E.reconoceForma ? E.reconoceForma(q, escenario) : '';
+  if (forma && E.FORMAS[forma] && E.FORMAS[forma].esc !== escenario) escenario = E.FORMAS[forma].esc;
+  return { escenario, forma, tipo: rc.tipo };
 }
 function empieza(q) {
   q = String(q || '').trim(); if (!q) return;
   if (!codigo()) { pendiente = q; return abrePanel('Para traer algo tuyo necesitas tu cuenta (5 al día). Mientras, mira los ejemplos: no gastan nada.'); }
-  const r = escenarioDe(q), t = temaNuevo({ ambiente: adivina(q), escenario: r.escenario, semilla: { texto: q.slice(0, 600), tipo: r.tipo }, _recien: true });
+  const r = escenarioDe(q), t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario, forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo }, _recien: true });
   est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
 }
 $('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; $('#qini').value = ''; empieza(q); };

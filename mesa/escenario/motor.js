@@ -3,11 +3,66 @@
 (function (raiz) {
   const SISTEMA = 'Eres el motor de and also. Responde SOLO con JSON dentro de <json></json>.';
   const TIPOS = ['mapa', 'plan', 'campo', 'constelacion', 'museo', 'hecho', 'pregunta'];
-  // los dos casos base (corrección del fundador, 05-12): un HECHO y una PREGUNTA se articulan alrededor de su centro
-  const LADOS = {
-    hecho: [['explica', 'De dónde viene'], ['provoca', 'Qué provoca'], ['voces', 'Quién dice qué'], ['falta', 'Lo que falta'], ['viene', 'Lo que viene']],
-    pregunta: [['sostienen', 'Lo que la sostiene'], ['posturas', 'Las posturas'], ['depende', 'De qué depende'], ['abierto', 'Lo que sigue abierto']]
+  // los casos base (CONCEPTO.md): lo que se trae se ARTICULA alrededor de su centro, y cada tipo con su forma propia.
+  // escenario 'hecho' (el centro es un hecho con su comprobación) o 'pregunta' (el centro es lo que se sabe y lo que no).
+  // lados: [clave, rótulo, sitio en la pantalla ancha (izq, der, arr, aba; «dos» = a los dos lados, como un debate), qué va ahí]
+  const FORMAS = {
+    noticia: { esc: 'hecho', amb: 'archivo', nombre: 'Una noticia', lados: [
+      ['explica', 'De dónde viene', 'izq', 'causas y antecedentes, cómo se calcula o cómo se llegó aquí'],
+      ['voces', 'Quién dice qué', 'arr', 'quién dice qué, con nombre (instituciones, partes, expertos); también lo que dice lo que ha llegado, con su comprobación; todas las partes si hay enfrentadas; "marca":"opinión" si valora'],
+      ['provoca', 'A quién le toca', 'der', 'qué provoca ahora y a quién le toca, con cifras concretas'],
+      ['viene', 'Lo que viene', 'der', 'las próximas fechas que lo deciden, con "fecha" AAAA-MM-DD y "marca":"previsto"'],
+      ['falta', 'Lo que no se sabe', 'aba', 'lo que falta por saber ("n" en forma de pregunta corta)']] },
+    historia: { esc: 'hecho', amb: 'galeria', nombre: 'Un hecho histórico', lados: [
+      ['explica', 'De dónde viene', 'izq', 'las causas y lo que pasó antes'],
+      ['voces', 'Quién lo cuenta', 'arr', 'las fuentes de la época y los historiadores que lo cuentan o lo discuten, con nombre; "marca":"opinión" en las interpretaciones'],
+      ['provoca', 'Lo que provocó', 'der', 'lo que provocó y a quién le tocó'],
+      ['viene', 'Lo que vino después', 'der', 'lo que vino después, cada uno con su año en "fecha" (AAAA)'],
+      ['falta', 'Lo que no se sabe', 'aba', 'lo que los historiadores discuten o no saben ("n" en forma de pregunta corta)']] },
+    decision: { esc: 'hecho', amb: 'archivo', nombre: 'Una decisión', lados: [
+      ['dice', 'Lo que dice', 'izq', 'lo que dice, punto por punto, en palabras claras (sin jerga)'],
+      ['voces', 'Quién opina qué', 'arr', 'quién la defiende y quién la critica, con nombre y sus palabras; todas las partes; "marca":"opinión"'],
+      ['cambia', 'Lo que cambia', 'der', 'lo que cambia desde ahora respecto a lo de antes'],
+      ['afecta', 'A quién afecta', 'der', 'a quién afecta y cómo, con cifras si las hay'],
+      ['viene', 'Lo que viene', 'aba', 'recursos, plazos y fechas que vienen, con "fecha" y "marca":"previsto"']] },
+    filosofia: { esc: 'pregunta', amb: 'cielo', nombre: 'Una pregunta filosófica', sabe: 'En qué hay acuerdo', nosabe: 'Lo que se discute', lados: [
+      ['posturas', 'Las posturas', 'dos', 'las grandes respuestas, enfrentadas (2 a 4), cada una con quién la defiende en "quien" y "marca":"opinión"'],
+      ['autores', 'Quién lo pensó', 'arr', 'los autores y las obras clave, con su año en "fecha" (AAAA)'],
+      ['argumentos', 'Los argumentos', 'aba', 'los argumentos y experimentos mentales más fuertes de cada lado'],
+      ['abierto', 'Lo que no se sabe', 'aba', 'lo que sigue abierto, también lo que dice la ciencia hoy ("n" en forma de pregunta corta)']] },
+    geopolitica: { esc: 'pregunta', amb: 'archivo', nombre: 'Una duda geopolítica', lados: [
+      ['historia', 'De dónde viene', 'izq', 'la historia que lo explica, con años'],
+      ['actores', 'Quién está en juego', 'arr', 'los países, bloques y organismos implicados (en "quien" su posición); neutralidad: todos'],
+      ['intereses', 'Qué se juega cada uno', 'der', 'qué se juega cada actor: territorio, comercio, seguridad, con cifras'],
+      ['sostienen', 'Los datos', 'izq', 'los datos que lo sostienen, comprobados y con fuente'],
+      ['abierto', 'Qué puede pasar', 'aba', 'escenarios posibles y fechas que lo decidirán; nada de predicciones como hechos ("especulativo":true)']] },
+    ia: { esc: 'pregunta', amb: 'ciencia', nombre: 'Una pregunta sobre la IA', lados: [
+      ['sostienen', 'Lo que ya se sabe', 'izq', 'lo que ya pasa hoy, con datos y fuente'],
+      ['posturas', 'Quién espera qué', 'arr', 'quién espera qué (empresas, investigadores, reguladores), con nombre y "marca":"opinión"; todas las posturas'],
+      ['depende', 'De qué depende', 'der', 'de qué depende (técnica, dinero, energía, leyes)'],
+      ['viene', 'Lo que viene', 'der', 'fechas y anuncios confirmados, con "fecha" y "marca":"previsto"'],
+      ['abierto', 'Lo que nadie sabe aún', 'aba', 'lo que nadie sabe aún ("n" en forma de pregunta corta)']] },
+    pregunta: { esc: 'pregunta', amb: 'cielo', nombre: 'Una pregunta', lados: [
+      ['sostienen', 'Lo que la sostiene', 'izq', 'los hechos que la sostienen, con "marca" y "fuente"'],
+      ['posturas', 'Las posturas', 'arr', 'quién responde qué, con "quien" y "marca":"opinión"; todas las partes'],
+      ['depende', 'De qué depende', 'der', 'de qué depende la respuesta'],
+      ['abierto', 'Lo que sigue abierto', 'aba', 'lo que sigue abierto ("n" en forma de pregunta corta); si hay fecha en que se sabrá, "fecha" y "marca":"previsto"']] }
   };
+  const formaDe = (forma, esc) => FORMAS[forma] || (esc === 'pregunta' ? FORMAS.pregunta : FORMAS.noticia);
+  const LADOS = { hecho: FORMAS.noticia.lados, pregunta: FORMAS.pregunta.lados };
+  // el tipo de lo que se trae, sin IA (por sus palabras); la IA no lo cambia
+  const sinAc = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function reconoceForma(texto, esc) {
+    const t = ' ' + sinAc(texto) + ' ', preg = /\?|^\s*¿/.test(texto) || esc === 'pregunta';
+    if (/\b(sentencia|tribunal|supremo|constitucional|audiencia nacional|fallo|condena|condenad|absuelv|absolucion|juez|jueza|recurso|real decreto|decreto|boe|ley de|nueva ley|aprueba|aprobad|deroga|ha decidido|decision de|que significa que|regulacion|reglamento)\b/.test(t)) return 'decision';
+    if (/\b(ia|i\.a\.|inteligencia artificial|chatgpt|claude|gemini|openai|anthropic|agi|superinteligencia|robots?|algoritmos?|modelos de lenguaje|automatizacion)\b/.test(t)) return 'ia';
+    if (/\b(taiwan|china|rusia|ucrania|otan|israel|gaza|palestin|iran|siria|estados unidos|eeuu|trump|geopolit|aranceles?|sahara|marruecos|venezuela|corea|india|pakistan|onu|union europea|groenlandia|artico|petroleo|mar de|estrecho de|fronteras?|sanciones)\b/.test(t)) return preg ? 'geopolitica' : 'noticia';
+    if (preg && /\b(libre albedrio|sentido de la vida|conciencia|moral|etica|existe dios|dios|alma|felicidad|filosof|la verdad|justicia|belleza|libertad|identidad|la muerte|el bien|el mal|destino|tiempo existe|realidad|el yo)\b/.test(t)) return 'filosofia';
+    const anos = (t.match(/\b(1[0-9]{3}|[1-9][0-9]{0,2})\b(?! ?%| ?euros| ?€)/g) || []).map(Number).filter(a => a < 2000);
+    if (!preg && (anos.length || /\b(siglo|imperio|edad media|romanos?|griegos?|reconquista|guerra civil|revolucion|batalla|rey |reina |faraon|dinastia|a\. ?c\.|d\. ?c\.)\b/.test(t))) return 'historia';
+    if (preg) return /\b(siglo|imperio|historia|antigu|edad media|romanos?|batalla|por que cayo|por que se perdio)\b/.test(t) ? 'pregunta' : 'pregunta';
+    return 'noticia';
+  }
   const MARCAS = ['comprobado', 'sin confirmar', 'no es así', 'a medias', 'opinión', 'previsto'];
   const MODELO = 'claude-haiku-5-5'; // las capas van con Haiku (encargo 16: Sonnet era 17,48 de los 19 USD de diciembre)
   function calendario(hoy) {
@@ -27,28 +82,20 @@
 - "campo": un equipo (fútbol u otro deporte de equipo): alineaciones, fichajes, tácticas. Elementos "tipo":"jugador" con "x" (0-100, banda izquierda→derecha), "y" (0-100, propia portería→ataque), "dorsal", "pos" (POR, LD, DFC, LI, MCD, MC, MP, ED, EI, DC) y "rol" (titular, suplente, propuesta, baja). Solo jugadores de la plantilla ACTUAL comprobada hoy.
 - "constelacion": ideas, obras, autores, conceptos, películas o causas (filosofía, cine, literatura, ciencia, por qué pasa algo). Elementos con "tipo" (idea, obra, autor, concepto, escena, hecho) y "y" (año) si lo tienen. Lo importante son los enlaces.
 - "museo": la historia de una época, una ciudad, un imperio, un objeto o una figura pública contada en salas. Elementos "tipo":"sala" (con "y" = año de inicio y "a" = «1453–1461») y "tipo":"pieza" (con "sala" = id de su sala, "y" si tiene año). 3-5 salas con 2-4 piezas cada una.`;
-  const ARTICULA = {
-    hecho: `ESCENARIO "hecho": la persona ha traído algo que afirma un hecho (de historia, de cultura, de ciencia o de actualidad; puede ser un mensaje, un titular, un enlace o una cita) porque le interesa y quiere entenderlo. Se ARTICULA alrededor de su centro:
-- UN elemento con "lado":"centro": el hecho principal tal como llega, en limpio ("n", máx. 12 palabras), y su comprobación: "marca" (comprobado | no es así | a medias | sin confirmar), "es" (si no es así o a medias: el dato bueno, corto, p. ej. «3,314 % en noviembre»), "quien" (quién lo publica o lo dice de verdad), "fuente" (url real), "fecha" (AAAA-MM-DD del dato o de su publicación), "d" (2-3 frases: qué es exactamente y qué no).
+  function articulaTxt(F) {
+    const centro = F.esc === 'hecho'
+      ? `- UN elemento con "lado":"centro": el hecho principal tal como llega, en limpio ("n", máx. 12 palabras), y su comprobación: "marca" (comprobado | no es así | a medias | sin confirmar), "es" (si no es así o a medias: el dato bueno, corto), "quien" (quién lo publica, lo decide o lo cuenta de verdad), "fuente" (url real), "fecha" (AAAA-MM-DD, o AAAA si es antiguo), "d" (2-3 frases: qué es exactamente y qué no).`
+      : `- UN elemento con "lado":"centro": "n" = la pregunta en limpio (máx. 12 palabras), "sabe" = ${F.sabe ? 'en qué hay acuerdo' : 'lo que se sabe'} (1-2 frases con datos), "nosabe" = ${F.nosabe ? 'lo que se discute' : 'lo que no se sabe'} (1 frase), "d" (2-3 frases de contexto), "fecha" si hay una fecha en que se sabrá.`;
+    return `ESCENARIO: ${F.nombre.toLowerCase()} que la persona ha traído porque le interesa y quiere entenderlo (alguien curioso o que estudia). Se ARTICULA alrededor de su centro, como el esquema que te haces al estudiar:
+${centro}
 - Alrededor, 2 o 3 elementos por lado ("lado"):
-  · "explica": de dónde viene (causas, antecedentes, cómo se calcula);
-  · "provoca": lo que provocó o provoca y a quién le tocó o le toca (con cifras concretas si las hay);
-  · "voces": quién dice qué (instituciones, partes, expertos con nombre; también lo que dice el propio mensaje, con su comprobación). Con neutralidad: si hay partes enfrentadas, todas. "quien" obligatorio y "marca":"opinión" si es una valoración;
-  · "falta": lo que no se sabe (lo que discuten los historiadores o los expertos, lo que falta por saber; "n" en forma de pregunta corta);
-  · "viene": lo que vino después (si el hecho es pasado) o lo que viene (si es actual), cada uno con "fecha" (AAAA-MM-DD, o AAAA si es antiguo); "marca":"previsto" solo para lo que aún no ha pasado y tiene fecha confirmada.
-- Cada elemento de hecho o cifra lleva su "marca" (comprobado | sin confirmar | no es así | a medias) y su "fuente".`,
-    pregunta: `ESCENARIO "pregunta": la persona trae una pregunta porque quiere saber más. Se ARTICULA alrededor de su centro:
-- UN elemento con "lado":"centro": "n" = la pregunta en limpio (máx. 12 palabras), "sabe" = lo que se sabe (1-2 frases con datos), "nosabe" = lo que no se sabe (1 frase), "fecha" (AAAA-MM-DD en que se sabrá, si la hay), "d" (2-3 frases de contexto).
-- Alrededor, 2 o 3 elementos por lado ("lado"):
-  · "sostienen": los hechos que la sostienen (datos comprobados, con "marca" y "fuente");
-  · "posturas": las posturas (quién espera o defiende qué, con "quien" y "marca":"opinión"); con neutralidad: todas las partes;
-  · "depende": de qué depende (factores, datos que se esperan);
-  · "abierto": lo que sigue abierto (lo que aún se discute o se investiga; "n" en forma de pregunta corta; si hay fecha en que se sabrá, "fecha" AAAA-MM-DD y "marca":"previsto").`
-  };
-  const formaArt = (esc, nuevo) => `Devuelve SOLO esto dentro de <json></json>:
+${F.lados.map(l => `  · "${l[0]}" (${l[1]}): ${l[3]};`).join('\n')}
+- Cada elemento que sea un hecho o una cifra lleva su "marca" (comprobado | sin confirmar | no es así | a medias) y su "fuente".`;
+  }
+  const formaArt = (F, nuevo) => `Devuelve SOLO esto dentro de <json></json>:
 {${nuevo ? '"titulo_tema":"1-4 palabras","subtitulo":"una frase que enganche, sin opinar",' : ''}
  "capa":{"titulo":"nombre corto de esta capa (2-5 palabras)","resumen":"1-2 frases",
-   "elementos":[{"id":"id corto único","lado":"${['centro'].concat(LADOS[esc].map(l => l[0])).join('|')}","n":"nombre visible (máx. 6 palabras; el centro, 12)","a":"etiqueta corta: la cifra, la fecha o quién",
+   "elementos":[{"id":"id corto único","lado":"${['centro'].concat(F.lados.map(l => l[0])).join('|')}","n":"nombre visible (máx. 6 palabras; el centro, 12)","a":"etiqueta corta: la cifra, la fecha o quién",
       "t":"titular de su ficha (máx. 8 palabras)","d":"2-3 frases","fuente":"url real o vacío","quien":"","fecha":"","marca":"${MARCAS.join('|')}","es":"","tira":["pregunta concreta para seguir"]}],
    "enlaces":[{"de":"id","a":"id","tipo":"explica|contradice|consecuencia|amplia|ejemplo","porque":"2-5 palabras"}],
    "puertas":[{"q":"pregunta concreta de este tema (máx. 12 palabras)","tipo":"amplia|profundiza|relaciona|decide","lado":"el lado donde caería"}]}}
@@ -88,15 +135,16 @@ PUERTAS PERSONALES, nunca genéricas («saber más», «contexto histórico», �
     o = o || {};
     const esc = TIPOS.includes(tema.escenario) ? tema.escenario : (LADOS[o.escenario] ? o.escenario : '');
     if (LADOS[esc]) {
+      const F = formaDe(tema.forma, esc);
       const nuevo = !(tema.capas || []).length;
       const traido = o.leido ? `\nLo que hay en el enlace (${o.leido.sitio || ''}): «${String(o.leido.titulo || '')}» ${String(o.leido.desc || '').slice(0, 300)}\n${String(o.leido.texto || '').slice(0, 2500)}` : '';
       return `${calendario()}
-Tema: «${tema.titulo || 'sin título aún'}». Escenario: ${esc} (fijo).
+Tema: «${tema.titulo || 'sin título aún'}». Escenario: ${esc}, forma «${F.nombre.toLowerCase()}» (fijos).
 ${lineaTema(tema)}${nuevo ? `Lo que ha traído la persona${o.tipo ? ' (' + o.tipo + ')' : ''}: «${q}»${traido}` : `Pregunta de la persona: «${q}»\nResponde añadiendo UNA capa nueva que conteste a esa pregunta, con piezas que caen en sus lados.`}
-${ARTICULA[esc]}
+${articulaTxt(F)}
 ${perfilTxt(o.perfil)}
 ${REGLAS}
-${formaArt(esc, nuevo)}`;
+${formaArt(F, nuevo)}`;
     }
     return `${calendario()}
 Tema: «${tema.titulo || 'sin título aún'}». ${esc ? 'Escenario: ' + esc + ' (fijo; responde con elementos de este escenario).' : 'Es la primera pregunta: elige el escenario que mejor deja VER el tema.'}
@@ -117,7 +165,7 @@ ${forma(esc)}`;
     // en el campo, x/y son posiciones (0-100) y se guardan como px/py para no confundirlas con el año
     if (esc === 'campo') els = (c.elementos || []).filter(e => e && e.n && e.id).map((e, i) => ({ ...e, id: String(e.id).replace(/[^\w-]/g, '').slice(0, 40) || 'j' + i, tipo: 'jugador', px: num(e.x) ? lim(e.x) : null, py: num(e.y) ? lim(e.y) : null, x: undefined, y: null, rol: ['titular', 'suplente', 'propuesta', 'baja'].includes(e.rol) ? e.rol : 'titular' }));
     if (esc === 'campo') { const cuenta = {}; els.forEach(e => { if (e.dorsal != null && e.dorsal !== '') cuenta[e.dorsal] = (cuenta[e.dorsal] || 0) + 1; }); els.forEach(e => { if (cuenta[e.dorsal] > 1) e.dorsal = ''; }); } // dorsal repetido = uno está mal: mejor ninguno
-    if (LADOS[esc]) { const ok = new Set(['centro'].concat(LADOS[esc].map(l => l[0]))); els = els.filter(e => ok.has(e.lado)).map(e => Object.assign(e, { marca: MARCAS.includes(e.marca) ? e.marca : '' })); let c = 0; els = els.filter(e => e.lado !== 'centro' || !c++); }
+    if (LADOS[esc]) { const ok = new Set(['centro'].concat(...Object.values(FORMAS).filter(F => F.esc === esc).map(F => F.lados.map(l => l[0])))); els = els.filter(e => ok.has(e.lado)).map(e => Object.assign(e, { marca: MARCAS.includes(e.marca) ? e.marca : '' })); let c = 0; els = els.filter(e => e.lado !== 'centro' || !c++); }
     if (esc === 'museo') { const salas = new Set(els.filter(e => e.tipo === 'sala').map(e => e.id)); els = els.filter(e => e.tipo === 'sala' || (e.tipo === 'pieza' && (salas.has(e.sala) || e.sala))); }
     const enl = (c.enlaces || c.rutas || []).filter(r => r && r.de && r.a).map(r => ({ de: String(r.de), a: String(r.a), tipo: r.tipo || '', porque: r.porque || '' }));
     return { id: Math.random().toString(36).slice(2, 8), q, escenario: esc, titulo: c.titulo || q, resumen: c.resumen || '', tiempo: c.tiempo || 'ninguno', elementos: els, rutas: enl, puertas: (c.puertas || []).filter(p => p && p.q).slice(0, 4), titulo_tema: o.titulo_tema || '', subtitulo: o.subtitulo || '', ambiente: ['mundo', 'ciudad', 'estadio', 'cielo', 'cine', 'galeria', 'archivo', 'ciencia'].includes(o.ambiente) ? o.ambiente : '' };
@@ -138,6 +186,6 @@ ${JSON.stringify(limpio)}`;
     try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.ambiente = capa.ambiente; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
     catch (e) { capa.verificacion = { error: 'sin comprobar' }; return capa; }
   }
-  const api = { SISTEMA, TIPOS, LADOS, MARCAS, MODELO, perfilTxt, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };
+  const api = { SISTEMA, TIPOS, LADOS, FORMAS, formaDe, reconoceForma, MARCAS, MODELO, perfilTxt, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.andalsoEscenario = api;
 })(typeof window !== 'undefined' ? window : globalThis);

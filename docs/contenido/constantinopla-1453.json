@@ -92,7 +92,7 @@
       "id": "giustiniani",
       "papel": "provoco",
       "titulo": "Cae herido Giustiniani",
-      "texto": "El genovés Giovanni Giustiniani, que mandaba la defensa de las murallas de tierra, cayó gravemente herido en el asalto final. El veneciano Barbaro escribió que huyó de su puesto, pero otras fuentes lo discuten.",
+      "texto": "El genovés Giovanni Giustiniani, uno de los jefes de la defensa, cayó gravemente herido en el asalto final. El veneciano Barbaro escribió que huyó de su puesto, pero otras fuentes lo discuten.",
       "fecha": "29-05-1453",
       "estado": "en disputa",
       "fuentes": [
@@ -189,7 +189,7 @@
   "relaciones": [
     { "de": "sultan", "a": "canones", "tipo": "explica", "porque": "Mehmed encargó a Urbano cañones capaces de tumbar las murallas." },
     { "de": "canones", "a": "murallas", "tipo": "contradice", "porque": "Unas murallas que llevaban mil años sin romperse se enfrentaron por primera vez a artillería pesada." },
-    { "de": "barcos", "a": "cifras", "tipo": "amplia", "porque": "Con la flota dentro del Cuerno de Oro, unos defensores ya muy inferiores en número quedaron rodeados también por el agua." },
+    { "de": "barcos", "a": "cifras", "tipo": "amplia", "porque": "Con la flota dentro del Cuerno de Oro, unos defensores ya muy inferiores en número tenían al enemigo también dentro del puerto." },
     { "de": "giustiniani", "a": "kerkoporta", "tipo": "contradice", "porque": "Son dos maneras de contar cómo se rompió la defensa el último día." },
     { "de": "barbaro", "a": "giustiniani", "tipo": "contradice", "porque": "Barbaro dice que Giustiniani huyó; otras fuentes lo niegan." },
     { "de": "barbaro", "a": "emperador", "tipo": "amplia", "porque": "Barbaro es quien cuenta que Constantino se ahorcó, una de las versiones de su muerte." },
