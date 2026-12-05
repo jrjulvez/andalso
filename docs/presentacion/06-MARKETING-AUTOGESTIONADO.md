@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 10:16 UTC). Hecho: lo que hay hoy (comprobado), las reglas, el coste real de cada canal, los ocho mecanismos y el anexo de pruebas. Falta: lo que no haríamos, el plan de 90 días, lo que hay que construir, el coste total, el resumen en una página y las fuentes completas.
+Estado: en curso (05-12, 10:29 UTC). Hecho: lo que hay hoy (comprobado), las reglas, el coste real de cada canal, los ocho mecanismos, lo que no haríamos, el plan de 90 días, el anexo de pruebas y las fuentes citadas hasta aquí. Falta: lo que hay que construir, el coste total y el resumen en una página.
 
 # Marketing y publicidad que funcionan solos y gratis
 
@@ -298,13 +298,104 @@ Todo lo demás (la noticia del día, las separaciones, las clases) queda fuera d
 
 ## 4. Lo que no haríamos
 
-*(En redacción.)*
+Nada de esto es gratis de verdad: cuesta dinero, cuesta marca o cuesta la confianza de la gente, que es lo único que and also no puede comprar. Cada pieza pasa por `marca/REVISION.md` antes de salir.
+
+| Lo que no haríamos | Por qué |
+|---|---|
+| Comprar seguidores, «me gusta» o reseñas; usar bots que siguen, comentan o responden | Línea roja de la marca. Además, ensucia los números con los que decidimos. |
+| Publicidad de pago, creadores pagados, acuerdos de afiliación | Hay 0 € aprobados. Las propuestas de pago siguen en `comunidad/PUBLICIDAD.md`, para que decidan el fundador y finanzas. |
+| «Comparte y gana»: premios por invitar, preguntas de más por compartir, funciones que se desbloquean compartiendo | Patrón oscuro, y frase vetada en `marca/VOZ.md`. Convierte a la gente en anuncio sin que lo haya decidido. |
+| Rachas, avisos que culpan, cuentas atrás, «quedan 3 plazas», urgencias falsas | Patrones oscuros. La escasez real (el cupo del día) se dice tal cual y nunca se usa para vender. |
+| Compartir en nombre de la persona, casillas marcadas de antemano, publicar por defecto | Patrón oscuro. Publicar es siempre un gesto expreso, con vista previa. |
+| Copiar titulares, entradillas o fotos de los medios; montar un agregador de noticias | Derechos de los editores de prensa (art. 129 bis LPI). Enlazar sí, copiar no. |
+| Posicionar por «noticias de hoy» o «última hora», o generar páginas en masa para los buscadores | Política de spam de Google (*scaled content abuse*), y una batalla perdida contra los medios. |
+| Publicar algo automático que no pase el control | Un error con nuestro nombre cuesta más que un día de silencio. |
+| Clasificaciones de bulos, de medios o de políticos; «quién miente más» | Neutralidad: and also no opina, enseña a mirar. |
+| Publicar mensajes reenviados, capturas de chats o nombres de personas privadas | Privacidad, y línea roja de la marca. |
+| Píxeles publicitarios, cookies de seguimiento, segmentar por ideología, listas compradas | Lo prohíbe nuestra propia `privacidad.html`, y segmentar por ideología rompe la neutralidad. |
+| Pasarelas no oficiales de WhatsApp para canales o envíos masivos | Van contra las condiciones de WhatsApp: cierran el número y la marca queda como spam. |
+| Correos en frío masivos, o mensajes automáticos a profesores, periodistas o grupos | LSSI (art. 21) y marca. Cada contacto lo hace el fundador en persona. |
+| «Hecho con IA» como gancho; «verificado»; «la verdad» | Voz de la marca. La IA se dice cuando toca (art. 50 del Reglamento de IA), sin presumir de ella. |
+| Automatizar X | Cobra por publicación (0,20 USD con enlace) y además castiga los enlaces. Si el fundador quiere, a mano y sin obligación. |
+| Contestar polémicas o entrar en debates de actualidad desde las cuentas | Neutralidad y cero mantenimiento: los canales automáticos no tienen comentarios. |
+| Usar sucesos con víctimas, o con menores, como gancho | Marca y respeto. |
+| Abrir la IA a quien recibe un enlace (`cfg.receptor`) para engancharle | Cada visita gastaría IA, y el cupo es para quien construye. |
 
 ---
 
 ## 5. El plan de los primeros 90 días
 
-*(En redacción.)*
+El día 0 es el día en que el fundador hace las gestiones de una sola vez. Si fuera la semana que viene, el día 1 caería hacia el 8-12-2026; las fechas de abajo son orientativas. Los números de cada paso remiten a la lista de construcción de la sección 6.
+
+### Día 0. Lo que hace el fundador, una sola vez (unas 3 horas)
+
+| Qué | Tiempo | Para |
+|---|---|---|
+| Decidir el nombre (documento 04b) antes de abrir cuentas, o abrirlas como and also: el nombre en Bluesky y en Telegram se puede cambiar después | — | Que las cuentas no nazcan con un nombre que va a cambiar |
+| Crear el canal de Telegram (público, sin grupo de debate y sin reacciones) y un bot con `@BotFather`, y hacer administrador al bot | 15 min | M3 |
+| Crear la cuenta de Bluesky, poner el dominio como nombre (un registro DNS `_atproto`) y crear una contraseña de aplicación | 15 min | M3 |
+| Guardar el token del bot y la contraseña de aplicación como secretos del Worker en Cloudflare; nunca en el chat ni en el repositorio | 10 min | M3 |
+| Dar de alta el dominio en Google Search Console y en Bing Webmaster Tools (verificación por DNS) y mandar el sitemap; los pasos están en `comunidad/SEO.md` | 30 min | M6 y medir |
+| Abrir las cuentas de desarrollador de Edge y Firefox, que son gratis; la de Chrome, solo si finanzas aprueba los 5 USD | 30 min | M7 |
+| Dar el visto bueno al dominio legible de las páginas públicas (lo configura tecnología) | 5 min | M1 |
+| Pedir a finanzas que deje decidido el plan B (5 USD al mes, solo si se pasa el umbral) | 5 min | Capacidad |
+| Escribir a dos profesores para el piloto | 30 min | M5 |
+
+### Días 1 a 14 (hacia el 8 al 21 de diciembre): medir, y la noticia del día en seco
+- Se construyen la medición (1) y la difusión de la noticia del día (3).
+- La difusión corre 7 días en seco, en un canal privado de prueba.
+- El día 8, si ha pasado el control al menos 4 de 7 días y no hay nada raro, se abre al público: Telegram, Bluesky, RSS y `/hoy`.
+- Tras el 15 de diciembre acaban las separaciones sin cuenta, como ya está decidido.
+
+### Días 15 a 30 (22 de diciembre a 6 de enero): lo que se construye sale con su enlace
+- Publicar las representaciones y el tema, «Sigue tú», los carteles y el dominio legible (2).
+- La extensión, a Edge y Firefox (parte de 7). Las revisiones de las tiendas tardan, así que conviene mandarla pronto.
+- Las dos primeras guías (M6).
+
+### Días 31 a 60 (7 de enero a 5 de febrero): WhatsApp, exámenes y clase
+- La nota de lanzamiento (M8), la segunda semana de enero, cuando ya hay ejemplos publicados que enseñar.
+- «Esto, separado» (4).
+- «Ponte a prueba» (5), a tiempo de los exámenes de enero.
+- Tema de clase (6), para empezar el piloto con el segundo cuatrimestre, a primeros de febrero.
+
+### Días 61 a 90 (6 de febrero a 7 de marzo): buscadores y revisión
+- Las guías 3 a 6, el sitemap de los temas públicos, los datos estructurados e incrustar (7).
+- Instagram y Threads, solo si la noticia del día pasa el control 8 de cada 10 días durante un mes.
+- Decidir el correo semanal con los números de RSS y Telegram.
+- Día 90: informe en `comunidad/INFORME-<fecha>.md`, con los números de abajo y lo que se deja de hacer.
+
+### Qué se mide, sin herramientas de pago y sin seguir a nadie
+
+Todo son contadores sumados por día en el intermediario (`/stats`), que lee el cuadro de mando (`comunidad/cuadro/index.html`). Sin cookies ni píxeles: `?de=` dice el canal, nunca la persona.
+
+| Qué | Cómo | Eventos o fuente |
+|---|---|---|
+| Lo que se publica y lo que se ve | Contadores del intermediario | `publicada` (por tipo); `vista_publica` (sin robots); `previa_wa` y `previa_tg` (las vistas previas que piden WhatsApp y Telegram cuando alguien pega el enlace en un chat) |
+| Lo que trae gente | `?de=` en cada enlace | `enlace_abierto` y `receptor_crea` (ya existen); `sigue`; `alta` con su origen |
+| La noticia del día | Registro diario y APIs gratuitas | `difusion_ok` y `difusion_callada` con su motivo; suscriptores de Telegram (`getChatMemberCount`), seguidores de Bluesky (`getProfile`) y suscriptores de RSS (los lectores los dicen en cada visita: «N subscribers»), en una foto diaria |
+| Separaciones | Contadores | `desmonta` y `desmonta_cache` (ya existen); `separacion_compartida`; `separacion_vista` |
+| Pruebas | Contadores | `prueba_hecha`; `prueba_compartida` |
+| Clase | Contadores | `clase_creada`; `entrega` |
+| Buscadores | Search Console y Bing | Impresiones, clics y páginas indexadas, exportados una vez al mes |
+| Extensión | El panel de cada tienda, gratis | Instalaciones; `abre` con `de=ext` |
+| Lo que se gasta y lo que se acaba | Paneles de AWS, Tavily y Cloudflare | Créditos, búsquedas, peticiones y escrituras al día |
+
+### Qué número diría que funciona, el día 90
+
+Son umbrales nuestros, no datos de mercado; el de contagio es el mismo de `negocio/CRECIMIENTO.md`.[^crec]
+
+| Qué | Funciona si… | Si no llega… |
+|---|---|---|
+| Contagio | 1 de cada 10 piezas compartidas trae a alguien que construye (`receptor_crea` / `compartida` ≥ 0,1) | Mirar dónde se pierde: el cartel, la página o «Sigue tú» |
+| Visitas | La mitad de lo publicado tiene al menos 5 visitas de personas | El cartel no invita a abrir: se prueba otro |
+| Publicar | 1 de cada 4 personas activas publica algo en su primer mes | El botón está escondido, o el resultado no da ganas de enseñarlo |
+| Noticia del día | Pasa el control 6 de cada 10 días el día 30, y 8 de cada 10 el día 90, sin un solo error publicado | Se cambia la búsqueda del generador; el control no se relaja |
+| Canales | 300 suscriptores entre Telegram, Bluesky y RSS | Por debajo de 150 no se invierte más (ni Instagram ni correo); los canales siguen, porque no cuestan |
+| Clase | 2 profesores, 40 estudiantes, 6 de cada 10 entregan y 1 profesor llega por otro | Se rehace con esos dos profesores antes de mayo |
+| Buscadores | 50 páginas indexadas, 1.000 impresiones y 30 clics al mes | Es pronto para juzgar: se revisa a los 6 meses |
+| Gasto | 0 € adicionales | — |
+
+Y una condición previa: si la gente llega y no se queda (activación por debajo del 40 %, o vuelta a los 7 días por debajo del 30 %, según `negocio/CRECIMIENTO.md`), el marketing solo acelera la salida. Entonces se deja de empujar y se arregla el producto.
 
 ---
 
