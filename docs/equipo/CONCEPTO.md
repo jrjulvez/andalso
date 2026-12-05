@@ -54,7 +54,7 @@ Cada pieza nace a la vista, se toca, se puede relacionar con lo tuyo y se puede 
 5. Una sentencia o una decisión («qué dice la sentencia de…», «qué significa que…»).
 6. Una pregunta sobre la IA y su futuro.
 
-Cada tipo tiene que nacer y crecer bien, con su forma propia. No vale una plantilla única que sirva más o menos para todo.
+**Son solo ejemplos, la punta del iceberg: vale para todo** (el fundador, 05-12). Un cuadro, una canción, un concepto de física, un debate, una receta con historia, una frase que te ha removido… El motor no puede ser seis plantillas: tiene que articular **cualquier cosa** con la forma que le vaya. Los seis sirven para probar que lo hace bien. No es el catálogo.
 
 ## Lo que damos que un chat no da
 
@@ -88,7 +88,7 @@ El tema **escala** (crece con cada pregunta), **evoluciona** (vuelve cuando hay 
 3. ¿Las opciones para seguir son personales (España, tus temas, lo que estudias) y no genéricas?
 4. ¿Al final queda un esquema tuyo que relaciona ideas y se ve de forma espectacular, claramente mejor que preguntárselo a un chat?
 5. ¿Se ve distinto a todo lo que hay, sin parecer hecho con IA?
-6. ¿Funciona bien con los seis tipos de entrada, y no solo con uno?
+6. ¿Funciona con cualquier cosa (los seis de prueba y otros que no estaban previstos), y no solo con uno?
 7. ¿Te apetece dejarla abierta y volver a traer algo?
 
 Si una respuesta es «no», no se enseña.
