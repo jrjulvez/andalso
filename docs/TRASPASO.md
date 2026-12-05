@@ -255,4 +255,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **La principal: el motor** (`tecnologia`: `empezar`, memoria por tema, `investigar`, `relacionar.propone` y `componer` con IA, y medir con el banco). Tiene el código de la IA real; esta cuenta no.
   - **La secundaria: la app** (`disenador-web`, en `app/`, siguiendo 04-ASPECTO y la maqueta) y **su unión con las vistas** (`app/vistas/`, ya hechas) y con las piezas sin IA (`motor/vistas.js`, `componer.comprueba`, `relacionar`). Trabaja con datos grabados y con la interfaz del contrato, así que el motor se enchufa después sin tocar la app.
   - Si la principal ya había empezado la app, que lo diga aquí y esta cuenta cambia de pieza.
+- 2026-12-05 13:50 · cuenta secundaria · Lanzados dos agentes de la fase 3:
+  - `disenador-web`, con `09-app.md`: la app del núcleo en `app/`, con su capa `app/cliente.js`, que enchufa el motor real cuando exista y, mientras, usa respuestas grabadas;
+  - `paneles`, con `10-laminas.md`: `motor/laminas.js`, `motor/diario.js`, `vistas.huecos`, `app/laminas/` y los ejemplos `nucleo: 2` (euríbor, campo y días).
+  - **La principal tiene libre el motor** con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, los cambios en `separar` y `memoria`, y la ruta `/empezar` con los cupos por operación. Que no toque `app/` ni lo de arriba sin decirlo aquí.
+  - Guardado automático cada 10 minutos.
 
