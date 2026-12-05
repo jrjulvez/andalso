@@ -1,0 +1,344 @@
+{
+  "id": "ia-entender",
+  "tipo": "pregunta",
+  "entrada": "¿Puede una IA llegar a entender lo que dice?",
+  "centro": {
+    "texto": "No se sabe, y los propios investigadores están partidos casi por la mitad. Lo que sí se sabe: depende de qué llames «entender», y no existe una prueba científica aceptada que distinga entender de parecer que se entiende.",
+    "estado": "en disputa",
+    "nota": "Aquí no hay pronósticos: solo lo que han defendido investigadores con nombre y lo que han medido algunos experimentos.",
+    "fuentes": [
+      { "medio": "PNAS: M. Mitchell y D. C. Krakauer, The debate over understanding in AI's large language models (2023)", "url": "https://www.pnas.org/doi/10.1073/pnas.2215907120", "fecha": "05-12-2026" },
+      { "medio": "arXiv: J. Michael et al., What Do NLP Researchers Believe? Results of the NLP Community Metasurvey (2022)", "url": "https://arxiv.org/abs/2208.12852", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "depende-entender",
+      "papel": "depende",
+      "titulo": "Depende de qué es entender",
+      "texto": "En la encuesta más citada, se pidió a los investigadores que usaran su propia definición de «entender», y muchos comentaron que eso hacía la pregunta más difícil. No hay una definición compartida.",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "arXiv: J. Michael et al., What Do NLP Researchers Believe? (2022)", "url": "https://arxiv.org/abs/2208.12852", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "encuesta-pln",
+      "papel": "sostiene",
+      "titulo": "Investigadores, partidos en dos",
+      "texto": "En 2022 se preguntó a 480 investigadores de procesamiento del lenguaje si un modelo entrenado solo con texto podría llegar a entender el lenguaje: el 51 % dijo que sí. Con imágenes y otros datos, el acuerdo subía al 67 %.",
+      "fecha": "2022",
+      "estado": "confirmado",
+      "nota": "Una encuesta mide opiniones de especialistas, no la respuesta.",
+      "fuentes": [
+        { "medio": "arXiv: J. Michael et al., What Do NLP Researchers Believe? (2022)", "url": "https://arxiv.org/abs/2208.12852", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "dos-bandos",
+      "papel": "sostiene",
+      "titulo": "Dos bandos",
+      "texto": "Melanie Mitchell y David Krakauer describieron en 2023 en PNAS una comunidad dividida: una parte sostiene que estos modelos entienden de verdad y la otra lo niega.",
+      "fecha": "2023",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "PNAS: M. Mitchell y D. C. Krakauer, The debate over understanding in AI's large language models (2023)", "url": "https://www.pnas.org/doi/10.1073/pnas.2215907120", "fecha": "05-12-2026" },
+        { "medio": "Santa Fe Institute: Could AI ever truly understand?", "url": "https://santafe.edu/news-center/news/could-ai-ever-truly-understand", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "searle",
+      "papel": "postura",
+      "titulo": "La habitación china",
+      "texto": "En 1980 John Searle imaginó a alguien encerrado que responde en chino siguiendo un libro de reglas sin saber chino. Su conclusión: un programa solo manipula símbolos por su forma (sintaxis) y eso no basta para entender su significado (semántica).",
+      "fecha": "1980",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Stanford Encyclopedia of Philosophy: The Chinese Room Argument", "url": "https://plato.stanford.edu/entries/chinese-room/", "fecha": "05-12-2026" },
+        { "medio": "Encyclopaedia Britannica: Chinese room argument", "url": "https://www.britannica.com/topic/Chinese-room-argument", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "sistema",
+      "papel": "postura",
+      "titulo": "«Entiende el sistema»",
+      "texto": "La réplica más común a Searle: el hombre no entiende chino, pero el sistema entero (hombre, reglas y memoria) sí. Searle contestó que, aunque el hombre memorizara todo el sistema, seguiría sin entender.",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Stanford Encyclopedia of Philosophy: The Chinese Room Argument", "url": "https://plato.stanford.edu/entries/chinese-room/", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "loros",
+      "papel": "postura",
+      "titulo": "Loros estocásticos",
+      "texto": "En 2021, Emily M. Bender, Timnit Gebru, Angelina McMillan-Major y Margaret Mitchell describieron los modelos de lenguaje como sistemas que encadenan formas lingüísticas según probabilidades, sin referencia al significado. La expresión se ha usado mucho desde entonces, también como crítica.",
+      "fecha": "2021",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Stochastic parrot", "url": "https://en.wikipedia.org/wiki/Stochastic_parrot", "fecha": "05-12-2026" },
+        { "medio": "ACM FAccT '21: On the Dangers of Stochastic Parrots", "url": "https://dl.acm.org/doi/10.1145/3442188.3445922", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "lecun",
+      "papel": "postura",
+      "titulo": "LeCun: falta el mundo",
+      "texto": "Defensores de los «modelos del mundo», como Yann LeCun, sostienen que un modelo entrenado solo con texto no puede predecir nada más allá del texto, como los hechos del mundo real.",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): World model (artificial intelligence)", "url": "https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "ng",
+      "papel": "postura",
+      "titulo": "Ng: «hasta cierto punto»",
+      "texto": "Andrew Ng sostiene lo contrario: que estos modelos construyen modelos del mundo «sufficiently complex models of the world that I feel comfortable saying that, to some extent, they do understand the world».",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "arXiv: Beyond World Models: Rethinking Understanding in AI Models (2025)", "url": "https://arxiv.org/abs/2511.12239", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "othello",
+      "papel": "sostiene",
+      "titulo": "Un tablero por dentro",
+      "texto": "En 2023, Li y su equipo entrenaron un modelo solo con partidas de Othello, sin reglas ni tablero, y hallaron dentro una representación del tablero; al modificarla, el modelo cambiaba sus jugadas de forma coherente.",
+      "fecha": "2023",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "arXiv: K. Li et al., Emergent World Representations (ICLR 2023)", "url": "https://arxiv.org/abs/2210.13382", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Stochastic parrot", "url": "https://en.wikipedia.org/wiki/Stochastic_parrot", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "othello-dudas",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuánto prueba Othello?",
+      "texto": "Estudios posteriores encontraron el tablero codificado de forma aún más simple, incluso en modelos de una sola capa, y un trabajo de 2025 advierte que estas sondas no miden cuánto significado tiene esa estructura.",
+      "fecha": "2023-2025",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "arXiv: Emergent Linear Representations in World Models of Self-Supervised Sequence Models (2023)", "url": "https://arxiv.org/abs/2309.00941", "fecha": "05-12-2026" },
+        { "medio": "arXiv: Revisiting the Othello World Model Hypothesis (ICLR 2025)", "url": "https://arxiv.org/abs/2503.04421", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "falsos-positivos",
+      "papel": "sostiene",
+      "titulo": "Exámenes que engañan",
+      "texto": "Cuando a estos modelos se les ponen pruebas de comprensión pensadas para personas, a veces aciertan por correlaciones casuales del texto y no por haber entendido: falsos positivos.",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Stochastic parrot", "url": "https://en.wikipedia.org/wiki/Stochastic_parrot", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "sin-prueba",
+      "papel": "no-se-sabe",
+      "titulo": "No hay prueba aceptada",
+      "texto": "No existe una prueba científica ampliamente aceptada que distinga si un sistema entiende de verdad o solo lo parece. Por eso el debate sigue abierto.",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "arXiv: Beyond World Models: Rethinking Understanding in AI Models (2025)", "url": "https://arxiv.org/abs/2511.12239", "fecha": "05-12-2026" },
+        { "medio": "arXiv: J. Michael et al., What Do NLP Researchers Believe? (2022)", "url": "https://arxiv.org/abs/2208.12852", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "depende-entender", "a": "encuesta-pln", "tipo": "explica", "porque": "Sin definición común, cada investigador contestó a una pregunta algo distinta." },
+    { "de": "encuesta-pln", "a": "dos-bandos", "tipo": "ejemplo", "porque": "El 51 % frente al 49 % es la división en cifras." },
+    { "de": "sistema", "a": "searle", "tipo": "contradice", "porque": "Busca el entendimiento en el conjunto, no en el hombre." },
+    { "de": "loros", "a": "searle", "tipo": "amplia", "porque": "Es la misma idea, forma sin significado, aplicada a los modelos actuales." },
+    { "de": "ng", "a": "lecun", "tipo": "contradice", "porque": "Uno ve modelos del mundo donde el otro ve solo texto." },
+    { "de": "othello", "a": "loros", "tipo": "contradice", "porque": "Muestra estructura interna, no solo encadenar palabras." },
+    { "de": "othello-dudas", "a": "othello", "tipo": "contradice", "porque": "Pone en duda cuánto significa lo hallado." },
+    { "de": "falsos-positivos", "a": "sin-prueba", "tipo": "explica", "porque": "Si los exámenes se pueden aprobar sin entender, no sirven como prueba." },
+    { "de": "sin-prueba", "a": "dos-bandos", "tipo": "explica", "porque": "Sin un criterio para decidir, los dos bandos pueden seguir teniendo razón a sus ojos." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Qué diría Descartes, que estudias en Filosofía?",
+      "anade": [
+        {
+          "id": "descartes",
+          "papel": "postura",
+          "titulo": "Descartes: dos pruebas",
+          "texto": "En la quinta parte del Discurso del método (1637), Descartes dice que, aunque una máquina se pareciera a nosotros, la reconoceríamos por dos medios seguros. El primero: nunca podría usar palabras ni signos para declarar sus pensamientos a otros.",
+          "fecha": "1637",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Stanford Encyclopedia of Philosophy: The Turing Test", "url": "https://plato.stanford.edu/entries/turing-test/", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "automatas",
+          "papel": "explica",
+          "titulo": "Animales como autómatas",
+          "texto": "Con las mismas pruebas, Descartes concluyó que los animales son autómatas: los loros y las urracas tienen órganos para hablar, pero no declaran pensamientos.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Internet Encyclopedia of Philosophy: Minds, Animal", "url": "https://iep.utm.edu/animal-mind/", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Animal machine", "url": "https://en.wikipedia.org/wiki/Animal_machine", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "descartes-critica",
+          "papel": "no-se-sabe",
+          "titulo": "¿Sigue valiendo su prueba?",
+          "texto": "Críticos posteriores, como Tetzlaff y Rey (2009), sostienen que algunos animales sí combinan signos para expresar ideas. La Stanford Encyclopedia advierte que el pasaje de Descartes no es del todo claro.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Internet Encyclopedia of Philosophy: Minds, Animal", "url": "https://iep.utm.edu/animal-mind/", "fecha": "05-12-2026" },
+            { "medio": "Stanford Encyclopedia of Philosophy: The Turing Test", "url": "https://plato.stanford.edu/entries/turing-test/", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "descartes", "a": "loros", "tipo": "amplia", "porque": "Descartes ya usó a los loros: hablar no es declarar pensamientos." },
+        { "de": "descartes", "a": "searle", "tipo": "amplia", "porque": "Tres siglos antes, la misma sospecha: producir palabras no es pensar." }
+      ]
+    },
+    {
+      "texto": "¿Qué propuso Turing en 1950 y por qué no lo zanja?",
+      "anade": [
+        {
+          "id": "turing",
+          "papel": "postura",
+          "titulo": "«Can machines think?»",
+          "texto": "Su artículo de 1950 en la revista Mind empieza: «I propose to consider the question, 'Can machines think?'». Turing cambia esa pregunta, demasiado vaga, por otra: si una máquina podría hacerlo bien en un «juego de imitación».",
+          "fecha": "10-1950",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Mind (Oxford Academic): A. M. Turing, Computing Machinery and Intelligence (1950)", "url": "https://academic.oup.com/mind/article/LIX/236/433/986238", "fecha": "05-12-2026" },
+            { "medio": "Stanford Encyclopedia of Philosophy: The Turing Test", "url": "https://plato.stanford.edu/entries/turing-test/", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "imitacion",
+          "papel": "explica",
+          "titulo": "El juego de imitación",
+          "texto": "Un interrogador hace preguntas por escrito a dos jugadores ocultos y debe adivinar quién es quién. En la versión con máquina, un ordenador ocupa uno de los puestos.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Stanford Encyclopedia of Philosophy: The Turing Test", "url": "https://plato.stanford.edu/entries/turing-test/", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Computing Machinery and Intelligence", "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "turing-limite",
+          "papel": "depende",
+          "titulo": "Parecer no es entender",
+          "texto": "La prueba de Turing mide si una máquina parece humana al conversar. Para Searle eso no basta: la habitación china pasaría la prueba sin entender nada.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Stanford Encyclopedia of Philosophy: The Chinese Room Argument", "url": "https://plato.stanford.edu/entries/chinese-room/", "fecha": "05-12-2026" },
+            { "medio": "Stanford Encyclopedia of Philosophy: The Turing Test", "url": "https://plato.stanford.edu/entries/turing-test/", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "turing", "a": "depende-entender", "tipo": "explica", "porque": "Turing ya esquivó definir «pensar» porque era demasiado vago." },
+        { "de": "turing-limite", "a": "sin-prueba", "tipo": "explica", "porque": "La prueba más famosa mide conducta, no comprensión." },
+        { "de": "searle", "a": "turing", "tipo": "contradice", "porque": "La habitación china se pensó contra la idea de que conversar bien es pensar." }
+      ]
+    },
+    {
+      "texto": "Cuando una IA se inventa una cita en tus deberes, ¿es que no entiende?",
+      "anade": [
+        {
+          "id": "alucinacion",
+          "papel": "explica",
+          "titulo": "Qué es una «alucinación»",
+          "texto": "Se llama así a una respuesta de IA que presenta información falsa o engañosa como si fuera un hecho; los modelos de lenguaje pueden meter falsedades verosímiles, como citas inventadas.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Hallucination (artificial intelligence)", "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "confabulacion",
+          "papel": "voces",
+          "titulo": "¿Alucinar o confabular?",
+          "texto": "El investigador Usama Fayyad criticó el término porque personifica a los modelos y es vago; en 2023 el periodista Benj Edwards propuso «confabulación» como palabra más exacta.",
+          "fecha": "2023",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Hallucination (artificial intelligence)", "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "hecho-ficcion",
+          "papel": "postura",
+          "titulo": "Hecho y ficción",
+          "texto": "Quienes usan la idea de «loro estocástico» señalan que estos modelos a veces no distinguen hecho de ficción, y lo toman como señal de que no conectan las palabras con el mundo.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Stochastic parrot", "url": "https://en.wikipedia.org/wiki/Stochastic_parrot", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "hecho-ficcion", "a": "loros", "tipo": "ejemplo", "porque": "Es uno de los argumentos del bando escéptico." },
+        { "de": "confabulacion", "a": "depende-entender", "tipo": "amplia", "porque": "Hasta las palabras que usamos para hablar de la IA dan por hecho cosas que se discuten." }
+      ]
+    },
+    {
+      "texto": "¿Entender es lo mismo que ser consciente?",
+      "anade": [
+        {
+          "id": "chalmers",
+          "papel": "postura",
+          "titulo": "Chalmers: improbable, por ahora",
+          "texto": "El filósofo David Chalmers concluyó en 2023 que es algo improbable que los modelos de lenguaje actuales sean conscientes, y señaló obstáculos como la falta de procesamiento recurrente, de un espacio de trabajo global y de una agencia unificada.",
+          "fecha": "2023",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "arXiv: D. J. Chalmers, Could a Large Language Model be Conscious? (2023)", "url": "https://arxiv.org/abs/2303.07103", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "harnad",
+          "papel": "sostiene",
+          "titulo": "El problema del anclaje",
+          "texto": "En 1990 Stevan Harnad preguntó cómo llegan a significar algo los símbolos de una IA; su respuesta fue que necesitan estar anclados causalmente en conexiones sensoriales con el entorno.",
+          "fecha": "1990",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "D. J. Chalmers, texto sobre modelos de lenguaje y anclaje sensorial (consc.net)", "url": "https://consc.net/papers/llmthinking.pdf", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "anclaje-texto",
+          "papel": "depende",
+          "titulo": "¿El texto ya es un sentido?",
+          "texto": "Chalmers apunta que la entrada y salida de texto de un modelo podría verse como una forma de anclaje sensorial. Depende de qué cuentes como contacto con el mundo.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "D. J. Chalmers, texto sobre modelos de lenguaje y anclaje sensorial (consc.net)", "url": "https://consc.net/papers/llmthinking.pdf", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "harnad", "a": "lecun", "tipo": "amplia", "porque": "Los dos piden contacto con el mundo más allá de los símbolos." },
+        { "de": "anclaje-texto", "a": "harnad", "tipo": "contradice", "porque": "Discute que el texto no sea ya un tipo de contacto." },
+        { "de": "chalmers", "a": "depende-entender", "tipo": "amplia", "porque": "Separar entender de ser consciente es otra forma de afinar la pregunta." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-definir", "idea": "Todo depende de qué entendamos por «entender», y no hay una definición ni una prueba aceptadas.", "piezas": ["depende-entender", "sin-prueba", "turing"] },
+      { "id": "i-escepticos", "idea": "Los escépticos dicen que manipular símbolos no es entender (Searle, Bender, LeCun, Harnad).", "piezas": ["searle", "loros", "lecun", "harnad"] },
+      { "id": "i-favor", "idea": "Los partidarios ven modelos del mundo dentro de las máquinas (réplica del sistema, Ng, Othello).", "piezas": ["sistema", "ng", "othello"] },
+      { "id": "i-viejo", "idea": "Es una pregunta antigua: Descartes y Turing ya la plantearon antes de que existieran estas máquinas.", "piezas": ["descartes", "turing", "imitacion"] }
+    ],
+    "relaciones": [
+      { "de": "i-definir", "a": "i-escepticos", "tipo": "explica", "porque": "Sin definición común, cada bando mide con su vara." },
+      { "de": "i-favor", "a": "i-escepticos", "tipo": "contradice", "porque": "Son las dos respuestas enfrentadas." },
+      { "de": "i-viejo", "a": "i-definir", "tipo": "amplia", "porque": "La dificultad de definir pensar o entender viene de lejos." }
+    ]
+  },
+  "visualizacion": "Constelación de posturas entre dos polos, «solo forma» y «entiende», con los experimentos colocados como pesos a un lado u otro, porque es un debate vivo y lo que interesa es ver quién está dónde y con qué pruebas."
+}
