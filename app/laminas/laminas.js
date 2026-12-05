@@ -40,8 +40,22 @@ const aMin = h => { const m = /^(\d{1,2})[:.h](\d{2})/.exec(String(h || '').trim
 const franjaDe = h => { const x = String(h || '').trim().toLowerCase(); if (FRANJAS.includes(x)) return x; const m = aMin(x); if (m === null) return ''; return m < 14 * 60 ? 'mañana' : m < 20 * 60 ? 'tarde' : 'noche'; };
 const ordenHora = h => { const m = aMin(h); if (m !== null) return m; return { 'mañana': 600, tarde: 960, noche: 1260 }[String(h || '').trim().toLowerCase()] || 1500; };
 const vacio = s => !s.pieza && !s.hecho && !String(s.texto || '').trim();
-const NOMBRE = { campo: 'el campo', dias: 'los días', mapa: 'el mapa' };
-const ESTADO_TXT = { ok: 'Se sostiene: lo dicen sus hechos, con fecha y fuente.', aviso: 'Se sostiene, con un aviso.', 'sin comprobar': 'Sin comprobar: nada reciente en tu proyecto lo respalda.', problema: 'No cuadra con lo que se sabe.', tuyo: 'Tuyo: no se comprueba.', vacio: 'Vacío.' };
+const NOMBRE = { campo: 'el campo', dias: 'los días', mapa: 'el itinerario' };
+const ESTADO_TXT = { ok: 'Se sostiene: lo dicen sus hechos, con fecha y fuente.', aviso: 'Se sostiene, con un aviso.', 'sin comprobar': 'Sin comprobar: lo que se sabe hay que volver a mirarlo.', problema: 'No cuadra con lo que se sabe.', tuyo: 'Es cosa tuya: no se comprueba.', vacio: 'Vacío.' };
+// una fecha de un hecho, como se dice: «29 jun 2026», «jun 2026» o «2027»; nunca el formato de máquina
+const fFecha = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(f || '')); if (!m) return ''; if (m[3]) return `${+m[3]} ${MES[+m[2] - 1]} ${m[1]}`; if (m[2]) return `${MES[+m[2] - 1]} ${m[1]}`; return m[1]; };
+// el estado de un hecho, con el nombre que se enseña: «una fuente» es un estado, no un recuento (revisión de la fase 3, arreglo 3)
+const estadoVer = h => { const e = String(h && h.estado || ''), n = lista(h && h.fuentes).length; if (e === 'una fuente' || (e === 'fuentes menores' && n < 2)) return 'sin confirmar'; return e; };
+const coma = (v, d) => (+v).toFixed(d).replace('.', ',');
+// distancia en línea recta entre dos lugares (haversine), dicha en metros o kilómetros con coma
+const distancia = (a, b) => { const R = 6371e3, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const fDist = m => (m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)}\u00a0m` : `${coma(m / 1000, m < 10000 ? 1 : 0)}\u00a0km`);
+// el dorsal clásico de cada puesto (en un dibujo con dos centrales o dos medios, el de la derecha lleva el primero)
+const DORSAL = { POR: [1], LD: [2], LI: [3], DFC: [4, 5], MC: [8, 6], MCD: [6], ED: [7], DC: [9], MP: [10], MCO: [10], EI: [11] };
+// la línea de uso se dice una vez: hasta el primer gesto en este navegador (y nunca falla si no hay almacenamiento)
+const USO = 'aa_laminas_uso';
+const usoVisto = () => { try { return raiz.localStorage.getItem(USO) === '1'; } catch (e) { return false; } };
+const usoHecho = () => { try { raiz.localStorage.setItem(USO, '1'); } catch (e) { } };
 
 // lo corto que va debajo de cada pieza: el primer aviso o problema, dicho en pocas palabras
 function nota(s) {
@@ -64,7 +78,7 @@ const sig = t => `<span class="al-sig${t === 'problema' ? '' : t === 'sin compro
 class Lamina {
   constructor(cont, forma, datos, cb) {
     this.cont = cont; this.forma = forma; this.cb = cb || {};
-    this.pila = []; this.mano = null; this.ficha = null; this.arr = null; this.traga = 0; this.pistaT = 0;
+    this.pila = []; this.mano = null; this.ficha = null; this.arr = null; this.traga = 0; this.pistaT = 0; this.uso = !usoVisto();
     this.el = doc.createElement('div');
     this.el.className = 'al al-' + forma;
     this.el.setAttribute('role', 'region');
@@ -83,7 +97,8 @@ class Lamina {
     escucha(raiz, 'pointermove', e => this.mueve(e), { passive: false });
     escucha(raiz, 'pointerup', e => this.sube(e));
     escucha(raiz, 'pointercancel', () => this.cancela());
-    escucha(raiz, 'resize', () => { if (this.forma === 'mapa') this.ajustaMapa(); });
+    // los días se pintan como semana o como agenda según el ancho: al cruzar el umbral, se vuelven a pintar
+    escucha(raiz, 'resize', () => { if (this.forma === 'dias' && this.esMovil !== undefined && this.esMovil !== this.movil()) this.render(); });
     this.render();
     const yo = this;
     this.handle = {
@@ -155,6 +170,7 @@ class Lamina {
     }
     this.lam = this.calcula() || this.lam;
     if (!deshaciendo) this.pila.push({ ops: inv.filter(Boolean), dice });
+    if (this.uso) { this.uso = false; usoHecho(); } // tras el primer gesto, la línea de uso ya no hace falta
     this.render();
     // la app guarda y, si quiere, devuelve la lámina comprobada con actualiza()
     for (const op of ops) {
@@ -174,6 +190,7 @@ class Lamina {
     if (!this.obra || !this.lam) { this.el.innerHTML = `<header class="al-cab"><p class="al-k"><b>Lámina</b> · ${esc(NOMBRE[this.forma])}</p><h2 class="al-tit">Sin lámina</h2><p class="al-sub">No hay obra que pintar${motor() ? '' : ' (falta motor/laminas.js)'}.</p></header>`; return; }
     const L = this.lam, f = this.forma;
     this.el.classList.toggle('mano', !!this.mano);
+    this.esMovil = this.movil();
     const fondo = f === 'campo' ? this.campo() : f === 'dias' ? this.dias() : this.mapa();
     this.el.innerHTML = `${this.cabecera()}
       <div class="al-cuerpo">
@@ -188,46 +205,33 @@ class Lamina {
     if (enfocado) { const e = this.el.querySelector(`[data-s="${CSS.escape(enfocado)}"],[data-z="${CSS.escape(enfocado)}"]`); if (e) e.focus({ preventScroll: true }); }
     if (this.pistaTxt) this.pista(this.pistaTxt, this.pistaDeshacer, true);
     this.el.dataset.sitios = L.sitios.length;
-    if (f === 'mapa') this.ajustaMapa();
-  }
-  /* que ningún nombre del mapa se salga: si no cabe a la derecha va a la izquierda; si tampoco, se parte en dos líneas */
-  ajustaMapa() {
-    const fr = this.el.querySelector('.al-mapa-f'); if (!fr) return;
-    const R = fr.getBoundingClientRect(); if (!R.width) return;
-    fr.querySelectorAll('.al-mp').forEach(b => {
-      b.classList.remove('izq', 'parte'); b.querySelector('.al-n').style.maxWidth = '';
-      if (b.getBoundingClientRect().right <= R.right - 2) return;
-      b.classList.add('izq');
-      if (b.getBoundingClientRect().left >= R.left + 2) return;
-      b.classList.remove('izq'); b.classList.add('parte');
-      const n = b.querySelector('.al-n'); n.style.maxWidth = Math.max(80, R.right - n.getBoundingClientRect().left - 4) + 'px';
-    });
   }
   cabecera() {
     const L = this.lam, c = L.cuenta, f = this.forma, fo = L.fondo || {};
-    const kick = f === 'campo' ? [fo.equipo, fo.temporada, fo.dibujo].filter(Boolean).join(' · ') : f === 'dias' ? (fo.desde && fo.hasta ? `del ${fDia(fo.desde)} al ${fDia(fo.hasta)} · ${L.dias.length} días` : '') : `${L.sitios.length} sitios`;
+    const conSitio = f === 'mapa' ? L.sitios.filter(s => s.estado !== 'vacio').length : 0;
+    const kick = f === 'campo' ? [fo.equipo, fo.temporada, fo.dibujo].filter(Boolean).join(' · ') : f === 'dias' ? (fo.desde && fo.hasta ? `del ${fDia(fo.desde)} al ${fDia(fo.hasta)} · ${L.dias.length} días` : '') : `${conSitio} ${conSitio === 1 ? 'sitio' : 'sitios'}, por días`;
+    // la cabecera da datos, no explica el diseño (revisión de la fase 3, arreglo 2 y apartado C)
     const p = [];
     if (f === 'campo') { const puestos = L.sitios.filter(s => s.puesto).length; p.push(puestos ? `<b>${c.llenos}</b> de ${puestos} puestos` : `<b>${c.llenos}</b> en el campo`); }
     else p.push(`<b>${c.llenos}</b> ${c.llenos === 1 ? 'cosa' : 'cosas'}${f === 'dias' ? ` en ${L.dias.length} días` : ''}`);
-    if (c.tuyos) p.push(`${c.tuyos} ${c.tuyos === 1 ? 'tuya' : 'tuyas'}, en verde`);
     if (c.problemas) p.push(`<b>${c.problemas}</b> ${c.problemas === 1 ? 'no cuadra' : 'no cuadran'}`);
     const av = L.comprobacion.avisos.filter(a => a.tipo !== 'sin comprobar').length;
     if (av) p.push(`${av} ${av === 1 ? 'aviso' : 'avisos'}`);
     if (c.sinComprobar) p.push(`${c.sinComprobar} sin comprobar`);
     const mirado = L.sitios.filter(s => s.comprobado && s.estado !== 'tuyo').map(s => s.comprobado).sort()[0];
-    if (mirado) p.push(`lo del mundo, mirado el ${fDiaA(mirado)}`);
-    const como = f === 'campo' ? (this.movil() ? 'Toca una pieza y toca un puesto, o arrástrala; arrastra a un jugador para moverlo' : 'Arrastra una pieza a un puesto, o tócala y toca el puesto; arrastra a un jugador para moverlo')
-      : f === 'dias' ? (this.movil() ? 'Toca una pieza y toca el día y la franja, o arrástrala; mantén y arrastra lo puesto para cambiarlo de día' : 'Arrastra cada pieza a su día y su franja, o tócala y toca el día; arrastra lo puesto para cambiarlo de día')
-      : 'Toca una pieza para ponerla en el mapa; su sitio es el de sus hechos';
+    if (mirado) p.push(`comprobado el ${fDiaA(mirado)}`);
+    // cómo se usa: una línea, solo hasta el primer gesto
+    const uso = !this.uso ? '' : f === 'campo' ? (this.movil() ? 'Toca un nombre y después su puesto.' : 'Arrastra un nombre a su puesto.')
+      : f === 'dias' ? (this.movil() ? 'Toca una pieza y después su día.' : 'Arrastra cada pieza a su día.') : 'Toca una pieza para añadirla al itinerario.';
     const pide = { campo: 'Comprueba a los once', dias: 'Comprueba el plan', mapa: 'Comprueba los sitios' }[f];
     return `<header class="al-cab">
       <p class="al-k"><b>Lámina</b> · ${esc(NOMBRE[f])}${kick ? ' · ' + esc(kick) : ''}</p>
       <h2 class="al-tit">${esc(this.obra.titular || L.obra.titular || 'Tu lámina')}</h2>
       <div class="al-herr">
         <button type="button" data-acc="deshacer" ${this.pila.length ? '' : 'hidden'}>Deshacer</button>
-        <button type="button" class="al-pide" data-acc="comprobar">${pide}<small>con búsqueda · se te pregunta antes</small></button>
+        <button type="button" class="al-pide" data-acc="comprobar">${pide}<small>gasta 1 pregunta · antes se confirma</small></button>
       </div>
-      <p class="al-sub">${p.join(' · ')}.<br>${como}. Sin IA: la guarda mira tus hechos.</p>
+      <p class="al-sub">${p.join(' · ')}</p>${uso ? `<p class="al-uso">${uso}</p>` : ''}
     </header>`;
   }
   guarda() {
@@ -239,29 +243,30 @@ class Lamina {
     const sc = items.filter(x => x.cl === 'sin comprobar');
     if (sc.length > 3) {
       const nom = sc.map(x => { const st = this.sitio(x.sitio); return st ? st.nombre : ''; }).filter(Boolean);
-      items.splice(0, items.length, ...items.filter(x => x.cl !== 'sin comprobar'), { cl: 'sin comprobar', sitio: sc[0].sitio, texto: `${sc.length} cosas que no están en tus hechos: ${nom.slice(0, 3).map(x => '«' + x + '»').join(', ')} y ${nom.length - 3} más. Compruébalas o márcalas como tuyas.`, donde: '' });
+      items.splice(0, items.length, ...items.filter(x => x.cl !== 'sin comprobar'), { cl: 'sin comprobar', sitio: sc[0].sitio, texto: `De ${sc.length} cosas no tienes ningún hecho: ${nom.slice(0, 3).map(x => '«' + x + '»').join(', ')} y ${nom.length - 3} más. Compruébalas, o márcalas como cosa tuya.`, donde: '' });
     }
-    const n = items.length;
-    return `<section class="al-guarda" aria-label="Lo que dice la guarda">
-      <h3>Lo que no cuadra <span>${C.problemas.length ? C.problemas.length + ' · ' : ''}${vistos.size} ${vistos.size === 1 ? 'aviso' : 'avisos'}</span></h3>
+    const n = items.length, np = C.problemas.length;
+    return `<section class="al-guarda" aria-label="Lo que no cuadra">
+      <h3>Lo que no cuadra <span>${np ? `${np} ${np === 1 ? 'choque' : 'choques'} · ` : ''}${vistos.size} ${vistos.size === 1 ? 'aviso' : 'avisos'}</span></h3>
       ${n ? `<ul>${items.map(x => `<li><button type="button" data-foco="${esc(x.sitio)}">${sig(x.cl)}<span class="t">${esc(x.texto)}</span><span class="d">${esc(x.cl === 'problema' ? 'no cuadra' : x.cl)}${x.donde ? ' · ' + esc(x.donde) : ''}</span></button></li>`).join('')}</ul>`
         : '<p class="vacia">Nada que no cuadre con tus hechos.</p>'}
-      <p class="pie">${sig('problema')} no cuadra · ${sig('aviso')} aviso · ${sig('sin comprobar')} sin comprobar · lo tuyo, en verde, no se comprueba</p>
     </section>`;
   }
   bandeja() {
     const L = this.lam, f = this.forma;
     const bs = L.bandeja;
-    const tipo = { 'persona publica': 'persona pública', lugar: 'lugar', obra: 'obra', evento: 'evento', concepto: 'concepto', organismo: 'organismo', equipo: 'equipo' };
     const mano = this.mano && this.mano.pieza;
+    const donde = f === 'mapa' ? 'en el itinerario' : 'en el plan';
+    // una lista con filetes: el nombre y, a la derecha, lo que hay de ella (revisión de la fase 3, parte B, punto 4)
+    const meta = b => `${b.hechos} ${b.hechos === 1 ? 'hecho' : 'hechos'}${b.puesta ? ' · ' + (b.puesta === 1 ? donde : `${b.puesta} veces ${donde}`) : ''}${b.origen === 'tuyo' ? ' · tuya' : ''}`;
     return `<section class="al-bandeja" data-quita="1" aria-label="Piezas">
-      <h3>Piezas <span>${bs.length ? `${bs.length} · arrástralas o tócalas` : 'suelta aquí para quitar'}</span></h3>
-      ${bs.length ? `<ul>${bs.map(b => `<li><button type="button" class="al-z${mano === b.id ? ' mano' : ''}${b.puesta ? ' puesta' : ''}" data-z="${esc(b.id)}" aria-pressed="${mano === b.id}"><span class="al-zn">${esc(b.nombre)}</span><span class="al-zm">${esc(tipo[b.tipo] || b.tipo || '')} · ${b.hechos} ${b.hechos === 1 ? 'hecho' : 'hechos'}${b.puesta ? ` · puesta ${b.puesta === 1 ? 'una vez' : b.puesta + ' veces'}` : ''}${b.origen === 'tuyo' ? ' · tuya' : ''}</span></button></li>`).join('')}</ul>`
-        : `<p class="vacia">${f === 'campo' ? 'Ningún jugador del proyecto queda fuera del campo. Escribe otro nombre: quedará sin comprobar hasta que lo compruebes.' : 'No quedan piezas del proyecto. Escribe lo tuyo.'}</p>`}
+      <h3>Piezas <span>${bs.length ? bs.length : ''}</span><span class="al-suelta">suelta aquí para quitar</span></h3>
+      ${bs.length ? `<ul>${bs.map(b => `<li><button type="button" class="al-z${mano === b.id ? ' mano' : ''}${b.puesta ? ' puesta' : ''}" data-z="${esc(b.id)}" aria-pressed="${mano === b.id}"><span class="al-zn">${esc(b.nombre)}</span><span class="al-zm">${esc(meta(b))}</span></button></li>`).join('')}</ul>`
+        : `<p class="vacia">${f === 'campo' ? 'No quedan jugadores del proyecto fuera del campo. Escribe otro nombre y compruébalo.' : 'No quedan piezas del proyecto. Escribe lo tuyo.'}</p>`}
       <form class="al-escribe" autocomplete="off">
         <input type="text" name="t" maxlength="60" placeholder="${f === 'campo' ? 'Escribe un nombre…' : 'Escribe lo tuyo…'}" aria-label="Escribe una pieza">
         <button type="submit">Ponla</button>
-        <label><input type="checkbox" name="tuyo" ${f === 'campo' ? '' : 'checked'}> es tuya: no habla del mundo y no se comprueba</label>
+        <label><input type="checkbox" name="tuyo" ${f === 'campo' ? '' : 'checked'}> ${f === 'campo' ? 'Es cosa mía, no un jugador (no se comprueba)' : 'Es cosa mía (no se comprueba)'}</label>
       </form>
     </section>`;
   }
