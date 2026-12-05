@@ -1,4 +1,4 @@
-Estado: terminado (05-12, tecnología). Las pruebas pasan sin red: `worker_local`, `worker_motor` (también sobre el paquete de wrangler) y las nueve del motor. Falta lo que no es código: que el fundador pida la cuota a AWS (§ 3.3) y publicar con el PR final.
+Estado: terminado, con la segunda vuelta (12b) incluida (05-12, tecnología). Las pruebas pasan sin red: `worker_local`, `worker_motor` (también sobre el paquete de wrangler) y las catorce del motor, con `fijas` y `entidades`. Falta lo que no es código: que el fundador pida la cuota a AWS (§ 3.3) y publicar con el PR final.
 
 # 12 · El motor en el intermediario
 
@@ -78,6 +78,17 @@ Una separación con Haiku hace de 1 a 3 llamadas en unos 17 s; con dos a la vez 
 - desde esta sesión no se llega a la documentación de AWS ni a la de Cloudflare, porque la red de la sesión no lo permite. Lo de arriba sale de búsquedas, con sus enlaces.
 
 A partir de ahora, el parte de salud (`/salud`) enseña los fallos de Bedrock por código: si salen 429, es la cuota; si salen 503, es la capacidad de AWS.
+
+**Medido el 05-12 a las 16:19 (hora de Madrid), en la consola del fundador, en CloudShell, en eu-west-1.** La cuenta tiene:
+
+| Cuota de inferencia entre regiones | Haiku 4.5 | Sonnet 4.6 |
+|---|---|---|
+| Peticiones por minuto | **10** | **10** |
+| Tokens por minuto | 5.000.000 | 6.000.000 |
+
+El cuello de botella son **las peticiones por minuto**, no los tokens. Con 10 al minuto y de 1 a 3 llamadas en unos 17 s por operación, dos operaciones a la vez ya se acercan al tope, y con los reintentos lo pasan. Eso explica los 15 fallos del banco.
+
+Se piden solo dos subidas: Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto. Los tokens no hace falta subirlos. Mientras AWS no conteste, la cola de 2 operaciones a la vez es la que cabe.
 
 ### 3.2 Lo que hace ahora el intermediario
 
@@ -260,5 +271,74 @@ Nada bloquea; son avisos.
 - **Con un acierto de caché, la memoria puede arbitrar.** Son como mucho 2 llamadas baratas. El servidor las deja pasar sin cupo y con un tope.
 - **«Ya lo sabía» cuenta como acierto.** Cuando `investigar` contesta con lo que ya tiene el proyecto, no llama a la IA, y el parte lo cuenta como acierto de caché.
 - **Las búsquedas.** El motor pide la herramienta `web_search_20260209` con 2 búsquedas. El servidor la pasa a Tavily en dominios fiables, con un máximo de 3 búsquedas para las cuentas.
-- **`o.lee`, como mucho 4 lecturas por operación,** y cada una son 2 peticiones externas. Si la comprobación de cifras del 11b llega a leer más de tres fuentes por operación, hay que subir `MAX_LECTURAS_OP`, con cuidado de no pasar de 45 peticiones externas.
+- **`o.lee`, como mucho 7 lecturas por operación** (eran 4; se subió en el 12b, § 10), y cada una son 2 peticiones externas.
 - **Los nombres del modelo.** El motor recibe en `model` su propio nombre (`claude-haiku-5-5`), para calcular el coste. El modelo real de Bedrock va en `modelo_bedrock`.
+
+## 10. Segunda vuelta (12b): las series fijas del motor en KV
+
+*Encargo 12b · 05-12-2026. Conecta lo nuevo del motor (11c): `motor/fijas.js` y `motor/entidades.js`.*
+
+### 10.1 La caché de las series: `serie:<id>:<día>`
+
+- **Las claves se guardan tal cual.** Sin el prefijo `sep:`/`ivg:` y sin el modelo. Así las comparten empezar, investigar, Haiku y Sonnet, que es lo que garantiza la regla de los gemelos: dos entradas que dicen lo contrario sobre el paro juvenil reciben la misma cifra del INE ese día. El servidor solo acepta claves con la forma `serie:<id>:<día>` o `serie:<id>:<periodo>:<día>`; cualquier otra va por la caché normal.
+- **Vida de 36 h, y solo si salió bien.** Si la consulta no sale bien (`ok` distinto de `true`, por ejemplo por un error de Bedrock), no se guarda: la siguiente operación lo vuelve a intentar.
+- **Un acierto ahí no hace «de caché» la operación.** El resto (separar, arbitrar) sí ha costado, así que gasta cupo y cuenta como operación con IA.
+- **En `/salud`, aparte.** Un bloque nuevo, `series: { aciertos, fallos, guardadas, porcentaje }`. Las escrituras también suman en `kv.escrituras_cache`. Como mucho son una por serie y periodo al día: 11 series, unas decenas como mucho; el plan gratuito admite 1.000.
+
+### 10.2 Los topes por operación, con la cuenta
+
+**Lo que cuesta cada cosa, en peticiones externas:**
+
+| Cosa | Peticiones |
+|---|---|
+| Llamada a Bedrock | 1 por intento, hasta 3 intentos si está saturado |
+| Búsqueda de Tavily | 1, o 2 si el modo avanzado falla y se repite en básico |
+| Lectura `o.lee` | 2: metadatos y página |
+| Reparación de JSON | 1 |
+
+**Cambios:**
+- `MAX_LECTURAS_OP` pasa de 4 a 7: el enlace, la página oficial de 2 series y 4 comprobaciones.
+- El servidor le pasa al motor `maxLecturas`: 6 si la entrada es un enlace (la del enlace va aparte) y 7 si no.
+- `MAX_LLAMADAS_OP` sigue en 8: separar o investigar 1, consultas fijas 3 y arbitrajes 2, que son 6, con 2 de margen.
+
+**Cuenta nominal** de una `/empezar` con enlace, 2 series y un periodo citado. Cada llamada con búsqueda agota sus búsquedas; sin reintentos:
+
+| Paso | Peticiones |
+|---|---|
+| Leer el enlace | 2 |
+| Separar (Haiku, 3 búsquedas: 3 Tavily y 4 Bedrock) | 7 |
+| Consultas fijas (3, cada una con 2 Tavily y 3 Bedrock) | 15 |
+| Página oficial de las 2 series | 4 |
+| Comprobación (4 lecturas) | 8 |
+| Arbitrajes de la memoria | 2 |
+| **Total** | **38 de 45** (el plan gratuito corta en 50) |
+
+`/investigar` sale parecido: 36. Lo medido en la prueba es mucho menos: el primer gemelo, 7 peticiones; el segundo, 1.
+
+**Cómo se garantiza el techo aunque haya reintentos y reparaciones:**
+- Las búsquedas y las lecturas se paran antes y dejan 3 peticiones de reserva (`RESERVA_RESPUESTA`) para la llamada que cierra la respuesta. Así la IA contesta con lo que tiene en vez de fallar.
+- Bedrock tampoco pasa de 45. Antes de cada intento, también del primero, se comprueba el presupuesto. Si no queda, la llamada da el mensaje claro `SIN_PRESUPUESTO` y la operación no cuenta. Una consulta fija que falla así se queda sin dato y la operación sigue.
+- `/salud` cuenta cada recorte en `presupuesto: { sin_busqueda, sin_lectura, sin_ia }`. Si alguna vez falta presupuesto para llamar a la IA (`sin_ia`), sale una alerta.
+- **El peor caso, probado.** La IA busca siempre hasta agotar, Tavily falla siempre y Bedrock da un 503 antes de cada respuesta. Resultado: 45 peticiones (29 a Bedrock, 12 a Tavily y 4 a páginas) y la operación termina bien, con el último dato de la serie verificado. Se pierde solo la consulta del periodo citado.
+
+### 10.3 El paquete
+
+`wrangler deploy --dry-run` empaqueta `fijas.js`, `entidades.js` y `series.js`: el texto de sus instrucciones y sus constantes están dentro. El paquete pasa de 309 a 359 KiB (103 KiB comprimido; el límite gratuito es 3 MB). `worker_motor` pasa también contra el paquete.
+
+### 10.4 Qué prueba `worker_motor` (sección 13)
+
+- **Dos gemelos el mismo día**, con una IA de consulta fija que no es determinista y cambiaría de trimestre a la segunda.
+  - El primero hace 2 consultas: el último trimestre y la de 2020.
+  - El segundo no hace ninguna, porque sale de `serie:`.
+  - Los dos proyectos acaban con la misma cifra clave: 23,3 %, tercer trimestre, INE.
+- **Las claves** quedan tal cual, con 36 h de vida.
+- **El segundo gemelo cuenta como operación con IA** y gasta cupo.
+- **`/salud` cuenta aparte** 2 fallos, 2 guardadas y 2 aciertos.
+- **Topes:** ninguna operación pasa de 45 peticiones externas (contadas por el servidor y por el `fetch` simulado), ni de 7 lecturas, ni de 8 llamadas. Lo mismo en el peor caso.
+
+### 10.5 Qué vigilar
+
+- **Una serie que falla siempre.** Como lo fallido no se guarda, se reconsulta en cada operación: hasta 3 llamadas de Haiku más. Si `series.fallos` crece sin `guardadas`, conviene una caché negativa corta, de 1 h por ejemplo. No la he puesto porque 11-MOTOR pide guardar solo lo que salió bien.
+- **La consulta forzada** (cuando un hecho trae un periodo más nuevo que lo guardado) reescribe la clave del día. Es lo que se quiere, pero suma una escritura.
+- **El coste.** Las consultas fijas son Haiku con 2 búsquedas: unos 0,003-0,005 USD cada una. Con la caché del día, se pagan una vez por serie y día para todos.
+

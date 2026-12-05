@@ -407,3 +407,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - `general-purpose`, el motor (`comprueba` con la cifra negada, los recuentos, la nota y `pregunta`).
 
   El `tecnologia` sigue con el 12b en `proxy/`. Cuando terminen, `marca` vuelve a pasar la revisión sobre las capturas nuevas.
+- 2026-12-05 16:25 · cuenta principal · **Cuotas de Bedrock medidas por el fundador en CloudShell (eu-west-1):**
+  - Haiku 4.5 y Sonnet 4.6 tienen **10 peticiones por minuto** cada uno; los tokens por minuto (5 y 6 millones) sobran.
+  - Así se confirma la causa de los 503 del banco.
+  - Se piden dos subidas: Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto. Está anotado en `12-INTERMEDIARIO.md` § 3.1.
+  - El 12b está terminado: caché `serie:` en KV, topes ajustados y `worker_motor` ampliado. Falta un retoque, la caché de los fallos de las series durante 1 h.
