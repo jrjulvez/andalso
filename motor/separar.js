@@ -11,6 +11,8 @@
   const ESTADOS = ['hecho asentado', 'confirmado', 'anunciado', 'en revisión', 'en discusión', 'desmentido', 'opinión', 'sin datos'];
   const CLASES = ['hecho', 'cifra', 'valoración', 'promesa', 'predicción', 'relleno'];
   const COMPROBADOS = ['es así', 'a medias', 'no es así'];
+  const SER = () => (typeof module !== 'undefined' && module.exports ? require('./series.js') : (raiz.andalsoMotor || {}).series);
+  const seriesTexto = () => { const x = SER(); return x ? '\n' + x.instrucciones() : ''; };
   const fecha = d => (d ? new Date(d) : new Date()).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 
   const REGLAS = hoy => `Eres el motor de «and also». Alguien te pasa algo que le ha llegado (un mensaje reenviado, un titular, un enlace, una captura, un trozo de artículo) para separar el grano de la paja: qué se sostiene, qué no, qué es opinión de alguien y qué no aporta nada. No repartes aprobados: separas, y la comprobación con fuentes es la garantía.
@@ -29,7 +31,7 @@ REGLAS QUE NO SE ROMPEN
 9. No opinas.
 10. Fuentes: busca primero la fuente original (el organismo: BOE, INE, Banco de España, el ministerio, el tribunal, el club, el comunicado) y la prensa de referencia; pon su nombre en la búsqueda («Banco de España euríbor noviembre», «INE IPC»). Comparadores, blogs, agregadores, vídeos, foros y redes no sirven como prueba principal. Para decir «no es así» hacen falta pruebas claras.
 11. Criterio: provisional no es falso. Si una cifra o un anuncio es correcto pero falta el dato definitivo o la confirmación oficial, es «es así» (y lo dices en el porqué); si lo que llegó lo da por cerrado («confirmado», «ya es oficial») cuando aún no lo es, «a medias». «No es así» es SOLO cuando las fuentes dicen lo contrario. No seas puntilloso: si lo esencial es correcto, es «es así» aunque admita matices.
-
+${seriesTexto()}
 Responde SOLO con JSON válido entre <json> y </json>.`;
 
   const PIDE = largo => `Separa el grano de la paja de lo que ha llegado. En este orden:
@@ -48,13 +50,16 @@ Responde SOLO con JSON válido entre <json> y </json>.`;
      «fecha»: la fecha a la que se refiere el hecho (AAAA, AAAA-MM o AAAA-MM-DD); vacía si no la sabes.
      «lugar»: {"nombre","lat","lon"} si pasa en un sitio concreto; si no, null.
      «cambia»: true si es de lo que cambia con el tiempo (plantillas, fichajes, cargos, horarios, precios, carteleras).
-     «vence»: AAAA-MM-DD, el día que habrá que volver a mirarlo si depende de algo que aún no ha pasado (una reunión, un dato definitivo, una votación); vacío si no.
+     «vence»: AAAA-MM-DD, el día que habrá que volver a mirarlo si depende de algo que aún no ha pasado y tiene día fijado (una reunión, un dato definitivo, una votación); vacío si no. Un año suelto no es un día: «en 2027» no es «1 de enero».
+     «pendiente»: solo si tiene «vence», el suceso que se espera, dicho como lo diría un editor, de 4 a 9 palabras y con su día («Qué decide el BCE el 17 de diciembre», «Cuándo sale el IPC definitivo»); si no, vacío.
+     «serie»: el id de la serie oficial si es uno de esos indicadores; si no, vacío.
 4. «estado»: en qué punto está lo principal: «etiqueta» (una de ${ESTADOS.map(e => '«' + e + '»').join(', ')}) y «explicacion» en una frase.
 5. «also»: el hecho comprobado que más amplía lo que llegó: lo que también es verdad y no se cuenta, en UNA frase con UN solo dato que dé contexto (que hable del mundo, no de lo que llegó), con los mismos campos que «hecho» y sus fuentes.
-6. «hilos»: 5 preguntas concretas para seguir investigando este caso (contexto, causas, comparación, a quién afecta, qué falta por saber), de 10 palabras como mucho.
+6. «hilos»: 5 preguntas para seguir con ESTE asunto, como las escribiría un editor: cortas (de 3 a 9 palabras), bien formadas y que se puedan contestar con hechos comprobables («Desde cuándo sube», «Quién lo dijo de verdad», «Qué dice la norma»). Nunca qué hará o debería hacer un gobierno o un partido, ni juicios sobre ellos. Nunca las etiquetas del texto («el partido A», «el usuario»).
+7. «apunta»: si a la persona le sirve apuntar algo suyo para seguirlo (en qué mes le revisan la hipoteca), la opción en 2 a 4 palabras que empiezan por «Apunta» («Apunta tu revisión»); si no, vacío.
 Sé breve en todo: la respuesta tiene que caber entera.
 
-<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":""}}],"estado":{"etiqueta":"","explicacion":""},"also":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""]}</json>`;
+<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":""}}],"estado":{"etiqueta":"","explicacion":""},"also":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""],"apunta":""}</json>`;
 
   // ---------- utilidades (de ERA) ----------
   const limpia = s => (typeof s === 'string' ? s : '').replace(/\s+/g, ' ').trim();
@@ -104,6 +109,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const tipoFuente = (u, sobre) => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || propiaDe(u, sobre) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
   // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
   const estadoFuentes = (fs, sobre) => { fs = fs || []; const buenas = new Set(fs.filter(f => tipoFuente(f.url, sobre) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url, sobre) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
+  // el estado de un hecho, con la comprobación de su cifra: verificada === false nunca deja «confirmado» (contrato § 2.2)
+  const estadoHecho = h => { const fs = (h && h.fuentes) || [], e = estadoFuentes(fs, h && h.enunciado); if (e !== 'confirmado' || !h || h.verificada !== false) return e; return fs.some(f => tipoFuente(f.url, h.enunciado) !== 'otra') ? 'una fuente' : 'fuentes menores'; };
   // los dominios en los que se busca: oficiales, de referencia y las webs propias
   const FIABLES = () => OFICIAL.concat(REFERENCIA, Object.keys(PROPIAS));
   // vuelve a poner el tipo de cada fuente sabiendo de qué habla el hecho
@@ -113,6 +120,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const numero = v => { if (typeof v === 'number') return isFinite(v) ? v : null; const t = limpia(String(v == null ? '' : v)).replace(/\s/g, ''); if (!/^-?\d+([.,]\d+)*$/.test(t)) return null; const n = /^\d{1,3}(\.\d{3})+$/.test(t) ? +t.replace(/\./g, '') : +t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return isFinite(n) ? n : null; };
   // todos los números de un texto, años incluidos (para saber si la cifra que da la IA está de verdad en el enunciado)
   const numerosDe = s => (sinAcentos(s).match(/\d+(?:[.,]\d+)*/g) || []).map(numero).filter(n => n !== null);
+  const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fechaOK = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(limpia(f)); return m && (!m[2] || (+m[2] >= 1 && +m[2] <= 12)) && (!m[3] || (+m[3] >= 1 && +m[3] <= 31)) ? m[0] : ''; };
   const hoyISO = hoy => (hoy ? new Date(hoy) : new Date()).toISOString().slice(0, 10);
   const unidadNorm = u => sinAcentos(u).replace(/\s+/g, '').replace(/porciento/g, '%').replace(/^(euros?|eur)/, '€').replace(/puntosbasicos/, 'pb');
@@ -142,8 +150,15 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const fecha = fechaOK(d.fecha);
     const l = d.lugar, lat = l && numero(l.lat), lon = l && numero(l.lon);
     const lugar = l && limpia(l.nombre) && lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { nombre: limpia(l.nombre), lat, lon } : null;
-    const v = fechaOK(d.vence), vence = v.length === 10 && v >= hoyISO(o.hoy) ? v : ''; // lo pendiente es una fecha futura; una pasada no vale
-    const r = { enunciado, corto, cifra, fecha, lugar, cambia: d.cambia === true || d.cambia === 'true', vence };
+    const v = fechaOK(d.vence);
+    // lo pendiente es un día futuro y fijado: una fecha pasada no vale, y un año suelto convertido en «1 de enero» o «31 de diciembre» tampoco
+    const diaDicho = x => { const m = MESES_ES[+x.slice(5, 7) - 1], dd = +x.slice(8, 10), t = sinAcentos(enunciado + ' ' + limpia(d.pendiente)); return new RegExp('\\b' + dd + '(º|o)?\\s+de\\s+' + m).test(t) || t.includes(x) || (dd === 1 && new RegExp('primero de ' + m).test(t)); };
+    const vence = v.length === 10 && v >= hoyISO(o.hoy) && (!/-(01-01|12-31)$/.test(v) || diaDicho(v)) ? v : '';
+    let pendiente = vence ? limpia(d.pendiente).replace(/^¿|\?$/g, '').replace(/[.]$/, '') : '';
+    if (pendiente && (pendiente.split(' ').length > 11 || pendiente.length > 80)) pendiente = '';
+    const r = { enunciado, corto, cifra, fecha, lugar, cambia: d.cambia === true || d.cambia === 'true', vence, pendiente };
+    const ser = SER(), sx = ser ? ser.deHecho({ enunciado, corto, cifra, serie: d.serie }) : null;
+    r.serie = sx ? sx.id : '';
     r.huella = huellaHecho(enunciado, cifra, fecha);
     return r;
   }
@@ -205,7 +220,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     afirmaciones.forEach(a => { delete a.datos; });
     const al = j.also || {}, fAlso = fuentesOK(al.fuentes), dAlso = datosHecho(typeof al.hecho === 'string' && !al.enunciado ? Object.assign({}, al, { enunciado: al.hecho }) : (al.hecho && typeof al.hecho === 'object' ? al.hecho : al), o);
     if (dAlso.enunciado && fAlso.length) hechos.push(Object.assign({ id: 'h' + (hechos.length + 1) }, dAlso, { fuentes: fAlso, de: [], corrige: '', also: true }));
-    hechos.forEach(h => { h.fuentes = tipaFuentes(h.fuentes, h.enunciado); h.estado = estadoFuentes(h.fuentes, h.enunciado); });
+    hechos.forEach(h => { h.fuentes = tipaFuentes(h.fuentes, h.enunciado); h.estado = estadoHecho(h); });
     const e = j.estado || {};
     return {
       tipo: limpia(j.tipo) || (entrada.imagen ? 'captura' : entrada.url ? 'artículo' : 'mensaje reenviado'),
@@ -215,9 +230,12 @@ Sé breve en todo: la respuesta tiene que caber entera.
       grano: hechos,
       dicho: afirmaciones.filter(a => a.veredicto === 'dicho').map(a => ({ id: a.id, texto: a.texto, quien: a.quien, porque: a.porque })),
       paja: afirmaciones.filter(a => a.veredicto === 'no es así' || a.veredicto === 'sin fuente' || a.veredicto === 'a medias' || a.clase === 'relleno').map(a => ({ id: a.id, texto: a.texto, veredicto: a.veredicto, por: a.porque || a.nota })),
-      hilos: (Array.isArray(j.hilos) ? j.hilos : []).map(limpia).filter(q => q && q.length <= 120).slice(0, 5)
+      hilos: (Array.isArray(j.hilos) ? j.hilos : []).map(limpia).filter(q => q && q.length <= 120).slice(0, 5),
+      apunta: apuntaDe(j.apunta)
     };
   }
+  // «Apunta tu revisión»: lo que la persona puede apuntar de su caso; solo una frase corta que empiece por «Apunta»
+  const apuntaDe = x => { const t = limpia(x).replace(/[.¿?¡!]/g, ''); return /^apunta\s/i.test(t) && t.split(' ').length <= 5 ? t.charAt(0).toUpperCase() + t.slice(1) : ''; };
   async function separar(entrada, o) {
     o = o || {}; const t0 = Date.now();
     entrada = Object.assign({ id: 'e' + Math.random().toString(36).slice(2, 9), cuando: new Date().toISOString() }, entrada);
@@ -253,6 +271,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, usdDe };
+  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, estadoHecho, apuntaDe, MESES_ES, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, usdDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

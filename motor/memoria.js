@@ -6,11 +6,15 @@
 (function (raiz) {
   const S = typeof module !== 'undefined' && module.exports ? require('./separar.js') : raiz.andalsoMotor.separar;
   const vacia = () => ({ version: 1, hechos: [], entradas: [], n: 0 });
-  const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : S.estadoFuentes(h.fuentes, h.enunciado);
+  // el estado sale de las fuentes; una cifra que no se ve en su fuente (verificada === false) no deja «confirmado» (contrato § 2.2)
+  const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : S.estadoHecho(h);
   // los campos del grano que pasan al hecho (contrato § 5): sin ellos, la memoria se comporta como antes
-  const CAMPOS = ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'huella', 'piezas', 'origen', 'comprobado'];
+  const CAMPOS = ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'pendiente', 'serie', 'huella', 'piezas', 'origen', 'comprobado'];
+  // la comprobación de la cifra se junta aparte: lo visto en una fuente (true) manda sobre lo no visto (false), y esto sobre lo no leído (null)
+  const PESO = v => (v === true ? 3 : v === false ? 2 : v === null ? 1 : 0);
+  const verifica = (h, de) => { if (PESO(de.verificada) > PESO(h.verificada)) { h.verificada = de.verificada; if (de.verificada_en) h.verificada_en = de.verificada_en; } };
   const vacio = v => v == null || v === '' || (Array.isArray(v) && !v.length);
-  const copia = (h, de, soloHuecos) => { CAMPOS.forEach(k => { if (vacio(de[k])) return; if (soloHuecos && !vacio(h[k]) && k !== 'comprobado') return; h[k] = Array.isArray(de[k]) ? de[k].slice() : de[k] && typeof de[k] === 'object' ? Object.assign({}, de[k]) : de[k]; }); };
+  const copia = (h, de, soloHuecos) => { verifica(h, de); CAMPOS.forEach(k => { if (vacio(de[k])) return; if (soloHuecos && !vacio(h[k]) && k !== 'comprobado') return; h[k] = Array.isArray(de[k]) ? de[k].slice() : de[k] && typeof de[k] === 'object' ? Object.assign({}, de[k]) : de[k]; }); };
   // dónde apareció: una entrada (lo normal) o un hilo (al investigar)
   const sitio = (o, eid) => o.hilo ? { hilo: o.hilo } : { entrada: eid };
   const vioEn = (m, eid, o) => (m.vistas || []).some(v => o.hilo ? v.hilo === o.hilo : v.entrada === eid);
@@ -68,6 +72,6 @@ B (nuevo, ${b.cuando ? b.cuando.slice(0, 10) : 'hoy'}): «${b.enunciado}»
     }
     return informe;
   }
-  const api = { vacia, incorpora, PIDE_ARBITRAJE, estadoDe, CAMPOS };
+  const api = { vacia, incorpora, PIDE_ARBITRAJE, estadoDe, CAMPOS, PESO };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).memoria = api;
 })(typeof window !== 'undefined' ? window : globalThis);

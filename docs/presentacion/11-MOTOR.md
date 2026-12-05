@@ -1,4 +1,4 @@
-Estado: terminado (14:20 UTC).
+Estado: segunda vuelta en curso (14:29 UTC). Hecho: series oficiales (`motor/series.js`). Falta: verificar cifras, opciones con voz de editor, hechos fuera del asunto, banco y medida con IA real.
 
 # 11 · El motor del núcleo 2
 
