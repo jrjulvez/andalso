@@ -1,3 +1,5 @@
+Estado: terminado (05-12, 10:03 UTC). Lleva «Cómo lo vas a juzgar», las secciones 1 a 12, la 4 bis y el anexo de método y cifras. Las citas y las cifras están cotejadas con sus fuentes.
+
 # Lo que tienes en la cabeza
 
 *and also, rescatado de tus propias palabras · 05-12-2026*
@@ -94,12 +96,12 @@ Separar el grano de la paja es lo que pasa cuando el comienzo trae algo que comp
 
 ### En un párrafo, con tus palabras
 
-Todo empieza en «una cosa que puede ser: un link, una idea, un hecho, un partido, un tema, un comentario, una pregunta... lo que sea» (05-12). Es algo que viste «en una web, en IG, en X, en WhatsApp o donde sea» y que te llevas con «una forma muy sencilla» (30-11). Si trae algo que comprobar, lo primero es «separar el grano de la paja» (02-12). Desde ahí, and also «escala. Da opciones, relaciona, representa, comparte» (05-12). Tú vas «construyendo y relacionando con otras cosas, conociendo el espectro completo» (30-11), y la idea es «que a nivel visual se vaya montando y que sea muy llamativo y te apetezca informarte así con todo» (01-12). Al final queda algo tuyo para enseñar, «componer tu noticia como resultado final, e incluso los modos de compartirla» (30-11). Y queda un sitio al que volver: «quiero que esté aquí mi diario y me quede horas repasándolo y construyendo» (01-12). Lo difícil también lo dijiste tú: «el concepto es muy sencillo y ahí está la complejidad […]: en hacerlo fácil de construir, de visualizar» (01-12).
+Todo empieza en «una cosa que puede ser: un link, una idea, un hecho, un partido, un tema, un comentario, una pregunta... lo que sea» (05-12). Es algo que viste «en una web, en IG, en X, en WhatsApp o donde sea» y que te llevas con «una forma muy sencilla» (30-11). Si trae algo que comprobar, lo primero es «separar el grano de la paja» (02-12). Desde ahí, and also «escala. Da opciones, relaciona, representa, comparte» (05-12). Tú vas «construyendo y relacionando con otras cosas, conociendo el espectro completo» (30-11), y la idea es «que a nivel visual se vaya montando y que sea muy llamativo y te apetezca informarte así con todo» (01-12). Al final queda algo tuyo para enseñar, «componer tu noticia como resultado final, e incluso los modos de compartirla» (30-11). Y queda un sitio al que volver: «quiero que esté aquí mi diario y me quede horas repasándolo y construyendo» (01-12). Lo difícil también lo dijiste tú: «el concepto es muy sencillo y ahí está la complejidad. Es muy sencillo también de mejorar pero ahí reside su complejidad, en hacerlo fácil de construir, de visualizar» (01-12).
 
 ### Tus palabras
 
 - **Tus verbos, en el orden en que salen:** entender · llevártelo · empezar · construir · relacionar · conocer el espectro completo · explotar tu información · componer · compartir · preguntar · traer · desgranar · hacer crecer · conectar · montarse · investigar · crear · estudiar · soñar · repasar · planificar · separar · representar · comprender · escalar · dar opciones.
-- **Los que más repites** (antes del 05-12): «construir», 11 veces; «relacionar», 6; «acabar» en algo, 5, todas el 01-12; «enganchar», 4.
+- **Los verbos del producto que más repites** antes del 05-12, contando todas sus formas: «construir», 11 veces; «relacionar», 6; «acabar», 5, todas el 01-12; «enganchar» o «enganche», 4. El recuento y su método están en el anexo.
 - (lectura del equipo) «Desgranarlo» (01-12) y «separar el grano de la paja» (02-12) son la misma imagen, con un día de diferencia.
 - (lectura del equipo) **«and also (o ERA)»**: el 05-12 usas ERA como otro nombre del producto, no solo como el de la primera versión (§10.3).
 - (lectura del equipo) En ERA, el «also» era «lo que también es verdad y no se cuenta» (`motor.js`). El nombre ya contenía la idea. No sé si el nombre salió de ti.
@@ -142,7 +144,7 @@ Van en el orden de tu definición del 05-12.
   - La mecánica de ERA está en su código, escrito en sesiones de las que no tengo transcripción.
     - Cinco veredictos: «es así», «a medias», «no es así», «sin fuente» y «dicho».
     - El estado de cada cosa y el «also».
-    - Nueve reglas, como «coincidir no es causar» o «lo abierto no se da por cerrado».
+    - Nueve reglas, como «Coincidir en el tiempo no es causar» o «Lo que siga abierto (en investigación, sin confirmar) nunca se da por cerrado en ninguna otra parte».
   - El paso M1 del motor (grano, lo dicho y paja; hechos que se juntan y se guardan) es del equipo, hecho a partir de tu frase.
 
 ### 2.2 Opciones (y ahí, investigar)
@@ -156,7 +158,7 @@ Van en el orden de tu definición del 05-12.
   - «de investigarlo» (02-12).
   - «hacemos preguntas con LN [lenguaje natural]» (01-12).
 - **Lo que no quieres.**
-  - Opciones mezcladas: «se te mezclan: en una de vivienda me sale una pregunta de cómo colapsó la red» (30-11).
+  - Opciones mezcladas: «se te mezclan, en una de vivienda me sale una pregunta de cómo colapsó la red» (30-11).
   - Investigar hasta aburrirte (Kundera, §4.1).
 - **Del equipo.** Las opciones ya existían con otros nombres: los cinco «hilos» de ERA, los «caminos» de la mesa (profundiza, relaciona, amplía, contrasta) y las «puertas» de los escenarios.
 - (lectura del equipo) «Da opciones» no choca con «No me des mil opciones, saca la mejor» (01-12): lo primero es el producto y lo segundo es cómo trabajamos contigo.
@@ -187,7 +189,7 @@ Van en el orden de tu definición del 05-12.
   - «entonces ahí puedes empezar a representarlo» (02-12).
   - «Necesitamos un motor potente que soporte la idea y luego construir los gráficos» (02-12).
   - «Estaría bien que el fondo de pantalla se habituase a la pregunta» (02-12).
-  - Del 30-11: «los dashboard de conexión, tiempo y causa-efecto son muy buenos» · «Espero mucho de los dashboard» · «Te jode los gráficos que necesitan amplitud».
+  - Del 30-11: «los dashboard de conexión, tiempo y causa efecto son muy buenos» · «Espero mucho de los dashboard» · «Te jode los gráficos que necesitan amplitud».
   - Pediste un agente para «la mejor forma de crear los dashboard donde explotar tu información» (30-11).
   - «Da opciones, relaciona, representa» y «Que a modo gráfico sea disruptiva» (05-12).
 - **Lo que no quieres.**
@@ -204,7 +206,7 @@ Van en el orden de tu definición del 05-12.
   - «representa, comparte» (05-12).
 - **Lo que elegiste** (30-11, en un cuestionario de opciones): Tu noticia como pieza editable y con todos los modos de compartir.
 - **Del equipo.**
-  - El formato de Tu noticia: citas numeradas, «Lo que no se sabe», la página pública y el cartel para redes.
+  - El formato de Tu noticia: citas numeradas, «Lo que no se sabe», la página pública y la imagen para redes.
   - El nombre ya aparecía en las maquetas del 29-11.
 
 ### 2.6 Lo que atraviesa todo: construir
@@ -224,14 +226,14 @@ Van en el orden de tu definición del 05-12.
 - **Qué quieres.** Que sea la pestaña que no cierras, que lo que estás construyendo te haga volver y que te puedas quedar horas.
 - **Tus frases.**
   - «la pestaña que siempre tiene abierta» (30-11).
-  - «estaría bien buscar maneras en las que dentro de tu usuario enganches a la gente y crees la necesidad de seguir en and also» (30-11).
+  - «estaría bien buscar maneras en los que dentro de tu usuario enganches a la gente y crees la necesidad de seguir en and also» (30-11).
   - «estaría bien que la gente se tuviera que registrar para guardar sus temas» (30-11).
   - «quiero que esté aquí mi diario y me quede horas repasándolo y construyendo» (01-12).
   - «Que te haga volver y tenerla siempre abierta para construir tus proyectos» (05-12).
 - **Lo que no quieres.** «Ni a nivel visual apetece quedarse» (01-12).
 - **Del equipo.**
   - Tu edición, «Lo dejaste a medias» y «Entre tus temas».
-  - «Déjate una pregunta», el correo del domingo y «Esto conecta con tu tema».
+  - «Déjate una pregunta», «El domingo» (tu semana en una página) y «esto conecta con tu tema».
   - La línea de «sin patrones oscuros».
 
 ---
@@ -263,7 +265,7 @@ Nunca has dado una edad ni un perfil único. Has dado personas en situaciones.
 - **Lo que no es tuyo.**
   - «Personas de 18 a 35 años» viene del prompt de ERA.
   - Los cuatro perfiles de `marca/PLATAFORMA.md` («La que va a la fuente», «El que estudia montando», «El curioso de sobremesa» y «El profesional al día») son del equipo.
-  - La auditoría del 02-12, también del equipo, pedía lo contrario que tus casos: «una persona y un momento» (§10.1).
+  - La auditoría del 02-12, también del equipo, echó en falta justo lo que tus casos dejan abierto: «No hay una persona ni un momento claros» (`docs/AUDITORIA.md`; §10.1).
 
 ---
 
@@ -362,7 +364,7 @@ Cada caso dice dónde empieza, en qué tiene que acabar y con qué verbos lo con
 
 ### 4.11 La vivienda: el caso que destapó un fallo
 
-- **Tu frase:** «Se te mezclan: en una de vivienda me sale una pregunta de cómo colapsó la red» (30-11).
+- **Tu frase:** «Se te mezclan, en una de vivienda me sale una pregunta de cómo colapsó la red» (30-11).
 - **Lo que enseña:** cada asunto pide sus propias opciones (§2.2).
 
 ### Lo que tienen en común (lectura del equipo)
@@ -372,7 +374,7 @@ Cada caso dice dónde empieza, en qué tiene que acabar y con qué verbos lo con
   - una obra tuya: un mapa, un museo, una alineación, tu noticia;
   - una decisión en tu vida: ver una serie, un plan, un viaje;
   - o entender cómo te afecta.
-- **Casi ninguno es actualidad.** De los deseos que contaste, solo dos empiezan en la actualidad: la noticia que te afecta y lo que te llega. El resto son cultura, ocio, estudio y planes. Esto choca con «entender mejor lo que pasa en el mundo» (§10.1).
+- **Casi ninguno empieza en una noticia.** De los deseos que contaste, solo dos empiezan en algo que lees o que te llega: la noticia que te afecta y lo que te llega. El del Madrid roza la actualidad deportiva, pero empieza en una pregunta. El resto son cultura, ocio, estudio y planes. Esto choca con «entender mejor lo que pasa en el mundo» (§10.1). El recuento, caso por caso, está en el anexo.
 - **Cada uno pide su forma:** mapa, museo, alineación, relación entre obras. Nunca pediste el mismo gráfico para todos.
 - **En varios construyes tú:** «creando un mapa», «creando la alineación», «construí una relación de interés».
 - **Muchos son proyectos con un final:** el viaje, la Navidad, la alineación, el museo. Es la palabra del 05-12.
@@ -388,7 +390,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 ### Lo que has dicho tú
 
 - «Quiero estudiar un tema de historia y acabar con mi página como un museo, con hechos, historias trepidantes, animaciones» (01-12).
-- El prototipo del agente de paneles traía seis vistas: Mapa con foco, Relato, Por qué, Voces, Repaso y Entre temas. Pediste lanzar dos, y una era la de estudiar: «lanza al agente de paneles con Voces y Repaso» (30-11).
+- El prototipo del agente de paneles traía seis vistas: Mapa, Relato, Por qué, Voces, Repaso y Entre temas. Pediste lanzar dos, y una era la de estudiar: «lanza al agente de paneles con Voces y Repaso» (30-11).
 - «Repasar» lo usas también para tu diario: «me quede horas repasándolo y construyendo» (01-12).
 - Tu definición del 30-11 ya incluía «frase de libro, tema filosófico», y la del 05-12 incluye «una cita, una duda».
 - (lectura del equipo) Lo de Kundera fue una sesión de estudio: «una investigación sobre la obra de Milan Kundera y su relación filosófica» (01-12). Y ahí te aburriste.
@@ -402,11 +404,11 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 ### Lo que ya existe (del equipo)
 
 - **El modo estudio de la mesa, desde el 29-11.**
-  - Al abrir un tema se elige «Para informarme / estudiar».
+  - Al abrir un tema se elige entre «informarme» y «estudiar».
   - Estudiar se presenta como «Una materia, con tus apuntes, libros y fuentes, ordenada a tu manera».
   - El tema arranca con esta petición a la IA: «Quiero estudiar: X. Dame el mapa general: qué es y qué partes tiene».
   - Trae siete apartados por defecto: Conceptos clave, Autores y corrientes, Cronología, Ejemplos y casos, Cómo se relacionan las ideas, Dudas («¿Qué suele confundirse aquí?») y Preguntas de examen («¿Qué preguntaría un examen?»).
-  - Con la primera respuesta, la IA los cambia por apartados a medida del tema.
+  - Con la primera respuesta, la IA propone 5 o 6 apartados que tenga sentido componer para ese tema concreto, «no genéricos».
 - **El panel Repaso, desde el 30-11.**
   - Saca entre 4 y 10 tarjetas de tus propias piezas, y cada una enlaza la pieza que la sostiene.
   - Usa repetición espaciada: lo que te sabes vuelve cada vez más tarde, a 1, 3, 7, 16 y 35 días.
@@ -414,12 +416,12 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
   - Voces y Repaso pasan sus pruebas automáticas, 22 de 22 (`tecnologia/DEUDA.md`). Nadie lo ha probado con estudiantes.
 - **En los escenarios.** Había un museo para la historia, probado con la caída de Constantinopla en 1453, y un plan que incluía «estudio por días».
 - **En la marca.**
-  - El perfil «El que estudia montando»: universidad, oposiciones, bachillerato exigente, autodidacta. Su momento: «tarde de biblioteca; semana antes del examen».
-  - El ritual de Repaso, «sin fuego ni confeti».
+  - El perfil «El que estudia montando»: universidad, oposiciones, bachillerato exigente, autodidacta. Su momento: «Tarde de biblioteca; semana antes del examen».
+  - El Repaso como hábito, sin trucos: «Racha suave: “3 días repasando”. Sin fuego ni confeti» (`marca/PRODUCTO.md`).
 - **En el negocio.**
   - Un plan Estudio propuesto: 3,99 €/mes o 29 € por curso, con correo de universidad.
-  - Tres segmentos: universitarios, opositores y docentes.
-  - Dos alianzas por probar: un piloto con un profesor universitario (de febrero a mayo de 2027) y academias de oposiciones.
+  - Como clientes, el estudiante y el opositor. Del opositor, el estudio de mercado dice que «ya paga academia y temarios».
+  - Dos alianzas por probar: un piloto con un docente universitario en el segundo cuatrimestre (de febrero a mayo de 2027) y las academias de oposiciones.
   - El estudio de mercado avisa de que Google regala un año de su plan de IA a los universitarios (hasta el 31-12-2026), y de que NotebookLM va dentro de sus planes. Por eso concluye que «el precio de estudiante es entrada, no negocio».
 - **En el creativo.**
   - Tres ideas: «Tres preguntas de repaso», «El examen que tú mismo te pones» y «Llévatelo del papel», que es fotografiar una página del libro o de los apuntes.
@@ -478,7 +480,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 ### Lo que te ha hecho abandonar (tus palabras)
 
 - **Aburrimiento:** «yo, que soy el creador, me he aburrido y abandonado» (01-12).
-- **Plano:** «estamos subiendo de nivel y tú, plano» · «igual de plano» · «es más de lo mismo» (01-12). De oídas: «todo muy plano», «no es entrar a una web plana».
+- **Plano:** «estamos subiendo de nivel y tú plano» · «igual de plano» · «es más de lo mismo» (01-12). De oídas: «todo muy plano», «no es entrar a una web plana».
 - **Silos:** «cajas estancas y poco armoniosas y difíciles de ensamblar» · «cajas como silos que no llevan a ningún sitio» (01-12).
 - **Gráficos que no dicen nada:** «gráficos preestablecidos que no dicen absolutamente nada de nada de nada» (01-12).
 - **Moverse sin sentido:** «la página se mueve sin sentido» (01-12) · «las transiciones de toda la web son malas y descuidadas» (30-11).
@@ -531,7 +533,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 
 ## 7. Marca y estética
 
-- **El carácter:** «New York Times, El Confidencial... eso por irme a las más típicas (que no quiero copiar), pero son profesionales. Lo nuestro es una gota más underground. De un pijo que va de cultureta en Malasaña» (30-11).
+- **El carácter:** «New York Times, El Confidencial... eso por irme a las más típicas (que no quiero copiar) pero son profesionales. Lo nuestro es una gota más underground. De un pijo que va de cultureta en Malasaña» (30-11).
 - **La referencia:** «Jot Down me gusta muchísimo» (30-11).
 - **El sistema, Edición v2.** Lo hizo el equipo y lo aprobaste: «mucho mejor... con este diseño podemos escalar para seguir mejorando. Lánzalo» (30-11). Todo lo que lleva es del equipo:
   - Gloock en titulares, Newsreader para leer, Spline Sans Mono en los datos e Instrument Sans en la interfaz;
@@ -541,7 +543,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 - **La portada, fija.** «Creo que vamos con cosas fijas como acabamos de hablar. Dejemos para el agente de dashboard la composición» (30-11).
 - **Un día después, el giro.** «El look and feel tampoco funcionaba, tenemos que hacer una redefinición acorde, nos está encorsetando. No me des mil opciones, saca la mejor» (01-12).
   - El equipo respondió con «Noche» para los escenarios: un fondo oscuro sobre el que brillan los temas.
-  - No consta que lo aprobaras ni que lo rechazaras por separado.
+  - No consta que lo aprobaras ni que lo rechazaras por separado. De su fondo dijiste que «está muy bien para los viajes», pero que debería cambiar con la pregunta (02-12).
 - **El fondo que cambia con la pregunta** fue idea tuya: «cuando hablo de fútbol debería ser otro a cuando hablo de filosofía o de historia o de un suceso» (02-12). Los ambientes concretos (estadio, cielo, cine…) son del equipo.
 - **El lema:** «Otra manera de informarte. Tu manera de informarte» (registrado, 29-11).
 - **Lo que pides ahora (05-12):**
@@ -564,6 +566,9 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
   - Literata y Schibsted Grotesk, las tipografías de ERA.
 
   El logo «fosforito» lo elegiste tú; después el flúor te pareció chillón (registrado).
+- **Lo que salió al aprobar Edición v2, registrado el 30-11 sin tu frase** (`marca/DECISIONES.md`):
+  - el rotulador amarillo y los recuadros de color;
+  - las píldoras, los controles segmentados, las tarjetas redondeadas con sombra, las filas de tres tarjetas, las versalitas grises, los iconos de librería y los colores de estado. El motivo anotado: «Huelen a hecho con IA».
 - **Del equipo, no tuyo:**
   - la raya del lector;
   - la voz («Casualidad, poca»);
@@ -577,11 +582,11 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 
 ### Lo que decidiste
 
-- **Ni un euro más, y los créditos de AWS para pruebas.** «Ok a todas las propuestas, menos a la del límite en 80 mensual. De momento es 0 € adicionales a los 100 free. Cuando se consuman esos 100 decidimos. Los vamos a usar para pruebas» (30-11).
+- **Ni un euro más, y los créditos de AWS para pruebas.** «Ok a todas las propuestas. Menos a la del límite en 80 mensual. De momento es 0 € adicionales a los 100 free. Cuando se consuman esos 100 decidimos. Los vamos a usar para pruebas» (30-11).
 - **Topes de gasto.** A la propuesta de finanzas, «sí a los topes» (01-12).
-- **Calidad del modelo:** «prueba Sonnet 5, mejor» (01-12).
+- **Calidad del modelo:** «prueba Sonnet 5 mejor» (01-12).
 - **Cuentas:** «estaría bien que la gente se tuviera que registrar para guardar sus temas» (30-11). En un cuestionario del 30-11 elegiste además que, sin cuenta, se pueda mirar y probar.
-- **Enganche:** «buscar maneras en las que dentro de tu usuario enganches a la gente y crees la necesidad de seguir en and also» (30-11).
+- **Enganche:** «buscar maneras en los que dentro de tu usuario enganches a la gente y crees la necesidad de seguir en and also» (30-11).
 - **Compartir:** «e incluso los modos de compartirla» (30-11). Elegiste todos los modos.
 - **El equipo que pediste:**
   - negocio, «el encargado de sacarle rédito económico a and also», que «analice tendencias sobre usuarios que pagan suscripciones y opciones de monetización» (30-11);
@@ -636,7 +641,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 | Silos | «todo son cajas estancas y poco armoniosas y difíciles de ensamblar» · «Has puesto cajas como silos que no llevan a ningún sitio» | 01-12 |
 | Aburrir | «yo, que soy el creador, me he aburrido y abandonado» | 01-12 |
 | Quedarse en la superficie | «No creo que llegas a entender el alma de esto, solo ves la superficie y ahí te quedas» | 01-12 |
-| Más de lo mismo, plano | «un loop no me presentaría esto así, es más de lo mismo... estamos subiendo de nivel y tú, plano» · «igual de plano. Lleno de líos e incongruencias, no mejoras nada» | 01-12 |
+| Más de lo mismo, plano | «un loop no me presentaría esto así, es más de lo mismo... estamos subiendo de nivel y tú plano» · «igual de plano. Lleno de líos e incongruencias, no mejoras nada» | 01-12 |
 | Solo mirar | «El usuario tiene que poner a los jugadores» · «no permite hacer nada con la alineación, es estático» | 01-12 · 02-12 |
 | Los escenarios | «no hay por dónde cogerlo, lamentable todo. […] No funciona nada a nivel de idea» | 02-12 |
 | Gráficos antes que motor | «hemos corrido muchísimo con los gráficos sin haber desarrollado mejor el motor» | 02-12 |
@@ -666,7 +671,7 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 | Agentes con pocas instrucciones | «los resultados están siendo horrorosos» | 01-12 |
 | Improvisar | «no improvisemos» | 01-12 |
 | Mil opciones | «No me des mil opciones, saca la mejor» | 01-12 |
-| Ir a ciegas | «ve contándome, porque estoy a ciegas de cómo vas» | 01-12 |
+| Ir a ciegas | «ve contándome porque estoy a ciegas de cómo vas» | 01-12 |
 | Ir y venir | «No quiero trabajar contigo, quiero que trabajes y me presentes» | 05-12 |
 
 **Registrado el 29-11, sin tu frase:**
@@ -678,6 +683,10 @@ No es un caso más. Está desde el principio y hay producto hecho, pero lo has d
 - empezar por la visualización en vez de por componer;
 - Literata y Schibsted Grotesk;
 - el flúor del primer logo.
+
+**Registrado el 30-11 al aprobar Edición v2, sin tu frase:**
+- el rotulador amarillo y los recuadros de color;
+- las píldoras, los controles segmentados, las tarjetas redondeadas con sombra, las filas de tres tarjetas, las versalitas grises, los iconos de librería y los colores de estado.
 
 **De oídas** (lo citan los agentes de marca y creativo el 01-12, en otra conversación):
 - «todo muy plano»;
@@ -705,7 +714,7 @@ Las señalo sin resolverlas. Las resuelve el equipo.
    - No rechazas el movimiento, sino el que no tiene sentido. ¿Qué se mueve, cuándo y para qué?
 3. **Horas, o segundos.**
    - Por un lado: «me deje embobado horas» · «me quede horas» (01-12).
-   - Por otro: el equipo midió entre 78 y 91 s por respuesta en los escenarios (`docs/AUDITORIA.md`), cuando una IA normal empieza a contestar en 2-5 s. Y tú pides «hacerlo fácil» (01-12).
+   - Por otro: el equipo midió entre 78 y 91 s por respuesta en los escenarios (`docs/AUDITORIA.md`), cuando una IA normal empieza a contestar en 2–5 s. Y tú pides «hacerlo fácil» (01-12).
    - ¿Cómo se consigue profundidad sin espera?
 4. **Entender el mundo, o todo lo demás.**
    - Por un lado: «Una herramienta para entender mejor lo que pasa en el mundo» (30-11).
@@ -714,7 +723,7 @@ Las señalo sin resolverlas. Las resuelve el equipo.
 5. **Traer, o preguntar.**
    - Por un lado: «llevártelo a tu clipboard» (30-11) · «empieza por separar lo que me llega» (02-12).
    - Por otro: casi todos tus casos empiezan con una pregunta o una curiosidad, no con algo que te ha llegado.
-   - ERA era fuerte con lo que llega. ¿Sirve el mismo motor para las dos puertas?
+   - ERA era fuerte con lo que llega, aunque su motor ya preveía las dos puertas: «algo que le ha llegado (un mensaje de un grupo, un titular, un enlace) o un tema por el que pregunta» (`motor.js`). ¿Sirve el mismo motor para las dos?
 6. **Preguntar sí, pero no ser un chat.**
    - Por un lado: «quiero preguntar un tema» · «hacemos preguntas con LN» (01-12). La entrada de todas las versiones ha sido una caja para escribir.
    - Por otro: «No es lo que haces con un chat solo: para eso, ChatGPT» (05-12).
@@ -757,7 +766,7 @@ Las señalo sin resolverlas. Las resuelve el equipo.
    - ¿«Todo» incluye anuncios, patrocinios o vender datos? ¿Cómo encajaría con la neutralidad?
 2. **«Poca inversión» y «0 € adicionales», frente a «escalable», «luchar por un hueco desde el principio» y «disruptiva».**
    - Cada pregunta a la IA cuesta dinero: unos 0,11 USD en Bedrock, según la auditoría del 30-11. Y el gasto crece con la gente.
-   - Tú mismo pediste «prueba Sonnet 5, mejor» (01-12).
+   - Tú mismo pediste «prueba Sonnet 5 mejor» (01-12).
    - ¿Cuánto se puede crecer sin invertir?
 3. **«Que no requiera mantenimiento», frente a datos vigentes y temas que crecen.**
    - «Carvajal ni está ya en el Madrid» (01-12) obliga a buscar siempre lo reciente.
@@ -890,3 +899,85 @@ Otra manera de informarte. Tu manera de informarte.
 - `docs/`: REPLANTEAMIENTO, MOTOR, METODOLOGIA, AUDITORIA, AUDITORIA-2026-11-30, FASES y LOOK.
 - `comunidad/ESTRATEGIA.md` y `tecnologia/DEUDA.md`.
 - El historial de git, que en este repositorio empieza el 28-11.
+
+---
+
+## Anexo: método y cifras
+
+Sirve para que quien siga pueda comprobar o rehacer lo que depende de cuentas o de material que no está en el repositorio.
+
+### A. De dónde salen las citas
+
+- Las frases con fecha salen de tus mensajes en la sesión de trabajo del 30-11 al 05-12. Son privados y no están en el repositorio. Aquí solo van frases sobre el producto, sin nada personal.
+- Las del 05-12 (los criterios, la definición, «proyectos» y los estudiantes) llegaron tal cual a través del coordinador del equipo.
+- Quien no tenga esos mensajes no podrá cotejar las citas y tendrá que preguntarte. Lo que sí está en el repositorio va siempre con su ruta.
+
+### B. Recuento de palabras (§1)
+
+- **Qué se cuenta.** Tus mensajes literales del 30-11 al 02-12. Quedan fuera tres cosas, para no contar de más ni dos veces:
+  - el mensaje del 05-12;
+  - un texto de Claude que pegaste dentro de un mensaje del 30-11;
+  - el resumen condensado de la conversación.
+- **Método.** Se busca cada raíz sin distinguir mayúsculas y se cuentan todas sus formas, erratas incluidas. Por ejemplo, `grep -o -i -E "(constru|contru)[[:alpha:]]*" mensajes.txt | wc -l`.
+
+| Raíz | Veces | Formas | Nota |
+|---|---|---|---|
+| constru- | 11 | construir (6), construyendo (2, una escrita «contruyendo»), construyas, construya, construí (escrita «contrui») | 8 hablan de lo que construye quien lo usa. Las otras 3, del trabajo del equipo: «construir una página profesional», «base sobre la que construir» y «construir los gráficos» |
+| relacion- | 6 | relacionando, relacione, relacionarlo (2), relacionar, relacionadas | «Relacionadas» se refiere a las preguntas del tema. Aparte, el sustantivo «relación» sale 3 veces |
+| acabar | 5 | acabar | Todas en el mensaje del 01-12 |
+| enganch- | 4 | enganches, enganchen, enganche (2) | |
+| investig- | 4 | investigación, investigar (escrita «inverstigar»), investigarlo, «investigas» (la barra de investigar) | |
+| repas- | 3 | Repaso (2), repasándolo | Las dos de «Repaso» son el nombre del panel |
+| estudi- | 2 | estudie, estudiar | Solo una habla de estudiar como uso (la historia, 01-12). La otra es un encargo a un agente |
+| represent- | 2 | representar, representarlo | |
+| proyect- | 1 | proyecto | «Ahora mismo el proyecto es para pararlo» (01-12), dicho de and also |
+| escal- | 1 | escalar | Del diseño (30-11) |
+| publicidad | 1 | publicidad | En el encargo al agente de comunidad (30-11) |
+| diario | 1 | diario | 01-12 |
+
+### C. «Cafiz» (§4.4)
+
+- En el teclado español, la «f» y la «d» están juntas, en la misma fila.
+- La distancia de edición (Levenshtein) es el mínimo de letras que hay que cambiar, quitar o añadir para pasar de una palabra a otra:
+  - de «cafiz» a «cadiz» hay 1: la «f» por la «d»;
+  - de «cafiz» a «cafe» hay 2: la «i» por la «e» y quitar la «z».
+- Se calcula con cualquier implementación de Levenshtein, sin tildes. Es un indicio, no una prueba: lo que querías escribir solo lo sabes tú.
+
+### D. Qué casos empiezan en una noticia (§4)
+
+| Caso | Dónde empieza | ¿En una noticia o en algo que te llega? |
+|---|---|---|
+| 4.1 Filosofía y película | Una idea y una película | No |
+| 4.2 La noticia que te afecta | Una noticia que lees | Sí |
+| 4.3 Lo que te llega | Un mensaje, un titular, un enlace | Sí |
+| 4.4 El café (o Cádiz) | Una curiosidad | No |
+| 4.5 La historia | Un tema que estudias | No |
+| 4.6 El Madrid | Una pregunta sobre una cláusula | No: roza la actualidad deportiva, pero empieza en una pregunta |
+| 4.7 El cine | Una película | No |
+| 4.8 La Navidad con niños | Una necesidad práctica | No |
+| 4.9 El viaje | Un viaje por hacer | No |
+| 4.10 El diario | Todo lo anterior | No |
+
+La vivienda (4.11) no entra en la cuenta: no es un deseo, es un fallo que viste.
+
+### E. Cifras y fechas sacadas del repositorio
+
+Cada una se comprueba con el comando o el archivo que se indica.
+
+| Dato | Valor | Dónde comprobarlo |
+|---|---|---|
+| Primer commit del repositorio | 28-11 | `git log --reverse` |
+| Se quita «el enfoque de comprobar lo que te llegó» | 29-11 (`59d8a81`) | `git show 59d8a81` |
+| Modo estudio en la mesa | 29-11 (`a6f0089`) | `git log -S "Dame el mapa general"` |
+| «Tu noticia» en las maquetas | 29-11 (`5c356ef`) | `git log -S "Tu noticia"` |
+| «Sirve para informarse y para estudiar» en `CLAUDE.md` | 30-11 (`6c009dc`) | `git log -S "Sirve para informarse y para estudiar"` |
+| Panel Repaso | 30-11 (`0583215`) | `git log -S "Estudia con lo que has compuesto"` |
+| Intervalos del repaso | 1, 3, 7, 16 y 35 días | `mesa/index.html`, `const DIAS` |
+| Tarjetas de repaso por tema | De 4 a 10 | `mesa/index.html`, la instrucción «tarjetas» |
+| Pruebas de Voces y Repaso | 22/22 | `tecnologia/DEUDA.md` |
+| Tiempo hasta la respuesta en los escenarios | 91, 85, 78 y 78 s; una IA normal, 2–5 s | `docs/AUDITORIA.md` |
+| Coste por pregunta en Bedrock | ≈ 0,11 USD | `docs/AUDITORIA-2026-11-30.md` |
+| Respuesta de Claro | 12-15 s; comprobada en unos 30 s | `docs/FASES.md` |
+| Precios propuestos | Plus, 6,99 €/mes; Estudio, 3,99 €/mes o 29 € por curso; bono de 100 preguntas, 5 € | `negocio/MODELO.md` y `negocio/DECISIONES.md` (P2) |
+| Decisiones pendientes | P1 a P6 | `negocio/DECISIONES.md` |
+| Lema y rechazos registrados | 29-11 y 30-11 | `marca/DECISIONES.md` |

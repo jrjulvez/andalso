@@ -1,0 +1,313 @@
+# Mercado y negocio de and also
+
+Plan de negocio · 05-12-2026 · director de producto y negocio
+
+> Estado: en curso (05-12, 10:02 UTC). Hecho: cómo leer, resumen en una página, 1 mercado, 2 qué usa la gente, 3 chat-cuaderno-proyecto, 4 para quién primero (con estudiantes). Falta: 5 modelo de ingresos, 6 precios, 7 cuentas, 8 hoja de ruta, 9 marketing, 10 riesgos, 11 nombre, 12 propuesta, fuentes y anexo de cálculo.
+
+## Cómo leer este documento
+
+- Cada dato externo lleva su fuente y su fecha (lista completa al final). Marcas:
+  - **[tercero]**: precio o dato tomado de un comparador, un blog o la prensa, no de la página oficial. Confirmarlo antes de usarlo fuera.
+  - **(de memoria)**: lo sé por conocimiento previo y no lo he podido comprobar hoy.
+  - **estimación**: cuenta mía; el cálculo está en el anexo A.
+- Los costes de IA están **medidos**: salen del banco de pruebas de SEPARAR (`docs/banco/`, 02 y 03-12-2026), con los tokens reales de cada llamada a precio de lista de Bedrock y sin el recargo regional de hasta un 10 %.
+- No se ha gastado nada para escribirlo: ni IA real ni servicios.
+- No he podido abrir las páginas del Reuters Institute ni de la Universidad de Navarra (la red de esta sesión no las resuelve). Las cifras del Digital News Report 2026 salen de los resúmenes del buscador y de la prensa que las cita: hay que confirmarlas en la fuente antes de publicarlas.
+- Donde choca con `negocio/MERCADO.md`, `negocio/MODELO.md` o `negocio/ECONOMIA.md`, manda este documento. Cambian el primer segmento, la unidad de cuenta (separaciones e hilos, no «preguntas al día»), el precio de partida (de 6,99 € a 4,99 €) y el coste, que ahora está medido.
+- Los nombres de los planes (Plus, Pase de exámenes, Socio fundador) son provisionales: los decide marca.
+- Las funcionalidades en detalle las propondrá el director creativo en `07-FUNCIONALIDADES-Y-ROADMAP.md`; después yo las ordenaré con números. Aquí queda la hoja de ruta vista desde el negocio.
+
+## Resumen en una página
+
+| | |
+|---|---|
+| **El hueco** | Cada vez más gente se informa preguntando a una IA (en España, el 8 % cada semana; el 19 % entre los 18 y los 24 años), pero solo el 18 % se fía de las noticias hechas con IA, y con razón: en el estudio de la UER y la BBC, el 45 % de las respuestas de los asistentes sobre noticias tenía algún problema importante. Lo que te llega por WhatsApp o por redes no tiene un sitio donde comprobarse frase a frase y quedarse guardado para seguir creciendo. |
+| **Lo diferencial, en una frase** | and also convierte cualquier punto de partida (un enlace, una cita, una duda, un partido) en un tema que crece sobre hechos comprobados frase a frase, cada uno con su fuente y su estado, que se relacionan, se representan y se comparten; un chat te da un párrafo que se pierde y un cuaderno da por buenas tus fuentes. |
+| **Lo que no es diferencial** | Responder, resumir, explicar, sugerir preguntas, dibujar un esquema una vez, hacer tarjetas de repaso, guardar enlaces. Un chat o NotebookLM lo hacen igual y gratis. No es el producto y no hay que venderlo como tal. |
+| **Para quién primero** | Para usarlo: quien recibe en un grupo de WhatsApp algo sobre pensiones, el euríbor, una huelga, una vacuna o un fichaje y quiere saber qué hay de verdad antes de reenviarlo (28–50 años). Para pagar: quien prepara un examen con fuentes de actualidad (opositores y universitarios de Derecho, Periodismo, Políticas, Economía o Historia), en temporada de exámenes. Bachillerato y PAU, a través del profesorado, nunca con venta directa a menores. |
+| **Cómo gana dinero** | Una sola combinación: suscripción barata, pase de exámenes de pago único y socios fundadores en preventa, todo en autoservicio y cobrado por un vendedor registrado (*merchant of record*) que se ocupa del IVA, las facturas y las bajas. Sin publicidad y sin vender datos. Academias y centros, después, como canal. |
+| **Precios (a validar)** | Gratis: todo lo que no usa IA, sin límite, más 10 separaciones y 5 hilos al mes. Plus: 4,99 €/mes o 39 €/año. Pase de exámenes: 9,99 € por tres meses, sin renovación. Socio fundador: 29 € el primer año. |
+| **Coste de un usuario** | Habitual (30 separaciones, 15 hilos y 4 noticias al mes): 3,70 USD/mes hoy con Sonnet 4.6; 1,15 USD con Haiku 4.5; 0,84–1,41 USD con la pila prevista (Haiku 5.5 por la API de Anthropic, caché y búsqueda de pago). Un estudiante, toda la temporada de exámenes: 3,35–5,29 € con la pila prevista. La búsqueda acabará siendo el 85–90 % del coste. |
+| **Lo que cabe sin gastar** | Los 90 USD de AWS que deja usar el Worker dan para unas 1.125 separaciones con Sonnet o 4.500 con Haiku. El cuello de botella es Tavily gratis: unas 190 separaciones al mes para todos los usuarios juntos (6 al día). Sin gastar, la beta no pasa de unas 5 personas. |
+| **Cuándo se sostiene sola** | Pagar la infraestructura pide menos de 10 suscriptores. Pagar además la cuota de autónomo pide unos 110 de pago con tarifa plana o 260 con cuota normal (2.185 y 5.199 usuarios activos al mes si paga el 5 %). Escenario base: equilibrio en el mes 12, con 3.000 usuarios activos y 200 de pago. Un sueldo modesto (1.500 €/mes) pide entre 1.460 y 2.140 personas de pago. |
+| **Inversión mínima** | 510–1.040 € de una vez (revisión legal, registro de la marca, búsqueda para la beta) y unos 90 €/mes (cuota de autónomo con tarifa plana y lo mínimo de infraestructura). Lo pueden cubrir 50 socios fundadores (unos 1.100 € netos). |
+| **Riesgos principales** | 1) Reputación: un error grave del motor, dicho con seguridad en un tema sensible, se comparte y nos hunde. 2) Que no se pague: en España paga por noticias en internet en torno al 9 % y los gigantes regalan herramientas parecidas (NotebookLM; un año de Google AI Plus para universitarios). 3) Derechos de los editores de prensa (art. 129 bis LPI) en todo lo que se publique con trozos de noticias. Además, la dependencia de un solo proveedor de búsqueda y de IA. |
+| **Lo que propongo** | Diciembre y enero: separar de verdad, con una beta de 5 adultos y 5 estudiantes y una puerta de precio honesta. De febrero a mayo: el tema que crece, cobrar sin mantenimiento y el pase para la temporada de mayo y junio. Este año no se construyen museo, app nativa, bot de WhatsApp, API ni planes de equipo. |
+
+## 1. El mercado en cinco datos
+
+**1. La gente ya pregunta a la IA por las noticias, sobre todo los jóvenes.** Según el Digital News Report 2026 del Reuters Institute, el uso semanal de chatbots de IA para informarse pasa del 7 % al 10 % en el conjunto de países; en España, del 6 % al 8 %, y llega al 19 % entre los 18 y los 24 años. Lo usan sobre todo para resumir (34 %), para entender (30 %) y para valorar si algo es fiable (33 %); el 42 % quiere más profundidad y el 39 %, más rapidez (DNR 2026, vía resúmenes; confirmar en la fuente).
+*Qué significa:* el hábito existe y crece, y un tercio ya lo usa para saber si algo es fiable, que es justo nuestro trabajo.
+
+**2. Pero no se fía.** Solo el 20 % se siente a gusto con noticias hechas sobre todo con IA (18 % en España); entre quienes ya usan chatbots para informarse sube al 44 %. El 42 % de quienes se informan con chatbots pincha en las fuentes (DNR 2026). La desconfianza tiene base: en el estudio de la UER y la BBC (10-2025; 22 medios públicos de 18 países, 14 idiomas), el 45 % de las respuestas de cuatro asistentes sobre noticias tenía al menos un problema importante; en torno a un tercio, con las fuentes; una de cada cinco, con la exactitud; Gemini fue el peor (76 %).
+*Qué significa:* lo que vendemos no es «IA», es poder ver de dónde sale cada frase y en qué estado está.
+
+**3. Pagar por informarse es raro; pagar por IA empieza.** En España paga por noticias en internet en torno al 9–9,5 % (DNR, en `negocio/MERCADO.md`). Según el panel de la CNMC del segundo trimestre de 2026, el 41,3 % de los internautas usa ChatGPT, el 17,2 % Gemini o NotebookLM y el 8,6 % paga por alguna IA (vía Xataka Móvil); según Funcas (01-2026), paga el 12 % de quienes usan IA.
+*Qué significa:* precio bajo, valor evidente y momentos de pago con fecha (los exámenes). Sin pago no hay proyecto que se sostenga solo, porque la publicidad está descartada.
+
+**4. Los estudiantes son quienes más la usan y tienen un motivo para pagar con calendario.** El 59 % de los españoles de 16 a 24 años usó la IA para estudiar en 2025, frente al 39 % de la UE (Eurostat, vía Vandal). Entre universitarios, el 90 % la usa, al 78 % le preocupa su ética y el 61 % no ha recibido formación (Fundación CYD, 05-2026, 800 estudiantes). Volumen: 341.831 matriculados en la PAU de 2024 (295.250 aprobados); en torno a 1,875 millones de universitarios (`negocio/MERCADO.md`); más de 152.000 aspirantes para 17.986 plazas de la Administración General del Estado con examen el 23-05-2026, y 27.232 plazas de la AGE en la oferta de empleo público de 2026 (más de 33.000 con las fuerzas de seguridad).
+*Qué significa:* es el mayor grupo con una razón para pagar y una fecha en la que la necesidad aprieta.
+
+**5. Los gigantes regalan mucho y las apps de noticias con IA cierran.** Son gratis NotebookLM (con límites generosos), el modo estudio de ChatGPT (07-2025), el aprendizaje guiado de Gemini (08-2025) y el Modo IA de Google en España (desde el 08-10-2025); Google da un año de Google AI Plus a universitarios de Europa, Oriente Medio y África (canjeable hasta el 31-12-2026). Han cerrado Artifact (01-2024: «la oportunidad de mercado no es lo bastante grande», según sus fundadores), Pocket (08-07-2025) y Logically entró en administración concursal (07-2025).
+*Qué significa:* no se compite con «IA gratis». Se compite con un resultado que ellos no dan y con un coste por usuario tan bajo que permita cobrar poco.
+
+## 2. Qué usa la gente hoy
+
+Lo que hace cada uno bien y mal **para esta tarea concreta**: que lo que te llega se separe en hechos comprobados que se guardan y crecen. Precios en la fecha indicada; los de terceros, a confirmar.
+
+### A. Chats y buscadores con IA
+
+| Herramienta y precio | Lo que hace bien aquí | Lo que hace mal aquí |
+|---|---|---|
+| **ChatGPT** (OpenAI). Gratis; Go 7,99 €/mes; Plus 22,99 €/mes [tercero, 08-2026]. Proyectos (de memoria) y modo estudio (07-2025). | Responde al momento, explica, resume, busca en la web y acepta tus archivos. Con una buena instrucción separa hecho de opinión en un mensaje. | No tiene un método estable: cada vez da una cosa distinta. El resultado es un párrafo en una conversación que se pierde. No guarda hechos con estado ni avisa si cambian. Puede citar mal o inventar fuentes. |
+| **Claude** (Anthropic). Gratis; Pro unos 18 € + IVA [tercero]. Proyectos y modo de aprendizaje (04-2025). | Lo mismo que ChatGPT; buena redacción. | Lo mismo que ChatGPT. |
+| **Gemini y el Modo IA de Google**. Gratis; Google AI Plus a 4,99 o 7,99 €/mes [tercero; las cifras no casan]; un año gratis para universitarios. Botón para comprobar la respuesta (de memoria). | Está donde ya buscas, y es gratis. | Responde, no construye. En el estudio de la UER y la BBC fue el asistente con más problemas (76 % de las respuestas). |
+| **Perplexity**. Gratis; Pro unos 20 USD/mes [tercero]; navegador Comet gratis; Comet Plus 5 USD/mes, con el 80 % para los editores (Axios, 26-08-2025). Pages y Spaces (de memoria). | Cita fuentes en cada respuesta; rápido; buen buscador. | Cita la respuesta, no comprueba la frase concreta que te llegó. Mezcla hecho y opinión en la síntesis. No guarda hechos ni relaciones. Tiene demandas de The New York Times (TechCrunch, 05-12-2025), Nikkei y Asahi. |
+| **Grok en X** («@grok, ¿es verdad?»). Gratis dentro de X. | Está en el momento y en el sitio donde llega el bulo. | Se equivoca mucho y en público. Maldita y la Universidad de Jaén (27-10-2026) analizaron sus respuestas durante el Mundial: contestó menos del 40 % de las veces y, de lo que contestó, entre un tercio y un 40 % era incorrecto o parcial (según el resumen del estudio; confirmar). El DFRLab documentó errores parecidos con la guerra entre Israel e Irán (24-06-2025). Un documento de trabajo académico contó 1.671.841 peticiones a Grok y Perplexity en X entre febrero y septiembre de 2025: el hábito de preguntar «¿es verdad?» ya existe. |
+
+### B. Verificadores
+
+| Quién y cómo | Lo que hace bien aquí | Lo que hace mal aquí |
+|---|---|---|
+| **Maldita.es**: bot de WhatsApp desde 2020; le reenvías un bulo y te devuelve su desmentido. Gratis. | Veredicto de periodistas con método; está en WhatsApp, donde llega el bulo. | Solo cubre lo ya verificado (bulos virales). No dice qué parte de tu mensaje es cierta y cuál no, no sirve para lo que ha llegado hoy y nadie ha mirado, y no construye tu tema. |
+| **Newtral**: servicio de verificación por WhatsApp. Meta supuso al menos el 3 % de sus ingresos de 2024 («Quiénes somos» de Newtral). | Lo mismo que Maldita. | Lo mismo que Maldita. |
+
+Contexto: Google retiró de sus resultados los fragmentos de verificación (*ClaimReview*) (Search Central, 12-06-2025), así que las verificaciones se ven menos; Meta mantiene su programa de verificación en Europa (Maldita, 26-03-2026).
+*Qué significa:* son aliados, no rivales. Cuando exista un desmentido suyo, se enlaza. and also cubre la cola larga: el mensaje sobre tu pensión, el dato del euríbor de hoy, la cita de un entrenador que nadie ha mirado.
+
+### C. Agregadores y boletines
+
+| Quién y precio | Lo que hace bien aquí | Lo que hace mal aquí |
+|---|---|---|
+| **Ground News**: Pro 9,99 USD/año; Premium 29,99–39,99; Vantage 99,99 [tercero, 08-2026]. | Ver cómo cuenta cada medio la misma noticia y con qué sesgo. | Compara medios, no comprueba frases. Pensado para Estados Unidos (de memoria). No construye nada tuyo. |
+| **Particle**: Particle+ 2,99 USD/mes o 29,99 USD/año (TechCrunch, 23-02-2026). | Buenos resúmenes de cada historia a partir de varias fuentes. | Es un *feed*: te da su selección, no tu tema. En inglés (de memoria). |
+| **Boletines** (Substack y otros): más de 150.000 suscripciones de pago en España (Ara, 2026). | Criterio de una persona en la que confías. | No responden a lo que te llega a ti. La señal útil: hay gente que paga por criterio. |
+
+### D. Guardar y relacionar
+
+| Quién y precio | Lo que hace bien aquí | Lo que hace mal aquí |
+|---|---|---|
+| **Readwise y Reader**: Full 9,99 USD/mes en anual (12,99 mensual), Lite 5,59; 30 días de prueba; 50 % a estudiantes [tercero]. | Guardar, subrayar y repasar lo subrayado. | Guarda lo que otros dicen; no comprueba nada. |
+| **Notion**: Plus 10 USD/mes; Business 20 USD con IA; créditos de IA desde el 02-11-2026 [tercero]. | Organizarlo todo; plantillas. | Lienzo en blanco; IA genérica; no comprueba. |
+| **Obsidian**: gratis; Sync 4 USD/mes; Publish 8 USD/mes; 40 % a estudiantes. Grafo de notas (de memoria). | Notas enlazadas, grafo, archivos en tu ordenador. | Todo a mano; cuesta aprenderlo; no comprueba. |
+| **Heptabase**: Pro 8,99 USD/mes en anual (11,99 mensual), 100 créditos de IA, sin plan gratis (soporte de Heptabase). Pizarras (de memoria). | Lo más parecido a componer y relacionar en un lienzo. | Tú lo pones todo; no comprueba; caro para el público general. |
+| **Recall**: guardar gratis; Plus unos 10 USD/mes en anual [tercero]. Resúmenes, grafo y repaso (de memoria). | Guarda y resume cualquier enlace y lo relaciona solo. | Resume lo que dice la fuente, no si es verdad. |
+| **NotebookLM** (Google): gratis con 50 fuentes por cuaderno, 100 cuadernos, 50 chats al día y 10 investigaciones a fondo al mes; más con los planes de pago. Mapas mentales, informes, tarjetas, test y resúmenes en audio y vídeo. Hay noticias, sin confirmar, de que pasará a llamarse Gemini Notebook. | Lo mejor que hay para estudiar a partir de tus fuentes. | Da por buenas tus fuentes: si tus apuntes están mal o desfasados, los estudia mal contigo. No separa hecho de opinión. Lo que genera no se actualiza cuando cambia la realidad. No guarda hechos de un cuaderno a otro. |
+
+Pocket, el «leer después» más usado, cerró el 08-07-2025.
+
+### E. Para estudiar
+
+| Quién y precio | Lo que hace bien | Lo que hace mal para estudiar con fuentes fiables |
+|---|---|---|
+| **Chats con modo estudio** (ChatGPT, Gemini, Claude). Gratis. | Explican paso a paso, preguntan, se adaptan al nivel. | Sin fuentes fiables por defecto; pueden inventar citas o artículos de una ley; la conversación no queda como material de estudio. |
+| **NotebookLM**. Gratis; un año de Google AI Plus para universitarios. | Resúmenes, mapas, tarjetas y test a partir de tus apuntes. | Da por buenas las fuentes. |
+| **Quizlet**: Plus 7,99 USD/mes o 35,99 USD/año en EE. UU. [tercero, 11-2026]; 9,99 €/mes o 44,99 €/año en la App Store española. | Memorizar con tarjetas; tarjetas compartidas. | Tarjetas sin fuente y con errores heredados de otros usuarios. |
+| **Vaia (antes StudySmarter)**: planes de 2,99 € a 89,99 € (App Store española). | Todo en uno, con IA, a partir de tus apuntes. | Genera desde tus apuntes; no los comprueba. |
+| **Apuntes compartidos** (Wuolah, gratis con publicidad y premium; Studocu, premium sin precio en euros publicado). | Apuntes de alguien del mismo curso. | Calidad desigual, errores que se heredan, apuntes desfasados. |
+| **Academias y temarios de oposiciones**. Cuotas mensuales muy por encima de cualquier app (de memoria; sin cifra comprobada). | Temario ordenado, test, disciplina y compañía. | El temario se queda viejo cuando cambia la ley; los test no dicen de dónde sale cada respuesta. |
+
+*Lo que fallan todos:* o dan por buenas tus fuentes (NotebookLM, Vaia, Quizlet, apuntes compartidos) o generan sin una fuente fiable (los chats). Ninguno te dice «esta frase de tus apuntes está mal o ya no está vigente», ni te avisa cuando cambia.
+
+## 3. Chat, cuaderno o proyecto: dónde puede ganar and also de verdad
+
+### Lo que quiere ser
+
+El fundador lo define así: el punto de partida puede ser cualquier cosa (un enlace, una idea, un hecho, un partido, un tema, un comentario, una pregunta, una cita, una duda). Desde ahí, and also crece: ofrece opciones, relaciona, representa y comparte. Conversar sin más no es el producto; para eso ya está ChatGPT.
+
+La comparación honesta, por tanto, no es «¿responde mejor que ChatGPT?», sino «¿qué queda después?». Un chat deja una respuesta. Un cuaderno (NotebookLM) deja material de estudio sobre unas fuentes que no pone en duda. and also tiene que dejar un proyecto: hechos comprobados con su estado, relaciones, vistas y algo que se comparte y otro puede continuar.
+
+### Capacidad por capacidad
+
+| Capacidad | Chat (ChatGPT, Claude, Gemini) | Perplexity | NotebookLM | and also | ¿Es el producto? |
+|---|---|---|---|---|---|
+| Responder, resumir, explicar | Sí | Sí, con fuentes | Sí, sobre tus fuentes | Sí | **No.** Un chat lo hace igual y gratis. |
+| Sugerir preguntas para seguir | Sí | Sí | Sí | Sí (las «opciones») | **No**, por sí solo. Sí cuando las opciones salen de los huecos del tema: lo que falta por comprobar, la otra versión, la consecuencia. |
+| Separar lo que te llega, frase a frase y copiando literal, en hecho, dicho y paja, con veredicto y fuente por frase | A medias: si se lo pides bien, pero sin método fijo, sin exigir dos fuentes fiables y con un resultado distinto cada vez | No: cita su respuesta, no tu frase | No: da por buenas tus fuentes | Sí, medido (muestra pequeña): 0 errores graves tras los arreglos del 03-12 (antes hubo 2 en una segunda pasada) y 88 % de estabilidad | **Sí. Es el núcleo.** |
+| Guardar hechos con estado (confirmado, una fuente, a medias) que se juntan cuando vuelven a llegar y se actualizan si cambian | No | No | No | Sí en el motor (memoria de hechos); falta llevarlo a la persona | **Sí.** |
+| Avisar cuando cambia un hecho de tu tema (el IPC definitivo, una ley nueva) | No (hay tareas programadas genéricas, de memoria) | No | No | Previsto (etapa E4) | **Sí.** |
+| Relaciones guardadas y editables entre hechos (explica, contradice, consecuencia, amplía, ejemplo) | No | No | Mapa mental generado, no editable (de memoria) | Sí, en los paneles | **Sí.** |
+| Vistas que se recalculan cuando el tema crece (Conexiones, Tiempo, Causa) | Una imagen o un esquema, una vez | No | Mapa y línea de tiempo, una vez (de memoria) | Sí | **Sí, si se recalculan.** Dibujar una vez no lo es. |
+| Tu noticia: un texto hecho solo con tus hechos comprobados, cada frase con su fuente, que otra persona abre, comprueba y continúa | Un texto sin garantía frase a frase; compartes una conversación | Pages (de memoria) | Compartes el cuaderno | Previsto (M4) | **Sí.** |
+| Tarjetas de repaso y test | Sí | No | Sí | Sí, sin IA, sobre tus hechos | **No**, por sí solo. Sí cuando las tarjetas salen de hechos comprobados con fuente. |
+| Guardar enlaces y notas | Proyectos | Spaces | Sí | Bolsillo | **No.** |
+| Memoria colectiva de hechos: un hecho comprobado una vez sirve a todos (sin datos personales) | No | No | No | Previsto (E5) | **Sí.** A la larga, la única ventaja que crece con el uso. |
+
+### Lo que un chat hace igual, y por tanto no se vende
+
+Si alguien abre and also para preguntar «¿qué pasa con las pensiones?» y leer una respuesta, ha usado un chat más lento y con menos cupo. Esa parte no es el producto. Tampoco lo es «hacer un mapa» o «una línea del tiempo»: NotebookLM o cualquier chat dibujan un esquema en segundos. Lo que no hacen es mantenerlo: un esquema generado no sabe que uno de sus hechos ha cambiado, no deja corregirlo sin perder la coherencia y no distingue lo comprobado de lo que solo alguien dijo.
+
+Consecuencia para el producto: **la primera pantalla no puede ser un chat**. Tiene que ser «pega lo que te ha llegado» y devolver hechos, dichos y paja, con sus fuentes. Los hilos de investigación son una herramienta dentro del tema, no la puerta.
+
+### Por qué un proyecto vale más que una respuesta
+
+1. **Acumula.** La quinta vez que llega algo sobre el euríbor, los hechos ya están y solo se añade lo nuevo. Además sale más barato, por la caché.
+2. **Se puede corregir y discutir.** Cada frase tiene su fuente y su estado; el error se ve y se arregla.
+3. **Se comparte algo comprobable.** No «me lo ha dicho ChatGPT», sino una tarjeta o una noticia donde cada frase lleva su fuente, que el otro puede abrir y continuar.
+4. **Sirve para estudiar.** Montar el tema ya es estudiar, y repasar los propios hechos con su fuente es repasar bien.
+
+### ¿Hay algo parecido? De más a menos
+
+| Competidor | Parecido | En qué se parece | En qué no | Qué haría para copiarnos |
+|---|---|---|---|---|
+| NotebookLM | Alto, en estudio | Fuentes, mapas, línea de tiempo, tarjetas, test, audio, investigación a fondo | No comprueba tus fuentes ni separa hecho de opinión; sin memoria de hechos entre cuadernos ni avisos | Añadir «comprobar mis fuentes» con la búsqueda de Google. Es el mayor riesgo. |
+| Perplexity | Medio-alto, en el momento | Respuesta con fuentes al instante | Comprueba su respuesta, no lo que te llega; no construye | Un modo «verifica este texto». |
+| ChatGPT con buena instrucción | Medio | Separa hecho y opinión si se le pide | No es estable, no guarda, no avisa | Una plantilla de verificación en Proyectos. |
+| Grok en X | Medio, en el momento | «¿Es verdad?» donde llega el bulo | Muchos errores; no guarda nada | Ya lo hace, y mal. |
+| Recall | Medio, en guardar y relacionar | Guarda, resume y relaciona solo | No comprueba | Añadir verificación. |
+| Bot de Maldita | Medio, en el veredicto | Veredicto fiable en WhatsApp | Solo lo ya verificado; sin tema | No es su modelo. |
+| Particle, Ground News | Bajo | Noticias de varias fuentes | Otro trabajo: comparar medios | — |
+| Heptabase, Obsidian, Notion, Readwise | Bajo | Componer y relacionar | A mano y sin comprobar | — |
+
+**Conclusión, sin adornos:** hoy no hay nada que haga exactamente esto, pero cada pieza existe por separado y un gigante puede juntarlas en un trimestre. La ventaja es de tiempo, no una muralla. Hay que usar ese tiempo para tener gente que vuelve, una memoria de hechos que crece y una marca de confianza.
+
+### Qué nos defiende y cuánto
+
+| Defensa | Cuánto defiende |
+|---|---|
+| El método (veredictos, frase literal, dos fuentes fiables para dar la vuelta, las reglas de ERA) | Poco: se copia en semanas. |
+| El banco de pruebas, con las medidas publicadas (errores graves, estabilidad, hechos confirmados) | Medio: da confianza si se mantiene y se publica. |
+| La memoria colectiva de hechos | Alto, y crece con el uso. Es la única defensa que se hace más fuerte con el tiempo. |
+| Temas compartidos y plantillas (PAU, oposiciones) | Medio: contenido y comunidad. |
+| Marca y tono (independiente, neutral, en castellano, de revista cultural) | Medio: a un gigante le cuesta parecer independiente. |
+| Foco en España y en castellano (BOE, INE, temarios) | Medio: los gigantes no lo priorizan. |
+| Coste por usuario muy bajo (caché, búsqueda en fuentes oficiales gratuitas) | Medio: permite cobrar poco. |
+| El modelo de IA, la interfaz, «hacer mapas» | Nada: los tiene todo el mundo. |
+
+## 4. Para quién primero
+
+### 4.1 El primer usuario: el momento en que llega algo
+
+«La que va a la fuente» (persona de `marca/PLATAFORMA.md`): entre 28 y 50 años, está en varios grupos de WhatsApp (familia, trabajo, el colegio) y le llegan mensajes sobre pensiones, el euríbor, una huelga, una vacuna, un fichaje o una frase atribuida a alguien. Quiere saber qué hay de verdad antes de opinar o reenviarlo. El momento son los dos minutos después de recibirlo.
+
+- **Por qué volvería:** le llega algo así varias veces por semana, y el tema crece (pensiones: el dato provisional en noviembre, el definitivo el 15 de diciembre, la nómina de enero).
+- **Por qué no pagaría al principio:** lo usa a ratos y tiene alternativas gratis (Maldita, un chat). Es el motor de uso y de difusión, porque comparte la tarjeta, pero no la principal pagadora. Pagará si and also se convierte en su sitio para seguir dos o tres temas que le importan, con avisos.
+- **El gancho de alta frecuencia y poco riesgo político:** fichajes y frases atribuidas. El mercado de invierno (enero) llena los grupos de rumores; and also los separa en «dicho» (quién lo dice) y «hecho» (qué hay confirmado). Es buen terreno para aprender y para que se comparta sin entrar en política.
+
+El producto acepta cualquier punto de partida; el mercado se gana con uno.
+
+### 4.2 Estudiantes: un segmento con peso propio
+
+| | Bachillerato y PAU | Universidad | Oposiciones |
+|---|---|---|---|
+| **Cuántos** | 341.831 matriculados en la PAU de 2024 | Unos 1,875 millones | Más de 152.000 aspirantes a 17.986 plazas de la AGE (examen del 23-05-2026); 27.232 plazas de la AGE en la oferta de 2026 |
+| **Qué usan hoy** | Chats, apuntes del profesor, Quizlet, vídeos (de memoria) | Chats, NotebookLM (con un año de Google AI Plus regalado), Wuolah y Studocu, Notion, Quizlet, Vaia | Academias, temarios, apps de test, chats |
+| **Qué les falla** | Copian sin fuente; fechas, causas y consecuencias mal atadas (Historia, Geografía) | Herramientas que dan por buenos sus apuntes; chats que inventan citas en los trabajos; apuntes heredados con errores | Temarios desfasados cuando cambia la ley; test sin fuente; la IA general inventa artículos |
+| **Dónde gana and also** | Línea del tiempo y causa-efecto sobre hechos con fuente; repaso sin IA; temas de plantilla del temario | Separar el grano de la paja de sus fuentes (¿está bien citado?, ¿se sostiene?), construir el tema con hechos comprobados, relacionar, línea del tiempo y mapa, repasar, exportar con fuentes para el trabajo | «¿Sigue vigente lo que dicen mis apuntes?», contra la legislación consolidada del BOE; avisos cuando cambia una ley del temario; línea del tiempo de las reformas |
+| **¿Pagarían?** | No directamente: muchos son menores. Paga el centro o la familia | Poco y por temporada | Sí: son quienes más pagan por prepararse, y durante más tiempo |
+| **Cuánto y cuándo** | Gratis a través del profesorado; licencia de centro más adelante (estimación: unos 5 € por alumno y curso) | Pase de exámenes, 9,99 €, en enero y febrero, en mayo y junio y para el TFG | Plus, 4,99 €/mes todo el año, o a través de su academia (estimación: unos 3 € por alumno y mes) |
+| **Cómo llegar** | Profesorado y centros, con pilotos gratis | Plantillas públicas por asignatura, asociaciones de estudiantes, boca a boca en temporada | Academias y comunidades de opositores |
+
+Dos avisos:
+- **Menores.** Nada de venta directa ni de registro de menores de 14 años sin el consentimiento de la familia (LOPDGDD, art. 7, de memoria; confirmar). En bachillerato se entra por el profesor y el centro.
+- **Estudiar con el BOE no choca con los derechos de prensa.** Las leyes y las resoluciones judiciales no son objeto de propiedad intelectual (art. 13 LPI, de memoria; confirmar) y el BOE ofrece datos abiertos con API. Es la mejor materia prima para oposiciones y Derecho, y gratis.
+
+**Coste por estudiante, con números medidos.** Perfil de una semana de exámenes (estimación de uso): 15 separaciones, 20 hilos, 2 noticias, 6 relaciones y 8 arbitrajes de memoria, que son 51 llamadas a la IA y 85 búsquedas.
+
+| | Hoy, Sonnet 4.6 | Hoy, Haiku 4.5 | Pila prevista sin caché | Pila prevista con caché |
+|---|---|---|---|---|
+| Una semana de exámenes | 2,75 USD | 0,85 USD | 0,98 USD | 0,62 USD |
+| Toda la temporada (4 semanas intensas y 8 al 25 %) | 16,50 USD (14,85 €) | 5,10 USD (4,59 €) | 5,88 USD (5,29 €) | 3,72 USD (3,35 €) |
+| Margen del pase (9,99 €; neto 7,31 €) | −7,54 € | +2,72 € | +2,02 € | +3,96 € |
+
+*Qué significa:* el pase solo es negocio con Haiku o con la pila prevista. Con Sonnet para todo, cada estudiante en temporada cuesta el doble de lo que paga. Por eso la comparación entre Haiku y Sonnet (H4) va antes de vender el pase.
+
+**Si pagarían, cuánto y cuándo (hipótesis).** Los universitarios pagan por temporada, no todo el año, y comparan con lo gratis (NotebookLM, Google AI Plus regalado): 9,99 € por tres meses es lo que cuesta un solo mes de Quizlet Plus en la App Store española. Los opositores pagan durante meses o años y su referencia es la academia: a su lado, 4,99 €/mes es poco. Las fechas: enero y febrero (primer cuatrimestre), mayo y junio (segundo cuatrimestre y PAU) y el calendario de cada oposición.
+
+### 4.3 Después
+
+- **Academias de oposiciones** (segundo semestre de 2027): un canal con muchos alumnos de golpe; licencia por alumno.
+- **Centros de secundaria:** pilotos gratis con profesores en la primavera de 2027; licencia de pago en el curso 2027-28.
+- **Universidades y bibliotecas:** año 2. Las ventas son largas.
+- **Redacciones y empresas:** no en estos 12 meses (piden soporte, facturas, accesos de equipo).
+
+### 4.4 Hipótesis y pruebas baratas
+
+| # | Hipótesis | Prueba barata | Umbral para seguir | Coste |
+|---|---|---|---|---|
+| H1 | Quien recibe cosas por WhatsApp separa al menos dos a la semana | Beta de 5 adultos durante 8 semanas | ≥2 separaciones por persona y semana; ≥40 % vuelve a los 7 días | Créditos; la búsqueda, ver 7.3 |
+| H2 | Lo compartido trae gente | Tarjeta compartida con enlace medido | ≥1 receptor que separa algo suyo por cada 10 tarjetas compartidas | 0 € |
+| H3 | El motor gana al mejor chat con la mejor instrucción | Prueba ciega con 20 entradas reales: and also frente a ChatGPT y Gemini gratis con la mejor instrucción posible | Se prefiere and also en ≥70 % y 0 errores graves | ~1,6 USD de créditos |
+| H4 | Haiku basta para separar | Las mismas entradas con Haiku y con Sonnet | ≥90 % de veredictos iguales y 0 graves | ~1,5 USD (pasa por finanzas si es Haiku 5.5 por la API de Anthropic) |
+| H5 | Los estudiantes encuentran errores en sus propias fuentes | 5 estudiantes separan sus apuntes o fuentes de un tema | En ≥3 de 5 aparece al menos una frase mal o desfasada | Créditos |
+| H6 | El pase se quiere | Puerta de precio honesta: «Pase de exámenes, 9,99 €. Apúntate y te avisamos» (sin cobrar) | ≥20 % de los estudiantes activos se apunta | 0 € |
+| H7 | Opositores y academias lo valoran | 5 conversaciones con academias (las inicia el fundador) | 2 aceptan probar con su temario; 1 pagaría | 0 € |
+| H8 | 4,99 € está en el rango aceptable | Encuesta de precio (Van Westendorp) con ≥30 respuestas | El rango aceptable incluye 4,99 € | 0 € |
+
+## 5. Modelo de ingresos
+
+### 5.1 Todas las vías serias, sobre la mesa
+
+| Vía | Cómo sería | ¿Choca con las líneas rojas? | ¿Sin mantenimiento? | Potencial en 12 meses | Veredicto |
+|---|---|---|---|---|---|
+| Suscripción individual | Plus, mensual o anual | No | Sí, con vendedor registrado | Medio | **Sí: la base.** |
+| Pase de exámenes | Pago único por temporada, sin renovación | No | Sí | Medio-alto en temporada | **Sí.** |
+| Socios fundadores | Preventa: 29 € el primer año, con Plus incluido y voz en la hoja de ruta | No | Sí | Bajo-medio (50 socios ≈ 1.100 € netos) | **Sí: financia el arranque.** |
+| Bonos de uso | Paquete de separaciones para quien supera su cupo (por ejemplo, 50 por 2,99 €) | No | Sí | Bajo | Más adelante, como extra; al principio complica el mensaje. |
+| Academias | Licencia por alumno (estimación: unos 3 € por alumno y mes) | No | No del todo: contratos, altas de alumnos, soporte | Medio | Segundo semestre de 2027, como canal. |
+| Centros educativos | Pilotos gratis; después, licencia (estimación: unos 5 € por alumno y curso) | No, con cuidado con los menores | No: ventas lentas, a veces contratación pública | Bajo en 12 meses | Pilotos gratis; cobrar en el curso 2027-28. |
+| Universidades y bibliotecas | Licencia de campus o de biblioteca | No | No: ventas largas | Bajo | Año 2. |
+| Empresas y redacciones | Equipos que verifican y siguen temas | No | No: soporte, accesos, facturas a medida | Medio, a largo plazo | No en 12 meses. |
+| API o licencia del motor | Vender «separar» a terceros | No de entrada, pero se pierde el control de para qué se usa (por ejemplo, en campañas) | No: soporte técnico y garantías | Incierto: Logically, que vendía verificación con IA, entró en administración en 07-2025 | No por ahora; en el año 2, solo licencia a medios o verificadores. |
+| Patrocinio | Una marca o una fundación paga por aparecer | A medias: una empresa o un partido comprometen la independencia y la neutralidad | Sí | Bajo | Solo fundaciones culturales o educativas, sin voz en los contenidos, y no al principio. |
+| Donaciones | Aportación voluntaria | No | Sí | Bajo: casi nadie dona a una herramienta que usa a diario | Solo a través de «socio fundador». |
+| Ayudas y subvenciones | EMIF, Europa Creativa, ENISA, CDTI | No de entrada; el EMIF lo financia Google | No: papeleo y justificación | Medio, puntual | Opcional, como puente; nunca como modelo. |
+| Créditos gratuitos | AWS Activate (hasta 1.000 USD), programas para startups de Anthropic y de Cloudflare | No | Sí | Bajan el coste; no son ingreso | Pedirlos ya (lo hace el fundador). |
+| Publicidad | Anuncios en la web | **Sí, de frente**: línea roja de la marca y del fundador | Sí | Muy bajo: unos 30–90 €/mes con 1.000 usuarios activos (estimación) | **No.** Choca y además rinde poco. |
+| Afiliación | Comisión por llevar a una suscripción de prensa o a un libro | A medias: si se recomienda un medio por la comisión, se rompe la neutralidad | Sí | Bajo | No por ahora. Si algún día, solo afiliación marcada que no decida qué fuente se muestra. |
+| Venta de datos | Vender lo que lee o guarda la gente | **Sí, de frente** | — | — | **No, nunca.** |
+| Contenido de pago | Temas premium hechos por and also | No | No: hay que mantenerlos al día | Medio | No. Las plantillas, gratis y públicas, como captación. |
+| Periódico compuesto o licencias de prensa | Publicar lo que compone la gente con trozos de noticias | Riesgo legal (art. 129 bis LPI) | No | Incierto | No en 12 meses. |
+
+### 5.2 La combinación que recomiendo
+
+**Suscripción barata (Plus, 4,99 €/mes o 39 €/año) + Pase de exámenes (9,99 € por tres meses, pago único, sin renovación) + Socios fundadores (29 € el primer año, en preventa). Todo en autoservicio y cobrado por un vendedor registrado.**
+
+Por qué esta y no otra:
+1. **Es la única que cumple a la vez «sin mantenimiento», «poca inversión» y las líneas rojas.** El vendedor registrado (Paddle o Lemon Squeezy; los pagos gestionados de Stripe son la alternativa) cobra, aplica el IVA de cada país, emite las facturas y gestiona las bajas; and also solo recibe un aviso y cambia el plan de la cuenta. Cero euros fijos: solo una comisión por venta, en torno al 5 % + 0,50 USD.
+2. **Cubre los dos segmentos.** Quien vuelve cada semana paga una suscripción; el estudiante con fecha de examen paga un pase. El pase no se renueva solo: no hay trampa, y encaja con cómo gasta un estudiante, por temporadas.
+3. **Los socios fundadores financian el arranque sin inversores** (revisión legal, registro de la marca, búsqueda para la beta) y miden la disposición a pagar antes de construir de más. Si en cuatro semanas no hay 25, es una señal que hay que escuchar.
+4. **Escala sola.** Cada usuario nuevo paga su coste variable si paga el 5 % (ver 7.5). No hay ventas una a una.
+
+Lo que deja fuera a propósito: academias y centros, que pagan más de golpe pero piden vender, firmar y dar soporte; entran después como canal, no como modelo. Y la publicidad y los datos, que no entran nunca.
+
+## 6. Precios
+
+### 6.1 Planes (a validar)
+
+| Plan | Precio | Qué incluye | Neto por persona y mes (vendedor registrado) | Coste de IA y búsqueda (pila prevista) | Margen |
+|---|---|---|---|---|---|
+| **Gratis** | 0 € | Todo lo que no usa IA, sin límite (bolsillo, temas, relaciones a mano, vistas, repaso, compartir), más 10 separaciones y 5 hilos al mes | — | 0,23 € a tope; unos 0,05 € de media | −0,05 € (es el coste de captar) |
+| **Plus mensual** | 4,99 €/mes | 60 separaciones, 40 hilos y 4 noticias al mes; avisos | 3,42 € (3,76 € con Stripe directo) | 1,10 € de media; 1,57 € a tope | 1,85–2,32 € |
+| **Plus anual** | 39 €/año (3,25 €/mes) | Lo mismo | 2,49 € (2,59 € con Stripe directo) | Lo mismo | 0,92–1,39 € |
+| **Pase de exámenes** | 9,99 € por tres meses, sin renovación | Como Plus durante tres meses, más plantillas y repaso | 2,44 € (7,31 € por pase) | 3,35–5,29 € por temporada | 2,02–3,96 € por pase |
+| **Socio fundador** | 29 € el primer año (preventa) | Plus durante 12 meses y voz en la hoja de ruta | 1,84 € (22,07 € al año) | 13,20 € al año de media | 8,87 € al año |
+
+Notas:
+- Neto = precio sin IVA (21 %) menos la comisión del vendedor registrado (5 % + 0,45 €). Con Stripe directo la comisión es menor (1,5 % + 0,25 € + 0,7 % de facturación), pero el IVA, las facturas y las bajas pasan a ser trabajo nuestro. Fórmulas en el anexo A.
+- Mezcla prevista de quien paga: 40 % mensual, 30 % anual y 30 % pase. Neto medio: 2,85 € por persona y mes; coste medio: 1,10 €; margen: 1,75 €.
+- Los cupos se cuentan en unidades que la persona entiende (separaciones e hilos al mes), no en llamadas. Los arbitrajes de memoria y lo que sale de la caché no cuentan. Lo que no usa IA no tiene límite.
+- Para estudiantes no hay plan mensual con descuento: comprobar que alguien es estudiante cuesta dinero y trabajo. El pase es el precio de estudiante sin verificación.
+
+### 6.2 Por qué 4,99 € y no 6,99 €
+
+`negocio/MODELO.md` proponía 6,99 €/mes o 60 €/año. Lo bajo a 4,99 € o 39 € por cuatro razones:
+1. La disposición a pagar por información en España es baja (en torno al 9 %).
+2. and also complementa a un chat, no lo sustituye: tiene que costar menos que ChatGPT Go (7,99 €) o que Google AI Plus (4,99–7,99 € [tercero]), y Google regala este último a los universitarios.
+3. Las referencias del sector son bajas: Particle+ a 2,99 USD/mes, Ground News Pro a 9,99 USD/año.
+4. Con la pila prevista, el coste lo permite: 1,10 € de media frente a 3,42 € netos.
+
+El riesgo de ir barato es que el margen no aguante si la gente usa mucho. El cupo de uso justo (60 separaciones y 40 hilos al mes) lo acota: 1,57 € por persona y mes a tope. La encuesta de precio (H8) decide.
+
+### 6.3 Los momentos de pago, sin trampas ni agobio
+
+| Momento | Lo que se ve | Lo que nunca se hace |
+|---|---|---|
+| Se acaba el cupo gratis del mes | «Este mes has separado 10 cosas. Puedes seguir con Plus o esperar al día 1.» | Cuentas atrás, urgencias falsas, bloquear lo ya hecho. |
+| Empieza la temporada de exámenes (la fecha la pone la persona) | «Tu examen es el 3 de junio. El pase te cubre hasta entonces por 9,99 € y no se renueva.» | Renovar el pase sin preguntar. |
+| Quiere avisos de un tema | «Te avisamos cuando cambie un hecho de este tema: es de Plus.» | Esconder sus hechos detrás del pago. |
+| Lo usa a menudo | Al mes de uso, una sola vez: «¿Te sirve? Hazte socio fundador.» | Insistir, marcar el anual por defecto, poner difícil la baja. |
+
+No hay prueba gratis con tarjeta: el plan gratis ya es la prueba. La baja, en dos clics (la lleva el vendedor registrado).
+
+<!-- continúa -->
