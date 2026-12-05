@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F0ECE3">
+<title>and also · Lo que tiene fecha</title>
+<link rel="icon" href="../../../marca/aplicaciones/favicon-32.png">
+<style>
+/* ==========================================================================
+   and also · maqueta de idea: «Fechas que esperan»
+   docs/presentacion/07-FUNCIONALIDADES-Y-ROADMAP.md, § 4, idea 1.
+   Aspecto: «Corregida y aumentada» (04-ASPECTO.md; app/maqueta/aspecto.html).
+   Estática: no llama a la IA. La tinta es del mundo; el verde, solo tuyo.
+   ========================================================================== */
+@font-face{font-family:'Gloock';src:url(../../../fonts/gloock.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(../../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:'Spline Sans Mono';src:url(../../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:block}
+
+:root{
+  --papel:#F0ECE3;--hoja:#F8F5EF;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--filete-2:#E3DDD2;
+  --verde:#1F4D3A;--verde-osc:#163A2B;--sobre-verde:#F5F1E8;
+  --tit:'Gloock',Georgia,serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,Menlo,monospace;--ui:'Instrument Sans',system-ui,sans-serif;
+  --e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px;--e9:96px;
+  --lado:clamp(16px,3.6vw,52px);--medianil:24px;--barra:56px;
+  --m-g:2px;--m-t:3px;--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-variant-numeric:lining-nums;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+code{font:400 .92em var(--dato)}
+::selection{background:#D7E3D9}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ret{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:0 var(--lado);max-width:1600px;margin:0 auto}
+
+/* logotipo «Dos voces» */
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 var(--tit);letter-spacing:-.01em;color:var(--tinta);text-decoration:none;white-space:nowrap;font-synthesis:none}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 var(--leer);font-variation-settings:'opsz' 24;letter-spacing:-.015em}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:30;height:var(--barra);display:flex;align-items:center;gap:30px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.barra nav{display:flex;gap:24px;font:500 14.5px/1 var(--ui);color:var(--tinta-2)}
+.barra nav a{text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}
+.barra nav a.on{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
+.barra .sp{flex:1}
+.cupo{display:inline-flex;align-items:center;gap:10px;font:400 12.5px/1 var(--dato);color:var(--gris)}
+.cupo .rayas{display:inline-flex;gap:3px}
+.cupo .rayas i{display:block;width:2px;height:13px;background:var(--verde)}
+.cupo .rayas i.gastada{background:var(--filete)}
+.barra .cuenta{font:500 14.5px var(--ui);color:var(--tinta-2);text-decoration:none}
+
+/* rótulo de la maqueta (no es interfaz) */
+.intro-maqueta{font:400 12.5px/1.5 var(--dato);color:var(--gris);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--filete-2)}
+.intro-maqueta span{grid-column:span 6}
+.intro-maqueta b{color:var(--tinta);font-weight:600}
+
+/* texto */
+.kick{font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.kick b{font-weight:600;color:var(--tinta)}
+.dek{font:400 22px/1.45 var(--leer);color:var(--tinta-2)}
+.h-sec{font:400 34px/1.02 var(--tit);letter-spacing:-.01em}
+.h-sec small{font:400 12.5px var(--dato);color:var(--gris);letter-spacing:0;margin-left:12px;vertical-align:.5em}
+
+/* acciones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 20px;background:var(--verde);color:var(--sobre-verde);border-radius:2px;font:600 15px/1.1 var(--ui);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--verde-osc)}
+.acc{display:inline-flex;align-items:center;gap:7px;font:600 14px/1.3 var(--ui);color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:1px;white-space:nowrap}
+.acc:hover{color:var(--verde);border-color:var(--verde)}
+.acc.suave{font-weight:500;color:var(--gris);border-color:transparent}
+
+/* lo tuyo: la raya */
+.tuyo{position:relative;padding-left:18px}
+.tuyo::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;background:var(--verde)}
+
+/* marcas del corrector que se usan aquí */
+.m{--c:var(--tinta);--off:.06em;background-repeat:no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.m-no{background-image:linear-gradient(var(--c),var(--c));background-size:100% var(--m-t);background-position:0 58%}
+
+/* palotes de fuentes: la altura dice el tipo */
+.pal{display:inline-flex;align-items:flex-end;gap:3px;height:15px;vertical-align:-2px;margin-right:2px}
+.pal i{display:block;width:2px;background:var(--tinta)}
+.pal .p-oficial{height:15px;width:3px}
+.pal .p-referencia{height:10px}
+.pal .p-otra{height:5px;background:var(--gris)}
+.est{font:600 12.5px var(--dato);color:var(--tinta);white-space:nowrap}
+.est-menor{color:var(--gris)}
+
+/* la cifra */
+.cifra{font:400 46px/.9 var(--tit);letter-spacing:-.02em;white-space:nowrap}
+.cifra .u{font-size:.72em;margin-left:.07em;letter-spacing:0}
+.cifra .ud{display:block;font:400 12.5px/1.35 var(--dato);letter-spacing:0;color:var(--gris);margin-top:8px;white-space:normal}
+
+/* ======================================================================
+   LA PÁGINA
+   ====================================================================== */
+.cab{padding-top:var(--e8);padding-bottom:var(--e7);align-items:end}
+.cab .kick{grid-column:1/-1;margin-bottom:14px}
+.cab h1{grid-column:1/9;font:400 clamp(58px,7.6vw,112px)/.9 var(--tit);letter-spacing:-.03em}
+.cab .dek{grid-column:1/8;margin-top:26px;max-width:34em}
+.cab .llevar{grid-column:9/-1;justify-self:end;text-align:right;align-self:end}
+.cab .llevar p{font:400 12.5px/1.5 var(--dato);color:var(--gris);margin-top:10px}
+
+/* la tira: el tiempo de lo que espera, cortado donde no pasa nada */
+.tira{border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete);padding:26px 0 22px}
+.tira .ret{align-items:stretch}
+.tira .eje{grid-column:1/-1;display:grid;grid-template-columns:.9fr 5.6fr .55fr 1.6fr .55fr 1.9fr .55fr 2fr;align-items:stretch;min-height:132px}
+.tr{position:relative;border-bottom:2px solid var(--tinta)}
+.tr .mes{position:absolute;left:0;bottom:-26px;font:400 12.5px var(--dato);color:var(--gris);white-space:nowrap}
+.corte{position:relative;border-bottom:2px dotted var(--gris)}
+.corte span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:400 11.5px/1.2 var(--dato);color:var(--gris);text-align:center;white-space:nowrap}
+.hoy{position:relative;border-bottom:2px solid var(--tinta)}
+.hoy::before{content:"";position:absolute;left:10px;top:0;bottom:-10px;border-left:1.5px dashed var(--gris)}
+.hoy b{position:absolute;left:18px;top:0;font:400 26px/1 var(--tit)}
+.hoy small{position:absolute;left:18px;top:32px;font:400 12.5px var(--dato);color:var(--gris);white-space:nowrap}
+.mk{position:absolute;bottom:-7px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content}
+.mk .t{font:400 15px/1.2 var(--leer);color:var(--tinta);text-align:center;margin-bottom:10px;max-width:11em}
+.mk .d{font:600 12.5px/1 var(--dato);margin-bottom:9px}
+.mk i{display:block;width:12px;height:12px;border-radius:50%;background:var(--tinta);border:2px solid var(--papel);box-shadow:0 0 0 1.5px var(--tinta)}
+.mk.izq{transform:translateX(calc(-100% + 7px));align-items:flex-end}
+.mk.izq .t{text-align:right}
+.mk .tallo{display:block;width:1.5px;height:58px;background:var(--tinta);margin-bottom:1px}
+.mk.tuya i{background:var(--verde);box-shadow:0 0 0 1.5px var(--verde)}
+.mk.tuya .t,.mk.tuya .d{color:var(--verde)}
+.mk.vago i{background:var(--papel)}
+.ventana{position:absolute;bottom:-7px;height:12px;border:1.5px solid var(--tinta);border-bottom:0}
+.ventana.tuya{border-color:var(--verde)}
+.ventana.tuya span{position:absolute;left:50%;top:22px;transform:translateX(-50%);font:400 11.5px/1 var(--dato);color:var(--verde);white-space:nowrap}
+.tira .lee{grid-column:1/-1;margin-top:40px;font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.tira .lee b{color:var(--tinta);font-weight:600}
+.tira-m{display:none}
+
+/* las fechas, una a una */
+.bloque{padding-top:var(--e8)}
+.bloque>.ret>header{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--tinta);padding-bottom:12px}
+.bloque>.ret>header p{font:400 12.5px var(--dato);color:var(--gris)}
+.fecha{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--medianil);padding:30px 0 34px;border-bottom:1px solid var(--filete)}
+.fecha .dia{grid-column:1/4}
+.fecha .dia b{display:block;font:400 64px/.9 var(--tit);letter-spacing:-.025em;white-space:nowrap}
+.fecha .dia b small{font-size:.5em;letter-spacing:-.01em}
+.fecha .dia span{display:block;font:400 12.5px/1.5 var(--dato);color:var(--gris);margin-top:12px}
+.fecha .que{grid-column:4/10;padding-right:12px}
+.fecha .que .kick{margin-bottom:8px}
+.fecha h3{font:400 32px/1.08 var(--tit);letter-spacing:-.01em;margin-bottom:18px}
+.fecha dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px}
+.fecha dt{font:400 12.5px/1.7 var(--dato);color:var(--gris)}
+.fecha dd{font:400 18px/1.5 var(--leer);color:var(--tinta)}
+.fecha dd .nota{font:400 12.5px/1.5 var(--dato);color:var(--gris);display:block;margin-top:4px}
+.fecha .acciones{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
+.fecha .hoyes{grid-column:10/-1;border-left:1px solid var(--filete);padding-left:22px}
+.fecha .hoyes .kick{margin-bottom:10px}
+.fecha .hoyes .est-linea{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.fecha .hoyes .viejo{margin-top:18px;padding-top:12px;border-top:1px solid var(--filete-2);font:400 12.5px/1.5 var(--dato);color:var(--gris)}
+.fecha .hoyes .viejo s{text-decoration:none}
+.fecha .hoyes .viejo .cv{font:400 22px/1 var(--tit);color:var(--tinta);margin-right:6px}
+
+.fecha.tuya .dia b,.fecha.tuya .dia span{color:var(--verde)}
+.fecha.tuya h3{color:var(--verde)}
+.fecha.tuya .mio{font:400 21px/1.4 var(--leer);color:var(--tinta)}
+.fecha.tuya .mio small{display:block;font:400 12.5px var(--dato);color:var(--gris);margin-top:6px}
+.fecha .vago{font:400 46px/.9 var(--tit)}
+
+.misma{grid-column:1/-1;margin-top:18px;padding:16px 0 0;font:400 18px/1.5 var(--leer);color:var(--tinta-2)}
+.misma b{font-weight:600;color:var(--tinta)}
+.misma .also-marca{display:flex;align-items:baseline;font:400 19px/1 var(--tit);color:var(--tinta);margin-bottom:8px}
+.also-marca i{display:inline-block;width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.also-marca em{font:italic 560 1em/1 var(--leer);font-variation-settings:'opsz' 24}
+
+/* cómo funciona */
+.como{margin-top:var(--e9);border-top:1px solid var(--tinta);padding-top:22px;padding-bottom:var(--e9)}
+.como>.ret>h2{grid-column:1/4;font:400 34px/1.02 var(--tit);letter-spacing:-.01em}
+.como .col{grid-column:span 3;font:400 16.5px/1.5 var(--leer);color:var(--tinta-2)}
+.como .col b{display:block;font:600 12.5px/1.5 var(--dato);color:var(--tinta);margin-bottom:6px}
+.como .no{grid-column:4/-1;margin-top:34px;padding-top:14px;border-top:1px solid var(--filete);font:400 12.5px/1.7 var(--dato);color:var(--gris)}
+.como .no b{color:var(--tinta);font-weight:600}
+.colofon{grid-column:1/-1;margin-top:46px;font:400 11.5px/1.65 var(--dato);color:var(--gris)}
+.colofon a{color:var(--gris)}
+
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  :root{--barra:52px;--lado:16px}
+  .ret{display:block}
+  .barra{gap:16px;padding:0 16px}
+  .barra nav{gap:16px;font-size:14px}
+  .barra nav .esc,.barra .cuenta,.cupo .txt{display:none}
+  .logo{font-size:24px}
+  .intro-maqueta span{display:block;margin-bottom:4px}
+  .cab{padding-top:34px;padding-bottom:30px}
+  .cab h1{font-size:54px;line-height:.92}
+  .cab .dek{font-size:19px;margin-top:18px}
+  .cab .llevar{text-align:left;margin-top:24px}
+  .cab .llevar .btn{width:100%}
+  .tira{padding:18px 0}
+  .tira .eje,.tira .lee{display:none}
+  .tira-m{display:block;font:400 12.5px/1.6 var(--dato);color:var(--gris)}
+  .tira-m ol{margin-top:10px;border-left:2px solid var(--tinta);padding-left:14px}
+  .tira-m li{padding:3px 0;color:var(--tinta-2)}
+  .tira-m li b{color:var(--tinta);font-weight:600;display:inline-block;min-width:8.8em}
+  .tira-m li.tuya,.tira-m li.tuya b{color:var(--verde)}
+  .tira-m li.corte{color:var(--gris);font-size:11.5px}
+  .bloque{padding-top:44px}
+  .h-sec{font-size:30px}
+  .fecha{display:block;padding:24px 0 28px}
+  .fecha .dia{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .fecha .dia b{font-size:46px}
+  .fecha .dia span{margin-top:0}
+  .fecha h3{font-size:27px;margin-bottom:14px}
+  .fecha dl{grid-template-columns:1fr;gap:2px}
+  .fecha dt{margin-top:10px}
+  .fecha dd{font-size:17.5px}
+  .fecha .hoyes{border-left:0;padding-left:0;margin-top:22px;padding-top:16px;border-top:1px solid var(--filete-2)}
+  .como .col{margin-top:22px}
+  .como .no{margin-top:26px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#m">Saltar al contenido</a>
+<header class="barra">
+  <a class="logo" href="#m" aria-label="and also">and<i></i><em>also</em></a>
+  <nav aria-label="Principal"><a class="on" href="#m">Tu edición</a><a href="#m">Proyectos</a><a class="esc" href="#m">Bolsillo</a></nav>
+  <span class="sp"></span>
+  <span class="cupo" title="Lo que te queda este mes"><span class="rayas" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="gastada"></i></span><span class="txt">quedan 8 de 10 separaciones</span></span>
+  <a class="cuenta" href="#m">Cuenta</a>
+</header>
+
+<main id="m">
+<p class="intro-maqueta ret"><span>Maqueta de idea · <b>Fechas que esperan</b> · § 4 de <code>docs/presentacion/07-FUNCIONALIDADES-Y-ROADMAP.md</code>. Estática: no llama a la IA.</span><span>Datos: el tema «El euríbor y tu hipoteca» (<code>app/datos/ejemplo-euribor.json</code>). Los otros tres proyectos son <b>de ejemplo</b>, con datos mirados el 05-12-2026 (fuentes en el colofón).</span></p>
+
+<section class="cab ret" aria-labelledby="t1">
+  <p class="kick"><b>Tu edición</b> · sábado 5 de diciembre de 2026 · 4 proyectos abiertos</p>
+  <h1 id="t1">Lo que tiene fecha</h1>
+  <p class="dek">Seis cosas de tus proyectos tienen día. and also las mira el día que toca, solo esas, y te lo cuenta aquí. Vigilar es cosa nuestra; tú vuelve a construir.</p>
+  <div class="llevar">
+    <a class="btn" href="#m">Llévate las fechas a tu calendario</a>
+    <p>un archivo .ics con las 6 · los recordatorios, tuyos · nosotros no mandamos avisos</p>
+  </div>
+</section>
+
+<section class="tira" aria-label="Las fechas, en el tiempo">
+  <div class="ret">
+    <div class="eje" aria-hidden="true">
+      <div class="hoy"><b>Hoy</b><small>sáb 5 dic</small></div>
+      <div class="tr"><span class="mes">diciembre</span>
+        <span class="mk izq" style="left:38.5%"><span class="t">El IPC definitivo</span><span class="d">mar 15</span><i></i></span>
+        <span class="mk" style="left:46%"><span class="t">El BCE decide</span><span class="d">jue 17</span><b class="tallo"></b><i></i></span>
+        <span class="mk vago" style="left:68%"><span class="t">Cortylandia, sin fecha</span><span class="d">antes del 26</span><i></i></span>
+        <span class="ventana tuya" style="left:81%;width:15.4%"><span>vuestro viaje</span></span>
+      </div>
+      <div class="corte"><span>nada</span></div>
+      <div class="tr"><span class="mes">enero</span>
+        <span class="mk vago" style="left:22%"><span class="t">El euríbor de diciembre</span><span class="d">principios</span><i></i></span>
+      </div>
+      <div class="corte"><span>febrero,<br>nada</span></div>
+      <div class="tr"><span class="mes">marzo de 2027</span>
+        <span class="mk tuya" style="left:50%"><span class="t">Tu revisión</span><span class="d">marzo</span><i></i></span>
+      </div>
+      <div class="corte"><span>3 meses,<br>nada</span></div>
+      <div class="tr"><span class="mes">julio de 2027</span>
+        <span class="ventana" style="left:0;width:50%"></span>
+        <span class="mk" style="left:25%"><span class="t">La ventana de Nico Paz</span><span class="d">1–15</span><i></i></span>
+      </div>
+    </div>
+    <p class="lee"><b>Cómo se lee:</b> cada punto es un hecho que aún no ha pasado. El eje se corta donde no hay nada que esperar, como en la vista Tiempo. Lo verde es tuyo; el punto hueco, una fecha sin día exacto.</p>
+    <div class="tira-m">
+      <p>6 fechas · dos, la misma semana · la última, en julio de 2027</p>
+      <ol>
+        <li><b>mar 15 dic</b> El IPC definitivo</li>
+        <li><b>jue 17 dic</b> El BCE decide</li>
+        <li><b>antes del 26</b> Cortylandia, sin fecha</li>
+        <li><b>principios ene</b> El euríbor de diciembre</li>
+        <li class="tuya"><b>marzo</b> Tu revisión</li>
+        <li><b>1–15 jul</b> La ventana de Nico Paz</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= del 14 al 20 de diciembre ======================= -->
+<section class="bloque" aria-labelledby="b1">
+  <div class="ret">
+    <header><h2 class="h-sec" id="b1">Del 14 al 20 de diciembre</h2><p>dos cosas, la misma semana · las dos dependen de la inflación</p></header>
+
+    <article class="fecha">
+      <div class="dia"><b>15 <small>dic</small></b><span>martes · dentro de 10 días</span></div>
+      <div class="que">
+        <p class="kick"><b>Las pensiones de 2027</b> · proyecto de ejemplo · fuente: INE</p>
+        <h3>El IPC definitivo de noviembre</h3>
+        <dl>
+          <dt>Lo que cambia</dt>
+          <dd>Cierra la subida de las pensiones de 2027. El 3,5&nbsp;% es la media del IPC de diciembre a noviembre: si el definitivo se mueve una décima, la media casi no se mueve.<span class="nota">«poco probable que cambie el resultado» · BBVA Mi Jubilación, 27-11-2026</span></dd>
+          <dt>Lo que hará and also</dt>
+          <dd>Ese día mira solo este hecho, en el INE. Si cambia, lo verás aquí: el dato viejo tachado y el nuevo encima.</dd>
+        </dl>
+        <div class="acciones"><a class="acc" href="#m">Ver el hecho</a><a class="acc suave" href="#m">Abrir el proyecto</a></div>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que hay hoy</p>
+        <p class="cifra">4,1<span class="u">&#8239;%</span><span class="ud">IPC adelantado de noviembre · INE · 27 nov</span></p>
+        <p class="est-linea"><span class="est">confirmado</span><span class="pal" aria-hidden="true"><i class="p-oficial"></i><i class="p-referencia"></i></span>1 oficial · 1 de referencia</p>
+        <p class="viejo"><span class="cv">3,5&nbsp;%</span> la subida que cierra · a falta del día 15</p>
+      </aside>
+    </article>
+
+    <article class="fecha">
+      <div class="dia"><b>17 <small>dic</small></b><span>jueves · dentro de 12 días</span></div>
+      <div class="que">
+        <p class="kick"><b>El euríbor y tu hipoteca</b> · tu proyecto · fuente: Banco Central Europeo</p>
+        <h3>El BCE decide los tipos</h3>
+        <dl>
+          <dt>Lo que se espera</dt>
+          <dd>Una subida de 0,25 puntos, hasta el 2,75&nbsp;%. Sería la tercera del año, después de junio y septiembre.<span class="nota">93&nbsp;% de probabilidad según el mercado · Morningstar y Raisin, 1 dic · fuentes menores</span></dd>
+          <dt>Lo que hará and also</dt>
+          <dd>Ese día, el comunicado del BCE y nada más. «El euríbor no espera a las decisiones oficiales, las descuenta por anticipado», dice un analista citado por El País: lo verás en el dato de diciembre.</dd>
+        </dl>
+        <div class="acciones"><a class="acc" href="#m">Ver la cadena: de la inflación a tu cuota</a></div>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que hay hoy</p>
+        <p class="cifra">2,50<span class="u">&#8239;%</span><span class="ud">facilidad de depósito · tras la subida de septiembre</span></p>
+        <p class="est-linea"><span class="est">una fuente</span><span class="pal" aria-hidden="true"><i class="p-referencia"></i><i class="p-otra"></i></span>1 de referencia · 1 menor</p>
+      </aside>
+    </article>
+
+    <p class="misma"><span class="also-marca">and<i></i><em>also</em></span>Las dos fechas caen en la misma semana y salen del mismo sitio: la inflación. <b>No es que el IPC suba tu cuota</b>; el BCE decide con la de toda la zona del euro, que fue del 4,0&nbsp;% en octubre. <a class="acc" href="#m">Ver lo que se toca entre tus proyectos</a></p>
+  </div>
+</section>
+
+<!-- ======================= antes de vuestra Navidad ======================= -->
+<section class="bloque" aria-labelledby="b2">
+  <div class="ret">
+    <header><h2 class="h-sec" id="b2">Antes del 26 de diciembre</h2><p>lo que aún no tiene día</p></header>
+    <article class="fecha">
+      <div class="dia"><b class="vago">sin fecha</b><span>se mira el lunes · una vez a la semana, como mucho</span></div>
+      <div class="que">
+        <p class="kick"><b>Navidad con niños en Madrid</b> · proyecto de ejemplo · del 26 al 30 de diciembre</p>
+        <h3>Cortylandia de este año</h3>
+        <dl>
+          <dt>Lo que falta</dt>
+          <dd>A 5 de diciembre no hemos encontrado publicadas sus fechas ni sus horarios. Sin eso, no entra en vuestros días.</dd>
+          <dt>Lo que hará and also</dt>
+          <dd>Mirarlo una vez a la semana hasta que salga, o hasta el 26, que empezáis. Después deja de mirar: ya no os sirve.</dd>
+        </dl>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que sí tiene fecha</p>
+        <p class="cifra">31<span class="u">&#8239;dic</span><span class="ud">cierra el mercado de Navidad de la Plaza Mayor · esmadrid.com</span></p>
+        <p class="est-linea"><span class="est">confirmado</span><span class="pal" aria-hidden="true"><i class="p-oficial"></i></span>1 oficial</p>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= enero y marzo ======================= -->
+<section class="bloque" aria-labelledby="b3">
+  <div class="ret">
+    <header><h2 class="h-sec" id="b3">Enero y marzo</h2><p>tu revisión, y lo que llega antes</p></header>
+    <article class="fecha">
+      <div class="dia"><b class="vago">ene</b><span>principios · sin día exacto: se mira desde el 2</span></div>
+      <div class="que">
+        <p class="kick"><b>El euríbor y tu hipoteca</b> · tu proyecto · fuente: Banco de España</p>
+        <h3>El euríbor de diciembre</h3>
+        <dl>
+          <dt>Lo que cambia</dt>
+          <dd>La media de diciembre, oficial. Te dice por dónde va antes de tu revisión.</dd>
+          <dt>Lo que no sabe</dt>
+          <dd>Qué mes usa tu banco para revisar: depende de tu contrato. <a class="acc" href="#m">Ponlo tú</a></dd>
+        </dl>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que hay hoy</p>
+        <p class="cifra">3,314<span class="u">&#8239;%</span><span class="ud">media de noviembre · Banco de España · 1 dic</span></p>
+        <p class="est-linea"><span class="est">confirmado</span><span class="pal" aria-hidden="true"><i class="p-oficial"></i><i class="p-referencia"></i><i class="p-referencia"></i><i class="p-referencia"></i><i class="p-referencia"></i><i class="p-otra"></i><i class="p-otra"></i><i class="p-otra"></i></span>1 oficial · 4 de referencia · 3 menores</p>
+      </aside>
+    </article>
+
+    <article class="fecha tuya">
+      <div class="dia"><b>mar</b><span>2027 · lo pusiste tú</span></div>
+      <div class="que">
+        <p class="kick"><b>El euríbor y tu hipoteca</b> · tu nota del 5 de diciembre</p>
+        <h3>Tu revisión</h3>
+        <p class="mio tuyo">«Mi revisión es en marzo: mirar qué dice el banco.»<small>solo la ves tú</small></p>
+        <dl style="margin-top:18px">
+          <dt>Lo que llega antes</dt>
+          <dd>El euríbor de enero y febrero, y la reunión del BCE de marzo, a la que el mercado da un 54&nbsp;% de otra subida.<span class="nota">Morningstar, 1 dic · fuentes menores</span></dd>
+        </dl>
+        <div class="acciones"><a class="acc" href="#m">Calcula tu cuota con tu hipoteca</a></div>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que se estima hoy</p>
+        <p class="cifra">89–103<span class="u">&#8239;€</span><span class="ud">al mes más · 150.000 € a 25 años · no es tu hipoteca</span></p>
+        <p class="est-linea"><span class="est">una fuente</span><span class="pal" aria-hidden="true"><i class="p-referencia"></i><i class="p-otra"></i><i class="p-otra"></i></span>1 de referencia · 2 menores</p>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= julio de 2027 ======================= -->
+<section class="bloque" aria-labelledby="b4">
+  <div class="ret">
+    <header><h2 class="h-sec" id="b4">Julio de 2027</h2><p>lejos, pero con día</p></header>
+    <article class="fecha">
+      <div class="dia"><b>1–15 <small>jul</small></b><span>2027 · dentro de 7 meses</span></div>
+      <div class="que">
+        <p class="kick"><b>El Madrid de la temporada que viene</b> · proyecto de ejemplo</p>
+        <h3>La ventana de recompra de Nico Paz</h3>
+        <dl>
+          <dt>Lo que cambia</dt>
+          <dd>Si el Madrid ejerce la opción de recompra, de unos 80 millones. Hoy nadie ha confirmado que vaya a hacerlo.<span class="nota">Bloomberg Línea · una fuente de referencia</span></dd>
+          <dt>Lo que hará and also</dt>
+          <dd>Nada hasta el 1 de julio. Después, mirar solo esto hasta el 15. Si vuelve, tu once lo sabrá.</dd>
+        </dl>
+      </div>
+      <aside class="hoyes" aria-label="Lo que hay hoy">
+        <p class="kick">lo que hay hoy</p>
+        <p class="cifra">80<span class="u">&#8239;M€</span><span class="ud">opción de recompra · ventana del 1 al 15 de julio</span></p>
+        <p class="est-linea"><span class="est">una fuente</span><span class="pal" aria-hidden="true"><i class="p-referencia"></i></span>1 de referencia</p>
+        <p class="viejo"><span class="cv"><span class="m m-no">9&nbsp;M€</span></span> superado · la cláusula del acuerdo anterior, extinguida en junio de 2026</p>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<section class="como" aria-labelledby="c1">
+  <div class="ret">
+    <h2 id="c1">Cómo funciona</h2>
+    <p class="col"><b>Sale de los hechos</b>Cuando un hecho tiene día y aún no ha pasado, es una cita. La vista Tiempo ya lo dibuja así: lo que no ha pasado va en hueco.</p>
+    <p class="col"><b>Se mira ese día, y solo eso</b>Un hilo por fecha, unos 0,02–0,07 USD. Lo superado no se borra: se tacha y apunta al dato nuevo, como el 9 de Nico Paz.</p>
+    <p class="col"><b>El recordatorio es tuyo</b>Si quieres que algo te avise, llévate las fechas a tu calendario. and also no te escribe para que vuelvas.</p>
+    <p class="no"><b>Lo que no hace:</b> contar días seguidos · avisarte de que hace tiempo que no entras · inventarse una fecha sin fuente · mirar todos los días lo que solo cambia una vez.</p>
+    <p class="colofon">Fuentes de los datos de ejemplo, mirados el 05-12-2026: pensiones, BBVA Mi Jubilación y revista de la Seguridad Social (27-11-2026); IPC adelantado, INE (27-11-2026); BCE, hechos H3, H29, H30 y H31 de <code>app/datos/ejemplo-euribor.json</code>; euríbor, H1 del mismo archivo; mercado de la Plaza Mayor, esmadrid.com; Cortylandia, búsqueda sin resultado a 05-12-2026; Nico Paz, Bloomberg Línea, El Español (26-06-2026) y Trivela, que cita a The Athletic. La nota de la revisión de marzo es la N1 del ejemplo.</p>
+  </div>
+</section>
+</main>
+</body>
+</html>
