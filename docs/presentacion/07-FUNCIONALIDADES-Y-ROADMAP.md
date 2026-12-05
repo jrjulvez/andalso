@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 13:40 UTC). Hecho: todas las secciones (§1 a §6, «Dónde discrepo», «Si contestas distinto» y anexo A). Falta: la última lectura.
+Estado: terminado (05-12, 13:42 UTC).
 
 # 07 · Funcionalidades y hoja de ruta
 
@@ -519,7 +519,7 @@ Una condición lo pesa todo: con 0 € la beta se queda en 10–15 personas, por
 - **para capturar:** Compartir desde Android (19) y el atajo del iPhone (20);
 - **para que funcione solo:** la memoria común (37), los cupos y el parte de salud (38) y los proyectos en D1 (40). Y la lista de socios fundadores (33), sin cobro.
 
-**Por qué esto y no más.** Casi todo es de talla S o M, y casi nada gasta al usarse: lo caro de la versión 1 es el núcleo. Y está elegido para la puerta de E0, que mide la vuelta. Con diez personas, compartir no puede traer a nadie a quien podamos atender; una fecha sí puede traerte a ti de vuelta.
+**Por qué esto y no más.** Casi todo es de talla S o M, y casi nada gasta al usarse: lo caro de la versión 1 es el núcleo. Y está elegido para la puerta de E0, que mide la vuelta. Con diez personas y sin gasto, compartir traería gente a la que no podríamos atender; una fecha, en cambio, te trae a ti de vuelta.
 
 **Qué desbloquea.**
 - *Enganche:* un motivo fechado para volver, y obra desde el primer día: el once, la pizarra y tu noticia.
