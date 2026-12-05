@@ -2,7 +2,7 @@
 
 Plan de negocio · 05-12-2026 · director de producto y negocio
 
-> Estado: en curso (05-12, 10:08 UTC). Hecho: cómo leer, resumen, 1 mercado, 2 qué usa la gente, 3 chat-cuaderno-proyecto, 4 para quién primero (con estudiantes), 5 modelo de ingresos, 6 precios, 7 cuentas, 8 hoja de ruta, 9 marketing. Falta: 10 riesgos, 11 nombre, 12 propuesta, fuentes y anexo A de cálculo.
+> Estado: terminado (05-12, 10:09 UTC). Todas las secciones escritas, con fuentes y anexo A (supuestos, fórmulas, resultados y los dos programas, comprobados: dan las mismas cifras que el texto). Pendiente fuera de este documento: confirmar en la fuente las cifras del Digital News Report y los precios marcados [tercero]; ordenar con números las propuestas de `07-FUNCIONALIDADES-Y-ROADMAP.md` cuando existan.
 
 ## Cómo leer este documento
 
@@ -588,4 +588,225 @@ Hoy la app no manda ningún evento (`06-MARKETING-AUTOGESTIONADO.md`): hay que a
 | Su propio uso de la búsqueda durante la beta | Igual o limitado | Limitarlo; si no, la beta no cabe en Tavily gratis |
 | Revisión legal | Antes o después de publicar más | Antes de abrir nada público más allá de lo que ya existe |
 
-<!-- continúa -->
+## Fuentes
+
+**Del repositorio**
+- `docs/banco/separar-2026-12-02-sonnet.md`, `separar-2026-12-03-sonnet-x2.md`, `separar-2026-12-03-sonnet-x2-arreglos.md` y `separar-2026-12-03-haiku.md`, con sus JSON: coste, calidad y tiempos medidos.
+- `finanzas/UNITARIA.md`, `finanzas/PRESUPUESTO.md`, `finanzas/APROBACION-2026-12-01.md`, `finanzas/CAJA.md`.
+- `proxy/worker.js`: `CUPO_CUENTA = 5`, `CUPO_CUENTAS_DIA = 20`, `MAX_BUSQUEDAS_CUENTA = 3`, `PRESUPUESTO_AWS = 90`, `TAVILY_MES = 1000`, `TAVILY_BASICO_DESDE = 700`, `PRECIOS_BEDROCK`.
+- `docs/MOTOR.md`, `docs/AUDITORIA.md`, `docs/FASES.md`, `tecnologia/RADAR.md`, `tecnologia/PROPUESTAS.md`, `marca/PLATAFORMA.md`, `negocio/MERCADO.md`, `negocio/MODELO.md`, `negocio/ECONOMIA.md`, `docs/presentacion/06-MARKETING-AUTOGESTIONADO.md`.
+
+**Mercado y hábitos**
+- Reuters Institute, *Digital News Report 2026* (06-2026): reutersinstitute.politics.ox.ac.uk/es/digital-news-report/2026/usos-de-chatbots-ia-en-noticias-y-periodismo y …/asi-se-informan-los-espanoles; citado también por Press Gazette (pressgazette.co.uk/?p=253776) y The Decoder. No se pudo abrir directamente.
+- UER y BBC, *News Integrity in AI Assistants* (10-2025): ebu.ch.
+- Maldita.es y Universidad de Jaén, estudio sobre Grok durante el Mundial (27-10-2026): maldita.es/investigaciones/20261027/.
+- DFRLab, sobre Grok y la guerra entre Israel e Irán (24-06-2025): dfrlab.org.
+- Documento de trabajo académico sobre 1.671.841 peticiones a Grok y Perplexity en X (02 a 09-2025).
+- CNMC, panel de hogares del segundo trimestre de 2026, vía Xataka Móvil (enlace en `negocio/MERCADO.md`). Funcas, encuesta sobre IA (01-2026).
+- Fundación CYD, estudio con 800 universitarios (05-2026). Eurostat, uso de la IA para estudiar entre los 16 y los 24 años (2025), vía Vandal.
+- La Moncloa (21-05-2025): datos de la PAU de 2024. digital.gob.es: aspirantes y plazas de la AGE con examen el 23-05-2026. Real Decreto 387/2026 y La Moncloa: oferta de empleo público de 2026.
+- RevenueCat, *State of Subscription Apps 2026*.
+
+**Competidores y precios**
+- ChatGPT Go y Plus: GEO Toolbox (08-2026) [tercero]; modo estudio: OpenAI (07-2025). Claude Pro [tercero]; modo de aprendizaje: Anthropic (04-2025).
+- Gemini, aprendizaje guiado: Google (08-2025). Modo IA en España: blog.google (08-10-2025). Google AI Plus gratis para universitarios: Google (08-2026). Caída de tráfico de los editores con el Modo IA: Xataka.
+- NotebookLM, límites del plan gratis: ayuda de Google (support.google.com/notebooklm).
+- Perplexity: Comet Plus (Axios, 26-08-2025); demanda de The New York Times (TechCrunch, 05-12-2025).
+- Google retira los fragmentos *ClaimReview*: Google Search Central (12-06-2025) y Nieman Lab.
+- Maldita, bot de WhatsApp (maldita.es, «Recibe los desmentidos…»); Maldita sobre la verificación de Meta en Europa (26-03-2026). Newtral, «Quiénes somos» (newtral.es/quienes-somos).
+- Ground News: StationX (08-2026) [tercero]. Particle: TechCrunch (23-02-2026). Substack en España: Ara (2026).
+- Readwise, Notion y Recall [tercero]. Obsidian: obsidian.md/pricing. Heptabase: support.heptabase.com.
+- Quizlet [tercero, 11-2026] y App Store española; Vaia, App Store española; Wuolah y Studocu, sus webs.
+- Cierres: Artifact (01-2024), Pocket (08-07-2025), Logically (UKTN, 07-2025). Startup Era: prensa tecnológica (2026).
+
+**Infraestructura, pagos y costes**
+- Tavily, créditos y precios: docs.tavily.com. Compra por Nebius (10-02-2026): SiliconANGLE y sala de prensa de Nebius.
+- Precios de la API de Anthropic: documentación oficial (consultada el 03-11-2026); búsqueda web: `tecnologia/RADAR.md`.
+- Vendedor registrado (Paddle, Lemon Squeezy, pagos gestionados de Stripe): comisiones según Rework y Dodo Payments [tercero].
+- Autónomos, tarifa plana: Wolters Kluwer (22-05-2026). OEPM, tasa de registro: administracion.gob.es (24-03-2026).
+- BOE, datos abiertos: boe.es/datosabiertos/api. EMIF, convocatoria SAFE de hasta 150.000 €, cerrada el 27-02-2026: gfmd.info.
+- WhatsApp: TechCrunch (18-10-2025); medidas cautelares de la Comisión Europea (09-06-2026): Irish Times y AP.
+
+**Normas** (no es asesoramiento jurídico)
+- Ley de Propiedad Intelectual, texto consolidado (arts. 13, 32 y 129 bis): boe.es/eli/es/rdlg/1996/04/12/1/con.
+- Real Decreto-ley 24/2021 (BOE del 03-11-2021).
+- Directiva (UE) 2019/790 (arts. 4 y 15): eur-lex.europa.eu/eli/dir/2019/790/oj.
+- CNMC, compromisos de Google (12-2025): cnmc.es/prensa/google-terminacion-20251219.
+- Vuelta de Google News a España (22-06-2022): blog.google.
+- Ley Orgánica 3/2018 (LOPDGDD), art. 7 (de memoria).
+
+## Anexo A. Supuestos, fórmulas y resultados para rehacer las cuentas
+
+Todo lo de este anexo se puede rehacer con los dos programas de A.4 (Python 3, sin librerías). No gastan nada: solo hacen cuentas.
+
+### A.1 Supuestos
+
+| Supuesto | Valor | De dónde sale |
+|---|---|---|
+| Cambio | 1 USD = 0,90 € | Redondeo prudente |
+| Precio de Bedrock (USD por millón de tokens, entrada/salida) | Sonnet 4.6: 3/15; Haiku 4.5: 1/5 | `PRECIOS_BEDROCK` en `proxy/worker.js`; sin el recargo regional de hasta un 10 % |
+| Precio de la API de Anthropic (pila prevista) | Haiku 5.5: 0,10/0,50; Sonnet 5.5: 2/10 | Documentación de Anthropic (03-11-2026) |
+| Búsqueda | Tavily 0,008 USD por crédito (avanzada = 2); Anthropic 0,01 USD por búsqueda | docs.tavily.com; `tecnologia/RADAR.md` |
+| Coste por operación, hoy con Sonnet (USD) | separar 0,08; hilo 0,07; noticia 0,03; relacionar 0,011; arbitraje 0,003 | Banco (separar); `finanzas/UNITARIA.md` (hilo, noticia, relacionar); estimación (arbitraje) |
+| Coste por operación, hoy con Haiku (USD) | separar 0,02; hilo 0,02; noticia 0,03 (con Sonnet); relacionar 0,011; arbitraje 0,003 | Banco (separar); estimación (resto) |
+| Coste por operación, pila prevista (USD) | separar 0,003 + búsquedas × 0,01 × (1 − caché); hilo 0,002 + 2 × 0,01 × (1 − caché); noticia 0,02; relacionar 0,0011; arbitraje 0,0003 | Haiku 5.5 a una décima parte de Haiku 4.5, con un margen de 1,35 por el tokenizador |
+| Variantes de la pila prevista | Sin caché y 3 búsquedas por separación; o caché del 30 % y 2 búsquedas | Estimación |
+| Perfiles al mes (separaciones, hilos, noticias, relaciones, arbitrajes) | Ligero 12, 4, 1, 2, 6; habitual 30, 15, 4, 8, 15; al tope 60, 50, 10, 10, 20; estudiante en semana de exámenes (por semana) 15, 20, 2, 6, 8 | Estimación de uso |
+| Búsquedas por operación | 3 por separación y 2 por hilo | `MAX_BUSQUEDAS_CUENTA` y uso medido |
+| Temporada de exámenes | 4 semanas intensas y 8 al 25 % = 6 semanas equivalentes | Estimación |
+| Tavily gratis | 1.000 créditos al mes; 120 reservados para el hilo diario; avanzada hasta 700 usados, básica después | `proxy/worker.js` |
+| AWS | 90 USD utilizables | `PRESUPUESTO_AWS` |
+| Neto con vendedor registrado | precio sin IVA menos 5 % y 0,45 € por cobro | Rework, Dodo Payments [tercero] |
+| Neto con Stripe directo | precio sin IVA menos 1,5 % + 0,25 € y 0,7 % de facturación | `negocio/ECONOMIA.md` |
+| Mezcla de quien paga | 40 % mensual, 30 % anual, 30 % pase | Estimación |
+| Coste de IA de quien paga | 1,10 € al mes | Perfil habitual con la pila prevista (0,76–1,27 €), redondeado por arriba |
+| Coste de un usuario gratis | 0,05 € al mes de media (0,09 € en la variante pesimista) | Plan gratis a tope 0,225 € × 25 % de uso medio |
+| Gastos fijos al mes | 7 € sin autónomo; 87 € con tarifa plana; 207 € con cuota normal | Dominio y Workers; cuota de 80 € o de unos 200 € |
+| Publicidad (solo para descartarla) | 10 páginas con anuncio por usuario y mes; 3–9 € por cada 1.000 impresiones | Estimación de memoria |
+
+### A.2 Fórmulas
+
+- Coste de un perfil = Σ (operaciones del mes × coste por operación).
+- Temporada de un estudiante = 4 × semana + 8 × semana × 0,25.
+- Neto con vendedor registrado: `p / 1,21 − 0,05 × p − 0,45`. Neto con Stripe directo: `p / 1,21 − (0,015 × p + 0,25) − 0,007 × p`. Por mes: neto ÷ meses que cubre el cobro.
+- Neto medio de quien paga = 0,4 × neto(4,99) + 0,3 × neto(39) ÷ 12 + 0,3 × neto(9,99) ÷ 3 = 2,85 €. Margen m = 2,85 − 1,10 = 1,75 €.
+- Usuarios activos para el equilibrio: `MAU = F / (c × m − (1 − c) × cf)`, con F los gastos fijos, c la conversión y cf el coste de un usuario gratis. Si el divisor es ≤ 0, no hay equilibrio.
+- Resultado de un escenario = MAU × c × 2,85 − (MAU × c × 1,10 + MAU × (1 − c) × 0,05) − F.
+- Búsquedas de Tavily gratis para las personas ≈ (700 − 0,7 × 120) ÷ 2 + (1.000 − 700 − 0,3 × 120) = 308 + 264 = 572 al mes. Separaciones = 572 ÷ 3 ≈ 191.
+- Plan gratis a tope = 10 × 0,017 + 5 × 0,016 = 0,25 USD (0,225 €). Plus a tope = 60 × 0,017 + 40 × 0,016 + 4 × 0,02 = 1,74 USD (1,57 €). Un alumno de aula (60 separaciones y 60 hilos en el curso) = 1,98 USD (1,78 €). Todos con la pila prevista con caché.
+- Beta (8 semanas): búsquedas = 5 adultos × 120 × 2 meses + 5 estudiantes × (85 × 4 + 85 × 0,25 × 4) = 3.325; gratis 572 × 2 = 1.144; faltan 2.181 × 0,008 (básica) o × 0,016 (avanzada), por 0,7 con caché.
+- Publicidad = MAU × 10 × (3 a 9) ÷ 1.000 → 30–90 € al mes con 1.000 MAU.
+
+### A.3 Resultados (salida de los programas, 05-12-2026)
+
+```
+Coste medido por separación (banco):
+  Sonnet 02-12: 0,0717 USD · Sonnet 03-12 x2: 0,0835 · Sonnet 03-12 arreglos: 0,0937 · Haiku 03-12: 0,0200
+  Gastado en el banco: 3,944 USD
+
+Perfil (llamadas, búsquedas) | hoy Sonnet | hoy Haiku | prevista sin caché | prevista con caché
+  ligero (25, 44)       | 1,31 USD | 0,39 | 0,51 | 0,29
+  habitual (72, 120)    | 3,70 USD | 1,15 | 1,41 | 0,84
+  al tope (150, 280)    | 8,77 USD | 2,67 | 3,30 | 2,04
+  estudiante, 1 semana (51, 85) | 2,75 USD | 0,85 | 0,98 | 0,62
+Temporada de exámenes: 16,50 USD (14,85 €) | 5,10 (4,59 €) | 5,88 (5,29 €) | 3,72 (3,35 €)
+
+Tavily gratis: 572 búsquedas al mes para personas; 191 separaciones (6,4 al día)
+  caben: 13 ligeros, 4,8 habituales, 2 al tope, 6,7 estudiantes en semana de exámenes
+AWS 90 USD: Sonnet 1.125 separaciones (69 ligeros, 24 habituales, 10 al tope, 33 semanas de examen)
+            Haiku 4.500 separaciones (231, 78, 34, 106)
+
+Neto por persona y mes | vendedor registrado | Stripe directo
+  Plus 4,99 al mes      | 3,42 € | 3,76 €
+  Plus 39 al año        | 2,49 € | 2,59 €
+  Pase 9,99 (3 meses)   | 2,44 € (7,31 € por pase) | 2,60 € (7,79 €)
+  Socio 29 (año)        | 1,84 € (22,07 € al año)  | 1,92 €
+  Neto medio de quien paga: 2,85 €; margen: 1,75 €
+
+Equilibrio (MAU y de pago), usuario gratis a 0,05 €:
+  3 %:    1.801 (54) | 22.381 (671) | 53.251 (1.598)
+  5 %:      176 (9)  |  2.185 (109) |  5.199 (260)
+  8 %:       75 (6)  |    929 (74)  |  2.209 (177)
+  10,7 %:    49 (5)  |    612 (65)  |  1.456 (156)
+Usuario gratis a 0,09 €: 3 % nunca; 5 %: 3.863 (193) | 48.011 (2.401) | 114.233 (5.712); 8 %: 123 (10) | 1.529 (122) | 3.638 (291)
+Sueldo de 1.500 € + cuota normal: 42.876 MAU (2.144 de pago) al 5 %; 18.218 (1.457) al 8 %
+
+Escenarios: ver la tabla de 7.5.
+Beta: 3.325 búsquedas; faltan 2.181 → 17,4 USD (básica) o 34,9 USD (avanzada); 12,2–24,4 USD con caché
+Beta en AWS: todo Sonnet 105,8 USD | todo Haiku 32,8 USD | adultos Sonnet y estudiantes Haiku 58,2 USD
+```
+
+### A.4 Los programas
+
+`cuentas.py` (coste por operación y por perfil, capacidad de lo gratis, netos):
+
+```python
+banco = {
+ 'sonnet 02-12 (10 entradas, 16 llamadas con 6 arbitrajes)': (0.717, 10),
+ 'sonnet 03-12 x2 (26 separaciones + 3 arbitrajes)': (2.170, 26),
+ 'sonnet 03-12 arreglos (10 separaciones, 2 enlaces)': (0.937, 10),
+ 'haiku 03-12 (6 separaciones)': (0.120, 6),
+}
+tot = 0
+for k,(c,n) in banco.items():
+    tot += c
+    print(f'{k}: {c/n:.4f} USD por separacion')
+print(f'gastado en el banco medido: {tot:.3f} USD')
+
+USD_EUR = 0.90
+pilas = {
+ 'hoy_sonnet': dict(sep=0.08, inv=0.07, noti=0.03, rel=0.011, arb=0.003),
+ 'hoy_haiku':  dict(sep=0.02, inv=0.02, noti=0.03, rel=0.011, arb=0.003),
+}
+B = 0.01  # busqueda de pago
+def futuro(busq_sep=3, busq_inv=2, cache=0.0, noticia_sonnet=True):
+    f = 1 - cache
+    return dict(sep=0.003 + busq_sep*B*f, inv=0.002 + busq_inv*B*f,
+                noti=(0.02 if noticia_sonnet else 0.001), rel=0.0011, arb=0.0003)
+pilas['futuro_sin_cache'] = futuro()
+pilas['futuro_cache30_2busq'] = futuro(busq_sep=2, cache=0.3)
+
+perfiles = {
+ 'ligero':     dict(sep=12, inv=4,  noti=1,  rel=2,  arb=6),
+ 'habitual':   dict(sep=30, inv=15, noti=4,  rel=8,  arb=15),
+ 'tope':       dict(sep=60, inv=50, noti=10, rel=10, arb=20),
+ 'estudiante_semana': dict(sep=15, inv=20, noti=2, rel=6, arb=8),
+}
+for pn,p in perfiles.items():
+    llamadas = sum(p.values()); busq = p['sep']*3 + p['inv']*2
+    fila = [f'{pn}: {llamadas} llamadas, {busq} busquedas']
+    for k,u in pilas.items():
+        c = sum(p[o]*u[o] for o in p)
+        fila.append(f'{k}={c:.2f} USD ({c*USD_EUR:.2f} EUR)')
+    print(' | '.join(fila))
+
+cron = 120
+busquedas_personas = (700 - cron*0.7)/2 + (1000 - 700 - cron*0.3)
+print(f'busquedas al mes para personas: {busquedas_personas:.0f}')
+for pn,p in perfiles.items():
+    print(f'  {pn}: caben {busquedas_personas/(p["sep"]*3 + p["inv"]*2):.1f} personas al mes')
+for k in ['hoy_sonnet','hoy_haiku']:
+    u = pilas[k]
+    print(f'{k}: con 90 USD caben {90/u["sep"]:.0f} separaciones')
+    for pn,p in perfiles.items():
+        print(f'   {pn}: {90/sum(p[o]*u[o] for o in p):.0f} personas-mes')
+
+def neto(p): return p/1.21 - (0.015*p + 0.25) - 0.007*p   # Stripe directo
+for nombre,p,meses in [('4,99 al mes',4.99,1),('39 al ano',39,12),('6,99 al mes',6.99,1),('60 al ano',60,12),('9,99 pase',9.99,3)]:
+    print(f'{nombre}: neto {neto(p):.2f} EUR por cobro, {neto(p)/meses:.2f} EUR al mes')
+```
+
+`equilibrio.py` (vendedor registrado, equilibrio, escenarios y beta):
+
+```python
+def neto_mor(p): return p/1.21 - 0.05*p - 0.45
+def neto_stripe(p): return p/1.21 - (0.015*p + 0.25) - 0.007*p
+planes = {'Plus mensual 4,99': (4.99,1), 'Plus anual 39': (39,12), 'Pase 9,99 (3 meses)': (9.99,3), 'Socio 29 (ano)': (29,12)}
+for n,(p,m) in planes.items():
+    print(f'{n}: MoR {neto_mor(p)/m:.2f} EUR/mes | Stripe {neto_stripe(p)/m:.2f} EUR/mes')
+mezcla = 0.4*neto_mor(4.99) + 0.3*neto_mor(39)/12 + 0.3*neto_mor(9.99)/3
+coste_pago = 1.10
+m = mezcla - coste_pago
+print(f'neto medio {mezcla:.2f}; margen {m:.2f} EUR/mes')
+fijos = {'sin autonomo': 7, 'tarifa plana': 87, 'cuota normal': 207}
+for cf in [0.05, 0.09]:
+    for c in [0.03, 0.05, 0.08, 0.107]:
+        den = c*m - (1-c)*cf
+        fila = [f'cf {cf} conv {c*100:.1f} %']
+        for fn,F in fijos.items():
+            fila.append(f'{fn}: nunca' if den <= 0 else f'{fn}: {F/den:,.0f} MAU ({F/den*c:,.0f} de pago)')
+        print(' | '.join(fila))
+esc = {'6 prudente': (400,0.04,87), '6 base': (1000,0.07,87), '6 optimista': (2500,0.08,87),
+       '12 prudente': (800,0.04,207), '12 base': (3000,0.067,207), '12 optimista': (8000,0.08,207)}
+for n,(mau,c,F) in esc.items():
+    pagan = mau*c; ingreso = pagan*mezcla; coste = pagan*coste_pago + (mau-pagan)*0.05
+    print(f'{n}: {pagan:.0f} de pago | ingreso {ingreso:.0f} | IA {coste:.0f} | fijos {F} | {ingreso-coste-F:+.0f} EUR/mes')
+for c in [0.05, 0.08]:
+    mau = (207+1500)/(c*m - (1-c)*0.05)
+    print(f'sueldo 1.500 + cuota al {c*100:.0f} %: {mau:,.0f} MAU, {mau*c:,.0f} de pago')
+busq = 5*(30*3 + 15*2)*2 + 5*((15*3 + 20*2)*4 + (15*3 + 20*2)*0.25*4)
+falta = busq - 572*2
+print(f'beta: {busq:.0f} busquedas; faltan {falta:.0f} -> {0.008*falta:.1f}-{0.016*falta:.1f} USD; con cache {0.0056*falta:.1f}-{0.0112*falta:.1f}')
+print(f'beta AWS: Sonnet {5*3.70*2 + 5*2.75*5:.1f} | Haiku {5*1.15*2 + 5*0.85*5:.1f} | mixto {5*3.70*2 + 5*0.85*5:.1f} USD')
+```
+

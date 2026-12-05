@@ -71,7 +71,7 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 |---|---|---|---|---|---|
 | 1 | Rescate de lo que el fundador tiene en la cabeza | `general-purpose` | `01-LO-QUE-TIENES-EN-LA-CABEZA.md` | `01-rescate.md` | **Terminado** (10:03 UTC) |
 | 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | **Terminado** (10:2x UTC) |
-| 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | En curso |
+| 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
@@ -183,3 +183,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - las altas no tienen captcha;
     - 0 de 8 pruebas pasan.
   - Las acciones que propone están en su apartado final. Quedan en la tabla como «Arreglos urgentes».
+- 2026-12-05 10:09 · cuenta principal · Plan de negocio terminado (`03-MERCADO-Y-NEGOCIO.md`, con anexo de cálculos reproducibles). En corto:
+  - **Diferencial:** hechos comprobados frase a frase, con fuente y estado, que crecen, se relacionan, se representan y se comparten.
+  - **Público:** para usar, quien recibe algo por WhatsApp; para pagar, opositores y universitarios en época de exámenes.
+  - **Coste:** 3,70 USD por usuario y mes con Sonnet y 1,15 con Haiku. El cuello de botella es Tavily gratis: unas 190 separaciones al mes.
+  - **Precio:** Plus a 4,99 €/mes o 39 €/año, pase de exámenes a 9,99 € y socios fundadores a 29 €; sin publicidad.
+  - **Equilibrio:** en el mes 12, con 3.000 usuarios activos y 200 de pago.
+  - **Nombre:** propone mantener and also y que ERA sea el motor.

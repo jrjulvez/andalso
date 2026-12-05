@@ -381,7 +381,7 @@ code{font:400 .92em var(--dato)}
 .fut .cifra,.cifra.fut{color:transparent;-webkit-text-stroke:1px var(--sala-tinta)}
 .fut .cifra .u{-webkit-text-stroke:1px var(--sala-tinta)}
 /* tiempo */
-.tb{position:absolute;width:150px}
+.tb{position:absolute;width:150px;z-index:1;background:var(--sala);padding:0 4px 4px 0}
 .tb .cifra{font-size:34px}
 .tb .l{font:400 14px/1.28 var(--leer);color:var(--sala-tinta);margin-top:6px}
 .tb .f{font:400 11.5px var(--dato);color:var(--sala-gris);margin-top:4px}
@@ -419,6 +419,13 @@ code{font:400 .92em var(--dato)}
 .lugar .cs .cifra{font-size:30px}
 .lugar.izq{transform:translate(calc(-100% - 14px),-50%);text-align:right}
 .lugar.izq .cs{justify-content:flex-end}
+.lugares-m{display:none}
+.lugares-m li{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--sala-filete)}
+.lugares-m b{font:600 12.5px var(--dato);color:var(--sala-tinta)}
+.lugares-m .i{grid-column:2;font:400 12px var(--dato);color:var(--sala-gris)}
+.lugares-m .cs{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.lugares-m .cs .cifra{font-size:26px}
+.tl-m li{list-style:none}
 .nota-sala{grid-column:1/-1;margin-top:var(--e8);padding-top:14px;border-top:1px solid var(--sala-filete);font:400 12.5px/1.5 var(--dato);color:var(--sala-gris)}
 .nota-sala b{color:var(--sala-tinta);font-weight:600}
 .nota-sala .tuya{color:var(--verde-claro)}
@@ -534,13 +541,18 @@ code{font:400 .92em var(--dato)}
   .cupo .txt{display:none}
   .logo{font-size:24px}
   .intro-maqueta span{display:block;margin-bottom:4px}
+  .rot{display:block}
+  .rot b{margin-right:8px}
   .h-sec{font-size:30px}
   /* pestaña */
   .ent-kick{flex-direction:column;gap:4px;margin-bottom:14px}
-  .traer textarea{font-size:26px;min-height:128px}
+  .traer textarea{font-size:26px;min-height:112px}
   .traer .pie{flex-direction:column;align-items:stretch;gap:16px;margin-top:22px}
   .traer .pie .btn{justify-content:center}
-  .traer{background-position:0 calc(100% - 132px)}
+  .traer .pie .acc{order:3;align-self:center}
+  .traer{background:none}
+  .lugar{display:none}
+  .lugares-m{display:block;margin-top:8px}
   .ent-tema .tit{font-size:40px}
   .ent-tema .acciones{flex-wrap:wrap;gap:16px}
   .ent-ultimo .mini{font-size:21px}
@@ -1127,11 +1139,23 @@ function pintaMapa() {
   // relaciones entre lugares
   const de = id => sitios.find(s => s.hs.some(h => h.id === id));
   T.relaciones.forEach(r => { const a = de(r.de), b = de(r.a); if (!a || !b || a === b) return; const [x1, y1] = P(a.lat, a.lon), [x2, y2] = P(b.lat, b.lon); const mx = (x1 + x2) / 2 - (y2 - y1) * .18, my = (y1 + y2) / 2 + (x2 - x1) * .18; svg += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${REL[r.tipo].hex}" stroke-width="1.5" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''}/>`; });
-  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#EEE9DF"/>`; });
+  sitios.forEach((s, i) => {
+    const [x, y] = P(s.lat, s.lon); svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#EEE9DF"/>`;
+    if (movil) { // en el móvil, el nombre junto al punto y lo demás en la lista de debajo
+      const cerca = sitios.some(o => o !== s && Math.abs(P(o.lat, o.lon)[0] - x) < 90 && Math.abs(P(o.lat, o.lon)[1] - y) < 50 && o.lat > s.lat);
+      svg += `<text x="${x}" y="${cerca ? y + 22 : y - 12}" text-anchor="middle" style="fill:#EEE9DF;font-weight:600">${i + 1} ${esc(s.ciudad)}</text>`;
+    }
+  });
   svg += '</g></svg>';
   let html = svg;
-  sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); const izq = !movil && s.ciudad !== 'Madrid'; const cls = izq ? '' : ''; html += `<div class="lugar ${s.ciudad === 'Luxemburgo' ? 'izq' : ''}" style="left:${x + ox}px;top:${y}px"><p class="n">${esc(s.ciudad)}</p><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></div>`; });
-  d.style.height = (ah + 20) + 'px'; d.innerHTML = html;
+  if (movil) {
+    html = html.replace('style="position:absolute;left:0;top:0"', 'style="position:relative;display:block"');
+    html += `<ol class="lugares-m">${sitios.map((s, i) => `<li><b>${i + 1}</b><b>${esc(s.ciudad)}</b><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></li>`).join('')}</ol>`;
+    d.style.height = ''; d.innerHTML = html;
+  } else {
+    sitios.forEach(s => { const [x, y] = P(s.lat, s.lon); html += `<div class="lugar ${s.ciudad === 'Luxemburgo' ? 'izq' : ''}" style="left:${x + ox}px;top:${y}px"><p class="n">${esc(s.ciudad)}</p><p class="i">${esc([...s.inst].join(' · '))}</p><div class="cs">${s.hs.map(h => cifraIn(h.cifra)).join('')}</div></div>`; });
+    d.style.height = (ah + 20) + 'px'; d.innerHTML = html;
+  }
   $('#nota-sala').innerHTML = `<b>Las relaciones de este tema son de ejemplo</b>: en el motor, una relación solo existe si una fuente la establece. Las que haces tú se dibujan en <span class="tuya">verde</span> y llevan tu nombre. Colores de relación: ${Object.entries(REL).filter(([k]) => k !== 'actualiza').map(([k, R]) => `<span style="color:${R.hex}">${S(R.sig)} ${R.nom}</span>`).join(' · ')}.`;
 }
 
