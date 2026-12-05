@@ -287,6 +287,7 @@
     cont.classList.add('esq');
     cont.innerHTML = `<div class="esq-lienzo"><svg class="esq-fondo"><g class="cam"></g></svg><div class="esq-capa esq-rotulos"></div><svg class="esq-lazos"><defs></defs><g class="ls"></g><path class="trazo" d=""/></svg><div class="esq-capa esq-porques"></div><div class="esq-capa esq-ideas"></div></div>
       <nav class="esq-formas" aria-label="Ver el esquema como"></nav><div class="esq-leyenda"></div>
+      <div class="esq-escala" hidden><i></i><span></span></div>
       <div class="esq-zoom"><button data-z="-1" aria-label="Alejar">−</button><span>100%</span><button data-z="1" aria-label="Acercar">+</button><button class="enc" data-z="0">Encuadrar</button><button class="enc" data-z="r" hidden>Reordenar</button></div>
       <aside class="esq-ficha" aria-live="polite"></aside><div class="esq-aviso"></div><div class="esq-banco"></div>`;
     const $ = s => cont.querySelector(s);
@@ -381,6 +382,7 @@
       capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); r.style.left = (x + (+r.dataset.px || 0)) + "px"; r.style.top = (y + (+r.dataset.py || 0)) + 'px'; });
       porques.forEach(q => { try { const L = q.l.el.getTotalLength(), p = q.l.el.getPointAtLength(L / 2); q.el.style.left = p.x + 'px'; q.el.style.top = p.y + 'px'; } catch (e) { } });
       const z = $('.esq-zoom span'); if (z) z.textContent = Math.round(k * 100) + '%';
+      const es = $('.esq-escala'); if (es) { const mU = S.L && S.L.escala; es.hidden = !mU; if (mU) { const obj = 110 * mU / k, pot = Math.pow(10, Math.floor(Math.log10(obj))), largo = [1, 2, 5, 10].map(f => f * pot).filter(v => v <= obj).pop() || pot; es.firstChild.style.width = (largo * k / mU).toFixed(1) + 'px'; es.lastChild.textContent = largo >= 1000 ? fmtNum(largo / 1000) + ' km' : Math.round(largo) + ' m'; } }
     }
 
     // ---------- escenarios (layouts). Coordenadas de mundo: 1 unidad = 1 px a zoom 1 ----------
@@ -453,7 +455,7 @@
         const LH = 50, MAXL = 3, carriles = { arr: [], aba: [] }; // fin ocupado de cada carril
         con.forEach((o, n) => {
           if (n) s += Math.max(hueco(o.t - con[n - 1].t), 30);
-          const w = wDe(o.i.id) + 18, alto = Math.max(1, Math.ceil((hDe(o.i.id) + 8) / LH));
+          const w = wDe(o.i.id) + 18, alto = lim(Math.ceil((hDe(o.i.id) + 8) / LH), 1, MAXL);
           let mejor = null;
           ['arr', 'aba'].forEach(lado => { for (let l = 0; l + alto <= MAXL; l++) { let req = s; for (let q = l; q < l + alto; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + w / 2); const coste = (req - s) * 10 + l * 30 + (lado === 'aba' ? 4 : 0) + (o.i.centro && lado === 'aba' ? 500 : 0); if (!mejor || coste < mejor.coste) mejor = { lado, l, req, coste }; } });
           s = mejor.req; for (let q = mejor.l; q < mejor.l + alto; q++) carriles[mejor.lado][q] = s + w / 2;
@@ -582,10 +584,8 @@
       for (let lo = Math.floor((lon0 - rango) / paso) * paso; lo <= lon0 + rango; lo += paso) { const a = P(lat0 - rango, lo), b = P(lat0 + rango, lo); dr += `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`; }
       for (let la = Math.floor((lat0 - rango) / paso) * paso; la <= lat0 + rango; la += paso) { const a = P(la, lon0 - rango), b = P(la, lon0 + rango); dr += `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`; }
       svg.unshift(`<path class="reticula" d="${dr}"/>`);
-      // escala: cuántos metros son unos 110 px a zoom 1
-      const mU = 6371000 * Math.cos(lat0 * rad) / R, objetivo = 110 * mU, pot = Math.pow(10, Math.floor(Math.log10(objetivo))), largo = [1, 2, 5, 10].map(f => f * pot).filter(v => v <= objetivo).pop() || pot, lw = largo / mU;
-      const ex = Math.min(...Object.values(pos).map(p => p.x)), ey = Math.max(...Object.values(pos).map(p => p.y)) + 70;
-      svg.push(`<path class="escala" d="M${ex},${ey - 4}V${ey}H${ex + lw}V${ey - 4}"/>`); rot.push({ x: ex + lw / 2, y: ey, html: largo >= 1000 ? fmtNum(largo / 1000) + ' km' : largo + ' m', cl: 'escala' });
+      // escala: metros por unidad del mundo (la barra se pinta en pantalla y sigue al zoom)
+      const mU = 6371000 * Math.cos(lat0 * rad) / R;
       // los días: rutas de colores, en orden
       const dias = [...new Set(con.filter(i => i.dia != null).map(i => i.dia))].sort((a, b) => a - b);
       dias.forEach((d, n) => {
@@ -604,7 +604,7 @@
         sin.forEach(i => { if (i === c) return; pos[i.id] = { x: ax, y: ay, ox, oy, lado: 'der', balda: true }; oy += hDe(i.id) + 16; });
       }
       E.ideas.forEach(i => { if (i.centro && i.sintetico) pos[i.id] = { fuera: true, x: 0, y: 0 }; });
-      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: .3, kmax: 1.6, fijos: false };
+      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: .3, kmax: 1.6, fijos: false, escala: mU };
     };
 
     // 5. CONSTELACIÓN: las posturas brillan lejos unas de otras; los argumentos orbitan alrededor de la que sostienen

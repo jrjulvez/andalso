@@ -9,7 +9,6 @@ let fallos = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
 const datos = path.join(__dirname, 'datos16');
 const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; };
 // respuesta simulada de la IA a partir de un ejemplo: la capa tal cual (para la llamada de la capa y para la verificación)
-const respuestaDe = (archivo) => { const t = JSON.parse(fs.readFileSync(path.join(raiz, 'mesa/escenario/ejemplos', archivo), 'utf8')); const c = t.capas[0]; return { capa: { titulo: c.titulo, resumen: c.resumen, elementos: c.elementos, enlaces: c.rutas, puertas: c.puertas }, titulo_tema: t.titulo, subtitulo: t.sub }; };
 (async () => {
   const { CASOS } = await import(path.join(raiz, 'herramientas/articular/simuladas.mjs'));
   const caso = id => CASOS.find(c => c.id === id);
@@ -41,40 +40,41 @@ const respuestaDe = (archivo) => { const t = JSON.parse(fs.readFileSync(path.joi
     await p.screenshot({ path: path.join(dir, `01-primera-nace-${nom}.png`) });
     await p.waitForTimeout(4000);
     await p.screenshot({ path: path.join(dir, `02-primera-${nom}.png`) });
-    ok(await p.locator('#articula .pz.centro').count() === 1, `${nom}: el hecho de ejemplo tiene centro`);
-    const n0 = await p.locator('#articula .pz:not(.centro)').count();
+    ok(await p.locator('#visorE .esq-idea.centro').count() === 1, `${nom}: el hecho de ejemplo, en el visor del esquema, tiene centro`);
+    ok(/Trae algo/.test(await p.locator('#tit').textContent()), `${nom}: arriba, grande, qué es esto («${await p.locator('#tit').textContent()}»)`);
+    const n0 = await p.locator('#visorE .esq-idea:not(.centro)').count();
     ok(n0 >= 10, `${nom}: y piezas alrededor (${n0})`);
     ok(await p.locator('#invita').isVisible(), `${nom}: la invitación a traer lo tuyo se ve`);
-    ok(await p.locator('#invita [data-ej]').count() >= 4, `${nom}: con varios ejemplos de historia y cultura (${await p.locator('#invita [data-ej]').count()})`);
+    ok(await p.locator('#invita [data-ej]').count() >= 4 && await p.locator('#puertas .puerta').count() === 3, `${nom}: con varios ejemplos de historia y cultura (${await p.locator('#invita [data-ej]').count()} ejemplos, ${await p.locator('#puertas .puerta').count()} hilos)`);
     // tocar una pieza abre su ficha
-    await p.locator('#articula .pz:not(.centro)').nth(2).click(); await p.waitForTimeout(500);
-    ok(await p.locator('#ficha.on').count() === 1, `${nom}: tocar una pieza abre su ficha`);
+    await p.locator('#visorE .esq-idea:not(.centro) .et').nth(2).click(); await p.waitForTimeout(600);
+    ok(await p.locator('#visorE .esq-ficha.on').count() === 1, `${nom}: tocar una idea abre su ficha`);
     await p.screenshot({ path: path.join(dir, `03-ficha-${nom}.png`) });
-    await p.locator('#ficha .cierra').click();
+    await p.keyboard.press('Escape'); await p.mouse.click(5, 450); await p.waitForTimeout(300);
     // 1b · tirar de un hilo grabado: el ejemplo crece sin IA y sin cupo
     await p.locator('#puertas .puerta').first().click(); await p.waitForTimeout(700);
     await p.screenshot({ path: path.join(dir, `08-ejemplo-crece-borrador-${nom}.png`) });
-    await p.waitForTimeout(1600);
-    const n1 = await p.locator('#articula .pz:not(.centro)').count();
+    await p.waitForTimeout(2600);
+    const n1 = await p.locator('#visorE .esq-idea:not(.centro)').count();
     ok(n1 > n0 && llamadas === 0, `${nom}: tirar de un hilo grabado hace crecer el ejemplo (${n0} → ${n1}) sin llamar a la IA (${llamadas})`);
     await p.screenshot({ path: path.join(dir, `08-ejemplo-crece-${nom}.png`) });
     // 1c · las ideas clave, para estudiar
     await p.locator('button:has-text("Las ideas clave")').first().click(); await p.waitForTimeout(400);
-    await p.locator('#ficha .idea').first().click(); await p.waitForTimeout(500);
-    ok(await p.locator('#articula .pz.foco').count() >= 2, `${nom}: una idea clave enciende las piezas que la sostienen (${await p.locator('#articula .pz.foco').count()})`);
+    await p.locator('#ficha .idea').first().click(); await p.waitForTimeout(700);
+    ok(await p.locator('#ficha .idea.on').count() === 1, `${nom}: las ideas clave para estudiar se abren y se tocan`);
     await p.screenshot({ path: path.join(dir, `09-ideas-clave-${nom}.png`) });
     await p.locator('#ficha .cierra').click();
     // 2 · la pregunta de ejemplo
-    await p.locator('[data-ej="ej-biblioteca-alejandria"]').click(); await p.waitForTimeout(5000);
+    await p.locator('#invita [data-ej="ej-biblioteca-alejandria"]').click(); await p.waitForTimeout(5000);
     await p.screenshot({ path: path.join(dir, `04-pregunta-${nom}.png`) });
-    ok(await p.locator('#articula .pz.centro .sabe').count() === 1, `${nom}: la pregunta enseña lo que se sabe`);
+    ok(await p.locator('#visorE .esq-idea.centro').count() === 1 && await p.evaluate(() => window.andalsoApp.tema().escenario === 'pregunta'), `${nom}: la pregunta de ejemplo se monta en el visor`);
     // 3 · traer algo que ya está grabado: se abre como tema tuyo, comprobado, sin cuenta y sin gastar
     await p.fill('#q', '¿Por qué cayó Constantinopla en 1453?'); await p.locator('#enviar').click();
     await p.waitForTimeout(500); await p.screenshot({ path: path.join(dir, `05-traes-semilla-${nom}.png`) });
     await p.waitForTimeout(1500); await p.screenshot({ path: path.join(dir, `06-traes-borrador-${nom}.png`) });
     await p.waitForTimeout(2000); await p.screenshot({ path: path.join(dir, `07-traes-sellado-${nom}.png`) });
-    ok(await p.locator('#articula .pz.borr').count() === 0, `${nom}: tras comprobar no queda ningún borrador`);
-    ok(await p.locator('#puertas .puerta').count() >= 3, `${nom}: hay de 3 a 5 opciones para seguir (${await p.locator('#puertas .puerta').count()})`);
+    ok(await p.locator('#articula .pz.borr').count() === 0 && await p.locator('#visorE .esq-idea').count() > 5, `${nom}: tras comprobar no queda ningún borrador y el esquema está en el visor`);
+    ok(await p.locator('#puertas .puerta').count() === 3, `${nom}: tres hilos para seguir (${await p.locator('#puertas .puerta').count()})`);
     ok(await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && !t.demo && t.escenario === 'hecho' && t.forma === 'historia'; }) && llamadas === 0, `${nom}: lo grabado se abre como tema tuyo, hecho histórico, sin llamar a la IA`);
     // 4 · con cuenta, algo nuevo: UNA llamada (motor/articular.js) deja el esquema entero; la comprobación, si queda cupo
     await p.evaluate(() => localStorage.setItem('aa_codigo', 'prueba-123456'));
@@ -89,16 +89,16 @@ const respuestaDe = (archivo) => { const t = JSON.parse(fs.readFileSync(path.joi
       await p.fill('#q', txt); await p.locator('#enviar').click();
       await p.waitForTimeout(1600); await p.screenshot({ path: path.join(dir, `${n}-borrador-${nom}.png`) });
       await p.waitForTimeout(2600); await p.screenshot({ path: path.join(dir, `${n}-${nom}.png`) });
-      const info = await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && { esc: t.escenario, forma: t.formaLibre && t.formaLibre.nombre, piezas: document.querySelectorAll('#articula .pz:not(.centro)').length, borr: document.querySelectorAll('#articula .pz.borr').length, rot: [...document.querySelectorAll('#articula .rot, #articula .rotulo')].map(x => x.textContent).slice(0, 8) }; });
+      const info = await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && { esc: t.escenario, forma: t.formaLibre && t.formaLibre.nombre, piezas: document.querySelectorAll('#visorE .esq-idea:not(.centro)').length, borr: document.querySelectorAll('#articula .pz.borr').length, rot: [...document.querySelectorAll('#articula .rot, #articula .rotulo')].map(x => x.textContent).slice(0, 8) }; });
       const porq = await p.locator('#puertas .puerta small.porque').allTextContents();
-      ok(porq.length >= 3 && porq.every(x => /^(Porque estudias|Porque vives en|Se cruza con tu tema|Te falta|Porque preguntaste)/.test(x)) && !(await p.locator('#puertas').textContent()).includes('saber más'), `${nom}: los hilos son personales, cada uno con su porqué (${porq.length}: ${porq.map(x => x.split(/[:,]/)[0]).join(' · ')})`);
+      ok(porq.length === 3 && porq.every(x => /^(Porque estudias|Porque vives en|Se cruza con tu tema|Te falta|Porque preguntaste)/.test(x)) && !(await p.locator('#puertas').textContent()).includes('saber más'), `${nom}: los hilos son personales, cada uno con su porqué (${porq.length}: ${porq.map(x => x.split(/[:,]/)[0]).join(' · ')})`);
       ok(info && info.piezas >= 5 && !info.borr && llamadas - l0 === 2, `${nom}: «${txt.slice(0, 30)}…» nace con forma propia (${info && info.forma}, ${info && info.esc}, ${info && info.piezas} piezas) en ${llamadas - l0} llamadas (esquema + comprobación)`);
     }
     // 5 · sin cupo para la comprobación: el esquema llega entero igualmente, con una sola operación
     quedanOps = 0; esquema = caso('ia').r; const l1 = llamadas;
     await p.evaluate(t => { const ej = window.andalsoApp.est.temas.find(x => x.demo); if (ej) window.andalsoApp.abre(ej.id); }, null);
     await p.fill('#q', '¿La IA nos va a quitar el trabajo?'); await p.locator('#enviar').click(); await p.waitForTimeout(3500);
-    ok(llamadas - l1 === 1 && await p.locator('#articula .pz:not(.centro)').count() >= 4, `${nom}: con el cupo justo, el esquema llega entero con una sola operación (${llamadas - l1})`);
+    ok(llamadas - l1 === 1 && await p.locator('#visorE .esq-idea:not(.centro)').count() >= 4, `${nom}: con el cupo justo, el esquema llega entero con una sola operación (${llamadas - l1})`);
     await p.screenshot({ path: path.join(dir, `12-ia-una-operacion-${nom}.png`) });
     console.log(nom, 'errores de consola:', errores.length, errores.slice(0, 5));
     if (errores.length) fallos++;

@@ -15,22 +15,18 @@ html,body{height:100%;margin:0;background:#0B0D12;color:#F2EEE6;overflow:hidden;
 .fila{display:flex;align-items:center;gap:14px}
 .logo{font:400 19px 'Gloock',serif;color:#F2EEE6;text-decoration:none;display:inline-flex;align-items:center}
 .logo i{font:italic 560 19px 'Newsreader',serif}.logo b{display:inline-block;width:2px;height:1.02em;background:#8FD1A0;margin:0 .15em;transform:translateY(.12em)}
-.temas{display:flex;flex-wrap:wrap;gap:0 2px;font:500 10.5px 'Spline Sans Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5B606B}
-.temas button{border:0;background:none;color:#8A8F99;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:4px 6px;cursor:pointer}
-.temas .g{padding:4px 4px 4px 0;color:#4A4F59;font-size:9.5px}.temas .g:not(:first-child){margin-left:10px}
-.temas button:hover{color:#F2EEE6}.temas button.on{color:#F2EEE6;box-shadow:inset 0 -1px 0 #F2EEE6}
 h1{font:650 clamp(22px,2.3vw,30px)/1.08 'Instrument Sans',sans-serif;letter-spacing:-.025em;margin:14px 0 6px;text-shadow:0 0 18px #0B0D12,0 0 4px #0B0D12}
 .cab p{font:400 14px/1.45 'Instrument Sans',sans-serif;color:#8A8F99;margin:0;max-width:44ch;text-shadow:0 0 10px #0B0D12}
 .hilo{display:none;margin-top:14px;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:3px;background:rgba(16,18,24,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#F2EEE6;padding:10px 14px 11px;cursor:pointer;font:600 15px/1.25 'Instrument Sans',sans-serif;max-width:100%;transition:border-color .2s}
 .hilo:hover{border-color:rgba(143,209,160,.7)}
 .hilo.on{display:block}
 .hilo i{display:block;font:500 10px 'Spline Sans Mono',monospace;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#8FD1A0;margin-bottom:4px}
-select.temas-m{display:none}
+select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 12px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:260px;cursor:pointer}
+select.temas-m option{background:#0B0D12;color:#F2EEE6;text-transform:none}
 @font-face{font-family:'Gloock';src:url(../../../fonts/gloock.woff2) format('woff2');font-display:swap}
 @media (max-width:760px){
   .cab{left:0;right:0;top:0;max-width:none;padding:max(16px,env(safe-area-inset-top)) 16px 2px;background:#0B0D12}
-  .temas{display:none}
-  select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 11px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:200px}
+  select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 12px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:230px}
   h1{font-size:21px;margin:10px 0 0}
   .cab p{display:none}
   .hilo{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:0;font-size:14.5px}
@@ -41,7 +37,7 @@ select.temas-m{display:none}
 <body>
 <div id="visor"></div>
 <header class="cab">
-  <div class="fila"><a class="logo" href="../">and<b></b><i>also</i></a><div class="temas" id="temas"></div><select class="temas-m" id="temasm" aria-label="Tema de prueba"></select></div>
+  <div class="fila"><a class="logo" href="../">and<b></b><i>also</i></a><select class="temas-m" id="temasm" aria-label="Tema de prueba"></select></div>
   <h1 id="tit"></h1><p id="sub"></p>
   <button class="hilo" id="hilo"></button>
 </header>
@@ -51,18 +47,18 @@ select.temas-m{display:none}
 // Dos grupos: el contenido verificado de la primera visita (docs/contenido/) y las pruebas del visor (otros escenarios).
 const C = '../../../docs/contenido/';
 const EJ = [
-  ['constantinopla', 'Constantinopla', 'ejemplo.json', 'Pruebas'],
-  ['taiwan', 'Taiwán', 'ejemplos/taiwan.json', 'Pruebas'],
-  ['dinosaurios', 'Dinosaurios', 'ejemplos/dinosaurios.json', 'Pruebas'],
-  ['oporto', 'Oporto', '../../../docs/bucle/escenarios/oporto.json', 'Pruebas'],
-  ['final', 'Final de 2010', 'ejemplos/final-2010.json', 'Pruebas'],
-  ['kundera', 'Kundera', '../../../docs/bucle/escenarios/kundera.json', 'Pruebas'],
-  ['c-1453', '1453', C + 'constantinopla-1453.json', 'Verificado'],
-  ['c-guernica', 'Guernica', C + 'guernica-1937.json', 'Verificado'],
-  ['c-alejandria', 'Alejandría', C + 'biblioteca-alejandria.json', 'Verificado'],
-  ['c-roma', 'Roma y Oriente', C + 'roma-constantinopla.json', 'Verificado'],
-  ['c-albedrio', 'Libre albedrío', C + 'libre-albedrio.json', 'Verificado'],
-  ['c-ia', '¿Entiende una IA?', C + 'ia-entender.json', 'Verificado']
+  ['c-1453', 'La caída de Constantinopla', C + 'constantinopla-1453.json', 'Contenido verificado'],
+  ['c-guernica', 'El Guernica en París', C + 'guernica-1937.json', 'Contenido verificado'],
+  ['c-alejandria', 'La Biblioteca de Alejandría', C + 'biblioteca-alejandria.json', 'Contenido verificado'],
+  ['c-roma', 'Roma y Constantinopla', C + 'roma-constantinopla.json', 'Contenido verificado'],
+  ['c-albedrio', '¿Tenemos libre albedrío?', C + 'libre-albedrio.json', 'Contenido verificado'],
+  ['c-ia', '¿Puede una IA entender?', C + 'ia-entender.json', 'Contenido verificado'],
+  ['constantinopla', 'Constantinopla por épocas', 'ejemplo.json', 'Pruebas de escenarios'],
+  ['taiwan', 'Taiwán (actores)', 'ejemplos/taiwan.json', 'Pruebas de escenarios'],
+  ['dinosaurios', 'Dinosaurios (causa)', 'ejemplos/dinosaurios.json', 'Pruebas de escenarios'],
+  ['oporto', 'Oporto (mapa de viaje)', '../../../docs/bucle/escenarios/oporto.json', 'Pruebas de escenarios'],
+  ['final', 'Final de 2010 (campo)', 'ejemplos/final-2010.json', 'Pruebas de escenarios'],
+  ['kundera', 'Kundera (constelación)', '../../../docs/bucle/escenarios/kundera.json', 'Pruebas de escenarios']
 ];
 const qs = new URLSearchParams(location.search);
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -90,16 +86,14 @@ function pintaHilo() {
   b.classList.toggle('on', !!h);
   if (!h) return;
   b.innerHTML = `<i>Tira del hilo</i>${h.q.replace(/[<>&]/g, '')}`;
-  b.onclick = () => { h.hecho = true; visor.esquema().hilos.find(x => x.q === h.q).hecho = true; visor.anade(h); pintaHilo(); };
+  b.onclick = () => { h.hecho = true; visor.esquema().hilos.find(x => x.q === h.q).hecho = true; visor.poner(h); pintaHilo(); };
 }
 function pintaTemas() {
-  const z = document.getElementById('temas'), m = document.getElementById('temasm');
-  z.innerHTML = EJ.map((e, k) => `${k === 0 || EJ[k - 1][3] !== e[3] ? `<span class="g">${e[3]}</span>` : ''}<button data-k="${e[0]}" class="${e[0] === actual ? 'on' : ''}">${e[1]}</button>`).join('');
-  z.querySelectorAll('button').forEach(b => b.onclick = () => carga(b.dataset.k));
-  m.innerHTML = ['Pruebas', 'Verificado'].map(g => `<optgroup label="${g}">${EJ.filter(e => e[3] === g).map(e => `<option value="${e[0]}" ${e[0] === actual ? 'selected' : ''}>${e[1]}</option>`).join('')}</optgroup>`).join('');
+  const m = document.getElementById('temasm');
+  m.innerHTML = [...new Set(EJ.map(e => e[3]))].map(g => `<optgroup label="${g}">${EJ.filter(e => e[3] === g).map(e => `<option value="${e[0]}" ${e[0] === actual ? 'selected' : ''}>${e[1]}</option>`).join('')}</optgroup>`).join('');
   m.onchange = () => carga(m.value);
 }
-carga(qs.get('d') ? '_d' : (qs.get('ej') || 'constantinopla'));
+carga(qs.get('d') ? '_d' : (qs.get('ej') || 'c-1453'));
 </script>
 </body>
 </html>

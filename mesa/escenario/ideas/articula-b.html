@@ -160,7 +160,7 @@ svg text{font-family:var(--mono)}
 #ficha .rels{margin-top:12px;font-size:12.5px;color:var(--gris);line-height:1.5}
 #ficha .rels b{color:var(--hueso);font-weight:550}
 /* reflexiona */
-#refl{position:fixed;left:20px;top:78px;width:330px;z-index:24;background:rgba(20,23,31,.86);backdrop-filter:blur(16px);border:1px solid #2A2F3B;border-radius:14px;padding:18px 20px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.28s;max-height:calc(100% - 240px);overflow:auto}
+#refl{position:fixed;left:20px;top:78px;width:330px;z-index:24;background:rgba(20,23,31,.9);backdrop-filter:blur(16px);border:0;border-left:2px solid #8FD1A0;border-radius:0;padding:18px 20px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.28s;max-height:calc(100% - 240px);overflow:auto}
 #refl.on{opacity:1;transform:none;pointer-events:auto}
 #refl h5{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 6px}
 #refl h5:first-child{margin-top:0}
@@ -935,18 +935,25 @@ function layMapa(){
   if(c.d.geo===undefined||!cg)pon(c,bx,by-130,'r');
 }
 function layPosturas(){
-  // cuándo (x) contra cuánto apoyo (altura): las hipótesis como mástiles
-  const AP={leyenda:.12,'poco apoyo':.3,parcial:.5,'probable para el edificio':.66,mayoritaria:.92};
-  const ns=todos();const post=ns.filter(n=>n.d.apoyo);const resto=ns.filter(n=>!n.d.apoyo);
-  const W=ancho()?1250:300,H=ancho()?430:380;const y0=-300,y1=800;
-  const X=y=>-W/2+(y-y0)/(y1-y0)*W;
-  st.ext=[{t:'eje',x1:-W/2-40,x2:W/2+40,y:60}];
-  [-300,-145,-48,0,272,391,642,800].forEach(y=>st.ext.push({t:'tick',x:X(y),y:60,lab:fmtAnio(y===0?1:y).replace(/^1$/,'1 d. C.')}));
-  post.forEach(n=>{const h=AP[n.d.apoyo]||.4;const x=X(n.d.y);pon(n,x,60-h*H,'t');st.ext.push({t:'mastil',x,y1:60,y2:60-h*H,lab:n.d.apoyo,c:n.d.dudoso?'#8A8F99':'#F07A5A'})});
-  st.ext.push({t:'niebla',x1:X(-48),x2:X(642),y:100,lab:'cuándo dejó de existir: en algún punto de aquí'});
-  const c=st.N.get('c');pon(c,ancho()?-W/2+40:-150,ancho()?-H-150:-H-260,'r');
-  st.ext.push({t:'texto',x:ancho()?W/2+20:-170,y:ancho()?60-H-10:60-H-30,lab:'MÁS APOYO ENTRE HISTORIADORES ↑',c:'#8A8F99',a:ancho()?'end':'start'});
-  resto.forEach((n,i)=>{if(ancho()){const yy=anioDe(n);if(yy!==null&&yy<800){pon(n,X(yy),190+(i%3)*70,'b')}else pon(n,W/2+120,-300+((i)%8)*62,'r')}else pon(n,-150,190+i*62,'r')});
+  // cada hipótesis es un mástil: en orden de cuándo la sitúan, y tan alto como el apoyo que tiene
+  const AP={leyenda:.14,'poco apoyo':.32,parcial:.52,'probable para el edificio':.7,mayoritaria:.94};
+  const ns=todos();const post=ns.filter(n=>n.d.apoyo).sort((a,b)=>a.d.y-b.d.y);const resto=ns.filter(n=>!n.d.apoyo);
+  const c=st.N.get('c');
+  if(!ancho()){const H=380;post.forEach((n,i)=>pon(n,-150,190+i*62,'r'));resto.forEach((n,i)=>pon(n,-150,190+(post.length+i)*62,'r'));pon(c,-150,-H-260,'r');return}
+  const paso=230,H=250,W=paso*(post.length-1);const X=i=>-W/2+i*paso;
+  st.ext=[{t:'eje',x1:-W/2-90,x2:W/2+90,y:0}];
+  post.forEach((n,i)=>{const h=AP[n.d.apoyo]||.4;const x=X(i);pon(n,x,-h*H,'t');
+    st.ext.push({t:'mastil',x,y1:0,y2:-h*H,lab:'',c:n.d.dudoso?'#8A8F99':'#F07A5A'});
+    st.ext.push({t:'tick',x,y:0,lab:fmtAnio(n.d.y)});
+    st.ext.push({t:'texto',x,y:40,lab:n.d.apoyo.toUpperCase(),c:n.d.dudoso?'#8A8F99':'#F07A5A',a:'middle'})});
+  const iC=post.findIndex(n=>n.d.y>-60),iO=post.length-1;
+  st.ext.push({t:'niebla',x1:X(Math.max(0,iC))-40,x2:X(iO)+40,y:56,lab:'cuándo dejó de existir: en algún punto de aquí'});
+  st.ext.push({t:'texto',x:-W/2-90,y:-12,lab:'↑ MÁS APOYO',c:'#8A8F99'});
+  const RO={r1:0,tu:1,r3:2,r4:3,r5:4,nota:5};
+  const rs=resto.slice().sort((a,b)=>(RO[a.rol]??9)-(RO[b.rol]??9));const por=5,ancho_=Math.max(W+180,1100)/por;
+  st.ext.push({t:'texto',x:-W/2-90,y:118,lab:'EL RESTO DE TU ESQUEMA',c:'#8A8F99'});
+  rs.forEach((n,i)=>pon(n,-W/2-90+(i%por)*ancho_+10,150+Math.floor(i/por)*60,'r'));
+  pon(c,X(Math.max(0,post.length-2))-40,-H-40,'r');
 }
 function layEspectro(){
   const ns=todos();const W=ancho()?1100:320;
@@ -965,21 +972,23 @@ function layEspectro(){
   const c=st.N.get('c');pon(c,ancho()?-W/2-30:-150,ancho()?-330:-420,'r');
 }
 function layAbanico(){
-  const ns=todos();const W=ancho()?1100:320;const a0=2016,a1=2036,hoy=2026.93;
+  const ns=todos();const W=ancho()?960:320;const a0=2016,a1=2036,hoy=2026.93;
   const X=y=>-W/2+(y-a0)/(a1-a0)*W;
   const c=st.N.get('c');
   if(!ancho()){const s2=ns.slice().sort((a,b)=>(anioDe(a)??3000)-(anioDe(b)??3000));s2.forEach((n,i)=>pon(n,-150,60+i*66,'r'));pon(c,0,-90,'r');st.ext=[{t:'ejev',x:-162,y1:40,y2:60+s2.length*66},{t:'texto',x:-170,y:22,lab:'DE 2017 A LO QUE NADIE SABE ↓',c:'#B79CF2'}];return}
   st.ext=[{t:'eje',x1:X(a0),x2:X(a1),y:0},{t:'hoy',x:X(hoy)}];
-  for(let i=0;i<11;i++){const dy=(i-5)*46;st.ext.push({t:'rayo',x1:X(hoy),y1:0,x2:X(a1),y2:dy*1.15})}
-  [2017,2020,2022,2024,2026,2030,2033,2036].forEach(y=>st.ext.push({t:'tick',x:X(y),y:0,lab:String(y)}));
-  st.ext.push({t:'texto',x:X(hoy)+16,y:-250,lab:'LO QUE SE PREVÉ: CADA PREVISIÓN CON AUTOR Y FECHA',c:'#B79CF2'});
-  st.ext.push({t:'texto',x:X(a0),y:-250,lab:'LO QUE YA HA PASADO',c:'#F2B544'});
-  let kf=0,kp={};
+  for(let i=0;i<9;i++){const dy=(i-4)*52;st.ext.push({t:'rayo',x1:X(hoy),y1:0,x2:X(a1),y2:dy})}
+  [2017,2020,2022,2024,2030,2033,2036].forEach(y=>st.ext.push({t:'tick',x:X(y),y:0,lab:String(y)}));
+  st.ext.push({t:'texto',x:X(hoy)+16,y:-250,lab:'LO QUE SE PREVÉ · CON AUTOR Y FECHA',c:'#B79CF2'});
+  st.ext.push({t:'texto',x:X(a0),y:46,lab:'LO QUE YA HA PASADO',c:'#F2B544'});
+  st.ext.push({t:'texto',x:X(hoy)+16,y:46,lab:'LO QUE NADIE SABE',c:'#8A8F99'});
+  let kf=0,kd=0,kp={},ks=0;
   ns.slice().sort((a,b)=>(anioDe(a)??0)-(anioDe(b)??0)).forEach(n=>{const d=n.d;const y=anioDe(n);
-    if(d.fc){kf++;const yy=-40-kf*48;pon(n,X(Math.max(d.fc[0],hoy))+8,yy,'r');st.ext.push({t:'rango',x1:X(Math.max(d.fc[0],hoy)),x2:X(d.fc[1]),y:yy+22,c:d.dudoso?'#8A8F99':'#F07A5A'});return}
-    if(y!==null){const fila=n.rol==='r1'?0:n.rol==='r3'?1:2;kp[fila]=(kp[fila]||0)+1;pon(n,X(y),70+fila*80+((kp[fila]%2)?0:36),'r');return}
-    kp.s=(kp.s||0)+1;pon(n,X(hoy)+20+(kp.s-1)*250,330,'r')});
-  pon(c,X(a0)+90,-200,'r');
+    if(d.fc&&!d.dudoso){kf++;const yy=-50-kf*70;const xa=X(Math.max(d.fc[0],hoy));pon(n,xa+14,yy,'r');st.ext.push({t:'rango',x1:xa,x2:X(d.fc[1]),y:yy-16,c:'#F07A5A'});st.ext.push({t:'tallo',x:xa,y1:yy-16,y2:0,c:'#F07A5A'});return}
+    if(d.dudoso){kd++;pon(n,X(hoy)+40+(kd-1)*230,84,'r');return}
+    if(y!==null){const fila=n.rol==='r1'?0:n.rol==='r3'?1:2;kp[fila]=(kp[fila]||0)+1;pon(n,X(Math.min(y,hoy-.6)),84+fila*74+((kp[fila]%2)?0:34),y>2024?'l':'r');return}
+    ks++;pon(n,X(hoy)+40+(ks-1)*230,200,'r')});
+  pon(c,X(a0),-190,'r');
 }
 function vistaMovil(v){
   const C=CASOS[st.caso],N=C.anillos,c=st.N.get('c'),ns=todos();st.ext=[];
@@ -1044,11 +1053,12 @@ function cajaN(n,K){const lw=(n.lw||160),lh=(n.lh||34);const x=n.tx,y=n.ty;
   if(n.lado==='t')return [x-lw/2/K,y-(15+lh)/K,x+lw/2/K,y+9/K];
   return [x-lw/2/K,y-9/K,x+lw/2/K,y+(15+lh)/K]}
 function separa(){
-  const K=ESC1.includes(st.vista)?1:(st.tcam.k||1)*.9;const ns=[...st.N.values()].filter(n=>!(n.fijo&&n.fijo[st.vista]));
+  const K=ESC1.includes(st.vista)?1:(st.tcam.k||1)*.85;const ns=[...st.N.values()].filter(n=>!(n.fijo&&n.fijo[st.vista]));
+  const c0=st.N.get('c'),cy=(c0&&st.vista==='ideas')?c0.ty:null;
   for(let it=0;it<50;it++){let mov=false;ns.sort((a,b)=>a.ty-b.ty);
     for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],b=ns[j];const A1=cajaN(a,K),B1=cajaN(b,K);
       const ox=Math.min(A1[2],B1[2])-Math.max(A1[0],B1[0]),oy=Math.min(A1[3],B1[3])-Math.max(A1[1],B1[1]);
-      if(ox>2/K&&oy>-3/K){const d=oy+5/K;if(b.id==='c'){a.ty-=d}else b.ty+=d;mov=true}}
+      if(ox>2/K&&oy>-3/K){const d=oy+5/K;if(b.id==='c'){a.ty-=d}else if(a.id==='c'){b.ty+=d}else if(cy!==null&&b.ty<cy){a.ty-=d}else b.ty+=d;mov=true}}
     if(!mov)break}
 }
 function anillosFuera(){
@@ -1058,10 +1068,13 @@ function anillosFuera(){
     const lados=ns.map(n=>n.lado);const abajo=lados.filter(l=>l==='b').length>ns.length/2||(r==='r4'||r==='r5');
     const izq=lados.filter(l=>l==='l').length>ns.length/2,der=lados.filter(l=>l==='r').length>ns.length/2;
     let x,an;if(izq){x=Math.max(...ns.map(n=>n.tx));an='end'}else if(der){x=Math.min(...ns.map(n=>n.tx));an='start'}else{x=ns.reduce((s,n)=>s+n.tx,0)/ns.length;an='middle'}
-    st.anillos.push([r,x,abajo?bot+20/K:top-12/K,an])});
+    let y=abajo?bot+20/K:top-12/K;const txt=(CASOS[st.caso].anillos[r]||'');const w=(txt.length*8.2+10)/K;const x0=an==='end'?x-w:an==='middle'?x-w/2:x;
+    const choca=yy=>[...st.N.values()].some(n=>{if(n.id==='c')return false;const b=cajaN(n,K);return b[0]<x0+w&&b[2]>x0&&b[1]<yy+4/K&&b[3]>yy-13/K});
+    for(let i=0;i<12&&choca(y);i++)y+=(abajo?14:-14)/K;
+    st.anillos.push([r,x,y,an])});
 }
-const ESC1=['tiempo','corte','llaves'];
-function rehaz(){if(ESC1.includes(st.vista))st.tcam.k=1;layout();ajusta();layout();ajusta();layout();ajusta()}
+const ESC1=['tiempo','corte','llaves','posturas'];
+function rehaz(){if(ESC1.includes(st.vista))st.tcam.k=1;layout();ajusta();for(let i=0;i<5;i++){const k0=st.tcam.k;layout();ajusta();if(Math.abs(st.tcam.k-k0)<.01)break}}
 /* ---------- cámara ---------- */
 function caja(ids){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const k=st.tcam.k||1;
@@ -1115,10 +1128,14 @@ function pinta(){
   st.E.forEach(e=>{const a=st.N.get(e.a),b=st.N.get(e.b);if(!a||!b||!a.vivo&&a.id!=='c'||!b.vivo){e.p.setAttribute('d','');return}
     let [x1,y1]=[a.sx,a.sy],[x2,y2]=[b.sx,b.sy];
     if(a.id==='c')[x1,y1]=borde(a,x2,y2);if(b.id==='c')[x2,y2]=borde(b,x1,y1);
+    if(!ancho()&&!e.eje&&st.vista!=='mapa'){if(a.id==='c'&&!a.el.classList.contains('enmapa')){x1=x2;y1=a.sy+(a.lh||200)/2}if(b.id==='c'&&!b.el.classList.contains('enmapa')){x2=x1;y2=b.sy+(b.lh||200)/2}}
     const ocultaEje=e.eje&&(st.vista!=='ideas'||!ancho());
     e.p.style.visibility=ocultaEje?'hidden':'';e.t.style.visibility=ocultaEje?'hidden':'';
     const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
     const cv=e.eje?0.06:0.16;let qx=mx-dy/L*L*cv,qy=my+dx/L*L*cv;
+    if(ancho()&&!e.eje&&c&&a.id!=='c'&&b.id!=='c'&&!c.el.classList.contains('enmapa')){const sc=st.vista==='ideas'?Math.max(.8,Math.min(1,k)):1;const hw=(c.lw||520)*sc/2+16,hh=(c.lh||220)*sc/2+16;
+      let cruza=false;for(let i=1;i<20;i++){const t=i/20,px=(1-t)*(1-t)*x1+2*t*(1-t)*qx+t*t*x2,py=(1-t)*(1-t)*y1+2*t*(1-t)*qy+t*t*y2;if(Math.abs(px-c.sx)<hw&&Math.abs(py-c.sy)<hh){cruza=true;break}}
+      if(cruza){const vert=(y1<c.sy-hh&&y2>c.sy+hh)||(y2<c.sy-hh&&y1>c.sy+hh);if(vert){const der=mx>c.sx;const lx=der?c.sx+hw+24:c.sx-hw-24;qy=my;qx=2*lx-(x1+x2)/2}else{const arriba=my<c.sy;const lim=arriba?c.sy-hh-24:c.sy+hh+24;qx=mx;qy=2*lim-(y1+y2)/2}}}
     if(!ancho()&&!e.eje){qx=Math.min(x1,x2)-Math.min(Math.min(x1,x2)-10,Math.max(26,Math.abs(y2-y1)*.38))*1.6;qy=my}
     e.p.setAttribute('d',`M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
     e.p.setAttribute('stroke-width',e.eje?0.8:(e.tu?1.6:1.2));

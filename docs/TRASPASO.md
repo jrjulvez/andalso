@@ -572,3 +572,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Todas las fuentes son ahora artículos de Wikipedia leídos: Britannica siguió bloqueada.
 
   Detalle en `docs/contenido/LEEME.md`.
+- 2026-12-05 23:23 · cuenta principal · **Maquetas de articular entregadas (16b). Decisión: la A, «Constelación», es el lenguaje visual de la app.** Tiene:
+  - nodos tipográficos sin cajas, con anillos por papel («lo explica», «lo que provocó», «quién dice qué», «lo que no se sabe», «lo que vino después»);
+  - el perfil arriba («Tú · 2.º de Bachillerato · Madrid»);
+  - «Tu esquema, visto como» (mapa de ideas, tiempo, causa, mapa, y vistas propias como el «abanico de futuros» de la IA);
+  - abajo, «Sigue por aquí, pensado para ti», con hilos personales y su porqué.
+
+  Aguanta el hecho, la pregunta, la filosofía, la IA y un cuadro. Se manda integrar:
+  - el constructor sustituye sus fichas en caja por este lenguaje;
+  - el visor del esquema le da las vistas y las transiciones.
+
+  Queda por arreglar en la A: líneas que cruzan etiquetas y el contenido, que tiene que salir del verificado (`docs/contenido/`).

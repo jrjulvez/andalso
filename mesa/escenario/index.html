@@ -343,6 +343,14 @@ body.en-inicio #articula{visibility:hidden}
 @media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
 
 
+/* el visor de esquemas, dentro de la app */
+#visorE{position:fixed;left:0;right:0;top:0;bottom:calc(var(--pie,160px) + 18px);--arriba:16px;--abajo:4px;z-index:1}
+#visorE[hidden]{display:none}
+#visorE.esq{background:transparent}
+body.primera .hilo{display:none}
+#articula.con-visor .plano,#articula.con-visor svg{display:none}
+body.visor-on #articula::after{display:none}
+@media (max-width:760px){#visorE{top:calc(var(--cab,120px) + 4px)}body.visor-on .hilo{display:none}#articula::before{display:none}}
 /* los hilos: cada uno dice por qué es para ti */
 .puerta small.porque{display:block;font:400 11.5px/1.35 var(--ui);color:var(--gris);margin-top:3px;white-space:normal;text-align:left;max-width:46ch}
 .puerta.conporque{text-align:left;border-radius:14px;padding-top:8px;padding-bottom:8px;white-space:normal;max-width:350px;flex:0 1 350px}
@@ -369,14 +377,19 @@ body.en-inicio #articula{visibility:hidden}
 .espera button i{font:500 9.5px var(--dato);font-style:normal;color:#F2B544;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
 .espera button:hover{border-color:var(--luz)}
 /* primera visita: el ejemplo vivo y la invitación a traer lo tuyo */
-.invita{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font:400 13px/1.4 var(--ui);color:var(--gris);text-align:center;max-width:100%}
+.invita{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;justify-content:center;font:400 12.5px/1.4 var(--ui);color:var(--gris);text-align:center;max-width:100%}
 .invita[hidden]{display:none}
-.invita b{color:var(--blanco);font-weight:600}
-.invita button{border:1px solid var(--borde);background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:99px;padding:5px 11px;font:500 12.5px var(--ui);color:var(--blanco)}
-.invita button.act{border-color:var(--luz);color:var(--luz)}
-.invita button i{font:500 9.5px var(--dato);font-style:normal;color:var(--gris);margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
-.invita .lema{flex-basis:100%;font:500 14px/1.4 var(--ui);color:var(--blanco)}
-@media (max-width:760px){.invita{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);padding:0 16px;box-sizing:border-box}.invita::-webkit-scrollbar{display:none}.invita .lema{display:none}.invita button{flex:none}}
+.invita .lema{font:500 10px var(--dato);text-transform:uppercase;letter-spacing:.07em;color:var(--gris2)}
+.invita button{border:0;background:none;padding:2px 0;font:500 13px var(--ui);color:var(--gris);text-decoration:underline;text-decoration-color:rgba(138,143,153,.35);text-underline-offset:3px}
+.invita button:hover{color:var(--blanco)}
+.invita .pt{color:var(--gris2)}
+/* primera visita: qué es esto, grande arriba; el campo de traer, protagonista */
+body.primera .cab h1{font-size:clamp(28px,3.4vw,44px);max-width:16ch;line-height:1.04}
+body.primera .cab p{font-size:15px;max-width:46ch;color:#B9BDC6}
+body.primera .cab p b{color:var(--blanco);font-weight:600}
+body.primera .pide{border-color:rgba(143,209,160,.55);box-shadow:0 0 0 4px rgba(143,209,160,.08),0 18px 50px rgba(0,0,0,.5)}
+body.primera .pide input{font-size:16.5px}
+@media (max-width:760px){.invita{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);padding:0 16px;box-sizing:border-box;white-space:nowrap}.invita::-webkit-scrollbar{display:none}.invita button{flex:none}body.primera .cab h1{font-size:27px}body.primera .cab p{font-size:13.5px}}
 .cab .k-ej{display:inline-block;font:500 10px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin-top:14px;pointer-events:none}
 
 /* ===== ambientes: el fondo se adapta a la pregunta (docs/LOOK.md) ===== */
@@ -412,6 +425,7 @@ body[data-amb="archivo"] #fondo::after{background:radial-gradient(ellipse 110% 8
 body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(90deg,rgba(111,195,232,.08) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(rgba(111,195,232,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(111,195,232,.035) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(ellipse 60% 50% at 50% 45%,rgba(111,195,232,.08),transparent 70%),#081013}
 @media (prefers-reduced-motion:reduce){#fondo::before,#fondo::after{animation:none!important}}
 </style>
+<link rel="stylesheet" href="esquema/esquema.css">
 </head>
 <body>
 <div id="fondo" aria-hidden="true"></div>
@@ -454,6 +468,7 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <script src="../../motor/articular.js"></script>
 <script src="../../motor/opciones.js"></script>
 <script src="../../motor/hilos.js"></script>
+<script src="esquema/esquema.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
 </body>
