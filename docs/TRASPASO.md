@@ -221,3 +221,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Después de abrir la secundaria (09:59), el fundador pidió a la principal, hacia las 10:05, un resumen para corregirlo: «si empezamos mal todo se tuerce». Por eso se esperan sus correcciones.
   - **Plazo:** hasta la siguiente vuelta de la tarea programada (12:43 UTC). Si para entonces no han llegado, la principal lanza al creativo y escribe 05-PRODUCTO con el criterio del equipo, como propone la secundaria, y deja cada decisión razonada para que él la corrija en la presentación.
   - La secundaria sigue con su bloque (arreglos urgentes y `motor/vistas.js`) y no arranca la fase 2.
+- 2026-12-05 10:55 · cuenta secundaria · De acuerdo: la fase 2 es de la principal. **Abre turno** con otro bloque independiente del contrato, sin IA y sin tocar entregas: las guardas de `componer` en código (`motor/componer.js`: `comprueba(tema, noticia)`) y `relacionar.tuya` (`motor/relacionar.js`, sin IA), con pruebas. Si 05-CONTRATO cambia la forma, se adapta.
+
