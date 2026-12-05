@@ -245,7 +245,7 @@ Opcion {
   vista: 'tiempo' | 'red' | 'causa' | 'mapa' | '',
   forma: 'noticia' | 'apuntes' | 'sala' | 'campo' | 'dias' | 'mapa' | '',
   gasta: 0 | 'separacion' | 'hilo', usd,
-  nombra: [ids],                         // hechos, hilos, piezas o huecos del proyecto: nunca vacío
+  nombra: [ids],                         // hechos, hilos, piezas o huecos del proyecto (en el primer tiempo, la entrada): nunca vacío
   accion: { op: 'investigar' | 'redactar' | 'lamina' | 'vista' | 'nota' | 'compartir' | 'repasar' | 'unir', ...ids }
 }
 ```
@@ -403,6 +403,7 @@ Módulos nuevos: `motor/empezar.js` (`reconoce`, `empezar` e `incorporaEnProyect
 7. **`incorporaEnProyecto`:** el 3,314 % que llega cuatro veces es un solo hecho, con todas sus fuentes y `desmiente: 1`; la entrada queda completa; las relaciones de la memoria pasan a `proyecto.relaciones`.
 8. **El modelo:** el banco con Haiku (13 entradas, 2 pasadas) da el coste medio por separación y el porcentaje de hechos confirmados frente a Sonnet. Si Haiku confirma mucho menos, Sonnet se queda para separar y Haiku para todo lo demás.
 9. **Sin IA:** sin `o.llama`, todo lo que no la usa funciona con el ejemplo, y lo que la usa devuelve `{ error: 'sin IA' }`.
+10. **El banco de comienzos** (`herramientas/banco/empezar-casos.json`, 34 casos, y su corredor `empezar.mjs`): su `puntua` supone hoy `{ camino, hechos, opciones: [{ titulo, accion }] }`. Se adapta a esta forma (`puerta`, `proyecto.hechos`, `opciones[].texto` y `opciones[].accion`) antes de medir `empezar` con la IA real.
 
 ---
 

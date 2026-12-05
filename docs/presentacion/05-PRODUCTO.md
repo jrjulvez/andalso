@@ -60,12 +60,12 @@ El motor elige la puerta con reglas en código, sin gastar. Un enlace, un mensaj
 Es la primera entrada del proyecto de ejemplo que ya está en la app (`app/datos/ejemplo-euribor.json`).
 
 **La galerada.** Ve su mensaje tal cual, con las marcas del corrector encima, como en una prueba de imprenta (el aspecto «Corregida y aumentada» de 04):
-- «se ha disparado al 4%» va tachado y, encima, **3,314 %**: la media de noviembre de 2026, la más alta del año. *No es así.* La fuente que se cita es el Banco de España, no el comparador que copia el dato (regla 10 de ERA).
+- «se ha disparado al 4%» va tachado y, encima, **3,314 %**: la media de noviembre de 2026, la más alta del año. *No es así.* La fuente que se cita es el Banco de España, en su nota del 1 de diciembre, no el comparador que copia el dato (regla 10 de ERA).
 - «en enero las cuotas suben 300 euros al mes», tachado: para una hipoteca de 150.000 € a 25 años con un diferencial del 1 %, los cálculos publicados dan entre 89 y 103 € más al mes. *No es así*, y la corrección lleva su propio estado: *una fuente*.
 - «Los bancos se están forrando a nuestra costa», subrayado aparte: *dicho*. Es una opinión, y sin firma.
 - «Pasadlo», al margen: paja.
 
-Arriba va la nota del corrector, que se escribe a partir del estado de los hechos y no por su cuenta; así no se repite la incongruencia que vimos en las capturas (`REVISION-FASE1.md`): «Dos cifras que no son así, una opinión y una petición de reenvío. El dato bueno, 3,314 %, está confirmado». Debajo, el **also**, lo que también es verdad y el mensaje no cuenta: la inflación de noviembre en España fue del 4,1 % (INE, dato adelantado), y es lo que empuja al BCE a subir tipos.
+Arriba va la nota del corrector, que se escribe a partir del estado de los hechos y no por su cuenta; así no se repite la incongruencia que vimos en las capturas (`REVISION-FASE1.md`): «Dos cifras que no son así, una opinión y una petición de reenvío. El dato bueno, 3,314 %, está confirmado». Debajo, el **also**, lo que también es verdad y el mensaje no cuenta: la inflación de noviembre en España fue del 4,1 % (INE, dato adelantado), y la de la zona euro, la que mira el BCE para subir tipos, fue del 4,0 % en octubre.
 
 Gasta una llamada: 0,020 USD con Haiku 4.5 o 0,088 con Sonnet 4.6, medido (02), y de 18 a 40 segundos.
 
@@ -83,7 +83,7 @@ Gasta una llamada: 0,020 USD con Haiku 4.5 o 0,088 con Sonnet 4.6, medido (02), 
 
 **Por qué vuelve.** El 17 de diciembre decide el BCE: ese día su diario abre con esa línea, y el hecho pendiente pasa a confirmado o a superado. A primeros de enero llega el euríbor de diciembre. En marzo, su revisión.
 
-*Fuentes:* el euríbor de noviembre, en [hipotecas.me](https://www.hipotecas.me/euribor-hoy/euribor-noviembre-2026) y [Rankia, 27-11-2026](https://www.rankia.com/blog/mejores-hipotecas/7568754-euribor-hoy-27-noviembre-2026); los tipos del BCE, en su [decisión del 29-10-2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.es.html); lo que espera el mercado, en [CaixaBank Research](https://www.caixabankresearch.com/es/publicaciones/notas-breves-actualidad-economica-y-financiera/observatorio-bancos-centrales-122); la fecha de la reunión, en el [calendario que recoge Morningstar](https://global.morningstar.com/es/economia/el-banco-central-europeo-mantiene-tipos-en-la-ltima-reunin-de-2025). El resto, con sus enlaces, en el ejemplo.
+*Fuentes:* el euríbor de noviembre, en la [nota del Banco de España del 01-12-2026](https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html) (3,314 %, 1,097 puntos más que hace un año), que es la fuente primaria; antes del dato oficial, [Rankia, 27-11-2026](https://www.rankia.com/blog/mejores-hipotecas/7568754-euribor-hoy-27-noviembre-2026) daba la media provisional. Los tipos del BCE, en su [decisión del 29-10-2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.es.html); la reunión del 17 de diciembre y lo que espera el mercado, en [Raisin, 01-12-2026](https://www.raisin.com/es-es/noticias/prevision-tipos-interes-diciembre-2026/) y en [CaixaBank Research](https://www.caixabankresearch.com/es/publicaciones/notas-breves-actualidad-economica-y-financiera/observatorio-bancos-centrales-122). El resto, con sus enlaces, en el ejemplo.
 
 ### 2.2 Una pregunta: «¿Las pensiones suben un 4,1 % en enero?»
 
@@ -121,9 +121,9 @@ Y un aviso que solo puede dar and also: **«Esto ya lo tienes»**. El IPC de nov
 **El comienzo.** Es tu ejemplo: la cláusula de un cedido del Madrid, Nico Paz de volante y soñar la alineación del año que viene. Alguien escribe lo que ha oído: «Nico Paz vuelve al Madrid el verano que viene».
 
 **La galerada.** «vuelve al Madrid el verano que viene»: *a medias*.
-- Lo confirmado: el 29 de junio de 2026, el Madrid, el Como y el jugador acordaron que siguiera en el Como la temporada 2026-2027, y el Madrid conserva una opción unilateral de recompra para la 2027-2028 (comunicado del club). Que la vaya a usar no lo dice nadie con fuente.
-- Lo que circula con menos apoyo: el precio, unos 80 millones de euros (varios medios, sin confirmación del club), y una ventana del 1 al 15 de julio de 2027 para activarla (*una fuente*).
-- Lo que choca: en verano hubo titulares que lo daban ya por recomprado. El motor pone esa versión *en disputa* frente al comunicado, que habla de una opción y no de una compra.
+- Lo confirmado: el 29 de junio de 2026, el Madrid anunció que, a petición del jugador, seguiría en el Como la temporada 2026-2027, y que el club conserva una opción unilateral de recompra para la 2027-2028 (comunicado del club). No está cedido: el Madrid lo vendió y se guardó la vuelta. Que vaya a usarla no lo dice nadie con fuente.
+- Lo que circula con menos apoyo: lo que pagó el Como, 60 millones por el 50 % que aún tenía el Madrid (Bloomberg Línea); el precio de la recompra, unos 80 millones (varios medios, sin confirmación del club), y una ventana del 1 al 15 de julio de 2027 para activarla (*una fuente*).
+- Lo que choca: en verano hubo titulares que daban la cláusula por ejecutada y su vuelta después del Mundial (Ámbito). El motor pone esa versión *en disputa* frente al comunicado, que habla de una opción y no de una compra.
 
 **Las opciones.**
 1. **Monta tu once del Madrid 2027-2028.** Un campo vacío.
@@ -143,14 +143,14 @@ Esa es la guarda de la lámina, nueva y sin IA. Aplica la regla que salió de tu
 
 Un partido sigue el mismo camino: su fecha es un hecho pendiente, el resultado llena el hueco cuando llega, y el once que soñó se compara con el que salió.
 
-*Fuentes:* [comunicado del Real Madrid, 29-06-2026](https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026), [Goal](https://www.goal.com/en-us/lists/como-confirm-nico-paz-stay-real-madrid-retain-buy-back-option-argentina/blt4057d1531a96dc57), [El Español, 26-06-2026](https://www.elespanol.com/deportes/futbol/20260626/real-madrid-vende-nico-paz-millones-asegura-clausula-recompra/1003744301438_0.html), [beIN Sports, 20-11-2026](https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20), [Bloomberg Línea](https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/) y, para la versión que choca, [KCH Comunicación](https://kchcomunicacion.com/?p=454866).
+*Fuentes:* [comunicado del Real Madrid, 29-06-2026](https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026), [Goal](https://www.goal.com/en-us/lists/como-confirm-nico-paz-stay-real-madrid-retain-buy-back-option-argentina/blt4057d1531a96dc57), [El Español, 26-06-2026](https://www.elespanol.com/deportes/futbol/20260626/real-madrid-vende-nico-paz-millones-asegura-clausula-recompra/1003744301438_0.html), [beIN Sports, 20-11-2026](https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20), [Bloomberg Línea](https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/) [esdiario, 29-06-2026](https://www.esdiario.com/deportes/260629/191907/real-madrid-confirma-venta-nico-paz-peticion-propio-jugador.html) y, para la versión que choca, [Ámbito](https://www.ambito.com/deportes/real-madrid-ejecuta-la-clausula-compra-nico-paz-y-volvera-al-club-luego-del-mundial-2026-n6271011).
 
 ### 2.4 Una cita y una película: «Instantes» y *Perfect Days*
 
 **El comienzo.** Tu ejemplo de la filosofía con la última película que has visto. Alguien comparte desde Instagram una imagen con un texto y una firma: «Si pudiera vivir nuevamente mi vida, en la próxima trataría de cometer más errores… Jorge Luis Borges». Y escribe debajo: «Me ha recordado a *Perfect Days*».
 
 **La galerada y el desgranado.** Aquí se abren las dos puertas a la vez: la firma se separa y la película se desgrana.
-- La firma va tachada: *no es así*. El texto no es de Borges. La primera versión conocida es en inglés, del humorista estadounidense Don Herold, publicada antes de 1935; él mismo sacó otra en el *Reader's Digest* de octubre de 1953. Después circuló con otras firmas y, en español, con la de Borges. María Kodama y la Fundación Borges lo desmintieron muchas veces.
+- La firma va tachada: *no es así*. El texto no es de Borges. La primera versión conocida es en inglés, del humorista estadounidense Don Herold: «I'd Pick More Daisies», en la revista *College Humor* de diciembre de 1931; él mismo sacó otra en el *Reader's Digest* de octubre de 1953. Después circuló con otras firmas y, en español, con la de Borges. María Kodama y la Fundación Borges lo desmintieron muchas veces.
 - El texto en sí (equivocarse más, vivir más despacio) no se juzga: es *dicho*. En un proyecto así no es paja: es el material.
 - *Perfect Days* (Wim Wenders, 2023): Hirayama limpia baños públicos en Tokio y vive cada día igual y atento. Lee a Faulkner (*Las palmeras salvajes*), a Patricia Highsmith (*Once*) y los ensayos de Aya Kōda; los tres libros están en la web oficial de la película.
 
@@ -170,7 +170,7 @@ Y el also, que es el momento de la pantalla: **la traducción al español de *La
 
 **Por qué vuelve.** Aquí no hay noticias que esperar, y el diario no se las inventa. Vuelve porque la sala está a medias: una pared con una sola pieza y la pregunta que la llena, «¿Qué tiene que ver *Tokyo-Ga* con *Perfect Days*?». Es lo que las vistas ya piden con «suelto» y «puente» (08).
 
-*Fuentes:* [Wikipedia, «Moments (poem)»](https://en.wikipedia.org/wiki/Moments_(poem)), [Iván Almeida, Borges Center (Universidad de Pittsburgh)](https://pre.borges.pitt.edu/sites/default/files/1013.pdf), [La Prensa, 09-10-2026](https://www.laprensani.com/2026/10/09/opinion/3797014-poemas-falsos-borges-garcia-marquez), [web oficial de *Perfect Days*](https://www.perfectdays-movie.jp/en/collection); la traducción, en la [Biblioteca Virtual Miguel de Cervantes (Leah Leone)](https://www.cervantesvirtual.com/nd/ark:/59851/bmcj6826) y en [VQR](https://www.vqronline.org/node/6638).
+*Fuentes:* [Quote Investigator, 09-06-2025](https://quoteinvestigator.com/2025/06/09/pick-daisies/), [Wikipedia, «Moments (poem)»](https://en.wikipedia.org/wiki/Moments_(poem)), [Iván Almeida, Borges Center (Universidad de Pittsburgh)](https://pre.borges.pitt.edu/sites/default/files/1013.pdf), [La Prensa, 09-10-2026](https://www.laprensani.com/2026/10/09/opinion/3797014-poemas-falsos-borges-garcia-marquez), [web oficial de *Perfect Days*](https://www.perfectdays-movie.jp/en/collection); la traducción, en la [Biblioteca Virtual Miguel de Cervantes (Leah Leone)](https://www.cervantesvirtual.com/nd/ark:/59851/bmcj6826) y en [VQR](https://www.vqronline.org/node/6638).
 
 ### 2.5 Un tema de estudio: las Cortes de Cádiz y la Constitución de 1812
 
@@ -209,6 +209,7 @@ Lo dicho, que en estudio es contenido y no paja: el *Discurso preliminar* de Arg
 **El desgranado.** Los huecos son los días. Las piezas son planes con fecha, hora, lugar y fuente, cada uno con su estado:
 - El alumbrado se enciende cada día a las 18:00, hasta el 6 de enero (Ayuntamiento). *Confirmado.*
 - Cortylandia, en El Corte Inglés de Preciados, junto a Sol, hasta el 5 de enero. Que no hay pases el 25 de diciembre ni el 1 de enero lo dice *una fuente*.
+- El mercado de Navidad de la Plaza Mayor, hasta el 31 de diciembre (esmadrid.com y Time Out). *Confirmado.*
 - El autobús de las luces: del 23 de noviembre al 6 de enero, con salidas de 18:00 a 22:15 cada cuarto de hora (*una fuente*). El nombre y el precio no cuadran entre fuentes (Naviluz o City Tour Navidad; 12 o 16 €): *en disputa*, a la vista, hasta que lo confirme la fuente oficial.
 - La Cabalgata de Reyes, el 5 de enero por la tarde. El recorrido lo publica el Ayuntamiento: *pendiente*.
 
@@ -228,7 +229,7 @@ Lo que ya pasó no estorba. Las fuentes no se ponen de acuerdo en si el encendid
 
 **Por qué vuelve.** Cada día del plan abre con «hoy»: qué toca, a qué hora y dónde. El 6 de enero el proyecto se cierra y pasa al archivo del diario. Un proyecto tiene final, y este lo trae escrito.
 
-*Fuentes:* [esmadrid.com, luces](https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid), [esmadrid.com, Navidad](https://www.esmadrid.com/navidad-madrid), [Time Out, Cortylandia 2026](https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826), [Time Out, luces 2026](https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826), [idealista, Navidad en Madrid 2026](https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/25/873675-christmas-in-madrid-2026-top-events-activities-and-festive-plans) y [idealista, luces 2026](https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/05/872651-christmas-lights-in-madrid-2026-switch-on-highlights-and-more).
+*Fuentes:* [esmadrid.com, luces](https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid), [esmadrid.com, Navidad](https://www.esmadrid.com/navidad-madrid), [Time Out, Cortylandia 2026](https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826), [Time Out, luces 2026](https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826), [idealista, Navidad en Madrid 2026](https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/25/873675-christmas-in-madrid-2026-top-events-activities-and-festive-plans) y [idealista, luces 2026](https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/05/872651-christmas-lights-in-madrid-2026-switch-on-highlights-and-more); el mercado, en [esmadrid.com](https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor) y [Time Out](https://www.timeout.es/madrid/es/noticias/vuelven-las-casetas-de-navidad-a-la-plaza-mayor-el-mercadillo-mas-grande-de-madrid-figuras-para-el-belen-arboles-y-luces-decorativas-en-pleno-centro-111926).
 
 ### Los seis, de un vistazo
 
@@ -455,7 +456,7 @@ Tu «estoy abierto a todo para que por lo menos se mantenga sola» se cumple mej
 
 «No es lo que haces con un chat solo: para eso, ChatGPT» (05-12). La comparación tiene que ser honrada, porque los tres que siguen lo hacen bien. Les damos el mismo comienzo, el mensaje del euríbor del § 2.1.
 
-**ChatGPT**, con búsqueda, lo más probable es que acierte: te dirá que el euríbor está por el 3,3 % y no en el 4 %, que 300 € al mes es exagerado y que lo de los bancos es una opinión. Lo explica mejor que nadie y puedes seguir preguntando. Lo que queda es un párrafo en una conversación. Tiene proyectos, memoria y un resumen por la mañana de lo que has hablado con él (Pulse, desde 2025; de memoria), pero ninguna de esas cosas guarda el 3,314 % como un hecho con fuente y estado, ni sabe que el 17 de diciembre deja de valer la previsión del BCE. Y si le pides tu once, te lo hace él, con lo que recuerda: es el mismo error que cometió nuestro prototipo con Carvajal.
+**ChatGPT**, con búsqueda, lo más probable es que acierte: te dirá que el euríbor está por el 3,3 % y no en el 4 %, que 300 € al mes es exagerado y que lo de los bancos es una opinión. Lo explica mejor que nadie y puedes seguir preguntando. Lo que queda es un párrafo en una conversación. Tiene proyectos, memoria y un resumen por la mañana de lo que has hablado con él (Pulse, desde septiembre de 2025), pero ninguna de esas cosas guarda el 3,314 % como un hecho con fuente y estado, ni sabe que el 17 de diciembre deja de valer la previsión del BCE. Y si le pides tu once, te lo hace él, con lo que recuerda: es el mismo error que cometió nuestro prototipo con Carvajal.
 
 **Perplexity** responde rápido y con las fuentes numeradas. Es el mejor de los tres para una pregunta suelta. Pero cita su respuesta, no comprueba la frase concreta que te llegó, y mezcla hecho y opinión en el resumen (03). Lo que queda es un hilo con enlaces; lo puedes guardar en un espacio, pero no crece solo ni te avisa de nada.
 
@@ -490,7 +491,7 @@ Los criterios son los tuyos del 05-12 (BRIEF). La tercera columna es la prueba c
 | 5 | Disruptiva a modo gráfico | La galerada con las marcas del corrector, la cifra como cartel, la sala oscura, las láminas que cambian con el asunto, las dos manos | Un prototipo que se toca en el móvil, no capturas, valorado por ti; y en la prueba del 1, si alguien dice «esto no lo había visto» |
 | 6 | Que no haya nada parecido | Nadie junta separar con método, hechos que caducan, construir con guarda y compartir para seguir (§ 5 y 03) | Repetir el § 5 con cinco comienzos reales en ChatGPT, Perplexity y NotebookLM, y guardar las respuestas |
 | 7 | Original | El corrector sobre tu texto, el also, las dos manos, la lámina con guarda | Que dos personas de fuera lo describan sin compararlo con un chat |
-| 8 | Escalable | Lo caro se paga una vez (caché por entrada, pendientes compartidos); lo demás va en código; el motor, en el servidor | Coste por persona activa, medido con el banco: por debajo de 0,50 USD al mes con Haiku y caché (escenario B de 02) |
+| 8 | Escalable | Lo caro se paga una vez (caché por entrada, pendientes compartidos); lo demás va en código; el motor, en el servidor | Coste por persona activa, medido con el banco: hoy, 1,15 USD al mes con Haiku 4.5 y el perfil de 03 (§ 7.3); el objetivo, bajar de 0,50 USD con caché y dos búsquedas básicas (escenario B de 02) |
 | 9 | Monetizable | Plus, pase de exámenes y socio fundador; sin publicidad (§ 4.7) | 20 socios fundadores en la preventa y el primer pase vendido en la temporada de mayo de 2027 |
 | 10 | Que no requiera mantenimiento | Una app en vez de seis; vistas y guardas sin IA; cupos por operación; parte de salud diario; nada se publica solo sin control | Un mes de beta sin tocar el código por una avería; el parte de salud avisa antes que una persona |
 | 11 | Poca inversión | 0 € fuera de los 100 USD de AWS; Haiku por defecto; Tavily gratis; Cloudflare gratis hasta unas 100 personas (02) | Gasto real cada semana, en la consola de AWS y en el contador; la beta se dimensiona con eso (§ 7) |
@@ -552,7 +553,7 @@ Nada se borra hasta que la app nueva haga lo mismo. Los temas que ya tiene la ge
 
 Con los pasos 1 y 2 ya puedes probar la puerta con tus propios comienzos. Con el 5 hay obra, que es lo que más echabas en falta. El 7 tiene que estar antes de los exámenes de mayo de 2027. Y el parte de salud del paso 9 se adelanta si la beta abre antes.
 
-**Lo que cuesta una persona.** Con el perfil habitual de 03 (30 separaciones, 15 investigaciones y 4 noticias al mes): 1,15 USD al mes con Haiku 4.5, que es lo que hay hoy; entre 0,84 y 1,41 USD con la pila que propone negocio (Haiku 5.5 en la API de Anthropic, búsqueda de pago y caché), que necesita gasto. Los 90 USD útiles de AWS dan, con Haiku 4.5, para unos 78 meses-persona: por ejemplo, 15 personas durante 5 meses. Antes se acaba Tavily. Hoy, con tres búsquedas por separación, casi todas avanzadas, y unos 120 créditos al mes para el hilo, sus 1.000 créditos gratis dan para unas 190 separaciones (03). Con dos búsquedas básicas (paso 1) y el hilo en pausa (§ 9) son unas 500, y la beta sin gasto se queda en 10–15 personas habituales.
+**Lo que cuesta una persona.** Con el perfil habitual de 03 (30 separaciones, 15 investigaciones y 4 noticias al mes): 1,15 USD al mes con Haiku 4.5, que es lo que hay hoy; entre 0,84 y 1,41 USD con la pila que propone negocio (Haiku 5.5 en la API de Anthropic, búsqueda de pago y caché), que necesita gasto. Los 90 USD útiles de AWS dan, con Haiku 4.5, para unos 78 meses-persona: por ejemplo, 15 personas durante 5 meses. Antes se acaba Tavily. Hoy, con tres búsquedas por separación, casi todas avanzadas, y unos 120 créditos al mes para el hilo, sus 1.000 créditos gratis dan para unas 190 separaciones (03). Con dos búsquedas básicas (paso 1) y el hilo en pausa (§ 4.6) son unas 500, y la beta sin gasto se queda en 10–15 personas habituales.
 
 ## 8. Lo que no hacemos
 
