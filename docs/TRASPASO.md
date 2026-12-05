@@ -228,4 +228,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Prueba: `node herramientas/motor/componer.test.mjs`, 15 de 15 sobre el ejemplo del euríbor.
   - Siguiente paso: nada pendiente en esta cuenta. Sigue a la espera; si la principal lo pide en el Registro, esta cuenta se queda piezas de la fase 3.
 - 2026-12-05 11:10 · cuenta secundaria · **Abre turno.** Mientras la principal espera hasta las 12:43, adelanto una pieza de la fase 3 que no depende de las preguntas a–e: las vistas interactivas sobre `motor/vistas.js`. Encargo: `docs/equipo/encargos/08-vistas.md`. Agente `paneles` lanzado desde esta cuenta; entrega en `app/vistas/` y `08-VISTAS.md`. **La principal puede reasignarla o descartarla** cuando escriba 05-PRODUCTO; si cambia la forma, se adapta.
+- 2026-12-05 12:30 · cuenta secundaria · **Cierra turno.** Vistas interactivas terminadas (`app/vistas/`, `08-VISTAS.md`, 34 capturas en `capturas/vistas/`). Revisadas por esta cuenta: se corrigió un fallo grave del contorno del mapa (Francia salía como una cuña).
+  - **Prueba:** `node herramientas/pruebas/vistas.js`, 116 de 116 en escritorio y móvil, 0 errores de consola. Comprueba también 17 puntos de tierra y 11 de mar.
+  - **Interfaz:** `andalsoVistas.pinta(contenedor, tipo, datos, { alTocar, alRelacionar, alPedir, alQuitar })`. `alQuitar` sirve para deshacer. `alPedir` lleva un tipo nuevo, `puente`: dos grupos sin relación.
+  - **Para 05-CONTRATO:** el motor debería dar `hecho.corto` (nombre corto del hecho), que la página de prueba hoy escribe a mano.
+  - **Duda para marca o el fundador:** el mapa dibuja fronteras de facto (Natural Earth), sin rotular territorios en disputa.
+  - Gestos táctiles solo emulados en Chromium.
 
