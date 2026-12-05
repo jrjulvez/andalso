@@ -583,3 +583,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - el visor del esquema le da las vistas y las transiciones.
 
   Queda por arreglar en la A: líneas que cruzan etiquetas y el contenido, que tiene que salir del verificado (`docs/contenido/`).
+- 2026-12-05 23:49 · cuenta principal · **Visor del esquema terminado (16g)** en `mesa/escenario/esquema/`. API: `Esquema.montar(el, esquema, opciones)`, `poner`, `verComo`, `on`, `prueba`. Formas:
+  - Mapa de ideas, con el lenguaje de la A;
+  - Línea del tiempo;
+  - Causa y efecto;
+  - Mapa;
+  - Constelación;
+  - Actores;
+  - Campo;
+  - Ponte a prueba.
+
+  En el móvil, el mapa de ideas pasa a lectura por anillos, que se lee muy bien. Visto por la principal: legible y limpio. Queda alguna línea que cruza. Pendiente: que el constructor lo enchufe con la franja de hilos personales.

@@ -460,11 +460,15 @@ const VVisor = (() => {
   const VER = { historia: 'tiempo', noticia: 'causa', decision: 'causa', filosofia: 'constelacion', geopolitica: 'actores', ia: 'constelacion', pregunta: 'constelacion' };
   const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.escenario === 'pregunta' ? 'pregunta' : 'hecho', visualizacion: (t.formaLibre && t.formaLibre.ver) || VER[t.forma] || '', papeles: rotulos(t), para_estudiar: t.estudiar || null, capas: t.capas.map(c => ({ id: c.id, titulo: c.titulo, elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
   function caja() { let c = document.getElementById('visorE'); if (!c) { c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c); } return c; }
-  function margen() { const cab = $('#cab').getBoundingClientRect(), hl = $('#hilo').getBoundingClientRect(), m = innerWidth <= 760; return m ? { t: 70, b: 16 } : { t: cab.bottom + ($('#herr').children.length ? 34 : 80), l: Math.max(36, hl.width ? hl.right + 24 : 36), b: 64 }; }
+  function margen() { const cab = $('#cab').getBoundingClientRect(), hl = $('#hilo').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
+    // primera visita: la cabecera va arriba en dos filas y el esquema ocupa todo el ancho debajo
+    if (document.body.classList.contains('primera')) return { t: cab.bottom + 4, l: 36, r: 36, b: 30 };
+    if (cab.bottom > 230) return { t: 86, l: cab.right + 40, b: 64, r: 40 };
+    return { t: cab.bottom + ($('#herr').children.length ? 34 : 80), l: Math.max(36, hl.width ? hl.right + 24 : 36), b: 64 }; }
   function quita() { if (V) { try { V.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on'); }
   function crea(t) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on');
-    const api = Esquema.crea(c, datos(t), { estado: t.esq || null, forma: t.verComo || undefined, margen: margen(), onCambio: e => { t.esq = e; guarda(t); }, onForma: f => { t.verComo = f; guarda(t); } });
+    const api = Esquema.crea(c, datos(t), { estado: t.esq || null, forma: t.verComo || (t.ejemplo ? 'ideas' : undefined), margen: margen(), onCambio: e => { t.esq = e; guarda(t); }, onForma: f => { t.verComo = f; guarda(t); } });
     V = { id: t.id, api, firma: firma(t), n: t.capas.length };
   }
   return {
@@ -571,7 +575,7 @@ const VArticula = (() => {
     pinta(t, nueva) {
       if (!caja) this.muestra();
       // con el tema ya comprobado, el esquema se pinta en el visor común (mesa/escenario/esquema/): Ideas, Tiempo, Causa, Mapa…
-      if (window.Esquema && t.capas.length && !t.capas.some(c => c.comprobando)) { try { if (VVisor.pinta(t, nueva)) { caja.classList.add('con-visor'); this._encuadra = ''; return; } } catch (e) { console.warn('visor', e); VVisor.quita(); } }
+      if (window.Esquema && t.capas.length && !t.capas.some(c => c.comprobando)) { try { if (VVisor.pinta(t, nueva)) { caja.classList.add('con-visor'); [...plano.querySelectorAll('.pz,.rot')].forEach(x => x.remove()); svg.innerHTML = ''; this._encuadra = ''; return; } } catch (e) { console.warn('visor', e); VVisor.quita(); } }
       VVisor.quita(); caja.classList.remove('con-visor');
       [...plano.querySelectorAll('.pz,.rot')].forEach(x => x.remove()); svg.innerHTML = '';
       const P = todos(t), cen = centroDe(t), nace = nueva && cen && cen.capa === nueva;
@@ -783,14 +787,19 @@ function fichaLazo(a, b) {
 }
 
 // ---------- hilo (capas), puertas y cabecera ----------
-function pintaCab() { const t = tema(); pintaInvita();
+function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
   if (t && t.demo && t.ejemplo) { // primera visita: arriba, grande, qué es esto; el ejemplo es solo eso, un ejemplo
     $('#tit').textContent = 'Trae algo que te interese y míralo crecer.';
-    $('#sub').innerHTML = `Un ejemplo: con <b>«${esc((t.semilla && t.semilla.texto) || t.titulo)}»</b> ha montado este esquema. Toca una idea o tira de un hilo; luego trae lo tuyo abajo.`;
+    $('#sub').innerHTML = innerWidth > 760 ? 'Esto es <b>un ejemplo</b>. Toca una idea o tira de un hilo; luego trae lo tuyo abajo.' : `Esto es un ejemplo, montado con <b>«${esc((t.semilla && t.semilla.texto) || t.titulo)}»</b>. Toca una idea o tira de un hilo; luego trae lo tuyo abajo.`;
     document.body.classList.add('primera'); document.title = 'and also · trae algo y míralo crecer'; return midePie();
   }
   document.body.classList.remove('primera');
   $('#tit').textContent = t ? (t.titulo || (t.semilla ? '' : 'Tu tema')) : ''; $('#sub').textContent = t ? (t.sub || '') : ''; document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
+function pintaTu() { // arriba a la derecha: quién eres para and also (de ahí salen los hilos)
+  let z = $('#tu'); if (!z) { z = document.createElement('button'); z.id = 'tu'; z.className = 'tu'; document.body.appendChild(z); z.onclick = () => fichaPerfil(); }
+  const p = perfil(), otros = est.temas.filter(x => !x.demo && x.titulo).slice(0, 3).map(x => x.titulo);
+  z.innerHTML = `<span><b>Tú</b> · ${esc(p.estudia || '¿qué estudias?')} · ${esc(p.donde || 'España')}</span><small>${otros.length ? 'tus temas: ' + esc(otros.join(', ')) : 'cuéntanos qué estudias y los hilos serán tuyos'}</small>`;
+}
 function pintaHilo() {
   const t = tema(), h = $('#hilo'); if (!t) { h.innerHTML = ''; return; }
   const fila = (id, titulo, color, extra) => `<div class="cp${t.off[id] ? ' off' : ''}" style="--c:${color}"><button class="ojo" data-ojo="${id}" aria-label="Encender o apagar ${esc(titulo)}"></button><button class="vu" data-vuela="${id}" title="${esc(titulo)}">${esc(titulo)}</button>${extra || ''}</div>`;
@@ -810,7 +819,9 @@ function pintaPuertas() {
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
   const hs = vista.herramientas(t).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
-  z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
+  const franja = E.LADOS[t.escenario] && ps.length, corto = p => String(p.porque || '').split(/[:;,(—]/)[0].replace(/^Porque /i, '').trim().slice(0, 46);
+  z.classList.toggle('franja', !!franja);
+  z.innerHTML = (franja ? '<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>' : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(corto(p)) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
   z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada); if (p.tipo === 'prueba') return fichaPrueba(t, p); pregunta(p.pregunta || p.q, p.q); });
   [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {
@@ -1131,7 +1142,7 @@ async function cargaContenido(id) {
 }
 const pieza = (p, esc) => { const f = (p.fuentes || [])[0] || {}, lado = (CONT_LADO[esc] || {})[p.papel] || (esc === 'pregunta' ? 'sostienen' : 'explica');
   return { id: p.id, lado, n: p.titulo, a: p.fecha && /^-?\d{1,4}/.test(p.fecha) ? fechaCorta(p.fecha) : (p.lugar || ''), d: p.texto, nota: p.nota || '', fuente: urlSegura(f.url || '') ? f.url : '', quien: f.medio || '', fuentes: (p.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: p.fecha || '', lugar: p.lugar || '', marca: p.leyenda ? 'leyenda' : (CONT_MARCA[p.estado] ?? ''), tira: [] }; };
-const porqueGrabado = q => { const t = tipoOpcion(q); return t === 'relaciona' ? 'Porque vives en España: aquí también pasó algo.' : t === 'estudia' ? 'Porque se estudia en 2.º de Bachillerato y cae en la PAU.' : 'Te falta lo que cuenta esta parte: ya está comprobada.'; };
+const porqueGrabado = q => { const t = tipoOpcion(q); return t === 'relaciona' ? 'España · también pasó aquí' : t === 'estudia' ? 'Tu examen · 2.º de Bachillerato y PAU' : 'Lo que aún no has abierto'; };
 const tipoOpcion = q => /examen|libro|estudias|selectividad|pau\b/i.test(q) ? 'estudia' : /espa[nñ]a|hispan|arag[oó]n|catal|castilla|toledo|c[oó]rdoba|segovia|sevilla|madrid|gernika|reina sof[ií]a|lepanto|1492/i.test(q) ? 'relaciona' : 'amplia';
 function deContenido(j) { // docs/contenido → un tema de este escenario (forma «historia» para un hecho, «pregunta» para una pregunta)
   const esc = j.tipo === 'pregunta' ? 'pregunta' : 'hecho', forma = esc === 'pregunta' ? 'pregunta' : 'historia', c = j.centro || {}, f = (c.fuentes || [])[0] || {};
@@ -1281,7 +1292,7 @@ function fichaPerfil() {
   const f = $('#ficha'), p = perfil(); f.style.setProperty('--c', 'var(--luz)');
   f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu perfil</span><h2>Para que los hilos sean tuyos</h2><p>Con esto, and also te propone por dónde seguir pensando en ti: dónde vives y qué estudias. Se queda en este dispositivo.</p><input id="pdonde" maxlength="60" placeholder="Dónde vives (España, Sevilla…)" value="${esc(p.donde)}"><input id="pestudia" maxlength="80" placeholder="Qué estudias o qué te interesa (Historia en 2.º de Bachillerato…)" value="${esc(p.estudia)}"><div class="acc"><button class="si" id="pok">Guardar</button></div>`;
   f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
-  $('#pok').onclick = () => { ls.set('aa_perfil', JSON.stringify({ donde: $('#pdonde').value.trim() || 'España', estudia: $('#pestudia').value.trim() })); cierraFicha(); aviso('Hecho: tus próximos hilos lo tendrán en cuenta.'); };
+  $('#pok').onclick = () => { ls.set('aa_perfil', JSON.stringify({ donde: $('#pdonde').value.trim() || 'España', estudia: $('#pestudia').value.trim() })); cierraFicha(); pintaTu(); aviso('Hecho: tus próximos hilos lo tendrán en cuenta.'); };
 }
 // lo que te espera al volver: los hilos que no has abierto y las fechas que se acercan en lo que ya tienes
 function pintaEspera(ts) {

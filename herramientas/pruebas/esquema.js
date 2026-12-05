@@ -69,31 +69,31 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       const [tx, ty] = await caja('kerkoporta');
       await p.mouse.move(asa[0], asa[1]); await p.mouse.down(); await p.mouse.move(tx, ty, { steps: 12 }); await p.mouse.up(); await espera(900);
     } else {
-      const [x, y] = await caja('eclipse'), [tx, ty] = await caja('giustiniani');
+      const [x, y] = await caja('murallas'), [tx, ty] = await caja('barcos');
       const c = await ctx.newCDPSession(p);
       await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 3 }] }); await espera(700);
       for (let s = 1; s <= 10; s++) await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (tx - x) * s / 10, y: y + (ty - y) * s / 10, id: 3 }] });
       await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(900);
     }
-    ok(await p.$('.esq-lazos path.mia') != null, 'unir dibujando crea una relación tuya');
+    ok(await p.waitForSelector('.esq-lazos path.mia', { state: 'attached', timeout: 2500 }).then(() => true, () => false), 'unir dibujando crea una relación tuya');
     await p.screenshot({ path: `${SAL}/${pre}-9-unir.png` });
     await p.click('.esq-ficha [data-t="explica"]').catch(() => {}); await p.fill('.esq-ficha input', 'el miedo pesó en la defensa').catch(() => {}); await espera(300);
     await p.click('.esq-ficha .cierra').catch(() => {}); await espera(300);
     // 6. ponte a prueba
-    await p.click('.esq-formas [data-prueba]'); await espera(900);
+    await p.click('.esq-formas [data-prueba]'); await espera(1600);
     const huecos = await p.$$eval('.esq-idea.hueco', xs => xs.map(x => x.dataset.id));
     ok(huecos.length >= 3, 'ponte a prueba deja huecos: ' + huecos.length);
     await p.screenshot({ path: `${SAL}/${pre}-10-prueba.png` });
     // acierta uno (tocar pieza y luego su hueco) y falla otro
     await p.click(`.esq-banco [data-o="${huecos[0]}"]`); await espera(150);
     const h0 = await caja(huecos[0]); await p.evaluate(([x, y]) => { const t = document.elementFromPoint(x, y); }, h0);
-    await p.$eval(`.esq-idea[data-id="${huecos[0]}"] .et b`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + 10, b.y + 6]; });
+    await p.$eval(`.esq-idea[data-id="${huecos[0]}"] .p`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + b.width / 2, b.y + b.height / 2]; });
     const hb = await p.evaluate(() => window.__h);
     if (movil) await p.touchscreen.tap(hb[0], hb[1]); else await p.mouse.click(hb[0], hb[1]);
     await espera(400);
     ok(!(await p.$eval(`.esq-idea[data-id="${huecos[0]}"]`, e => e.classList.contains('hueco'))), 'acertar un hueco lo rellena');
     await p.click(`.esq-banco [data-o="${huecos[2]}"]`); await espera(150);
-    await p.$eval(`.esq-idea[data-id="${huecos[1]}"] .et b`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + 10, b.y + 6]; });
+    await p.$eval(`.esq-idea[data-id="${huecos[1]}"] .p`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + b.width / 2, b.y + b.height / 2]; });
     const hb2 = await p.evaluate(() => window.__h);
     if (movil) await p.touchscreen.tap(hb2[0], hb2[1]); else await p.mouse.click(hb2[0], hb2[1]);
     await espera(300); await p.screenshot({ path: `${SAL}/${pre}-11-prueba-jugando.png` });

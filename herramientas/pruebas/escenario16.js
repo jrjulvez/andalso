@@ -78,7 +78,7 @@ const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? 
     ok(await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && !t.demo && t.escenario === 'hecho' && t.forma === 'historia'; }) && llamadas === 0, `${nom}: lo grabado se abre como tema tuyo, hecho histórico, sin llamar a la IA`);
     // 4 · con cuenta, algo nuevo: UNA llamada (motor/articular.js) deja el esquema entero; la comprobación, si queda cupo
     await p.evaluate(() => localStorage.setItem('aa_codigo', 'prueba-123456'));
-    for (const [id, txt, n] of [['filosofica', '¿Tenemos libre albedrío?', '10-filosofica'], ['noticia', 'Me llega por WhatsApp: «El euríbor se dispara, cierra noviembre en el 3,3 %. Las hipotecas van a subir 95 euros al mes»', '11-whatsapp']]) {
+    for (const [id, txt, n] of [['filosofica', '¿Somos libres si todo tiene una causa?', '10-filosofica'], ['noticia', 'Me llega por WhatsApp: «El euríbor se dispara, cierra noviembre en el 3,3 %. Las hipotecas van a subir 95 euros al mes»', '11-whatsapp']]) {
       esquema = Object.assign({}, caso(id).r, id === 'filosofica' ? { hilos: [
         { tipo: 'acercar', pregunta: '¿Qué dice el Código Penal español de la culpa?', porque: 'Porque vives en España: el Código Penal da por hecho que eliges cuando juzga la culpa de alguien.', anade: { lado: 'depende', rama: 'La culpa en el Derecho', cuelga: [] } },
         { tipo: 'escapa', pregunta: '¿Quieres saber más sobre el libre albedrío?', porque: 'Te falta contexto.' }] } : {}); const l0 = llamadas;
@@ -90,7 +90,7 @@ const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? 
       await p.waitForTimeout(1600); await p.screenshot({ path: path.join(dir, `${n}-borrador-${nom}.png`) });
       await p.waitForTimeout(2600); await p.screenshot({ path: path.join(dir, `${n}-${nom}.png`) });
       const info = await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && { esc: t.escenario, forma: t.formaLibre && t.formaLibre.nombre, piezas: document.querySelectorAll('#visorE .esq-idea:not(.centro)').length, borr: document.querySelectorAll('#articula .pz.borr').length, rot: [...document.querySelectorAll('#articula .rot, #articula .rotulo')].map(x => x.textContent).slice(0, 8) }; });
-      const porq = await p.locator('#puertas .puerta small.porque').allTextContents();
+      const porq = await p.locator('#puertas .puerta').evaluateAll(bs => bs.map(b => b.title).filter(Boolean));
       ok(porq.length === 3 && porq.every(x => /^(Porque estudias|Porque vives en|Se cruza con tu tema|Te falta|Porque preguntaste)/.test(x)) && !(await p.locator('#puertas').textContent()).includes('saber más'), `${nom}: los hilos son personales, cada uno con su porqué (${porq.length}: ${porq.map(x => x.split(/[:,]/)[0]).join(' · ')})`);
       ok(info && info.piezas >= 5 && !info.borr && llamadas - l0 === 2, `${nom}: «${txt.slice(0, 30)}…» nace con forma propia (${info && info.forma}, ${info && info.esc}, ${info && info.piezas} piezas) en ${llamadas - l0} llamadas (esquema + comprobación)`);
     }

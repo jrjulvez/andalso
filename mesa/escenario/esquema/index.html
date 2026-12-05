@@ -20,17 +20,18 @@ h1{font:650 clamp(22px,2.3vw,30px)/1.08 'Instrument Sans',sans-serif;letter-spac
 .hilo{display:none;margin-top:14px;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:3px;background:rgba(16,18,24,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#F2EEE6;padding:10px 14px 11px;cursor:pointer;font:600 15px/1.25 'Instrument Sans',sans-serif;max-width:100%;transition:border-color .2s}
 .hilo:hover{border-color:rgba(143,209,160,.7)}
 .hilo.on{display:block}
-.hilo i{display:block;font:500 10px 'Spline Sans Mono',monospace;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#8FD1A0;margin-bottom:4px}
+#visor.prueba~.cab .hilo,#visor:has(.esq-ficha.on)~.cab .hilo{display:none}
+@media (min-width:761px){.hilo{position:fixed;left:20px;bottom:58px;margin:0;max-width:420px}}
+.hilo i{display:block;font:500 12px 'Spline Sans Mono',monospace;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#8FD1A0;margin-bottom:4px}
 select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 12px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:260px;cursor:pointer}
 select.temas-m option{background:#0B0D12;color:#F2EEE6;text-transform:none}
 @font-face{font-family:'Gloock';src:url(../../../fonts/gloock.woff2) format('woff2');font-display:swap}
 @media (max-width:760px){
   .cab{left:0;right:0;top:0;max-width:none;padding:max(16px,env(safe-area-inset-top)) 16px 2px;background:#0B0D12}
   select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 12px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:230px}
-  h1{font-size:21px;margin:10px 0 0}
+  h1{display:none}
   .cab p{display:none}
   .hilo{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:0;font-size:14.5px}
-  #visor.prueba~.cab .hilo{display:none}
 }
 </style>
 </head>
@@ -75,10 +76,11 @@ async function carga(clave) {
   const E0 = Esquema.normaliza(datos);
   document.getElementById('tit').textContent = E0.titulo; document.getElementById('sub').textContent = E0.sub; document.title = 'and also · ' + E0.titulo;
   const hb = document.getElementById('hilo'), h0 = E0.hilos[0]; hb.classList.toggle('on', !!h0); if (h0) hb.innerHTML = `<i>Tira del hilo</i>${h0.q.replace(/[<>&]/g, '')}`;
-  const cab = document.querySelector('.cab').getBoundingClientRect();
+  const cab = { bottom: Math.max(document.getElementById('sub').getBoundingClientRect().bottom, document.getElementById('tit').getBoundingClientRect().bottom) };
+  if (innerWidth <= 760) cab.bottom = document.querySelector('.cab').getBoundingClientRect().bottom;
   const movil = innerWidth <= 760;
   document.getElementById('visor').style.setProperty('--arriba', movil ? (cab.bottom + 2) + 'px' : '16px');
-  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || undefined, onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40 } });
+  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || undefined, onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40, b: h0 ? 150 : 70 } });
   pintaTemas(); pintaHilo();
 }
 function pintaHilo() {

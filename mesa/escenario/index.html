@@ -351,11 +351,41 @@ body.primera .hilo{display:none}
 #articula.con-visor .plano,#articula.con-visor svg{display:none}
 body.visor-on #articula::after{display:none}
 @media (max-width:760px){#visorE{top:calc(var(--cab,120px) + 4px)}body.visor-on .hilo{display:none}#articula::before{display:none}}
+/* el lenguaje del esquema (articula-a): nodos tipográficos sin caja, el centro grande */
+#articula .pz.pz{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:2px 0 2px 22px;width:auto;max-width:236px}
+#articula .pz.pz::before{content:"";position:absolute;left:2px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+#articula .pz.pz.abierta::before{background:none;border:1.5px dashed var(--c);box-shadow:none}
+#articula .pz.pz b{font:600 15.5px/1.25 var(--ui)}
+#articula .pz.pz small{font:400 11.5px var(--dato);color:var(--gris)}
+#articula .pz.centro.centro{background:none;border:0;box-shadow:none;padding:0 0 0 0;max-width:460px}
+#articula .pz.centro.centro::before{display:none}
+#articula .pz.centro h3{font:650 28px/1.1 var(--ui);letter-spacing:-.02em}
+/* el perfil, arriba a la derecha */
+.tu{position:fixed;right:24px;top:max(18px,env(safe-area-inset-top));z-index:520;border:0;background:none;text-align:right;color:var(--gris);font:400 12.5px/1.45 var(--ui);max-width:340px;cursor:pointer}
+.tu b{color:var(--luz);font-weight:600}.tu span{color:var(--blanco)}.tu small{display:block;font-size:12px;color:var(--gris)}
+@media (max-width:760px){.tu{display:none}}
+/* la franja de hilos: «Sigue por aquí · pensado para ti» */
+@media (min-width:761px){
+  body[data-esc="hecho"] .abajo,body[data-esc="pregunta"] .abajo{width:calc(100vw - 48px)}
+  body[data-esc="hecho"] .pide,body[data-esc="pregunta"] .pide{width:min(780px,100%)}
+  .puertas.franja{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));width:100%;gap:0;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);overflow:visible}
+  .puertas.franja .sigue{display:flex;flex-direction:column;justify-content:center;padding:12px 0;font:500 10.5px/1.5 var(--dato);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+  .puertas.franja .sigue b{color:var(--luz);font-weight:500}
+  .puertas.franja .puerta{border:0;border-left:1px solid var(--borde);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 20px 14px;max-width:none;white-space:normal;font:500 15.5px/1.3 var(--ui);color:var(--blanco)}
+  .puertas.franja .puerta:hover{background:rgba(255,255,255,.03)}
+  .puertas.franja .puerta i{display:block;margin:0 0 6px;font:500 10.5px/1.4 var(--dato);letter-spacing:.08em;color:var(--gris)}
+  .puertas.franja .puerta.relaciona i,.puertas.franja .puerta.acercar i{color:#F2B544}
+}
+#visorE .esq-formas{top:auto;bottom:2px;left:24px;right:auto}
+#visorE .esq-formas .k{font-size:0;margin-right:14px}#visorE .esq-formas .k::before{content:"Tu esquema, visto como";font-size:11px}
+#visorE .esq-leyenda{display:none}
+#visorE .esq-zoom{bottom:2px}
+@media (max-width:760px){#visorE .esq-formas{top:0;bottom:auto;left:0;right:0}#visorE .esq-formas .k::before{content:""}.puertas.franja .sigue{display:none}}
 /* los hilos: cada uno dice por qué es para ti */
 .puerta small.porque{display:block;font:400 11.5px/1.35 var(--ui);color:var(--gris);margin-top:3px;white-space:normal;text-align:left;max-width:46ch}
 .puerta.conporque{text-align:left;border-radius:14px;padding-top:8px;padding-bottom:8px;white-space:normal;max-width:350px;flex:0 1 350px}
 .puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:760px){.puerta.conporque{white-space:normal;max-width:74vw;width:74vw;flex:none;display:block}.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:760px){.puerta.conporque i{display:block;margin:0 0 4px}.puerta.conporque{white-space:normal;max-width:74vw;width:74vw;flex:none;display:block}.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* las ideas clave (para estudiar) */
 .ficha .idea{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(242,238,230,.1);color:var(--blanco);font:400 15px/1.4 var(--leer);padding:10px 0;cursor:pointer}
 .ficha .idea i{font:500 11px var(--dato);color:var(--luz);font-style:normal;min-width:14px}
@@ -384,9 +414,33 @@ body.visor-on #articula::after{display:none}
 .invita button:hover{color:var(--blanco)}
 .invita .pt{color:var(--gris2)}
 /* primera visita: qué es esto, grande arriba; el campo de traer, protagonista */
-body.primera .cab h1{font-size:clamp(28px,3.4vw,44px);max-width:16ch;line-height:1.04}
+body.primera .cab h1{font-size:clamp(28px,3.2vw,42px);max-width:13ch;line-height:1.04}
+body.primera .cab{max-width:min(400px,calc(100vw - 32px))}
 body.primera .cab p{font-size:15px;max-width:46ch;color:#B9BDC6}
 body.primera .cab p b{color:var(--blanco);font-weight:600}
+@media (min-width:761px){ /* escritorio: la cabecera arriba en dos filas y el esquema a todo el ancho debajo (como articula-a) */
+  body.primera .cab{display:grid;grid-template-columns:auto auto 1fr;column-gap:26px;align-items:center;max-width:calc(100vw - 420px)}
+  body.primera .cab .fila{grid-column:1;grid-row:1}
+  body.primera .cab h1{grid-column:2;grid-row:1;font-size:clamp(26px,2.3vw,33px);max-width:none;white-space:nowrap;margin:0}
+  body.primera .cab p{grid-column:1/-1;grid-row:2;max-width:none;font-size:14px;margin-top:6px}
+  body.primera .cab .herr{grid-column:3;grid-row:1;margin-top:0}
+  body.primera .cab .herr .bmio:not(:first-child){display:none}
+  /* abajo: el campo de traer y, a su lado, los otros ejemplos; así el esquema gana alto */
+  body.primera #visorE{bottom:calc(var(--pie,160px) + 6px)}
+  /* las vistas, en columna en la esquina de abajo a la izquierda (el anillo deja ese hueco libre) */
+  body.primera #visorE .esq-formas{flex-direction:column;align-items:flex-start;gap:0;bottom:0}
+  body.primera #visorE .esq-formas .k{padding-bottom:4px;margin:0}
+  body.primera #visorE .esq-formas .k::before{font-size:10.5px}
+  body.primera #visorE .esq-formas button{padding:4px 0 5px;font-size:14px}
+  body.primera #visorE .esq-formas button::after{left:0;right:0;bottom:1px}
+  body.primera #visorE .esq-formas .sep{width:18px;height:1px;margin:4px 0}
+  body.primera .puertas.franja .puerta{padding:10px 20px 11px;font-size:14.5px}
+  body.primera .puertas.franja .puerta i{margin-bottom:4px}
+  body.primera .abajo{display:grid;grid-template-columns:1fr minmax(0,700px) minmax(0,480px) 1fr;justify-content:center;column-gap:28px;row-gap:10px}
+  body.primera .abajo>*{grid-column:1/-1}
+  body.primera .abajo>.pide{grid-column:2;width:100%}
+  body.primera .abajo>.invita{grid-column:3;align-self:center;justify-content:flex-start;text-align:left;line-height:1.7}
+}
 body.primera .pide{border-color:rgba(143,209,160,.55);box-shadow:0 0 0 4px rgba(143,209,160,.08),0 18px 50px rgba(0,0,0,.5)}
 body.primera .pide input{font-size:16.5px}
 @media (max-width:760px){.invita{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);padding:0 16px;box-sizing:border-box;white-space:nowrap}.invita::-webkit-scrollbar{display:none}.invita button{flex:none}body.primera .cab h1{font-size:27px}body.primera .cab p{font-size:13.5px}}
