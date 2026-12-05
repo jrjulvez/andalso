@@ -14,6 +14,16 @@ El equipo pulió el motor (cifras exactas, neutralidad) y por el camino volvió 
 
 Su definición del producto, literal: «Partimos de una cosa que puede ser: un link, una idea, un hecho, un partido, un tema, un comentario, una pregunta... lo que sea, una cita, una duda... ese es el comienzo. Y a partir de ahí and also o ERA escala. Da opciones, relaciona, representa, comparte. No es lo que haces con un chat solo, para eso ChatGPT.»
 
+## De dónde viene la idea (el fundador, 05-12 por la noche). Esto es lo primero
+
+«Cada vez que a mí me interesa algo me lo llevo a mi Claude, le hago preguntas, lo relaciono con otras cosas, entiendo el contexto, lo compongo. Pues pensé que en una app sería la leche. Con opciones de visualización, con temas, aplicado a gente que estudia. Que verifica cosas, que se interesa por temas históricos o culturales. Que quiere saber más sobre cosas.»
+
+Lo que esto cambia:
+- **La persona es alguien curioso o que estudia, no alguien que caza bulos.** Lo que hace es preguntar, relacionar, entender el contexto y componer. Verificar es una garantía que va por debajo, no la identidad de la app.
+- **Es lo que hace él con su Claude, pero mejor que un chat:** lo que preguntas no se pierde en un hilo. Crece en un tema que se ve, que puedes ver de varias formas (opciones de visualización), que se une a tus otros temas y que puedes componer tú.
+- **Los ejemplos de la primera visita son de curiosidad: historia, cultura, cosas que dan ganas de saber más.** No bulos ni sustos de hipoteca. La actualidad cabe, pero no es la cara.
+- **La primera pantalla invita a traer algo que te interesa** (un hecho, una pregunta, un enlace, un tema de estudio), no a «comprobar» nada.
+
 ## Corrección del fundador (05-12, por la noche), que manda sobre todo lo demás
 
 «Olvídate del Madrid y de la alineación, quizá es el peor y más difícil ejemplo... si no sabes ni cómo articular un hecho o una pregunta.»
