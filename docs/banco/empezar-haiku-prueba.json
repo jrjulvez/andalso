@@ -1,0 +1,82 @@
+{
+ "resumen": {
+  "modelo": "claude-haiku-5-5",
+  "casos": 2,
+  "errores": 0,
+  "llamadas": 2,
+  "usd": 0.047,
+  "usd_por_caso": 0.024,
+  "segundos_medios": 18.3,
+  "puntos": "12/12",
+  "puerta": "100 %",
+  "propias": "100 %",
+  "hechos": 9,
+  "confirmados": "56 %",
+  "veredictos": {
+   "no es así": 1,
+   "sin fuente": 1,
+   "es así": 1
+  },
+  "parado": ""
+ },
+ "filas": [
+  {
+   "id": "msg-euribor",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 1,
+    "sin fuente": 1,
+    "es así": 1
+   },
+   "propias_n": 5,
+   "usd": 0.02,
+   "opciones": [
+    "1 de enero: Euríbor máximo de 2026 [vista]",
+    "Tu noticia: Euríbor máximo de 2026 [redactar]",
+    "En qué mes específico pueden revisar hipotecas en enero según sus contratos [investigar]",
+    "Qué pasó entre «Comparativa histórica del euríbor» y «Euríbor en alza en 2026» [investigar]",
+    "De Comparativa histórica del euríbor a Euríbor máximo de 2026, en el tiempo [vista]"
+   ],
+   "segundos": 17.098,
+   "nota": "Una cifra que no es así, una que es así y una sin fuente. El dato bueno, 3,347 %, está confirmado.",
+   "titulo": "Euríbor máximo de 2026",
+   "busquedas": 2
+  },
+  {
+   "id": "cafe",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 6,
+   "confirmados": 4,
+   "veredictos": {},
+   "propias_n": 3,
+   "usd": 0.027,
+   "opciones": [
+    "Tu sala: El café: de grano a taza [redactar]",
+    "Por qué los productores más grandes caen en crisis [investigar]",
+    "Llena «De Etiopía al mundo: orígenes y expansión» [investigar]",
+    "Qué pasó entre «Origen del café» y «Bebida global» [investigar]",
+    "De Origen del café a Pequeña agricultura dominante, en el tiempo [vista]"
+   ],
+   "segundos": 19.495,
+   "nota": "",
+   "titulo": "El café: de grano a taza",
+   "busquedas": 2
+  }
+ ]
+}

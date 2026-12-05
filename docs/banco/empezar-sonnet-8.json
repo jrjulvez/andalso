@@ -1,0 +1,256 @@
+{
+ "resumen": {
+  "modelo": "claude-sonnet-5-5",
+  "casos": 8,
+  "errores": 0,
+  "llamadas": 8,
+  "usd": 0.786,
+  "usd_por_caso": 0.098,
+  "segundos_medios": 27.5,
+  "puntos": "45/48",
+  "puerta": "100 %",
+  "propias": "63 %",
+  "hechos": 42,
+  "confirmados": "29 %",
+  "veredictos": {
+   "no es así": 4,
+   "dicho": 5,
+   "a medias": 2,
+   "sin fuente": 1
+  },
+  "parado": ""
+ },
+ "filas": [
+  {
+   "id": "msg-euribor",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 2,
+   "veredictos": {
+    "no es así": 2,
+    "dicho": 1
+   },
+   "propias_n": 5,
+   "usd": 0.088,
+   "opciones": [
+    "2 de enero: Euríbor noviembre 2026 [vista]",
+    "Tu noticia: Euríbor noviembre 2026 [redactar]",
+    "De Euríbor noviembre 2026 a Subida cuota media enero, en el tiempo [vista]",
+    "Devuelve la corrección: Euríbor noviembre 2026 [compartir]",
+    "Apunta lo tuyo sobre Euríbor noviembre 2026 [nota]"
+   ],
+   "segundos": 26.675,
+   "nota": "Dos cifras que no son así y una opinión. El dato bueno, 3,314 %, está confirmado. Y el dato bueno, 92 €/mes, lo da una sola fuente.",
+   "titulo": "Euríbor noviembre 2026",
+   "busquedas": 2
+  },
+  {
+   "id": "msg-multa-dgt",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 3,
+   "veredictos": {
+    "a medias": 1,
+    "no es así": 1,
+    "dicho": 1
+   },
+   "propias_n": 0,
+   "usd": 0.08,
+   "opciones": [
+    "Tu noticia: Fecha de entrada en vigor [redactar]",
+    "Qué calzado exactamente se considera «cerrado» [investigar]",
+    "De Sin pérdida de puntos a Fecha de entrada en vigor, en el tiempo [vista]",
+    "Cómo se controla y denuncia esta infracción [investigar]",
+    "Devuelve la corrección: Fecha de entrada en vigor [compartir]"
+   ],
+   "segundos": 21.395,
+   "nota": "Una afirmación que no es así, una que es así a medias y una opinión. El dato bueno, Fecha de entrada en vigor, está confirmado. Y el dato bueno, 200 €, está confirmado.",
+   "titulo": "Calzado cerrado obligatorio en moto",
+   "busquedas": 2
+  },
+  {
+   "id": "msg-apagon",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 1,
+    "dicho": 2
+   },
+   "propias_n": 3,
+   "usd": 0.078,
+   "opciones": [
+    "Tu noticia: Causa del apagón: multifactorial [redactar]",
+    "Qué dice el juez de la Audiencia Nacional ahora [investigar]",
+    "Qué pasó entre «Causa del apagón: multifactorial» y «Investigación judicial sigue abierta» [investigar]",
+    "Dónde pasa: España y Madrid [vista]",
+    "Qué cambios normativos aprobó el Gobierno tras el informe [investigar]"
+   ],
+   "segundos": 19.974,
+   "nota": "Una afirmación que no es así y Dos opiniones. El dato bueno, Causa del apagón: multifactorial, está confirmado.",
+   "titulo": "Causa del apagón: multifactorial",
+   "busquedas": 2
+  },
+  {
+   "id": "cita-politica-a",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "a medias": 1,
+    "dicho": 1
+   },
+   "propias_n": 3,
+   "usd": 0.108,
+   "opciones": [
+    "1 de febrero: Paro juvenil España vs Europa [vista]",
+    "Tu sala: Paro juvenil 2020-2025 [redactar]",
+    "Qué partido es el «partido A» y qué contexto tenía el debate [investigar]",
+    "De Paro juvenil 2020-2025 a Paro juvenil España vs Europa, en el tiempo [vista]",
+    "Qué causó la bajada: reforma laboral, ciclo económico u otro factor [investigar]"
+   ],
+   "segundos": 27.238,
+   "nota": "Una que es así a medias y una opinión. El dato bueno, 23 %, está confirmado.",
+   "titulo": "Paro juvenil 2020-2025",
+   "busquedas": 2
+  },
+  {
+   "id": "partido",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 6,
+   "confirmados": 0,
+   "veredictos": {
+    "sin fuente": 1
+   },
+   "propias_n": 1,
+   "usd": 0.083,
+   "opciones": [
+    "6 de febrero: Barça-Atleti febrero 2027 [vista]",
+    "Monta tu once del Real Madrid vs Atlético de Madrid [lamina]",
+    "Cuándo es exactamente el derbi en LaLiga [investigar]",
+    "De Mourinho entrena al Madrid a Barça-Atleti en febrero, en el tiempo [vista]",
+    "Dónde pasa: San Mamés, Bilbao y Estadio de Riazor, A Coruña [vista]"
+   ],
+   "segundos": 29.575,
+   "nota": "Una sin fuente.",
+   "titulo": "Real Madrid - Atlético de Madrid esta jornada",
+   "busquedas": 2
+  },
+  {
+   "id": "historia-museo",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 9,
+   "confirmados": 0,
+   "veredictos": {},
+   "propias_n": 2,
+   "usd": 0.121,
+   "opciones": [
+    "Tus apuntes: La Revolución francesa para el examen [redactar]",
+    "Llena «1. El Antiguo Régimen: sociedad estamental y crisis del absolutismo» [investigar]",
+    "Qué pasó entre «Crisis financiera de 1788» y «Convocatoria Estados Generales» [investigar]",
+    "Ponte a prueba: Duración de la Revolución, Crisis financiera de 1788… [repasar]",
+    "De Crisis financiera de 1788 a Proclamación de la República, en el tiempo [vista]"
+   ],
+   "segundos": 33.041,
+   "nota": "",
+   "titulo": "La Revolución francesa para el examen",
+   "busquedas": 2
+  },
+  {
+   "id": "oposiciones-constitucion",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 8,
+   "confirmados": 3,
+   "veredictos": {},
+   "propias_n": 3,
+   "usd": 0.109,
+   "opciones": [
+    "Tus apuntes: Título VIII de la Constitución [redactar]",
+    "Qué competencias son exclusivas del Estado (art. 149) [investigar]",
+    "Llena «1. Estructura del Título VIII: artículos y capítulos» [investigar]",
+    "Ponte a prueba: Artículos 137 a 158, Art 137: tres niveles territoriales… [repasar]",
+    "De Artículos 137 a 158 a Modelo territorial abierto, en el tiempo [vista]"
+   ],
+   "segundos": 29.754,
+   "nota": "",
+   "titulo": "Título VIII de la Constitución",
+   "busquedas": 2
+  },
+  {
+   "id": "duda-jubilacion",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 9,
+   "confirmados": 2,
+   "veredictos": {},
+   "propias_n": 3,
+   "usd": 0.119,
+   "opciones": [
+    "1 de enero: Edad jubilación 67 años desde 2027 [vista]",
+    "Tu respuesta: Reforma de pensiones: ¿me afecta con 45 años [redactar]",
+    "Cómo afecta el MEI a mi nómina ahora [investigar]",
+    "Llena «Lo que ya te afecta hoy (nómina y cotización)» [investigar]",
+    "Qué pasó entre «MEI: cotización extra ya en nómina» y «Mejoras por hijos en la pensión» [investigar]"
+   ],
+   "segundos": 32.623,
+   "nota": "",
+   "titulo": "Reforma de pensiones: ¿me afecta con 45 años?",
+   "busquedas": 2
+  }
+ ]
+}

@@ -120,8 +120,11 @@
       pon('hilo', { verbo: 'Investiga', texto: l.pregunta, hace: 'Busca en fuentes fiables y trae hechos nuevos, enganchados a lo que ya tienes.', deja: 'hecho', vista: vistaDe(l.pregunta), gasta: 'hilo', nombra: [l.id].concat(desde(l.desde), cercanos(p, l.pregunta, 2)), accion: { op: 'investigar', hilo: l.id } });
     });
     // 4. los huecos de las vistas
+    // «¿Cuándo fue…?» solo tiene sentido si hay una línea del tiempo (dos hechos con fecha) y el hecho es algo que pasó o una cifra
+    const nFechas = vivos.filter(h => h.fecha).length;
     huecosDe(p, o).forEach(a => {
       const ids = idsDeHueco(a).filter(id => H.has(id)); if (!ids.length) return;
+      if (a.tipo === 'sin-fecha' && (nFechas < 2 || /\b(no|sin|nunca|ningun[oa]?)\b/i.test(S.sinAcentos(H.get(a.id).enunciado)))) return;
       const vista = { hueco: 'tiempo', 'sin-fecha': 'tiempo', antes: 'causa', despues: 'causa', eslabon: 'causa', encaja: 'causa', suelto: 'red', puente: 'red', 'sin-lugar': 'mapa', investigar: '' }[a.tipo] || '';
       pon('hueco', { verbo: 'Llena', texto: limpia(a.pregunta).replace(/^¿|\?$/g, ''), hace: 'Abre la vista con el hueco a la vista; llenarlo es investigar, y se pregunta antes.', deja: 'hecho', vista, gasta: 'hilo', nombra: ids, accion: { op: 'investigar', hueco: a } });
     });
@@ -185,7 +188,7 @@
     if (!elegidas.some(c => !c.gasta)) { const c = buenas.find(b => !b.gasta && !elegidas.includes(b)); if (c) { if (elegidas.length >= 5) elegidas.splice(elegidas.findIndex(x => x.deja !== 'obra'), 1); elegidas.push(c); } }
     const fin = elegidas.slice(0, 5);
     // sin bastantes (un desgranado sin hechos todavía): las de forma, que nombran la entrada
-    if (fin.length < 3) { const e = lista(p.entradas).slice(-1)[0]; if (e) deForma(e.tipo, { texto: e.original, id: e.id }).forEach(c => { if (fin.length < 3 && !fin.some(x => x.texto === c.texto) && !revisa(p, c, ix).length) fin.push(c); }); }
+    if (fin.length < 3) { const e = lista(p.entradas).slice(-1)[0]; if (e) deForma(e.tipo, { texto: e.original, id: e.id }).forEach(c => { if (fin.length < 3 && !fin.some(x => x.texto === c.texto || (c.accion.op === 'redactar' && x.accion.op === 'redactar')) && !revisa(p, c, ix).length) fin.push(c); }); }
     return fin.map((c, i) => { const r = Object.assign({ id: 'o' + (i + 1) }, c); delete r.fuente; delete r.permite; return r; });
   }
 

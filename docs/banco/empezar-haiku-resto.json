@@ -1,0 +1,528 @@
+{
+ "resumen": {
+  "modelo": "claude-haiku-5-5",
+  "casos": 32,
+  "errores": 18,
+  "llamadas": 32,
+  "usd": 0.342,
+  "usd_por_caso": 0.024,
+  "segundos_medios": 16.7,
+  "puntos": "73/84",
+  "puerta": "100 %",
+  "propias": "21 %",
+  "hechos": 61,
+  "confirmados": "48 %",
+  "veredictos": {
+   "no es así": 5,
+   "sin fuente": 5,
+   "dicho": 3,
+   "a medias": 1
+  },
+  "parado": ""
+ },
+ "filas": [
+  {
+   "id": "msg-salud-limon",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 1,
+    "sin fuente": 1,
+    "dicho": 1
+   },
+   "propias_n": 0,
+   "usd": 0.017,
+   "opciones": [
+    "Quién empieza a difundir estos mensajes con médicos inventados [investigar]",
+    "Cuándo fue «Limón sin eficacia demostrada contra cáncer» [investigar]",
+    "Qué riesgo real tiene creer esto para un paciente con cáncer [investigar]"
+   ],
+   "segundos": 13.005,
+   "nota": "Una afirmación que no es así, una opinión y una petición de reenvío. El dato bueno, Limón sin eficacia demostrada contra cáncer, está confirmado.",
+   "titulo": "Limón sin eficacia demostrada contra cáncer",
+   "busquedas": 2
+  },
+  {
+   "id": "msg-multa-dgt",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 2,
+   "veredictos": {
+    "no es así": 1,
+    "dicho": 1
+   },
+   "propias_n": 0,
+   "usd": 0.017,
+   "opciones": [
+    "De dónde surge la confusión con las chanclas y la sanción de 200 euros [investigar]",
+    "Cuándo fue «Chanclas permitidas sin prohibición específica» [investigar]",
+    "Devuelve la corrección: Chanclas permitidas sin prohibición específica [compartir]",
+    "Qué infracciones viales reales sí cuestan 200 euros en tráfico [investigar]",
+    "Apunta lo tuyo sobre Chanclas permitidas sin prohibición específica [nota]"
+   ],
+   "segundos": 13.809,
+   "nota": "Una afirmación que no es así y una opinión. El dato bueno, Chanclas permitidas sin prohibición específica, está confirmado.",
+   "titulo": "Chanclas permitidas sin prohibición específica",
+   "busquedas": 2
+  },
+  {
+   "id": "msg-apagon",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 1,
+   "confirmados": 0,
+   "veredictos": {
+    "sin fuente": 1,
+    "dicho": 1
+   },
+   "propias_n": 1,
+   "usd": 0.018,
+   "opciones": [
+    "Tu noticia: Desinformación posterior al apagón [redactar]",
+    "Cuál fue la causa real del apagón del 28 de abril 2025 [investigar]",
+    "Quién originó la teoría del ciberataque y cuándo [investigar]",
+    "Apunta lo tuyo sobre Desinformación posterior al apagón [nota]"
+   ],
+   "segundos": 16.884,
+   "nota": "Una opinión y una sin fuente.",
+   "titulo": "Desinformación posterior al apagón",
+   "busquedas": 2
+  },
+  {
+   "id": "cita-einstein",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 2
+   },
+   "propias_n": 2,
+   "usd": 0.017,
+   "opciones": [
+    "Por qué circula esta falsa atribución en tantos medios [investigar]",
+    "Qué pasó entre «Atribución falsa post mórtem» y «Narcóticos Anónimos 1981» [investigar]",
+    "Devuelve la corrección: Origen real de la cita [compartir]",
+    "Quién empezó a vincular la frase a Einstein años después [investigar]",
+    "Apunta lo tuyo sobre Origen real de la cita [nota]"
+   ],
+   "segundos": 12.038,
+   "nota": "Dos afirmaciones que no son así. El dato bueno, Origen real de la cita, está confirmado. Y el dato bueno, Atribución falsa post mórtem, lo da una sola fuente.",
+   "titulo": "Origen real de la cita",
+   "busquedas": 2
+  },
+  {
+   "id": "cita-churchill",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 1,
+   "confirmados": 1,
+   "veredictos": {
+    "sin fuente": 1
+   },
+   "propias_n": 0,
+   "usd": 0.019,
+   "opciones": [
+    "Dónde aparece la frase por primera vez en documentos de Churchill [investigar]",
+    "Cuándo fue «Frases falsas atribuidas a Churchill» [investigar]",
+    "Se atribuye la misma cita a otros autores en otros idiomas [investigar]",
+    "Apunta lo tuyo sobre Frases falsas atribuidas a Churchill [nota]"
+   ],
+   "segundos": 12.288,
+   "nota": "Una sin fuente.",
+   "titulo": "Frases falsas atribuidas a Churchill",
+   "busquedas": 2
+  },
+  {
+   "id": "cita-politica-a",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "a medias": 1,
+    "sin fuente": 1
+   },
+   "propias_n": 4,
+   "usd": 0.027,
+   "opciones": [
+    "Tu sala: Paro juvenil 2020-2026 [redactar]",
+    "Qué cifra exacta usó el diputado: tasa de paro o número de desempleados [investigar]",
+    "Cuándo fue «Paro juvenil 2020-2026» [investigar]",
+    "Se refería solo a número de personas o a tasa de desempleo porcentual [investigar]",
+    "Apunta lo tuyo sobre Paro juvenil 2020-2026 [nota]"
+   ],
+   "segundos": 15.246,
+   "nota": "Una que es así a medias y una petición de reenvío. El dato bueno, 33 %, está confirmado.",
+   "titulo": "Paro juvenil 2020-2026",
+   "busquedas": 2
+  },
+  {
+   "id": "cita-politica-b",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 1
+   },
+   "propias_n": 3,
+   "usd": 0.019,
+   "opciones": [
+    "Tu sala: Paro juvenil 2020 vs 2026 [redactar]",
+    "Se refería solo a número de parados absoluto, no a tasa [investigar]",
+    "Cuándo fue «Paro juvenil 2020 vs 2026» [investigar]",
+    "Devuelve la corrección: Paro juvenil 2020 vs 2026 [compartir]",
+    "Por qué comparar con 2020 en lugar de con años más cercanos [investigar]"
+   ],
+   "segundos": 10.989,
+   "nota": "Una cifra que no es así. El dato bueno, 40,13 %, está confirmado.",
+   "titulo": "Paro juvenil 2020 vs 2026",
+   "busquedas": 2
+  },
+  {
+   "id": "titular-ipc",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "enlace-boe",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "enlace-roto",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "post-captura-x",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "partido",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 1,
+   "veredictos": {
+    "sin fuente": 1
+   },
+   "propias_n": 3,
+   "usd": 0.027,
+   "opciones": [
+    "7 de diciembre: Clasificación Liga [vista]",
+    "Monta tu once: Real Madrid - Atlético de Madrid esta jornada [lamina]",
+    "Cuál es la próxima fecha del derbi madrileño [investigar]",
+    "De Clasificación Liga a Atlético vs Betis, en el tiempo [vista]",
+    "Qué resultados lleva el Atlético en diciembre [investigar]"
+   ],
+   "segundos": 19.659,
+   "nota": "Una sin fuente.",
+   "titulo": "Real Madrid - Atlético de Madrid esta jornada",
+   "busquedas": 2
+  },
+  {
+   "id": "cedido",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "pelicula-filosofia",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 7,
+   "confirmados": 0,
+   "veredictos": {},
+   "propias_n": 2,
+   "usd": 0.024,
+   "opciones": [
+    "Tus apuntes: Película libre albedrío pensar [redactar]",
+    "Qué película viste y cómo trata el libre albedrío [investigar]",
+    "Llena «Qué es el libre albedrío y por qué importa» [investigar]",
+    "Qué pasó entre «Capítulo de serie de TV» y «Sapolsky niega libre albedrío» [investigar]",
+    "Dónde pasa: Stanford y Grecia Antigua [vista]"
+   ],
+   "segundos": 15.468,
+   "nota": "",
+   "titulo": "Película libre albedrío pensar",
+   "busquedas": 2
+  },
+  {
+   "id": "historia-museo",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 8,
+   "confirmados": 3,
+   "veredictos": {},
+   "propias_n": 1,
+   "usd": 0.029,
+   "opciones": [
+    "Tus apuntes: La Revolución francesa 1789-1799 [redactar]",
+    "Por qué los Estados Generales no se habían reunido en más de cien años [investigar]",
+    "Llena «Antecedentes: crisis del Antiguo Régimen» [investigar]",
+    "Qué pasó entre «Convocatoria Estados Generales» y «Toma de la Bastilla» [investigar]",
+    "Ponte a prueba: Convocatoria Estados Generales, Declaración Derechos Hombre Ciudadano… [repasar]"
+   ],
+   "segundos": 20.287,
+   "nota": "",
+   "titulo": "La Revolución francesa 1789-1799",
+   "busquedas": 2
+  },
+  {
+   "id": "selectividad-quimica",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "oposiciones-constitucion",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 8,
+   "confirmados": 8,
+   "veredictos": {},
+   "propias_n": 2,
+   "usd": 0.028,
+   "opciones": [
+    "Tus apuntes: Oposiciones: Título VIII de la Constitución [redactar]",
+    "Qué competencias tienen exclusivas las Comunidades Autónomas [investigar]",
+    "Llena «Capítulo I. Principios generales (artículos 137-139)» [investigar]",
+    "Qué pasó entre «Comunidades Autónomas en la Constitución» y «Última reforma de la Constitución» [investigar]",
+    "Ponte a prueba: Rango de artículos del Título VIII, Tres niveles de organización territorial… [repasar]"
+   ],
+   "segundos": 19.605,
+   "nota": "",
+   "titulo": "Oposiciones: Título VIII de la Constitución",
+   "busquedas": 2
+  },
+  {
+   "id": "apuntes-pegados",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "viaje",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 7,
+   "confirmados": 0,
+   "veredictos": {},
+   "propias_n": 2,
+   "usd": 0.038,
+   "opciones": [
+    "31 de diciembre: Festivos 2027 [vista]",
+    "Monta los días, del 1 de marzo al 5 de marzo [lamina]",
+    "Cuál es la mejor ruta por carretera Oviedo-Gijón-Avilés [investigar]",
+    "De Tres ciudades principales a Festivos 2027, en el tiempo [vista]",
+    "Qué museos y zoológicos son más accesibles para menores [investigar]"
+   ],
+   "segundos": 20.244,
+   "nota": "",
+   "titulo": "Viaje de cinco días por Asturias en marzo",
+   "busquedas": 2
+  },
+  {
+   "id": "navidad-ninos",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "duda-jubilacion",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 8,
+   "confirmados": 8,
+   "veredictos": {},
+   "propias_n": 2,
+   "usd": 0.031,
+   "opciones": [
+    "1 de enero: Edad legal de jubilación 2026 [vista]",
+    "Tu respuesta: ¿Cómo me afecta la reforma de pensiones [redactar]",
+    "El Gobierno nuevo modificará las leyes [investigar]",
+    "Llena «Edad que tendrás en 2027 y requisitos que necesitas» [investigar]",
+    "Cuándo fue «Incremento gradual de edad hasta 67» [investigar]"
+   ],
+   "segundos": 22.906,
+   "nota": "",
+   "titulo": "¿Cómo me afecta la reforma de pensiones?",
+   "busquedas": 2
+  },
+  {
+   "id": "duda-sueldo-neto",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "tema-ia-empleo",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 7,
+   "confirmados": 2,
+   "veredictos": {},
+   "propias_n": 0,
+   "usd": 0.032,
+   "opciones": [
+    "31 de diciembre: Encuesta OCDE 2026 impacto IA [vista]",
+    "Tus apuntes: La inteligencia artificial y el empleo [redactar]",
+    "Qué regiones españolas pierden/ganan más [investigar]",
+    "Llena «Diagnóstico 2026: qué está pasando ahora» [investigar]",
+    "Qué pasó entre «Brecha regional IA OCDE 2024» y «Destrucción neta empleo España» [investigar]"
+   ],
+   "segundos": 21.992,
+   "nota": "",
+   "titulo": "La inteligencia artificial y el empleo",
+   "busquedas": 2
+  },
+  {
+   "id": "hecho-sequia",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "serie",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "libro-frase",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "idea-negocio",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "pregunta-ciencia",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "pregunta-actualidad",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "comentario-red",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "duda-vacuna",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  },
+  {
+   "id": "solo-palabra",
+   "error": "HTTP 503: La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.",
+   "puntos": 0,
+   "de": 6
+  }
+ ]
+}

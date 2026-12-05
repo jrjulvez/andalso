@@ -6,7 +6,7 @@
 // Funciona igual en el navegador (window.andalsoMotor) y en Node (require). La llamada a la IA se inyecta: o.llama(cuerpo) → respuesta de la API.
 (function (raiz) {
   // el modelo por defecto (contrato § 3.3); se puede cambiar con o.modelo
-  const MODELO = 'claude-sonnet-5-5';
+  const MODELO = 'claude-haiku-5-5';
   const VEREDICTOS = ['es así', 'a medias', 'no es así', 'sin fuente', 'dicho'];
   const ESTADOS = ['hecho asentado', 'confirmado', 'anunciado', 'en revisión', 'en discusión', 'desmentido', 'opinión', 'sin datos'];
   const CLASES = ['hecho', 'cifra', 'valoración', 'promesa', 'predicción', 'relleno'];
