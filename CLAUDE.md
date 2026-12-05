@@ -81,6 +81,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Fotos de temas buscadas por título en Commons: valorar si se quitan y se deja la inicial.
 - Comparativa objetiva 4.6 + Tavily frente a 5.5 + búsqueda de Anthropic con 5 preguntas reales.
 - Comprobado el 05-12-2026 en la consola: los créditos SÍ cubren Claude en Bedrock (se factura por Marketplace y cada línea lleva su crédito; total a pagar 0,00 USD). Crédito usado: 0,14 USD en noviembre y unos 19 USD estimados en diciembre (Sonnet 4.6, 17,48; Haiku 4.5, 0,51; nada más con cargo); quedan unos 80,94 USD. Sonnet es casi todo el gasto: vigilarlo cada semana en Billing → Credits.
+- Caso de AWS Support 179650832900511 (05-12-2026): subir la cuota de Bedrock en eu-west-1 de 10 a 60 peticiones por minuto (Haiku 4.5) y 20 (Sonnet 4.6). Cuando lo aprueben, subir `ops_a_la_vez` a 4 en `/cfg`.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
 - Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.
