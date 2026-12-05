@@ -445,7 +445,7 @@ $('#museo').addEventListener('wheel', ev => { // la rueda recorre el pasillo; de
 //   pregunta: lo que la sostiene · las posturas · de qué depende · cuándo se sabrá (o qué lo aclararía)
 // Cada pieza es una tarjeta que nace a la vista, se toca (ficha), se arrastra y se relaciona con lo tuyo.
 // =====================================================================
-const COLOR_MARCA = { 'comprobado': '#8FD1A0', 'no es así': '#F07A5A', 'a medias': '#F2B544', 'sin confirmar': '#E8D3A0', 'opinión': '#B79CF2', 'previsto': '#6FC3E8' };
+const COLOR_MARCA = { 'comprobado': '#8FD1A0', 'no es así': '#F07A5A', 'a medias': '#F2B544', 'sin confirmar': '#E8D3A0', 'opinión': '#B79CF2', 'discutido': '#B79CF2', 'especulativo': '#B79CF2', 'leyenda': '#E8D3A0', 'previsto': '#6FC3E8' };
 const ROTULO = {
   explica: 'De dónde viene', provoca: 'Lo que provoca', voces: 'Quién dice qué', falta: 'Lo que no se sabe', viene: 'Lo que viene',
   sostienen: 'Lo que la sostiene', posturas: 'Las posturas', depende: 'De qué depende', abierto: 'Lo que sigue abierto'
@@ -455,14 +455,14 @@ const textoMarca = e => { const m = e.marca || ''; if (!m) return ''; if (m === 
 const VArticula = (() => {
   let caja, plano, svg, zoom, k0 = null, sello = null;
   const ancho = () => innerWidth > 760;
-  const F_ = t => E.formaDe(t.forma, t.escenario), ladosDe = t => F_(t).lados.map(l => l[0]);
+  const F_ = t => t.formaLibre || E.formaDe(t.forma, t.escenario), ladosDe = t => F_(t).lados.map(l => l[0]);
   // un hecho pasado se cuenta en pasado: «Lo que provocó», «Lo que vino después»
   const pasado = t => { const c = centroDe(t), f = String((c && c.fecha) || ''); return /^\d{3,4}/.test(f) ? f.slice(0, 10) < new Date().toISOString().slice(0, 10) : !!(c && /^\d{3,4}$/.test(String(c.a || '').trim())); };
   const rotulo = (t, lado) => { const l = F_(t).lados.find(x => x[0] === lado), r = l ? l[1] : ROTULO[lado] || lado; return t.forma === 'noticia' || !t.forma ? (lado === 'provoca' && pasado(t) ? 'Lo que provocó' : lado === 'viene' && pasado(t) ? 'Lo que vino después' : r) : r; };
   // el centro: el de la primera capa que lo tenga; si aún no hay capa, la semilla (lo que has traído)
   const centroDe = t => { for (const c of t.capas) { const e = c.elementos.find(x => x.lado === 'centro'); if (e) return Object.assign({}, e, t.ajustes[e.id] || {}, { capa: c.id }); } return null; };
   function tarjeta(t, e, cls, nace, d) {
-    const x = document.createElement('div'), abierta = ['falta', 'abierto'].includes(e.lado) && e.marca !== 'previsto', ok_ = e.marca === 'comprobado', m = abierta || ok_ ? '' : textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)';
+    const x = document.createElement('div'), abierta = ['falta', 'abierto', 'nosabe'].includes(e.lado) && e.marca !== 'previsto', ok_ = e.marca === 'comprobado', m = abierta || ok_ ? '' : textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)';
     x.className = `pz ${cls || ''}${e.capa === 'mio' ? ' mio' : ''}${nace ? ' nace' : ''}${ok_ ? ' ok' : ''}${abierta ? ' abierta' : ''}`; x.dataset.id = e.id;
     x.style.setProperty('--c', e.capa === 'mio' ? LUZ : colorDe(t, e.capa)); x.style.setProperty('--m', cm); x.style.setProperty('--d', (d || 0) + 's');
     const sub = (['voces', 'posturas'].includes(e.lado) && e.quien) ? e.quien : (e.a || '');
@@ -475,7 +475,7 @@ const VArticula = (() => {
     if (sem) e = { id: '_semilla', n: t.semilla ? t.semilla.texto : (t.titulo || ''), capa: '' };
     const m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)', preg = t.escenario === 'pregunta';
     x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
-    const nombreF = t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
+    const nombreF = t.formaLibre ? t.formaLibre.nombre : t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
     const tipo = nombreF && (!t.semilla || !SEPARAR.includes(t.semilla.tipo)) ? nombreF : t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
     const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
     let pie = '';
@@ -702,11 +702,11 @@ function abreFicha(e) {
     f.querySelector('[data-quita]').onclick = () => { t.mios = t.mios.filter(m => m.id !== e.id); t.lazos = (t.lazos || []).filter(l => l.de !== e.id && l.a !== e.id); guarda(); cierraFicha(); pinta(); };
   } else {
     const fu = urlSegura(e.fuente || ''), host = fu ? new URL(fu).hostname.replace(/^www\./, '') : '';
-    const art = E.LADOS[t.escenario], lado = art && e.lado ? (e.lado === 'centro' ? (t.escenario === 'pregunta' ? 'La pregunta' : 'El hecho') : ((E.formaDe(t.forma, t.escenario).lados.find(l => l[0] === e.lado) || [])[1] || '')) : '';
+    const art = E.LADOS[t.escenario], lado = art && e.lado ? (e.lado === 'centro' ? (t.escenario === 'pregunta' ? 'La pregunta' : 'El hecho') : (((t.formaLibre || E.formaDe(t.forma, t.escenario)).lados.find(l => l[0] === e.lado) || [])[1] || '')) : '';
     const kicker = (art ? [lado, e.a] : [c ? c.titulo : '', e.pos, e.a]).filter(Boolean).map(esc).join(' · ');
     const mk = e.marca ? `<span class="marca-l" style="color:${COLOR_MARCA[e.marca]};background:color-mix(in srgb,${COLOR_MARCA[e.marca]} 14%,transparent)">${esc(textoMarca(e))}</span>` : '';
     const quien = e.quien ? `<span class="fte">${e.lado === 'voces' || e.lado === 'posturas' ? 'Lo dice' : 'Según'}: ${esc(e.quien)}${e.fecha ? ' · ' + esc(fechaCorta(e.fecha)) : ''}</span>` : '';
-    const sabe = e.sabe || e.nosabe ? `${e.sabe ? `<p><b>${esc((E.formaDe(t.forma, t.escenario).sabe) || 'Lo que se sabe')}.</b> ${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p><b>${esc((E.formaDe(t.forma, t.escenario).nosabe) || 'Lo que no se sabe')}.</b> ${esc(e.nosabe)}</p>` : ''}` : '';
+    const sabe = e.sabe || e.nosabe ? `${e.sabe ? `<p><b>${esc(((t.formaLibre || E.formaDe(t.forma, t.escenario)).sabe) || 'Lo que se sabe')}.</b> ${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p><b>${esc(((t.formaLibre || E.formaDe(t.forma, t.escenario)).nosabe) || 'Lo que no se sabe')}.</b> ${esc(e.nosabe)}</p>` : ''}` : '';
     const porque = e.porque ? `<p><b>Por qué.</b> ${esc(e.porque)}</p>` : '';
     f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">${kicker}</span><h2>${esc(e.n)}</h2>${mk}${e.rol === 'propuesta' ? '<span class="marca-l esp">Propuesta de and also</span>' : ''}${e.rol === 'baja' ? '<span class="marca-l">Baja</span>' : ''}${e.leyenda ? '<span class="marca-l">Parte de esto es leyenda</span>' : ''}${e.especulativo ? '<span class="marca-l esp">Hipótesis, no un hecho</span>' : ''}${sabe}<p>${e.t ? '<b>' + esc(e.t) + '.</b> ' : ''}${esc(e.d || '')}</p>${porque}${quien}${host ? `<span class="fte">Fuente: <a href="${esc(fu)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></span>` : ''}${(e.tira || []).slice(0, 3).map(q => `<button class="tira" data-q="${esc(q)}">${esc(q)}</button>`).join('')}${(vista === VCampo || vista === VMapa) && t.pos[e.id] ? '<div class="acc" style="margin-top:8px"><button data-devuelve>Devolver a su sitio</button></div>' : ''}`;
     const dv = f.querySelector('[data-devuelve]'); if (dv) dv.onclick = () => { delete t.pos[e.id]; guarda(); cierraFicha(); pinta(); };
@@ -1047,6 +1047,80 @@ const renombra = (t, capa) => { // ids que ya existen en el tema: se renombran (
   capa.elementos.forEach(e => { if (ya.has(e.id)) { cambia[e.id] = e.id + '-' + capa.id; e.id = cambia[e.id]; } });
   capa.rutas.forEach(r => { if (cambia[r.de] && !ya.has(r.de)) r.de = cambia[r.de]; if (cambia[r.a] && !ya.has(r.a)) r.a = cambia[r.a]; });
 };
+// ---------- lo grabado: temas compuestos y comprobados a mano (docs/contenido/), que no gastan IA ni cupo ----------
+// Cada uno trae sus opciones con lo que añaden ya grabado: tocar una hace crecer el tema sin preguntar a la IA.
+const CONTENIDO = ['constantinopla-1453', 'biblioteca-alejandria', 'roma-constantinopla', 'guernica-1937'];
+const CONT_LADO = {
+  hecho: { explica: 'explica', contexto: 'explica', voces: 'voces', provoco: 'provoca', despues: 'viene', 'no-se-sabe': 'falta' },
+  pregunta: { sostiene: 'sostienen', explica: 'sostienen', postura: 'posturas', depende: 'depende', 'no-se-sabe': 'abierto' }
+};
+const CONT_MARCA = { confirmado: 'comprobado', matizado: 'a medias', 'en disputa': 'discutido', 'no se sabe': '' };
+const contenidos = new Map();
+async function cargaContenido(id) {
+  if (contenidos.has(id)) return contenidos.get(id);
+  let j = null; try { const r = await fetch('../../docs/contenido/' + id + '.json'); if (r.ok) j = await r.json(); } catch (e) {}
+  contenidos.set(id, j); return j;
+}
+const pieza = (p, esc) => { const f = (p.fuentes || [])[0] || {}, lado = (CONT_LADO[esc] || {})[p.papel] || (esc === 'pregunta' ? 'sostienen' : 'explica');
+  return { id: p.id, lado, n: p.titulo, a: p.fecha && /^-?\d{1,4}/.test(p.fecha) ? fechaCorta(p.fecha) : (p.lugar || ''), d: p.texto, nota: p.nota || '', fuente: urlSegura(f.url || '') ? f.url : '', quien: f.medio || '', fuentes: (p.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: p.fecha || '', lugar: p.lugar || '', marca: p.leyenda ? 'leyenda' : (CONT_MARCA[p.estado] ?? ''), tira: [] }; };
+const tipoOpcion = q => /examen|libro|estudias|selectividad|pau\b/i.test(q) ? 'estudia' : /espa[nñ]a|hispan|arag[oó]n|catal|castilla|toledo|c[oó]rdoba|segovia|sevilla|madrid|gernika|reina sof[ií]a|lepanto|1492/i.test(q) ? 'relaciona' : 'amplia';
+function deContenido(j) { // docs/contenido → un tema de este escenario (forma «historia» para un hecho, «pregunta» para una pregunta)
+  const esc = j.tipo === 'pregunta' ? 'pregunta' : 'hecho', forma = esc === 'pregunta' ? 'pregunta' : 'historia', c = j.centro || {}, f = (c.fuentes || [])[0] || {};
+  const partes = String(c.texto || '').split(/Lo que (?:no se sabe|se discute):/i);
+  const centro = { id: 'centro', lado: 'centro', n: j.entrada, d: c.texto, nota: c.nota || '', marca: CONT_MARCA[c.estado] ?? '', quien: f.medio || '', fuente: urlSegura(f.url || '') ? f.url : '', fuentes: (c.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: esc === 'hecho' ? ((String(j.entrada).match(/\b(1\d{3}|\d{3})\b/) || [])[0] || '') : '', tira: [] };
+  if (esc === 'pregunta') { centro.sabe = partes[0].replace(/^Lo que se sabe:\s*/i, '').trim(); centro.nosabe = (partes[1] || '').trim(); }
+  if (esc === 'hecho' && centro.marca === 'comprobado') centro.marca = 'comprobado';
+  const puertas = (j.opciones || []).map((o, i) => ({ q: o.texto, tipo: tipoOpcion(o.texto), grabada: i }));
+  const capa = { id: j.id + '-1', q: j.entrada, escenario: esc, titulo: j.entrada, resumen: '', tiempo: 'ninguno', verificacion: { grabada: true }, elementos: [centro].concat((j.piezas || []).map(p => pieza(p, esc))), rutas: (j.relaciones || []).map(r => ({ de: r.de, a: r.a, tipo: r.tipo || '', porque: r.porque || '' })), puertas };
+  const tit = { 'constantinopla-1453': ['La caída de Constantinopla', 'El martes en que cayó Bizancio y por qué tu libro lo usa de frontera.'], 'biblioteca-alejandria': ['La Biblioteca de Alejandría', 'No hubo un gran incendio: se fue perdiendo durante siglos.'], 'roma-constantinopla': ['Roma y Constantinopla', 'Por qué una mitad del imperio cayó y la otra aguantó casi mil años más.'], 'guernica-1937': ['El Guernica en París', 'El cuadro que la República llevó a la Exposición de 1937.'] }[j.id] || [j.entrada.slice(0, 48), ''];
+  return temaNuevo({ id: 'ej-' + j.id, demo: true, ejemplo: true, grabado: j.id, escenario: esc, forma, ambiente: (E.FORMAS[forma] || {}).amb || 'galeria', titulo: tit[0], sub: tit[1], semilla: { texto: j.entrada, tipo: esc === 'pregunta' ? 'pregunta' : 'hecho' }, capas: [capa], estudiar: j.para_estudiar || null });
+}
+// tocar una opción grabada: crece el tema con lo que ya estaba comprobado (la misma coreografía, sin IA)
+async function creceGrabado(t, i) {
+  const j = await cargaContenido(t.grabado), o = j && (j.opciones || [])[i]; if (!o || ocupado) return;
+  const id = t.grabado + '-o' + i; if (t.capas.some(c => c.id === id)) return;
+  const hechas = new Set(t.capas.map(c => c.q)), ult = t.capas[t.capas.length - 1];
+  const capa = { id, q: o.texto, escenario: t.escenario, titulo: o.texto, resumen: '', tiempo: 'ninguno', verificacion: { grabada: true }, elementos: (o.anade || []).map(p => pieza(p, t.escenario)), rutas: (o.relaciones || []).map(r => ({ de: r.de, a: r.a, tipo: r.tipo || '', porque: r.porque || '' })), puertas: (ult.puertas || []).filter(p => p.q !== o.texto && !hechas.has(p.q)), comprobando: true };
+  renombra(t, capa); cierraFicha(); estado('Tirando del hilo', o.texto); ocupado = true;
+  t.capas.push(capa); guarda(t); pinta(capa.id);
+  setTimeout(() => { delete capa.comprobando; ocupado = false; estado(null); VArticula.sella(capa.id); pinta(); guarda(t); }, 1300);
+}
+// ¿lo que traes ya está grabado? Entonces se abre eso, comprobado y sin gastar nada
+const palabrasDe = s => new Set(norm(s).split(/\s+/).filter(w => w.length > 3 && !VACIAS.has(w) && !['porque', 'cuando', 'quien', 'cual', 'cayo', 'paso', 'fue', 'que'].includes(w)).map(w => w.replace(/(es|s)$/, '')));
+async function grabadoPara(q) {
+  const P = palabrasDe(q); if (P.size < 1) return null; let mejor = null;
+  for (const id of CONTENIDO) {
+    const j = await cargaContenido(id); if (!j) continue;
+    const G = palabrasDe(j.entrada + ' ' + id.replace(/-/g, ' ')), comun = [...P].filter(w => G.has(w)).length, s = comun / Math.min(P.size, 4);
+    if (comun >= 2 && s >= .6 && (!mejor || s > mejor.s)) mejor = { s, j };
+  }
+  return mejor && mejor.j;
+}
+// el motor común de articular (motor/articular.js): UNA llamada deja el esquema entero → capa de este escenario
+const AR_LADO = { comprobacion: 'izq', contexto: 'izq', explica: 'izq', historia: 'izq', sostiene: 'izq', dice: 'izq', medido: 'izq', argumento: 'izq',
+  voces: 'arr', postura: 'arr', opina: 'arr', actor: 'arr', provoco: 'der', cambia: 'der', afecta: 'der', interes: 'der', depende: 'der', especula: 'der', escenario: 'der', contraargumento: 'der', contradice: 'der',
+  nosabe: 'aba', despues: 'aba' };
+const AR_MARCA = { 'comprobado': 'comprobado', 'a medias': 'a medias', 'no es así': 'no es así', 'discutido': 'discutido', 'opinión': 'opinión', 'sin confirmar': 'sin confirmar', 'especulativo': 'especulativo', 'previsto': 'previsto', 'leyenda': 'leyenda' };
+const AR_FORMA = { noticia: 'noticia', hecho: 'historia', filosofica: 'filosofia', geopolitica: 'geopolitica', sentencia: 'decision', ia: 'ia' };
+function formaDeEsquema(es, t) {
+  const preg = !!(es.centro && (es.centro.nosabe || es.centro.sabe)) && !['noticia', 'hecho', 'sentencia'].includes(es.tipo), sitios = ['izq', 'der', 'aba', 'arr'];
+  const usados = new Set((es.ideas || []).map(i => i.papel)), lados = (es.papeles || []).filter(p => usados.has(p.id)).map((p, k) => [p.id, p.nombre, AR_LADO[p.id] || sitios[k % 4], p.que || '']);
+  const previa = t.formaLibre ? t.formaLibre.lados.filter(l => !lados.some(x => x[0] === l[0])) : [];
+  const F = E.FORMAS[AR_FORMA[es.tipo]] || {};
+  return { nombre: es.tipo === 'otro' && es.tipo_libre ? es.tipo_libre[0].toUpperCase() + es.tipo_libre.slice(1) : (F.nombre || (preg ? 'Una pregunta' : 'Un hecho')), esc: preg ? 'pregunta' : 'hecho', amb: F.amb || '', sabe: F.sabe, nosabe: F.nosabe, lados: previa.concat(lados), ver: (es.escenario && es.escenario.principal) || '' };
+}
+function capaDeEsquema(es, t, q) {
+  const c = es.centro || {}, els = [], FL = t.formaLibre;
+  if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] });
+  (es.ideas || []).forEach(i => els.push({ id: i.id, lado: i.papel, n: i.n, d: i.d, a: i.fecha ? fechaCorta(i.fecha) : (i.lugar && i.lugar.n) || '', quien: i.quien || '', fecha: i.fecha || '', fuente: i.fuente || '', marca: AR_MARCA[i.estado] || '', cita: i.cita || null, tira: [] }));
+  const r = es.reflexiona || {}, sigue = (es.sigue || []).slice(0, 4).map(s => ({ q: s.q, tipo: ['amplia', 'profundiza', 'relaciona', 'decide'].includes(s.tipo) ? s.tipo : 'amplia' }));
+  const escapa = (r.escapa || [])[0]; if (escapa && escapa.q && sigue.length < 5) sigue.push({ q: escapa.q, tipo: 'escapa' });
+  return { id: Math.random().toString(36).slice(2, 8), q, escenario: FL.esc, titulo: es.titulo || q, resumen: es.subtitulo || '', tiempo: 'ninguno', elementos: els, rutas: (es.relaciones || []).map(x => ({ de: x.de, a: x.a, tipo: x.tipo || '', porque: x.porque || '' })), puertas: sigue, titulo_tema: es.titulo || '', subtitulo: es.subtitulo || '', esquema: es };
+}
+const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k => (k.elementos || []).forEach(e => { if (e.lado !== 'centro') ideas.push({ id: e.id, papel: e.lado, n: e.n }); })); return ideas.length ? { centro: c ? { n: c.n } : null, ideas, escenario: { principal: (t.formaLibre && t.formaLibre.ver) || 'ideas' } } : null; };
+const centroDe_ = t => { for (const c of t.capas) { const e = (c.elementos || []).find(x => x.lado === 'centro'); if (e) return e; } return null; };
+// cuántas operaciones te quedan hoy (sin gastar ninguna): para no cortar el primer tema antes de verlo entero
+async function quedan() { try { const r = await fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return null; const y = await r.json(); return y.operaciones && y.operaciones.quedan != null ? y.operaciones.quedan : y.cupo ? Math.max(0, y.cupo - y.usadas) : null; } catch (e) { return null; } }
 async function articula(t, q, etiqueta) {
   if (!codigo()) { pendiente = null; return abrePanel('En los ejemplos no se pregunta de verdad. Entra con tu cuenta y esta pregunta hará crecer tu tema.'); }
   ocupado = true; cierraFicha(); const primera = !t.capas.length, sem = t.semilla || {};
@@ -1055,14 +1129,27 @@ async function articula(t, q, etiqueta) {
     const url = primera ? (q.match(/https?:\/\/[^\s"'<>]+/) || [])[0] : null; let leido = null;
     if (url) { try { const r = await fetch(API + '/lee', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ url }) }); if (r.ok) { leido = await r.json(); if (leido && leido.titulo) { sem.titulo = leido.titulo; pinta(); } } } catch (e) {} }
     const motorP = primera && SEPARAR.includes(sem.tipo) ? llamaMotor(q, url).catch(() => null) : Promise.resolve(null);
-    let capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q, { escenario: t.escenario, tipo: sem.tipo, leido, perfil: perfilDe(t) })), 'Buscando'), etiqueta || q, t.escenario);
+    const AR = (window.andalsoMotor || {}).articular; let capa;
+    if (AR && AR.cuerpo && AR.lee) { // el motor común: una sola operación deja el esquema entero (centro, ideas, relaciones, reflexión y opciones)
+      const previo = primera ? null : previoDe(t), entrada = leido ? { texto: q, url, leido } : q;
+      const es = AR.lee(await llama(AR.cuerpo(entrada, { perfil: perfilDe(t), previo, max_tokens: 5000 }), 'Buscando'), { entrada, previo });
+      const FL = formaDeEsquema(es, t.formaLibre ? t : Object.assign({}, t, { formaLibre: t.capas.length ? { lados: E.formaDe(t.forma, t.escenario).lados } : null }));
+      if (!primera) FL.esc = t.escenario; else { t.escenario = FL.esc; if (FL.amb) t.ambiente = FL.amb; }
+      t.formaLibre = FL; capa = capaDeEsquema(es, t, etiqueta || q);
+    } else capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q, { escenario: t.escenario, tipo: sem.tipo, leido, perfil: perfilDe(t) })), 'Buscando'), etiqueta || q, t.escenario);
     if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner aquí con seguridad.');
     if (primera) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); }
     renombra(t, capa); capa.q = etiqueta || q; capa.comprobando = true; capa.tiempo = 'ninguno';
     t.capas.push(capa); delete t._recien; momento = null; guarda(t); pinta(capa.id);
-    estado('Comprobando cada dato antes de darlo por bueno');
+    // la comprobación aparte cuesta otra operación: si hoy no queda para ella, el esquema se queda entero, con sus marcas, y se comprueba otro día
+    const ql = capa.esquema ? await quedan() : null;
     let v;
-    try { v = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { v = capa; v.verificacion = { error: 'sin comprobar' }; }
+    if (ql != null && ql < 1) { v = capa; v.verificacion = { error: 'sin comprobar', motivo: 'cupo' }; }
+    else {
+      estado('Comprobando cada dato antes de darlo por bueno');
+      try { v = E.aplicaVerificacion(capa, await llama(E.cuerpo(E.verificaPrompt(capa)), 'Comprobando cada dato')); } catch (e) { v = capa; v.verificacion = { error: 'sin comprobar' }; }
+    }
+    if (capa.esquema) { v.esquema = capa.esquema; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; }
     const cen0 = capa.elementos.find(e => e.lado === 'centro');
     if (cen0 && !v.elementos.some(e => e.lado === 'centro')) v.elementos.unshift(Object.assign({}, cen0, t.escenario === 'hecho' ? { marca: 'sin confirmar' } : {})); // el centro no desaparece: si no se pudo comprobar, se dice
     const m = await motorP; if (m) mezclaMotor(v, m);

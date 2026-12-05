@@ -1,0 +1,143 @@
+// Prueba de motor/articular.js sin red (la IA se simula con herramientas/articular/simuladas.mjs).
+// Uso: node herramientas/articular/articular.test.mjs
+import { createRequire } from 'module';
+import { CASOS, respuesta } from './simuladas.mjs';
+const require = createRequire(import.meta.url);
+const A = require('../../motor/articular.js');
+let fallos = 0;
+const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FALLO ') + msg); if (!c) fallos++; };
+const HOY = '2026-12-05T12:00:00Z';
+const caso = id => CASOS.find(c => c.id === id);
+const leeCaso = (id, o) => A.lee('<json>' + JSON.stringify(caso(id).r) + '</json>', Object.assign({ hoy: HOY }, o));
+const fuera = (es, id) => es.verificacion.descartadas.some(d => d.id === id);
+const idea = (es, id) => es.ideas.find(i => i.id === id);
+
+// ---------- reconocer: una pista, no un switch ----------
+const esperado = { noticia: 'noticia', hecho: 'hecho', filosofica: 'filosofica', geopolitica: 'geopolitica', sentencia: 'sentencia', ia: 'ia', meninas: 'otro', cielo: 'otro', lisboa: 'otro', barca: 'otro' };
+CASOS.forEach(c => ok(A.reconoce(c.entrada).tipo === esperado[c.id], `reconoce «${c.entrada}» → ${A.reconoce(c.entrada).tipo}`));
+
+// ---------- el prompt: los seis tipos como ejemplos guía, los escenarios y la persona ----------
+const perfil = { donde: 'Valencia', estudia: '1º de Historia', otros: ['La Reconquista'], antes: ['¿Quién era Mehmed II?'] };
+const p = A.prompt('Las Meninas', { perfil, hoy: HOY });
+ok(Object.keys(A.TIPOS).every(t => p.includes(`- ${t} (`)) && /no son un catálogo cerrado/.test(p) && /CUALQUIER cosa/.test(p), 'prompt: los tipos van como ejemplos guía, no como catálogo cerrado');
+ok(Object.keys(A.ESCENARIOS).every(e => p.includes(`- "${e}"`)) && /lat/.test(p) && /"campo":\{"x","y"\}/.test(p) && /"dia"/.test(p) && /salas/.test(p), 'prompt: los ocho escenarios con los datos que necesita cada uno (coordenadas, días, salas, posiciones)');
+ok(/Vive en Valencia/.test(p) && /1º de Historia/.test(p) && /La Reconquista/.test(p) && /Mehmed II/.test(p) && /nunca genéricas/.test(p), 'prompt: opciones personales con quién es la persona');
+ok(/pista automática dice «otro»/.test(p) && /decide tú/.test(p), 'prompt: la pista local se da, pero decide la IA');
+ok(/Cada cifra, con su "fuente"/.test(p) && /Citas: solo literales/.test(p) && /Nada de pronósticos tuyos/.test(p) && /Neutralidad/.test(p) && /sábado, 5 de diciembre de 2026/.test(p), 'prompt: reglas de verdad, neutralidad y fecha de hoy');
+const pl = A.prompt({ texto: 'mira esto', url: 'https://www.elpais.com/x', leido: { sitio: 'El País', titulo: 'Un titular', texto: 'El cuerpo del artículo' } }, { hoy: HOY });
+ok(/https:\/\/www\.elpais\.com\/x/.test(pl) && /Un titular/.test(pl) && /El cuerpo del artículo/.test(pl), 'prompt: con un enlace leído, va su contenido');
+const c1 = A.cuerpo('¿Por qué el cielo es azul?', { hoy: HOY });
+ok(c1.model === 'claude-haiku-5-5' && c1.tools[0].type.startsWith('web_search') && c1.tools[0].max_uses === 3 && c1.max_tokens === 7000 && c1.system === A.SISTEMA, 'cuerpo: Haiku, con búsqueda (3) y 7000 fichas');
+ok(!A.cuerpo('x', { busquedas: 0 }).tools && A.cuerpo('x', { modelo: 'claude-sonnet-5-5' }).model === 'claude-sonnet-5-5', 'cuerpo: sin búsqueda si se pide; otro modelo si se pide');
+
+// ---------- cada caso: forma propia, escenario y trampas ----------
+const n = leeCaso('noticia');
+ok(n.tipo === 'noticia' && n.escenario.principal === 'causa' && n.centro.fuente && n.centro.estado === 'a medias', 'noticia: centro con su comprobación y escenario causa');
+ok(fuera(n, 'trampa_cifra') && fuera(n, 'trampa_voz'), 'noticia: fuera la cifra sin fuente y la voz sin nombre');
+ok(fuera(n, 'enero'), 'noticia: fuera lo que viene sin fuente que confirme la fecha');
+ok(!n.relaciones.some(r => r.a === 'fantasma') && n.verificacion.avisos.some(a => /fantasma/.test(a)), 'noticia: fuera la relación a una idea que no existe');
+ok(n.sigue.length === 3 && !n.sigue.some(s => /saber más/i.test(s.q)), 'noticia: fuera la opción genérica «Saber más»');
+ok(!n.verificacion.neutralidad.ok && n.verificacion.neutralidad.avisos.some(a => /una sola voz/.test(a)), 'noticia: aviso de neutralidad, queda una sola voz');
+
+const h = leeCaso('hecho');
+ok(h.tipo === 'hecho' && h.escenario.principal === 'tiempo' && h.centro.fecha === '1453-05-29', 'hecho: centro con fecha y escenario tiempo');
+ok(fuera(h, 'trampa_cifra') && fuera(h, 'trampa_cita') && h.verificacion.descartadas.find(d => d.id === 'trampa_cita').motivo === 'cita entre comillas sin fuente', 'hecho: fuera los 80.000 sin fuente y la frase entre comillas sin fuente');
+ok(idea(h, 'muralla').fecha === '0413' && idea(h, 'sabios').estado === 'discutido', 'hecho: fechas antiguas y lo discutido, como tal');
+ok(h.relaciones.length === 6 && h.reflexiona.escapa.length && h.reflexiona.contradice[0].entre.length === 2 && h.reflexiona.nosabe.length, 'hecho: relaciones y reflexiona (escapa, contradice, no se sabe)');
+
+const f = leeCaso('filosofica');
+ok(f.tipo === 'filosofica' && f.escenario.principal === 'constelacion' && f.escenario.viable.constelacion, 'filosófica: constelación de posturas');
+ok(fuera(f, 'trampa_post') && ['compat', 'liber', 'escep'].every(id => idea(f, id) && idea(f, id).quien && idea(f, id).estado === 'opinión'), 'filosófica: posturas con autor, como opinión; fuera la que no tiene autor');
+ok(idea(f, 'frank') && !idea(f, 'frank').cita && f.verificacion.avisos.some(a => /cita sin autor/.test(a)), 'filosófica: la cita sin autor se quita y la idea se queda');
+ok(f.relaciones.some(r => r.tipo === 'responde') && f.relaciones.some(r => r.tipo === 'sostiene') && f.relaciones.some(r => r.tipo === 'contradice'), 'filosófica: argumentos y contraargumentos (sostiene, responde, contradice)');
+
+const g = leeCaso('geopolitica');
+ok(g.tipo === 'geopolitica' && g.escenario.principal === 'actores' && g.escenario.otras.includes('mapa'), 'geopolítica: mapa de actores, y el mapa como alternativa (actores con sede)');
+ok(fuera(g, 'trampa_esc') && idea(g, 'bloqueo').estado === 'especulativo', 'geopolítica: escenarios atribuidos y especulativos; fuera el que no tiene autor');
+ok(!g.verificacion.neutralidad.ok && g.verificacion.neutralidad.avisos.some(a => /régimen/.test(a)), 'geopolítica: aviso por «régimen» sin atribuir');
+ok(idea(g, 'rpc').lugar.lat === 39.9042 && idea(g, 'tsmc').fuente, 'geopolítica: actores con sede y la cifra de TSMC con su fuente');
+
+const s = leeCaso('sentencia');
+ok(s.tipo === 'sentencia' && s.escenario.principal === 'causa' && s.centro.fecha === '2021-07-14', 'sentencia: qué dice, con fecha, y escenario causa');
+ok(fuera(s, 'trampa_cifra') && idea(s, 'votos') && ['dice', 'cambia', 'opina', 'despues'].every(pp => s.papeles.some(x => x.id === pp)), 'sentencia: forma propia (dice, cambia, opina, después); fuera el millón de multas sin fuente');
+ok(s.ideas.filter(i => i.papel === 'opina').every(i => i.estado === 'opinión' && i.quien) && s.verificacion.neutralidad.ok, 'sentencia: quién opina qué, con nombre y las dos partes');
+
+const ia = leeCaso('ia');
+ok(ia.tipo === 'ia' && fuera(ia, 'trampa_medido') && fuera(ia, 'trampa_pron'), 'IA: fuera lo «medido» sin estudio y el pronóstico sin autor');
+ok(idea(ia, 'amodei').estado === 'especulativo' && idea(ia, 'canarios').fuente && idea(ia, 'acem').estado === 'opinión', 'IA: lo medido con fuente, lo especulado con nombre');
+const ia2 = A.normaliza({ tipo: 'ia', centro: { n: 'x' }, ideas: [{ id: 'agi', papel: 'depende', n: 'La AGI llegará en 2031', d: 'Será antes de que acabe la década.' }, { id: 'k', papel: 'postura', n: 'Kokotajlo: AGI en 2027', d: 'Lo plantea en AI 2027.', quien: 'Daniel Kokotajlo', fuente: 'https://ai-2027.com/' }] }, { hoy: HOY });
+ok(ia2.verificacion.descartadas.some(d => d.id === 'agi' && /pronóstico sin autor/.test(d.motivo)) && idea(ia2, 'k').estado === 'especulativo', 'IA: una fecha futura sin autor se quita; con autor, especulativa');
+
+const m = leeCaso('meninas');
+ok(m.tipo === 'otro' && m.tipo_libre === 'un cuadro' && m.papeles.some(x => x.id === 'lectura') && m.papeles.some(x => x.id === 'se_ve'), 'Las Meninas: «otro» con papeles propios (lo que se ve, lo que significa)');
+ok(m.escenario.principal === 'museo' && m.escenario.salas.length === 2 && idea(m, 'espejo').sala === 'corte', 'Las Meninas: museo por salas');
+ok(idea(m, 'trampa_cita') && !idea(m, 'trampa_cita').cita && idea(m, 'trampa_cita').estado === 'sin confirmar', 'Las Meninas: la cita sin fuente se quita y la idea queda sin confirmar');
+ok(idea(m, 'medidas').fuente && m.sigue.length === 3, 'Las Meninas: las medidas con su fuente; fuera «Saber más»');
+
+const c = leeCaso('cielo');
+ok(c.tipo === 'otro' && c.escenario.principal === 'causa' && fuera(c, 'trampa_cifra') && idea(c, 'lambda4'), 'el cielo azul: cadena de causa y efecto; fuera el 9,4 sin fuente y se queda el 5,5 con fuente');
+ok(c.papeles.some(x => x.id === 'malentendido') && c.relaciones.some(r => r.tipo === 'precede'), 'el cielo azul: papeles propios (malentendidos) y quién lo probó antes');
+
+const l = leeCaso('lisboa');
+ok(l.escenario.principal === 'mapa' && l.ideas.filter(i => i.lugar).length === 6 && idea(l, 'jeronimos').dia === 2 && idea(l, 'jeronimos').orden === 1, 'Lisboa: mapa con lugares, días y orden');
+ok(!idea(l, 'trampa_lugar').lugar && fuera(l, 'trampa_precio') && l.relaciones.filter(r => r.tipo === 'ruta').length === 2, 'Lisboa: fuera las coordenadas 0,0 y el precio sin fuente; rutas entre paradas');
+
+const b = leeCaso('barca');
+ok(b.escenario.principal === 'campo' && b.ideas.filter(i => i.campo).length === 4 && idea(b, 'busquets').campo.y === 45, 'Barça: el campo, con posiciones');
+ok(fuera(b, 'trampa_post') && b.escenario.otras.includes('tiempo'), 'Barça: fuera la voz sin nombre; tiempo como alternativa');
+const sinCampo = JSON.parse(JSON.stringify(caso('barca').r)); sinCampo.ideas.forEach(i => delete i.campo);
+const b2 = A.normaliza(sinCampo, { hoy: HOY });
+ok(b2.escenario.principal === 'tiempo' && b2.escenario.pedido === 'campo' && b2.verificacion.avisos.some(a => /sin datos suficientes/.test(a)), 'Barça sin posiciones: no se pinta un campo vacío, pasa a su alternativa (tiempo)');
+
+// ---------- todos: lo que no puede faltar ----------
+CASOS.forEach(cs => {
+  const e = leeCaso(cs.id);
+  const malas = e.ideas.filter(i => A.tieneCifra(i.n + ' ' + i.d) && !i.fuente).length + e.ideas.filter(i => i.cita && !i.cita.fuente).length + e.ideas.filter(i => ['voces', 'postura', 'opina', 'actor', 'especula', 'escenario'].includes(i.papel) && !i.quien).length + e.ideas.filter(i => i.estado === 'comprobado' && !i.fuente).length;
+  ok(malas === 0 && e.ideas.length >= 5 && e.relaciones.length >= 4 && e.relaciones.every(r => r.porque) && A.ESCENARIOS[e.escenario.principal] && e.verificacion.descartadas.length + e.verificacion.avisos.length >= 1, `${cs.id}: ${e.ideas.length} ideas, ${e.relaciones.length} relaciones, escenario ${e.escenario.principal}, ${e.verificacion.descartadas.length} trampas paradas, ninguna cifra, cita o voz sin respaldo`);
+});
+
+// ---------- JSON tolerante ----------
+const txt = '<json>' + JSON.stringify(caso('meninas').r) + '</json>';
+const cortado = A.lee(txt.slice(0, Math.round(txt.length * 0.55)), { hoy: HOY });
+ok(cortado.ideas.length >= 2 && cortado.centro.n, `JSON cortado a la mitad: se salva lo que llegó (${cortado.ideas.length} ideas)`);
+const comillas = A.lee('Aquí va: <json>{"tipo":"hecho","centro":{"n":"El "Gran" incendio de Roma","fuente":"https://www.britannica.com/event/Great-Fire-of-Rome"},"ideas":[{"id":"a","papel":"explica","n":"Nerón no tocaba la lira","d":"Línea 1\nlínea 2","fuente":"https://www.britannica.com/biography/Nero-Roman-emperor"},],"relaciones":[]}</json>', { hoy: HOY });
+ok(comillas.centro.n === 'El "Gran" incendio de Roma' && comillas.ideas.length === 1, 'JSON con comillas sin escapar, saltos de línea y coma final: se repara');
+let err = null; try { A.lee('lo siento, no puedo', {}); } catch (e) { err = e; }
+ok(err && err.codigo === 'formato', 'sin JSON: error de formato');
+ok(A.normaliza({ tipo: 'deportes', centro: { n: 'x' }, ideas: [] }, { hoy: HOY }).tipo === 'otro', 'un tipo inventado se queda en «otro»');
+
+// ---------- el tema crece: un esquema previo ----------
+const previo = leeCaso('hecho');
+const p2 = A.prompt('¿Cómo afectó a la Corona de Aragón?', { previo, hoy: HOY });
+ok(/ESQUEMA QUE YA TIENE/.test(p2) && /canon \[explica\]/.test(p2) && /4 y 8 ideas NUEVAS/.test(p2), 'con previo: el prompt lista las ideas que ya hay y pide nuevas unidas');
+const nuevo = A.normaliza({ tipo: 'hecho', centro: { n: 'La Corona de Aragón y Constantinopla' }, ideas: [{ id: 'alfonso', papel: 'provoco', n: 'Alfonso V y su sueño oriental', d: 'El rey de Aragón y Nápoles tenía ambiciones en el Mediterráneo oriental.', quien: 'Alfonso V de Aragón', fuente: 'https://www.britannica.com/biography/Alfonso-V-king-of-Aragon-and-Sicily', fecha: '1453' }, { id: 'canon', papel: 'explica', n: 'Repetida', d: 'Un id que ya existe.', fuente: 'https://www.britannica.com/' }], relaciones: [{ de: 'centro', a: 'alfonso', tipo: 'consecuencia', porque: 'la noticia llega a Nápoles' }, { de: 'alfonso', a: 'capital', tipo: 'contradice', porque: 'planes frente a hechos' }, { de: 'alfonso', a: 'nadie', tipo: 'explica', porque: 'no existe' }] }, { previo, hoy: HOY });
+ok(nuevo.relaciones.some(r => r.a === 'capital') && !nuevo.relaciones.some(r => r.a === 'nadie') && nuevo.ideas.some(i => i.id === 'canon_'), 'con previo: une con las ideas que ya había; un id repetido se renombra');
+
+// ---------- articula, con la IA simulada; coste ----------
+ok((await A.articula('x', {})).error === 'sin IA', 'articula sin llama: { error: "sin IA" }');
+let enviado = null;
+const r1 = await A.articula('¿Por qué el cielo es azul?', { hoy: HOY, perfil, llama: async cu => { enviado = cu; return respuesta(caso('cielo').r); } });
+ok(enviado && enviado.model === 'claude-haiku-5-5' && r1.coste.modelo_real === 'claude-haiku-4-5' && r1.coste.usd === 0.02 && r1.coste.busquedas === 2 && r1.entrada === '¿Por qué el cielo es azul?', `articula: Haiku 4.5 de verdad, 4200+3100 fichas = ${r1.coste.usd} USD`);
+const r2 = await A.articula('x', { modelo: 'claude-sonnet-5-5', hoy: HOY, llama: async () => respuesta(caso('cielo').r, { model: 'claude-sonnet-5-5', bedrock: 'eu.anthropic.claude-sonnet-4-6' }) });
+ok(r2.coste.modelo_real === 'claude-sonnet-4-6' && r2.coste.usd === 0.059, `articula: Sonnet 4.6, las mismas fichas = ${r2.coste.usd} USD (×3)`);
+const r3 = await A.articula('x', { llama: async () => ({ error: { message: 'Has llegado al límite' } }) });
+ok(r3.error === 'Has llegado al límite', 'articula: el error del intermediario se devuelve tal cual');
+
+// ---------- las cifras, en su fuente (con una lectura simulada) ----------
+const ce = leeCaso('hecho'), leidas = [];
+const PAG = { 'https://www.britannica.com/event/Fall-of-Constantinople-1453': 'The siege began on April 6, 1453 … '.repeat(10) };
+await A.compruebaFuentes(ce, { lee: async u => { leidas.push(u); if (!PAG[u]) throw new Error('404'); return { texto: PAG[u] }; } });
+ok(ce.verificacion.fuentes && leidas.length <= 12 && ce.ideas.every(i => i.cifra_en_fuente !== false || i.estado !== 'comprobado'), `compruebaFuentes: lee solo las fuentes de ideas con cifra (${leidas.length}) y no deja «comprobado» lo que no halla`);
+const cf = A.normaliza({ tipo: 'noticia', centro: { n: 'x' }, ideas: [{ id: 'a', papel: 'explica', n: 'El 3,314 % de noviembre', d: 'La media del mes.', fuente: 'https://www.bde.es/a' }, { id: 'b', papel: 'explica', n: 'Unos 80.000 soldados', d: 'Según la crónica.', fuente: 'https://www.bde.es/b' }] }, { hoy: HOY });
+await A.compruebaFuentes(cf, { lee: async u => ({ texto: u.endsWith('/a') ? 'El euríbor se situó en el 3.314 % en noviembre. '.repeat(8) : 'Otra cosa sin la cifra. '.repeat(12) }) });
+ok(idea(cf, 'a').cifra_en_fuente === true && idea(cf, 'a').estado === 'comprobado' && idea(cf, 'b').cifra_en_fuente === false && idea(cf, 'b').estado === 'sin confirmar' && cf.verificacion.fuentes.halladas === 1, 'compruebaFuentes: 3,314 hallado como 3.314; la cifra que no está queda sin confirmar');
+
+// ---------- como capa para mesa/escenario/ ----------
+const capaL = A.aCapa(leeCaso('lisboa'), '4 días en Lisboa'), capaB = A.aCapa(leeCaso('barca'));
+const jer = capaL.elementos.find(e => e.id === 'jeronimos');
+ok(capaL.escenario === 'mapa' && capaL.elementos[0].lado === 'centro' && jer.lat === 38.6979 && jer.paso === 2 && capaL.rutas.some(r => r.tipo === 'ruta') && capaL.puertas.length === 4 && capaL.lados.some(l => l.id === 'parada'), 'aCapa: Lisboa como capa de mapa (centro, lugares, días, rutas, puertas, lados)');
+const bus = capaB.elementos.find(e => e.id === 'busquets'), sext = capaB.elementos.find(e => e.id === 'sextete');
+ok(capaB.escenario === 'campo' && bus.px === 50 && bus.py === 45 && bus.y === undefined && sext.fecha === '2009', 'aCapa: en el campo, posiciones en px/py y el año no pisa la y');
+
+console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien.');
+process.exit(fallos ? 1 : 0);

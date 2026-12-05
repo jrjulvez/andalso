@@ -63,7 +63,7 @@
     if (preg) return /\b(siglo|imperio|historia|antigu|edad media|romanos?|batalla|por que cayo|por que se perdio)\b/.test(t) ? 'pregunta' : 'pregunta';
     return 'noticia';
   }
-  const MARCAS = ['comprobado', 'sin confirmar', 'no es así', 'a medias', 'opinión', 'previsto'];
+  const MARCAS = ['comprobado', 'sin confirmar', 'no es así', 'a medias', 'opinión', 'previsto', 'discutido', 'especulativo', 'leyenda'];
   const MODELO = 'claude-haiku-5-5'; // las capas van con Haiku (encargo 16: Sonnet era 17,48 de los 19 USD de diciembre)
   function calendario(hoy) {
     const d0 = hoy ? new Date(hoy) : new Date(), f = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
@@ -158,14 +158,14 @@ ${forma(esc)}`;
   function json(txt) { const m = txt.match(/<json>([\s\S]*?)(<\/json>|$)/), raw = (m ? m[1] : txt.slice(txt.indexOf('{'))).trim(); return JSON.parse(raw.slice(0, raw.lastIndexOf('}') + 1)); }
   const num = v => v !== null && v !== '' && v !== undefined && isFinite(+v);
   const lim = v => Math.max(0, Math.min(100, +v));
-  function leeCapa(txt, q, escenario) {
+  function leeCapa(txt, q, escenario, lados) {
     const o = json(txt), c = o.capa || o, esc = TIPOS.includes(escenario) ? escenario : TIPOS.includes(o.escenario) ? o.escenario : 'mapa';
     let els = (c.elementos || []).filter(e => e && e.n && e.id).map(e => Object.assign({}, e, { id: String(e.id).replace(/[^\w-]/g, '').slice(0, 40) || Math.random().toString(36).slice(2, 7), y: num(e.y) ? +e.y : null, paso: num(e.paso) ? +e.paso : null, orden: num(e.orden) ? +e.orden : null }));
     if (esc === 'mapa' || esc === 'plan') els = els.filter(e => num(e.lat) && num(e.lon) && Math.abs(+e.lat) <= 90 && Math.abs(+e.lon) <= 180).map(e => Object.assign(e, { lat: +e.lat, lon: +e.lon }));
     // en el campo, x/y son posiciones (0-100) y se guardan como px/py para no confundirlas con el año
     if (esc === 'campo') els = (c.elementos || []).filter(e => e && e.n && e.id).map((e, i) => ({ ...e, id: String(e.id).replace(/[^\w-]/g, '').slice(0, 40) || 'j' + i, tipo: 'jugador', px: num(e.x) ? lim(e.x) : null, py: num(e.y) ? lim(e.y) : null, x: undefined, y: null, rol: ['titular', 'suplente', 'propuesta', 'baja'].includes(e.rol) ? e.rol : 'titular' }));
     if (esc === 'campo') { const cuenta = {}; els.forEach(e => { if (e.dorsal != null && e.dorsal !== '') cuenta[e.dorsal] = (cuenta[e.dorsal] || 0) + 1; }); els.forEach(e => { if (cuenta[e.dorsal] > 1) e.dorsal = ''; }); } // dorsal repetido = uno está mal: mejor ninguno
-    if (LADOS[esc]) { const ok = new Set(['centro'].concat(...Object.values(FORMAS).filter(F => F.esc === esc).map(F => F.lados.map(l => l[0])))); els = els.filter(e => ok.has(e.lado)).map(e => Object.assign(e, { marca: MARCAS.includes(e.marca) ? e.marca : '' })); let c = 0; els = els.filter(e => e.lado !== 'centro' || !c++); }
+    if (LADOS[esc]) { const ok = new Set(['centro'].concat(...Object.values(FORMAS).filter(F => F.esc === esc).map(F => F.lados.map(l => l[0])), lados || [])); els = els.filter(e => ok.has(e.lado)).map(e => Object.assign(e, { marca: MARCAS.includes(e.marca) ? e.marca : '' })); let c = 0; els = els.filter(e => e.lado !== 'centro' || !c++); }
     if (esc === 'museo') { const salas = new Set(els.filter(e => e.tipo === 'sala').map(e => e.id)); els = els.filter(e => e.tipo === 'sala' || (e.tipo === 'pieza' && (salas.has(e.sala) || e.sala))); }
     const enl = (c.enlaces || c.rutas || []).filter(r => r && r.de && r.a).map(r => ({ de: String(r.de), a: String(r.a), tipo: r.tipo || '', porque: r.porque || '' }));
     return { id: Math.random().toString(36).slice(2, 8), q, escenario: esc, titulo: c.titulo || q, resumen: c.resumen || '', tiempo: c.tiempo || 'ninguno', elementos: els, rutas: enl, puertas: (c.puertas || []).filter(p => p && p.q).slice(0, 4), titulo_tema: o.titulo_tema || '', subtitulo: o.subtitulo || '', ambiente: ['mundo', 'ciudad', 'estadio', 'cielo', 'cine', 'galeria', 'archivo', 'ciencia'].includes(o.ambiente) ? o.ambiente : '' };
@@ -183,7 +183,7 @@ Capa:
 ${JSON.stringify(limpio)}`;
   }
   function aplicaVerificacion(capa, txt) {
-    try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.ambiente = capa.ambiente; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
+    try { const o = json(txt), v = leeCapa(JSON.stringify(o.capa ? { capa: o.capa } : o), capa.q, capa.escenario, capa.elementos.map(e => e.lado)); v.id = capa.id; v.titulo_tema = capa.titulo_tema; v.subtitulo = capa.subtitulo; v.ambiente = capa.ambiente; v.verificacion = o.verificacion || { corregidos: [], quitados: [], fuentes: [] }; if (!v.puertas.length) v.puertas = capa.puertas; return v; }
     catch (e) { capa.verificacion = { error: 'sin comprobar' }; return capa; }
   }
   const api = { SISTEMA, TIPOS, LADOS, FORMAS, formaDe, reconoceForma, MARCAS, MODELO, perfilTxt, calendario, armaPrompt, cuerpo, leeCapa, verificaPrompt, aplicaVerificacion };

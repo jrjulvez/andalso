@@ -77,7 +77,7 @@
     ['geopolitica', /\b(taiwan|ucrania|rusia|china|otan|nato|israel|gaza|iran|corea del norte|sahel|groenlandia|aranceles|geopolitic|frontera|sanciones|onu|brics|union europea|estrecho)\b/],
     ['filosofica', /\b(libre albedrio|existe dios|sentido de la vida|conciencia|etica|moral(mente)?|el bien|la verdad|la justicia|la felicidad|identidad personal|determinismo|filosof|es justo|deberiamos|la muerte|el alma)\b/],
     ['hecho', /\b(siglo [ivxlc]+|a\.? ?c\.?|d\.? ?c\.?|imperio|batalla|cayo|conquist|reinado|rey|reina|revolucion|guerra civil|dinastia|faraon|romanos?|medieval|edad media)\b|\b(1[0-8]\d\d|[1-9]\d\d)\b/],
-    ['noticia', /https?:\/\/|\b(hoy|ayer|esta semana|este lunes|este martes|este miercoles|este jueves|este viernes|anuncia|segun|ultima hora|el gobierno|ministr[oa]|elecciones|20[2-3]\d)\b/]
+    ['noticia', /https?:\/\/|\d\s*%|\b(euribor|ipc|paro|bolsa|ibex|hoy|ayer|esta semana|este lunes|este martes|este miercoles|este jueves|este viernes|anuncia|segun|ultima hora|el gobierno|ministr[oa]|elecciones|20[2-3]\d)\b/]
   ];
   function reconoce(entrada) {
     const t = sinAcentos(textoDe(entrada));
@@ -135,12 +135,13 @@ Devuelve SOLO esto dentro de <json></json>:
 {"tipo":"","tipo_libre":"","titulo":"1-4 palabras","subtitulo":"una frase que enganche, sin opinar",
  "centro":{"n":"el centro en limpio (máx. 14 palabras)","sabe":"lo que se sabe (1-2 frases)","nosabe":"lo que no (1 frase)","estado":"","quien":"","fuente":"","fecha":""},
  "papeles":[{"id":"una_palabra","nombre":"cómo se ve (2-4 palabras)","que":"qué va ahí"}],
- "ideas":[{"id":"corto","papel":"id de papel","n":"máx. 8 palabras","d":"2-3 frases","quien":"","fecha":"","lugar":null,"dia":null,"orden":null,"sala":"","campo":null,"cita":null,"fuente":"url","estado":""}],
+ "ideas":[{"id":"corto","papel":"id de papel","n":"máx. 8 palabras","d":"1-2 frases (máx. 40 palabras)","quien":"","fecha":"","fuente":"url","estado":"", …y solo si tocan: "lugar":{"n","lat","lon"}, "dia", "orden", "sala", "campo":{"x","y"}, "cita":{"texto","autor","fuente"}}],
  "relaciones":[{"de":"id","a":"id","tipo":"${RELACIONES.join('|')}","porque":"3-8 palabras"}],
  "reflexiona":{"escapa":[{"q":"","porque":""}],"contradice":[{"entre":["id","id"],"porque":""}],"nosabe":[{"q":"","porque":""}]},
  "escenario":{"principal":"${Object.keys(ESCENARIOS).join('|')}","porque":"una frase","otras":["…"],"salas":[]},
  "sigue":[{"q":"pregunta concreta (máx. 12 palabras)","tipo":"donde|cruza|nosabe|decide"}]}
-- ${previo ? 'Entre 4 y 8 ideas NUEVAS, y cada una unida con alguna de las que ya había.' : 'Entre 9 y 14 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 16 relaciones; "de" y "a" son ids (el centro es "centro"). 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
+- ${previo ? 'Entre 4 y 8 ideas NUEVAS, y cada una unida con alguna de las que ya había.' : 'Entre 8 y 12 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 14 relaciones; "de" y "a" son ids (el centro es "centro"). 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
+- OMITE los campos que no uses (nada de null ni ""): "lugar" solo si hay sitio, "campo" solo en el campo, "dia" y "orden" solo en un viaje, "sala" solo en el museo, "cita" solo si es literal.
 - Breve en todo: la respuesta tiene que caber entera.`;
   }
   function cuerpo(entrada, o) {
@@ -182,7 +183,7 @@ Devuelve SOLO esto dentro de <json></json>:
   const anyoDe = f => { const m = /^(-?\d{1,4})/.exec(f || ''); return m ? +m[1] : null; };
   // una CIFRA es un dato que se puede equivocar: decimales, miles, porcentajes, cantidades con unidad o números grandes.
   // Un año suelto («1453»), un siglo o «tres posturas» no lo son.
-  const UNIDADES = '%|por ciento|millon(es)?|millones|mil millones|billon(es)?|mil\\b|km|kilometros|km2|metros|m2|euros|€|\\$|dolares|libras|habitantes|personas|muertos|victimas|heridos|soldados|toneladas|barriles|nm|nanometros|grados|°|hectareas|votos|escanos|goles|puntos|veces|parametros|gw|mw|kwh';
+  const UNIDADES = '%|por ciento|millon(es)?|millones|mil millones|billon(es)?|mil\\b|km|kilometros|km2|metros|m2|cm|mm|kg|kilos|litros|anos luz|euros|€|\\$|dolares|libras|habitantes|personas|muertos|victimas|heridos|soldados|toneladas|barriles|nm|nanometros|grados|°|hectareas|votos|escanos|goles|puntos|veces|parametros|gw|mw|kwh';
   const RE_CIFRA = new RegExp(`(\\d+[.,]\\d+)|(\\d+\\s*(?:${UNIDADES}))|(\\b(?:[3-9]\\d{3}|\\d{5,})\\b)`, 'i');
   const tieneCifra = s => RE_CIFRA.test(sinAcentos(s).replace(/\b(1[0-9]|20)\d\d-\d\d(-\d\d)?\b/g, ''));
   const CITA_LARGA = /[«"“]([^»"”]{25,})[»"”]/;
@@ -312,6 +313,50 @@ Devuelve SOLO esto dentro de <json></json>:
     return { ok: !av.length, avisos: av };
   }
 
+  // ---------- las cifras, en su fuente (opcional: o.lee(url) → { titulo, desc, texto }, p. ej. la ruta /lee del intermediario) ----------
+  // Lee la fuente de cada idea con cifra y busca la cifra en la página. Hallada: «cifra_en_fuente: true». No hallada: deja de estar
+  // «comprobado» y queda «sin confirmar» (la página puede estar cortada: no se quita). Ilegible: solo se apunta.
+  const numerosDe = s => (String(s || '').match(/\d+(?:[.,]\d+)*/g) || []).filter(x => !(/^\d{4}$/.test(x) && +x >= 1000 && +x <= 2100) && !(/^\d$/.test(x)));
+  const variantes = x => { const sin = x.replace(/[.,]/g, ''), v = new Set([x, x.replace(/,/g, '.'), x.replace(/\./g, ',')]); if (/^\d{1,3}([.,]\d{3})+$/.test(x)) { v.add(sin); v.add(sin.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')); v.add(sin.replace(/\B(?=(\d{3})+(?!\d))/g, ',')); v.add(sin.replace(/\B(?=(\d{3})+(?!\d))/g, '.')); } return [...v]; };
+  async function compruebaFuentes(es, o) {
+    o = o || {}; const max = o.max == null ? 12 : o.max, cache = o.cache || new Map();
+    const res = { leidas: 0, ilegibles: 0, halladas: 0, no_halladas: 0 };
+    if (typeof o.lee !== 'function') return Object.assign(es.verificacion, { fuentes: res }) && es;
+    const lista = [es.centro].concat(es.ideas).filter(i => i.fuente && tieneCifra(i.n + ' ' + (i.d || i.sabe || '')));
+    for (const i of lista) {
+      if (!cache.has(i.fuente)) {
+        if (cache.size >= max) break;
+        let t = ''; try { const r = await o.lee(i.fuente); t = [r && r.titulo, r && r.desc, r && r.texto].filter(Boolean).join(' '); } catch (e) { t = ''; }
+        cache.set(i.fuente, t.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ')); t ? res.leidas++ : res.ilegibles++;
+      }
+      const pag = cache.get(i.fuente);
+      if (!pag || pag.length < 200) { i.fuente_leida = false; continue; }
+      i.fuente_leida = true;
+      const nums = numerosDe(i.n + ' ' + (i.d || i.sabe || ''));
+      const ok = nums.length > 0 && nums.every(x => variantes(x).some(v => pag.includes(v)));
+      i.cifra_en_fuente = ok;
+      if (ok) res.halladas++;
+      else { res.no_halladas++; if (i.estado === 'comprobado' || !i.estado) i.estado = 'sin confirmar'; es.verificacion.avisos.push(`«${i.n}»: la cifra no aparece en su fuente`); }
+    }
+    es.verificacion.fuentes = res;
+    return es;
+  }
+
+  // ---------- para mesa/escenario/: el esquema como una capa {elementos, enlaces, puertas} (lo adopta el agente del escenario) ----------
+  const PUERTA = { donde: 'relaciona', cruza: 'relaciona', nosabe: 'profundiza', decide: 'decide' };
+  function aCapa(es, q) {
+    const campo = es.escenario && es.escenario.principal === 'campo';
+    const el = i => { const y = anyoDe(i.fecha), o = { id: i.id, lado: i.papel || 'centro', n: i.n, a: i.fecha || i.quien || '', t: i.n, d: i.d || i.sabe || '', fuente: i.fuente || '', quien: i.quien || '', fecha: i.fecha || '', marca: i.estado || '' };
+      if (i.lugar) Object.assign(o, { lat: i.lugar.lat, lon: i.lugar.lon, lugar: i.lugar.n });
+      if (i.dia) o.paso = i.dia; if (i.orden != null) o.orden = i.orden; if (i.sala) o.sala = i.sala; if (i.cita) o.cita = i.cita;
+      if (i.campo) { o.px = i.campo.x; o.py = i.campo.y; } if (!campo && y != null) o.y = y;
+      if (i.estado === 'leyenda') o.leyenda = true; if (i.estado === 'especulativo') o.especulativo = true; return o; };
+    const centro = Object.assign(el(Object.assign({ id: 'centro', papel: 'centro' }, es.centro)), { nosabe: es.centro.nosabe, sabe: es.centro.sabe });
+    return { q: q || es.entrada || '', titulo: es.titulo, resumen: es.subtitulo, escenario: es.escenario.principal, tiempo: es.escenario.viable && es.escenario.viable.tiempo ? 'anos' : 'ninguno',
+      elementos: [centro].concat(es.ideas.map(el)), rutas: es.relaciones.map(r => ({ de: r.de, a: r.a, tipo: r.tipo, porque: r.porque })),
+      puertas: es.sigue.map(x => ({ q: x.q, tipo: PUERTA[x.tipo] || 'amplia' })), lados: es.papeles, reflexiona: es.reflexiona, verificacion: es.verificacion, salas: es.escenario.salas || [] };
+  }
+
   // ---------- coste ----------
   const PRECIOS = { 'claude-haiku-4-5': [1, 5], 'claude-sonnet-4-6': [3, 15] };
   const REAL = { 'claude-haiku-5-5': 'claude-haiku-4-5', 'claude-sonnet-5-5': 'claude-sonnet-4-6' };
@@ -340,6 +385,6 @@ Devuelve SOLO esto dentro de <json></json>:
     return es;
   }
 
-  const api = { MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
+  const api = { aCapa, compruebaFuentes, numerosDe, MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).articular = api;
 })(typeof window !== 'undefined' ? window : globalThis);
