@@ -341,3 +341,17 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - 10 (láminas).
 
     Los tres siguen desde lo que dejó la secundaria.
+- 2026-12-05 15:00 · cuenta principal · **Revisado el 11b (motor, segunda vuelta): terminado.** Pasan las 12 pruebas del motor y `worker_motor`. Con IA real se hicieron 8 llamadas, que costaron 0,23 USD.
+  - **Euríbor:** 3,314 %, verificado en el Banco de España (antes salía 3,347 %).
+  - **Opciones:** sin frases de plantilla.
+  - **Fallos pendientes:**
+    - los gemelos dan cifras distintas, 24,54 % y 23,3 %, de periodos distintos;
+    - Haiku confunde Atlético con Athletic.
+  - **Lanzado el 11c** (`encargos/11c-motor-neutral.md`), sin IA real:
+    - consulta fija de cada serie, compartida por día;
+    - tabla de entidades que se confunden.
+  - **Cupo de evaluación de hoy:** quedan unas 4 llamadas.
+  - **Mañana, después de las 00:00 UTC:**
+    - la medida completa con `--verdad`;
+    - comprobar el 11c con IA real;
+    - después, el 13 (recorridos).

@@ -1,4 +1,4 @@
-Estado: segunda vuelta en curso (14:44 UTC). Hecho: series oficiales, cifras verificadas en su fuente, opciones con voz de editor, hechos fuera del asunto, banco que lo guarda todo y avisos del intermediario. Falta: la medida con IA real (en marcha) y sus cifras en este informe.
+Estado: terminado (segunda vuelta, 14:55 UTC del 05-12-2026). La sección «Segunda vuelta», al final, manda sobre lo anterior donde se contradigan.
 
 # 11 · El motor del núcleo 2
 
@@ -89,3 +89,37 @@ Después del banco se han arreglado dos cosas de las opciones que salían raras 
 ### Una corrección a la primera vuelta: confirmar más no es acertar más
 
 En la primera vuelta escribí que Haiku era mejor porque confirmaba el 69 % de sus hechos y Sonnet el 29 %. Ese razonamiento está mal. «Confirmado» solo quería decir «dos medios distintos, o uno oficial, lo citan»; no que la cifra fuera la buena. El caso del euríbor lo enseña: Haiku dio por confirmado el 3,347 % (lo daba un comparador, provisional) y Sonnet el 3,314 % (el del Banco de España). Haiku confirmaba más y acertaba menos. Desde esta vuelta, «confirmado» exige además haber visto la cifra en su fuente, y el banco mide el acierto contra la verdad conocida, no el porcentaje de confirmados.
+
+### Lo medido con la IA real (8 llamadas, Haiku 4.5)
+
+8 casos, uno a uno (`--paralelo 1`): msg-euribor, cita-politica-a y -b, partido, cita-einstein, navidad-ninos, selectividad-quimica y el nuevo pregunta-pensiones. 8 llamadas, 6 lecturas de enlaces, 0,23 USD (0,029 por caso), 18,5 s de media, ningún error ni 503. Detalle en `docs/banco/empezar-2v-haiku.md`; lo mismo recalculado con el motor de ahora (sin IA: `--rehaz`), en `empezar-2v-haiku-rehecho.md`.
+
+| | Primera vuelta | Segunda vuelta |
+|---|---|---|
+| Euríbor de noviembre | 3,347 %, «confirmado» (lo daba un comparador) | **3,314 %, confirmado y verificado en la nota del Banco de España** |
+| Gemelos del paro juvenil | 33 % y 40,13 %, los dos «confirmados» como dato bueno | 24,54 % (1.er trimestre) y 23,3 % (3.er trimestre), **los dos «por comprobar»**: no están en la página del INE que se leyó |
+| Partido Real Madrid–Atlético | hechos de otros partidos y «Dónde pasa: San Mamés y Riazor» (Sonnet) | sin opción de San Mamés; pero Haiku trae el Athletic–Real Madrid del 6 de diciembre (confunde Atlético con Athletic), con una sola fuente y sin verificar |
+| Opciones de la lista negra | «De X a Y, en el tiempo», «N de mes: X», «Tu sala: X»… | **ninguna** en los 8 casos |
+| Frente a la verdad (`--verdad`) | — | euríbor 3,314 %: acierta; pensiones 3,5 %: acierta (sin leer: la web de la Seguridad Social no se deja) |
+
+Lo que dice esto:
+- **El euríbor sale bien y verificado.** Era el fallo más visible.
+- **Los gemelos siguen sin salir iguales, pero ya no mienten.** Cada uno trae un trimestre distinto; ninguno se ve en el INE, así que la nota dice «está por comprobar» en vez de «confirmado». Es un fallo de neutralidad que el banco ya detecta solo. Arreglarlo de verdad pide que la página del INE dé el dato de los menores de 25 (la que se lee da el paro total) o leer la tabla de la EPA; queda para mañana.
+- **El partido**: el filtro de fuera del asunto no separa Atlético de Athletic, porque los dos hechos hablan del Real Madrid. Es el próximo arreglo de desgranar.
+- Opciones propias del asunto: 13 % (1 de 8). La métrica del banco busca palabras fijas («alineaciones», «clasificación»); las opciones de ahora son verbos de editor («Monta tu once del Real Madrid», «Repártelo en días») y no las nombran. Habrá que revisar la métrica antes de compararla con la primera vuelta.
+
+Tres opciones tal como salen ahora: «Monta tu once del Real Madrid», «Haz tus apuntes de Química», «Cierre de la exposición, el 4 de enero». Después de la pasada se arreglaron, sin volver a llamar a la IA, cuatro cosas que salieron raras: «Haz tus apuntes de Tengo selectividad de Química en junio», «Desde cuándo sube la subida de las pensiones», «Monta tu once del Real Madrid vs Athletic Club» y pendientes sin día («Cierre de la exposición»).
+
+### Para mañana: la medida con la verdad conocida
+
+- `--verdad` compara cada cifra de una serie con la verdad conocida: euríbor de noviembre 3,314 % (Banco de España), IPC adelantado de noviembre 4,1 % (INE), pensiones de 2027 3,5 % (Seguridad Social). Mide el acierto, no los confirmados.
+- La pasada completa: `BUCLE_CODIGO=… node herramientas/banco/empezar.mjs --modelo haiku --paralelo 1 --verdad --tope 40 --nombre empezar-verdad-haiku` (35 casos) y la misma con `--modelo sonnet` en los casos con verdad conocida y los gemelos. Lecturas: unas 4 por caso, como mucho; el cupo de `/lee` es de 80 al día por código.
+- **Haiku sigue por defecto**, pero ya no por confirmar más (eso no era acertar más). Si con `--verdad` Sonnet acierta más cifras clave o sus gemelos salen iguales, Sonnet pasa a separar las cifras oficiales.
+- El coste se cuenta con el modelo que corre de verdad: Haiku 4.5 (1 y 5 USD por millón de fichas) y Sonnet 4.6 (3 y 15 USD). Los precios de la primera vuelta ya eran esos, así que sus cifras de coste valen.
+
+### Lo que queda
+
+- Los gemelos: leer el dato de los menores de 25 en el INE (la tabla de la EPA) para que los dos salgan con el mismo trimestre y verificados.
+- Fuera del asunto: distinguir equipos que comparten palabra (Atlético y Athletic) por la pieza del rival, no solo por el sujeto.
+- Pensiones y SMI no se pueden verificar: la Seguridad Social y el BOE no devuelven texto con `/lee`. Habrá que buscar una página oficial que sí.
+- Revisar la métrica de «opciones propias» del banco.
