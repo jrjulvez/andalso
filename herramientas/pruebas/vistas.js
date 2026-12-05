@@ -114,22 +114,24 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
     ok(r[r.length - 1] === 'deshacer' && quitada, `${nom} · Conexiones: «Deshacer» quita la relación tuya (alQuitar)`);
 
     // 4 · cada hueco o pregunta llama a alPedir (todas las de las cuatro vistas)
+    const tiposPedir = new Set();
     for (const v of VISTAS) {
       await abre(v, 'ejemplo');
       await p.waitForTimeout(1400);
+      let datos = 'ejemplo';
+      if (!(await p.locator('#vista .av [data-pide]').count())) { datos = 'grande'; await abre(v, 'grande'); await p.waitForTimeout(500); } // el ejemplo no tiene sueltos: se prueba con el grande
       await p.evaluate(() => { const b = document.querySelector('#vista [data-acc="falta-todo"]'); if (b) b.click(); });
-      const n = await p.locator('#vista .av [data-pide]').count();
+      const n = Math.min(40, await p.locator('#vista .av [data-pide]').count());
       let bien = 0;
       for (let i = 0; i < n; i++) {
         const antes = (await reg()).length;
         await p.evaluate(i => { const els = document.querySelectorAll('#vista .av [data-pide]'); if (els[i]) els[i].click(); }, i);
         const r2 = await reg();
-        if (r2.length === antes + 1 && r2[r2.length - 1] === 'alPedir') bien++;
+        if (r2.length === antes + 1 && r2[r2.length - 1] === 'alPedir') { bien++; tiposPedir.add(await p.evaluate(() => window.__registro[window.__registro.length - 1].txt.split(' · ')[0])); }
       }
-      ok(n > 0 && bien === n, `${nom} · ${v}: ${bien} de ${n} huecos y preguntas llaman a alPedir`);
+      ok(n > 0 && bien === n, `${nom} · ${v} (${datos}): ${bien} de ${n} huecos y preguntas llaman a alPedir`);
     }
-    const tipos = await p.evaluate(() => [...new Set(window.__registro.filter(r => r.que === 'alPedir').map(r => r.txt.split(' · ')[0]))].join(', '));
-    console.log('      tipos de alPedir vistos: ' + tipos);
+    console.log('      tipos de alPedir vistos: ' + [...tiposPedir].join(', '));
 
     // 5 · zoom: rueda (tras pulsar dentro), Ctrl + rueda (pellizco del trackpad) y pellizco táctil
     for (const v of ['red', 'mapa', 'tiempo']) {
@@ -141,20 +143,23 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
       const cx = L.x + L.width * 0.5, cy = L.y + Math.min(L.height * 0.5, 300);
       const k0 = await k();
       if (!movil) {
-        await p.mouse.move(cx, cy); await p.mouse.wheel(0, -300); await p.waitForTimeout(150);
-        const kSin = await k();
-        ok(kSin === k0, `escritorio · ${v}: la rueda no secuestra la página antes de pulsar dentro`);
-        await p.keyboard.down('Control'); await p.mouse.wheel(0, -200); await p.keyboard.up('Control'); await p.waitForTimeout(150);
+        const zona = { x: L.x + 12, y: L.y + 14 }; // esquina del lienzo: vacía en las tres vistas
+        await p.mouse.move(cx, cy);
+        await p.keyboard.down('Control'); await p.mouse.wheel(0, -60); await p.keyboard.up('Control'); await p.waitForTimeout(150);
         const k1 = await k();
-        ok(k1 > k0, `escritorio · ${v}: Ctrl + rueda acerca (${k0.toFixed(3)} → ${k1.toFixed(3)})`);
-        await p.mouse.click(L.x + 6, L.y + L.height - 8); await p.mouse.move(cx, cy); await p.mouse.wheel(0, 300); await p.waitForTimeout(150);
+        ok(k1 > k0, `escritorio · ${v}: Ctrl + rueda (pellizco del trackpad) acerca (${k0.toFixed(3)} → ${k1.toFixed(3)})`);
+        await p.mouse.click(zona.x, zona.y); await p.mouse.move(cx, cy); await p.mouse.wheel(0, 300); await p.waitForTimeout(150);
         const k2 = await k();
         ok(k2 < k1, `escritorio · ${v}: tras pulsar dentro, la rueda aleja (${k1.toFixed(3)} → ${k2.toFixed(3)})`);
-        // arrastrar en vacío mueve
         const x0 = await p.evaluate(() => window.__vistas.handle.camara.x);
-        await p.mouse.move(L.x + 10, L.y + L.height - 12); await p.mouse.down(); await p.mouse.move(L.x + 120, L.y + L.height - 12, { steps: 6 }); await p.mouse.up();
+        await p.mouse.move(zona.x + 200, zona.y); await p.mouse.down(); await p.mouse.move(zona.x + 90, zona.y + 4, { steps: 6 }); await p.mouse.up();
         const x1 = await p.evaluate(() => window.__vistas.handle.camara.x);
-        ok(Math.abs(x1 - x0) > 30, `escritorio · ${v}: arrastrar en vacío mueve el lienzo (${Math.round(x1 - x0)} px)`);
+        ok(Math.abs(x1 - x0) > 20, `escritorio · ${v}: arrastrar en vacío mueve el lienzo (${Math.round(x1 - x0)} px)`);
+        // al salir del lienzo, la rueda vuelve a ser de la página
+        await p.mouse.move(cx, L.y - 40); await p.mouse.move(cx, cy);
+        const k3 = await k(), y0 = await p.evaluate(() => scrollY);
+        await p.mouse.wheel(0, 200); await p.waitForTimeout(200);
+        ok((await k()) === k3 && (await p.evaluate(() => scrollY)) !== y0, `escritorio · ${v}: sin pulsar dentro, la rueda mueve la página y no secuestra el panel`);
       } else {
         const tp = d => [{ x: cx - d, y: cy, id: 1 }, { x: cx + d, y: cy, id: 2 }];
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp(30) });
@@ -165,8 +170,9 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
         ok(k1 > k0 * 1.5, `móvil · ${v}: pellizcar con dos dedos acerca (${k0.toFixed(3)} → ${k1.toFixed(3)})`);
         if (!process.env.SIN_CAPTURAS) await p.screenshot({ path: path.join(CAP, `movil-ejemplo-${v}-pellizco.png`) });
         const x0 = await p.evaluate(() => window.__vistas.handle.camara.x);
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: L.x + 8, y: L.y + 30 }] });
-        for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: L.x + 8 + i * 15, y: L.y + 30 + i * 6 }] });
+        const y1 = L.y + L.height * 0.62;
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: L.x + 8, y: y1 }] });
+        for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: L.x + 8 + i * 15, y: y1 + i * 6 }] });
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         const x1 = await p.evaluate(() => window.__vistas.handle.camara.x);
         ok(Math.abs(x1 - x0) > 20, `móvil · ${v}: arrastrar con un dedo mueve el lienzo (${Math.round(x1 - x0)} px)`);

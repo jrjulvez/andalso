@@ -481,8 +481,9 @@ class Vista {
     const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
     const captura = e => { try { L.setPointerCapture(e.pointerId); } catch (x) { /* nada */ } };
     L.addEventListener('pointerdown', e => {
+      this.trasArrastre = false;
       if (e.button > 0 || e.target.closest('.av-ficha,.av-elige')) return;
-      this.trasArrastre = false; this.activa(true);
+      this.activa(true);
       pts.set(e.pointerId, pos(e));
       if (pts.size === 2 && this.def.camara) {
         clearTimeout(timer); this.cancelaRel(); modo = 'pinch';
@@ -524,6 +525,8 @@ class Vista {
       if (modo === 'rel') { if (cancelado) this.cancelaRel(); else this.sueltaRel(pos(e), e); modo = null; }
       if (modo === 'pinch' && pts.size === 1) modo = 'pan';
       if (!pts.size) { modo = null; L.classList.remove('av-arrastrando'); }
+      // el clic que sigue a soltar un arrastre se descarta; si no llega, la marca caduca sola
+      if (this.trasArrastre) { clearTimeout(this.tArr); this.tArr = setTimeout(() => { this.trasArrastre = false; }, 80); }
     };
     L.addEventListener('pointerup', e => fin(e, false));
     L.addEventListener('pointercancel', e => fin(e, true));
