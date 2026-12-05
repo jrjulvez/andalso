@@ -1,7 +1,9 @@
 // and also · MOTOR · láminas: lo que construyes poniendo piezas sobre un fondo (tu once, tu plan, tu mapa). Contrato del núcleo, § 2.5 y § 3.7.
 // Sin IA ni red. La lámina la hace la persona; el motor solo comprueba que lo que pone se sostiene.
 //   compruebaLamina(proyecto, obra, o) → { ok, problemas: [{ tipo, donde, texto, sitio, hechos }], avisos: [...], cuando }
-//   lamina(proyecto, idObra, o)        → { obra, fondo, sitios, bandeja, dias, cuenta, comprobacion }: lo que se pinta
+//   lamina(proyecto, idObra, o)        → { obra, fondo, sitios, bandeja, dias, cuenta, comprobacion, hoy }: lo que se pinta
+//      cada sitio: el sitio tal cual + { nombre, pieza, hecho, hechos, estado, problemas, avisos, franja, ahora, comprobado }
+//      estado: 'tuyo' | 'vacio' | 'problema' | 'sin comprobar' | 'aviso' | 'ok' (en ese orden de prioridad)
 //   aplica(obra, op)                   → obra nueva con el cambio (op: { tipo: 'poner' | 'mover', sitio } | { tipo: 'quitar', id })
 // Reglas de la guarda (§ 3.7, no se negocian):
 //   1. cada sitio con pieza o hecho se apoya en hechos que existen y no están superados; si no, es un problema.
@@ -10,7 +12,11 @@
 //   3. en el campo, si el fondo tiene `equipo` y la pieza tiene `ahora.en` distinto: aviso, con el hecho que lo dice (lo de Carvajal).
 //      Aviso y no problema: un once soñado puede llevar a quien todavía no está (Nico Paz).
 //   4. en los días, un sitio fuera de `horario.desde`–`horario.hasta` o en un día de `horario.no` es un problema
-//      («El 25 no hay pases»); dos sitios que se pisan en hora el mismo día, un aviso.
+//      («El 25 no hay pases»); dos sitios que se pisan en hora el mismo día, un aviso. Además, avisos: fuera de las
+//      horas de `horario.horas`, un día fuera del plan (`fondo.desde`–`fondo.hasta`) y un hecho en disputa.
+// Campos que añade el motor de láminas (no rompen el contrato): sitio.puesto (en el campo: «MP», «LD»…),
+// horario.dice («no hay pases de Cortylandia»: cómo se dice el día de `no`) y horario.hecho (los hechos del horario).
+// Coordenadas del campo: x de 0 (banda izquierda) a 100 (derecha), y de 0 (la portería rival, arriba) a 100 (la propia).
 //   5. lo que lleva `tuyo: true` no se comprueba.
 // o: { hoy: 'AAAA-MM-DD' | ISO, dias: 30 (caducidad de lo que cambia), duracion: 60 (minutos, si un sitio solo trae la hora de empezar) }
 // Funciona en el navegador (window.andalsoMotor.laminas) y en Node (require).
@@ -56,6 +62,8 @@
     return duro(s.replace(/[.\s]+$/, ''));
   }
   const nombrePieza = p => (p ? p.corto || p.nombre || '' : '');
+  // los hechos que dicen el horario de una pieza: los que trae `horario.hecho`, o si no, los suyos
+  const horarioHechos = p => { const h = p && p.horario ? [].concat(p.horario.hecho || []) : []; return h.length ? h : lista(p && p.hechos); };
   const conArticulo = eq => (/^(el|la|los|las)\s/i.test(eq) ? eq : 'el ' + eq);
 
   // contenido de un sitio: si no lleva pieza, hecho ni texto, es un hueco (un puesto vacío, un día sin nada)
@@ -132,12 +140,29 @@
         ojo(s, 'equipo', `${nom} juega en ${conArticulo(p.ahora.en)}${desde}, no en ${conArticulo(fondo.equipo)}${h ? `: lo dice «${corto(h)}»` : ', y ningún hecho del proyecto lo dice'}.`, h ? [h.id] : []);
       }
 
+      // lo que está en disputa se pinta, pero con su aviso: hay fuentes que dicen otra cosa
+      const disputa = apoyos.filter(h => h.estado === 'en disputa');
+      if (disputa.length) ojo(s, 'en disputa', `«${corto(disputa[0])}» está en disputa: las fuentes no cuadran.`, disputa.map(h => h.id));
+
       // regla 4: en los días, el horario de la pieza
+      if (forma === 'dias' && s.dia) {
+        if ((fondo.desde && s.dia < fondo.desde) || (fondo.hasta && s.dia > fondo.hasta)) ojo(s, 'fuera', `El ${fDia(s.dia)} queda fuera del plan (del ${fDia(fondo.desde)} al ${fDia(fondo.hasta)}).`, []);
+      }
       if (forma === 'dias' && p && p.horario && s.dia) {
-        const hr = p.horario, d = s.dia, hs = [].concat(hr.hecho || []);
-        if (hr.desde && d < hr.desde) mal(s, 'horario', `«${nom}» empieza el ${fDiaLargo(hr.desde)}: el ${fDia(d)} todavía no está.`, hs);
-        if (hr.hasta && d > hr.hasta) mal(s, 'horario', `«${nom}» acaba el ${fDiaLargo(hr.hasta)}: el ${fDia(d)} ya no está.`, hs);
-        if (lista(hr.no).includes(d)) { const dd = new Date(diaUTC(d)).getUTCDate(); mal(s, 'horario', hr.dice ? `El ${dd} ${hr.dice}.` : `El ${dd} no abre «${nom}».`, hs); }
+        const hr = p.horario, d = s.dia, hs = horarioHechos(p);
+        const dd = new Date(diaUTC(d)).getUTCDate();
+        if (hr.desde && d < hr.desde) mal(s, 'horario', `«${nom}» empieza el ${fDiaLargo(hr.desde)}: el ${dd} todavía no está.`, hs);
+        if (hr.hasta && d > hr.hasta) mal(s, 'horario', `«${nom}» acaba el ${fDiaLargo(hr.hasta)}: el ${dd} ya no está.`, hs);
+        if (lista(hr.no).includes(d)) mal(s, 'horario', hr.dice ? `El ${dd} ${hr.dice}.` : `El ${dd} no abre «${nom}».`, hs);
+        // las horas: un aviso, porque el horario de un día suelto puede cambiar
+        const hh = lista(hr.horas), ini = aMin(hh[0]), fin = aMin(hh[1]), iv = intervalo(s.hora, o.duracion);
+        if (iv && (ini !== null || fin !== null)) {
+          const antes = ini !== null && iv.fin <= ini, despues = fin !== null && iv.ini >= fin;
+          if (antes || despues) {
+            const cuando = iv.franja ? `por la ${norm(s.hora)}` : `a las ${s.hora}`;
+            ojo(s, 'hora', `«${nom}» es ${ini !== null && fin !== null ? `de ${hh[0]} a ${hh[1]}` : ini !== null ? `desde las ${hh[0]}` : `hasta las ${hh[1]}`}: ${cuando} no hay.`, hs);
+          }
+        }
       }
     }
 
@@ -172,7 +197,7 @@
     const sitios = lista(obra.sitios).filter(Boolean).map(s => {
       const pieza = s.pieza ? Z.get(s.pieza) || null : null;
       const hecho = s.hecho ? H.get(s.hecho) || null : null;
-      const ids = [...new Set([].concat(hecho ? [hecho.id] : [], pieza ? lista(pieza.hechos) : [], pieza && pieza.ahora && pieza.ahora.hecho ? [pieza.ahora.hecho] : []))];
+      const ids = [...new Set([].concat(hecho ? [hecho.id] : [], pieza ? lista(pieza.hechos) : [], pieza && pieza.ahora && pieza.ahora.hecho ? [pieza.ahora.hecho] : [], pieza && pieza.horario ? [].concat(pieza.horario.hecho || []) : []))];
       const hechos = ids.map(id => H.get(id)).filter(Boolean);
       const problemas = de(comp.problemas, s.id), avisos = de(comp.avisos, s.id);
       const sinComprobar = avisos.some(a => a.tipo === 'sin comprobar');

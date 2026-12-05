@@ -1,0 +1,626 @@
+{
+ "nota": "DATOS DE DESARROLLO, núcleo 2. El recorrido del plan de 05-PRODUCTO § 2.6, con sus fuentes (comprobadas por el equipo a 05-12-2026); el estado de cada hecho lo da el motor por sus fuentes. El nombre y el precio del autobús de las luces no cuadran entre fuentes: en disputa. El recorrido de la Cabalgata aún no está publicado: es un hilo abierto. El plan lo pone la persona; la guarda avisa del 25 en Cortylandia y del 5 por la tarde. «Patinar sobre hielo», escrito a mano y sin hechos, queda «sin comprobar». Generado con herramientas/laminas/ejemplos.mjs.",
+ "tema": {
+  "id": "ejemplo-dias",
+  "nucleo": 2,
+  "ejemplo": true,
+  "titulo": "Navidad en Madrid con niños",
+  "modo": "informarme",
+  "para": "2027-01-06",
+  "cerrado": false,
+  "forma": "dias",
+  "creado": "2026-12-05T12:00:00.000Z",
+  "actualizado": "2026-12-05T12:00:00.000Z",
+  "mod": 1796472000000,
+  "n": 7,
+  "entradas": [
+   {
+    "id": "E1",
+    "cuando": "2026-12-05T12:00:00.000Z",
+    "de": "escrito",
+    "url": "",
+    "titulo": "",
+    "medio": "",
+    "tipo": "plan",
+    "puerta": "desgranar",
+    "original": "Navidad en Madrid con niños, del 20 de diciembre al 6 de enero",
+    "lectura": "",
+    "de_que_va": "Los planes con niños en el centro de Madrid, día a día.",
+    "estado": null,
+    "afirmaciones": [],
+    "premisa": null,
+    "huella": "t:1cl9zm6",
+    "coste": null
+   }
+  ],
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El alumbrado de Navidad de Madrid se enciende cada día a las 18:00, hasta el 6 de enero de 2027.",
+    "corto": "Alumbrado de Navidad",
+    "cifra": null,
+    "fecha": "2027-01-06",
+    "lugar": null,
+    "estado": "confirmado",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:4verwm",
+    "piezas": [
+     "Z1"
+    ],
+    "fuentes": [
+     {
+      "medio": "esmadrid.com",
+      "url": "https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid",
+      "fecha": "",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H2",
+    "enunciado": "Cortylandia, en El Corte Inglés de Preciados, junto a Sol, funciona hasta el 5 de enero de 2027.",
+    "corto": "Cortylandia, hasta el 5",
+    "cifra": null,
+    "fecha": "",
+    "lugar": {
+     "nombre": "El Corte Inglés de Preciados",
+     "lat": 40.4189,
+     "lon": -3.7055
+    },
+    "estado": "fuentes menores",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:rmfe6l",
+    "piezas": [
+     "Z2"
+    ],
+    "fuentes": [
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H3",
+    "enunciado": "Cortylandia no tiene pases el 25 de diciembre ni el 1 de enero.",
+    "corto": "Sin pases el 25 y el 1",
+    "cifra": null,
+    "fecha": "",
+    "lugar": {
+     "nombre": "El Corte Inglés de Preciados",
+     "lat": 40.4189,
+     "lon": -3.7055
+    },
+    "estado": "fuentes menores",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:1w6ckqg",
+    "piezas": [
+     "Z2"
+    ],
+    "fuentes": [
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H4",
+    "enunciado": "El mercado de Navidad de la Plaza Mayor abre hasta el 31 de diciembre de 2026.",
+    "corto": "Mercado de la Plaza Mayor",
+    "cifra": null,
+    "fecha": "2026-12-31",
+    "lugar": {
+     "nombre": "Plaza Mayor",
+     "lat": 40.4155,
+     "lon": -3.7074
+    },
+    "estado": "confirmado",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:1jyw1k4",
+    "piezas": [
+     "Z3"
+    ],
+    "fuentes": [
+     {
+      "medio": "esmadrid.com",
+      "url": "https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor",
+      "fecha": "",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/vuelven-las-casetas-de-navidad-a-la-plaza-mayor-el-mercadillo-mas-grande-de-madrid-figuras-para-el-belen-arboles-y-luces-decorativas-en-pleno-centro-111926",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H5",
+    "enunciado": "El autobús de las luces circula del 23 de noviembre de 2026 al 6 de enero de 2027, con salidas de 18:00 a 22:15 cada cuarto de hora.",
+    "corto": "Autobús de las luces",
+    "cifra": null,
+    "fecha": "",
+    "lugar": null,
+    "estado": "una fuente",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:pqlk5z",
+    "piezas": [
+     "Z4"
+    ],
+    "fuentes": [
+     {
+      "medio": "idealista",
+      "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/05/872651-christmas-lights-in-madrid-2026-switch-on-highlights-and-more",
+      "fecha": "2026-11-05",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H6",
+    "enunciado": "El nombre y el precio del autobús de las luces no cuadran entre fuentes: Naviluz o City Tour Navidad, 12 o 16 €.",
+    "corto": "Precio del autobús",
+    "cifra": {
+     "valor": 12,
+     "hasta": 16,
+     "unidad": "€"
+    },
+    "fecha": "",
+    "lugar": null,
+    "estado": "en disputa",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:172k1tx",
+    "piezas": [
+     "Z4"
+    ],
+    "fuentes": [
+     {
+      "medio": "idealista",
+      "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/05/872651-christmas-lights-in-madrid-2026-switch-on-highlights-and-more",
+      "fecha": "2026-11-05",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H7",
+    "enunciado": "La Cabalgata de Reyes recorre el centro de Madrid el 5 de enero de 2027 por la tarde.",
+    "corto": "Cabalgata de Reyes",
+    "cifra": null,
+    "fecha": "2027-01-05",
+    "lugar": null,
+    "estado": "una fuente",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:19vq3st",
+    "piezas": [
+     "Z5"
+    ],
+    "fuentes": [
+     {
+      "medio": "idealista",
+      "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/25/873675-christmas-in-madrid-2026-top-events-activities-and-festive-plans",
+      "fecha": "2026-11-25",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   }
+  ],
+  "voces": [],
+  "paja": [],
+  "relaciones": [
+   {
+    "id": "R1",
+    "de": "H3",
+    "a": "H2",
+    "tipo": "amplia",
+    "porque": "Los días sin pases dentro de su temporada.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826",
+      "fecha": "",
+      "tipo": "oficial"
+     }
+    ]
+   },
+   {
+    "id": "R2",
+    "de": "H6",
+    "a": "H5",
+    "tipo": "contradice",
+    "porque": "Las fuentes no dan el mismo nombre ni el mismo precio del autobús.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "idealista",
+      "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/05/872651-christmas-lights-in-madrid-2026-switch-on-highlights-and-more",
+      "fecha": "2026-11-05",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Time Out",
+      "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+      "fecha": "",
+      "tipo": "oficial"
+     }
+    ]
+   }
+  ],
+  "hilos": [
+   {
+    "id": "L1",
+    "pregunta": "¿Por dónde pasa la Cabalgata de Reyes?",
+    "desde": "H7",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L2",
+    "pregunta": "¿Cuánto cuesta de verdad el autobús de las luces?",
+    "desde": "H6",
+    "estado": "abierto",
+    "resultado": null
+   }
+  ],
+  "piezas": [
+   {
+    "id": "Z1",
+    "nombre": "Alumbrado de Navidad",
+    "corto": "Las luces",
+    "tipo": "evento",
+    "hechos": [
+     "H1"
+    ],
+    "lugar": null,
+    "ahora": null,
+    "horario": {
+     "desde": "",
+     "hasta": "2027-01-06",
+     "no": [],
+     "horas": [
+      "18:00",
+      ""
+     ],
+     "hecho": [
+      "H1"
+     ]
+    },
+    "origen": "motor"
+   },
+   {
+    "id": "Z2",
+    "nombre": "Cortylandia",
+    "corto": "Cortylandia",
+    "tipo": "evento",
+    "hechos": [
+     "H2",
+     "H3"
+    ],
+    "lugar": {
+     "nombre": "El Corte Inglés de Preciados",
+     "lat": 40.4189,
+     "lon": -3.7055
+    },
+    "ahora": null,
+    "horario": {
+     "desde": "",
+     "hasta": "2027-01-05",
+     "no": [
+      "2026-12-25",
+      "2027-01-01"
+     ],
+     "horas": [],
+     "dice": "no hay pases de Cortylandia",
+     "hecho": [
+      "H2",
+      "H3"
+     ]
+    },
+    "origen": "motor"
+   },
+   {
+    "id": "Z3",
+    "nombre": "Mercado de Navidad de la Plaza Mayor",
+    "corto": "Mercado de la Plaza Mayor",
+    "tipo": "evento",
+    "hechos": [
+     "H4"
+    ],
+    "lugar": {
+     "nombre": "Plaza Mayor",
+     "lat": 40.4155,
+     "lon": -3.7074
+    },
+    "ahora": null,
+    "horario": {
+     "desde": "",
+     "hasta": "2026-12-31",
+     "no": [],
+     "horas": [],
+     "hecho": [
+      "H4"
+     ]
+    },
+    "origen": "motor"
+   },
+   {
+    "id": "Z4",
+    "nombre": "Autobús de las luces",
+    "corto": "Autobús de las luces",
+    "tipo": "evento",
+    "hechos": [
+     "H5",
+     "H6"
+    ],
+    "lugar": null,
+    "ahora": null,
+    "horario": {
+     "desde": "2026-11-23",
+     "hasta": "2027-01-06",
+     "no": [],
+     "horas": [
+      "18:00",
+      "22:15"
+     ],
+     "hecho": [
+      "H5"
+     ]
+    },
+    "origen": "motor"
+   },
+   {
+    "id": "Z5",
+    "nombre": "Cabalgata de Reyes",
+    "corto": "Cabalgata de Reyes",
+    "tipo": "evento",
+    "hechos": [
+     "H7"
+    ],
+    "lugar": null,
+    "ahora": null,
+    "horario": {
+     "desde": "2027-01-05",
+     "hasta": "2027-01-05",
+     "no": [],
+     "horas": [],
+     "hecho": [
+      "H7"
+     ]
+    },
+    "origen": "motor"
+   }
+  ],
+  "notas": [
+   {
+    "id": "N1",
+    "texto": "Los niños aguantan mejor por la tarde.",
+    "sobre": "",
+    "cuando": "2026-12-05T12:00:00.000Z"
+   }
+  ],
+  "obras": [
+   {
+    "id": "O1",
+    "tipo": "lamina",
+    "forma": "dias",
+    "titular": "Nuestro plan de Navidad",
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z",
+    "fondo": {
+     "tipo": "dias",
+     "desde": "2026-12-20",
+     "hasta": "2027-01-06"
+    },
+    "sitios": [
+     {
+      "id": "S1",
+      "pieza": "Z1",
+      "hecho": "",
+      "texto": "",
+      "dia": "2026-12-20",
+      "hora": "18:00",
+      "tuyo": false
+     },
+     {
+      "id": "S2",
+      "pieza": "Z3",
+      "hecho": "",
+      "texto": "",
+      "dia": "2026-12-21",
+      "hora": "mañana",
+      "tuyo": false
+     },
+     {
+      "id": "S3",
+      "pieza": "Z4",
+      "hecho": "",
+      "texto": "",
+      "dia": "2026-12-23",
+      "hora": "18:30",
+      "tuyo": false
+     },
+     {
+      "id": "S4",
+      "pieza": "",
+      "hecho": "",
+      "texto": "Cena de Nochebuena",
+      "dia": "2026-12-24",
+      "hora": "noche",
+      "tuyo": true
+     },
+     {
+      "id": "S5",
+      "pieza": "Z2",
+      "hecho": "",
+      "texto": "",
+      "dia": "2026-12-25",
+      "hora": "tarde",
+      "tuyo": false
+     },
+     {
+      "id": "S6",
+      "pieza": "",
+      "hecho": "",
+      "texto": "Merienda con los primos",
+      "dia": "2026-12-27",
+      "hora": "tarde",
+      "tuyo": true
+     },
+     {
+      "id": "S7",
+      "pieza": "",
+      "hecho": "",
+      "texto": "Patinar sobre hielo",
+      "dia": "2027-01-02",
+      "hora": "mañana",
+      "tuyo": false
+     },
+     {
+      "id": "S8",
+      "pieza": "Z5",
+      "hecho": "",
+      "texto": "",
+      "dia": "2027-01-05",
+      "hora": "tarde",
+      "tuyo": false
+     },
+     {
+      "id": "S9",
+      "pieza": "Z4",
+      "hecho": "",
+      "texto": "",
+      "dia": "2027-01-05",
+      "hora": "19:00",
+      "tuyo": false
+     }
+    ],
+    "comprobacion": null,
+    "publicada": null
+   }
+  ]
+ }
+}

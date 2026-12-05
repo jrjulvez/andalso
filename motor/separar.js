@@ -152,7 +152,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const lugar = l && limpia(l.nombre) && lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { nombre: limpia(l.nombre), lat, lon } : null;
     const v = fechaOK(d.vence);
     // lo pendiente es un día futuro y fijado: una fecha pasada no vale, y un año suelto convertido en «1 de enero» o «31 de diciembre» tampoco
-    const diaDicho = x => { const m = MESES_ES[+x.slice(5, 7) - 1], dd = +x.slice(8, 10), t = sinAcentos(enunciado + ' ' + limpia(d.pendiente)); return new RegExp('\\b' + dd + '(º|o)?\\s+de\\s+' + m).test(t) || t.includes(x) || (dd === 1 && new RegExp('primero de ' + m).test(t)); };
+    const diaDicho = x => { const m = MESES_ES[+x.slice(5, 7) - 1], dd = +x.slice(8, 10), t = sinAcentos(enunciado); return new RegExp('\\b' + dd + '(º|o)?\\s+de\\s+' + m).test(t) || t.includes(x) || (dd === 1 && new RegExp('primero de ' + m).test(t)); };
     const vence = v.length === 10 && v >= hoyISO(o.hoy) && (!/-(01-01|12-31)$/.test(v) || diaDicho(v)) ? v : '';
     let pendiente = vence ? limpia(d.pendiente).replace(/^¿|\?$/g, '').replace(/[.]$/, '') : '';
     if (pendiente && (pendiente.split(' ').length > 11 || pendiente.length > 80)) pendiente = '';

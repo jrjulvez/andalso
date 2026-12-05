@@ -22,7 +22,7 @@
     "de_que_va": "El mensaje alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 €/mes en las hipotecas variables. Lo lanza un anónimo de WhatsApp y mezcla cifras inventadas con una tendencia alcista real.",
     "estado": {
      "etiqueta": "desmentido",
-     "explicacion": "Dos cifras que no son así y Dos opiniones. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 89–103 €/mes, lo da una sola fuente."
+     "explicacion": "Dos cifras que no son así y dos opiniones. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 89–103 €/mes, lo da una sola fuente."
     },
     "afirmaciones": [
      {
@@ -328,7 +328,7 @@
     "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto en más de dos años, impulsado por la inflación energética y la expectativa de nueva subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "Dos que son así a medias, Dos que son así, Dos opiniones y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 54 %, solo lo dan fuentes menores."
+     "explicacion": "Dos que son así a medias, dos que son así, dos opiniones y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 54 %, solo lo dan fuentes menores."
     },
     "afirmaciones": [
      {

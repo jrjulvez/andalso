@@ -4,6 +4,7 @@
 //   red(tema)     → hechos y relaciones (Conexiones)
 //   causa(tema)   → cadenas causa → efecto con las relaciones «explica» y «consecuencia»
 //   mapa(tema)    → hechos con lugar, agrupados por sitio
+//   huecos(tema)  → lo que falta, con los mismos tipos y preguntas que `alPedir` de app/vistas/vistas.js (contrato § 3.8)
 // Sentido de las relaciones causales: { de, a, tipo: 'explica' } = «de» explica «a»; { de, a, tipo: 'consecuencia' } = «a» es consecuencia de «de».
 // En las dos, la flecha va de la causa (de) al efecto (a).
 // Funciona en el navegador (window.andalsoMotor.vistas) y en Node (require).
@@ -128,7 +129,8 @@
   }
 
   // ---- huecos(tema): lo que falta en el proyecto, con los mismos tipos, campos y preguntas que `alPedir` de app/vistas/vistas.js ----
-  // (contrato § 3.8). Lo usan las opciones para no depender de la pantalla. Cada acción lleva además `vista`, la que la enseña.
+  // (contrato § 3.8). Lo usan las opciones para no depender de la pantalla. Cada acción lleva además `vista`, la que la enseña
+  // ('tiempo', 'red', 'causa', 'mapa' o 'ficha'). En el mismo orden que las listas «Lo que falta aquí» de cada vista.
   // Los textos se escriben igual que en las vistas: nombre corto del hecho, fechas cortas y meses redondeados.
   const NB = ' ';
   const duro = s => String(s == null ? '' : s).replace(/(\d)\s?(%|€)/g, '$1' + NB + '$2');
@@ -181,6 +183,9 @@
     c.fuera.forEach(id => { const h = H[id]; if (h) pon('causa', { tipo: 'encaja', id, pregunta: `¿Dónde encaja «${corto(h)}» en la cadena?` }); });
     // Mapa: lo que no tiene lugar
     mapa(tema).sinLugar.forEach(id => { const h = H[id]; if (h) pon('mapa', { tipo: 'sin-lugar', id, pregunta: `¿Dónde pasó «${corto(h)}»?` }); });
+    // Lo que está en disputa: en las vistas, «Investigar desde aquí» está en la ficha de cada hecho; como hueco del
+    // proyecto solo cuenta donde las fuentes chocan. Misma pregunta que la ficha.
+    lista(tema && tema.hechos).forEach(h => { if (h && h.id && h.estado === 'en disputa') pon('ficha', { tipo: 'investigar', id: h.id, pregunta: `¿Qué más hay detrás de «${corto(h)}»?` }); });
     return out;
   }
 

@@ -6,7 +6,8 @@ name: Publicar intermediario
 on:
   push:
     branches: [main]
-    paths: ['proxy/**', '.github/workflows/worker.yml']
+    # el Worker empaqueta el motor (motor/*.js): si cambia el motor, se vuelve a publicar
+    paths: ['proxy/**', 'motor/**', '.github/workflows/worker.yml']
   workflow_dispatch:
 jobs:
   publicar:
@@ -19,6 +20,7 @@ jobs:
         run: |
           node --check proxy/worker.js
           node herramientas/pruebas/worker_local.mjs
+          node herramientas/pruebas/worker_motor.mjs
       - name: Comprobar el token
         env: { CF: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
         run: |

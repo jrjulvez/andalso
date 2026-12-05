@@ -155,7 +155,7 @@
   function tendencia(p, vivos) {
     const ser = SER(); if (!ser) return null;
     const grupos = new Map();
-    vivos.filter(h => h.cifra && typeof h.cifra.valor === 'number' && /^\d{4}/.test(h.fecha || '')).forEach(h => { const s = ser.POR_ID.get(h.serie) || ser.deHecho(h); if (!s) return; if (!grupos.has(s.id)) grupos.set(s.id, { s, hs: [] }); grupos.get(s.id).hs.push(h); });
+    vivos.filter(h => h.cifra && typeof h.cifra.valor === 'number' && /^\d{4}/.test(h.fecha || '')).forEach(h => { const s = ser.POR_ID.get(h.serie) || ser.deHecho(h); if (!s || !ser.unidadOK(s, h.cifra)) return; if (!grupos.has(s.id)) grupos.set(s.id, { s, hs: [] }); grupos.get(s.id).hs.push(h); });
     for (const { s, hs } of grupos.values()) {
       const l = hs.slice().sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.cifra.valor - b.cifra.valor));
       const a = l[0], b = l[l.length - 1];
@@ -177,7 +177,7 @@
     vivos.filter(h => h.vence && h.vence >= hoy).sort((a, b) => a.vence.localeCompare(b.vence)).slice(0, 2).forEach(h => {
       const dia = `${+h.vence.slice(8, 10)} de ${MESES[+h.vence.slice(5, 7) - 1]}`;
       let texto = sinSignos(h.pendiente), hilo = null;
-      if (!texto) { hilo = abiertos.find(l => sinAcentos(l.pregunta).includes(sinAcentos(dia)) && cercanos(p, l.pregunta, 3).includes(h.id)); texto = hilo ? sinSignos(hilo.pregunta) : ''; }
+      if (!texto) { hilo = abiertos.find(l => sinAcentos(l.pregunta).includes(sinAcentos(dia)) && [...contenido(l.pregunta)].some(w => contenido(h.enunciado + ' ' + (h.corto || '')).has(w))); texto = hilo ? sinSignos(hilo.pregunta) : ''; }
       if (!texto) return;
       // si la frase dice un día, tiene que ser el suyo
       const otro = (sinAcentos(texto).match(/\b\d{1,2} de [a-z]+/g) || []).some(d => d !== sinAcentos(dia));
@@ -203,7 +203,7 @@
     });
     if (!lista(p.obras).length && vivos.length) {
       const conLugar = vivos.filter(h => h.lugar && h.lugar.nombre), lugares = [...new Set(conLugar.map(h => h.lugar.nombre))];
-      const forma = p.forma && p.forma !== 'noticia' ? p.forma : ['fichaje', 'partido'].includes(tipo) ? 'campo' : p.modo === 'estudiar' ? 'apuntes' : ['cita', 'obra'].includes(tipo) ? 'sala' : lugares.length >= 3 && conLugar.length * 2 >= vivos.length ? 'mapa' : 'noticia';
+      const forma = p.forma && p.forma !== 'noticia' ? p.forma : ['fichaje', 'partido'].includes(tipo) ? 'campo' : p.modo === 'estudiar' ? 'apuntes' : ['cita', 'obra'].includes(tipo) ? 'sala' : !galerada && lugares.length >= 3 && conLugar.length * 2 >= vivos.length ? 'mapa' : 'noticia';
       const nombra = [(vivos.find(h => lista(h.vistas).some(v => v.corrige)) || vivos[0]).id].concat(entrada ? [entrada.id] : []);
       if (forma === 'campo') { const z = lista(p.piezas).find(x => x.tipo === 'equipo'), eq = z ? limpia(z.corto || z.nombre) : ''; pon('construir', { verbo: 'Monta', texto: `Monta tu once${eq ? ' del ' + eq : ''}`, hace: 'Un campo vacío: pones tú los jugadores y and also te dice lo que sabe de cada uno.', deja: 'obra', forma: 'campo', vista: '', gasta: 0, nombra: nombra.concat(z ? [z.id] : []), accion: { op: 'lamina', forma: 'campo' } }); }
       else if (forma === 'mapa' || forma === 'dias') pon('construir', { verbo: 'Monta', texto: forma === 'dias' ? 'Repártelo en días' : 'Monta tu mapa', hace: 'Pones tú los sitios; and also avisa si algo choca.', deja: 'obra', forma, vista: forma === 'mapa' ? 'mapa' : '', gasta: 0, nombra, accion: { op: 'lamina', forma } });
@@ -216,12 +216,14 @@
     const apunta = lista(p.entradas).map(e => limpia(e.apunta)).filter(Boolean).slice(-1)[0];
     if (apunta && entrada) pon('nota', { verbo: 'Apunta', texto: apunta, hace: 'Una nota tuya, en verde, y el diario te espera con el dato. Sin IA.', deja: 'nota', vista: '', gasta: 0, nombra: [entrada.id], accion: { op: 'nota', sobre: entrada.id } });
     // 6. seguir con lo que ya hay (gratis), dicho como lo diría una persona
-    const corregidos = vivos.filter(h => lista(h.vistas).some(x => x.corrige));
+    // lo corregido: lo que llegó y «no es así» o es «a medias»
+    const malas = new Set(lista(p.entradas).flatMap(e => lista(e.afirmaciones).concat(e.premisa ? [e.premisa] : [])).filter(a => a && ['no es así', 'a medias'].includes(a.veredicto) && a.hecho).map(a => a.hecho));
+    const corregidos = vivos.filter(h => malas.has(h.id) || lista(h.vistas).some(x => x.corrige));
     if (galerada && corregidos.length) pon('seguir', { verbo: 'Manda', texto: 'Manda la corrección', hace: 'Lo que te llegó, con las marcas del corrector y el dato bueno encima, listo para devolverlo.', deja: 'vista', vista: '', gasta: 0, nombra: [entrada.id, corregidos[0].id], accion: { op: 'compartir', entrada: entrada.id } });
     const conFecha = vivos.filter(h => /^\d{4}/.test(h.fecha || ''));
     if (p.modo === 'estudiar' && conFecha.length >= 3) pon('seguir', { verbo: 'Ordena', texto: 'Ordénalo en el tiempo', hace: 'Tiempo con tus hechos, y los huecos a la vista. Sin IA.', deja: 'vista', vista: 'tiempo', gasta: 0, nombra: conFecha.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'tiempo' } });
     const conLugar = vivos.filter(h => h.lugar && h.lugar.nombre), lugares = [...new Set(conLugar.map(h => h.lugar.nombre))];
-    if (lugares.length >= 3) pon('seguir', { verbo: 'Mira', texto: p.forma === 'dias' || tipo === 'plan' ? 'Junta lo que está cerca' : 'Míralo en el mapa', hace: p.forma === 'dias' || tipo === 'plan' ? 'Agrupa lo que se puede hacer andando en una tarde. Sin IA: son distancias.' : 'El Mapa con los sitios que ya tienes.', deja: 'vista', vista: 'mapa', gasta: 0, nombra: conLugar.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'mapa' } });
+    if (lugares.length >= 3 && !galerada) pon('seguir', { verbo: 'Mira', texto: p.forma === 'dias' || tipo === 'plan' ? 'Junta lo que está cerca' : 'Míralo en el mapa', hace: p.forma === 'dias' || tipo === 'plan' ? 'Agrupa lo que se puede hacer andando en una tarde. Sin IA: son distancias.' : 'El Mapa con los sitios que ya tienes.', deja: 'vista', vista: 'mapa', gasta: 0, nombra: conLugar.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'mapa' } });
     const voces = lista(p.voces).filter(x => x.quien && !/sin firma|anonim|autor del mensaje|el mensaje|el texto/i.test(x.quien));
     if (voces.length >= 2) pon('seguir', { verbo: 'Mira', texto: 'Quién dice qué', hace: 'Las voces con nombre, apartadas de los hechos.', deja: 'vista', vista: 'red', gasta: 0, nombra: voces.slice(0, 2).map(x => x.id).concat(vivos.slice(0, 1).map(h => h.id)), accion: { op: 'vista', vista: 'red', voces: voces.map(x => x.id) } });
     // 7. las preguntas para seguir: las escribe la IA; el código tira las de fuera, las de etiqueta, las políticas y las mal formadas

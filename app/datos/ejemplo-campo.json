@@ -1,0 +1,637 @@
+{
+ "nota": "DATOS DE DESARROLLO, núcleo 2. El recorrido del fichaje de 05-PRODUCTO § 2.3, con sus fuentes (comprobadas por el equipo a 05-12-2026); el estado de cada hecho lo da el motor por sus fuentes. El once lo pone la persona: Nico Paz de mediapunta (el motor avisa de que hoy juega en el Como); «Carvajal», escrito a mano, sin ningún hecho en el proyecto, queda «sin comprobar»; «Un nueve que fichar» es suyo, en verde. Ningún dato de otros jugadores: lo que no está en 05-PRODUCTO no se pone. Generado con herramientas/laminas/ejemplos.mjs.",
+ "tema": {
+  "id": "ejemplo-campo",
+  "nucleo": 2,
+  "ejemplo": true,
+  "titulo": "Nico Paz y tu once del Madrid",
+  "modo": "informarme",
+  "para": "",
+  "cerrado": false,
+  "forma": "campo",
+  "creado": "2026-12-05T12:00:00.000Z",
+  "actualizado": "2026-12-05T12:00:00.000Z",
+  "mod": 1796472000000,
+  "n": 6,
+  "entradas": [
+   {
+    "id": "E1",
+    "cuando": "2026-12-05T12:00:00.000Z",
+    "de": "escrito",
+    "url": "",
+    "titulo": "",
+    "medio": "",
+    "tipo": "fichaje",
+    "puerta": "separar",
+    "original": "Nico Paz vuelve al Madrid el verano que viene",
+    "lectura": "",
+    "de_que_va": "Lo que se oye de la vuelta de Nico Paz al Real Madrid.",
+    "estado": {
+     "etiqueta": "a medias",
+     "explicacion": "Una que es así a medias. El Madrid conserva una opción de recompra para la 2027-2028; que vaya a usarla no lo dice nadie con fuente."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Nico Paz vuelve al Madrid el verano que viene",
+      "pos": [
+       0,
+       45
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "a medias",
+      "porque": "El Madrid conserva una opción de recompra para la 2027-2028 (comunicado del 29-06-2026); que vaya a usarla no lo dice nadie con fuente.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026",
+        "fecha": "2026-06-29",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "H1",
+      "nota": ""
+     }
+    ],
+    "premisa": null,
+    "huella": "t:1fxxuy0",
+    "coste": null
+   }
+  ],
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El Real Madrid anunció el 29 de junio de 2026 que, a petición del jugador, Nico Paz seguirá en el Como la temporada 2026-2027, y que el club conserva una opción unilateral de recompra para la 2027-2028.",
+    "corto": "Opción de recompra",
+    "cifra": null,
+    "fecha": "2026-06-29",
+    "lugar": null,
+    "estado": "confirmado",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:iuoequ",
+    "piezas": [
+     "Z1",
+     "Z2",
+     "Z3"
+    ],
+    "fuentes": [
+     {
+      "medio": "Real Madrid",
+      "url": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026",
+      "fecha": "2026-06-29",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Goal",
+      "url": "https://www.goal.com/en-us/lists/como-confirm-nico-paz-stay-real-madrid-retain-buy-back-option-argentina/blt4057d1531a96dc57",
+      "fecha": "",
+      "tipo": "otra"
+     },
+     {
+      "medio": "esdiario",
+      "url": "https://www.esdiario.com/deportes/260629/191907/real-madrid-confirma-venta-nico-paz-peticion-propio-jugador.html",
+      "fecha": "2026-06-29",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H2",
+    "enunciado": "El Real Madrid vendió a Nico Paz al Como y se guardó la vuelta con una cláusula de recompra: no está cedido.",
+    "corto": "Vendido, no cedido",
+    "cifra": null,
+    "fecha": "2026-06",
+    "lugar": null,
+    "estado": "una fuente",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:1yj7wot",
+    "piezas": [
+     "Z1",
+     "Z2",
+     "Z3"
+    ],
+    "fuentes": [
+     {
+      "medio": "El Español",
+      "url": "https://www.elespanol.com/deportes/futbol/20260626/real-madrid-vende-nico-paz-millones-asegura-clausula-recompra/1003744301438_0.html",
+      "fecha": "2026-06-26",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "esdiario",
+      "url": "https://www.esdiario.com/deportes/260629/191907/real-madrid-confirma-venta-nico-paz-peticion-propio-jugador.html",
+      "fecha": "2026-06-29",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H3",
+    "enunciado": "El Como pagó 60 millones de euros por el 50 % de Nico Paz que aún tenía el Real Madrid.",
+    "corto": "Lo que pagó el Como",
+    "cifra": {
+     "valor": 60,
+     "unidad": "millones de €"
+    },
+    "fecha": "",
+    "lugar": null,
+    "estado": "fuentes menores",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:j4k0ci",
+    "piezas": [
+     "Z1",
+     "Z3"
+    ],
+    "fuentes": [
+     {
+      "medio": "Bloomberg Línea",
+      "url": "https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H4",
+    "enunciado": "El precio de la recompra de Nico Paz rondaría los 80 millones de euros, según varios medios, sin confirmación del club.",
+    "corto": "Precio de la recompra",
+    "cifra": {
+     "valor": 80,
+     "unidad": "millones de €"
+    },
+    "fecha": "2026-11-20",
+    "lugar": null,
+    "estado": "fuentes menores",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "c:80millonesde€@2026-11",
+    "piezas": [
+     "Z1"
+    ],
+    "fuentes": [
+     {
+      "medio": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20",
+      "fecha": "2026-11-20",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H5",
+    "enunciado": "La opción de recompra de Nico Paz se podría activar del 1 al 15 de julio de 2027.",
+    "corto": "La ventana de julio",
+    "cifra": null,
+    "fecha": "2027-07",
+    "lugar": null,
+    "estado": "fuentes menores",
+    "vence": "2027-07-01",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:11od4ii",
+    "piezas": [
+     "Z1",
+     "Z2"
+    ],
+    "fuentes": [
+     {
+      "medio": "Bloomberg Línea",
+      "url": "https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   },
+   {
+    "id": "H6",
+    "enunciado": "El Real Madrid ejecutó la cláusula de compra de Nico Paz y el jugador volverá al club después del Mundial de 2026.",
+    "corto": "Cláusula ejecutada, según Ámbito",
+    "cifra": null,
+    "fecha": "",
+    "lugar": null,
+    "estado": "en disputa",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-05T12:00:00.000Z",
+    "verificada": null,
+    "huella": "p:1ve7fdw",
+    "piezas": [
+     "Z1",
+     "Z2"
+    ],
+    "fuentes": [
+     {
+      "medio": "Ámbito",
+      "url": "https://www.ambito.com/deportes/real-madrid-ejecuta-la-clausula-compra-nico-paz-y-volvera-al-club-luego-del-mundial-2026-n6271011",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "E1",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "desgranar",
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z"
+   }
+  ],
+  "voces": [
+   {
+    "id": "V1",
+    "quien": "Real Madrid (comunicado oficial)",
+    "dice": "Nico Paz seguirá en el Como la temporada 2026-2027, a petición del jugador; el club conserva una opción de recompra para la 2027-2028.",
+    "sobre": "H1",
+    "entrada": "E1",
+    "fuente": {
+     "medio": "Real Madrid",
+     "url": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026",
+     "fecha": "2026-06-29",
+     "tipo": "oficial"
+    }
+   },
+   {
+    "id": "V2",
+    "quien": "Ámbito",
+    "dice": "El Real Madrid ejecuta la cláusula de compra de Nico Paz y volverá al club luego del Mundial 2026.",
+    "sobre": "H6",
+    "entrada": "E1",
+    "fuente": {
+     "medio": "Ámbito",
+     "url": "https://www.ambito.com/deportes/real-madrid-ejecuta-la-clausula-compra-nico-paz-y-volvera-al-club-luego-del-mundial-2026-n6271011",
+     "fecha": "",
+     "tipo": "oficial"
+    }
+   }
+  ],
+  "paja": [],
+  "relaciones": [
+   {
+    "id": "R1",
+    "de": "H1",
+    "a": "H6",
+    "tipo": "contradice",
+    "porque": "El comunicado del club habla de una opción de recompra, no de una compra ya hecha.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "Real Madrid",
+      "url": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-nico-paz-29-06-2026",
+      "fecha": "2026-06-29",
+      "tipo": "oficial"
+     }
+    ]
+   },
+   {
+    "id": "R2",
+    "de": "H2",
+    "a": "H1",
+    "tipo": "explica",
+    "porque": "Al venderlo, el club se guardó la vuelta: de ahí la opción de recompra.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "El Español",
+      "url": "https://www.elespanol.com/deportes/futbol/20260626/real-madrid-vende-nico-paz-millones-asegura-clausula-recompra/1003744301438_0.html",
+      "fecha": "2026-06-26",
+      "tipo": "oficial"
+     }
+    ]
+   },
+   {
+    "id": "R3",
+    "de": "H5",
+    "a": "H1",
+    "tipo": "amplia",
+    "porque": "La ventana de julio es cuándo se podría usar la opción.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "Bloomberg Línea",
+      "url": "https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/",
+      "fecha": "",
+      "tipo": "oficial"
+     }
+    ]
+   },
+   {
+    "id": "R4",
+    "de": "H3",
+    "a": "H2",
+    "tipo": "amplia",
+    "porque": "Lo que pagó el Como en la venta.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "Bloomberg Línea",
+      "url": "https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/",
+      "fecha": "",
+      "tipo": "oficial"
+     }
+    ]
+   },
+   {
+    "id": "R5",
+    "de": "H4",
+    "a": "H1",
+    "tipo": "amplia",
+    "porque": "Lo que costaría usar la opción.",
+    "sostiene": "fuente",
+    "fuentes": [
+     {
+      "medio": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/how-much-would-it-cost-real-madrid-to-bring-nico-paz-back-2026-11-20",
+      "fecha": "2026-11-20",
+      "tipo": "oficial"
+     }
+    ]
+   }
+  ],
+  "hilos": [
+   {
+    "id": "L1",
+    "pregunta": "¿Cuánto costaría de verdad la recompra de Nico Paz?",
+    "desde": "H4",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L2",
+    "pregunta": "¿En qué puesto jugaría Nico Paz en el Madrid?",
+    "desde": "H1",
+    "estado": "abierto",
+    "resultado": null
+   }
+  ],
+  "piezas": [
+   {
+    "id": "Z1",
+    "nombre": "Nico Paz",
+    "corto": "Nico Paz",
+    "tipo": "persona publica",
+    "hechos": [
+     "H1",
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H6"
+    ],
+    "lugar": null,
+    "ahora": {
+     "en": "Como",
+     "desde": "",
+     "hecho": "H1"
+    },
+    "horario": null,
+    "origen": "motor"
+   },
+   {
+    "id": "Z2",
+    "nombre": "Real Madrid",
+    "corto": "Real Madrid",
+    "tipo": "equipo",
+    "hechos": [
+     "H1",
+     "H2",
+     "H5"
+    ],
+    "lugar": null,
+    "ahora": null,
+    "horario": null,
+    "origen": "motor"
+   },
+   {
+    "id": "Z3",
+    "nombre": "Como",
+    "corto": "Como",
+    "tipo": "equipo",
+    "hechos": [
+     "H1",
+     "H3"
+    ],
+    "lugar": null,
+    "ahora": null,
+    "horario": null,
+    "origen": "motor"
+   }
+  ],
+  "notas": [
+   {
+    "id": "N1",
+    "texto": "Le veo de mediapunta, detrás del nueve.",
+    "sobre": "Z1",
+    "cuando": "2026-12-05T12:00:00.000Z"
+   }
+  ],
+  "obras": [
+   {
+    "id": "O1",
+    "tipo": "lamina",
+    "forma": "campo",
+    "titular": "Mi once del Madrid 2027-2028",
+    "creado": "2026-12-05T12:00:00.000Z",
+    "actualizado": "2026-12-05T12:00:00.000Z",
+    "fondo": {
+     "tipo": "campo",
+     "equipo": "Real Madrid",
+     "temporada": "2027-2028",
+     "dibujo": "4-2-3-1"
+    },
+    "sitios": [
+     {
+      "id": "S1",
+      "puesto": "POR",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 50,
+      "y": 91,
+      "tuyo": false
+     },
+     {
+      "id": "S2",
+      "puesto": "LD",
+      "pieza": "",
+      "hecho": "",
+      "texto": "Carvajal",
+      "x": 85,
+      "y": 71,
+      "tuyo": false
+     },
+     {
+      "id": "S3",
+      "puesto": "DFC",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 62,
+      "y": 77,
+      "tuyo": false
+     },
+     {
+      "id": "S4",
+      "puesto": "DFC",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 38,
+      "y": 77,
+      "tuyo": false
+     },
+     {
+      "id": "S5",
+      "puesto": "LI",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 15,
+      "y": 71,
+      "tuyo": false
+     },
+     {
+      "id": "S6",
+      "puesto": "MC",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 62,
+      "y": 57,
+      "tuyo": false
+     },
+     {
+      "id": "S7",
+      "puesto": "MC",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 38,
+      "y": 57,
+      "tuyo": false
+     },
+     {
+      "id": "S8",
+      "puesto": "ED",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 83,
+      "y": 36,
+      "tuyo": false
+     },
+     {
+      "id": "S9",
+      "puesto": "MP",
+      "pieza": "Z1",
+      "hecho": "",
+      "texto": "",
+      "x": 50,
+      "y": 38,
+      "tuyo": false
+     },
+     {
+      "id": "S10",
+      "puesto": "EI",
+      "pieza": "",
+      "hecho": "",
+      "texto": "",
+      "x": 17,
+      "y": 36,
+      "tuyo": false
+     },
+     {
+      "id": "S11",
+      "puesto": "DC",
+      "pieza": "",
+      "hecho": "",
+      "texto": "Un nueve que fichar",
+      "x": 50,
+      "y": 17,
+      "tuyo": true
+     }
+    ],
+    "comprobacion": null,
+    "publicada": null
+   }
+  ]
+ }
+}

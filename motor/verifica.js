@@ -1,7 +1,8 @@
 // and also · MOTOR · verifica: una cifra solo se da por confirmada si se ve en su fuente (contrato § 2.2, añadido del 05-12)
 // Después de separar, desgranar o investigar, cada hecho con cifra que vaya a salir como confirmado, y siempre el dato bueno
 // de una galerada, se comprueba: se leen con o.lee(url) hasta dos de las fuentes que cita (primero las del organismo de su serie,
-// luego las oficiales y las de referencia) y, si es de una serie fija (motor/series.js), también la página oficial de esa serie.
+// luego las oficiales y las de referencia). Si es de una serie fija (motor/series.js), solo cuenta su organismo: las fuentes de su web
+// y la página oficial de la serie; lo que repite un comparador no verifica nada.
 //   - la cifra aparece (3,314 = 3.314; vale el redondeo de componer: 3,31 de un 3,314) → verificada: true
 //   - se leyó algo y no aparece → verificada: false, y el hecho no puede estar confirmado: baja a «una fuente» o a «fuentes menores»
 //   - no se pudo leer nada (o no hay o.lee) → verificada: null, y el estado no cambia; la nota dice que está por comprobar
@@ -79,8 +80,10 @@
     const s = S(), serie = SER() ? SER().deHecho(h) : null;
     const rango = f => (serie && deDominio(f.url, serie.dominios) ? 0 : f.tipo === 'oficial' ? 1 : f.tipo === 'referencia' ? 2 : 3);
     const citadas = lista(h.fuentes).filter(f => f && f.url).map(f => Object.assign({ tipo: s.tipoFuente(f.url, h.enunciado) }, f)).sort((a, b) => rango(a) - rango(b)).slice(0, 2).map(f => f.url);
-    const urls = citadas.slice();
-    if (serie && serie.lee && !citadas.some(u => deDominio(u, serie.dominios))) urls.push(serie.pagina);
+    let urls = citadas.slice();
+    // un indicador oficial se verifica en su organismo: las fuentes que cita de su web y su página oficial.
+    // Un comparador que repite la cifra no la verifica (el 3,347 % de la primera vuelta solo lo daba uno, provisional).
+    if (serie) { urls = lista(h.fuentes).filter(f => f && f.url && deDominio(f.url, serie.dominios)).slice(0, 2).map(f => f.url); if (serie.lee && !urls.includes(serie.pagina)) urls.push(serie.pagina); }
     let leidas = 0, en = '';
     for (const u of urls) {
       const t = await leeTexto(u, o);

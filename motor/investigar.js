@@ -98,6 +98,9 @@ Responde SOLO con JSON válido entre <json> y </json>.`; };
       if (d.cambia && !reciente(Object.assign({}, d, { fuentes }))) return descartados.push({ enunciado: d.enunciado, por: 'es de lo que cambia y no trae fuente reciente' });
       grano.push(Object.assign(d, { id: 'n' + (i + 1), fuentes, piezas: lista(x.piezas).map(limpia).filter(Boolean), de: [], corrige: '', also: false, origen: 'investigar', comprobado: new Date().toISOString(), estado: S.estadoFuentes(fuentes, d.enunciado) }));
     });
+    // cada cifra nueva que saldría confirmada se comprueba en su fuente (contrato § 2.2), con la serie oficial si la tiene
+    const VER = nodo ? require('./verifica.js') : M().verifica;
+    if (VER && grano.length) await VER.verificaHechos(grano, o);
     const sep = { tipo: 'investigar', puerta: 'investigar', original: pregunta, afirmaciones: [], grano, dicho: lista(j.voces).filter(v => v && limpia(v.quien) && limpia(v.dice)).slice(0, 4).map(v => ({ texto: limpia(v.dice), quien: limpia(v.quien), fuente: (v.fuente && S.fuentesOK([v.fuente])[0]) || null })), paja: [], hilos: lista(j.hilos).map(limpia).filter(q => q && q.length <= 120).slice(0, 3), piezas: [], entrada: { id: '' } };
     fijaHilo(null);
     const inc = await X.incorporaEnProyecto(p, sep, { llama, hilo: hilo.id, desde, origen: 'investigar' });

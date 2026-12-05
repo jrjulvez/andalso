@@ -84,9 +84,18 @@
     if (!h) return null;
     const t = [h.enunciado, h.corto].filter(Boolean).join(' ');
     const pide = POR_ID.get(plano(h.serie).replace(/\s+/g, '-'));
-    if (pide && (encaja(pide, t) || (pide.id === 'ipc' && encaja(POR_ID.get('ipc-adelantado'), t)))) return pide;
-    const l = de(t);
+    if (pide && unidadOK(pide, h.cifra) && (encaja(pide, t) || (pide.id === 'ipc' && encaja(POR_ID.get('ipc-adelantado'), t)))) return pide;
+    // sin etiqueta de la IA: la cifra tiene que ser de la serie (su unidad) y estar cerca de su nombre («el euríbor… en el 3,314 %»),
+    // no otro dato que lo nombra de lejos («el 62,5 % de las hipotecas nuevas… referenciadas al euríbor»)
+    const l = de(t).filter(s => unidadOK(s, h.cifra) && (!h.cifra || cerca(s, h.enunciado, h.cifra)));
     return l.length === 1 || (l.length && h.cifra) ? l[0] : null;
+  }
+  const unidadOK = (s, c) => !c || !c.unidad || plano(c.unidad).replace(/\s+/g, '').replace(/porciento/, '%') === plano(s.unidad).replace(/\s+/g, '') || (s.unidad !== '%' && !/%|por ciento/.test(plano(c.unidad)));
+  // la cifra (en cualquiera de sus formas) está a menos de 60 letras del nombre de la serie
+  function cerca(s, enunciado, c) {
+    const t = String(enunciado || ''), m = s.palabras.exec(t); if (!m) return true;
+    const v = String(c.valor), formas = [v, v.replace('.', ','), Number(c.valor).toLocaleString('es-ES')];
+    return formas.some(f => { let i = t.indexOf(f); while (i >= 0) { if (Math.abs(i - m.index) <= 60) return true; i = t.indexOf(f, i + 1); } return false; });
   }
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const TRIM = ['primer', 'segundo', 'tercer', 'cuarto'];
@@ -105,6 +114,6 @@
 ${SERIES.map(s => `- ${s.id}: ${s.nombre}, ${s.definicion}. Organismo: ${s.organismo} (${s.dominios[0]}). Sale ${s.sale}.`).join('\n')}
 `;
   }
-  const api = { SERIES, POR_ID, de, deHecho, periodoDe, instrucciones };
+  const api = { SERIES, POR_ID, de, deHecho, periodoDe, instrucciones, unidadOK };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).series = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -67,7 +67,9 @@ for (const e of t.entradas) {
 // la nota de cada entrada (la que va arriba de la galerada), escrita a partir del estado de los hechos
 for (const e of t.entradas) {
   const n = E.nota(t, e.id);
-  if (n.texto) e.estado = Object.assign({}, e.estado || {}, { explicacion: n.texto });
+  // (la mayúscula de en medio de la frase es un error de empezar.nota, avisado al motor: aquí se corrige al guardar)
+  const texto = n.texto.replace(/(, | y )(Dos|Tres|Cuatro|Cinco|Seis|Una|Un)\b/g, (m, a, b) => a + b.toLowerCase());
+  if (texto) e.estado = Object.assign({}, e.estado || {}, { explicacion: texto });
   e.huella = e.huella || S.huellaEntrada({ texto: e.original || '', url: e.url || '' });
 }
 t.actualizado = '2026-12-05T15:00:00.000Z';

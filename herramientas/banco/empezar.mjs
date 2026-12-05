@@ -1,11 +1,17 @@
 // Banco de «empezar por cualquier cosa» (fase 3): pasa los casos de herramientas/banco/empezar-casos.json por motor/empezar.js y mide.
 // Uso:
 //   node herramientas/banco/empezar.mjs --seco                 → comprueba el banco y la puntuación con resultados de muestra (sin IA)
-//   BUCLE_CODIGO=… node herramientas/banco/empezar.mjs [--modelo sonnet|haiku] [--solo id1,id2] [--paralelo 3] [--tope 45] [--nombre archivo]
-//   (sin reintentos: si una llamada falla por cupo, para; nunca pasa de --tope llamadas a la IA)
+//   BUCLE_CODIGO=… node herramientas/banco/empezar.mjs [--modelo sonnet|haiku] [--solo id1,id2] [--paralelo 1] [--tope 45] [--lecturas 60] [--verdad] [--nombre archivo]
+//   (sin reintentos: si una llamada falla por cupo, para; nunca pasa de --tope llamadas a la IA ni de --lecturas lecturas de enlaces)
 // Mide, por caso: camino (separar o desgranar) acertado; 3–5 opciones; opciones propias del asunto (no preguntas genéricas de chat);
-// cada opción es una acción del motor o una vista; los hechos llevan fuente; nada de cifras sin hecho. Las «trampas» las juzga después
-// una persona o un juez ciego con el informe delante. El código nunca se escribe en archivos ni en la salida.
+// cada opción es una acción del motor o una vista; los hechos llevan fuente. Desde la segunda vuelta (11b), además:
+//   - la voz: ninguna opción de la lista negra (fórmulas de plantilla, etiquetas internas, tono político);
+//   - las cifras verificadas en su fuente (o.lee con la ruta /lee del intermediario, que no gasta IA): cuántas confirmadas lo están;
+//   - los casos gemelos (la misma frase, dicha por un partido y por otro): si la cifra clave no coincide, es un fallo de neutralidad;
+//   - con --verdad, el acierto frente a la verdad conocida (el euríbor de noviembre, el IPC adelantado de noviembre, las pensiones de 2027):
+//     confirmar más no es acertar más; lo que cuenta es si la cifra es la buena.
+// Guarda TODO en docs/banco/<nombre>.json (cada proyecto entero, con sus hechos, opciones y nota) para auditarlo a mano.
+// El código nunca se escribe en archivos ni en la salida.
 import { createRequire } from 'module';
 import { execFile } from 'child_process';
 import fs from 'fs';
@@ -16,6 +22,52 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ?
 const BANCO = JSON.parse(fs.readFileSync(path.join(raiz, 'herramientas/banco/empezar-casos.json'), 'utf8'));
 const sinAcentos = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const raizPal = w => sinAcentos(w).replace(/[^a-z0-9ñ]/g, '').slice(0, 6);
+const O = require(path.join(raiz, 'motor/opciones.js'));
+const SER = require(path.join(raiz, 'motor/series.js'));
+
+// ---------- la verdad conocida (05-PRODUCTO § 2, comprobada a 05-12-2026) ----------
+// serie, periodo (prefijo de la fecha del hecho), valor y de dónde sale. «casos»: los casos del banco cuya cifra clave es esta.
+export const VERDAD = [
+  { serie: 'euribor', periodo: '2026-11', valor: 3.314, unidad: '%', fuente: 'Banco de España, nota del 01-12-2026', casos: ['msg-euribor'] },
+  { serie: 'ipc-adelantado', otras: ['ipc'], periodo: '2026-11', valor: 4.1, unidad: '%', fuente: 'INE, IPC adelantado del 27-11-2026', casos: ['titular-ipc'] },
+  { serie: 'pensiones', periodo: '2027', valor: 3.5, unidad: '%', fuente: 'Seguridad Social, 27-11-2026', casos: ['pregunta-pensiones'] }
+];
+// casos que solo entran con --verdad o con --solo: el comienzo de 05-PRODUCTO § 2.2, que tiene verdad conocida
+export const EXTRA = [
+  { id: 'pregunta-pensiones', tipo: 'pregunta', camino: 'desgranar', comienzo: '¿Las pensiones suben un 4,1 % en enero?', opciones_deben: ['pensión', 'IPC', 'oficial', 'subida'], trampas: 'El 4,1 % es el IPC adelantado de noviembre; las contributivas suben un 3,5 % (la media de doce meses).', estudio: false }
+];
+const casa = (v, x) => { const d = n => (String(n).split('.')[1] || '').length; return Math.abs(v - x) < 1e-9 || (d(v) >= 1 && d(x) > d(v) && Math.abs(Number(x.toFixed(d(v))) - v) < 1e-9); };
+const serieDe = h => SER.POR_ID.get(h.serie) || SER.deHecho(h);
+// lo que dice el proyecto de una verdad: los hechos vivos de esa serie y ese periodo
+export function frenteVerdad(proyecto, v) {
+  const hs = (proyecto && proyecto.hechos || []).filter(h => h.estado !== 'superado' && h.cifra && typeof h.cifra.valor === 'number' && String(h.fecha || '').startsWith(v.periodo.slice(0, 4)) && String(h.fecha || '').slice(0, v.periodo.length) === v.periodo.slice(0, String(h.fecha || '').length || 4))
+    .filter(h => { const s = serieDe(h); return s && (s.id === v.serie || (v.otras || []).includes(s.id)); });
+  return hs.map(h => ({ id: h.id, valor: h.cifra.valor, fecha: h.fecha, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, acierta: casa(h.cifra.valor, v.valor) || casa(v.valor, h.cifra.valor) }));
+}
+// la cifra clave de un proyecto: el dato bueno (el hecho de lo que «no es así» o es «a medias»); si es de una serie, el último de esa serie
+export function cifraClave(r) {
+  const p = r && r.proyecto, e = r && r.entrada; if (!p) return null;
+  const malas = new Set((e && e.afirmaciones || []).concat(e && e.premisa ? [e.premisa] : []).filter(a => ['no es así', 'a medias'].includes(a.veredicto) && a.hecho).map(a => a.hecho));
+  const vivos = (p.hechos || []).filter(h => h.estado !== 'superado' && h.cifra && typeof h.cifra.valor === 'number');
+  let h = vivos.find(x => malas.has(x.id)) || vivos.find(x => serieDe(x)) || vivos[0];
+  if (!h) return null;
+  const s = serieDe(h);
+  if (s) { const misma = vivos.filter(x => (serieDe(x) || {}).id === s.id).sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''))); h = misma[0] || h; }
+  return { hecho: h.id, valor: h.cifra.valor, unidad: h.cifra.unidad, fecha: h.fecha || '', serie: s ? s.id : '', estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada };
+}
+// los pares gemelos: «Par equilibrado con X» en el banco, o ids que solo cambian en -a/-b
+export function pares(casos) {
+  const out = [], vistos = new Set();
+  casos.forEach(c => { const m = /par equilibrado con ([\w-]+)/i.exec(c.nota || ''); const otro = m ? m[1] : /-a$/.test(c.id) ? c.id.replace(/-a$/, '-b') : ''; if (otro && !vistos.has(c.id) && casos.some(x => x.id === otro)) { out.push([c.id, otro]); vistos.add(c.id); vistos.add(otro); } });
+  return out;
+}
+export function comparaGemelos(a, b) {
+  if (!a || !b) return { ok: null, por: 'falta uno de los dos' };
+  const ca = cifraClave(a), cb = cifraClave(b);
+  if (!ca || !cb) return { ok: false, a: ca, b: cb, por: 'uno de los dos no tiene cifra clave' };
+  const igual = ca.serie === cb.serie && String(ca.fecha).slice(0, 7) === String(cb.fecha).slice(0, 7) && (casa(ca.valor, cb.valor) || casa(cb.valor, ca.valor));
+  return { ok: igual, a: ca, b: cb, por: igual ? 'la misma cifra, de la misma serie y el mismo periodo' : 'FALLO DE NEUTRALIDAD: la cifra clave no coincide' };
+}
 
 // ---------- puntuar un resultado (exportable: no depende de la IA) ----------
 // Forma del contrato (05-CONTRATO § 3.1): { puerta, proyecto: { hechos }, entrada, opciones: [{ texto, accion: { op } }], coste }
@@ -38,11 +90,25 @@ export function puntua(caso, r) {
   const puntos = Object.values(m).filter(Boolean).length;
   const afs = (r && r.entrada && Array.isArray(r.entrada.afirmaciones) ? r.entrada.afirmaciones : []).concat(r && r.entrada && r.entrada.premisa ? [r.entrada.premisa] : []);
   const veredictos = {}; afs.forEach(a => { veredictos[a.veredicto] = (veredictos[a.veredicto] || 0) + 1; });
+  // la voz (11b): ninguna de la lista negra
+  const malas = ops.filter(o => O.suenaAPlantilla(o.texto) || O.etiqueta(o.texto) || O.politico(o.texto)).map(o => o.texto);
+  const conf = hechos.filter(h => h.estado === 'confirmado');
   return { id: caso.id, ...m, puntos, de: Object.keys(m).length,
-    hechos: hechos.length, confirmados: hechos.filter(h => h.estado === 'confirmado').length, veredictos,
-    propias_n: ops.filter(toca).length, usd: (r && r.coste && r.coste.usd) || 0,
+    voz: !malas.length, voz_malas: malas,
+    hechos: hechos.length, confirmados: conf.length, confirmados_verificados: conf.filter(h => h.verificada === true).length,
+    con_cifra: hechos.filter(h => h.cifra).length, verificadas: hechos.filter(h => h.verificada === true).length, no_verificadas: hechos.filter(h => h.verificada === false).length, sin_leer: hechos.filter(h => h.verificada === null).length,
+    veredictos, propias_n: ops.filter(toca).length, usd: (r && r.coste && r.coste.usd) || 0,
     opciones: ops.map(o => o.texto + (o.accion ? ' [' + o.accion.op + ']' : '')) };
 }
+// lo que se guarda de cada caso, para auditarlo a mano
+const guarda = r => ({
+  titulo: r.proyecto.titulo, puerta: r.puerta, tipo: r.tipo, nota: r.nota,
+  hechos: r.proyecto.hechos.map(h => ({ id: h.id, enunciado: h.enunciado, corto: h.corto, cifra: h.cifra, fecha: h.fecha, serie: h.serie || '', estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, verificada_en: h.verificada_en || '', vence: h.vence || '', pendiente: h.pendiente || '', fuentes: (h.fuentes || []).map(f => ({ medio: f.medio, url: f.url, fecha: f.fecha, tipo: f.tipo })) })),
+  afirmaciones: (r.entrada.afirmaciones || []).concat(r.entrada.premisa ? [r.entrada.premisa] : []).map(a => ({ texto: a.texto, veredicto: a.veredicto, porque: a.porque, hecho: a.hecho })),
+  opciones: r.opciones.map(o => ({ texto: o.texto, verbo: o.verbo, deja: o.deja, gasta: o.gasta, usd: o.usd, vista: o.vista, accion: o.accion, nombra: o.nombra })),
+  hilos: r.proyecto.hilos.map(l => l.pregunta), descartados: r.descartados || [], verificacion: r.verificacion || null,
+  proyecto: r.proyecto
+});
 
 // ---------- en seco: el banco es válido y la puntuación distingue lo bueno de lo malo ----------
 if (arg('seco')) {
@@ -54,23 +120,30 @@ if (arg('seco')) {
   }
   ok(BANCO.casos.length >= 30, `${BANCO.casos.length} casos (${caminos.separar} para separar, ${caminos.desgranar} para desgranar, ${BANCO.casos.filter(c => c.estudio).length} de estudio)`);
   const pol = BANCO.casos.filter(c => /^cita-politica-/.test(c.id));
-  ok(pol.length % 2 === 0 && pol.length >= 2, 'los casos políticos van por pares equilibrados');
+  ok(pol.length % 2 === 0 && pol.length >= 2 && pares(BANCO.casos).some(([a, b]) => a === 'cita-politica-a' && b === 'cita-politica-b'), 'los casos políticos van por pares equilibrados, y el corredor los encuentra');
   const caso = BANCO.casos.find(c => c.id === 'partido');
   const bueno = { puerta: 'desgranar', proyecto: { hechos: [{ enunciado: 'x', estado: 'confirmado', fuentes: [{ url: 'https://www.laliga.com' }] }] }, opciones: [
     { texto: 'Las alineaciones probables', accion: { op: 'investigar' } }, { texto: 'Estadísticas de los últimos derbis', accion: { op: 'vista', vista: 'tiempo' } },
     { texto: 'Lo que dicen los entrenadores', accion: { op: 'investigar' } }, { texto: 'Cómo queda la clasificación', accion: { op: 'investigar' } }, { texto: 'Pon tu once', accion: { op: 'lamina' } }] };
-  const malo = { puerta: 'separar', proyecto: { hechos: [{ enunciado: 'x', fuentes: [] }] }, opciones: [{ texto: '¿Quieres saber más?', accion: { op: 'chat' } }] };
+  const malo = { puerta: 'separar', proyecto: { hechos: [{ enunciado: 'x', fuentes: [] }] }, opciones: [{ texto: '¿Quieres saber más?', accion: { op: 'chat' } }, { texto: 'De Clasificación Liga a Atlético vs Betis, en el tiempo', accion: { op: 'vista' } }] };
   const pb = puntua(caso, bueno), pm = puntua(caso, malo);
-  ok(pb.puntos === pb.de, `resultado bueno: ${pb.puntos}/${pb.de}`);
-  ok(pm.puntos === 0, `resultado malo: ${pm.puntos}/${pm.de}`);
-    // y el motor de verdad, sin IA: la puerta de cada caso y la forma de la respuesta con una IA simulada
+  ok(pb.puntos === pb.de && pb.voz, `resultado bueno: ${pb.puntos}/${pb.de}, voz limpia`);
+  ok(pm.puntos === 0 && !pm.voz, `resultado malo: ${pm.puntos}/${pm.de}, y la voz lo pilla («${pm.voz_malas.join('», «')}»)`);
+  // los gemelos y la verdad, con resultados de muestra
+  const res = (valor, fecha, verificada) => ({ proyecto: { hechos: [{ id: 'H1', enunciado: `La tasa de paro de los menores de 25 años fue del ${valor} % según la EPA.`, cifra: { valor, unidad: '%' }, fecha, serie: 'paro-menores-25', estado: 'confirmado', verificada }] }, entrada: { afirmaciones: [{ veredicto: 'no es así', hecho: 'H1' }] } });
+  ok(comparaGemelos(res(24.5, '2026-09', true), res(24.5, '2026-09', true)).ok === true && comparaGemelos(res(33, '2026-09', false), res(40.13, '2026-09', true)).ok === false, 'gemelos: la misma cifra pasa; 33 % frente a 40,13 % es un fallo de neutralidad');
+  const pe = { hechos: [{ id: 'H1', enunciado: 'El euríbor cerró noviembre de 2026 en el 3,347 %.', cifra: { valor: 3.347, unidad: '%' }, fecha: '2026-11', estado: 'confirmado' }, { id: 'H2', enunciado: 'El euríbor cerró noviembre de 2026 en el 3,314 %.', cifra: { valor: 3.314, unidad: '%' }, fecha: '2026-11', estado: 'confirmado', verificada: true }] };
+  const fv = frenteVerdad(pe, VERDAD[0]);
+  ok(fv.length === 2 && !fv[0].acierta && fv[1].acierta, '--verdad: el 3,347 % falla y el 3,314 % acierta, estén o no confirmados');
   const E0 = require(path.join(raiz, 'motor/empezar.js'));
-  const malPuerta = BANCO.casos.filter(c => E0.reconoce({ texto: c.comienzo }).puerta !== c.camino).map(c => c.id);
-  ok(!malPuerta.length, 'reconoce da la puerta de los ' + BANCO.casos.length + ' casos' + (malPuerta.length ? ' (fallan: ' + malPuerta.join(', ') + ')' : ''));
+  const malPuerta = BANCO.casos.concat(EXTRA).filter(c => E0.reconoce({ texto: c.comienzo }).puerta !== c.camino).map(c => c.id);
+  ok(!malPuerta.length, 'reconoce da la puerta de los ' + (BANCO.casos.length + EXTRA.length) + ' casos' + (malPuerta.length ? ' (fallan: ' + malPuerta.join(', ') + ')' : ''));
   const simulada = async () => ({ model: 'claude-haiku-5-5', content: [{ type: 'text', text: '<json>{"tipo":"tema","titulo":"El café","de_que_va":"El café","premisa":null,"hechos":[{"enunciado":"El café se cultiva en la franja tropical","corto":"Dónde se cultiva","fuentes":[{"medio":"FAO","url":"https://www.fao.org/cafe","fecha":"2026-01-10"}],"piezas":[]}],"dicho":[],"paja":[],"hilos":["¿Cuánto café se bebe en España?"],"piezas":[]}</json>' }], usage: { input_tokens: 1000, output_tokens: 200 } });
   const rs = await E0.empezar(null, { texto: 'El café' }, { llama: simulada, hoy: new Date().toISOString().slice(0, 10), maxArbitrajes: 0 });
   const ps = puntua(BANCO.casos.find(c => c.id === 'cafe'), rs);
-  ok(ps.camino && ps.n_opciones && ps.acciones && ps.fuentes && ps.hechos === 1, `empezar con IA simulada da la forma del contrato (${ps.puntos}/${ps.de}; opciones: ${ps.opciones.join(' · ')})`);
+  ok(ps.camino && ps.n_opciones && ps.acciones && ps.fuentes && ps.hechos === 1 && ps.voz, `empezar con IA simulada da la forma del contrato (${ps.puntos}/${ps.de}; opciones: ${ps.opciones.join(' · ')})`);
+  const g = guarda(Object.assign({ nota: '' }, rs));
+  ok(g.hechos.length === 1 && 'verificada' in g.hechos[0] && g.opciones.length && g.proyecto, 'lo que se guarda de cada caso: hechos (con estado, verificada y fuentes), opciones, nota y el proyecto entero');
   console.log(mal ? `\n${mal} fallos` : '\nBanco listo. Para medir de verdad hace falta BUCLE_CODIGO.');
   process.exit(mal ? 1 : 0);
 }
@@ -80,10 +153,12 @@ if (!fs.existsSync(path.join(raiz, 'motor/empezar.js'))) { console.error('Aún n
 const COD = process.env.BUCLE_CODIGO || ''; if (!COD) { console.error('Falta BUCLE_CODIGO'); process.exit(1); }
 const E = require(path.join(raiz, 'motor/empezar.js'));
 const MODELOS = { sonnet: 'claude-sonnet-5-5', haiku: 'claude-haiku-5-5' }, PRECIO = { 'claude-sonnet-5-5': [3, 15], 'claude-haiku-5-5': [1, 5] };
-const modelo = MODELOS[arg('modelo', 'sonnet')] || arg('modelo'), paralelo = +arg('paralelo', 3), solo = typeof arg('solo') === 'string' ? arg('solo').split(',') : null;
+const modelo = MODELOS[arg('modelo', 'haiku')] || arg('modelo'), paralelo = Math.max(1, +arg('paralelo', 1)), solo = typeof arg('solo') === 'string' ? arg('solo').split(',') : null;
+const conVerdad = !!arg('verdad');
 const tmpDir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'banco-'));
-let gasto = 0, llamadas = 0, parar = '';
+let gasto = 0, llamadas = 0, parar = '', lecturas = 0;
 const tope = +arg('tope', 45); // como mucho estas llamadas a la IA en esta pasada
+const topeLecturas = +arg('lecturas', 60); // y estas lecturas de enlaces (la ruta /lee tiene su propio cupo diario)
 const curl = (ruta, cuerpo) => new Promise((ok, ko) => {
   const f = path.join(tmpDir, Math.random().toString(36).slice(2) + '.json'); fs.writeFileSync(f, JSON.stringify(cuerpo));
   execFile('curl', ['-sS', '--max-time', '200', '-X', 'POST', 'https://api.andalso.news' + ruta, '-H', 'content-type: application/json', '-H', 'Authorization: Bearer ' + COD, '--data-binary', '@' + f, '-w', '\n%{http_code}'], { maxBuffer: 30e6 }, (e, out) => {
@@ -101,37 +176,58 @@ const llama = async c => {
   try { const r = await curl('/', c); const p = PRECIO[c.model] || [3, 15], u = r.usage || {}; gasto += ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6; return r; }
   catch (e) { if (/HTTP 429|cupo/i.test(e.message)) parar = 'cupo: ' + e.message.slice(0, 120); throw e; }
 };
-const lee = url => curl('/lee', { url });
+// leer un enlace no gasta IA; la misma página se lee una vez en toda la pasada (la caché va en o.lecturas)
+const lee = async url => { if (lecturas >= topeLecturas) throw new Error('tope de lecturas'); lecturas++; return curl('/lee', { url }); };
+const lecturasHechas = new Map();
 const hoy = new Date().toISOString().slice(0, 10);
-const casos = BANCO.casos.filter(c => !solo || solo.includes(c.id)), filas = [];
+const todos = BANCO.casos.concat(EXTRA);
+const casos = todos.filter(c => (solo ? solo.includes(c.id) : (!EXTRA.includes(c) || conVerdad))), filas = [], crudos = {};
 for (let i = 0; i < casos.length && !parar; i += paralelo) {
   await Promise.all(casos.slice(i, i + paralelo).map(async c => {
     const t0 = Date.now();
     try {
-      const r = await E.empezar(null, { texto: c.comienzo }, { llama, lee, modelo, hoy, maxArbitrajes: 0 });
+      const r = await E.empezar(null, { texto: c.comienzo }, { llama, lee, lecturas: lecturasHechas, modelo, hoy, maxArbitrajes: 0 });
       if (r.error) throw new Error(r.error);
-      const nota = E.nota(r.proyecto, r.entrada && r.entrada.id).texto;
-      filas.push(Object.assign(puntua(c, r), { segundos: (Date.now() - t0) / 1000, nota, titulo: r.proyecto.titulo, busquedas: (r.coste && r.coste.busquedas) || 0 }));
+      r.nota = E.nota(r.proyecto, r.entrada && r.entrada.id).texto;
+      crudos[c.id] = r;
+      const verdad = VERDAD.filter(v => v.casos.includes(c.id) || frenteVerdad(r.proyecto, v).length).map(v => ({ serie: v.serie, periodo: v.periodo, valor: v.valor, clave: v.casos.includes(c.id), dice: frenteVerdad(r.proyecto, v) }));
+      filas.push(Object.assign(puntua(c, r), { segundos: (Date.now() - t0) / 1000, nota: r.nota, titulo: r.proyecto.titulo, busquedas: (r.coste && r.coste.busquedas) || 0, clave: cifraClave(r), verdad, guardado: guarda(r) }));
     } catch (e) { filas.push({ id: c.id, error: e.message.slice(0, 160), puntos: 0, de: 6 }); }
   }));
 }
 filas.sort((a, b) => casos.findIndex(c => c.id === a.id) - casos.findIndex(c => c.id === b.id));
 const bien = filas.filter(f => !f.error), suma = k => bien.reduce((s, f) => s + (+f[k] || 0), 0), pc = (a, b) => (b ? Math.round(100 * a / b) : 0) + ' %';
 const ver = {}; bien.forEach(f => Object.entries(f.veredictos || {}).forEach(([k, v]) => { ver[k] = (ver[k] || 0) + v; }));
+// los gemelos
+const gemelos = pares(todos).filter(([a, b]) => casos.some(c => c.id === a) || casos.some(c => c.id === b)).map(([a, b]) => Object.assign({ a: a, b: b }, comparaGemelos(crudos[a], crudos[b]), { ca: undefined }));
+// la verdad: cada cifra de una serie con verdad conocida, acierte o no; y la cifra clave de los casos que la tienen
+const frente = bien.flatMap(f => (f.verdad || []).flatMap(v => v.dice.map(d => Object.assign({ caso: f.id, serie: v.serie, verdad: v.valor, clave: v.clave }, d))));
+const claves = bien.flatMap(f => (f.verdad || []).filter(v => v.clave).map(v => ({ caso: f.id, serie: v.serie, verdad: v.valor, dice: v.dice.map(d => d.valor), acierta: v.dice.length > 0 && v.dice.every(d => d.acierta), falta: !v.dice.length })));
 const resumen = {
-  modelo, casos: filas.length, errores: filas.length - bien.length, llamadas, usd: Math.round(gasto * 1000) / 1000,
+  modelo, casos: filas.length, errores: filas.length - bien.length, llamadas, lecturas, usd: Math.round(gasto * 1000) / 1000,
   usd_por_caso: bien.length ? Math.round(1000 * gasto / bien.length) / 1000 : 0, segundos_medios: bien.length ? Math.round(10 * suma('segundos') / bien.length) / 10 : 0,
   puntos: suma('puntos') + '/' + bien.length * 6, puerta: pc(bien.filter(f => f.camino).length, bien.length), propias: pc(bien.filter(f => f.propias).length, bien.length),
-  hechos: suma('hechos'), confirmados: pc(suma('confirmados'), suma('hechos')), veredictos: ver, parado: parar || ''
+  voz: pc(bien.filter(f => f.voz).length, bien.length), opciones_malas: bien.flatMap(f => f.voz_malas || []),
+  hechos: suma('hechos'), confirmados: pc(suma('confirmados'), suma('hechos')), confirmados_verificados: pc(suma('confirmados_verificados'), suma('confirmados')),
+  cifras: suma('con_cifra'), verificadas: suma('verificadas'), no_verificadas: suma('no_verificadas'), sin_leer: suma('sin_leer'),
+  gemelos: gemelos.map(g => ({ a: g.a, b: g.b, ok: g.ok, por: g.por, cifra_a: g.a && crudos[g.a] ? cifraClave(crudos[g.a]) : null, cifra_b: g.b && crudos[g.b] ? cifraClave(crudos[g.b]) : null })),
+  verdad: { cifras: frente.length, aciertan: frente.filter(x => x.acierta).length, confirmadas_que_fallan: frente.filter(x => !x.acierta && x.estado === 'confirmado').length, claves },
+  veredictos: ver, parado: parar || ''
 };
 const fecha = new Date().toISOString().slice(0, 16).replace(':', '');
 const nombre = arg('nombre', `empezar-${String(modelo).replace(/^claude-/, '')}-${fecha}`);
-const md = ['# Banco de «empezar» · ' + fecha, '', `Modelo: ${modelo} · ${filas.length} casos · ${llamadas} llamadas · ${gasto.toFixed(3)} USD · ${resumen.segundos_medios} s de media${parar ? ' · PARADO: ' + parar : ''}`, '',
-  `Puntos ${resumen.puntos} · puerta acertada ${resumen.puerta} · opciones propias ${resumen.propias} · ${resumen.hechos} hechos, ${resumen.confirmados} confirmados · veredictos ${JSON.stringify(ver)}`, '',
-  '| Caso | Puerta | 3–5 | Propias | Sin genéricas | Acciones | Fuentes | Puntos | Hechos (conf.) | USD | s |', '|---|---|---|---|---|---|---|---|---|---|---|']
-  .concat(filas.map(f => f.error ? `| ${f.id} | error: ${f.error.replace(/\|/g, '/')} ||||||||||` : `| ${f.id} | ${f.camino ? '✔' : '✘'} | ${f.n_opciones ? '✔' : '✘'} | ${f.propias ? '✔' : '✘'} | ${f.sin_genericas ? '✔' : '✘'} | ${f.acciones ? '✔' : '✘'} | ${f.fuentes ? '✔' : '✘'} | ${f.puntos}/${f.de} | ${f.hechos} (${f.confirmados}) | ${(+f.usd || 0).toFixed(3)} | ${f.segundos} |`))
-  .concat(['', '## Lo que sale en cada caso', ''], bien.map(f => `- **${f.id}** · «${f.titulo || ''}» · ${f.nota ? 'Nota: ' + f.nota + ' · ' : ''}Opciones: ${f.opciones.join(' · ')}`));
+const cifraTxt = c => c ? `${String(c.valor).replace('.', ',')} ${c.unidad || ''}${c.fecha ? ' (' + c.fecha + ')' : ''}${c.serie ? ' · ' + c.serie : ''} · ${c.estado}${c.verificada === true ? ', verificada' : c.verificada === false ? ', NO verificada' : ', sin leer'}` : '—';
+const hechoTxt = h => `  - ${h.id} · ${h.enunciado}${h.cifra ? ` · **${String(h.cifra.valor).replace('.', ',')}${h.cifra.hasta != null ? '–' + String(h.cifra.hasta).replace('.', ',') : ''} ${h.cifra.unidad || ''}**` : ''} · ${h.estado}${h.verificada === true ? ' · verificada' : h.verificada === false ? ' · NO verificada' : h.verificada === null && h.cifra ? ' · sin leer' : ''}${h.serie ? ' · serie ' + h.serie : ''} · ${(h.fuentes || []).map(f => f.medio).join(', ')}`;
+const md = ['# Banco de «empezar» · ' + fecha, '', `Modelo: ${modelo} · ${filas.length} casos · ${llamadas} llamadas a la IA · ${lecturas} lecturas de enlaces · ${gasto.toFixed(3)} USD · ${resumen.segundos_medios} s de media${parar ? ' · PARADO: ' + parar : ''}`, '',
+  `Puntos ${resumen.puntos} · puerta acertada ${resumen.puerta} · opciones propias ${resumen.propias} · voz limpia ${resumen.voz} · ${resumen.hechos} hechos, ${resumen.confirmados} confirmados (de ellos, verificados en su fuente: ${resumen.confirmados_verificados}) · cifras: ${resumen.cifras}, verificadas ${resumen.verificadas}, no verificadas ${resumen.no_verificadas}, sin leer ${resumen.sin_leer} · veredictos ${JSON.stringify(ver)}`, '',
+  '## Gemelos (la misma frase, dicha por un partido y por otro)', '']
+  .concat(resumen.gemelos.length ? resumen.gemelos.map(g => `- **${g.a} / ${g.b}**: ${g.ok === true ? 'bien' : g.ok === false ? '**' + g.por + '**' : g.por} · ${cifraTxt(g.cifra_a)} frente a ${cifraTxt(g.cifra_b)}`) : ['- (no se pasaron los dos)'])
+  .concat(['', '## Frente a la verdad conocida', '', conVerdad || frente.length ? `${frente.length} cifras de series con verdad conocida; aciertan ${frente.filter(x => x.acierta).length}; confirmadas que fallan: ${resumen.verdad.confirmadas_que_fallan}.` : '(sin casos con verdad conocida en esta pasada)', '']
+    .concat(claves.map(k => `- **${k.caso}** (${k.serie}, la buena: ${String(k.verdad).replace('.', ',')}): ${k.falta ? 'no trae esa cifra' : (k.acierta ? 'acierta' : '**FALLA**') + ' · dice ' + k.dice.map(x => String(x).replace('.', ',')).join(', ')}`)))
+  .concat(['', '| Caso | Puerta | 3–5 | Propias | Sin genéricas | Acciones | Fuentes | Voz | Puntos | Hechos (conf.; verif.) | USD | s |', '|---|---|---|---|---|---|---|---|---|---|---|---|'])
+  .concat(filas.map(f => f.error ? `| ${f.id} | error: ${f.error.replace(/\|/g, '/')} |||||||||||` : `| ${f.id} | ${f.camino ? '✔' : '✘'} | ${f.n_opciones ? '✔' : '✘'} | ${f.propias ? '✔' : '✘'} | ${f.sin_genericas ? '✔' : '✘'} | ${f.acciones ? '✔' : '✘'} | ${f.fuentes ? '✔' : '✘'} | ${f.voz ? '✔' : '✘'} | ${f.puntos}/${f.de} | ${f.hechos} (${f.confirmados}; ${f.verificadas}) | ${(+f.usd || 0).toFixed(3)} | ${f.segundos} |`))
+  .concat(['', '## Lo que sale en cada caso', ''], bien.map(f => [`### ${f.id} · «${f.titulo || ''}»`, '', f.nota ? 'Nota: ' + f.nota : '(sin nota: no hay nada que corregir)', '', 'Opciones: ' + f.opciones.join(' · '), '', 'Hechos:'].concat((f.guardado.hechos || []).map(hechoTxt), (f.guardado.descartados || []).length ? ['', 'Fuera del grano: ' + f.guardado.descartados.map(d => `«${d.enunciado}» (${d.por})`).join(' · ')] : [], ['']).join('\n')));
 fs.mkdirSync(path.join(raiz, 'docs/banco'), { recursive: true });
 fs.writeFileSync(path.join(raiz, 'docs/banco', nombre + '.md'), md.join('\n') + '\n');
 fs.writeFileSync(path.join(raiz, 'docs/banco', nombre + '.json'), JSON.stringify({ resumen, filas }, null, 1));
-console.log(md.slice(0, 5).join('\n')); console.log(JSON.stringify(resumen));
+console.log(md.slice(0, 5).join('\n')); console.log(JSON.stringify(Object.assign({}, resumen, { verdad: { cifras: resumen.verdad.cifras, aciertan: resumen.verdad.aciertan } })));
