@@ -76,8 +76,8 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
-| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente |
-| 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | Pendiente. Se publica al fusionar a `main`: con el PR final, o antes si el fundador lo pide |
+| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Excepción: `motor/vistas.js` (vistas puras del contrato) está **en curso** en la cuenta secundaria |
+| 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | **En curso (cuenta secundaria, desde las 10:15):** puntos #2, #3 y #4. Se publica al fusionar a `main`, con el PR final o antes si el fundador lo pide |
 | 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
 | 3 | Construcción de las vistas | `paneles` | `app/vistas/` | Por escribir | Pendiente |
 | 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
@@ -190,3 +190,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Precio:** Plus a 4,99 €/mes o 39 €/año, pase de exámenes a 9,99 € y socios fundadores a 29 €; sin publicidad.
   - **Equilibrio:** en el mes 12, con 3.000 usuarios activos y 200 de pago.
   - **Nombre:** propone mantener and also y que ERA sea el motor.
+- 2026-12-05 10:15 · cuenta secundaria · **Abre turno** en paralelo (la principal sigue activa: no toco sus entregas ni la fase 2). Bloque independiente que me quedo:
+  - arreglos urgentes sin gasto de la auditoría (8.1): contar «Desmonta esto» en el tope global (#2, solo código), quitar la reescritura de la dirección de la mesa (#3) y, en el motor, medios por dominio y «no se pudo leer el enlace» (#4). Sin publicar: van a `main` con el PR final;
+  - `motor/vistas.js` (funciones puras del contrato: tiempo, red, causa y mapa) con su prueba sobre `app/datos/ejemplo-euribor.json`.
+  - Sin código de evaluación en esta cuenta (no tiene el formulario de credenciales): trabajo con respuestas grabadas.
+
