@@ -300,6 +300,9 @@ const estres = (cuerpo) => { if (alterna++ % 2 === 0) return no(503)(); if (fija
 guion = Array.from({ length: 200 }, () => estres); tavilyFalla = true; separa = GA.ia; externasReales = 0;
 const pe = await llamar('/empezar', { metodo: 'POST', codigo: env.CODIGO, cuerpo: { comienzo: { url: 'https://www.ejemplo-medio.es/politica/paro-juvenil-congreso' } } });
 const realesE = externasReales;
+await espera();
+const presE = (await llamar('/salud', { codigo: env.CODIGO })).o.dias[0].presupuesto;
+console.log('      peor caso, lo que recortó el presupuesto: ' + JSON.stringify(presE) + (pe.o && pe.o.fijas ? '' : ''));
 guion = []; tavilyFalla = false; separa = null; fijasIA = null;
 const se = pe.o && (pe.o.servidor || (pe.o.error && pe.o));
 ok(realesE <= 45 && (pe.st === 200 ? pe.o.servidor.externas <= 45 : pe.st === 503), `el peor caso no pasa de 45 subpeticiones externas: ${realesE} reales (${pe.st}${pe.st === 200 ? ', ' + pe.o.servidor.externas + ' contadas, ' + pe.o.servidor.lecturas + ' lecturas, ' + pe.o.servidor.llamadas + ' llamadas' : ': ' + (pe.o.error && pe.o.error.message)})`);
