@@ -169,7 +169,7 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
 
     // ---------------- el mapa ----------------
     await abre('mapa');
-    const it = await p.$$eval('.al-ip', l => l.map(e => e.textContent.replace(/\s+/g, ' ').trim()));
+    const it = await p.$$eval('.al-ip', l => l.map(e => e.innerText.replace(/\s+/g, ' ').trim()));
     ok(it.length === 3 && /^21 lun · dic 1 Mercado de la Plaza Mayor Plaza Mayor · mañana/.test(it[0]) && /Cortylandia El Corte Inglés de Preciados/.test(it[1]) && /Casa de los abuelos sin sitio todavía/.test(it[2]), `${nom} · mapa: un itinerario numerado por día, con el sitio de cada cosa (${it.join(' | ')})`);
     ok(await p.$eval('.al-tramo', e => /^4[0-9]0\u00a0m en línea recta$/.test(e.textContent.trim())) && await p.$$eval('.al-fondo svg, .al-fondo [class*="coord"]', l => l.length) === 0, `${nom} · mapa: la distancia entre dos sitios seguidos, sin retícula ni coordenadas`);
     await tocaSel('.al-z[data-z="Z2"]');

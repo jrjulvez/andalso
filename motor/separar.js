@@ -183,11 +183,106 @@ Sé breve en todo: la respuesta tiene que caber entera.
     let pendiente = vence ? limpia(d.pendiente).replace(/^¿|\?$/g, '').replace(/[.]$/, '') : '';
     if (pendiente && (pendiente.split(' ').length > 11 || pendiente.length > 80)) pendiente = '';
     const r = { enunciado, corto, cifra, fecha, lugar, cambia: d.cambia === true || d.cambia === 'true', vence, pendiente };
+    r.pregunta = preguntaDe(r, d.pregunta); // fase 4: la pregunta del repaso (la de la IA si vale; si no, con reglas; o vacía)
     const ser = SER(), sx = ser ? ser.deHecho({ enunciado, corto, cifra, serie: d.serie }) : null;
     r.serie = sx ? sx.id : '';
     r.huella = huellaHecho(enunciado, cifra, fecha);
     return r;
   }
+  // ---------- la pregunta de un hecho (fase 4, arreglo 10 de marca): para el repaso y «Ponte a prueba» ----------
+  // Sale del enunciado, no del «corto»: «¿En cuánto cerró el euríbor en noviembre de 2026?», no «¿Qué cifra va con Euríbor de noviembre?».
+  // La IA la escribe con el hecho, sin coste aparte; si no la trae o no vale, se saca con reglas. Si las reglas no la sacan bien,
+  // se queda vacía: mejor ninguna que una de plantilla. Nunca lleva la respuesta dentro.
+  const VERBO_P = new Set(('es son era eran fue fueron sera seran esta estan estaba estaban estuvo ha han habia hubo hay tiene tienen tenia tuvo tuvieron tendra tendran '
+    + 'cuesta cuestan costaba costo costara sube suben subia subio subieron subira subiran subiria subirian baja bajan bajo bajaron bajara cae caen cayo cayeron '
+    + 'crece crecen crecio crecieron cierra cierran cerro cerraron alcanza alcanzan alcanzo alcanzaron supera superan supero superaron marca marco registra registro '
+    + 'registraron situa situo situan situaron queda quedo quedan quedaron llega llego llegan llegaron gana gano ganaron pierde perdio paga pagan pago pagara cobra cobran '
+    + 'cobro recibe reciben recibio mide dura duro pesa vale valia mantiene mantuvo aumenta aumento aumentaron aumentara disminuye disminuyo repunta repunto escala escalo '
+    + 'ronda rondan rondo rondaba asciende ascendio ascienden suma sumo nacio murio publico publica publican promulgo aprobo aprueba firmo firma fundo construyo inauguro '
+    + 'abre abrio abren abrieron celebra celebro juega jugo jugara decide decidio ocupa ocupo pasa paso pasaria pasara funciona funcionan recorre enciende encienden '
+    + 'traslado trasladaron anulo pronuncio volvio vuelve anuncio anuncia puede pueden podra').split(' '));
+  // los verbos con los que «¿Cuánto…?» tiene sentido (sube, cuesta, cerró en…); con otros (asigna, descuenta) no se pregunta
+  const MEDIDA = new Set(('es son era eran fue fueron sera seran esta estan estaba estuvo tiene tienen tuvo tuvieron tendra cuesta cuestan costaba costo costara sube suben subia '
+    + 'subio subieron subira subiran subiria subirian baja bajan bajo bajaron bajara cae caen cayo cayeron crece crecen crecio crecieron cierra cierran cerro cerraron alcanza '
+    + 'alcanzan alcanzo alcanzaron supera superan supero marca marco registra registro situa situo queda quedo pasa paso pasaria pasara ronda rondan rondo rondaba asciende '
+    + 'ascendio ascienden suma sumo aumenta aumento aumentara disminuye disminuyo gana gano pierde perdio paga pagan pago cobra cobran recibe reciben mide dura duro pesa vale '
+    + 'repunta repunto escala escalo llega llego').split(' '));
+  const DET = new Set('el la los las un una unos unas'.split(' '));
+  const PREP_INICIO = /^(para|en|desde|durante|tras|con|segun|a|al|hasta|entre|ante)$/;
+  const MES_RX = 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre';
+  const esVerbo = w => { const x = sinAcentos(w).replace(/[^a-zñ]/g, ''); return VERBO_P.has(x) || (/ó$/i.test(w) && w.length >= 4) || /(aron|ieron|arán|erán|irán)$/i.test(w); };
+  const minus1 = t => { const m = /^(\S+)(.*)$/s.exec(t || ''); if (!m) return t; const w = sinAcentos(m[1]); return DET.has(w) || PREP_INICIO.test(w) || /^(mas|menos|cada|casi|unos?)$/.test(w) ? m[1].toLowerCase() + m[2] : t; };
+  const arma = partes => { const t = partes.map(limpia).filter(Boolean).join(' ').replace(/\s+([,?])/g, '$1').replace(/,\s*$/, ''); return t ? '¿' + t.charAt(0).toUpperCase() + t.slice(1) + '?' : ''; };
+  // sujeto y verbo de una frase: el primer verbo; lo que va delante es el sujeto (sin la circunstancia del principio, que se lleva al final)
+  function partesFrase(texto) {
+    const ws = limpia(texto).replace(/,\s*$/, '').split(' ').filter(Boolean);
+    const vi = ws.findIndex((w, i) => esVerbo(w) && !(i > 0 && /^(de|del|que)$/i.test(ws[i - 1]) && !/^se$/i.test(w)));
+    if (vi < 0) return null;
+    let vs = vi; while (vs > 0 && /^(se|ya)$/i.test(ws[vs - 1])) vs--;
+    if (ws.slice(0, vs).some(w => /^no$/i.test(w))) return null;
+    let suj = ws.slice(0, vs), lead = [];
+    if (suj.length && PREP_INICIO.test(sinAcentos(suj[0]))) { const k = suj.findIndex((w, i) => i >= 2 && DET.has(sinAcentos(w)) && !/^(de|del|a|al|en|con|para)$/i.test(suj[i - 1])); if (k < 0) return null; lead = suj.slice(0, k); suj = suj.slice(k); }
+    return { verbo: ws.slice(vs, vi + 1).join(' ').toLowerCase(), raiz: sinAcentos(ws[vi]).replace(/[^a-zñ]/g, ''), sujeto: suj.join(' '), lead: lead.join(' '), resto: ws.slice(vi + 1) };
+  }
+  const INTERROGA = [[/^hasta (el|la|los|las)$|^hasta$/, 'Hasta cuánto'], [/^en (el|la|un|una)$|^en$/, 'En cuánto'], [/^a (un|unos|una|unas)$|^al$|^a$/, 'A cuánto'], [/^de (un|unos|una|unas)$|^del$|^de$/, 'De cuánto'], [/^entre (el|los|un|unos)$|^entre$|^(un|una|unos|unas|el|la|los|las)$|^$/, 'Cuánto']];
+  function preguntaCifra(en, c) {
+    const nums = []; let m; const rx = /\d+(?:[.,]\d+)*/g; while ((m = rx.exec(en))) nums.push({ v: numero(m[0]), ini: m.index, fin: m.index + m[0].length });
+    const a = nums.find(x => x.v !== null && Math.abs(x.v - c.valor) < 1e-9); if (!a) return '';
+    const b = c.hasta != null ? nums.find(x => x.ini > a.ini && x.v !== null && Math.abs(x.v - c.hasta) < 1e-9) : null;
+    let pre = en.slice(0, a.ini); const fin = b ? b.fin : a.fin;
+    if ((pre.match(/\(/g) || []).length !== (pre.match(/\)/g) || []).length || /[«"“]/.test(pre) && (pre.match(/[«"“]/g) || []).length !== (pre.match(/[»"”]/g) || []).length) return '';
+    pre = pre.replace(/[+−-]\s*$/, '');
+    const cl = pre.split(/[;:]\s*|,\s+(?:y\s+|e\s+|pero\s+)?/); const ult = cl.pop();
+    const p = partesFrase(ult); if (!p || !MEDIDA.has(p.raiz)) return '';
+    let lead = p.lead;
+    if (!lead && cl.length && PREP_INICIO.test(sinAcentos(limpia(cl[0]).split(' ')[0])) && !partesFrase(cl[0])) lead = limpia(cl[0]);
+    const rs = p.resto.map(w => sinAcentos(w));
+    let interroga = '', corte = rs.length;
+    for (let k = Math.min(2, rs.length); k >= 0; k--) { const cola = rs.slice(rs.length - k).join(' '), x = INTERROGA.find(([r]) => r.test(cola)); if (x) { interroga = x[1]; corte = rs.length - k; break; } }
+    if (!interroga) return '';
+    let comp = p.resto.slice(0, corte).join(' ');
+    if (comp.split(' ').filter(Boolean).length > 6) return '';
+    if (new RegExp('^(' + MES_RX + ')\\b', 'i').test(comp)) comp = 'en ' + comp;
+    // lo que sigue a la cifra: su unidad y, si es un cuándo o un dónde corto, se queda
+    const tras = en.slice(fin), uni = /^\s*(%|por ciento|€(?:\/\w+)?|euros?|puntos(?: básicos| porcentuales)?|[a-záéíóúñ]+)/i.exec(tras);
+    const unidad = uni ? uni[1] : '', cola = (uni ? tras.slice(uni[0].length) : tras).split(/[,;.(]|\s+(?:y|que|lo que|según)\s+/)[0].trim();
+    const despues = /^(al (mes|año)\s+)?(en|durante|desde|hasta|a lo largo)\b/i.test(cola) && cola.split(' ').length <= 8 ? cola.replace(/^al (mes|año)\s+/i, '') : '';
+    // «308 diputados»: ¿Cuántos diputados…?
+    if (interroga === 'Cuánto' && /^[a-záéíóúñ]+s$/i.test(unidad) && !/^(euros|puntos)$/i.test(unidad)) interroga = (/as$/i.test(unidad) ? 'Cuántas ' : 'Cuántos ') + unidad.toLowerCase();
+    return arma([interroga, p.verbo, minus1(p.sujeto), comp, minus1(lead), despues]);
+  }
+  const FECHA_RX = new RegExp('\\b(?:(hasta|desde)\\s+)?(?:(?:el\\s+)?(?:\\d{1,2}|primero)\\s+de\\s+(?:' + MES_RX + ')(?:\\s+de(?:l año)?\\s+\\d{4})?|(?:en\\s+)?(?:' + MES_RX + ')\\s+de\\s+\\d{4}|en\\s+(?:el\\s+año\\s+)?\\d{4})\\b', 'i');
+  function preguntaFecha(en) {
+    const m = FECHA_RX.exec(en); if (!m) return '';
+    const antes = en.slice(0, m.index).trim(), tras = en.slice(m.index + m[0].length);
+    if (/\b(del?|al|y|entre|a)\s*$/i.test(antes) || /\d\s*$/.test(antes)) return '';
+    const despues = tras.split(/[;,.(]|\s+y\s+/)[0].trim();
+    const p = partesFrase((antes + ' ' + despues).trim()); if (!p) return '';
+    const interroga = m[1] ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + ' cuándo' : 'Cuándo';
+    return arma([interroga, p.verbo, minus1(p.sujeto.replace(/,\s*$/, '')), p.resto.join(' '), minus1(p.lead)]);
+  }
+  // ¿vale como pregunta de repaso? Con signos, de 3 a 24 palabras, sin la respuesta dentro, del mismo asunto que el enunciado
+  function preguntaOK(q, h) {
+    const t = limpia(q); h = h || {};
+    if (!/^¿[^¿?]+\?$/.test(t)) return false;
+    const n = t.split(' ').length; if (n < 3 || n > 24) return false;
+    if ((t.match(/\(/g) || []).length !== (t.match(/\)/g) || []).length || (t.match(/«/g) || []).length !== (t.match(/»/g) || []).length) return false;
+    if (/\bsegun\b|partido [ab]\b|\bH\d+\b/i.test(sinAcentos(t))) return false;
+    const nums = numerosDe(t), c = h.cifra;
+    if (c && [c.valor, c.hasta].some(v => typeof v === 'number' && nums.some(x => Math.abs(x - v) < 1e-9))) return false;
+    if (!c && /^\d{4}/.test(h.fecha || '') && nums.includes(+String(h.fecha).slice(0, 4))) return false;
+    const P = palabras(h.enunciado || ''); return !P.size || [...palabras(t)].some(w => P.has(w));
+  }
+  function preguntaDe(h, propuesta) {
+    h = h || {}; const en = limpia(h.enunciado); if (!en) return '';
+    let q = limpia(propuesta).replace(/^¿?\s*/, '¿').replace(/\s*\??$/, '?');
+    if (propuesta && preguntaOK(q, h)) return q;
+    const c = h.cifra && typeof h.cifra.valor === 'number' ? h.cifra : null;
+    const anyo = c && Number.isInteger(c.valor) && c.valor >= 1000 && c.valor <= 2100 && (!c.unidad || /^años?$/i.test(c.unidad)) && c.hasta == null;
+    q = c && !anyo ? preguntaCifra(en, c) : preguntaFecha(en);
+    return q && preguntaOK(q, anyo ? Object.assign({}, h, { cifra: null, fecha: String(c.valor) }) : h) ? q : '';
+  }
+
   // precio por millón de fichas del modelo que corre de verdad. El motor pide por su nombre (claude-haiku-5-5, claude-sonnet-5-5), pero
   // AWS ha denegado los 5.5 para esta cuenta (caso cerrado el 03-12-2026): el intermediario los sirve con Haiku 4.5 y Sonnet 4.6 en Bedrock
   // y devuelve el modelo real en «modelo_bedrock». El coste se calcula con ese.

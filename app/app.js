@@ -788,7 +788,7 @@ function diasHTML(p) {
   items.sort((a, b) => Date.parse(b.t) - Date.parse(a.t));
   const dias = []; items.forEach(it => { const m = madrid(it.t); let d = dias.find(z => z.clave === m.clave); if (!d) { d = { clave: m.clave, m, its: [] }; dias.push(d); } d.its.push(Object.assign(it, { m })); });
   const hoy = madrid(new Date().toISOString()).clave;
-  return `<section class="dias-p ret" id="dias" aria-labelledby="t-dias"><div class="sec-cab"><h2 class="h-sec" id="t-dias">El diario<small>por días · lo último arriba</small></h2><p class="kick">de dónde vino cada cosa, qué tenía y qué dejó</p></div>
+  return `<section class="dias-p ret" id="dias" aria-labelledby="t-dias"><div class="sec-cab"><h2 class="h-sec" id="t-dias">El diario</h2></div>
     ${dias.map(d => `<section class="dia"><h3>${d.clave === hoy ? 'Hoy' : esc(d.m.dia)}<small>${esc(d.m.semana)}${d.clave === hoy ? ' ' + esc(d.m.dia) : ''} · ${d.its.length} ${d.its.length === 1 ? 'cosa' : 'cosas'}</small></h3><ol>
       ${d.its.map(it => it.tipo === 'n' ? `<li class="entrada-dia"><p class="hora">${esc(it.m.hora)}</p><div class="cuerpo"><p class="de"><b>tu nota</b>${it.x.sobre && H(p, it.x.sobre) ? ` · sobre «${esc(corto(H(p, it.x.sobre)))}»` : ''}</p><p class="t tuyo">${duro(it.x.texto)}</p></div></li>` : entradaDiaHTML(p, it.x, it.m)).join('')}</ol></section>`).join('')}</section>`;
 }
@@ -854,13 +854,13 @@ function obrasHTML(p) {
   const estudiar = p.modo === 'estudiar';
   const lam = !!window.andalsoLaminas;
   const obras = lista(p.obras);
-  return `<section class="obras ret" id="obras" aria-labelledby="t-obras"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-obras">${estudiar ? 'Tus apuntes' : 'Lo que construyes'}</h2><p class="kick">tú eliges, ordenas y escribes · cada cifra se revisa contra tus hechos antes de publicar</p></div>
+  return `<section class="obras ret" id="obras" aria-labelledby="t-obras"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-obras">${estudiar ? 'Tus apuntes' : 'Lo que construyes'}</h2></div>
     ${obras.map(o => { const c = o.comprobacion; return `<div class="obra-fila"><p class="k kick">${esc(formaNom(o.forma, p))}</p><h3><a href="#/p/${esc(p.id)}/o/${esc(o.id)}">${esc(o.titular || 'Sin titular todavía')}</a></h3>
       <p class="lado kick">${o.publicada ? `<b>publicada</b> · <a href="${esc(urlSegura(o.publicada.url))}" target="_blank" rel="noopener">el enlace</a>` : c ? (c.ok ? '<b>revisada</b> · se puede publicar' : `<b>${lista(c.problemas).length} ${lista(c.problemas).length === 1 ? 'problema' : 'problemas'}</b> · no se publica así`) : 'empezada'}</p></div>`; }).join('')}
     <ul class="nueva-obra">
       <li><button type="button" data-obra="${estudiar ? 'apuntes' : 'noticia'}">${estudiar ? 'Unos apuntes' : 'Tu noticia'}</button><p>${estudiar ? 'Los epígrafes son los apartados y los escribes tú, apoyándote en tus hechos. Si una fecha o una cifra no está en lo que citas, salta.' : 'Eliges los hechos y escribes. Cada párrafo cita los suyos; una cifra que no esté en ellos no se publica.'}</p></li>
-      <li>${lam ? '<button type="button" data-obra="campo">Tu once</button>' : '<span class="no">Tu once</span>'}<p>El campo: pones tú los jugadores; la guarda avisa si alguno ya no está o lleva más de 30 días sin comprobar.${lam ? '' : ' La lámina está en el taller.'}</p></li>
-      <li>${lam ? '<button type="button" data-obra="dias">Tu plan</button>' : '<span class="no">Tu plan</span>'}<p>Los días: repartes las piezas y avisa de lo que no cuadra («El 25 no hay pases»).${lam ? '' : ' La lámina está en el taller.'}</p></li>
+      ${lam ? `<li><button type="button" data-obra="campo">Tu once</button><p>El campo: pones tú los jugadores y se avisa si alguno ya no está o lleva más de 30 días sin comprobar.</p></li>
+      <li><button type="button" data-obra="dias">Tu plan</button><p>Los días: repartes las piezas y se avisa de lo que no cuadra («El 25 no hay pases»).</p></li>` : ''}
     </ul></section>`;
 }
 function nuevaObra(p, forma, seleccion) {
@@ -891,25 +891,25 @@ function abreFicha(p, id, nota) {
   const s = capa(`<p class="kick"><b>Un hecho</b> · ${esc(p.titulo)}</p><h2 class="sr" id="capa-t">${esc(corto(h))}</h2>
     ${cifraHTML(h.cifra, 'grande' + (futuro(h) ? ' fut' : ''), [fFecha(h.vence || h.fecha), h.lugar && h.lugar.nombre].filter(Boolean).join(' · '))}
     <p class="enun">${duro(h.enunciado)}</p>${estadoHTML(h)}
-    ${futuro(h) ? `<p class="lect">Aún no ha pasado: es una fecha que espera (${esc(fFecha(h.vence || h.fecha))}). Ese día se mira solo este hecho.</p>` : ''}
+    ${futuro(h) ? `<p class="lect">Aún no ha pasado: queda apuntado para el ${esc(fFecha(h.vence || h.fecha))}.</p>` : ''}
     ${vistas.length ? `<h3>${vistas.length > 1 ? `Te llegó ${vistas.length} veces · es un solo hecho` : 'Cómo te llegó'}</h3><ul class="vistas-h">${vistas.map(x => `<li><p class="de">${esc(x.e.de || '')}</p><p class="t">${x.a ? `<span class="m m-${CL[x.a.veredicto] || 'sin'}">${duro(x.a.texto)}</span>` : duro(String(x.e.original || '').slice(0, 120))}${x.v.corrige ? ' <span class="kick">· decía otra cosa</span>' : ''}</p></li>`).join('')}</ul>` : ''}
     <h3>Las fuentes · ${esc(cuentaTxt(h.fuentes))}</h3><table class="tabla-fu"><tbody>${lista(h.fuentes).map(f => `<tr><td>${palotes([f])}${esc(f.tipo === 'otra' ? 'menor' : f.tipo || 'menor')}</td><td>${fuenteA(f)}</td><td>${esc(fFecha(f.fecha))}</td></tr>`).join('') || '<tr><td colspan="3">Sin fuentes.</td></tr>'}</tbody></table>
     ${rels.length ? `<h3>Con qué se relaciona</h3><ul class="rels-h">${rels.map(r => { const sale = r.de === id, o = H(p, sale ? r.a : r.de), R = REL[r.tipo] || REL.amplia; return o ? `<li><button type="button" class="${r.sostiene === 'tuya' ? 'tuya' : ''}" data-ficha="${esc(o.id)}">${S(R.sig)} ${esc(sale ? R.sale : R.entra)}${r.sostiene === 'tuya' ? ' · tuya' : r.sostiene === 'fuente' ? ' · con fuente' : ''}<span class="lab">${duro(corto(o))}</span></button></li>` : ''; }).join('')}</ul>` : ''}
     <h3>Lo tuyo</h3>${notas.map(n => `<p class="tuyo">${duro(n.texto)}</p>`).join('') || '<p class="lect" style="color:var(--gris)">Sin notas tuyas todavía.</p>'}
-    <form id="nota-f" style="margin-top:14px"><label class="sr" for="nota-t">Tu nota sobre este hecho</label><textarea id="nota-t" rows="3" placeholder="Tu nota: queda en verde, no se comprueba"></textarea>
-      <div class="acciones"><button class="btn" type="submit">Guardar la nota</button>${h.estado !== 'superado' ? `<button class="acc" type="button" data-investiga="${esc(h.id)}">Investigar más</button><span class="gasta">gasta 1 · se pregunta antes</span>` : ''}</div></form>`);
+    <form id="nota-f" style="margin-top:14px"><label class="sr" for="nota-t">Tu nota sobre este hecho</label><textarea id="nota-t" rows="3" placeholder="Tu nota"></textarea>
+      <div class="acciones"><button class="btn" type="submit">Guardar la nota</button>${h.estado !== 'superado' ? `<button class="acc" type="button" data-investiga="${esc(h.id)}">Investigar más</button><span class="gasta">gasta 1</span>` : ''}</div></form>`);
   if (nota) setTimeout(() => $('#nota-t', s).focus(), 30);
   $('#nota-f', s).addEventListener('submit', ev => {
     ev.preventDefault(); const t = $('#nota-t', s).value.trim(); if (!t) return;
     const q = copia(P(p.id)); q.notas = lista(q.notas).concat({ id: sigId(q.notas, 'N'), texto: t, sobre: id, cuando: new Date().toISOString() });
-    pon(sello(q)); cierraCapa(); aviso('Nota guardada: va en verde, es tuya.', { tuyo: true }); render();
+    pon(sello(q)); cierraCapa(); aviso('Nota guardada.'); render();
   });
 }
 function notaLibre(p) {
-  const s = capa(`<p class="kick"><b>Tu nota</b> · ${esc(p.titulo)}</p><h2 id="capa-t">Apunta lo tuyo</h2><p class="lect">Tu revisión, tu examen, lo que quieres mirar: queda en verde y no se comprueba.</p>
+  const s = capa(`<p class="kick"><b>Tu nota</b> · ${esc(p.titulo)}</p><h2 id="capa-t">Apunta lo tuyo</h2><p class="lect">Tu revisión, tu examen, lo que quieres mirar. No se comprueba.</p>
     <form id="nota-f" style="margin-top:14px"><label class="sr" for="nota-t">Tu nota</label><textarea id="nota-t" rows="3"></textarea><div class="acciones"><button class="btn" type="submit">Guardar la nota</button></div></form>`, { centro: true });
   setTimeout(() => $('#nota-t', s).focus(), 30);
-  $('#nota-f', s).addEventListener('submit', ev => { ev.preventDefault(); const t = $('#nota-t', s).value.trim(); if (!t) return; const q = copia(P(p.id)); q.notas = lista(q.notas).concat({ id: sigId(q.notas, 'N'), texto: t, sobre: '', cuando: new Date().toISOString() }); pon(sello(q)); cierraCapa(); aviso('Nota guardada, en verde.', { tuyo: true }); render(); });
+  $('#nota-f', s).addEventListener('submit', ev => { ev.preventDefault(); const t = $('#nota-t', s).value.trim(); if (!t) return; const q = copia(P(p.id)); q.notas = lista(q.notas).concat({ id: sigId(q.notas, 'N'), texto: t, sobre: '', cuando: new Date().toISOString() }); pon(sello(q)); cierraCapa(); aviso('Nota guardada.'); render(); });
 }
 
 /* ======================================================================
@@ -924,13 +924,13 @@ function vistaObra(p, oid) {
   $('#app').innerHTML = `<div class="ret ed">
     <div class="ed-izq">
       <p class="kick"><b>${esc(nom)}</b> · de «${esc(p.titulo)}» · <a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p>
-      <section aria-labelledby="t-sel" style="margin-top:var(--e6)"><div class="sec-cab"><h2 class="h-sec" id="t-sel">Los hechos que eliges<small>el orden es tuyo</small></h2><p class="kick">solo con esto se escribe; la IA no añade nada</p></div>
+      <section aria-labelledby="t-sel" style="margin-top:var(--e6)"><div class="sec-cab"><h2 class="h-sec" id="t-sel">Los hechos que eliges</h2></div>
         <ul class="sel" id="sel"></ul></section>
       <label class="sr" for="ed-tit">El titular</label><textarea class="campo-t ed-tit" id="ed-tit" rows="1" placeholder="El titular">${esc(o.titular)}</textarea>
       <label class="sr" for="ed-ent">La entradilla</label><textarea class="campo-t ed-ent" id="ed-ent" rows="2" placeholder="La entradilla: en dos líneas, lo que importa">${esc(o.entradilla)}</textarea>
       <div id="aps"></div>
-      <p class="ed-mas"><button class="acc" type="button" data-ed="apartado">Otro apartado</button><button class="acc suave" type="button" data-ed="borrador">Redactar un borrador con tus hechos</button><span class="gasta">el borrador gasta 1 de tus ${tusOps()} (unos 0,03 USD) y se pregunta antes</span></p>
-      <div class="ed-nosabe"><h3>Lo que no se sabe</h3><p class="kick">lo que queda abierto: va siempre, aparte · una cosa por línea</p><label class="sr" for="ed-nosabe">Lo que no se sabe</label><textarea class="campo-t lect" id="ed-nosabe" rows="2" placeholder="Por ejemplo: qué decidirá el BCE el 17 de diciembre">${esc(lista(o.nosabe).join('\n'))}</textarea></div>
+      <p class="ed-mas"><button class="acc" type="button" data-ed="apartado">Otro apartado</button><button class="acc suave" type="button" data-ed="borrador">Redactar un borrador con tus hechos</button><span class="gasta">Gasta 1 de tus preguntas de hoy; antes se confirma.</span></p>
+      <div class="ed-nosabe"><h3>Lo que no se sabe</h3>${linea('Una cosa por línea.')}<label class="sr" for="ed-nosabe">Lo que no se sabe</label><textarea class="campo-t lect" id="ed-nosabe" rows="2" placeholder="Por ejemplo: qué decidirá el BCE el 17 de diciembre">${esc(lista(o.nosabe).join('\n'))}</textarea></div>
     </div>
     <aside class="ed-der" aria-labelledby="t-rev"><div class="rev" id="rev"></div></aside>
   </div>
@@ -950,14 +950,33 @@ function pintaEditor(pid, oid) {
   const { p, o } = obraDe(pid, oid);
   const sel = lista(o.seleccion);
   const hs = lista(p.hechos).filter(h => h.estado !== 'superado').sort((a, b) => { const ia = sel.indexOf(a.id), ib = sel.indexOf(b.id); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || (FIRME[a.estado] || 0) - (FIRME[b.estado] || 0); });
-  $('#sel').innerHTML = hs.map(h => { const i = sel.indexOf(h.id); return `<li><button type="button" data-sel="${esc(h.id)}" aria-pressed="${i >= 0}"><span class="n">${i >= 0 ? i + 1 : ''}</span>${cifraHTML(h.cifra, futuro(h) ? 'fut' : '')}<span class="l">${duro(corto(h))}<span class="kick">${esc(h.estado)} · ${esc(h.id)}</span></span></button></li>`; }).join('') || '<li><p class="vacio">No hay hechos vivos que elegir.</p></li>';
+  $('#sel').innerHTML = hs.map(h => { const i = sel.indexOf(h.id); return `<li><button type="button" data-sel="${esc(h.id)}" aria-pressed="${i >= 0}"><span class="n">${i >= 0 ? i + 1 : ''}</span>${cifraHTML(h.cifra, futuro(h) ? 'fut' : '')}<span class="l">${duro(corto(h))}<span class="kick">${esc(estTxt(h))}</span></span></button></li>`; }).join('') || '<li><p class="vacio">No hay hechos vivos que elegir.</p></li>';
   $('#aps').innerHTML = lista(o.apartados).map((a, i) => `<div class="ed-ap" data-ap="${i}"><div class="cab"><b>${i + 1}</b><label class="sr" for="ap-${i}">Título del apartado ${i + 1}</label><input id="ap-${i}" type="text" value="${esc(a.titulo)}" placeholder="${p.modo === 'estudiar' ? 'El epígrafe' : 'El apartado'}" data-ap-tit="${i}">${lista(o.apartados).length > 1 ? `<button class="acc suave" type="button" data-quita-ap="${i}">Quitar</button>` : ''}</div>
     ${lista(a.parrafos).map((x, j) => `<div class="ed-par"><label class="sr" for="par-${i}-${j}">Párrafo ${j + 1} del apartado ${i + 1}</label><textarea class="campo-t" id="par-${i}-${j}" data-par="${i}-${j}" rows="3" placeholder="Escribe con tus hechos. Cada cifra, la de un hecho que cites.">${esc(x.texto)}</textarea>
-      <p class="citas"><span>cita:</span>${sel.map(id => { const h = H(p, id); return h ? `<button type="button" data-cita="${i}-${j}-${esc(id)}" aria-pressed="${lista(x.hechos).includes(id)}">${esc(id)} · ${esc(corto(h).slice(0, 34))}</button>` : ''; }).join('') || '<span>elige antes algún hecho arriba</span>'}</p></div>`).join('')}
+      <p class="citas"><span>cita:</span>${sel.map(id => { const h = H(p, id); return h ? `<button type="button" data-cita="${i}-${j}-${esc(id)}" aria-pressed="${lista(x.hechos).includes(id)}">${esc(corto(h).length > 34 ? corto(h).slice(0, 33).replace(/\s+\S*$/, '') + '…' : corto(h))}${h.cifra ? ', ' + duro(cifraTxt(h.cifra).replace(/ al mes$/, '')) : ''}</button>` : ''; }).join('') || '<span>elige antes algún hecho arriba</span>'}</p></div>`).join('')}
     <p class="ed-mas"><button class="acc suave" type="button" data-ed="parrafo" data-en="${i}">Otro párrafo</button></p></div>`).join('');
   pintaRevision(pid, oid); pintaPrevia(pid, oid);
 }
 const PROBLEMA = { parrafo: 'párrafo', cifra: 'cifra', dicho: 'lo dicho', disputa: 'en disputa', vacia: 'vacía' };
+/* lo que dice la revisión, sin palabras de dentro: la guarda del motor aún escribe identificadores (H5), fechas ISO
+   y «la cifra 4» sin su unidad (pendiente en motor/componer.js); aquí se dice como lo diría una persona */
+const ORD = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo'];
+function donde(d) {
+  const m = String(d || '').match(/^párrafo (\d+) de «(.+)»$/);
+  if (m) { const ap = /^apartado \d+$/.test(m[2]) ? m[2].replace(/^a/, 'A') : `«${m[2]}»`; return `${ap}, ${ORD[+m[1] - 1] || m[1] + '.º'} párrafo`; }
+  return { titular: 'en el titular', entradilla: 'en la entradilla', 'selección': 'en los hechos que eliges' }[d] || d || '';
+}
+function dice(t, p, o) {
+  const todo = [o.titular, o.entradilla].concat(lista(o.apartados).flatMap(a => lista(a.parrafos).map(x => x.texto))).join(' ');
+  return String(t || '')
+    .replace(/^La cifra ([\d.,]+) no está en ningún hecho (de la selección|que cite este párrafo)\.$/, (x, n, de) => {
+      const u = (todo.match(new RegExp(n.replace(/[.,]/g, '[.,]') + '\\s?(%|€|euros?)')) || [])[1];
+      return `El ${n}${u ? NB + (u === '%' ? '%' : '€') : ''} no sale de ningún hecho ${de === 'de la selección' ? 'que hayas elegido' : 'que cite este párrafo'}.`;
+    })
+    .replace(/^Hay preguntas abiertas en el tema y la noticia no dice qué falta por saber\.$/, 'Quedan preguntas abiertas: ponlas en «Lo que no se sabe».')
+    .replace(/\b(H\d+)\b/g, (x, id) => { const h = H(p, id); return h ? `«${corto(h)}»` : x; })
+    .replace(/\b(\d{4}-\d{2}(?:-\d{2})?)\b/g, x => fFecha(x));
+}
 function pintaRevision(pid, oid) {
   const { p, o } = obraDe(pid, oid);
   const c = o.comprobacion || Object.assign(C.sinIA.comprueba(p, o), { cuando: '' });
@@ -965,11 +984,13 @@ function pintaRevision(pid, oid) {
   const cifras = pars.reduce((n, x) => n + ((x.texto.match(/\d+(?:[.,]\d+)*/g) || []).length), 0);
   const vacio = !pars.length && !(o.titular || '').trim();
   const ok = c.ok && !vacio;
+  const np = lista(c.problemas).length;
+  const linea = (x, m, et) => `<li><span class="v">${muestra(m)}${esc(et)}</span>${duro(dice(typeof x === 'string' ? x : x.texto, p, o))}${x.donde ? `<span class="kick">${esc(donde(x.donde))}</span>` : ''}</li>`;
   $('#rev').innerHTML = `<h3 id="t-rev">${ok ? 'Revisada contra tus hechos' : vacio ? 'Todavía no hay texto' : 'No se publica así'}</h3>
-    <p class="ok">${ok ? `Cada párrafo cita al menos un hecho · <b>${cifras} ${cifras === 1 ? 'cifra' : 'cifras'}</b>, ${cifras === 1 ? 'y está en ellos' : 'todas en ellos'} · nada de lo dicho va como hecho · lo que aún no ha pasado va con su cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: la revisión se hace mientras escribes, sin IA.' : `${lista(c.problemas).length} ${lista(c.problemas).length === 1 ? 'problema' : 'problemas'}: arréglalos y se puede publicar. No es un sello: dice contra qué se ha revisado.`}</p>
-    <ul aria-live="polite">${lista(c.problemas).map(x => `<li><span class="v">${muestra('no es así')}${esc(PROBLEMA[x.tipo] || x.tipo)}</span>${duro(x.texto)}${x.donde ? `<span class="kick">${esc(x.donde)}</span>` : ''}</li>`).join('')}${lista(c.avisos).slice(0, 4).map(x => `<li><span class="v">${muestra('a medias')}aviso</span>${duro(typeof x === 'string' ? x : x.texto)}</li>`).join('')}</ul>
+    <p class="ok">${ok ? `Cada párrafo cita sus hechos · ${cifras === 1 ? 'la única cifra está en ellos' : cifras ? `las ${cifras} cifras están en ellos` : 'sin cifras'} · lo dicho va como dicho · lo que no ha pasado, con cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: se revisa mientras escribes.' : `${np === 1 ? 'Un problema' : np + ' problemas'}, marcados abajo.`}</p>
+    <ul aria-live="polite">${lista(c.problemas).map(x => linea(x, 'no es así', PROBLEMA[x.tipo] || x.tipo)).join('')}${lista(c.avisos).slice(0, 4).map(x => linea(x, 'a medias', 'aviso')).join('')}</ul>
     <div class="acciones"><button class="btn" type="button" data-ed="publicar" aria-disabled="${!ok}" ${ok ? '' : 'title="Con problemas no se publica"'}>${o.publicada ? 'Volver a publicar' : 'Publicar enlace'}${S('flecha')}</button>
-      <p class="por-que">${ok ? 'Se abre sin cuenta; quien lo recibe puede seguirlo. Tus notas no salen.' : 'Con problemas no se publica: es la guarda de componer.'}</p>
+      <p class="por-que">${ok ? 'Se abre sin cuenta. Tus notas no salen.' : 'Arregla lo marcado y se puede publicar.'}</p>
       <button class="acc" type="button" data-ed="copiar">Copiar el texto</button></div>
     ${o.publicada ? `<p class="publicada">Publicada · <a href="${esc(urlSegura(o.publicada.url))}" target="_blank" rel="noopener">${esc(o.publicada.url)}</a></p>` : ''}`;
 }
@@ -979,7 +1000,7 @@ function pintaPrevia(pid, oid) {
   const conCitas = x => { const ids = lista(x.hechos); ids.forEach(id => { if (!citados.includes(id)) citados.push(id); }); return duro(x.texto) + (ids.length ? `<sup class="cita">${ids.map(id => citados.indexOf(id) + 1).join(',')}</sup>` : ''); };
   const aps = lista(o.apartados).filter(a => lista(a.parrafos).some(x => (x.texto || '').trim()));
   const fsTodas = [...new Map(citados.length ? [] : []).values()];
-  $('#previa').innerHTML = `<p class="kick">Así se verá al publicarla</p><div class="sub12"><header class="not-cab"><p class="kick"><b>Compuesta con and also</b> · ${esc(fFecha(hoyISO()))} · escrita con tus hechos; la última palabra es tuya</p><h1>${duro(o.titular || 'Sin titular todavía')}</h1>${o.entradilla ? `<p class="dek">${duro(o.entradilla)}</p>` : ''}</header></div>
+  $('#previa').innerHTML = `<p class="kick">Así se verá al publicarla</p><div class="sub12"><header class="not-cab"><p class="kick"><b>Compuesta con and also</b> · ${esc(fFecha(hoyISO()))}</p><h1>${duro(o.titular || 'Sin titular todavía')}</h1>${o.entradilla ? `<p class="dek">${duro(o.entradilla)}</p>` : ''}</header></div>
     ${aps.map((a, i) => { const ids0 = citados.length; const pars = lista(a.parrafos).filter(x => (x.texto || '').trim()).map(x => `<p>${conCitas(x)}</p>`).join(''); const nuevos = citados.slice(ids0); return `<section class="apart"><h3>${i + 1}<span>${esc(a.titulo || '')}</span></h3><div class="pars">${pars}</div><div class="glosa-not">${nuevos.map(id => { const h = H(p, id); return h ? `<div class="gn"><b>${citados.indexOf(id) + 1}</b>${cifraHTML(h.cifra)}<p class="l">${esc(corto(h))}</p>${estadoHTML(h, false)}</div>` : ''; }).join('')}</div></section>`; }).join('')}
     ${lista(o.nosabe).length ? `<div class="sub12"><div class="nosabe-p"><h3>Lo que no se sabe</h3><ul>${lista(o.nosabe).map(x => `<li>${duro(x)}</li>`).join('')}</ul></div></div>` : ''}
     <div class="sub12"><p class="comprob">${citados.length ? `<b>Fuentes</b> · ${[...new Map(citados.map(id => H(p, id)).filter(Boolean).flatMap(h => lista(h.fuentes)).map(f => [f.url, f])).values()].slice(0, 8).map(fuenteA).join(' · ')}` : 'Sin hechos citados todavía.'}</p></div>`;
@@ -989,48 +1010,48 @@ function pintaPrevia(pid, oid) {
 async function pideBorrador(pid, oid) {
   const { p, o } = obraDe(pid, oid);
   if (!lista(o.seleccion).length) return aviso('Elige antes los hechos: el borrador solo usa los que eliges.');
-  if (!C.codigo()) return aviso('Sin IA en esta sesión: no se ha gastado nada. Escríbelo tú con tus hechos; la revisión va igual.', { ms: 9000 });
+  if (!C.codigo()) return aviso('Para el borrador hace falta la invitación. Escríbelo tú con tus hechos: la revisión va igual.', { ms: 6000 });
   aviso('Redactando con tus hechos… puedes seguir mirando.', { ms: 120000 });
   const r = await C.redacta(p, { forma: o.forma || (p.modo === 'estudiar' ? 'apuntes' : 'noticia'), seleccion: lista(o.seleccion), obra: oid });
-  if (r.error) return aviso(r.error === 'sin IA' ? 'Sin IA en esta sesión: no se ha gastado nada.' : r.error, { ms: 12000, reintenta: r.reintentar ? () => pideBorrador(pid, oid) : null });
+  if (r.error) return aviso(r.error === 'sin IA' ? 'Para el borrador hace falta la invitación. No se ha gastado nada.' : r.error, { reintenta: r.reintentar ? () => pideBorrador(pid, oid) : null });
   const ob = r.obra || lista(r.proyecto && r.proyecto.obras).find(x => x.id === oid);
   if (!ob || !lista(ob.apartados).length) return aviso('El borrador no ha llegado entero. No se ha cambiado nada.');
   const pon_ = x => { x.titular = ob.titular || x.titular; x.entradilla = ob.entradilla || x.entradilla; x.apartados = copia(ob.apartados); if (lista(ob.nosabe).length) x.nosabe = copia(ob.nosabe); x.borrador = 'ia'; };
   if (location.hash === `#/p/${pid}/o/${oid}`) { guardaObra(pid, oid, pon_, true); const t = $('#ed-tit'); if (t) t.value = obraDe(pid, oid).o.titular || ''; const en = $('#ed-ent'); if (en) en.value = obraDe(pid, oid).o.entradilla || ''; }
   else { const q = copia(P(pid)), x = q.obras.find(z => z.id === oid); if (!x) return; pon_(x); x.comprobacion = Object.assign(C.sinIA.comprueba(q, x), { cuando: new Date().toISOString() }); pon(sello(q)); }
   const c = obraDe(pid, oid).o.comprobacion;
-  aviso(c && c.ok ? 'Borrador listo y revisado contra tus hechos. Léelo y hazlo tuyo antes de publicar.' : 'Borrador listo, pero no pasa la revisión: los fallos están a la vista y así no se publica.', { ms: 12000 });
+  aviso(c && c.ok ? 'Borrador listo y revisado contra tus hechos. Léelo y hazlo tuyo antes de publicar.' : 'Borrador listo, pero no pasa la revisión: lo marcado hay que arreglarlo.', { ms: 6000 });
 }
 /* que la IA proponga relaciones (POST /relaciones): se suman a las tuyas, nunca las tocan */
 function pideRelaciones(pid) {
   const p = P(pid); if (!p) return;
-  const s = capa(`<p class="kick"><b>Relaciones</b> · ${esc(p.titulo)}</p><h2 id="capa-t">¿Te propongo relaciones?</h2>
-    <p class="lect">Leo tus ${vivos(p).length} hechos y digo cuáles se explican, se contradicen o llevan a otro, con la fuente que lo dice. Las tuyas no se tocan; las mías van en gris y las puedes quitar.</p>
-    <p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> · unos 0,01 USD con Haiku, sin búsqueda</p>
-    <div class="acciones"><button class="btn" type="button" data-si>Sí, propónmelas</button><button class="acc suave" type="button" data-cierra>Las pongo yo</button></div>`, { centro: true });
+  const s = capa(`<p class="kick"><b>Relaciones</b> · ${esc(p.titulo)}</p><h2 id="capa-t">¿Proponer relaciones?</h2>
+    <p class="lect">Se leen tus ${vivos(p).length} hechos y se proponen los que se explican, se contradicen o llevan a otro, con la fuente que lo dice. Las tuyas no se tocan; las propuestas van en gris y se pueden quitar.</p>
+    <p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} preguntas de hoy</b></p>
+    <div class="acciones"><button class="btn" type="button" data-si>Sí, propónlas</button><button class="acc suave" type="button" data-cierra>Las pongo yo</button></div>`, { centro: true });
   $('[data-si]', s).addEventListener('click', async () => {
     cierraCapa();
-    if (!C.codigo()) return aviso('Sin IA en esta sesión: no se ha gastado nada. Relaciónalos tú: arrastra de un hecho a otro.', { ms: 9000 });
+    if (!C.codigo()) return aviso('Para proponer relaciones hace falta la invitación. Relaciónalos tú: arrastra de un hecho a otro.', { ms: 6000 });
     aviso('Leyendo tus hechos… puedes seguir con lo tuyo.', { ms: 60000 });
     const r = await C.relaciones(P(pid));
-    if (r.error) return aviso(r.error, { ms: 12000, reintenta: r.reintentar ? () => pideRelaciones(pid) : null });
+    if (r.error) return aviso(r.error, { reintenta: r.reintentar ? () => pideRelaciones(pid) : null });
     const q = copia(P(pid)); let n = 0;
     lista(r.proyecto && r.proyecto.relaciones).forEach(x => { if (q.relaciones.some(y => (y.de === x.de && y.a === x.a) || (y.de === x.a && y.a === x.de))) return; if (!H(q, x.de) || !H(q, x.a)) return; q.relaciones.push(Object.assign({}, x, { id: sigId(q.relaciones, 'R') })); n++; });
     if (n) pon(sello(q));
-    aviso(n ? `${n === 1 ? 'Una relación nueva' : n + ' relaciones nuevas'}, con su porqué. Las tuyas siguen igual.` : 'No he visto relaciones nuevas que se sostengan.', { ms: 9000 });
+    aviso(n ? `${n === 1 ? 'Una relación nueva' : n + ' relaciones nuevas'}, con su porqué. Las tuyas siguen igual.` : 'No hay relaciones nuevas que se sostengan.', { ms: 6000 });
     if (n && location.hash === '#/p/' + pid && $('#sala')) pintaSala(P(pid));
   });
 }
 async function publica(pid, oid) {
   const { p, o } = obraDe(pid, oid);
   const c = C.sinIA.comprueba(p, o);
-  if (!c.ok) return aviso('Con problemas no se publica. Arréglalos arriba: la revisión dice cuáles.');
-  if (!C.codigo()) return pideInvitacion('Publicar crea un enlace que se abre sin cuenta. Para eso hace falta tu invitación (no gasta IA).');
+  if (!c.ok) return aviso('Con problemas no se publica. Arregla lo marcado.');
+  if (!C.codigo()) return pideInvitacion('Publicar crea un enlace que se abre sin cuenta. Para eso hace falta tu invitación; no gasta ninguna pregunta.');
   aviso('Publicando…', { ms: 15000 });
   const r = await C.publicar(p, o);
   if (r.error) return aviso('No se ha publicado: ' + r.error);
   guardaObra(pid, oid, ob => { ob.publicada = { id: r.id, url: r.url }; }, false);
-  aviso(`Publicada: ${r.url}`, { tuyo: true, ms: 12000 });
+  aviso(`Publicada: ${r.url}`, { ms: 8000 });
 }
 function textoObra(p, o) {
   return [o.titular, o.entradilla].concat(lista(o.apartados).flatMap(a => [a.titulo].concat(lista(a.parrafos).map(x => x.texto)))).concat(lista(o.nosabe).length ? ['Lo que no se sabe:'].concat(o.nosabe) : []).filter(x => (x || '').trim()).join('\n\n') + '\n\nCompuesta con and also · andalso.news';
@@ -1040,7 +1061,7 @@ function vistaLamina(p, o) {
   const L = window.andalsoLaminas;
   $('#app').innerHTML = `<div class="ret" style="padding-top:var(--e7)"><p class="kick"><b>${esc(formaNom(o.forma, p))}</b> · de «${esc(p.titulo)}» · <a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p>
     <h1 class="${L ? 'sr' : 'ed-tit'}">${esc(o.titular || formaNom(o.forma, p))}</h1>
-    ${L ? '<div class="lamina-cont" id="lamina" style="margin-top:var(--e5)"></div>' : `<div class="hueco-lamina">La lámina ${o.forma === 'dias' ? 'de los días' : o.forma === 'campo' ? 'del campo' : 'del mapa'} se está terminando en el taller. Cuando llegue, aquí pondrás tú las piezas y la guarda avisará de lo que no cuadra, sin IA.<span class="kick">${lista(p.piezas).length} piezas y ${vivos(p).length} hechos listos para ponerse</span></div>`}</div>`;
+    ${L ? '<div class="lamina-cont" id="lamina" style="margin-top:var(--e5)"></div>' : '<p class="vacio">Esta lámina no se ha podido cargar. Vuelve a abrirla en un momento.</p>'}</div>`;
   if (!L) return;
   const pid = p.id, oid = o.id;
   const datos = () => { const { p: q, o: ob } = obraDe(pid, oid); return { proyecto: q, obra: ob, lamina: C.sinIA.lamina(q, oid) }; };
