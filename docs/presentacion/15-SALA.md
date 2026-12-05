@@ -1,4 +1,4 @@
-Estado: terminado, con la revisión de marca pendiente (05-12-2026, director creativo). La maqueta y las capturas están hechas y probadas: 37 comprobaciones bien y 0 mal, sin errores de consola. En esta sesión no había forma de lanzar al agente `marca`, así que la revisión de marca que va abajo la he hecho yo con su lista de control. Hay que pasársela a él antes de enseñarla (ver § 6).
+Estado: terminado, con el visto bueno de marca (05-12-2026). El director de marca la ha revisado y ha corregido lo de marca en la propia maqueta: la lámina va en oscuro y el resto en papel, los estados son los de 04, la sala 5 pasa a llamarse «Las dos vueltas» y hay tres detalles de acabado más. La prueba da 40 comprobaciones bien y 0 mal, sin errores de consola. Las capturas están rehechas. Lo pendiente está al final, en «Revisión de marca (05-12-2026)».
 
 # 15 · La sala, una maqueta que se toca
 
@@ -17,7 +17,7 @@ Es el tema 7 de un estudiante, «Las Cortes de Cádiz y la Constitución de 1812
 | 2 · Las Cortes | 1810-1813 | un lugar: **Isla de León** |
 | 3 · La Constitución | 1812 | una fecha: **1812** |
 | 4 · La caída | 1813-1814 | un documento: «nulos y de ningún valor ni efecto, ahora ni en tiempo alguno» |
-| 5 · Vuelve dos veces | 1820-1837 | una cifra calculada: **6,5 años** en vigor, en tres veces, con su línea de tiempo |
+| 5 · Las dos vueltas (antes «Vuelve dos veces») | 1820-1837 | una cifra calculada: **6,5 años** en vigor, en tres veces, con su línea de tiempo |
 | 6 · Tu sala | lo que añadirías | tus notas y lo que traigas de otras salas |
 
 Cada sala tiene cinco partes:
@@ -27,7 +27,7 @@ Cada sala tiene cinco partes:
 - lo que no se sabe;
 - tus notas.
 
-Todo va en el pliego oscuro de `04-ASPECTO.md`, bajo una cabecera en papel. No hay ninguna imagen: la pieza grande es tipografía, así que no hay licencias que revisar ni riesgo de que salgan personas.
+Tras la revisión de marca, el plano y la lámina de cada sala (su cabecera, la pieza grande y la cartela) van en el pliego oscuro de `04-ASPECTO.md`. Las piezas, lo dicho, lo que no se sabe y tus notas van en papel. No hay ninguna imagen: la pieza grande es tipografía, así que no hay licencias que revisar ni riesgo de que salgan personas.
 
 ## 2. Qué se puede hacer
 
@@ -37,7 +37,7 @@ Todo va en el pliego oscuro de `04-ASPECTO.md`, bajo una cabecera en papel. No h
 | Pasar a la siguiente y volver | Con los enlaces de abajo («sala siguiente» y «sala anterior»), las flechas del teclado, deslizando el dedo a los lados o con el botón Atrás del navegador (cada sala tiene su dirección, `#sala-3`) | Sí, en escritorio y en móvil |
 | Ver cada pieza: el hecho, con su fuente y su fecha | Cada pieza lleva su fecha en mono, el hecho, su estado y los palotes. Al tocar «2 fuentes» se abren las fuentes, con enlace | Sí |
 | Mover una pieza de sala | De tres formas. «Llevar a otra sala» abre la lista de salas (con teclado, ratón o dedo). En escritorio, la pieza se arrastra hasta una sala del plano. Y si una pieza no es de la época de su sala, se propone: «Es de 1808, de antes de esta sala. Llevar a «Antecedentes»». Todas se pueden deshacer | Sí, las tres, más deshacer |
-| Añadir una nota tuya, en verde | En cada sala, «Algo tuyo en esta sala» y «Guardar nota». La nota lleva la raya en verde claro. Tu sala reúne además las notas de las otras salas, con su enlace | Sí |
+| Añadir una nota tuya, en verde | En cada sala, «Algo tuyo en esta sala» y «Guardar nota». La nota lleva la raya en verde (tras la revisión de marca, el verde botella del papel). Tu sala reúne además las notas de las otras salas, con su enlace | Sí |
 | Teclado, ratón y dedo | Flechas, del 1 al 6 y Escape para cerrar el menú (el foco vuelve a su botón). Arrastrar con el ratón. Deslizar con el dedo. Zonas de toque de 44 px en el móvil | Sí |
 | `prefers-reduced-motion` | Sin ella, el paso de sala se anima en 240 ms y la raya de una nota nueva crece en 180 ms. Con ella no se anima nada (se ha medido que no queda ninguna animación) | Sí |
 
@@ -140,3 +140,65 @@ Todo esto se mide en `prueba-sala.js`.
 - **Diez piezas con una sola fuente** son muchas para historia asentada. En la app, «Confirma con otra fuente» las subiría, a una pregunta cada una.
 - **El arrastre con el dedo** no está: en el móvil se mueve con «Llevar a otra sala». Si los estudiantes lo buscan, se añade con una pulsación larga.
 - **Contradicción con el 07**: proponía una maqueta de la caída de Constantinopla. El encargo pide Cádiz, y la he hecho con Cádiz.
+
+## Revisión de marca (05-12-2026)
+
+Quién la firma: el director de marca. La revisión se ha hecho con `marca/REVISION.md`, `marca/VOZ.md`, `04-ASPECTO.md` (§ 2, § 6.4, § 9 y § 10) y los 17 criterios del `BRIEF.md`, con capturas de escritorio (1440x900) y de móvil (390x844, táctil).
+
+**Veredicto: visto bueno, con los cambios que van abajo ya hechos.** La idea se queda entera: el plano, la sala que crece, la pieza grande como cartel, mover piezas y las notas. Además, el contenido es honrado con las fuentes, cosa poco habitual. No hay nada bloqueante en principios: no hay fotos, no se nombra a personas privadas, el trato de 1814 es neutral y cada dato lleva su fuente.
+
+### Las dos preguntas del creativo
+
+**1. ¿La sala entera en el pliego oscuro? No.**
+- 04 § 2 dice que el oscuro es solo para los paneles: «se lee y se compone en papel». Es la respuesta a lo de Noche, que «nos está encorsetando».
+- En la versión anterior, la página entera de la sala 2 medía 1.300 px de lectura en oscuro, con filas, citas y un campo de notas. Era Noche otra vez.
+- **Lo que se hace:** el plano y la **lámina** de cada sala (la cabecera, la pieza grande, la cartela y la línea de las vigencias) van en oscuro. Las piezas, lo dicho, lo que no se sabe y tus notas van en papel.
+- **Por qué es mejor, y no solo más correcto:**
+  - Es el museo de verdad: el objeto iluminado en la sala oscura y, al salir, el catálogo para leer. Coincide con el «cuadernillo de láminas» de 04 § 3.5 y con «Cada lámina» de 05.
+  - Lo tuyo vuelve a su verde de siempre: la raya y «Guardar nota» en verde botella, como en el resto de la app, y no en el verde claro, que es solo para dentro de la sala.
+
+**2. ¿«Vuelve dos veces»? Pasa a «Las dos vueltas».**
+- Las otras salas tienen nombre de sala de museo, con artículo y sustantivo: Antecedentes, Las Cortes, La Constitución, La caída. «Vuelve dos veces» es una frase y rompe la serie del plano.
+- «Las dos vueltas» guarda la idea y algo de guiño (rima con «La caída»), cabe en el plano y pasa la prueba del bar.
+- La entradilla sigue diciendo «Vuelve con Riego en 1820…», así que la frase no se pierde.
+- Por el mismo motivo, el enlace de la última sala «otra vuelta» pasa a «desde el principio», para que no choque con el nombre.
+
+### Lo corregido en `sala.html`
+
+| # | Nivel | Qué pasaba | Qué se ha hecho |
+|---|---|---|---|
+| 1 | 🟠 | Toda la sala, lectura y notas incluidas, en oscuro (04 § 2) | Oscuros solo el plano y la lámina. En el cuerpo, las variables de sala pasan a las de papel, así que el resto del código sigue igual |
+| 2 | 🟠 | Estados distintos de los del sistema: «sin confirmar» junto a «sin comprobar», dos estados que se distinguen por una palabra (justo lo que había que probar con los estudiantes) | Se usan los estados de 04 § 6.4: **confirmado**, **una fuente**, **fuentes menores**, **en disputa** y **sin comprobar** (este último, solo si no hay ninguna fuente, con punteado). Gris solo para las fuentes menores o para cuando no hay fuente: un hecho de la Biblioteca Cervantes no se pinta como dudoso |
+| 3 | 🟠 | Recuento «2 fuentes», que no decía de qué tipo | Recuento por tipo, como en 04: «1 oficial · 1 de referencia», «1 menor». Al tocarlo se siguen abriendo las fuentes |
+| 4 | 🟠 | La línea de la cabecera «Con una sola fuente o ninguna», que juntaba dos estados | Una fila por estado y con las palabras de la sala: Confirmadas 16 · Con una sola fuente 9 · En disputa 1 · Sin comprobar 1 |
+| 5 | 🔴 en pantalla nueva | La etiqueta «entrada» girada 90° en el plano: los textos girados están entre los tópicos rechazados (`DECISIONES.md`, 30-11) | Fuera. La puerta de entrada se sigue viendo en el hueco de la pared |
+| 6 | 🟠 | «a med…» cortado en el plano (lo que `REVISION.md` llama un texto cortado) | La sala a medias tiene un ancho mínimo propio. En el móvil no cambia nada |
+| 7 | 🟡 | El texto de ejemplo de la nota y el fondo al escribir estaban pensados para el oscuro | En papel: gris de sistema (5,3:1) y fondo de hoja. El fantasma del arrastre se ve en papel y sobre el plano |
+| 8 | 🟡 | En el móvil, «1 nota» se partía en dos líneas junto a «Lo tuyo en las otras salas» | El recuento ya no se parte y baja entero si no cabe |
+| 9 | Prueba | Las capturas de página entera ponían el plano encima de la cabecera de la sala: al pasarlo a `relative`, se quedaba con `top: 56px`. En la página real no pasaba | Corregido en `prueba-sala.js`. Además, tres comprobaciones nuevas de marca: lámina y plano en oscuro y el resto en papel; nada de «sin confirmar» ni de «Vuelve dos veces»; ningún texto girado. La raya de la nota se comprueba en verde botella |
+
+**Lo que cumple y no se ha tocado:**
+- las cuatro familias, cada una en su papel;
+- la cifra con su unidad en mono;
+- las esquinas de lo dicho;
+- los palotes;
+- una acción principal por bloque;
+- sin píldoras, tarjetas, iconos ni degradados;
+- flechas en SVG;
+- comillas latinas y botones con verbo;
+- 44 px en el móvil;
+- `prefers-reduced-motion`.
+
+La navegación «Tu diario · Proyectos · Bolsillo» sigue lo que decidió el 05 (§ 9).
+
+**Comprobado:** `prueba-sala.js` da 40 comprobaciones bien y 0 mal, sin errores de consola y sin scroll horizontal (1440 de 1440 y 390 de 390). Las 31 capturas están rehechas.
+
+### Pendiente
+
+- **Para el fundador:** la luz de «amplía» y el resto de 04 § 13 siguen pendientes. Esta revisión no añade nada que tenga que aprobar él.
+- **Marca, en sus documentos:**
+  - «sala» tiene hoy dos sentidos: el pliego oscuro de los paneles (04 § 6.6) y esta lámina del museo. Propongo que la palabra **sala** quede para el museo y que la zona de los paneles se llame **el pliego**, que es como ya la llama 04 casi siempre. Va a `VOZ.md` y a `DECISIONES.md` como propuesta.
+  - Añadir «textos girados» a `REVISION.md` § 2, junto a los demás tópicos.
+- **Creativo:** las piezas siguen siendo filas (su § 7). En la versión de verdad, que se cuelguen en la pared de la lámina y no en una lista. Pero que sea en papel o en la lámina, nunca un lienzo que se mueve.
+- **05-PRODUCTO:** corregir «unos seis años en vigor» por «entre 6,2 y 6,5 años» (lo señala el creativo en el § 3).
+

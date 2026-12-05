@@ -13,8 +13,10 @@
    docs/presentacion/07-FUNCIONALIDADES-Y-ROADMAP.md, § 4.5 (idea 11) y
    docs/presentacion/05-PRODUCTO.md, § 2.5 (recorrido 5).
    Un tema de estudio que se recorre como un museo, sala a sala.
-   Aspecto: «Corregida y aumentada» (04-ASPECTO.md). La sala va en el pliego
-   oscuro; la tinta es del mundo; el verde, solo tuyo. No llama a la IA.
+   Aspecto: «Corregida y aumentada» (04-ASPECTO.md). El plano y la lámina de
+   cada sala (la pieza grande y su cartela) van en el pliego oscuro; lo que se
+   lee y se compone (las piezas, lo dicho, lo que no se sabe y tus notas), en
+   papel. La tinta es del mundo; el verde, solo tuyo. No llama a la IA.
    ========================================================================== */
 @font-face{font-family:'Gloock';src:url(../../../fonts/gloock.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Newsreader';src:url(../../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:block}
@@ -95,17 +97,22 @@ code{font:400 .92em var(--dato)}
 /* ==========================================================================
    EL PLIEGO OSCURO: la sala
    ========================================================================== */
-.pliego{background:var(--sala);color:var(--sala-tinta);padding-bottom:var(--e9);touch-action:pan-y}
+.pliego{background:var(--papel);color:var(--tinta);padding-bottom:var(--e9);touch-action:pan-y}
+/* revisión de marca (05-12): oscuro solo el plano y la lámina; se lee y se compone en papel (04 § 2).
+   Dentro del cuerpo, los colores de sala pasan a los de papel; la lámina recupera los oscuros. */
+.cuerpo{--sala:var(--papel);--sala-2:var(--hoja);--sala-tinta:var(--tinta);--sala-gris:var(--gris);--sala-filete:var(--filete);--verde-claro:var(--verde);color:var(--tinta)}
+.lamina,.ayuda-w{--sala:#161512;--sala-2:#1F1D19;--sala-tinta:#EEE9DF;--sala-gris:#A39C90;--sala-filete:#36322C;--verde-claro:#7FB89A;background:var(--sala);color:var(--sala-tinta)}
+.lamina{padding-bottom:var(--e8)}
 
 /* el plano del recorrido: siempre a la vista */
 .plano{position:sticky;top:var(--barra);z-index:30;background:var(--sala);border-bottom:1px solid var(--sala-filete)}
 .plano>.ret{align-items:center;min-height:var(--plano)}
 .plano .rot{grid-column:1/3;font:400 12.5px/1.45 var(--dato);color:var(--sala-gris)}
 .plano .rot b{display:block;color:var(--sala-tinta);font-weight:600}
-.salas{grid-column:3/-1;display:flex;align-items:stretch;height:74px;position:relative;padding-left:14px}
-.salas::before{content:"entrada";position:absolute;left:0;top:50%;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:right center;font:400 10.5px/1 var(--dato);color:var(--sala-gris);letter-spacing:.02em;margin-left:6px}
+.salas{grid-column:3/-1;display:flex;align-items:stretch;height:74px;position:relative}
 .sb{position:relative;flex:var(--peso,4) 1 0;min-width:148px;margin-left:-1px;border:1px solid var(--sala-gris);text-align:left;padding:9px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;transition:flex-grow .24s ease,background-color .18s linear}
 .sb:first-child{margin-left:0}
+.sb.medias{min-width:176px}
 /* las puertas: un hueco en la pared que comparten dos salas */
 .sb::after{content:"";position:absolute;right:-2px;top:50%;width:3px;height:26px;transform:translateY(-50%);background:var(--sala);z-index:2}
 .sb:last-child::after{display:none}
@@ -122,7 +129,7 @@ code{font:400 .92em var(--dato)}
 .sb:hover{background:var(--sala-2)}
 .sb.diana{background:#2A2721;border-color:var(--sala-tinta)}
 .sb.llega{background:#26302A}
-.ayuda{grid-column:3/-1;display:flex;gap:18px;align-items:baseline;padding:16px 0 0 14px;font:400 15px/1.4 var(--leer);color:var(--sala-gris)}
+.ayuda{grid-column:3/-1;display:flex;gap:18px;align-items:baseline;padding:16px 0 18px;font:400 15px/1.4 var(--leer);color:var(--sala-gris)}
 .ayuda button{font:600 13.5px var(--ui);color:var(--sala-tinta);border-bottom:1px solid var(--sala-gris)}
 .ayuda .tactil{display:none}
 
@@ -170,11 +177,11 @@ code{font:400 .92em var(--dato)}
 
 /* lo que hay en la sala */
 .piezas{margin-top:var(--e8)}
-.piezas>header{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--sala-tinta);padding-bottom:12px}
+.piezas>header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:1px solid var(--sala-tinta);padding-bottom:12px}
 .piezas>header h3{font:400 34px/1 var(--tit);letter-spacing:-.01em}
-.piezas>header span{font:400 12.5px var(--dato);color:var(--sala-gris)}
+.piezas>header span{font:400 12.5px var(--dato);color:var(--sala-gris);white-space:nowrap}
 .lista{grid-column:1/-1}
-.pz{display:grid;grid-template-columns:150px minmax(0,1fr) 210px 150px;column-gap:var(--medianil);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--sala-filete);position:relative}
+.pz{display:grid;grid-template-columns:130px minmax(0,1fr) 250px 150px;column-gap:var(--medianil);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--sala-filete);position:relative}
 .pz.raton{cursor:grab}
 .pz .fe{font:600 12.5px/1.45 var(--dato);color:var(--sala-tinta)}
 .pz .tx h4{margin:0;font:600 18px/1.3 var(--leer);color:var(--sala-tinta)}
@@ -192,7 +199,7 @@ code{font:400 .92em var(--dato)}
 .pz .ac .llevar-b{font:500 13.5px var(--ui);color:var(--sala-gris);border-bottom:1px solid var(--sala-filete);white-space:nowrap;padding:4px 0}
 .pz .ac .llevar-b:hover,.pz .ac .llevar-b[aria-expanded="true"]{color:var(--sala-tinta);border-color:var(--sala-tinta)}
 .pz.sinc .tx h4,.pz.sinc .tx p{color:var(--sala-gris)}
-.pz.sinc .tx h4{text-decoration:underline dotted var(--sala-gris);text-underline-offset:4px}
+.pz.sinf .tx h4{text-decoration:underline dotted var(--sala-gris);text-underline-offset:4px}
 /* la propuesta: una pieza fuera de su época */
 .fuera{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font:400 16px/1.4 var(--leer);color:var(--sala-gris)}
 .fuera button{font:600 13.5px var(--ui);color:var(--sala-tinta);border-bottom:1px solid var(--sala-tinta);padding:3px 0}
@@ -228,8 +235,6 @@ code{font:400 .92em var(--dato)}
 .nose h3{font:400 26px/1.1 var(--tit);color:var(--sala-tinta)}
 .nose p{font:400 18px/1.5 var(--leer);color:var(--sala-gris);margin-top:8px;max-width:40em}
 .nose .acciones{margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.nose .acciones .btn{background:var(--sala-tinta);color:var(--sala)}
-.nose .acciones .btn:hover{background:#fff}
 .nose .acciones .nota-maq{font:400 15px/1.4 var(--leer);color:var(--sala-gris)}
 
 /* tus notas: lo tuyo, en verde claro dentro de la sala */
@@ -247,10 +252,10 @@ code{font:400 .92em var(--dato)}
 .escribe label{flex:1 1 320px;display:block}
 .escribe label span{display:block;font:400 12.5px var(--dato);color:var(--sala-gris);margin-bottom:6px}
 .escribe textarea{width:100%;min-height:52px;resize:vertical;background:transparent;border:0;border-bottom:2px solid var(--verde-claro);color:var(--sala-tinta);font:400 19px/1.45 var(--leer);padding:6px 0;outline:none}
-.escribe textarea::placeholder{color:#8C857A}
-.escribe textarea:focus{background:#1C201D}
+.escribe textarea::placeholder{color:var(--gris)}
+.escribe textarea:focus{background:var(--hoja)}
 .escribe .btn{background:var(--verde-claro);color:var(--sala)}
-.escribe .btn:hover{background:#97C9AE}
+.escribe .btn:hover{background:var(--verde-osc)}
 
 /* de sala en sala */
 .paso{margin-top:var(--e8);border-top:1px solid var(--sala-tinta)}
@@ -266,7 +271,7 @@ code{font:400 .92em var(--dato)}
 .paso .sig.tuya strong{color:var(--verde-claro)}
 .paso .fin{grid-column:1/-1;margin-top:20px;font:400 12.5px var(--dato);color:var(--sala-gris)}
 
-.fantasma{position:fixed;z-index:60;pointer-events:none;background:var(--sala-tinta);color:var(--sala);font:600 14px/1.2 var(--leer);padding:8px 12px;max-width:260px;transform:translate(14px,10px)}
+.fantasma{position:fixed;z-index:60;pointer-events:none;background:var(--hoja);color:var(--tinta);border:1px solid var(--tinta);font:600 14px/1.2 var(--leer);padding:8px 12px;max-width:260px;transform:translate(14px,10px)}
 body.arrastra,body.arrastra *{cursor:grabbing!important;user-select:none}
 
 /* ---------- colofón ---------- */
@@ -301,17 +306,18 @@ body.arrastra,body.arrastra *{cursor:grabbing!important;user-select:none}
   .cab .empezar{margin-top:22px}
   .plano .ret{display:flex;align-items:center;padding:8px 16px}
   .plano .rot{display:none}
-  .salas{height:44px;flex:1;padding-left:0}
-  .salas::before{display:none}
-  .sb{min-width:0;padding:4px 0;align-items:center;justify-content:center;flex-grow:1!important}
+  .salas{height:44px;flex:1}
+  .sb,.sb.medias{min-width:0}
+  .sb{padding:4px 0;align-items:center;justify-content:center;flex-grow:1!important}
   .sb .n{justify-content:center}
   .sb .n span,.sb .c{display:none}
   .sb .n b{font-size:20px}
   .sb::after,.sb:first-child::before{height:16px}
-  .ayuda{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0 0;font-size:16px}
+  .ayuda{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0 16px;font-size:16px}
   .ayuda .raton{display:none}
   .ayuda .tactil{display:inline}
   .sala-cab{padding-top:34px}
+  .lamina{padding-bottom:40px}
   .sala-cab h2{font-size:42px}
   .sala-cab .ent{font-size:19px;margin-top:14px}
   .grande{margin-top:34px;padding-top:16px}
@@ -363,7 +369,7 @@ body.arrastra,body.arrastra *{cursor:grabbing!important;user-select:none}
 </header>
 
 <main>
-<p class="intro-maqueta ret"><span>Maqueta de idea · <b>La sala</b> · § 4.5 de <code>07-FUNCIONALIDADES-Y-ROADMAP.md</code> y recorrido 5 de <code>05-PRODUCTO.md</code>. No llama a la IA.</span><span>Los hechos se miraron el 05-12-2026 en las fuentes del colofón. Lo que solo tiene una fuente dice «sin confirmar»; lo que no tiene ninguna, «sin comprobar».</span></p>
+<p class="intro-maqueta ret"><span>Maqueta de idea · <b>La sala</b> · § 4.5 de <code>07-FUNCIONALIDADES-Y-ROADMAP.md</code> y recorrido 5 de <code>05-PRODUCTO.md</code>. No llama a la IA.</span><span>Los hechos se miraron el 05-12-2026 en las fuentes del colofón. Cada pieza lleva su estado: confirmado, una fuente, en disputa o, si no tiene ninguna, sin comprobar.</span></p>
 
 <section class="cab ret" id="plano" aria-labelledby="t1">
   <p class="kick"><b>Tema 7</b> · para estudiar · Historia de España</p>
@@ -380,7 +386,7 @@ body.arrastra,body.arrastra *{cursor:grabbing!important;user-select:none}
       <div class="salas" id="salas"></div>
     </div>
   </nav>
-  <div class="ret"><p class="ayuda" id="ayuda" hidden><span class="raton">Arrastra una pieza a otra sala del plano, o usa «Llevar a otra sala». Con las flechas del teclado pasas de sala.</span><span class="tactil">Desliza a los lados para pasar de sala.</span><button type="button" id="ayuda-ok">Cerrar</button></p></div>
+  <div class="ayuda-w"><div class="ret"><p class="ayuda" id="ayuda" hidden><span class="raton">Arrastra una pieza a otra sala del plano, o usa «Llevar a otra sala». Con las flechas del teclado pasas de sala.</span><span class="tactil">Desliza a los lados para pasar de sala.</span><button type="button" id="ayuda-ok">Cerrar</button></p></div></div>
   <div class="cuerpo" id="cuerpo"></div>
   <p class="sr" aria-live="polite" id="vivo"></p>
 </section>
@@ -431,7 +437,7 @@ const SALAS = [
    ent:'Menos de ocho meses entre el cierre de las Cortes y la anulación de todo lo que hicieron.',
    grande:{tipo:'doc', sobre:'4 may 1814 · el decreto de Valencia', gr:'nulos y de ningún valor ni efecto, ahora ni en tiempo alguno', pieza:'p20'},
    nose:{t:'Lo que no se sabe', p:'Dónde se le entregó el Manifiesto al rey. La única fuente dice que fue durante su viaje por tierras valencianas, sin precisar el lugar.'}},
-  {id:5, nombre:'Vuelve dos veces', de:1820, a:1837, epoca:'1820-1837',
+  {id:5, nombre:'Las dos vueltas', de:1820, a:1837, epoca:'1820-1837',
    ent:'Vuelve con Riego en 1820 y tras un motín en 1836. Ninguna de las tres veces llega a cuatro años.',
    grande:{tipo:'cifra'},
    dicho:{q:'Marchemos francamente, y yo el primero, por la senda constitucional', quien:'Fernando VII, manifiesto del 10 de marzo de 1820', f:'bvtri'},
@@ -528,9 +534,10 @@ function estado(p){
   const ts = p.fu.map(k => F[k].t);
   const n = ts.length, of = ts.filter(t => t==='oficial').length, re = ts.filter(t => t==='referencia').length;
   if(p.disputa) return {e:'en disputa', gris:false};
-  if(!n) return {e:'sin comprobar', gris:true};
+  if(!n) return {e:'sin comprobar', gris:true, sinf:true};
   if(of || (n >= 2 && re)) return {e:'confirmado', gris:false};
-  return {e:'sin confirmar', gris:true};
+  if(n === 1) return {e:'una fuente', gris: ts[0] === 'otra'};
+  return {e:'fuentes menores', gris:true};
 }
 function palotes(p){
   const orden = {oficial:0, referencia:1, otra:2};
@@ -542,7 +549,10 @@ function recuento(p){
   if(!n) return 'ninguna fuente';
   const ofTexto = p.fu.length === 1 && p.fu[0] === 'texto';
   if(ofTexto) return 'en el texto';
-  return n === 1 ? '1 fuente' : n + ' fuentes';
+  /* recuento por tipo (04 § 6.4): «1 oficial · 1 de referencia» */
+  const c = t => p.fu.filter(k => F[k].t === t).length;
+  const of = c('oficial'), re = c('referencia'), ot = c('otra');
+  return [of && (of === 1 ? '1 oficial' : of + ' oficiales'), re && re + ' de referencia', ot && (ot === 1 ? '1 menor' : ot + ' menores')].filter(Boolean).join(' · ');
 }
 function listaFuentes(p){
   if(!p.fu.length) return 'Ninguna fuente todavía.';
@@ -589,15 +599,13 @@ function pintaVig(){
    ========================================================================== */
 function pintaCabecera(){
   const todas = PIEZAS.length;
-  const conf = PIEZAS.filter(p => estado(p).e === 'confirmado').length;
-  const disp = PIEZAS.filter(p => estado(p).e === 'en disputa').length;
-  const sinc = PIEZAS.filter(p => ['sin confirmar','sin comprobar'].includes(estado(p).e)).length;
+  const cuenta = e => PIEZAS.filter(p => estado(p).e === e).length;
   const notas = E.notas.length;
+  const filas = [['Confirmadas','confirmado'],['Con una sola fuente','una fuente'],['De fuentes menores','fuentes menores'],['En disputa','en disputa'],['Sin comprobar','sin comprobar']]
+    .map(([t, e]) => [t, cuenta(e)]).filter(([, n]) => n);
   $('#visita').innerHTML =
     `<li>Piezas<b>${todas}</b></li>`+
-    `<li>Confirmadas<b>${conf}</b></li>`+
-    `<li>Con una sola fuente o ninguna<b>${sinc}</b></li>`+
-    `<li>En disputa<b>${disp}</b></li>`+
+    filas.map(([t, n]) => `<li>${t}<b>${n}</b></li>`).join('')+
     `<li class="tuyas">Notas tuyas<b>${notas}</b></li>`;
 }
 
@@ -611,7 +619,7 @@ function pintaPlano(){
     if(notas) c += (c ? ' · ' : '') + (notas === 1 ? '1 nota' : notas + ' notas');
     if(!c) c = 'vacía';
     if(s.medias && aMedias(s.id)) c += ' · a medias';
-    const cls = ['sb', s.tuya ? 'tuya' : '', E.vistas.includes(s.id) ? 'vista' : ''].join(' ').trim();
+    const cls = ['sb', s.tuya ? 'tuya' : '', E.vistas.includes(s.id) ? 'vista' : '', s.medias && aMedias(s.id) ? 'medias' : ''].join(' ').trim();
     return `<button type="button" class="${cls}" data-sala="${s.id}" style="--peso:${Math.max(3, n + 2)}" ${actual===s.id?'aria-current="true"':''} aria-label="Sala ${s.id}, ${esc(s.nombre)}, ${c}"><span class="n"><b>${s.id}</b><span>${esc(s.nombre)}</span></span><span class="c">${c}</span></button>`;
   }).join('');
   const vistas = E.vistas.length;
@@ -622,7 +630,7 @@ function filaPieza(p, sid){
   const st = estado(p);
   const fuera = fueraDeEpoca(p, sid);
   const otras = SALAS.filter(s => s.id !== sid);
-  return `<li class="pz${st.gris ? ' sinc' : ''}${matchMedia('(pointer:fine)').matches ? ' raton' : ''}" data-p="${p.id}">
+  return `<li class="pz${st.gris ? ' sinc' : ''}${st.sinf ? ' sinf' : ''}${matchMedia('(pointer:fine)').matches ? ' raton' : ''}" data-p="${p.id}">
     <span class="fe">${esc(p.f)}</span>
     <div class="tx"><h4>${esc(p.h)}</h4><p>${esc(p.t)}</p>${p.m ? `<p class="matiz">${esc(p.m)}</p>` : ''}
       <p class="fu" id="fu-${p.id}">${listaFuentes(p)}</p></div>
@@ -639,7 +647,7 @@ function pintaSala(dir){
   const lista = enSala(s.id);
   const notas = E.notas.filter(n => n.sala === s.id);
   let h = `<article class="${s.tuya ? 'tuya-sala' : ''}" aria-labelledby="sala-t">`;
-  h += `<header class="sala-cab ret"><p class="kick"><b>Sala ${s.id} de 6</b> · ${esc(s.epoca)}</p><h2 id="sala-t" tabindex="-1">${esc(s.nombre)}</h2><p class="ent">${esc(s.ent)}${s.medias && aMedias(s.id) ? esc(s.medias) : ''}</p></header>`;
+  h += `<div class="lamina"><header class="sala-cab ret"><p class="kick"><b>Sala ${s.id} de 6</b> · ${esc(s.epoca)}</p><h2 id="sala-t" tabindex="-1">${esc(s.nombre)}</h2><p class="ent">${esc(s.ent)}${s.medias && aMedias(s.id) ? esc(s.medias) : ''}</p></header>`;
 
   /* la pieza grande */
   if(s.grande){
@@ -660,6 +668,7 @@ function pintaSala(dir){
     }
   }
 
+  h += `</div>`;
   /* lo que hay en la sala */
   h += `<section class="piezas ret" aria-labelledby="pz-t"><header><h3 id="pz-t">${s.tuya ? 'Lo que has traído' : 'En esta sala'}</h3><span>${lista.length === 1 ? '1 pieza' : lista.length + ' piezas'}</span></header>`;
   h += `<div class="lista">`;
@@ -690,7 +699,7 @@ function pintaSala(dir){
   const ant = sala(s.id - 1), sig = sala(s.id + 1);
   h += `<nav class="paso" aria-label="De sala en sala"><div class="ret">`;
   h += ant ? `<a class="ant" href="#sala-${ant.id}" data-ir="${ant.id}"><small>${flecha(true)} sala anterior</small><strong>${ant.id}&nbsp;· ${esc(ant.nombre)}</strong></a>` : `<a class="ant" href="#plano" data-ir="0"><small>${flecha(true)} la entrada</small><strong>El tema</strong></a>`;
-  h += sig ? `<a class="sig${sig.tuya?' tuya':''}" href="#sala-${sig.id}" data-ir="${sig.id}"><small>sala siguiente ${flecha(false)}</small><strong>${sig.id}&nbsp;· ${esc(sig.nombre)}</strong></a>` : `<a class="sig" href="#sala-1" data-ir="1"><small>otra vuelta ${flecha(false)}</small><strong>1&nbsp;· ${esc(SALAS[0].nombre)}</strong></a>`;
+  h += sig ? `<a class="sig${sig.tuya?' tuya':''}" href="#sala-${sig.id}" data-ir="${sig.id}"><small>sala siguiente ${flecha(false)}</small><strong>${sig.id}&nbsp;· ${esc(sig.nombre)}</strong></a>` : `<a class="sig" href="#sala-1" data-ir="1"><small>desde el principio ${flecha(false)}</small><strong>1&nbsp;· ${esc(SALAS[0].nombre)}</strong></a>`;
   if(!sig) h += `<p class="fin">Has visto ${E.vistas.length} de las 6 salas.</p>`;
   h += `</div></nav></article>`;
 
@@ -705,7 +714,7 @@ function pintaTodo(dir){
   if(actual) pintaSala(dir); else pintaEntrada();
 }
 function pintaEntrada(){
-  $('#cuerpo').innerHTML = `<div class="sala-cab ret"><p class="kick"><b>La entrada</b> · 6 salas</p><h2 id="sala-t" tabindex="-1">El recorrido</h2><p class="ent">Elige una sala en el plano o empieza por la primera.</p></div>
+  $('#cuerpo').innerHTML = `<div class="lamina"><div class="sala-cab ret"><p class="kick"><b>La entrada</b> · 6 salas</p><h2 id="sala-t" tabindex="-1">El recorrido</h2><p class="ent">Elige una sala en el plano o empieza por la primera.</p></div></div>
     <nav class="paso" aria-label="Empezar"><div class="ret"><a class="sig" href="#sala-1" data-ir="1"><small>primera sala ${flecha(false)}</small><strong>1&nbsp;· ${esc(SALAS[0].nombre)}</strong></a></div></nav>`;
 }
 function pintaFuentes(){

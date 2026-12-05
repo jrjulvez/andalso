@@ -103,7 +103,13 @@ const ancho = page => page.evaluate(() => [document.documentElement.scrollWidth,
   const notas3 = await page.$$eval('.notas .nota p:first-child', l => l.map(x => x.textContent));
   comprueba(notas3.some(t => t.startsWith('Comparar el artículo 3')), 'nota: se guarda');
   const color = await page.$eval('.notas .nota', el => getComputedStyle(el, '::before').backgroundColor);
-  comprueba(color === 'rgb(127, 184, 154)', 'nota: lleva la raya verde claro');
+  comprueba(color === 'rgb(31, 77, 58)', 'nota: lleva la raya verde, en papel (revisión de marca)');
+  // revisión de marca (05-12): oscuro solo el plano y la lámina; se lee y se compone en papel
+  const fondos = await page.evaluate(() => [getComputedStyle(document.querySelector('.lamina')).backgroundColor, getComputedStyle(document.querySelector('#pliego')).backgroundColor, getComputedStyle(document.querySelector('.plano')).backgroundColor]);
+  comprueba(fondos[0] === 'rgb(22, 21, 18)' && fondos[2] === 'rgb(22, 21, 18)' && fondos[1] === 'rgb(240, 236, 227)', `marca: lámina y plano en oscuro, piezas y notas en papel (${fondos.join(' | ')})`);
+  const textos = await page.evaluate(() => document.body.innerText);
+  comprueba(!/sin confirmar|Vuelve dos veces/.test(textos), 'marca: sin «sin confirmar» ni «Vuelve dos veces»');
+  comprueba(await page.evaluate(() => !document.querySelector('.salas') || getComputedStyle(document.querySelector('.salas'), '::before').content === 'none'), 'marca: sin textos girados en el plano');
   await page.waitForTimeout(100);
   await cap('09-sala-3');
   await cap('10-sala-3-notas', '.notas');
@@ -130,9 +136,14 @@ const ancho = page => page.evaluate(() => [document.documentElement.scrollWidth,
     await page.keyboard.press(String(s));
     await page.waitForTimeout(100);
     await page.evaluate(() => document.querySelector('.barra').style.position = 'relative');
-    await page.evaluate(() => document.querySelector('.plano').style.position = 'relative');
-    await page.screenshot({ path: path.join(DIR, `escritorio-entera-sala-${s}.png`), fullPage: true });
-    await page.evaluate(() => { document.querySelector('.barra').style.position = ''; document.querySelector('.plano').style.position = ''; });
+    await page.evaluate(() => Object.assign(document.querySelector('.plano').style, { position: 'relative', top: '0' }));
+    await page.evaluate(() => scrollTo(0, 0));
+    // página entera: se agranda la ventana en vez de usar fullPage, que pisaba la cabecera de la sala
+    await page.setViewportSize({ width: 1440, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: path.join(DIR, `escritorio-entera-sala-${s}.png`) });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate(() => { document.querySelector('.barra').style.position = ''; Object.assign(document.querySelector('.plano').style, { position: '', top: '' }); });
   }
   const [sw, iw] = await ancho(page);
   comprueba(sw <= iw, `escritorio: sin scroll horizontal (${sw} de ${iw})`);
@@ -221,9 +232,9 @@ const ancho = page => page.evaluate(() => [document.documentElement.scrollWidth,
   comprueba(pequeños.length === 0, `móvil: zonas de toque de 44 px o más (${pequeños.join(', ')})`);
   for (const s of [1, 3]) {
     await m.tap(`.sb[data-sala="${s}"]`);
-    await m.evaluate(() => { document.querySelector('.barra').style.position = 'relative'; document.querySelector('.plano').style.position = 'relative'; });
+    await m.evaluate(() => { document.querySelector('.barra').style.position = 'relative'; Object.assign(document.querySelector('.plano').style, { position: 'relative', top: '0' }); scrollTo(0, 0); });
     await m.screenshot({ path: path.join(DIR, `movil-entera-sala-${s}.png`), fullPage: true });
-    await m.evaluate(() => { document.querySelector('.barra').style.position = ''; document.querySelector('.plano').style.position = ''; });
+    await m.evaluate(() => { document.querySelector('.barra').style.position = ''; Object.assign(document.querySelector('.plano').style, { position: '', top: '' }); });
   }
   comprueba(err2.length === 0, `móvil: 0 errores de consola (${err2.join(' | ')})`);
   await ctx2.close();
