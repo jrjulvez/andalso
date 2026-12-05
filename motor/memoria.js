@@ -2,14 +2,14 @@
 // El grano de cada cosa que te llega se guarda aquí como HECHOS, uno solo aunque lo digan diez medios.
 // Al llegar uno nuevo: si es claramente el mismo, se juntan las fuentes; si se parece pero choca una cifra,
 // decide la IA (rápida, sin buscar) si es el mismo, una actualización (el viejo queda «superado») o una contradicción (los dos «en disputa»).
-// Estados de un hecho: confirmado (un organismo oficial o dos medios de referencia), una fuente, fuentes menores, en disputa, superado.
+// Estados de un hecho: confirmado (un organismo oficial o dos medios de referencia), sin confirmar (antes «una fuente»), fuentes menores (más de una), en disputa, superado.
 (function (raiz) {
   const S = typeof module !== 'undefined' && module.exports ? require('./separar.js') : raiz.andalsoMotor.separar;
   const vacia = () => ({ version: 1, hechos: [], entradas: [], n: 0 });
   // el estado sale de las fuentes; una cifra que no se ve en su fuente (verificada === false) no deja «confirmado» (contrato § 2.2)
   const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : S.estadoHecho(h);
   // los campos del grano que pasan al hecho (contrato § 5): sin ellos, la memoria se comporta como antes
-  const CAMPOS = ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'pendiente', 'serie', 'huella', 'piezas', 'origen', 'comprobado', 'fija', 'provisional'];
+  const CAMPOS = ['corto', 'pregunta', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'pendiente', 'serie', 'huella', 'piezas', 'origen', 'comprobado', 'fija', 'provisional'];
   // la comprobación de la cifra se junta aparte: lo visto en una fuente (true) manda sobre lo no visto (false), y esto sobre lo no leído (null)
   const PESO = v => (v === true ? 3 : v === false ? 2 : v === null ? 1 : 0);
   const verifica = (h, de) => { if (PESO(de.verificada) > PESO(h.verificada)) { h.verificada = de.verificada; if (de.verificada_en) h.verificada_en = de.verificada_en; } };

@@ -1028,7 +1028,7 @@ function pideRelaciones(pid) {
   const s = capa(`<p class="kick"><b>Relaciones</b> · ${esc(p.titulo)}</p><h2 id="capa-t">¿Proponer relaciones?</h2>
     <p class="lect">Se leen tus ${vivos(p).length} hechos y se proponen los que se explican, se contradicen o llevan a otro, con la fuente que lo dice. Las tuyas no se tocan; las propuestas van en gris y se pueden quitar.</p>
     <p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} preguntas de hoy</b></p>
-    <div class="acciones"><button class="btn" type="button" data-si>Sí, propónlas</button><button class="acc suave" type="button" data-cierra>Las pongo yo</button></div>`, { centro: true });
+    <div class="acciones"><button class="btn" type="button" data-si>Sí, proponer</button><button class="acc suave" type="button" data-cierra>Las pongo yo</button></div>`, { centro: true });
   $('[data-si]', s).addEventListener('click', async () => {
     cierraCapa();
     if (!C.codigo()) return aviso('Para proponer relaciones hace falta la invitación. Relaciónalos tú: arrastra de un hecho a otro.', { ms: 6000 });
@@ -1087,11 +1087,11 @@ function vistaRepaso(p) {
   const hoyT = Date.parse(hoyISO());
   const toca = hs.filter(h => !rep[h.id] || Date.parse(rep[h.id].proxima) <= hoyT);
   const preguntas = pruebaDe(p);
-  $('#app').innerHTML = `<header class="pr-cab ret"><div class="kick-fila"><p class="kick"><b>Repaso</b> · ${esc(p.titulo)} · sin IA: se tapa la cifra de tus propios hechos</p><p class="acciones"><a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p></div>
+  $('#app').innerHTML = `<header class="pr-cab ret"><div class="kick-fila"><p class="kick"><b>Repaso</b> · ${esc(p.titulo)} · la cifra, tapada; tú la recuerdas</p><p class="acciones"><a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p></div>
       <h1>Repaso</h1><p class="dek">${toca.length ? `${toca.length} ${toca.length === 1 ? 'hecho toca' : 'hechos tocan'} hoy. Lo que sabías vuelve dentro de unos días; lo que fallas, antes.` : hs.length ? 'Hoy no toca nada: lo has repasado todo. Vuelve mañana.' : 'Este proyecto aún no tiene hechos con cifra o fecha que repasar.'}</p></header>
     <section class="repaso ret" aria-label="Fichas">${toca.slice(0, 8).map((h, i) => fichaHTML(h, i, rep[h.id])).join('')}</section>
-    ${preguntas.length >= 2 ? `<section class="prueba ret" aria-labelledby="t-prueba"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-prueba">Ponte a prueba</h2><p class="kick">${preguntas.length} preguntas sacadas de tus hechos · sin IA · la respuesta lleva su fuente</p></div>
-      ${preguntas.map((q, i) => `<div class="pregunta-p" data-preg="${i}"><p class="q">${q.q}</p><ol>${q.ops.map((o, j) => `<li><button type="button" data-resp="${i}-${j}"><span>${duro(o)}</span></button></li>`).join('')}</ol><p class="fb" aria-live="polite"></p></div>`).join('')}
+    ${preguntas.length >= 2 ? `<section class="prueba ret" aria-labelledby="t-prueba"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-prueba">Ponte a prueba</h2><p class="kick">${preguntas.length} preguntas con tus hechos · cada respuesta, con su fuente</p></div>
+      ${preguntas.map((q, i) => `<div class="pregunta-p" data-preg="${i}"><p class="q">${q.q}</p><ol>${q.ops.map((o, j) => `<li><button type="button" data-resp="${i}-${j}"><span class="o">${duro(o)}</span></button></li>`).join('')}</ol><p class="fb" aria-live="polite"></p></div>`).join('')}
       <p class="marcador" id="marcador"></p></section>` : ''}`;
   est.prueba = { preguntas, bien: 0, hechas: 0, pid: p.id };
 }
@@ -1114,7 +1114,13 @@ function repasa(pid, hid, sabia) {
   const f = $(`[data-ficha-rep="${hid}"]`);
   if (f) { $('.acciones', f).innerHTML = `<p class="kick">${sabia ? `Vuelve dentro de ${dias} ${dias === 1 ? 'día' : 'días'}.` : 'Vuelve mañana.'}</p>`; if (sabia) f.querySelector('.q').classList.add('tuyo'); }
 }
-/* preguntas sacadas de los hechos: qué cifra va con qué, y cuándo fue; sin IA */
+/* la pregunta sale del enunciado del hecho, con la cifra tapada (o de hecho.pregunta, cuando el motor la traiga);
+   solo si la cifra no está escrita en el enunciado se pregunta por su nombre corto */
+function tapaCifra(h) {
+  const n = v => String(num(v)).replace(/\./g, '\\.');
+  const re = new RegExp('(?<![\\d.,])' + n(h.cifra.valor) + (h.cifra.hasta != null ? '\\s?[–-]\\s?' + n(h.cifra.hasta) : '') + '\\s?(%|€|euros?)?(\\/mes| al mes)?');
+  return re.test(h.enunciado) ? duro(h.enunciado.replace(re, '\u0000')).replace('\u0000', '<span class="hueco" aria-label="cifra tapada"></span>') : '';
+}
 function pruebaDe(p) {
   const hs = vivos(p).filter(h => h.cifra && partes(h.cifra));
   const out = [];
@@ -1125,13 +1131,14 @@ function pruebaDe(p) {
     const malas = [...new Set(hs.filter(x => x !== h).map(x => cifraTxt(x.cifra)).filter(x => x !== buena))].slice(0, 3);
     if (malas.length < 2) return;
     const ops = malas.concat(buena).sort(() => r() - 0.5);
-    out.push({ q: `¿Qué cifra va con <b>${esc(corto(h))}</b>?`, ops, buena: ops.indexOf(buena), h });
+    const tapada = h.pregunta ? duro(h.pregunta) : tapaCifra(h);
+    out.push({ q: tapada || `¿Qué cifra va con «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: !tapada || !!h.pregunta });
   });
   const conFecha = vivos(p).filter(h => /^\d{4}-\d{2}/.test(h.fecha || ''));
   if (conFecha.length >= 3) conFecha.slice(0, 2).forEach(h => {
     const buena = fFecha(h.fecha), malas = [...new Set(conFecha.filter(x => x !== h).map(x => fFecha(x.fecha)).filter(x => x !== buena))].slice(0, 3);
     if (malas.length < 2) return; const ops = malas.concat(buena).sort(() => r() - 0.5);
-    out.push({ q: `¿Cuándo es <b>${esc(corto(h))}</b>?`, ops, buena: ops.indexOf(buena), h });
+    out.push({ q: h.pregunta ? duro(h.pregunta) : `¿Cuándo es «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: true });
   });
   return out.slice(0, 6);
 }
@@ -1140,7 +1147,8 @@ function responde(i, j) {
   caja.dataset.hecha = '1'; P_.hechas++; if (j === q.buena) P_.bien++;
   $$('button', caja).forEach((b, k) => { b.disabled = true; if (k === q.buena) b.classList.add('bien'); else if (k === j) b.classList.add('mal'); });
   const f = lista(q.h.fuentes).find(x => x.tipo === 'oficial') || lista(q.h.fuentes)[0];
-  $('.fb', caja).innerHTML = `${j === q.buena ? '<b>Bien.</b>' : `<b>No.</b> Era ${duro(q.ops[q.buena])}.`} ${duro(q.h.enunciado)}${f ? ` · ${fuenteA(f)}` : ''}`;
+  // la respuesta, en Newsreader: el dato bueno y de dónde sale (el enunciado solo si la pregunta no lo enseñaba ya)
+  $('.fb', caja).innerHTML = `<b>${j === q.buena ? 'Sí' : 'No'}: ${duro(q.ops[q.buena])}.</b> ${q.entera ? duro(q.h.enunciado) + ' ' : ''}${f ? `Lo da ${fuenteA(f)}${f.fecha ? ', ' + esc(fFecha(f.fecha)) : ''}.` : ''}`;
   if (P_.hechas === P_.preguntas.length) $('#marcador').innerHTML = `<span class="cifra">${P_.bien}<span class="u-txt">de ${P_.preguntas.length}</span></span><span class="kick">${P_.bien === P_.preguntas.length ? 'Todo bien. Lo que sabes vuelve dentro de unos días.' : 'Lo que has fallado vuelve mañana en el repaso.'}</span>`;
 }
 
@@ -1149,11 +1157,11 @@ function responde(i, j) {
    ====================================================================== */
 function pideInvitacion(motivo) {
   const s = capa(`<p class="kick"><b>Invitación</b></p><h2 id="capa-t">Tu invitación</h2>
-    <p class="lect">${esc(motivo || 'La invitación activa lo que necesita IA: separar o desgranar algo nuevo, investigar y redactar un borrador. Lo grabado y todo lo demás funciona sin ella.')}</p>
+    <p class="lect">${esc(motivo || 'Con la invitación puedes separar o desgranar algo nuevo, investigar y pedir un borrador. Lo ya separado y todo lo demás funciona sin ella.')}</p>
     <form id="inv-f" style="margin-top:16px"><label class="kick" for="inv-t">El código que te dieron</label><input id="inv-t" type="password" autocomplete="off" value="">
       <div class="acciones"><button class="btn" type="submit">Guardar</button>${C.codigo() ? '<button class="acc suave" type="button" data-accion="quita-inv">Quitar la invitación</button>' : ''}</div></form>
-    <p class="kick" style="margin-top:18px">Se guarda solo en este navegador. Con ella, tus proyectos se guardan también en el servidor. Cinco operaciones con IA al día; lo que sale de la caché no cuenta y lo que gasta se dice antes.</p>`, { centro: true });
-  $('#inv-f', s).addEventListener('submit', ev => { ev.preventDefault(); const v = $('#inv-t', s).value.trim(); if (!v) return; try { localStorage.setItem('aa_codigo', v); } catch (e) { /* sin almacenamiento */ } cierraCapa(); pintaBarra($('#miga').textContent); aviso('Invitación guardada en este navegador.', { tuyo: true }); C.yo(); traeDelServidor(); guarda(); });
+    <p class="linea" style="margin-top:18px">Se guarda solo en este navegador, y con ella tus proyectos se guardan también en tu cuenta. Cinco preguntas al día. Lo que ya estaba separado no gasta, y lo que gasta se dice antes.</p>`, { centro: true });
+  $('#inv-f', s).addEventListener('submit', ev => { ev.preventDefault(); const v = $('#inv-t', s).value.trim(); if (!v) return; try { localStorage.setItem('aa_codigo', v); } catch (e) { /* sin almacenamiento */ } cierraCapa(); pintaBarra($('#miga').textContent); aviso('Invitación guardada en este navegador.'); C.yo(); traeDelServidor(); guarda(); });
 }
 
 /* ======================================================================
@@ -1163,6 +1171,7 @@ function ir(hash, seccion) { est.seccion = seccion || ''; if (location.hash === 
 function render() {
   const h = location.hash || '#/';
   cierraCapa(true);
+  borraAvisos();
   if (est.lam && est.lam.destruye) { try { est.lam.destruye(); } catch (e) { /* fuera */ } est.lam = null; } // la lámina se suelta al cambiar de pantalla
   if (est.handle && est.handle.destruye && !h.startsWith('#/p/')) { try { est.handle.destruye(); } catch (e) { /* fuera */ } est.handle = null; }
   const m = h.match(/^#\/p\/([^/]+)(?:\/(o)\/([^/]+)|\/(repaso))?$/);
@@ -1261,14 +1270,14 @@ doc.addEventListener('click', async e => {
     if (d.ed === 'publicar') { if (b.getAttribute('aria-disabled') === 'true') return aviso('Con problemas no se publica. La revisión dice cuáles.'); return publica(pid, oid); }
     if (d.ed === 'copiar') { const { p, o } = obraDe(pid, oid); try { await navigator.clipboard.writeText(textoObra(p, o)); aviso('Texto copiado, con sus fuentes al pie.'); } catch (x) { aviso('No se ha podido copiar desde aquí.'); } return; }
     if (d.ed === 'borrador') {
-      const s = capa(`<p class="kick"><b>Borrador</b></p><h2 id="capa-t">¿Te redacto un borrador?</h2><p class="lect">Solo con los hechos que has elegido y sus voces; después pasa la misma revisión que lo tuyo. Si falla, se te enseña con los fallos a la vista y no se publica.</p><p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> · unos 0,03 USD</p><div class="acciones"><button class="btn" type="button" data-si>Sí, redáctalo</button><button class="acc suave" type="button" data-cierra>Lo escribo yo</button></div>`, { centro: true });
+      const s = capa(`<p class="kick"><b>Borrador</b></p><h2 id="capa-t">¿Un borrador con tus hechos?</h2><p class="lect">Solo con los hechos que has elegido y sus voces; después pasa la misma revisión que lo tuyo. Si falla, se ve lo que falla y no se publica.</p><p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} preguntas de hoy</b></p><div class="acciones"><button class="btn" type="button" data-si>Sí, redáctalo</button><button class="acc suave" type="button" data-cierra>Lo escribo yo</button></div>`, { centro: true });
       $('[data-si]', s).addEventListener('click', () => { cierraCapa(); pideBorrador(pid, oid); });
       return;
     }
   }
   const acc = d.accion;
   if (!acc) return;
-  if (acc === 'ejemplo') { const T = await C.ejemplo(); if (!T) return aviso('No se ha podido abrir el ejemplo.'); const p = Object.assign(copia(T), { id: 'ejemplo-euribor-' + Date.now().toString(36), ejemploDe: 'ejemplo-euribor' }); pon(p); return ir('#/p/' + p.id); }
+  if (acc === 'ejemplo') { const T = await C.ejemplo(); if (!T) return aviso('No se ha podido abrir el ejemplo.'); const p = Object.assign(copia(T), { id: 'ejemplo-euribor-' + Date.now().toString(36), ejemploDe: 'ejemplo-euribor', titulo: EJEMPLO_T }); pon(p); return ir('#/p/' + p.id); }
   if (acc === 'invitacion') return pideInvitacion();
   if (acc === 'quita-inv') { try { localStorage.removeItem('aa_codigo'); } catch (x) { /* nada */ } cierraCapa(); pintaBarra($('#miga').textContent); return aviso('Invitación quitada de este navegador.'); }
   if (acc === 'otra') { est.llega = null; guardaLlega(); ir('#/'); return setTimeout(() => $('#caja-t') && $('#caja-t').focus(), 40); }

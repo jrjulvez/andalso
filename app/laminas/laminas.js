@@ -208,8 +208,7 @@ class Lamina {
   }
   cabecera() {
     const L = this.lam, c = L.cuenta, f = this.forma, fo = L.fondo || {};
-    const conSitio = f === 'mapa' ? L.sitios.filter(s => s.estado !== 'vacio').length : 0;
-    const kick = f === 'campo' ? [fo.equipo, fo.temporada, fo.dibujo].filter(Boolean).join(' · ') : f === 'dias' ? (fo.desde && fo.hasta ? `del ${fDia(fo.desde)} al ${fDia(fo.hasta)} · ${L.dias.length} días` : '') : `${conSitio} ${conSitio === 1 ? 'sitio' : 'sitios'}, por días`;
+    const kick = f === 'campo' ? [fo.equipo, fo.temporada, fo.dibujo].filter(Boolean).join(' · ') : f === 'dias' ? (fo.desde && fo.hasta ? `del ${fDia(fo.desde)} al ${fDia(fo.hasta)} · ${L.dias.length} días` : '') : 'por días';
     // la cabecera da datos, no explica el diseño (revisión de la fase 3, arreglo 2 y apartado C)
     const p = [];
     if (f === 'campo') { const puestos = L.sitios.filter(s => s.puesto).length; p.push(puestos ? `<b>${c.llenos}</b> de ${puestos} puestos` : `<b>${c.llenos}</b> en el campo`); }
@@ -359,7 +358,7 @@ class Lamina {
       const fr = s.hora ? (FRANJAS.includes(String(s.hora).toLowerCase()) ? String(s.hora).toLowerCase() : s.hora) : '';
       const sitio = l ? esc(l.direccion || l.nombre || 'con sitio') : '<i>sin sitio todavía</i>';
       return `${tramo}<li><button type="button" class="al-ip e-${s.estado.replace(' ', '-')}${l ? '' : ' sin-l'}" data-s="${esc(s.id)}" aria-label="${esc(`${k + 1}. ${s.nombre}, ${l ? (l.nombre || '') : 'sin sitio'}${s.dia ? ', ' + fDiaL(s.dia) : ''}`)}">
-        <span class="al-ic"><span class="num">${s.dia ? new Date(diaUTC(s.dia)).getUTCDate() : '—'}</span><span class="sem">${esc(cuando.split(' ')[0])}${s.dia ? ' · ' + MES[new Date(diaUTC(s.dia)).getUTCMonth()] : ''}</span></span>
+        <span class="al-ic"><span class="num">${s.dia ? new Date(diaUTC(s.dia)).getUTCDate() : '—'}</span><span class="sem">${esc(cuando.split(' ')[0])}</span>${s.dia ? `<span class="sem">${MES[new Date(diaUTC(s.dia)).getUTCMonth()]}</span>` : ''}</span>
         <span class="al-m">${k + 1}</span>
         <span class="al-ib"><span class="al-n">${esc(s.nombre)}</span><span class="al-il">${sitio}${fr ? ` · <span class="al-ih">${esc(fr)}</span>` : ''}</span>${n && n !== 'tuyo' ? `<span class="al-a">${esc(n)}</span>` : ''}</span>
       </button></li>`;
@@ -413,7 +412,7 @@ class Lamina {
       const puesto = this.forma === 'campo' && s.puesto;
       h += `<div class="fa">
         ${!s.tuyo && s.estado !== 'tuyo' ? `<button type="button" class="fuerte" data-acc="comprueba-uno">Compruébalo</button>` : ''}
-        ${!s.pieza && !s.hecho ? `<button type="button" data-acc="tuyo">${s.tuyo ? 'No es mío: compruébalo' : 'Es mío: no lo compruebes'}</button>` : ''}
+        ${!s.pieza && !s.hecho ? `<button type="button" data-acc="tuyo">${s.tuyo ? 'No es cosa mía: compruébalo' : 'Es cosa mía: no lo compruebes'}</button>` : ''}
         <button type="button" data-acc="quitar">${puesto ? 'Saca del puesto' : 'Quita de la lámina'}</button>
       </div>`;
     } else {
@@ -462,7 +461,7 @@ class Lamina {
     if (this.mano) {
       const n = m.pieza ? (this.pieza(m.pieza) || {}).corto || (this.pieza(m.pieza) || {}).nombre : m.texto;
       this.pista(this.forma === 'campo' ? `«${n}» en la mano: toca un puesto o el campo` : this.forma === 'dias' ? `«${n}» en la mano: toca ${this.movil() ? 'su día' : 'un día y una franja'}` : `«${n}»: tócala otra vez para dejarla`, false, false, true);
-      if (this.forma === 'mapa') { this.mano = null; this.hacer({ tipo: 'poner', sitio: Object.assign({ id: '', pieza: m.pieza || '', hecho: '', texto: m.texto || '', tuyo: !!m.tuyo }) }, `Puesto en el mapa: ${n}`); }
+      if (this.forma === 'mapa') { this.mano = null; this.hacer({ tipo: 'poner', sitio: Object.assign({ id: '', pieza: m.pieza || '', hecho: '', texto: m.texto || '', tuyo: !!m.tuyo }) }, `Al itinerario: ${n}`); }
     } else this.pista('');
   }
   escribe(form) {
@@ -479,7 +478,7 @@ class Lamina {
     const s = this.ficha && this.ficha.sitio ? this.sitio(this.ficha.sitio) : null; if (!s) return;
     if (a === 'comprueba-uno') { this.pide([s]); return; }
     if (a === 'quitar') { this.quita(s.id); this.cierraFicha(); return; }
-    if (a === 'tuyo') { this.hacer({ tipo: 'mover', sitio: { id: s.id, tuyo: !s.tuyo } }, s.tuyo ? `«${s.nombre}» ya no es tuyo: se comprueba` : `«${s.nombre}» es tuyo: no se comprueba`); return; }
+    if (a === 'tuyo') { this.hacer({ tipo: 'mover', sitio: { id: s.id, tuyo: !s.tuyo } }, s.tuyo ? `«${s.nombre}» ya no es cosa tuya: se comprueba` : `«${s.nombre}», cosa tuya: no se comprueba`); return; }
     if (a === 'dia' && el.value && el.value !== s.dia) { this.hacer({ tipo: 'mover', sitio: { id: s.id, dia: el.value } }, `«${s.nombre}», al ${fDiaL(el.value)}`); return; }
     if (a === 'hora') { const v = el.value.trim().toLowerCase(); if (v !== String(s.hora || '').toLowerCase() && (!v || FRANJAS.includes(v) || aMin(v) !== null)) this.hacer({ tipo: 'mover', sitio: { id: s.id, hora: v } }, `«${s.nombre}», ${v ? (FRANJAS.includes(v) ? 'por la ' + v : 'a las ' + v) : 'sin hora'}`); }
   }

@@ -47,6 +47,7 @@ Responde SOLO con JSON válido entre <json> y </json>.`;
    «hecho»: si hay algo comprobado, un objeto (null si no hay nada comprobado) con:
      «enunciado»: la versión correcta en UNA frase que se entienda sola y con UN solo dato (su cifra, su fecha y su lugar; si hay dos datos, quédate con el principal) (si es «no es así», lo que sí es; si es «a medias», la parte que sí). Habla del mundo, no de lo que llegó: nunca «como dice el mensaje» ni comparaciones con él.
      «corto»: su nombre en 2 a 6 palabras, para un botón o un cartel («Euríbor de noviembre»).
+     «pregunta»: la pregunta que contesta su dato, como la haría un profesor, sin decir la respuesta («¿En cuánto cerró el euríbor en noviembre de 2026?»).
      «cifra»: el dato principal tal como sale en el enunciado: {"valor": número, "hasta": número solo si es una horquilla, "unidad": "%"}; null si no tiene cifra.
      «fecha»: la fecha a la que se refiere el hecho (AAAA, AAAA-MM o AAAA-MM-DD); vacía si no la sabes.
      «lugar»: {"nombre","lat","lon"} si pasa en un sitio concreto; si no, null.
@@ -60,7 +61,7 @@ Responde SOLO con JSON válido entre <json> y </json>.`;
 7. «apunta»: si a la persona le sirve apuntar algo suyo para seguirlo (en qué mes le revisan la hipoteca), la opción en 2 a 4 palabras que empiezan por «Apunta» («Apunta tu revisión»); si no, vacío.
 Sé breve en todo: la respuesta tiene que caber entera.
 
-<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":""}}],"estado":{"etiqueta":"","explicacion":""},"also":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""],"apunta":""}</json>`;
+<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":{"enunciado":"","corto":"","pregunta":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":""}}],"estado":{"etiqueta":"","explicacion":""},"also":{"enunciado":"","corto":"","pregunta":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""],"apunta":""}</json>`;
 
   // ---------- utilidades (de ERA) ----------
   const limpia = s => (typeof s === 'string' ? s : '').replace(/\s+/g, ' ').trim();
@@ -219,7 +220,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const vi = ws.findIndex((w, i) => esVerbo(w) && !(i > 0 && /^(de|del|que)$/i.test(ws[i - 1]) && !/^se$/i.test(w)));
     if (vi < 0) return null;
     let vs = vi; while (vs > 0 && /^(se|ya)$/i.test(ws[vs - 1])) vs--;
-    if (ws.slice(0, vs).some(w => /^no$/i.test(w))) return null;
+    if (vs > 0 && /^no$/i.test(ws[vs - 1])) return null; // «no se ha disparado»: no se pregunta en negativo
     let suj = ws.slice(0, vs), lead = [];
     if (suj.length && PREP_INICIO.test(sinAcentos(suj[0]))) { const k = suj.findIndex((w, i) => i >= 2 && DET.has(sinAcentos(w)) && !/^(de|del|a|al|en|con|para)$/i.test(suj[i - 1])); if (k < 0) return null; lead = suj.slice(0, k); suj = suj.slice(k); }
     return { verbo: ws.slice(vs, vi + 1).join(' ').toLowerCase(), raiz: sinAcentos(ws[vi]).replace(/[^a-zñ]/g, ''), sujeto: suj.join(' '), lead: lead.join(' '), resto: ws.slice(vi + 1) };
@@ -241,7 +242,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     for (let k = Math.min(2, rs.length); k >= 0; k--) { const cola = rs.slice(rs.length - k).join(' '), x = INTERROGA.find(([r]) => r.test(cola)); if (x) { interroga = x[1]; corte = rs.length - k; break; } }
     if (!interroga) return '';
     let comp = p.resto.slice(0, corte).join(' ');
-    if (comp.split(' ').filter(Boolean).length > 6) return '';
+    if (comp.split(' ').filter(Boolean).length > 6 || /\d/.test(comp.replace(/\b(1[5-9]|20)\d\d\b/g, ''))) return ''; // «pasaría de 3.359,6 a…»: otra cifra en medio confunde
     if (new RegExp('^(' + MES_RX + ')\\b', 'i').test(comp)) comp = 'en ' + comp;
     // lo que sigue a la cifra: su unidad y, si es un cuándo o un dónde corto, se queda
     const tras = en.slice(fin), uni = /^\s*(%|por ciento|€(?:\/\w+)?|euros?|puntos(?: básicos| porcentuales)?|[a-záéíóúñ]+)/i.exec(tras);

@@ -60,19 +60,20 @@ const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } c
 const conServidor = () => !!codigo();
 const ESPERA = 150000;   // 2 min y medio: una operación puede encadenar dos o tres llamadas y esperar cola
 const TIPO_POR_CODIGO = { 400: 'peticion', 409: 'ocupado', 422: 'motor', 429: 'cupo', 502: 'formato', 503: 'ocupada' };
+// lo que ve la persona: una sola voz (marca/VOZ.md), sin «operaciones», «motor» ni «nosotros»; el texto del servidor solo si el tipo no se conoce
 const MENSAJE = {
-  cupo: 'Has hecho tus operaciones de hoy. Mañana sigues; mientras, puedes seguir componiendo con lo que ya tienes.',
-  ocupado: 'Ya tienes otra operación en marcha. Cuando termine, sigue con esta: esta no te ha contado.',
-  cola: 'Hay mucha gente usando and also ahora mismo. No te ha contado: prueba otra vez en un minuto.',
-  ocupada: 'La IA está saturada ahora mismo: lo hemos intentado tres veces. No te ha contado; prueba otra vez en un minuto.',
+  cupo: 'Hoy ya has preguntado lo tuyo. Mañana vuelves a tener 5. Mientras, relaciona lo que tienes: eso no gasta.',
+  ocupado: 'Ya tienes otra pregunta en marcha. Cuando termine, sigue con esta: esta no ha gastado.',
+  cola: 'Hay mucha gente usando and also ahora mismo. No ha gastado: prueba otra vez en un minuto.',
+  ocupada: 'La IA está saturada ahora mismo; se ha intentado tres veces. No ha gastado: prueba otra vez en un minuto.',
   formato: 'La IA ha contestado algo que no se puede leer. Prueba otra vez.',
   peticion: 'Eso no se puede mandar así: es demasiado largo o el enlace no es público.',
-  motor: 'El motor no ha podido con esto. Prueba con otro texto o con el enlace.',
-  espera: 'La IA ha tardado más de dos minutos y lo hemos dejado. Prueba otra vez en un rato.',
-  red: 'Sin conexión con el intermediario. Lo que va sin IA sigue funcionando.'
+  motor: 'Con esto no ha salido. Prueba con otro texto o con el enlace.',
+  espera: 'Ha tardado más de dos minutos y se ha dejado. Prueba otra vez en un rato.',
+  red: 'Sin conexión. Lo que no necesita IA sigue funcionando.'
 };
 const REINTENTA = new Set(['ocupado', 'cola', 'ocupada', 'formato', 'espera', 'red']);
-const falla = (tipo, mensaje, status) => ({ error: mensaje || MENSAJE[tipo] || MENSAJE.red, tipo, status: status || 0, reintentar: REINTENTA.has(tipo) });
+const falla = (tipo, mensaje, status) => ({ error: MENSAJE[tipo] || mensaje || MENSAJE.red, tipo, status: status || 0, reintentar: REINTENTA.has(tipo) });
 /* el cupo del día: lo dice /yo y lo repite cada operación (servidor.cupo); la barra lo escucha */
 let cupo = null;
 const atentos = [];
@@ -274,7 +275,7 @@ async function grabada(texto, puerta) {
       const usados = (rel.length ? rel : T.hechos.map(h => ({ h, s: 0 }))).slice(0, 5).map(x => x.h);
       const id = 'd-' + huella(texto);
       return { puerta: 'desgranar', origen: 'el ejemplo del euríbor: los hechos de partida son los suyos, con sus fuentes', sep: {
-        tipo: 'pregunta', original: texto, de_que_va: 'Lo que ya se sabe de esto en hechos comprobados, antes de investigar nada nuevo.', estado: null,
+        tipo: 'pregunta', original: texto, de_que_va: '', estado: null,
         afirmaciones: [], premisa: null,
         grano: usados.map((h, i) => ({ id: 'h' + (i + 1), estado: h.estado, enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: [], corrige: '', also: false, piezas: [] })),
         dicho: [], paja: [], also: null,
@@ -447,7 +448,7 @@ function opciones(p, o) {
   const pon = op => { if (out.some(x => x.id === op.id)) return; out.push(op); };
   // lo que vence o está por llegar
   const fut = vivos.filter(h => { const t = fechaMs(h.vence || h.fecha); return isFinite(t) && t >= hoy - DIA; }).sort((a, b) => fechaMs(a.vence || a.fecha) - fechaMs(b.vence || b.fecha));
-  if (fut[0]) pon({ id: 'o-fecha', verbo: 'Sigue', texto: `Sigue «${corto(fut[0])}»`, hace: 'Queda en tus fechas: ese día tu diario abre con él y se mira solo ese hecho.', deja: 'fecha', vista: 'tiempo', forma: '', gasta: 0, usd: 0, nombra: [fut[0].id], accion: { op: 'vista', vista: 'tiempo', id: fut[0].id } });
+  if (fut[0]) pon({ id: 'o-fecha', verbo: 'Sigue', texto: `Sigue «${corto(fut[0])}»`, hace: 'Queda en tus fechas: ese día tu diario abre con él.', deja: 'fecha', vista: 'tiempo', forma: '', gasta: 0, usd: 0, nombra: [fut[0].id], accion: { op: 'vista', vista: 'tiempo', id: fut[0].id } });
   // un hilo abierto
   const hilo = p.hilos.find(l => l.estado === 'abierto');
   if (hilo) pon({ id: 'o-hilo', verbo: 'Investiga', texto: hilo.pregunta, hace: 'Trae hechos nuevos con fuente y los engancha a los que ya tienes.', deja: 'hecho', vista: '', forma: '', gasta: 'hilo', usd: 0.02, nombra: [hilo.id], accion: { op: 'investigar', hilo: hilo.id } });
@@ -468,7 +469,7 @@ function opciones(p, o) {
     const re = V.red(p);
     if (re.sueltos.length >= 2 && !out.some(x => x.vista === 'red')) {
       const S = p.hechos.find(h => h.id === re.sueltos[0]);
-      pon({ id: 'o-rel', verbo: 'Relaciona', texto: `Relaciona «${corto(S)}» con lo demás`, hace: 'Conexiones: dibuja tú la relación, desde el asa de un hecho a otro. Lo tuyo va en verde.', deja: 'vista', vista: 'red', forma: '', gasta: 0, usd: 0, nombra: [S.id], accion: { op: 'vista', vista: 'red' } });
+      pon({ id: 'o-rel', verbo: 'Relaciona', texto: `Relaciona «${corto(S)}» con lo demás`, hace: 'Conexiones: arrastra de un hecho a otro para relacionarlos.', deja: 'vista', vista: 'red', forma: '', gasta: 0, usd: 0, nombra: [S.id], accion: { op: 'vista', vista: 'red' } });
     }
     usado.add(hs.length);
   }
@@ -477,7 +478,7 @@ function opciones(p, o) {
     const prin = principal(p);
     const tipo = (p.entradas[0] || {}).tipo;
     const lam = raiz.andalsoLaminas && (tipo === 'partido' || tipo === 'fichaje' || tipo === 'plan');
-    if (lam) pon({ id: 'o-lamina', verbo: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', texto: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', hace: 'Una lámina tuya: pones tú las piezas y la guarda avisa de lo que no cuadra.', deja: 'obra', vista: '', forma: tipo === 'plan' ? 'dias' : 'campo', gasta: 0, usd: 0, nombra: [prin.id], accion: { op: 'lamina', forma: tipo === 'plan' ? 'dias' : 'campo' } });
+    if (lam) pon({ id: 'o-lamina', verbo: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', texto: tipo === 'plan' ? 'Repártelo en días' : 'Monta tu once', hace: 'Una lámina tuya: pones tú las piezas y se avisa de lo que no cuadra.', deja: 'obra', vista: '', forma: tipo === 'plan' ? 'dias' : 'campo', gasta: 0, usd: 0, nombra: [prin.id], accion: { op: 'lamina', forma: tipo === 'plan' ? 'dias' : 'campo' } });
     else pon({ id: 'o-obra', verbo: 'Escribe', texto: p.modo === 'estudiar' ? `Tus apuntes, con «${corto(prin)}» y ${vivos.length - 1 > 0 ? 'lo demás que sabes' : 'lo que sabes'}` : `Tu noticia, a partir de «${corto(prin)}»`, hace: 'Eliges los hechos y escribes; cada cifra se revisa contra ellos antes de publicar.', deja: 'obra', vista: '', forma: p.modo === 'estudiar' ? 'apuntes' : 'noticia', gasta: 0, usd: 0, nombra: [prin.id], accion: { op: 'redactar', forma: p.modo === 'estudiar' ? 'apuntes' : 'noticia' } });
   }
   // la corrección, si lo que llegó traía algo que no es así
@@ -485,11 +486,11 @@ function opciones(p, o) {
   const en = o.entrada ? conNo.find(e => e.id === o.entrada) : conNo[conNo.length - 1];
   if (en) { const a = en.afirmaciones.find(x => x.veredicto === 'no es así' && x.hecho) || en.afirmaciones.find(x => x.veredicto === 'no es así'); const H = a && p.hechos.find(h => h.id === a.hecho); pon({ id: 'o-correccion', verbo: 'Manda', texto: H ? `Manda la corrección: «${corto(H)}»` : 'Manda la corrección', hace: 'La imagen de lo que te llegó, con las marcas y el dato bueno encima. Corrige el mensaje, no a quien lo mandó.', deja: 'obra', vista: '', forma: '', gasta: 0, usd: 0, nombra: [en.id].concat(H ? [H.id] : []), accion: { op: 'compartir', entrada: en.id } }); }
   // repasar
-  if (p.modo === 'estudiar' && vivos.length >= 2) pon({ id: 'o-repaso', verbo: 'Ponte a prueba', texto: `Ponte a prueba con tus ${vivos.length} hechos`, hace: 'Preguntas sacadas de tus propios hechos. Sin IA.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: vivos.slice(0, 3).map(h => h.id), accion: { op: 'repasar' } });
+  if (p.modo === 'estudiar' && vivos.length >= 2) pon({ id: 'o-repaso', verbo: 'Ponte a prueba', texto: `Ponte a prueba con tus ${vivos.length} hechos`, hace: 'Preguntas sacadas de tus propios hechos.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: vivos.slice(0, 3).map(h => h.id), accion: { op: 'repasar' } });
   // entre proyectos
   lista(o.otros).forEach(q => { if (q.id === p.id) return; const comun = vivos.find(h => lista(q.huellas).includes(h.huella)); if (comun && !out.some(x => x.id === 'o-unir')) pon({ id: 'o-unir', verbo: 'Une', texto: `Une con «${q.titulo}»: los dos tienen «${corto(comun)}»`, hace: 'Conexiones entre tus dos proyectos, con el hecho que comparten en medio.', deja: 'vista', vista: 'red', forma: '', gasta: 0, usd: 0, nombra: [comun.id], accion: { op: 'unir', con: q.id } }); });
   // tu nota, si faltan opciones
-  if (out.length < 3 && vivos.length) { const h = principal(p); pon({ id: 'o-nota', verbo: 'Apunta', texto: `Apunta lo tuyo sobre «${corto(h)}»`, hace: 'Queda como nota tuya, en verde. Sin IA.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: [h.id], accion: { op: 'nota', sobre: h.id } }); }
+  if (out.length < 3 && vivos.length) { const h = principal(p); pon({ id: 'o-nota', verbo: 'Apunta', texto: `Apunta lo tuyo sobre «${corto(h)}»`, hace: 'Queda como nota tuya.', deja: 'nota', vista: '', forma: '', gasta: 0, usd: 0, nombra: [h.id], accion: { op: 'nota', sobre: h.id } }); }
   // orden: una de construir siempre dentro; como mucho 5
   const obra = out.find(x => x.deja === 'obra');
   let sel = out.slice(0, 5);
@@ -547,7 +548,7 @@ async function redacta(p, pedido) {
 
 /* lo que va sin IA, a través de esta capa (las pantallas no llaman al motor directamente) */
 const sinIA = {
-  comprueba: (p, obra) => { const c = M().componer; return c && c.comprueba ? c.comprueba(p, obra, { hoy: new Date().toISOString() }) : { ok: false, problemas: [{ tipo: 'motor', donde: '', texto: 'Falta la guarda (motor/componer.js).' }], avisos: [] }; },
+  comprueba: (p, obra) => { const c = M().componer; return c && c.comprueba ? c.comprueba(p, obra, { hoy: new Date().toISOString() }) : { ok: false, problemas: [{ tipo: 'motor', donde: '', texto: 'Ahora no se puede revisar. Prueba otra vez.' }], avisos: [] }; },
   tuya: (p, de, a, tipo, porque) => M().relacionar.tuya(p, de, a, tipo, porque || ''),
   quita: (p, id) => M().relacionar.quita(p, id),
   une: (o, d, h) => { const r = M().relacionar; return r && r.une ? r.une(o, d, h) : { error: 'No se pueden unir todavía.' }; },
@@ -571,7 +572,7 @@ async function publicar(p, obra) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.id) return { error: (j.error && (j.error.message || j.error)) || 'No se pudo publicar.' };
     return { id: j.id, url: j.url };
-  } catch (e) { return { error: 'Sin conexión con el intermediario.' }; }
+  } catch (e) { return { error: 'Sin conexión.' }; }
 }
 
 /* ==========================================================================

@@ -106,6 +106,8 @@ Devuelve la cifra tal como la publica el organismo, sin redondear.
     const enunciado = X.enunciado(s, cifra, res.periodo), fecha = X.fechaDe(s, res.periodo);
     const h = { enunciado, corto: X.cortoDe(s, res.periodo), cifra, fecha, lugar: null, cambia: false, vence: '', pendiente: '', serie: s.id, huella: Sx.huellaHecho(enunciado, cifra, fecha), fuentes: Sx.tipaFuentes([{ medio: s.organismo, url: res.url, fecha: res.publicado || res.consultado || hoy }], enunciado), verificada: res.verificada == null ? null : res.verificada, fija: papel };
     if (res.en) h.verificada_en = res.en;
+    // la pregunta del repaso (fase 4), escrita siempre igual: «¿Cuánto fue el paro juvenil en el tercer trimestre de 2026?»
+    const per = X.periodoDe(s, fecha); if (s.sujeto && per) h.pregunta = `¿Cuánto ${fecha > hoy ? 'es' : 'fue'} ${s.sujeto} en ${/trimestre/.test(per) ? 'el ' : ''}${per}?`;
     return h;
   }
 

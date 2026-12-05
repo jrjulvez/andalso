@@ -41,12 +41,12 @@ ${r.slice(r.indexOf('Hoy es'), r.indexOf('Responde SOLO'))}12. Lo que cambia con
 
 Responde SOLO con JSON válido entre <json> y </json>.`; };
   const PIDE = (vence) => `${vence ? `Comprueba a hoy el hecho pendiente ${vence.id}. Si el dato ha cambiado o lo pendiente ya ha pasado, da el dato nuevo como hecho y una relación {"de":"n1","a":"${vence.id}","tipo":"actualiza"}. Si sigue igual, repite el hecho con la fuente de hoy y sin relaciones.\n` : ''}Responde con:
-1. «hechos»: de 1 a 5 hechos nuevos, cada uno con UN solo dato: {"enunciado","corto" (2 a 6 palabras),"cifra" ({"valor","hasta","unidad"} tal como sale en el enunciado, o null),"fecha" (AAAA, AAAA-MM o AAAA-MM-DD),"lugar" ({"nombre","lat","lon"} o null),"cambia","vence" (AAAA-MM-DD si depende de algo que aún no ha pasado),"fuentes" (OBLIGATORIAS: medio, url de tu búsqueda, fecha),"piezas" (nombres de lo que habla)}. Se llaman n1, n2… por orden.
+1. «hechos»: de 1 a 5 hechos nuevos, cada uno con UN solo dato: {"enunciado","corto" (2 a 6 palabras),"pregunta" (la que contesta su dato, sin decir la respuesta),"cifra" ({"valor","hasta","unidad"} tal como sale en el enunciado, o null),"fecha" (AAAA, AAAA-MM o AAAA-MM-DD),"lugar" ({"nombre","lat","lon"} o null),"cambia","vence" (AAAA-MM-DD si depende de algo que aún no ha pasado),"fuentes" (OBLIGATORIAS: medio, url de tu búsqueda, fecha),"piezas" (nombres de lo que habla)}. Se llaman n1, n2… por orden.
 2. «relaciones»: cómo se relacionan con el hecho de partida o con los del proyecto (usa sus ids: H3, n1…): {"de","a","tipo":"explica|consecuencia|contradice|amplia|ejemplo|actualiza","porque" (una frase),"fuentes" (la página que lo establece)}. En «explica» y «consecuencia», «de» es la causa y «a» el efecto.
 3. «voces»: lo dicho con nombre, si hace falta: {"quien","dice","fuente"}.
 4. «hilos»: hasta 3 preguntas concretas para seguir, de 10 palabras como mucho.
 
-<json>{"hechos":[{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","fuentes":[{"medio":"","url":"","fecha":""}],"piezas":[]}],"relaciones":[{"de":"","a":"","tipo":"","porque":"","fuentes":[{"medio":"","url":"","fecha":""}]}],"voces":[],"hilos":[]}</json>`;
+<json>{"hechos":[{"enunciado":"","corto":"","pregunta":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","fuentes":[{"medio":"","url":"","fecha":""}],"piezas":[]}],"relaciones":[{"de":"","a":"","tipo":"","porque":"","fuentes":[{"medio":"","url":"","fecha":""}]}],"voces":[],"hilos":[]}</json>`;
 
   async function investigar(proyecto, pedido, o) {
     o = o || {}; pedido = pedido || {};
