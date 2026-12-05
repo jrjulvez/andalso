@@ -549,3 +549,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - compartir, solo con el cartel que ya existe.
 
   Sigue fuera lo que se dejó para después: la Sala de verdad, el pago y el correo del domingo.
+- 2026-12-05 22:38 · cuenta principal · **Mercado (16d) entregado.** El hueco existe en la combinación, no pieza a pieza: opciones según quién eres, un esquema que crece y se cruza con tus temas, y varias vistas, en castellano. El competidor más cercano es NotebookLM (Gemini Notebook), gratis y con un año regalado a los universitarios en España; detrás van Recall y Heptabase. Para ganar, recomienda:
+  - entrar por Historia y Filosofía de 2.º de Bachillerato y la PAU;
+  - una prueba ciega contra NotebookLM y ChatGPT;
+  - **regalar el primer tema entero** (el cupo no puede cortar antes de llegar al esquema);
+  - cobrar por temporada.
+
+  Los precios salen del buscador y van marcados como tales.

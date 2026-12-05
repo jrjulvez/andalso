@@ -1,0 +1,380 @@
+{
+  "id": "biblioteca-alejandria",
+  "tipo": "pregunta",
+  "entrada": "¿Por qué se perdió la Biblioteca de Alejandría?",
+  "centro": {
+    "texto": "Lo que se sabe: no se perdió en un gran incendio, sino poco a poco, durante siglos, entre falta de dinero, purgas y guerras; lo último pudo desaparecer con el Serapeo en 391. Lo que no se sabe: cuántos libros tuvo ni cuándo dejó de existir exactamente.",
+    "estado": "matizado",
+    "nota": "La mayoría de los historiadores actuales cree que ya no existía mucho antes de la conquista árabe de Egipto. La imagen de un solo incendio es la parte más falsa de la historia popular.",
+    "fuentes": [
+      { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (español): Biblioteca de Alejandría", "url": "https://es.wikipedia.org/wiki/Biblioteca_de_Alejandr%C3%ADa", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "fundacion",
+      "papel": "explica",
+      "titulo": "Quién la fundó",
+      "texto": "Probablemente la empezó Ptolomeo I y tomó forma con Ptolomeo II, en el siglo III a. C. El papel de Demetrio de Falero se discute: lo cuenta la Carta de Aristeas, una fuente tardía con datos que hoy se saben inexactos.",
+      "fecha": "siglo III a. C.",
+      "lugar": "Alejandría",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria", "url": "https://www.britannica.com/topic/Library-of-Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "pinakes",
+      "papel": "explica",
+      "titulo": "El primer catálogo",
+      "texto": "Calímaco compuso los Pinakes, considerados a menudo el primer catálogo de biblioteca de Occidente, de 120 libros. También se perdieron: quedan unos pocos fragmentos.",
+      "fecha": "siglo III a. C.",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Pinakes", "url": "https://en.wikipedia.org/wiki/Pinakes", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Callimachus", "url": "https://en.wikipedia.org/wiki/Callimachus", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "rollos",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuántos rollos tenía?",
+      "texto": "Nadie lo sabe. Las estimaciones modernas van de 40.000 a 400.000; los autores antiguos dan 700.000 (Aulo Gelio, Amiano Marcelino), unos 54.800 (Epifanio) o unos 490.000 (Tzetzes), y hay historiadores que no se fían de ninguna cifra antigua.",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Biblioteca de Alejandría", "url": "https://es.wikipedia.org/wiki/Biblioteca_de_Alejandr%C3%ADa", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "purga",
+      "papel": "sostiene",
+      "titulo": "La purga del 145 a. C.",
+      "texto": "Ptolomeo VIII expulsó a los intelectuales de la ciudad: el bibliotecario jefe, Aristarco, se exilió en Chipre, y otros eruditos huyeron a otras ciudades. Es uno de los golpes que explican el declive.",
+      "fecha": "145 a. C.",
+      "lugar": "Alejandría",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "cesar",
+      "papel": "postura",
+      "titulo": "El fuego de César",
+      "texto": "En 48 a. C. el incendio provocado por Julio César pudo quemar parte de los fondos. Séneca, citando a Tito Livio, habla de 40.000 rollos; Plutarco dice que ardió la biblioteca entera, y Dion Casio, solo unos depósitos del puerto.",
+      "fecha": "48 a. C.",
+      "lugar": "Puerto de Alejandría",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Pérdida de libros en la Antigüedad tardía", "url": "https://es.wikipedia.org/wiki/P%C3%A9rdida_de_libros_en_la_Antig%C3%BCedad_tard%C3%ADa", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "declive",
+      "papel": "postura",
+      "titulo": "Se apagó sin dinero",
+      "texto": "Según Wikipedia, la biblioteca fue menguando en época romana por falta de financiación y de apoyo, y su comunidad de sabios parece haber desaparecido hacia el año 260.",
+      "fecha": "siglos I-III",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "aureliano",
+      "papel": "sostiene",
+      "titulo": "Guerra en el palacio",
+      "texto": "Wikipedia sitúa el final probable de la biblioteca principal entre 270 y 275, con la invasión de Palmira y el contraataque del emperador Aureliano.",
+      "fecha": "270-275",
+      "lugar": "Alejandría",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "serapeo",
+      "papel": "sostiene",
+      "titulo": "391: cae el Serapeo",
+      "texto": "Es el episodio mejor documentado: en 391 cristianos dirigidos por el obispo Teófilo destruyeron el templo del Serapeo. Britannica cree probable que la biblioteca «hija» que guardaba acabara entonces.",
+      "fecha": "391",
+      "lugar": "Serapeo de Alejandría",
+      "estado": "matizado",
+      "nota": "La destrucción del templo es segura; qué libros quedaban en él no se sabe.",
+      "fuentes": [
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "amr",
+      "papel": "postura",
+      "titulo": "Leyenda: los libros de Amr",
+      "leyenda": true,
+      "texto": "Es una leyenda. El relato de que el general árabe Amr quemó los libros en 642 aparece por primera vez más de cinco siglos después, y Britannica lo considera hoy una invención.",
+      "fecha": "642",
+      "estado": "confirmado",
+      "nota": "Lo confirmado es que se trata de una invención tardía.",
+      "fuentes": [
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "dos-edificios",
+      "papel": "depende",
+      "titulo": "Depende de qué biblioteca",
+      "texto": "La respuesta cambia según hables de la gran biblioteca del barrio del palacio o de la biblioteca «hija» del Serapeo: tuvieron finales distintos, separados por más de un siglo.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "consenso",
+      "papel": "sostiene",
+      "titulo": "Mucho antes de los árabes",
+      "texto": "Según Britannica, la mayoría de los estudiosos actuales coincide en que la antigua biblioteca había dejado de existir mucho antes de la conquista árabe de Egipto.",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "sin-final",
+      "papel": "no-se-sabe",
+      "titulo": "No hay último día",
+      "texto": "Ninguna fuente cuenta el final de la biblioteca: lo que hay son pérdidas parciales y un declive. Por eso cada época ha podido ponerle su propio culpable.",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },
+        { "medio": "Encyclopaedia Britannica: Library of Alexandria, The fate of the Library", "url": "https://www.britannica.com/topic/Library-of-Alexandria/The-fate-of-the-Library-of-Alexandria", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "purga", "a": "declive", "tipo": "explica", "porque": "Sin sus sabios, la biblioteca perdió lo que la hacía viva." },
+    { "de": "cesar", "a": "declive", "tipo": "contradice", "porque": "La imagen de un gran incendio choca con la de un apagado lento." },
+    { "de": "cesar", "a": "rollos", "tipo": "amplia", "porque": "Los 40.000 rollos de Séneca son una de las pocas cifras antiguas, y no cuadran con las demás." },
+    { "de": "aureliano", "a": "dos-edificios", "tipo": "ejemplo", "porque": "Afectó a la biblioteca del palacio, no a la del Serapeo." },
+    { "de": "serapeo", "a": "dos-edificios", "tipo": "ejemplo", "porque": "El final de la biblioteca hija, más de un siglo después." },
+    { "de": "consenso", "a": "amr", "tipo": "contradice", "porque": "Si ya no existía, Amr no pudo quemarla." },
+    { "de": "sin-final", "a": "amr", "tipo": "explica", "porque": "Como nadie contó el final, siglos después se inventó uno." },
+    { "de": "pinakes", "a": "rollos", "tipo": "explica", "porque": "El catálogo que nos diría cuántos libros había también se perdió." },
+    { "de": "fundacion", "a": "purga", "tipo": "amplia", "porque": "La misma dinastía que la fundó la vació de sabios siglo y medio después." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Es verdad lo que cuenta «Ágora», la película de Amenábar?",
+      "anade": [
+        {
+          "id": "hipatia",
+          "papel": "sostiene",
+          "titulo": "Hipatia, asesinada en 415",
+          "texto": "La filósofa Hipatia fue asesinada en marzo de 415 por una turba de cristianos encabezada por un lector llamado Pedro. El papel del obispo Cirilo se discute: nunca se halló prueba que lo ligara al crimen, aunque muchos lo creyeron.",
+          "fecha": "03-415",
+          "lugar": "Alejandría",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" },
+            { "medio": "Encyclopaedia Britannica: Hypatia", "url": "https://www.britannica.com/biography/Hypatia", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "agora",
+          "papel": "postura",
+          "titulo": "La escena de la película",
+          "texto": "En Ágora (2009), unos cristianos parecen quemar la «Gran Biblioteca». Según Wikipedia, la escena se inspira en el último episodio de Cosmos, de Carl Sagan.",
+          "fecha": "2009",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Agora (film)", "url": "https://en.wikipedia.org/wiki/Agora_(film)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "cosmos",
+          "papel": "postura",
+          "titulo": "Lo que contó Cosmos",
+          "texto": "La serie Cosmos (1980) cuenta una versión muy novelada de la muerte de Hipatia que termina con la Gran Biblioteca quemada por cristianos.",
+          "fecha": "1980",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "anacronismo",
+          "papel": "no-se-sabe",
+          "titulo": "Una biblioteca que ya no estaba",
+          "texto": "La gran biblioteca ya no existía en vida de Hipatia: lo que se destruyó en su época fue el Serapeo, en 391. Asociar su muerte con el fin de la biblioteca es una invención posterior.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "cosmos", "a": "agora", "tipo": "explica", "porque": "La escena de la película viene de la serie." },
+        { "de": "anacronismo", "a": "agora", "tipo": "contradice", "porque": "La biblioteca que se quema en la película ya no existía." },
+        { "de": "serapeo", "a": "anacronismo", "tipo": "explica", "porque": "Lo que sí cayó en tiempos de Hipatia fue el Serapeo." }
+      ]
+    },
+    {
+      "texto": "¿Hubo algo parecido en Córdoba, con Alhakén II?",
+      "anade": [
+        {
+          "id": "cordoba",
+          "papel": "sostiene",
+          "titulo": "La biblioteca de Córdoba",
+          "texto": "Britannica atribuye a la biblioteca del califa Alhakén II más de 400.000 libros; otros relatos hablan de 600.000, y las fuentes árabes, exageradas según la Wikipedia en español, de más de un millón.",
+          "fecha": "siglo X",
+          "lugar": "Córdoba",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Encyclopaedia Britannica: al-Ḥakam II", "url": "https://www.britannica.com/biography/al-Hakam-II", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "catalogo44",
+          "papel": "explica",
+          "titulo": "Un catálogo de 44 tomos",
+          "texto": "Se dice que su catálogo ocupaba 44 volúmenes. Es un dato que transmiten las fuentes tradicionales, no algo comprobado.",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "quema-cordoba",
+          "papel": "postura",
+          "titulo": "¿Quién la purgó?",
+          "texto": "A la muerte del califa, parte de los libros de filosofía y astronomía se quemaron o se arrojaron a un pozo. La Wikipedia en inglés lo atribuye a Almanzor; la española, a la presión de los juristas malikíes.",
+          "fecha": "después de 976",
+          "lugar": "Córdoba",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Alhakén II", "url": "https://es.wikipedia.org/wiki/Alhak%C3%A9n_II", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "cordoba", "a": "rollos", "tipo": "amplia", "porque": "Pasa lo mismo que en Alejandría: las cifras de las crónicas no se pueden comprobar." },
+        { "de": "quema-cordoba", "a": "purga", "tipo": "ejemplo", "porque": "Otra biblioteca que perdió sus fondos por decisiones de poder, no por un desastre." }
+      ]
+    },
+    {
+      "texto": "¿Cómo llegó a tus libros lo que sí se salvó? Pasa por Toledo",
+      "anade": [
+        {
+          "id": "raimundo",
+          "papel": "explica",
+          "titulo": "Traducir en Toledo",
+          "texto": "En el siglo XII, el arzobispo Raimundo de Toledo impulsó la traducción del árabe al latín de obras filosóficas y religiosas, con mozárabes, judíos de la ciudad y monjes cluniacenses. No fue una institución formal, sino un movimiento que duró dos siglos.",
+          "fecha": "siglo XII",
+          "lugar": "Toledo",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Escuela de Traductores de Toledo", "url": "https://es.wikipedia.org/wiki/Escuela_de_Traductores_de_Toledo", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Toledo School of Translators", "url": "https://en.wikipedia.org/wiki/Toledo_School_of_Translators", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "gerardo",
+          "papel": "sostiene",
+          "titulo": "Gerardo y el Almagesto",
+          "texto": "Gerardo de Cremona llegó a Toledo buscando el Almagesto de Ptolomeo, astrónomo de Alejandría, y acabó traduciendo 87 libros, entre ellos obras de Aristóteles y el álgebra de al-Juarismi.",
+          "fecha": "siglo XII",
+          "lugar": "Toledo",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Gerardo de Cremona", "url": "https://es.wikipedia.org/wiki/Gerardo_de_Cremona", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Gerard of Cremona", "url": "https://en.wikipedia.org/wiki/Gerard_of_Cremona", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "alfonso-x",
+          "papel": "despues",
+          "titulo": "Alfonso X, en castellano",
+          "texto": "En el siglo XIII, con Alfonso X, los traductores dejaron el latín y tradujeron al castellano, para llegar a mucho más público. Tras su muerte, Sancho IV desmanteló casi todo el equipo.",
+          "fecha": "siglo XIII",
+          "lugar": "Toledo",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Escuela de Traductores de Toledo", "url": "https://es.wikipedia.org/wiki/Escuela_de_Traductores_de_Toledo", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "gerardo", "a": "sin-final", "tipo": "contradice", "porque": "La biblioteca desapareció, pero parte del saber alejandrino siguió vivo en copias y traducciones." },
+        { "de": "raimundo", "a": "alfonso-x", "tipo": "consecuencia", "porque": "El trabajo empezado en latín acabó dando el salto al castellano." }
+      ]
+    },
+    {
+      "texto": "¿Qué de lo que estudias en Matemáticas y Geografía salió de allí?",
+      "anade": [
+        {
+          "id": "eratostenes",
+          "papel": "sostiene",
+          "titulo": "Eratóstenes mide la Tierra",
+          "texto": "Eratóstenes, director de la biblioteca según Britannica, calculó la circunferencia de la Tierra: en el solsticio el sol caía vertical en Siena (Asuán) y a unos 7,2 grados en Alejandría, y con 5.000 estadios de distancia obtuvo 250.000 estadios.",
+          "fecha": "siglo III a. C.",
+          "lugar": "Alejandría y Siena",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Encyclopaedia Britannica: Eratosthenes", "url": "https://www.britannica.com/biography/Eratosthenes", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "acierto",
+          "papel": "no-se-sabe",
+          "titulo": "¿Cuánto acertó?",
+          "texto": "No hay acuerdo: según la fuente, el error se estima entre el 0,5 % y el 17 % del valor actual. Además supuso dos cosas falsas, que Siena estaba en el trópico y en el meridiano de Alejandría, y los errores se compensaron.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Eratosthenes", "url": "https://en.wikipedia.org/wiki/Eratosthenes", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "libro-perdido",
+          "papel": "no-se-sabe",
+          "titulo": "Su libro tampoco está",
+          "texto": "Su obra Sobre la medida de la Tierra no se ha conservado: el método nos llega por un resumen simplificado de Cleomedes.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Earth's circumference", "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "libro-perdido", "a": "pinakes", "tipo": "ejemplo", "porque": "Como el catálogo de Calímaco, la obra del bibliotecario se perdió y solo queda de segunda mano." },
+        { "de": "eratostenes", "a": "acierto", "tipo": "amplia", "porque": "El método está claro; cuánto acertó, no." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-declive", "idea": "No hubo un gran incendio: la biblioteca se apagó en siglos de falta de apoyo, purgas y guerras.", "piezas": ["purga", "declive", "aureliano", "serapeo", "sin-final"] },
+      { "id": "i-culpables", "idea": "Cada culpable (César, Aureliano, Teófilo, Amr) tiene su parte de verdad o de mito.", "piezas": ["cesar", "aureliano", "serapeo", "amr"] },
+      { "id": "i-mitos", "idea": "Los mitos (Amr, Hipatia) se inventaron siglos después y dicen más de quien los cuenta.", "piezas": ["amr", "anacronismo", "cosmos"] },
+      { "id": "i-copias", "idea": "Lo que sobrevivió lo hizo en copias y traducciones, y una parte pasó por Córdoba y Toledo.", "piezas": ["gerardo", "raimundo", "cordoba", "libro-perdido"] }
+    ],
+    "relaciones": [
+      { "de": "i-declive", "a": "i-culpables", "tipo": "contradice", "porque": "Buscar un culpable único choca con un final lento." },
+      { "de": "i-culpables", "a": "i-mitos", "tipo": "consecuencia", "porque": "Como no hay último día, cada época pone su villano." },
+      { "de": "i-declive", "a": "i-copias", "tipo": "contradice", "porque": "Se perdió el edificio, no todo lo que había dentro." }
+    ]
+  },
+  "visualizacion": "Línea del tiempo larga, del siglo III a. C. a 642, con cada culpable posible como un punto y su estado, porque lo que más enseña es ver que no hay un incendio sino un goteo de siete siglos."
+}
