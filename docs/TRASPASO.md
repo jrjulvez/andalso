@@ -436,3 +436,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - La nota sigue la plantilla de marca.
   - El hecho lleva `pregunta`.
   - Avisados los agentes de la app y de las láminas para que acepten «sin confirmar».
+- 2026-12-05 16:55 · cuenta secundaria · **Abre turno** con los bloques 14 (plan de negocio; lo lleva `negocio` y lo revisa `finanzas`) y 15 (maqueta de la Sala; la lleva `creativo` y le da el visto bueno `marca`). Solo toca los archivos de esas dos entregas.
+
