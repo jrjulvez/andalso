@@ -162,9 +162,13 @@ Sé breve en todo: la respuesta tiene que caber entera.
     r.huella = huellaHecho(enunciado, cifra, fecha);
     return r;
   }
-  // precio por millón de fichas, como en el intermediario (Bedrock): Sonnet 4.6 y Haiku 4.5
-  const PRECIOS = { 'claude-sonnet-5-5': [3, 15], 'claude-haiku-5-5': [1, 5] };
-  const usdDe = (r, modelo) => { const p = PRECIOS[modelo] || PRECIOS[(r && r.model) || ''] || [3, 15], u = (r && r.usage) || {}; return Math.round(((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e3) / 1e3; };
+  // precio por millón de fichas del modelo que corre de verdad. El motor pide por su nombre (claude-haiku-5-5, claude-sonnet-5-5), pero
+  // AWS ha denegado los 5.5 para esta cuenta (caso cerrado el 03-12-2026): el intermediario los sirve con Haiku 4.5 y Sonnet 4.6 en Bedrock
+  // y devuelve el modelo real en «modelo_bedrock». El coste se calcula con ese.
+  const PRECIOS = { 'claude-haiku-4-5': [1, 5], 'claude-sonnet-4-6': [3, 15] };
+  const REAL = { 'claude-haiku-5-5': 'claude-haiku-4-5', 'claude-sonnet-5-5': 'claude-sonnet-4-6' };
+  const modeloReal = (r, modelo) => { const b = String((r && r.modelo_bedrock) || ''); if (/haiku/i.test(b)) return 'claude-haiku-4-5'; if (/sonnet/i.test(b)) return 'claude-sonnet-4-6'; const m = String(modelo || (r && r.model) || ''); return REAL[m] || (/haiku/i.test(m) ? 'claude-haiku-4-5' : 'claude-sonnet-4-6'); };
+  const usdDe = (r, modelo) => { const p = PRECIOS[modeloReal(r, modelo)], u = (r && r.usage) || {}; return Math.round(((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e3) / 1e3; };
 
   // ---------- lo que llega ----------
   function contenido(entrada, leido) {
@@ -251,7 +255,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const leyoAlgo = !!(leido && (limpia(leido.texto) || limpia(leido.titulo)));
     sep.lectura = leyoAlgo ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '', huella: entrada.huella || huellaEntrada({ texto: entrada.texto, url: entrada.url, imagen: entrada.imagen }) };
-    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, usd: usdDe(r, cuerpo.model), cache: false, leyo_enlace: !!(leido && leido.texto) };
+    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, modelo_real: modeloReal(r, cuerpo.model), usd: usdDe(r, cuerpo.model), cache: false, leyo_enlace: !!(leido && leido.texto) };
     return sep;
   }
 
@@ -271,6 +275,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, estadoHecho, apuntaDe, MESES_ES, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, usdDe };
+  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, estadoHecho, apuntaDe, MESES_ES, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, REAL, modeloReal, usdDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

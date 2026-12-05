@@ -89,8 +89,9 @@
   const limpia = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const sacarJSON = t => { const m = String(t || '').match(/<json>([\s\S]*?)<\/json>/) || String(t || '').match(/\{[\s\S]*\}/); try { return JSON.parse(m ? (m[1] || m[0]) : ''); } catch (e) { return null; } };
   const textoDe = r => lista(r && r.content).filter(b => b && b.type === 'text').map(b => b.text).join('');
-  const PRECIOS = { 'claude-haiku-5-5': [1, 5], 'claude-sonnet-5-5': [3, 15] };
-  const usdDe = (r, modelo) => { const p = PRECIOS[modelo] || [3, 15], u = (r && r.usage) || {}; return ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6; };
+  // el precio del modelo que corre de verdad en Bedrock (Haiku 4.5 o Sonnet 4.6), aunque se pida por el nombre 5.5 (ver separar.js)
+  const PRECIOS = { 'claude-haiku-4-5': [1, 5], 'claude-sonnet-4-6': [3, 15] };
+  const usdDe = (r, modelo) => { const b = String((r && r.modelo_bedrock) || modelo || ''), p = PRECIOS[/haiku/i.test(b) ? 'claude-haiku-4-5' : 'claude-sonnet-4-6'], u = (r && r.usage) || {}; return ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6; };
   const COMO = {
     noticia: 'Una noticia: titular corto, entradilla de una o dos frases y de 2 a 4 apartados con párrafos breves.',
     apuntes: 'Unos apuntes para estudiar: un apartado por epígrafe, frases claras y ordenadas, las fechas y los nombres exactos; nada de relleno.',

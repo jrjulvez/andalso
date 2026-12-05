@@ -75,7 +75,8 @@ Responde SOLO con JSON válido entre <json> y </json>.`; };
     }
     if (!o.llama) return { error: 'sin IA' };
     // la caché: un pendiente se comprueba una vez por huella y día, y vale para todos los proyectos que lo tienen
-    const clave = vence ? `vence:${vence.huella || S.huellaHecho(vence.enunciado, vence.cifra, vence.fecha)}@${hoy}` : 'inv:' + S.firma(sinAcentos(pregunta) + '|' + (desde ? sinAcentos(H(desde).enunciado) : ''));
+    // la clave lleva el modelo, para que Sonnet no reciba lo de Haiku
+    const clave = (vence ? `vence:${vence.huella || S.huellaHecho(vence.enunciado, vence.cifra, vence.fecha)}@${hoy}` : 'inv:' + S.firma(sinAcentos(pregunta) + '|' + (desde ? sinAcentos(H(desde).enunciado) : ''))) + '|' + (o.modelo || X.MODELO);
     let j = o.cache && o.cache.get ? await o.cache.get(clave) : null, r = null, usd = 0, n = 0;
     const modelo = o.modelo || X.MODELO;
     // todas las llamadas cuentan, también los arbitrajes de la memoria

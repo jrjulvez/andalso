@@ -36,7 +36,9 @@
   const fDia = f => { const t = diaUTC(f); if (!isFinite(t)) return String(f || ''); const d = new Date(t); return `${d.getUTCDate()} ${MES[d.getUTCMonth()]}`; };
   const fDiaLargo = f => { const t = diaUTC(f); if (!isFinite(t)) return String(f || ''); const d = new Date(t); return `${d.getUTCDate()} ${MES[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
   // franjas del día: lo que no tiene hora exacta va en una de tres
-  const FRANJAS = { 'mañana': [8 * 60, 14 * 60], tarde: [14 * 60, 20 * 60], noche: [20 * 60, 24 * 60] };
+  // (las claves van sin tilde porque `norm` las quita; FRANJA_NOMBRE da el nombre con su tilde)
+  const FRANJAS = { manana: [8 * 60, 14 * 60], tarde: [14 * 60, 20 * 60], noche: [20 * 60, 24 * 60] };
+  const FRANJA_NOMBRE = { manana: 'mañana', tarde: 'tarde', noche: 'noche' };
   const aMin = h => { const m = /^(\d{1,2})[:.h](\d{2})$/.exec(String(h || '').trim()); return m && +m[1] < 25 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
   // hora: 'HH:MM', 'HH:MM-HH:MM' (también con «–») o una franja; devuelve [ini, fin] en minutos y si es franja
   function intervalo(hora, dur) {
@@ -48,7 +50,7 @@
     const b = p[1] ? aMin(p[1]) : null;
     return { ini: a, fin: b !== null && b > a ? b : a + (dur || 60), franja: false };
   }
-  const franja = hora => { const h = norm(hora); if (FRANJAS[h]) return h; const m = aMin(h.split(/\s*[-–]\s*/)[0]); if (m === null) return ''; return m < 14 * 60 ? 'mañana' : m < 20 * 60 ? 'tarde' : 'noche'; };
+  const franja = hora => { const h = norm(hora); if (FRANJAS[h]) return FRANJA_NOMBRE[h]; const m = aMin(h.split(/\s*[-–]\s*/)[0]); if (m === null) return ''; return m < 14 * 60 ? 'mañana' : m < 20 * 60 ? 'tarde' : 'noche'; };
 
   // nombre corto de un hecho (el del motor si lo trae; si no, el arranque del enunciado), como en las vistas
   function corto(h) {
@@ -160,7 +162,7 @@
         if (iv && (ini !== null || fin !== null)) {
           const antes = ini !== null && iv.fin <= ini, despues = fin !== null && iv.ini >= fin;
           if (antes || despues) {
-            const cuando = iv.franja ? `por la ${norm(s.hora)}` : `a las ${s.hora}`;
+            const cuando = iv.franja ? `por la ${franja(s.hora)}` : `a las ${s.hora}`;
             ojo(s, 'hora', `«${nom}» es ${ini !== null && fin !== null ? `de ${hh[0]} a ${hh[1]}` : ini !== null ? `desde las ${hh[0]}` : `hasta las ${hh[1]}`}: ${cuando} no hay.`, hs);
           }
         }
@@ -246,6 +248,6 @@
   }
   const nuevoId = obra => 'S' + (lista(obra && obra.sitios).reduce((m, s) => Math.max(m, +(String(s && s.id || '').match(/^S(\d+)$/) || [0, 0])[1]), 0) + 1);
 
-  const api = { compruebaLamina, lamina, aplica, nuevoId, franja, intervalo, corto, FRANJAS: Object.keys(FRANJAS), fDia, fDiaLargo };
+  const api = { compruebaLamina, lamina, aplica, nuevoId, franja, intervalo, corto, FRANJAS: Object.values(FRANJA_NOMBRE), fDia, fDiaLargo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).laminas = api;
 })(typeof window !== 'undefined' ? window : globalThis);

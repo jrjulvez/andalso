@@ -24,6 +24,7 @@ const sinAcentos = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
 const raizPal = w => sinAcentos(w).replace(/[^a-z0-9ñ]/g, '').slice(0, 6);
 const O = require(path.join(raiz, 'motor/opciones.js'));
 const SER = require(path.join(raiz, 'motor/series.js'));
+const S0 = require(path.join(raiz, 'motor/separar.js'));
 
 // ---------- la verdad conocida (05-PRODUCTO § 2, comprobada a 05-12-2026) ----------
 // serie, periodo (prefijo de la fecha del hecho), valor y de dónde sale. «casos»: los casos del banco cuya cifra clave es esta.
@@ -40,7 +41,9 @@ const casa = (v, x) => { const d = n => (String(n).split('.')[1] || '').length; 
 const serieDe = h => SER.POR_ID.get(h.serie) || SER.deHecho(h);
 // lo que dice el proyecto de una verdad: los hechos vivos de esa serie y ese periodo
 export function frenteVerdad(proyecto, v) {
-  const hs = (proyecto && proyecto.hechos || []).filter(h => h.estado !== 'superado' && h.cifra && typeof h.cifra.valor === 'number' && String(h.fecha || '').startsWith(v.periodo.slice(0, 4)) && String(h.fecha || '').slice(0, v.periodo.length) === v.periodo.slice(0, String(h.fecha || '').length || 4))
+  // el periodo encaja si uno empieza por el otro: «2027-01» vale para las pensiones de «2027»; «2026» no vale para «2026-11» salvo que sea anual
+  const encaja = f => { f = String(f || ''); return !!f && (f.startsWith(v.periodo) || (v.periodo.length === 4 && f.slice(0, 4) === v.periodo)); };
+  const hs = (proyecto && proyecto.hechos || []).filter(h => h.estado !== 'superado' && h.cifra && typeof h.cifra.valor === 'number' && encaja(h.fecha))
     .filter(h => { const s = serieDe(h); return s && (s.id === v.serie || (v.otras || []).includes(s.id)); });
   return hs.map(h => ({ id: h.id, valor: h.cifra.valor, fecha: h.fecha, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, acierta: casa(h.cifra.valor, v.valor) || casa(v.valor, h.cifra.valor) }));
 }
@@ -152,7 +155,7 @@ if (arg('seco')) {
 if (!fs.existsSync(path.join(raiz, 'motor/empezar.js'))) { console.error('Aún no existe motor/empezar.js (fase 3). Usa --seco.'); process.exit(1); }
 const COD = process.env.BUCLE_CODIGO || ''; if (!COD) { console.error('Falta BUCLE_CODIGO'); process.exit(1); }
 const E = require(path.join(raiz, 'motor/empezar.js'));
-const MODELOS = { sonnet: 'claude-sonnet-5-5', haiku: 'claude-haiku-5-5' }, PRECIO = { 'claude-sonnet-5-5': [3, 15], 'claude-haiku-5-5': [1, 5] };
+const MODELOS = { sonnet: 'claude-sonnet-5-5', haiku: 'claude-haiku-5-5' }; // los pide por su nombre; corren Sonnet 4.6 y Haiku 4.5 en Bedrock
 const modelo = MODELOS[arg('modelo', 'haiku')] || arg('modelo'), paralelo = Math.max(1, +arg('paralelo', 1)), solo = typeof arg('solo') === 'string' ? arg('solo').split(',') : null;
 const conVerdad = !!arg('verdad');
 const tmpDir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'banco-'));
@@ -173,7 +176,7 @@ const llama = async c => {
   if (parar) throw new Error('parado: ' + parar);
   if (llamadas >= tope) { parar = 'tope de ' + tope + ' llamadas'; throw new Error(parar); }
   llamadas++;
-  try { const r = await curl('/', c); const p = PRECIO[c.model] || [3, 15], u = r.usage || {}; gasto += ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6; return r; }
+  try { const r = await curl('/', c); gasto += S0.usdDe(r, c.model); return r; }
   catch (e) { if (/HTTP 429|cupo/i.test(e.message)) parar = 'cupo: ' + e.message.slice(0, 120); throw e; }
 };
 // leer un enlace no gasta IA; la misma página se lee una vez en toda la pasada (la caché va en o.lecturas)
@@ -204,7 +207,7 @@ const gemelos = pares(todos).filter(([a, b]) => casos.some(c => c.id === a) || c
 const frente = bien.flatMap(f => (f.verdad || []).flatMap(v => v.dice.map(d => Object.assign({ caso: f.id, serie: v.serie, verdad: v.valor, clave: v.clave }, d))));
 const claves = bien.flatMap(f => (f.verdad || []).filter(v => v.clave).map(v => ({ caso: f.id, serie: v.serie, verdad: v.valor, dice: v.dice.map(d => d.valor), acierta: v.dice.length > 0 && v.dice.every(d => d.acierta), falta: !v.dice.length })));
 const resumen = {
-  modelo, casos: filas.length, errores: filas.length - bien.length, llamadas, lecturas, usd: Math.round(gasto * 1000) / 1000,
+  modelo, modelo_real: S0.modeloReal(null, modelo), casos: filas.length, errores: filas.length - bien.length, llamadas, lecturas, usd: Math.round(gasto * 1000) / 1000,
   usd_por_caso: bien.length ? Math.round(1000 * gasto / bien.length) / 1000 : 0, segundos_medios: bien.length ? Math.round(10 * suma('segundos') / bien.length) / 10 : 0,
   puntos: suma('puntos') + '/' + bien.length * 6, puerta: pc(bien.filter(f => f.camino).length, bien.length), propias: pc(bien.filter(f => f.propias).length, bien.length),
   voz: pc(bien.filter(f => f.voz).length, bien.length), opciones_malas: bien.flatMap(f => f.voz_malas || []),
@@ -218,7 +221,7 @@ const fecha = new Date().toISOString().slice(0, 16).replace(':', '');
 const nombre = arg('nombre', `empezar-${String(modelo).replace(/^claude-/, '')}-${fecha}`);
 const cifraTxt = c => c ? `${String(c.valor).replace('.', ',')} ${c.unidad || ''}${c.fecha ? ' (' + c.fecha + ')' : ''}${c.serie ? ' · ' + c.serie : ''} · ${c.estado}${c.verificada === true ? ', verificada' : c.verificada === false ? ', NO verificada' : ', sin leer'}` : '—';
 const hechoTxt = h => `  - ${h.id} · ${h.enunciado}${h.cifra ? ` · **${String(h.cifra.valor).replace('.', ',')}${h.cifra.hasta != null ? '–' + String(h.cifra.hasta).replace('.', ',') : ''} ${h.cifra.unidad || ''}**` : ''} · ${h.estado}${h.verificada === true ? ' · verificada' : h.verificada === false ? ' · NO verificada' : h.verificada === null && h.cifra ? ' · sin leer' : ''}${h.serie ? ' · serie ' + h.serie : ''} · ${(h.fuentes || []).map(f => f.medio).join(', ')}`;
-const md = ['# Banco de «empezar» · ' + fecha, '', `Modelo: ${modelo} · ${filas.length} casos · ${llamadas} llamadas a la IA · ${lecturas} lecturas de enlaces · ${gasto.toFixed(3)} USD · ${resumen.segundos_medios} s de media${parar ? ' · PARADO: ' + parar : ''}`, '',
+const md = ['# Banco de «empezar» · ' + fecha, '', `Modelo: ${modelo} (corre ${resumen.modelo_real} en Bedrock) · ${filas.length} casos · ${llamadas} llamadas a la IA · ${lecturas} lecturas de enlaces · ${gasto.toFixed(3)} USD · ${resumen.segundos_medios} s de media${parar ? ' · PARADO: ' + parar : ''}`, '',
   `Puntos ${resumen.puntos} · puerta acertada ${resumen.puerta} · opciones propias ${resumen.propias} · voz limpia ${resumen.voz} · ${resumen.hechos} hechos, ${resumen.confirmados} confirmados (de ellos, verificados en su fuente: ${resumen.confirmados_verificados}) · cifras: ${resumen.cifras}, verificadas ${resumen.verificadas}, no verificadas ${resumen.no_verificadas}, sin leer ${resumen.sin_leer} · veredictos ${JSON.stringify(ver)}`, '',
   '## Gemelos (la misma frase, dicha por un partido y por otro)', '']
   .concat(resumen.gemelos.length ? resumen.gemelos.map(g => `- **${g.a} / ${g.b}**: ${g.ok === true ? 'bien' : g.ok === false ? '**' + g.por + '**' : g.por} · ${cifraTxt(g.cifra_a)} frente a ${cifraTxt(g.cifra_b)}`) : ['- (no se pasaron los dos)'])

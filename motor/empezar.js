@@ -164,7 +164,8 @@
     o = o || {}; comienzo = comienzo || {};
     const rec = reconoce(comienzo, o), puerta = o.puerta === 'separar' || o.puerta === 'desgranar' ? o.puerta : rec.puerta;
     const modo = o.modo || (proyecto && proyecto.modo) || rec.modo;
-    const huella = S.huellaEntrada(comienzo), clave = huella + '|' + puerta + (modo === 'estudiar' ? '|estudiar' : '');
+    // la clave lleva el modelo: «Míralo a fondo» con Sonnet no recibe lo que contestó Haiku
+    const huella = S.huellaEntrada(comienzo), clave = huella + '|' + puerta + (modo === 'estudiar' ? '|estudiar' : '') + '|' + (o.modelo || MODELO);
     let sep = o.cache && o.cache.get ? await o.cache.get(clave) : null;
     const entradaBase = { texto: comienzo.texto || comienzo.url || '', url: comienzo.url, imagen: comienzo.imagen, de: comienzo.de, huella, tipo: rec.tipo, fechas: rec.fechas || undefined };
     if (sep) {
@@ -177,7 +178,8 @@
       sep = puerta === 'separar' ? await S.separar(entradaBase, oo) : await D.desgranar(entradaBase, oo);
       if (sep && sep.error) return Object.assign({ puerta, duda: rec.duda }, sep);
       // cada cifra que saldría confirmada, y el dato bueno, se comprueba en su fuente (contrato § 2.2); sin o.lee queda «por comprobar»
-      const V = VER(); if (V) sep.verificacion = await V.verificaSeparacion(sep, o);
+      // el intermediario deja 4 lecturas por operación; si separar ya leyó el enlace, quedan 3
+      const V = VER(); if (V) sep.verificacion = await V.verificaSeparacion(sep, comienzo.url && !comienzo.imagen && o.maxLecturas == null ? Object.assign({}, o, { maxLecturas: V.MAX_LECTURAS - 1 }) : o);
       sep.puerta = puerta; sep.entrada.tipo = puerta === 'separar' ? (TIPOS_SEPARAR.includes(rec.tipo) ? rec.tipo : TIPO_DE(sep.tipo)) : (TIPOS_DESGRANAR.includes(rec.tipo) ? rec.tipo : 'tema');
       if (o.cache && o.cache.put) await o.cache.put(clave, clona(sep));
     }

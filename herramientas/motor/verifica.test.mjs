@@ -49,5 +49,16 @@ await MEM.incorpora(mem, { entrada: { id: 'e1' }, grano: [Object.assign(H('h1', 
 ok(mem.hechos[0].estado === 'una fuente', 'en la memoria, un hecho con verificada false no está confirmado aunque su fuente sea oficial');
 await MEM.incorpora(mem, { entrada: { id: 'e2' }, grano: [Object.assign(H('h1', 'El euríbor de noviembre de 2026 se situó en el 3,314 %.', 3.314, ['https://elpais.com/e']), { verificada: true, verificada_en: 'https://elpais.com/e' })] });
 ok(mem.hechos.length === 1 && mem.hechos[0].verificada === true && mem.hechos[0].estado === 'confirmado', 'cuando llega otra vez y esta vez se ve en su fuente, pasa a verificada y confirmado');
+
+// ---------- lo que pide el intermediario (12 § 9): 4 lecturas por operación, 2 por cifra, el coste del modelo real ----------
+ok(VE.MAX_LECTURAS === 4, 'como mucho 4 lecturas por operación, como el intermediario');
+let porCifra = 0; const serieH = { afirmaciones: [], grano: [H('h1', 'El euríbor cerró noviembre de 2026 en el 3,314 %.', 3.314, ['https://www.bde.es/a', 'https://www.bde.es/b', 'https://www.bde.es/c'])] };
+serieH.grano[0].estado = 'confirmado'; await VE.verificaSeparacion(serieH, { lee: async () => { porCifra++; throw new Error('no'); } });
+ok(porCifra <= 2, `como mucho dos lecturas por cifra (${porCifra})`);
+ok(S.modeloReal(null, 'claude-haiku-5-5') === 'claude-haiku-4-5' && S.modeloReal({ modelo_bedrock: 'us.anthropic.claude-sonnet-4-6' }, 'claude-sonnet-5-5') === 'claude-sonnet-4-6' && S.usdDe({ usage: { input_tokens: 1e6, output_tokens: 0 } }, 'claude-haiku-5-5') === 1, 'el coste se calcula con el modelo que corre en Bedrock (Haiku 4.5: 1 USD el millón de entrada)');
+const E = require('../../motor/empezar.js'), claves = [];
+const cache = { get: async k => { claves.push(k); return null; }, put: async () => {} };
+for (const m of ['claude-haiku-5-5', 'claude-sonnet-5-5']) await E.empezar(null, { texto: 'El café' }, { cache, modelo: m, llama: async () => ({ content: [{ type: 'text', text: '<json>{"tipo":"tema","titulo":"El café","hechos":[],"dicho":[],"paja":[],"hilos":[],"piezas":[]}</json>' }], usage: {} }), maxArbitrajes: 0 });
+ok(claves.length === 2 && claves[0] !== claves[1] && /haiku/.test(claves[0]) && /sonnet/.test(claves[1]), 'la clave de caché de empezar lleva el modelo: Sonnet no recibe lo de Haiku');
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);

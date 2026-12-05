@@ -10,14 +10,14 @@
 //   verificaSeparacion(sep, o) → { leidas, comprobados: [{ id, verificada, en }] }   cambia sep.grano (es una copia de trabajo)
 //   verificaHechos(hechos, o, buenos?) → lo mismo, sobre una lista de hechos
 //   cifraEn(cifra, texto) → bool;  numerosTexto(texto) → [número]
-//   o: { lee, lecturas?: Map(url → texto|null), maxLecturas? (6 por llamada), hoy }
+//   o: { lee, lecturas?: Map(url → texto|null), maxLecturas? (4 por operación, como el intermediario), hoy }
 // Funciona en el navegador (window.andalsoMotor.verifica) y en Node (require).
 (function (raiz) {
   const nodo = typeof module !== 'undefined' && module.exports;
   const S = () => (nodo ? require('./separar.js') : raiz.andalsoMotor.separar);
   const SER = () => (nodo ? require('./series.js') : (raiz.andalsoMotor || {}).series);
   const lista = x => (Array.isArray(x) ? x : []);
-  const MAX_LECTURAS = 6;
+  const MAX_LECTURAS = 4; // el intermediario deja 4 lecturas por operación (12-INTERMEDIARIO § 9)
 
   // ---------- el texto de una página, sin entidades HTML ----------
   const ENT = { aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', ntilde: 'ñ', Ntilde: 'Ñ', uuml: 'ü', Uuml: 'Ü', nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', euro: '€', laquo: '«', raquo: '»', ordm: 'º', ordf: 'ª', deg: '°', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', iexcl: '¡', iquest: '¿', middot: '·', thinsp: ' ', ccedil: 'ç' };
@@ -83,7 +83,8 @@
     let urls = citadas.slice();
     // un indicador oficial se verifica en su organismo: las fuentes que cita de su web y su página oficial.
     // Un comparador que repite la cifra no la verifica (el 3,347 % de la primera vuelta solo lo daba uno, provisional).
-    if (serie) { urls = lista(h.fuentes).filter(f => f && f.url && deDominio(f.url, serie.dominios)).slice(0, 2).map(f => f.url); if (serie.lee && !urls.includes(serie.pagina)) urls.push(serie.pagina); }
+    if (serie) { urls = lista(h.fuentes).filter(f => f && f.url && deDominio(f.url, serie.dominios)).slice(0, serie.lee ? 1 : 2).map(f => f.url); if (serie.lee && !urls.includes(serie.pagina)) urls.push(serie.pagina); }
+    urls = urls.slice(0, 2); // como mucho dos lecturas por cifra
     let leidas = 0, en = '';
     for (const u of urls) {
       const t = await leeTexto(u, o);

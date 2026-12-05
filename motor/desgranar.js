@@ -152,7 +152,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const r = await o.llama(cuerpo);
     const sep = normaliza(S.sacarJSON(S.textoDe(r)), entrada, o);
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: '', titulo: '', medio: '', huella: entrada.huella || S.huellaEntrada({ texto: entrada.texto }) };
-    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: S.busquedasDe(r), modelo: (r && r.model) || cuerpo.model, usd: S.usdDe(r, cuerpo.model), cache: false };
+    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: S.busquedasDe(r), modelo: (r && r.model) || cuerpo.model, modelo_real: S.modeloReal(r, cuerpo.model), usd: S.usdDe(r, cuerpo.model), cache: false };
     return sep;
   }
 
