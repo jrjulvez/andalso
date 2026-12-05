@@ -165,7 +165,6 @@
         E.ideas.push(normIdea(c));
       }
       (d.ideas || d.piezas || d.elementos || d.nodos || []).forEach(e => E.ideas.push(normIdea(e)));
-      if (!E.ideas.some(i => i.centro)) { const c = (d.elementos || []).find(e => e.lado === 'centro'); if (c) c.centro = true; }
       (d.relaciones || d.rutas || d.rel || d.lazos || []).forEach(r => E.relaciones.push(normRel(r)));
       (d.hilos || d.opciones || []).forEach(h => E.hilos.push({ q: h.q || h.pregunta || h.texto || '', ideas: h.ideas || h.anade || h.elementos || [], relaciones: h.relaciones || h.rutas || [] }));
       if (!E.sub && d.entrada && d.centro) { const c = E.ideas.find(i => i.centro); const n = E.ideas.length - 1, est = c && c.estado; E.sub = (d.tipo === 'pregunta' ? (est === 'nosesabe' || est === 'discutido' ? 'Una pregunta abierta' : 'Una pregunta con respuesta') : (est === 'comprobado' ? 'Un hecho comprobado' : 'Un hecho, con matices')) + ` · ${n} ideas con su fuente`; }
@@ -823,12 +822,13 @@
       ficha.querySelector('.cierra').onclick = cierra;
       ficha.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { vuelaA(b.dataset.ir); abre(b.dataset.ir); });
       const ta = ficha.querySelector('textarea'); let tN = 0;
-      ta.oninput = () => { clearTimeout(tN); tN = setTimeout(() => { i.nota = ta.value.trim(); if (i.nota) S.est.notas[i.id] = i.nota; else delete S.est.notas[i.id]; const m = S.est.mias.find(x => x.id === i.id); if (m) m.nota = i.nota; pintaNodo(N); mide(N); despeja(); cambio(); }, 250); };
+      ta.oninput = () => { clearTimeout(tN); tN = setTimeout(() => { i.nota = ta.value.trim(); if (i.nota) S.est.notas[i.id] = i.nota; else delete S.est.notas[i.id]; const m = S.est.mias.find(x => x.id === i.id); if (m) m.nota = i.nota; pintaNodo(N); mide(N); despeja(); emite('nota', { id: i.id, texto: i.nota, idea: i }); cambio(); }, 250); };
       ficha.querySelector('[data-unir]').onclick = () => { S.uniendo = id; avisa('Unir', 'Toca la idea con la que quieres unirla', ''); };
       const q = ficha.querySelector('[data-quita]'); if (q) q.onclick = () => quitaMia(id);
       resalta();
       if (o && o.vuela) vuelaA(id);
-      if (op.onIdea) op.onIdea(i);
+      if (op.onIdea) try { op.onIdea(i); } catch (e) { }
+      emite('tocar', i);
     }
     function cierra() { ficha.classList.remove('on'); S.foco = null; S.uniendo = null; resalta(); }
     function vuelaA(id) {
@@ -845,7 +845,7 @@
         <h3>¿Por qué?</h3><input maxlength="90" placeholder="En pocas palabras" value="${esc(r.porque)}">
         <div class="acc"><button data-ok>Hecho</button><button class="gris" data-quita>Deshacer</button></div>`;
       ficha.classList.add('on');
-      const guarda = () => { const x = S.est.lazos.find(z => z.a === r.a && z.b === r.b); if (x) { x.tipo = r.tipo; x.porque = r.porque; } cambio(); };
+      const guarda = () => { const x = S.est.lazos.find(z => z.a === r.a && z.b === r.b); if (x) { x.tipo = r.tipo; x.porque = r.porque; } emite('relacion', { a: r.a, b: r.b, tipo: r.tipo, porque: r.porque }); cambio(); };
       ficha.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { r.tipo = b.dataset.t; ficha.querySelectorAll('[data-t]').forEach(z => z.classList.toggle('on', z === b)); guarda(); aplica(S.forma, { sinCamara: true }); });
       const inp = ficha.querySelector('input'); inp.oninput = () => { r.porque = inp.value.trim(); guarda(); };
       ficha.querySelector('[data-ok]').onclick = () => abre(r.a);
@@ -855,7 +855,7 @@
     function une(a, b) {
       if (a === b || E.relaciones.some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a))) { S.uniendo = null; return avisa('Unir', 'Esas dos ya están unidas', ''); }
       const r = { a, b, tipo: 'tuya', tipoTxt: 'tuya', porque: '', mia: true }; E.relaciones.push(r); S.est.lazos.push({ a, b, tipo: 'tuya', porque: '' });
-      S.uniendo = null; aplica(S.forma, { sinCamara: true, nacenLazo: true }); const l = S.lazos.get(a + '>' + b); if (l) dibuja(l); fichaLazo(r); cambio();
+      S.uniendo = null; aplica(S.forma, { sinCamara: true, nacenLazo: true }); const l = S.lazos.get(a + '>' + b); if (l) dibuja(l); fichaLazo(r); emite('unir', { a, b, tipo: r.tipo, porque: r.porque }); cambio();
     }
     function nuevaMia(wx, wy, sx, sy) {
       const caja = document.createElement('div'); caja.className = 'esq-nueva'; caja.style.left = sx + 'px'; caja.style.top = sy + 'px';
@@ -865,7 +865,7 @@
       const fin = ok => { if (hecho) return; hecho = true; const t = inp.value.trim(); caja.remove(); if (!ok || !t) return;
         const id = 'm-' + Date.now().toString(36), i = normIdea({ id, titulo: t, mia: true, papel: 'mia' }); E.ideas.push(i); S.est.mias.push({ id, titulo: t });
         (S.est.pos[S.forma] = S.est.pos[S.forma] || {})[id] = [Math.round(wx), Math.round(wy)];
-        colores(); const N = creaNodo(i); N.x = wx; N.y = wy; aplica(S.forma, { sinCamara: true, nacen: [id] }); cambio(); };
+        colores(); const N = creaNodo(i); N.x = wx; N.y = wy; aplica(S.forma, { sinCamara: true, nacen: [id] }); emite('nueva', { id, titulo: t }); cambio(); };
       inp.onkeydown = e => { if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); e.stopPropagation(); };
       inp.onblur = () => fin(true);
     }
@@ -875,7 +875,13 @@
       S.est.mias = S.est.mias.filter(m => m.id !== id); S.est.lazos = S.est.lazos.filter(r => r.a !== id && r.b !== id); Object.values(S.est.pos).forEach(p => delete p[id]);
       cierra(); aplica(S.forma, { sinCamara: true }); cambio();
     }
-    const cambio = () => { if (op.onCambio) try { op.onCambio(estado()); } catch (e) { } };
+    // eventos: op.onTocar, op.onMover… o visor.on('tocar', fn)
+    const oyentes = {};
+    function emite(n, x) {
+      const f = op['on' + n.charAt(0).toUpperCase() + n.slice(1)];
+      [f].concat(oyentes[n] || []).forEach(fn => { if (typeof fn === 'function') try { fn(x); } catch (e) { setTimeout(() => { throw e; }); } });
+    }
+    const cambio = () => emite('cambio', estado());
     const estado = () => JSON.parse(JSON.stringify(S.est));
 
     // ---------- avisos ----------
@@ -994,7 +1000,7 @@
       const g = gesto; gesto = null; const [x, y] = local(e);
       if (g.tipo === 'une') { trazo.setAttribute('d', ''); S.nodos.forEach(N => N.el.classList.remove('destino')); const o = nodoEn(e.clientX, e.clientY); if (o && o !== g.N) une(g.N.id, o.id); else if (!S.foco) g.N.el.classList.remove('foco'); return; }
       if (g.tipo === 'nodo') {
-        if (g.movido) { const N = g.N; (S.est.pos[S.forma] = S.est.pos[S.forma] || {})[N.id] = [Math.round(N.x + N.ox / S.cam.k), Math.round(N.y + N.oy / S.cam.k)]; N.x += N.ox / S.cam.k; N.y += N.oy / S.cam.k; N.ox = N.oy = N.tox = N.toy = 0; pinta(); despeja(); zoomBoton(); cambio(); return; }
+        if (g.movido) { const N = g.N; (S.est.pos[S.forma] = S.est.pos[S.forma] || {})[N.id] = [Math.round(N.x + N.ox / S.cam.k), Math.round(N.y + N.oy / S.cam.k)]; N.x += N.ox / S.cam.k; N.y += N.oy / S.cam.k; N.ox = N.oy = N.tox = N.toy = 0; pinta(); despeja(); zoomBoton(); emite('mover', { id: N.id, forma: S.forma, x: Math.round(N.x), y: Math.round(N.y) }); cambio(); return; }
         const id = g.N.id;
         if (S.prueba && S.prueba.sel && S.prueba.huecos.includes(id)) return comprueba(S.prueba.sel, id);
         if (S.uniendo && S.uniendo !== id) return une(S.uniendo, id);
@@ -1049,7 +1055,14 @@
       aplica(f, { nacen: nuevas.map(i => i.id) });
       return nuevas.map(i => i.id);
     }
-    function forma(f) { if (!formasDe(E).includes(f)) return false; cierra(); aplica(f); if (op.onForma) op.onForma(f); return true; }
+    function forma(f) { f = FORMA_DE[sinAc(f).replace(/[^a-z]/g, '')] || f; if (!formasDe(E).includes(f)) return false; if (f === S.forma) return true; cierra(); aplica(f); emite('forma', f); return true; }
+    // poner: ideas nuevas que nacen con animación. Acepta una lista de ideas, un hilo {q, ideas, relaciones},
+    // una opción de docs/contenido ({texto, anade, relaciones}) o la salida de motor/articular.js con previo ({ideas, relaciones}).
+    function poner(x, rels) {
+      if (!x) return [];
+      if (Array.isArray(x)) return anade({ ideas: x, relaciones: rels || [] });
+      return anade({ q: x.q || x.pregunta || x.texto || x.entrada || '', ideas: x.ideas || x.anade || x.elementos || x.piezas || [], relaciones: x.relaciones || x.rutas || rels || [] });
+    }
 
     aplica(op.forma && formasDe(E).includes(op.forma) ? op.forma : formaDe(E), { rapido: true });
     if (formasDe(E).includes('mapa')) cargaMundo(op.mundo);
@@ -1059,11 +1072,12 @@
       formas: () => formasDe(E),
       suya: () => formaDe(E),
       prueba: on => (on === false ? salPrueba() : prueba()),
-      anade, abre: id => abre(id, { vuela: true }), cierra, encuadra,
+      anade, poner, verComo: f => (f ? forma(f) : S.forma), on: (n, fn) => { (oyentes[n] = oyentes[n] || []).push(fn); return () => { oyentes[n] = oyentes[n].filter(g => g !== fn); }; },
+      abre: id => abre(id, { vuela: true }), cierra, encuadra,
       estado, esquema: () => E, hilos: () => E.hilos.slice(),
       destruye: () => { if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba'); }
     };
   }
 
-  raiz.Esquema = { LUGARES, crea, normaliza, formasDe: d => formasDe(d.ideas && d.centro ? d : normaliza(d)), formaDe: d => formaDe(d.ideas && d.centro ? d : normaliza(d)), FORMAS };
+  raiz.Esquema = { LUGARES, crea, montar: (el, esquema, op) => crea(el, esquema, op), normaliza, formasDe: d => formasDe(d.ideas && d.centro ? d : normaliza(d)), formaDe: d => formaDe(d.ideas && d.centro ? d : normaliza(d)), FORMAS };
 })(typeof window !== 'undefined' ? window : globalThis);

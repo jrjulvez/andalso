@@ -1081,6 +1081,9 @@ function pinta(){
     e.p.style.visibility=ocultaEje?'hidden':'';e.t.style.visibility=ocultaEje?'hidden':'';
     const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
     const cv=e.eje?0.06:0.16;let qx=mx-dy/L*L*cv,qy=my+dx/L*L*cv;
+    if(ancho()&&!e.eje&&c&&a.id!=='c'&&b.id!=='c'&&!c.el.classList.contains('enmapa')){const sc=st.vista==='ideas'?Math.max(.8,Math.min(1,k)):1;const hw=(c.lw||520)*sc/2+16,hh=(c.lh||220)*sc/2+16;
+      let cruza=false;for(let i=1;i<20;i++){const t=i/20,px=(1-t)*(1-t)*x1+2*t*(1-t)*qx+t*t*x2,py=(1-t)*(1-t)*y1+2*t*(1-t)*qy+t*t*y2;if(Math.abs(px-c.sx)<hw&&Math.abs(py-c.sy)<hh){cruza=true;break}}
+      if(cruza){const arriba=my<c.sy;const lim=arriba?c.sy-hh-24:c.sy+hh+24;qx=mx;qy=2*lim-(y1+y2)/2}}
     if(!ancho()&&!e.eje){qx=Math.min(x1,x2)-Math.min(Math.min(x1,x2)-10,Math.max(26,Math.abs(y2-y1)*.38))*1.6;qy=my}
     e.p.setAttribute('d',`M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
     e.p.setAttribute('stroke-width',e.eje?0.8:(e.tu?1.6:1.2));
