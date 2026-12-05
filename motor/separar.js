@@ -12,6 +12,7 @@
   const CLASES = ['hecho', 'cifra', 'valoración', 'promesa', 'predicción', 'relleno'];
   const COMPROBADOS = ['es así', 'a medias', 'no es así'];
   const SER = () => (typeof module !== 'undefined' && module.exports ? require('./series.js') : (raiz.andalsoMotor || {}).series);
+  const ENT = () => (typeof module !== 'undefined' && module.exports ? require('./entidades.js') : (raiz.andalsoMotor || {}).entidades);
   const seriesTexto = () => { const x = SER(); return x ? '\n' + x.instrucciones() : ''; };
   const fecha = d => (d ? new Date(d) : new Date()).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 
@@ -223,7 +224,9 @@ Sé breve en todo: la respuesta tiene que caber entera.
     });
     afirmaciones.forEach(a => { delete a.datos; });
     const al = j.also || {}, fAlso = fuentesOK(al.fuentes), dAlso = datosHecho(typeof al.hecho === 'string' && !al.enunciado ? Object.assign({}, al, { enunciado: al.hecho }) : (al.hecho && typeof al.hecho === 'object' ? al.hecho : al), o);
-    if (dAlso.enunciado && fAlso.length) hechos.push(Object.assign({ id: 'h' + (hechos.length + 1) }, dAlso, { fuentes: fAlso, de: [], corrige: '', also: true }));
+    // el also no puede ser de otra entidad que se llama parecido (11c: el Athletic no es el Atlético)
+    const EN = ENT(), ctxE = EN ? EN.contexto(original + ' ' + limpia(entrada.texto), '', o.hoy) : null, alsoOK = !ctxE || !ctxE.ents.length || EN.comprueba(dAlso, ctxE).ok;
+    if (dAlso.enunciado && fAlso.length && alsoOK) hechos.push(Object.assign({ id: 'h' + (hechos.length + 1) }, dAlso, { fuentes: fAlso, de: [], corrige: '', also: true }));
     hechos.forEach(h => { h.fuentes = tipaFuentes(h.fuentes, h.enunciado); h.estado = estadoHecho(h); });
     const e = j.estado || {};
     return {
@@ -248,7 +251,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
     let leido = null;
     if (url && !entrada.imagen && o.lee) { try { leido = await o.lee(url); if (leido && !leido.url) leido.url = url; } catch (e) { leido = null; } }
     const largo = ((leido && leido.texto) || entrada.texto || '').length > 900;
-    const cuerpo = { model: o.modelo || MODELO, max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: FIABLES() })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
+    const ents = ENT() ? ENT().instrucciones([entrada.texto, leido && leido.titulo].filter(Boolean).join('. ')) : '';
+    const cuerpo = { model: o.modelo || MODELO, max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat(ents ? [{ type: 'text', text: ents }] : [], [{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: FIABLES() })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
     const r = await o.llama(cuerpo);
     const base = leido && (leido.texto || leido.titulo) ? [leido.titulo, leido.desc && !String(leido.texto || '').includes(String(leido.desc).slice(0, 60)) ? leido.desc : '', leido.texto].map(limpia).filter(Boolean).join('\n') : null;
     const sep = normaliza(sacarJSON(textoDe(r)), entrada, base, o);

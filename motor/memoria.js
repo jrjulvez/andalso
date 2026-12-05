@@ -9,7 +9,7 @@
   // el estado sale de las fuentes; una cifra que no se ve en su fuente (verificada === false) no deja «confirmado» (contrato § 2.2)
   const estadoDe = h => h.estado === 'superado' || h.estado === 'en disputa' ? h.estado : S.estadoHecho(h);
   // los campos del grano que pasan al hecho (contrato § 5): sin ellos, la memoria se comporta como antes
-  const CAMPOS = ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'pendiente', 'serie', 'huella', 'piezas', 'origen', 'comprobado'];
+  const CAMPOS = ['corto', 'cifra', 'fecha', 'lugar', 'cambia', 'vence', 'pendiente', 'serie', 'huella', 'piezas', 'origen', 'comprobado', 'fija', 'provisional'];
   // la comprobación de la cifra se junta aparte: lo visto en una fuente (true) manda sobre lo no visto (false), y esto sobre lo no leído (null)
   const PESO = v => (v === true ? 3 : v === false ? 2 : v === null ? 1 : 0);
   const verifica = (h, de) => { if (PESO(de.verificada) > PESO(h.verificada)) { h.verificada = de.verificada; if (de.verificada_en) h.verificada_en = de.verificada_en; } };

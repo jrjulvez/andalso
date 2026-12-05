@@ -26,7 +26,9 @@ const base = () => {
   p.n = 5; return p;
 };
 let llamadas = 0;
-const llamaCon = j => async cuerpo => { llamadas++; if (cuerpo.tools) { llama.busca = (llama.busca || 0) + 1; llama.ultimo = cuerpo; return respuesta(j); } return respuesta({ relacion: 'distintos' }); };
+// la consulta fija de una serie (motor/fijas.js, 11c) no es la búsqueda de investigar: aquí contesta sin dato y no cuenta como búsqueda
+const FJ = require('../../motor/fijas.js');
+const llamaCon = j => async cuerpo => { llamadas++; if (cuerpo.system === FJ.SISTEMA) return respuesta({ valor: null }); if (cuerpo.tools) { llama.busca = (llama.busca || 0) + 1; llama.ultimo = cuerpo; return respuesta(j); } return respuesta({ relacion: 'distintos' }); };
 const llama = {};
 
 // ---------- el atajo: si el proyecto ya lo sabe, no llama ----------

@@ -58,7 +58,8 @@ function nota(s) {
   if (a.some(x => x.tipo === 'fuera')) return 'fuera del plan';
   return '';
 }
-const sig = t => `<span class="al-sig ${t === 'problema' ? '' : t === 'sin comprobar' ? 'gris' : 'aviso'}" aria-hidden="true"></span>`;
+// (clases con prefijo: la app tiene sus propias .aviso, .tuyo y .m, y se cruzarían)
+const sig = t => `<span class="al-sig${t === 'problema' ? '' : t === 'sin comprobar' ? ' al-sig-gris' : ' al-sig-aviso'}" aria-hidden="true"></span>`;
 
 class Lamina {
   constructor(cont, forma, datos, cb) {
@@ -164,7 +165,7 @@ class Lamina {
   }
   deshacer() {
     const u = this.pila.pop(); if (!u) return;
-    this.hacer(u.ops, 'Deshecho' + (u.dice ? ': ' + u.dice.charAt(0).toLowerCase() + u.dice.slice(1) : ''), true);
+    this.hacer(u.ops, 'Deshecho' + (u.dice ? ': ' + u.dice : ''), true);
   }
 
   /* ---------- pintar ---------- */
@@ -234,9 +235,15 @@ class Lamina {
     const items = [];
     C.problemas.forEach(x => items.push(Object.assign({ cl: 'problema' }, x)));
     C.avisos.forEach(x => { const k = x.tipo + '|' + x.texto; if (vistos.has(k)) return; vistos.add(k); items.push(Object.assign({ cl: x.tipo === 'sin comprobar' ? 'sin comprobar' : 'aviso' }, x)); });
+    // muchas cosas sin comprobar no deben tapar lo que no cuadra: de cuatro en adelante van juntas, al final
+    const sc = items.filter(x => x.cl === 'sin comprobar');
+    if (sc.length > 3) {
+      const nom = sc.map(x => { const st = this.sitio(x.sitio); return st ? st.nombre : ''; }).filter(Boolean);
+      items.splice(0, items.length, ...items.filter(x => x.cl !== 'sin comprobar'), { cl: 'sin comprobar', sitio: sc[0].sitio, texto: `${sc.length} cosas que no están en tus hechos: ${nom.slice(0, 3).map(x => '«' + x + '»').join(', ')} y ${nom.length - 3} más. Compruébalas o márcalas como tuyas.`, donde: '' });
+    }
     const n = items.length;
     return `<section class="al-guarda" aria-label="Lo que dice la guarda">
-      <h3>Lo que no cuadra <span>${C.problemas.length ? C.problemas.length + ' · ' : ''}${n - C.problemas.length} ${n - C.problemas.length === 1 ? 'aviso' : 'avisos'}</span></h3>
+      <h3>Lo que no cuadra <span>${C.problemas.length ? C.problemas.length + ' · ' : ''}${vistos.size} ${vistos.size === 1 ? 'aviso' : 'avisos'}</span></h3>
       ${n ? `<ul>${items.map(x => `<li><button type="button" data-foco="${esc(x.sitio)}">${sig(x.cl)}<span class="t">${esc(x.texto)}</span><span class="d">${esc(x.cl === 'problema' ? 'no cuadra' : x.cl)}${x.donde ? ' · ' + esc(x.donde) : ''}</span></button></li>`).join('')}</ul>`
         : '<p class="vacia">Nada que no cuadre con tus hechos.</p>'}
       <p class="pie">${sig('problema')} no cuadra · ${sig('aviso')} aviso · ${sig('sin comprobar')} sin comprobar · lo tuyo, en verde, no se comprueba</p>
@@ -249,7 +256,7 @@ class Lamina {
     const mano = this.mano && this.mano.pieza;
     return `<section class="al-bandeja" data-quita="1" aria-label="Piezas">
       <h3>Piezas <span>${bs.length ? `${bs.length} · arrástralas o tócalas` : 'suelta aquí para quitar'}</span></h3>
-      ${bs.length ? `<ul>${bs.map(b => `<li><button type="button" class="al-z${mano === b.id ? ' mano' : ''}${b.puesta ? ' puesta' : ''}" data-z="${esc(b.id)}" aria-pressed="${mano === b.id}"><span class="n">${esc(b.nombre)}</span><span class="m">${esc(tipo[b.tipo] || b.tipo || '')} · ${b.hechos} ${b.hechos === 1 ? 'hecho' : 'hechos'}${b.puesta ? ` · puesta ${b.puesta === 1 ? 'una vez' : b.puesta + ' veces'}` : ''}${b.origen === 'tuyo' ? ' · tuya' : ''}</span></button></li>`).join('')}</ul>`
+      ${bs.length ? `<ul>${bs.map(b => `<li><button type="button" class="al-z${mano === b.id ? ' mano' : ''}${b.puesta ? ' puesta' : ''}" data-z="${esc(b.id)}" aria-pressed="${mano === b.id}"><span class="al-zn">${esc(b.nombre)}</span><span class="al-zm">${esc(tipo[b.tipo] || b.tipo || '')} · ${b.hechos} ${b.hechos === 1 ? 'hecho' : 'hechos'}${b.puesta ? ` · puesta ${b.puesta === 1 ? 'una vez' : b.puesta + ' veces'}` : ''}${b.origen === 'tuyo' ? ' · tuya' : ''}</span></button></li>`).join('')}</ul>`
         : `<p class="vacia">${f === 'campo' ? 'Ningún jugador del proyecto queda fuera del campo. Escribe otro nombre: quedará sin comprobar hasta que lo compruebes.' : 'No quedan piezas del proyecto. Escribe lo tuyo.'}</p>`}
       <form class="al-escribe" autocomplete="off">
         <input type="text" name="t" maxlength="60" placeholder="${f === 'campo' ? 'Escribe un nombre…' : 'Escribe lo tuyo…'}" aria-label="Escribe una pieza">
@@ -344,7 +351,23 @@ class Lamina {
   }
 
   /* ---------- la ficha ---------- */
-  abreFicha(f) { this.ficha = f; this.pintaFicha(); }
+  abreFicha(f) { this.ficha = f; if (!this.mano) this.pista(''); this.pintaFicha(); }
+  /* la ficha va fija a la ventana; si la página tiene una barra fija arriba (la de la app), empieza debajo de ella.
+     Se puede fijar a mano con la variable CSS --al-ficha-arriba */
+  arriba() {
+    try {
+      if (getComputedStyle(this.el).getPropertyValue('--al-ficha-arriba').trim()) return null;
+      const W = raiz.innerWidth || 0;
+      for (const x of [W - 8, W / 2]) for (let e of doc.elementsFromPoint(x, 2)) {
+        if (this.el.contains(e)) continue;
+        for (; e && e !== doc.body && e !== doc.documentElement; e = e.parentElement) {
+          const p = getComputedStyle(e).position;
+          if (p === 'fixed' || p === 'sticky') { const b = e.getBoundingClientRect().bottom; return b > 0 && b < 200 ? b : null; }
+        }
+      }
+    } catch (err) { }
+    return null;
+  } // la ficha tapa la pista en el móvil: la pista se va
   cierraFicha() { this.ficha = null; if (this.fichaEl) { this.fichaEl.classList.remove('abierta'); this.fichaEl.innerHTML = ''; } }
   pintaFicha() {
     const F = this.fichaEl, f = this.ficha; if (!F || !f) return;
@@ -381,6 +404,7 @@ class Lamina {
     }
     F.innerHTML = h;
     F.classList.toggle('e-tuyo', !!(s && s.estado === 'tuyo'));
+    const ar = this.arriba(); F.style.top = ar && !this.movil() ? ar + 'px' : '';
     F.classList.add('abierta');
   }
 

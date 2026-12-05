@@ -30,7 +30,9 @@ const sinIA = await E.empezar(null, { texto: 'El café' }, {});
 ok(sinIA.error === 'sin IA' && sinIA.puerta === 'desgranar', 'sin o.llama: { error: "sin IA" }, y la puerta ya se sabe');
 const memo = new Map(), cache = { get: k => memo.get(k), put: (k, v) => { memo.set(k, v); } };
 const W = RECORRIDOS.find(r => r.id === 'whatsapp');
-let llamadas = 0; const llama = async () => { llamadas++; return respuesta(W.ia); };
+// la consulta fija de la serie (motor/fijas.js, 11c) es otra llamada: aquí solo se cuentan las de separar y desgranar
+const FJ = require('../../motor/fijas.js');
+let llamadas = 0; const llama = async c => { if (c.system !== FJ.SISTEMA) llamadas++; return respuesta(W.ia); };
 const r1 = await E.empezar(null, W.comienzo, { hoy: HOY, llama, cache, lee });
 ok(r1.puerta === 'separar' && r1.proyecto.nucleo === 2 && r1.proyecto.hechos.length === 3 && r1.entrada.afirmaciones.length === 4, 'empezar sin proyecto: una galerada (proyecto sin guardar) con su entrada completa');
 ok(r1.entrada.afirmaciones[0].hecho === 'H1' && r1.proyecto.hechos[0].comprobado && r1.proyecto.hechos[0].origen === 'separar', 'cada afirmación apunta a su hecho; el hecho dice cuándo se comprobó y de dónde salió');

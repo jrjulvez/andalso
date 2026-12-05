@@ -55,7 +55,7 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
     };
     const sinScroll = async () => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     const cap = async nombre => { if (process.env.SIN_CAPTURAS) return; const e = await p.$('#lamina'); await e.screenshot({ path: path.join(CAP, `${pre}-${nombre}.png`) }); };
-    const capVista = async nombre => { if (process.env.SIN_CAPTURAS) return; await p.screenshot({ path: path.join(CAP, `${pre}-${nombre}.png`) }); };
+    const capVista = async nombre => { if (process.env.SIN_CAPTURAS) return; await p.waitForTimeout(350); await p.screenshot({ path: path.join(CAP, `${pre}-${nombre}.png`) }); };
 
     // ---------------- el campo ----------------
     await abre('campo');

@@ -9,6 +9,7 @@
 (function (raiz) {
   const S = typeof module !== 'undefined' && module.exports ? require('./separar.js') : raiz.andalsoMotor.separar;
   const { limpia, sinAcentos } = S;
+  const ENT = () => (typeof module !== 'undefined' && module.exports ? require('./entidades.js') : (raiz.andalsoMotor || {}).entidades);
   const FORMAS = ['apuntes', 'sala', 'campo', 'dias', 'mapa', 'noticia'];
   const TIPOS_PIEZA = ['persona publica', 'lugar', 'obra', 'evento', 'concepto', 'organismo', 'equipo'];
   const RECIENTE = 120; // días: lo que cambia necesita una fuente así de reciente
@@ -109,8 +110,15 @@ Sé breve en todo: la respuesta tiene que caber entera.
       const suyo = sujetos([h.enunciado, h.corto, h.lugar && h.lugar.nombre].concat(h.piezas || []).join(' '));
       if (asunto.size && ![...suyo].some(w => asunto.has(w))) { descartados.push({ enunciado: h.enunciado, por: 'fuera del asunto: no comparte sujeto con lo que llegó' }); grano.splice(i, 1); }
     }
+    // otra entidad que se llama parecido (11c): el Athletic no es el Atlético; y un partido tiene que ser ESTE partido
+    const EN = ENT(), ctx = EN ? EN.contexto(original, tipo, o.hoy) : null;
+    if (ctx && ctx.ents.length) for (let i = grano.length - 1; i >= 0; i--) {
+      const h = grano[i]; if (lista(h.de).length) continue;
+      const r = EN.comprueba(h, ctx); if (!r.ok) { descartados.push({ enunciado: h.enunciado, por: 'otra entidad: ' + r.por }); grano.splice(i, 1); }
+    }
     const al = j.also && typeof j.also === 'object' ? hechoDe(j.also.hecho && typeof j.also.hecho === 'object' ? Object.assign({}, j.also.hecho, { fuentes: j.also.fuentes || j.also.hecho.fuentes }) : j.also.enunciado ? j.also : { enunciado: j.also.hecho, fuentes: j.also.fuentes }, o) : null;
-    if (al && al.enunciado && al.fuentes.length && !(al.cambia && !reciente(al, o.hoy))) grano.push(Object.assign(al, { de: [], corrige: '', also: true }));
+    const alOK = al && al.enunciado && al.fuentes.length && !(al.cambia && !reciente(al, o.hoy)) && (!ctx || !ctx.ents.length || EN.comprueba(al, ctx).ok);
+    if (alOK) grano.push(Object.assign(al, { de: [], corrige: '', also: true }));
     grano.forEach((h, i) => { h.id = 'h' + (i + 1); h.estado = S.estadoFuentes(h.fuentes, h.enunciado); });
     // las piezas: nunca con datos propios; lo que se sabe de ellas son sus hechos
     const vistas = new Set();
@@ -118,7 +126,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
       const nombre = limpia(x && x.nombre); if (!nombre || vistas.has(sinAcentos(nombre))) return null; vistas.add(sinAcentos(nombre));
       const l = x.lugar, lat = l && S.numero(l.lat), lon = l && S.numero(l.lon);
       return { nombre, corto: limpia(x.corto) || nombre, tipo: TIPOS_PIEZA.includes(sinAcentos(x.tipo)) ? sinAcentos(x.tipo) : 'concepto', lugar: l && lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { nombre: limpia(l.nombre) || nombre, lat, lon } : null, ahora: null, horario: null, origen: 'motor' };
-    }).filter(Boolean).slice(0, 16);
+    }).filter(Boolean).filter(z => !ctx || !ctx.ents.length || EN.comprueba({ enunciado: z.nombre, lugar: z.lugar }, ctx).ok).slice(0, 16);
     // las piezas que nombran los hechos y no estaban en la lista, también
     grano.forEach(h => h.piezas.forEach(n => { if (!vistas.has(sinAcentos(n))) { vistas.add(sinAcentos(n)); piezas.push({ nombre: n, corto: n, tipo: 'concepto', lugar: null, ahora: null, horario: null, origen: 'motor' }); } }));
     const dicho = (Array.isArray(j.voces) ? j.voces : []).filter(v => v && limpia(v.quien) && limpia(v.dice)).slice(0, 6).map((v, i) => {
@@ -132,7 +140,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     return {
       tipo, original, titulo, de_que_va: limpia(j.de_que_va), estado: null, lectura: '',
       afirmaciones: [], premisa, grano, dicho, paja,
-      also: al && al.enunciado && al.fuentes.length ? { hecho: al.enunciado, fuentes: al.fuentes } : null,
+      also: alOK ? { hecho: al.enunciado, fuentes: al.fuentes } : null,
       hilos: (Array.isArray(j.hilos) ? j.hilos : []).map(limpia).filter(q => q && q.length <= 120).slice(0, 5),
       apunta: S.apuntaDe ? S.apuntaDe(j.apunta) : '',
       piezas, obra: obraEmpezada(forma, j.obra || {}, forma === 'apuntes' || forma === 'sala' ? ep : [], entrada, titulo, o), descartados
@@ -148,7 +156,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
     const ep = epigrafesDe(entrada.texto);
     const de = entrada.de ? `\nLe llega por: ${limpia(entrada.de)}.` : '';
     const fechas = entrada.fechas && entrada.fechas.desde ? `\nFechas del plan: del ${entrada.fechas.desde} al ${entrada.fechas.hasta}.` : '';
-    const cuerpo = { model: o.modelo || S.MODELO, max_tokens: o.maxTokens || 5000, system: SISTEMA(o.hoy, estudio), messages: [{ role: 'user', content: [{ type: 'text', text: 'La semilla, tal como la ha escrito la persona:\n«' + entrada.texto + '»' + de + fechas + (ep.length ? '\nSus epígrafes: ' + ep.join(' · ') : '') }, { type: 'text', text: PIDE(tipo, estudio, forma, ep) }] }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: S.FIABLES() })] };
+    const ents = ENT() ? ENT().instrucciones(entrada.texto, tipo) : '';
+    const cuerpo = { model: o.modelo || S.MODELO, max_tokens: o.maxTokens || 5000, system: SISTEMA(o.hoy, estudio), messages: [{ role: 'user', content: [{ type: 'text', text: 'La semilla, tal como la ha escrito la persona:\n«' + entrada.texto + '»' + de + fechas + (ep.length ? '\nSus epígrafes: ' + ep.join(' · ') : '') + (ents ? '\n' + ents : '') }, { type: 'text', text: PIDE(tipo, estudio, forma, ep) }] }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: S.FIABLES() })] };
     const r = await o.llama(cuerpo);
     const sep = normaliza(S.sacarJSON(S.textoDe(r)), entrada, o);
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: '', titulo: '', medio: '', huella: entrada.huella || S.huellaEntrada({ texto: entrada.texto }) };

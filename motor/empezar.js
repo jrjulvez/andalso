@@ -16,6 +16,8 @@
   const op = () => (nodo ? require('./opciones.js') : (raiz.andalsoMotor || {}).opciones); // se carga al usarla: así el orden de los <script> da igual
   const VER = () => (nodo ? require('./verifica.js') : (raiz.andalsoMotor || {}).verifica);
   const SER = () => (nodo ? require('./series.js') : (raiz.andalsoMotor || {}).series);
+  const FIJ = () => (nodo ? require('./fijas.js') : (raiz.andalsoMotor || {}).fijas);
+  const ENT = () => (nodo ? require('./entidades.js') : (raiz.andalsoMotor || {}).entidades);
   const { limpia, sinAcentos } = S;
   const lista = x => (Array.isArray(x) ? x : []);
   const clona = x => JSON.parse(JSON.stringify(x));
@@ -177,9 +179,15 @@
       const oo = Object.assign({}, o, { modelo: o.modelo || MODELO, busquedas: o.busquedas || BUSQUEDAS, modo });
       sep = puerta === 'separar' ? await S.separar(entradaBase, oo) : await D.desgranar(entradaBase, oo);
       if (sep && sep.error) return Object.assign({ puerta, duda: rec.duda }, sep);
+      // el intermediario deja 4 lecturas por operación; si separar ya leyó el enlace, quedan 3. La consulta fija y la verificación las comparten
+      const V = VER(), ov = Object.assign({}, o, V && comienzo.url && !comienzo.imagen && o.maxLecturas == null ? { maxLecturas: V.MAX_LECTURAS - 1 } : {});
+      const texto = limpia(comienzo.texto) || limpia(sep.original);
+      // las cifras de una serie oficial salen de su consulta fija, la misma para todos ese día (11c): la neutralidad de los gemelos
+      const F = FIJ(); if (F) { await F.fija(sep, texto, ov); if (sep.fijas_coste && sep.coste) { sep.coste.llamadas += sep.fijas_coste.llamadas; sep.coste.usd = Math.round((sep.coste.usd + sep.fijas_coste.usd) * 1e4) / 1e4; } }
       // cada cifra que saldría confirmada, y el dato bueno, se comprueba en su fuente (contrato § 2.2); sin o.lee queda «por comprobar»
-      // el intermediario deja 4 lecturas por operación; si separar ya leyó el enlace, quedan 3
-      const V = VER(); if (V) sep.verificacion = await V.verificaSeparacion(sep, comienzo.url && !comienzo.imagen && o.maxLecturas == null ? Object.assign({}, o, { maxLecturas: V.MAX_LECTURAS - 1 }) : o);
+      if (V) sep.verificacion = await V.verificaSeparacion(sep, ov);
+      // lo deportivo que cambia (resultados, plantillas, horarios) con una sola fuente y sin verificar no puede ser el dato bueno (11c)
+      await provisionales(sep, texto, rec.tipo, ov);
       sep.puerta = puerta; sep.entrada.tipo = puerta === 'separar' ? (TIPOS_SEPARAR.includes(rec.tipo) ? rec.tipo : TIPO_DE(sep.tipo)) : (TIPOS_DESGRANAR.includes(rec.tipo) ? rec.tipo : 'tema');
       if (o.cache && o.cache.put) await o.cache.put(clave, clona(sep));
     }
@@ -193,12 +201,24 @@
     return { proyecto: r.proyecto, puerta, duda: rec.duda, tipo: entrada.tipo, entrada, informe: r.informe, opciones, coste: sep.coste };
   }
 
+  // ---------- lo provisional: lo deportivo que cambia, con una sola fuente y sin verificar ----------
+  // Se intenta leer en su fuente (con las lecturas que queden); si no se ve, queda «provisional»: en la nota, por comprobar; y, si es el dato
+  // bueno o un dato del partido, sin día de pendiente (no salen opciones como «Se juega el partido, el 6 de diciembre» de una sola fuente).
+  async function provisionales(sep, texto, tipo, o) {
+    const EN = ENT(), V = VER(); if (!EN || !sep || !Array.isArray(sep.grano)) return;
+    const ctx = EN.contexto(texto, tipo, o.hoy); if (!ctx.deporte) return;
+    const dudosos = sep.grano.filter(h => EN.provisional(h, ctx));
+    if (dudosos.length && V) await V.verificaHechos(dudosos, o, new Set(dudosos.map(h => h.id)));
+    // sin día de pendiente si es el dato bueno (lo que corrige una afirmación) o si se presenta como dato del partido
+    sep.grano.forEach(h => { if (!EN.provisional(h, ctx)) return void delete h.provisional; h.provisional = true; if (ctx.partido || lista(h.de).length || h.corrige) { h.vence = ''; h.pendiente = ''; } });
+  }
+
   // ---------- la nota del corrector: sale del estado de los hechos, nunca por su cuenta ----------
   const ESTADO_FRASE = { confirmado: 'está confirmado', 'una fuente': 'lo da una sola fuente', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado un dato más nuevo' };
   // nunca «confirmado» sin haber visto la cifra en su fuente (verificada: true): si no, está por comprobar
-  const fraseDe = h => h.verificada === false ? 'está por comprobar: no aparece en sus fuentes' : h.estado === 'confirmado' && h.verificada !== true ? 'está por comprobar' : (ESTADO_FRASE[h.estado] || 'está por comprobar');
+  const fraseDe = h => h.verificada === false ? 'está por comprobar: no aparece en sus fuentes' : h.provisional && h.estado !== 'confirmado' && h.verificada !== true ? 'está por comprobar: cambia a menudo y no hay dos fuentes' : h.estado === 'confirmado' && h.verificada !== true ? 'está por comprobar' : (ESTADO_FRASE[h.estado] || 'está por comprobar');
   // el dato de una serie oficial dice su periodo y su organismo: «3,314 % (noviembre de 2026, Banco de España)»
-  const conSerie = (h, dato) => { const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (!s || !dato) return dato; const per = x.periodoDe(s, h.fecha); return `${dato} (${[per, s.organismo].filter(Boolean).join(', ')})`; };
+  const conSerie = (h, dato, papel) => { const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (!s || !dato) return dato; const per = x.periodoDe(s, h.fecha); return `${dato} (${[per, papel, s.organismo].filter(Boolean).join(', ')})`; };
   const numES = n => String(n).replace('.', ',');
   const cifraES = c => c ? numES(c.valor) + (c.hasta != null ? '–' + numES(c.hasta) : '') + (c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : '') : '';
   const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][n] || n} ${varios}`;
@@ -221,12 +241,24 @@
     texto = texto.charAt(0).toUpperCase() + texto.slice(1);
     // el dato bueno: el hecho de cada corrección, con SU estado
     const hechos = [];
+    // los datos de una serie con consulta fija que trajo esta entrada: el último publicado y el del periodo que cita la frase (11c)
+    const deEsta = h => h.fija && h.estado !== 'superado' && lista(h.vistas).some(v => v.entrada === e.id);
+    const fijos = lista(proyecto && proyecto.hechos).filter(deEsta);
+    const conCitado = h => h.fija === 'ultimo' && fijos.some(x => x.fija === 'citado' && x.serie === h.serie);
     noEs.concat(aMedias).forEach(a => {
       const h = lista(proyecto.hechos).find(x => x.id === a.hecho); if (!h || hechos.some(x => x.id === h.id)) return;
       hechos.push({ id: h.id, estado: h.estado });
       hechos[hechos.length - 1].verificada = h.verificada === undefined ? null : h.verificada;
-      const dato = h.cifra ? conSerie(h, cifraES(h.cifra)) : (h.corto || '');
+      const dato = h.cifra ? conSerie(h, cifraES(h.cifra), conCitado(h) ? 'el último publicado' : '') : (h.corto || '');
       texto += ` ${hechos.length > 1 ? 'Y el' : 'El'} dato bueno${dato ? ', ' + dato + ',' : ''} ${fraseDe(h)}.`;
+    });
+    // y, de la misma serie que un dato bueno, el otro periodo: cuál es cuál
+    const series = new Set(hechos.map(x => (lista(proyecto.hechos).find(h => h.id === x.id) || {}).serie).filter(Boolean));
+    const x = SER();
+    fijos.filter(h => series.has(h.serie) && !hechos.some(y => y.id === h.id) && h.cifra).sort((a, b) => (a.fija === 'ultimo' ? -1 : 1) - (b.fija === 'ultimo' ? -1 : 1)).forEach(h => {
+      const s = x && x.POR_ID.get(h.serie), per = s ? x.periodoDe(s, h.fecha) : h.fecha, org = s ? s.organismo : '';
+      hechos.push({ id: h.id, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada });
+      texto += h.fija === 'ultimo' ? ` El último publicado, ${cifraES(h.cifra)} (${[per, org].filter(Boolean).join(', ')}), ${fraseDe(h)}.` : ` El ${/trimestre/.test(per) ? 'del' : 'de'} ${per}, ${cifraES(h.cifra)}${org ? ' (' + org + ')' : ''}, ${fraseDe(h)}.`;
     });
     return { texto: texto.trim(), hechos };
   }

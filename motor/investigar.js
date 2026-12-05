@@ -99,9 +99,19 @@ Responde SOLO con JSON válido entre <json> y </json>.`; };
       if (d.cambia && !reciente(Object.assign({}, d, { fuentes }))) return descartados.push({ enunciado: d.enunciado, por: 'es de lo que cambia y no trae fuente reciente' });
       grano.push(Object.assign(d, { id: 'n' + (i + 1), fuentes, piezas: lista(x.piezas).map(limpia).filter(Boolean), de: [], corrige: '', also: false, origen: 'investigar', comprobado: new Date().toISOString(), estado: S.estadoFuentes(fuentes, d.enunciado) }));
     });
+    // otra entidad que se llama parecido (11c): el contexto es el proyecto (su título y lo que entró)
+    const EN = nodo ? require('./entidades.js') : M().entidades;
+    const ctx = EN ? EN.contexto([p.titulo].concat(lista(p.entradas).map(e => e.original || e.texto || '')).join('. '), '', hoy) : null;
+    if (ctx && ctx.ents.length) for (let i = grano.length - 1; i >= 0; i--) { const x = EN.comprueba(grano[i], ctx); if (!x.ok) { descartados.push({ enunciado: grano[i].enunciado, por: 'otra entidad: ' + x.por }); grano.splice(i, 1); } }
+    // las cifras de una serie oficial salen de su consulta fija, la misma para todos ese día (11c); las lecturas se comparten con la verificación
+    const oo = Object.assign({}, o, { llama: c => llama(c) });
+    const FJ = nodo ? require('./fijas.js') : M().fijas;
+    if (FJ && grano.length) { const sx = { grano, afirmaciones: [] }; await FJ.fija(sx, pregunta, oo); }
     // cada cifra nueva que saldría confirmada se comprueba en su fuente (contrato § 2.2), con la serie oficial si la tiene
     const VER = nodo ? require('./verifica.js') : M().verifica;
-    if (VER && grano.length) await VER.verificaHechos(grano, o);
+    if (VER && grano.length) await VER.verificaHechos(grano, oo);
+    // lo deportivo que cambia con una sola fuente y sin verificar no puede ser el dato bueno
+    if (ctx && ctx.deporte) grano.forEach(h => { if (EN.provisional(h, ctx)) { h.provisional = true; if (ctx.partido) { h.vence = ''; h.pendiente = ''; } } });
     const sep = { tipo: 'investigar', puerta: 'investigar', original: pregunta, afirmaciones: [], grano, dicho: lista(j.voces).filter(v => v && limpia(v.quien) && limpia(v.dice)).slice(0, 4).map(v => ({ texto: limpia(v.dice), quien: limpia(v.quien), fuente: (v.fuente && S.fuentesOK([v.fuente])[0]) || null })), paja: [], hilos: lista(j.hilos).map(limpia).filter(q => q && q.length <= 120).slice(0, 3), piezas: [], entrada: { id: '' } };
     fijaHilo(null);
     const inc = await X.incorporaEnProyecto(p, sep, { llama, hilo: hilo.id, desde, origen: 'investigar' });
