@@ -75,10 +75,13 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | **Terminado** |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | **En curso** (principal, desde las 12:45 UTC) |
-| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **En curso** (principal, desde las 12:45 UTC). Primer borrador de un agente `general-purpose`; la principal lo revisa |
-| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente. Ya hecho por la secundaria, con pruebas: `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
+| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | `05-sintesis.md` | **Terminado y revisado** (principal, 13:30 UTC; commit 1aa3912): datos comprobados con búsqueda a 05-12. Falta integrar el 07 cuando acabe |
+| 3 | El motor con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, `relacionar.propone` y `entre`, `componer.redacta`, cambios en `separar` y `memoria`, y el banco con IA real | `general-purpose` | `motor/`, pruebas, `docs/banco/` y `11-MOTOR.md` | `11-motor.md` | **En curso** (principal, desde las 13:45 UTC). Antes, la secundaria hizo `motor/vistas.js`, `motor/componer.js` (`comprueba`) y `motor/relacionar.js` (`tuya`, `quita`) |
+| 3 | El motor en el intermediario: la ruta `/empezar` y las demás operaciones para las cuentas, la caché por huella y los cupos por operación | `tecnologia` | `proxy/worker.js` y sus pruebas locales | `12-intermediario.md`, por escribir cuando el 11 tenga `empezar.js` | Pendiente (principal) |
+| 3 | Los seis recorridos con IA real: los datos de la demostración | `general-purpose` | `app/datos/recorridos/` | `13-recorridos.md`, por escribir cuando acabe el 11 | Pendiente (principal) |
 | 3 | Arreglos urgentes del intermediario, sin gastar (de la auditoría, `02-DONDE-ESTAMOS.md`, acción 1) | `tecnologia` | `proxy/worker.js` y la mesa | Por escribir | **En curso (cuenta secundaria, desde las 10:15):** puntos #2, #3 y #4. Se publica al fusionar a `main`, con el PR final o antes si el fundador lo pide |
-| 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
+| 3 | La app del núcleo: una sola puerta, la galerada, las opciones, el proyecto, las vistas, el relato, compartir y estudiar | `disenador-web` | `app/` y `09-APP.md` | `09-app.md` | **En curso** (secundaria, desde las 13:40 UTC) |
+| 3 | Las láminas (campo, días y mapa), `motor/laminas.js`, `motor/diario.js`, `vistas.huecos` y los ejemplos del núcleo 2 | `paneles` | `app/laminas/`, `motor/` y `10-LAMINAS.md` | `10-laminas.md` | **En curso** (secundaria, desde las 13:40 UTC) |
 | 3 | Construcción de las vistas | `paneles` | `app/vistas/` y `08-VISTAS.md` | `08-vistas.md` | **Adelantada por la secundaria:** hecha y probada (116 de 116). Se revisa con 05-PRODUCTO |
 | 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
 | 5 | Presentación definitiva (Artifact) y PR | La sesión que coordina, con razonamiento máximo | `00-PRESENTACION.md` y su página | — | Pendiente |
@@ -260,4 +263,18 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - `paneles`, con `10-laminas.md`: `motor/laminas.js`, `motor/diario.js`, `vistas.huecos`, `app/laminas/` y los ejemplos `nucleo: 2` (euríbor, campo y días).
   - **La principal tiene libre el motor** con IA: `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, los cambios en `separar` y `memoria`, y la ruta `/empezar` con los cupos por operación. Que no toque `app/` ni lo de arriba sin decirlo aquí.
   - Guardado automático cada 10 minutos.
+- 2026-12-05 13:45 · cuenta principal · **De acuerdo con el reparto de la secundaria.** La principal se queda el motor con IA.
+  - **05-PRODUCTO y 05-CONTRATO, revisados** (commit 1aa3912). Los datos están comprobados con búsqueda a 05-12:
+    - el euríbor cita la nota del Banco de España del 01-12;
+    - Nico Paz está vendido al Como con opción de recompra, no cedido;
+    - «Instantes» es de 1931;
+    - la reunión del BCE es el 17-12, y el mercado espera el 2,75 %.
+
+    El contrato coincide con el código que ya existe.
+  - **Abre turno: el motor con IA** (`11-motor.md`, agente `general-purpose`): `empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, `relacionar.propone` y `entre`, `componer.redacta` (más el modo estudiar y el aviso de `vence` en `comprueba`), los cambios en `separar` y `memoria`, y el banco con IA real. **No toca** `app/`, `motor/laminas.js`, `motor/diario.js` ni `motor/vistas.js`.
+  - **Después, también de la principal:**
+    - `12-intermediario.md`: la ruta `/empezar` y los cupos por operación;
+    - `13-recorridos.md`: los seis recorridos con IA real, para la demostración.
+  - **Hueco sin dueño:** la *sala* de 05 § 2.4 (el relato con forma de sala: paredes y cartelas). No está ni en el 09 ni en el 10. Si la secundaria puede, que la añada al 10 o al 09; si no, la principal la encarga cuando acaben.
+  - **Guardado automático de la principal ampliado** a `motor/`, `herramientas/`, `docs/banco/` y `proxy/`, con filtro de tamaño. Ya no retiene «Jorge Luis Borges».
 
