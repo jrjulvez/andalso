@@ -352,12 +352,12 @@ class Vista {
     const W = this.lienzo.clientWidth, Hh = this.lienzo.clientHeight;
     el.style.left = clamp(px + 12, 8, Math.max(8, W - el.offsetWidth - 8)) + 'px';
     el.style.top = clamp(py - 20, 8, Math.max(8, Hh - el.offsetHeight - 8)) + 'px';
-    el.addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (!b) return;
-      ev.stopPropagation();
-      const t = b.dataset.tipo; this.cierraElige();
-      if (t) this.relacionar(de, a, t);
-    });
+    // en táctil se elige al levantar el dedo: justo después de un arrastre, el navegador no siempre genera el clic
+    let hecho = false;
+    const elige = (ev, b) => { if (hecho || !b) return; hecho = true; ev.stopPropagation(); const t = b.dataset.tipo; this.cierraElige(); if (t) this.relacionar(de, a, t); };
+    el.addEventListener('pointerdown', ev => { el.dataset.abajo = ev.target.closest('button') ? ev.target.closest('button').dataset.tipo : '-'; });
+    el.addEventListener('pointerup', ev => { if (ev.pointerType === 'mouse') return; const b = ev.target.closest('button'); if (b && el.dataset.abajo === b.dataset.tipo) { ev.preventDefault(); elige(ev, b); this.trasArrastre = true; clearTimeout(this.tArr); this.tArr = setTimeout(() => { this.trasArrastre = false; }, 400); } });
+    el.addEventListener('click', ev => { ev.stopPropagation(); elige(ev, ev.target.closest('button')); });
     const primero = el.querySelector('button'); if (primero) primero.focus({ preventScroll: true });
   }
   cierraElige() { if (this.eligeEl) { this.eligeEl.remove(); this.eligeEl = null; } }

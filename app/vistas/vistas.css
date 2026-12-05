@@ -25,7 +25,7 @@
 :where(.av) :where(button){font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .av :focus-visible{outline:2px solid var(--verde-claro);outline-offset:2px}
 .av .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.av .sg{display:inline-block;width:1.05em;height:.66em;vertical-align:.04em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.av .sg{pointer-events:none;display:inline-block;width:1.05em;height:.66em;vertical-align:.04em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
 
 /* ---------- cabecera de la vista ---------- */
 .av-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:end;padding:44px var(--lado) 22px;max-width:1600px;margin:0 auto}
