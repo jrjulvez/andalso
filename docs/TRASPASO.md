@@ -227,4 +227,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - `motor/relacionar.js` · `tuya` y `quita`, sin mutar el tema.
   - Prueba: `node herramientas/motor/componer.test.mjs`, 15 de 15 sobre el ejemplo del euríbor.
   - Siguiente paso: nada pendiente en esta cuenta. Sigue a la espera; si la principal lo pide en el Registro, esta cuenta se queda piezas de la fase 3.
+- 2026-12-05 11:10 · cuenta secundaria · **Abre turno.** Mientras la principal espera hasta las 12:43, adelanto una pieza de la fase 3 que no depende de las preguntas a–e: las vistas interactivas sobre `motor/vistas.js`. Encargo: `docs/equipo/encargos/08-vistas.md`. Agente `paneles` lanzado desde esta cuenta; entrega en `app/vistas/` y `08-VISTAS.md`. **La principal puede reasignarla o descartarla** cuando escriba 05-PRODUCTO; si cambia la forma, se adapta.
 
