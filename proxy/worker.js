@@ -1333,7 +1333,9 @@ function preparaOp(tipo, b) {
     const modo = ['informarme', 'estudiar'].includes(b.modo) ? b.modo : undefined;
     const otros = listaDe(b.otros).filter(x => x && idOK(x.id)).slice(0, 50).map(x => ({ id: x.id, titulo: textoDe_(x.titulo, 120), huellas: listaDe(x.huellas).filter(h => typeof h === 'string' && h.length <= 200).slice(0, 600) }));
     const pr = proyectoDe(b.proyecto, false); if (pr.error) return pr;
-    return { unidades, modelo, ejecuta: o => motorEmpezar.empezar(pr.proyecto, comienzo, Object.assign(o, { puerta, modo, otros, modelo })) };
+    // las lecturas que deja al motor (consultas fijas y comprobaciones): las de la operación menos la del enlace, si lo hay (12b)
+    const lecturas = MAX_LECTURAS_OP - (comienzo.url && !comienzo.imagen ? 1 : 0);
+    return { unidades, modelo, lecturas, ejecuta: o => motorEmpezar.empezar(pr.proyecto, comienzo, Object.assign(o, { puerta, modo, otros, modelo })) };
   }
   const pr = proyectoDe(b.proyecto, true); if (pr.error) return pr;
   const pd = b.pedido && typeof b.pedido === 'object' && !Array.isArray(b.pedido) ? b.pedido : {};
@@ -1353,7 +1355,7 @@ function preparaOp(tipo, b) {
       pedido = { hueco: a };
     }
     if (!pedido) return { error: 'Falta qué investigar: un hilo, un hecho, un hueco o una pregunta.' };
-    return { unidades, modelo, ejecuta: o => motorInvestigar.investigar(pr.proyecto, pedido, Object.assign(o, { modelo })) };
+    return { unidades, modelo, lecturas: MAX_LECTURAS_OP, ejecuta: o => motorInvestigar.investigar(pr.proyecto, pedido, Object.assign(o, { modelo })) };
   }
   if (tipo === 'relaciones') return { unidades, modelo, ejecuta: o => motorRelacionar.propone(pr.proyecto, Object.assign(o, { modelo })) };
   if (tipo === 'redacta') {
@@ -1507,7 +1509,7 @@ async function operaMotor(req, env, kv, cors, c) {
     } finally { await suelta(); }
     if (st === 200) {
       const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
-      fin = Object.assign({}, fin, { servidor: { op: tipo, cache: !ctx.cobrando, llamadas: ctx.llamadas, usd: Math.round(ctx.usd * 1e4) / 1e4, segundos: Math.round((Date.now() - t0) / 100) / 10, cupo: rol === 'maestro' ? null : { usadas, cupo: tope, quedan: Math.max(0, tope - usadas) } } });
+      fin = Object.assign({}, fin, { servidor: { op: tipo, cache: !ctx.cobrando, llamadas: ctx.llamadas, externas: ctx.externas.n, lecturas: ctx.lecturas, usd: Math.round(ctx.usd * 1e4) / 1e4, segundos: Math.round((Date.now() - t0) / 100) / 10, cupo: rol === 'maestro' ? null : { usadas, cupo: tope, quedan: Math.max(0, tope - usadas) } } });
     }
     return { st, fin };
   };
@@ -1531,7 +1533,7 @@ async function parteDe(dia, cfg) {
   TIPOS_OP.forEach(t => ks.push('op:' + t, 'cache:' + t));
   ERRORES_SALUD.forEach(x => ks.push('err:' + x));
   CODIGOS_BEDROCK.forEach(x => ks.push('bedrock:' + x));
-  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache');
+  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache', 'serie:acierto', 'serie:fallo', 'serie:guardada', 'externas:limite', 'externas:sin_busqueda', 'externas:sin_lectura');
   const extra = ['tvc:' + dia, 'e:' + dia + ':llamada', 'e:' + dia + ':desmonta', 'e:' + dia + ':desmonta_cache'];
   const vals = await cuenta(ks.map(k => ({ k: 'sd:' + dia + ':' + k })).concat(extra.map(k => ({ k }))));
   const v = {}; ks.forEach((k, i) => { v[k] = vals[i].v; });
@@ -1546,9 +1548,14 @@ async function parteDe(dia, cfg) {
   if (nFallos >= 5 && nFallos > v['bedrock:ok'] * 0.2) alerta.push(`Fallan muchas llamadas a Bedrock (${nFallos} fallos frente a ${v['bedrock:ok']} buenas): mira la cuota de la cuenta (docs/presentacion/12-INTERMEDIARIO.md).`);
   const kvDia = v['kv:temas'] + v['kv:cache'];
   if (kvDia > 600) alerta.push(`Hoy van ${kvDia} escrituras en KV (el plan gratuito admite 1.000): es hora de pasar los proyectos a D1 (docs/presentacion/12-INTERMEDIARIO.md).`);
+  if (v['externas:limite']) alerta.push(`Operaciones que se quedaron sin subpeticiones externas para llamar a la IA: ${v['externas:limite']}. Revisa los topes por operación (docs/presentacion/12-INTERMEDIARIO.md, 12b).`);
   if (errores.cola) alerta.push(`Operaciones que no encontraron sitio en la cola: ${errores.cola}. Hay más gente que capacidad.`);
   return {
     dia, operaciones, cache: { aciertos: deCache, con_ia: conIA, porcentaje: conIA + deCache ? Math.round(100 * deCache / (conIA + deCache)) : 0 },
+    // las consultas fijas de las series (12b), aparte de la caché de las operaciones: un acierto aquí no hace «de caché» la operación
+    series: { aciertos: v['serie:acierto'], fallos: v['serie:fallo'], guardadas: v['serie:guardada'], porcentaje: v['serie:acierto'] + v['serie:fallo'] ? Math.round(100 * v['serie:acierto'] / (v['serie:acierto'] + v['serie:fallo'])) : 0 },
+    // veces que una operación llegó al tope de subpeticiones externas: sin búsqueda, sin lectura o, la peor, sin poder llamar a la IA
+    presupuesto: { sin_busqueda: v['externas:sin_busqueda'], sin_lectura: v['externas:sin_lectura'], sin_ia: v['externas:limite'] },
     errores, bedrock: { llamadas_ok: v['bedrock:ok'], fallos, reintentos: v.reintento, tokens: v.tokens, usd },
     tavily: { creditos: v.tavily, busquedas_de_cache: tvc },
     kv: { escrituras_temas: v['kv:temas'], personas_que_guardan: v['kv:personas'], por_persona: v['kv:personas'] ? Math.round(v['kv:temas'] / v['kv:personas']) : 0, escrituras_cache: v['kv:cache'], nota: 'Plan gratuito: 1.000 escrituras al día en todo KV.' }, otras: { preguntas_mesa: preguntas, desmontajes: desm, desmontajes_de_cache: desmC },
