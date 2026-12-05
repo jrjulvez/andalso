@@ -243,10 +243,11 @@
   const junta = partes => { const ps = partes.map((x, i) => i ? aMinuscula(x) : x); return ps.length > 1 ? ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1] : (ps[0] || ''); };
   const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
   // quién lo da, para el paréntesis: el organismo de su serie, la fuente oficial o hasta dos medios de referencia
+  const sinParentesis = t => limpia(String(t || '').replace(/\s*\([^)]*\)/g, ''));
   function quienDa(h) {
     const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (s) return s.organismo;
-    const fs = lista(h.fuentes).filter(f => f && f.url), of = fs.find(f => f.tipo === 'oficial'); if (of) return of.medio || S.medioDe(of.url);
-    return [...new Map(fs.filter(f => f.tipo === 'referencia').map(f => [S.dominioDe(f.url), f.medio || S.medioDe(f.url)])).values()].slice(0, 2).join(' y ');
+    const fs = lista(h.fuentes).filter(f => f && f.url), of = fs.find(f => f.tipo === 'oficial'); if (of) return sinParentesis(of.medio) || S.medioDe(of.url);
+    return [...new Map(fs.filter(f => f.tipo === 'referencia').map(f => [S.dominioDe(f.url), sinParentesis(f.medio) || S.medioDe(f.url)])).values()].slice(0, 2).join(' y ');
   }
   // el hecho dicho como frase: sin la atribución («, según…», «publicado por…»), que va entre paréntesis, y con «3,314 %» a la española
   const fraseHecho = h => limpia(h.enunciado).split(/;\s/)[0].replace(/,?\s+(seg[uú]n|de acuerdo con|publicad[oa]s?(?: oficialmente)? por)\b.*$/i, '').replace(/[.:]+$/, '').replace(/(\d)%/g, '$1 %') || limpia(h.corto);
@@ -273,7 +274,7 @@
     const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)), frase = fraseHecho(h), en = estadoNota(h);
     const per = s ? x.periodoDe(s, h.fecha) : '', perDicho = per && sinAcentos(frase).includes(sinAcentos(per));
     const par = en.marca ? [perDicho ? '' : per, papel, quienDa(h), en.marca] : [perDicho ? '' : per, papel];
-    const p = par.filter(Boolean), no = a && (a.veredicto === 'no es así' || a.veredicto === 'a medias') ? loQueLlego(a, h, frase) : '';
+    const p = par.filter(Boolean), no = a && a.veredicto === 'no es así' ? loQueLlego(a, h, frase) : ''; // «a medias» no niega la cifra que llegó: no se dice «no X»
     return `${frase}${p.length ? ' (' + p.join(', ') + ')' : ''}${no ? ', ' + no : ''}${en.cola ? '; ' + en.cola : ''}.`;
   }
   function nota(proyecto, idEntrada) {

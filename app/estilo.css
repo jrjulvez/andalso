@@ -58,7 +58,7 @@ code{font:400 .92em var(--dato)}
 .barra nav{display:flex;gap:24px;font:500 14.5px/1 var(--ui);color:var(--tinta-2);min-width:0}
 .barra nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .barra nav a.on{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
-.barra .miga{font:400 12.5px var(--dato);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:34ch}
+.barra .miga{font:400 14px var(--ui);color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:34ch}
 .barra .sp{flex:1}
 .ia{display:inline-flex;align-items:center;gap:10px;font:400 14px/1 var(--ui);color:var(--gris);white-space:nowrap}
 .ia .rayas{display:inline-flex;gap:3px}
@@ -114,6 +114,7 @@ code{font:400 .92em var(--dato)}
 .m-dicho .esq{display:inline-block;width:.24em;height:.38em;border:0 solid var(--c);border-top-width:var(--m-g);vertical-align:.62em}
 .m-dicho .esq.a{border-left-width:var(--m-g);margin-right:.06em}
 .m-dicho .esq.c{border-right-width:var(--m-g);margin-left:.06em}
+.m-dicho+.m-dicho{margin-left:.2em}
 .corr{position:relative;white-space:nowrap}
 .corr::before{content:attr(data-c);position:absolute;left:50%;bottom:calc(100% - .02em);transform:translateX(-50%);font:400 .54em/1 var(--tit);letter-spacing:-.005em;color:var(--tinta);white-space:nowrap}
 .corr.izq::before{left:0;transform:none}
@@ -242,6 +243,7 @@ code{font:400 .92em var(--dato)}
 .nota-corr{font:400 19px/1.45 var(--leer);color:var(--tinta);padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--tinta)}
 .nota-corr .kick{display:block;margin-bottom:6px}
 .sep-dek{grid-column:1/9;margin-top:14px;font-size:19px;color:var(--tinta-2)}
+.gal-col{grid-column:1/9;min-width:0}
 .galerada{grid-column:1/9;margin-top:42px;font:400 47px/2.22 var(--leer);font-optical-sizing:auto;letter-spacing:-.006em;color:var(--tinta);overflow-wrap:break-word}
 .galerada.largo{font-size:26px;line-height:2.1}
 .galerada.pendiente{color:var(--tinta-2)}

@@ -7,6 +7,7 @@
 // Reglas (no se negocian):
 //   1. cada párrafo cita al menos un hecho, y solo hechos elegidos, que existen y no están superados;
 //   2. toda cifra del texto está en algún hecho que ese párrafo cita (en el titular y la entradilla, en alguno de la selección);
+//      Una cifra de lo que te llegó vale si la frase la niega y un hecho citado la corrige («El euríbor no se ha disparado al 4 %»; fase 4).
 //   3. nada de lo «dicho» se da por hecho: si un párrafo repite lo que dijo alguien, tiene que atribuirlo;
 //   4. lo abierto, abierto: un hecho en disputa no se cuenta como cerrado.
 // Funciona en el navegador (window.andalsoMotor.componer) y en Node (require).
@@ -24,6 +25,42 @@
     .concat(conAnos ? String(h.fecha || '').split('-').map(Number).filter(n => n > 0) : []); // en estudio, también su fecha (1812, 3, 19)
   const ATRIBUYE = /\b(dice|dicen|dijo|segun|afirma|afirmo|asegura|aseguro|sostiene|sostuvo|opina|cree|creen|considera|denuncia|critica|defiende|advierte|promete|prometio|anuncia|anuncio|declara|explica|apunta|senala)\b|«|"/;
   const PENDIENTE = /\b(pendiente|previst|preve|se espera|esta por|aun no|todavia no|a la espera|por confirmar|sin confirmar|cuando se (publique|conozca|decida|celebre)|se publicara|se conocera|se decidira|se celebrara|sera|seran|habra|llegara|tendra lugar|convocad|programad|esta fijad|esta prevista|si se cumple)/;
+  // las cifras de un texto con su sitio y su unidad: el problema dice «El 4 %», no «La cifra 4» (fase 4, arreglo 4)
+  const UNIDAD = /^\s*(%|por ciento|€(?:\/[a-z]+)?|euros?(?: al (?:mes|año))?|d[oó]lares|puntos(?: b[aá]sicos| porcentuales)?|pb|millones(?: de euros)?|a[nñ]os|meses|d[ií]as|horas|personas|diputados|votos)/i;
+  function cifrasEn(s, conAnos) {
+    const t = String(s || ''), out = [], rx = /\d+(?:[.,]\d+)*/g; let m;
+    while ((m = rx.exec(t))) {
+      const x = m[0], n = Number(/^\d{1,3}(\.\d{3})+$/.test(x) ? x.replace(/\./g, '') : x.replace(',', '.'));
+      if (isNaN(n) || (!conAnos && Number.isInteger(n) && n >= 1900 && n <= 2100)) continue;
+      const u = UNIDAD.exec(t.slice(m.index + x.length));
+      out.push({ n, ini: m.index, fin: m.index + x.length, unidad: u ? u[1] : '' });
+    }
+    return out;
+  }
+  const nombraCifra = (c, conAnos) => {
+    const v = String(c.n).replace('.', ','), u = /^(%|por ciento)$/i.test(c.unidad) ? '%' : /^(€|euros?)$/i.test(c.unidad) ? '€' : c.unidad;
+    if (!u) return conAnos && Number.isInteger(c.n) && c.n >= 1000 && c.n <= 2100 ? `El año ${v}` : `El ${v}`;
+    return (u === '%' || c.n === 1 ? 'El ' : 'Los ') + v + ' ' + u;
+  };
+  // una cifra de lo que te llegó se puede citar para corregirla: «El euríbor no se ha disparado al 4 %», «sube al 3,3 %, no al 4 %».
+  // Vale si la niega la frase (o el inciso) donde está y si es la cifra original de una afirmación «no es así» de la que sale un hecho citado.
+  const NIEGA_ANTES = /\b(no|ni|nunca|jamas|tampoco)\b|lejos de|en (lugar|vez) de|frente al?\b|desmient|\bfalso\b|\bbulo\b/;
+  const NIEGA_DESPUES = /^[^,;:.!?]{0,40}\b(es falso|es un bulo|no es (cierto|verdad|asi))\b/;
+  function negada(texto, c) {
+    const t = String(texto || ''), antes = t.slice(0, c.ini);
+    let i = -1; const rx = /[;:!?¿¡()—]|[.,](?=\s)/g; let m; while ((m = rx.exec(antes))) i = m.index;
+    return NIEGA_ANTES.test(sinAcentos(antes.slice(i + 1))) || NIEGA_DESPUES.test(sinAcentos(t.slice(c.fin)));
+  }
+  function originales(tema, h) {
+    const out = [];
+    lista(tema && tema.entradas).forEach(e => lista(e && e.afirmaciones).concat(e && e.premisa ? [e.premisa] : []).forEach(a => {
+      if (!a || a.veredicto !== 'no es así') return;
+      const suya = a.hecho === h.id || lista(h.vistas).some(v => v && v.entrada === e.id && v.corrige && lista(v.afirmaciones).includes(a.id));
+      if (suya) cifras(a.texto, true).forEach(n => out.push(n));
+    }));
+    return out;
+  }
+  const ORDINAL = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo'];
   const DUDA = /\b(en disputa|discut|disputa|no esta claro|version|contradic|choca|no coincid|pendiente|por confirmar|sin confirmar|estimacion)/;
 
   function comprueba(tema, noticia, o) {
@@ -39,17 +76,21 @@
     const elegidos = [...sel].map(id => hechos.get(id)).filter(Boolean);
     const voces = lista(tema && tema.voces).filter(v => v && v.dice);
 
-    const miraCifras = (texto, fuentes, donde) => {
-      const disponibles = fuentes.flatMap(h => cifrasDeHecho(h, estudio));
-      cifras(texto, estudio).forEach(n => { if (!disponibles.some(d => casa(n, d))) mal('cifra', donde, `La cifra ${String(n).replace('.', ',')} no está en ningún hecho ${donde.startsWith('párrafo') ? 'que cite este párrafo' : 'de la selección'}.`); });
+    const miraCifras = (texto, fuentes, donde, parrafo) => {
+      const disponibles = fuentes.flatMap(h => cifrasDeHecho(h, estudio)), llegaron = fuentes.flatMap(h => originales(tema, h));
+      cifrasEn(texto, estudio).forEach(c => {
+        if (disponibles.some(d => casa(c.n, d))) return;
+        if (llegaron.some(d => Math.abs(d - c.n) < 1e-9) && negada(texto, c)) return; // se cita lo que llegó mal para desmentirlo
+        mal('cifra', donde, `${nombraCifra(c, estudio)} no sale de ningún hecho ${parrafo ? 'que cite este párrafo' : 'que hayas elegido'}.`);
+      });
     };
-    miraCifras(noticia.titular, elegidos, 'titular');
-    miraCifras(noticia.entradilla, elegidos, 'entradilla');
+    miraCifras(noticia.titular, elegidos, 'en el titular');
+    miraCifras(noticia.entradilla, elegidos, 'en la entradilla');
 
     let parrafos = 0;
     lista(noticia.apartados).forEach((ap, i) => lista(ap && ap.parrafos).forEach((p, j) => {
       parrafos++;
-      const donde = `párrafo ${j + 1} de «${(ap && ap.titulo) || 'apartado ' + (i + 1)}»`;
+      const donde = `${ap && ap.titulo ? '«' + ap.titulo + '»' : 'Apartado ' + (i + 1)}, ${ORDINAL[j] ? ORDINAL[j] + ' párrafo' : 'párrafo ' + (j + 1)}`;
       const cita = lista(p && p.hechos);
       if (!cita.length) { mal('sin hecho', donde, 'No cita ningún hecho: todo párrafo tiene que apoyarse en al menos uno de los elegidos.'); return; }
       const citados = [];
@@ -61,7 +102,7 @@
         citados.push(h);
       });
       const texto = (p && p.texto) || '';
-      miraCifras(texto, citados, donde);
+      miraCifras(texto, citados, donde, true);
       // lo dicho no se da por hecho
       const pal = new Set(palabras(texto));
       voces.forEach(v => {
@@ -79,7 +120,7 @@
     if (!parrafos) mal('vacia', '', 'La noticia no tiene párrafos.');
     const usados = new Set(lista(noticia.apartados).flatMap(ap => lista(ap && ap.parrafos).flatMap(p => lista(p && p.hechos))));
     [...sel].filter(id => !usados.has(id)).forEach(id => avisos.push({ tipo: 'sin usar', donde: 'selección', texto: `Elegiste ${id} y no sale en ningún párrafo.` }));
-    if (lista(tema && tema.hilos).some(h => h && h.estado === 'abierto') && !lista(noticia.nosabe).length) avisos.push({ tipo: 'lo que no se sabe', donde: '', texto: 'Hay preguntas abiertas en el tema y la noticia no dice qué falta por saber.' });
+    if (lista(tema && tema.hilos).some(h => h && h.estado === 'abierto') && !lista(noticia.nosabe).length) avisos.push({ tipo: 'lo que no se sabe', donde: '', texto: 'Quedan preguntas abiertas: ponlas en «Lo que no se sabe».' });
     return { ok: !problemas.length, problemas, avisos };
   }
 
@@ -164,6 +205,6 @@ Responde SOLO con JSON entre <json> y </json>:
     return { proyecto: p, obra, comprobacion, usd: Math.round(usd * 1e4) / 1e4, intentos };
   }
 
-  const api = { comprueba, cifras, casa, redacta, PIDE, FORMAS, MODELO };
+  const api = { comprueba, cifras, cifrasEn, nombraCifra, negada, casa, redacta, PIDE, FORMAS, MODELO };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).componer = api;
 })(typeof window !== 'undefined' ? window : globalThis);

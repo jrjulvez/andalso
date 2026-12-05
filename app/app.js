@@ -166,7 +166,7 @@ function marcaHTML(seg, a, n, o, p) {
   const h = a.hecho && H(p, a.hecho);
   if (a.veredicto === 'no es así' && o.correcciones && h && h.cifra) {
     const re = /\d[\d.,]*\s?(?:%|euros?|€)?/g; let m, last = null; while ((m = re.exec(seg))) last = m;
-    if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(h.cifra).replace(/ al mes$| \S+\/\S+$/, ''))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
+    if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(h.cifra).replace(/ al mes$| \S+\/\S+$/, '').replace('–', '\u2009–\u2009'))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
   }
   if (a.veredicto === 'dicho') inner = esquinas(seg);
   const ll = o.llamadas ? `<sup class="ll" id="ll-${esc(o.pref)}-${n}">${n}</sup>` : '';
@@ -506,10 +506,9 @@ function vistaLlega() {
     <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ${esc(e.de || 'escrito por ti')} · ${desg ? 'desgranado' : sep ? 'separado el ' + esc(sep) : 'separado ahora'} · ${gasto}</p></header>
     <h1 class="sr" id="t-llega">${desg ? 'El desgranado' : 'La galerada'}</h1>`;
   if (!desg) {
-    h += `<p class="galerada ${String(e.original || '').length > 260 ? 'largo' : ''} trazar" id="galerada">${g.html}</p>
+    h += `<div class="gal-col"><p class="galerada ${String(e.original || '').length > 260 ? 'largo' : ''} trazar" id="galerada">${g.html}</p>${leyendaHTML()}</div>
       <div class="margen">${nota && nota.texto ? `<p class="nota-corr"><span class="kick">La nota del corrector</span>${duro(nota.texto)}</p>` : ''}
-      <ol class="glosa" aria-label="Las notas del corrector">${g.notas.map(x => notaHTML(x, p, 'g')).join('')}</ol></div>
-      ${leyendaHTML()}`;
+      <ol class="glosa" aria-label="Las notas del corrector">${g.notas.map(x => notaHTML(x, p, 'g')).join('')}</ol></div>`;
   } else {
     const premisa = e.premisa;
     h += `<p class="semilla">${duro(e.original || L.texto)}</p>
@@ -642,7 +641,7 @@ function dibujaCartel(cv, p, e) {
   // una cita lleva una esquina al abrir y otra al cerrar, aunque ocupe varias líneas; dos citas seguidas, con aire entre ellas
   palabras.forEach((w, k) => { const d = w.a && w.a.veredicto === 'dicho', pr = palabras[k - 1], sg = palabras[k + 1]; w.abre = d && (!pr || pr.a !== w.a); w.cierra = d && (!sg || sg.a !== w.a); });
   let y = 222 + lh, cx = M; const lineas = [[]];
-  palabras.forEach((w, k) => { const sg = palabras[k + 1], ww = g.measureText(w.t + ' ').width + (w.cierra || (sg && sg.abre) ? 18 : 0); if (cx + g.measureText(w.t).width > W - M && cx > M) { lineas.push([]); cx = M; } lineas[lineas.length - 1].push(Object.assign(w, { x: cx, w: g.measureText(w.t).width, sp: ww })); cx += ww; });
+  palabras.forEach((w, k) => { const sg = palabras[k + 1], ww = g.measureText(w.t + ' ').width + (w.cierra || (sg && sg.abre) ? 30 : 0); if (cx + g.measureText(w.t).width > W - M && cx > M) { lineas.push([]); cx = M; } lineas[lineas.length - 1].push(Object.assign(w, { x: cx, w: g.measureText(w.t).width, sp: ww })); cx += ww; });
   const corregido = new Set();
   lineas.slice(0, 7).forEach(l => {
     l.forEach((w, k) => {
@@ -656,7 +655,7 @@ function dibujaCartel(cv, p, e) {
       if (v === 'no es así') {
         g.fillRect(w.x, y - tam * 0.3, ancho, 4);
         const h = a.hecho && H(p, a.hecho);
-        if (h && h.cifra && /\d/.test(w.t) && !corregido.has(a.id)) { corregido.add(a.id); g.font = `400 ${Math.round(tam * 0.62)}px Gloock`; g.fillStyle = TINTA; const ct = cifraTxt(h.cifra).replace(/ al mes$/, ''); g.fillText(ct, w.x + w.w / 2 - g.measureText(ct).width / 2, y - tam * 0.95); }
+        if (h && h.cifra && /\d/.test(w.t) && !corregido.has(a.id)) { corregido.add(a.id); g.font = `400 ${Math.round(tam * 0.62)}px Gloock`; g.fillStyle = TINTA; const ct = cifraTxt(h.cifra).replace(/ al mes$/, '').replace('–', '\u2009–\u2009'); g.fillText(ct, w.x + w.w / 2 - g.measureText(ct).width / 2, y - tam * 0.95); }
       }
       if (w.abre) { g.fillRect(w.x - 10, y - tam * 0.75, 3, 14); g.fillRect(w.x - 10, y - tam * 0.75, 12, 3); }
       if (w.cierra) { g.fillRect(w.x + w.w + 7, y - tam * 0.75, 3, 14); g.fillRect(w.x + w.w - 2, y - tam * 0.75, 12, 3); }

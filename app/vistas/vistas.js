@@ -403,7 +403,7 @@ class Vista {
     const items = this.def.falta ? this.def.falta(this) : [];
     const max = this.verTodoFalta ? items.length : 6;
     this.falta.classList.toggle('vacia', !items.length);
-    this.falta.innerHTML = `<header><h3>${items.length ? 'Lo que falta aquí' : 'No falta nada a la vista'}</h3><p>${items.length ? `${items.length} pregunta${items.length > 1 ? 's' : ''} · investigar gasta 1 pregunta del día; mirar y relacionar no gastan` : 'cuando aparezca un hueco, saldrá aquí como pregunta'}</p></header>
+    this.falta.innerHTML = `<header><h3>${items.length ? 'Lo que falta aquí' : 'No falta nada a la vista'}</h3><p>${items.length ? `${items.length} pregunta${items.length > 1 ? 's' : ''} · investigar gasta 1 de tus preguntas de hoy` : 'cuando aparezca un hueco, saldrá aquí como pregunta'}</p></header>
       <ol>${items.slice(0, max).map(it => `<li><p class="q">${esc(it.q)}${it.ctx ? `<small>${esc(it.ctx)}</small>` : ''}</p><button type="button" class="av-acc" data-pide="${this.accion(it.accion)}">${esc(it.verbo || 'Investigar')}</button></li>`).join('')}</ol>
       ${items.length > max ? `<button type="button" class="av-acc suave mas" data-acc="falta-todo">Ver las ${items.length}</button>` : ''}`;
   }
@@ -600,14 +600,14 @@ VISTAS.tiempo = {
     const fut = it.filter(i => i.futuro).length, hu = lista(t.huecos);
     const p = [`<b>${it.length}</b> de ${n} hechos con fecha`];
     if (fut) p.push(`${fut} aún no ${fut > 1 ? 'han' : 'ha'} pasado`);
-    if (hu.length) p.push(`${hu.map(h => tMeses(h.dias)).join(', ')} sin hechos`);
+    if (hu.length) p.push(hu.length === 1 ? `${tMeses(hu[0].dias)} sin hechos` : `${hu.length} tramos sin hechos`);
     if (lista(t.sinFecha).length) p.push(`${t.sinFecha.length} sin fecha`);
     return p.join(' · ');
   },
   falta(V) {
     const t = V.v, out = [];
     lista(t.huecos).forEach(h => { const a = V.H[h.desde], b = V.H[h.hasta]; if (!a || !b) return; out.push({ q: `¿Qué pasó entre ${fFecha(a.fecha)} y ${fFecha(b.fecha)}?`, ctx: `${tMeses(h.dias)} sin hechos, entre «${corto(a)}» y «${corto(b)}»`, accion: { tipo: 'hueco', desde: h.desde, hasta: h.hasta, dias: h.dias, pregunta: `¿Qué pasó entre ${fFecha(a.fecha)} y ${fFecha(b.fecha)}?` } }); });
-    lista(t.sinFecha).forEach(id => { const h = V.H[id]; if (h) out.push({ q: `¿Cuándo fue «${corto(h)}»?`, ctx: 'sin fecha: no está en la línea', accion: { tipo: 'sin-fecha', id, pregunta: `¿Cuándo fue «${corto(h)}»?` }, verbo: 'Buscar la fecha' }); });
+    lista(t.sinFecha).forEach(id => { const h = V.H[id]; if (h) out.push({ q: `¿Cuándo fue «${corto(h)}»?`, accion: { tipo: 'sin-fecha', id, pregunta: `¿Cuándo fue «${corto(h)}»?` }, verbo: 'Buscar la fecha' }); });
     return out;
   },
   monta(V) {
@@ -953,7 +953,7 @@ VISTAS.red = {
       const a = V.H[top(L.comps[0])], b = V.H[top(L.comps[1])];
       out.push({ q: `¿Qué tiene que ver «${corto(a)}» con «${corto(b)}»?`, ctx: `dos grupos de hechos sin nada que los una`, accion: { tipo: 'puente', de: a.id, a: b.id, pregunta: `¿Qué tiene que ver «${corto(a)}» con «${corto(b)}»?` } });
     }
-    L.sueltos.forEach(id => { const h = V.H[id]; out.push({ q: `¿Con qué tiene que ver «${corto(h)}»?`, ctx: 'suelto: aún no se relaciona con nada', accion: { tipo: 'suelto', id, pregunta: `¿Con qué tiene que ver «${corto(h)}»?` } }); });
+    L.sueltos.forEach(id => { const h = V.H[id]; out.push({ q: `¿Con qué tiene que ver «${corto(h)}»?`, accion: { tipo: 'suelto', id, pregunta: `¿Con qué tiene que ver «${corto(h)}»?` } }); });
     return out;
   },
   monta(V) {
@@ -1207,7 +1207,7 @@ VISTAS.mapa = {
     if (lista(M.sinLugar).length) p.push(`${M.sinLugar.length} sin lugar`);
     return p.join(' · ');
   },
-  falta(V) { return lista(V.v.sinLugar).filter(id => V.H[id]).map(id => { const h = V.H[id]; return { q: `¿Dónde pasó «${corto(h)}»?`, ctx: 'sin lugar: no está en el mapa', accion: { tipo: 'sin-lugar', id, pregunta: `¿Dónde pasó «${corto(h)}»?` }, verbo: 'Buscar el lugar' }; }); },
+  falta(V) { return lista(V.v.sinLugar).filter(id => V.H[id]).map(id => { const h = V.H[id]; return { q: `¿Dónde pasó «${corto(h)}»?`, accion: { tipo: 'sin-lugar', id, pregunta: `¿Dónde pasó «${corto(h)}»?` }, verbo: 'Buscar el lugar' }; }); },
   monta(V) {
     const M = V.v, W = V.lienzo.clientWidth || V.ancho, vh = raiz.innerHeight || 900;
     const lugares = lista(M.lugares).map(l => Object.assign({}, l, { hechos: l.hechos.filter(id => V.H[id]) })).filter(l => l.hechos.length);
