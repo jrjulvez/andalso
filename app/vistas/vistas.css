@@ -186,6 +186,7 @@
 .av-eje .linea{stroke:var(--sala-tinta)}
 .av-eje .marca{stroke:var(--sala-tinta)}
 .av-eje .dens{stroke:var(--sala-gris)}
+.av-eje .periodo{stroke:var(--sala-tinta);stroke-width:4;opacity:.35}
 .av-eje .linea.dib{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:av-traza .7s var(--ease) forwards}
 .av-hueco{position:absolute;transform:translate(-50%,0);text-align:center;font:400 11.5px/1.45 var(--dato);color:var(--sala-gris);white-space:nowrap;padding:2px 6px}
 .av-hueco span{display:block;color:var(--sala-tinta);border-bottom:1px solid var(--sala-gris);margin:2px auto 0;width:max-content}

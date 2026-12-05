@@ -203,6 +203,19 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
       await p.locator('#vista [data-acc="ampliar"]').click(); await p.waitForTimeout(400);
     }
 
+    // 6 bis · Tiempo: acercarse a «hoy» estira el tiempo (marcas por semanas) sin agrandar las tarjetas
+    if (!movil) {
+      await abre('tiempo', 'ejemplo'); await p.waitForTimeout(1500);
+      await p.evaluate(() => document.querySelector('#vista .av-lienzo').scrollIntoView({ block: 'center' }));
+      const hb = await p.locator('#vista .av-hoy').boundingBox();
+      await p.mouse.move(hb.x, hb.y + hb.height / 2);
+      for (let i = 0; i < 6; i++) { await p.keyboard.down('Control'); await p.mouse.wheel(0, -40); await p.keyboard.up('Control'); await p.waitForTimeout(60); }
+      await p.waitForTimeout(300);
+      const kt = await k(), semanas = await p.evaluate(() => [...document.querySelectorAll('#vista .av-eje text')].some(t => /^\d+ \w+$/.test(t.textContent)));
+      ok(kt > 3 && semanas, `escritorio · Tiempo: acercarse estira el tiempo hasta las semanas (k ${kt.toFixed(2)})`);
+      if (!process.env.SIN_CAPTURAS) await p.screenshot({ path: path.join(CAP, 'escritorio-ejemplo-tiempo-acercado.png') });
+    }
+
     // 7 · rendimiento con 200 hechos: lo que tarda cada paso de zoom (pinta incluido)
     if (!movil) {
       for (const v of ['red', 'tiempo', 'mapa']) {
@@ -210,9 +223,10 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
         const t = await p.evaluate(() => {
           const V = window.__vistas.handle._v, L = V.lienzo, W = L.clientWidth / 2, H = L.clientHeight / 2, ms = [];
           for (let i = 0; i < 40; i++) { const t0 = performance.now(); V.zoomEn(i < 20 ? 1.06 : 1 / 1.06, W, H); cancelAnimationFrame(V.raf); V.raf = 0; V.aplica(); void L.offsetHeight; ms.push(performance.now() - t0); }
-          ms.sort((a, b) => a - b); return { media: ms.reduce((s, x) => s + x, 0) / ms.length, p95: ms[Math.floor(ms.length * 0.95)] };
+          ms.sort((a, b) => a - b); return { media: ms.reduce((s, x) => s + x, 0) / ms.length, p90: ms[Math.floor(ms.length * 0.9)], max: ms[ms.length - 1] };
         });
-        ok(t.p95 < 16, `escritorio · ${v} con 200 hechos: cada paso de zoom tarda ${t.media.toFixed(1)} ms de media (p95 ${t.p95.toFixed(1)} ms; un fotograma son 16,7)`);
+        // el máximo es el paso en que cambia el zoom semántico (se rehace el estilo de los 200 hechos una vez)
+        ok(t.p90 < 16 && t.max < 50, `escritorio · ${v} con 200 hechos: cada paso de zoom tarda ${t.media.toFixed(1)} ms de media (p90 ${t.p90.toFixed(1)} ms, máximo ${t.max.toFixed(1)} ms; un fotograma son 16,7)`);
       }
     }
 

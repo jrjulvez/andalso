@@ -332,6 +332,7 @@ class Vista {
   }
   sueltaRel(p, e) {
     const a = this.arr; this.arr = null;
+    this.pistaEl.classList.remove('ver');
     this.capa.querySelectorAll('path.tmp').forEach(x => x.remove());
     this.root.querySelectorAll('.origen,.destino').forEach(x => x.classList.remove('origen', 'destino'));
     if (!a) return;
@@ -768,6 +769,8 @@ function tiempoPinta(V) {
     if (el.style.display === 'none') el.style.display = '';
     el.style.transform = `translate(${x + 4}px,${top}px)`;
     const foco = V.focoId === it.id;
+    // un mes o un año no es un día: de cerca, el periodo entero se marca sobre el eje
+    if (it.precision !== 'dia') { const a = X(it.ini), z = X(it.fin); if (z - a > 24) svg += `<line class="periodo" x1="${a}" y1="${RY}" x2="${z}" y2="${RY}"/>`; }
     svg += it.lado === 'ar' ? `<line class="tallo ${foco ? 'foco' : ''}" x1="${x}" y1="${top + 8}" x2="${x}" y2="${RY}"/>` : `<line class="tallo ${foco ? 'foco' : ''}" x1="${x}" y1="${RY}" x2="${x}" y2="${top + T_CH - 20}"/>`;
   });
   ocultos.forEach(o => { svg += `<line class="dens" x1="${o.x}" y1="${RY + 26}" x2="${o.x}" y2="${RY + 31}"/>`; });
@@ -899,11 +902,17 @@ function redLayout(V) {
 function redCamino(L, r, movil) {
   const a = L.pos[r.de], b = L.pos[r.a], NW = L.NW, NH = L.NH, pa = L.prof[r.de], pb = L.prof[r.a];
   let d, mx, my;
+  const salto = pb - pa;
   if (!movil) {
-    if (pb > pa) { const x1 = a.x + NW, y1 = a.y + 24, x2 = b.x - 8, y2 = b.y + 24, m = (x1 + x2) / 2; d = `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; mx = m; my = (y1 + y2) / 2; }
+    if (salto > 1) {
+      // salta capas: se arquea por encima (o por debajo) para no pasar por detrás de los hechos de en medio
+      const x1 = a.x + NW, y1 = a.y + 24, x2 = b.x - 8, y2 = b.y + 24, dir = (y1 + y2) / 2 < L.medio ? -1 : 1, H = (64 + 14 * salto) * dir;
+      d = `M${x1} ${y1} C${x1 + 70} ${y1 + H} ${x2 - 70} ${y2 + H} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = (y1 + y2) / 2 + 0.75 * H;
+    } else if (pb > pa) { const x1 = a.x + NW, y1 = a.y + 24, x2 = b.x - 8, y2 = b.y + 24, m = (x1 + x2) / 2; d = `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; mx = m; my = (y1 + y2) / 2; }
     else { const x1 = a.x + NW / 2, y1 = a.y - 4, x2 = b.x + NW / 2 + 10, y2 = b.y - 8, top = Math.min(y1, y2) - 70; d = `M${x1} ${y1} C${x1} ${top} ${x2} ${top} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = top + 18; }
   } else {
-    if (pb > pa) { const x1 = a.x + NW / 2, y1 = a.y + NH, x2 = b.x + NW / 2, y2 = b.y - 8, m = (y1 + y2) / 2; d = `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = m; }
+    if (salto > 1) { const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x + NW + 6, y2 = b.y + NH / 2, sx = Math.max(x1, x2) + 34 + 12 * salto; d = `M${x1} ${y1} C${sx} ${y1} ${sx} ${y2} ${x2} ${y2}`; mx = sx - 14; my = (y1 + y2) / 2; }
+    else if (pb > pa) { const x1 = a.x + NW / 2, y1 = a.y + NH, x2 = b.x + NW / 2, y2 = b.y - 8, m = (y1 + y2) / 2; d = `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = m; }
     else { const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x + NW + 6, y2 = b.y + NH / 2 + 8, sx = Math.max(x1, x2) + 46; d = `M${x1} ${y1} C${sx} ${y1} ${sx} ${y2} ${x2} ${y2}`; mx = sx - 12; my = (y1 + y2) / 2; }
   }
   const len = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 1.3 + 60);
@@ -935,7 +944,8 @@ VISTAS.red = {
     return out;
   },
   monta(V) {
-    const L = redLayout(V); V.est = { L };
+    const prev = V.est && V.est.L ? V.est.L.pos : null;
+    const L = redLayout(V); V.est = { L, antes: prev && V.movil === V.est.movil ? prev : null, movil: V.movil };
     const W = V.lienzo.clientWidth || V.ancho, vh = raiz.innerHeight || 900;
     if (!lista(V.v.nodos).length) {
       V.lienzo.style.height = '240px';
@@ -951,6 +961,10 @@ VISTAS.red = {
     const off = p => ({ x: p.x + pad, y: p.y + pad });
     Object.keys(L.pos).forEach(id => { L.pos[id] = off(L.pos[id]); });
     if (L.ySu != null) L.ySu += pad;
+    const ysC = Object.keys(L.pos).filter(id => L.prof[id] >= 0).map(id => L.pos[id].y);
+    L.medio = ysC.length ? (Math.min(...ysC) + Math.max(...ysC) + L.NH) / 2 : 0;
+    // al rehacer (una relación nueva), cada hecho viaja desde donde estaba: se ve qué se ha movido
+    const antes = V.est.antes || {};
     let defs = '<defs>';
     Object.keys(REL).concat(['tuya']).forEach(k => { const c = k === 'tuya' ? TUYA : REL[k].hex; defs += `<marker id="av-pf-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9" fill="none" stroke="${c}" stroke-width="1.6"/></marker>`; });
     defs += '</defs>';
@@ -968,6 +982,17 @@ VISTAS.red = {
     Object.keys(L.pos).forEach(id => { const p = L.pos[id]; nodos += nodoHTML(V, V.H[id], p.x, p.y, V.anima ? 'nace' : '', `--d:${Math.max(0, L.prof[id]) * 90}ms`); });
     const su = L.ySu != null ? `<p class="av-sueltos" style="left:${pad}px;top:${L.ySu}px">Sueltos · ${L.sueltos.length} · aún no se relacionan con nada</p>` : '';
     V.capa.innerHTML = `<svg class="av-red" width="${V.mundo.w}" height="${V.mundo.h}" aria-hidden="true">${defs}${paths}</svg>${ets}${su}${nodos}`;
+    if (!quieto() && Object.keys(antes).length) {
+      const mov = [];
+      V.capa.querySelectorAll('.av-h').forEach(el => { const o = antes[el.dataset.h], n = L.pos[el.dataset.h]; if (o && n && (Math.abs(o.x - n.x) > 2 || Math.abs(o.y - n.y) > 2)) { el.style.transform = `translate(${o.x - n.x}px,${o.y - n.y}px)`; mov.push(el); } });
+      if (mov.length) {
+        V.capa.querySelectorAll('path.ar,.av-re').forEach(el => { el.style.opacity = '0'; });
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          mov.forEach(el => { el.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)'; el.style.transform = ''; });
+          setTimeout(() => V.capa.querySelectorAll('path.ar,.av-re').forEach(el => { el.style.transition = 'opacity .25s linear'; el.style.opacity = ''; }), 420);
+        }));
+      }
+    }
     V.capa.style.width = V.mundo.w + 'px'; V.capa.style.height = V.mundo.h + 'px';
     if (V.anima) setTimeout(() => V.capa.querySelectorAll('path.ar.dib').forEach(p => { p.classList.remove('dib'); }), 1600);
     else setTimeout(() => V.capa.querySelectorAll('path.ar.dib').forEach(p => { p.classList.remove('dib'); }), 700);
@@ -1202,7 +1227,8 @@ VISTAS.mapa = {
     e.kFit = k;
     return { k, x: W / 2 - (x0 + x1) / 2 * k, y: Hh / 2 - (y0 + y1) / 2 * k };
   },
-  limites(V) { const f = (V.est && V.est.kFit) || 20; return { kMin: Math.max(1.2, f * 0.3), kMax: Math.max(f * 6, 160) }; },
+  // más cerca de unos 120 px por grado, el contorno de 110m deja ver sus rectas: ahí se para
+  limites(V) { const f = (V.est && V.est.kFit) || 20; return { kMin: Math.max(1.2, f * 0.3), kMax: clamp(f * 3, 60, 120) }; },
   sujeta(V) {
     const c = V.cam, W = V.lienzo.clientWidth, Hh = V.lienzo.clientHeight, cs = V.est.cosc;
     c.x = clamp(c.x, W - 180 * cs * c.k - 40, -(-180 * cs) * c.k + 40);
