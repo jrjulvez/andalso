@@ -107,5 +107,14 @@ const esc = { id: 'x9', esc: 1, escenario: 'campo', titulo: 'Mi once', capas: [{
 const pe = E.aNucleo2({ temas: [esc] })[0];
 ok(pe.entradas[0].tipo === 'pregunta' && pe.entradas[0].puerta === 'desgranar' && pe.piezas.length === 3 && pe.piezas.every(z => !z.hechos.length) && pe.piezas[2].origen === 'tuyo', 'un escenario: sus preguntas → entradas; sus elementos → piezas sin hechos (sin comprobar)');
 ok(pe.obras[0].tipo === 'lamina' && pe.obras[0].forma === 'campo' && pe.obras[0].sitios[0].x === 50 && E.aNucleo2(Object.assign({}, esc, { escenario: 'museo' })).obras[0].forma === 'sala' && E.aNucleo2(Object.assign({}, esc, { escenario: 'constelacion' })).obras.length === 0, 'el escenario da la forma de la obra (campo, sala; constelación, ninguna)');
+
+// ---------- la nota junta sus partes en minúscula a partir de la segunda (aviso de las láminas: «… y Dos opiniones») ----------
+const af = (v, clase) => ({ texto: 'algo', veredicto: v, clase: clase || 'hecho' });
+const pn = { entradas: [{ id: 'E1', afirmaciones: [af('no es así', 'cifra'), af('dicho'), af('dicho'), af('sin fuente'), af('sin fuente'), af('sin fuente')] }], hechos: [] };
+const tn = E.nota(pn, 'E1').texto;
+ok(tn === 'Una cifra que no es así, dos opiniones y tres sin fuente.', `la nota, sin mayúsculas a media frase: «${tn}»`);
+const pn2 = { entradas: [{ id: 'E1', afirmaciones: [af('es así'), af('es así'), af('dicho'), af('dicho')] }], hechos: [] };
+ok(E.nota(pn2, 'E1').texto === 'Dos que son así y dos opiniones.', 'la primera parte empieza en mayúscula y la segunda no');
+ok(E._.junta(['una opinión', 'Dos opiniones', 'INE sin fuente', 'Athletic, sin confirmar']) === 'una opinión, dos opiniones, INE sin fuente y Athletic, sin confirmar', 'al juntar, las siglas y los nombres propios se respetan');
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);

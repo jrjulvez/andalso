@@ -380,3 +380,15 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - regenerar las capturas de las vistas;
     - probar los gestos en un iPhone real (el fundador).
   - **Fase 3: falta el 11c, que está en marcha, y mañana el 13** (los recorridos con IA real).
+- 2026-12-05 16:10 · cuenta principal · **Revisado el 11c (motor, tercera vuelta): terminado sin IA real.** Pasan las 14 pruebas del motor.
+  - `motor/fijas.js`: la cifra de cada serie oficial sale de una consulta fija, compartida por día (`serie:<id>:<día>`), así que los gemelos tienen que coincidir.
+  - `motor/entidades.js`: separa los pares que se confunden, como Athletic y Atlético.
+  - La nota ya no pone mayúscula a media frase.
+  - **La principal** ha cargado `fijas.js` y `entidades.js` en `app/index.html`. Las 105 pruebas de la app siguen pasando.
+  - **Lanzado el 12b** (`tecnologia`): conectar `o.cache` a KV, ajustar los topes por operación y ampliar `worker_motor`.
+  - **Lanzada la revisión de marca de la fase 3** (`marca`), que va a `docs/equipo/REVISION-FASE3.md`.
+  - **Mañana, después de las 00:00 UTC:**
+    - el banco completo con `--verdad`, que incluye los gemelos y el partido;
+    - el coste de la consulta fija;
+    - decidir entre Haiku y Sonnet;
+    - después, el 13.

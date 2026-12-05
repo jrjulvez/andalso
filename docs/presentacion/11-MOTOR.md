@@ -133,6 +133,7 @@ Tres opciones tal como salen ahora: «Monta tu once del Real Madrid», «Haz tus
 - **Cuál es cuál.** Si la frase cita otro periodo («el paro juvenil del primer trimestre»), se consulta ese y además el último, y la nota los distingue: «El de/del <periodo>, X (organismo)…» y «El último publicado, Y…».
 - **Entidades** (`motor/entidades.js`, nuevo): tabla corta de pares que se confunden (Athletic y Atlético, Real Madrid y Real Sociedad, Supremo y Constitucional, Comunidad y Ayuntamiento de Madrid, Córdoba de España y de Argentina por coordenadas…). Un hecho de otra entidad o de su par se descarta («confunde X con Y»). En deportes, un partido programado tiene que coincidir en los dos equipos y en la competición. Las instrucciones a la IA piden el nombre completo.
 - **Provisional.** Un dato deportivo que cambia (fichajes, alineaciones, lesiones) con una sola fuente sin verificar no puede ser el dato bueno: la nota dice «está por comprobar: cambia a menudo y no hay dos fuentes».
+- La nota del corrector ya no pone mayúscula a media frase («… y dos opiniones»): al juntar las partes, de la segunda en adelante van en minúscula, y las siglas y los nombres propios se respetan (prueba en `empezar.test.mjs`).
 - El banco (`herramientas/banco/empezar.mjs`) cuenta ahora las entidades y en `--seco` añade los gemelos con consulta fija y el partido del Athletic.
 
 ### Cómo se prueba

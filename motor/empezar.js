@@ -221,7 +221,12 @@
   const conSerie = (h, dato, papel) => { const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (!s || !dato) return dato; const per = x.periodoDe(s, h.fecha); return `${dato} (${[per, papel, s.organismo].filter(Boolean).join(', ')})`; };
   const numES = n => String(n).replace('.', ',');
   const cifraES = c => c ? numES(c.valor) + (c.hasta != null ? '–' + numES(c.hasta) : '') + (c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : '') : '';
-  const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][n] || n} ${varios}`;
+  const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][n] || n} ${varios}`;
+  // al juntar las partes de la nota, de la segunda en adelante van en minúscula; las siglas (INE, BCE) y los nombres propios se respetan:
+  // solo se baja la primera palabra si es una palabra común de las que empiezan las partes
+  const COMUNES = /^(una?|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|que|sin|cifras?|afirmaci[oó]n|afirmaciones|opini[oó]n|opiniones|petici[oó]n|peticiones|el|la|los|las|lo|y|ninguna?|todas?|varias?|algunas?)$/i;
+  const aMinuscula = t => { const m = /^([A-ZÁÉÍÓÚÑ])([a-záéíóúñü]*)(?=[^A-Za-zÁÉÍÓÚÑáéíóúñü]|$)/.exec(t || ''); return m && COMUNES.test(m[1] + m[2]) ? m[1].toLowerCase() + t.slice(1) : t; };
+  const junta = partes => { const ps = partes.map((x, i) => i ? aMinuscula(x) : x); return ps.length > 1 ? ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1] : (ps[0] || ''); };
   function nota(proyecto, idEntrada) {
     const e = lista(proyecto && proyecto.entradas).find(x => x.id === idEntrada) || lista(proyecto && proyecto.entradas).slice(-1)[0];
     if (!e) return { texto: '', hechos: [] };
@@ -237,7 +242,7 @@
     pon(dicho.length, 'una opinión', 'opiniones');
     pon(sinF.length - reenvio.length, 'una sin fuente', 'sin fuente');
     pon(reenvio.length, 'una petición de reenvío', 'peticiones de reenvío');
-    let texto = partes.length ? (partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes.slice(-1) : partes[0]) + '.' : '';
+    let texto = partes.length ? junta(partes) + '.' : '';
     texto = texto.charAt(0).toUpperCase() + texto.slice(1);
     // el dato bueno: el hecho de cada corrección, con SU estado
     const hechos = [];
@@ -332,6 +337,6 @@
     return p;
   }
 
-  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fraseDe, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona } };
+  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fraseDe, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona, junta, aMinuscula } };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).empezar = api;
 })(typeof window !== 'undefined' ? window : globalThis);
