@@ -18,7 +18,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - **Intermediario de IA**: Cloudflare Worker en `proxy/worker.js` (api.andalso.news). Se publica solo con un workflow de GitHub Actions al hacer push a `proxy/**`. KV: binding `PIEZAS`.
   - El navegador hace POST a `https://api.andalso.news/` con la cabecera `x-andalso-codigo` y un cuerpo de mensajes de Anthropic (con la herramienta `web_search` si busca).
   - Primero intenta **Amazon Bedrock** (créditos de AWS) y, si falla, la **API de Anthropic** (saldo de la consola).
-  - En Bedrock la cuenta solo tiene **Claude Sonnet 4.6** y **Haiku 4.5**. Sonnet 5.5 y Haiku 5.5 dan 403 «not available for this account»; hay un caso abierto con AWS Support (179590539400421). La equivalencia está en `BEDROCK_EQUIV`; la búsqueda en Bedrock va por Tavily (`buscarTavily`), con la fecha del día en el sistema.
+  - En Bedrock la cuenta solo tiene **Claude Sonnet 4.6** y **Haiku 4.5**. Sonnet 5.5 y Haiku 5.5 dan 403 «not available for this account»; AWS Support (caso 179590539400421) contestó el 03-12-2026 que **no lo aprueba**, y que insistir en el caso o abrir otro no cambiará la respuesta; el acceso puede cambiar solo con el tiempo o hablando con ventas de AWS. La equivalencia está en `BEDROCK_EQUIV`; la búsqueda en Bedrock va por Tavily (`buscarTavily`), con la fecha del día en el sistema.
   - `GET /diag` devuelve el estado de Bedrock (modelos y pruebas por región); limitado a una llamada cada pocos minutos.
   - Gasto: tope total de 100 USD de créditos de AWS (contador en el Durable Object `Contador`) y 0 en Anthropic de pago, también para el maestro. Cuentas con correo y contraseña (5 preguntas al día). Ver `finanzas/` y `tecnologia/`.
   - Rutas `/bolsillo` (GET lista, POST añadir con metadatos og, POST `/bolsillo/borrar`), clave KV derivada del código.
@@ -80,7 +80,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Que el fundador pruebe en iPhone real los gestos (pellizco, toque largo, arrastre) y la portada nueva.
 - Fotos de temas buscadas por título en Commons: valorar si se quitan y se deja la inicial.
 - Comparativa objetiva 4.6 + Tavily frente a 5.5 + búsqueda de Anthropic con 5 preguntas reales.
-- Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits) y la respuesta al caso de soporte.
+- Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits).
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
 - Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.

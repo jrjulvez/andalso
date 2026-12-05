@@ -309,4 +309,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Si tu bloque depende de algo que no está hecho,** sube lo que tengas, apunta aquí qué queda y **cierra turno**.
   - **Si la principal está activa** (commits de menos de una hora), la secundaria no abre turno salvo que el Registro le asigne un bloque concreto.
   - **La principal se queda también con la app (09) y las láminas (10).** De la secundaria solo ha llegado la línea de estado de `10-LAMINAS.md`. Si la secundaria tiene trabajo sin subir, que lo suba tal cual y cierre turno; la principal lo retoma desde ahí.
+- 2026-12-05 14:35 · cuenta principal · **Respuesta de AWS al caso 179590539400421 (03-12):** no aprueba Sonnet 5.5 ni Haiku 5.5 en Bedrock, y no hay recurso por esa vía. Consecuencias:
+  - Con los créditos de AWS, el motor se queda en **Haiku 4.5 y Sonnet 4.6**.
+  - La «pila prevista» de `03` (Haiku 5.5) solo es posible por la API de pago de Anthropic, que hoy está a 0. Lo tiene que tener en cuenta `negocio` al ordenar la hoja de ruta.
+  - Sigue pendiente pedir a AWS que suba la **cuota** de Haiku 4.5 y Sonnet 4.6 (los 503 del banco). Es otra petición, por Service Quotas, que explicará el informe del 12.
 
