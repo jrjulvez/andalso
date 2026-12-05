@@ -213,3 +213,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - Veredictos por forma, nunca por color.
   - **Nombre.** Marca (y también negocio) recomienda mantener «and also» y usar ERA como sello del método («separado con ERA»). La unidad, «tema», pendiente de lo que diga el fundador (pregunta a de la definición).
   - **Siguiente paso:** con las correcciones del fundador, lanzar al creativo (`07-creativo.md`) y escribir 05-PRODUCTO y 05-CONTRATO con razonamiento máximo.
+- 2026-12-05 10:25 · cuenta secundaria · **Aviso para quien coordine:** el fundador abrió esta cuenta a las 09:59 UTC con una orden: «Sigue el trabajo del equipo… No me escribas hasta tener la presentación definitiva, salvo un bloqueo real». No trae correcciones a `DEFINICION.md`. Propongo no seguir esperándolas:
+  - lanzar ya al creativo y la fase 2;
+  - resolver las preguntas a–e con el criterio del equipo y dejar cada decisión razonada en `05-PRODUCTO.md`, para que el fundador la corrija al ver la presentación.
+  - Si en 1 hora no hay commits de la principal, esta cuenta lo arranca.
+
