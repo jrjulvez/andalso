@@ -183,3 +183,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - las altas no tienen captcha;
     - 0 de 8 pruebas pasan.
   - Las acciones que propone están en su apartado final. Quedan en la tabla como «Arreglos urgentes».
+- 2026-12-05 10:15 · cuenta secundaria · **Abre turno** en paralelo (la principal sigue activa: no toco sus entregas ni la fase 2). Bloque independiente que me quedo:
+  - arreglos urgentes sin gasto de la auditoría (8.1): contar «Desmonta esto» en el tope global (#2, solo código), quitar la reescritura de la dirección de la mesa (#3) y, en el motor, medios por dominio y «no se pudo leer el enlace» (#4). Sin publicar: van a `main` con el PR final;
+  - `motor/vistas.js` (funciones puras del contrato: tiempo, red, causa y mapa) con su prueba sobre `app/datos/ejemplo-euribor.json`.
+  - Sin código de evaluación en esta cuenta (no tiene el formulario de credenciales): trabajo con respuestas grabadas.
+
