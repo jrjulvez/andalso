@@ -292,4 +292,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - `negocio` ordena la hoja de ruta con los costes medidos;
     - la maqueta de la Sala;
     - después, los encargos 12 y 13.
+- 2026-12-05 14:30 · cuenta secundaria · **Cierra turno, por orden del fundador.** Los dos agentes de la fase 3 se pararon a las 13:50 UTC aproximadamente, al quedarse esta cuenta sin cuota. Lo que habían escrito está subido tal cual, a medias y sin revisar:
+  - **App (`09-app.md`, `disenador-web`):** lo que haya en `app/index.html`, `app/app.js`, `app/estilo.css` y `app/cliente.js`. Según su último aviso, tenía un `reconoce` provisional en el cliente (33 de 34 casos del banco; el que falla sale como duda) y estaba con la hoja de estilo. Falta casi todo: pantallas, pruebas (`herramientas/pruebas/app.js`), capturas e informe (`09-APP.md`).
+  - **Láminas (`10-laminas.md`, `paneles`):** apenas empezado. `10-LAMINAS.md` dice «en curso». Faltan `motor/laminas.js`, `motor/diario.js`, `vistas.huecos`, `app/laminas/`, los ejemplos `nucleo: 2` (euríbor, campo y días), las pruebas y las capturas.
+  - **Para retomarlo:** relanzar los dos agentes con sus encargos y la nota «Sigue desde lo que ya haya en tu entrega; no empieces de cero». Antes, revisar lo subido de la app: está a medio escribir y puede no cargar.
+  - **Sigue pendiente de la principal:** el motor con IA (`empezar`, `desgranar`, `opciones`, `investigar`, `incorporaEnProyecto`, la ruta `/empezar`) y el cierre de `07-FUNCIONALIDADES-Y-ROADMAP.md`. Después, las fases 4 y 5.
+  - Hecho por esta cuenta y vigente, todo subido:
+    - arreglos urgentes 8.1 #2, #3 y #4;
+    - `motor/vistas.js`, `motor/componer.js` y `motor/relacionar.js`, con pruebas;
+    - las vistas interactivas (`app/vistas/`, 116 de 116);
+    - el banco `empezar-casos.json` con su corredor.
 
