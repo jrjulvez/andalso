@@ -324,3 +324,20 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - La «pila prevista» de `03` (Haiku 5.5) solo es posible por la API de pago de Anthropic, que hoy está a 0. Lo tiene que tener en cuenta `negocio` al ordenar la hoja de ruta.
   - Sigue pendiente pedir a AWS que suba la **cuota** de Haiku 4.5 y Sonnet 4.6 (los 503 del banco). Es otra petición, por Service Quotas, que explicará el informe del 12.
 
+- 2026-12-05 · cuenta principal · **Revisado el encargo 12 (intermediario): terminado.** Las pruebas pasan: `worker_local` y `worker_motor`.
+  - Rutas nuevas: `/empezar`, `/investigar`, `/relaciones` y `/redacta`.
+  - Bedrock se reintenta.
+  - Una operación a la vez por cuenta, y una cola de 2.
+  - Caché por huella, cupo de 5 operaciones al día y `/salud`.
+  - **Corregido en el informe (§ 3.3, paso 6):** la subida de cuota no va al caso 179590539400421, que está cerrado y era una aprobación de modelo. Va a un caso nuevo de *Service limit increase*.
+  - **Para el fundador, antes de abrir a la gente:** pedir la cuota en Service Quotas (eu-west-1), con los valores y los pasos del § 3.3.
+  - **KV:** aguanta de 10 a 15 personas activas al día; el plan para pasar a D1 está en el § 7.
+  - **Avisos enviados a los agentes en marcha:**
+    - a la app: las rutas nuevas y sincronizar como mucho una vez cada 60 s;
+    - al 11b: el modelo en la clave de caché, el coste con el modelo real y el tope de 4 lecturas.
+  - Siguen en marcha:
+    - 11b (motor, segunda vuelta);
+    - 09 (app);
+    - 10 (láminas).
+
+    Los tres siguen desde lo que dejó la secundaria.
