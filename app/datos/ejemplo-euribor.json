@@ -1,0 +1,1268 @@
+{
+ "nota": "DATOS DE DESARROLLO. Hechos, voces, paja e hilos salen de separaciones REALES del motor (docs/banco/separar-2026-12-03-sonnet-x2.json). Cifra, fecha y lugar de cada hecho se han puesto a mano a partir de su enunciado. Las relaciones son de EJEMPLO (ejemplo: true) hasta que existan investigar y relacionar.",
+ "tema": {
+  "id": "ejemplo-euribor",
+  "nucleo": 1,
+  "ejemplo": true,
+  "titulo": "El euríbor y tu hipoteca",
+  "creado": "2026-12-03T00:10:12.360Z",
+  "actualizado": "2026-12-05T09:30:01.472Z",
+  "mod": 1796463001472,
+  "entradas": [
+   {
+    "id": "euribor-whatsapp",
+    "cuando": "2026-12-03T00:10:12.360Z",
+    "tipo": "mensaje",
+    "de": "un grupo de WhatsApp",
+    "url": "",
+    "titulo": "",
+    "medio": "",
+    "original": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.",
+    "lectura": "",
+    "de_que_va": "El mensaje alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 €/mes en las hipotecas variables. Lo lanza un anónimo de WhatsApp y mezcla cifras inventadas con una tendencia alcista real.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "Las dos cifras clave del mensaje (euríbor al 4% y subida de 300 €) son falsas; la subida real del euríbor es un hecho, pero con valores muy distintos a los del mensaje."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor se ha disparado al 4%",
+      "pos": [
+       32,
+       64
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "no es así",
+      "porque": "El euríbor cerró noviembre en 3,314% según el Banco de España; está lejos del 4%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "euribor.com.es",
+        "url": "https://www.euribor.com.es/2026/12/02/el-euribor-marca-el-3314-el-nivel-mas-alto-del-ano",
+        "fecha": "2026-12-02",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Banco de España / kelisto.es",
+        "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H1",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a2",
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "pos": [
+       67,
+       109
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "no es así",
+      "porque": "Las fuentes calculan subidas de entre 89 € y 103 €/mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "finanzas.com",
+        "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+        "fecha": "2026-12-01",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "H2",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Los bancos se están forrando a nuestra costa.",
+      "pos": [
+       111,
+       156
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una opinión sin autor identificado; no hay fuente que lo confirme ni lo niegue.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a5",
+      "texto": "Pasadlo.",
+      "pos": [
+       157,
+       165
+      ],
+      "literal": true,
+      "clase": "relleno",
+      "veredicto": "dicho",
+      "porque": "Llamada a difundir sin verificar; no es un hecho comprobable.",
+      "quien": "Autor anónimo del mensaje de WhatsApp",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "coste": {
+     "segundos": 25.1,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   {
+    "id": "euribor-titular",
+    "cuando": "2026-12-03T00:10:12.380Z",
+    "tipo": "titular",
+    "de": "un titular",
+    "url": "",
+    "titulo": "",
+    "medio": "",
+    "original": "El euríbor cierra noviembre en el 3,314%, su nivel más alto en lo que va de año",
+    "lectura": "",
+    "de_que_va": "El titular informa del dato mensual del euríbor de noviembre de 2026, que marca el valor más alto del año. Importa porque determina la revisión de las hipotecas variables de miles de familias en España.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "La media provisional de noviembre en el 3,314% está confirmada por múltiples medios; el dato oficial del Banco de España se publicará en los primeros días de diciembre."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "El euríbor cierra noviembre en el 3,314%",
+      "pos": [
+       0,
+       40
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "La cifra es correcta pero aún es media provisional: el Banco de España publica el dato oficial en diciembre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "RTVE",
+        "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "BOE / Banco de España (octubre oficial)",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
+        "fecha": "2026-11-03",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "H1",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "su nivel más alto en lo que va de año",
+      "pos": [
+       42,
+       79
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "a medias",
+      "porque": "Es el más alto desde julio de 2024, pero septiembre rozó el 3,423% en tasas diarias, aunque su media mensual fue 3,247%.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Finanzas.com",
+        "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Expansión",
+        "url": "https://www.expansion.com/mercados/euribor/2026/11/20/euribor-hoy-20-noviembre-euribor-cierra-semana-nuevo-maximo-acerca-3-4.html",
+        "fecha": "2026-11-20",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "H4",
+      "nota": ""
+     }
+    ],
+    "coste": {
+     "segundos": 21.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   {
+    "id": "euribor-columna",
+    "cuando": "2026-12-03T00:10:34.026Z",
+    "tipo": "mensaje",
+    "de": "una columna de opinión",
+    "url": "",
+    "titulo": "",
+    "medio": "",
+    "original": "Otro mes negro para las familias: el euríbor vuelve a subir y cierra noviembre por encima del 3,3%. Quien tenga una hipoteca variable lo notará en su próxima revisión.",
+    "lectura": "",
+    "de_que_va": "Una columna de opinión afirma que el euríbor ha cerrado noviembre al alza, superando el 3,3 %, y que eso encarecerá las hipotecas variables. Lo dice el autor de la columna y afecta a todos los hipotecados con tipo variable que tengan una revisión próxima.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "La subida del euríbor en noviembre está ampliamente confirmada por múltiples fuentes, aunque el dato oficial del Banco de España en el BOE se espera en los primeros días de diciembre."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor vuelve a subir y cierra noviembre por encima del 3,3%",
+      "pos": [
+       34,
+       98
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Media provisional de noviembre: 3,314 %, subida desde el 3,239 % de octubre.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "El Mundo / Actualidad Económica",
+        "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Idealista/news",
+        "url": "https://www.idealista.com/news/finanzas/hipotecas/2026/11/30/926923-el-euribor-aprieta-a-los-hipotecados-cierra-noviembre-en-el-3-3-maximos-desde-julio-de",
+        "fecha": "2026-11-30",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "H1",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "Quien tenga una hipoteca variable lo notará en su próxima revisión.",
+      "pos": [
+       100,
+       167
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "es así",
+      "porque": "Revisión anual compara con noviembre 2025 (2,217 %): la cuota sube ~86-90 € al mes.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Roams",
+        "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H2",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a3",
+      "texto": "Otro mes negro para las familias",
+      "pos": [
+       0,
+       32
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Juicio de valor del columnista; no es un dato objetivo.",
+      "quien": "Autor de la columna de opinión",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "coste": {
+     "segundos": 25.2,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": false
+    }
+   },
+   {
+    "id": "euribor-elpais",
+    "cuando": "2026-12-03T00:11:58.053Z",
+    "tipo": "articulo",
+    "de": "un enlace",
+    "url": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+    "titulo": "El euríbor toca máximos de 2024 tras subir al 3,314% en noviembre",
+    "medio": "El País",
+    "original": "El euríbor escala de nuevo, después de darse un breve respiro en octubre. El índice al que están referenciadas la mayor parte de las hipotecas variables en España cierra noviembre en el 3,314%, su nivel más alto desde julio de 2024. «El euríbor no espera a las decisiones oficiales, las descuenta por anticipado», asegura Pablo Vega, experto en finanzas del comparador Roams. El comparador financiero HelpMyCash calcula que una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes. En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE. Los futuros dan una probabilidad de solo el 25% a otro aumento del precio del dinero en febrero y del 54% en la reunión de marzo.",
+    "lectura": "",
+    "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto en más de dos años, impulsado por la inflación energética y la expectativa de nueva subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
+    "estado": {
+     "etiqueta": "confirmado",
+     "explicacion": "El cierre del euríbor en noviembre al 3,314% está confirmado por varias fuentes; la subida del BCE en diciembre está muy descontada pero aún no se ha producido (reunión el 17 de diciembre)."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor cierra noviembre en el 3,314%, su nivel más alto desde julio de 2024",
+      "pos": null,
+      "literal": false,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "El 3,314% de noviembre está confirmado; lo de «máximo desde julio de 2024» no se puede verificar sin el dato de julio 2024.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Bankinter Blog",
+        "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H1",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a2",
+      "texto": "El aumento sostenido de la inflación de la zona euro, que repuntó hasta el 4% en octubre debido al encarecimiento de la energía",
+      "pos": null,
+      "literal": false,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Eurostat confirmó el 4% en octubre de 2026, con la energía como componente principal.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Merca2 / Eurostat",
+        "url": "https://www.merca2.es/2026/11/18/inflacion-espana-octubre-eurostat-2510460",
+        "fecha": "2026-11-18",
+        "tipo": "otra"
+       },
+       {
+        "medio": "TheOfficer / Eurostat",
+        "url": "https://theofficer.es/la-inflacion-de-la-zona-euro-sube-al-40-en-octubre-de-2026",
+        "fecha": "",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H28",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a3",
+      "texto": "El mercado da por sentado que el BCE acometerá una nueva subida de tipos en la reunión de diciembre. Un incremento de 25 puntos básicos que situaría el precio del dinero en el 2,75%.",
+      "pos": null,
+      "literal": false,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "Fuentes financieras cifran la probabilidad de subida al 93% y varios miembros del BCE la han respaldado públicamente.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Morningstar",
+        "url": "https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-del-euro-se-modera-pero-la-subida-de-tipos-del-bce-sigue-en-marcha",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Raisin",
+        "url": "https://www.raisin.com/es-es/noticias/prevision-tipos-interes-diciembre-2026",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H29",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a4",
+      "texto": "«El euríbor no espera a las decisiones oficiales, las descuenta por anticipado», asegura Pablo Vega, experto en finanzas del comparador Roams.",
+      "pos": [
+       233,
+       375
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es la opinión de un experto de un comparador comercial, sin respaldo de fuente institucional.",
+      "quien": "Pablo Vega, experto de Roams",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a5",
+      "texto": "El comparador financiero HelpMyCash calcula que una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes",
+      "pos": [
+       376,
+       595
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "dicho",
+      "porque": "Es una estimación de un comparador comercial sobre un supuesto hipotético, no un dato oficial.",
+      "quien": "HelpMyCash",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a6",
+      "texto": "En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE.",
+      "pos": [
+       597,
+       721
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "sin fuente",
+      "porque": "No se ha encontrado ese dato específico del INE en las búsquedas realizadas.",
+      "quien": "",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a7",
+      "texto": "los futuros dan una probabilidad de solo el 25% a otro aumento del precio del dinero en febrero y del 54% en la reunión de marzo",
+      "pos": [
+       722,
+       850
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "Morningstar confirma el 54% para marzo; el 25% para febrero no aparece en las fuentes consultadas.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Morningstar",
+        "url": "https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-del-euro-se-modera-pero-la-subida-de-tipos-del-bce-sigue-en-marcha",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "H30",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     }
+    ],
+    "coste": {
+     "segundos": 33.9,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-sonnet-4-6",
+     "leyo_enlace": true
+    }
+   }
+  ],
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El euríbor cerró noviembre de 2026 en el 3,314%, su máximo anual, publicado oficialmente por el Banco de España el 1 de diciembre de 2026.",
+    "estado": "confirmado",
+    "fuentes": [
+     {
+      "medio": "euribor.com.es",
+      "url": "https://www.euribor.com.es/2026/12/02/el-euribor-marca-el-3314-el-nivel-mas-alto-del-ano",
+      "fecha": "2026-12-02",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Banco de España / kelisto.es",
+      "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "RTVE",
+      "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "BOE / Banco de España (octubre oficial)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
+      "fecha": "2026-11-03",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "El Mundo / Actualidad Económica",
+      "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Idealista/news",
+      "url": "https://www.idealista.com/news/finanzas/hipotecas/2026/11/30/926923-el-euribor-aprieta-a-los-hipotecados-cierra-noviembre-en-el-3-3-maximos-desde-julio-de",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Bankinter Blog",
+      "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     },
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     },
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:09.623Z",
+    "cifra": {
+     "valor": 3.314,
+     "unidad": "%"
+    },
+    "fecha": "2026-11",
+    "lugar": {
+     "nombre": "Banco de España, Madrid",
+     "lat": 40.4189,
+     "lon": -3.6941
+    }
+   },
+   {
+    "id": "H2",
+    "enunciado": "Para una hipoteca de 150.000 € a 25 años con diferencial del 1%, la subida estimada en la revisión ronda los 89-103 €/mes, según varios medios especializados.",
+    "estado": "una fuente",
+    "fuentes": [
+     {
+      "medio": "finanzas.com",
+      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+      "fecha": "2026-12-01",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Roams",
+      "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     },
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:07.634Z",
+    "cifra": {
+     "valor": 89,
+     "hasta": 103,
+     "unidad": "€/mes"
+    },
+    "fecha": "",
+    "lugar": null
+   },
+   {
+    "id": "H3",
+    "enunciado": "El BCE celebra reunión el 17 de diciembre de 2026, y el mercado descuenta una subida de tipos de 25 puntos básicos que podría llevar el euríbor por encima del 3,4% por primera vez desde 2024.",
+    "estado": "una fuente",
+    "fuentes": [
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/12/01/euribor-hoy-1-diciembre-mes-decide-cuota-enero-empieza-3-324.html",
+      "fecha": "2026-12-01",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Infobae / Kelisto",
+      "url": "https://www.infobae.com/economia/2026/11/29/mas-madera-para-el-euribor-sube-en-noviembre-al-331-y-eleva-en-1240-euros-anuales-el-coste-medio-de-las-hipotecas-tras-dispararse-un-49-en-un-ano",
+      "fecha": "2026-11-29",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:05.563Z",
+    "cifra": {
+     "valor": 25,
+     "unidad": "puntos básicos"
+    },
+    "fecha": "2026-12-17",
+    "lugar": {
+     "nombre": "Banco Central Europeo, Fráncfort",
+     "lat": 50.1096,
+     "lon": 8.7036
+    }
+   },
+   {
+    "id": "H4",
+    "enunciado": "El 3,314% de noviembre es la media mensual más alta de 2026, superando el 3,247% de septiembre.",
+    "estado": "una fuente",
+    "fuentes": [
+     {
+      "medio": "Finanzas.com",
+      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/20/euribor-hoy-20-noviembre-euribor-cierra-semana-nuevo-maximo-acerca-3-4.html",
+      "fecha": "2026-11-20",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:05.563Z",
+    "cifra": {
+     "valor": 3.314,
+     "unidad": "%"
+    },
+    "fecha": "2026-11",
+    "lugar": null
+   },
+   {
+    "id": "H5",
+    "enunciado": "En noviembre de 2025 el euríbor estaba en el 2,217%, lo que supone que en un año ha subido más de 1 punto porcentual.",
+    "estado": "una fuente",
+    "fuentes": [
+     {
+      "medio": "RTVE",
+      "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "fecha": "2026-11-30",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Roams",
+      "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-titular",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:05.563Z",
+    "cifra": {
+     "valor": 2.217,
+     "unidad": "%"
+    },
+    "fecha": "2025-11",
+    "lugar": null
+   },
+   {
+    "id": "H6",
+    "enunciado": "El 62,5 % de las nuevas hipotecas sobre vivienda firmadas en septiembre de 2026 fueron a tipo fijo, según el INE, por lo que la subida del euríbor no afecta a más de la mitad de los nuevos hipotecados.",
+    "estado": "fuentes menores",
+    "fuentes": [
+     {
+      "medio": "Roams (con dato INE)",
+      "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-columna",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:17:05.563Z",
+    "actualizado": "2026-12-03T00:17:05.563Z",
+    "cifra": {
+     "valor": 62.5,
+     "unidad": "%"
+    },
+    "fecha": "2026-09",
+    "lugar": {
+     "nombre": "INE, Madrid",
+     "lat": 40.4545,
+     "lon": -3.6907
+    }
+   },
+   {
+    "id": "H28",
+    "enunciado": "La inflación de la zona euro fue del 4,0% en octubre de 2026, con la energía subiendo un 20,8% interanual, según Eurostat.",
+    "estado": "fuentes menores",
+    "fuentes": [
+     {
+      "medio": "Merca2 / Eurostat",
+      "url": "https://www.merca2.es/2026/11/18/inflacion-espana-octubre-eurostat-2510460",
+      "fecha": "2026-11-18",
+      "tipo": "otra"
+     },
+     {
+      "medio": "TheOfficer / Eurostat",
+      "url": "https://theofficer.es/la-inflacion-de-la-zona-euro-sube-al-40-en-octubre-de-2026",
+      "fecha": "",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:17:07.641Z",
+    "actualizado": "2026-12-03T00:17:07.641Z",
+    "cifra": {
+     "valor": 4,
+     "unidad": "%"
+    },
+    "fecha": "2026-10",
+    "lugar": {
+     "nombre": "Eurostat, Luxemburgo",
+     "lat": 49.6116,
+     "lon": 6.1319
+    }
+   },
+   {
+    "id": "H29",
+    "enunciado": "El mercado descuenta con un 93% de probabilidad que el BCE suba tipos 25 puntos básicos el 17 de diciembre de 2026, hasta el 2,75%.",
+    "estado": "fuentes menores",
+    "fuentes": [
+     {
+      "medio": "Morningstar",
+      "url": "https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-del-euro-se-modera-pero-la-subida-de-tipos-del-bce-sigue-en-marcha",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Raisin",
+      "url": "https://www.raisin.com/es-es/noticias/prevision-tipos-interes-diciembre-2026",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:17:07.641Z",
+    "actualizado": "2026-12-03T00:17:07.641Z",
+    "cifra": {
+     "valor": 93,
+     "unidad": "%"
+    },
+    "fecha": "2026-12-17",
+    "lugar": null
+   },
+   {
+    "id": "H30",
+    "enunciado": "Los mercados de derivados asignan un 54% de probabilidad a una subida adicional del BCE en marzo de 2027, según Morningstar a 1 de diciembre de 2026.",
+    "estado": "fuentes menores",
+    "fuentes": [
+     {
+      "medio": "Morningstar",
+      "url": "https://global.morningstar.com/es/economia/la-inflacin-de-la-zona-del-euro-se-modera-pero-la-subida-de-tipos-del-bce-sigue-en-marcha",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [
+       "a7"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:17:07.641Z",
+    "actualizado": "2026-12-03T00:17:07.641Z",
+    "cifra": {
+     "valor": 54,
+     "unidad": "%"
+    },
+    "fecha": "2027-03",
+    "lugar": null
+   },
+   {
+    "id": "H31",
+    "enunciado": "El BCE ya aplicó dos subidas de tipos en 2026 (junio y septiembre, +0,25% cada una), llevando la facilidad de depósito del 2,00% al 2,50% actual antes de la reunión de diciembre.",
+    "estado": "una fuente",
+    "fuentes": [
+     {
+      "medio": "Rankia",
+      "url": "https://www.rankia.com/blog/mejores-hipotecas/7538968-inflacion-espana-sube-octubre-2026",
+      "fecha": "",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/2026/11/11/bce-fed-anticipan-subidas-tipos-reuniones-diciembre.html",
+      "fecha": "2026-11-11",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-elpais",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:17:07.641Z",
+    "actualizado": "2026-12-03T00:17:07.641Z",
+    "cifra": {
+     "valor": 0.25,
+     "unidad": "puntos"
+    },
+    "fecha": "2026-09",
+    "lugar": {
+     "nombre": "Banco Central Europeo, Fráncfort",
+     "lat": 50.1096,
+     "lon": 8.7036
+    }
+   },
+   {
+    "id": "H32",
+    "enunciado": "El IPC adelantado de noviembre de 2026 es del 4,1%, según el INE el 27 de noviembre.",
+    "estado": "confirmado",
+    "fuentes": [
+     {
+      "medio": "INE",
+      "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/economia/2026/11/27/inflacion-modera-4-1-noviembre-pensiones-revalorizaran-3-5-2027.html",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-rtve",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "origen": "separar",
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:17:11.435Z",
+    "actualizado": "2026-12-03T00:17:11.435Z",
+    "cifra": {
+     "valor": 4.1,
+     "unidad": "%"
+    },
+    "fecha": "2026-11-27",
+    "lugar": {
+     "nombre": "INE, Madrid",
+     "lat": 40.4545,
+     "lon": -3.6907
+    }
+   }
+  ],
+  "voces": [
+   {
+    "id": "V1",
+    "quien": "Autor anónimo del mensaje de WhatsApp",
+    "dice": "Los bancos se están forrando a nuestra costa.",
+    "sobre": "",
+    "entrada": "euribor-whatsapp",
+    "fuente": null
+   },
+   {
+    "id": "V2",
+    "quien": "Autor anónimo del mensaje de WhatsApp",
+    "dice": "Pasadlo.",
+    "sobre": "",
+    "entrada": "euribor-whatsapp",
+    "fuente": null
+   },
+   {
+    "id": "V3",
+    "quien": "Autor de la columna de opinión",
+    "dice": "Otro mes negro para las familias",
+    "sobre": "",
+    "entrada": "euribor-columna",
+    "fuente": null
+   },
+   {
+    "id": "V4",
+    "quien": "Pablo Vega, experto de Roams",
+    "dice": "«El euríbor no espera a las decisiones oficiales, las descuenta por anticipado», asegura Pablo Vega, experto en finanzas del comparador Roams.",
+    "sobre": "",
+    "entrada": "euribor-elpais",
+    "fuente": null
+   },
+   {
+    "id": "V5",
+    "quien": "HelpMyCash",
+    "dice": "El comparador financiero HelpMyCash calcula que una hipoteca media en España (unos 150.000 euros a 25 años, con un diferencial del 1% sobre el euríbor) que se revise anualmente aumentará su cuota en unos 90 euros al mes",
+    "sobre": "",
+    "entrada": "euribor-elpais",
+    "fuente": null
+   }
+  ],
+  "paja": [
+   {
+    "id": "P1",
+    "texto": "el euríbor se ha disparado al 4%",
+    "veredicto": "no es así",
+    "por": "El euríbor cerró noviembre en 3,314% según el Banco de España; está lejos del 4%.",
+    "entrada": "euribor-whatsapp"
+   },
+   {
+    "id": "P2",
+    "texto": "en enero las cuotas suben 300 euros al mes",
+    "veredicto": "no es así",
+    "por": "Las fuentes calculan subidas de entre 89 € y 103 €/mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
+    "entrada": "euribor-whatsapp"
+   },
+   {
+    "id": "P3",
+    "texto": "Pasadlo.",
+    "veredicto": "dicho",
+    "por": "Llamada a difundir sin verificar; no es un hecho comprobable.",
+    "entrada": "euribor-whatsapp"
+   },
+   {
+    "id": "P4",
+    "texto": "El euríbor cierra noviembre en el 3,314%",
+    "veredicto": "a medias",
+    "por": "La cifra es correcta pero aún es media provisional: el Banco de España publica el dato oficial en diciembre.",
+    "entrada": "euribor-titular"
+   },
+   {
+    "id": "P5",
+    "texto": "su nivel más alto en lo que va de año",
+    "veredicto": "a medias",
+    "por": "Es el más alto desde julio de 2024, pero septiembre rozó el 3,423% en tasas diarias, aunque su media mensual fue 3,247%.",
+    "entrada": "euribor-titular"
+   },
+   {
+    "id": "P6",
+    "texto": "el euríbor cierra noviembre en el 3,314%, su nivel más alto desde julio de 2024",
+    "veredicto": "a medias",
+    "por": "El 3,314% de noviembre está confirmado; lo de «máximo desde julio de 2024» no se puede verificar sin el dato de julio 2024.",
+    "entrada": "euribor-elpais"
+   },
+   {
+    "id": "P7",
+    "texto": "En septiembre de 2026, del total de préstamos firmados, el 62,5% se constituyó a tipo fijo, según los últimos datos del INE.",
+    "veredicto": "sin fuente",
+    "por": "No se ha encontrado ese dato específico del INE en las búsquedas realizadas.",
+    "entrada": "euribor-elpais"
+   },
+   {
+    "id": "P8",
+    "texto": "los futuros dan una probabilidad de solo el 25% a otro aumento del precio del dinero en febrero y del 54% en la reunión de marzo",
+    "veredicto": "a medias",
+    "por": "Morningstar confirma el 54% para marzo; el 25% para febrero no aparece en las fuentes consultadas.",
+    "entrada": "euribor-elpais"
+   }
+  ],
+  "relaciones": [
+   {
+    "id": "R1",
+    "de": "H28",
+    "a": "H31",
+    "tipo": "explica",
+    "porque": "con la inflación al 4 %, el BCE sube tipos",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R2",
+    "de": "H32",
+    "a": "H28",
+    "tipo": "amplia",
+    "porque": "la inflación española va en la misma línea",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R3",
+    "de": "H31",
+    "a": "H1",
+    "tipo": "consecuencia",
+    "porque": "el euríbor descuenta las subidas del BCE",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R4",
+    "de": "H29",
+    "a": "H3",
+    "tipo": "amplia",
+    "porque": "lo que el mercado espera de esa reunión",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R5",
+    "de": "H3",
+    "a": "H1",
+    "tipo": "explica",
+    "porque": "el euríbor se adelanta a lo que decida el BCE",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R6",
+    "de": "H1",
+    "a": "H2",
+    "tipo": "consecuencia",
+    "porque": "la revisión de la hipoteca toma el euríbor",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R7",
+    "de": "H5",
+    "a": "H1",
+    "tipo": "amplia",
+    "porque": "hace un año estaba en el 2,217 %",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R8",
+    "de": "H4",
+    "a": "H1",
+    "tipo": "amplia",
+    "porque": "la media más alta del año",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R9",
+    "de": "H30",
+    "a": "H29",
+    "tipo": "amplia",
+    "porque": "y después, marzo",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   },
+   {
+    "id": "R10",
+    "de": "H6",
+    "a": "H2",
+    "tipo": "contradice",
+    "porque": "quien firmó a tipo fijo no nota la subida",
+    "sostiene": "fuente",
+    "fuentes": [],
+    "ejemplo": true
+   }
+  ],
+  "hilos": [
+   {
+    "id": "L1",
+    "pregunta": "¿Cuándo volverá a bajar el euríbor?",
+    "desde": "euribor-whatsapp",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L2",
+    "pregunta": "¿Qué decidirá el BCE el 17 de diciembre?",
+    "desde": "euribor-whatsapp",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L3",
+    "pregunta": "¿Cuántas hipotecas variables hay en España?",
+    "desde": "euribor-whatsapp",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L4",
+    "pregunta": "¿Qué diferencial medio tienen las hipotecas actuales?",
+    "desde": "euribor-whatsapp",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L5",
+    "pregunta": "¿Compensa pasarse a tipo fijo ahora?",
+    "desde": "euribor-whatsapp",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L6",
+    "pregunta": "¿Cuándo publica el Banco de España el dato oficial?",
+    "desde": "euribor-titular",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L7",
+    "pregunta": "¿Por qué sube el euríbor si el BCE no sube tipos?",
+    "desde": "euribor-titular",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L8",
+    "pregunta": "¿Cuántas hipotecas variables se revisan en diciembre?",
+    "desde": "euribor-titular",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L9",
+    "pregunta": "¿Volverá el euríbor al 3,5% en 2027?",
+    "desde": "euribor-titular",
+    "estado": "abierto",
+    "resultado": null
+   },
+   {
+    "id": "L10",
+    "pregunta": "¿Qué impacto tiene en los nuevos compradores de vivienda?",
+    "desde": "euribor-titular",
+    "estado": "abierto",
+    "resultado": null
+   }
+  ],
+  "notas": [
+   {
+    "id": "N1",
+    "texto": "Mi revisión es en marzo: mirar qué dice el banco.",
+    "sobre": "H2",
+    "cuando": "2026-12-05T09:30:01.472Z"
+   }
+  ],
+  "noticias": []
+ }
+}
