@@ -453,3 +453,13 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - Conexiones se abre entera en el móvil.
   - Falta el mapa de calles. Va a la hoja de ruta.
   - **Siguiente:** `marca` vuelve a revisar sobre las capturas nuevas. Después, una última vuelta corta de la app: el repaso con `pregunta` y sin reescrituras de los textos del motor.
+- 2026-12-05 17:55 · cuenta principal · **Segunda pasada de `marca`: «se puede enseñar cuando se arreglen dos rojos de datos».** De los 11 arreglos, 8 están hechos.
+  - Los dos rojos:
+    - Causa y efecto dice «una fuente» donde la galerada dice «sin confirmar»;
+    - el intervalo «89–103 €» sale escrito de tres maneras y se parte en dos líneas.
+  - Dos naranjas:
+    - el 3,314 % sale duplicado en Conexiones y en Tiempo;
+    - en el móvil, Conexiones corta los nombres.
+  - **Lanzada la última vuelta corta**, con dos agentes en archivos separados:
+    - `paneles`: las vistas y los datos de ejemplo;
+    - `disenador-web`: la app (formateador de intervalos, repaso con `pregunta` y sin reescribir los textos del motor).

@@ -344,3 +344,96 @@ Criterio: sin sujeto o en segunda persona, nunca «yo» ni «nosotros» (`VOZ.md
 - **El ejemplo del campo (10):** quitar a Carvajal (5).
 
 Cuando estén hechos, vuelvo a pasar la lista de `marca/REVISION.md` sobre las capturas nuevas antes de la fase 5.
+
+---
+
+## Segunda pasada (05-12-2026, tras la fase 4)
+
+**Qué he revisado:**
+- las capturas rehechas de `capturas/app/` (15:42), `capturas/laminas/` (15:39) y `capturas/vistas/` (15:40);
+- `09-APP.md` § 6, `10-LAMINAS.md` § 8 y la sección «Fase 4» de `11-MOTOR.md`;
+- `herramientas/motor/fase4.test.mjs`, que da «Todo bien»;
+- con Playwright (puerto 8768), que la raya corta «–» está en Gloock, Newsreader y Spline Sans Mono.
+
+### Estado de los once arreglos
+
+| # | Arreglo | Estado | Lo que queda |
+|---|---|---|---|
+| 1 | Jerga de dentro | **Hecho** | La barra dice «Sin invitación: prueba con lo ya separado» o «Preguntas de hoy: 0 de 5». Fuera «USD», «caché», «motor», «grabada» y los «H1». Solo asoma el `corto` entre comillas en los avisos: «Lo de «Cláusula ejecutada, según Ámbito» está en disputa». |
+| 2 | Coletillas y mono | **Hecho** | Las explicaciones van en Newsreader gris y la mono queda para datos. Sigue en mono «6 preguntas con tus hechos · cada respuesta, con su fuente», que es frase y no dato (🟡). |
+| 3 | Datos que se contradicen | **A medias** | Ver «Lo que sigue en rojo». |
+| 4 | La revisión frena un titular correcto | **Hecho** | El motor acepta la cifra negada (fase4.test pasa). La captura nueva ya no lleva el 4 y solo para el «5 %». Sugerencia: enseñar también el caso que ahora pasa («El euríbor no se ha disparado al 4 %»), que es la prueba de que la revisión entiende un desmentido. |
+| 5 | Carvajal | **Hecho** | El lateral derecho queda vacío, con su dorsal. El aviso de Nico Paz ya dice el hecho con palabras: «el Madrid conserva una opción de recompra (confirmado, 29 jun 2026)». |
+| 6 | El cartel | **Hecho** | Una esquina de apertura y otra de cierre por cita, aire entre «costa.» y «Pasadlo.», y la línea de estado en dos líneas limpias. Queda la raya de «89–103 €» a tamaño cartel (ver lo nuevo). |
+| 7 | La primera pantalla | **Hecho** | La portada abre con la galerada en miniatura, tachados y cifras encima. El emoji va en gris. En el móvil, la galerada sale la primera. |
+| 8 | Todo cuatro veces | **Hecho** | La paja ya no repite lo corregido, «Pasadlo.» va solo en «Lo dicho» y «Por dónde tirar» dice lo de investigar una vez («gasta 1» en cada fila). La nota del corrector se ha alargado a seis líneas y casi copia el enunciado del hecho 2: se puede recortar (🟡). |
+| 9 | Paneles y láminas pobres | **Hecho, con un resto** | Conexiones, con el ejemplo completo (11 hechos y 10 relaciones), ya tiene nivel de revista. El itinerario es honrado y limpio. Los días empiezan el primer día del plan, y la agenda del móvil ha bajado de 7.370 a unos 4.000 px de captura (unos 2.000 en pantalla). El campo con dorsales está bien. El resto está en lo nuevo: Conexiones en el móvil. |
+| 10 | Ponte a prueba | **Hecho** | La pregunta es el enunciado con la cifra tapada: buena para estudiar y sin plantilla. «No: 3,314 %. Fuente: Banco de España ↗, 1 dic 2026.» está bien. Restos en lo nuevo. |
+| 11 | Avisos y bandas | **Hecho, con un resto** | Sin bandas laterales, se cierran solos y no pasan de pantalla. En `escritorio-6-no-se-publica.png` el aviso todavía pisa el filete de «Lo que no se sabe» (🟡). |
+
+### Lo que sigue en rojo (🔴, es el resto del arreglo 3)
+
+**A. Causa y efecto sigue diciendo «una fuente».**
+- **Qué se ve:** en `vistas/escritorio-ejemplo-causa.png`, «Las dos subidas del BCE · una fuente», «Reunión del BCE · una fuente» y «Lo que sube la cuota · sin fecha · una fuente».
+  - En la galerada, ese mismo hecho de la cuota dice «sin confirmar · 1 de referencia · 2 menores».
+  - Es el mismo hecho con dos estados, la incongruencia exacta que el fundador ya cazó una vez.
+- **Por qué pasa:** `app/vistas/vistas.js` ya tiene `estadoVer`, pero Causa (línea 1130), `aria` (186) y el aviso de la línea 288 siguen leyendo `h.estado` en crudo.
+- **Qué hacer:**
+  - usar `estadoVer(h)` en esas tres líneas;
+  - mejor aún, pasar `app/datos/ejemplo-euribor.json` por `empezar.aNucleo2`, como pide 11-MOTOR, para que el ejemplo no lleve «una fuente» en ningún sitio.
+
+**B. La misma cifra, escrita de tres maneras y partida.**
+- **Qué se ve:**
+  - «89–103 €» en el grano y en el cartel;
+  - «89 – 103 €», con espacios, en las correcciones encima del tachado (portada, galerada y cartel);
+  - «89-103 €/mes», con guion, en la nota del corrector y en el enunciado.
+  - En la nota de escritorio, además, la cifra se parte en dos líneas: «89-» al final de una y «103 €/mes» al principio de la otra (`escritorio-2-galerada.png`).
+- **Por qué choca:** 04 § 4 pide que una cifra con su unidad nunca se parta. C14.
+- **Qué hacer:**
+  - una sola forma: raya corta sin espacios y espacio fijo antes de la unidad, «89–103 €»;
+  - normalizarla al pintar cualquier texto (el guion entre dos cifras pasa a raya corta);
+  - el rango entero, sin partir: envolverlo en un elemento con `white-space: nowrap`.
+
+### Lo nuevo que veo (🟠, se arregla antes de enseñarlo si da tiempo; si no, se dice)
+
+1. **El mismo hecho, dos veces.**
+   - En Conexiones y en Tiempo salen «3,314 % · Euríbor de noviembre» y «3,314 % · Media más alta del año»: es el mismo dato dicho de dos maneras.
+   - La marca promete «cada hecho, una sola vez, aunque te llegue de diez sitios», y el panel lo contradice a la vista.
+   - Qué hacer:
+     - que la memoria los junte (misma cifra, misma serie, mismo mes);
+     - o, en el ejemplo, dejar el segundo como relación «amplía» del primero, sin cifra propia.
+2. **Conexiones en el móvil corta los textos.**
+   - En `app/movil-5-conexiones.png`, los nombres van a unos 11 px y con puntos suspensivos: «IPC adelantado de…», «Probabilidad de subid…», «Hipotecas nuevas a tip…».
+   - Las relaciones no llevan nombre.
+   - `marca/REVISION.md` lo marca: «sin textos cortados».
+   - Qué hacer:
+     - en el móvil, el `corto` en dos líneas sin cortar, y la cifra a un mínimo de 16 px;
+     - si no cabe, abrir con el foco en el hecho más relacionado, como dice 10 § 8 para escalas pequeñas.
+3. **La raya de la cifra-cartel desaparece.**
+   - La raya corta de Gloock (el glifo existe) es fina y está baja: a 110 px, «89–103 €» se lee «89 103 €» (cartel y Causa y efecto).
+   - Qué hacer: en la cifra-cartel, dibujar la raya como filete a media altura de las cifras, o escribir «89 a 103 €».
+4. **En el repaso, los distractores son de otra unidad.**
+   - Para un hueco en %, las opciones incluyen «89–103 € al mes» y «25 puntos básicos»: se descartan sin saber nada.
+   - La opción elegida y fallada lleva tachado y subrayado a la vez.
+   - Qué hacer:
+     - los distractores, de la misma unidad (otros % del proyecto, o la cifra que te llegó, el 4 %, que es el error que de verdad se comete);
+     - la mala, solo tachada.
+5. **Pequeños del pulido (🟡):**
+   - «Para informarte· Pasar a estudiar» lleva el punto pegado: hace falta un espacio antes del «·».
+   - En el pie, «lo dicho con su nombre» choca con «sin firma». Mejor «lo dicho, con quien lo dice».
+   - En la ficha del campo, «mirado el 5 dic 2026» se repite en cada hecho, y en la cabecera pone «comprobado el 5 dic 2026». Que sea una palabra, «comprobado», y una sola vez arriba.
+   - En Tiempo, la línea de «hoy · 5 dic» cruza por encima de «IPC adelantado de noviembre» y «Euríbor de noviembre». Tiene que pasar por detrás (04 § 6.6).
+   - En el itinerario, la meta de las piezas («1 hecho · en el itinerario») se parte distinto en cada fila. Basta alinearla a la derecha y en una línea.
+   - Las capturas de `vistas/` llevan «página de prueba de app/vistas/» en la barra, y `laminas/escritorio-dias-lleno.png` sigue siendo el plan sintético: ninguna de las dos va a la presentación. Para la página Artifact, usar las de `capturas/app/`.
+
+### Veredicto de la segunda pasada
+
+**Se puede enseñar al fundador cuando se arreglen A y B**, que son una hora de trabajo entre `app/vistas/vistas.js`, el ejemplo y una función que normalice los rangos. No queda ningún rojo de diseño ni de voz:
+- la app ya no habla como su código;
+- la primera pantalla enseña la marca;
+- el cartel se puede reenviar;
+- los paneles con el ejemplo tienen el nivel que pide C5.
+
+Lo que queda en rojo es de datos (C14), que es justo lo que el fundador no perdona. Por eso no se enseña antes.
+
+Recomiendo arreglar también, antes de la presentación, el 1 (el 3,314 % repetido) y el 2 (Conexiones en el móvil): los dos se ven en los primeros diez segundos de uso. Lo demás puede ir en la lista de «lo siguiente» de la fase 5.
