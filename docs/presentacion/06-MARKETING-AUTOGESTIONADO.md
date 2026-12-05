@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 10:29 UTC). Hecho: lo que hay hoy (comprobado), las reglas, el coste real de cada canal, los ocho mecanismos, lo que no haríamos, el plan de 90 días, el anexo de pruebas y las fuentes citadas hasta aquí. Falta: lo que hay que construir, el coste total y el resumen en una página.
+Estado: terminado (05-12, 10:12 UTC). Contiene: resumen en una página, lo que hay hoy (comprobado), las reglas, el coste real de cada canal, los ocho mecanismos, lo que no haríamos, el plan de 90 días con sus números, lo que hay que construir, el coste total, el anexo de pruebas y las fuentes.
 
 # Marketing y publicidad que funcionan solos y gratis
 
@@ -9,7 +9,31 @@ Nada de lo que hay aquí está publicado, programado ni contratado. Los precios 
 
 ## En una página
 
-*(Se cierra al terminar el documento.)*
+**La idea.** and also no compra atención. Lo que la gente construye con él (una noticia, una línea del tiempo, un mapa, un tema entero, la separación de algo que le ha llegado) sale con su enlace, y quien lo recibe puede seguirlo sin cuenta y sin gastar IA. A eso se suman una noticia del día que se publica sola en canales gratuitos y el uso en clase, que es donde los estudiantes lo aprenden y se lo pasan.
+
+**El hueco.** Un chat responde y se olvida. Aquí, lo que haces tiene fuentes, se puede seguir y se puede enseñar. Cada cosa compartida lo demuestra, así que es a la vez el producto y su anuncio.
+
+**Los tres mecanismos más potentes.**
+1. **Lo que construyes sale con su enlace, y se puede seguir (M1).** Cada pieza publicada es una demostración del producto, y «Sigue tú este tema» convierte a quien lee en alguien que construye, sin IA.
+2. **«Esto, separado» (M2).** Lo que circula por WhatsApp, separado en lo que es así, lo que es a medias, lo que no es así y lo que no tiene fuente, y devuelto al grupo con un enlace. Los mensajes repetidos salen de la caché, sin IA.
+3. **La noticia del día sale sola, o se calla (M3).** Ya se paga cada mañana y no la ve nadie. Con un control en código, sale sola en una página, por RSS, en Telegram y en Bluesky. Si no pasa el control, ese día no sale.
+
+Y para estudiantes, **el tema de clase (M5) con «Ponte a prueba» (M4)**: el profesor reparte un tema, cada estudiante lo monta a mano y lo entrega con un alias, sin cuentas ni IA, y se pone a prueba antes del examen.
+
+**Qué hay que construir.** Siete piezas, por orden: medir; publicar lo que se construye con «Sigue tú»; la difusión de la noticia del día con su control; «Esto, separado» con caché; «Ponte a prueba»; el tema de clase; y buscadores, incrustar y la extensión en las tiendas (sección 6).
+
+**Qué cuesta.** 0 € recurrentes adicionales. La noticia del día ya está aprobada (unos 0,12 USD al día de créditos de AWS). Chrome, 5 USD una vez, y es opcional. X no se automatiza, porque cobra por publicación.
+
+**Qué hace el fundador.** Unas 3 horas, una sola vez: el canal de Telegram y su bot, la cuenta de Bluesky con el dominio, Search Console y Bing, las cuentas de desarrollador de Edge y Firefox, una nota de lanzamiento a unas 15 personas y dos profesores. Después, nada cada día.
+
+**Cómo sabremos que funciona (día 90).**
+- 1 de cada 10 piezas compartidas trae a alguien que construye.
+- La noticia del día pasa su control 8 de cada 10 días, sin un solo error publicado.
+- 300 suscriptores entre Telegram, Bluesky y RSS.
+- 2 profesores y 40 estudiantes.
+- 0 € gastados.
+
+**Lo primero que se acaba si funciona.** No es el dinero. Son las 20 llamadas a la IA que hoy tienen al día todas las cuentas juntas, y las 1.000 escrituras diarias del plan gratuito de Cloudflare. Por eso nada de lo que se recibe gasta IA.
 
 ---
 
@@ -23,7 +47,7 @@ Nada de lo que hay aquí está publicado, programado ni contratado. Los precios 
 | **Botones de compartir** | WhatsApp (`wa.me`), X (enlace de intención) y el menú de compartir del móvil, en la mesa y en los escenarios. | `mesa/index.html`, `mesa/escenario/app.js` |
 | **Extensión de Chrome** | Funciona con la invitación, pero **no está en ninguna tienda** (se instala en modo desarrollador). Inyecta un script en todas las webs, así que Chrome enseñará el aviso de «leer y cambiar todos tus datos en todos los sitios web». | `extension/manifest.json` (`"matches": ["<all_urls>"]`) |
 | **Medición** | `GET /stats` cuenta eventos por día, pero la app que se usa no manda ninguno y **no se sabe de dónde llega cada alta**. | `comunidad/DATOS.md`; ningún `?de=` en `mesa/` |
-| **Buscadores** | `robots.txt` y `sitemap.xml` en el repositorio, con 5 direcciones. Sin páginas públicas con contenido propio. | `comunidad/SEO.md` |
+| **Buscadores** | `robots.txt` y `sitemap.xml` en el repositorio, con 5 direcciones. Ninguna página pública propia que pueda posicionar. | `comunidad/SEO.md` |
 | **El techo de la IA** | Todas las cuentas juntas tienen **20 llamadas a la IA al día** (`CUPO_CUENTAS_DIA = 20`). Los desmontajes sin cuenta acaban el 15-12-2026. | `proxy/worker.js`; `finanzas/APROBACION-2026-12-01.md` |
 
 **Conclusión.** Las piezas para difundir ya existen: lo que la gente compone, la noticia del día y la extensión. Les falta salida (una página que se pueda seguir y canales que publiquen solos) y les falta medida. Y hay un límite que manda sobre todo lo demás: si el marketing funciona, lo primero que se acaba no es el dinero, son las 20 preguntas del día. Por eso todos los mecanismos de este documento están pensados para que **quien llega no gaste IA**.
@@ -401,13 +425,40 @@ Y una condición previa: si la gente llega y no se queda (activación por debajo
 
 ## 6. Lo que el equipo de producto tiene que construir
 
-*(En redacción.)*
+Ordenado por impacto. Nada de esto necesita crons nuevos (se usa el que ya corre a las 07:47), ni servicios de pago, ni otra base de datos (bastan KV y el contador que ya existen). Las guías, la nota de lanzamiento y los textos de las fichas los escribimos marca y comunidad; lo demás es de tecnología, porque comunidad no toca la app ni el intermediario.
+
+| # | Qué | Dónde | Tamaño | Para |
+|---|---|---|---|---|
+| 1 | **Medir**: que la app mande eventos (hoy no manda ninguno), `?de=` en todo enlace, visitas sin robots, vistas previas en chats y una foto diaria de los canales | App e intermediario | Pequeño | Todo: sin esto no se puede decidir nada |
+| 2 | **Publicar lo que se construye**: noticia, vistas y tema; «Sigue tú este tema» sin IA; cartel en tres tamaños; `noindex` por defecto; dominio legible; avisos | App e intermediario | Medio | M1, M5 y M6 |
+| 3 | **La noticia del día sale sola**: búsqueda en fuentes fiables en `generaHilo`, control en código, `/hoy`, RSS, Telegram, Bluesky, freno y registro | Intermediario (el cron de las 07:47) | Medio | M3 |
+| 4 | **«Esto, separado»**: texto normalizado en la caché, página `/s/<id>` sin IA y con `noindex`, y la regla de «no es así» | Intermediario, motor y app | Pequeño | M2 |
+| 5 | **«Ponte a prueba»**, generada en código | App | Pequeño | M4 |
+| 6 | **Tema de clase**: enlace y QR, entregas con alias que caducan, vista del profesor | App e intermediario | Medio | M5 |
+| 7 | **Buscadores, incrustar y extensión**: sitemap del subdominio, datos estructurados, guías, `?embed=1`; extensión con permisos estrechos, variante de Firefox y «Separar esto» | Intermediario, páginas estáticas y extensión | Pequeño cada uno | M6 y M7 |
 
 ---
 
 ## 7. Coste total
 
-*(En redacción.)*
+| Qué | Coste | Estado |
+|---|---|---|
+| Generar la noticia del día | Unos 0,12 USD al día (3,6 USD al mes) de créditos de AWS, con un corte duro de 0,25 USD al día | Ya aprobado por finanzas |
+| Difundirla (Telegram, Bluesky, RSS y `/hoy`) | 0 | — |
+| Publicar, «Sigue tú», carteles, pruebas y clase | 0 IA; dentro del plan gratuito de Cloudflare | — |
+| Separaciones compartidas | IA solo la primera vez, dentro del cupo de cada cuenta; los repetidos, 0 | — |
+| Extensión en Edge y Firefox | 0 | — |
+| Extensión en Chrome | 5 USD, una vez | Opcional; pasa por finanzas |
+| Search Console y Bing | 0 | — |
+| X automatizado | No se hace: 0,20 USD por publicación con enlace | Descartado |
+| Plan B, si algo corre demasiado | 5 USD al mes (plan de pago de Workers) | Propuesta a finanzas; solo si se pasan las 60.000 peticiones en un día |
+
+**Total: 0 € recurrentes adicionales.** Más 5 USD una sola vez si se quiere Chrome, y el plan B solo si esto funciona más de lo previsto.
+
+**Lo primero que se acaba si funciona** (aviso para tecnología y finanzas):
+1. **La IA.** Todas las cuentas juntas tienen hoy 20 llamadas al día (`CUPO_CUENTAS_DIA`, que se cambia en `/cfg`). Es un freno al crecimiento puesto a propósito, y es la razón de que nada de lo que se recibe gaste IA. Subirlo lo decide finanzas, porque cada pregunta cuesta.
+2. **Las escrituras en KV.** El plan gratuito da 1.000 al día, y las comparten la sincronización de los temas, el bolsillo, las publicaciones y las entregas. Con unas decenas de personas trabajando un rato cada día puede ser el primer muro técnico; conviene medirlo ya. El plan B lo resuelve (1 millón al mes).
+3. **Las peticiones al intermediario.** Son 100.000 al día para todo, y una pieza que corra mucho las puede agotar (M1, capacidad).
 
 ---
 
@@ -438,7 +489,7 @@ Para rehacerlo: descargar `/hilo` (o `/hilo?fecha=AAAA-MM-DD`, que guarda 40 dí
 
 ## Fuentes
 
-*(Se completan al cerrar el documento; las notas ya citadas están abajo.)*
+Todas se consultaron el 05-12-2026. Las que empiezan por una ruta (`finanzas/`, `negocio/`, `docs/`) son documentos de este repositorio.
 
 [^x]: X, «X API pay-per-usage pricing and credits», https://docs.x.com/x-api/getting-started/pricing. Respuesta del equipo de X en su foro: «We no longer offer a Free tier», https://devcommunity.x.com/t/no-free-plan/257026. Precio de las publicaciones con enlace: https://devcommunity.x.com/t/concern-about-url-posting-cost/264451. Imágenes cobradas como otra publicación (sin confirmar en la documentación): https://devcommunity.x.com/t/undocumented-postcreate-usage-for-media-uploads-please-clarify-pay-per-use-billing/274646. Consultado el 05-12-2026.
 [^ig]: Meta, «Content Publishing» (solo cuentas profesionales, JPEG, 100 publicaciones en 24 horas; otras páginas de Meta aún dicen 50), https://developers.facebook.com/documentation/instagram-platform/content-publishing. Renovación del token (60 días), https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token/. Cerrar comentarios con `comment_enabled=false`, https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media. Consultado el 05-12-2026.
@@ -457,6 +508,7 @@ Para rehacerlo: descargar `/hilo` (o `/hilo?fecha=AAAA-MM-DD`, que guarda 40 dí
 [^gh]: GitHub Docs, «Disabling and enabling a workflow», https://docs.github.com/en/actions/using-workflows/disabling-and-enabling-a-workflow. Consultado el 05-12-2026.
 [^dnr26]: Reuters Institute, Digital News Report 2026, «Así se informan los españoles», https://reutersinstitute.politics.ox.ac.uk/es/digital-news-report/2026/asi-se-informan-los-espanoles. Consultado el 05-12-2026.
 [^fin]: `finanzas/APROBACION-2026-12-01.md`, en este repositorio: «Tira del hilo», 0,12 USD típico y 0,25 USD al día como corte duro (3,6 USD al mes), una ejecución con como mucho un reintento y 2 búsquedas avanzadas; «Ponte a prueba», 0 llamadas a la IA.
+[^crec]: `negocio/CRECIMIENTO.md`, en este repositorio: umbrales de activación (≥ 40 %), vuelta a los 7 y 30 días (≥ 30 % y ≥ 15 %), contagio (`receptor_crea` / `compartida` ≥ 0,1) y conversión (≥ 3 %).
 [^dsa]: Reglamento (UE) 2022/2065, de Servicios Digitales, art. 16 (mecanismos de notificación y acción de los servicios de alojamiento), https://eur-lex.europa.eu/eli/reg/2022/2065/oj. Consultado el 05-12-2026.
 [^lpi]: Texto refundido de la Ley de Propiedad Intelectual (Real Decreto Legislativo 1/1996), arts. 32 y 129 bis (este, añadido por el Real Decreto-ley 24/2021), texto consolidado del BOE, https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930. Consultado el 05-12-2026.
 [^ia]: Reglamento (UE) 2024/1689, de Inteligencia Artificial, art. 50, https://eur-lex.europa.eu/eli/reg/2024/1689/oj. Aplicable desde el 2-8-2026. Según los análisis de Morgan Lewis (08-2026), https://www.morganlewis.com/ru/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august, y Ropes & Gray (08-2026), https://www.ropesgray.com/en/insights/viewpoints/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations, el paquete «Ómnibus digital» no retrasó el art. 50.4, aunque algún despacho lo lee de otro modo. La excepción por revisión humana exige una responsabilidad editorial real. Conviene que lo confirme un asesor. Consultado el 05-12-2026.
