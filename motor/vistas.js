@@ -127,6 +127,63 @@
     return { lugares, sinLugar, caja };
   }
 
-  const api = { tiempo, red, causa, mapa, leeFecha, relacionesValidas, CAUSALES };
+  // ---- huecos(tema): lo que falta en el proyecto, con los mismos tipos, campos y preguntas que `alPedir` de app/vistas/vistas.js ----
+  // (contrato § 3.8). Lo usan las opciones para no depender de la pantalla. Cada acción lleva además `vista`, la que la enseña.
+  // Los textos se escriben igual que en las vistas: nombre corto del hecho, fechas cortas y meses redondeados.
+  const NB = ' ';
+  const duro = s => String(s == null ? '' : s).replace(/(\d)\s?(%|€)/g, '$1' + NB + '$2');
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+  const fFecha = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(f || '')); if (!m) return ''; if (m[3]) return `${+m[3]} ${MES[+m[2] - 1]} ${m[1]}`; if (m[2]) return `${MES[+m[2] - 1]} ${m[1]}`; return m[1]; };
+  function corto(h) {
+    if (!h) return '';
+    if (h.corto) return duro(h.corto);
+    let s = String(h.enunciado || '').trim();
+    const m = s.match(/^(.{18,}?)(?:,\s|;\s|:\s|\s\(|\s—\s|\ssegún\s)/);
+    if (m) s = m[1];
+    const p = s.split(/\s+/);
+    if (p.length > 11) s = p.slice(0, 10).join(' ') + '…';
+    return duro(s.replace(/[.\s]+$/, ''));
+  }
+  function huecos(tema, o) {
+    o = o || {};
+    const H = {};
+    lista(tema && tema.hechos).forEach(h => { if (h && h.id) H[h.id] = h; });
+    const out = [], ya = new Set();
+    const pon = (vista, a) => { const k = [a.tipo, a.id || '', a.de || '', a.a || '', a.desde || '', a.hasta || ''].join('|'); if (ya.has(k)) return; ya.add(k); out.push(Object.assign(a, { vista })); };
+    // Tiempo: los cortes de la línea y lo que no tiene fecha
+    const t = tiempo(tema, o);
+    t.huecos.forEach(h => { const a = H[h.desde], b = H[h.hasta]; if (!a || !b) return; pon('tiempo', { tipo: 'hueco', desde: h.desde, hasta: h.hasta, dias: h.dias, pregunta: `¿Qué pasó entre ${fFecha(a.fecha)} y ${fFecha(b.fecha)}?` }); });
+    t.sinFecha.forEach(id => { const h = H[id]; if (h) pon('tiempo', { tipo: 'sin-fecha', id, pregunta: `¿Cuándo fue «${corto(h)}»?` }); });
+    // Conexiones: dos grupos sin nada que los una (el puente) y los sueltos, con el mismo orden que la vista
+    const r = red(tema);
+    const grado = {}; r.nodos.forEach(n => { grado[n.id] = 0; });
+    r.aristas.forEach(x => { grado[x.de]++; grado[x.a]++; });
+    const con = r.nodos.map(n => n.id).filter(id => grado[id] > 0);
+    const padre = {}; con.forEach(id => { padre[id] = id; });
+    const raizU = x => { while (padre[x] !== x) { padre[x] = padre[padre[x]]; x = padre[x]; } return x; };
+    r.aristas.forEach(x => { padre[raizU(x.de)] = raizU(x.a); });
+    const comps = {}; con.forEach(id => { (comps[raizU(id)] = comps[raizU(id)] || []).push(id); });
+    const lc = Object.values(comps).sort((a, b) => b.length - a.length);
+    if (lc.length > 1) {
+      const top = c => c.slice().sort((a, b) => grado[b] - grado[a])[0];
+      const a = H[top(lc[0])], b = H[top(lc[1])];
+      pon('red', { tipo: 'puente', de: a.id, a: b.id, pregunta: `¿Qué tiene que ver «${corto(a)}» con «${corto(b)}»?` });
+    }
+    r.nodos.filter(n => !grado[n.id]).forEach(n => { const h = H[n.id]; if (h) pon('red', { tipo: 'suelto', id: h.id, pregunta: `¿Con qué tiene que ver «${corto(h)}»?` }); });
+    // Causa y efecto: antes del principio, después del final, los eslabones y lo que queda fuera de la cadena
+    const c = causa(tema, o), cad = c.cadenas[0];
+    if (cad) {
+      const a = H[cad.hechos[0]], z = H[cad.hechos[cad.hechos.length - 1]];
+      if (a) pon('causa', { tipo: 'antes', id: a.id, pregunta: `¿Qué provocó «${corto(a)}»?` });
+      if (z) pon('causa', { tipo: 'despues', id: z.id, pregunta: `¿Qué viene después de «${corto(z)}»?` });
+      cad.pasos.forEach(p => { const A = H[p.de], B = H[p.a]; if (A && B) pon('causa', { tipo: 'eslabon', de: A.id, a: B.id, pregunta: `¿Qué hay entre «${corto(A)}» y «${corto(B)}»?` }); });
+    }
+    c.fuera.forEach(id => { const h = H[id]; if (h) pon('causa', { tipo: 'encaja', id, pregunta: `¿Dónde encaja «${corto(h)}» en la cadena?` }); });
+    // Mapa: lo que no tiene lugar
+    mapa(tema).sinLugar.forEach(id => { const h = H[id]; if (h) pon('mapa', { tipo: 'sin-lugar', id, pregunta: `¿Dónde pasó «${corto(h)}»?` }); });
+    return out;
+  }
+
+  const api = { tiempo, red, causa, mapa, huecos, leeFecha, relacionesValidas, CAUSALES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).vistas = api;
 })(typeof window !== 'undefined' ? window : globalThis);
