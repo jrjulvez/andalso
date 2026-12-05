@@ -90,6 +90,13 @@ El cuello de botella son **las peticiones por minuto**, no los tokens. Con 10 al
 
 Se piden solo dos subidas: Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto. Los tokens no hace falta subirlos. Mientras AWS no conteste, la cola de 2 operaciones a la vez es la que cabe.
 
+**Intento del 05-12 a las 16:28 (Madrid):** la subida por Service Quotas no se puede pedir.
+- AWS contesta «You must provide a quota value greater than the default quota value of 10000.0».
+- El valor por defecto es 10.000 peticiones por minuto, pero a la cuenta, por ser nueva, le han aplicado 10.
+- Por esa vía solo se puede pedir más de 10.000, que no tiene sentido.
+- El camino es un **caso de soporte** del tipo *Service limit increase*, que el plan Basic gratuito admite, para que suban lo aplicado hacia el valor por defecto: Haiku 4.5 a 60 y Sonnet 4.6 a 20. Códigos de cuota: Haiku 4.5, `L-CCA5DF70`; Sonnet 4.6, `L-00FF3314`.
+- La API de Support exige un plan de pago, así que el caso se abre desde la consola.
+
 ### 3.2 Lo que hace ahora el intermediario
 
 - **Reintentos.**
