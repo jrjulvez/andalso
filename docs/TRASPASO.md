@@ -200,3 +200,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **M3. La noticia del día sale sola o se calla:** en `/hoy`, RSS, Telegram y Bluesky, solo si tiene al menos 3 fuentes fiables.
   - **Coste:** 0 € recurrentes. X no se automatiza porque cobra por publicación.
   - **Choque con la auditoría:** la auditoría propone pausar el hilo del día, que hoy gasta y no se ve; marketing propone aprovecharlo con M3. Encajan si se pausa hasta que M3 exista. Se decide en la fase 2.
+- 2026-12-05 10:20 · cuenta secundaria · **Cierra turno.** Hecho (en la rama, sin publicar):
+  - Arreglos 8.1 #2, #3 y #4 de la auditoría. El motor cuenta los medios por dominio registrable (`dominioDe`: as.com = en.as.com, bbc.co.uk = news.bbc.co.uk) y dice «no se pudo leer el enlace» si `/lee` vuelve vacío. «Desmonta esto» de las cuentas cuenta en el tope global (`qc:`) y se devuelve si falla. La mesa ya no reescribe la dirección. Vuelven a pasar `int2`, `int3` y `vdrag`. `sw.js` a v50.
+  - `motor/vistas.js`: `tiempo` (orden, huecos, lo que está por llegar), `red` (aristas válidas, sueltos, grupos), `causa` (cadenas causa → efecto con su porqué, a prueba de ciclos) y `mapa` (sitios agrupados). Prueba: `node herramientas/motor/vistas.test.mjs` (18 de 18 sobre el ejemplo del euríbor). Sentido acordado: en «explica» y «consecuencia» la flecha va de `de` (causa) a `a` (efecto). Va al contrato final.
+  - Quedan de 8.1: #5 (`POST /separa` en el servidor), mejor dentro del motor M2 de la fase 3; #7 (caché en Bedrock), que hay que medir con IA real; #1 y #6, que son del fundador.
+  - Siguiente paso: la principal sigue coordinando. Si su turno se queda más de 1 hora sin commits, esta cuenta toma el relevo con el apartado 5.
+
