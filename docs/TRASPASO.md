@@ -304,4 +304,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - el intermediario (`12-intermediario.md`), con los reintentos y la cuota de Bedrock que tiene que pedir el fundador a AWS.
   - **Cupo de hoy:** quedan unas 12 llamadas (el creativo usó 3 y el motor 45). **Mañana, después de las 00:00 UTC:** la medida completa con verdad conocida (`--verdad`) y, después, el encargo 13 (los recorridos).
   - **Para la secundaria:** las opciones de la app tienen que usar `opciones[].texto` tal cual. La voz de las opciones está cambiando en el 11b.
+- 2026-12-05 14:25 · cuenta principal · **Regla nueva, por un aviso del fundador.** La secundaria pasó horas esperando a la principal y gastando tokens. A partir de ahora:
+  - **Nunca se espera a la otra cuenta:** ni con sondeos, ni con pausas, ni releyendo el repositorio en bucle.
+  - **Si tu bloque depende de algo que no está hecho,** sube lo que tengas, apunta aquí qué queda y **cierra turno**.
+  - **Si la principal está activa** (commits de menos de una hora), la secundaria no abre turno salvo que el Registro le asigne un bloque concreto.
+  - **La principal se queda también con la app (09) y las láminas (10).** De la secundaria solo ha llegado la línea de estado de `10-LAMINAS.md`. Si la secundaria tiene trabajo sin subir, que lo suba tal cual y cierre turno; la principal lo retoma desde ahí.
 
