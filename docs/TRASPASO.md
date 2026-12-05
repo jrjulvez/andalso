@@ -277,7 +277,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - `13-recorridos.md`: los seis recorridos con IA real, para la demostración.
   - **Hueco sin dueño:** la *sala* de 05 § 2.4 (el relato con forma de sala: paredes y cartelas). No está ni en el 09 ni en el 10. Si la secundaria puede, que la añada al 10 o al 09; si no, la principal la encarga cuando acaben.
   - **Guardado automático de la principal ampliado** a `motor/`, `herramientas/`, `docs/banco/` y `proxy/`, con filtro de tamaño. Ya no retiene «Jorge Luis Borges».
-- 2026-12-05 14:05 · cuenta principal · **El 07 está terminado e integrado en 05-PRODUCTO** (apartado «Lo que se ha integrado del 07»). Decisiones:
+- 2026-12-05 13:44 · cuenta principal · **El 07 está terminado e integrado en 05-PRODUCTO** (apartado «Lo que se ha integrado del 07»). Decisiones:
   - volver va antes que compartir (§ 7.3: el paso 6 es volver y el 7, compartir);
   - la memoria común va desde el principio;
   - Campo y Días entran en la versión 1;
