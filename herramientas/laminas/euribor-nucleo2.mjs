@@ -9,7 +9,9 @@
 //   - los estados, con los nombres de ahora: «una fuente» pasa a «sin confirmar», y «fuentes menores» con una sola fuente, también
 //     (lo mismo que hace estadoVer en las vistas). No se pasa por empezar.aNucleo2 porque su alDia recalcula el estado con
 //     separar.tipoFuente, que hoy toma por oficial una página de Morningstar que nombra al BCE (H30) y la de euribor.com.es (H1);
-//     aquí se usan los tipos de fuente que el equipo puso a mano. Cuando el motor lo corrija, basta con E.aNucleo2(t).
+//     aquí se usan los tipos de fuente que el equipo puso a mano. El motor ya lo corrigió (separar.propiaDe solo usa la tabla
+//     PROPIAS) y da los mismos estados: al final, el tema pasa por E.aNucleo2, que añade hecho.pregunta y deja vacío el
+//     «quien» de las voces anónimas (contrato de la fase 4).
 //   - H4 («el 3,314 % es la media más alta del año») era el mismo dato que H1, que ya dice «su máximo anual»: se junta en H1,
 //     con sus fuentes y sus vistas, y sus afirmaciones pasan a H1. La relación H4 → H1 se va.
 //   - los intervalos, en una sola forma: «89–103 € al mes» (raya corta sin espacios y espacio duro antes de la unidad).
@@ -113,6 +115,9 @@ const RANGO = /(\d)\s*[-–]\s*(\d+)\s*€(\/mes\b)?/g, EUROS = /(\d) €(\/mes\
 const rangos = x => typeof x === 'string' ? x.replace(RANGO, (m, a, b, mes) => `${a}–${b}\u00a0€${mes ? ' al mes' : ''}`).replace(EUROS, (m, a, mes) => `${a}\u00a0€${mes ? ' al mes' : ''}`)
   : Array.isArray(x) ? x.map(rangos) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'url' || k === 'huella' || k === 'unidad' || k === 'original' ? v : rangos(v)])) : x;
 Object.assign(t, rangos(t));
+const p2 = E.aNucleo2(t);
+for (const h of t.hechos) { const g = p2.hechos.find(x => x.id === h.id); if (!g || g.estado !== h.estado) throw new Error('aNucleo2 cambia el estado de ' + h.id + ': ' + h.estado + ' → ' + (g && g.estado)); }
+Object.keys(t).forEach(k => delete t[k]); Object.assign(t, p2);
 t.actualizado = '2026-12-05T15:00:00.000Z';
 t.mod = Date.parse(t.actualizado);
 j.nota = 'DATOS DE DESARROLLO, núcleo 2 (05-CONTRATO § 5). Hechos, voces, paja e hilos salen de separaciones REALES del motor (docs/banco/separar-2026-12-03-sonnet-x2.json). '

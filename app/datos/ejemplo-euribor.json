@@ -610,7 +610,8 @@
     "comprobado": "2026-12-05T09:30:00.000Z",
     "verificada": true,
     "piezas": [],
-    "huella": "c:3.314%@2026-11"
+    "huella": "c:3.314%@2026-11",
+    "pregunta": "¿En cuánto cerró el euríbor en noviembre de 2026?"
    },
    {
     "id": "H2",
@@ -670,7 +671,8 @@
     "comprobado": "2026-12-03T00:17:07.634Z",
     "verificada": null,
     "piezas": [],
-    "huella": "p:db5f86"
+    "huella": "p:db5f86",
+    "pregunta": "¿Cuánto ronda la subida estimada en la revisión para una hipoteca de 150.000 € a 25 años con diferencial del 1%?"
    },
    {
     "id": "H3",
@@ -762,7 +764,8 @@
     "comprobado": "2026-12-03T00:17:05.563Z",
     "verificada": null,
     "piezas": [],
-    "huella": "c:2.217%@2025-11"
+    "huella": "c:2.217%@2025-11",
+    "pregunta": "¿En cuánto estaba el euríbor en noviembre de 2025?"
    },
    {
     "id": "H6",
@@ -854,7 +857,8 @@
     "comprobado": "2026-12-03T00:17:07.641Z",
     "verificada": null,
     "piezas": [],
-    "huella": "c:4%@2026-10"
+    "huella": "c:4%@2026-10",
+    "pregunta": "¿De cuánto fue la inflación de la zona euro en octubre de 2026?"
    },
    {
     "id": "H29",
@@ -1038,13 +1042,14 @@
     "comprobado": "2026-12-03T00:17:11.435Z",
     "verificada": true,
     "piezas": [],
-    "huella": "c:4.1%@2026-11"
+    "huella": "c:4.1%@2026-11",
+    "pregunta": "¿De cuánto es el IPC adelantado de noviembre de 2026?"
    }
   ],
   "voces": [
    {
     "id": "V1",
-    "quien": "Autor anónimo del mensaje de WhatsApp",
+    "quien": "",
     "dice": "Los bancos se están forrando a nuestra costa.",
     "sobre": "",
     "entrada": "euribor-whatsapp",
@@ -1052,7 +1057,7 @@
    },
    {
     "id": "V2",
-    "quien": "Autor anónimo del mensaje de WhatsApp",
+    "quien": "",
     "dice": "Pasadlo.",
     "sobre": "",
     "entrada": "euribor-whatsapp",
@@ -1060,7 +1065,7 @@
    },
    {
     "id": "V3",
-    "quien": "Autor de la columna de opinión",
+    "quien": "",
     "dice": "Otro mes negro para las familias",
     "sobre": "",
     "entrada": "euribor-columna",

@@ -506,3 +506,10 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Horas del Registro corregidas:** las entradas de la principal desde las 14:29 llevaban horas estimadas a mano, adelantadas hasta dos horas y media. Ahora llevan la hora UTC real de su commit. **A partir de aquí, la hora sale siempre de `date -u`.**
   - **Publicado para el fundador un avance privado** de la app, con respuestas grabadas y sin IA: https://claude.ai/artifact/5ukBUKLvGEeC3XKidej1KX. Es una copia de `app/` con las rutas aplanadas, hecha en el scratchpad de la sesión, que no está en el repositorio. Para rehacerla hay que copiar `app/` y `motor/`, y cambiar `../motor/`, `../fonts/` y `../docs/banco/` por rutas locales.
   - El fundador ha preguntado qué entra en la versión 1. Se le ha resumido el § 7.3 de 05 con el § 5.1 de 07, y se espera su opinión.
+- 2026-12-05 18:47 · cuenta principal · **Vuelta de la tarea programada (18:43).** La secundaria cerró a las 17:45 con el 14 y el 15; no hay ramas nuevas.
+  - Recogido de la secundaria:
+    - la prueba de la Sala pasa a `herramientas/pruebas/sala.js` (las capturas siguen en `capturas/sala/`): 40 de 40;
+    - 05-PRODUCTO § 2, recorrido 5: «unos seis años en vigor» pasa a «entre 6,2 y 6,5 años», como en 15-SALA;
+    - la propuesta de `marca` («sala» para el museo, «pliego» para la zona oscura de paneles y láminas) queda en `marca/DECISIONES.md` y `VOZ.md` como pendiente del fundador, y «ningún texto girado» entra en `marca/REVISION.md`.
+  - **El euríbor del ejemplo, por `E.aNucleo2`:** con `propiaDe` corregido, el motor da los mismos estados que los puestos a mano; el script lo comprueba y, si no coincide, se para. El ejemplo gana `hecho.pregunta` y el «quien» vacío de las voces anónimas. Pruebas: app 105, láminas 88, motor y `worker_motor` bien.
+  - **Queda para después de las 00:00 UTC:** el banco con `--verdad`, el 13 y la fase 5. Se sigue esperando la opinión del fundador sobre la versión 1.

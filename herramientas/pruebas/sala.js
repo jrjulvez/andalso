@@ -1,12 +1,13 @@
 // Prueba y capturas de la maqueta «La sala» (app/maqueta/ideas/sala.html).
 // Uso: con `python3 -m http.server 8769` desde la raíz del repositorio,
-//   node docs/presentacion/capturas/sala/prueba-sala.js
+//   node herramientas/pruebas/sala.js
+// Las capturas van a docs/presentacion/capturas/sala/.
 // Sin IA ni red: la maqueta es estática.
 const { chromium } = require('playwright');
 const path = require('path');
 const PUERTO = process.env.PUERTO || 8769;
 const URL = `http://localhost:${PUERTO}/app/maqueta/ideas/sala.html`;
-const DIR = __dirname;
+const DIR = path.join(__dirname, '..', '..', 'docs', 'presentacion', 'capturas', 'sala');
 const ok = [], mal = [];
 const comprueba = (c, t) => (c ? ok : mal).push(t);
 

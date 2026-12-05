@@ -184,7 +184,7 @@ Y el also, que es el momento de la pantalla: **la traducción al español de *La
 - 1 de enero de 1820: se pronuncia Riego, y la Constitución vuelve en el Trienio Liberal (1820-1823).
 - 1836: vuelve por tercera vez, hasta la Constitución de 1837.
 
-Lo dicho, que en estudio es contenido y no paja: el *Discurso preliminar* de Argüelles, o el Manifiesto de los Persas, con el que los diputados absolutistas pidieron al rey en 1814 volver atrás. Y la cifra a tamaño de cartel, calculada en código con sus propias fechas: **unos seis años en vigor, en tres veces**.
+Lo dicho, que en estudio es contenido y no paja: el *Discurso preliminar* de Argüelles, o el Manifiesto de los Persas, con el que los diputados absolutistas pidieron al rey en 1814 volver atrás. Y la cifra a tamaño de cartel, calculada en código con sus propias fechas: **entre 6,2 y 6,5 años en vigor, en tres veces** (según se cuente la jura de 1820 desde marzo o desde julio; la maqueta de la Sala, en 15-SALA, hace la cuenta con las fechas de sus piezas).
 
 **Las opciones.**
 1. **Llena «antecedentes».** Es el epígrafe vacío: 1808, la guerra y las juntas. Investigar: unos 0,02 USD (estimación).

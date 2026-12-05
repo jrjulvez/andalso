@@ -31,6 +31,7 @@ Con ella se aprueba o se devuelve cualquier trabajo: pantallas de `mesa/index.ht
 | Fotos en blanco y negro con un solo tratamiento, y solo donde aportan. | 🟠 |
 | Contraste AA en todo el texto, incluido el de los paneles oscuros. | 🟠 |
 | En el móvil: una columna, objetivos de 44 px, sin solapes ni textos cortados («Buscar en el map»). | 🟠 |
+| Ningún texto girado (rótulos en vertical o inclinados): huele a plantilla y se lee mal en el móvil. | 🟠 |
 | Movimiento solo el de `IDENTIDAD.md §8`, y se respeta `prefers-reduced-motion`. | 🟡 |
 
 ## 3. Voz
