@@ -528,3 +528,13 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Lo que está en marcha:** el 16 (constructor, en `mesa/escenario/`) y, en paralelo, dos exploradores:
     - `creativo`, con maquetas de cómo se articula un hecho y una pregunta, en `mesa/escenario/ideas/`;
     - contenido verificado de historia y cultura para la primera visita, en `docs/contenido/`.
+- 2026-12-05 22:32 · cuenta principal · **Equipo ampliado («eres el jefe, crea un ejército»).** Siete agentes en paralelo, cada uno en su carril y con CONCEPTO.md como vara:
+  1. **Experiencia e integración** (`mesa/escenario/`).
+  2. **Maquetas de cómo se articula** (`mesa/escenario/ideas/`).
+  3. **Contenido verificado** (`docs/contenido/`).
+  4. **Laboratorio de articulación** (`motor/articular.js`): cualquier entrada, sin plantillas cerradas.
+  5. **Hilos personalizados** (`motor/hilos.js`).
+  6. **El esquema espectacular** (`mesa/escenario/esquema/`).
+  7. **Mercado** (`16d-MERCADO.md`).
+
+  IA real después de las 00:00 UTC, 45 de las 60 llamadas del día: 25 para la integración y 20 para el laboratorio. Los seis tipos son ejemplos: «vale para todo».
