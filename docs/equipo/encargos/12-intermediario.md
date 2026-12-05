@@ -5,7 +5,7 @@
   - `proxy/worker.js`;
   - las pruebas locales, en `herramientas/pruebas/`;
   - el informe `docs/presentacion/12-INTERMEDIARIO.md`.
-- **Cuándo:** cuando el encargo 11 tenga `motor/empezar.js` con sus pruebas pasando. Lo lanza la cuenta principal.
+- **Cuándo:** el encargo 11 ya tiene `motor/empezar.js` con sus pruebas pasando. Lo lanza la cuenta principal, en paralelo con la segunda vuelta del motor (`11b-motor-calidad.md`): el motor puede cambiar mientras trabajas. Prueba tus rutas con respuestas simuladas en la forma del contrato, y vuelve a pasar todas las pruebas al final.
 
 ## Encargo
 
@@ -21,6 +21,10 @@ Hoy el motor solo funciona con el código maestro o con la invitación de evalua
 - `herramientas/pruebas/worker_local.mjs`;
 - `.github/workflows/worker.yml`.
 
+**Lo más urgente: la capacidad.** En el banco del 05-12, 15 de los 34 casos fallaron porque Bedrock contestó 503 con solo dos peticiones a la vez. No hay respaldo, porque el gasto de pago está a 0. Hoy `llamarIA` no reintenta. Hay que hacer dos cosas:
+- **Reintentos ante un 503 o un 429 de Bedrock:** hasta tres intentos, con una espera creciente y con algo de azar (del orden de 1, 3 y 7 s), sin pasarte del límite de subpeticiones de Workers. Y una sola operación pesada a la vez por cuenta: la segunda espera en cola o recibe un mensaje claro.
+- **La cuota de la cuenta:** mira con `/diag` (o en lo que diga la documentación de AWS) qué cuotas de Bedrock tiene la cuenta para Haiku 4.5 y Sonnet 4.6 en el perfil europeo. Deja escrito en tu informe qué tiene que pedir el fundador en Service Quotas, con qué valores y paso a paso. Eso no se arregla con código, y lo tiene que hacer él.
+
 **Construye:**
 1. **Las rutas del motor**, para cualquier cuenta con sesión, la invitación de evaluación y el maestro:
    - `POST /empezar`;
@@ -28,7 +32,7 @@ Hoy el motor solo funciona con el código maestro o con la invitación de evalua
    - `POST /relaciones` (`relacionar.propone`);
    - `POST /redacta` (`componer.redacta`).
 
-   El Worker importa los módulos de `motor/` (`wrangler deploy` empaqueta) y les pasa un `o.llama` interno, que reutiliza lo que ya hay: Bedrock primero, la búsqueda en Tavily con los dominios fiables y el contador de gasto. **Nada de cuerpos libres para las cuentas:** se valida el tamaño y la forma de la entrada, y las instrucciones son siempre las del servidor.
+   El Worker importa los módulos de `motor/` (`wrangler deploy` empaqueta) y les pasa un `o.llama` interno, que reutiliza lo que ya hay: Bedrock primero (con los reintentos), la búsqueda en Tavily con los dominios fiables y el contador de gasto. Pasa también un `o.lee` interno, con la misma función que `/lee`, para que el motor verifique las cifras en sus fuentes (05-CONTRATO § 2.2, `verificada`). **Nada de cuerpos libres para las cuentas:** se valida el tamaño y la forma de la entrada, y las instrucciones son siempre las del servidor.
 2. **La caché por huella:**
    - `sep:<huella>` en KV, con una caducidad razonable que tú justificas;
    - la misma entrada separada una vez vale para todos.
@@ -62,6 +66,7 @@ Hoy el motor solo funciona con el código maestro o con la invitación de evalua
   - que `/empezar` con una cuenta devuelve un proyecto;
   - que la segunda vez sale de la caché, sin llamar y sin gastar cupo;
   - que al pasar el cupo devuelve 429 con un mensaje claro;
+  - que un 503 de Bedrock se reintenta, y que a la tercera da un mensaje claro;
   - que un cuerpo libre de una cuenta sigue rechazándose;
   - que el parte de salud cuenta bien.
 - Si `npx wrangler@4 deploy --dry-run` funciona sin cuenta, úsalo para comprobar que empaqueta los módulos del motor.
