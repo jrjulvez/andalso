@@ -87,8 +87,8 @@ const TIPOS_F = ['oficial', 'referencia', 'otra'];
 const cuentaF = fs => { const o = { oficial: 0, referencia: 0, otra: 0 }; lista(fs).forEach(f => { o[TIPOS_F.includes(f && f.tipo) ? f.tipo : 'otra']++; }); return o; };
 const palotes = fs => { const o = cuentaF(fs); let h = ''; TIPOS_F.forEach(t => { for (let i = 0; i < Math.min(o[t], 12); i++) h += `<i class="p-${t}"></i>`; }); return `<span class="av-pal" aria-hidden="true">${h}</span>`; };
 const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · ') || 'sin fuentes'; };
-// el estado con el nombre que se enseña: «una fuente» es un estado, no un recuento (revisión de la fase 3, arreglo 3)
-const estadoVer = h => { const e = String(h.estado || 'sin estado'), n = lista(h.fuentes).length; return e === 'una fuente' || (e === 'fuentes menores' && n < 2) ? 'sin confirmar' : e; };
+// el estado con el nombre que se enseña: «sin confirmar» (el motor ya lo llama así; «una fuente» queda como sinónimo antiguo) (revisión de la fase 3, arreglo 3)
+const estadoVer = h => { const e = String(h.estado || 'sin estado'), n = lista(h.fuentes).length; return e === 'sin confirmar' || e === 'una fuente' || (e === 'fuentes menores' && n < 2) ? 'sin confirmar' : e; };
 const estadoHTML = (h, txt) => `<span class="av-el"><span class="av-est e-${slug(h.estado || 'sin estado')}">${esc(estadoVer(h))}</span>${palotes(h.fuentes)}${txt ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
 
 const NOMBRE = { tiempo: 'Tiempo', red: 'Conexiones', causa: 'Causa y efecto', mapa: 'Mapa' };
