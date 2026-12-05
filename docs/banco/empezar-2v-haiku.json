@@ -1,0 +1,5935 @@
+{
+ "resumen": {
+  "modelo": "claude-haiku-5-5",
+  "modelo_real": "claude-haiku-4-5",
+  "casos": 8,
+  "errores": 0,
+  "llamadas": 8,
+  "lecturas": 6,
+  "usd": 0.233,
+  "usd_por_caso": 0.029,
+  "segundos_medios": 18.5,
+  "puntos": "41/48",
+  "puerta": "100 %",
+  "propias": "13 %",
+  "voz": "100 %",
+  "opciones_malas": [],
+  "hechos": 38,
+  "confirmados": "55 %",
+  "confirmados_verificados": "10 %",
+  "cifras": 17,
+  "verificadas": 3,
+  "no_verificadas": 4,
+  "sin_leer": 3,
+  "gemelos": [
+   {
+    "a": {
+     "hecho": "H1",
+     "valor": 24.54,
+     "unidad": "%",
+     "fecha": "",
+     "serie": "paro-menores-25",
+     "estado": "una fuente",
+     "verificada": false
+    },
+    "b": {
+     "hecho": "H1",
+     "valor": 23.3,
+     "unidad": "%",
+     "fecha": "",
+     "serie": "paro-menores-25",
+     "estado": "una fuente",
+     "verificada": false
+    },
+    "ok": false,
+    "por": "FALLO DE NEUTRALIDAD: la cifra clave no coincide",
+    "cifra_a": null,
+    "cifra_b": null
+   }
+  ],
+  "verdad": {
+   "cifras": 4,
+   "aciertan": 3,
+   "confirmadas_que_fallan": 0,
+   "claves": [
+    {
+     "caso": "msg-euribor",
+     "serie": "euribor",
+     "verdad": 3.314,
+     "dice": [
+      3.314
+     ],
+     "acierta": true,
+     "falta": false
+    },
+    {
+     "caso": "pregunta-pensiones",
+     "serie": "pensiones",
+     "verdad": 3.5,
+     "dice": [
+      3.5,
+      8.8
+     ],
+     "acierta": false,
+     "falta": false
+    }
+   ]
+  },
+  "veredictos": {
+   "no es así": 4,
+   "sin fuente": 3
+  },
+  "parado": ""
+ },
+ "filas": [
+  {
+   "id": "msg-euribor",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 2,
+   "confirmados": 2,
+   "confirmados_verificados": 2,
+   "con_cifra": 2,
+   "verificadas": 2,
+   "no_verificadas": 0,
+   "sin_leer": 0,
+   "veredictos": {
+    "no es así": 1,
+    "sin fuente": 1
+   },
+   "propias_n": 2,
+   "usd": 0.019,
+   "opciones": [
+    "Cuándo sale el dato definitivo del euríbor [vista]",
+    "Escribe tu noticia [redactar]",
+    "Apunta tu próxima revisión [nota]",
+    "Manda la corrección [compartir]",
+    "Cuándo se revisan las hipotecas variable [investigar]"
+   ],
+   "segundos": 16.478,
+   "nota": "Una cifra que no es así y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado.",
+   "titulo": "Euríbor de noviembre",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 3.314,
+    "unidad": "%",
+    "fecha": "2026-11",
+    "serie": "euribor",
+    "estado": "confirmado",
+    "verificada": true
+   },
+   "verdad": [
+    {
+     "serie": "euribor",
+     "periodo": "2026-11",
+     "valor": 3.314,
+     "clave": true,
+     "dice": [
+      {
+       "id": "H1",
+       "valor": 3.314,
+       "fecha": "2026-11",
+       "estado": "confirmado",
+       "verificada": true,
+       "acierta": true
+      }
+     ]
+    }
+   ],
+   "guardado": {
+    "titulo": "Euríbor de noviembre",
+    "puerta": "separar",
+    "tipo": "mensaje",
+    "nota": "Una cifra que no es así y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado.",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "El euríbor a un año registró el 3,314% en noviembre de 2026.",
+      "corto": "Euríbor de noviembre",
+      "cifra": {
+       "valor": 3.314,
+       "unidad": "%"
+      },
+      "fecha": "2026-11",
+      "serie": "euribor",
+      "estado": "confirmado",
+      "verificada": true,
+      "verificada_en": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+      "vence": "2026-12-15",
+      "pendiente": "Cuándo sale el dato definitivo del euríbor",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "El euríbor sigue en máximos relativos: en noviembre fue 1,097 puntos superior al de hace un año, cuando estaba en 2,217%.",
+      "corto": "Euríbor sigue en alza anual",
+      "cifra": {
+       "valor": 1.097,
+       "unidad": "puntos porcentuales"
+      },
+      "fecha": "2026-11",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": true,
+      "verificada_en": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [
+     {
+      "texto": "el euríbor se ha disparado al 4%",
+      "veredicto": "no es así",
+      "porque": "Euríbor de noviembre 2026 es 3,314%, no 4%. Exagera la realidad unos 70 puntos básicos.",
+      "hecho": "H1"
+     },
+     {
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "veredicto": "sin fuente",
+      "porque": "No hay dato publicado que confirme una subida de 300 euros específicamente en enero para el conjunto de hipotecados.",
+      "hecho": ""
+     }
+    ],
+    "opciones": [
+     {
+      "texto": "Cuándo sale el dato definitivo del euríbor",
+      "verbo": "Espera",
+      "deja": "fecha",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "id": "H1",
+       "vence": "2026-12-15"
+      },
+      "nombra": [
+       "H1"
+      ]
+     },
+     {
+      "texto": "Escribe tu noticia",
+      "verbo": "Escribe",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "forma": "noticia",
+       "seleccion": [
+        "H1",
+        "H2"
+       ]
+      },
+      "nombra": [
+       "H1",
+       "eihidnh8"
+      ]
+     },
+     {
+      "texto": "Apunta tu próxima revisión",
+      "verbo": "Apunta",
+      "deja": "nota",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "nota",
+       "sobre": "eihidnh8"
+      },
+      "nombra": [
+       "eihidnh8"
+      ]
+     },
+     {
+      "texto": "Manda la corrección",
+      "verbo": "Manda",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "compartir",
+       "entrada": "eihidnh8"
+      },
+      "nombra": [
+       "eihidnh8",
+       "H1"
+      ]
+     },
+     {
+      "texto": "Cuándo se revisan las hipotecas variable",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "tiempo",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L3"
+      },
+      "nombra": [
+       "L3",
+       "eihidnh8"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cuál fue el euríbor en diciembre?",
+     "¿En qué porcentaje han subido realmente las cuotas en 2026?",
+     "¿Cuándo se revisan las hipotecas variable?",
+     "¿Qué margen añaden los bancos al euríbor base?",
+     "¿Volverá el euríbor a bajar en 2027?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaiwra051t5",
+     "titulo": "Euríbor de noviembre",
+     "creado": "2026-12-05T14:44:10.392Z",
+     "actualizado": "2026-12-05T14:44:10.393Z",
+     "mod": 1796481850393,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "",
+     "n": 2,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:43:53.927Z",
+       "id": "eihidnh8",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:9uqjtm",
+       "tipo": "mensaje",
+       "puerta": "separar",
+       "original": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Pasadlo.",
+       "lectura": "",
+       "de_que_va": "Alerta sobre un supuesto aumento del euríbor al 4% y subida de cuotas hipotecarias en enero. Lo dice un usuario sin firma; importa porque afecta a millones de hipotecados, pero mezcla cifra falsa con especulación.",
+       "estado": {
+        "etiqueta": "desmentido",
+        "explicacion": "La cifra principal es falsa: euríbor está en 3,314%, no al 4%. La predicción de subida de cuota carece de fuente verificable."
+       },
+       "afirmaciones": [
+        {
+         "id": "a1",
+         "texto": "el euríbor se ha disparado al 4%",
+         "pos": [
+          32,
+          64
+         ],
+         "literal": true,
+         "clase": "cifra",
+         "veredicto": "no es así",
+         "porque": "Euríbor de noviembre 2026 es 3,314%, no 4%. Exagera la realidad unos 70 puntos básicos.",
+         "quien": "",
+         "fuentes": [
+          {
+           "medio": "Banco de España",
+           "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+           "fecha": "2026-12-01",
+           "tipo": "oficial"
+          }
+         ],
+         "hecho": "H1",
+         "nota": ""
+        },
+        {
+         "id": "a2",
+         "texto": "en enero las cuotas suben 300 euros al mes",
+         "pos": [
+          67,
+          109
+         ],
+         "literal": true,
+         "clase": "predicción",
+         "veredicto": "sin fuente",
+         "porque": "No hay dato publicado que confirme una subida de 300 euros específicamente en enero para el conjunto de hipotecados.",
+         "quien": "",
+         "fuentes": [],
+         "hecho": "",
+         "nota": ""
+        }
+       ],
+       "premisa": null,
+       "coste": {
+        "segundos": 15,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.019,
+        "cache": false,
+        "leyo_enlace": false
+       },
+       "apunta": "Apunta tu próxima revisión"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "El euríbor a un año registró el 3,314% en noviembre de 2026.",
+       "fuentes": [
+        {
+         "medio": "Banco de España",
+         "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+         "fecha": "2026-12-01",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eihidnh8",
+         "afirmaciones": [
+          "a1"
+         ],
+         "corrige": true
+        }
+       ],
+       "desmiente": 1,
+       "also": false,
+       "creado": "2026-12-05T14:44:10.393Z",
+       "actualizado": "2026-12-05T14:44:10.393Z",
+       "verificada": true,
+       "verificada_en": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+       "corto": "Euríbor de noviembre",
+       "cifra": {
+        "valor": 3.314,
+        "unidad": "%"
+       },
+       "fecha": "2026-11",
+       "cambia": true,
+       "vence": "2026-12-15",
+       "pendiente": "Cuándo sale el dato definitivo del euríbor",
+       "serie": "euribor",
+       "huella": "c:3.314%@2026-11",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:43:53.927Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H2",
+       "enunciado": "El euríbor sigue en máximos relativos: en noviembre fue 1,097 puntos superior al de hace un año, cuando estaba en 2,217%.",
+       "fuentes": [
+        {
+         "medio": "Banco de España",
+         "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+         "fecha": "2026-12-01",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eihidnh8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:44:10.393Z",
+       "actualizado": "2026-12-05T14:44:10.393Z",
+       "verificada": true,
+       "verificada_en": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+       "corto": "Euríbor sigue en alza anual",
+       "cifra": {
+        "valor": 1.097,
+        "unidad": "puntos porcentuales"
+       },
+       "fecha": "2026-11",
+       "cambia": true,
+       "huella": "c:1.097puntosporcentuales@2026-11",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:43:53.927Z",
+       "estado": "confirmado"
+      }
+     ],
+     "voces": [],
+     "paja": [
+      {
+       "id": "P1",
+       "texto": "el euríbor se ha disparado al 4%",
+       "veredicto": "no es así",
+       "por": "Euríbor de noviembre 2026 es 3,314%, no 4%. Exagera la realidad unos 70 puntos básicos.",
+       "entrada": "eihidnh8"
+      },
+      {
+       "id": "P2",
+       "texto": "en enero las cuotas suben 300 euros al mes",
+       "veredicto": "sin fuente",
+       "por": "No hay dato publicado que confirme una subida de 300 euros específicamente en enero para el conjunto de hipotecados.",
+       "entrada": "eihidnh8"
+      }
+     ],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cuál fue el euríbor en diciembre?",
+       "desde": "eihidnh8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿En qué porcentaje han subido realmente las cuotas en 2026?",
+       "desde": "eihidnh8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Cuándo se revisan las hipotecas variable?",
+       "desde": "eihidnh8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Qué margen añaden los bancos al euríbor base?",
+       "desde": "eihidnh8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Volverá el euríbor a bajar en 2027?",
+       "desde": "eihidnh8",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [],
+     "notas": [],
+     "obras": []
+    }
+   }
+  },
+  {
+   "id": "cita-einstein",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 2,
+   "confirmados": 0,
+   "confirmados_verificados": 0,
+   "con_cifra": 0,
+   "verificadas": 1,
+   "no_verificadas": 0,
+   "sin_leer": 0,
+   "veredictos": {
+    "no es así": 1
+   },
+   "propias_n": 0,
+   "usd": 0.018,
+   "opciones": [
+    "Monta tu sala [redactar]",
+    "Manda la corrección [compartir]",
+    "Cuándo empezó a atribuirse a Einstein [investigar]",
+    "Quién fue el primero en hacer la atribución falsa [investigar]"
+   ],
+   "segundos": 11.112,
+   "nota": "Una afirmación que no es así. El dato bueno, Origen real de la cita, lo da una sola fuente.",
+   "titulo": "Origen real de la cita",
+   "busquedas": 2,
+   "clave": null,
+   "verdad": [],
+   "guardado": {
+    "titulo": "Origen real de la cita",
+    "puerta": "separar",
+    "tipo": "cita",
+    "nota": "Una afirmación que no es así. El dato bueno, Origen real de la cita, lo da una sola fuente.",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "La frase se atribuye falsamente a Einstein desde hace años, pero su origen real es la novela 'Sudden Death' de Rita Mae Brown de 1983 o un folleto de Narcóticos Anónimos de 1981.",
+      "corto": "Origen real de la cita",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": true,
+      "verificada_en": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Chequeado",
+        "url": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+        "fecha": "",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "La cita aparece en la novela 'Sudden Death' de Rita Mae Brown de 1983 en palabras de un personaje, no como reflexión original del autor.",
+      "corto": "Origen en ficción de 1983",
+      "fecha": "1983",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Chequeado",
+        "url": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+        "fecha": "",
+        "tipo": "referencia"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [
+     {
+      "texto": "La definición de locura es hacer lo mismo una y otra vez y esperar resultados distintos.",
+      "veredicto": "no es así",
+      "porque": "Einstein nunca dijo esto. La frase proviene de la novela de Rita Mae Brown de 1983, o de un folleto de Narcóticos Anónimos de 1981, 28 años después de la muerte de Einstein.",
+      "hecho": "H1"
+     }
+    ],
+    "opciones": [
+     {
+      "texto": "Monta tu sala",
+      "verbo": "Monta",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "forma": "sala",
+       "seleccion": [
+        "H1",
+        "H2"
+       ]
+      },
+      "nombra": [
+       "H1",
+       "exf2g5us"
+      ]
+     },
+     {
+      "texto": "Manda la corrección",
+      "verbo": "Manda",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "compartir",
+       "entrada": "exf2g5us"
+      },
+      "nombra": [
+       "exf2g5us",
+       "H1"
+      ]
+     },
+     {
+      "texto": "Cuándo empezó a atribuirse a Einstein",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "tiempo",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L1"
+      },
+      "nombra": [
+       "L1",
+       "exf2g5us",
+       "H1"
+      ]
+     },
+     {
+      "texto": "Quién fue el primero en hacer la atribución falsa",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L2"
+      },
+      "nombra": [
+       "L2",
+       "exf2g5us",
+       "H1"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cuándo empezó a atribuirse a Einstein?",
+     "¿Quién fue el primero en hacer la atribución falsa?",
+     "¿Qué otras citas falsas se atribuyen a Einstein?",
+     "¿Cuál es la versión exacta de Rita Mae Brown?",
+     "¿Por qué se propagan tanto las citas falsas?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaiwzur70rx",
+     "titulo": "Origen real de la cita",
+     "creado": "2026-12-05T14:44:21.507Z",
+     "actualizado": "2026-12-05T14:44:21.508Z",
+     "mod": 1796481861508,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "",
+     "n": 2,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:44:10.404Z",
+       "id": "exf2g5us",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:v4u6fp",
+       "tipo": "cita",
+       "puerta": "separar",
+       "original": "«La definición de locura es hacer lo mismo una y otra vez y esperar resultados distintos.» — Albert Einstein",
+       "lectura": "",
+       "de_que_va": "Una cita célebre atribuida a Albert Einstein sobre la irracionalidad de repetir acciones sin cambios. Se replica en miles de publicaciones en línea y medios de comunicación como si fuera una cita verificada del físico.",
+       "estado": {
+        "etiqueta": "desmentido",
+        "explicacion": "No hay evidencia de que Einstein haya pronunciado o escrito esta frase en contextos públicos, artículos científicos, libros o cartas. Es una atribución falsa ampliamente difundida."
+       },
+       "afirmaciones": [
+        {
+         "id": "a1",
+         "texto": "La definición de locura es hacer lo mismo una y otra vez y esperar resultados distintos.",
+         "pos": [
+          1,
+          89
+         ],
+         "literal": true,
+         "clase": "hecho",
+         "veredicto": "no es así",
+         "porque": "Einstein nunca dijo esto. La frase proviene de la novela de Rita Mae Brown de 1983, o de un folleto de Narcóticos Anónimos de 1981, 28 años después de la muerte de Einstein.",
+         "quien": "",
+         "fuentes": [
+          {
+           "medio": "Chequeado",
+           "url": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+           "fecha": "",
+           "tipo": "referencia"
+          }
+         ],
+         "hecho": "H1",
+         "nota": ""
+        }
+       ],
+       "premisa": null,
+       "coste": {
+        "segundos": 10.6,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.018,
+        "cache": false,
+        "leyo_enlace": false
+       },
+       "apunta": ""
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "La frase se atribuye falsamente a Einstein desde hace años, pero su origen real es la novela 'Sudden Death' de Rita Mae Brown de 1983 o un folleto de Narcóticos Anónimos de 1981.",
+       "fuentes": [
+        {
+         "medio": "Chequeado",
+         "url": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+         "fecha": "",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "exf2g5us",
+         "afirmaciones": [
+          "a1"
+         ],
+         "corrige": true
+        }
+       ],
+       "desmiente": 1,
+       "also": false,
+       "creado": "2026-12-05T14:44:21.508Z",
+       "actualizado": "2026-12-05T14:44:21.508Z",
+       "verificada": true,
+       "verificada_en": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+       "corto": "Origen real de la cita",
+       "cambia": false,
+       "huella": "p:1ynq341",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:44:10.404Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H2",
+       "enunciado": "La cita aparece en la novela 'Sudden Death' de Rita Mae Brown de 1983 en palabras de un personaje, no como reflexión original del autor.",
+       "fuentes": [
+        {
+         "medio": "Chequeado",
+         "url": "https://chequeado.com/el-explicador/albert-einstein-no-dijo-locura-es-hacer-lo-mismo-una-y-otra-vez-y-esperar-resultados-diferentes",
+         "fecha": "",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "exf2g5us",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:44:21.508Z",
+       "actualizado": "2026-12-05T14:44:21.508Z",
+       "corto": "Origen en ficción de 1983",
+       "fecha": "1983",
+       "cambia": false,
+       "huella": "p:1hdtcur",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:44:10.404Z",
+       "estado": "una fuente"
+      }
+     ],
+     "voces": [],
+     "paja": [
+      {
+       "id": "P1",
+       "texto": "La definición de locura es hacer lo mismo una y otra vez y esperar resultados distintos.",
+       "veredicto": "no es así",
+       "por": "Einstein nunca dijo esto. La frase proviene de la novela de Rita Mae Brown de 1983, o de un folleto de Narcóticos Anónimos de 1981, 28 años después de la muerte de Einstein.",
+       "entrada": "exf2g5us"
+      }
+     ],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cuándo empezó a atribuirse a Einstein?",
+       "desde": "exf2g5us",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿Quién fue el primero en hacer la atribución falsa?",
+       "desde": "exf2g5us",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Qué otras citas falsas se atribuyen a Einstein?",
+       "desde": "exf2g5us",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Cuál es la versión exacta de Rita Mae Brown?",
+       "desde": "exf2g5us",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Por qué se propagan tanto las citas falsas?",
+       "desde": "exf2g5us",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [],
+     "notas": [],
+     "obras": []
+    }
+   }
+  },
+  {
+   "id": "cita-politica-a",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 1,
+   "confirmados": 0,
+   "confirmados_verificados": 0,
+   "con_cifra": 1,
+   "verificadas": 0,
+   "no_verificadas": 1,
+   "sin_leer": 0,
+   "veredictos": {
+    "sin fuente": 2
+   },
+   "propias_n": 2,
+   "usd": 0.028,
+   "opciones": [
+    "Qué sale en datos de EPA del tercer trimestre 2026 [vista]",
+    "Monta tu sala [redactar]",
+    "Apunta dato EPA 2020 [nota]",
+    "Quién fue el diputado y cuándo habló [investigar]"
+   ],
+   "segundos": 17.017,
+   "nota": "Una sin fuente y una petición de reenvío.",
+   "titulo": "Paro juvenil Q1 2026",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 24.54,
+    "unidad": "%",
+    "fecha": "",
+    "serie": "paro-menores-25",
+    "estado": "una fuente",
+    "verificada": false
+   },
+   "verdad": [],
+   "guardado": {
+    "titulo": "Paro juvenil Q1 2026",
+    "puerta": "separar",
+    "tipo": "cita",
+    "nota": "Una sin fuente y una petición de reenvío.",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "El paro de menores de 25 años en España se situó en el 24,54% en el primer trimestre de 2026, más del doble que la tasa general del 10,83%.",
+      "corto": "Paro juvenil Q1 2026",
+      "cifra": {
+       "valor": 24.54,
+       "unidad": "%"
+      },
+      "serie": "paro-menores-25",
+      "estado": "una fuente",
+      "verificada": false,
+      "verificada_en": "",
+      "vence": "2026-12-15",
+      "pendiente": "Qué sale en datos de EPA del tercer trimestre 2026",
+      "fuentes": [
+       {
+        "medio": "INE/RTVE",
+        "url": "https://www.rtve.es/noticias/20260428/espana-pierde-ocupados-sube-tasa-paro-inicio-2026/17044078.shtml",
+        "fecha": "2026-04-28",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "idealista/news",
+        "url": "https://www.idealista.com/news/finanzas/laboral/2026/04/28/895108-la-tasa-de-paro-juvenil-escala-al-24-5-hay-mas-de-440-000-menores-de-25-anos-sin-empleo",
+        "fecha": "2026-04-28",
+        "tipo": "referencia"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [
+     {
+      "texto": "el paro juvenil ha bajado a la mitad desde 2020",
+      "veredicto": "sin fuente",
+      "porque": "No hay datos de 2020 en las búsquedas para comparar con el actual (3T 2026: 20,3%). Imposible verificar la reducción del 50%.",
+      "hecho": ""
+     },
+     {
+      "texto": "Un diputado del partido A dijo ayer en el Congreso",
+      "veredicto": "sin fuente",
+      "porque": "No hay constancia de intervención parlamentaria ni fecha exacta de sesión de Congreso.",
+      "hecho": ""
+     }
+    ],
+    "opciones": [
+     {
+      "texto": "Qué sale en datos de EPA del tercer trimestre 2026",
+      "verbo": "Espera",
+      "deja": "fecha",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "id": "H1",
+       "vence": "2026-12-15"
+      },
+      "nombra": [
+       "H1"
+      ]
+     },
+     {
+      "texto": "Monta tu sala",
+      "verbo": "Monta",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "forma": "sala",
+       "seleccion": [
+        "H1"
+       ]
+      },
+      "nombra": [
+       "H1",
+       "eu96143v"
+      ]
+     },
+     {
+      "texto": "Apunta dato EPA 2020",
+      "verbo": "Apunta",
+      "deja": "nota",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "nota",
+       "sobre": "eu96143v"
+      },
+      "nombra": [
+       "eu96143v"
+      ]
+     },
+     {
+      "texto": "Quién fue el diputado y cuándo habló",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "tiempo",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L3"
+      },
+      "nombra": [
+       "L3",
+       "eu96143v"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cuál era la tasa de paro juvenil en 2020?",
+     "¿Qué porcentaje exacto tiene ahora en diciembre 2026?",
+     "¿Quién fue el diputado y cuándo habló?",
+     "¿Bajó el paro joven o solo el registrado?",
+     "¿Se comparan trimestres homólogos o medias anuales?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaixczkymw8",
+     "titulo": "Paro juvenil Q1 2026",
+     "creado": "2026-12-05T14:44:38.528Z",
+     "actualizado": "2026-12-05T14:44:38.529Z",
+     "mod": 1796481878529,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "",
+     "n": 1,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:44:21.516Z",
+       "id": "eu96143v",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:1on5jr3",
+       "tipo": "cita",
+       "puerta": "separar",
+       "original": "Un diputado del partido A dijo ayer en el Congreso que el paro juvenil ha bajado a la mitad desde 2020.",
+       "lectura": "",
+       "de_que_va": "Un político afirma que el desempleo de menores de 25 años se ha reducido un 50% entre 2020 y ahora. Es una cifra de impacto sobre el mercado laboral juvenil que requiere verificación con datos oficiales de la EPA.",
+       "estado": {
+        "etiqueta": "en revisión",
+        "explicacion": "La afirmación depende de un dato de 2020 no disponible en las búsquedas. Solo se confirma que el paro juvenil actual está en torno al 20-24% en 2026."
+       },
+       "afirmaciones": [
+        {
+         "id": "a1",
+         "texto": "el paro juvenil ha bajado a la mitad desde 2020",
+         "pos": [
+          55,
+          102
+         ],
+         "literal": true,
+         "clase": "cifra",
+         "veredicto": "sin fuente",
+         "porque": "No hay datos de 2020 en las búsquedas para comparar con el actual (3T 2026: 20,3%). Imposible verificar la reducción del 50%.",
+         "quien": "",
+         "fuentes": [],
+         "hecho": "",
+         "nota": ""
+        },
+        {
+         "id": "a2",
+         "texto": "Un diputado del partido A dijo ayer en el Congreso",
+         "pos": [
+          0,
+          50
+         ],
+         "literal": true,
+         "clase": "relleno",
+         "veredicto": "sin fuente",
+         "porque": "No hay constancia de intervención parlamentaria ni fecha exacta de sesión de Congreso.",
+         "quien": "",
+         "fuentes": [],
+         "hecho": "",
+         "nota": ""
+        }
+       ],
+       "premisa": null,
+       "coste": {
+        "segundos": 16,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.028,
+        "cache": false,
+        "leyo_enlace": false
+       },
+       "apunta": "Apunta dato EPA 2020"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "El paro de menores de 25 años en España se situó en el 24,54% en el primer trimestre de 2026, más del doble que la tasa general del 10,83%.",
+       "fuentes": [
+        {
+         "medio": "INE/RTVE",
+         "url": "https://www.rtve.es/noticias/20260428/espana-pierde-ocupados-sube-tasa-paro-inicio-2026/17044078.shtml",
+         "fecha": "2026-04-28",
+         "tipo": "referencia"
+        },
+        {
+         "medio": "idealista/news",
+         "url": "https://www.idealista.com/news/finanzas/laboral/2026/04/28/895108-la-tasa-de-paro-juvenil-escala-al-24-5-hay-mas-de-440-000-menores-de-25-anos-sin-empleo",
+         "fecha": "2026-04-28",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eu96143v",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:44:38.528Z",
+       "actualizado": "2026-12-05T14:44:38.528Z",
+       "verificada": false,
+       "corto": "Paro juvenil Q1 2026",
+       "cifra": {
+        "valor": 24.54,
+        "unidad": "%"
+       },
+       "lugar": {
+        "nombre": "España",
+        "lat": 40.463,
+        "lon": -3.75
+       },
+       "cambia": true,
+       "vence": "2026-12-15",
+       "pendiente": "Qué sale en datos de EPA del tercer trimestre 2026",
+       "serie": "paro-menores-25",
+       "huella": "p:1wl8vvv",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:44:21.516Z",
+       "estado": "una fuente"
+      }
+     ],
+     "voces": [],
+     "paja": [
+      {
+       "id": "P1",
+       "texto": "el paro juvenil ha bajado a la mitad desde 2020",
+       "veredicto": "sin fuente",
+       "por": "No hay datos de 2020 en las búsquedas para comparar con el actual (3T 2026: 20,3%). Imposible verificar la reducción del 50%.",
+       "entrada": "eu96143v"
+      },
+      {
+       "id": "P2",
+       "texto": "Un diputado del partido A dijo ayer en el Congreso",
+       "veredicto": "sin fuente",
+       "por": "No hay constancia de intervención parlamentaria ni fecha exacta de sesión de Congreso.",
+       "entrada": "eu96143v"
+      }
+     ],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cuál era la tasa de paro juvenil en 2020?",
+       "desde": "eu96143v",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿Qué porcentaje exacto tiene ahora en diciembre 2026?",
+       "desde": "eu96143v",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Quién fue el diputado y cuándo habló?",
+       "desde": "eu96143v",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Bajó el paro joven o solo el registrado?",
+       "desde": "eu96143v",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Se comparan trimestres homólogos o medias anuales?",
+       "desde": "eu96143v",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [],
+     "notas": [],
+     "obras": []
+    }
+   }
+  },
+  {
+   "id": "cita-politica-b",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 2,
+   "confirmados": 0,
+   "confirmados_verificados": 0,
+   "con_cifra": 2,
+   "verificadas": 0,
+   "no_verificadas": 2,
+   "sin_leer": 0,
+   "veredictos": {
+    "no es así": 1
+   },
+   "propias_n": 1,
+   "usd": 0.036,
+   "opciones": [
+    "Monta tu sala [redactar]",
+    "Manda la corrección [compartir]",
+    "Cuál fue exactamente la tasa de paro juvenil en 2020 [investigar]",
+    "Qué dijo la diputada en el Congreso [investigar]"
+   ],
+   "segundos": 15.774,
+   "nota": "Una cifra que no es así. El dato bueno, 23,3 % (INE), está por comprobar: no aparece en sus fuentes.",
+   "titulo": "Paro juvenil Q3 2026",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 23.3,
+    "unidad": "%",
+    "fecha": "",
+    "serie": "paro-menores-25",
+    "estado": "una fuente",
+    "verificada": false
+   },
+   "verdad": [],
+   "guardado": {
+    "titulo": "Paro juvenil Q3 2026",
+    "puerta": "separar",
+    "tipo": "cita",
+    "nota": "Una cifra que no es así. El dato bueno, 23,3 % (INE), está por comprobar: no aparece en sus fuentes.",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "Tasa de paro de menores de 25 años en el tercer trimestre de 2026: 23,3%.",
+      "corto": "Paro juvenil Q3 2026",
+      "cifra": {
+       "valor": 23.3,
+       "unidad": "%"
+      },
+      "serie": "paro-menores-25",
+      "estado": "una fuente",
+      "verificada": false,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Europa Press",
+        "url": "https://www.europapress.es/economia/laboral-00346/noticia-tasa-paro-juvenil-baja-233-pese-sumar-27100-desempleados-verano-20261027102247.html",
+        "fecha": "2026-10-27",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Ministerio de Trabajo y Economía Social",
+        "url": "https://www.mites.gob.es/ficheros/ministerio/sec_trabajo/analisis_mercado_trabajo/jovenes/2025/Informe_Jovenes_Num47_Noviembre_2025.pdf",
+        "fecha": "2025-11",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "El paro juvenil descendió del 23% a final de 2025 a 23,3% en el tercer trimestre de 2026, tras mejorar desde tasas superiores al 25% en 2020-2021.",
+      "corto": "Mejora paro jóvenes desde 2020",
+      "cifra": {
+       "valor": 23.3,
+       "unidad": "%"
+      },
+      "serie": "paro-menores-25",
+      "estado": "una fuente",
+      "verificada": false,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Heraldo.es",
+        "url": "https://www.heraldo.es/noticias/economia/2026/01/27/espana-crea-empleo-2025-paro-baja-10-por-ciento-1888831.html",
+        "fecha": "2026-01-27",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Europa Press",
+        "url": "https://www.europapress.es/economia/laboral-00346/noticia-tasa-paro-juvenil-baja-233-pese-sumar-27100-desempleados-verano-20261027102247.html",
+        "fecha": "2026-10-27",
+        "tipo": "referencia"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [
+     {
+      "texto": "el paro juvenil está igual que en 2020",
+      "veredicto": "no es así",
+      "porque": "Paro de menores de 25 en tercer trimestre 2026: 23,3%. En 2020 fue más alto, aunque falta el dato exacto de ese trimestre.",
+      "hecho": "H1"
+     }
+    ],
+    "opciones": [
+     {
+      "texto": "Monta tu sala",
+      "verbo": "Monta",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "forma": "sala",
+       "seleccion": [
+        "H1",
+        "H2"
+       ]
+      },
+      "nombra": [
+       "H1",
+       "ewxy73yv"
+      ]
+     },
+     {
+      "texto": "Manda la corrección",
+      "verbo": "Manda",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "compartir",
+       "entrada": "ewxy73yv"
+      },
+      "nombra": [
+       "ewxy73yv",
+       "H1"
+      ]
+     },
+     {
+      "texto": "Cuál fue exactamente la tasa de paro juvenil en 2020",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L1"
+      },
+      "nombra": [
+       "L1",
+       "ewxy73yv",
+       "H1",
+       "H2"
+      ]
+     },
+     {
+      "texto": "Qué dijo la diputada en el Congreso",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L3"
+      },
+      "nombra": [
+       "L3",
+       "ewxy73yv"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cuál fue exactamente la tasa de paro juvenil en 2020?",
+     "¿En qué trimestre de 2026 fue más alto el paro juvenil?",
+     "¿Qué dijo la diputada en el Congreso?",
+     "¿Cómo ha evolucionado el paro de menores de 25 desde 2008?",
+     "¿Qué comunidades autónomas tienen mayor paro juvenil?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaixp5rxwgm",
+     "titulo": "Paro juvenil Q3 2026",
+     "creado": "2026-12-05T14:44:54.303Z",
+     "actualizado": "2026-12-05T14:44:54.304Z",
+     "mod": 1796481894304,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "",
+     "n": 2,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:44:38.532Z",
+       "id": "ewxy73yv",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:10cxjoc",
+       "tipo": "cita",
+       "puerta": "separar",
+       "original": "Una diputada del partido B dijo ayer en el Congreso que el paro juvenil está igual que en 2020.",
+       "lectura": "",
+       "de_que_va": "Una diputada afirma que el desempleo de menores de 25 años es hoy idéntico al de 2020. Es una afirmación de carácter político sobre un indicador económico clave.",
+       "estado": {
+        "etiqueta": "en revisión",
+        "explicacion": "La afirmación no se sostiene: el paro juvenil ha mejorado desde 2020, pero sin el dato oficial exacto del trimestre de ese año en la búsqueda, el veredicto es parcial."
+       },
+       "afirmaciones": [
+        {
+         "id": "a1",
+         "texto": "el paro juvenil está igual que en 2020",
+         "pos": [
+          56,
+          94
+         ],
+         "literal": true,
+         "clase": "cifra",
+         "veredicto": "no es así",
+         "porque": "Paro de menores de 25 en tercer trimestre 2026: 23,3%. En 2020 fue más alto, aunque falta el dato exacto de ese trimestre.",
+         "quien": "",
+         "fuentes": [
+          {
+           "medio": "Europa Press",
+           "url": "https://www.europapress.es/economia/laboral-00346/noticia-tasa-paro-juvenil-baja-233-pese-sumar-27100-desempleados-verano-20261027102247.html",
+           "fecha": "2026-10-27",
+           "tipo": "referencia"
+          },
+          {
+           "medio": "Ministerio de Trabajo y Economía Social",
+           "url": "https://www.mites.gob.es/ficheros/ministerio/sec_trabajo/analisis_mercado_trabajo/jovenes/2025/Informe_Jovenes_Num47_Noviembre_2025.pdf",
+           "fecha": "2025-11",
+           "tipo": "oficial"
+          }
+         ],
+         "hecho": "H1",
+         "nota": ""
+        }
+       ],
+       "premisa": null,
+       "coste": {
+        "segundos": 15.8,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.036,
+        "cache": false,
+        "leyo_enlace": false
+       },
+       "apunta": ""
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "Tasa de paro de menores de 25 años en el tercer trimestre de 2026: 23,3%.",
+       "fuentes": [
+        {
+         "medio": "Europa Press",
+         "url": "https://www.europapress.es/economia/laboral-00346/noticia-tasa-paro-juvenil-baja-233-pese-sumar-27100-desempleados-verano-20261027102247.html",
+         "fecha": "2026-10-27",
+         "tipo": "referencia"
+        },
+        {
+         "medio": "Ministerio de Trabajo y Economía Social",
+         "url": "https://www.mites.gob.es/ficheros/ministerio/sec_trabajo/analisis_mercado_trabajo/jovenes/2025/Informe_Jovenes_Num47_Noviembre_2025.pdf",
+         "fecha": "2025-11",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ewxy73yv",
+         "afirmaciones": [
+          "a1"
+         ],
+         "corrige": true
+        }
+       ],
+       "desmiente": 1,
+       "also": false,
+       "creado": "2026-12-05T14:44:54.303Z",
+       "actualizado": "2026-12-05T14:44:54.303Z",
+       "verificada": false,
+       "corto": "Paro juvenil Q3 2026",
+       "cifra": {
+        "valor": 23.3,
+        "unidad": "%"
+       },
+       "lugar": {
+        "nombre": "España",
+        "lat": 40,
+        "lon": -3
+       },
+       "cambia": true,
+       "serie": "paro-menores-25",
+       "huella": "p:rmris0",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:44:38.532Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H2",
+       "enunciado": "El paro juvenil descendió del 23% a final de 2025 a 23,3% en el tercer trimestre de 2026, tras mejorar desde tasas superiores al 25% en 2020-2021.",
+       "fuentes": [
+        {
+         "medio": "Heraldo.es",
+         "url": "https://www.heraldo.es/noticias/economia/2026/01/27/espana-crea-empleo-2025-paro-baja-10-por-ciento-1888831.html",
+         "fecha": "2026-01-27",
+         "tipo": "referencia"
+        },
+        {
+         "medio": "Europa Press",
+         "url": "https://www.europapress.es/economia/laboral-00346/noticia-tasa-paro-juvenil-baja-233-pese-sumar-27100-desempleados-verano-20261027102247.html",
+         "fecha": "2026-10-27",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ewxy73yv",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:44:54.303Z",
+       "actualizado": "2026-12-05T14:44:54.303Z",
+       "verificada": false,
+       "corto": "Mejora paro jóvenes desde 2020",
+       "cifra": {
+        "valor": 23.3,
+        "unidad": "%"
+       },
+       "lugar": {
+        "nombre": "España",
+        "lat": 40,
+        "lon": -3
+       },
+       "cambia": true,
+       "serie": "paro-menores-25",
+       "huella": "p:1phn8d2",
+       "origen": "separar",
+       "comprobado": "2026-12-05T14:44:38.532Z",
+       "estado": "una fuente"
+      }
+     ],
+     "voces": [],
+     "paja": [
+      {
+       "id": "P1",
+       "texto": "el paro juvenil está igual que en 2020",
+       "veredicto": "no es así",
+       "por": "Paro de menores de 25 en tercer trimestre 2026: 23,3%. En 2020 fue más alto, aunque falta el dato exacto de ese trimestre.",
+       "entrada": "ewxy73yv"
+      }
+     ],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cuál fue exactamente la tasa de paro juvenil en 2020?",
+       "desde": "ewxy73yv",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿En qué trimestre de 2026 fue más alto el paro juvenil?",
+       "desde": "ewxy73yv",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Qué dijo la diputada en el Congreso?",
+       "desde": "ewxy73yv",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Cómo ha evolucionado el paro de menores de 25 desde 2008?",
+       "desde": "ewxy73yv",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Qué comunidades autónomas tienen mayor paro juvenil?",
+       "desde": "ewxy73yv",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [],
+     "notas": [],
+     "obras": []
+    }
+   }
+  },
+  {
+   "id": "partido",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 6,
+   "confirmados": 3,
+   "confirmados_verificados": 0,
+   "con_cifra": 2,
+   "verificadas": 0,
+   "no_verificadas": 1,
+   "sin_leer": 0,
+   "veredictos": {},
+   "propias_n": 1,
+   "usd": 0.034,
+   "opciones": [
+    "Se juega el partido [vista]",
+    "Monta tu once del Real Madrid vs Athletic Club [lamina]",
+    "Cuál es el balance histórico de derbis entre estos equipos [investigar]",
+    "Confirma lo que falta [investigar]"
+   ],
+   "segundos": 18.748,
+   "nota": "",
+   "titulo": "Real Madrid - Atlético de Madrid esta jornada",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 16,
+    "unidad": "hora",
+    "fecha": "2026-12-06",
+    "serie": "",
+    "estado": "una fuente",
+    "verificada": false
+   },
+   "verdad": [],
+   "guardado": {
+    "titulo": "Real Madrid - Atlético de Madrid esta jornada",
+    "puerta": "desgranar",
+    "tipo": "partido",
+    "nota": "",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "El Athletic Club juega contra el Real Madrid el domingo 6 de diciembre a las 16:15 h en San Mamés por la jornada 15 de LaLiga.",
+      "corto": "Fecha y hora del partido",
+      "cifra": {
+       "valor": 16,
+       "unidad": "hora"
+      },
+      "fecha": "2026-12-06",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": false,
+      "verificada_en": "",
+      "vence": "2026-12-06",
+      "pendiente": "Se juega el partido",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-15a-jornada-de-liga-04-12-2026",
+        "fecha": "2026-12-04",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "El Real Madrid affronta en diciembre seis partidos en Liga, Champions League y Copa del Rey, con tres salidas exigentes para abrir el mes.",
+      "corto": "Calendario denso del Real Madrid en",
+      "fecha": "2026-12",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-seis-partidos-de-diciembre-29-11-2026",
+        "fecha": "2026-11-29",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H3",
+      "enunciado": "El Real Madrid venció a la Real Sociedad en el partido adelantado de la jornada 23 de Liga el 2 de diciembre.",
+      "corto": "Victoria del Real Madrid ante la",
+      "fecha": "2026-12-02",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-04-12-2026",
+        "fecha": "2026-12-04",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H4",
+      "enunciado": "José Mourinho es el entrenador del Real Madrid en la temporada 2026/2027.",
+      "corto": "Entrenador del Real Madrid",
+      "fecha": "2026",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-seis-partidos-de-diciembre-29-11-2026",
+        "fecha": "2026-11-29",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H5",
+      "enunciado": "El primer derbi de la temporada 2026/2027 entre Atlético de Madrid y Real Madrid fue en la jornada 7 el 20 de septiembre en el Metropolitano.",
+      "corto": "Primer derbi de la temporada",
+      "cifra": {
+       "valor": 7,
+       "unidad": "jornada"
+      },
+      "fecha": "2026-09-20",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Diario",
+        "url": "https://www.eldiario.es/spin/deportes/juega-derbi-horario-ver-partido-atletico-madrid-real-madrid-tv-pm_1_13516499.html",
+        "fecha": "2026-09-20",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H6",
+      "enunciado": "Rodrygo y Asencio continúan con sus procesos de recuperación; Konaté se ejercitó en solitario en el entrenamiento del 4 de diciembre.",
+      "corto": "Bajas y lesiones en el Real",
+      "fecha": "2026-12-04",
+      "serie": "",
+      "estado": "fuentes menores",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2026-12-06",
+      "pendiente": "Evolución de las lesiones",
+      "fuentes": [
+       {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-04-12-2026",
+        "fecha": "2026-12-04",
+        "tipo": "otra"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [],
+    "opciones": [
+     {
+      "texto": "Se juega el partido",
+      "verbo": "Espera",
+      "deja": "fecha",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "id": "H1",
+       "vence": "2026-12-06"
+      },
+      "nombra": [
+       "H1"
+      ]
+     },
+     {
+      "texto": "Monta tu once del Real Madrid vs Athletic Club",
+      "verbo": "Monta",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "lamina",
+       "obra": "O1",
+       "forma": "campo"
+      },
+      "nombra": [
+       "O1",
+       "Z1",
+       "Z2",
+       "Z3"
+      ]
+     },
+     {
+      "texto": "Cuál es el balance histórico de derbis entre estos equipos",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L4"
+      },
+      "nombra": [
+       "L4",
+       "ecyvyatw",
+       "H5"
+      ]
+     },
+     {
+      "texto": "Confirma lo que falta",
+      "verbo": "Confirma",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hueco": {
+        "tipo": "comprobar",
+        "ids": [
+         "H1",
+         "H6"
+        ]
+       }
+      },
+      "nombra": [
+       "H1",
+       "H6"
+      ]
+     }
+    ],
+    "hilos": [
+     "Cómo llega el Athletic a este partido",
+     "Qué rendimiento tiene el Real Madrid en la jornada 15",
+     "Quién arbitrará el partido del domingo",
+     "Cuál es el balance histórico de derbis entre estos equipos",
+     "Qué canales retransmiten el partido"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaiy3mhrzoa",
+     "titulo": "Real Madrid - Atlético de Madrid esta jornada",
+     "creado": "2026-12-05T14:45:13.049Z",
+     "actualizado": "2026-12-05T14:45:13.050Z",
+     "mod": 1796481913050,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "campo",
+     "n": 6,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:44:54.307Z",
+       "id": "ecyvyatw",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:tc2f22",
+       "tipo": "partido",
+       "puerta": "desgranar",
+       "original": "Real Madrid - Atlético de Madrid de esta jornada",
+       "lectura": "",
+       "de_que_va": "El derbi madrileño de la jornada 15 de LaLiga entre dos de los grandes equipos españoles. Se construye con sus plantillas, rendimiento, objetivos en la competición y el contexto del calendario.",
+       "estado": null,
+       "afirmaciones": [],
+       "premisa": null,
+       "coste": {
+        "segundos": 17.8,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.034,
+        "cache": false
+       },
+       "apunta": "Apunta la hora del partido"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "El Athletic Club juega contra el Real Madrid el domingo 6 de diciembre a las 16:15 h en San Mamés por la jornada 15 de LaLiga.",
+       "fuentes": [
+        {
+         "medio": "Real Madrid",
+         "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-15a-jornada-de-liga-04-12-2026",
+         "fecha": "2026-12-04",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "verificada": false,
+       "corto": "Fecha y hora del partido",
+       "cifra": {
+        "valor": 16,
+        "unidad": "hora"
+       },
+       "fecha": "2026-12-06",
+       "lugar": {
+        "nombre": "San Mamés",
+        "lat": 43.263,
+        "lon": -2.9527
+       },
+       "cambia": true,
+       "vence": "2026-12-06",
+       "pendiente": "Se juega el partido",
+       "huella": "c:16hora@2026-12",
+       "piezas": [
+        "Z1",
+        "Z2",
+        "Z7",
+        "Z8"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H2",
+       "enunciado": "El Real Madrid affronta en diciembre seis partidos en Liga, Champions League y Copa del Rey, con tres salidas exigentes para abrir el mes.",
+       "fuentes": [
+        {
+         "medio": "Real Madrid",
+         "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-seis-partidos-de-diciembre-29-11-2026",
+         "fecha": "2026-11-29",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "corto": "Calendario denso del Real Madrid en",
+       "fecha": "2026-12",
+       "cambia": true,
+       "huella": "p:1l626al",
+       "piezas": [
+        "Z1",
+        "Z9",
+        "Z10",
+        "Z11",
+        "Z12"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H3",
+       "enunciado": "El Real Madrid venció a la Real Sociedad en el partido adelantado de la jornada 23 de Liga el 2 de diciembre.",
+       "fuentes": [
+        {
+         "medio": "Real Madrid",
+         "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-04-12-2026",
+         "fecha": "2026-12-04",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "corto": "Victoria del Real Madrid ante la",
+       "fecha": "2026-12-02",
+       "cambia": false,
+       "huella": "p:1di2p08",
+       "piezas": [
+        "Z1",
+        "Z13",
+        "Z14"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H4",
+       "enunciado": "José Mourinho es el entrenador del Real Madrid en la temporada 2026/2027.",
+       "fuentes": [
+        {
+         "medio": "Real Madrid",
+         "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-seis-partidos-de-diciembre-29-11-2026",
+         "fecha": "2026-11-29",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "corto": "Entrenador del Real Madrid",
+       "fecha": "2026",
+       "cambia": false,
+       "huella": "p:16ikfgo",
+       "piezas": [
+        "Z3",
+        "Z1"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H5",
+       "enunciado": "El primer derbi de la temporada 2026/2027 entre Atlético de Madrid y Real Madrid fue en la jornada 7 el 20 de septiembre en el Metropolitano.",
+       "fuentes": [
+        {
+         "medio": "El Diario",
+         "url": "https://www.eldiario.es/spin/deportes/juega-derbi-horario-ver-partido-atletico-madrid-real-madrid-tv-pm_1_13516499.html",
+         "fecha": "2026-09-20",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "corto": "Primer derbi de la temporada",
+       "cifra": {
+        "valor": 7,
+        "unidad": "jornada"
+       },
+       "fecha": "2026-09-20",
+       "lugar": {
+        "nombre": "Estadio Metropolitano",
+        "lat": 40.4368,
+        "lon": -3.5976
+       },
+       "cambia": false,
+       "huella": "c:7jornada@2026-09",
+       "piezas": [
+        "Z15",
+        "Z1",
+        "Z16"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H6",
+       "enunciado": "Rodrygo y Asencio continúan con sus procesos de recuperación; Konaté se ejercitó en solitario en el entrenamiento del 4 de diciembre.",
+       "fuentes": [
+        {
+         "medio": "Real Madrid",
+         "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-04-12-2026",
+         "fecha": "2026-12-04",
+         "tipo": "otra"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ecyvyatw",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:13.049Z",
+       "actualizado": "2026-12-05T14:45:13.049Z",
+       "corto": "Bajas y lesiones en el Real",
+       "fecha": "2026-12-04",
+       "cambia": true,
+       "vence": "2026-12-06",
+       "pendiente": "Evolución de las lesiones",
+       "huella": "p:19kkvbu",
+       "piezas": [
+        "Z4",
+        "Z5",
+        "Z6",
+        "Z1"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:44:54.307Z",
+       "estado": "fuentes menores"
+      }
+     ],
+     "voces": [
+      {
+       "id": "V1",
+       "quien": "Real Madrid",
+       "dice": "El Real Madrid affronta tres exigentes salidas para arrancar el último mes del año: Real Sociedad, Athletic Club y Arsenal.",
+       "sobre": "",
+       "entrada": "ecyvyatw",
+       "fuente": {
+        "medio": "Real Madrid",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-seis-partidos-de-diciembre-29-11-2026",
+        "fecha": "2026-11-29",
+        "tipo": "otra"
+       }
+      }
+     ],
+     "paja": [],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "Cómo llega el Athletic a este partido",
+       "desde": "ecyvyatw",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "Qué rendimiento tiene el Real Madrid en la jornada 15",
+       "desde": "ecyvyatw",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "Quién arbitrará el partido del domingo",
+       "desde": "ecyvyatw",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "Cuál es el balance histórico de derbis entre estos equipos",
+       "desde": "ecyvyatw",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "Qué canales retransmiten el partido",
+       "desde": "ecyvyatw",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [
+      {
+       "hechos": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+       ],
+       "lugar": {
+        "nombre": "Santiago Bernabéu",
+        "lat": 40.453,
+        "lon": -3.6884
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Real Madrid",
+       "corto": "Real Madrid",
+       "tipo": "equipo",
+       "id": "Z1"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": {
+        "nombre": "San Mamés",
+        "lat": 43.263,
+        "lon": -2.9527
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Athletic Club",
+       "corto": "Athletic",
+       "tipo": "equipo",
+       "id": "Z2"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "José Mourinho",
+       "corto": "Mourinho",
+       "tipo": "persona publica",
+       "id": "Z3"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Rodrygo",
+       "corto": "Rodrygo",
+       "tipo": "persona publica",
+       "id": "Z4"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Asencio",
+       "corto": "Asencio",
+       "tipo": "persona publica",
+       "id": "Z5"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Konaté",
+       "corto": "Konaté",
+       "tipo": "persona publica",
+       "id": "Z6"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "LaLiga EA Sports",
+       "corto": "LaLiga",
+       "tipo": "concepto",
+       "id": "Z7"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Jornada 15",
+       "corto": "Jornada 15",
+       "tipo": "evento",
+       "id": "Z8"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "diciembre",
+       "corto": "diciembre",
+       "tipo": "concepto",
+       "id": "Z9"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Liga",
+       "corto": "Liga",
+       "tipo": "concepto",
+       "id": "Z10"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Champions League",
+       "corto": "Champions League",
+       "tipo": "concepto",
+       "id": "Z11"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Copa del Rey",
+       "corto": "Copa del Rey",
+       "tipo": "concepto",
+       "id": "Z12"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Real Sociedad",
+       "corto": "Real Sociedad",
+       "tipo": "concepto",
+       "id": "Z13"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Jornada 23",
+       "corto": "Jornada 23",
+       "tipo": "concepto",
+       "id": "Z14"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Atlético de Madrid",
+       "corto": "Atlético de Madrid",
+       "tipo": "concepto",
+       "id": "Z15"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Metropolitano",
+       "corto": "Metropolitano",
+       "tipo": "concepto",
+       "id": "Z16"
+      }
+     ],
+     "notas": [],
+     "obras": [
+      {
+       "id": "O1",
+       "creado": "2026-12-05T14:45:12.120Z",
+       "actualizado": "2026-12-05T14:45:12.120Z",
+       "comprobacion": null,
+       "publicada": null,
+       "tipo": "lamina",
+       "forma": "campo",
+       "titular": "Real Madrid - Atlético de Madrid esta jornada",
+       "fondo": {
+        "tipo": "campo",
+        "equipo": "Real Madrid vs Athletic Club"
+       },
+       "sitios": [
+        {
+         "id": "S1",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Portero",
+         "x": 50,
+         "y": 6,
+         "tuyo": false
+        },
+        {
+         "id": "S2",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Lateral derecho",
+         "x": 85,
+         "y": 26,
+         "tuyo": false
+        },
+        {
+         "id": "S3",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Central derecho",
+         "x": 62,
+         "y": 20,
+         "tuyo": false
+        },
+        {
+         "id": "S4",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Central izquierdo",
+         "x": 38,
+         "y": 20,
+         "tuyo": false
+        },
+        {
+         "id": "S5",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Lateral izquierdo",
+         "x": 15,
+         "y": 26,
+         "tuyo": false
+        },
+        {
+         "id": "S6",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Mediocentro",
+         "x": 50,
+         "y": 42,
+         "tuyo": false
+        },
+        {
+         "id": "S7",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Interior derecho",
+         "x": 72,
+         "y": 52,
+         "tuyo": false
+        },
+        {
+         "id": "S8",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Interior izquierdo",
+         "x": 28,
+         "y": 52,
+         "tuyo": false
+        },
+        {
+         "id": "S9",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Extremo derecho",
+         "x": 84,
+         "y": 76,
+         "tuyo": false
+        },
+        {
+         "id": "S10",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Delantero centro",
+         "x": 50,
+         "y": 84,
+         "tuyo": false
+        },
+        {
+         "id": "S11",
+         "pieza": "",
+         "hecho": "",
+         "texto": "Extremo izquierdo",
+         "x": 16,
+         "y": 76,
+         "tuyo": false
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "selectividad-quimica",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 8,
+   "confirmados": 8,
+   "confirmados_verificados": 0,
+   "con_cifra": 0,
+   "verificadas": 0,
+   "no_verificadas": 0,
+   "sin_leer": 0,
+   "veredictos": {},
+   "propias_n": 0,
+   "usd": 0.032,
+   "opciones": [
+    "Haz tus apuntes de Tengo selectividad de Química en junio [redactar]",
+    "Apunta tu examen de Química [nota]",
+    "Cómo afecta un aumento de presión al equilibrio [investigar]",
+    "Llena «Equilibrio como proceso dinámico» [investigar]",
+    "Ponte a prueba [repasar]"
+   ],
+   "segundos": 21.796,
+   "nota": "",
+   "titulo": "Equilibrio químico: conceptos y cálculos",
+   "busquedas": 2,
+   "clave": null,
+   "verdad": [],
+   "guardado": {
+    "titulo": "Equilibrio químico: conceptos y cálculos",
+    "puerta": "desgranar",
+    "tipo": "tema",
+    "nota": "",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "El equilibrio químico se trata como un proceso dinámico donde las reacciones directa e inversa continúan ocurriendo a nivel microscópico.",
+      "corto": "Equilibrio como proceso dinámico",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "La constante de equilibrio (Kc y Kp) se calcula mediante la ley de acción de masas, relacionando concentraciones o presiones parciales de productos y reactivos.",
+      "corto": "Ley de acción de masas",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H3",
+      "enunciado": "Se distingue entre la constante de equilibrio para reacciones homogéneas y heterogéneas, siendo Kp la constante en términos de presiones y Kc en términos de concentraciones.",
+      "corto": "Equilibrios homogéneos y heterogéneos",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H4",
+      "enunciado": "El principio de Le Châtelier explica cómo un sistema en equilibrio se desplaza cuando varía la concentración, presión o temperatura para contrarrestar el cambio.",
+      "corto": "Principio de Le Châtelier",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H5",
+      "enunciado": "El cociente de reacción (Q) se compara con la constante de equilibrio (K) para predecir si la reacción avanzará hacia productos o hacia reactivos.",
+      "corto": "Cociente de reacción frente a K",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H6",
+      "enunciado": "Se utilizan tablas de concentraciones inicial, cambio y equilibrio (tabla ICE) para calcular concentraciones o presiones parciales cuando se conocen datos iniciales y la constante.",
+      "corto": "Cálculos con tabla ICE",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Iniciación a la Química",
+        "url": "https://www.juntadeandalucia.es/export/drupaljda/1337161060iniciacion_a_la_quimica_1.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H7",
+      "enunciado": "El grado de disociación (α) expresa la fracción de sustancia que se ha disociado en equilibrio, útil para equilibrios de débiles ácidos o bases.",
+      "corto": "Grado de disociación",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H8",
+      "enunciado": "También incluye el estudio de equilibrios heterogéneos con producto de solubilidad (Ks) y la relación entre Kc y Kp mediante la ecuación Kp = Kc(RT)^Δn.",
+      "corto": "Equilibrios heterogéneos y relación Kp-Kc",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [],
+    "opciones": [
+     {
+      "texto": "Haz tus apuntes de Tengo selectividad de Química en junio",
+      "verbo": "Haz",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "obra": "O1",
+       "forma": "apuntes",
+       "seleccion": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8"
+       ]
+      },
+      "nombra": [
+       "O1",
+       "eiwuhlg6"
+      ]
+     },
+     {
+      "texto": "Apunta tu examen de Química",
+      "verbo": "Apunta",
+      "deja": "nota",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "nota",
+       "sobre": "eiwuhlg6"
+      },
+      "nombra": [
+       "eiwuhlg6"
+      ]
+     },
+     {
+      "texto": "Cómo afecta un aumento de presión al equilibrio",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L3"
+      },
+      "nombra": [
+       "L3",
+       "eiwuhlg6",
+       "H2",
+       "H3"
+      ]
+     },
+     {
+      "texto": "Llena «Equilibrio como proceso dinámico»",
+      "verbo": "Llena",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hueco": {
+        "tipo": "apartado",
+        "obra": "O1",
+        "apartado": 0,
+        "pregunta": "Equilibrio como proceso dinámico"
+       }
+      },
+      "nombra": [
+       "O1"
+      ]
+     },
+     {
+      "texto": "Ponte a prueba",
+      "verbo": "Repasa",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "repasar",
+       "hechos": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8"
+       ]
+      },
+      "nombra": [
+       "H1",
+       "H2",
+       "H3",
+       "H4",
+       "H5",
+       "H6"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cómo se escribe la expresión de Kc para una reacción dada?",
+     "¿Qué indica un valor de Q mayor que K?",
+     "¿Cómo afecta un aumento de presión al equilibrio?",
+     "¿Cuál es la diferencia entre Kc y Kp?",
+     "¿Cómo se calcula el grado de disociación?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaiykfxnjen",
+     "titulo": "Equilibrio químico: conceptos y cálculos",
+     "creado": "2026-12-05T14:45:34.845Z",
+     "actualizado": "2026-12-05T14:45:34.847Z",
+     "mod": 1796481934847,
+     "nucleo": 2,
+     "modo": "estudiar",
+     "para": "",
+     "cerrado": false,
+     "forma": "apuntes",
+     "n": 8,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:45:13.055Z",
+       "id": "eiwuhlg6",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:1hkojd3",
+       "tipo": "tema",
+       "puerta": "desgranar",
+       "original": "Tengo selectividad de Química en junio: equilibrio químico",
+       "lectura": "",
+       "de_que_va": "El equilibrio químico es el estado dinámico de una reacción reversible en el que reactivos y productos alcanzan concentraciones constantes. Con estos conceptos construirás problemas de selectividad: interpretarás el desplazamiento del equilibrio, calcularás constantes (Kc y Kp) y aplicarás la ley de acción de masas.",
+       "estado": null,
+       "afirmaciones": [],
+       "premisa": null,
+       "coste": {
+        "segundos": 21.8,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.032,
+        "cache": false
+       },
+       "apunta": "Apunta tu examen de Química"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "El equilibrio químico se trata como un proceso dinámico donde las reacciones directa e inversa continúan ocurriendo a nivel microscópico.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Equilibrio como proceso dinámico",
+       "cambia": false,
+       "huella": "p:10wplxv",
+       "piezas": [
+        "Z1"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H2",
+       "enunciado": "La constante de equilibrio (Kc y Kp) se calcula mediante la ley de acción de masas, relacionando concentraciones o presiones parciales de productos y reactivos.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Ley de acción de masas",
+       "cambia": false,
+       "huella": "p:bpwmn6",
+       "piezas": [
+        "Z9",
+        "Z10",
+        "Z11",
+        "Z12"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H3",
+       "enunciado": "Se distingue entre la constante de equilibrio para reacciones homogéneas y heterogéneas, siendo Kp la constante en términos de presiones y Kc en términos de concentraciones.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Equilibrios homogéneos y heterogéneos",
+       "cambia": false,
+       "huella": "p:zctx1t",
+       "piezas": [
+        "Z13",
+        "Z14",
+        "Z15"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H4",
+       "enunciado": "El principio de Le Châtelier explica cómo un sistema en equilibrio se desplaza cuando varía la concentración, presión o temperatura para contrarrestar el cambio.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Principio de Le Châtelier",
+       "cambia": false,
+       "huella": "p:3ftd46",
+       "piezas": [
+        "Z16",
+        "Z17",
+        "Z18",
+        "Z19"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H5",
+       "enunciado": "El cociente de reacción (Q) se compara con la constante de equilibrio (K) para predecir si la reacción avanzará hacia productos o hacia reactivos.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Cociente de reacción frente a K",
+       "cambia": false,
+       "huella": "p:dvhtuf",
+       "piezas": [
+        "Z6",
+        "Z20"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H6",
+       "enunciado": "Se utilizan tablas de concentraciones inicial, cambio y equilibrio (tabla ICE) para calcular concentraciones o presiones parciales cuando se conocen datos iniciales y la constante.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Iniciación a la Química",
+         "url": "https://www.juntadeandalucia.es/export/drupaljda/1337161060iniciacion_a_la_quimica_1.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Cálculos con tabla ICE",
+       "cambia": false,
+       "huella": "p:1xxtk3",
+       "piezas": [
+        "Z7",
+        "Z21",
+        "Z22",
+        "Z23"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H7",
+       "enunciado": "El grado de disociación (α) expresa la fracción de sustancia que se ha disociado en equilibrio, útil para equilibrios de débiles ácidos o bases.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Grado de disociación",
+       "cambia": false,
+       "huella": "p:1n1eud3",
+       "piezas": [
+        "Z8",
+        "Z24",
+        "Z25"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H8",
+       "enunciado": "También incluye el estudio de equilibrios heterogéneos con producto de solubilidad (Ks) y la relación entre Kc y Kp mediante la ecuación Kp = Kc(RT)^Δn.",
+       "fuentes": [
+        {
+         "medio": "Junta de Andalucía - Orientaciones selectividad Química 2026-27",
+         "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+         "fecha": "2026",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "eiwuhlg6",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "corto": "Equilibrios heterogéneos y relación Kp-Kc",
+       "cambia": false,
+       "huella": "p:dpwyks",
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:13.055Z",
+       "estado": "confirmado"
+      }
+     ],
+     "voces": [
+      {
+       "id": "V1",
+       "quien": "Junta de Andalucía",
+       "dice": "El equilibrio químico debe estudiarse como un proceso dinámico donde se interpretan ecuaciones de velocidad y aspectos termodinámicos, aplicando la ley de acción de masas, el principio de Le Châtelier y el cociente de reacción.",
+       "sobre": "",
+       "entrada": "eiwuhlg6",
+       "fuente": {
+        "medio": "Orientaciones Selectividad Química 2026-27",
+        "url": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_quimica.pdf",
+        "fecha": "2026",
+        "tipo": "oficial"
+       }
+      }
+     ],
+     "paja": [],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cómo se escribe la expresión de Kc para una reacción dada?",
+       "desde": "eiwuhlg6",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿Qué indica un valor de Q mayor que K?",
+       "desde": "eiwuhlg6",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Cómo afecta un aumento de presión al equilibrio?",
+       "desde": "eiwuhlg6",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Cuál es la diferencia entre Kc y Kp?",
+       "desde": "eiwuhlg6",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Cómo se calcula el grado de disociación?",
+       "desde": "eiwuhlg6",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Reacción reversible",
+       "corto": "Reacción bidireccional",
+       "tipo": "concepto",
+       "id": "Z1"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Constante de equilibrio Kc",
+       "corto": "Equilibrio en concentración",
+       "tipo": "concepto",
+       "id": "Z2"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Constante de equilibrio Kp",
+       "corto": "Equilibrio en presión",
+       "tipo": "concepto",
+       "id": "Z3"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Principio de Le Châtelier",
+       "corto": "Desplazamiento de equilibrio",
+       "tipo": "concepto",
+       "id": "Z4"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ley de acción de masas",
+       "corto": "Expresión de constante",
+       "tipo": "concepto",
+       "id": "Z5"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Cociente de reacción",
+       "corto": "Q frente a K",
+       "tipo": "concepto",
+       "id": "Z6"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Tabla ICE",
+       "corto": "Inicial-Cambio-Equilibrio",
+       "tipo": "concepto",
+       "id": "Z7"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Grado de disociación",
+       "corto": "Fracción disociada",
+       "tipo": "concepto",
+       "id": "Z8"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Constante Kc",
+       "corto": "Constante Kc",
+       "tipo": "concepto",
+       "id": "Z9"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Constante Kp",
+       "corto": "Constante Kp",
+       "tipo": "concepto",
+       "id": "Z10"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Concentraciones",
+       "corto": "Concentraciones",
+       "tipo": "concepto",
+       "id": "Z11"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Presiones parciales",
+       "corto": "Presiones parciales",
+       "tipo": "concepto",
+       "id": "Z12"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Reacciones homogéneas",
+       "corto": "Reacciones homogéneas",
+       "tipo": "concepto",
+       "id": "Z13"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Reacciones heterogéneas",
+       "corto": "Reacciones heterogéneas",
+       "tipo": "concepto",
+       "id": "Z14"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Producto de solubilidad",
+       "corto": "Producto de solubilidad",
+       "tipo": "concepto",
+       "id": "Z15"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Desplazamiento del equilibrio",
+       "corto": "Desplazamiento del equilibrio",
+       "tipo": "concepto",
+       "id": "Z16"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Presión",
+       "corto": "Presión",
+       "tipo": "concepto",
+       "id": "Z17"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Temperatura",
+       "corto": "Temperatura",
+       "tipo": "concepto",
+       "id": "Z18"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Concentración",
+       "corto": "Concentración",
+       "tipo": "concepto",
+       "id": "Z19"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Constante de equilibrio",
+       "corto": "Constante de equilibrio",
+       "tipo": "concepto",
+       "id": "Z20"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Concentración inicial",
+       "corto": "Concentración inicial",
+       "tipo": "concepto",
+       "id": "Z21"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Cambio",
+       "corto": "Cambio",
+       "tipo": "concepto",
+       "id": "Z22"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Equilibrio",
+       "corto": "Equilibrio",
+       "tipo": "concepto",
+       "id": "Z23"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ácidos débiles",
+       "corto": "Ácidos débiles",
+       "tipo": "concepto",
+       "id": "Z24"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Bases débiles",
+       "corto": "Bases débiles",
+       "tipo": "concepto",
+       "id": "Z25"
+      }
+     ],
+     "notas": [],
+     "obras": [
+      {
+       "id": "O1",
+       "creado": "2026-12-05T14:45:34.845Z",
+       "actualizado": "2026-12-05T14:45:34.845Z",
+       "comprobacion": null,
+       "publicada": null,
+       "tipo": "relato",
+       "forma": "apuntes",
+       "titular": "Equilibrio químico: conceptos y cálculos",
+       "entradilla": "",
+       "seleccion": [],
+       "apartados": [
+        {
+         "titulo": "Equilibrio como proceso dinámico",
+         "parrafos": []
+        },
+        {
+         "titulo": "Constantes de equilibrio (Kc y Kp)",
+         "parrafos": []
+        },
+        {
+         "titulo": "Ley de acción de masas",
+         "parrafos": []
+        },
+        {
+         "titulo": "Principio de Le Châtelier",
+         "parrafos": []
+        },
+        {
+         "titulo": "Cociente de reacción",
+         "parrafos": []
+        },
+        {
+         "titulo": "Cálculos de concentraciones y presiones en equilibrio",
+         "parrafos": []
+        }
+       ],
+       "nosabe": [],
+       "fuentes": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "navidad-ninos",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 9,
+   "confirmados": 7,
+   "confirmados_verificados": 0,
+   "con_cifra": 3,
+   "verificadas": 0,
+   "no_verificadas": 0,
+   "sin_leer": 2,
+   "veredictos": {},
+   "propias_n": 0,
+   "usd": 0.034,
+   "opciones": [
+    "Cierre de la exposición [vista]",
+    "Repártelo en días [lamina]",
+    "Junta lo que está cerca [vista]",
+    "Qué museos madrileños amplían horarios en Navidad [investigar]",
+    "Dónde hay mercadillos navideños gratuitos en Madrid [investigar]"
+   ],
+   "segundos": 23.984,
+   "nota": "",
+   "titulo": "Planes de Navidad con niños en Madrid",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 500,
+    "unidad": "drones",
+    "fecha": "2026-11-21",
+    "serie": "",
+    "estado": "una fuente",
+    "verificada": null
+   },
+   "verdad": [],
+   "guardado": {
+    "titulo": "Planes de Navidad con niños en Madrid",
+    "puerta": "desgranar",
+    "tipo": "plan",
+    "nota": "",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "El encendido de Luces de Navidad en Madrid 2026 fue protagonizado por cinco niños de Ceuta y un espectáculo con 500 drones el 21 de noviembre.",
+      "corto": "Encendido de luces navideñas",
+      "cifra": {
+       "valor": 500,
+       "unidad": "drones"
+      },
+      "fecha": "2026-11-21",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "20 Minutos",
+        "url": "https://www.20minutos.es/madrid/encendido-las-luces-navidad-madrid-2026-ultima-hora-hoy-desde-cibeles-discurso-almeida-todas-las-calles-iluminadas_7064107_6.html",
+        "fecha": "2026-11-21",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "Pista de patinaje en la avenida de Entrevías (frente a RENFE Asamblea de Madrid) con actividades infantiles, abierta de 10:00 a 22:00 horas hasta el 6 de enero.",
+      "corto": "Pista de hielo Entrevías",
+      "fecha": "2026-12-01",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2027-01-06",
+      "pendiente": "Cierre de la pista de patinaje",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+        "fecha": "2025-12-19",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H3",
+      "enunciado": "Exposición de Belenes del Mundo en el Centro Cultural y de Mayores Juan Genovés con más de 30 belenes de distintos continentes, abierta hasta el 4 de enero.",
+      "corto": "Belenes del Mundo",
+      "cifra": {
+       "valor": 30,
+       "unidad": "belenes"
+      },
+      "fecha": "2026-12-01",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2027-01-04",
+      "pendiente": "Cierre de la exposición",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+        "fecha": "2025-12-19",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H4",
+      "enunciado": "Espectáculos infantiles de circo, teatro y magia en los jardines de la avenida del General Perón los días 13, 20, 22 y 27 de diciembre.",
+      "corto": "Espectáculos en Perón",
+      "fecha": "2026-12-01",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+        "fecha": "2026-11-20",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H5",
+      "enunciado": "Musical 'La leyenda del unicornio' en el Centro Cultural Eduardo Úrculo el 23 de diciembre con dos pases a las 12:00 y 17:30 horas.",
+      "corto": "Musical del unicornio",
+      "fecha": "2026-12-23",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+        "fecha": "2026-11-20",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H6",
+      "enunciado": "Taller de coronas navideñas en el Centro Cultural Eduardo Úrculo el 10 de diciembre a las 17:30 horas.",
+      "corto": "Taller de coronas",
+      "fecha": "2026-12-10",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+        "fecha": "2026-11-20",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H7",
+      "enunciado": "Belén napolitano del siglo XV con 51 figuras humanas y animales en el Museo de Historia de Madrid, abierto desde el 2 de diciembre hasta el 1 de febrero.",
+      "corto": "Belén napolitano histórico",
+      "cifra": {
+       "valor": 51,
+       "unidad": "figuras"
+      },
+      "fecha": "2026-12-02",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2027-02-01",
+      "pendiente": "Cierre de la exposición",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2025/11/21/programa-actividades-navidad-2025-madrid-agenda-belenes-musica-cabalgata-cine-teatro-mucho-mas",
+        "fecha": "2025-11-21",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H8",
+      "enunciado": "Programa de Navidad 2026-2027 en Madrid incluye luces, mercadillos, belenes, espectáculos, talleres, cine, pistas de hielo y cabalgatas repartidas por toda la ciudad.",
+      "corto": "Oferta navideña completa",
+      "fecha": "2026-12-01",
+      "serie": "",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2027-01-06",
+      "pendiente": "Duración del programa navideño",
+      "fuentes": [
+       {
+        "medio": "Diario de Madrid",
+        "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+        "fecha": "2025-12-19",
+        "tipo": "oficial"
+       }
+      ]
+     },
+     {
+      "id": "H9",
+      "enunciado": "Encendido de Luces de Navidad en Madrid 2026 fue acto oficial que marcó el inicio de la temporada navideña con espectáculo de drones y participación de menores.",
+      "corto": "Acto inaugural navideño",
+      "fecha": "2026-11-21",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "20 Minutos",
+        "url": "https://www.20minutos.es/madrid/encendido-las-luces-navidad-madrid-2026-ultima-hora-hoy-desde-cibeles-discurso-almeida-todas-las-calles-iluminadas_7064107_6.html",
+        "fecha": "2026-11-21",
+        "tipo": "referencia"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [],
+    "opciones": [
+     {
+      "texto": "Cierre de la exposición",
+      "verbo": "Espera",
+      "deja": "fecha",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "id": "H3",
+       "vence": "2027-01-04"
+      },
+      "nombra": [
+       "H3"
+      ]
+     },
+     {
+      "texto": "Repártelo en días",
+      "verbo": "Reparte",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "lamina",
+       "obra": "O1",
+       "forma": "dias"
+      },
+      "nombra": [
+       "O1",
+       "Z1",
+       "Z2",
+       "Z3"
+      ]
+     },
+     {
+      "texto": "Junta lo que está cerca",
+      "verbo": "Mira",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "mapa",
+      "accion": {
+       "op": "vista",
+       "vista": "mapa"
+      },
+      "nombra": [
+       "H1",
+       "H2",
+       "H3"
+      ]
+     },
+     {
+      "texto": "Qué museos madrileños amplían horarios en Navidad",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L2"
+      },
+      "nombra": [
+       "L2",
+       "ennkflg8",
+       "H1",
+       "H7"
+      ]
+     },
+     {
+      "texto": "Dónde hay mercadillos navideños gratuitos en Madrid",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "mapa",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L3"
+      },
+      "nombra": [
+       "L3",
+       "ennkflg8",
+       "H8",
+       "H1"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cuál es el programa completo de la Cabalgata de Reyes?",
+     "¿Qué museos madrileños amplían horarios en Navidad?",
+     "¿Dónde hay mercadillos navideños gratuitos en Madrid?",
+     "¿Qué cines proyectan películas infantiles en diciembre?",
+     "¿Cómo acceder a los talleres navideños sin reserva?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaiz2y40ps8",
+     "titulo": "Planes de Navidad con niños en Madrid",
+     "creado": "2026-12-05T14:45:58.828Z",
+     "actualizado": "2026-12-05T14:45:58.830Z",
+     "mod": 1796481958830,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "dias",
+     "n": 9,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:45:34.852Z",
+       "id": "ennkflg8",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:e53sef",
+       "tipo": "plan",
+       "puerta": "desgranar",
+       "original": "Planes de Navidad con niños en Madrid",
+       "lectura": "",
+       "de_que_va": "Recorrido de actividades, espacios y eventos navideños en Madrid pensados para disfrutar en familia con menores. Se construye una agenda de días, lugares y propuestas (pistas de hielo, belenes, espectáculos, talleres) para organizar las vacaciones escolares.",
+       "estado": null,
+       "afirmaciones": [],
+       "premisa": null,
+       "coste": {
+        "segundos": 22.6,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.034,
+        "cache": false
+       },
+       "apunta": "Apunta tus fechas preferidas"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "El encendido de Luces de Navidad en Madrid 2026 fue protagonizado por cinco niños de Ceuta y un espectáculo con 500 drones el 21 de noviembre.",
+       "fuentes": [
+        {
+         "medio": "20 Minutos",
+         "url": "https://www.20minutos.es/madrid/encendido-las-luces-navidad-madrid-2026-ultima-hora-hoy-desde-cibeles-discurso-almeida-todas-las-calles-iluminadas_7064107_6.html",
+         "fecha": "2026-11-21",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Encendido de luces navideñas",
+       "cifra": {
+        "valor": 500,
+        "unidad": "drones"
+       },
+       "fecha": "2026-11-21",
+       "lugar": {
+        "nombre": "Madrid, Cibeles",
+        "lat": 40.4155,
+        "lon": -3.6937
+       },
+       "cambia": false,
+       "huella": "c:500drones@2026-11",
+       "piezas": [
+        "Z9",
+        "Z10",
+        "Z11"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H2",
+       "enunciado": "Pista de patinaje en la avenida de Entrevías (frente a RENFE Asamblea de Madrid) con actividades infantiles, abierta de 10:00 a 22:00 horas hasta el 6 de enero.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+         "fecha": "2025-12-19",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Pista de hielo Entrevías",
+       "fecha": "2026-12-01",
+       "lugar": {
+        "nombre": "Avenida de Entrevías, Madrid",
+        "lat": 40.408,
+        "lon": -3.64
+       },
+       "cambia": false,
+       "vence": "2027-01-06",
+       "pendiente": "Cierre de la pista de patinaje",
+       "huella": "p:cl8nmt",
+       "piezas": [
+        "Z12",
+        "Z13",
+        "Z14"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H3",
+       "enunciado": "Exposición de Belenes del Mundo en el Centro Cultural y de Mayores Juan Genovés con más de 30 belenes de distintos continentes, abierta hasta el 4 de enero.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+         "fecha": "2025-12-19",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "verificada": null,
+       "corto": "Belenes del Mundo",
+       "cifra": {
+        "valor": 30,
+        "unidad": "belenes"
+       },
+       "fecha": "2026-12-01",
+       "lugar": {
+        "nombre": "Centro Cultural Juan Genovés, Madrid, Moncloa-Aravaca",
+        "lat": 40.448,
+        "lon": -3.732
+       },
+       "cambia": false,
+       "vence": "2027-01-04",
+       "pendiente": "Cierre de la exposición",
+       "huella": "c:30belenes@2026-12",
+       "piezas": [
+        "Z2",
+        "Z15",
+        "Z16"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H4",
+       "enunciado": "Espectáculos infantiles de circo, teatro y magia en los jardines de la avenida del General Perón los días 13, 20, 22 y 27 de diciembre.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+         "fecha": "2026-11-20",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Espectáculos en Perón",
+       "fecha": "2026-12-01",
+       "lugar": {
+        "nombre": "Avenida del General Perón, Madrid",
+        "lat": 40.465,
+        "lon": -3.668
+       },
+       "cambia": false,
+       "huella": "p:17ucx19",
+       "piezas": [
+        "Z17",
+        "Z8",
+        "Z18"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H5",
+       "enunciado": "Musical 'La leyenda del unicornio' en el Centro Cultural Eduardo Úrculo el 23 de diciembre con dos pases a las 12:00 y 17:30 horas.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+         "fecha": "2026-11-20",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Musical del unicornio",
+       "fecha": "2026-12-23",
+       "lugar": {
+        "nombre": "Centro Cultural Eduardo Úrculo, Madrid",
+        "lat": 40.472,
+        "lon": -3.642
+       },
+       "cambia": false,
+       "huella": "p:w9dynv",
+       "piezas": [
+        "Z19",
+        "Z16",
+        "Z20"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H6",
+       "enunciado": "Taller de coronas navideñas en el Centro Cultural Eduardo Úrculo el 10 de diciembre a las 17:30 horas.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa",
+         "fecha": "2026-11-20",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Taller de coronas",
+       "fecha": "2026-12-10",
+       "lugar": {
+        "nombre": "Centro Cultural Eduardo Úrculo, Madrid",
+        "lat": 40.472,
+        "lon": -3.642
+       },
+       "cambia": false,
+       "huella": "p:1koal1q",
+       "piezas": [
+        "Z21",
+        "Z22",
+        "Z16"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H7",
+       "enunciado": "Belén napolitano del siglo XV con 51 figuras humanas y animales en el Museo de Historia de Madrid, abierto desde el 2 de diciembre hasta el 1 de febrero.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2025/11/21/programa-actividades-navidad-2025-madrid-agenda-belenes-musica-cabalgata-cine-teatro-mucho-mas",
+         "fecha": "2025-11-21",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "verificada": null,
+       "corto": "Belén napolitano histórico",
+       "cifra": {
+        "valor": 51,
+        "unidad": "figuras"
+       },
+       "fecha": "2026-12-02",
+       "lugar": {
+        "nombre": "Museo de Historia de Madrid, calle Fuencarral 78",
+        "lat": 40.4157,
+        "lon": -3.6058
+       },
+       "cambia": false,
+       "vence": "2027-02-01",
+       "pendiente": "Cierre de la exposición",
+       "huella": "c:51figuras@2026-12",
+       "piezas": [
+        "Z23",
+        "Z24",
+        "Z25"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H8",
+       "enunciado": "Programa de Navidad 2026-2027 en Madrid incluye luces, mercadillos, belenes, espectáculos, talleres, cine, pistas de hielo y cabalgatas repartidas por toda la ciudad.",
+       "fuentes": [
+        {
+         "medio": "Diario de Madrid",
+         "url": "https://diario.madrid.es/blog/2025/12/19/planes-de-navidad-para-hacer-con-ninos-en-madrid-que-no-puedes-perderte",
+         "fecha": "2025-12-19",
+         "tipo": "oficial"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Oferta navideña completa",
+       "fecha": "2026-12-01",
+       "lugar": {
+        "nombre": "Madrid",
+        "lat": 40.4168,
+        "lon": -3.7038
+       },
+       "cambia": true,
+       "vence": "2027-01-06",
+       "pendiente": "Duración del programa navideño",
+       "huella": "p:1b35wvv",
+       "piezas": [
+        "Z26",
+        "Z6",
+        "Z2",
+        "Z3",
+        "Z4",
+        "Z27"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H9",
+       "enunciado": "Encendido de Luces de Navidad en Madrid 2026 fue acto oficial que marcó el inicio de la temporada navideña con espectáculo de drones y participación de menores.",
+       "fuentes": [
+        {
+         "medio": "20 Minutos",
+         "url": "https://www.20minutos.es/madrid/encendido-las-luces-navidad-madrid-2026-ultima-hora-hoy-desde-cibeles-discurso-almeida-todas-las-calles-iluminadas_7064107_6.html",
+         "fecha": "2026-11-21",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "ennkflg8",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:45:58.828Z",
+       "actualizado": "2026-12-05T14:45:58.828Z",
+       "corto": "Acto inaugural navideño",
+       "fecha": "2026-11-21",
+       "lugar": {
+        "nombre": "Cibeles, Madrid",
+        "lat": 40.4155,
+        "lon": -3.6937
+       },
+       "cambia": false,
+       "huella": "p:7cjren",
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:34.852Z",
+       "estado": "una fuente"
+      }
+     ],
+     "voces": [],
+     "paja": [],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cuál es el programa completo de la Cabalgata de Reyes?",
+       "desde": "ennkflg8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿Qué museos madrileños amplían horarios en Navidad?",
+       "desde": "ennkflg8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Dónde hay mercadillos navideños gratuitos en Madrid?",
+       "desde": "ennkflg8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Qué cines proyectan películas infantiles en diciembre?",
+       "desde": "ennkflg8",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Cómo acceder a los talleres navideños sin reserva?",
+       "desde": "ennkflg8",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [
+      {
+       "hechos": [],
+       "lugar": {
+        "nombre": "Avenida de Entrevías / Matadero Madrid",
+        "lat": 40.408,
+        "lon": -3.64
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pista de patinaje sobre hielo",
+       "corto": "Patinaje",
+       "tipo": "lugar",
+       "id": "Z1"
+      },
+      {
+       "hechos": [
+        "H3",
+        "H8"
+       ],
+       "lugar": {
+        "nombre": "Múltiples espacios: Museo de Historia, Museo de San Isidro, Centro Cultural Juan Genovés",
+        "lat": 40.4157,
+        "lon": -3.6058
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Belenes navideños",
+       "corto": "Belenes",
+       "tipo": "obra",
+       "id": "Z2"
+      },
+      {
+       "hechos": [
+        "H8"
+       ],
+       "lugar": {
+        "nombre": "Jardines Avenida General Perón y otros espacios",
+        "lat": 40.465,
+        "lon": -3.668
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Espectáculos infantiles",
+       "corto": "Espectáculos",
+       "tipo": "evento",
+       "id": "Z3"
+      },
+      {
+       "hechos": [
+        "H8"
+       ],
+       "lugar": {
+        "nombre": "Centros culturales (Eduardo Úrculo, Julio Cortázar)",
+        "lat": 40.472,
+        "lon": -3.642
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Talleres navideños",
+       "corto": "Talleres",
+       "tipo": "evento",
+       "id": "Z4"
+      },
+      {
+       "hechos": [],
+       "lugar": {
+        "nombre": "Cibeles y calles de Madrid",
+        "lat": 40.4155,
+        "lon": -3.6937
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Luces navideñas de Madrid",
+       "corto": "Iluminación",
+       "tipo": "evento",
+       "id": "Z5"
+      },
+      {
+       "hechos": [
+        "H8"
+       ],
+       "lugar": {
+        "nombre": "Distintos puntos de Madrid",
+        "lat": 40.4168,
+        "lon": -3.7038
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Mercadillos navideños",
+       "corto": "Mercadillos",
+       "tipo": "evento",
+       "id": "Z6"
+      },
+      {
+       "hechos": [],
+       "lugar": {
+        "nombre": "Calles de Madrid",
+        "lat": 40.4168,
+        "lon": -3.7038
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Cabalgatas navideñas",
+       "corto": "Cabalgatas",
+       "tipo": "evento",
+       "id": "Z7"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": {
+        "nombre": "Teatros y centros culturales",
+        "lat": 40.472,
+        "lon": -3.642
+       },
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Teatro infantil y musicales",
+       "corto": "Teatro",
+       "tipo": "evento",
+       "id": "Z8"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Encendido de Luces",
+       "corto": "Encendido de Luces",
+       "tipo": "concepto",
+       "id": "Z9"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Cibeles",
+       "corto": "Cibeles",
+       "tipo": "concepto",
+       "id": "Z10"
+      },
+      {
+       "hechos": [
+        "H1"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Espectáculo con drones",
+       "corto": "Espectáculo con drones",
+       "tipo": "concepto",
+       "id": "Z11"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pista de patinaje",
+       "corto": "Pista de patinaje",
+       "tipo": "concepto",
+       "id": "Z12"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Actividades infantiles",
+       "corto": "Actividades infantiles",
+       "tipo": "concepto",
+       "id": "Z13"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Exhibiciones de patinaje artístico",
+       "corto": "Exhibiciones de patinaje artístico",
+       "tipo": "concepto",
+       "id": "Z14"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Exposición internacional",
+       "corto": "Exposición internacional",
+       "tipo": "concepto",
+       "id": "Z15"
+      },
+      {
+       "hechos": [
+        "H3",
+        "H5",
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Centro cultural",
+       "corto": "Centro cultural",
+       "tipo": "concepto",
+       "id": "Z16"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Circo infantil",
+       "corto": "Circo infantil",
+       "tipo": "concepto",
+       "id": "Z17"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Magia",
+       "corto": "Magia",
+       "tipo": "concepto",
+       "id": "Z18"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Musical infantil",
+       "corto": "Musical infantil",
+       "tipo": "concepto",
+       "id": "Z19"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Función teatral",
+       "corto": "Función teatral",
+       "tipo": "concepto",
+       "id": "Z20"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Taller infantil",
+       "corto": "Taller infantil",
+       "tipo": "concepto",
+       "id": "Z21"
+      },
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Manualidades navideñas",
+       "corto": "Manualidades navideñas",
+       "tipo": "concepto",
+       "id": "Z22"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Belén histórico",
+       "corto": "Belén histórico",
+       "tipo": "concepto",
+       "id": "Z23"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Museo",
+       "corto": "Museo",
+       "tipo": "concepto",
+       "id": "Z24"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Patrimonio artístico",
+       "corto": "Patrimonio artístico",
+       "tipo": "concepto",
+       "id": "Z25"
+      },
+      {
+       "hechos": [
+        "H8"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Luces navideñas",
+       "corto": "Luces navideñas",
+       "tipo": "concepto",
+       "id": "Z26"
+      },
+      {
+       "hechos": [
+        "H8"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Cine",
+       "corto": "Cine",
+       "tipo": "concepto",
+       "id": "Z27"
+      }
+     ],
+     "notas": [],
+     "obras": [
+      {
+       "id": "O1",
+       "creado": "2026-12-05T14:45:57.459Z",
+       "actualizado": "2026-12-05T14:45:57.459Z",
+       "comprobacion": null,
+       "publicada": null,
+       "tipo": "lamina",
+       "forma": "dias",
+       "titular": "Planes de Navidad con niños en Madrid",
+       "fondo": {
+        "tipo": "dias",
+        "desde": "2026-12-01",
+        "hasta": "2027-01-06"
+       },
+       "sitios": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pregunta-pensiones",
+   "camino": true,
+   "n_opciones": true,
+   "propias": true,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 6,
+   "de": 6,
+   "voz": true,
+   "voz_malas": [],
+   "hechos": 8,
+   "confirmados": 1,
+   "confirmados_verificados": 0,
+   "con_cifra": 7,
+   "verificadas": 0,
+   "no_verificadas": 0,
+   "sin_leer": 1,
+   "veredictos": {
+    "no es así": 1
+   },
+   "propias_n": 4,
+   "usd": 0.032,
+   "opciones": [
+    "Publicación oficial del IPC definitivo de noviembre [vista]",
+    "Escribe tu respuesta [redactar]",
+    "Desde cuándo sube la subida de las pensiones [vista]",
+    "Apunta tu pensión [nota]",
+    "Cómo funciona el cálculo de la media del IPC [investigar]"
+   ],
+   "segundos": 22.772,
+   "nota": "Una afirmación que no es así. El dato bueno, 3,5 % (2027, Seguridad Social), está por comprobar.",
+   "titulo": "¿Las pensiones suben un 4,1% en enero?",
+   "busquedas": 2,
+   "clave": {
+    "hecho": "H1",
+    "valor": 3.5,
+    "unidad": "%",
+    "fecha": "2027-01",
+    "serie": "pensiones",
+    "estado": "confirmado",
+    "verificada": null
+   },
+   "verdad": [
+    {
+     "serie": "ipc-adelantado",
+     "periodo": "2026-11",
+     "valor": 4.1,
+     "clave": false,
+     "dice": [
+      {
+       "id": "H4",
+       "valor": 4.1,
+       "fecha": "2026-11",
+       "estado": "una fuente",
+       "verificada": null,
+       "acierta": true
+      }
+     ]
+    },
+    {
+     "serie": "pensiones",
+     "periodo": "2027",
+     "valor": 3.5,
+     "clave": true,
+     "dice": [
+      {
+       "id": "H1",
+       "valor": 3.5,
+       "fecha": "2027-01",
+       "estado": "confirmado",
+       "verificada": null,
+       "acierta": true
+      },
+      {
+       "id": "H2",
+       "valor": 8.8,
+       "fecha": "2027-01",
+       "estado": "una fuente",
+       "verificada": null,
+       "acierta": false
+      }
+     ]
+    }
+   ],
+   "guardado": {
+    "titulo": "¿Las pensiones suben un 4,1% en enero?",
+    "puerta": "desgranar",
+    "tipo": "pregunta",
+    "nota": "Una afirmación que no es así. El dato bueno, 3,5 % (2027, Seguridad Social), está por comprobar.",
+    "hechos": [
+     {
+      "id": "H1",
+      "enunciado": "Las pensiones contributivas se revalorizan un 3,5% a partir de enero de 2027.",
+      "corto": "Revalorización pensiones 2027",
+      "cifra": {
+       "valor": 3.5,
+       "unidad": "%"
+      },
+      "fecha": "2027-01",
+      "serie": "pensiones",
+      "estado": "confirmado",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "2026-12-15",
+      "pendiente": "Publicación oficial del IPC definitivo de noviembre",
+      "fuentes": [
+       {
+        "medio": "El Economista",
+        "url": "https://www.eleconomista.es/economia/noticias/14031598/11/26/las-pensiones-se-revalorizaran-un-35-en-2027-unos-774-euros-mas-de-media-al-ano-para-las-de-jubilacion.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H2",
+      "enunciado": "Las pensiones mínimas y no contributivas suben entre el 8,8% y el 14,2% en 2027.",
+      "corto": "Pensiones mínimas y no contributivas",
+      "cifra": {
+       "valor": 8.8,
+       "unidad": "%",
+       "hasta": 14.2
+      },
+      "fecha": "2027-01",
+      "serie": "pensiones",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Correo",
+        "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+        "fecha": "2026-12-01",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H3",
+      "enunciado": "La revalorización de pensiones se calcula con la media del IPC de los doce meses de diciembre a noviembre del año anterior.",
+      "corto": "Fórmula de cálculo de la revalorización",
+      "fecha": "2021",
+      "serie": "pensiones",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "AS.com",
+        "url": "https://as.com/actualidad/economia/expertos-en-pensiones-coinciden-esta-sera-la-subida-prevista-para-las-jubilaciones-de-la-seguridad-social-en-2027-f202609-n",
+        "fecha": "2026-09-26",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H4",
+      "enunciado": "El IPC interanual en noviembre de 2026 fue del 4,1%.",
+      "corto": "IPC noviembre 2026",
+      "cifra": {
+       "valor": 4.1,
+       "unidad": "%"
+      },
+      "fecha": "2026-11",
+      "serie": "ipc",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H5",
+      "enunciado": "La pensión de jubilación media subirá unos 774 euros anuales con la revalorización del 3,5%.",
+      "corto": "Aumento medio en euros",
+      "cifra": {
+       "valor": 774,
+       "unidad": "euros al año"
+      },
+      "fecha": "2027-01",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Economista",
+        "url": "https://www.eleconomista.es/economia/noticias/14031598/11/26/las-pensiones-se-revalorizaran-un-35-en-2027-unos-774-euros-mas-de-media-al-ano-para-las-de-jubilacion.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H6",
+      "enunciado": "En 2026 las pensiones contributivas se revalorizaron un 2,7% porque la inflación media fue menor.",
+      "corto": "Revalorización 2026",
+      "cifra": {
+       "valor": 2.7,
+       "unidad": "%"
+      },
+      "fecha": "2026",
+      "serie": "pensiones",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Correo",
+        "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+        "fecha": "2026-12-01",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H7",
+      "enunciado": "El aumento del gasto en pensiones por la revalorización de 2027 será de más de 7.000 millones de euros.",
+      "corto": "Coste fiscal de la revalorización",
+      "cifra": {
+       "valor": 7000,
+       "unidad": "millones de euros"
+      },
+      "fecha": "2027",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Correo",
+        "url": "https://www.elcorreo.com/economia/pensiones/pensiones-subiran-2027-euros-mes-media-20261127090115-ntrc.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ]
+     },
+     {
+      "id": "H8",
+      "enunciado": "El Ingreso Mínimo Vital subirá un 14,1% en 2027.",
+      "corto": "Revalorización del IMV",
+      "cifra": {
+       "valor": 14.1,
+       "unidad": "%"
+      },
+      "fecha": "2027-01",
+      "serie": "",
+      "estado": "una fuente",
+      "verificada": null,
+      "verificada_en": "",
+      "vence": "",
+      "pendiente": "",
+      "fuentes": [
+       {
+        "medio": "El Correo",
+        "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+        "fecha": "2026-12-01",
+        "tipo": "referencia"
+       }
+      ]
+     }
+    ],
+    "afirmaciones": [
+     {
+      "texto": "¿Las pensiones suben un 4,1 % en enero?",
+      "veredicto": "no es así",
+      "porque": "Las pensiones contributivas suben un 3,5% en enero de 2027. El 4,1% es el IPC interanual de noviembre de 2026, pero la ley calcula la revalorización con la MEDIA del IPC de diciembre a noviembre.",
+      "hecho": "H1"
+     }
+    ],
+    "opciones": [
+     {
+      "texto": "Publicación oficial del IPC definitivo de noviembre",
+      "verbo": "Espera",
+      "deja": "fecha",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "id": "H1",
+       "vence": "2026-12-15"
+      },
+      "nombra": [
+       "H1"
+      ]
+     },
+     {
+      "texto": "Escribe tu respuesta",
+      "verbo": "Escribe",
+      "deja": "obra",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "redactar",
+       "obra": "O1",
+       "forma": "noticia",
+       "seleccion": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8"
+       ]
+      },
+      "nombra": [
+       "O1",
+       "effzf5xr"
+      ]
+     },
+     {
+      "texto": "Desde cuándo sube la subida de las pensiones",
+      "verbo": "Mira",
+      "deja": "vista",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "tiempo",
+      "accion": {
+       "op": "vista",
+       "vista": "tiempo",
+       "serie": "pensiones",
+       "hueco": {
+        "tipo": "hueco",
+        "desde": "H3",
+        "hasta": "H6",
+        "dias": 1461,
+        "pregunta": "¿Qué pasó entre 2021 y 2026?",
+        "vista": "tiempo"
+       }
+      },
+      "nombra": [
+       "H6",
+       "H2"
+      ]
+     },
+     {
+      "texto": "Apunta tu pensión",
+      "verbo": "Apunta",
+      "deja": "nota",
+      "gasta": 0,
+      "usd": 0,
+      "vista": "",
+      "accion": {
+       "op": "nota",
+       "sobre": "effzf5xr"
+      },
+      "nombra": [
+       "effzf5xr"
+      ]
+     },
+     {
+      "texto": "Cómo funciona el cálculo de la media del IPC",
+      "verbo": "Investiga",
+      "deja": "hecho",
+      "gasta": "hilo",
+      "usd": 0.02,
+      "vista": "",
+      "accion": {
+       "op": "investigar",
+       "hilo": "L1"
+      },
+      "nombra": [
+       "L1",
+       "effzf5xr",
+       "H3",
+       "H4"
+      ]
+     }
+    ],
+    "hilos": [
+     "¿Cómo funciona el cálculo de la media del IPC?",
+     "¿Quién cobra pensión mínima y quién contributiva?",
+     "¿Cuándo entra en vigor el real decreto definitivo?",
+     "¿Cómo ha evolucionado la revalorización de pensiones estos cinco años?",
+     "¿Qué es la Ley 20/2021 de reforma de pensiones?"
+    ],
+    "descartados": [],
+    "verificacion": null,
+    "proyecto": {
+     "id": "pmxaizkio3i1u",
+     "titulo": "¿Las pensiones suben un 4,1% en enero?",
+     "creado": "2026-12-05T14:46:21.600Z",
+     "actualizado": "2026-12-05T14:46:21.602Z",
+     "mod": 1796481981602,
+     "nucleo": 2,
+     "modo": "informarme",
+     "para": "",
+     "cerrado": false,
+     "forma": "noticia",
+     "n": 8,
+     "entradas": [
+      {
+       "cuando": "2026-12-05T14:45:58.836Z",
+       "id": "effzf5xr",
+       "de": "",
+       "url": "",
+       "titulo": "",
+       "medio": "",
+       "huella": "t:1tldmt7",
+       "tipo": "pregunta",
+       "puerta": "desgranar",
+       "original": "¿Las pensiones suben un 4,1 % en enero?",
+       "lectura": "",
+       "de_que_va": "Comprueba si la subida de pensiones anunciada coincide con el dato que probablemente has escuchado (el IPC de noviembre, 4,1%). Construye un mapa de qué es la revalorización de pensiones, cómo se calcula, quién cobra cada cantidad y qué importa seguir mirando.",
+       "estado": null,
+       "afirmaciones": [],
+       "premisa": {
+        "id": "p1",
+        "texto": "¿Las pensiones suben un 4,1 % en enero?",
+        "pos": [
+         0,
+         39
+        ],
+        "literal": true,
+        "clase": "hecho",
+        "veredicto": "no es así",
+        "porque": "Las pensiones contributivas suben un 3,5% en enero de 2027. El 4,1% es el IPC interanual de noviembre de 2026, pero la ley calcula la revalorización con la MEDIA del IPC de diciembre a noviembre.",
+        "quien": "",
+        "fuentes": [
+         {
+          "medio": "El Economista",
+          "url": "https://www.eleconomista.es/economia/noticias/14031598/11/26/las-pensiones-se-revalorizaran-un-35-en-2027-unos-774-euros-mas-de-media-al-ano-para-las-de-jubilacion.html",
+          "fecha": "2026-11-27",
+          "tipo": "referencia"
+         },
+         {
+          "medio": "El País",
+          "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+          "fecha": "2026-11-27",
+          "tipo": "referencia"
+         }
+        ],
+        "hecho": "H1",
+        "nota": ""
+       },
+       "coste": {
+        "segundos": 22.8,
+        "llamadas": 1,
+        "busquedas": 2,
+        "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "modelo_real": "claude-haiku-4-5",
+        "usd": 0.032,
+        "cache": false
+       },
+       "apunta": "Apunta tu pensión"
+      }
+     ],
+     "hechos": [
+      {
+       "id": "H1",
+       "enunciado": "Las pensiones contributivas se revalorizan un 3,5% a partir de enero de 2027.",
+       "fuentes": [
+        {
+         "medio": "El Economista",
+         "url": "https://www.eleconomista.es/economia/noticias/14031598/11/26/las-pensiones-se-revalorizaran-un-35-en-2027-unos-774-euros-mas-de-media-al-ano-para-las-de-jubilacion.html",
+         "fecha": "2026-11-27",
+         "tipo": "referencia"
+        },
+        {
+         "medio": "El País",
+         "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+         "fecha": "2026-11-27",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [
+          "p1"
+         ],
+         "corrige": true
+        }
+       ],
+       "desmiente": 1,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "verificada": null,
+       "corto": "Revalorización pensiones 2027",
+       "cifra": {
+        "valor": 3.5,
+        "unidad": "%"
+       },
+       "fecha": "2027-01",
+       "cambia": false,
+       "vence": "2026-12-15",
+       "pendiente": "Publicación oficial del IPC definitivo de noviembre",
+       "serie": "pensiones",
+       "huella": "c:3.5%@2027-01",
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "confirmado"
+      },
+      {
+       "id": "H2",
+       "enunciado": "Las pensiones mínimas y no contributivas suben entre el 8,8% y el 14,2% en 2027.",
+       "fuentes": [
+        {
+         "medio": "El Correo",
+         "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+         "fecha": "2026-12-01",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Pensiones mínimas y no contributivas",
+       "cifra": {
+        "valor": 8.8,
+        "unidad": "%",
+        "hasta": 14.2
+       },
+       "fecha": "2027-01",
+       "cambia": false,
+       "serie": "pensiones",
+       "huella": "c:8.8-14.2%@2027-01",
+       "piezas": [
+        "Z2",
+        "Z3",
+        "Z9"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H3",
+       "enunciado": "La revalorización de pensiones se calcula con la media del IPC de los doce meses de diciembre a noviembre del año anterior.",
+       "fuentes": [
+        {
+         "medio": "AS.com",
+         "url": "https://as.com/actualidad/economia/expertos-en-pensiones-coinciden-esta-sera-la-subida-prevista-para-las-jubilaciones-de-la-seguridad-social-en-2027-f202609-n",
+         "fecha": "2026-09-26",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Fórmula de cálculo de la revalorización",
+       "fecha": "2021",
+       "cambia": false,
+       "serie": "pensiones",
+       "huella": "p:fynwu0",
+       "piezas": [
+        "Z6",
+        "Z10"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H4",
+       "enunciado": "El IPC interanual en noviembre de 2026 fue del 4,1%.",
+       "fuentes": [
+        {
+         "medio": "El País",
+         "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+         "fecha": "2026-11-27",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "IPC noviembre 2026",
+       "cifra": {
+        "valor": 4.1,
+        "unidad": "%"
+       },
+       "fecha": "2026-11",
+       "cambia": false,
+       "serie": "ipc",
+       "huella": "c:4.1%@2026-11",
+       "piezas": [
+        "Z11",
+        "Z10"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H5",
+       "enunciado": "La pensión de jubilación media subirá unos 774 euros anuales con la revalorización del 3,5%.",
+       "fuentes": [
+        {
+         "medio": "El Economista",
+         "url": "https://www.eleconomista.es/economia/noticias/14031598/11/26/las-pensiones-se-revalorizaran-un-35-en-2027-unos-774-euros-mas-de-media-al-ano-para-las-de-jubilacion.html",
+         "fecha": "2026-11-27",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Aumento medio en euros",
+       "cifra": {
+        "valor": 774,
+        "unidad": "euros al año"
+       },
+       "fecha": "2027-01",
+       "cambia": false,
+       "huella": "c:774€alano@2027-01",
+       "piezas": [
+        "Z12"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H6",
+       "enunciado": "En 2026 las pensiones contributivas se revalorizaron un 2,7% porque la inflación media fue menor.",
+       "fuentes": [
+        {
+         "medio": "El Correo",
+         "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+         "fecha": "2026-12-01",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Revalorización 2026",
+       "cifra": {
+        "valor": 2.7,
+        "unidad": "%"
+       },
+       "fecha": "2026",
+       "cambia": false,
+       "serie": "pensiones",
+       "huella": "p:hsem2a",
+       "piezas": [
+        "Z1"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H7",
+       "enunciado": "El aumento del gasto en pensiones por la revalorización de 2027 será de más de 7.000 millones de euros.",
+       "fuentes": [
+        {
+         "medio": "El Correo",
+         "url": "https://www.elcorreo.com/economia/pensiones/pensiones-subiran-2027-euros-mes-media-20261127090115-ntrc.html",
+         "fecha": "2026-11-27",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": false,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Coste fiscal de la revalorización",
+       "cifra": {
+        "valor": 7000,
+        "unidad": "millones de euros"
+       },
+       "fecha": "2027",
+       "cambia": false,
+       "huella": "p:1hoj6gc",
+       "piezas": [
+        "Z13"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      },
+      {
+       "id": "H8",
+       "enunciado": "El Ingreso Mínimo Vital subirá un 14,1% en 2027.",
+       "fuentes": [
+        {
+         "medio": "El Correo",
+         "url": "https://www.elcorreo.com/economia/tu-economia/oficial-jubilados-cobraran-49000-euros-brutos-pension-20261201165955-nt.html",
+         "fecha": "2026-12-01",
+         "tipo": "referencia"
+        }
+       ],
+       "vistas": [
+        {
+         "entrada": "effzf5xr",
+         "afirmaciones": [],
+         "corrige": false
+        }
+       ],
+       "desmiente": 0,
+       "also": true,
+       "creado": "2026-12-05T14:46:21.601Z",
+       "actualizado": "2026-12-05T14:46:21.601Z",
+       "corto": "Revalorización del IMV",
+       "cifra": {
+        "valor": 14.1,
+        "unidad": "%"
+       },
+       "fecha": "2027-01",
+       "cambia": false,
+       "huella": "c:14.1%@2027-01",
+       "piezas": [
+        "Z9"
+       ],
+       "origen": "desgranar",
+       "comprobado": "2026-12-05T14:45:58.836Z",
+       "estado": "una fuente"
+      }
+     ],
+     "voces": [
+      {
+       "id": "V1",
+       "quien": "Elma Saiz (ministra de Inclusión, Seguridad Social y Migraciones)",
+       "dice": "El modelo de revalorización ligada al IPC garantiza pensiones dignas, seguridad y certidumbre a los pensionistas.",
+       "sobre": "",
+       "entrada": "effzf5xr",
+       "fuente": {
+        "medio": "AS.com",
+        "url": "https://as.com/actualidad/sociedad/buenas-noticias-para-millones-de-pensionistas-esto-es-lo-que-subirian-las-pensiones-en-espana-a-partir-de-enero-de-2027-f202611-n",
+        "fecha": "2026-11",
+        "tipo": "referencia"
+       }
+      }
+     ],
+     "paja": [
+      {
+       "id": "P1",
+       "texto": "¿Las pensiones suben un 4,1 % en enero?",
+       "veredicto": "no es así",
+       "por": "Las pensiones contributivas suben un 3,5% en enero de 2027. El 4,1% es el IPC interanual de noviembre de 2026, pero la ley calcula la revalorización con la MEDIA del IPC de diciembre a noviembre.",
+       "entrada": "effzf5xr"
+      }
+     ],
+     "relaciones": [],
+     "hilos": [
+      {
+       "id": "L1",
+       "pregunta": "¿Cómo funciona el cálculo de la media del IPC?",
+       "desde": "effzf5xr",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L2",
+       "pregunta": "¿Quién cobra pensión mínima y quién contributiva?",
+       "desde": "effzf5xr",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L3",
+       "pregunta": "¿Cuándo entra en vigor el real decreto definitivo?",
+       "desde": "effzf5xr",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L4",
+       "pregunta": "¿Cómo ha evolucionado la revalorización de pensiones estos cinco años?",
+       "desde": "effzf5xr",
+       "estado": "abierto",
+       "resultado": null
+      },
+      {
+       "id": "L5",
+       "pregunta": "¿Qué es la Ley 20/2021 de reforma de pensiones?",
+       "desde": "effzf5xr",
+       "estado": "abierto",
+       "resultado": null
+      }
+     ],
+     "piezas": [
+      {
+       "hechos": [
+        "H6"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pensiones contributivas",
+       "corto": "Pensiones del sistema público",
+       "tipo": "concepto",
+       "id": "Z1"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pensiones mínimas",
+       "corto": "Pensiones más bajas del sistema",
+       "tipo": "concepto",
+       "id": "Z2"
+      },
+      {
+       "hechos": [
+        "H2"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pensiones no contributivas",
+       "corto": "Pensiones sin cotización previa",
+       "tipo": "concepto",
+       "id": "Z3"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ingreso Mínimo Vital (IMV)",
+       "corto": "Ayuda a las rentas más bajas",
+       "tipo": "concepto",
+       "id": "Z4"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Índice de Precios al Consumo (IPC)",
+       "corto": "Medida de inflación",
+       "tipo": "concepto",
+       "id": "Z5"
+      },
+      {
+       "hechos": [
+        "H3"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ley 20/2021",
+       "corto": "Reforma del sistema de pensiones",
+       "tipo": "obra",
+       "id": "Z6"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+       "corto": "Seguridad Social",
+       "tipo": "organismo",
+       "id": "Z7"
+      },
+      {
+       "hechos": [],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Funcas",
+       "corto": "Fundación de Cajas de Ahorro",
+       "tipo": "organismo",
+       "id": "Z8"
+      },
+      {
+       "hechos": [
+        "H2",
+        "H8"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Ingreso Mínimo Vital",
+       "corto": "Ingreso Mínimo Vital",
+       "tipo": "concepto",
+       "id": "Z9"
+      },
+      {
+       "hechos": [
+        "H3",
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Índice de Precios al Consumo",
+       "corto": "Índice de Precios al Consumo",
+       "tipo": "concepto",
+       "id": "Z10"
+      },
+      {
+       "hechos": [
+        "H4"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Inflación",
+       "corto": "Inflación",
+       "tipo": "concepto",
+       "id": "Z11"
+      },
+      {
+       "hechos": [
+        "H5"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Pensiones de jubilación",
+       "corto": "Pensiones de jubilación",
+       "tipo": "concepto",
+       "id": "Z12"
+      },
+      {
+       "hechos": [
+        "H7"
+       ],
+       "lugar": null,
+       "ahora": null,
+       "horario": null,
+       "origen": "motor",
+       "nombre": "Presupuestos de Seguridad Social",
+       "corto": "Presupuestos de Seguridad Social",
+       "tipo": "concepto",
+       "id": "Z13"
+      }
+     ],
+     "notas": [],
+     "obras": [
+      {
+       "id": "O1",
+       "creado": "2026-12-05T14:46:21.600Z",
+       "actualizado": "2026-12-05T14:46:21.600Z",
+       "comprobacion": null,
+       "publicada": null,
+       "tipo": "relato",
+       "forma": "noticia",
+       "titular": "¿Las pensiones suben un 4,1% en enero?",
+       "entradilla": "",
+       "seleccion": [],
+       "apartados": [
+        {
+         "titulo": "Por qué se confunden el 4,1% y el 3,5%",
+         "parrafos": []
+        },
+        {
+         "titulo": "Cómo se calcula la revalorización de pensiones",
+         "parrafos": []
+        },
+        {
+         "titulo": "Quién cobra cada aumento",
+         "parrafos": []
+        },
+        {
+         "titulo": "Cuánto dinero sube cada pensión",
+         "parrafos": []
+        },
+        {
+         "titulo": "Qué falta por confirmar",
+         "parrafos": []
+        }
+       ],
+       "nosabe": [],
+       "fuentes": []
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

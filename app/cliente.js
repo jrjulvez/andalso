@@ -8,11 +8,12 @@
  *   andalsoCliente.diario(proyectos, hoy)             → lo que ha cambiado, fechas, a medias, repaso, entre
  *   andalsoCliente.migra(tema)                        → el proyecto en núcleo 2 (05-CONTRATO § 7)
  *
- * Si window.andalsoMotor.empezar existe y hay código de invitación, usa el motor real (la IA se inyecta: o.llama).
+ * Con código de invitación, habla con el motor en el servidor (POST /empezar, /investigar, /relaciones, /redacta; 12-INTERMEDIARIO § 2).
+ * Lo que va sin IA (incorporar lo grabado, la nota, las opciones, la guarda, las vistas) lo hace el motor cargado en la página.
  * Si no, usa RESPUESTAS GRABADAS: el ejemplo del euríbor (app/datos/ejemplo-euribor.json), los ejemplos de las láminas
  * cuando existan, y las separaciones reales del banco de pruebas (docs/banco/*.json). Lo que necesita IA y no tiene
  * grabación devuelve { error: 'sin IA' } y la pantalla lo dice; todo lo demás funciona igual.
- * Cuando llegue el motor real, se enchufa aquí sin tocar las pantallas.
+ * Las pantallas no saben de dónde sale cada cosa.
  */
 (function (raiz) {
 'use strict';
@@ -51,19 +52,107 @@ function cifraDe(enunciado) {
   return { valor, unidad: m[3] === '%' ? '%' : '€' };
 }
 
-/* ---------- el código de invitación y la IA ---------- */
+/* ---------- el código de invitación y el intermediario (12-INTERMEDIARIO § 2) ----------
+   Con invitación, la app llama a las rutas del motor en el servidor: POST /empezar, /investigar, /relaciones y /redacta.
+   Manda la entrada y el proyecto; las instrucciones, los dominios fiables y los topes los pone el servidor.
+   Nunca manda cuerpos de mensajes de la IA. */
 const codigo = () => { try { return localStorage.getItem('aa_codigo') || ''; } catch (e) { return ''; } };
-async function llama(cuerpo) {
-  const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify(cuerpo) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) { const e = new Error((j.error && (j.error.message || j.error)) || 'La IA no ha contestado.'); e.codigo = j.codigo || r.status; throw e; }
+const conServidor = () => !!codigo();
+const ESPERA = 150000;   // 2 min y medio: una operación puede encadenar dos o tres llamadas y esperar cola
+const TIPO_POR_CODIGO = { 400: 'peticion', 409: 'ocupado', 422: 'motor', 429: 'cupo', 502: 'formato', 503: 'ocupada' };
+const MENSAJE = {
+  cupo: 'Has hecho tus operaciones de hoy. Mañana sigues; mientras, puedes seguir componiendo con lo que ya tienes.',
+  ocupado: 'Ya tienes otra operación en marcha. Cuando termine, sigue con esta: esta no te ha contado.',
+  cola: 'Hay mucha gente usando and also ahora mismo. No te ha contado: prueba otra vez en un minuto.',
+  ocupada: 'La IA está saturada ahora mismo: lo hemos intentado tres veces. No te ha contado; prueba otra vez en un minuto.',
+  formato: 'La IA ha contestado algo que no se puede leer. Prueba otra vez.',
+  peticion: 'Eso no se puede mandar así: es demasiado largo o el enlace no es público.',
+  motor: 'El motor no ha podido con esto. Prueba con otro texto o con el enlace.',
+  espera: 'La IA ha tardado más de dos minutos y lo hemos dejado. Prueba otra vez en un rato.',
+  red: 'Sin conexión con el intermediario. Lo que va sin IA sigue funcionando.'
+};
+const REINTENTA = new Set(['ocupado', 'cola', 'ocupada', 'formato', 'espera', 'red']);
+const falla = (tipo, mensaje, status) => ({ error: mensaje || MENSAJE[tipo] || MENSAJE.red, tipo, status: status || 0, reintentar: REINTENTA.has(tipo) });
+/* el cupo del día: lo dice /yo y lo repite cada operación (servidor.cupo); la barra lo escucha */
+let cupo = null;
+const atentos = [];
+function ponCupo(c) { if (!c || typeof c !== 'object') return; cupo = Object.assign({}, cupo || {}, c); atentos.forEach(f => { try { f(cupo); } catch (e) { /* nada */ } }); }
+const cabeceras = () => ({ 'content-type': 'application/json', 'x-andalso-codigo': codigo() });
+async function servidor(ruta, cuerpo) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const reloj = ctl ? setTimeout(() => ctl.abort(), ESPERA) : 0;
+  let r;
+  try { r = await fetch(API + ruta, { method: 'POST', headers: cabeceras(), body: JSON.stringify(cuerpo), signal: ctl ? ctl.signal : undefined }); }
+  catch (e) { return falla(e && e.name === 'AbortError' ? 'espera' : 'red'); }
+  finally { clearTimeout(reloj); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j || j.error) {
+    const er = j && j.error, tipo = (er && er.type) || TIPO_POR_CODIGO[r.status] || 'red';
+    if (tipo === 'cupo') ponCupo({ quedan: 0 });
+    return falla(tipo, er && typeof er === 'object' ? er.message : typeof er === 'string' ? er : '', r.status);
+  }
+  if (j.servidor && j.servidor.cupo) ponCupo(j.servidor.cupo);
   return j;
 }
-async function lee(url) {
-  const r = await fetch(API + 'lee', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ url }) });
-  return r.ok ? r.json() : { texto: '' };
+/* quién eres y cuántas operaciones te quedan hoy (GET /yo, campo operaciones) */
+async function yo() {
+  if (!codigo()) return null;
+  try {
+    const r = await fetch(API + 'yo', { headers: { 'x-andalso-codigo': codigo() } });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (j && j.operaciones) ponCupo(j.operaciones);
+    return j;
+  } catch (e) { return null; }
 }
-const hayMotor = () => !!(M().empezar && typeof M().empezar.empezar === 'function' && codigo());
+const sinVacios = o => { Object.keys(o).forEach(k => { if (o[k] === undefined || o[k] === null || o[k] === '' || (Array.isArray(o[k]) && !o[k].length)) delete o[k]; }); return o; };
+/* lo que se manda de un proyecto: sin los campos que solo usa esta pantalla */
+const paraServidor = p => { if (!p) return undefined; const q = copia(p); delete q.provisional; delete q.visto; return q; };
+
+/* ---------- la sincronización de proyectos con /temas (12-INTERMEDIARIO § 7) ----------
+   Como mucho una subida por proyecto cada 60 s, y siempre al salir de la página (fetch con keepalive).
+   Solo con invitación. Gana el mod mayor; el servidor rechaza lo más antiguo. */
+const SYNC_CADA = 60000;
+const pendientes = new Map();   // id → proyecto por subir
+const subido = new Map();       // id → ms de la última subida
+let relojSync = 0;
+function sincroniza(p) {
+  if (!codigo() || !p || !p.id || p.provisional) return;
+  pendientes.set(p.id, p);
+  programaSync();
+}
+function programaSync() {
+  if (relojSync || !pendientes.size) return;
+  const ahora = Date.now();
+  const listo = Math.min(...[...pendientes.keys()].map(id => (subido.get(id) || 0) + SYNC_CADA));
+  relojSync = setTimeout(() => { relojSync = 0; subeSync(false); }, Math.max(0, listo - ahora));
+}
+function subeSync(saliendo) {
+  if (!codigo() || !pendientes.size) return;
+  const ahora = Date.now();
+  const lote = [...pendientes.values()].filter(p => saliendo || ahora - (subido.get(p.id) || 0) >= SYNC_CADA).slice(0, 50);
+  if (!lote.length) return programaSync();
+  lote.forEach(p => { pendientes.delete(p.id); subido.set(p.id, ahora); });
+  const cuerpo = JSON.stringify({ temas: lote.map(paraServidor) });
+  // keepalive admite como mucho 64 KB: al salir, lo que no cabe se queda para la próxima vez (está en este navegador)
+  const keepalive = !!saliendo && cuerpo.length < 60000;
+  try { fetch(API + 'temas', { method: 'POST', headers: cabeceras(), body: cuerpo, keepalive }).catch(() => { lote.forEach(p => { if (!pendientes.has(p.id)) pendientes.set(p.id, p); }); }); } catch (e) { /* sin red */ }
+  if (!saliendo) programaSync();
+}
+if (raiz.addEventListener) {
+  raiz.addEventListener('pagehide', () => subeSync(true));
+  if (raiz.document) raiz.document.addEventListener('visibilitychange', () => { if (raiz.document.visibilityState === 'hidden') subeSync(true); });
+}
+/* trae los proyectos del servidor (solo los de núcleo 2: los de la Mesa y los escenarios no son de esta app) */
+async function traeProyectos() {
+  if (!codigo()) return [];
+  try {
+    const r = await fetch(API + 'temas', { headers: { 'x-andalso-codigo': codigo() } });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return lista(j && j.temas).filter(t => t && t.id && t.nucleo === 2);
+  } catch (e) { return []; }
+}
 
 /* ==========================================================================
    RECONOCER: separar o desgranar, con reglas en código (05-CONTRATO § 3.2)
@@ -140,7 +229,7 @@ function sepDeEjemplo(T, e) {
   let n = 0;
   const grano = T.hechos.filter(h => lista(h.vistas).some(v => v.entrada === e.id)).map(h => {
     const v = h.vistas.find(x => x.entrada === e.id), de = lista(v.afirmaciones);
-    return { id: 'h' + (++n), enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra ? copia(h.cifra) : null, fecha: h.fecha || '', lugar: h.lugar ? copia(h.lugar) : null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de, corrige: v.corrige ? (de[0] || 'si') : '', also: !!h.also, estado: h.estado, piezas: [] };
+    return { id: 'h' + (++n), enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra ? copia(h.cifra) : null, fecha: h.fecha || '', lugar: h.lugar ? copia(h.lugar) : null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de, corrige: v.corrige ? (de[0] || 'si') : '', also: !!h.also, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, verificada_en: h.verificada_en || '', piezas: [] };
   });
   return {
     titulo: T.titulo || '', tipo: e.tipo, original: e.original, de_que_va: e.de_que_va, estado: e.estado || null,
@@ -290,20 +379,25 @@ async function empezar(proyecto, comienzo, o) {
   const t0 = Date.now();
   const hoy = o.hoy || new Date().toISOString().slice(0, 10);
   const otros = lista(o.otros);
-  // 1 · el motor real, con la IA (hay motor y código de invitación)
-  if (hayMotor()) {
-    try {
-      const res = await M().empezar.empezar(proyecto, c, { llama, lee, hoy, puerta, otros, cache: o.cache });
-      if (res && !res.error) return Object.assign({ tipo: r.tipo, origen: 'motor' }, res, { proyecto: migra(res.proyecto), opciones: lista(res.opciones).length ? res.opciones : opciones(res.proyecto, { hoy, otros }), ms: Date.now() - t0 });
-      if (res && res.error) return { error: res.error, puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' };
-    } catch (e) { return { error: e.message || 'El motor no ha contestado.', puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' }; }
+  // 1 · con invitación: el motor en el servidor (POST /empezar). Si falla, se dice y se sigue con lo grabado si lo hay
+  let fallo = null;
+  if (conServidor() && !o.soloGrabado) {
+    const res = await servidor('empezar', sinVacios({ comienzo: c, proyecto: paraServidor(proyecto), puerta: o.puerta, modo: o.modo, a_fondo: o.a_fondo ? true : undefined, otros }));
+    if (!res.error && res.proyecto) {
+      const P = migra(res.proyecto);
+      if (!proyecto) P.provisional = true;
+      const ent = res.entrada || {};
+      const entrada = P.entradas.find(x => x.id === ent.id) || (ent.id ? null : P.entradas[P.entradas.length - 1]) || ent;
+      return Object.assign({ tipo: r.tipo, duda: r.duda }, res, { proyecto: P, puerta: res.puerta || puerta, entrada, opciones: lista(res.opciones).length ? res.opciones : opciones(P, { hoy, otros }), origen: 'servidor', cache: !!(res.servidor && res.servidor.cache), ms: Date.now() - t0 });
+    }
+    fallo = res.error ? res : falla('formato');
   }
   // 2 · respuestas grabadas
   let g = cache.get(clave);
   if (!g) { g = await grabada(c.texto || c.url || '', puerta); if (g) cache.set(clave, g); }
   if (g && g.proyecto) {   // un ejemplo entero (las láminas): es el desgranado
     const P = proyecto ? copia(proyecto) : Object.assign(copia(g.proyecto), { id: vacio().id, ejemploDe: g.proyecto.id, provisional: true });
-    return { proyecto: migra(P), puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada: g.entrada, sep: null, informe: { nuevos: [], unidos: [] }, opciones: opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen };
+    return { proyecto: migra(P), puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada: g.entrada, sep: null, informe: { nuevos: [], unidos: [] }, opciones: opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen, aviso: fallo && fallo.error };
   }
   if (g && g.sep) {
     const sep = Object.assign({}, copia(g.sep), { puerta: g.puerta });
@@ -315,15 +409,16 @@ async function empezar(proyecto, comienzo, o) {
         const P = migra(res.proyecto);
         if (!proyecto) { P.provisional = true; if (sep.titulo) P.titulo = sep.titulo; }
         const entrada = P.entradas.find(x => x.id === (res.entrada && res.entrada.id)) || P.entradas[P.entradas.length - 1];
-        return { proyecto: P, puerta: g.puerta, tipo: res.tipo || r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: lista(res.opciones).length ? res.opciones : opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
+        return { proyecto: P, puerta: g.puerta, tipo: res.tipo || r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: lista(res.opciones).length ? res.opciones : opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen, aviso: fallo && fallo.error, ms: Date.now() - t0 };
       }
     }
     const base = proyecto || Object.assign(vacio(sep.titulo || tituloDe(sep, c.texto || '')), { provisional: true });
     const res = await incorpora(base, sep, { puerta: g.puerta });
     const entrada = res.proyecto.entradas.find(x => x.id === sep.entrada.id);
-    return { proyecto: res.proyecto, puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: opciones(res.proyecto, { hoy, otros, entrada: entrada && entrada.id }), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
+    return { proyecto: res.proyecto, puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: opciones(res.proyecto, { hoy, otros, entrada: entrada && entrada.id }), origen: 'grabada', de: g.origen, aviso: fallo && fallo.error, ms: Date.now() - t0 };
   }
-  // 3 · sin IA y sin grabación: se dice, y se puede seguir sin IA
+  // 3 · sin grabación: el fallo del servidor, con su mensaje, o «sin IA» si no hay invitación
+  if (fallo) return { error: fallo.error, tipoError: fallo.tipo, reintentar: fallo.reintentar, puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' };
   return { error: 'sin IA', puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' };
 }
 
@@ -414,19 +509,40 @@ function principal(p) {
 async function investigar(p, pedido, o) {
   o = o || {};
   const hoy = o.hoy || new Date().toISOString().slice(0, 10);
+  // 1 · lo que el proyecto ya sabe, en local y sin IA (el motor lo mira antes de llamar a nadie): no gasta
   const mi = M().investigar;
   if (mi && typeof mi.investigar === 'function') {
-    // el motor mira antes lo que el proyecto ya sabe (coste 0); solo con invitación llama a la IA
     try {
-      const r = await mi.investigar(p, pedido, Object.assign({ hoy }, codigo() ? { llama, lee } : {}));
-      if (r && r.proyecto) r.proyecto = migra(r.proyecto);
-      return r || { error: 'No se pudo investigar.' };
-    } catch (e) { return { error: e.message || 'No se pudo investigar.' }; }
+      const r = await mi.investigar(copia(p), pedido, { hoy });
+      if (r && r.proyecto && r.informe && r.informe.yaLoSabia) { r.proyecto = migra(r.proyecto); return r; }
+    } catch (e) { /* sigue */ }
+  } else {
+    const pregunta = pedido.pregunta || (pedido.hilo && (p.hilos.find(l => l.id === pedido.hilo) || {}).pregunta) || (pedido.hueco && pedido.hueco.pregunta) || '';
+    const ya = pregunta ? p.hechos.filter(h => h.estado !== 'superado' && cubre(pregunta, h.enunciado + ' ' + (h.corto || '')) >= 0.6).map(h => h.id) : [];
+    if (ya.length) return { proyecto: p, hechos: ya, informe: { yaLoSabia: true }, usd: 0 };
   }
-  const pregunta = pedido.pregunta || (pedido.hilo && (p.hilos.find(l => l.id === pedido.hilo) || {}).pregunta) || (pedido.hueco && pedido.hueco.pregunta) || '';
-  const ya = pregunta ? p.hechos.filter(h => h.estado !== 'superado' && cubre(pregunta, h.enunciado + ' ' + (h.corto || '')) >= 0.6).map(h => h.id) : [];
-  if (ya.length) return { proyecto: p, hechos: ya, informe: { yaLoSabia: true }, usd: 0 };
-  return { error: 'sin IA' };
+  // 2 · con invitación, el servidor (POST /investigar)
+  if (!conServidor()) return { error: 'sin IA' };
+  const res = await servidor('investigar', sinVacios({ proyecto: paraServidor(p), pedido, a_fondo: o.a_fondo ? true : undefined }));
+  if (res.error) return { error: res.error, tipoError: res.tipo, reintentar: res.reintentar };
+  if (!res.proyecto) return falla('formato');
+  return Object.assign({}, res, { proyecto: migra(res.proyecto) });
+}
+/* que la IA proponga relaciones entre los hechos (POST /relaciones); sin invitación, no hay */
+async function relaciones(p) {
+  if (!conServidor()) return { error: 'sin IA' };
+  const res = await servidor('relaciones', { proyecto: paraServidor(p) });
+  if (res.error) return { error: res.error, tipoError: res.tipo, reintentar: res.reintentar };
+  if (!res.proyecto) return falla('formato');
+  return Object.assign({}, res, { proyecto: migra(res.proyecto) });
+}
+/* un borrador con los hechos elegidos (POST /redacta); la guarda del servidor y la de aquí deciden si se publica */
+async function redacta(p, pedido) {
+  if (!conServidor()) return { error: 'sin IA' };
+  const res = await servidor('redacta', { proyecto: paraServidor(p), pedido: sinVacios(Object.assign({}, pedido)) });
+  if (res.error) return { error: res.error, tipoError: res.tipo, reintentar: res.reintentar };
+  if (!res.proyecto && !res.obra) return falla('formato');
+  return Object.assign({}, res, { proyecto: res.proyecto ? migra(res.proyecto) : null });
 }
 
 /* lo que va sin IA, a través de esta capa (las pantallas no llaman al motor directamente) */
@@ -499,7 +615,8 @@ function proximas(proyectos, hoy, dias) {
 
 raiz.andalsoCliente = {
   reconoce, empezar, opciones, investigar, publicar, nota, sinIA, diario, proximas, entre, migra, vacio, incorpora, ejemplo, principal,
-  corto, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor, REPASO,
+  relaciones, redacta, yo, sincroniza, traeProyectos, alCupo: f => { atentos.push(f); if (cupo) f(cupo); }, get cupo() { return cupo; },
+  corto, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor: conServidor, conServidor, REPASO, MENSAJE,
   set base(b) { base = b; }, get base() { return base; },
   _grabada: grabada, _banco: banco
 };

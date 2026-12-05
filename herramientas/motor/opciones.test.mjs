@@ -87,5 +87,9 @@ const vacio = (await E.incorporaEnProyecto(null, { tipo: 'tema', original: 'Biza
 const ov = O.opciones(vacio, { hoy: HOY });
 ok(ov.length === 3 && O.valida(vacio, ov).ok, `sin hechos todavía: tres de forma (${ov.map(o => o.texto).join(' · ')})`);
 if (typeof V.huecos === 'function') ok(Array.isArray(V.huecos(ejemplo)), 'usa vistas.huecos de la secundaria');
+// lo que salió raro con la IA real en la segunda vuelta (docs/banco/empezar-2v-haiku.md)
+ok(O.deAsunto('Tengo selectividad de Química en junio') === 'de Química' && O.deAsunto('Examen de Historia del tema 7') === 'del tema 7', 'el asunto de un examen: «Haz tus apuntes de Química», no «de Tengo selectividad de Química en junio»');
+const SERx = require('../../motor/series.js');
+ok(SERx.POR_ID.get('pensiones').sube === 'Por qué suben más las pensiones' && !SERx.deHecho({ enunciado: 'Las pensiones mínimas y no contributivas suben entre el 8,8% y el 14,2% en 2027.', cifra: { valor: 8.8, hasta: 14.2, unidad: '%' } }), 'pensiones: nunca «Desde cuándo sube la subida de las pensiones», y las mínimas no son la serie de las contributivas');
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);

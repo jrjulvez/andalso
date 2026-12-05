@@ -168,7 +168,7 @@ document.addEventListener('click', e => {
 fetch('../datos/ejemplo-euribor.json').then(r => r.json()).then(j => {
   ejemplo = j.tema;
   ejemplo.hechos.forEach(h => { if (CORTO[h.id] && !h.corto) h.corto = CORTO[h.id]; });
-  $('#colofon').textContent = 'Datos: app/datos/ejemplo-euribor.json. ' + j.nota + ' Los nombres cortos de los hechos son los de la maqueta (app/maqueta/aspecto.html), escritos a mano hasta que los dé el motor.';
+  $('#colofon').textContent = 'Datos: app/datos/ejemplo-euribor.json. ' + j.nota;
   const q = new URLSearchParams(location.search);
   if (['tiempo', 'red', 'causa', 'mapa'].includes(q.get('vista'))) tipo = q.get('vista');
   ponTema(['ejemplo', 'grande', 'vacio'].includes(q.get('datos')) ? q.get('datos') : 'ejemplo');

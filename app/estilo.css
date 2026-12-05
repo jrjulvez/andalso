@@ -143,6 +143,8 @@ code{font:400 .92em var(--dato)}
 .est{font:600 12.5px var(--dato);color:var(--tinta);white-space:nowrap}
 .est-fuentes-menores,.est-superado{color:var(--gris)}
 .est-linea{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:400 12.5px/1.45 var(--dato);color:var(--gris)}
+.est-linea .vista{color:var(--verde)}
+.est-linea .vista.por{color:var(--gris)}
 .est .sg{width:.9em;height:.7em;margin-right:4px}
 .fu{color:var(--tinta-2);text-decoration:none;white-space:nowrap}
 .fu:hover{text-decoration:underline}
@@ -408,6 +410,9 @@ code{font:400 .92em var(--dato)}
 .sala-pie .tuya{color:var(--verde-claro)}
 .sala-pie button{font:600 14px var(--ui);color:var(--sala-tinta);border-bottom:1px solid var(--sala-gris);margin-left:6px}
 .sala-pie button:focus-visible{outline-color:var(--verde-claro)}
+.sala-pie .pide{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.sala-pie .pide button{margin-left:0;min-height:44px;padding:0 2px;background:none}
+.sala-pie .pide .gasta{font:400 12px/1.4 var(--dato);color:var(--sala-gris)}
 
 /* construir */
 .obras{margin-top:var(--e7)}

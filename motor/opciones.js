@@ -144,13 +144,17 @@
   function deAsunto(t) {
     let x = limpia(t).replace(/[«»"“”¿?¡!]/g, '');
     const tema = /\btema\s+(\d+)\b/i.exec(x); if (tema) return 'del tema ' + tema[1];
+    // «Tengo selectividad de Química en junio» → «de Química»
+    x = x.replace(/^(tengo|me examino de|estudio|preparo|repaso)\s+/i, '');
+    const ex = /^(?:la\s+|el\s+|un\s+)?(?:selectividad|ebau|evau|pau|examen|oposiciones?|parcial|final|recuperaci[oó]n)\s+de\s+(.+?)(?:\s+(?:en|el|para|este|esta|del|la semana|ma[nñ]ana)\b.*)?$/i.exec(x);
+    if (ex) x = ex[1];
     x = x.replace(/^(oposiciones|examen|selectividad|ebau|evau|apuntes|repaso)[^:]*:\s*/i, '').replace(/\s+para el examen.*$/i, '').split(/[:.;]/)[0].trim();
     if (!x || x.split(' ').length > 7) return '';
     if (/^el\s/i.test(x)) return 'del ' + x.slice(3);
     if (/^(la|los|las)\s/i.test(x)) return 'de ' + x.charAt(0).toLowerCase() + x.slice(1);
     return 'de ' + x;
   }
-  const equipoDe = (b, p) => { const f = (b && b.fondo) || {}; const e = limpia(f.equipo).replace(/^(el|del)\s+/i, ''); if (e) return e; const z = lista(p.piezas).find(x => x.tipo === 'equipo'); return z ? limpia(z.corto || z.nombre) : ''; };
+  const equipoDe = (b, p) => { const f = (b && b.fondo) || {}; const uno = t => limpia(t).replace(/^(el|del)\s+/i, '').split(/\s+(?:vs\.?|contra|frente a|-|–|—)\s+/i)[0].trim(); const e = uno(f.equipo); if (e) return e; const z = lista(p.piezas).find(x => x.tipo === 'equipo'); return z ? uno(z.corto || z.nombre) : ''; };
   // la tendencia de una serie oficial: dos puntos de la misma serie en fechas distintas → «Desde cuándo sube el euríbor»
   function tendencia(p, vivos) {
     const ser = SER(); if (!ser) return null;
@@ -161,7 +165,8 @@
       const a = l[0], b = l[l.length - 1];
       if (!a || !b || a.fecha.slice(0, 7) === b.fecha.slice(0, 7) || a.cifra.unidad !== b.cifra.unidad && sinAcentos(a.cifra.unidad).replace(/\s/g, '') !== sinAcentos(b.cifra.unidad).replace(/\s/g, '')) continue;
       const verbo = b.cifra.valor > a.cifra.valor ? 'sube' : b.cifra.valor < a.cifra.valor ? 'baja' : '';
-      return { s, a, b, texto: verbo ? `Desde cuándo ${verbo} ${s.sujeto}` : `Cómo ha ido ${s.sujeto}` };
+      const plural = /^(los|las)\s/i.test(s.sujeto), v = verbo && (plural ? verbo + 'n' : verbo);
+      return { s, a, b, texto: verbo && s[verbo] ? s[verbo] : v ? `Desde cuándo ${v} ${s.sujeto}` : `Cómo ${plural ? 'han' : 'ha'} ido ${s.sujeto}` };
     }
     return null;
   }
@@ -179,6 +184,10 @@
       let texto = sinSignos(h.pendiente), hilo = null;
       if (!texto) { hilo = abiertos.find(l => sinAcentos(l.pregunta).includes(sinAcentos(dia)) && [...contenido(l.pregunta)].some(w => contenido(h.enunciado + ' ' + (h.corto || '')).has(w))); texto = hilo ? sinSignos(hilo.pregunta) : ''; }
       if (!texto) return;
+      // la frase de la IA es el suceso; si no dice el día, se le pone: «Cierre de la exposición, el 4 de enero»
+      // (no a una pregunta, «Cuándo es oficial», ni a la que ya nombra un mes, «Sigue la ventana de julio»)
+      const MES_RE = new RegExp('\\b(' + MESES.join('|') + ')\\b', 'i');
+      if (!/^(qu[eé]|cu[aá]ndo|c[oó]mo|qui[eé]n|d[oó]nde|por qu[eé]|cu[aá]nt)/i.test(texto) && !MES_RE.test(texto) && !/\b(hoy|mañana)\b/i.test(texto)) texto += ', el ' + dia;
       // si la frase dice un día, tiene que ser el suyo
       const otro = (sinAcentos(texto).match(/\b\d{1,2} de [a-z]+/g) || []).some(d => d !== sinAcentos(dia));
       if (otro) return;

@@ -86,7 +86,9 @@ const TIPOS_F = ['oficial', 'referencia', 'otra'];
 const cuentaF = fs => { const o = { oficial: 0, referencia: 0, otra: 0 }; lista(fs).forEach(f => { o[TIPOS_F.includes(f.tipo) ? f.tipo : 'otra']++; }); return o; };
 const palotes = fs => { const o = cuentaF(fs); let h = ''; TIPOS_F.forEach(t => { for (let i = 0; i < Math.min(o[t], 8); i++) h += `<i class="p-${t}"></i>`; }); return h ? `<span class="pal" aria-hidden="true">${h}</span>` : ''; };
 const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · ') || 'sin fuentes'; };
-const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(h.estado || 'sin estado')}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
+// la cifra de un hecho confirmado se ha visto en su fuente (verificada: true) o está por comprobar (contrato § 2.2), como dice la nota
+const cifraVista = h => !h.cifra || h.estado !== 'confirmado' ? '' : h.verificada === true ? '<span class="vista">cifra vista en su fuente</span>' : '<span class="vista por">cifra por comprobar</span>';
+const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(h.estado || 'sin estado')}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>${cifraVista(h)}` : ''}</span>`;
 const urlSegura = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
 const fuenteA = f => { const u = urlSegura(f.url), m = esc(String(f.medio || 'fuente').replace(/\s*\(.*?\)\s*/g, '')); return u ? `<a class="fu ${esc(f.tipo || 'otra')}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${m}${S('sale')}</a>` : `<span class="fu ${esc(f.tipo || 'otra')}">${m}</span>`; };
 
@@ -99,8 +101,34 @@ function lee() {
   try { est.proyectos = lista(JSON.parse(localStorage.getItem(CLAVE) || '[]')).map(p => C.migra(p)); } catch (e) { est.proyectos = []; }
   try { const l = sessionStorage.getItem('aa_llega'); if (l) est.llega = JSON.parse(l); } catch (e) { /* sin sesión */ }
 }
+const modVisto = new Map();   // id → el mod que ya se ha mandado a sincronizar
 function guarda() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(est.proyectos.filter(p => !p.provisional))); } catch (e) { aviso('No se ha podido guardar en este navegador (¿modo privado o sin espacio?).'); }
+  const guardados = est.proyectos.filter(p => !p.provisional);
+  try { localStorage.setItem(CLAVE, JSON.stringify(guardados)); } catch (e) { aviso('No se ha podido guardar en este navegador (¿modo privado o sin espacio?).'); }
+  // con invitación, lo cambiado se sube (el cliente agrupa: una vez por proyecto cada 60 s y al salir de la página)
+  if (!C.codigo()) return;
+  const vivos = new Set(guardados.map(p => p.id));
+  guardados.forEach(p => { if ((p.mod || 0) > (modVisto.get(p.id) || 0)) { modVisto.set(p.id, p.mod || 0); C.sincroniza(p); } });
+  [...modVisto.keys()].forEach(id => { if (!vivos.has(id)) { modVisto.delete(id); C.sincroniza({ id, nucleo: 2, borrado: true, mod: Date.now() }); } });
+}
+/* al arrancar y al volver a la pestaña, con invitación: lo del servidor gana si es más nuevo */
+async function traeDelServidor() {
+  const remotos = await C.traeProyectos();
+  if (!remotos.length) return;
+  let cambia = false;
+  remotos.forEach(r => {
+    const i = est.proyectos.findIndex(p => p.id === r.id), l = est.proyectos[i];
+    if (l && (l.mod || 0) >= (r.mod || 0)) return;
+    if (r.borrado) { if (l) { est.proyectos.splice(i, 1); cambia = true; } return; }
+    const q = C.migra(r); modVisto.set(q.id, q.mod || 0);
+    if (l) est.proyectos[i] = q; else est.proyectos.push(q);
+    cambia = true;
+  });
+  if (!cambia) return;
+  est.proyectos.forEach(p => { if (!modVisto.has(p.id)) modVisto.set(p.id, p.mod || 0); });
+  guarda();
+  const h = location.hash || '#/';
+  if (h === '#/' || (h.startsWith('#/p/') && !doc.activeElement.matches('input, textarea'))) render();
 }
 function guardaLlega() { try { if (est.llega && !est.llega.trabajando) sessionStorage.setItem('aa_llega', JSON.stringify(est.llega)); else sessionStorage.removeItem('aa_llega'); } catch (e) { /* sin sesión */ } }
 const P = id => est.proyectos.find(p => p.id === id);
@@ -191,9 +219,9 @@ function aviso(texto, o) {
   o = o || {};
   const cont = $('#avisos'); cont.innerHTML = '';
   const d = doc.createElement('div'); d.className = 'aviso' + (o.tuyo ? ' tuyo-a' : ''); d.setAttribute('role', 'status');
-  d.innerHTML = `<span>${o.html ? texto : duro(texto)}</span>${o.deshacer ? '<button type="button" data-a="deshacer">Deshacer</button>' : ''}<button type="button" data-a="cerrar">Cerrar</button>`;
+  d.innerHTML = `<span>${o.html ? texto : duro(texto)}</span>${o.deshacer ? '<button type="button" data-a="deshacer">Deshacer</button>' : ''}${o.reintenta ? '<button type="button" data-a="reintenta">Prueba otra vez</button>' : ''}<button type="button" data-a="cerrar">Cerrar</button>`;
   cont.appendChild(d);
-  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'deshacer' && o.deshacer) o.deshacer(); d.remove(); });
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'deshacer' && o.deshacer) o.deshacer(); if (b.dataset.a === 'reintenta' && o.reintenta) o.reintenta(); d.remove(); });
   clearTimeout(aviso.t); aviso.t = setTimeout(() => d.remove(), o.ms || 7000);
 }
 let antesDeCapa = null;
@@ -223,7 +251,14 @@ doc.addEventListener('keydown', e => {
 /* la barra: la IA que queda hoy (solo con invitación) */
 function pintaBarra(miga) {
   const cod = C.codigo();
-  $('#ia').innerHTML = cod ? `<span class="rayas" aria-hidden="true">${'<i></i>'.repeat(5)}</span><span class="txt">IA: 5 de hoy</span>` : '<span class="txt">sin invitación · lo grabado y lo que va sin IA funciona</span>';
+  const cu = C.cupo;
+  if (!cod) $('#ia').innerHTML = '<span class="txt">sin invitación · lo grabado y lo que va sin IA funciona</span>';
+  else if (cu && cu.cupo == null && cu.quedan == null && cu.usadas != null) $('#ia').innerHTML = '<span class="txt">IA sin límite</span>';
+  else {
+    const tope = cu && cu.cupo != null ? cu.cupo : 5, quedan = cu && cu.quedan != null ? cu.quedan : cu && cu.usadas != null ? Math.max(0, tope - cu.usadas) : null;
+    $('#ia').innerHTML = `<span class="rayas" aria-hidden="true">${Array.from({ length: Math.min(tope, 10) }, (_, i) => `<i${quedan != null && i >= quedan ? ' class="gastada"' : ''}></i>`).join('')}</span><span class="txt">${quedan == null ? `IA: ${tope} al día` : quedan ? `IA: te ${quedan === 1 ? 'queda 1' : 'quedan ' + quedan} de ${tope} hoy` : 'IA: hoy no quedan'}</span>`;
+    $('#ia').title = cu && cu.texto ? cu.texto : 'Las operaciones con IA que te quedan hoy. Lo que sale de la caché no cuenta.';
+  }
   $('#miga').textContent = miga || '';
   $$('.barra nav a').forEach(a => a.classList.toggle('on', !miga));
 }
@@ -232,7 +267,8 @@ function pintaBarra(miga) {
    LAS OPCIONES: lo que gasta, se dice; lo que no gasta, también
    ====================================================================== */
 const ETIQ = { investigar: 'Investigar', redactar: 'Escribir', lamina: 'Montar', vista: 'Ver', nota: 'Apuntar', compartir: 'Mandar', repasar: 'Repasar', unir: 'Unir' };
-const gastaTxt = o => o.gasta ? `gasta 1 de tus 5 de hoy · unos ${String(o.usd || 0.02).replace('.', ',')} USD` : 'no gasta';
+const tusOps = () => { const cu = C.cupo; return cu && cu.cupo ? cu.cupo : 5; };
+const gastaTxt = o => o.gasta ? `gasta 1 de tus ${tusOps()} de hoy · unos ${String(o.usd || 0.02).replace('.', ',')} USD` : 'no gasta';
 function opcionesHTML(ops) {
   return `<ol class="opciones">${lista(ops).map((o, i) => `<li>
     <p class="t${/^¿|\?$/.test(o.texto) || (o.accion && o.accion.op === 'investigar') ? ' preg' : ''}">${duro(o.texto)}</p>
@@ -265,14 +301,14 @@ function pideInvestigar(p, pedido, pregunta) {
     <h2 id="capa-t">¿Lo investigo?</h2>
     <p class="lect preg">${duro(q)}</p>
     <p class="lect">Primero miro lo que ya sabe el proyecto: si está, no gasta nada. Si no, una búsqueda en fuentes fiables trae hechos nuevos, cada uno con su fuente, enganchados a los que ya tienes.</p>
-    <p class="gasta" style="margin-top:14px"><b>Gasta 1 de tus 5 de hoy</b> · unos 0,02 USD con Haiku · de 15 a 30 segundos, sin bloquear la pantalla</p>
+    <p class="gasta" style="margin-top:14px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> si no lo sabe ya · unos 0,02 USD con Haiku · de 15 a 30 segundos, sin bloquear la pantalla</p>
     <div class="acciones"><button class="btn" type="button" data-si>Sí, investígalo${S('flecha')}</button><button class="acc suave" type="button" data-cierra>Ahora no</button></div>`, { centro: true });
   $('[data-si]', s).addEventListener('click', async () => {
     cierraCapa();
     aviso('Investigando… puedes seguir con lo tuyo.', { ms: 30000 });
     const r = await C.investigar(p, pedido, { hoy: hoyISO() });
     if (r && r.error === 'sin IA') return aviso('Sin IA en esta sesión: no se ha gastado nada. Con tu invitación, esto trae hechos nuevos con su fuente.', { ms: 9000 });
-    if (!r || r.error) return aviso((r && r.error) || 'No se pudo investigar.');
+    if (!r || r.error) return aviso((r && r.error) || 'No se pudo investigar.', { ms: 12000, reintenta: r && r.reintentar ? () => pideInvestigar(P(p.id) || p, pedido, pregunta) : null });
     const q2 = pon(sello(C.migra(r.proyecto)));
     const n = lista(r.hechos).length;
     aviso(r.informe && r.informe.yaLoSabia ? `Ya lo sabías: ${n === 1 ? 'un hecho' : n + ' hechos'} de este proyecto lo responden. No ha gastado nada.` : `${n === 1 ? 'Un hecho nuevo' : n + ' hechos nuevos'}, con sus fuentes.`, { tuyo: false, ms: 9000 });
@@ -297,7 +333,7 @@ let puertaElegida = '';
 function pintaPuerta() {
   const t = $('#caja-t'); if (!t) return;
   const txt = t.value.trim(), el = $('#puerta');
-  if (!txt) { el.innerHTML = 'Lo que llegue con algo que comprobar se <b>separa</b>; una pregunta, un tema o un plan se <b>desgrana</b>.'; puertaElegida = ''; return; }
+  if (!txt) { el.innerHTML = '<span>Lo que llegue con algo que comprobar se <b>separa</b>; una pregunta, un tema o un plan se <b>desgrana</b>.</span>'; puertaElegida = ''; return; }
   const r = C.reconoce({ texto: txt }), pu = puertaElegida || r.puerta;
   el.innerHTML = `<span>Parece ${esc(TIPO_TXT[r.tipo] || 'algo nuevo')}: <b>${PUERTA_TXT[pu]}</b>.</span>
     <span class="${r.duda ? 'duda' : ''}">${r.duda ? '¿Lo compruebo o lo desgrano?' : 'Si no, '}</span>
@@ -374,6 +410,7 @@ async function tira(texto, o) {
   est.llega = Object.assign({ texto, destino: pr ? pr.id : '', comienzo: { texto }, puertaPedida: puerta }, r, { trabajando: false });
   guardaLlega();
   if (location.hash === '#/llega') render();
+  if (r.aviso) aviso(r.aviso + ' Mientras, te enseño lo que ya estaba separado.', { ms: 12000 });
 }
 
 /* ======================================================================
@@ -463,8 +500,8 @@ function pintaSinIA(L) {
     <p class="${L.puerta === 'desgranar' ? 'semilla' : 'galerada largo'}">${duro(L.texto)}</p>
     <div class="sin-ia"><h1 class="h-sec" id="t-sin">${sinIA ? 'Esto hay que mirarlo con la IA, y aquí no hay' : 'No ha salido'}</h1>
       <p style="margin-top:12px">${sinIA ? `Para ${L.puerta === 'desgranar' ? 'desgranarlo' : 'comprobar cada afirmación'} hace falta una búsqueda en fuentes fiables, y esta sesión no tiene invitación. No se ha gastado nada.` : duro(L.error)}</p>
-      <p class="kick">Lo que sí puedes hacer ya: guardarlo como nota tuya en un proyecto (sin IA; no se comprueba y va en verde), probar con algo que ya está separado o poner tu invitación.</p>
-      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button><button class="acc" type="button" data-accion="invitacion">Poner la invitación</button><a class="acc suave" href="#/">Probar con uno ya separado</a></p>
+      <p class="kick">${sinIA ? 'Lo que sí puedes hacer ya: guardarlo como nota tuya en un proyecto (sin IA; no se comprueba y va en verde), probar con algo que ya está separado o poner tu invitación.' : 'No se ha perdido nada: lo que pegaste sigue aquí. Puedes guardarlo como nota tuya (sin IA, en verde) y comprobarlo más tarde.'}</p>
+      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Probar con uno ya separado</a></p>
       <p class="puerta">¿Era otra cosa? <button class="acc" type="button" data-cambia-puerta="${L.puerta === 'desgranar' ? 'separar' : 'desgranar'}">${L.puerta === 'desgranar' ? 'compruébalo' : 'desgránalo'}</button></p></div>
   </section>`;
 }
@@ -634,7 +671,7 @@ function vistaProyecto(p, seccion) {
   h += `<section class="sala" id="sala" aria-labelledby="t-sala"><div class="sala-cab"><div class="ret"><p class="t" id="t-sala"><b>Paneles</b> · ${esc(p.titulo)}</p>
       <nav aria-label="Paneles">${[['tiempo', 'Tiempo'], ['red', 'Conexiones'], ['causa', 'Causa y efecto'], ['mapa', 'Mapa']].map(([k, n]) => `<a href="#/p/${esc(p.id)}" data-vista="${k}" class="${est.vista === k ? 'on' : ''}" aria-current="${est.vista === k ? 'true' : 'false'}">${n}</a>`).join('')}</nav></div></div>
       <div id="vista"></div>
-      <div class="sala-pie ret"><p>${vs.length} hechos vivos · ${lista(p.relaciones).length} relaciones${ej ? ' · <b>las relaciones del ejemplo son de ejemplo</b>' : ''} · <span class="tuya">${tuyas} ${tuyas === 1 ? 'tuya' : 'tuyas'}, en verde</span> · arrastra de un hecho a otro (o pulsa R sobre uno e Intro sobre otro) para relacionarlos tú.</p></div></section>`;
+      <div class="sala-pie ret"><p>${vs.length} hechos vivos · ${lista(p.relaciones).length} relaciones${ej ? ' · <b>las relaciones del ejemplo son de ejemplo</b>' : ''} · <span class="tuya">${tuyas} ${tuyas === 1 ? 'tuya' : 'tuyas'}, en verde</span> · arrastra de un hecho a otro (o pulsa R sobre uno e Intro sobre otro) para relacionarlos tú.</p>${vs.length > 2 ? `<p class="pide"><button class="acc" type="button" data-accion="propone">Que la IA proponga relaciones</button><span class="gasta">gasta 1 · se pregunta antes</span></p>` : ''}</div></section>`;
   h += obrasHTML(p);
   h += '</div>';
   $('#app').innerHTML = h;
@@ -794,7 +831,7 @@ function vistaObra(p, oid) {
       <label class="sr" for="ed-tit">El titular</label><textarea class="campo-t ed-tit" id="ed-tit" rows="1" placeholder="El titular">${esc(o.titular)}</textarea>
       <label class="sr" for="ed-ent">La entradilla</label><textarea class="campo-t ed-ent" id="ed-ent" rows="2" placeholder="La entradilla: en dos líneas, lo que importa">${esc(o.entradilla)}</textarea>
       <div id="aps"></div>
-      <p class="ed-mas"><button class="acc" type="button" data-ed="apartado">Otro apartado</button><button class="acc suave" type="button" data-ed="borrador">Redactar un borrador con tus hechos</button><span class="gasta">el borrador gasta 1 (unos 0,03 USD) y se pregunta antes</span></p>
+      <p class="ed-mas"><button class="acc" type="button" data-ed="apartado">Otro apartado</button><button class="acc suave" type="button" data-ed="borrador">Redactar un borrador con tus hechos</button><span class="gasta">el borrador gasta 1 de tus ${tusOps()} (unos 0,03 USD) y se pregunta antes</span></p>
       <div class="ed-nosabe"><h3>Lo que no se sabe</h3><p class="kick">lo que queda abierto: va siempre, aparte · una cosa por línea</p><label class="sr" for="ed-nosabe">Lo que no se sabe</label><textarea class="campo-t lect" id="ed-nosabe" rows="2" placeholder="Por ejemplo: qué decidirá el BCE el 17 de diciembre">${esc(lista(o.nosabe).join('\n'))}</textarea></div>
     </div>
     <aside class="ed-der" aria-labelledby="t-rev"><div class="rev" id="rev"></div></aside>
@@ -849,6 +886,42 @@ function pintaPrevia(pid, oid) {
     ${lista(o.nosabe).length ? `<div class="sub12"><div class="nosabe-p"><h3>Lo que no se sabe</h3><ul>${lista(o.nosabe).map(x => `<li>${duro(x)}</li>`).join('')}</ul></div></div>` : ''}
     <div class="sub12"><p class="comprob">${citados.length ? `<b>Fuentes</b> · ${[...new Map(citados.map(id => H(p, id)).filter(Boolean).flatMap(h => lista(h.fuentes)).map(f => [f.url, f])).values()].slice(0, 8).map(fuenteA).join(' · ')}` : 'Sin hechos citados todavía.'}</p></div>`;
   void fsTodas;
+}
+/* el borrador con IA (POST /redacta): solo con los hechos elegidos; la revisión de aquí decide si se publica */
+async function pideBorrador(pid, oid) {
+  const { p, o } = obraDe(pid, oid);
+  if (!lista(o.seleccion).length) return aviso('Elige antes los hechos: el borrador solo usa los que eliges.');
+  if (!C.codigo()) return aviso('Sin IA en esta sesión: no se ha gastado nada. Escríbelo tú con tus hechos; la revisión va igual.', { ms: 9000 });
+  aviso('Redactando con tus hechos… puedes seguir mirando.', { ms: 120000 });
+  const r = await C.redacta(p, { forma: o.forma || (p.modo === 'estudiar' ? 'apuntes' : 'noticia'), seleccion: lista(o.seleccion), obra: oid });
+  if (r.error) return aviso(r.error === 'sin IA' ? 'Sin IA en esta sesión: no se ha gastado nada.' : r.error, { ms: 12000, reintenta: r.reintentar ? () => pideBorrador(pid, oid) : null });
+  const ob = r.obra || lista(r.proyecto && r.proyecto.obras).find(x => x.id === oid);
+  if (!ob || !lista(ob.apartados).length) return aviso('El borrador no ha llegado entero. No se ha cambiado nada.');
+  const pon_ = x => { x.titular = ob.titular || x.titular; x.entradilla = ob.entradilla || x.entradilla; x.apartados = copia(ob.apartados); if (lista(ob.nosabe).length) x.nosabe = copia(ob.nosabe); x.borrador = 'ia'; };
+  if (location.hash === `#/p/${pid}/o/${oid}`) { guardaObra(pid, oid, pon_, true); const t = $('#ed-tit'); if (t) t.value = obraDe(pid, oid).o.titular || ''; const en = $('#ed-ent'); if (en) en.value = obraDe(pid, oid).o.entradilla || ''; }
+  else { const q = copia(P(pid)), x = q.obras.find(z => z.id === oid); if (!x) return; pon_(x); x.comprobacion = Object.assign(C.sinIA.comprueba(q, x), { cuando: new Date().toISOString() }); pon(sello(q)); }
+  const c = obraDe(pid, oid).o.comprobacion;
+  aviso(c && c.ok ? 'Borrador listo y revisado contra tus hechos. Léelo y hazlo tuyo antes de publicar.' : 'Borrador listo, pero no pasa la revisión: los fallos están a la vista y así no se publica.', { ms: 12000 });
+}
+/* que la IA proponga relaciones (POST /relaciones): se suman a las tuyas, nunca las tocan */
+function pideRelaciones(pid) {
+  const p = P(pid); if (!p) return;
+  const s = capa(`<p class="kick"><b>Relaciones</b> · ${esc(p.titulo)}</p><h2 id="capa-t">¿Te propongo relaciones?</h2>
+    <p class="lect">Leo tus ${vivos(p).length} hechos y digo cuáles se explican, se contradicen o llevan a otro, con la fuente que lo dice. Las tuyas no se tocan; las mías van en gris y las puedes quitar.</p>
+    <p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> · unos 0,01 USD con Haiku, sin búsqueda</p>
+    <div class="acciones"><button class="btn" type="button" data-si>Sí, propónmelas</button><button class="acc suave" type="button" data-cierra>Las pongo yo</button></div>`, { centro: true });
+  $('[data-si]', s).addEventListener('click', async () => {
+    cierraCapa();
+    if (!C.codigo()) return aviso('Sin IA en esta sesión: no se ha gastado nada. Relaciónalos tú: arrastra de un hecho a otro.', { ms: 9000 });
+    aviso('Leyendo tus hechos… puedes seguir con lo tuyo.', { ms: 60000 });
+    const r = await C.relaciones(P(pid));
+    if (r.error) return aviso(r.error, { ms: 12000, reintenta: r.reintentar ? () => pideRelaciones(pid) : null });
+    const q = copia(P(pid)); let n = 0;
+    lista(r.proyecto && r.proyecto.relaciones).forEach(x => { if (q.relaciones.some(y => (y.de === x.de && y.a === x.a) || (y.de === x.a && y.a === x.de))) return; if (!H(q, x.de) || !H(q, x.a)) return; q.relaciones.push(Object.assign({}, x, { id: sigId(q.relaciones, 'R') })); n++; });
+    if (n) pon(sello(q));
+    aviso(n ? `${n === 1 ? 'Una relación nueva' : n + ' relaciones nuevas'}, con su porqué. Las tuyas siguen igual.` : 'No he visto relaciones nuevas que se sostengan.', { ms: 9000 });
+    if (n && location.hash === '#/p/' + pid && $('#sala')) pintaSala(P(pid));
+  });
 }
 async function publica(pid, oid) {
   const { p, o } = obraDe(pid, oid);
@@ -960,8 +1033,8 @@ function pideInvitacion(motivo) {
     <p class="lect">${esc(motivo || 'La invitación activa lo que necesita IA: separar o desgranar algo nuevo, investigar y redactar un borrador. Lo grabado y todo lo demás funciona sin ella.')}</p>
     <form id="inv-f" style="margin-top:16px"><label class="kick" for="inv-t">El código que te dieron</label><input id="inv-t" type="password" autocomplete="off" value="">
       <div class="acciones"><button class="btn" type="submit">Guardar</button>${C.codigo() ? '<button class="acc suave" type="button" data-accion="quita-inv">Quitar la invitación</button>' : ''}</div></form>
-    <p class="kick" style="margin-top:18px">Se guarda solo en este navegador. Cinco preguntas a la IA al día; lo que gasta, se dice antes.</p>`, { centro: true });
-  $('#inv-f', s).addEventListener('submit', ev => { ev.preventDefault(); const v = $('#inv-t', s).value.trim(); if (!v) return; try { localStorage.setItem('aa_codigo', v); } catch (e) { /* sin almacenamiento */ } cierraCapa(); pintaBarra($('#miga').textContent); aviso('Invitación guardada en este navegador.', { tuyo: true }); });
+    <p class="kick" style="margin-top:18px">Se guarda solo en este navegador. Con ella, tus proyectos se guardan también en el servidor. Cinco operaciones con IA al día; lo que sale de la caché no cuenta y lo que gasta se dice antes.</p>`, { centro: true });
+  $('#inv-f', s).addEventListener('submit', ev => { ev.preventDefault(); const v = $('#inv-t', s).value.trim(); if (!v) return; try { localStorage.setItem('aa_codigo', v); } catch (e) { /* sin almacenamiento */ } cierraCapa(); pintaBarra($('#miga').textContent); aviso('Invitación guardada en este navegador.', { tuyo: true }); C.yo(); traeDelServidor(); guarda(); });
 }
 
 /* ======================================================================
@@ -1063,8 +1136,8 @@ doc.addEventListener('click', async e => {
     if (d.ed === 'publicar') { if (b.getAttribute('aria-disabled') === 'true') return aviso('Con problemas no se publica. La revisión dice cuáles.'); return publica(pid, oid); }
     if (d.ed === 'copiar') { const { p, o } = obraDe(pid, oid); try { await navigator.clipboard.writeText(textoObra(p, o)); aviso('Texto copiado, con sus fuentes al pie.'); } catch (x) { aviso('No se ha podido copiar desde aquí.'); } return; }
     if (d.ed === 'borrador') {
-      const s = capa(`<p class="kick"><b>Borrador</b></p><h2 id="capa-t">¿Te redacto un borrador?</h2><p class="lect">Solo con los hechos que has elegido y sus voces; después pasa la misma revisión que lo tuyo. Si falla, se te enseña con los fallos a la vista y no se publica.</p><p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus 5 de hoy</b> · unos 0,03 USD</p><div class="acciones"><button class="btn" type="button" data-si>Sí, redáctalo</button><button class="acc suave" type="button" data-cierra>Lo escribo yo</button></div>`, { centro: true });
-      $('[data-si]', s).addEventListener('click', () => { cierraCapa(); aviso(C.codigo() ? 'El borrador con IA llegará con el motor en el servidor. No se ha gastado nada.' : 'Sin IA en esta sesión: no se ha gastado nada. Escríbelo tú con tus hechos; la revisión va igual.', { ms: 9000 }); });
+      const s = capa(`<p class="kick"><b>Borrador</b></p><h2 id="capa-t">¿Te redacto un borrador?</h2><p class="lect">Solo con los hechos que has elegido y sus voces; después pasa la misma revisión que lo tuyo. Si falla, se te enseña con los fallos a la vista y no se publica.</p><p class="gasta" style="margin-top:12px"><b>Gasta 1 de tus ${tusOps()} de hoy</b> · unos 0,03 USD</p><div class="acciones"><button class="btn" type="button" data-si>Sí, redáctalo</button><button class="acc suave" type="button" data-cierra>Lo escribo yo</button></div>`, { centro: true });
+      $('[data-si]', s).addEventListener('click', () => { cierraCapa(); pideBorrador(pid, oid); });
       return;
     }
   }
@@ -1076,6 +1149,8 @@ doc.addEventListener('click', async e => {
   if (acc === 'otra') { est.llega = null; guardaLlega(); ir('#/'); return setTimeout(() => $('#caja-t') && $('#caja-t').focus(), 40); }
   if (acc === 'cartel') { const L = est.llega; const p = L.proyecto, e = lista(p.entradas).find(x => x.id === L.entrada.id) || L.entrada; return cartel(p, e); }
   if (acc === 'como-nota') return guardaComoNota();
+  if (acc === 'propone') return pideRelaciones(pid);
+  if (acc === 'reintenta') { const L = est.llega; if (!L) return; return tira(L.texto, { proyecto: L.destino || '', puerta: L.puertaPedida || '' }); }
   if (acc === 'modo') { const q = copia(P(pid)); q.modo = q.modo === 'estudiar' ? 'informarme' : 'estudiar'; pon(sello(q)); render(); return aviso(q.modo === 'estudiar' ? 'Ahora lo usas para estudiar: tus apuntes, el repaso y «Ponte a prueba».' : 'Ahora lo usas para informarte.', { tuyo: true }); }
   if (acc === 'renombra') {
     const s = capa(`<p class="kick"><b>Renombrar</b></p><h2 id="capa-t">El nombre del proyecto</h2><form id="ren-f"><label class="sr" for="ren-t">Nombre</label><input id="ren-t" type="text" value="${esc(P(pid).titulo)}"><div class="acciones"><button class="btn" type="submit">Guardar</button></div></form>`, { centro: true });
@@ -1094,5 +1169,11 @@ doc.addEventListener('click', e => { if (e.target.closest('#llevar')) llevar(); 
 /* arranque */
 lee();
 render();
+C.alCupo(() => pintaBarra($('#miga').textContent));
+if (C.codigo()) {
+  est.proyectos.forEach(p => modVisto.set(p.id, p.mod || 0));
+  C.yo(); traeDelServidor();
+  doc.addEventListener('visibilitychange', () => { if (doc.visibilityState === 'visible') { C.yo(); traeDelServidor(); } });
+}
 window.__app = { est, get proyectos() { return est.proyectos; }, listo: true };
 })();

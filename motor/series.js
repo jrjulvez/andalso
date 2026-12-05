@@ -1,7 +1,7 @@
 // and also · MOTOR · series: los indicadores oficiales que más llegan por WhatsApp, cada uno con su serie fija (contrato § 2.2)
 // Si el texto habla de uno de ellos, el motor usa esa serie: su definición exacta, su periodo y su organismo, y comprueba la
 // cifra en su página oficial. Así el mismo dato sale igual lo diga quien lo diga (los casos gemelos del banco).
-//   SERIES: [{ id, nombre, sujeto, definicion, organismo, dominios, pagina, lee, sale, periodo, unidad, palabras }]
+//   SERIES: [{ id, nombre, sujeto, sube?, baja? (la frase de la tendencia, si la de siempre no vale), definicion, organismo, dominios, pagina, lee, sale, periodo, unidad, palabras }]
 //   de(texto) → [serie]                 las series de las que habla un texto (sin IA, por sus palabras)
 //   deHecho(hecho) → serie | null        la serie de un hecho: la que dice la IA si es válida y cuadra con el texto; si no, la del texto
 //   instrucciones() → texto              el bloque que reciben separar y desgranar en sus instrucciones
@@ -55,11 +55,12 @@
       organismo: 'Seguridad Social', dominios: ['seg-social.es', 'inclusion.gob.es'], pagina: 'https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8', lee: true,
       sale: 'el segundo o tercer día hábil del mes siguiente', periodo: 'mes', unidad: 'afiliados',
       palabras: /\bafiliad\w*|afiliaci[oó]n\b|cotizantes/i },
-    { id: 'pensiones', nombre: 'Revalorización de las pensiones', sujeto: 'la subida de las pensiones',
+    { id: 'pensiones', nombre: 'Revalorización de las pensiones', sujeto: 'las pensiones', sube: 'Por qué suben más las pensiones', baja: 'Por qué suben menos las pensiones',
       definicion: 'subida anual de las pensiones contributivas: la media del IPC de los doce meses de diciembre a noviembre (Ley 21/2021); las mínimas y no contributivas suben aparte',
       organismo: 'Seguridad Social', dominios: ['seg-social.es', 'inclusion.gob.es', 'boe.es'], pagina: 'https://revista.seg-social.es/', lee: false,
       sale: 'se sabe con el IPC adelantado de noviembre; la aprueba el Gobierno antes de enero y sale en el BOE', periodo: 'año', unidad: '%',
-      palabras: /\bpensi[oó]n(es)?\b.{0,50}(sub|revaloriz|aument|incremen)|(sub|revaloriz|aument|incremen)\w*.{0,50}\bpensi[oó]n(es)?\b/i },
+      palabras: /\bpensi[oó]n(es)?\b.{0,50}(sub|revaloriz|aument|incremen)|(sub|revaloriz|aument|incremen)\w*.{0,50}\bpensi[oó]n(es)?\b/i,
+      no: /m[ií]nimas|no contributivas|ingreso m[ií]nimo|\bIMV\b/i },
     { id: 'smi', nombre: 'Salario mínimo interprofesional', sujeto: 'el salario mínimo',
       definicion: 'salario mínimo interprofesional, en euros al mes en catorce pagas, fijado cada año por real decreto',
       organismo: 'BOE (real decreto del Gobierno)', dominios: ['boe.es', 'trabajo.gob.es', 'mites.gob.es', 'lamoncloa.gob.es'], pagina: 'https://www.boe.es/', lee: false,
