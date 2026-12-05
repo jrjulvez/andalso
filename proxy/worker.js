@@ -6,6 +6,11 @@
 //   ORIGENES           (opcional) webs que pueden usarlo, separadas por comas
 //   CUPO_DIARIO        (opcional) llamadas a la IA por invitación y día (por defecto 60)
 // Almacén KV «PIEZAS»: piezas compartidas, invitaciones, cupos, contadores y memoria de respuestas.
+// El motor (motor/*.js) se ejecuta aquí, en el servidor: wrangler lo empaqueta al publicar (encargo 12, contrato § 3).
+import motorEmpezar from '../motor/empezar.js';
+import motorInvestigar from '../motor/investigar.js';
+import motorRelacionar from '../motor/relacionar.js';
+import motorComponer from '../motor/componer.js';
 const MODELOS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 // Tope de gasto mensual en la API de Anthropic (dólares). Se cambia desde /cfg con el código maestro.
 const PRESUPUESTO_DEF = 0; // 0 = no se gasta nada en la API de pago (solo créditos de AWS)
@@ -38,6 +43,31 @@ const MAX_PIEZA = 60000;
 const DIA = 60 * 60 * 24;
 const VIDA_PIEZA = DIA * 365;
 const VIDA_MEMORIA = DIA * 3;      // una respuesta guardada vale 3 días: las noticias cambian
+// ---- capacidad de Bedrock (encargo 12): reintentos ante 429 y 503, y subpeticiones ----
+// Hasta 3 intentos por llamada, con espera creciente y algo de azar (≈1 s y ≈3 s; si Bedrock manda Retry-After, se respeta hasta 7 s).
+const INTENTOS_BEDROCK = 3, ESPERAS_BEDROCK = [1000, 3000, 7000], ESPERA_MAX = 7000;
+// Plan gratuito de Workers: 50 subpeticiones externas (fetch a Bedrock, Tavily, páginas) por petición. Se deja margen:
+// si una operación llega a 45, ya no reintenta ni busca más y termina con lo que tiene o con un mensaje claro.
+const LIMITE_EXTERNAS = 45;
+// Búsquedas y lecturas se cortan antes, dejando sitio a las llamadas que cierran la respuesta (la última vuelta y una reparación):
+// así, al quedarse sin presupuesto, la IA contesta con lo que tiene en vez de fallar la operación entera (12b).
+const RESERVA_RESPUESTA = 3;
+const SIN_PRESUPUESTO = 'Esta operación ha llegado al límite de consultas externas de una petición. No te ha contado; prueba con algo más corto.';
+const SATURADA = 'La IA está saturada ahora mismo: lo hemos intentado tres veces. No te ha contado; prueba otra vez en un minuto.';
+// ---- el motor en el servidor: operaciones, cupos, caché y salud ----
+const OPS_MOTOR = { '/empezar': 'empezar', '/investigar': 'investigar', '/relaciones': 'relaciones', '/redacta': 'redacta' };
+const TIPOS_OP = Object.values(OPS_MOTOR);
+const MAX_CUERPO_MOTOR = 1000000;  // caracteres: un proyecto grande cabe; más, no (CPU y coste)
+const MAX_LECTURAS_OP = 7;         // o.lee por operación (cada una son 2 subpeticiones): el enlace, la página oficial de 2 series y 4 comprobaciones (12b)
+const MAX_LLAMADAS_OP = 8;         // llamadas a la IA por operación: separar o investigar 1 + consultas fijas 3 + arbitrajes 2 (redacta 2)
+const VIDA_SERIE = 36 * 3600;      // s: la consulta fija de una serie (clave serie:<id>:<día>) vale para todos ese día y algo más
+const VIDA_SERIE_FALLO = 3600;     // s: una consulta fija que no salió bien se guarda 1 h (serie-fallo:<id>:<día>) y no se repite en cada operación
+const MAX_LLAMADAS_CACHE = 2;      // las que puede hacer una operación servida desde la caché (solo arbitrajes de la memoria; no gastan cupo)
+const OPS_A_LA_VEZ = 2;            // operaciones con IA a la vez en todo and also (se cambia en /cfg: ops_a_la_vez)
+const VIDA_CANDADO = 240;          // s: si una operación muere sin soltar su sitio, se libera solo
+const ESPERA_COLA = 20000;         // ms que una operación espera sitio antes de rendirse con un mensaje claro
+const ALERTA_USD_DIA = 1;          // USD/día de Bedrock a partir del cual el parte de salud avisa (90 USD / 360 días ≈ 0,25 al día)
+const VIDA_SALUD = DIA * 40;        // los contadores del parte viven 40 días en el Durable Object; el resumen diario, 400 en KV
 const EVENTOS = ['alta', 'receptor_pregunta', 'abre', 'pieza', 'memoria', 'pregunta', 'compartida', 'enlace_abierto', 'receptor_crea', 'vuelta7', 'llamada', 'error_red', 'error_formato', 'error_ia', 'error_otro', 'bedrock', 'bedrock_fallo', 'tope', 'desmonta', 'desmonta_cache', 'hilo', 'hilo_fallo', 'hilo_visto'];
 const ALFABETO = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const nuevoId = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return Array.from(b, x => ALFABETO[x % ALFABETO.length]).join(''); };
@@ -63,7 +93,7 @@ export class Contador {
       let v = fila && (!fila.exp || fila.exp > ahora) ? fila.v : 0;
       if (o.inc) {
         if (o.max != null && o.inc > 0 && v + o.inc > o.max) { out.push({ k: o.k, v, ok: false }); continue; }
-        v += o.inc; this.sql.exec('INSERT INTO c (k, v, exp) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, exp = excluded.exp', o.k, v, o.ttl ? ahora + o.ttl * 1000 : null);
+        v += o.inc; if (o.min != null && v < o.min) v = o.min; this.sql.exec('INSERT INTO c (k, v, exp) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, exp = excluded.exp', o.k, v, o.ttl ? ahora + o.ttl * 1000 : null);
       }
       out.push({ k: o.k, v, ok: true });
     }
@@ -80,12 +110,20 @@ async function cuenta(ops) {
   const out = []; // respaldo en KV (no atómico)
   for (const o of ops) {
     let v = KVC ? Number(await KVC.get('n:' + o.k)) || 0 : 0;
-    if (o.inc) { if (o.max != null && o.inc > 0 && v + o.inc > o.max) { out.push({ k: o.k, v, ok: false }); continue; } v += o.inc; if (KVC) await KVC.put('n:' + o.k, String(v), o.ttl ? { expirationTtl: Math.max(60, o.ttl) } : {}); }
+    if (o.inc) { if (o.max != null && o.inc > 0 && v + o.inc > o.max) { out.push({ k: o.k, v, ok: false }); continue; } v += o.inc; if (o.min != null && v < o.min) v = o.min; if (KVC) await KVC.put('n:' + o.k, String(v), o.ttl ? { expirationTtl: Math.max(60, o.ttl) } : {}); }
     out.push({ k: o.k, v, ok: true });
   }
   return out;
 }
 const suma = (k, inc, ttl, max) => cuenta([{ k, inc, ttl, max }]).then(r => r[0]);
+// escrituras de KV que se vigilan (el plan gratuito admite 1.000 al día): las de /temas, y cuántas personas las hacen
+function kvTemas(pre) {
+  salud('kv:temas');
+  ESPERA(suma('kvp:' + hoy() + ':' + pre, 1, DIA * 2).then(r => { if (r.v === 1) salud('kv:personas'); }).catch(() => {}));
+}
+// parte de salud: un contador del día (en el Durable Object, sin gastar escrituras de KV); nunca rompe la petición
+const salud = (que, inc = 1) => ESPERA(suma('sd:' + hoy() + ':' + que, inc, VIDA_SALUD).catch(() => {}));
+const dormir = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 const valor = async k => (await cuenta([{ k }]))[0].v;
 
 function prepara(env, ctx) {
@@ -100,6 +138,9 @@ export default {
     const trabajo = generaHilo(env).catch(e => ({ ok: false, motivo: 'error', detalle: String(e && e.message || e).slice(0, 300) }))
       .then(r => env.PIEZAS && env.PIEZAS.put('hilo:ultimo_intento', JSON.stringify({ ...r, cuando: new Date().toISOString(), cron: event && event.cron }), { expirationTtl: DIA * 7 }));
     if (ctx && ctx.waitUntil) ctx.waitUntil(trabajo); else await trabajo;
+    // el parte de salud de ayer queda guardado en KV (una escritura al día)
+    const parte = guardaParte(env).catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(parte); else await parte;
   },
   async fetch(req, env, ctx) {
     prepara(env, ctx);
@@ -227,10 +268,10 @@ async function atender(req, env) {
 
   const desdeExtension = /^chrome-extension:\/\//.test(origen) && ruta.startsWith('/bolsillo');
   // Bucle de evaluación (docs/METODOLOGIA.md §8): una invitación cuyo nombre empieza por «bucle» puede llamar
-  // sin origen web, con «Authorization: Bearer <código>». Solo la IA, /yo y /lee; con su cupo; revocable borrando la invitación.
+  // sin origen web, con «Authorization: Bearer <código>». Solo la IA, /yo, /lee y las rutas del motor; con su cupo; revocable borrando la invitación.
   const bearer = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
   let evaluacion = false;
-  if (!origen && bearer && kv && /^[A-Za-z0-9_-]{6,64}$/.test(bearer) && (ruta === '/' || ruta === '/yo' || ruta === '/lee')) {
+  if (!origen && bearer && kv && /^[A-Za-z0-9_-]{6,64}$/.test(bearer) && (ruta === '/' || ruta === '/yo' || ruta === '/lee' || OPS_MOTOR[ruta])) {
     const v = await kv.get('inv:' + bearer); if (v && /^bucle/i.test(JSON.parse(v).nombre || '')) evaluacion = true;
   }
   if (!permitidos.includes(origen) && !desdeExtension && !evaluacion) return err('origen', 'Origen no permitido.', 403);
@@ -332,7 +373,26 @@ async function atender(req, env) {
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
-    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, sin_cupo: sinCupo || rol === 'maestro', cupo: rol === 'invitado' ? cupo : rol === 'cuenta' && !sinCupo ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas) });
+    // operaciones del día (encargo 12): una separación, un desgranado, una investigación… cuenta una; desde la caché, ninguna
+    const topeOps = rol === 'maestro' ? null : sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
+    return json({ rol, nombre: inv ? inv.nombre : 'tú', email: inv && inv.email || '', usadas, sin_cupo: sinCupo || rol === 'maestro', cupo: rol === 'invitado' ? cupo : rol === 'cuenta' && !sinCupo ? cfg.cupo_cuenta : null, pausa: (rol === 'invitado' && !cfg.invitados) || (rol === 'cuenta' && !cfg.cuentas),
+      operaciones: { usadas, cupo: topeOps, quedan: topeOps == null ? null : Math.max(0, topeOps - usadas), texto: topeOps == null ? 'Sin límite de operaciones.' : `Te quedan ${Math.max(0, topeOps - usadas)} de ${topeOps} operaciones hoy. Lo que sale de la caché no cuenta.` } });
+  }
+
+  // ---- el motor en el servidor (encargo 12): empezar, investigar, relaciones y redacta ----
+  if (req.method === 'POST' && OPS_MOTOR[ruta]) return await operaMotor(req, env, kv, cors, { rol, codigo, sinCupo, claveCupo, cupo, cfg, json, err, tipo: OPS_MOTOR[ruta], evaluacion });
+
+  // ---- el parte de salud: operaciones, errores, gasto, Tavily y caché, por día (solo el maestro) ----
+  if (req.method === 'GET' && ruta === '/salud') {
+    if (rol !== 'maestro') return err('codigo', 'Solo con el código maestro.', 403);
+    const n = Math.max(1, Math.min(14, Number(new URL(req.url).searchParams.get('dias')) || 1));
+    const dias = [];
+    for (let i = 0; i < n; i++) {
+      const d = new Date(Date.now() - i * DIA * 1000).toISOString().slice(0, 10);
+      const guardado = i && kv ? await kv.get('salud:' + d) : null;
+      dias.push(guardado ? JSON.parse(guardado) : await parteDe(d, cfg));
+    }
+    return json({ dias, total_aws: { gastado: await gastoAWS(kv), presupuesto: cfg.presupuesto_aws }, tavily_mes: await estadoTavily(), umbral_usd_dia: cfg.alerta_usd_dia, ops_a_la_vez: cfg.ops_a_la_vez });
   }
 
   // ---- tus temas, sincronizados entre dispositivos por código: una clave por tema; gana el cambio más reciente (mod) ----
@@ -359,6 +419,7 @@ async function atender(req, env) {
         if (modPrevio > mod) { res.push({ id, ok: false, motivo: 'antiguo', mod: modPrevio }); continue; }
         await kv.put(pre + id, txt, { metadata: { mod } });
         res.push({ id, ok: true });
+        kvTemas(pre); // parte de salud: escrituras de /temas por persona y día (para decidir KV o D1)
       }
       return json({ ok: true, res });
     }
@@ -503,7 +564,7 @@ async function atender(req, env) {
     if (req.method === 'POST' && ruta === '/cfg') {
       let b = {}; try { b = await req.json(); } catch (e) {}
       const num = (k, max) => (b[k] !== undefined && Number(b[k]) >= 0 && Number(b[k]) <= max) ? Number(b[k]) : cfg[k];
-      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, cuentas: typeof b.cuentas === 'boolean' ? b.cuentas : cfg.cuentas, hilo: typeof b.hilo === 'boolean' ? b.hilo : cfg.hilo, presupuesto: num('presupuesto', 200), presupuesto_aws: num('presupuesto_aws', 100), cupo_cuenta: num('cupo_cuenta', 500), cupo_cuentas_dia: num('cupo_cuentas_dia', 20000), anon_dia: num('anon_dia', 1000), anon_ip: num('anon_ip', 20) };
+      const c = { invitados: typeof b.invitados === 'boolean' ? b.invitados : cfg.invitados, receptor: typeof b.receptor === 'boolean' ? b.receptor : cfg.receptor, cuentas: typeof b.cuentas === 'boolean' ? b.cuentas : cfg.cuentas, hilo: typeof b.hilo === 'boolean' ? b.hilo : cfg.hilo, presupuesto: num('presupuesto', 200), presupuesto_aws: num('presupuesto_aws', 100), cupo_cuenta: num('cupo_cuenta', 500), cupo_cuentas_dia: num('cupo_cuentas_dia', 20000), anon_dia: num('anon_dia', 1000), anon_ip: num('anon_ip', 20), ops_a_la_vez: num('ops_a_la_vez', 10), alerta_usd_dia: num('alerta_usd_dia', 100) };
       await kv.put('cfg:saldo', JSON.stringify(c));
       // para cuadrar el contador con la consola de AWS: «ajuste_aws» suma (o resta) dólares al gasto acumulado
       if (Number.isFinite(Number(b.ajuste_aws)) && Number(b.ajuste_aws) !== 0) await suma('gastoaws:total', Number(b.ajuste_aws));
@@ -597,7 +658,7 @@ async function config(kv) {
   let c = {};
   try { c = JSON.parse((kv && await kv.get('cfg:saldo')) || '{}'); } catch (e) {}
   const n = (v, d) => (v !== undefined && Number(v) >= 0) ? Number(v) : d;
-  return { invitados: c.invitados === true, receptor: c.receptor === true, cuentas: c.cuentas !== false, hilo: c.hilo !== false, presupuesto: n(c.presupuesto, PRESUPUESTO_DEF), presupuesto_aws: n(c.presupuesto_aws, PRESUPUESTO_AWS), cupo_cuenta: n(c.cupo_cuenta, CUPO_CUENTA), cupo_cuentas_dia: n(c.cupo_cuentas_dia, CUPO_CUENTAS_DIA), anon_dia: n(c.anon_dia, ANON_DIA), anon_ip: n(c.anon_ip, ANON_IP) };
+  return { invitados: c.invitados === true, receptor: c.receptor === true, cuentas: c.cuentas !== false, hilo: c.hilo !== false, presupuesto: n(c.presupuesto, PRESUPUESTO_DEF), presupuesto_aws: n(c.presupuesto_aws, PRESUPUESTO_AWS), cupo_cuenta: n(c.cupo_cuenta, CUPO_CUENTA), cupo_cuentas_dia: n(c.cupo_cuentas_dia, CUPO_CUENTAS_DIA), anon_dia: n(c.anon_dia, ANON_DIA), anon_ip: n(c.anon_ip, ANON_IP), ops_a_la_vez: n(c.ops_a_la_vez, OPS_A_LA_VEZ), alerta_usd_dia: n(c.alerta_usd_dia, ALERTA_USD_DIA) };
 }
 
 function mes() { return new Date().toISOString().slice(0, 7); }
@@ -615,7 +676,7 @@ async function sumarGastoAWS(kv, modelo, uso) {
   if (!uso) return;
   const [pe, ps] = PRECIOS_BEDROCK[modelo] || PRECIOS_BEDROCK[MODELOS[0]];
   const coste = (uso.input_tokens || 0) / 1e6 * pe + (uso.output_tokens || 0) / 1e6 * ps + (uso.cache_read_input_tokens || 0) / 1e6 * pe * .1 + (uso.cache_creation_input_tokens || 0) / 1e6 * pe * 1.25 + (uso.coste_extra_aws || 0);
-  if (coste > 0) await suma('gastoaws:total', coste);
+  if (coste > 0) { await suma('gastoaws:total', coste); salud('usd', coste); }
   return coste;
 }
 // contraseña: PBKDF2-SHA256 con sal propia (100 000 vueltas, el máximo de Workers)
@@ -685,6 +746,7 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
   const cfgIA = kv ? await config(kv) : null;
   const awsAgotado = kv && (await gastoAWS(kv)) >= cfgIA.presupuesto_aws; // también para el maestro: 0 € más allá de los créditos
   const puedeBedrock = claveBedrock(env) && (!quiereBuscar || env.TAVILY_API_KEY) && !awsAgotado;
+  let fallo = null; // el error de Bedrock, para dar un mensaje claro si no hay respaldo
   if (puedeBedrock) {
     try {
       const r = await viaBedrock(cuerpo, env, avisa);
@@ -692,13 +754,14 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
       if (r.usage) { delete r.usage.urls; delete r.usage.coste_extra_aws; }
       return salida(r);
     } catch (e) {
+      fallo = e;
       // lo gastado antes del fallo (vueltas con búsqueda, reparación) también cuenta en los créditos de AWS
       if (e && e.uso) await sumarGastoAWS(kv, cuerpo.model, e.uso);
       ESPERA(sumar(kv, 'e:' + hoy() + (e && e.estado === 422 ? ':error_formato' : ':bedrock_fallo')));
       if (kv) ESPERA(kv.put('bedrock:ultimo_error', String(e && e.message || e).slice(0, 400), { expirationTtl: 86400 * 3 }));
       // solo se pasa al respaldo si el fallo es de capacidad o de disponibilidad (429, 5xx, 403, tiempo); un 400 se repetiría igual
       if (e && e.estado && e.estado < 500 && e.estado !== 429 && e.estado !== 403) return salida({ type: 'error', error: { type: 'api_error', message: e.mensaje || 'La IA no ha podido responder a esto. Prueba a reformular la pregunta.' } }, 502);
-      if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: 'api_error', message: 'La IA no está disponible ahora mismo.' } }, 503);
+      if (!env.ANTHROPIC_API_KEY) return salida({ type: 'error', error: { type: e && e.mensaje ? 'ocupada' : 'api_error', message: (e && e.mensaje) || 'La IA no está disponible ahora mismo.' } }, 503);
     }
   }
   if (awsAgotado) await sumar(kv, 'e:' + hoy() + ':tope');
@@ -708,7 +771,7 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
     const cfg = await config(kv), gastado = await gastoMes(kv);
     if (gastado >= cfg.presupuesto) {
       await sumar(kv, 'e:' + hoy() + ':tope');
-      if (puedeBedrock) return salida({ type: 'error', error: { type: 'ocupada', message: 'La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.' } }, 503);
+      if (puedeBedrock) return salida({ type: 'error', error: { type: 'ocupada', message: (fallo && fallo.mensaje) || 'La IA está muy ocupada ahora mismo. Prueba otra vez en un minuto.' } }, 503);
       return salida({ type: 'error', error: { type: 'pausa', message: awsAgotado ? 'and also ha gastado el presupuesto de pruebas. Vuelve pronto.' : 'and also está en pausa un momento. Vuelve pronto.' } }, 403);
     }
   }
@@ -723,7 +786,37 @@ async function llamarIA(cuerpo, env, kv, cors, rol, avisa) {
   return new Response(texto, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
 }
 
+// Una llamada a Bedrock con reintentos ante la saturación (429, 503 y el 500 «Too many connections»):
+// hasta INTENTOS_BEDROCK intentos, con espera creciente y algo de azar, y sin pasar del límite de subpeticiones externas.
+// Devuelve { estado, texto, intentos, saturada } o { red } si no hubo respuesta. Cada fallo cuenta en el parte de salud.
+async function invocaBedrock(modelo, peticion, env, opc = {}) {
+  const ext = opc.externas || { n: 0 };
+  const escala = Number.isFinite(Number(env.REINTENTO_ESCALA)) && env.REINTENTO_ESCALA !== undefined ? Number(env.REINTENTO_ESCALA) : 1; // solo las pruebas la bajan
+  for (let intento = 1; ; intento++) {
+    if (ext.n + 1 > LIMITE_EXTERNAS) { salud('externas:limite'); return { estado: 503, texto: 'límite de subpeticiones externas', intentos: intento - 1, limite: true }; }
+    ext.n++;
+    let r;
+    try { r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(opc.timeout || 60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) }); }
+    catch (e) { salud('bedrock:tiempo'); return { red: (e && e.name) || 'error', intentos: intento }; }
+    const t = await r.text();
+    if (r.ok) {
+      salud('bedrock:ok');
+      try { const u = JSON.parse(t).usage || {}; salud('tokens', (u.input_tokens || 0) + (u.output_tokens || 0)); } catch (e) {}
+      return { estado: 200, texto: t, intentos: intento };
+    }
+    salud('bedrock:' + r.status);
+    const saturada = r.status === 429 || r.status === 503 || (r.status === 500 && /too many/i.test(t));
+    if (saturada && intento < INTENTOS_BEDROCK && ext.n + 1 > LIMITE_EXTERNAS) salud('externas:limite'); // se queda sin reintento por el presupuesto
+    if (!saturada || intento >= INTENTOS_BEDROCK || ext.n + 1 > LIMITE_EXTERNAS) return { estado: r.status, texto: t, intentos: intento, saturada };
+    const ra = Number(r.headers.get('retry-after'));
+    const espera = Math.min(ESPERA_MAX, ra > 0 ? ra * 1000 : ESPERAS_BEDROCK[intento - 1] * (0.7 + Math.random() * 0.6)) * escala;
+    if (opc.avisa) opc.avisa({ e: 'espera', intento: intento + 1, ms: Math.round(espera) });
+    salud('reintento');
+    await dormir(espera);
+  }
+}
 async function viaBedrock(cuerpo, env, avisa, opc) {
+  opc = Object.assign({}, opc); opc.externas = opc.externas || { n: 0 }; // la cuenta de subpeticiones es de toda la petición
   const kv = env.PIEZAS, cands = await modeloBedrock(cuerpo.model, kv);
   for (let i = 0; i < cands.length; i++) {
     try { const r = await viaBedrockCon(cands[i], cuerpo, env, avisa, opc); if (kv && cands[i] === SONNET5) ESPERA(kv.put('bedrock:modelo_sonnet', SONNET5, { expirationTtl: DIA * 7 })); return r; }
@@ -735,6 +828,7 @@ async function viaBedrock(cuerpo, env, avisa, opc) {
   }
 }
 async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
+  opc.externas = opc.externas || { n: 0 };
   const ws = (cuerpo.tools || []).find(t => /^web_search/.test(t.type || ''));
   const maxBusq = ws ? Math.min(Number(ws.max_uses) || 3, MAX_BUSQUEDAS) : 0;
   const base = { anthropic_version: 'bedrock-2023-05-31', max_tokens: cuerpo.max_tokens || 1000 };
@@ -751,11 +845,11 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
   // cada error lleva lo ya gastado (uso), para que cuente en el gasto de AWS aunque la pregunta falle
   const falla = (msg, estado, mensaje) => { const x = new Error(msg); x.estado = estado; x.uso = uso; if (mensaje) x.mensaje = mensaje; return x; };
   const llama = async peticion => {
-    let r;
-    try { r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) }); }
-    catch (e) { throw falla('Bedrock sin respuesta: ' + (e && e.name), 504); }
-    const t = await r.text();
-    if (!r.ok) throw falla('Bedrock ' + r.status + ': ' + t.slice(0, 300), r.status);
+    const x = await invocaBedrock(modelo, peticion, env, { externas: opc.externas, avisa });
+    if (x.red) throw falla('Bedrock sin respuesta: ' + x.red, 504);
+    if (x.limite) throw falla('límite de subpeticiones externas', 503, SIN_PRESUPUESTO);
+    if (x.estado !== 200) throw falla('Bedrock ' + x.estado + ': ' + x.texto.slice(0, 300), x.estado, x.saturada ? SATURADA : undefined);
+    const t = x.texto;
     let d; try { d = JSON.parse(t); } catch (e) { throw falla('Bedrock: respuesta ilegible', 502); }
     uso.input_tokens += (d.usage && d.usage.input_tokens) || 0; uso.output_tokens += (d.usage && d.usage.output_tokens) || 0;
     (d.content || []).filter(b => b.type === 'text' && b.text).forEach(b => textos.push(b.text));
@@ -778,7 +872,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
       uso.server_tool_use.web_search_requests++;
       const q = String((ll.input && ll.input.consulta) || '').slice(0, 120);
       if (avisa) avisa({ e: 'busca', q });
-      const res = await buscarTavily(ll.input || {}, env.TAVILY_API_KEY, Object.assign({}, opc.busqueda, ws && ws.allowed_domains ? { dominios: ws.allowed_domains } : {}));
+      const res = await buscarTavily(ll.input || {}, env.TAVILY_API_KEY, Object.assign({}, opc.busqueda, { externas: opc.externas }, ws && ws.allowed_domains ? { dominios: ws.allowed_domains } : {}));
       for (const m of res.matchAll(/^URL: (\S+)/gm)) uso.urls.push(m[1]);
       if (avisa) avisa({ e: 'fuentes', de: [...new Set([...res.matchAll(/^URL: https?:\/\/(?:www\.)?([^\/\s]+)/gm)].map(m => m[1]))].slice(0, 6) });
       resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: `<resultados_web consulta="${q.replace(/"/g, "'")}">\n${res}\n</resultados_web>` });
@@ -798,7 +892,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
   const pideJSON = /<json>/.test(JSON.stringify(cuerpo.messages).slice(-6000)) || /JSON/.test(typeof cuerpo.system === 'string' ? cuerpo.system : '');
   if (pideJSON && !jsonSano(texto)) {
     try {
-      const fijo = await reparaJSON(texto, cuerpo, env, uso);
+      const fijo = await reparaJSON(texto, cuerpo, env, uso, opc);
       if (fijo) { texto = fijo; parada = 'end_turn'; }
     } catch (e) {}
     // sigue sin servir: error (la pregunta no cuenta en el cupo, con un límite de reembolsos al día: ver atender)
@@ -831,13 +925,14 @@ function bloqueJSON(txt) {
   return a >= 0 && b > a ? t.slice(a, b + 1) : '';
 }
 function jsonSano(txt) { const b = bloqueJSON(txt); if (!b) return false; try { const o = JSON.parse(b); return !!o && typeof o === 'object'; } catch (e) { return false; } }
-async function reparaJSON(texto, cuerpo, env, uso) {
-  const pedido = typeof cuerpo.messages[0].content === 'string' ? cuerpo.messages[0].content : '';
+async function reparaJSON(texto, cuerpo, env, uso, opc = {}) {
+  const c0 = cuerpo.messages[0].content;
+  const pedido = typeof c0 === 'string' ? c0 : Array.isArray(c0) ? c0.filter(b => b && b.type === 'text').map(b => b.text).join('\n') : '';
   const esquema = (pedido.match(/<json>[\s\S]*?<\/json>/g) || []).pop() || '';
   const prompt = `Este texto debía ser un objeto JSON válido y no lo es (comillas sin escapar, texto suelto, JSON cortado o sin JSON). Rehazlo como JSON válido con este esquema, conservando todo el contenido y las URL tal cual, sin inventar nada. Dentro de las cadenas usa «» en vez de comillas dobles. Si falta algo, déjalo vacío.\nEsquema: ${esquema}\n\nTexto:\n${String(texto).slice(-14000)}\n\nResponde SOLO con <json>{...}</json>.`;
-  const r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(BEDROCK_EQUIV['claude-haiku-5-5'])}/invoke`, { method: 'POST', signal: AbortSignal.timeout(40000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify({ anthropic_version: 'bedrock-2023-05-31', max_tokens: Math.min(cuerpo.max_tokens || 4000, 6000), messages: [{ role: 'user', content: prompt }] }) });
-  if (!r.ok) return null;
-  const d = await r.json();
+  const x = await invocaBedrock(BEDROCK_EQUIV['claude-haiku-5-5'], { anthropic_version: 'bedrock-2023-05-31', max_tokens: Math.min(cuerpo.max_tokens || 4000, 6000), messages: [{ role: 'user', content: prompt }] }, env, { externas: opc.externas, timeout: 40000 });
+  if (x.estado !== 200) return null;
+  const d = JSON.parse(x.texto);
   // el coste de Haiku va aparte y a su precio (antes se sumaba como tokens del modelo pedido)
   const [pe, ps] = PRECIOS_BEDROCK['claude-haiku-5-5'];
   uso.coste_extra_aws = (uso.coste_extra_aws || 0) + ((d.usage && d.usage.input_tokens) || 0) / 1e6 * pe + ((d.usage && d.usage.output_tokens) || 0) / 1e6 * ps;
@@ -877,14 +972,17 @@ async function buscarTavily(entrada, key, opc = {}) {
   const cuerpo = avanzada ? { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'advanced', chunks_per_source: 3, max_results: 8, include_answer: false } : { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'basic', max_results: opc.max || 6, include_answer: false };
   if (periodo) cuerpo.time_range = periodo; else if (noticias) cuerpo.time_range = 'month';
   if (dominios) cuerpo.include_domains = dominios;
+  const ext = opc.externas || { n: 0 };
+  if (ext.n + 1 + RESERVA_RESPUESTA > LIMITE_EXTERNAS) { salud('externas:sin_busqueda'); return 'No quedan búsquedas en esta petición. Responde con lo que tienes y marca como «sin fuente» lo que no puedas comprobar.'; }
   const pedir = async c => {
+    ext.n++;
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
     try { return await fetch('https://api.tavily.com/search', { method: 'POST', signal: ctl.signal, headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify(c) }); } finally { clearTimeout(t); }
   };
   try {
     let r = await pedir(cuerpo), creditos = avanzada ? 2 : 1;
-    if (!r.ok && avanzada) { creditos = 1; r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); } // respaldo barato
-    if (r.ok) ESPERA(suma('tavily:' + mes(), creditos, DIA * 40));
+    if (!r.ok && avanzada && ext.n + 1 + RESERVA_RESPUESTA <= LIMITE_EXTERNAS) { creditos = 1; r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); } // respaldo barato
+    if (r.ok) { ESPERA(suma('tavily:' + mes(), creditos, DIA * 40)); salud('tavily', creditos); }
     ESPERA(suma('tvq:' + hoy(), 1, DIA * 3));
     if (!r.ok) return 'La búsqueda ha fallado (' + r.status + '). Si no puedes comprobar un dato, dilo con «sin fuente».';
     const d = await r.json();
@@ -896,7 +994,7 @@ async function buscarTavily(entrada, key, opc = {}) {
     }
     if (!res.length) return 'Sin resultados para: ' + consulta + (periodo || noticias ? '. Prueba sin limitar el plazo o con tipo general.' : '. Prueba con otras palabras.');
     const txt = res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').replace(/\s+/g, ' ').slice(0, 1400)}`).join('\n\n');
-    if (KVC) ESPERA(KVC.put(kc, txt, { expirationTtl: noticias || periodo === 'day' ? CACHE_TAVILY_NOTICIAS : CACHE_TAVILY_GENERAL }).catch(() => {}));
+    if (KVC) { salud('kv:cache'); ESPERA(KVC.put(kc, txt, { expirationTtl: noticias || periodo === 'day' ? CACHE_TAVILY_NOTICIAS : CACHE_TAVILY_GENERAL }).catch(() => {})); }
     return txt;
   } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
@@ -1150,7 +1248,9 @@ async function desmonta(req, env, kv, cors, c) {
   } else if (rol !== 'maestro') {
     const tope = sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
     if (!(await suma(claveCupo, 1, DIA * 2, tope)).ok) return err('cupo', `Has hecho tus ${tope} preguntas de hoy. Mañana sigues; mientras, puedes seguir componiendo.`, 429);
-    reembolso = async () => { if ((await suma('qf:' + hoy() + ':' + claveCupo, 1, DIA * 2, MAX_REEMBOLSOS)).ok) await suma(claveCupo, -1, DIA * 2); };
+    // las cuentas también cuentan en el tope global del día, igual que sus preguntas (auditoría 05-12, acción 8.1 #2)
+    if (rol === 'cuenta' && !sinCupo && !(await suma('qc:' + hoy(), 1, DIA * 2, cfg.cupo_cuentas_dia)).ok) { await suma(claveCupo, -1, DIA * 2); return err('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429); }
+    reembolso = async () => { if ((await suma('qf:' + hoy() + ':' + claveCupo, 1, DIA * 2, MAX_REEMBOLSOS)).ok) { await suma(claveCupo, -1, DIA * 2); if (rol === 'cuenta' && !sinCupo) await suma('qc:' + hoy(), -1, DIA * 2); } };
   }
   ESPERA(sumar(kv, 'e:' + hoy() + ':desmonta'));
   const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
@@ -1193,4 +1293,293 @@ Busca en la web (fuentes oficiales y medios de distinta línea) para contrastar 
     await linea({ fin, status: st }); await w.close().catch(() => {});
   })());
   return new Response(readable, { status: 200, headers: { ...cors, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-cache, no-transform' } });
+}
+
+// =====================================================================
+//  El motor en el servidor: POST /empezar, /investigar, /relaciones y /redacta (encargo 12; contrato § 3)
+//  El navegador manda solo la entrada (y su proyecto); las instrucciones, los dominios fiables y los topes son del servidor.
+//  Una operación es UNA unidad de cupo aunque por dentro haga varias llamadas; si sale de la caché (o el proyecto ya lo
+//  sabía), no gasta cupo. El cupo, el candado de la cuenta y el sitio en la cola se cogen en la primera llamada a la IA.
+// =====================================================================
+const listaDe = x => (Array.isArray(x) ? x : []);
+const textoDe_ = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+const idOK = v => typeof v === 'string' && /^[A-Za-z0-9_.:-]{1,40}$/.test(v);
+const TOPES_PROYECTO = { entradas: 300, hechos: 600, voces: 600, paja: 600, relaciones: 2000, hilos: 300, piezas: 400, notas: 600, obras: 40 };
+const MAX_TEXTO_COMIENZO = 12000, MAX_IMAGEN = 1000000;
+function proyectoDe(p, obligatorio) {
+  if (p == null) return obligatorio ? { error: 'Falta el proyecto.' } : { proyecto: null };
+  if (typeof p !== 'object' || Array.isArray(p)) return { error: 'Eso no es un proyecto.' };
+  for (const k in TOPES_PROYECTO) if (p[k] != null && (!Array.isArray(p[k]) || p[k].length > TOPES_PROYECTO[k])) return { error: 'El proyecto es demasiado grande o no tiene la forma de un proyecto.' };
+  return { proyecto: p.nucleo === 2 ? p : motorEmpezar.aNucleo2(p) }; // los temas viejos (Mesa, escenarios, núcleo 1) se convierten
+}
+const listaIds = (l, n) => listaDe(l).filter(idOK).slice(0, n);
+// Valida la entrada de cada operación y devuelve { ejecuta(o), unidades } o { error }. Nada de cuerpos libres:
+// lo que no está aquí (system, messages, tools, model…) se ignora.
+function preparaOp(tipo, b) {
+  const aFondo = b.a_fondo === true; // «Míralo a fondo»: Sonnet, y cuenta por dos
+  const modelo = aFondo ? 'claude-sonnet-5-5' : undefined, unidades = aFondo ? 2 : 1;
+  if (tipo === 'empezar') {
+    const c = b.comienzo && typeof b.comienzo === 'object' && !Array.isArray(b.comienzo) ? b.comienzo : null;
+    if (!c) return { error: 'Falta el comienzo: un texto, un enlace o una captura.' };
+    const comienzo = {};
+    if (c.texto != null) { if (typeof c.texto !== 'string' || c.texto.length > MAX_TEXTO_COMIENZO) return { error: `El texto es demasiado largo (como mucho ${MAX_TEXTO_COMIENZO} caracteres).` }; if (c.texto.trim()) comienzo.texto = c.texto.trim(); }
+    if (c.url) { const u = urlPublica(String(c.url).trim().slice(0, 1000)); if (!u) return { error: 'Ese enlace no se puede leer.' }; comienzo.url = u; }
+    if (c.imagen) {
+      const im = c.imagen;
+      if (!im || !/^image\/(png|jpeg|webp|gif)$/.test(im.tipo) || typeof im.datos !== 'string' || im.datos.length > MAX_IMAGEN || !/^[A-Za-z0-9+/=]+$/.test(im.datos)) return { error: 'La captura no es válida (png, jpg, webp o gif, de menos de 700 KB).' };
+      comienzo.imagen = { tipo: im.tipo, datos: im.datos };
+    }
+    if (c.de) comienzo.de = textoDe_(c.de, 40);
+    if (!comienzo.texto && !comienzo.url && !comienzo.imagen) return { error: 'Falta el comienzo: un texto, un enlace o una captura.' };
+    const puerta = ['separar', 'desgranar'].includes(b.puerta) ? b.puerta : undefined;
+    const modo = ['informarme', 'estudiar'].includes(b.modo) ? b.modo : undefined;
+    const otros = listaDe(b.otros).filter(x => x && idOK(x.id)).slice(0, 50).map(x => ({ id: x.id, titulo: textoDe_(x.titulo, 120), huellas: listaDe(x.huellas).filter(h => typeof h === 'string' && h.length <= 200).slice(0, 600) }));
+    const pr = proyectoDe(b.proyecto, false); if (pr.error) return pr;
+    // las lecturas que deja al motor (consultas fijas y comprobaciones): las de la operación menos la del enlace, si lo hay (12b)
+    const lecturas = MAX_LECTURAS_OP - (comienzo.url && !comienzo.imagen ? 1 : 0);
+    return { unidades, modelo, lecturas, ejecuta: o => motorEmpezar.empezar(pr.proyecto, comienzo, Object.assign(o, { puerta, modo, otros, modelo })) };
+  }
+  const pr = proyectoDe(b.proyecto, true); if (pr.error) return pr;
+  const pd = b.pedido && typeof b.pedido === 'object' && !Array.isArray(b.pedido) ? b.pedido : {};
+  if (tipo === 'investigar') {
+    let pedido = null;
+    if (idOK(pd.hilo)) pedido = { hilo: pd.hilo };
+    else if (idOK(pd.hecho)) pedido = { hecho: pd.hecho };
+    else if (idOK(pd.vence)) pedido = { vence: pd.vence };
+    else if (typeof pd.pregunta === 'string' && pd.pregunta.trim().length >= 3) { if (pd.pregunta.length > 400) return { error: 'La pregunta es demasiado larga (como mucho 400 caracteres).' }; pedido = { pregunta: pd.pregunta.trim() }; }
+    else if (pd.hueco && typeof pd.hueco === 'object') {
+      const h = pd.hueco, a = { tipo: textoDe_(h.tipo, 20) };
+      ['id', 'de', 'a', 'desde', 'hasta'].forEach(k => { if (typeof h[k] === 'string') a[k] = h[k].slice(0, 40); });
+      if (Number.isFinite(Number(h.dias))) a.dias = Number(h.dias);
+      if (typeof h.pregunta === 'string') a.pregunta = h.pregunta.slice(0, 400);
+      if (Array.isArray(h.ids)) a.ids = listaIds(h.ids, 11);
+      if (!a.tipo) return { error: 'Ese hueco no tiene tipo.' };
+      pedido = { hueco: a };
+    }
+    if (!pedido) return { error: 'Falta qué investigar: un hilo, un hecho, un hueco o una pregunta.' };
+    return { unidades, modelo, lecturas: MAX_LECTURAS_OP, ejecuta: o => motorInvestigar.investigar(pr.proyecto, pedido, Object.assign(o, { modelo })) };
+  }
+  if (tipo === 'relaciones') return { unidades, modelo, ejecuta: o => motorRelacionar.propone(pr.proyecto, Object.assign(o, { modelo })) };
+  if (tipo === 'redacta') {
+    const pedido = { forma: textoDe_(pd.forma, 20), seleccion: listaIds(pd.seleccion, 60), orden: listaIds(pd.orden, 60) };
+    if (idOK(pd.obra)) pedido.obra = pd.obra;
+    return { unidades, modelo, ejecuta: o => motorComponer.redacta(pr.proyecto, pedido, Object.assign(o, { modelo })) };
+  }
+  return { error: 'Operación desconocida.' };
+}
+// Cuánto vale lo separado en la caché (segundos). Una separación compara un texto fijo con las fuentes de hoy: vale 3 días
+// (lo mismo que la memoria de respuestas: las noticias cambian). Un desgranado o una investigación dependen de «lo último»:
+// 1 día. Lo que cambia (plantillas, horarios, precios): 6 horas. Lo que vence (el BCE el 17): hasta ese día. Nada útil: 1 hora.
+function vidaCache(tipo, clave, v) {
+  const H = 3600;
+  const hechos = tipo === 'investigar' ? listaDe(v && v.hechos) : listaDe(v && v.grano);
+  if (!v || (!hechos.length && !listaDe(v.afirmaciones).length)) return H;
+  let ttl = tipo === 'investigar' || /\|desgranar/.test(clave) || (v && v.puerta === 'desgranar') ? 24 * H : 72 * H;
+  if (hechos.some(h => h && h.cambia)) ttl = Math.min(ttl, 6 * H);
+  const ahora = Date.now();
+  hechos.concat(v.also && typeof v.also === 'object' ? [v.also] : []).forEach(h => { const t = Date.parse(h && h.vence); if (t) ttl = Math.min(ttl, Math.max(H, Math.round((t - ahora) / 1000))); });
+  return Math.max(60, ttl);
+}
+async function operaMotor(req, env, kv, cors, c) {
+  const { rol, codigo, sinCupo, claveCupo, cupo, cfg, json, err, tipo, evaluacion } = c;
+  if (!kv) return err('sin_almacen', 'Falta el almacén.', 501);
+  if (rol === 'invitado' && !cfg.invitados && !evaluacion) return err('pausa', 'and also está en pausa para invitaciones.', 403);
+  if (rol === 'cuenta' && !cfg.cuentas) return err('pausa', 'and also está en pausa un momento. Vuelve pronto.', 403);
+  if (!claveBedrock(env)) return err('config', 'La IA no está configurada en el intermediario.', 500);
+  if ((await gastoAWS(kv)) >= cfg.presupuesto_aws) { salud('err:pausa'); return err('pausa', 'and also ha gastado el presupuesto de pruebas. Vuelve pronto.', 403); }
+  const txt = await req.text();
+  if (txt.length > MAX_CUERPO_MOTOR) { salud('err:entrada'); return err('grande', 'El proyecto es demasiado grande para mandarlo entero.', 413); }
+  let b; try { b = JSON.parse(txt); } catch (e) { b = null; }
+  if (!b || typeof b !== 'object' || Array.isArray(b)) { salud('err:entrada'); return err('peticion', 'Petición no válida.', 400); }
+  const op = preparaOp(tipo, b);
+  if (op.error) { salud('err:entrada'); return err('peticion', op.error, 400); }
+  const unidades = rol === 'maestro' ? 0 : op.unidades;
+  const tope = sinCupo ? TECHO_SIN_CUPO : rol === 'cuenta' ? cfg.cupo_cuenta : cupo;
+  const hc = (await huella('op:' + codigo)).slice(0, 24);
+  const ctx = { externas: { n: 0 }, llamadas: 0, usd: 0, lecturas: 0, deCache: false, cobrando: null, cupo: false, global: false, candado: '', sitio: '', avisa: null };
+  const freno = (motivo, mensaje, status) => Object.assign(new Error(mensaje), { freno: motivo, mensaje, status });
+  // ---- cobrar: cupo de la cuenta, tope global del día, una operación a la vez por cuenta y un sitio en la cola ----
+  const cobra = async () => {
+    if (unidades) {
+      if (!(await suma(claveCupo, unidades, DIA * 2, tope)).ok) throw freno('cupo', rol === 'cuenta' ? `Has hecho tus ${tope} operaciones de hoy. Mañana sigues; mientras, puedes seguir componiendo con lo que ya tienes.` : 'Has llegado al límite de hoy de tu invitación.', 429);
+      ctx.cupo = true;
+      if (rol === 'cuenta' && !sinCupo) {
+        if (!(await suma('qc:' + hoy(), unidades, DIA * 2, cfg.cupo_cuentas_dia)).ok) throw freno('cupo', 'Hoy hay mucha gente usando and also y hemos llegado al límite del día. Mañana sigues.', 429);
+        ctx.global = true;
+      }
+    }
+    if (rol !== 'maestro') {
+      if (!(await suma('opv:' + hc, 1, VIDA_CANDADO, 1)).ok) throw freno('ocupado', 'Ya tienes otra operación en marcha. Cuando termine, sigue con esta: esta no te ha contado.', 409);
+      ctx.candado = 'opv:' + hc;
+    }
+    const n = Math.max(1, Math.min(10, Number(cfg.ops_a_la_vez) || OPS_A_LA_VEZ));
+    const escala = env.REINTENTO_ESCALA !== undefined && Number.isFinite(Number(env.REINTENTO_ESCALA)) ? Number(env.REINTENTO_ESCALA) : 1;
+    const hasta = Date.now() + ESPERA_COLA * escala;
+    for (let vuelta = 0; ; vuelta++) {
+      for (let i = 0; i < n && !ctx.sitio; i++) if ((await suma('opg:' + i, 1, VIDA_CANDADO, 1)).ok) ctx.sitio = 'opg:' + i;
+      if (ctx.sitio) return;
+      if (Date.now() >= hasta) throw freno('cola', 'Hay mucha gente usando and also ahora mismo. No te ha contado: prueba otra vez en un minuto.', 503);
+      if (ctx.avisa && !vuelta) ctx.avisa({ e: 'cola' });
+      await dormir((2000 + Math.random() * 1000) * escala);
+    }
+  };
+  // devolver el cupo: siempre si no se llegó a gastar; con el límite de MAX_REEMBOLSOS al día si la IA falló (contra el abuso)
+  const devuelve = async conLimite => {
+    if (!ctx.cupo) return;
+    if (conLimite && !(await suma('qf:' + hoy() + ':' + codigo, 1, DIA * 2, MAX_REEMBOLSOS)).ok) return;
+    const ops = [{ k: claveCupo, inc: -unidades, ttl: DIA * 2, min: 0 }];
+    if (ctx.global) ops.push({ k: 'qc:' + hoy(), inc: -unidades, ttl: DIA * 2, min: 0 });
+    await cuenta(ops); ctx.cupo = ctx.global = false;
+  };
+  const suelta = async () => {
+    const ops = [];
+    if (ctx.candado) ops.push({ k: ctx.candado, inc: -1, ttl: VIDA_CANDADO, min: 0 });
+    if (ctx.sitio) ops.push({ k: ctx.sitio, inc: -1, ttl: VIDA_CANDADO, min: 0 });
+    ctx.candado = ctx.sitio = '';
+    if (ops.length) await cuenta(ops).catch(() => {});
+  };
+  // ---- o.llama: Bedrock (con reintentos), Tavily en dominios fiables y el contador de gasto, con los topes del servidor ----
+  const maxBusq = rol === 'maestro' ? MAX_BUSQUEDAS : MAX_BUSQUEDAS_CUENTA;
+  const llama = async cuerpo => {
+    const gratis = ctx.deCache && !ctx.cobrando; // servida desde la caché: solo los arbitrajes de la memoria, sin cupo
+    if (++ctx.llamadas > (gratis ? MAX_LLAMADAS_CACHE : MAX_LLAMADAS_OP)) throw freno('limite', 'Esta operación ha pedido demasiadas llamadas a la IA.', 500);
+    if (!gratis) { ctx.cobrando = ctx.cobrando || cobra(); await ctx.cobrando; }
+    cuerpo = cuerpo || {};
+    const cu = { model: MODELOS.includes(cuerpo.model) ? cuerpo.model : 'claude-haiku-5-5', max_tokens: Math.min(Number(cuerpo.max_tokens) || 1500, 6000), messages: listaDe(cuerpo.messages) };
+    if (cuerpo.system) cu.system = cuerpo.system;
+    if (cuerpo.temperature != null) cu.temperature = cuerpo.temperature;
+    const ws = listaDe(cuerpo.tools).find(t => t && typeof t.type === 'string' && t.type.startsWith('web_search'));
+    if (ws) {
+      if (!env.TAVILY_API_KEY) throw freno('config', 'Falta la clave de búsqueda en el intermediario.', 500);
+      const dom = listaDe(ws.allowed_domains).map(x => String(x).toLowerCase().trim()).filter(x => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(x) && x.length <= 80);
+      cu.tools = [Object.assign({ type: 'web_search_20250305', name: 'web_search', max_uses: Math.min(Number(ws.max_uses) || 2, maxBusq) }, dom.length ? { allowed_domains: [...new Set(dom)].slice(0, 150) } : {})];
+    }
+    let r;
+    try { r = await viaBedrock(cu, env, ctx.avisa, { externas: ctx.externas }); }
+    catch (e) { if (e && e.uso) ctx.usd += (await sumarGastoAWS(kv, cu.model, e.uso)) || 0; throw e; }
+    ctx.usd += (await sumarGastoAWS(kv, cu.model, r.usage)) || 0;
+    if (r.usage) { delete r.usage.urls; delete r.usage.coste_extra_aws; }
+    r.modelo_bedrock = r.model; r.model = cu.model; // el motor calcula su coste con sus nombres de modelo
+    return r;
+  };
+  // ---- o.lee: la misma lectura que /lee, para que el motor compruebe las cifras en sus fuentes (contrato § 2.2) ----
+  const lee = async url => {
+    if (ctx.lecturas >= MAX_LECTURAS_OP || ctx.externas.n + 2 + RESERVA_RESPUESTA > LIMITE_EXTERNAS) { salud('externas:sin_lectura'); return null; }
+    ctx.lecturas++;
+    const u = urlPublica(String(url || '').trim().slice(0, 1000)); if (!u) return null;
+    ctx.externas.n += 2; // metaDe y la página
+    const p = await leePagina(u);
+    return { url: u, titulo: p.titulo || '', sitio: p.sitio || '', desc: p.desc || '', texto: p.texto || '' };
+  };
+  // ---- la caché por huella: la misma entrada separada una vez vale para todos ----
+  const prefijo = tipo === 'investigar' ? 'ivg:' : 'sep:';
+  const claveCache = async k => prefijo + (await huella(prefijo + k + '|' + (op.modelo || 'defecto'))).slice(0, 40);
+  // Las consultas fijas de las series (motor/fijas.js, 11c) van aparte: la clave serie:<id>:<día> se guarda tal cual, sin prefijo
+  // ni modelo, para que la compartan empezar, investigar, Haiku y Sonnet (la neutralidad de los gemelos): 36 h si salió bien;
+  // si no, 1 h aparte (serie-fallo:…), para no repetir la consulta en cada operación. Un acierto ahí no hace «de caché»
+  // la operación: el resto sí ha costado (12b).
+  const esSerie = k => typeof k === 'string' && /^serie:[a-z0-9-]{1,60}:[0-9A-Za-z:-]{4,40}$/.test(k);
+  const cache = {
+    get: async k => {
+      try {
+        if (esSerie(k)) {
+          const v = await kv.get(k); if (v) { salud('serie:acierto'); return JSON.parse(v); }
+          // falló hace menos de 1 h: no se vuelve a consultar; el motor sigue sin esa cifra, que queda «por comprobar»
+          const f = await kv.get('serie-fallo:' + k.slice(6)); if (f) { salud('serie:fallo_evitado'); return JSON.parse(f); }
+          salud('serie:fallo'); return null;
+        }
+        const v = await kv.get(await claveCache(k)); if (v) { ctx.deCache = true; return JSON.parse(v); }
+      } catch (e) {}
+      return null;
+    },
+    put: async (k, v) => {
+      try {
+        if (esSerie(k)) {
+          if (!v || typeof v !== 'object') return;
+          salud('kv:cache');
+          if (v.ok === true) { salud('serie:guardada'); await kv.put(k, JSON.stringify(v), { expirationTtl: VIDA_SERIE }); }
+          else { salud('serie:fallo_guardado'); await kv.put('serie-fallo:' + k.slice(6), JSON.stringify(Object.assign({}, v, { ok: false })), { expirationTtl: VIDA_SERIE_FALLO }); }
+          return;
+        }
+        salud('kv:cache'); await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) });
+      } catch (e) {}
+    }
+  };
+  const corre = async () => {
+    const t0 = Date.now();
+    let st = 200, fin;
+    try {
+      const r = await op.ejecuta({ llama, lee, cache, hoy: hoy(), maxLecturas: op.lecturas });
+      if (!r || r.error) { st = 422; fin = { error: { type: 'motor', message: (r && r.error) || 'El motor no ha devuelto nada.' } }; salud('err:motor'); await devuelve(true); }
+      else { fin = r; salud((ctx.cobrando ? 'op:' : 'cache:') + tipo); }
+    } catch (e) {
+      if (e && e.freno) { st = e.status; fin = { error: { type: e.freno, message: e.mensaje } }; salud('err:' + e.freno); await devuelve(false); }
+      else if (e && e.estado) {
+        const sat = e.mensaje === SATURADA;
+        st = e.estado === 422 ? 502 : sat || e.estado === 429 || e.estado >= 500 ? 503 : 502;
+        fin = { error: { type: e.estado === 422 ? 'formato' : sat ? 'ocupada' : 'ia', message: e.mensaje || 'La IA no ha podido hacer esto. No te ha contado: prueba otra vez.' } };
+        salud(e.estado === 422 ? 'err:formato' : sat ? 'err:saturada' : 'err:ia'); await devuelve(true);
+      } else { st = 500; fin = { error: { type: 'motor', message: 'El motor ha fallado: ' + String(e && e.message || e).slice(0, 200) } }; salud('err:motor'); await devuelve(true); }
+    } finally { await suelta(); }
+    if (st === 200) {
+      const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
+      fin = Object.assign({}, fin, { servidor: { op: tipo, cache: !ctx.cobrando, llamadas: ctx.llamadas, externas: ctx.externas.n, lecturas: ctx.lecturas, usd: Math.round(ctx.usd * 1e4) / 1e4, segundos: Math.round((Date.now() - t0) / 100) / 10, cupo: rol === 'maestro' ? null : { usadas, cupo: tope, quedan: Math.max(0, tope - usadas) } } });
+    }
+    return { st, fin };
+  };
+  // con «x-andalso-progreso: 1» va por líneas (NDJSON), como la ruta de la IA: lo que va haciendo y, al final, { fin, status }
+  if (req.headers.get('x-andalso-progreso') === '1') {
+    const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+    const linea = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
+    ctx.avisa = linea;
+    ESPERA((async () => { linea({ e: 'empieza', op: tipo }); const { st, fin } = await corre(); await linea({ fin, status: st }); await w.close().catch(() => {}); })());
+    return new Response(readable, { status: 200, headers: { ...cors, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-cache, no-transform' } });
+  }
+  const { st, fin } = await corre();
+  return json(fin, st);
+}
+
+// ---------- el parte de salud: lo de un día, contado en el Durable Object; el resumen de ayer se guarda en KV ----------
+const ERRORES_SALUD = ['cupo', 'ocupado', 'cola', 'saturada', 'formato', 'ia', 'entrada', 'motor', 'pausa', 'limite', 'config'];
+const CODIGOS_BEDROCK = ['ok', '400', '403', '404', '408', '424', '429', '500', '502', '503', '504', 'tiempo'];
+async function parteDe(dia, cfg) {
+  const ks = [];
+  TIPOS_OP.forEach(t => ks.push('op:' + t, 'cache:' + t));
+  ERRORES_SALUD.forEach(x => ks.push('err:' + x));
+  CODIGOS_BEDROCK.forEach(x => ks.push('bedrock:' + x));
+  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache', 'serie:acierto', 'serie:fallo', 'serie:guardada', 'serie:fallo_guardado', 'serie:fallo_evitado', 'externas:limite', 'externas:sin_busqueda', 'externas:sin_lectura');
+  const extra = ['tvc:' + dia, 'e:' + dia + ':llamada', 'e:' + dia + ':desmonta', 'e:' + dia + ':desmonta_cache'];
+  const vals = await cuenta(ks.map(k => ({ k: 'sd:' + dia + ':' + k })).concat(extra.map(k => ({ k }))));
+  const v = {}; ks.forEach((k, i) => { v[k] = vals[i].v; });
+  const [tvc, preguntas, desm, desmC] = vals.slice(ks.length).map(x => x.v);
+  const operaciones = {}; let conIA = 0, deCache = 0;
+  TIPOS_OP.forEach(t => { operaciones[t] = { con_ia: v['op:' + t], de_cache: v['cache:' + t] }; conIA += v['op:' + t]; deCache += v['cache:' + t]; });
+  const errores = {}; ERRORES_SALUD.forEach(x => { if (v['err:' + x]) errores[x] = v['err:' + x]; });
+  const fallos = {}; let nFallos = 0; CODIGOS_BEDROCK.slice(1).forEach(x => { if (v['bedrock:' + x]) { fallos[x] = v['bedrock:' + x]; nFallos += v['bedrock:' + x]; } });
+  const usd = Math.round(v.usd * 1e4) / 1e4, umbral = cfg ? cfg.alerta_usd_dia : ALERTA_USD_DIA;
+  const alerta = [];
+  if (usd > umbral) alerta.push(`El gasto de Bedrock del día (${usd} USD) pasa del umbral de ${umbral} USD.`);
+  if (nFallos >= 5 && nFallos > v['bedrock:ok'] * 0.2) alerta.push(`Fallan muchas llamadas a Bedrock (${nFallos} fallos frente a ${v['bedrock:ok']} buenas): mira la cuota de la cuenta (docs/presentacion/12-INTERMEDIARIO.md).`);
+  const kvDia = v['kv:temas'] + v['kv:cache'];
+  if (kvDia > 600) alerta.push(`Hoy van ${kvDia} escrituras en KV (el plan gratuito admite 1.000): es hora de pasar los proyectos a D1 (docs/presentacion/12-INTERMEDIARIO.md).`);
+  if (v['externas:limite']) alerta.push(`Operaciones que se quedaron sin subpeticiones externas para llamar a la IA: ${v['externas:limite']}. Revisa los topes por operación (docs/presentacion/12-INTERMEDIARIO.md, 12b).`);
+  if (errores.cola) alerta.push(`Operaciones que no encontraron sitio en la cola: ${errores.cola}. Hay más gente que capacidad.`);
+  return {
+    dia, operaciones, cache: { aciertos: deCache, con_ia: conIA, porcentaje: conIA + deCache ? Math.round(100 * deCache / (conIA + deCache)) : 0 },
+    // las consultas fijas de las series (12b), aparte de la caché de las operaciones: un acierto aquí no hace «de caché» la operación
+    series: { aciertos: v['serie:acierto'], fallos: v['serie:fallo'], guardadas: v['serie:guardada'], fallidas: { guardadas: v['serie:fallo_guardado'], consultas_evitadas: v['serie:fallo_evitado'] }, porcentaje: v['serie:acierto'] + v['serie:fallo'] ? Math.round(100 * v['serie:acierto'] / (v['serie:acierto'] + v['serie:fallo'])) : 0 },
+    // veces que una operación llegó al tope de subpeticiones externas: sin búsqueda, sin lectura o, la peor, sin poder llamar a la IA
+    presupuesto: { sin_busqueda: v['externas:sin_busqueda'], sin_lectura: v['externas:sin_lectura'], sin_ia: v['externas:limite'] },
+    errores, bedrock: { llamadas_ok: v['bedrock:ok'], fallos, reintentos: v.reintento, tokens: v.tokens, usd },
+    tavily: { creditos: v.tavily, busquedas_de_cache: tvc },
+    kv: { escrituras_temas: v['kv:temas'], personas_que_guardan: v['kv:personas'], por_persona: v['kv:personas'] ? Math.round(v['kv:temas'] / v['kv:personas']) : 0, escrituras_cache: v['kv:cache'], nota: 'Plan gratuito: 1.000 escrituras al día en todo KV.' }, otras: { preguntas_mesa: preguntas, desmontajes: desm, desmontajes_de_cache: desmC },
+    alerta: alerta.length ? alerta : null
+  };
+}
+// el cron guarda el parte de ayer en KV (una escritura al día) para que quede aunque caduquen los contadores
+async function guardaParte(env) {
+  const kv = env.PIEZAS; if (!kv) return;
+  const ayer = new Date(Date.now() - DIA * 1000).toISOString().slice(0, 10);
+  if (await kv.get('salud:' + ayer)) return;
+  await kv.put('salud:' + ayer, JSON.stringify(await parteDe(ayer, await config(kv))), { expirationTtl: DIA * 400 });
 }

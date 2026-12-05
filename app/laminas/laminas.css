@@ -1,0 +1,295 @@
+/* and also · láminas (lo que construyes: tu once, tu plan, tu mapa) · encargo 10, docs/presentacion/10-LAMINAS.md
+   La misma sala que los paneles (04-ASPECTO § 5 y § 6.6): pliego oscuro, fondo a línea, un solo verde para lo tuyo.
+   Los estados van por forma y por texto, como las marcas del corrector: tachado (no cuadra), subrayado (aviso),
+   gris y punteado (sin comprobar), verde con su raya (tuyo). Todo cuelga de .al: no toca la página que lo acoge. */
+@font-face{font-family:'Gloock';src:url(../../fonts/gloock.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Newsreader';src:url(../../fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(../../fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:'Spline Sans Mono';src:url(../../fonts/spline-sans-mono.woff2) format('woff2');font-weight:300 700;font-display:block}
+
+.al{
+  --sala:#161512;--sala-2:#1F1D19;--sala-tinta:#EEE9DF;--sala-gris:#A39C90;--sala-filete:#36322C;--verde-claro:#7FB89A;
+  --linea:#5E574D;--tenue:#2A2722;
+  --tit:'Gloock',Georgia,serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,Menlo,monospace;--ui:'Instrument Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --lado:clamp(16px,3.6vw,52px);
+  container-type:inline-size;container-name:lamina;
+  position:relative;background:var(--sala);color:var(--sala-tinta);font:400 16px/1.5 var(--ui);
+  -webkit-font-smoothing:antialiased;font-kerning:normal;font-variant-numeric:lining-nums;
+  padding:0 0 48px;isolation:isolate;overflow:hidden;color-scheme:dark
+}
+/* mientras se ve la pista (abajo, fija), la lámina deja sitio para que no tape el último bloque */
+.al.con-pista{padding-bottom:96px}
+.al *{box-sizing:border-box}
+:where(.al) :where(p,h2,h3,ol,ul){margin:0}
+:where(.al) :where(ol,ul){padding:0;list-style:none}
+:where(.al) :where(button){font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:where(.al) :where(input,select){font:inherit;color:inherit}
+.al :focus-visible{outline:2px solid var(--verde-claro);outline-offset:2px}
+.al .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- cabecera ---------- */
+.al-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:end;padding:40px var(--lado) 18px;max-width:1600px;margin:0 auto}
+.al-k{grid-column:1/-1;font:400 12.5px/1.4 var(--dato);color:var(--sala-gris)}
+.al-k b{color:var(--sala-tinta);font-weight:600}
+.al-tit{font:400 56px/1 var(--tit);letter-spacing:-.02em;grid-column:1}
+.al-sub{grid-column:1/-1;font:400 12.5px/1.55 var(--dato);color:var(--sala-gris);max-width:64em}
+.al-sub b{color:var(--sala-tinta);font-weight:600}
+/* la línea de uso: una frase, en la letra de leer, y solo hasta el primer gesto */
+.al-uso{grid-column:1/-1;font:400 16.5px/1.45 var(--leer);color:var(--sala-gris);margin-top:2px}
+.al-herr{grid-column:2;grid-row:2;display:flex;align-items:center;gap:20px;font:500 14px var(--ui);justify-self:end;padding-bottom:8px;flex-wrap:wrap}
+.al-herr button{border-bottom:1px solid var(--sala-gris);padding-bottom:1px;white-space:nowrap;line-height:1.2}
+.al-herr button:hover{border-color:var(--sala-tinta)}
+.al-herr button[hidden]{display:none}
+.al-herr .al-pide{color:var(--sala-tinta)}
+.al-herr .al-pide small{display:block;font:400 11px/1.3 var(--dato);color:var(--sala-gris);border:0;margin-top:3px}
+
+/* ---------- el cuerpo: el fondo y, al lado, la guarda y las piezas ---------- */
+.al-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto 1fr;gap:34px 40px;padding:8px var(--lado) 0;max-width:1600px;margin:0 auto;align-items:start}
+.al-fondo{grid-column:1;grid-row:1/span 3;min-width:0}
+.al-guarda{grid-column:2;grid-row:1;min-width:0}
+.al-bandeja{grid-column:2;grid-row:2;min-width:0}
+.al-guarda h3,.al-bandeja h3{font:600 12.5px var(--dato);color:var(--sala-tinta);padding-bottom:8px;border-bottom:1px solid var(--sala-filete);display:flex;justify-content:space-between;gap:12px}
+.al-guarda h3 span,.al-bandeja h3 span{font-weight:400;color:var(--sala-gris)}
+
+/* la guarda: lo que no cuadra y lo que avisa, sin IA */
+.al-guarda li{border-bottom:1px solid var(--sala-filete)}
+.al-guarda button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;width:100%;padding:11px 0;align-items:baseline}
+.al-guarda .t{font:400 16.5px/1.38 var(--leer);color:var(--sala-tinta)}
+.al-guarda .d{grid-column:2;font:400 11.5px/1.4 var(--dato);color:var(--sala-gris)}
+.al-guarda .vacia{font:400 15px/1.5 var(--leer);color:var(--sala-gris);padding:12px 0;font-style:italic}
+/* los signos del corrector, dibujados: tachado, subrayado, punteado */
+.al-sig{display:inline-block;width:18px;height:12px;position:relative;align-self:center}
+.al-sig::before{content:'';position:absolute;left:1px;right:1px;top:50%;border-top:3px solid var(--sala-tinta)}
+.al-sig-aviso::before{top:auto;bottom:1px;border-top:2px solid var(--sala-tinta)}
+.al-sig-gris::before{top:auto;bottom:1px;border-top:1.5px dotted var(--sala-gris)}
+
+/* las piezas: una lista con filetes, el nombre y a la derecha lo que hay de ella (sin cajas iguales) */
+.al-bandeja h3 .al-suelta{display:none;margin-left:auto}
+.al.arrastrando .al-bandeja h3 .al-suelta{display:inline}
+.al.arrastrando .al-bandeja h3 span:not(.al-suelta){display:none}
+.al-bandeja li{border-bottom:1px solid var(--sala-filete)}
+.al-z{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;width:100%;padding:10px 0 9px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.al-zn{font:400 17px/1.25 var(--leer);color:var(--sala-tinta)}
+.al-zm{font:400 11px/1.3 var(--dato);color:var(--sala-gris);white-space:nowrap;margin-left:auto}
+.al-z:hover .al-zn{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--linea)}
+/* en la mano: subrayada como lo que se va a poner, con una raya a la izquierda en tinta (no en verde: no es tuyo) */
+.al-z.mano{background:var(--sala-2);padding-left:10px;box-shadow:inset 2px 0 0 var(--sala-tinta)}
+.al-z.mano .al-zn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+.al-bandeja .vacia{font:400 15px/1.5 var(--leer);color:var(--sala-gris);font-style:italic;margin-top:10px}
+.al-escribe{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}
+.al-escribe input[type=text]{background:transparent;border:0;border-bottom:1px solid var(--linea);padding:6px 0;font:400 17px var(--leer);color:var(--sala-tinta);min-width:0;width:100%}
+.al-escribe input[type=text]::placeholder{color:var(--sala-gris);font-style:italic}
+.al-escribe input[type=text]:focus{outline:0;border-color:var(--sala-tinta)}
+.al-escribe button{font:500 14px var(--ui);border-bottom:1px solid var(--sala-gris);padding-bottom:1px}
+.al-escribe label{grid-column:1/-1;display:flex;gap:9px;align-items:center;font:400 15px/1.35 var(--leer);color:var(--sala-gris);cursor:pointer}
+.al-escribe input[type=checkbox]{accent-color:#7FB89A;width:15px;height:15px;margin:0}
+
+/* ---------- los estados, por forma y por texto (nunca solo por color) ---------- */
+.al .al-n{font:400 17px/1.2 var(--leer);color:var(--sala-tinta)}
+.al .e-problema .al-n{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--sala-tinta)}
+.al .e-aviso .al-n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.al .e-sin-comprobar .al-n{color:var(--sala-gris);text-decoration:underline dotted 1.5px;text-underline-offset:4px}
+.al .e-tuyo .al-n{color:var(--verde-claro)}
+.al .al-a{font:400 11px/1.3 var(--dato);color:var(--sala-gris)}
+.al .e-problema .al-a,.al .e-aviso .al-a{color:var(--sala-tinta)}
+.al .e-tuyo .al-a{color:var(--verde-claro)}
+
+/* ---------- el campo: dibujado a línea, sin colores de plantilla, sin escudos ---------- */
+.al-campo-f{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:68/105;touch-action:pan-y}
+.al-campo-f>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.al-campo-f svg .l{fill:none;stroke:var(--linea);stroke-width:1;vector-effect:non-scaling-stroke}
+.al-campo-f svg .p{fill:var(--linea)}
+.al-campo-f svg .r{font:400 10px var(--dato);fill:var(--sala-gris);letter-spacing:.04em}
+.al-s{position:absolute;transform:translate(-50%,-19px);display:flex;flex-direction:column;align-items:center;gap:3px;width:132px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;z-index:2;text-align:center}
+.al-s .al-m{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--sala-tinta);background:var(--sala);display:grid;place-items:center;font:500 10.5px var(--dato);color:var(--sala-tinta);letter-spacing:.02em;flex:none}
+.al-s .al-n{display:block;max-width:132px;overflow-wrap:anywhere;text-align:center;background:var(--sala);padding:0 3px}
+.al-s .al-a{display:block;background:var(--sala);padding:0 3px;max-width:150px}
+.al-s.e-vacio{cursor:pointer}
+/* un puesto vacío: su dorsal, tenue, y el puesto debajo; no un círculo punteado, que parece un botón de formulario */
+.al-s.e-vacio .al-m.al-vac{border:0;background:var(--sala);padding:2px 5px;width:auto;min-width:38px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.al-vac b{font:300 28px/1 var(--leer);color:#5E584E;font-variant-numeric:lining-nums}
+.al-vac small{font:400 9.5px/1 var(--dato);color:#6F685E;letter-spacing:.06em}
+.al-s.e-vacio:hover .al-vac b,.al-s.e-vacio:focus-visible .al-vac b,.al.mano .al-s.e-vacio .al-vac b{color:var(--sala-gris)}
+.al-s.e-vacio .al-n{font:italic 400 14px var(--leer);color:var(--sala-gris);opacity:0;transition:opacity .15s linear}
+.al-s.e-vacio:hover .al-n,.al-s.e-vacio:focus-visible .al-n,.al.mano .al-s.e-vacio .al-n{opacity:1}
+.al-s.e-sin-comprobar .al-m{border-style:dotted;border-color:var(--sala-gris);color:var(--sala-gris)}
+.al-s.e-tuyo .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
+.al-s.e-problema .al-m{position:relative;overflow:hidden}
+.al-s.e-problema .al-m::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;border-top:3px solid var(--sala-tinta);transform:rotate(-38deg)}
+.al-s.e-aviso .al-m{box-shadow:0 0 0 4px var(--sala),0 0 0 5px var(--sala-tinta)}
+.al-s.foco .al-m,.al-d.foco{outline:2px solid var(--verde-claro);outline-offset:4px}
+.al-s.arrastra{opacity:.25}
+.al-campo-f.diana::after{content:'';position:absolute;inset:-6px;border:1px dashed var(--sala-gris);pointer-events:none}
+.al-pie{font:400 11.5px/1.5 var(--dato);color:var(--sala-gris);text-align:center;margin-top:14px}
+.al-pie-izq{text-align:left}
+.al-pie-izq button{border-bottom:1px solid var(--sala-filete)}
+
+/* ---------- los días: la rejilla de la semana, a línea ---------- */
+.al-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--sala-filete)}
+.al-sem-c{font:400 11px var(--dato);color:var(--sala-gris);padding:8px 10px 6px;letter-spacing:.04em}
+.al-dia{border-bottom:1px solid var(--sala-filete);border-left:1px solid var(--sala-filete);min-height:190px;display:flex;flex-direction:column;min-width:0}
+.al-dia:nth-child(7n+1){border-left:0}
+/* las franjas a la misma altura en toda la semana: cada día ocupa cuatro filas de la rejilla común */
+@supports (grid-template-rows:subgrid){.al-dia{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-height:0}.al-dia.fuera{grid-template-rows:subgrid}.al-fr{min-height:52px}}
+.al-dia.fuera .al-dia-c{opacity:.32}
+.al-dia.fuera .al-fr{display:none}
+.al-dia-c{display:flex;align-items:baseline;gap:8px;padding:10px 10px 4px}
+.al-dia-c .num{font:400 30px/1 var(--tit);letter-spacing:-.02em}
+.al-dia-c .sem{font:400 11px var(--dato);color:var(--sala-gris)}
+.al-sem-c:first-child{padding-left:10px}
+.al-dia-c .hoy{font:600 11px var(--dato);color:var(--sala-tinta);margin-left:auto;border-bottom:1px dashed var(--sala-tinta)}
+.al-dia.es-hoy .num{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.al-fr{flex:1 0 auto;padding:2px 8px 6px;border-top:1px dotted var(--tenue);min-height:42px;position:relative}
+.al-fr:first-of-type{border-top:0}
+.al-fr>.r{font:400 10px var(--dato);color:#6F685E;letter-spacing:.04em;display:block;padding-top:3px}
+.al-fr.diana{box-shadow:inset 0 0 0 1px var(--sala-gris);background:var(--sala-2)}
+.al.mano .al-fr{cursor:copy}
+.al.mano .al-dia:not(.fuera) .al-fr:hover{box-shadow:inset 0 0 0 1px var(--sala-gris)}
+.al-d{display:block;width:100%;padding:4px 0 5px 9px;border-left:2px solid var(--linea);margin-top:4px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.al-d .al-h{display:block;font:400 10.5px var(--dato);color:var(--sala-gris)}
+.al-d .al-n{display:block;font-size:15.5px;line-height:1.22}
+.al-d .al-a{display:block;margin-top:2px}
+.al-d.e-tuyo{border-left-color:var(--verde-claro)}
+.al-d.e-sin-comprobar{border-left-style:dotted;border-left-color:var(--sala-gris)}
+.al-d.e-problema,.al-d.e-aviso{border-left-color:var(--sala-tinta)}
+.al-d.arrastra{opacity:.25}
+.al-dias-vacio{font:400 16px/1.5 var(--leer);color:var(--sala-gris);font-style:italic;padding:18px 0}
+/* los días en el móvil, como agenda: un día por fila y solo lo que hay en él («20 dom · Las luces, 18:00»);
+   un día sin nada es una línea fina, y sigue siendo donde se suelta o se toca para poner */
+.al-sem.al-sem-agenda{grid-template-columns:minmax(0,1fr)}
+.al-sem-agenda .al-dia.al-agenda{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto;grid-row:auto;border-left:0;min-height:0;align-items:stretch}
+.al-agenda .al-dia-c{flex-direction:column;align-items:flex-start;gap:3px;padding:12px 0 11px}
+.al-agenda .al-dia-c .num{font-size:28px}
+.al-agenda .al-dia-c .hoy{margin-left:0}
+.al-agenda .al-dl{border-left:1px dotted var(--tenue);padding:6px 0 8px 12px;min-width:0}
+.al-agenda .al-d{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:4px}
+.al-agenda .al-d .al-n{order:1;flex:0 1 auto}
+.al-agenda .al-d .al-h{order:2;font-size:11px}
+.al-agenda .al-d .al-a{order:3;flex-basis:100%}
+.al-agenda.nada{grid-template-columns:62px minmax(0,1fr)}
+.al-agenda.nada .al-dia-c{flex-direction:row;align-items:baseline;gap:8px;padding:7px 0 6px}
+.al-agenda.nada .al-dia-c .num{font-size:17px;color:var(--sala-gris)}
+.al-agenda.nada .al-dia-c .sem{color:#6F685E;white-space:nowrap}
+.al-agenda.nada .al-dl{padding:0}
+.al.mano .al-agenda{cursor:copy}
+.al.mano .al-agenda.nada .al-dl::before{content:'aquí';display:block;font:italic 400 14px/1 var(--leer);color:#6F685E;padding:9px 0 0 12px}
+.al-agenda.diana{background:var(--sala-2);box-shadow:inset 0 0 0 1px var(--sala-gris)}
+
+/* ---------- el mapa, de momento como itinerario: una lista numerada por día, con el sitio y la distancia ---------- */
+.al-it{max-width:820px;border-bottom:1px solid var(--sala-filete)}
+.al-it>li{border-top:1px solid var(--sala-filete)}
+.al-it>li.al-tramo+li{border-top:0}
+.al-ip{display:grid;grid-template-columns:84px 32px minmax(0,1fr);gap:0 18px;align-items:start;width:100%;padding:16px 0 18px;cursor:pointer}
+.al-ic{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.al-ic .num{margin-bottom:4px}
+.al-ic .num{font:400 42px/.9 var(--tit);letter-spacing:-.02em;color:var(--sala-tinta)}
+.al-ic .sem{font:400 11px var(--dato);color:var(--sala-gris)}
+.al-ip .al-m{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sala-tinta);display:grid;place-items:center;font:500 11px var(--dato);margin-top:5px}
+.al-ib{min-width:0;display:flex;flex-direction:column;gap:4px}
+.al-ip .al-n{font-size:24px;line-height:1.18}
+.al-il{font:400 12px/1.45 var(--dato);color:var(--sala-gris)}
+.al-il i{font:italic 400 15px var(--leer)}
+.al-ih{color:var(--sala-tinta)}
+.al-ip.e-tuyo .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
+.al-ip.e-sin-comprobar .al-m,.al-ip.sin-l .al-m{border-style:dotted;border-color:var(--sala-gris);color:var(--sala-gris)}
+.al-ip.e-tuyo.sin-l .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
+.al-ip:hover .al-n{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.al-ip.e-problema:hover .al-n{text-decoration-line:line-through}
+.al-ip.foco .al-m{outline:2px solid var(--verde-claro);outline-offset:3px}
+/* el tramo entre dos sitios seguidos: un hilo punteado bajo el número y la distancia en línea recta */
+.al-tramo{padding:0 0 0 102px}
+.al-tramo span{display:block;margin-left:14px;padding:9px 0 9px 32px;border-left:1px dashed var(--linea);font:400 11.5px var(--dato);color:var(--sala-gris)}
+
+/* ---------- (sin uso mientras el mapa sea itinerario) meridianos y paralelos, sin teselas ---------- */
+.al-mapa-f{position:relative;width:100%;border-top:1px solid var(--sala-filete);border-bottom:1px solid var(--sala-filete);overflow:hidden}
+.al-mapa-f svg{position:absolute;inset:0;width:100%;height:100%}
+.al-mapa-f .g{stroke:var(--tenue);stroke-width:1;fill:none}
+.al-mapa-f .gt{font-family:var(--dato);fill:#6F685E}
+.al-mapa-f .esc{stroke:var(--sala-gris);stroke-width:1.5;fill:none}
+.al-mapa-f .esct{font-family:var(--dato);fill:var(--sala-gris)}
+.al-mp{position:absolute;transform:translate(-14px,-14px);display:flex;align-items:center;gap:8px;z-index:2}
+.al-mp.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 14px),-14px)}
+.al-mp.parte .al-n{white-space:normal;line-height:1.2;text-align:left}
+.al-mp .al-m{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sala-tinta);background:var(--sala);display:grid;place-items:center;font:500 11px var(--dato);flex:none}
+.al-mp .al-n{background:var(--sala);padding:0 4px;font-size:15.5px;white-space:nowrap}
+.al-mp.e-tuyo .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
+.al-mp.e-sin-comprobar .al-m{border-style:dotted;border-color:var(--sala-gris)}
+.al-mapa-sin{margin-top:14px;font:400 12px/1.6 var(--dato);color:var(--sala-gris)}
+.al-mapa-sin button{border-bottom:1px solid var(--sala-filete);margin-right:12px}
+
+/* ---------- la ficha de un sitio ---------- */
+/* la ficha va fija a la ventana: el campo o la agenda pueden ser más altos que la pantalla. --al-ficha-arriba deja sitio a la barra de la app */
+.al-ficha{position:fixed;top:var(--al-ficha-arriba,0px);right:0;bottom:0;width:min(420px,100vw);background:var(--sala);border-left:1px solid var(--sala-filete);padding:22px 24px 28px;overflow:auto;z-index:20;transform:translateX(102%);transition:transform .24s var(--ease);overscroll-behavior:contain;user-select:text;-webkit-user-select:text;visibility:hidden}
+.al-ficha.abierta{transform:none;visibility:visible}
+.al-ficha .cierra{position:absolute;top:16px;right:18px;font:500 13px var(--ui);color:var(--sala-gris);border-bottom:1px solid var(--sala-filete)}
+.al-ficha .k{font:400 12px/1.4 var(--dato);color:var(--sala-gris);padding-right:70px}
+.al-ficha .fn{font:400 38px/1.05 var(--tit);letter-spacing:-.015em;margin:14px 0 8px}
+.al-ficha .fe{font:400 16px/1.45 var(--leer);color:var(--sala-gris)}
+.al-ficha.e-tuyo .fn{color:var(--verde-claro)}
+.al-ficha .fg li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--sala-filete);font:400 16px/1.4 var(--leer)}
+.al-ficha h3{font:600 12px var(--dato);color:var(--sala-tinta);margin:22px 0 6px}
+.al-ficha .fh li{border-bottom:1px solid var(--sala-filete)}
+.al-ficha .fh button{display:block;width:100%;padding:9px 0}
+.al-ficha .fh .x{display:block;font:400 16px/1.35 var(--leer)}
+.al-ficha .fh .y{display:block;font:400 11.5px/1.4 var(--dato);color:var(--sala-gris);margin-top:3px}
+.al-ficha .fh button:hover .x{text-decoration:underline;text-underline-offset:3px}
+.al-ficha .fa{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:24px;font:500 14px var(--ui)}
+.al-ficha .fa button{border-bottom:1px solid var(--sala-gris);padding-bottom:1px}
+.al-ficha .fa .fuerte{border-bottom-color:var(--sala-tinta)}
+.al-ficha .fm{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.al-ficha .fm label{font:400 11px var(--dato);color:var(--sala-gris);display:flex;flex-direction:column;gap:4px}
+/* el selector de día y la hora, a línea como el resto de la sala: nada del control nativo sobre el pliego oscuro */
+.al-ficha .fm select,.al-ficha .fm input{-webkit-appearance:none;appearance:none;background:transparent;border:0;border-bottom:1px solid var(--linea);padding:6px 0 7px;font:400 17px var(--leer);color:var(--sala-tinta);border-radius:0;min-width:0;width:100%}
+.al-ficha .fm select{padding-right:22px;cursor:pointer}
+.al-ficha .fm select:focus,.al-ficha .fm input:focus{outline:0;border-bottom-color:var(--sala-tinta)}
+.al-ficha .fm option{background:var(--sala);color:var(--sala-tinta)}
+.al-sel{position:relative;display:block}
+.al-sel::after{content:'';position:absolute;right:4px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--sala-gris);border-bottom:1.5px solid var(--sala-gris);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.al-ficha .fp li{border-bottom:1px solid var(--sala-filete)}
+.al-ficha .fp button{display:block;width:100%;padding:9px 0;font:400 17px var(--leer)}
+.al-ficha .fp button small{font:400 11px var(--dato);color:var(--sala-gris);margin-left:8px}
+.al-ficha .nota{font:italic 400 15px/1.45 var(--leer);color:var(--verde-claro);margin-top:14px;padding-left:10px;border-left:2px solid var(--verde-claro)}
+
+/* ---------- arrastrar, la pista y deshacer ---------- */
+.al-fantasma{position:fixed;left:0;top:0;z-index:100;pointer-events:none;font:400 16px/1.2 var(--leer);color:var(--sala-tinta);background:var(--sala);border:1px solid var(--sala-tinta);padding:6px 10px;white-space:nowrap;transform:translate(-50%,-130%)}
+.al-pista{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:400 15px/1.3 var(--leer);color:var(--sala-tinta);background:var(--sala);border:1px solid var(--sala-filete);padding:7px 12px;white-space:nowrap;opacity:0;transition:opacity .2s linear;pointer-events:none;z-index:30;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
+.al-pista.ver{opacity:1;pointer-events:auto}
+.al-pista span{overflow:hidden;text-overflow:ellipsis}
+.al-pista button{font:500 13px var(--ui);border-bottom:1px solid var(--sala-gris);flex:none}
+.al.mano{cursor:copy}
+
+/* ---------- estrecho (el móvil, o una columna): todo hacia abajo ---------- */
+@container lamina (max-width:900px){
+  .al-cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:30px}
+  .al-fondo,.al-guarda,.al-bandeja{grid-column:1;grid-row:auto}
+  .al-dias .al-bandeja{order:-1}
+  .al-dias .al-guarda{order:-2} /* en un plan largo, lo que no cuadra va antes de los días: si no, queda al final de una agenda de dieciocho días */
+  .al-tit{font-size:40px}
+  .al-cab{grid-template-columns:minmax(0,1fr);padding-top:30px}
+  .al-herr{grid-column:1;grid-row:auto;justify-self:start;gap:16px}
+}
+@container lamina (max-width:640px){
+  .al-s{width:86px}
+  .al-s .al-m{width:32px;height:32px;font-size:9.5px}
+  .al-s{transform:translate(-50%,-16px)}
+  .al-s .al-n{font-size:14px;max-width:96px}
+  .al-s .al-a{font-size:10px;max-width:100px}
+  .al-vac b{font-size:22px}
+  /* el itinerario, más estrecho */
+  .al-ip{grid-template-columns:52px 28px minmax(0,1fr);gap:0 12px;padding:14px 0 15px}
+  .al-ic .num{font-size:32px}
+  .al-ip .al-m{width:26px;height:26px;font-size:10px;margin-top:3px}
+  .al-ip .al-n{font-size:20px}
+  .al-tramo{padding-left:64px}
+  .al-tramo span{margin-left:12px;padding-left:24px}
+  .al-ficha{top:auto;left:0;width:100%;max-height:78vh;max-height:78dvh;border-left:0;border-top:1px solid var(--sala-filete);transform:translateY(102%)}
+  .al-ficha.abierta{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .al *,.al{transition:none!important;animation:none!important}
+}
+
+.al:focus{outline:none}

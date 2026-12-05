@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Láminas · and also</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="laminas.css">
+<style>
+/* página de prueba de las láminas: papel arriba, la sala (pliego oscuro) dentro de la página, como en app/vistas/ */
+:root{--papel:#F0ECE3;--tinta:#1B1916;--tinta-2:#3B3732;--gris:#665F57;--filete:#D5CEC2;--verde:#1F4D3A;--sala:#161512;--sala-tinta:#EEE9DF;--sala-gris:#A39C90;--sala-filete:#36322C;
+  --tit:'Gloock',Georgia,serif;--leer:'Newsreader',Georgia,serif;--dato:'Spline Sans Mono',ui-monospace,monospace;--ui:'Instrument Sans',system-ui,sans-serif;--lado:clamp(16px,3.6vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.barra{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:28px;padding:0 var(--lado);background:var(--papel);border-bottom:1px solid var(--filete)}
+.logo{display:inline-flex;align-items:baseline;font:400 27px/1 var(--tit);letter-spacing:-.01em;white-space:nowrap}
+.logo i{display:inline-block;width:.06em;min-width:2px;height:1.02em;background:var(--verde);margin:0 .13em 0 .15em;transform:translateY(.22em)}
+.logo em{font:italic 560 1em/1 var(--leer);letter-spacing:-.015em}
+.barra p{font:400 12.5px var(--dato);color:var(--gris);margin:0}
+.cab{padding:48px var(--lado) 40px;max-width:1600px;margin:0 auto}
+.cab .kick{font:400 12.5px/1.5 var(--dato);color:var(--gris);margin:0}
+.cab .kick b{color:var(--tinta);font-weight:600}
+.cab h1{font:400 clamp(48px,7vw,92px)/.98 var(--tit);letter-spacing:-.02em;margin:12px 0 18px}
+.cab .dek{font:400 21px/1.45 var(--leer);color:var(--tinta-2);max-width:40em;margin:0}
+.datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font:400 12.5px var(--dato);color:var(--gris);align-items:baseline}
+.datos button{font:500 14px var(--ui);color:var(--tinta-2);border-bottom:1px solid transparent;padding-bottom:1px}
+.datos button[aria-pressed="true"]{color:var(--tinta);font-weight:650;border-bottom-color:var(--tinta)}
+.sala-cab{background:var(--sala);color:var(--sala-tinta);border-bottom:1px solid var(--sala-filete)}
+.sala-cab .in{max-width:1600px;margin:0 auto;padding:0 var(--lado);display:flex;align-items:center;gap:30px;min-height:62px;flex-wrap:wrap}
+.sala-cab .t{font:400 12.5px var(--dato);color:var(--sala-gris);margin:0;flex:1;min-width:220px}
+.sala-cab .t b{color:var(--sala-tinta);font-weight:600}
+.sala-cab nav{display:flex;gap:26px;font:500 15px var(--ui);color:var(--sala-gris);overflow-x:auto}
+.sala-cab nav button{padding:20px 0 18px;border-bottom:2px solid transparent;white-space:nowrap}
+.sala-cab nav button[aria-selected="true"]{color:var(--sala-tinta);border-bottom-color:var(--sala-tinta)}
+.registro{max-width:1600px;margin:0 auto;padding:36px var(--lado) 80px}
+.registro h2{font:400 34px/1 var(--tit);margin:0 0 6px}
+.registro p{font:400 12.5px/1.5 var(--dato);color:var(--gris);margin:0 0 14px}
+.registro ol{list-style:none;margin:0;padding:0;font:400 12.5px/1.5 var(--dato);color:var(--tinta-2)}
+.registro li{padding:8px 0;border-bottom:1px solid var(--filete);display:grid;grid-template-columns:110px 1fr;gap:12px}
+.registro li b{font-weight:600;color:var(--tinta)}
+.colofon{max-width:1600px;margin:0 auto;padding:0 var(--lado) 60px;font:400 12.5px/1.6 var(--dato);color:var(--gris)}
+@media (max-width:760px){.cab{padding:28px 16px 26px}.cab .dek{font-size:18px}.sala-cab .in{padding:0 16px;gap:0 18px}.sala-cab .t{padding-top:12px}.registro,.colofon{padding-left:16px;padding-right:16px}.registro li{grid-template-columns:1fr;gap:2px}.barra p{display:none}}
+</style>
+</head>
+<body>
+<header class="barra"><span class="logo" aria-label="and also">and<i></i><em>also</em></span><p>Láminas · página de prueba de <code>app/laminas/</code></p></header>
+<section class="cab">
+  <p class="kick" id="kick"></p>
+  <h1 id="titulo">…</h1>
+  <p class="dek" id="dek"></p>
+  <div class="datos" role="group" aria-label="Datos de prueba">Datos:
+    <button type="button" data-datos="ejemplo" aria-pressed="true">Los ejemplos</button>
+    <button type="button" data-datos="grande" aria-pressed="false">Un plan lleno (sintético)</button>
+    <button type="button" data-datos="vacio" aria-pressed="false">Láminas vacías</button>
+  </div>
+</section>
+<div class="sala-cab"><div class="in">
+  <p class="t"><b>Láminas</b> · <span id="sala-t"></span></p>
+  <nav role="tablist" aria-label="Láminas">
+    <button type="button" role="tab" data-forma="campo">El campo</button>
+    <button type="button" role="tab" data-forma="dias">Los días</button>
+    <button type="button" role="tab" data-forma="mapa">El mapa</button>
+  </nav>
+</div></div>
+<div id="lamina" role="tabpanel"></div>
+<section class="registro" aria-live="polite">
+  <h2>Lo que recibe la app</h2>
+  <p>Cada gesto en la lámina llama a la app: <code>alPoner</code>, <code>alMover</code>, <code>alQuitar</code>, <code>alTocar</code> y <code>alPedir</code>. Esta app de prueba hace lo que hará la de verdad: cambia la obra con <code>motor/laminas.js</code> (<code>aplica</code>), la vuelve a comprobar y llama a <code>actualiza</code>. Nada pasa por la IA.</p>
+  <ol id="reg"><li><b>—</b><span>Aún nada. Arrastra una pieza, mueve algo o toca un sitio.</span></li></ol>
+</section>
+<p class="colofon" id="colofon"></p>
+
+<script src="../../motor/laminas.js"></script>
+<script src="laminas.js"></script>
+<script>
+(() => {
+'use strict';
+const M = window.andalsoMotor, $ = s => document.querySelector(s);
+const q0 = new URLSearchParams(location.search);
+const HOY = /^\d{4}-\d{2}-\d{2}$/.test(q0.get('hoy') || '') ? q0.get('hoy') : new Date().toISOString().slice(0, 10);
+let base = {}, proyecto = null, obraId = 'O1', forma = 'campo', datosAct = 'ejemplo', handle = null;
+const registro = window.__registro = [];
+function apunta(que, txt) {
+  registro.push({ que, txt, t: Date.now() });
+  const ol = $('#reg'); if (registro.length === 1) ol.innerHTML = '';
+  ol.insertAdjacentHTML('afterbegin', `<li><b>${que}</b><span>${txt.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span></li>`);
+  while (ol.children.length > 10) ol.lastChild.remove();
+}
+const obra = () => proyecto.obras.find(o => o.id === obraId);
+const datos = () => ({ proyecto, obra: obra(), lamina: M.laminas.lamina(proyecto, obraId, { hoy: HOY }) });
+// lo que hará la app: cambiar la obra sin IA, comprobarla y devolverla
+function cambia(op) {
+  const p = JSON.parse(JSON.stringify(proyecto)), i = p.obras.findIndex(o => o.id === obraId);
+  p.obras[i] = M.laminas.aplica(p.obras[i], op);
+  p.obras[i].comprobacion = M.laminas.compruebaLamina(p, p.obras[i], { hoy: HOY });
+  proyecto = p;
+  handle.actualiza(datos());
+}
+const corta = s => JSON.stringify(s).slice(0, 160);
+const cb = {
+  alPoner(s) { apunta('alPoner', corta(s)); cambia({ tipo: 'poner', sitio: s }); },
+  alMover(s) { apunta('alMover', corta(s)); cambia({ tipo: 'mover', sitio: s }); },
+  alQuitar(id) { apunta('alQuitar', id); cambia({ tipo: 'quitar', id }); },
+  alTocar(id) { const h = (proyecto.hechos || []).find(x => x.id === id), z = (proyecto.piezas || []).find(x => x.id === id); apunta('alTocar', `${id} · ${h ? h.corto || h.enunciado : z ? z.nombre : ''}`); },
+  alPedir(a) { apunta('alPedir', `${a.tipo} · ${a.pregunta || ''} · ${JSON.stringify({ ids: a.ids, sitios: a.sitios })}`); }
+};
+
+/* el mapa del plan: una obra de forma «mapa» sobre el mismo proyecto de los días */
+function conMapa(p) {
+  p.obras.push({ id: 'O2', tipo: 'lamina', forma: 'mapa', titular: 'Dónde está cada plan', creado: p.creado, actualizado: p.actualizado, fondo: { tipo: 'mapa' },
+    sitios: [{ id: 'S1', pieza: 'Z3', dia: '2026-12-21', hora: 'mañana', tuyo: false }, { id: 'S2', pieza: 'Z2', dia: '2026-12-26', hora: 'tarde', tuyo: false }, { id: 'S3', texto: 'Casa de los abuelos', dia: '2026-12-27', tuyo: true }], comprobacion: null, publicada: null });
+  return p;
+}
+/* un plan lleno y sintético, para ver la densidad: nada de esto es real */
+function grande(p) {
+  const nombres = ['Paseo por el Retiro', 'Museo por la mañana', 'Cine', 'Teatro infantil', 'Comida con la familia', 'Taller de manualidades', 'Biblioteca', 'Parque', 'Visita a los primos', 'Concierto', 'Compras', 'Churros'];
+  const o = p.obras[0]; let n = o.sitios.length;
+  for (let d = 0; d < 18; d++) {
+    const dia = new Date(Date.UTC(2026, 11, 20 + d)).toISOString().slice(0, 10);
+    for (let k = 0; k < 2 + (d % 3); k++) o.sitios.push({ id: 'S' + (++n), texto: nombres[(d * 3 + k) % nombres.length] + ' (prueba)', dia, hora: ['mañana', 'tarde', '17:30', 'noche'][(d + k) % 4], tuyo: (d + k) % 2 === 0 });
+  }
+  o.titular = 'Un plan lleno (sintético)';
+  return p;
+}
+function vacio(p, f) {
+  const o = p.obras[0];
+  if (f === 'campo') o.sitios = o.sitios.map(s => ({ id: s.id, puesto: s.puesto, pieza: '', hecho: '', texto: '', x: s.x, y: s.y, tuyo: false }));
+  else o.sitios = [];
+  o.titular = f === 'campo' ? 'Tu once, vacío' : f === 'dias' ? 'Tu plan, vacío' : 'Tu mapa, vacío';
+  return p;
+}
+function ponDatos(cual) {
+  datosAct = cual;
+  document.querySelectorAll('[data-datos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.datos === cual)));
+  const fuente = forma === 'campo' ? 'campo' : 'dias';
+  let p = JSON.parse(JSON.stringify(base[fuente].tema));
+  obraId = 'O1';
+  if (forma === 'mapa') { p = conMapa(p); obraId = 'O2'; }
+  if (cual === 'grande' && forma === 'dias') p = grande(p);
+  if (cual === 'vacio') { if (forma === 'mapa') { p.obras.find(o => o.id === 'O2').sitios = []; } else p = vacio(p, forma); }
+  proyecto = p;
+  $('#titulo').textContent = p.titulo;
+  $('#sala-t').textContent = obra().titular;
+  $('#kick').innerHTML = cual === 'grande' && forma === 'dias' ? '<b>Prueba de densidad</b> · el plan de ejemplo con unas cincuenta cosas más, inventadas' : `<b>Proyecto de ejemplo</b> · hechos de 05-PRODUCTO con sus fuentes · hoy es ${HOY}`;
+  $('#dek').textContent = forma === 'campo' ? 'Tu once del Madrid para la 2027-2028. Pones tú a los jugadores; la guarda te dice lo que sabe de cada uno, con fecha y fuente, y lo que no sabe.'
+    : forma === 'dias' ? 'Del 20 de diciembre al 6 de enero. Llevas cada plan a su día; la guarda avisa, sin IA, de lo que no cuadra.'
+    : 'El mismo plan, sobre el mapa: cada pieza en el sitio que dicen sus hechos, numerada por su día.';
+  $('#colofon').textContent = 'Datos: ' + (forma === 'campo' ? 'app/datos/ejemplo-campo.json. ' + base.campo.nota : 'app/datos/ejemplo-dias.json. ' + base.dias.nota);
+  pinta();
+}
+function pinta() {
+  document.querySelectorAll('[data-forma]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.forma === forma)));
+  handle = window.andalsoLaminas.pinta($('#lamina'), forma, datos(), cb);
+  const q = new URLSearchParams(location.search); q.set('forma', forma); q.set('datos', datosAct);
+  history.replaceState(null, '', '?' + q.toString());
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-forma]'); if (t) { forma = t.dataset.forma; ponDatos(datosAct); return; }
+  const d = e.target.closest('[data-datos]'); if (d) ponDatos(d.dataset.datos);
+});
+Promise.all(['campo', 'dias'].map(n => fetch(`../datos/ejemplo-${n}.json`).then(r => r.json()))).then(([c, d]) => {
+  base = { campo: c, dias: d };
+  if (['campo', 'dias', 'mapa'].includes(q0.get('forma'))) forma = q0.get('forma');
+  ponDatos(['ejemplo', 'grande', 'vacio'].includes(q0.get('datos')) ? q0.get('datos') : 'ejemplo');
+  window.__listo = true;
+}).catch(e => { $('#titulo').textContent = 'No se pudieron cargar los ejemplos'; console.error(e); });
+window.__laminas = { get handle() { return handle; }, get proyecto() { return proyecto; }, get obra() { return obra(); }, HOY };
+})();
+</script>
+</body>
+</html>

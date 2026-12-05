@@ -1,0 +1,110 @@
+{
+ "resumen": {
+  "modelo": "claude-haiku-5-5",
+  "casos": 3,
+  "errores": 0,
+  "llamadas": 3,
+  "usd": 0.071,
+  "usd_por_caso": 0.024,
+  "segundos_medios": 16.1,
+  "puntos": "15/18",
+  "puerta": "100 %",
+  "propias": "0 %",
+  "hechos": 14,
+  "confirmados": "93 %",
+  "veredictos": {
+   "no es así": 1,
+   "dicho": 1,
+   "sin fuente": 1
+  },
+  "parado": ""
+ },
+ "filas": [
+  {
+   "id": "titular-ipc",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 2,
+   "confirmados": 1,
+   "veredictos": {
+    "no es así": 1,
+    "dicho": 1
+   },
+   "propias_n": 0,
+   "usd": 0.018,
+   "opciones": [
+    "15 de diciembre: Inflación baja en noviembre [vista]",
+    "Tu noticia: Inflación baja en noviembre [redactar]",
+    "De Inflación baja en noviembre a Inflación subyacente baja, en el tiempo [vista]",
+    "Devuelve la corrección: Inflación baja en noviembre [compartir]",
+    "Apunta lo tuyo sobre Inflación baja en noviembre [nota]"
+   ],
+   "segundos": 9.978,
+   "nota": "Una afirmación que no es así y una opinión. El dato bueno, 4,1 %, está confirmado.",
+   "titulo": "Inflación baja en noviembre",
+   "busquedas": 2
+  },
+  {
+   "id": "navidad-ninos",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 9,
+   "confirmados": 9,
+   "veredictos": {},
+   "propias_n": 0,
+   "usd": 0.032,
+   "opciones": [
+    "23 de diciembre: Musical unicornio Centro Eduardo Úrculo [vista]",
+    "Monta los días, del 1 de diciembre al 6 de enero [lamina]",
+    "Qué mercadillos navideños hay abiertos en Madrid esta Navidad [investigar]",
+    "De Belén Museo San Isidro a Cascanueces Fernando Lázaro, en el tiempo [vista]",
+    "Cuánto cuesta entrar en las pistas de hielo madrileñas [investigar]"
+   ],
+   "segundos": 19.451,
+   "nota": "",
+   "titulo": "Planes de Navidad con niños en Madrid",
+   "busquedas": 2
+  },
+  {
+   "id": "pregunta-actualidad",
+   "camino": true,
+   "n_opciones": true,
+   "propias": false,
+   "sin_genericas": true,
+   "acciones": true,
+   "fuentes": true,
+   "puntos": 5,
+   "de": 6,
+   "hechos": 3,
+   "confirmados": 3,
+   "veredictos": {
+    "sin fuente": 1
+   },
+   "propias_n": 1,
+   "usd": 0.021,
+   "opciones": [
+    "Tu respuesta: ¿Qué decidió el BCE en su última reunión [redactar]",
+    "Cuántos puntos básicos subió el BCE en cada ocasión [investigar]",
+    "Llena «Decisiones monetarias de 2026» [investigar]",
+    "De Alzas de tipos en 2026 a Reunión de Junta de Riesgo, en el tiempo [vista]",
+    "Cuál es el nivel actual del tipo de interés de depósito [investigar]"
+   ],
+   "segundos": 18.963,
+   "nota": "Una sin fuente.",
+   "titulo": "¿Qué decidió el BCE en su última reunión?",
+   "busquedas": 2
+  }
+ ]
+}

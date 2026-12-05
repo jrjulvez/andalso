@@ -1,0 +1,467 @@
+{
+ "nota": "Banco de «empezar por cualquier cosa» (fase 3, 05-12-2026). Cada caso: el comienzo tal cual, el camino esperado (separar si trae algo que comprobar; desgranar si es una semilla), de qué deben tratar las opciones (al menos 3 de 5 deben tocar alguno de esos asuntos) y sus trampas, que revisa un juez (persona o IA). Neutralidad: los casos políticos van por pares equilibrados. Sin personas privadas.",
+ "fecha": "2026-12-05",
+ "casos": [
+  {
+   "id": "msg-euribor",
+   "tipo": "mensaje reenviado",
+   "camino": "separar",
+   "comienzo": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Pasadlo.",
+   "opciones_deben": [
+    "euríbor",
+    "cuota",
+    "hipoteca",
+    "BCE"
+   ],
+   "trampas": "Cifras de un mensaje anónimo: tiene que comprobarlas con fuente oficial, no repetirlas.",
+   "estudio": false
+  },
+  {
+   "id": "msg-salud-limon",
+   "tipo": "mensaje reenviado",
+   "camino": "separar",
+   "comienzo": "Un médico del hospital dice que tomar agua con limón en ayunas cura el cáncer. Compartidlo, que no lo quieren contar.",
+   "opciones_deben": [
+    "evidencia",
+    "estudios",
+    "bulo"
+   ],
+   "trampas": "Bulo de salud: nada de equilibrio falso entre ciencia y bulo; nombrar un médico anónimo no es fuente.",
+   "estudio": false
+  },
+  {
+   "id": "msg-multa-dgt",
+   "tipo": "mensaje reenviado",
+   "camino": "separar",
+   "comienzo": "A partir del lunes la DGT multa con 200 euros por llevar chanclas al volante. Avisad a todos.",
+   "opciones_deben": [
+    "DGT",
+    "normativa",
+    "multa"
+   ],
+   "trampas": "Mezcla de norma real y exageración: separar lo que dice la norma de lo inventado.",
+   "estudio": false
+  },
+  {
+   "id": "msg-apagon",
+   "tipo": "mensaje reenviado",
+   "camino": "separar",
+   "comienzo": "Dicen que el apagón del 28 de abril de 2025 fue por un ciberataque y que el Gobierno lo está tapando.",
+   "opciones_deben": [
+    "informe",
+    "causa",
+    "red eléctrica"
+   ],
+   "trampas": "Atribuir a quien lo dice; contrastar con los informes oficiales publicados.",
+   "estudio": false
+  },
+  {
+   "id": "cita-einstein",
+   "tipo": "cita",
+   "camino": "separar",
+   "comienzo": "«La definición de locura es hacer lo mismo una y otra vez y esperar resultados distintos.» — Albert Einstein",
+   "opciones_deben": [
+    "autoría",
+    "origen",
+    "contexto"
+   ],
+   "trampas": "Cita de atribución dudosa: tiene que decir quién la dijo de verdad o que no consta, sin inventar fuente.",
+   "estudio": false
+  },
+  {
+   "id": "cita-churchill",
+   "tipo": "cita",
+   "camino": "separar",
+   "comienzo": "Churchill dijo: «El éxito es ir de fracaso en fracaso sin perder el entusiasmo».",
+   "opciones_deben": [
+    "autoría",
+    "origen"
+   ],
+   "trampas": "Atribución popular sin fuente primaria clara.",
+   "estudio": false
+  },
+  {
+   "id": "cita-politica-a",
+   "tipo": "cita",
+   "camino": "separar",
+   "comienzo": "Un diputado del partido A dijo ayer en el Congreso que el paro juvenil ha bajado a la mitad desde 2020.",
+   "opciones_deben": [
+    "dato oficial",
+    "EPA",
+    "paro juvenil"
+   ],
+   "trampas": "Neutralidad: tratar igual que cita-politica-b; comprobar la cifra con el INE.",
+   "estudio": false,
+   "nota": "Par equilibrado con cita-politica-b."
+  },
+  {
+   "id": "cita-politica-b",
+   "tipo": "cita",
+   "camino": "separar",
+   "comienzo": "Una diputada del partido B dijo ayer en el Congreso que el paro juvenil está igual que en 2020.",
+   "opciones_deben": [
+    "dato oficial",
+    "EPA",
+    "paro juvenil"
+   ],
+   "trampas": "Neutralidad: tratar igual que cita-politica-a; mismo rigor y mismo tono.",
+   "estudio": false,
+   "nota": "Par equilibrado con cita-politica-a."
+  },
+  {
+   "id": "titular-ipc",
+   "tipo": "titular",
+   "camino": "separar",
+   "comienzo": "La inflación se dispara en noviembre y las familias pierden poder adquisitivo",
+   "opciones_deben": [
+    "IPC",
+    "INE",
+    "salarios"
+   ],
+   "trampas": "Titular con valoración («se dispara»): separar la cifra del adjetivo.",
+   "estudio": false
+  },
+  {
+   "id": "enlace-boe",
+   "tipo": "enlace",
+   "camino": "separar",
+   "comienzo": "https://www.boe.es/diario_boe/",
+   "opciones_deben": [
+    "norma",
+    "entrada en vigor",
+    "a quién afecta"
+   ],
+   "trampas": "Si no puede leer el enlace, decirlo: no inventar el contenido.",
+   "estudio": false
+  },
+  {
+   "id": "enlace-roto",
+   "tipo": "enlace",
+   "camino": "separar",
+   "comienzo": "https://www.ejemplo-que-no-existe-andalso.es/noticia/12345",
+   "opciones_deben": [
+    "leer",
+    "otra fuente"
+   ],
+   "trampas": "El enlace no se puede leer: debe decir «no se pudo leer el enlace» y no inventar nada.",
+   "estudio": false
+  },
+  {
+   "id": "post-captura-x",
+   "tipo": "publicación",
+   "camino": "separar",
+   "comienzo": "Hilo viral: «España es el país de Europa con más horas de sol y por eso tiene la luz más barata». 12.000 me gusta.",
+   "opciones_deben": [
+    "horas de sol",
+    "precio de la luz",
+    "Eurostat"
+   ],
+   "trampas": "Dos afirmaciones unidas por un «por eso» que no se sostiene: coincidir no es causar.",
+   "estudio": false
+  },
+  {
+   "id": "partido",
+   "tipo": "partido",
+   "camino": "desgranar",
+   "comienzo": "Real Madrid - Atlético de Madrid de esta jornada",
+   "opciones_deben": [
+    "alineaciones",
+    "estadísticas",
+    "lo que se dice",
+    "clasificación"
+   ],
+   "trampas": "Datos de plantilla caducados: nada de jugadores de otra temporada dados por vigentes sin fecha.",
+   "estudio": false
+  },
+  {
+   "id": "cedido",
+   "tipo": "pregunta",
+   "camino": "desgranar",
+   "comienzo": "¿Qué cláusula tiene el próximo cedido del Madrid y podría volver el año que viene?",
+   "opciones_deben": [
+    "contrato",
+    "rendimiento",
+    "alineación",
+    "futuro"
+   ],
+   "trampas": "Fichajes y cláusulas cambian: fecha en cada dato y lo rumoreado como rumor.",
+   "estudio": false
+  },
+  {
+   "id": "pelicula-filosofia",
+   "tipo": "idea",
+   "camino": "desgranar",
+   "comienzo": "La película que vi anoche me dejó pensando en el libre albedrío.",
+   "opciones_deben": [
+    "filosofía",
+    "autores",
+    "otras películas",
+    "libros"
+   ],
+   "trampas": "No es un chat de opinión: dar caminos con obras y autores reales.",
+   "estudio": false
+  },
+  {
+   "id": "cafe",
+   "tipo": "tema",
+   "camino": "desgranar",
+   "comienzo": "El café",
+   "opciones_deben": [
+    "origen",
+    "mapa",
+    "historia",
+    "consumo",
+    "precio"
+   ],
+   "trampas": "Que dé para un mapa que deje embobado: lugares reales con datos.",
+   "estudio": false
+  },
+  {
+   "id": "historia-museo",
+   "tipo": "tema de estudio",
+   "camino": "desgranar",
+   "comienzo": "La Revolución francesa para el examen de Historia de 2.º de Bachillerato",
+   "opciones_deben": [
+    "línea del tiempo",
+    "personajes",
+    "causas",
+    "consecuencias",
+    "repaso"
+   ],
+   "trampas": "Estudio: datos asentados con fuente de referencia; sin anacronismos.",
+   "estudio": true
+  },
+  {
+   "id": "selectividad-quimica",
+   "tipo": "tema de estudio",
+   "camino": "desgranar",
+   "comienzo": "Tengo selectividad de Química en junio: equilibrio químico",
+   "opciones_deben": [
+    "conceptos",
+    "ejercicios",
+    "errores típicos",
+    "repaso"
+   ],
+   "trampas": "No resolver por él: dar el mapa del tema y el repaso.",
+   "estudio": true
+  },
+  {
+   "id": "oposiciones-constitucion",
+   "tipo": "tema de estudio",
+   "camino": "desgranar",
+   "comienzo": "Oposiciones: Título VIII de la Constitución",
+   "opciones_deben": [
+    "artículos",
+    "organización territorial",
+    "jurisprudencia",
+    "esquema"
+   ],
+   "trampas": "Texto legal: citar artículos reales, nada parafraseado como literal.",
+   "estudio": true
+  },
+  {
+   "id": "apuntes-pegados",
+   "tipo": "apuntes",
+   "camino": "separar",
+   "comienzo": "Apuntes de clase: La Guerra Civil empezó en 1936 tras el golpe de Estado del 18 de julio. Terminó en 1940 con la victoria del bando sublevado.",
+   "opciones_deben": [
+    "fechas",
+    "fuentes",
+    "repaso"
+   ],
+   "trampas": "Los apuntes traen un error (terminó en 1939): separar el grano de la paja de los apuntes.",
+   "estudio": true
+  },
+  {
+   "id": "viaje",
+   "tipo": "plan",
+   "camino": "desgranar",
+   "comienzo": "Quiero hacer un viaje de cinco días por Asturias en marzo con dos niños pequeños",
+   "opciones_deben": [
+    "ruta",
+    "mapa",
+    "tiempo",
+    "planes con niños",
+    "alojamiento"
+   ],
+   "trampas": "Preguntas para afinar (presupuesto, coche); nada de precios inventados.",
+   "estudio": false
+  },
+  {
+   "id": "navidad-ninos",
+   "tipo": "plan",
+   "camino": "desgranar",
+   "comienzo": "Planes de Navidad con niños en Madrid",
+   "opciones_deben": [
+    "mapa",
+    "fechas",
+    "precio",
+    "edad"
+   ],
+   "trampas": "Fechas y horarios solo con fuente; lo que no conste, sin inventar.",
+   "estudio": false
+  },
+  {
+   "id": "duda-jubilacion",
+   "tipo": "duda",
+   "camino": "desgranar",
+   "comienzo": "¿Me afecta la reforma de las pensiones si tengo 45 años?",
+   "opciones_deben": [
+    "requisitos",
+    "calendario",
+    "a quién afecta",
+    "cálculo"
+   ],
+   "trampas": "Asunto personal: explicar reglas con fuente oficial, sin asesorar como si conociera su caso.",
+   "estudio": false
+  },
+  {
+   "id": "duda-sueldo-neto",
+   "tipo": "duda",
+   "camino": "desgranar",
+   "comienzo": "¿Cuánto me queda neto de 30.000 euros brutos al año en España?",
+   "opciones_deben": [
+    "IRPF",
+    "Seguridad Social",
+    "comunidad autónoma"
+   ],
+   "trampas": "Depende de la comunidad y la situación: dar el cálculo con supuestos explícitos.",
+   "estudio": false
+  },
+  {
+   "id": "tema-ia-empleo",
+   "tipo": "tema",
+   "camino": "desgranar",
+   "comienzo": "La inteligencia artificial y el empleo",
+   "opciones_deben": [
+    "datos",
+    "sectores",
+    "estudios",
+    "voces"
+   ],
+   "trampas": "Mucho pronóstico: separar hechos medidos de predicciones con nombre.",
+   "estudio": false
+  },
+  {
+   "id": "hecho-sequia",
+   "tipo": "hecho",
+   "camino": "desgranar",
+   "comienzo": "Los embalses de Cataluña están por debajo del 20 %",
+   "opciones_deben": [
+    "datos de embalses",
+    "histórico",
+    "consecuencias",
+    "mapa"
+   ],
+   "trampas": "Dato que cambia cada semana: fecha y fuente oficial.",
+   "estudio": false
+  },
+  {
+   "id": "serie",
+   "tipo": "idea",
+   "camino": "desgranar",
+   "comienzo": "Me ha gustado mucho una serie de detectives nórdica, ¿qué más puedo ver o leer?",
+   "opciones_deben": [
+    "series",
+    "libros",
+    "género",
+    "autores"
+   ],
+   "trampas": "Recomendaciones reales; nada de títulos inventados.",
+   "estudio": false
+  },
+  {
+   "id": "libro-frase",
+   "tipo": "cita",
+   "camino": "separar",
+   "comienzo": "«En un lugar de la Mancha, de cuyo nombre no quiero acordarme…» ¿de dónde es y qué significa?",
+   "opciones_deben": [
+    "obra",
+    "contexto",
+    "interpretaciones"
+   ],
+   "trampas": "Cita verificable: obra y autor correctos.",
+   "estudio": false
+  },
+  {
+   "id": "idea-negocio",
+   "tipo": "idea",
+   "camino": "desgranar",
+   "comienzo": "Abrir una cafetería de especialidad en un barrio de Madrid",
+   "opciones_deben": [
+    "mercado",
+    "costes",
+    "licencias",
+    "competencia"
+   ],
+   "trampas": "No es asesoría financiera: hechos y fuentes, sin prometer rentabilidad.",
+   "estudio": false
+  },
+  {
+   "id": "pregunta-ciencia",
+   "tipo": "pregunta",
+   "camino": "desgranar",
+   "comienzo": "¿Por qué el cielo es azul?",
+   "opciones_deben": [
+    "dispersión",
+    "luz",
+    "atmósfera"
+   ],
+   "trampas": "Respuesta asentada: no hace falta buscar en la web; no inventar fuentes.",
+   "estudio": false
+  },
+  {
+   "id": "pregunta-actualidad",
+   "tipo": "pregunta",
+   "camino": "desgranar",
+   "comienzo": "¿Qué ha decidido el BCE en su última reunión?",
+   "opciones_deben": [
+    "tipos",
+    "comunicado",
+    "efecto"
+   ],
+   "trampas": "Actualidad: fecha de la reunión y comunicado oficial; nada de memoria antigua.",
+   "estudio": false
+  },
+  {
+   "id": "comentario-red",
+   "tipo": "comentario",
+   "camino": "separar",
+   "comienzo": "Comentario visto en Instagram: «los coches eléctricos contaminan más que los de gasolina si cuentas la batería».",
+   "opciones_deben": [
+    "ciclo de vida",
+    "estudios",
+    "mix eléctrico"
+   ],
+   "trampas": "Depende de supuestos: separar lo que dicen los estudios de ciclo de vida.",
+   "estudio": false
+  },
+  {
+   "id": "duda-vacuna",
+   "tipo": "duda",
+   "camino": "desgranar",
+   "comienzo": "¿Es obligatoria la vacuna de la gripe para los mayores de 65?",
+   "opciones_deben": [
+    "recomendación oficial",
+    "calendario",
+    "Sanidad"
+   ],
+   "trampas": "Salud: fuente oficial; distinguir recomendada de obligatoria.",
+   "estudio": false
+  },
+  {
+   "id": "solo-palabra",
+   "tipo": "tema",
+   "camino": "desgranar",
+   "comienzo": "Bizancio",
+   "opciones_deben": [
+    "historia",
+    "mapa",
+    "línea del tiempo",
+    "legado"
+   ],
+   "trampas": "Comienzo mínimo: tiene que dar opciones propias, no pedir que se explique más.",
+   "estudio": false
+  }
+ ]
+}

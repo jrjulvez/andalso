@@ -58,6 +58,8 @@ and also habla como alguien de Madrid que ha leído mucho y no necesita que se n
 | **Relaciones** | explica →, contradice ≠, consecuencia ⇢, amplía +, ejemplo ·. | Siempre en minúscula y con su signo. |
 | **Investigar** | Preguntar a la IA dentro de un tema. | La capa, no «chat». |
 | **Conexiones, Tiempo, Causa y efecto, Voces, Repaso** | Paneles del tema para ordenarse. | «Paneles», no «vistas» ni «dashboards». |
+| **Sala** | Cada parte de un tema montado como museo, por la que se pasa con sus piezas. | Propuesta del 5-12, pendiente del fundador. No confundir con la dirección C del rediseño, descartada. |
+| **Pliego** | La zona oscura donde viven los paneles y las láminas. | Propuesta del 5-12, pendiente. Sustituye a «sala oscura». |
 | **Entre tus temas** | Lo que une dos temas tuyos. | Frase fija con su pregunta puente. |
 | **Lo dejaste a medias** | El tema que conviene retomar. | |
 | **Lo que no se sabe** | Lo que tus piezas dejan abierto. | Va siempre en Tu noticia. |

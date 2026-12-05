@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/mesa/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.andalso.news https://commons.wikimedia.org; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<script>/* la app vive en /mesa/, pero la dirección que se ve es andalso.news/ (la base mantiene las rutas relativas) */
-if (/^\/mesa\/?(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/' + location.search + location.hash);</script>
 <title>and also · otra manera de informarte</title>
 <meta name="description" content="Guarda lo que lees en cualquier sitio, ábrelo como un tema y compón tu propia información con ayuda de la IA, a tu ritmo.">
 <meta name="theme-color" content="#F0ECE3">
@@ -3230,7 +3228,7 @@ ${l.length ? l.map(recorteHTML).join('') : `<div class="bol-vacio"><b>Tu bolsill
       try { const r = await fetch(API + '/temas', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; remotos = limpiaTxt((await r.json()).temas || []); } catch (e) { return; }
       let cambia = false, cambiaAct = false;
       remotos.forEach(rt => {
-        if (!rt || !rt.id || rt.esc) return; rt.analizando = false; // los temas de escenarios (esc) son de mesa/escenario/
+        if (!rt || !rt.id || rt.esc || rt.nucleo) return; rt.analizando = false; // los temas de escenarios (esc) son de mesa/escenario/; los proyectos del núcleo 2 (nucleo), de app/
         if (rt.borrado) { // borrado en otro dispositivo: gana si es posterior al último cambio de aquí
           const i = temas.findIndex(t => t.id === rt.id);
           if (i >= 0 && modDe(temas[i]) <= rt.mod) { temas.splice(i, 1); cambia = true; if (rt.id === temaAct) cambiaAct = 'borrado'; }
