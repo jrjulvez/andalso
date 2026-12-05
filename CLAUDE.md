@@ -80,7 +80,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - Que el fundador pruebe en iPhone real los gestos (pellizco, toque largo, arrastre) y la portada nueva.
 - Fotos de temas buscadas por título en Commons: valorar si se quitan y se deja la inicial.
 - Comparativa objetiva 4.6 + Tavily frente a 5.5 + búsqueda de Anthropic con 5 preguntas reales.
-- Revisar en un par de días el gasto real de Bedrock en la consola de AWS (Billing → Credits), y abrir la factura de noviembre (Billing → Bills; aviso del 01-12) para confirmar que es 0,00 USD.
+- Comprobado el 05-12-2026 en la consola: los créditos SÍ cubren Claude en Bedrock (se factura por Marketplace y cada línea lleva su crédito; total a pagar 0,00 USD). Crédito usado: 0,14 USD en noviembre y unos 19 USD estimados en diciembre (Sonnet 4.6, 17,48; Haiku 4.5, 0,51; nada más con cargo); quedan unos 80,94 USD. Sonnet es casi todo el gasto: vigilarlo cada semana en Billing → Credits.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
 - Vigilar el consumo de créditos de Tavily con el modo avanzado.
 - Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.

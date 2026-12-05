@@ -1,4 +1,4 @@
-Estado: terminado y **revisado por finanzas (05-12-2026)**: visto bueno a las cuentas, con cinco correcciones ya aplicadas. Queda abierta, sobre todo, una duda que solo resuelve la consola de AWS: si los créditos cubren Claude (ver «Revisión de finanzas (05-12-2026)», al final).
+Estado: terminado y **revisado por finanzas (05-12-2026)**: visto bueno a las cuentas, con cinco correcciones ya aplicadas. La duda de si los créditos cubren Claude **quedó resuelta el 05-12 por la noche en la consola del fundador: sí lo cubren** (líneas de Marketplace «Claude … (Amazon Bedrock Edition)» con su crédito al lado y 0,00 USD a pagar). Gasto real de diciembre hasta el 05-12: Sonnet 4.6, 17,48 USD; Haiku 4.5, 0,51 USD; crédito restante estimado, 80,94 USD. Ojo: es más de los ~6 USD que se suponían en este documento, y casi todo es Sonnet (la app de escenarios y las pruebas); la síntesis lo recoge.
 
 # 14 · Plan de negocio, con los costes medidos
 
