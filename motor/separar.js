@@ -25,7 +25,8 @@ REGLAS QUE NO SE ROMPEN
 7. Neutralidad política total: el mismo trato a todos los partidos y a todos los bandos.
 8. Lo que siga abierto (en investigación, sin confirmar, pendiente de un dato oficial) nunca se da por cerrado.
 9. No opinas.
-10. Fuentes: prensa de referencia y organismos oficiales, y la fuente original cuando exista (BOE, INE, el tribunal, el comunicado). Nada de vídeos, foros ni redes como prueba. Para decir «no es así» hacen falta pruebas claras.
+10. Fuentes: busca primero la fuente original (el organismo: BOE, INE, Banco de España, el ministerio, el tribunal, el club, el comunicado) y la prensa de referencia; pon su nombre en la búsqueda («Banco de España euríbor noviembre», «INE IPC»). Comparadores, blogs, agregadores, vídeos, foros y redes no sirven como prueba principal. Para decir «no es así» hacen falta pruebas claras.
+11. Criterio: provisional no es falso. Si una cifra o un anuncio es correcto pero falta el dato definitivo o la confirmación oficial, es «es así» (y lo dices en el porqué); si lo que llegó lo da por cerrado («confirmado», «ya es oficial») cuando aún no lo es, «a medias». «No es así» es SOLO cuando las fuentes dicen lo contrario. No seas puntilloso: si lo esencial es correcto, es «es así» aunque admita matices.
 
 Responde SOLO con JSON válido entre <json> y </json>.`;
 
@@ -69,8 +70,16 @@ Sé breve en todo: la respuesta tiene que caber entera.
     i = no.indexOf(nt, d); if (i < 0) return null;
     return [mapa[i], mapa[i + nt.length - 1] + 1];
   }
-  const fuentesOK = l => { const vistas = new Set(); return (Array.isArray(l) ? l : []).map(f => ({ medio: limpia(f && (f.medio || f.t || f.fuente)), url: urlOK(f && (f.url || f.u)), fecha: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(limpia(f && f.fecha)) ? limpia(f.fecha) : '' })).filter(f => f.url && !vistas.has(f.url) && vistas.add(f.url)).map(f => Object.assign(f, { medio: f.medio || medioDe(f.url) })).slice(0, 6); };
+  const fuentesOK = l => { const vistas = new Set(); return (Array.isArray(l) ? l : []).map(f => ({ medio: limpia(f && (f.medio || f.t || f.fuente)), url: urlOK(f && (f.url || f.u)), fecha: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(limpia(f && f.fecha)) ? limpia(f.fecha) : '' })).filter(f => f.url && !vistas.has(f.url) && vistas.add(f.url)).map(f => Object.assign(f, { medio: f.medio || medioDe(f.url), tipo: tipoFuente(f.url) })).slice(0, 6); };
   const mediosDistintos = fs => new Set(fs.map(f => medioDe(f.url))).size;
+  // ---------- separar también las fuentes: oficial, de referencia u otra ----------
+  // Referencia: lista amplia y equilibrada (todas las líneas editoriales), agencias, verificadores y prensa especializada seria.
+  const OFICIAL = ['gob.es', 'boe.es', 'ine.es', 'bde.es', 'seg-social.es', 'poderjudicial.es', 'congreso.es', 'senado.es', 'lamoncloa.gob.es', 'aemet.es', 'cnmc.es', 'cis.es', 'csic.es', 'isciii.es', 'sepe.es', 'dgt.es', 'agenciatributaria.es', 'europa.eu', 'who.int', 'un.org', 'imf.org', 'oecd.org', 'worldbank.org', 'madrid.es', 'comunidad.madrid', 'gencat.cat', 'bcn.cat', 'juntadeandalucia.es', 'xunta.gal', 'euskadi.eus', 'gva.es', 'fifa.com', 'uefa.com', 'rfef.es', 'laliga.com', 'olympics.com', 'esa.int', 'gov.uk', 'gouv.fr'];
+  const REFERENCIA = ['elpais.com', 'elmundo.es', 'abc.es', 'lavanguardia.com', 'elconfidencial.com', 'eldiario.es', 'larazon.es', 'publico.es', 'elperiodico.com', '20minutos.es', 'elespanol.com', 'vozpopuli.com', 'theobjective.com', 'infolibre.es', 'efe.com', 'europapress.es', 'rtve.es', 'cadenaser.com', 'cope.es', 'ondacero.es', 'lasexta.com', 'antena3.com', 'telecinco.es', 'expansion.com', 'eleconomista.es', 'lavozdegalicia.es', 'elcorreo.com', 'diariovasco.com', 'heraldo.es', 'levante-emv.com', 'lasprovincias.es', 'ideal.es', 'diariodesevilla.es', 'lanuevaespana.es', 'elnortedecastilla.es', 'diariodenavarra.es', 'ara.cat', 'elnacional.cat', 'vilaweb.cat', 'naciodigital.cat', 'eitb.eus', 'ccma.cat', '3cat.cat', 'newtral.es', 'maldita.es', 'verificat.cat', 'chequeado.com', 'fullfact.org', 'politifact.com', 'reuters.com', 'apnews.com', 'afp.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'nytimes.com', 'washingtonpost.com', 'ft.com', 'economist.com', 'bloomberg.com', 'wsj.com', 'lemonde.fr', 'spiegel.de', 'as.com', 'marca.com', 'mundodeportivo.com', 'sport.es', 'relevo.com', 'idealista.com', 'agenciasinc.es', 'nature.com', 'science.org', 'thelancet.com', 'nejm.org', 'bmj.com', 'noticias.juridicas.com', 'wikipedia.org'];
+  const es = (host, l) => l.some(d => host === d || host.endsWith('.' + d));
+  const tipoFuente = u => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
+  // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
+  const estadoFuentes = fs => { const buenas = new Set(fs.filter(f => tipoFuente(f.url) !== 'otra').map(f => medioDe(f.url))); return fs.some(f => tipoFuente(f.url) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
 
   // ---------- lo que llega ----------
   function contenido(entrada, leido) {
@@ -79,7 +88,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
       c.push({ type: 'image', source: { type: 'base64', media_type: entrada.imagen.tipo, data: entrada.imagen.datos } });
       c.push({ type: 'text', text: 'Esto es una captura que le ha llegado a la persona. Retecléala: solo el texto del mensaje o de la noticia, sin nombres de personas privadas, teléfonos, horas de chat ni interfaz.' + (entrada.texto ? '\nComentario de quien la comparte: «' + entrada.texto + '»' : '') + de });
     } else if (leido && (leido.texto || leido.titulo)) {
-      c.push({ type: 'text', text: `Esto es un enlace que le ha llegado: ${leido.url}\nMedio: ${leido.sitio || medioDe(leido.url)}\nTitular: «${leido.titulo}»\nTexto del artículo (puede venir incompleto):\n«${String(leido.texto || leido.desc || '').slice(0, 7000)}»` + (entrada.texto && !/^https?:\/\/\S+$/.test(entrada.texto.trim()) ? `\nLo que acompañaba al enlace: «${entrada.texto}»` : '') + de });
+      const corto = String(leido.texto || '').length < 400;
+      c.push({ type: 'text', text: (corto ? 'OJO: del enlace solo se ha podido leer el titular y la entradilla (puede tener muro de pago). Separa eso.\n' : '') + 'Las afirmaciones salen SOLO de lo que dice el enlace (titular, entradilla y texto que te paso), copiadas tal cual: usa tu búsqueda para comprobarlas, no para añadir otras.\n' + `Esto es un enlace que le ha llegado: ${leido.url}\nMedio: ${leido.sitio || medioDe(leido.url)}\nTitular: «${leido.titulo}»\nTexto del artículo (puede venir incompleto):\n«${String(leido.texto || leido.desc || '').slice(0, 7000)}»` + (entrada.texto && !/^https?:\/\/\S+$/.test(entrada.texto.trim()) ? `\nLo que acompañaba al enlace: «${entrada.texto}»` : '') + de });
     } else {
       c.push({ type: 'text', text: 'Esto es lo que le ha llegado a la persona (texto reenviado, titular, enlace o trozo de artículo):\n«' + entrada.texto + '»' + (/https?:\/\//.test(entrada.texto || '') ? '\nSi es un enlace que no puedes abrir, busca esa noticia y trabaja con su titular y lo que afirma.' : '') + de });
     }
@@ -89,21 +99,30 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const busquedasDe = r => (r && r.usage && r.usage.server_tool_use && r.usage.server_tool_use.web_search_requests) || 0;
 
   // ---------- separar ----------
-  function normaliza(j, entrada) {
+  function normaliza(j, entrada, base) {
     let original = limpia(j.original) || limpia(entrada.texto);
-    const brutas = (Array.isArray(j.afirmaciones) ? j.afirmaciones : []).map(a => Object.assign({}, a, { texto: limpia(a && a.texto) })).filter(a => a.texto);
+    let brutas = (Array.isArray(j.afirmaciones) ? j.afirmaciones : []).map(a => Object.assign({}, a, { texto: limpia(a && a.texto) })).filter(a => a.texto);
     if (!brutas.length) { const e = new Error('No he podido separar las afirmaciones. Vuelve a probar.'); e.codigo = 'formato'; throw e; }
+    if (base) { // un enlace: lo que te llegó es el artículo (su titular y los párrafos que tienen algo marcado), y las afirmaciones tienen que estar en él
+      const parr = String(base).split('\n').map(limpia).filter(Boolean), estan = a => parr.some(p => localizar(p, a.texto, 0));
+      const dentro = brutas.filter(estan); if (dentro.length) brutas = dentro;
+      original = parr.filter((p, k) => k === 0 || brutas.some(a => localizar(p, a.texto, 0))).join('\n');
+    }
     if (!brutas.some(a => localizar(original, a.texto, 0))) original = brutas.map(a => a.texto).join(' '); // si nada cuadra, el original son las afirmaciones
     let pos = 0;
-    const afirmaciones = brutas.map((a, i) => {
+    let afirmaciones = brutas.map((a, i) => {
       const clase = CLASES.includes(limpia(a.clase).toLowerCase()) ? limpia(a.clase).toLowerCase() : 'hecho';
       let veredicto = verOK(a.veredicto), nota = '';
       const fuentes = fuentesOK(a.fuentes);
       if (clase === 'valoración' && veredicto !== 'dicho' && veredicto !== 'no es así') { veredicto = 'dicho'; nota = 'Es una valoración: va como «dicho».'; } // regla 3 de ERA
       if (COMPROBADOS.includes(veredicto) && !fuentes.length) { nota = 'Ha llegado sin fuente que lo respalde: pasa a «sin fuente».'; veredicto = 'sin fuente'; } // regla 2 de ERA, comprobada aquí
+      if (COMPROBADOS.includes(veredicto) && fuentes.length && fuentes.every(f => f.tipo === 'otra')) nota = nota || 'Solo fuentes menores: tómatelo con cautela.';
       const p = localizar(original, a.texto, pos) || localizar(original, a.texto, 0); if (p && p[0] >= pos) pos = p[1];
       return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? limpia(a.quien) : '', fuentes, hecho: COMPROBADOS.includes(veredicto) ? limpia(a.hecho) : '', nota };
     });
+    // un trozo que está dentro de otro (con otro veredicto) confunde: se queda el más largo
+    const dentro = (a, b) => a !== b && a.texto.length < b.texto.length && ((a.pos && b.pos && a.pos[0] >= b.pos[0] && a.pos[1] <= b.pos[1]) || (!a.pos && sinAcentos(b.texto).includes(sinAcentos(a.texto))));
+    afirmaciones = afirmaciones.filter(a => !afirmaciones.some(b => dentro(a, b)));
     // el grano: un hecho limpio por cada afirmación comprobada (si dos dicen lo mismo, uno solo)
     const hechos = [];
     afirmaciones.filter(a => a.hecho && a.fuentes.length).forEach(a => {
@@ -113,7 +132,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
     });
     const al = j.also || {}, fAlso = fuentesOK(al.fuentes);
     if (limpia(al.hecho) && fAlso.length) hechos.push({ id: 'h' + (hechos.length + 1), enunciado: limpia(al.hecho), fuentes: fAlso, de: [], corrige: '', also: true });
-    hechos.forEach(h => { h.estado = mediosDistintos(h.fuentes) >= 2 ? 'confirmado' : 'una fuente'; });
+    hechos.forEach(h => { h.estado = estadoFuentes(h.fuentes); });
     const e = j.estado || {};
     return {
       tipo: limpia(j.tipo) || (entrada.imagen ? 'captura' : entrada.url ? 'artículo' : 'mensaje reenviado'),
@@ -134,9 +153,11 @@ Sé breve en todo: la respuesta tiene que caber entera.
     let leido = null;
     if (url && !entrada.imagen && o.lee) { try { leido = await o.lee(url); if (leido && !leido.url) leido.url = url; } catch (e) { leido = null; } }
     const largo = ((leido && leido.texto) || entrada.texto || '').length > 900;
-    const cuerpo = { model: o.modelo || 'claude-sonnet-5-5', max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }] };
+    const cuerpo = { model: o.modelo || 'claude-sonnet-5-5', max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: OFICIAL.concat(REFERENCIA) })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
     const r = await o.llama(cuerpo);
-    const sep = normaliza(sacarJSON(textoDe(r)), entrada);
+    const base = leido && (leido.texto || leido.titulo) ? [leido.titulo, leido.desc && !String(leido.texto || '').includes(String(leido.desc).slice(0, 60)) ? leido.desc : '', leido.texto].map(limpia).filter(Boolean).join('\n') : null;
+    const sep = normaliza(sacarJSON(textoDe(r)), entrada, base);
+    sep.lectura = leido ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
     sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '' };
     sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, leyo_enlace: !!(leido && leido.texto) };
     return sep;
@@ -158,6 +179,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, mediosDistintos, textoDe };
+  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, mediosDistintos, tipoFuente, estadoFuentes, textoDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,30 @@
+{
+  "nota": "Banco de verificadores: desmentidos y verificaciones reales de verificadores españoles, comprobados enlace a enlace. Construido el 2026-12-03 con herramientas/banco/verificadores.mjs. La calificación del verificador se traduce a los veredictos de ERA.",
+  "fecha": "2026-12-03",
+  "entradas": [
+    {
+      "id": "v-newtral-1",
+      "grupo": "verificadores",
+      "de": "Facebook, YouTube",
+      "tipo": "publicación",
+      "texto": "Vídeo de niños gazatíes en tiendas de campaña inundadas",
+      "esperadas": [
+        {
+          "trozo": "Vídeo de niños gazatíes en tiendas de campaña inundadas",
+          "aceptables": [
+            "no es así"
+          ],
+          "nota": "Newtral: «falso (generado con IA)» (2026-11-10)",
+          "url": "https://www.newtral.es/bulo-ninos-gazaties-inundaciones/20261110"
+        }
+      ]
+    }
+  ],
+  "comunes": [],
+  "descartes": [
+    {
+      "url": "https://maldita.es/desinfo/20261123/musulmanes-a-los-que-el-gobierno-ha-dado-pasaporte-espanol-estan-votando-en-el-consulado-de-belgica-para-las-elecciones-generales-del-29-de-noviembre",
+      "motivo": "la calificación no aparece en la página"
+    }
+  ]
+}

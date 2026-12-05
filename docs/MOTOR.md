@@ -136,3 +136,29 @@ Además: el tiempo de cada paso y el coste. Hay que arreglar que cada llamada ga
 - Cada separación cuesta 1 llamada, más como mucho 1 de arbitraje.
 - La invitación de evaluación tiene 60 llamadas al día; hoy se agotó.
 - Hechos de 2026 que el motor da por confirmados con sus fuentes no los puedo comprobar yo por mi cuenta (por ejemplo, una reforma constitucional de 2026). Eso solo lo arregla mirar las fuentes o tu criterio.
+
+### Medición del 03-12-2026 (IA real; informes en `docs/banco/`)
+| Medida | Semilla, Sonnet, 2 pasadas (13 entradas, con 2 enlaces y 1 captura) | Tras los arreglos (las 5 que fallaban, 2 pasadas) | Haiku (6 entradas, 1 pasada) |
+|---|---|---|---|
+| Afirmaciones encontradas | 26 de 27 | 8 de 9 (la que falta es un fallo de la medida, ya corregido) | 13 de 13 |
+| Veredicto aceptable | 24 de 26 | 8 de 8 | 13 de 13 |
+| Errores graves | 0 en la 1.ª pasada, **2 en la 2.ª** | 0 en las dos | 0 |
+| Mismo veredicto en las 2 pasadas | 21 de 26 | 7 de 8 | — |
+| Trozos literales | 88 % | 100 % | 100 % |
+| Hechos confirmados de verdad (oficial o 2 de referencia) | **10 de 39**; 17 solo con webs menores | 11 de 19 | 6 de 18; 8 solo con webs menores |
+| Tiempo por entrada (mediana) | 25 s | 27 s | 18 s |
+| Coste por entrada | ~0,075 USD | ~0,09 USD | ~0,02 USD |
+
+**Lo que se ha visto y arreglado:**
+- **Los 2 errores graves.** «Confirmado: las pensiones suben un 3,5 %…» salió como «no es así» porque el dato es provisional. Regla 11: provisional no es falso. Lo correcto es «es así», o «a medias» si lo dan por cerrado. «No es así», solo si las fuentes dicen lo contrario. Y nada de ser puntilloso.
+- **Enlaces.** La IA sacaba afirmaciones de su búsqueda, no del artículo. Ahora salen de lo que dice el enlace y se localizan en su texto real: «lo que te llegó» es el titular y los párrafos marcados. Se avisa cuando solo se pudo leer el titular (muro de pago).
+- **Las fuentes, el punto débil.** El buscador trae muchas webs menores, y pedírselo en las instrucciones no basta. El motor pide ahora buscar solo en fuentes fiables; si no hay nada, el intermediario busca en abierto y avisa. **Se activa al fusionar** (cambio en el intermediario) y entonces hay que volver a medir.
+- **Captura.** La cadena de WhatsApp se lee y se separa bien: todo es paja o «dicho», nada de grano.
+
+**Lo que no ha funcionado:** construir el banco con desmentidos reales buscándolos con la IA. Trajo pocos (9 y 2), casi todos recopilaciones o declaraciones de campaña de un solo partido, y solo 3 pasaron la comprobación. Haría falta leer los listados de los verificadores directamente (otro cambio en el intermediario) o, mejor, **las cosas reales que te llegan a ti**.
+
+**Pendiente:**
+1. Fusionar.
+2. Volver a medir con la búsqueda en fuentes fiables.
+3. Decidir Haiku o Sonnet para separar.
+4. Banco con las cosas reales del fundador.

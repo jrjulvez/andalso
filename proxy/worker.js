@@ -559,7 +559,13 @@ async function atender(req, env) {
   if (Array.isArray(cuerpo.tools)) {
     cuerpo.tools = cuerpo.tools
       .filter(t => t && typeof t.type === 'string' && t.type.startsWith('web_search'))
-      .map(t => ({ type: t.type, name: 'web_search', max_uses: Math.min(Number(t.max_uses) || 3, rol === 'cuenta' ? MAX_BUSQUEDAS_CUENTA : MAX_BUSQUEDAS) }));
+      .map(t => {
+        const o = { type: t.type, name: 'web_search', max_uses: Math.min(Number(t.max_uses) || 3, rol === 'cuenta' ? MAX_BUSQUEDAS_CUENTA : MAX_BUSQUEDAS) };
+        // el motor (motor/separar.js) puede pedir buscar solo en fuentes fiables: lista de dominios, saneada
+        const dom = Array.isArray(t.allowed_domains) ? [...new Set(t.allowed_domains.map(x => String(x).toLowerCase().trim()).filter(x => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(x) && x.length <= 80))].slice(0, 150) : [];
+        if (dom.length) o.allowed_domains = dom;
+        return o;
+      });
     if (!cuerpo.tools.length) delete cuerpo.tools;
   }
   ESPERA(sumar(kv, 'e:' + hoy() + ':llamada'));
@@ -772,7 +778,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
       uso.server_tool_use.web_search_requests++;
       const q = String((ll.input && ll.input.consulta) || '').slice(0, 120);
       if (avisa) avisa({ e: 'busca', q });
-      const res = await buscarTavily(ll.input || {}, env.TAVILY_API_KEY, opc.busqueda);
+      const res = await buscarTavily(ll.input || {}, env.TAVILY_API_KEY, Object.assign({}, opc.busqueda, ws && ws.allowed_domains ? { dominios: ws.allowed_domains } : {}));
       for (const m of res.matchAll(/^URL: (\S+)/gm)) uso.urls.push(m[1]);
       if (avisa) avisa({ e: 'fuentes', de: [...new Set([...res.matchAll(/^URL: https?:\/\/(?:www\.)?([^\/\s]+)/gm)].map(m => m[1]))].slice(0, 6) });
       resultados.push({ type: 'tool_result', tool_use_id: ll.id, content: `<resultados_web consulta="${q.replace(/"/g, "'")}">\n${res}\n</resultados_web>` });
@@ -860,7 +866,8 @@ async function buscarTavily(entrada, key, opc = {}) {
   if (!consulta) return 'Consulta vacía.';
   const noticias = entrada.tipo === 'noticias', periodo = PERIODOS[entrada.periodo];
   // 1. caché: misma consulta, mismo tipo y plazo → mismo resultado durante unas horas (noticias 3 h, resto 24 h)
-  const kc = 'tv:' + (await huella(JSON.stringify([normalizaConsulta(consulta), noticias ? 'n' : 'g', periodo || '']))).slice(0, 40);
+  const dominios = Array.isArray(opc.dominios) && opc.dominios.length ? opc.dominios : null; // solo fuentes fiables (lo pide el motor)
+  const kc = 'tv:' + (await huella(JSON.stringify([normalizaConsulta(consulta), noticias ? 'n' : 'g', periodo || ''].concat(dominios ? [dominios.join(',')] : [])))).slice(0, 40);
   if (KVC) { try { const c = await KVC.get(kc); if (c) { ESPERA(suma('tvc:' + hoy(), 1, DIA * 3)); return c; } } catch (e) {} }
   // 2. cupo del mes: las personas no tocan la reserva del hilo; el hilo sí puede usarla
   const est = await estadoTavily();
@@ -869,6 +876,7 @@ async function buscarTavily(entrada, key, opc = {}) {
   const avanzada = est.modo === 'avanzada' && !opc.basica;
   const cuerpo = avanzada ? { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'advanced', chunks_per_source: 3, max_results: 8, include_answer: false } : { query: consulta.slice(0, 400), topic: noticias ? 'news' : 'general', search_depth: 'basic', max_results: opc.max || 6, include_answer: false };
   if (periodo) cuerpo.time_range = periodo; else if (noticias) cuerpo.time_range = 'month';
+  if (dominios) cuerpo.include_domains = dominios;
   const pedir = async c => {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
     try { return await fetch('https://api.tavily.com/search', { method: 'POST', signal: ctl.signal, headers: { 'Authorization': 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify(c) }); } finally { clearTimeout(t); }
@@ -882,6 +890,10 @@ async function buscarTavily(entrada, key, opc = {}) {
     const d = await r.json();
     // quita las URL repetidas
     const vistos = new Set(), res = (d.results || []).filter(x => x.url && !vistos.has(x.url) && vistos.add(x.url)).slice(0, opc.max || 8);
+    if (!res.length && dominios) { // nada en fuentes fiables: se busca en abierto, avisando
+      const abierta = await buscarTavily(entrada, key, Object.assign({}, opc, { dominios: null }));
+      return 'Ninguna fuente fiable (prensa de referencia u organismo oficial) tiene esto. Resultados de otras webs, que no bastan como prueba principal: úsalos con cautela y dilo.\n\n' + abierta;
+    }
     if (!res.length) return 'Sin resultados para: ' + consulta + (periodo || noticias ? '. Prueba sin limitar el plazo o con tipo general.' : '. Prueba con otras palabras.');
     const txt = res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').replace(/\s+/g, ' ').slice(0, 1400)}`).join('\n\n');
     if (KVC) ESPERA(KVC.put(kc, txt, { expirationTtl: noticias || periodo === 'day' ? CACHE_TAVILY_NOTICIAS : CACHE_TAVILY_GENERAL }).catch(() => {}));

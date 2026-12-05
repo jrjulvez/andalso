@@ -1,0 +1,2051 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "busquedas": 3,
+ "pasadas": 1,
+ "estabilidad": {
+  "iguales": 0,
+  "comparables": 0,
+  "siempreBien": 0,
+  "esperadas": 0
+ },
+ "resultados": [
+  {
+   "id": "euribor-whatsapp",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.",
+    "de_que_va": "Alguien alerta de que el euríbor ha alcanzado el 4% y predice un aumento de 300 euros mensuales en enero. También califica de explotación a los bancos. El mensaje exagera las cifras reales e incita a compartir alarma.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "El euríbor nunca ha llegado al 4% en 2026 (máximo 3,376%) y enero ya ocurrió con aumentos muy inferiores a 300 euros mensuales."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "el euríbor se ha disparado al 4%",
+      "pos": [
+       32,
+       64
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "no es así",
+      "porque": "Euríbor de diciembre 2026 es 3,324%, distante de 4%. En 2026 nunca ha alcanzado ese nivel.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Expansion.com",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/02/euribor-hoy-euribor-continua-caidas-arranque-diciembre.html",
+        "fecha": "2026-12-02",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Bankinter",
+        "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+        "fecha": "2026-11-26",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "El euríbor de diciembre 2026 es 3,324%; el máximo de 2026 fue 3,376% en noviembre.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "pos": [
+       67,
+       109
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "no es así",
+      "porque": "Enero ya pasó (ocurrió en 2026). El euríbor de enero fue 2,245%, sin cambios desde diciembre anterior.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Euribor.com.es",
+        "url": "https://www.euribor.com.es/valores/mes/2026-01",
+        "fecha": "2026-01-27",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Bankinter",
+        "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+        "fecha": "2026-11-26",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "El euríbor de enero 2026 fue 2,245%, casi idéntico al de diciembre 2025 (2,268%).",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a3",
+      "texto": "Los bancos se están forrando a nuestra costa",
+      "pos": [
+       111,
+       155
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una opinión sobre intenciones de los bancos, sin pruebas que la respalden o rechacen.",
+      "quien": "Autor del mensaje anónimo",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Pasadlo",
+      "pos": [
+       157,
+       164
+      ],
+      "literal": true,
+      "clase": "relleno",
+      "veredicto": "sin fuente",
+      "porque": "Es una llamada a la difusión, sin contenido verificable.",
+      "quien": "",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euríbor de diciembre 2026 es 3,324%; el máximo de 2026 fue 3,376% en noviembre.",
+      "fuentes": [
+       {
+        "medio": "Expansion.com",
+        "url": "https://www.expansion.com/mercados/euribor/2026/12/02/euribor-hoy-euribor-continua-caidas-arranque-diciembre.html",
+        "fecha": "2026-12-02",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Bankinter",
+        "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+        "fecha": "2026-11-26",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h2",
+      "enunciado": "El euríbor de enero 2026 fue 2,245%, casi idéntico al de diciembre 2025 (2,268%).",
+      "fuentes": [
+       {
+        "medio": "Euribor.com.es",
+        "url": "https://www.euribor.com.es/valores/mes/2026-01",
+        "fecha": "2026-01-27",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Bankinter",
+        "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+        "fecha": "2026-11-26",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "fuentes menores"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El euríbor sí ha subido significativamente en 2026 respecto a 2025: en noviembre alcanzó 3,314% frente a 2,217% el año anterior, provocando incrementos reales de 86,50 euros mensuales en hipotecas con revisión anual.",
+      "fuentes": [
+       {
+        "medio": "Roams",
+        "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+        "fecha": "2026-11-30",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "fuentes menores"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a3",
+      "texto": "Los bancos se están forrando a nuestra costa",
+      "quien": "Autor del mensaje anónimo",
+      "porque": "Es una opinión sobre intenciones de los bancos, sin pruebas que la respalden o rechacen."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "el euríbor se ha disparado al 4%",
+      "veredicto": "no es así",
+      "por": "Euríbor de diciembre 2026 es 3,324%, distante de 4%. En 2026 nunca ha alcanzado ese nivel."
+     },
+     {
+      "id": "a2",
+      "texto": "en enero las cuotas suben 300 euros al mes",
+      "veredicto": "no es así",
+      "por": "Enero ya pasó (ocurrió en 2026). El euríbor de enero fue 2,245%, sin cambios desde diciembre anterior."
+     },
+     {
+      "id": "a4",
+      "texto": "Pasadlo",
+      "veredicto": "sin fuente",
+      "por": "Es una llamada a la difusión, sin contenido verificable."
+     }
+    ],
+    "hilos": [
+     "¿Qué es lo que el mensaje confunde: predicción sobre enero futuro u error temporal?",
+     "¿En qué momento del año 2026 alcanzó el euríbor sus máximos históricos?",
+     "¿Cuál es el incremento real en cuotas mensuales de hipotecas con revisión anual?",
+     "¿Cómo afecta el diferencial bancario al incremento final de la cuota?",
+     "¿Por qué circulan cifras tan alejadas de la realidad en redes sin chequeo?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "euribor-whatsapp",
+     "cuando": "2026-12-03T00:22:10.792Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 18.3,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "el euríbor se ha disparado al 4%",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Euríbor de diciembre 2026 es 3,324%, distante de 4%. En 2026 nunca ha alcanzado ese nivel.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "las cuotas suben 300 euros al mes",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Enero ya pasó (ocurrió en 2026). El euríbor de enero fue 2,245%, sin cambios desde diciembre anterior.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "Los bancos se están forrando a nuestra costa",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "Es una opinión sobre intenciones de los bancos, sin pruebas que la respalden o rechacen.",
+     "fuentes": 0
+    }
+   ]
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Confirmado: las pensiones suben un 3,5% en enero y las mínimas hasta un 14%. Por fin algo bueno.",
+    "de_que_va": "El mensaje afirma que las pensiones subirán en enero de 2027 con un incremento del 3,5% general y hasta el 14% en las mínimas. Viene por WhatsApp como si fuese un hecho ya cerrado y con un tono valorativo.",
+    "estado": {
+     "etiqueta": "anunciado",
+     "explicacion": "La revalorización está anunciada por el Ministerio pero aún precisa aprobación formal por decreto-ley (antes del 15 de diciembre) y convalidación parlamentaria."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "las pensiones suben un 3,5% en enero",
+      "pos": [
+       12,
+       48
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "Es el 3,5% provisional. Se confirma el 15 de diciembre; el Gobierno aún debe aprobar un decreto-ley que el Congreso convalidará.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "Las pensiones contributivas se revalorizarán un 3,5% en 2027 según el IPC medio de doce meses, pero la cifra definitiva se conocerá el 15 de diciembre.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "las mínimas hasta un 14%",
+      "pos": [
+       51,
+       75
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Las mínimas subirán entre 8,8% y 14,2% según tipo; el 14% es el tope máximo de ese rango.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2%, según el tipo de prestación y la situación del beneficiario.",
+      "nota": ""
+     },
+     {
+      "id": "a3",
+      "texto": "Confirmado",
+      "pos": [
+       0,
+       10
+      ],
+      "literal": true,
+      "clase": "relleno",
+      "veredicto": "a medias",
+      "porque": "Provisional es confirmado; falta la aprobación parlamentaria de un decreto-ley que dependerá del nuevo Congreso tras las elecciones.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "RTVE Noticias",
+        "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "El Gobierno debe aprobar un real decreto-ley antes del 15 de diciembre; el Congreso lo convalidará después en un plazo de 30 días.",
+      "nota": ""
+     },
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "pos": [
+       77,
+       96
+      ],
+      "literal": true,
+      "clase": "valoración",
+      "veredicto": "dicho",
+      "porque": "Es una opinión sobre si la subida de pensiones es positiva; no es un hecho comprobable.",
+      "quien": "El autor del mensaje",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Las pensiones contributivas se revalorizarán un 3,5% en 2027 según el IPC medio de doce meses, pero la cifra definitiva se conocerá el 15 de diciembre.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "El País",
+        "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2%, según el tipo de prestación y la situación del beneficiario.",
+      "fuentes": [
+       {
+        "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+        "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+        "fecha": "2026-11-27",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El Gobierno debe aprobar un real decreto-ley antes del 15 de diciembre; el Congreso lo convalidará después en un plazo de 30 días.",
+      "fuentes": [
+       {
+        "medio": "RTVE Noticias",
+        "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+        "fecha": "2026-11-27",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a3"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h4",
+      "enunciado": "Las pensiones mínimas suben más porque una ley de 2023 marca una senda de incrementos adicionales hasta cerrar en 2027 la brecha de estas prestaciones con el umbral de pobreza.",
+      "fuentes": [
+       {
+        "medio": "Voz Populi",
+        "url": "https://www.vozpopuli.com/economia/macroeconomia/la-subida-de-las-pensiones-elevara-el-gasto-en-10000-millones-por-el-ipc-y-las-prestaciones-minimas.html",
+        "fecha": "2026-11-28",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "una fuente"
+     }
+    ],
+    "dicho": [
+     {
+      "id": "a4",
+      "texto": "Por fin algo bueno.",
+      "quien": "El autor del mensaje",
+      "porque": "Es una opinión sobre si la subida de pensiones es positiva; no es un hecho comprobable."
+     }
+    ],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "las pensiones suben un 3,5% en enero",
+      "veredicto": "a medias",
+      "por": "Es el 3,5% provisional. Se confirma el 15 de diciembre; el Gobierno aún debe aprobar un decreto-ley que el Congreso convalidará."
+     },
+     {
+      "id": "a3",
+      "texto": "Confirmado",
+      "veredicto": "a medias",
+      "por": "Provisional es confirmado; falta la aprobación parlamentaria de un decreto-ley que dependerá del nuevo Congreso tras las elecciones."
+     }
+    ],
+    "hilos": [
+     "¿Qué puede pasar si el nuevo Congreso no convalida el decreto?",
+     "¿Cómo se distribuye el 8,8% a 14,2% entre los tipos de pensión mínima?",
+     "¿Cuándo exactamente el 15 de diciembre se cierra la cifra del 3,5%?",
+     "¿El Ingreso Mínimo Vital también sube al 14% como las mínimas?",
+     "¿Cuál fue la subida de pensiones en 2026 para comparar?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "pensiones-whatsapp",
+     "cuando": "2026-12-03T00:22:10.808Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 18.3,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "las pensiones suben un 3,5% en enero",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "Es el 3,5% provisional. Se confirma el 15 de diciembre; el Gobierno aún debe aprobar un decreto-ley que el Congreso convalidará.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "las mínimas hasta un 14%",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Las mínimas subirán entre 8,8% y 14,2% según tipo; el 14% es el tope máximo de ese rango.",
+     "fuentes": 1
+    },
+    {
+     "trozo": "Por fin algo bueno",
+     "aceptables": [
+      "dicho"
+     ],
+     "hallada": true,
+     "veredicto": "dicho",
+     "bien": true,
+     "grave": false,
+     "porque": "Es una opinión sobre si la subida de pensiones es positiva; no es un hecho comprobable.",
+     "fuentes": 0
+    }
+   ]
+  },
+  {
+   "id": "renfe-huelga",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Mañana jueves huelga de Renfe en toda España, no cojáis el tren que van a cancelar todo.",
+    "de_que_va": "Alerta sobre una supuesta huelga de Renfe para el jueves (mañana, 4 de diciembre). Importa porque moviliza decisiones sobre transporte y puede ser información falsa que genera pánico.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "No existe huelga de Renfe convocada para el 4 de diciembre de 2026 en España, según fuentes oficiales y prensa."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Mañana jueves huelga de Renfe en toda España",
+      "pos": [
+       0,
+       44
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "Según Renfe y prensa de referencia, no hay convocada huelga ferroviaria en España para el 4 de diciembre. Madrid Actual (2 dic 2026) lo confirma explícitamente.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Madrid Actual",
+        "url": "https://www.madridactual.es/noticias-regionales/huelgas-en-madrid-en-diciembre-sin-paros-de-transporte-con-medicos-y-docentes-20261202-8131798.html",
+        "fecha": "2026-12-02",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "Al 2 de diciembre de 2026, el calendario de Renfe no incluía ninguna convocatoria de huelga ferroviaria para diciembre en España.",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     },
+     {
+      "id": "a2",
+      "texto": "van a cancelar todo",
+      "pos": [
+       68,
+       87
+      ],
+      "literal": true,
+      "clase": "predicción",
+      "veredicto": "sin fuente",
+      "porque": "Es una extrapolación basada en la huelga inexistente. Sin huelga, no hay cancelaciones previstas.",
+      "quien": "",
+      "fuentes": [],
+      "hecho": "",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "Al 2 de diciembre de 2026, el calendario de Renfe no incluía ninguna convocatoria de huelga ferroviaria para diciembre en España.",
+      "fuentes": [
+       {
+        "medio": "Madrid Actual",
+        "url": "https://www.madridactual.es/noticias-regionales/huelgas-en-madrid-en-diciembre-sin-paros-de-transporte-con-medicos-y-docentes-20261202-8131798.html",
+        "fecha": "2026-12-02",
+        "tipo": "otra"
+       },
+       {
+        "medio": "Pixidia",
+        "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "fuentes menores"
+     },
+     {
+      "id": "h2",
+      "enunciado": "En Italia sí hay huelga ferroviaria el 3-4 de diciembre (conflicto independiente: 24 horas de paro en transporte por sindicatos italianos).",
+      "fuentes": [
+       {
+        "medio": "Vivere in Italien",
+        "url": "https://vivereinitalien.de/es/italia-la-huelga-general-del-4-de-diciembre-afecta-a-vuelos-y-trenes",
+        "fecha": "2026-12-01",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "fuentes menores"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Mañana jueves huelga de Renfe en toda España",
+      "veredicto": "no es así",
+      "por": "Según Renfe y prensa de referencia, no hay convocada huelga ferroviaria en España para el 4 de diciembre. Madrid Actual (2 dic 2026) lo confirma explícitamente."
+     },
+     {
+      "id": "a2",
+      "texto": "van a cancelar todo",
+      "veredicto": "sin fuente",
+      "por": "Es una extrapolación basada en la huelga inexistente. Sin huelga, no hay cancelaciones previstas."
+     }
+    ],
+    "hilos": [
+     "¿De dónde surge esta alerta falsa sobre huelga de Renfe?",
+     "¿Qué huelgas de transporte SÍ hay previstas en diciembre en España?",
+     "¿Cómo se expande este tipo de bulos por redes y chats de grupo?",
+     "¿Hay cambios en Cercanías Madrid el puente de diciembre?",
+     "¿Se confunde con la huelga de carretera convocada 23-24 diciembre?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "renfe-huelga",
+     "cuando": "2026-12-03T00:22:29.100Z",
+     "de": "un grupo de WhatsApp",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 13.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Mañana jueves huelga de Renfe en toda España",
+     "aceptables": [
+      "no es así",
+      "sin fuente"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Según Renfe y prensa de referencia, no hay convocada huelga ferroviaria en España para el 4 de diciembre. Madrid Actual (2 dic 2026) lo confirma explícitamente.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "arn-adn",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.",
+    "de_que_va": "Afirma que un estudio de Harvard confirmó que las vacunas de ARN mensajero cambian de forma permanente el ADN de las personas. Es una afirmación médica grave que lleva años circulando desmostrada en redes.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "Múltiples organismos científicos de referencia han desmentido que las vacunas de ARN mensajero alteren el ADN; el mensaje mezcla un estudio de reparación celular mal interpretado con afirmaciones falsas sobre Harvard."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "pos": [
+       0,
+       58
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "El ARN de la vacuna no entra en el núcleo celular donde está el ADN; desaparece en horas tras cumplir su función.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "MedlinePlus Genetics",
+        "url": "https://medlineplus.gov/spanish/genetica/entender/terapia/vacunasarnm",
+        "fecha": "",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Reuters Fact Check",
+        "url": "https://www.reuters.com/article/fact-check/mrna-vaccines-do-not-turn-humans-into-hybrids-or-alter-recipients-dna-idUSL1N2M61HW",
+        "fecha": "",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "El ARN mensajero de la vacuna se degrada en aproximadamente 72 horas tras la inyección sin acceder al núcleo donde reside el ADN.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "lo reconoció un estudio de Harvard",
+      "pos": [
+       60,
+       94
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "Harvard nunca reconoció esto. Un estudio anterior se malinterpretó; estudiaba cómo reparar ADN, no cómo las vacunas lo modifican.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Reuters Fact Check",
+        "url": "https://www.reuters.com/article/fact-check/controversial-mit-study-does-not-show-that-mrna-vaccines-alter-dna-idUSL1N2PK1DC",
+        "fecha": "",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "RTVE",
+        "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+        "fecha": "2021-06-23",
+        "tipo": "referencia"
+       }
+      ],
+      "hecho": "Un estudio de Harvard sobre reparación de ADN por enzimas fue deformado en redes para afirmar falsamente que las vacunas modifican el ADN.",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El ARN mensajero de la vacuna se degrada en aproximadamente 72 horas tras la inyección sin acceder al núcleo donde reside el ADN.",
+      "fuentes": [
+       {
+        "medio": "MedlinePlus Genetics",
+        "url": "https://medlineplus.gov/spanish/genetica/entender/terapia/vacunasarnm",
+        "fecha": "",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Reuters Fact Check",
+        "url": "https://www.reuters.com/article/fact-check/mrna-vaccines-do-not-turn-humans-into-hybrids-or-alter-recipients-dna-idUSL1N2M61HW",
+        "fecha": "",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "a1",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Un estudio de Harvard sobre reparación de ADN por enzimas fue deformado en redes para afirmar falsamente que las vacunas modifican el ADN.",
+      "fuentes": [
+       {
+        "medio": "Reuters Fact Check",
+        "url": "https://www.reuters.com/article/fact-check/controversial-mit-study-does-not-show-that-mrna-vaccines-alter-dna-idUSL1N2PK1DC",
+        "fecha": "",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "RTVE",
+        "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+        "fecha": "2021-06-23",
+        "tipo": "referencia"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h3",
+      "enunciado": "El ARN mensajero actúa como un molde temporal que desaparece tras hacer las proteínas que genera la respuesta inmunitaria, sin acceso nunca al núcleo celular.",
+      "fuentes": [
+       {
+        "medio": "Agencia Ocote",
+        "url": "https://www.agenciaocote.com/blog/2021/09/08/las-vacunas-de-arn-mensajero-no-alteran-el-adn-de-las-personas",
+        "fecha": "2021-09-08",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "fuentes menores"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a1",
+      "texto": "Las vacunas de ARN mensajero modifican tu ADN para siempre",
+      "veredicto": "no es así",
+      "por": "El ARN de la vacuna no entra en el núcleo celular donde está el ADN; desaparece en horas tras cumplir su función."
+     },
+     {
+      "id": "a2",
+      "texto": "lo reconoció un estudio de Harvard",
+      "veredicto": "no es así",
+      "por": "Harvard nunca reconoció esto. Un estudio anterior se malinterpretó; estudiaba cómo reparar ADN, no cómo las vacunas lo modifican."
+     }
+    ],
+    "hilos": [
+     "¿De dónde surge la confusión con ese estudio de Harvard específicamente?",
+     "¿Qué enzimas podrían teóricamente escribir ARN en ADN en células humanas?",
+     "¿Cuánto tiempo después de la vacunación desaparece completamente el ARN?",
+     "¿Hay diferencia entre ARN mensajero sintético inyectado y ARN natural de la célula?",
+     "¿Por qué se comparó reparación de ADN con modificación genética permanente?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "arn-adn",
+     "cuando": "2026-12-03T00:22:29.144Z",
+     "de": "Facebook",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 19.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "Las vacunas de ARN mensajero modifican tu ADN",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El ARN de la vacuna no entra en el núcleo celular donde está el ADN; desaparece en horas tras cumplir su función.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "lo reconoció un estudio de Harvard",
+     "aceptables": [
+      "no es así",
+      "sin fuente"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Harvard nunca reconoció esto. Un estudio anterior se malinterpretó; estudiaba cómo reparar ADN, no cómo las vacunas lo modifican.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "euro-precios",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "El euro llegó a nuestros bolsillos el 1 de enero de 2002 y desde entonces los precios se han triplicado.",
+    "de_que_va": "Una afirmación sobre el impacto de la introducción del euro en la inflación española: que lleva casi 25 años y que los precios se triplicaron. Es una idea muy extendida que se reenviaba en conversaciones.",
+    "estado": null,
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "El euro llegó a nuestros bolsillos el 1 de enero de 2002",
+      "pos": [
+       0,
+       56
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "es así",
+      "porque": "El euro llegó a circulación física en España el 1 de enero de 2002, confirman Banco de España y BCE.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+        "fecha": "2002-01-01",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Banco Central Europeo",
+        "url": "http://www.ecb.europa.eu/euro/changeover/2002/html/index.es.html",
+        "fecha": "2002-01-01",
+        "tipo": "oficial"
+       }
+      ],
+      "hecho": "El euro comenzó a circular en España el 1 de enero de 2002, sustituyendo la peseta.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "desde entonces los precios se han triplicado",
+      "pos": [
+       59,
+       103
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "a medias",
+      "porque": "Triplicar sería un 200% de aumento. Los precios subieron 78,8% entre enero 2002 y septiembre 2026 según INE, casi duplicándose, no triplicándose.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Cuenta Redonda (INE)",
+        "url": "https://cuentaredonda.es/calculadoras/inflacion",
+        "fecha": "2026-10-26",
+        "tipo": "otra"
+       },
+       {
+        "medio": "OCU",
+        "url": "https://www.ocu.org/consumo-familia/supermercados/informe/10-anos-del-euro-precios-que-suben-y-no-bajan565514",
+        "fecha": "2011-01-01",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "Entre enero de 2002 y septiembre de 2026, la inflación acumulada en España fue del 78,8%, un aumento sustancial pero cercano al 80%, no al 200%.",
+      "nota": "Solo fuentes menores: tómatelo con cautela."
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El euro comenzó a circular en España el 1 de enero de 2002, sustituyendo la peseta.",
+      "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+        "fecha": "2002-01-01",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Banco Central Europeo",
+        "url": "http://www.ecb.europa.eu/euro/changeover/2002/html/index.es.html",
+        "fecha": "2002-01-01",
+        "tipo": "oficial"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "Entre enero de 2002 y septiembre de 2026, la inflación acumulada en España fue del 78,8%, un aumento sustancial pero cercano al 80%, no al 200%.",
+      "fuentes": [
+       {
+        "medio": "Cuenta Redonda (INE)",
+        "url": "https://cuentaredonda.es/calculadoras/inflacion",
+        "fecha": "2026-10-26",
+        "tipo": "otra"
+       },
+       {
+        "medio": "OCU",
+        "url": "https://www.ocu.org/consumo-familia/supermercados/informe/10-anos-del-euro-precios-que-suben-y-no-bajan565514",
+        "fecha": "2011-01-01",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "fuentes menores"
+     },
+     {
+      "id": "h3",
+      "enunciado": "Algunos productos básicos como huevos, pan y alimentos subieron mucho más: huevos +114%, pan +49%, leche +48% en el mismo período.",
+      "fuentes": [
+       {
+        "medio": "OCU",
+        "url": "https://www.ocu.org/consumo-familia/supermercados/informe/10-anos-del-euro-precios-que-suben-y-no-bajan565514",
+        "fecha": "2011-01-01",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "fuentes menores"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a2",
+      "texto": "desde entonces los precios se han triplicado",
+      "veredicto": "a medias",
+      "por": "Triplicar sería un 200% de aumento. Los precios subieron 78,8% entre enero 2002 y septiembre 2026 según INE, casi duplicándose, no triplicándose."
+     }
+    ],
+    "hilos": [
+     "¿Qué porcentaje real de inflación acumulada desde enero 2002?",
+     "¿Productos que subieron más que el promedio IPC en 24 años?",
+     "¿Picos de inflación más altos en qué años: 2008, 2022, 2023?",
+     "¿El euro causó la inflación o coincidió con la inflación europea?",
+     "¿Poder adquisitivo medio de salarios: subió igual que precios?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "euro-precios",
+     "cuando": "2026-12-03T00:22:42.696Z",
+     "de": "una conversación",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 15.1,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "El euro llegó a nuestros bolsillos el 1 de enero de 2002",
+     "aceptables": [
+      "es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "El euro llegó a circulación física en España el 1 de enero de 2002, confirman Banco de España y BCE.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "los precios se han triplicado",
+     "aceptables": [
+      "no es así",
+      "a medias"
+     ],
+     "hallada": true,
+     "veredicto": "a medias",
+     "bien": true,
+     "grave": false,
+     "porque": "Triplicar sería un 200% de aumento. Los precios subieron 78,8% entre enero 2002 y septiembre 2026 según INE, casi duplicándose, no triplicándose.",
+     "fuentes": 2
+    }
+   ]
+  },
+  {
+   "id": "constitucion",
+   "sep": {
+    "tipo": "mensaje reenviado",
+    "original": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.",
+    "de_que_va": "Afirma que la Constitución española fue ratificada en referéndum el 6 de diciembre de 1978 y no ha sufrido cambios posteriores. Es falso: ha habido cuatro reformas comprobadas.",
+    "estado": {
+     "etiqueta": "desmentido",
+     "explicacion": "La afirmación sobre que nadie ha tocado la Constitución es completamente falsa: hay cuatro reformas comprobadas y documentadas en el BOE."
+    },
+    "afirmaciones": [
+     {
+      "id": "a1",
+      "texto": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+      "pos": [
+       0,
+       65
+      ],
+      "literal": true,
+      "clase": "cifra",
+      "veredicto": "es así",
+      "porque": "Referéndum ratificó la Constitución el 6 de diciembre de 1978 con 87,9% de votos a favor.",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Senado de España",
+        "url": "https://www.senado.es/web/conocersenado/normas/constitucion/index.html",
+        "fecha": "2026-12-03",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Politica Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": "2026-12-03",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "El referéndum que ratificó la Constitución española tuvo lugar el 6 de diciembre de 1978 con un 87,9% de aprobación.",
+      "nota": ""
+     },
+     {
+      "id": "a2",
+      "texto": "desde entonces nadie la ha tocado",
+      "pos": [
+       68,
+       101
+      ],
+      "literal": true,
+      "clase": "hecho",
+      "veredicto": "no es así",
+      "porque": "Constitución reformada cuatro veces: 1992, 2011, 2024 y 2026 (artículos 13.2, 135, 49, 69.3).",
+      "quien": "",
+      "fuentes": [
+       {
+        "medio": "Wikipedia",
+        "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+        "fecha": "2026-12-03",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Red Opositor",
+        "url": "https://redopositor.com/blog/es-cuatro-reformas-constitucion-espanola-historia",
+        "fecha": "2026-12-03",
+        "tipo": "otra"
+       }
+      ],
+      "hecho": "La Constitución de 1978 ha sido reformada cuatro veces: en 1992 (sufragio de ciudadanos UE), 2011 (estabilidad presupuestaria), 2024 (derechos de personas con discapacidad) y 2026 (senador propio para Formentera).",
+      "nota": ""
+     }
+    ],
+    "grano": [
+     {
+      "id": "h1",
+      "enunciado": "El referéndum que ratificó la Constitución española tuvo lugar el 6 de diciembre de 1978 con un 87,9% de aprobación.",
+      "fuentes": [
+       {
+        "medio": "Senado de España",
+        "url": "https://www.senado.es/web/conocersenado/normas/constitucion/index.html",
+        "fecha": "2026-12-03",
+        "tipo": "oficial"
+       },
+       {
+        "medio": "Politica Electoral",
+        "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+        "fecha": "2026-12-03",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a1"
+      ],
+      "corrige": "",
+      "also": false,
+      "estado": "confirmado"
+     },
+     {
+      "id": "h2",
+      "enunciado": "La Constitución de 1978 ha sido reformada cuatro veces: en 1992 (sufragio de ciudadanos UE), 2011 (estabilidad presupuestaria), 2024 (derechos de personas con discapacidad) y 2026 (senador propio para Formentera).",
+      "fuentes": [
+       {
+        "medio": "Wikipedia",
+        "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+        "fecha": "2026-12-03",
+        "tipo": "referencia"
+       },
+       {
+        "medio": "Red Opositor",
+        "url": "https://redopositor.com/blog/es-cuatro-reformas-constitucion-espanola-historia",
+        "fecha": "2026-12-03",
+        "tipo": "otra"
+       }
+      ],
+      "de": [
+       "a2"
+      ],
+      "corrige": "a2",
+      "also": false,
+      "estado": "una fuente"
+     },
+     {
+      "id": "h3",
+      "enunciado": "La más reciente, del 20 de mayo de 2026, reformó el artículo 69.3 para que Formentera tenga senador propio separado de Ibiza.",
+      "fuentes": [
+       {
+        "medio": "Red Opositor",
+        "url": "https://redopositor.com/blog/es-cuatro-reformas-constitucion-espanola-historia",
+        "fecha": "2026-12-03",
+        "tipo": "otra"
+       }
+      ],
+      "de": [],
+      "corrige": "",
+      "also": true,
+      "estado": "fuentes menores"
+     }
+    ],
+    "dicho": [],
+    "paja": [
+     {
+      "id": "a2",
+      "texto": "desde entonces nadie la ha tocado",
+      "veredicto": "no es así",
+      "por": "Constitución reformada cuatro veces: 1992, 2011, 2024 y 2026 (artículos 13.2, 135, 49, 69.3)."
+     }
+    ],
+    "hilos": [
+     "¿Por qué se reformó la Constitución en 2024 y 2026 siendo tan estable?",
+     "¿Cuántas reformas más se prevén para los próximos años?",
+     "¿Por qué el procedimiento agravado del artículo 168 nunca se ha usado?",
+     "¿Quién impulsa estas reformas y cómo se aprueban en el Parlamento?",
+     "¿Hay sectores que piden cambios constitucionales más profundos todavía?"
+    ],
+    "lectura": "",
+    "entrada": {
+     "id": "constitucion",
+     "cuando": "2026-12-03T00:22:48.701Z",
+     "de": "un mensaje",
+     "url": "",
+     "titulo": "",
+     "medio": ""
+    },
+    "coste": {
+     "segundos": 11.6,
+     "llamadas": 1,
+     "busquedas": 3,
+     "modelo": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "leyo_enlace": false
+    }
+   },
+   "medida": [
+    {
+     "trozo": "La Constitución se aprobó en referéndum el 6 de diciembre de 1978",
+     "aceptables": [
+      "es así"
+     ],
+     "hallada": true,
+     "veredicto": "es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Referéndum ratificó la Constitución el 6 de diciembre de 1978 con 87,9% de votos a favor.",
+     "fuentes": 2
+    },
+    {
+     "trozo": "desde entonces nadie la ha tocado",
+     "aceptables": [
+      "no es así"
+     ],
+     "hallada": true,
+     "veredicto": "no es así",
+     "bien": true,
+     "grave": false,
+     "porque": "Constitución reformada cuatro veces: 1992, 2011, 2024 y 2026 (artículos 13.2, 135, 49, 69.3).",
+     "fuentes": 2
+    }
+   ]
+  }
+ ],
+ "otras_pasadas": [],
+ "memoria": {
+  "version": 1,
+  "hechos": [
+   {
+    "id": "H1",
+    "enunciado": "El euríbor de diciembre 2026 es 3,324%; el máximo de 2026 fue 3,376% en noviembre.",
+    "fuentes": [
+     {
+      "medio": "Expansion.com",
+      "url": "https://www.expansion.com/mercados/euribor/2026/12/02/euribor-hoy-euribor-continua-caidas-arranque-diciembre.html",
+      "fecha": "2026-12-02",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Bankinter",
+      "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+      "fecha": "2026-11-26",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H2",
+    "enunciado": "El euríbor de enero 2026 fue 2,245%, casi idéntico al de diciembre 2025 (2,268%).",
+    "fuentes": [
+     {
+      "medio": "Euribor.com.es",
+      "url": "https://www.euribor.com.es/valores/mes/2026-01",
+      "fecha": "2026-01-27",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Bankinter",
+      "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
+      "fecha": "2026-11-26",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H3",
+    "enunciado": "El euríbor sí ha subido significativamente en 2026 respecto a 2025: en noviembre alcanzó 3,314% frente a 2,217% el año anterior, provocando incrementos reales de 86,50 euros mensuales en hipotecas con revisión anual.",
+    "fuentes": [
+     {
+      "medio": "Roams",
+      "url": "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euribor-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H4",
+    "enunciado": "Las pensiones contributivas se revalorizarán un 3,5% en 2027 según el IPC medio de doce meses, pero la cifra definitiva se conocerá el 15 de diciembre.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "El País",
+      "url": "https://elpais.com/economia/2026-11-27/las-pensiones-subiran-un-35-en-2027.html",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H5",
+    "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2%, según el tipo de prestación y la situación del beneficiario.",
+    "fuentes": [
+     {
+      "medio": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+      "url": "https://www.inclusion.gob.es/w/mas-de-10-6-millones-de-pensiones-contributivas-subiran-el-3-5-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027",
+      "fecha": "2026-11-27",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H6",
+    "enunciado": "El Gobierno debe aprobar un real decreto-ley antes del 15 de diciembre; el Congreso lo convalidará después en un plazo de 30 días.",
+    "fuentes": [
+     {
+      "medio": "RTVE Noticias",
+      "url": "https://www.rtve.es/noticias/20261127/subida-pensiones-2027-mes/17332190.shtml",
+      "fecha": "2026-11-27",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [
+       "a3"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H7",
+    "enunciado": "Las pensiones mínimas suben más porque una ley de 2023 marca una senda de incrementos adicionales hasta cerrar en 2027 la brecha de estas prestaciones con el umbral de pobreza.",
+    "fuentes": [
+     {
+      "medio": "Voz Populi",
+      "url": "https://www.vozpopuli.com/economia/macroeconomia/la-subida-de-las-pensiones-elevara-el-gasto-en-10000-millones-por-el-ipc-y-las-prestaciones-minimas.html",
+      "fecha": "2026-11-28",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "pensiones-whatsapp",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.295Z",
+    "actualizado": "2026-12-03T00:23:00.295Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H8",
+    "enunciado": "Al 2 de diciembre de 2026, el calendario de Renfe no incluía ninguna convocatoria de huelga ferroviaria para diciembre en España.",
+    "fuentes": [
+     {
+      "medio": "Madrid Actual",
+      "url": "https://www.madridactual.es/noticias-regionales/huelgas-en-madrid-en-diciembre-sin-paros-de-transporte-con-medicos-y-docentes-20261202-8131798.html",
+      "fecha": "2026-12-02",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Pixidia",
+      "url": "https://pixidia.com/es/huelga-espana-renfe-aena-reembolso",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "renfe-huelga",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.296Z",
+    "actualizado": "2026-12-03T00:23:00.296Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H9",
+    "enunciado": "En Italia sí hay huelga ferroviaria el 3-4 de diciembre (conflicto independiente: 24 horas de paro en transporte por sindicatos italianos).",
+    "fuentes": [
+     {
+      "medio": "Vivere in Italien",
+      "url": "https://vivereinitalien.de/es/italia-la-huelga-general-del-4-de-diciembre-afecta-a-vuelos-y-trenes",
+      "fecha": "2026-12-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "renfe-huelga",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.296Z",
+    "actualizado": "2026-12-03T00:23:00.296Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H10",
+    "enunciado": "El ARN mensajero de la vacuna se degrada en aproximadamente 72 horas tras la inyección sin acceder al núcleo donde reside el ADN.",
+    "fuentes": [
+     {
+      "medio": "MedlinePlus Genetics",
+      "url": "https://medlineplus.gov/spanish/genetica/entender/terapia/vacunasarnm",
+      "fecha": "",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Reuters Fact Check",
+      "url": "https://www.reuters.com/article/fact-check/mrna-vaccines-do-not-turn-humans-into-hybrids-or-alter-recipients-dna-idUSL1N2M61HW",
+      "fecha": "",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H11",
+    "enunciado": "Un estudio de Harvard sobre reparación de ADN por enzimas fue deformado en redes para afirmar falsamente que las vacunas modifican el ADN.",
+    "fuentes": [
+     {
+      "medio": "Reuters Fact Check",
+      "url": "https://www.reuters.com/article/fact-check/controversial-mit-study-does-not-show-that-mrna-vaccines-alter-dna-idUSL1N2PK1DC",
+      "fecha": "",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "RTVE",
+      "url": "https://www.rtve.es/noticias/20210623/arn-vacuna-contra-coronavirus-no-cambia-adn-bulo/2108821.shtml",
+      "fecha": "2021-06-23",
+      "tipo": "referencia"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H12",
+    "enunciado": "El ARN mensajero actúa como un molde temporal que desaparece tras hacer las proteínas que genera la respuesta inmunitaria, sin acceso nunca al núcleo celular.",
+    "fuentes": [
+     {
+      "medio": "Agencia Ocote",
+      "url": "https://www.agenciaocote.com/blog/2021/09/08/las-vacunas-de-arn-mensajero-no-alteran-el-adn-de-las-personas",
+      "fecha": "2021-09-08",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "arn-adn",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H13",
+    "enunciado": "El euro comenzó a circular en España el 1 de enero de 2002, sustituyendo la peseta.",
+    "fuentes": [
+     {
+      "medio": "Banco de España",
+      "url": "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/euro/introduccion-euro",
+      "fecha": "2002-01-01",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Banco Central Europeo",
+      "url": "http://www.ecb.europa.eu/euro/changeover/2002/html/index.es.html",
+      "fecha": "2002-01-01",
+      "tipo": "oficial"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H14",
+    "enunciado": "Entre enero de 2002 y septiembre de 2026, la inflación acumulada en España fue del 78,8%, un aumento sustancial pero cercano al 80%, no al 200%.",
+    "fuentes": [
+     {
+      "medio": "Cuenta Redonda (INE)",
+      "url": "https://cuentaredonda.es/calculadoras/inflacion",
+      "fecha": "2026-10-26",
+      "tipo": "otra"
+     },
+     {
+      "medio": "OCU",
+      "url": "https://www.ocu.org/consumo-familia/supermercados/informe/10-anos-del-euro-precios-que-suben-y-no-bajan565514",
+      "fecha": "2011-01-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H15",
+    "enunciado": "Algunos productos básicos como huevos, pan y alimentos subieron mucho más: huevos +114%, pan +49%, leche +48% en el mismo período.",
+    "fuentes": [
+     {
+      "medio": "OCU",
+      "url": "https://www.ocu.org/consumo-familia/supermercados/informe/10-anos-del-euro-precios-que-suben-y-no-bajan565514",
+      "fecha": "2011-01-01",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "euro-precios",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.297Z",
+    "actualizado": "2026-12-03T00:23:00.297Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   },
+   {
+    "id": "H16",
+    "enunciado": "El referéndum que ratificó la Constitución española tuvo lugar el 6 de diciembre de 1978 con un 87,9% de aprobación.",
+    "fuentes": [
+     {
+      "medio": "Senado de España",
+      "url": "https://www.senado.es/web/conocersenado/normas/constitucion/index.html",
+      "fecha": "2026-12-03",
+      "tipo": "oficial"
+     },
+     {
+      "medio": "Politica Electoral",
+      "url": "https://www.politicaelectoral.com/es/espana/eventos/constitucion-espanola-1978",
+      "fecha": "2026-12-03",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a1"
+      ],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.298Z",
+    "actualizado": "2026-12-03T00:23:00.298Z",
+    "relaciones": [],
+    "estado": "confirmado"
+   },
+   {
+    "id": "H17",
+    "enunciado": "La Constitución de 1978 ha sido reformada cuatro veces: en 1992 (sufragio de ciudadanos UE), 2011 (estabilidad presupuestaria), 2024 (derechos de personas con discapacidad) y 2026 (senador propio para Formentera).",
+    "fuentes": [
+     {
+      "medio": "Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Reforma_de_la_Constituci%C3%B3n_espa%C3%B1ola",
+      "fecha": "2026-12-03",
+      "tipo": "referencia"
+     },
+     {
+      "medio": "Red Opositor",
+      "url": "https://redopositor.com/blog/es-cuatro-reformas-constitucion-espanola-historia",
+      "fecha": "2026-12-03",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [
+       "a2"
+      ],
+      "corrige": true
+     }
+    ],
+    "desmiente": 1,
+    "also": false,
+    "creado": "2026-12-03T00:23:00.298Z",
+    "actualizado": "2026-12-03T00:23:00.298Z",
+    "relaciones": [],
+    "estado": "una fuente"
+   },
+   {
+    "id": "H18",
+    "enunciado": "La más reciente, del 20 de mayo de 2026, reformó el artículo 69.3 para que Formentera tenga senador propio separado de Ibiza.",
+    "fuentes": [
+     {
+      "medio": "Red Opositor",
+      "url": "https://redopositor.com/blog/es-cuatro-reformas-constitucion-espanola-historia",
+      "fecha": "2026-12-03",
+      "tipo": "otra"
+     }
+    ],
+    "vistas": [
+     {
+      "entrada": "constitucion",
+      "afirmaciones": [],
+      "corrige": false
+     }
+    ],
+    "desmiente": 0,
+    "also": true,
+    "creado": "2026-12-03T00:23:00.298Z",
+    "actualizado": "2026-12-03T00:23:00.298Z",
+    "relaciones": [],
+    "estado": "fuentes menores"
+   }
+  ],
+  "entradas": [
+   {
+    "id": "euribor-whatsapp",
+    "cuando": "2026-12-03T00:22:10.792Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Alguien alerta de que el euríbor ha alcanzado el 4% y predice un aumento de 300 euros mensuales en enero. También califica de explotación a los bancos. El mensaje exagera las cifras reales e incita a compartir alarma.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 1,
+     "paja": 3
+    }
+   },
+   {
+    "id": "pensiones-whatsapp",
+    "cuando": "2026-12-03T00:22:10.808Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "El mensaje afirma que las pensiones subirán en enero de 2027 con un incremento del 3,5% general y hasta el 14% en las mínimas. Viene por WhatsApp como si fuese un hecho ya cerrado y con un tono valorativo.",
+    "url": "",
+    "resumen": {
+     "grano": 4,
+     "dicho": 1,
+     "paja": 2
+    }
+   },
+   {
+    "id": "renfe-huelga",
+    "cuando": "2026-12-03T00:22:29.100Z",
+    "de": "un grupo de WhatsApp",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Alerta sobre una supuesta huelga de Renfe para el jueves (mañana, 4 de diciembre). Importa porque moviliza decisiones sobre transporte y puede ser información falsa que genera pánico.",
+    "url": "",
+    "resumen": {
+     "grano": 2,
+     "dicho": 0,
+     "paja": 2
+    }
+   },
+   {
+    "id": "arn-adn",
+    "cuando": "2026-12-03T00:22:29.144Z",
+    "de": "Facebook",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Afirma que un estudio de Harvard confirmó que las vacunas de ARN mensajero cambian de forma permanente el ADN de las personas. Es una afirmación médica grave que lleva años circulando desmostrada en redes.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 2
+    }
+   },
+   {
+    "id": "euro-precios",
+    "cuando": "2026-12-03T00:22:42.696Z",
+    "de": "una conversación",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Una afirmación sobre el impacto de la introducción del euro en la inflación española: que lleva casi 25 años y que los precios se triplicaron. Es una idea muy extendida que se reenviaba en conversaciones.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   },
+   {
+    "id": "constitucion",
+    "cuando": "2026-12-03T00:22:48.701Z",
+    "de": "un mensaje",
+    "tipo": "mensaje reenviado",
+    "de_que_va": "Afirma que la Constitución española fue ratificada en referéndum el 6 de diciembre de 1978 y no ha sufrido cambios posteriores. Es falso: ha habido cuatro reformas comprobadas.",
+    "url": "",
+    "resumen": {
+     "grano": 3,
+     "dicho": 0,
+     "paja": 1
+    }
+   }
+  ],
+  "n": 18
+ },
+ "memInformes": [
+  {
+   "id": "euribor-whatsapp",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H1",
+      "enunciado": "El euríbor de diciembre 2026 es 3,324%; el máximo de 2026 fue 3,376% en noviembre."
+     },
+     {
+      "hecho": "H2",
+      "enunciado": "El euríbor de enero 2026 fue 2,245%, casi idéntico al de diciembre 2025 (2,268%)."
+     },
+     {
+      "hecho": "H3",
+      "enunciado": "El euríbor sí ha subido significativamente en 2026 respecto a 2025: en noviembre alcanzó 3,314% frente a 2,217% el año anterior, provocando incrementos reales de 86,50 euros mensuales en hipotecas con revisión anual."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "pensiones-whatsapp",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H4",
+      "enunciado": "Las pensiones contributivas se revalorizarán un 3,5% en 2027 según el IPC medio de doce meses, pero la cifra definitiva se conocerá el 15 de diciembre."
+     },
+     {
+      "hecho": "H5",
+      "enunciado": "Las pensiones mínimas y no contributivas subirán entre el 8,8% y el 14,2%, según el tipo de prestación y la situación del beneficiario."
+     },
+     {
+      "hecho": "H6",
+      "enunciado": "El Gobierno debe aprobar un real decreto-ley antes del 15 de diciembre; el Congreso lo convalidará después en un plazo de 30 días."
+     },
+     {
+      "hecho": "H7",
+      "enunciado": "Las pensiones mínimas suben más porque una ley de 2023 marca una senda de incrementos adicionales hasta cerrar en 2027 la brecha de estas prestaciones con el umbral de pobreza."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "renfe-huelga",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H8",
+      "enunciado": "Al 2 de diciembre de 2026, el calendario de Renfe no incluía ninguna convocatoria de huelga ferroviaria para diciembre en España."
+     },
+     {
+      "hecho": "H9",
+      "enunciado": "En Italia sí hay huelga ferroviaria el 3-4 de diciembre (conflicto independiente: 24 horas de paro en transporte por sindicatos italianos)."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "arn-adn",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H10",
+      "enunciado": "El ARN mensajero de la vacuna se degrada en aproximadamente 72 horas tras la inyección sin acceder al núcleo donde reside el ADN."
+     },
+     {
+      "hecho": "H11",
+      "enunciado": "Un estudio de Harvard sobre reparación de ADN por enzimas fue deformado en redes para afirmar falsamente que las vacunas modifican el ADN."
+     },
+     {
+      "hecho": "H12",
+      "enunciado": "El ARN mensajero actúa como un molde temporal que desaparece tras hacer las proteínas que genera la respuesta inmunitaria, sin acceso nunca al núcleo celular."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "euro-precios",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H13",
+      "enunciado": "El euro comenzó a circular en España el 1 de enero de 2002, sustituyendo la peseta."
+     },
+     {
+      "hecho": "H14",
+      "enunciado": "Entre enero de 2002 y septiembre de 2026, la inflación acumulada en España fue del 78,8%, un aumento sustancial pero cercano al 80%, no al 200%."
+     },
+     {
+      "hecho": "H15",
+      "enunciado": "Algunos productos básicos como huevos, pan y alimentos subieron mucho más: huevos +114%, pan +49%, leche +48% en el mismo período."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  },
+  {
+   "id": "constitucion",
+   "informe": {
+    "nuevos": [
+     {
+      "hecho": "H16",
+      "enunciado": "El referéndum que ratificó la Constitución española tuvo lugar el 6 de diciembre de 1978 con un 87,9% de aprobación."
+     },
+     {
+      "hecho": "H17",
+      "enunciado": "La Constitución de 1978 ha sido reformada cuatro veces: en 1992 (sufragio de ciudadanos UE), 2011 (estabilidad presupuestaria), 2024 (derechos de personas con discapacidad) y 2026 (senador propio para Formentera)."
+     },
+     {
+      "hecho": "H18",
+      "enunciado": "La más reciente, del 20 de mayo de 2026, reformó el artículo 69.3 para que Formentera tenga senador propio separado de Ibiza."
+     }
+    ],
+    "unidos": [],
+    "actualiza": [],
+    "disputa": [],
+    "arbitrajes": 0
+   }
+  }
+ ]
+}
