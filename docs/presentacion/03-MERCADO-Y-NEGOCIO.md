@@ -27,7 +27,7 @@ Plan de negocio · 05-12-2026 · director de producto y negocio
 | **Para quién primero** | Para usarlo: quien recibe en un grupo de WhatsApp algo sobre pensiones, el euríbor, una huelga, una vacuna o un fichaje y quiere saber qué hay de verdad antes de reenviarlo (28–50 años). Para pagar: quien prepara un examen con fuentes de actualidad (opositores y universitarios de Derecho, Periodismo, Políticas, Economía o Historia), en temporada de exámenes. Bachillerato y PAU, a través del profesorado, nunca con venta directa a menores. |
 | **Cómo gana dinero** | Una sola combinación: suscripción barata, pase de exámenes de pago único y socios fundadores en preventa, todo en autoservicio y cobrado por un vendedor registrado (*merchant of record*) que se ocupa del IVA, las facturas y las bajas. Sin publicidad y sin vender datos. Academias y centros, después, como canal. |
 | **Precios (a validar)** | Gratis: todo lo que no usa IA, sin límite, más 10 separaciones y 5 hilos al mes. Plus: 4,99 €/mes o 39 €/año. Pase de exámenes: 9,99 € por tres meses, sin renovación. Socio fundador: 29 € el primer año. |
-| **Coste de un usuario** | Habitual (30 separaciones, 15 hilos y 4 noticias al mes): 3,70 USD/mes hoy con Sonnet 4.6; 1,15 USD con Haiku 4.5; 0,84–1,41 USD con la pila prevista (Haiku 5.5 por la API de Anthropic, caché y búsqueda de pago). Un estudiante, toda la temporada de exámenes: 3,35–5,29 € con la pila prevista. La búsqueda acabará siendo el 85–90 % del coste. |
+| **Coste de un usuario** | Habitual (30 separaciones, 15 hilos y 4 noticias al mes): 3,70 USD/mes hoy con Sonnet 4.6; 1,15 USD con Haiku 4.5; 0,84–1,41 USD con la pila prevista (Haiku 5.5 por la API de Anthropic, caché y búsqueda de pago). Un estudiante, toda la temporada de exámenes: 3,35–5,29 € con la pila prevista. La búsqueda acabará siendo entre el 75 % y el 85 % del coste. |
 | **Lo que cabe sin gastar** | Los 90 USD de AWS que deja usar el Worker dan para unas 1.125 separaciones con Sonnet o 4.500 con Haiku. El cuello de botella es Tavily gratis: unas 190 separaciones al mes para todos los usuarios juntos (6 al día). Sin gastar, la beta no pasa de unas 5 personas. |
 | **Cuándo se sostiene sola** | Pagar la infraestructura pide menos de 10 suscriptores. Pagar además la cuota de autónomo pide unos 110 de pago con tarifa plana o 260 con cuota normal (2.185 y 5.199 usuarios activos al mes si paga el 5 %). Escenario base: equilibrio en el mes 12, con 3.000 usuarios activos y 200 de pago. Un sueldo modesto (1.500 €/mes) pide entre 1.460 y 2.140 personas de pago. |
 | **Inversión mínima** | 510–1.040 € de una vez (revisión legal, registro de la marca, búsqueda para la beta) y unos 90 €/mes (cuota de autónomo con tarifa plana y lo mínimo de infraestructura). Lo pueden cubrir 50 socios fundadores (unos 1.100 € netos). |
@@ -309,5 +309,142 @@ El riesgo de ir barato es que el margen no aguante si la gente usa mucho. El cup
 | Lo usa a menudo | Al mes de uso, una sola vez: «¿Te sirve? Hazte socio fundador.» | Insistir, marcar el anual por defecto, poner difícil la baja. |
 
 No hay prueba gratis con tarjeta: el plan gratis ya es la prueba. La baja, en dos clics (la lleva el vendedor registrado).
+
+## 7. Las cuentas
+
+### 7.1 Lo que cuesta cada operación
+
+| Operación | Cómo sale | Coste | Fuente |
+|---|---|---|---|
+| Separar lo que llega, con Sonnet 4.6 y hasta 3 búsquedas | Tokens reales del banco × precio de Bedrock (3 y 15 USD por millón de tokens de entrada y salida) | **0,072–0,094 USD** por separación (tres series: 0,0717; 0,0835; 0,0937); mediana de 25–27 s | `docs/banco/`, 02 y 03-12-2026 |
+| Separar con Haiku 4.5 | Igual (1 y 5 USD por millón) | **0,020 USD**; mediana de 18 s | `docs/banco/separar-2026-12-03-haiku.md` |
+| Hilo de investigación con búsqueda, con Sonnet | Estimación de finanzas | unos 0,07 USD | `finanzas/UNITARIA.md` |
+| Hilo con Haiku | Estimación (como separar con Haiku) | unos 0,02 USD | anexo A |
+| Tu noticia (redacción con Sonnet) | Estimación de finanzas | unos 0,03 USD | `finanzas/UNITARIA.md` |
+| Relacionar (análisis con Haiku, sin búsqueda) | Estimación de finanzas | unos 0,011 USD | `finanzas/UNITARIA.md` |
+| Arbitraje de memoria (Haiku, 200 tokens de salida como máximo) | Estimación | unos 0,003 USD | anexo A |
+| Búsqueda en Tavily | Precio de pago por uso | 0,008 USD por crédito; la avanzada gasta 2 | docs.tavily.com |
+| Búsqueda de Anthropic | Precio de lista | 10 USD por 1.000 búsquedas | `tecnologia/RADAR.md` |
+| Todo el banco de pruebas hasta hoy | Suma | 3,94 USD | anexo A |
+
+Calidad y coste, juntos:
+
+| | Sonnet 4.6 (tras los arreglos) | Haiku 4.5 |
+|---|---|---|
+| Veredictos aceptables | 8 de 8 | 13 de 13 |
+| Errores graves | 0 (hubo 2 en una segunda pasada antes de los arreglos) | 0 |
+| Hechos confirmados (fuente oficial o dos de referencia) | 58 % (11 de 19) | 33 % (6 de 18) |
+| Estabilidad entre pasadas | 88 % | sin medir |
+| Coste por separación | 0,07–0,09 USD | 0,02 USD |
+
+*Qué significa:* Haiku acierta igual en el veredicto, pero confirma menos hechos porque busca menos a fondo. La diferencia está en la búsqueda, no en el juicio. Las muestras son pequeñas (de 5 a 13 entradas): hay que comprobarlo con más (H4) antes de decidir.
+
+### 7.2 Lo que cuesta un usuario al mes
+
+| Perfil (estimación de uso) | Uso al mes | Llamadas / búsquedas | Hoy, Sonnet 4.6 | Hoy, Haiku 4.5 | Pila prevista sin caché | Pila prevista con caché |
+|---|---|---|---|---|---|---|
+| Ligero (le llega algo 3 veces por semana) | 12 separaciones, 4 hilos, 1 noticia, 2 relaciones, 6 arbitrajes | 25 / 44 | 1,31 USD | 0,39 USD | 0,51 USD | 0,29 USD |
+| **Habitual** (la pestaña abierta) | 30 separaciones, 15 hilos, 4 noticias, 8 relaciones, 15 arbitrajes | 72 / 120 | **3,70 USD** | **1,15 USD** | **1,41 USD** | **0,84 USD** |
+| Al tope del cupo actual (5 llamadas al día) | 60, 50, 10, 10 y 20 | 150 / 280 | 8,77 USD | 2,67 USD | 3,30 USD | 2,04 USD |
+| Estudiante, una semana de exámenes | 15, 20, 2, 6 y 8 | 51 / 85 | 2,75 USD | 0,85 USD | 0,98 USD | 0,62 USD |
+
+«Hoy, Haiku» usa Haiku 4.5 para todo salvo Tu noticia. «Pila prevista»: API de Anthropic con Haiku 5.5 (0,10 y 0,50 USD por millón de tokens, la décima parte que Haiku 4.5) para separar e investigar, Sonnet para Tu noticia y búsqueda de pago a 0,01 USD; la versión con caché supone un 30 % de aciertos de caché y 2 búsquedas por separación en lugar de 3. La calidad de Haiku 5.5 no está medida (H4). Con la pila prevista, **la búsqueda es entre el 75 % y el 85 % del coste de un usuario** (y el 90 % de una separación): la palanca está en buscar menos y mejor, no en el modelo.
+
+### 7.3 Lo que cabe en lo gratis
+
+**Créditos de AWS.** El Worker corta en 90 USD (`PRESUPUESTO_AWS`) de los 100 de crédito.
+
+| Con 90 USD | Separaciones | Personas-mes habituales | Personas-mes ligeras | Semanas de examen |
+|---|---|---|---|---|
+| Sonnet 4.6 | 1.125 | 24 | 69 | 33 |
+| Haiku 4.5 | 4.500 | 78 | 231 | 106 |
+
+Al ritmo que calcula finanzas (34–45 USD al mes, con el uso del propio fundador), los créditos se acaban entre mediados de febrero y principios de abril de 2027 (`finanzas/APROBACION-2026-12-01.md`). Además, el plan gratuito de AWS caduca hacia el 28-05-2027 (`finanzas/CAJA.md`): lo que no se use antes, se pierde.
+
+**Tavily gratis.** 1.000 créditos al mes. El Worker usa la búsqueda avanzada (2 créditos) hasta los 700 y la básica (1) después, y reserva unos 120 para el hilo diario automático. Quedan unas **572 búsquedas al mes para las personas: unas 190 separaciones al mes para todos los usuarios juntos**, 6 al día.
+
+| Perfil | Personas que caben al mes en Tavily gratis |
+|---|---|
+| Ligero | 13 |
+| Habitual | 5 |
+| Al tope del cupo | 2 |
+| Estudiante en semana de exámenes | 7 |
+
+Y el uso del propio fundador consume por sí solo unos 1.080 créditos al mes (`finanzas/APROBACION-2026-12-01.md`): a ese ritmo no queda sitio para nadie más.
+
+*Qué significa:* el cuello de botella no es la IA, es la búsqueda. Sin gastar, la beta es de unas 5 personas, y solo si el fundador limita su propio uso. Una beta de 5 adultos y 5 estudiantes durante 8 semanas necesita unas 3.325 búsquedas frente a 1.144 gratis: faltan 2.181, que cuestan 17,4 USD en básica o 34,9 USD en avanzada (12–24 USD con un 30 % de caché). En AWS, esa beta gasta 32,8 USD si todo va con Haiku, 58,2 USD con Sonnet para los adultos y Haiku para los estudiantes, y 105,8 USD si todo va con Sonnet, que no cabe. Ese gasto pasa por finanzas y necesita el «sí» del fundador.
+
+### 7.4 Qué significa el límite de 5 al día
+
+- El cupo cuenta **llamadas a la IA**, no acciones. Una separación es 1 llamada más hasta 2 arbitrajes de memoria; una pregunta en Claro son 2; una noticia, 1; relacionar, 1. En la práctica, 5 llamadas son **de 2 a 5 separaciones al día**.
+- Hay además un tope global de 20 llamadas al día para todas las cuentas juntas (`CUPO_CUENTAS_DIA`): 4 personas que gasten su cupo entero lo agotan.
+- Para «lo que me llega», basta: casi nadie recibe más de tres cosas al día que quiera comprobar. Para estudiar se queda corto: una sesión de estudio son 10–20 llamadas.
+- Como control de gasto durante la beta, está bien. Como unidad de precio, está mal: nadie entiende «llamadas», y un cupo diario castiga justo los días de más necesidad (la víspera del examen).
+- Propuesta para el producto: que no cuenten los arbitrajes ni lo que sale de la caché; contar al mes y en unidades de la persona (separaciones e hilos); sin límite para lo que no usa IA.
+
+### 7.5 Cuándo se sostiene sola
+
+Supuestos (anexo A): quien paga deja 2,85 € netos al mes y cuesta 1,10 € (margen de 1,75 €); un usuario gratis cuesta 0,05 € al mes de media; los gastos fijos son 7 € al mes sin autónomo (dominio y Workers de pago), 87 € con la tarifa plana y 207 € con la cuota normal (estimaciones).
+
+Usuarios activos al mes (MAU) que hacen falta para cubrir gastos, y entre paréntesis cuántos pagan:
+
+| Conversión a pago | Solo infraestructura (7 €) | Con tarifa plana (87 €) | Con cuota normal (207 €) |
+|---|---|---|---|
+| 3 % | 1.801 (54) | 22.381 (671) | 53.251 (1.598) |
+| 5 % | 176 (9) | 2.185 (109) | 5.199 (260) |
+| 8 % | 75 (6) | 929 (74) | 2.209 (177) |
+| 10,7 % | 49 (5) | 612 (65) | 1.456 (156) |
+
+Si el usuario gratis cuesta 0,09 € en vez de 0,05 €, con el 3 % no se llega nunca y con el 8 % hacen falta 1.529 MAU (122 de pago) con tarifa plana. **Lo que más mueve el equilibrio es la conversión y lo que cuesta el plan gratis**, más que el precio.
+
+Referencia: RevenueCat (*State of Subscription Apps 2026*) mide un 10,7 % de descargas que pagan a los 35 días en apps con muro de pago y un 2,1 % en apps con plan gratis. Nuestro 5–7 % se mide sobre usuarios activos al mes, no sobre descargas, pero aun así es exigente: con el 3 %, el equilibrio con tarifa plana se va a 22.381 MAU.
+
+Un sueldo modesto (1.500 €/mes más la cuota normal) pide 2.144 personas de pago con un 5 % de conversión (42.876 MAU) o 1.457 con un 8 % (18.218 MAU).
+
+**Escenarios** (resultado mensual al final del periodo; anexo A):
+
+| Escenario | MAU | Conversión | De pago | Ingreso neto | IA y búsqueda | Fijos | Resultado |
+|---|---|---|---|---|---|---|---|
+| Mes 6, prudente | 400 | 4 % | 16 | 46 € | 37 € | 87 € | −78 € |
+| Mes 6, base | 1.000 | 7 % | 70 | 199 € | 124 € | 87 € | −11 € |
+| Mes 6, optimista | 2.500 | 8 % | 200 | 569 € | 335 € | 87 € | +147 € |
+| Mes 12, prudente | 800 | 4 % | 32 | 91 € | 74 € | 207 € | −190 € |
+| Mes 12, base | 3.000 | 6,7 % | 201 | 572 € | 361 € | 207 € | +4 € |
+| Mes 12, optimista | 8.000 | 8 % | 640 | 1.822 € | 1.072 € | 207 € | +543 € |
+
+En el mes 12 se cuenta la cuota normal por prudencia; si el alta de autónomo es en marzo de 2027, la tarifa plana seguiría vigente y el resultado mejora unos 120 € al mes. Los socios fundadores no están en la tabla porque son un ingreso de una vez: 50 socios son unos 1.100 € netos, que cubren la inversión inicial.
+
+### 7.6 Inversión mínima
+
+| De una vez | Importe | Notas |
+|---|---|---|
+| Revisión legal de lo que se publique (derechos de prensa, condiciones, privacidad) | 300–800 € | Estimación; abogado de propiedad intelectual |
+| Registro de la marca en la OEPM | unos 150 € | Una clase (administracion.gob.es, 24-03-2026) |
+| Búsqueda para la beta (8 semanas, 10 personas) | 12–35 USD | Ver 7.3 |
+| Comparación Haiku-Sonnet (H4) y prueba ciega (H3) | unos 3 USD | En créditos de AWS si es posible |
+| Primera recarga de la API de Anthropic, al pasar a la pila prevista | 50 USD | |
+| Cuenta de desarrollador de Chrome Web Store | 5 USD | Opcional |
+| **Total** | **unos 510–1.040 €** | |
+
+| Cada mes | Importe | Notas |
+|---|---|---|
+| Cuota de autónomo con tarifa plana | 80–88 € | Primeros 12 meses (Wolters Kluwer, 22-05-2026); después, unos 200–230 € en el tramo más bajo (estimación) |
+| Cloudflare Workers de pago | 5 USD | Cuando se supere el plan gratis (1.000 escrituras al día en KV) |
+| Dominio | unos 25 USD al año | |
+| **Total** | **unos 90 €/mes** | Sin contar el tiempo del fundador ni la IA, que pagan los ingresos |
+
+Dinero gratis que pedir: AWS Activate Founders (hasta 1.000 USD en créditos; `finanzas/CAJA.md`) y los programas para startups de Anthropic y de Cloudflare (de memoria; condiciones por confirmar). Los pide el fundador.
+
+### 7.7 «Sin mantenimiento»: lo que va solo y lo que no
+
+| Va solo | No va solo |
+|---|---|
+| Cobro, IVA, facturas, bajas y reembolsos (vendedor registrado) | Cambiar de modelo o de proveedor (cada pocos meses) |
+| Cupos por plan en el Worker, cachés, tareas programadas | Banco de pruebas mensual (1–2 USD) para vigilar la calidad |
+| Avisos cuando cambia un hecho | Soporte: correos de usuarios |
+| La web (GitHub Pages) y el Worker (se publica solo) | Correcciones públicas cuando el motor se equivoca |
+| | Revisión legal y fiscal, una vez al año |
+
+En total, unas 2–4 horas a la semana del fundador (estimación), sin contar el desarrollo de producto. «Sin mantenimiento» es posible en el cobro y la infraestructura; no en la calidad: un motor que dice qué es verdad necesita que alguien mire sus errores.
 
 <!-- continúa -->
