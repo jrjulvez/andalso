@@ -417,3 +417,15 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Hay que abrir un caso de soporte *Service limit increase* desde la consola: Haiku 4.5 a 60 y Sonnet 4.6 a 20 (`L-CCA5DF70` y `L-00FF3314`). El texto está en `12-INTERMEDIARIO.md` § 3.1.
   - No bloquea la propuesta: los bancos van con `--paralelo 1`. Para la fase 5, incluirlo en «Lo que tienes que hacer tú», con el texto del caso.
   - Al fundador no se le vuelve a pedir nada hasta la presentación.
+- 2026-12-05 16:50 · cuenta principal · **Bloques asignados a la cuenta secundaria**, a petición del fundador. Son independientes de lo que lleva la principal:
+  - **14, el plan de negocio con los costes medidos** (`encargos/14-plan-de-negocio.md`, `negocio` con revisión de `finanzas`). Entrega: `docs/presentacion/14-PLAN-DE-NEGOCIO.md`.
+  - **15, la maqueta de la Sala** (`encargos/15-sala-maqueta.md`, `creativo` con revisión de `marca`). Entrega:
+    - `app/maqueta/ideas/sala.html`;
+    - `docs/presentacion/capturas/sala/`;
+    - `docs/presentacion/15-SALA.md`.
+
+  **La secundaria solo toca esos archivos.** La principal sigue con:
+  - la fase 4: la app, las láminas y el motor;
+  - mañana, el banco con IA real y el 13.
+
+  **Regla de siempre: nadie espera a nadie.** Al terminar, o al quedarse sin cuota, la secundaria sube lo que tenga y cierra turno aquí.
