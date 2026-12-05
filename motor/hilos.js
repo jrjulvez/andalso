@@ -162,7 +162,7 @@
     { id: 'templarios', re: /templari|cruzadas/, anios: [1119, 1312], claves: 'cruzadas Jerusalén órdenes militares templarios', de: 'tu tema de los templarios' },
     { id: 'siglodeoro', re: /siglo de oro|barroco/, anios: [1550, 1680], claves: 'Barroco Velázquez Cervantes Felipe IV Austrias', de: 'tu tema del Siglo de Oro' },
     { id: 'guerrafria', re: /guerra fria/, anios: [1947, 1991], claves: 'URSS Estados Unidos China telón muro', de: 'tu tema de la Guerra Fría' },
-    { id: 'meninas', obvia: 'espejo', re: /meninas|velazquez/, anios: [1656, 1656], claves: 'Velázquez Prado Felipe IV pintura espejo', de: 'tu tema de Las Meninas' }
+    { id: 'meninas', re: /meninas|velazquez/, anios: [1656, 1656], claves: 'Velázquez Prado Felipe IV pintura espejo', de: 'tu tema de Las Meninas' }
   ];
 
   // ---------- España en cada época (para «acercar» cuando no hay nada escrito a mano) ----------
@@ -266,7 +266,7 @@
       }
     },
     {
-      id: 'meninas', re: /meninas|velazquez/, anclas: 'Meninas Velázquez Prado espejo infanta cuadro',
+      id: 'meninas', obvia: 'espejo', re: /meninas|velazquez/, anclas: 'Meninas Velázquez Prado espejo infanta cuadro',
       espana: { q: '¿Quiénes son los dos borrosos del espejo del fondo?', por: 'Porque vives en España: lo tienes en el Prado, y el cuadro entero gira alrededor de ese espejo.', rama: 'El espejo del fondo', lado: 'explica' },
       bach: { q: '¿Qué cuenta el cuadro de la corte de Felipe IV, en plena crisis?', por: 'Porque estudias 2.º de Bachillerato y, si das Historia del Arte, este cuadro cae casi seguro.', rama: 'La corte en crisis', lado: 'explica', vista: 'tiempo' },
       derecho: { q: '¿Por qué le costó tanto a Velázquez la cruz que lleva pintada?', por: 'Porque estudias Derecho: para entrar en la Orden de Santiago había que probar que no vivías de un oficio, y pintar lo era.', rama: 'La cruz de Santiago', lado: 'voces' },
@@ -310,7 +310,7 @@
   // el asunto, dicho dentro de una frase: «la caída de Constantinopla», «si tenemos libre albedrío», «por qué el cielo es azul»
   function asunto(T) {
     let t = limpia(T.titulo).replace(/»,\s+de\s/, '» de ');
-    if (/^¿|\?$/.test(t)) { t = t.replace(/^¿|\?$/g, ''); return /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : 'si ' + enMinuscula(t); }
+    if (/^¿|\?$/.test(t)) { t = t.replace(/^¿|\?$/g, ''); return /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) || !/^[A-ZÁÉÍÓÚÑ]{2}/.test(t) ? (/^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n|cu[aá]l|cu[aá]nt)/i.test(t) ? '' : 'si ') + t.charAt(0).toLowerCase() + t.slice(1) : 'si ' + t; }
     return enMinuscula(corto(t, 7), T.clase === 'obra');
   }
   // la palabra que pone todo el mundo: la del dominio o, si no, un nombre propio de lo que lo explica, o el nombre común que más se repite
@@ -318,11 +318,13 @@
     const d = doms.find(x => x.obvia); if (d) return d.obvia;
     const tit = new Set(limpia(T.titulo).split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).map(sinAcentos));
     const expl = T.ideas.filter(i => ['explica', 'sostienen'].includes(i.lado));
-    for (const i of expl) { const w = limpia(i.n).split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).slice(1).find(x => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}/.test(x) && !tit.has(sinAcentos(x))); if (w) return w; }
+    const veces = w => (sinAcentos(T.texto).match(new RegExp('\\b' + sinAcentos(w) + '\\b', 'g')) || []).length;
+    for (const i of expl) { const w = limpia(i.n).split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).slice(1).find(x => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}/.test(x) && !tit.has(sinAcentos(x)) && veces(x) >= 2); if (w) return w; }
     const cuenta = {}; sinAcentos(T.texto).split(/[^a-zñ]+/).filter(w => w.length >= 5 && !VACIAS.has(w) && !tit.has(w) && !/(o|aron|aba|ia|ado|ida|ando|endo|ar|er|ir)$/.test(w)).forEach(w => { cuenta[w] = (cuenta[w] || 0) + 1; });
     const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1])[0];
     return top && top[1] >= 2 ? top[0] : '';
   }
+  const cita = x => '«' + limpia(x).replace(/«/g, '“').replace(/»/g, '”') + '»';
   const esPregunta = s => /^¿.+\?$/.test(limpia(s));
   const conSignos = s => { s = limpia(s).replace(/^¿|\?$/g, ''); return '¿' + s.charAt(0).toUpperCase() + s.slice(1) + '?'; };
   const palabras = s => limpia(s).split(' ').filter(Boolean).length;
@@ -397,7 +399,7 @@
     if (posturas.length >= 2) {
       const orden = posturas.slice().sort((a, b) => T.grado(a.id) - T.grado(b.id)), floja = orden[0], fuerte = orden[orden.length - 1];
       const q = esPregunta(floja.n) ? floja.n : conSignos(`Qué cuenta ${enMinuscula(floja.n)} que no cuenten los demás`);
-      if (palabras(q) <= 16 && T.grado(fuerte.id) > T.grado(floja.id)) pon('postura', 'esquema', 2, { pregunta: q, porque: `Te falta equilibrar: «${corto(fuerte.n, 5)}» tiene ${num(T.grado(fuerte.id))} flecha${T.grado(fuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(floja.n, 5)}», ${T.grado(floja.id) ? num(T.grado(floja.id)) : 'ninguna'}.`, anade: { lado: floja.lado, rama: corto(floja.n, 5), cuelga: [floja.id] } });
+      if (palabras(q) <= 16 && T.grado(fuerte.id) > T.grado(floja.id)) pon('postura', 'esquema', 2, { pregunta: q, porque: `Te falta equilibrar: «${corto(fuerte.n, 8)}» tiene ${num(T.grado(fuerte.id))} flecha${T.grado(fuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(floja.n, 8)}», ${T.grado(floja.id) ? num(T.grado(floja.id)) : 'ninguna'}.`, anade: { lado: floja.lado, rama: corto(floja.n, 5), cuelga: [floja.id] } });
     }
     // el tramo sin nada: de la fecha del centro a lo primero que viene
     const viene = T.ideas.filter(i => i.lado === 'viene').map(i => ({ i, a: anioDe(i.a || i.n) })).filter(x => x.a != null && T.anio != null && x.a > T.anio).sort((a, b) => a.a - b.a)[0];
@@ -421,11 +423,12 @@
     const clave = obvia(T, doms);
     const titulo = asunto(T);
     if (P.area === 'bach' || P.area === 'eso') {
+      if (!clave && fechas.length) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías contar ${titulo} en diez líneas, con su fecha y sin apuntes?`, porque: `Porque estudias ${P.dicho}: un comentario sin fecha baja nota, y en tu esquema ya hay ${num(fechas.length)}.`, anade: { lado: 'repaso', rama: 'Diez líneas con fecha', cuelga: fechas.slice(0, 3).map(i => i.id) }, gasta: 0 });
       if (clave) pon('prueba', 'estudia', 3.5, { pregunta: `¿Sabrías contar ${titulo} en diez líneas sin decir «${clave}»?`, porque: `Porque estudias ${P.dicho}: diez líneas es lo que te dan en el examen, y «${clave}» es la palabra que pone todo el mundo.`, anade: { lado: 'repaso', rama: 'Diez líneas sin apuntes', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
     } else if (P.area === 'derecho') {
       const afirma = T.ideas.filter(i => ['explica', 'provoca', 'sostienen'].includes(i.lado) && palabras(i.n) <= 8 && !esPregunta(i.n));
       const floja = afirma.find(i => /sin confirmar|a medias/.test(i.marca)) || afirma.filter(i => !i.fuente).sort((a, b) => T.grado(a.id) - T.grado(b.id))[0];
-      const posts = T.ideas.filter(i => i.lado === 'posturas' && palabras(i.n) <= 8).sort((a, b) => T.grado(a.id) - T.grado(b.id));
+      const posts = T.ideas.filter(i => i.lado === 'posturas' && palabras(i.n) <= 6 && /^(el|la|los|las|un|una|porque)\s/i.test(i.n)).sort((a, b) => T.grado(a.id) - T.grado(b.id));
       if (!hecho && posts.length >= 2) pon('prueba', 'estudia', 3.5, { pregunta: `¿Podrías defender «${posts[0].n}» cinco minutos sin creértelo?`, porque: 'Porque estudias Derecho, y te tocará defender la parte que no elegiste: esta es la que menos flechas tiene en tu esquema.', anade: { lado: 'repaso', rama: 'Defiende la otra', cuelga: [posts[0].id] }, gasta: 0 });
       else if (floja) pon('prueba', 'estudia', 3.5, { pregunta: `¿Aguanta «${floja.n}» un contrainterrogatorio?`, porque: /sin confirmar|a medias/.test(floja.marca) ? 'Porque estudias Derecho, y esto está sin confirmar: la otra parte empezaría por ahí.' : 'Porque estudias Derecho: si esto fuera un juicio, la otra parte empezaría por aquí, que no tiene fuente.', anade: { lado: 'repaso', rama: 'La prueba más débil', cuelga: [floja.id] }, gasta: 0 });
     } else if (P.area) {
@@ -436,9 +439,9 @@
       else if (clave) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.5, { pregunta: `¿Podrías explicar ${titulo} sin decir «${clave}»?`, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas y ya puedes contestar una tú.` : `Te falta comprobar que lo entiendes: explicarlo sin la palabra fácil es la prueba.`, anade: { lado: 'repaso', rama: 'Sin la palabra fácil', cuelga: fuerte ? [fuerte.id] : [] }, gasta: 0 });
     }
     // 9. lo que estudias, sin nada escrito a mano: una pregunta del oficio sobre este tema
-    if (P.area && !out.some(c => c.para === 'estudia' && c.tipo === 'acercar')) {
+    if (P.area && !out.some(c => c.para === 'estudia' && c.tipo === 'acercar') && ![...puentesUsados].some(k => k.endsWith(':' + P.area))) {
       const OFICIO = {
-        derecho: () => ({ q: `¿Qué norma española se aplicaría hoy a ${titulo}?`, por: 'Porque estudias Derecho, y bajar un asunto a su norma es la mitad del examen.', rama: 'La norma de hoy' }),
+        derecho: () => (T.anio == null || T.anio >= 1978) && ({ q: `¿Qué norma española se aplica hoy a ${titulo}?`, por: 'Porque estudias Derecho, y bajar un asunto a su norma es la mitad del examen.', rama: 'La norma de hoy' }),
         historia: () => T.anio != null && ({ q: `¿Qué fuentes de ${T.anio < 0 ? -T.anio + ' a. C.' : T.anio} cuentan ${titulo}?`, por: 'Porque estudias Historia: antes de explicarlo, mira quién lo dejó escrito y cuándo.', rama: 'Las fuentes de época' }),
         filosofia: () => ({ q: `¿Qué autor del temario tiene algo que decir de ${titulo}?`, por: 'Porque estudias Filosofía, y casi todo lo que se pregunta hoy ya lo discutió alguien con peor letra.', rama: 'Un autor del temario' }),
         economia: () => ({ q: `¿Quién paga y quién cobra en ${titulo}?`, por: 'Porque estudias Economía: seguir el dinero ordena casi cualquier tema.', rama: 'Quién paga' }),
@@ -496,10 +499,10 @@
     const ideaDe = T.ideas.find(i => i.id === a.cuelga[0]);
     const de = ideaDe ? ideaDe.n : (esPregunta(T.titulo) ? T.titulo.replace(/^¿|\?$/g, '') : T.titulo);
     const tema = a.con && P.temas.find(t => t.id === a.con);
-    a.texto = a.lado === 'repaso' ? `Una tarjeta de repaso, «${a.rama}», con ${a.cuelga.length > 1 ? 'las ideas que ya tienes' : '«' + corto(de, 8) + '»'} detrás.`
-      : a.lado === 'lazo' ? `Un lazo con tu tema «${tema ? tema.titulo : 'otro'}»: «${a.rama}», atado a «${corto(de, 8)}».`
-      : ideaDe && parecido(a.rama, de) >= .6 ? `Llena el hueco «${corto(de, 8)}», en «${LADOS[ideaDe.lado] || a.lado}».`
-      : `Una rama en «${LADOS[a.lado] || a.lado}»: «${a.rama}», colgada de «${corto(de, 8)}».`;
+    a.texto = a.lado === 'repaso' ? `Una tarjeta de repaso, ${cita(a.rama)}, con ${a.cuelga.length > 1 ? 'las ideas que ya tienes' : cita(corto(de, 8))} detrás.`
+      : a.lado === 'lazo' ? `Un lazo con tu tema ${cita(tema ? tema.titulo : 'otro')}: ${cita(a.rama)}, atado a ${cita(corto(de, 8))}.`
+      : ideaDe && parecido(a.rama, de) >= .6 ? `Llena el hueco ${cita(corto(de, 8))}, en «${LADOS[ideaDe.lado] || a.lado}».`
+      : `Una rama en «${LADOS[a.lado] || a.lado}»: ${cita(a.rama)}, colgada de ${cita(corto(de, 8))}.`;
     return { tipo: h.tipo, nombre: TIPOS[h.tipo], pregunta: limpia(h.pregunta), porque: limpia(h.porque), para: h.para || 'esquema', anade: a, gasta: h.gasta === 0 || h.tipo === 'prueba' ? 0 : 'hilo', de: h.de || 'reglas' };
   }
 
@@ -510,6 +513,8 @@
     cands.slice().sort((a, b) => b.peso - a.peso).forEach(c => {
       if (revisa(c, T, P, H).length) return;
       if (buenas.some(b => b.pregunta === c.pregunta || parecido(b.pregunta, c.pregunta) >= .6 || (b.anade.rama && b.anade.rama === c.anade.rama))) return;
+      const misma = id => { const i = T.ideas.find(x => x.id === id); if (!i) return false; const k = [...raices(i.n)]; return k.some(w => raices(c.pregunta).has(w)) && buenas.some(b => b.anade.cuelga[0] === id && k.some(w => raices(b.pregunta).has(w))); };
+      if (c.anade.cuelga[0] !== T.centro.id && misma(c.anade.cuelga[0])) return;
       buenas.push(c);
     });
     const fin = [], tipos = new Set(), paras = new Set();
