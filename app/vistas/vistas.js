@@ -1168,9 +1168,10 @@ function geoCaminos(cosc) {
   const arco = i => (i >= 0 ? G.arcos[i] : G.arcos[~i].slice().reverse());
   // un salto de más de 180° es cruzar el antimeridiano (Rusia, Fiyi): ahí se levanta el lápiz
   const linea = pts => { let d = ''; pts.forEach((q, i) => { d += (!i || Math.abs(q[0] - pts[i - 1][0]) > 180 ? 'M' : 'L') + p(q); }); return d; };
-  // lo que cruza (salvo la Antártida) se pasa entero al este: Chukotka y Fiyi siguen más allá de 180°
+  // lo que cruza el antimeridiano (salvo la Antártida): solo el trozo del otro lado (Chukotka, Fiyi, más allá de 150° O)
+  // pasa a seguir más allá de 180° E; la Península, Francia o Gran Bretaña, en el mismo anillo de Eurasia, no se tocan
   const cruza = pts => pts.some((q, i) => i && Math.abs(q[0] - pts[i - 1][0]) > 180);
-  const arregla = pts => (!cruza(pts) || Math.min(...pts.map(q => q[1])) < -60 ? pts : pts.map(q => (q[0] < 0 ? [q[0] + 360, q[1]] : q)));
+  const arregla = pts => (!cruza(pts) || Math.min(...pts.map(q => q[1])) < -60 ? pts : pts.map(q => (q[0] < -150 ? [q[0] + 360, q[1]] : q)));
   let tierra = '';
   TIERRA.costa.forEach(ring => { const pts = []; ring.forEach(i => { const a = arco(i); (pts.length ? a.slice(1) : a).forEach(q => pts.push(q)); }); tierra += linea(arregla(pts)) + 'Z'; });
   let front = '';

@@ -1,13 +1,13 @@
 # 08 · Las vistas interactivas del núcleo (los paneles)
 
-Estado: terminado (05-12). 108 de 108 comprobaciones pasan en escritorio y en móvil (`herramientas/pruebas/vistas.js`), sin errores de consola. Se ha corregido sobre capturas en tres rondas.
+Estado: terminado (05-12; revisado tras el aviso de la sesión que coordina sobre el contorno del mapa). 116 de 116 comprobaciones pasan en escritorio y en móvil (`herramientas/pruebas/vistas.js`), sin errores de consola. Se ha corregido sobre capturas en cuatro rondas.
 
 Quién lo firma: el agente de paneles. Para quién: quien monte `app/` y el fundador.
 
 - **Código**: `app/vistas/vistas.js` (UMD, `window.andalsoVistas`, 128 KB con el contorno del mundo dentro), `app/vistas/vistas.css` y `app/vistas/index.html` (página de prueba).
 - **Contorno del mundo**: `app/vistas/hacer-tierra.py` lo genera a partir de `vendor/d3/countries-110m.json` (Natural Earth, de dominio público, y world-atlas, con licencia ISC).
 - **Pruebas**: `herramientas/pruebas/vistas.js`.
-- **Capturas**: `docs/presentacion/capturas/vistas/` (29).
+- **Capturas**: `docs/presentacion/capturas/vistas/` (31).
 - **Para verlo**: `python3 -m http.server 8767` desde la raíz y abre `http://localhost:8767/app/vistas/`. Con `?vista=tiempo|red|causa|mapa&datos=ejemplo|grande|vacio` se va directo a una vista y a unos datos.
 
 ---
@@ -65,9 +65,15 @@ Lo común a las cuatro:
 
 ## 3. Qué se probó y cómo
 
-`node herramientas/pruebas/vistas.js`, con Playwright en escritorio (1440x900, ratón) y en móvil (390x844, táctil por CDP). Resultado: **108 bien, 0 fallos**, dos pasadas seguidas.
+`node herramientas/pruebas/vistas.js`, con Playwright en escritorio (1440x900, ratón) y en móvil (390x844, táctil por CDP). Resultado: **116 bien, 0 fallos**.
 
 - **Pintan las cuatro vistas** con el ejemplo, con 200 hechos sintéticos (unas 220 relaciones, ciclos, sueltos y fechas con huecos) y con un tema vacío. En ninguno hay scroll horizontal.
+- **El contorno del mapa es correcto**, con el ejemplo y con el tema grande, en escritorio y en móvil:
+  - 17 puntos de tierra conocidos caen dentro de la tierra dibujada (París, Lyon, Burdeos, Madrid, Zaragoza, interior de Portugal, Roma, Florencia, Londres, Birmingham, Fráncfort, Varsovia, Moscú, Pekín, Chicago, Denver y Nairobi);
+  - 11 de mar caen fuera (golfo de Vizcaya en 46, -5, Atlántico frente a Galicia, golfo de León, Tirreno, mar del Norte, canal de la Mancha, Adriático, Atlántico central, Pacífico norte y sur, e Índico);
+  - se mide con `isPointInFill` sobre el mismo trazado y con la misma proyección.
+
+  Comprobado que la prueba detecta el fallo anterior: con él, Burdeos y Madrid salían como mar. Capturas de cerca: `*-ejemplo-mapa-cerca.png`.
 - **Tocar un hecho** llama a `alTocar` y abre la ficha, en las cuatro vistas. Escape la cierra.
 - **Relacionar arrastrando**:
   - en escritorio, con el ratón; en el móvil, mantener pulsado y arrastrar por CDP;
@@ -125,7 +131,7 @@ Capturas clave (en `capturas/vistas/`):
 1. La tipografía de los botones se perdía por la especificidad: el restablecimiento se pasó a `:where()`.
 2. Los signos SVG salían fuera de su sitio.
 3. Las rayas gruesas de la retícula del mapa.
-4. Las franjas del antimeridiano (Rusia y Fiyi).
+4. Las franjas del antimeridiano (Rusia y Fiyi). **El primer arreglo rompió Europa occidental**: el anillo de Afroeurasia cruza los 180° por Chukotka, y se sumaron 360° a todas sus longitudes negativas. La Península, Francia y Gran Bretaña se fueron al otro lado del mundo y quedó una cuña sobre Francia (lo vio la sesión que coordina en `escritorio-ejemplo-mapa.png`). Ahora solo se mueve lo que está más allá de 150° O, y la prueba automática de tierra y mar lo vigila.
 5. Las etiquetas del mapa que se pisaban con 200 hechos.
 6. Las tarjetas de Tiempo que se solapaban, y la línea de hoy sin altura.
 7. Las relaciones largas que pasaban por detrás de los hechos.
@@ -138,6 +144,7 @@ Capturas clave (en `capturas/vistas/`):
 - **Probar en un iPhone real**: pellizco, mantener pulsado y arrastrar, y la hoja de la ficha. Aquí solo se ha emulado por CDP en Chromium.
 - **`hecho.corto` desde el motor.** Sin él, el nombre corto es el arranque del enunciado, que es correcto pero largo.
 - **El orden de Conexiones con temas reales grandes.** La heurística de capas y arcos funciona con el ejemplo y con 200 sintéticos, pero en algún caso un arco puede rozar un hecho. Si molesta, el siguiente paso son nodos ficticios (Sugiyama completo).
+- **Etiquetas del mapa en el móvil con muchos lugares**: un grupo grande lista sus números («1, 2, 3, 4, 5, 8…») y se corta con puntos suspensivos. La lista de debajo lo dice entero, pero la etiqueta se puede abreviar («1 y 11 más»).
 - **Mapa con más detalle al acercarse.** Hoy el contorno es de 110m. Uno de 50m pesaría unos 150 KB más; se haría solo bajo demanda y como archivo local, nunca con teselas.
 - **Neutralidad del mapa.** Las fronteras son las «de facto» de Natural Earth. No se nombran los territorios en disputa (no se rotulan Kosovo, Sáhara Occidental, Somalilandia, Chipre del Norte, Palestina, Israel, Taiwán ni las Malvinas), pero sus líneas sí se dibujan. Pendiente de que lo valide marca o el fundador.
 - **Integración en `app/`**: la sala-cabecera con las pestañas (como en la página de prueba), guardar con `relacionar.tuya` y convertir cada `alPedir` en `investigar`.

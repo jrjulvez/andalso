@@ -56,6 +56,29 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
       }
     }
 
+    // 1 bis · el contorno del mapa: tierra donde hay tierra y mar donde hay mar (en coordenadas del mundo, con la misma proyección)
+    for (const datos of ['ejemplo', 'grande']) {
+      await abre('mapa', datos); await p.waitForTimeout(300);
+      const res = await p.evaluate(() => {
+        const V = window.__vistas.handle._v, cs = V.est.cosc, path = V.root.querySelector('.av-geo .tierra');
+        const dentro = (lat, lon) => path.isPointInFill(new DOMPoint(lon * cs, -lat));
+        const TIERRA = { 'París': [48.86, 2.35], 'Lyon': [45.76, 4.84], 'Burdeos': [44.84, -0.58], 'Madrid': [40.42, -3.70], 'Zaragoza': [41.65, -0.88], 'interior de Portugal': [39.6, -8.0], 'Roma': [41.90, 12.50], 'Florencia': [43.77, 11.25], 'Londres': [51.51, -0.13], 'Birmingham': [52.49, -1.89], 'Fráncfort': [50.11, 8.68], 'Varsovia': [52.23, 21.01], 'Moscú': [55.75, 37.62], 'Pekín': [39.9, 116.4], 'Chicago': [41.88, -87.63], 'Denver': [39.74, -104.99], 'Nairobi': [-1.29, 36.82] };
+        const MAR = { 'golfo de Vizcaya': [46, -5], 'Atlántico frente a Galicia': [43, -12], 'golfo de León': [42.5, 4.5], 'Tirreno': [40, 12], 'mar del Norte': [55, 3], 'canal de la Mancha': [50.1, -2.5], 'Adriático': [43, 15.5], 'Atlántico central': [30, -40], 'Pacífico norte': [40, -170], 'Pacífico sur': [-20, -140], 'Índico': [-20, 80] };
+        const malT = Object.entries(TIERRA).filter(([, [a, o]]) => !dentro(a, o)).map(([n]) => n);
+        const malM = Object.entries(MAR).filter(([, [a, o]]) => dentro(a, o)).map(([n]) => n);
+        return { malT, malM, nT: Object.keys(TIERRA).length, nM: Object.keys(MAR).length };
+      });
+      ok(!res.malT.length, `${nom} · mapa (${datos}): los ${res.nT} puntos de tierra conocidos caen en tierra${res.malT.length ? ' → fuera: ' + res.malT.join(', ') : ''}`);
+      ok(!res.malM.length, `${nom} · mapa (${datos}): los ${res.nM} puntos de mar conocidos caen en mar${res.malM.length ? ' → en tierra: ' + res.malM.join(', ') : ''}`);
+    }
+    // y de cerca: Francia, la Península, Italia y Gran Bretaña enteras al acercarse
+    if (!process.env.SIN_CAPTURAS) {
+      await abre('mapa', 'ejemplo'); await p.waitForTimeout(1200);
+      await p.evaluate(() => { const V = window.__vistas.handle._v, cs = V.est.cosc; V.tocado = true; Object.assign(V.cam, V.centraEn(2 * cs, -44, V.limites().kMax * 0.8)); V.aplica(); document.querySelector('.sala-cab').scrollIntoView(); });
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: path.join(CAP, `${pre}-ejemplo-mapa-cerca.png`) });
+    }
+
     // 2 · tocar un hecho llama a alTocar y abre su ficha (en las cuatro vistas)
     for (const v of VISTAS) {
       await abre(v, 'ejemplo');
