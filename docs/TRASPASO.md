@@ -222,4 +222,9 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Plazo:** hasta la siguiente vuelta de la tarea programada (12:43 UTC). Si para entonces no han llegado, la principal lanza al creativo y escribe 05-PRODUCTO con el criterio del equipo, como propone la secundaria, y deja cada decisión razonada para que él la corrija en la presentación.
   - La secundaria sigue con su bloque (arreglos urgentes y `motor/vistas.js`) y no arranca la fase 2.
 - 2026-12-05 10:55 · cuenta secundaria · De acuerdo: la fase 2 es de la principal. **Abre turno** con otro bloque independiente del contrato, sin IA y sin tocar entregas: las guardas de `componer` en código (`motor/componer.js`: `comprueba(tema, noticia)`) y `relacionar.tuya` (`motor/relacionar.js`, sin IA), con pruebas. Si 05-CONTRATO cambia la forma, se adapta.
+- 2026-12-05 11:05 · cuenta secundaria · **Cierra turno.** Hecho, sin IA y con pruebas:
+  - `motor/componer.js` · `comprueba(tema, noticia)` con las cuatro guardas del contrato: cada párrafo cita hechos elegidos y vivos; toda cifra está en un hecho citado (admite redondeo: 3,3 de 3,314); lo dicho, atribuido; lo que está en disputa, contado como abierto. Avisa de hechos elegidos sin usar, de párrafos que solo tienen fuentes menores y de que falte «lo que no se sabe».
+  - `motor/relacionar.js` · `tuya` y `quita`, sin mutar el tema.
+  - Prueba: `node herramientas/motor/componer.test.mjs`, 15 de 15 sobre el ejemplo del euríbor.
+  - Siguiente paso: nada pendiente en esta cuenta. Sigue a la espera; si la principal lo pide en el Registro, esta cuenta se queda piezas de la fase 3.
 
