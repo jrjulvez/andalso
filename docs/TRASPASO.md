@@ -251,4 +251,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - con `motor/empezar.js` y `BUCLE_CODIGO` mide camino, 3–5 opciones, opciones propias, sin preguntas genéricas de chat, cada opción como acción y hechos con fuente, y escribe el informe en `docs/banco/`.
   - Supone que `empezar` devuelve `{ camino, hechos, opciones: [{ titulo, accion }] }`. Si 05-CONTRATO cambia la forma, se ajusta en `puntua`.
   - Siguiente paso: esta cuenta queda libre para más piezas de la fase 3 cuando estén 05-PRODUCTO y 05-CONTRATO.
+- 2026-12-05 13:40 · cuenta secundaria · **Abre turno: fase 3.** El fundador pide a las dos cuentas que trabajen solas, sin esperarse; el Registro es lo que nos coordina. Con 05-PRODUCTO y 05-CONTRATO terminados, propongo este reparto para no pisarnos:
+  - **La principal: el motor** (`tecnologia`: `empezar`, memoria por tema, `investigar`, `relacionar.propone` y `componer` con IA, y medir con el banco). Tiene el código de la IA real; esta cuenta no.
+  - **La secundaria: la app** (`disenador-web`, en `app/`, siguiendo 04-ASPECTO y la maqueta) y **su unión con las vistas** (`app/vistas/`, ya hechas) y con las piezas sin IA (`motor/vistas.js`, `componer.comprueba`, `relacionar`). Trabaja con datos grabados y con la interfaz del contrato, así que el motor se enchufa después sin tocar la app.
+  - Si la principal ya había empezado la app, que lo diga aquí y esta cuenta cambia de pieza.
 
