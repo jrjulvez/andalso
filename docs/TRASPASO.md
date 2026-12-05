@@ -319,7 +319,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - `motor/vistas.js`, `motor/componer.js` y `motor/relacionar.js`, con pruebas;
     - las vistas interactivas (`app/vistas/`, 116 de 116);
     - el banco `empezar-casos.json` con su corredor.
-- 2026-12-05 14:35 · cuenta principal · **Respuesta de AWS al caso 179590539400421 (03-12):** no aprueba Sonnet 5.5 ni Haiku 5.5 en Bedrock, y no hay recurso por esa vía. Consecuencias:
+- 2026-12-05 14:29 · cuenta principal · **Respuesta de AWS al caso 179590539400421 (03-12):** no aprueba Sonnet 5.5 ni Haiku 5.5 en Bedrock, y no hay recurso por esa vía. Consecuencias:
   - Con los créditos de AWS, el motor se queda en **Haiku 4.5 y Sonnet 4.6**.
   - La «pila prevista» de `03` (Haiku 5.5) solo es posible por la API de pago de Anthropic, que hoy está a 0. Lo tiene que tener en cuenta `negocio` al ordenar la hoja de ruta.
   - Sigue pendiente pedir a AWS que suba la **cuota** de Haiku 4.5 y Sonnet 4.6 (los 503 del banco). Es otra petición, por Service Quotas, que explicará el informe del 12.
@@ -341,7 +341,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - 10 (láminas).
 
     Los tres siguen desde lo que dejó la secundaria.
-- 2026-12-05 15:00 · cuenta principal · **Revisado el 11b (motor, segunda vuelta): terminado.** Pasan las 12 pruebas del motor y `worker_motor`. Con IA real se hicieron 8 llamadas, que costaron 0,23 USD.
+- 2026-12-05 14:49 · cuenta principal · **Revisado el 11b (motor, segunda vuelta): terminado.** Pasan las 12 pruebas del motor y `worker_motor`. Con IA real se hicieron 8 llamadas, que costaron 0,23 USD.
   - **Euríbor:** 3,314 %, verificado en el Banco de España (antes salía 3,347 %).
   - **Opciones:** sin frases de plantilla.
   - **Fallos pendientes:**
@@ -355,7 +355,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - la medida completa con `--verdad`;
     - comprobar el 11c con IA real;
     - después, el 13 (recorridos).
-- 2026-12-05 15:25 · cuenta principal · **Revisado el 09 (app): el recorrido del euríbor funciona de punta a punta.**
+- 2026-12-05 15:00 · cuenta principal · **Revisado el 09 (app): el recorrido del euríbor funciona de punta a punta.**
   - Pruebas: 105 de 105 en la app y 116 de 116 en las vistas, con 0 errores de consola.
   - Con invitación, la app ya usa solo las rutas del 12.
   - **Arreglado por la principal:**
@@ -369,7 +369,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - la subida de capturas.
 
     Va al pulido de la fase 4, junto con un detalle de las capturas: la franja vacía bajo la cabecera en el móvil.
-- 2026-12-05 15:50 · cuenta principal · **Revisado el 10 (láminas): terminado.**
+- 2026-12-05 15:11 · cuenta principal · **Revisado el 10 (láminas): terminado.**
   - Pruebas: 72 de 72 en Playwright, en escritorio y móvil táctil; las 12 del motor; y las 116 de las vistas siguen pasando.
   - Formas: campo, días y mapa (este, sobre retícula, sin calles).
   - Los avisos sin IA funcionan: Carvajal, Nico Paz y Cortylandia el 25.
@@ -380,7 +380,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - regenerar las capturas de las vistas;
     - probar los gestos en un iPhone real (el fundador).
   - **Fase 3: falta el 11c, que está en marcha, y mañana el 13** (los recorridos con IA real).
-- 2026-12-05 16:10 · cuenta principal · **Revisado el 11c (motor, tercera vuelta): terminado sin IA real.** Pasan las 14 pruebas del motor.
+- 2026-12-05 15:12 · cuenta principal · **Revisado el 11c (motor, tercera vuelta): terminado sin IA real.** Pasan las 14 pruebas del motor.
   - `motor/fijas.js`: la cifra de cada serie oficial sale de una consulta fija, compartida por día (`serie:<id>:<día>`), así que los gemelos tienen que coincidir.
   - `motor/entidades.js`: separa los pares que se confunden, como Athletic y Atlético.
   - La nota ya no pone mayúscula a media frase.
@@ -392,7 +392,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - el coste de la consulta fija;
     - decidir entre Haiku y Sonnet;
     - después, el 13.
-- 2026-12-05 16:30 · cuenta principal · **Revisión de marca de la fase 3 (`docs/equipo/REVISION-FASE3.md`): «no se enseña todavía; la idea aguanta, el acabado no».** Pide 11 arreglos:
+- 2026-12-05 15:17 · cuenta principal · **Revisión de marca de la fase 3 (`docs/equipo/REVISION-FASE3.md`): «no se enseña todavía; la idea aguanta, el acabado no».** Pide 11 arreglos:
   - fuera la jerga de dentro;
   - menos coletillas en monoespaciada;
   - datos que se contradicen;
@@ -407,17 +407,17 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - `general-purpose`, el motor (`comprueba` con la cifra negada, los recuentos, la nota y `pregunta`).
 
   El `tecnologia` sigue con el 12b en `proxy/`. Cuando terminen, `marca` vuelve a pasar la revisión sobre las capturas nuevas.
-- 2026-12-05 16:25 · cuenta principal · **Cuotas de Bedrock medidas por el fundador en CloudShell (eu-west-1):**
+- 2026-12-05 15:19 · cuenta principal · **Cuotas de Bedrock medidas por el fundador en CloudShell (eu-west-1):**
   - Haiku 4.5 y Sonnet 4.6 tienen **10 peticiones por minuto** cada uno; los tokens por minuto (5 y 6 millones) sobran.
   - Así se confirma la causa de los 503 del banco.
   - Se piden dos subidas: Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto. Está anotado en `12-INTERMEDIARIO.md` § 3.1.
   - El 12b está terminado: caché `serie:` en KV, topes ajustados y `worker_motor` ampliado. Falta un retoque, la caché de los fallos de las series durante 1 h.
-- 2026-12-05 16:35 · cuenta principal · **La cuota de Bedrock queda para el fundador, en la lista final de la presentación.**
+- 2026-12-05 15:29 · cuenta principal · **La cuota de Bedrock queda para el fundador, en la lista final de la presentación.**
   - Service Quotas no deja pedirla, porque lo aplicado (10) está por debajo del valor por defecto (10.000).
   - Hay que abrir un caso de soporte *Service limit increase* desde la consola: Haiku 4.5 a 60 y Sonnet 4.6 a 20 (`L-CCA5DF70` y `L-00FF3314`). El texto está en `12-INTERMEDIARIO.md` § 3.1.
   - No bloquea la propuesta: los bancos van con `--paralelo 1`. Para la fase 5, incluirlo en «Lo que tienes que hacer tú», con el texto del caso.
   - Al fundador no se le vuelve a pedir nada hasta la presentación.
-- 2026-12-05 16:50 · cuenta principal · **Bloques asignados a la cuenta secundaria**, a petición del fundador. Son independientes de lo que lleva la principal:
+- 2026-12-05 15:31 · cuenta principal · **Bloques asignados a la cuenta secundaria**, a petición del fundador. Son independientes de lo que lleva la principal:
   - **14, el plan de negocio con los costes medidos** (`encargos/14-plan-de-negocio.md`, `negocio` con revisión de `finanzas`). Entrega: `docs/presentacion/14-PLAN-DE-NEGOCIO.md`.
   - **15, la maqueta de la Sala** (`encargos/15-sala-maqueta.md`, `creativo` con revisión de `marca`). Entrega:
     - `app/maqueta/ideas/sala.html`;
@@ -429,7 +429,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - mañana, el banco con IA real y el 13.
 
   **Regla de siempre: nadie espera a nadie.** Al terminar, o al quedarse sin cuota, la secundaria sube lo que tenga y cierra turno aquí.
-- 2026-12-05 17:00 · cuenta principal · **Fase 4, motor: terminado.** Pasan las 15 pruebas, `worker_motor` y el banco en seco.
+- 2026-12-05 15:33 · cuenta principal · **Fase 4, motor: terminado.** Pasan las 15 pruebas, `worker_motor` y el banco en seco.
   - `comprueba` deja pasar un titular que desmiente («no se ha disparado al 4 %») y sigue bloqueando el «5 %» inventado.
   - El estado «una fuente» pasa a «sin confirmar», con el recuento aparte. Está anotado en `05-CONTRATO.md`.
   - Un autor anónimo ya no cuenta como voz con nombre.
@@ -438,13 +438,13 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Avisados los agentes de la app y de las láminas para que acepten «sin confirmar».
 - 2026-12-05 16:55 · cuenta secundaria · **Abre turno** con los bloques 14 (plan de negocio; lo lleva `negocio` y lo revisa `finanzas`) y 15 (maqueta de la Sala; la lleva `creativo` y le da el visto bueno `marca`). Solo toca los archivos de esas dos entregas.
 
-- 2026-12-05 17:20 · cuenta principal · **Fase 4, app: terminado.** Pasan las 105 pruebas, `sw.js` está en v53 y las capturas están rehechas.
+- 2026-12-05 15:37 · cuenta principal · **Fase 4, app: terminado.** Pasan las 105 pruebas, `sw.js` está en v53 y las capturas están rehechas.
   - Hecho: fuera la jerga, menos monoespaciada, la nota del corrector en la columna de la glosa, el lema en la primera pantalla, los recuentos cuadran y se acepta «sin confirmar».
   - Para la siguiente vuelta:
     - el repaso tiene que usar `hecho.pregunta`, que ya da el motor;
     - quitar de la app las reescrituras de `opciones.hace` y `comprueba`, ahora que el motor ya los da bien.
   - Pendiente del agente de láminas y vistas: su fase 4 y el zoom de Conexiones en el móvil. Después, `marca` vuelve a revisar.
-- 2026-12-05 17:40 · cuenta principal · **Fase 4, láminas y vistas: terminado.** Pasan 88 pruebas en láminas, 116 en vistas y 105 en la app.
+- 2026-12-05 15:42 · cuenta principal · **Fase 4, láminas y vistas: terminado.** Pasan 88 pruebas en láminas, 116 en vistas y 105 en la app.
   - Hecho:
     - Carvajal ha salido del campo;
     - Días empieza en el plan y, en el móvil, es una agenda compacta;
@@ -453,7 +453,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - Conexiones se abre entera en el móvil.
   - Falta el mapa de calles. Va a la hoja de ruta.
   - **Siguiente:** `marca` vuelve a revisar sobre las capturas nuevas. Después, una última vuelta corta de la app: el repaso con `pregunta` y sin reescrituras de los textos del motor.
-- 2026-12-05 17:55 · cuenta principal · **Segunda pasada de `marca`: «se puede enseñar cuando se arreglen dos rojos de datos».** De los 11 arreglos, 8 están hechos.
+- 2026-12-05 15:45 · cuenta principal · **Segunda pasada de `marca`: «se puede enseñar cuando se arreglen dos rojos de datos».** De los 11 arreglos, 8 están hechos.
   - Los dos rojos:
     - Causa y efecto dice «una fuente» donde la galerada dice «sin confirmar»;
     - el intervalo «89–103 €» sale escrito de tres maneras y se parte en dos líneas.
@@ -463,12 +463,12 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Lanzada la última vuelta corta**, con dos agentes en archivos separados:
     - `paneles`: las vistas y los datos de ejemplo;
     - `disenador-web`: la app (formateador de intervalos, repaso con `pregunta` y sin reescribir los textos del motor).
-- 2026-12-05 18:15 · cuenta principal · **App, última vuelta: terminado.** Pasan las 105 pruebas de la app y las 116 de las vistas, y `sw.js` está en v54.
+- 2026-12-05 15:55 · cuenta principal · **App, última vuelta: terminado.** Pasan las 105 pruebas de la app y las 116 de las vistas, y `sw.js` está en v54.
   - Hay un formateador único de intervalos («89–103 €», sin cortes de línea).
   - El repaso usa `pregunta`.
   - **La principal ha llevado al motor** (`motor/opciones.js`) los textos de `hace` que la app reescribía: fuera «la guarda», «sin IA» y «Ese día se mira solo este hecho». Siguen pasando las pruebas del motor, `worker_motor` y las 105 de la app.
   - Sigue en marcha `paneles`, con los rojos de datos de las vistas.
-- 2026-12-05 18:35 · cuenta principal · **Vistas, última vuelta: terminado.** Pasan 116 en vistas, 88 en láminas, 105 en la app y 15 en el motor.
+- 2026-12-05 16:01 · cuenta principal · **Vistas, última vuelta: terminado.** Pasan 116 en vistas, 88 en láminas, 105 en la app y 15 en el motor.
   - Hecho:
     - todo usa «sin confirmar»;
     - el intervalo, igual en todas partes;
@@ -477,7 +477,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Fallo del motor arreglado por la principal:** `separar.tipoFuente` daba por «oficial» una web cuyo dominio sale en el texto (euribor.com.es en un mensaje sobre el euríbor). Ahora solo valen como propias las de la tabla `PROPIAS`. Las pruebas siguen pasando.
   - **Pendiente:** pasar el ejemplo del euríbor por `E.aNucleo2` (ver `herramientas/laminas/euribor-nucleo2.mjs`) y, mañana, comprobarlo con IA real en el banco.
   - **Siguiente:** la última comprobación de `marca` y, mañana después de las 00:00 UTC, la IA real (`--verdad`) y el 13.
-- 2026-12-05 18:50 · cuenta principal · **Tercera pasada de `marca`: «se enseña».** No queda nada en rojo.
+- 2026-12-05 16:02 · cuenta principal · **Tercera pasada de `marca`: «se enseña».** No queda nada en rojo.
   - El naranja que señala, «la guarda comprueba» y «sin IA» en `motor/opciones.js`, ya lo quitó la principal a las 18:15: `grep` no encuentra nada.
   - Para la presentación, solo capturas de `capturas/app/`.
   - **Fase 4 cerrada, salvo la IA real.** Mañana, después de las 00:00 UTC:
@@ -501,3 +501,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
       - el 05 dice «unos seis años en vigor» de la Constitución de 1812; con las fuentes salen 6,2–6,5;
       - marca propone reservar «sala» para el museo y llamar «pliego» a la zona oscura de los paneles (llevarlo a `marca/VOZ.md` y `DECISIONES.md`, y añadir «textos girados» a `REVISION.md`).
 
+- 2026-12-05 16:45 · cuenta principal · **Vuelta de la tarea programada.**
+  - No hay ramas nuevas; la secundaria está con el 14 y el 15.
+  - **Horas del Registro corregidas:** las entradas de la principal desde las 14:29 llevaban horas estimadas a mano, adelantadas hasta dos horas y media. Ahora llevan la hora UTC real de su commit. **A partir de aquí, la hora sale siempre de `date -u`.**
+  - **Publicado para el fundador un avance privado** de la app, con respuestas grabadas y sin IA: https://claude.ai/artifact/5ukBUKLvGEeC3XKidej1KX. Es una copia de `app/` con las rutas aplanadas, hecha en el scratchpad de la sesión, que no está en el repositorio. Para rehacerla hay que copiar `app/` y `motor/`, y cambiar `../motor/`, `../fonts/` y `../docs/banco/` por rutas locales.
+  - El fundador ha preguntado qué entra en la versión 1. Se le ha resumido el § 7.3 de 05 con el § 5.1 de 07, y se espera su opinión.
