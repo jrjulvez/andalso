@@ -42,10 +42,12 @@
 .al-herr .al-pide small{display:block;font:400 11px/1.3 var(--dato);color:var(--sala-gris);border:0;margin-top:3px}
 
 /* ---------- el cuerpo: el fondo y, al lado, la guarda y las piezas ---------- */
-.al-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;padding:8px var(--lado) 0;max-width:1600px;margin:0 auto;align-items:start}
-.al-lado{display:flex;flex-direction:column;gap:34px;min-width:0}
-.al-lado h3{font:600 12.5px var(--dato);color:var(--sala-tinta);padding-bottom:8px;border-bottom:1px solid var(--sala-filete);display:flex;justify-content:space-between;gap:12px}
-.al-lado h3 span{font-weight:400;color:var(--sala-gris)}
+.al-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto 1fr;gap:34px 40px;padding:8px var(--lado) 0;max-width:1600px;margin:0 auto;align-items:start}
+.al-fondo{grid-column:1;grid-row:1/span 3;min-width:0}
+.al-guarda{grid-column:2;grid-row:1;min-width:0}
+.al-bandeja{grid-column:2;grid-row:2;min-width:0}
+.al-guarda h3,.al-bandeja h3{font:600 12.5px var(--dato);color:var(--sala-tinta);padding-bottom:8px;border-bottom:1px solid var(--sala-filete);display:flex;justify-content:space-between;gap:12px}
+.al-guarda h3 span,.al-bandeja h3 span{font-weight:400;color:var(--sala-gris)}
 
 /* la guarda: lo que no cuadra y lo que avisa, sin IA */
 .al-guarda li{border-bottom:1px solid var(--sala-filete)}
@@ -67,7 +69,7 @@
 .al-z .n{font:400 16px/1.25 var(--leer);color:var(--sala-tinta)}
 .al-z .m{font:400 11px/1.3 var(--dato);color:var(--sala-gris)}
 .al-z.mano{border-color:var(--sala-tinta);box-shadow:inset 0 0 0 1px var(--sala-tinta)}
-.al-z.puesta .n::after{content:' · ya está';font:400 11px var(--dato);color:var(--sala-gris)}
+
 .al-bandeja .vacia{font:400 15px/1.5 var(--leer);color:var(--sala-gris);font-style:italic;margin-top:10px}
 .al-escribe{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}
 .al-escribe input[type=text]{background:transparent;border:0;border-bottom:1px solid var(--linea);padding:6px 0;font:400 17px var(--leer);color:var(--sala-tinta);min-width:0;width:100%}
@@ -116,14 +118,14 @@
 .al-sem-c{font:400 11px var(--dato);color:var(--sala-gris);padding:8px 10px 6px;letter-spacing:.04em}
 .al-dia{border-bottom:1px solid var(--sala-filete);border-left:1px solid var(--sala-filete);min-height:190px;display:flex;flex-direction:column;min-width:0}
 .al-dia:nth-child(7n+1){border-left:0}
-.al-dia.fuera{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--tenue) 6px 7px)}
+.al-dia.fuera .al-dia-c{opacity:.32}
 .al-dia.fuera .al-fr{display:none}
 .al-dia-c{display:flex;align-items:baseline;gap:8px;padding:10px 10px 4px}
 .al-dia-c .num{font:400 30px/1 var(--tit);letter-spacing:-.02em}
 .al-dia-c .sem{font:400 11px var(--dato);color:var(--sala-gris)}
 .al-dia-c .hoy{font:600 11px var(--dato);color:var(--sala-tinta);margin-left:auto;border-bottom:1px dashed var(--sala-tinta)}
 .al-dia.es-hoy .num{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.al-fr{flex:1;padding:2px 8px 6px;border-top:1px dotted var(--tenue);min-height:42px;position:relative}
+.al-fr{flex:1 0 auto;padding:2px 8px 6px;border-top:1px dotted var(--tenue);min-height:42px;position:relative}
 .al-fr:first-of-type{border-top:0}
 .al-fr>.r{font:400 10px var(--dato);color:#6F685E;letter-spacing:.04em;display:block;padding-top:3px}
 .al-fr.diana{box-shadow:inset 0 0 0 1px var(--sala-gris);background:var(--sala-2)}
@@ -140,13 +142,14 @@
 .al-dias-vacio{font:400 16px/1.5 var(--leer);color:var(--sala-gris);font-style:italic;padding:18px 0}
 
 /* ---------- el mapa: meridianos y paralelos, sin teselas ---------- */
-.al-mapa-f{position:relative;width:100%;aspect-ratio:4/3;max-height:78vh;border-top:1px solid var(--sala-filete);border-bottom:1px solid var(--sala-filete);overflow:hidden}
+.al-mapa-f{position:relative;width:100%;border-top:1px solid var(--sala-filete);border-bottom:1px solid var(--sala-filete);overflow:hidden}
 .al-mapa-f svg{position:absolute;inset:0;width:100%;height:100%}
 .al-mapa-f .g{stroke:var(--tenue);stroke-width:1;fill:none}
 .al-mapa-f .gt{font:400 10px var(--dato);fill:#6F685E}
 .al-mapa-f .esc{stroke:var(--sala-gris);stroke-width:1.5;fill:none}
 .al-mapa-f .esct{font:400 11px var(--dato);fill:var(--sala-gris)}
 .al-mp{position:absolute;transform:translate(-14px,-14px);display:flex;align-items:center;gap:8px;z-index:2}
+.al-mp.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 14px),-14px)}
 .al-mp .al-m{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sala-tinta);background:var(--sala);display:grid;place-items:center;font:500 11px var(--dato);flex:none}
 .al-mp .al-n{background:var(--sala);padding:0 4px;font-size:15.5px;white-space:nowrap}
 .al-mp.e-tuyo .al-m{border-color:var(--verde-claro);color:var(--verde-claro)}
@@ -182,7 +185,7 @@
 
 /* ---------- arrastrar, la pista y deshacer ---------- */
 .al-fantasma{position:fixed;left:0;top:0;z-index:100;pointer-events:none;font:400 16px/1.2 var(--leer);color:var(--sala-tinta);background:var(--sala);border:1px solid var(--sala-tinta);padding:6px 10px;white-space:nowrap;transform:translate(-50%,-130%)}
-.al-pista{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:400 12px var(--dato);color:var(--sala-tinta);background:var(--sala);border:1px solid var(--sala-filete);padding:7px 12px;white-space:nowrap;opacity:0;transition:opacity .2s linear;pointer-events:none;z-index:30;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
+.al-pista{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font:400 12px var(--dato);color:var(--sala-tinta);background:var(--sala);border:1px solid var(--sala-filete);padding:7px 12px;white-space:nowrap;opacity:0;transition:opacity .2s linear;pointer-events:none;z-index:30;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
 .al-pista.ver{opacity:1;pointer-events:auto}
 .al-pista span{overflow:hidden;text-overflow:ellipsis}
 .al-pista button{font:500 13px var(--ui);border-bottom:1px solid var(--sala-gris);flex:none}
@@ -190,12 +193,12 @@
 
 /* ---------- estrecho (el móvil, o una columna): todo hacia abajo ---------- */
 @container lamina (max-width:900px){
-  .al-cuerpo{grid-template-columns:minmax(0,1fr);gap:30px}
+  .al-cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:30px}
+  .al-fondo,.al-guarda,.al-bandeja{grid-column:1;grid-row:auto}
+  .al-dias .al-bandeja{order:-1}
   .al-tit{font-size:40px}
   .al-cab{grid-template-columns:minmax(0,1fr);padding-top:30px}
   .al-herr{grid-column:1;grid-row:auto;justify-self:start;gap:16px}
-  .al-lado{gap:28px}
-  .al-campo .al-lado{order:-1}
 }
 @container lamina (max-width:640px){
   .al-s{width:86px}
@@ -213,8 +216,9 @@
   .al-fr{grid-column:2;min-height:38px;padding:2px 0 6px 10px;border-left:1px dotted var(--tenue)}
   .al-ficha{top:auto;left:0;width:100%;max-height:78%;border-left:0;border-top:1px solid var(--sala-filete);transform:translateY(102%)}
   .al-ficha.abierta{transform:none}
-  .al-mapa-f{aspect-ratio:3/4}
 }
 @media (prefers-reduced-motion:reduce){
   .al *,.al{transition:none!important;animation:none!important}
 }
+
+.al:focus{outline:none}

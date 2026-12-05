@@ -196,6 +196,13 @@ function notaHTML(x, p, pref) {
 const leyendaHTML = () => `<p class="leyenda" aria-label="Las cinco marcas">${VEREDICTOS.map(etVer).join('')}</p>`;
 /* la glosa al margen: cada nota a la altura de su llamada, sin pisarse (en el móvil baja debajo del texto) */
 function colocaGlosa(raiz) {
+  // el dato bueno va centrado sobre el tachado, salvo pegado al margen: ahí se alinea al borde para no salirse
+  $$('.galerada .corr, .recorte .corr', raiz || doc).forEach(c => {
+    c.className = 'corr';
+    const caja = c.closest('.galerada, .recorte'); if (!caja) return;
+    const r = c.getBoundingClientRect(), k = caja.getBoundingClientRect(), ancho = parseFloat(getComputedStyle(c, '::before').width) || 0;
+    if (r.left + r.width / 2 - ancho / 2 < k.left) c.className = 'corr izq'; else if (r.left + r.width / 2 + ancho / 2 > k.right) c.className = 'corr der';
+  });
   $$('.glosa', raiz || doc).forEach(g => {
     const notas = $$('.nota', g);
     if (movil()) { notas.forEach(n => { n.style.top = ''; }); g.style.height = ''; return; }
@@ -325,7 +332,9 @@ const GRABADAS = [
   { t: '¿Qué decidirá el BCE el 17 de diciembre?', k: 'pregunta · se desgrana' },
   { t: 'La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.', k: 'mensaje · se separa' },
   { t: 'Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.', k: 'mensaje · se separa' },
-  { t: 'España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.', k: 'titular · se separa' }
+  { t: 'España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.', k: 'titular · se separa' },
+  { t: 'Navidad en Madrid con niños, del 20 de diciembre al 6 de enero', k: 'plan · se desgrana en días' },
+  { t: 'Nico Paz vuelve al Madrid el verano que viene', k: 'fichaje · se separa y se monta tu once' }
 ];
 const PUERTA_TXT = { separar: 'lo compruebo', desgranar: 'lo desgrano' };
 const TIPO_TXT = { articulo: 'un enlace', titular: 'un titular', mensaje: 'un mensaje reenviado', captura: 'una captura', cita: 'una cita', comentario: 'un comentario', fichaje: 'un fichaje', pregunta: 'una pregunta', idea: 'una idea', obra: 'una obra', tema: 'un tema', duda: 'una duda', partido: 'un partido', plan: 'un plan' };
@@ -498,7 +507,7 @@ function pintaSinIA(L) {
   $('#app').innerHTML = `<section class="llega ret" aria-labelledby="t-sin">
     <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ahora</p><p class="kick">${L.puerta === 'desgranar' ? 'para desgranar' : 'para separar'}</p></header>
     <p class="${L.puerta === 'desgranar' ? 'semilla' : 'galerada largo'}">${duro(L.texto)}</p>
-    <div class="sin-ia"><h1 class="h-sec" id="t-sin">${sinIA ? 'Esto hay que mirarlo con la IA, y aquí no hay' : 'No ha salido'}</h1>
+    <div class="sin-ia"><h1 class="h-sec" id="t-sin">${sinIA ? 'Esto hay que mirarlo con la IA, y aquí no hay' : ({ cupo: 'Hoy ya no te quedan operaciones', ocupado: 'Tienes otra cosa en marcha', cola: 'Ahora mismo hay cola', ocupada: 'La IA está saturada', espera: 'Ha tardado demasiado', red: 'Sin conexión' }[L.tipoError] || 'No ha salido')}</h1>
       <p style="margin-top:12px">${sinIA ? `Para ${L.puerta === 'desgranar' ? 'desgranarlo' : 'comprobar cada afirmación'} hace falta una búsqueda en fuentes fiables, y esta sesión no tiene invitación. No se ha gastado nada.` : duro(L.error)}</p>
       <p class="kick">${sinIA ? 'Lo que sí puedes hacer ya: guardarlo como nota tuya en un proyecto (sin IA; no se comprueba y va en verde), probar con algo que ya está separado o poner tu invitación.' : 'No se ha perdido nada: lo que pegaste sigue aquí. Puedes guardarlo como nota tuya (sin IA, en verde) y comprobarlo más tarde.'}</p>
       <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Probar con uno ya separado</a></p>
@@ -608,7 +617,7 @@ function dibujaCartel(cv, p, e) {
     if (ct) g.fillText(ct, M, y + 86);
     const xx = ct ? M + Math.min(g.measureText(ct).width + 36, 520) : M;
     g.font = '400 30px Newsreader'; envuelve(g, corto(h), xx, y + 46, W - M - xx, 36, 2);
-    g.font = '600 22px "Spline Sans Mono"'; g.fillStyle = h.estado === 'fuentes menores' ? GRIS : TINTA; g.fillText(`${h.estado} · ${cuentaTxt(h.fuentes)}`.slice(0, 52), xx, y + 128);
+    g.font = '600 22px "Spline Sans Mono"'; g.fillStyle = h.estado === 'fuentes menores' ? GRIS : TINTA; envuelve(g, `${h.estado} · ${cuentaTxt(h.fuentes)}`, xx, y + 128, W - M - xx, 30, 2);
     y += 170;
   });
   // las fuentes y la firma
@@ -681,7 +690,7 @@ function vistaProyecto(p, seccion) {
 const origenTxt = (p, x) => { const e = lista(p.entradas).find(z => z.id === (x.entrada || x.desde)); if (e) return `de ${e.de || 'lo que te llegó'}`; const h = H(p, x.desde); return h ? `de «${corto(h)}»` : ''; };
 function entradilla(p) {
   const hs = lista(p.hechos), conf = hs.filter(h => h.estado === 'confirmado').length, e = lista(p.entradas).length;
-  const partes = [`${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'}${conf ? `, ${conf} confirmados` : ''}`];
+  const partes = [`${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'}${conf ? `, ${conf} ${conf === 1 ? 'confirmado' : 'confirmados'}` : ''}`];
   if (lista(p.voces).length) partes.push(`${lista(p.voces).length} ${lista(p.voces).length === 1 ? 'voz con nombre' : 'voces con nombre'}`);
   if (lista(p.paja).length) partes.push(`${lista(p.paja).length} ${lista(p.paja).length === 1 ? 'trozo de paja' : 'trozos de paja'}`);
   return `${partes.join(', ')}${e ? `, de ${e === 1 ? 'una cosa que te llegó' : e + ' cosas que te llegaron'}` : ''}. Todo con su fuente; lo tuyo, en verde.`;
@@ -868,7 +877,7 @@ function pintaRevision(pid, oid) {
   const vacio = !pars.length && !(o.titular || '').trim();
   const ok = c.ok && !vacio;
   $('#rev').innerHTML = `<h3 id="t-rev">${ok ? 'Revisada contra tus hechos' : vacio ? 'Todavía no hay texto' : 'No se publica así'}</h3>
-    <p class="ok">${ok ? `Cada párrafo cita al menos un hecho · <b>${cifras} ${cifras === 1 ? 'cifra' : 'cifras'}</b>, todas en ellos · nada de lo dicho va como hecho · lo que aún no ha pasado va con su cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: la revisión se hace mientras escribes, sin IA.' : `${lista(c.problemas).length} ${lista(c.problemas).length === 1 ? 'problema' : 'problemas'}: arréglalos y se puede publicar. No es un sello: dice contra qué se ha revisado.`}</p>
+    <p class="ok">${ok ? `Cada párrafo cita al menos un hecho · <b>${cifras} ${cifras === 1 ? 'cifra' : 'cifras'}</b>, ${cifras === 1 ? 'y está en ellos' : 'todas en ellos'} · nada de lo dicho va como hecho · lo que aún no ha pasado va con su cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: la revisión se hace mientras escribes, sin IA.' : `${lista(c.problemas).length} ${lista(c.problemas).length === 1 ? 'problema' : 'problemas'}: arréglalos y se puede publicar. No es un sello: dice contra qué se ha revisado.`}</p>
     <ul aria-live="polite">${lista(c.problemas).map(x => `<li><span class="v">${muestra('no es así')}${esc(PROBLEMA[x.tipo] || x.tipo)}</span>${duro(x.texto)}${x.donde ? `<span class="kick">${esc(x.donde)}</span>` : ''}</li>`).join('')}${lista(c.avisos).slice(0, 4).map(x => `<li><span class="v">${muestra('a medias')}aviso</span>${duro(typeof x === 'string' ? x : x.texto)}</li>`).join('')}</ul>
     <div class="acciones"><button class="btn" type="button" data-ed="publicar" aria-disabled="${!ok}" ${ok ? '' : 'title="Con problemas no se publica"'}>${o.publicada ? 'Volver a publicar' : 'Publicar enlace'}${S('flecha')}</button>
       <p class="por-que">${ok ? 'Se abre sin cuenta; quien lo recibe puede seguirlo. Tus notas no salen.' : 'Con problemas no se publica: es la guarda de componer.'}</p>
@@ -941,8 +950,8 @@ function textoObra(p, o) {
 function vistaLamina(p, o) {
   const L = window.andalsoLaminas;
   $('#app').innerHTML = `<div class="ret" style="padding-top:var(--e7)"><p class="kick"><b>${esc(formaNom(o.forma, p))}</b> · de «${esc(p.titulo)}» · <a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p>
-    <h1 class="ed-tit">${esc(o.titular || formaNom(o.forma, p))}</h1>
-    ${L ? '<div class="lamina-cont" id="lamina"></div>' : `<div class="hueco-lamina">La lámina ${o.forma === 'dias' ? 'de los días' : o.forma === 'campo' ? 'del campo' : 'del mapa'} se está terminando en el taller. Cuando llegue, aquí pondrás tú las piezas y la guarda avisará de lo que no cuadra, sin IA.<span class="kick">${lista(p.piezas).length} piezas y ${vivos(p).length} hechos listos para ponerse</span></div>`}</div>`;
+    <h1 class="${L ? 'sr' : 'ed-tit'}">${esc(o.titular || formaNom(o.forma, p))}</h1>
+    ${L ? '<div class="lamina-cont" id="lamina" style="margin-top:var(--e5)"></div>' : `<div class="hueco-lamina">La lámina ${o.forma === 'dias' ? 'de los días' : o.forma === 'campo' ? 'del campo' : 'del mapa'} se está terminando en el taller. Cuando llegue, aquí pondrás tú las piezas y la guarda avisará de lo que no cuadra, sin IA.<span class="kick">${lista(p.piezas).length} piezas y ${vivos(p).length} hechos listos para ponerse</span></div>`}</div>`;
   if (!L) return;
   const pid = p.id, oid = o.id;
   const datos = () => { const { p: q, o: ob } = obraDe(pid, oid); return { proyecto: q, obra: ob, lamina: C.sinIA.lamina(q, oid) }; };
@@ -1063,8 +1072,13 @@ doc.addEventListener('input', e => {
   if (e.target.id === 'caja-t') { puertaElegida = ''; pintaPuerta(); }
   const m = location.hash.match(/^#\/p\/([^/]+)\/o\/([^/]+)$/); if (!m) return;
   const pid = decodeURIComponent(m[1]), oid = m[2], t = e.target;
-  clearTimeout(doc.t); const v = t.value;
-  const hazlo = fn => { doc.t = setTimeout(() => guardaObra(pid, oid, fn, false), 220); };
+  const v = t.value;
+  // cada campo deja su cambio pendiente; se guardan todos juntos a los 220 ms (escribir en otro campo no pierde el anterior)
+  const hazlo = fn => {
+    est.pendiente = est.pendiente || {}; est.pendiente[t.id || t.dataset.par || t.dataset.apTit] = fn;
+    clearTimeout(doc.t);
+    doc.t = setTimeout(() => { const fns = Object.values(est.pendiente || {}); est.pendiente = {}; if (P(pid)) guardaObra(pid, oid, (o, q) => fns.forEach(f => f(o, q)), false); }, 220);
+  };
   if (t.id === 'ed-tit') hazlo(o => { o.titular = v; });
   else if (t.id === 'ed-ent') hazlo(o => { o.entradilla = v; });
   else if (t.id === 'ed-nosabe') hazlo(o => { o.nosabe = v.split('\n').map(x => x.trim()).filter(Boolean); });

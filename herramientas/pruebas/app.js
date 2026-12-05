@@ -35,7 +35,7 @@ function intermediario(p, reg, plan) {
 const ERR = (type, status, message) => ({ status, json: { error: { type, message } } });
 
 async function sinDesborde(p) { return p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1); }
-async function captura(p, nombre, completa) { if (CAPTURAS) await p.screenshot({ path: path.join(CAP, nombre + '.png'), fullPage: !!completa }); }
+async function captura(p, nombre, completa) { if (!CAPTURAS) return; await p.waitForTimeout(350); await p.screenshot({ path: path.join(CAP, nombre + '.png'), fullPage: !!completa }); }
 async function espera(p, fn, arg, ms) { return p.waitForFunction(fn, arg, { timeout: ms || 8000 }).then(() => true).catch(() => false); }
 const pulsa = (p, sel, movil) => movil ? p.locator(sel).first().tap() : p.locator(sel).first().click();
 
@@ -77,6 +77,7 @@ async function recorrido(b, movil) {
   // las opciones se pintan con opciones[].texto tal cual
   const textos = await p.evaluate(() => window.__app.est.llega.opciones.map(o => o.texto));
   ok(JSON.stringify(textos) === JSON.stringify(gal.ops), `${nom} · el texto de cada opción es el del motor, sin tocar`);
+  await p.waitForTimeout(900);   // las marcas se trazan una tras otra
   await captura(p, `${pre}-2-galerada`);
   await captura(p, `${pre}-2-galerada-entera`, true);
 
@@ -129,7 +130,7 @@ async function recorrido(b, movil) {
   const despues = await p.evaluate(pid => window.__app.proyectos.find(x => x.id === pid).relaciones.filter(r => r.sostiene === 'tuya').length, pid);
   ok(par && despues === antes + 1, `${nom} · relación tuya guardada (alRelacionar → relacionar.tuya)`);
   ok(await p.evaluate(() => /1 tuya/.test(document.querySelector('.sala-pie .tuya').textContent)), `${nom} · el pie de la sala cuenta la tuya, en verde`);
-  await p.locator('#sala').scrollIntoViewIfNeeded();
+  await p.evaluate(() => document.querySelector('#sala').scrollIntoView({ block: 'start' }));
   await p.waitForTimeout(400);
   await captura(p, `${pre}-5-conexiones`);
   // el aviso trae «deshacer» (alQuitar → relacionar.quita)
@@ -151,18 +152,21 @@ async function recorrido(b, movil) {
   const malo = await p.evaluate(([pid, oid]) => { const o = window.__app.proyectos.find(x => x.id === pid).obras.find(x => x.id === oid); return { ok: o.comprobacion && o.comprobacion.ok, problemas: (o.comprobacion && o.comprobacion.problemas || []).map(x => x.tipo + ': ' + x.texto) }; }, [pid, oid]);
   ok(malo.ok === false && malo.problemas.some(x => /5/.test(x)), `${nom} · la guarda para la cifra inventada (${malo.problemas[0] || 'nada'})`);
   ok(await p.locator('[data-ed="publicar"]').getAttribute('aria-disabled') === 'true', `${nom} · «Publicar» queda desactivado`);
-  await pulsa(p, '[data-ed="publicar"]', movil);
+  await p.locator('[data-ed="publicar"]').dispatchEvent('click');   // aria-disabled: se puede pulsar y dice por qué no
   await p.waitForTimeout(200);
+  ok(/no se publica/.test(await p.locator('#avisos').textContent()), `${nom} · y si se pulsa, dice por qué no`);
   ok(!reg.some(r => r.ruta === '/n'), `${nom} · con problemas no sale nada hacia /n`);
   await p.locator('#rev').scrollIntoViewIfNeeded();
   await captura(p, `${pre}-6-no-se-publica`);
   // arreglado: solo cifras de los hechos citados
-  await p.locator('[data-par="0-0"]').fill('El euríbor cerró noviembre en el 3,314 %, su máximo del año, lejos del 4 % que corre por los grupos.');
+  await p.locator('#ed-tit').fill('El euríbor cierra noviembre en el 3,314 %, no en lo que dice el mensaje');
+  await p.locator('[data-par="0-0"]').fill('El euríbor cerró noviembre en el 3,314 %, su máximo del año. La cifra del mensaje que corre por los grupos no sale en ninguna fuente.');
   await p.locator('#ed-ent').fill('El dato oficial del Banco de España desmiente el mensaje que circula por WhatsApp.');
   await p.waitForTimeout(500);
   const bueno = await p.evaluate(([pid, oid]) => { const o = window.__app.proyectos.find(x => x.id === pid).obras.find(x => x.id === oid); return { ok: o.comprobacion && o.comprobacion.ok, problemas: (o.comprobacion && o.comprobacion.problemas || []).map(x => x.tipo + ': ' + x.texto) }; }, [pid, oid]);
   ok(bueno.ok === true, `${nom} · arreglado, pasa la guarda de componer${bueno.ok ? '' : ' (' + bueno.problemas.join(' | ') + ')'}`);
   ok(await sinDesborde(p), `${nom} · el editor sin desborde horizontal`);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; document.querySelector('#ed-tit').scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); });
   await captura(p, `${pre}-7-relato`);
   // publicar: con invitación, POST /n (simulado)
   await p.evaluate(() => localStorage.setItem('aa_codigo', 'prueba-app'));
@@ -178,6 +182,7 @@ async function recorrido(b, movil) {
   await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.querySelectorAll('[data-borra]').length === 1), `${nom} · tu diario lista el proyecto`);
   ok(await sinDesborde(p), `${nom} · tu diario sin desborde horizontal`);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; });
   await captura(p, `${pre}-8-diario`, true);
 
   // 9 · estudiar: modo estudio, repaso y «Ponte a prueba»
@@ -194,6 +199,20 @@ async function recorrido(b, movil) {
   if (await r0.count()) { await r0.first().click(); await p.waitForTimeout(100); }
   ok(await sinDesborde(p), `${nom} · el repaso sin desborde horizontal`);
   await captura(p, `${pre}-9-repaso`);
+
+  // 10 · un plan grabado se desgrana y se monta en días: la lámina (app/laminas/) en su hueco
+  await p.goto(BASE + '#/');
+  await espera(p, () => document.querySelector('[data-grabada="5"]'));
+  await pulsa(p, '[data-grabada="5"]', movil);
+  ok(await espera(p, () => document.querySelector('.semilla') && document.querySelectorAll('.grano-fila').length >= 3), `${nom} · el plan de Navidad se desgrana con sus hechos`);
+  await pulsa(p, '#llevar', movil);
+  await espera(p, () => document.querySelector('#pr-tit'));
+  const lam = await p.evaluate(() => { const q = window.__app.proyectos.find(x => /Navidad/.test(x.titulo)); const o = q && q.obras.find(x => x.forma === 'dias'); return q && o ? `#/p/${q.id}/o/${o.id}` : ''; });
+  if (lam) await p.goto(BASE + lam);
+  ok(lam && await espera(p, () => document.querySelector('#lamina') && document.querySelector('#lamina').children.length > 0), `${nom} · la lámina de los días se pinta en la app`);
+  ok(await sinDesborde(p), `${nom} · la lámina sin desborde horizontal`);
+  await p.evaluate(() => { document.querySelector('#avisos').innerHTML = ''; });
+  await captura(p, `${pre}-11-lamina`);
 
   ok(!reg.some(r => r.cuerpo && typeof r.cuerpo === 'object' && (r.cuerpo.messages || r.cuerpo.system || r.cuerpo.model)), `${nom} · ningún cuerpo de mensajes de la IA sale del navegador`);
   ok(!reg.some(r => ['/empezar', '/investigar', '/relaciones', '/redacta', '/'].includes(r.ruta)), `${nom} · sin invitación no se llama a la IA`);

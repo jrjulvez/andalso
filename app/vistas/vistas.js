@@ -926,7 +926,7 @@ VISTAS.red = {
     const n = lista(V.v.nodos).length, L = V.est.L;
     if (!n) return 'El tema aún no tiene hechos.';
     const m = L.aris.length, ej = V.tema.ejemplo || L.aris.some(r => r.ejemplo), tuyas = L.aris.filter(r => r.sostiene === 'tuya').length;
-    const p = [`<b>${n}</b> hechos y <b>${m}</b> relaciones${ej ? ' de ejemplo' : ''}${tuyas ? `, ${tuyas} tuya${tuyas > 1 ? 's' : ''}` : ''}`];
+    const p = [`<b>${n}</b> ${n === 1 ? 'hecho' : 'hechos'} y <b>${m}</b> ${m === 1 ? 'relación' : 'relaciones'}${ej ? ' de ejemplo' : ''}${tuyas ? `, ${tuyas} tuya${tuyas > 1 ? 's' : ''}` : ''}`];
     if (m) p.push(V.movil ? 'de la causa, arriba, a lo que te toca, abajo' : 'de la causa, a la izquierda, a lo que te toca, a la derecha');
     if (L.sueltos.length) p.push(`${L.sueltos.length} suelto${L.sueltos.length > 1 ? 's' : ''}, abajo`);
     if (L.comps.length > 1) p.push(`${L.comps.length} grupos sin nada que los una`);
