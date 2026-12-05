@@ -161,6 +161,8 @@ class Vista {
     // las relaciones tuyas recién hechas siguen dibujadas hasta que la app las devuelve guardadas
     const k = r => r.de + '>' + r.a + ':' + r.tipo;
     const ya = new Set(lista(this.tema.relaciones).map(k));
+    this.nuevas = this.nuevas || new Set();
+    this.provisionales.forEach(r => { if (ya.has(k(r)) && r.nueva) this.nuevas.add(k(r)); });
     this.provisionales = this.provisionales.filter(r => !ya.has(k(r)) && this.H[r.de] && this.H[r.a]);
   }
   relaciones() {
@@ -177,6 +179,7 @@ class Vista {
   accion(a) { this.acciones.push(a); return this.acciones.length - 1; }
 
   render(rehacer) {
+    this.nRender = (this.nRender || 0) + 1;
     this.acciones = [];
     this.movil = (this.cont.clientWidth || this.ancho || 1200) < 760;
     this.root.classList.toggle('av-movil', this.movil);
@@ -246,7 +249,7 @@ class Vista {
   }
   encaja(animado) {
     if (!this.def.camara) return;
-    const dest = this.def.encaja(this);
+    const dest = this.def.encaja(this, !!animado);
     if (!dest) return;
     if (animado) this.volar(dest, 340); else { Object.assign(this.cam, dest); this.aplica(); }
     if (animado) this.tocado = false;
@@ -362,9 +365,10 @@ class Vista {
     this.provisionales.push(r);
     this.pila.push({ tipo: 'relacion', rel: r });
     this.di(`Relación guardada: «${corto(this.H[de])}» ${relDe(tipo).sale} «${corto(this.H[a])}»`);
+    const n = this.nRender;
     if (this.cb.alRelacionar) try { this.cb.alRelacionar(de, a, tipo); } catch (e) { console.error(e); }
     // si la app ya ha llamado a actualiza(), la relación viene en el tema; si no, se dibuja la provisional
-    this.render(true);
+    if (this.nRender === n) this.render(true);
   }
   deshacer() {
     const u = this.pila.pop();
@@ -568,7 +572,7 @@ function nodoHTML(V, h, x, y, extra, estilo) {
    El zoom estira el tiempo, no las tarjetas: acercarse a un hueco es abrirlo.
    ====================================================================== */
 const DIA = 864e5;
-const T_MARGEN = 44, T_DER = 172, T_HUECO = 150, T_BW = 150, T_CH = 96, T_LH = 106, T_PAD = 18 * DIA;
+const T_MARGEN = 44, T_DER = 182, T_HUECO = 150, T_BW = 158, T_CH = 96, T_LH = 106, T_PAD = 18 * DIA;
 const tMeses = d => { const m = Math.round(d / 30.4); if (d < 60) return `${d} días`; if (m >= 24) return `${Math.round(m / 12)} años`; return `${m} meses`; };
 VISTAS.tiempo = {
   camara: V => (V.movil ? null : 'x'),
@@ -707,6 +711,8 @@ function tiempoCarriles(V, nAr, nAb, cam) {
   const orden = []; for (let n = 0; n < Math.max(nAr, nAb); n++) { if (n < nAr) orden.push(['ar', n]); if (n < nAb) orden.push(['ab', n]); }
   const ocup = {}; orden.forEach(([l, n]) => { ocup[l + n] = []; });
   const pos = {}, visibles = new Set(), ocultos = [], usa = { ar: 0, ab: 0 };
+  // la etiqueta de cada hueco ocupa su sitio en el primer carril de arriba
+  for (let i = 0; i < e.segs.length - 1; i++) { const m = T_MARGEN + c.x + tDirecta(V, { hueco: i, f: 0.5 }, c.k); if (ocup.ar0) ocup.ar0.push([m - 80, m + 80]); }
   e.porIm.forEach(it => {
     const x = T_MARGEN + c.x + tDirecta(V, { t: it.t }, c.k);
     pos[it.id] = x;
@@ -771,13 +777,13 @@ function tiempoPinta(V) {
     if (m < -80 || m > W + 80) return;
     const A = V.H[h.desde], B = V.H[h.hasta];
     const q = `¿Qué pasó entre ${fFecha(A.fecha)} y ${fFecha(B.fecha)}?`;
-    html += `<button type="button" class="av-hueco" style="left:${m}px;top:${RY - 44}px" data-pide="${V.accion({ tipo: 'hueco', desde: h.desde, hasta: h.hasta, dias: h.dias, pregunta: q })}" aria-label="${esc(tMeses(h.dias) + ' sin hechos. ' + q)}">${esc(tMeses(h.dias))} sin hechos<span>Investigar qué pasó</span></button>`;
+    html += `<button type="button" class="av-hueco" style="left:${m}px;top:${RY - 50}px" data-pide="${V.accion({ tipo: 'hueco', desde: h.desde, hasta: h.hasta, dias: h.dias, pregunta: q })}" aria-label="${esc(tMeses(h.dias) + ' sin hechos. ' + q)}">${esc(tMeses(h.dias))} sin hechos<span>Investigar qué pasó</span></button>`;
   });
   const grupos = [];
   ocultos.sort((a, b) => a.x - b.x).forEach(o => { const g = grupos[grupos.length - 1]; if (g && o.x - g.x1 < 70) { g.n++; g.x1 = o.x; g.t1 = o.t; } else grupos.push({ n: 1, x0: o.x, x1: o.x, t0: o.t, t1: o.t }); });
-  grupos.forEach(g => { html += `<button type="button" class="av-mas" data-acc="grupo" data-t0="${g.t0}" data-t1="${g.t1}" style="left:${(g.x0 + g.x1) / 2}px;top:${RY + 6}px" aria-label="${g.n} hechos más aquí: acercar">+${g.n}</button>`; });
+  grupos.forEach(g => { html += `<button type="button" class="av-mas" data-acc="grupo" data-t0="${g.t0}" data-t1="${g.t1}" style="left:${(g.x0 + g.x1) / 2}px;top:${RY - 17}px" aria-label="${g.n} hechos más aquí: acercar">+${g.n}</button>`; });
   if (html) V.capa.insertAdjacentHTML('beforeend', html);
-  if (e.hoyEl) { const x = X(e.hoyT); e.hoyEl.style.left = x + 'px'; e.hoyEl.style.display = x < -10 || x > W + 10 ? 'none' : ''; }
+  if (e.hoyEl) { const x = X(e.hoyT); e.hoyEl.style.left = x + 'px'; e.hoyEl.style.height = Hh + 'px'; e.hoyEl.style.display = x < -10 || x > W + 10 ? 'none' : ''; }
   V.mundo = { w: tAncho(V, k), h: Hh };
 }
 function tiempoMovil(V, items) {
@@ -934,9 +940,11 @@ VISTAS.red = {
       V.capa.style.transform = 'none'; V.mundo = { w: W, h: 240 }; return;
     }
     const pad = 40;
+    const xs = Object.values(L.pos), maxX = Math.max(...xs.map(p => p.x)) + L.NW, maxY = Math.max(...xs.map(p => p.y)) + L.NH;
+    L.w = maxX; L.h = maxY;
     V.mundo = { w: L.w + pad * 2 + (V.movil ? 60 : 0), h: L.h + pad * 2 };
     const kfit = Math.min(1, (W - 20) / V.mundo.w);
-    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * kfit + 20, 380, vh * 0.66) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
+    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.8) + 20, 380, vh * 0.66) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
     const off = p => ({ x: p.x + pad, y: p.y + pad });
     Object.keys(L.pos).forEach(id => { L.pos[id] = off(L.pos[id]); });
     if (L.ySu != null) L.ySu += pad;
@@ -947,8 +955,9 @@ VISTAS.red = {
     L.aris.forEach((r, i) => {
       const c = redCamino(L, r, V.movil), col = colorRel(r), tuya = r.sostiene === 'tuya', R = relDe(r.tipo);
       const dly = ((Math.max(0, L.prof[r.de]) + 1) * 90 + 140) + 'ms';
-      const dib = V.anima || r.nueva;
-      paths += `<path class="ar ${dib ? 'dib' : ''}" data-r="${i}" data-de="${esc(r.de)}" data-a="${esc(r.a)}" d="${c.d}" stroke="${col}" stroke-opacity="${tuya ? 1 : 0.7}" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''} style="--len:${c.len};--d:${r.nueva ? 0 : dly}" marker-end="url(#av-pf-${tuya ? 'tuya' : (REL[r.tipo] ? r.tipo : 'amplia')})"/>`;
+      const nueva = r.nueva || V.nuevas.has(r.de + '>' + r.a + ':' + r.tipo);
+      const dib = V.anima || nueva;
+      paths += `<path class="ar ${dib ? 'dib' : ''}" data-r="${i}" data-de="${esc(r.de)}" data-a="${esc(r.a)}" d="${c.d}" stroke="${col}" stroke-opacity="${tuya ? 1 : 0.7}" ${r.tipo === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''} style="--len:${c.len};--d:${nueva ? 0 : dly}" marker-end="url(#av-pf-${tuya ? 'tuya' : (REL[r.tipo] ? r.tipo : 'amplia')})"/>`;
       ets += `<span class="av-re" data-r="${i}" style="left:${c.mx}px;top:${c.my}px;color:${col}">${S(R.sig)}${esc(R.nom)}${tuya ? ' · tuya' : ''}</span>`;
     });
     // las consecuencias con raya: el dasharray de la animación se pisa al terminar
@@ -959,17 +968,18 @@ VISTAS.red = {
     V.capa.style.width = V.mundo.w + 'px'; V.capa.style.height = V.mundo.h + 'px';
     if (V.anima) setTimeout(() => V.capa.querySelectorAll('path.ar.dib').forEach(p => { p.classList.remove('dib'); }), 1600);
     else setTimeout(() => V.capa.querySelectorAll('path.ar.dib').forEach(p => { p.classList.remove('dib'); }), 700);
-    L.aris.forEach(r => { delete r.nueva; });
+    L.aris.forEach(r => { delete r.nueva; }); V.nuevas.clear();
   },
-  encaja(V) {
+  encaja(V, todo) {
     const W = V.lienzo.clientWidth, Hh = V.lienzo.clientHeight, m = V.mundo || { w: W, h: Hh };
     let k = Math.min(1, (W - 20) / m.w, (Hh - 20) / m.h);
-    if (V.movil) k = Math.min(1, (W - 8) / m.w);
-    if (k >= 0.34) return { k, x: (W - m.w * k) / 2, y: V.movil ? 4 : (Hh - m.h * k) / 2 };
-    // muchos hechos: se empieza cerca del más relacionado, sin perder la estructura
-    k = 0.34;
+    if (V.movil && !todo) k = Math.min(1, (W - 8) / m.w);
+    const legible = V.movil ? 0.66 : 0.34;
+    if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: V.movil && !todo ? 4 : (Hh - m.h * k) / 2 };
+    // muchos hechos (o el móvil): se empieza legible, cerca del más relacionado; «Ver todo» enseña la estructura entera
+    k = V.movil ? 0.8 : 0.5;
     const L = V.est.L, id = Object.keys(L.grado).sort((a, b) => L.grado[b] - L.grado[a])[0], p = L.pos[id] || { x: 0, y: 0 };
-    return { k, x: W / 2 - (p.x + L.NW / 2) * k, y: Hh / 2 - (p.y + L.NH / 2) * k };
+    return { k, x: clamp(W / 2 - (p.x + L.NW / 2) * k, Math.min(20, W - m.w * k - 20), 20), y: clamp(Hh / 2 - (p.y + L.NH / 2) * k, Math.min(20, Hh - m.h * k - 20), 20) };
   },
   limites(V) { const W = V.lienzo.clientWidth, m = V.mundo || { w: W }; return { kMin: Math.min(0.3, (W - 20) / m.w * 0.8), kMax: 2.2 }; },
   centro(V, id) { const L = V.est.L, p = L.pos[id]; return p ? { x: p.x + L.NW / 2, y: p.y + L.NH / 2 } : null; },
@@ -1128,13 +1138,19 @@ function geoCaminos(cosc) {
   if (G.caminos[k]) return G.caminos[k];
   const p = pt => (pt[0] * cosc).toFixed(2) + ' ' + (-pt[1]).toFixed(2);
   const arco = i => (i >= 0 ? G.arcos[i] : G.arcos[~i].slice().reverse());
+  // un salto de más de 180° es cruzar el antimeridiano (Rusia, Fiyi): ahí se levanta el lápiz
+  const linea = pts => { let d = ''; pts.forEach((q, i) => { d += (!i || Math.abs(q[0] - pts[i - 1][0]) > 180 ? 'M' : 'L') + p(q); }); return d; };
+  // lo que cruza (salvo la Antártida) se pasa entero al este: Chukotka y Fiyi siguen más allá de 180°
+  const cruza = pts => pts.some((q, i) => i && Math.abs(q[0] - pts[i - 1][0]) > 180);
+  const arregla = pts => (!cruza(pts) || Math.min(...pts.map(q => q[1])) < -60 ? pts : pts.map(q => (q[0] < 0 ? [q[0] + 360, q[1]] : q)));
   let tierra = '';
-  TIERRA.costa.forEach(ring => { const pts = []; ring.forEach(i => { const a = arco(i); (pts.length ? a.slice(1) : a).forEach(q => pts.push(q)); }); tierra += 'M' + pts.map(p).join('L') + 'Z'; });
+  TIERRA.costa.forEach(ring => { const pts = []; ring.forEach(i => { const a = arco(i); (pts.length ? a.slice(1) : a).forEach(q => pts.push(q)); }); tierra += linea(arregla(pts)) + 'Z'; });
   let front = '';
-  TIERRA.fronteras.forEach(i => { front += 'M' + G.arcos[i].map(p).join('L'); });
+  TIERRA.fronteras.forEach(i => { front += linea(arregla(G.arcos[i])); });
   return (G.caminos[k] = { tierra, front });
 }
 const MARES = [['Océano Atlántico', -32, 38, 0, 70], ['Océano Atlántico', -30, -15, 0, 70], ['Océano Pacífico', -140, 5, 0, 70], ['Océano Índico', 78, -18, 0, 70], ['Mar Mediterráneo', 17.5, 34.6, 6, 900], ['Mar del Norte', 3.5, 56.3, 9, 900], ['Mar Báltico', 19.5, 57.6, 9, 900], ['Mar Negro', 34, 43.2, 7, 900], ['Mar Cantábrico', -5.2, 44.4, 26, 900], ['Golfo de Vizcaya', -4.5, 46, 14, 26], ['Mar Caribe', -75, 15, 4, 900], ['Golfo de México', -90.5, 25, 4, 900], ['Mar Arábigo', 64, 15, 4, 900], ['Mar Rojo', 38.2, 20.5, 10, 900], ['Mar Tirreno', 11.5, 40.2, 28, 900], ['Mar Adriático', 15.6, 43, 28, 900], ['Mar Egeo', 25, 38.6, 28, 900], ['Mar de Alborán', -3.5, 36.05, 50, 900], ['Mar de China Meridional', 113, 13, 4, 900], ['Mar de Japón', 135, 40, 6, 900], ['Bahía de Bengala', 89, 14, 5, 900]];
+const cifraAncho = c => { const p = partesCifra(c); if (!p) return 0; return p.v.length * 14.5 + (p.gran ? 18 : 0) + (p.peq ? p.peq.length * 7.3 + 8 : 0); };
 const ciudadDe = n => { const p = String(n || '').split(',').map(s => s.trim()).filter(Boolean); return p.length > 1 ? p[p.length - 1] : (p[0] || 'Sin nombre'); };
 const instDe = n => { const p = String(n || '').split(',').map(s => s.trim()).filter(Boolean); return p.length > 1 ? p.slice(0, -1).join(', ') : ''; };
 VISTAS.mapa = {
@@ -1178,7 +1194,7 @@ VISTAS.mapa = {
     if (x1 - x0 < minX) { const m = (x0 + x1) / 2; x0 = m - minX / 2; x1 = m + minX / 2; }
     if (y1 - y0 < minY) { const m = (y0 + y1) / 2; y0 = m - minY / 2; y1 = m + minY / 2; }
     const pw = (x1 - x0) * 0.3, ph = (y1 - y0) * 0.3;
-    x0 -= pw; x1 += pw * (V.movil ? 1 : 1.6); y0 -= ph; y1 += ph * 1.4;
+    x0 -= pw; x1 += pw * 1.6; y0 -= ph; y1 += ph * 1.4;
     const k = Math.min(W / (x1 - x0), Hh / (y1 - y0));
     e.kFit = k;
     return { k, x: W / 2 - (x0 + x1) / 2 * k, y: Hh / 2 - (y0 + y1) / 2 * k };
@@ -1228,8 +1244,8 @@ function mapaPinta(V) {
   const dentro = b => b.x >= 4 && b.y >= 4 && b.x + b.w <= W - 4 && b.y + b.h <= Hh - 4;
   // coordenadas en los bordes
   const lon0 = (-c.x) / (c.k * cs), lon1 = (W - c.x) / (c.k * cs), lat1 = c.y / c.k, lat0 = (c.y - Hh) / c.k;
-  for (let lo = Math.ceil(lon0 / pasoG) * pasoG; lo <= lon1; lo += pasoG) { const x = P(lo, 0).x; if (x > 40 && x < W - 40) html += `<span class="av-coord" style="left:${x + 4}px;top:${Hh - 18}px">${Math.abs(lo)}°${lo < 0 ? ' O' : lo > 0 ? ' E' : ''}</span>`; }
-  for (let la = Math.ceil(lat0 / pasoG) * pasoG; la <= lat1; la += pasoG) { const y = P(0, la).y; if (y > 20 && y < Hh - 30) html += `<span class="av-coord" style="left:6px;top:${y - 16}px">${Math.abs(la)}°${la < 0 ? ' S' : la > 0 ? ' N' : ''}</span>`; }
+  for (let lo = Math.max(-180, Math.ceil(lon0 / pasoG) * pasoG); lo <= Math.min(180, lon1); lo += pasoG) { const x = P(lo, 0).x; if (x > 40 && x < W - 40) html += `<span class="av-coord" style="left:${x + 4}px;top:${Hh - 18}px">${Math.abs(lo)}°${lo < 0 ? ' O' : lo > 0 ? ' E' : ''}</span>`; }
+  for (let la = Math.max(-80, Math.ceil(lat0 / pasoG) * pasoG); la <= Math.min(80, lat1); la += pasoG) { const y = P(0, la).y; if (y > 20 && y < Hh - 30) html += `<span class="av-coord" style="left:6px;top:${y - 16}px">${Math.abs(la)}°${la < 0 ? ' S' : la > 0 ? ' N' : ''}</span>`; }
   // lugares agrupados en pantalla: lo que cae encima se junta
   const umbral = V.movil ? 22 : 30;
   const grupos = [];
@@ -1250,7 +1266,8 @@ function mapaPinta(V) {
     const inc = fg && (fg === a || fg === b);
     arcos += `<path class="${V.anima && !e.dibujado ? 'dib' : ''} ${fg && !inc ? 'at' : ''}" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="${col}" ${dom === 'consecuencia' ? 'stroke-dasharray="5 4"' : ''} style="--len:${len};--d:${500 + i * 120}ms"/>`;
     const tx = 0.25 * a.x + 0.5 * mx + 0.25 * b.x, ty = 0.25 * a.y + 0.5 * my + 0.25 * b.y;
-    etqs.push({ x: tx, y: ty, col, txt: (dom === 'tuya' ? 'tuya' : relDe(dom).nom) + (pr.rs.length > 1 ? ` ×${pr.rs.length}` : ''), sig: dom === 'tuya' ? 'flecha' : relDe(dom).sig, inc });
+    const tipos = Object.keys(cuenta).sort((x, y) => cuenta[y] - cuenta[x]).map(t => (t === 'tuya' ? 'tuya' : relDe(t).nom));
+    etqs.push({ x: tx, y: ty, col, txt: tipos.length > 1 ? tipos.slice(0, 2).join(' · ') + (tipos.length > 2 ? '…' : '') : tipos[0] + (pr.rs.length > 1 ? ` ×${pr.rs.length}` : ''), sig: dom === 'tuya' ? 'flecha' : relDe(dom).sig, inc });
   });
   html = `<svg class="av-arcos" width="${W}" height="${Hh}" style="position:absolute;left:0;top:0;pointer-events:none" aria-hidden="true">${arcos}</svg>` + html;
   // etiquetas de lugar: primero los que más hechos tienen; si no caben, solo el punto
@@ -1259,21 +1276,25 @@ function mapaPinta(V) {
     const ciudades = [...new Set(g.ls.map(l => l.ciudad))], insts = [...new Set(g.ls.map(l => l.inst).filter(Boolean))];
     const nom = (V.movil ? g.ls.map(l => l.n).join(', ') + ' ' : '') + (ciudades.length > 3 ? ciudades.slice(0, 2).join(' · ') + ` y ${ciudades.length - 2} más` : ciudades.join(' · '));
     const inst = insts.length > 3 ? insts.slice(0, 2).join(' · ') + ` y ${insts.length - 2} más` : insts.join(' · ');
-    const cs4 = g.ids.slice(0, 4), resto = g.ids.length - cs4.length;
-    const ancho = Math.min(260, Math.max(nom.length * 7.7, inst.length * 7.3, cs4.reduce((s, id) => s + (cifraTxt(V.H[id].cifra).length || 6) * 13 + 14, 0) + (resto ? 30 : 0)));
-    const alto = V.movil ? 18 : 18 + (inst ? 16 : 0) + 38;
+    const cs4 = []; let sum = 0;
+    g.ids.forEach(id => { const w = cifraAncho(V.H[id].cifra); if (w && sum + w + 14 <= 236 && cs4.length < 4) { cs4.push(id); sum += w + 14; } });
+    const resto = g.ids.length - cs4.length;
+    const ancho = Math.min(260, Math.max(nom.length * 7.7, inst.length * 7.3, sum + (resto ? 34 : 0), 60));
+    const alto = V.movil ? 18 : 18 + (inst ? 16 : 0) + (cs4.length || resto ? 38 : 0);
     const cand = [[g.r + 10, -alto / 2, ''], [-g.r - 10 - ancho, -alto / 2, 'izq'], [g.r + 6, -alto - g.r - 2, ''], [g.r + 6, g.r + 4, ''], [-ancho / 2, -alto - g.r - 8, ''], [-ancho / 2, g.r + 8, '']];
     let elegido = null;
+    if (gi >= (V.movil ? 10 : 12)) cand.length = 0;
     for (const [dx, dy, cl] of cand) { const b = { x: g.x + dx, y: g.y + dy, w: ancho, h: alto }; if (dentro(b) && !choca(b)) { elegido = { b, cl }; break; } }
     const at = fg && fg !== g ? 'at' : '';
     html += `<button type="button" class="av-punto ${fg === g ? 'foco' : ''} ${at} ${V.anima && !e.dibujado ? 'nace' : ''}" data-lugar="${g.key}" style="left:${g.x}px;top:${g.y}px;width:${2 * g.r}px;height:${2 * g.r}px;--d:${200 + gi * 90}ms" aria-label="${esc(nom + ': ' + g.ids.length + ' hechos')}">${V.movil ? `<b>${g.ls[0].n}</b>` : ''}</button>`;
     if (!elegido) return;
     ocup.push(elegido.b);
-    const cifras = V.movil ? '' : `<span class="cs">${cs4.map(id => { const h = V.H[id]; return `<button type="button" data-h="${esc(id)}" class="${V.futuro(h) ? 'fut' : ''}" aria-label="${esc(V.aria(h))}">${cifraHTML(h.cifra) || `<span class="av-c" style="font:400 14px var(--leer)">${esc(corto(h).slice(0, 18))}</span>`}</button>`; }).join('')}${resto ? `<span class="masc">+${resto}</span>` : ''}</span>`;
+    const cifras = V.movil ? '' : `<span class="cs">${cs4.map(id => { const h = V.H[id]; return `<button type="button" data-h="${esc(id)}" class="${V.futuro(h) ? 'fut' : ''}" aria-label="${esc(V.aria(h))}">${cifraHTML(h.cifra)}</button>`; }).join('')}${resto ? `<button type="button" class="masc" data-lugar="${g.key}" aria-label="${resto} hechos más aquí">+${resto}</button>` : ''}</span>`;
     html += `<div class="av-lu ${elegido.cl} ${at}" style="left:${elegido.b.x}px;top:${elegido.b.y}px;width:${ancho}px"><button type="button" data-lugar="${g.key}" style="display:block;text-align:inherit;width:100%" tabindex="-1"><span class="n">${esc(nom)}</span>${inst && !V.movil ? `<span class="i">${esc(inst)}</span>` : ''}</button>${cifras}</div>`;
   });
   // etiquetas de los arcos, si caben
-  etqs.forEach(t => { const w = t.txt.length * 7 + 26, b = { x: t.x - w / 2, y: t.y - 9, w, h: 18 }; if ((c.k > (e.kFit || 1) * 0.9 || t.inc) && dentro(b) && !choca(b)) { ocup.push(b); html += `<span class="av-re" style="left:${t.x}px;top:${t.y}px;color:${t.col}">${S(t.sig)}${esc(t.txt)}</span>`; } });
+  const pocas = etqs.length <= 8;
+  etqs.forEach(t => { const w = t.txt.length * 7 + 26, b = { x: t.x - w / 2, y: t.y - 9, w, h: 18 }; if (((pocas && c.k > (e.kFit || 1) * 0.9) || t.inc) && dentro(b) && !choca(b)) { ocup.push(b); html += `<span class="av-re" style="left:${t.x}px;top:${t.y}px;color:${t.col}">${S(t.sig)}${esc(t.txt)}</span>`; } });
   // nombres de países y mares, si caben y no tapan nada
   const nombres = [];
   TIERRA.paises.forEach(([n, lo, la, w, h]) => { const p = P(lo, la); const tw = n.length * 6.6 + 8; if (w * cs * c.k > tw + 16 && h * c.k > 22) nombres.push({ n, x: p.x, y: p.y, tw, mar: false }); });
