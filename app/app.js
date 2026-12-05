@@ -19,8 +19,14 @@ const lista = x => (Array.isArray(x) ? x : []);
 const copia = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NB = '\u00A0';
-// espacio duro entre la cifra y su unidad: «3,314 %» no se parte nunca
-const duro = s => esc(s).replace(/(\d)\s?(%|€)/g, '$1' + NB + '$2');
+/* las cifras al pintar, de una sola forma (04 § 4, C14):
+   - espacio duro entre la cifra y su unidad: «3,314 %» no se parte nunca;
+   - un intervalo lleva raya corta sin espacios y espacio duro antes de la unidad, «89–103 €», y va entero en una línea
+     (ni «89-» al final de una ni «103 €/mes» al principio de la otra). Una fecha ISO (2026-12-05) no es un intervalo. */
+const RANGO = /(?<![\d.,]|\d[-–])(\d[\d.,]*)[ \u00A0\u2009]?[-–][ \u00A0\u2009]?(\d[\d.,]*)(?![\d.,]*[ \u00A0\u2009]?[-–][ \u00A0\u2009]?\d)([ \u00A0]?(?:%|€|euros?)(?:[ \u00A0]?\/[ \u00A0]?(?:mes|año|día|semana))?)?/g;
+const rango = (a, b, u) => a + '–' + b + (u ? NB + u.trim().replace(/\s*\/\s*/, '/') : '');
+const rangoTxt = s => String(s == null ? '' : s).replace(RANGO, (x, a, b, u) => rango(a, b, u));   // para el lienzo y los atributos
+const duro = s => esc(s).replace(RANGO, (x, a, b, u) => `<span class="nw">${rango(a, b, u)}</span>`).replace(/(\d)\s?(%|€)/g, '$1' + NB + '$2');
 const num = v => Number(v).toLocaleString('es-ES', { maximumFractionDigits: 3 });
 const quieto = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const movil = () => !!(window.matchMedia && matchMedia('(max-width: 760px)').matches);
@@ -75,7 +81,8 @@ const cifraTxt = c => { const p = partes(c); if (!p) return ''; return p.v + (p.
 function cifraHTML(c, cls, sub) {
   const p = partes(c);
   if (!p) return `<span class="sin-cifra ${cls || ''}" aria-hidden="true">—</span>`;
-  const big = esc(p.v) + (p.u ? `<span class="u">${NB}${p.u}</span>` : '') + (p.peq ? `<span class="u-txt">${esc(p.peq)}</span>` : '');
+  // la raya corta de Gloock es fina y baja: a tamaño cartel «89–103» se leería «89 103»; se dibuja como filete a media altura
+  const big = `<span class="nw">${esc(p.v).replace('–', '<span class="raya">–</span>')}${p.u ? `<span class="u">${NB}${p.u}</span>` : ''}</span>` + (p.peq ? `<span class="u-txt">${esc(p.peq)}</span>` : '');
   return `<div class="cifra ${cls || ''}">${big}${sub ? `<span class="ud">${esc(sub)}</span>` : ''}</div>`;
 }
 /* lo que aún no ha pasado va en hueco: un hecho con «vence» o fecha futura */
@@ -166,7 +173,7 @@ function marcaHTML(seg, a, n, o, p) {
   const h = a.hecho && H(p, a.hecho);
   if (a.veredicto === 'no es así' && o.correcciones && h && h.cifra) {
     const re = /\d[\d.,]*\s?(?:%|euros?|€)?/g; let m, last = null; while ((m = re.exec(seg))) last = m;
-    if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(h.cifra).replace(/ al mes$| \S+\/\S+$/, '').replace('–', '\u2009–\u2009'))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
+    if (last) inner = esc(seg.slice(0, last.index)) + `<span class="corr" data-c="${esc(cifraTxt(h.cifra).replace(/ al mes$| \S+\/\S+$/, ''))}">${esc(last[0])}</span>` + esc(seg.slice(last.index + last[0].length));
   }
   if (a.veredicto === 'dicho') inner = esquinas(seg);
   const ll = o.llamadas ? `<sup class="ll" id="ll-${esc(o.pref)}-${n}">${n}</sup>` : '';
@@ -291,13 +298,13 @@ const ETIQ = { investigar: 'Investigar', redactar: 'Escribir', lamina: 'Montar',
 const tusOps = () => { const cu = C.cupo; return cu && cu.cupo ? cu.cupo : 5; };
 const gastaTxt = o => o.gasta ? 'gasta 1' : '';
 const esInv = o => !!(o && o.accion && o.accion.op === 'investigar');
-/* lo que hace cada opción, sin palabras de dentro: el motor aún escribe «la guarda» o «sin IA» (pendiente en motor/opciones.js) */
+/* lo que hace cada opción, sin palabras de dentro: el motor aún escribe «la guarda», «El borrador con IA», «Ese día se mira solo
+   este hecho» y «sin IA» (motor/opciones.js; no se arregló en la fase 4). Cuando salgan bien de allí, esto sobra */
 const HACE = [
   [/^Guarda el (.+?) en tu diario\. Ese día se mira solo este hecho\.$/, 'Queda apuntado en tu diario para el $1.'],
   [/^Escribes tú con tus hechos;/, 'Eliges los hechos y escribes;'],
   [/la guarda comprueba cada cifra/g, 'cada cifra se revisa contra ellos mientras escribes'],
   [/El borrador con IA/g, 'El borrador de la IA'],
-  [/la guarda avisa/g, 'se avisa'],
   [/,? sin IA(?=[.,])/gi, ''],
   [/\s*Sin IA\.\s*$/, '']
 ];
@@ -655,7 +662,7 @@ function dibujaCartel(cv, p, e) {
       if (v === 'no es así') {
         g.fillRect(w.x, y - tam * 0.3, ancho, 4);
         const h = a.hecho && H(p, a.hecho);
-        if (h && h.cifra && /\d/.test(w.t) && !corregido.has(a.id)) { corregido.add(a.id); g.font = `400 ${Math.round(tam * 0.62)}px Gloock`; g.fillStyle = TINTA; const ct = cifraTxt(h.cifra).replace(/ al mes$/, '').replace('–', '\u2009–\u2009'); g.fillText(ct, w.x + w.w / 2 - g.measureText(ct).width / 2, y - tam * 0.95); }
+        if (h && h.cifra && /\d/.test(w.t) && !corregido.has(a.id)) { corregido.add(a.id); const t2 = Math.round(tam * 0.62); g.font = `400 ${t2}px Gloock`; g.fillStyle = TINTA; const ct = cifraTxt(h.cifra).replace(/ al mes$/, ''); cifraLienzo(g, ct, w.x + w.w / 2 - anchoLienzo(g, ct, t2) / 2, y - tam * 0.95, t2); }
       }
       if (w.abre) { g.fillRect(w.x - 10, y - tam * 0.75, 3, 14); g.fillRect(w.x - 10, y - tam * 0.75, 12, 3); }
       if (w.cierra) { g.fillRect(w.x + w.w + 7, y - tam * 0.75, 3, 14); g.fillRect(w.x + w.w - 2, y - tam * 0.75, 12, 3); }
@@ -669,9 +676,9 @@ function dibujaCartel(cv, p, e) {
   const hs = afs.filter(a => a.veredicto === 'no es así' || a.veredicto === 'a medias').map(a => H(p, a.hecho)).filter((h, i, arr) => h && arr.indexOf(h) === i).slice(0, 2);
   hs.forEach(h => {
     g.fillStyle = TINTA; g.font = '400 92px Gloock'; const ct = h.cifra ? cifraTxt(h.cifra).replace(/ al mes$/, '') : '';
-    if (ct) g.fillText(ct, M, y + 86);
-    const xx = ct ? M + Math.min(g.measureText(ct).width + 36, 520) : M;
-    g.font = '400 30px Newsreader'; envuelve(g, corto(h), xx, y + 46, W - M - xx, 36, 2);
+    if (ct) cifraLienzo(g, ct, M, y + 86, 92);
+    const xx = ct ? M + Math.min(anchoLienzo(g, ct, 92) + 36, 520) : M;
+    g.font = '400 30px Newsreader'; envuelve(g, rangoTxt(corto(h)), xx, y + 46, W - M - xx, 36, 2);
     g.font = '600 22px "Spline Sans Mono"'; g.fillStyle = h.estado === 'fuentes menores' ? GRIS : TINTA; envuelve(g, `${estTxt(h)} · ${cuentaTxt(h.fuentes)}`, xx, y + 128, W - M - xx, 30, 2, ' · ');
     y += 170;
   });
@@ -681,6 +688,16 @@ function dibujaCartel(cv, p, e) {
   g.font = '400 22px "Spline Sans Mono"'; g.fillStyle = GRIS; g.fillText(('fuentes: ' + (fs.join(' · ') || 'en el enlace')).slice(0, 70), M, cv.height - 88);
   g.fillStyle = TINTA; g.font = '400 30px Gloock'; g.fillText('andalso.news', M, cv.height - 44);
   g.font = 'italic 400 26px Newsreader'; g.fillStyle = GRIS; const lema = 'Corrige el mensaje, no a quien lo mandó.'; g.fillText(lema, W - M - g.measureText(lema).width, cv.height - 44);
+}
+/* una cifra en el lienzo: la raya del intervalo, como filete a media altura de las cifras (en Gloock sale fina y baja) */
+const RAYA_L = 0.4;
+function anchoLienzo(g, t, tam) { const [a, b] = String(t).split('–'); return b == null ? g.measureText(a).width : g.measureText(a).width + g.measureText(b).width + tam * (RAYA_L + 0.12); }
+function cifraLienzo(g, t, x, y, tam) {
+  const [a, b] = String(t).split('–');
+  g.fillText(a, x, y); if (b == null) return;
+  const xa = x + g.measureText(a).width + tam * 0.06;
+  g.fillRect(xa, y - tam * 0.36, tam * RAYA_L, Math.max(2, tam * 0.065));
+  g.fillText(b, xa + tam * (RAYA_L + 0.06), y);
 }
 // parte por palabras o, con sep, por grupos («4 de referencia» no se parte nunca)
 function envuelve(g, t, x, y, ancho, lh, max, sep) {
@@ -709,7 +726,7 @@ function vistaProyecto(p, seccion) {
         <p class="acciones"><button class="acc suave" type="button" data-accion="renombra">Renombrar</button><button class="acc suave" type="button" data-accion="borra-proyecto">Borrar</button></p></div>
       <h1 id="pr-tit">${esc(p.titulo)}</h1>
       <p class="dek">${esc(entradilla(p))}</p>
-      <p class="modo">${estudiar ? 'Para estudiar' : 'Para informarte'} · <button type="button" data-accion="modo">${estudiar ? 'Pasar a informarte' : 'Pasar a estudiar'}</button></p>
+      <p class="modo">${estudiar ? 'Para estudiar' : 'Para informarte'}<span class="pt" aria-hidden="true">·</span><button type="button" data-accion="modo">${estudiar ? 'Pasar a informarte' : 'Pasar a estudiar'}</button></p>
     </header>
     <div class="pr-nav"><div class="ret"><nav aria-label="Dentro del proyecto">
       <a href="#/p/${esc(p.id)}" data-ir="dias">Diario</a><a href="#/p/${esc(p.id)}" data-ir="sabes">Lo que sabes</a><a href="#/p/${esc(p.id)}" data-ir="sala">Paneles</a><a href="#/p/${esc(p.id)}" data-ir="obras">${estudiar ? 'Tus apuntes' : 'Construir'}</a><a href="#/p/${esc(p.id)}/repaso">Repaso</a></nav>
@@ -958,22 +975,12 @@ function pintaEditor(pid, oid) {
   pintaRevision(pid, oid); pintaPrevia(pid, oid);
 }
 const PROBLEMA = { parrafo: 'párrafo', cifra: 'cifra', dicho: 'lo dicho', disputa: 'en disputa', vacia: 'vacía' };
-/* lo que dice la revisión, sin palabras de dentro: la guarda del motor aún escribe identificadores (H5), fechas ISO
-   y «la cifra 4» sin su unidad (pendiente en motor/componer.js); aquí se dice como lo diría una persona */
-const ORD = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo'];
-function donde(d) {
-  const m = String(d || '').match(/^párrafo (\d+) de «(.+)»$/);
-  if (m) { const ap = /^apartado \d+$/.test(m[2]) ? m[2].replace(/^a/, 'A') : `«${m[2]}»`; return `${ap}, ${ORD[+m[1] - 1] || m[1] + '.º'} párrafo`; }
-  return { titular: 'en el titular', entradilla: 'en la entradilla', 'selección': 'en los hechos que eliges' }[d] || d || '';
-}
-function dice(t, p, o) {
-  const todo = [o.titular, o.entradilla].concat(lista(o.apartados).flatMap(a => lista(a.parrafos).map(x => x.texto))).join(' ');
+/* lo que dice la revisión, sin palabras de dentro. El motor ya da la cifra con su unidad («El 4 % no sale…»), el sitio como
+   lo diría una persona («en el titular», «Apartado 1, primer párrafo») y el aviso de lo que falta (11-MOTOR, fase 4).
+   Quedan a propósito en el motor los ids (H5) y las fechas ISO, que necesita el segundo intento de redactar: aquí se traducen */
+const donde = d => ({ 'selección': 'en los hechos que eliges' }[d] || d || '');
+function dice(t, p) {
   return String(t || '')
-    .replace(/^La cifra ([\d.,]+) no está en ningún hecho (de la selección|que cite este párrafo)\.$/, (x, n, de) => {
-      const u = (todo.match(new RegExp(n.replace(/[.,]/g, '[.,]') + '\\s?(%|€|euros?)')) || [])[1];
-      return `El ${n}${u ? NB + (u === '%' ? '%' : '€') : ''} no sale de ningún hecho ${de === 'de la selección' ? 'que hayas elegido' : 'que cite este párrafo'}.`;
-    })
-    .replace(/^Hay preguntas abiertas en el tema y la noticia no dice qué falta por saber\.$/, 'Quedan preguntas abiertas: ponlas en «Lo que no se sabe».')
     .replace(/\b(H\d+)\b/g, (x, id) => { const h = H(p, id); return h ? `«${corto(h)}»` : x; })
     .replace(/\b(\d{4}-\d{2}(?:-\d{2})?)\b/g, x => fFecha(x));
 }
@@ -985,7 +992,7 @@ function pintaRevision(pid, oid) {
   const vacio = !pars.length && !(o.titular || '').trim();
   const ok = c.ok && !vacio;
   const np = lista(c.problemas).length;
-  const linea = (x, m, et) => `<li><span class="v">${muestra(m)}${esc(et)}</span>${duro(dice(typeof x === 'string' ? x : x.texto, p, o))}${x.donde ? `<span class="kick">${esc(donde(x.donde))}</span>` : ''}</li>`;
+  const linea = (x, m, et) => `<li><span class="v">${muestra(m)}${esc(et)}</span>${duro(dice(typeof x === 'string' ? x : x.texto, p))}${x.donde ? `<span class="kick">${esc(donde(x.donde))}</span>` : ''}</li>`;
   $('#rev').innerHTML = `<h3 id="t-rev">${ok ? 'Revisada contra tus hechos' : vacio ? 'Todavía no hay texto' : 'No se publica así'}</h3>
     <p class="ok">${ok ? `Cada párrafo cita sus hechos · ${cifras === 1 ? 'la única cifra está en ellos' : cifras ? `las ${cifras} cifras están en ellos` : 'sin cifras'} · lo dicho va como dicho · lo que no ha pasado, con cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: se revisa mientras escribes.' : np === 1 ? 'Un problema, marcado abajo.' : `${np} problemas, marcados abajo.`}</p>
     <ul aria-live="polite">${lista(c.problemas).map(x => linea(x, 'no es así', PROBLEMA[x.tipo] || x.tipo)).join('')}${lista(c.avisos).slice(0, 4).map(x => linea(x, 'a medias', 'aviso')).join('')}</ul>
@@ -1090,18 +1097,22 @@ function vistaRepaso(p) {
   $('#app').innerHTML = `<header class="pr-cab ret"><div class="kick-fila"><p class="kick"><b>Repaso</b> · ${esc(p.titulo)} · la cifra, tapada; tú la recuerdas</p><p class="acciones"><a class="acc suave" href="#/p/${esc(p.id)}">volver al proyecto</a></p></div>
       <h1>Repaso</h1><p class="dek">${toca.length ? `${toca.length} ${toca.length === 1 ? 'hecho toca' : 'hechos tocan'} hoy. Lo que sabías vuelve dentro de unos días; lo que fallas, antes.` : hs.length ? 'Hoy no toca nada: lo has repasado todo. Vuelve mañana.' : 'Este proyecto aún no tiene hechos con cifra o fecha que repasar.'}</p></header>
     <section class="repaso ret" aria-label="Fichas">${toca.slice(0, 8).map((h, i) => fichaHTML(h, i, rep[h.id])).join('')}</section>
-    ${preguntas.length >= 2 ? `<section class="prueba ret" aria-labelledby="t-prueba"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-prueba">Ponte a prueba</h2><p class="kick">${preguntas.length} preguntas con tus hechos · cada respuesta, con su fuente</p></div>
+    ${preguntas.length >= 2 ? `<section class="prueba ret" aria-labelledby="t-prueba"><div class="sec-cab gruesa"><h2 class="h-gran" id="t-prueba">Ponte a prueba</h2>${linea(`${preguntas.length} preguntas con tus hechos. Cada respuesta, con su fuente.`)}</div>
       ${preguntas.map((q, i) => `<div class="pregunta-p" data-preg="${i}"><p class="q">${q.q}</p><ol>${q.ops.map((o, j) => `<li><button type="button" data-resp="${i}-${j}"><span class="o">${duro(o)}</span></button></li>`).join('')}</ol><p class="fb" aria-live="polite"></p></div>`).join('')}
       <p class="marcador" id="marcador"></p></section>` : ''}`;
   est.prueba = { preguntas, bien: 0, hechas: 0, pid: p.id };
 }
+// la pregunta del hecho (la del motor) y su respuesta: «¿Cuándo…?» se contesta con la fecha; lo demás, con la cifra
+const deFecha = q => /^¿\s*(?:hasta |desde )?cu[aá]ndo\b|^¿\s*en qu[eé] (?:a[nñ]o|fecha|mes|d[ií]a)\b/i.test(q || '');
+const respuestaDe = (h, q) => (deFecha(q) && h.fecha ? fFecha(h.fecha) : cifraTxt(h.cifra) || fFecha(h.fecha));
 function fichaHTML(h, i, r) {
-  const ct = cifraTxt(h.cifra) || fFecha(h.fecha);
-  let q = esc(h.enunciado);
-  if (h.cifra) { const re = new RegExp(String(num(h.cifra.valor)).replace(/[.]/g, '\\.').replace(/,/g, ',') + '\\s?(%|€|euros?)?'); q = re.test(h.enunciado) ? esc(h.enunciado.replace(re, '\u0000')).replace('\u0000', `<span class="hueco" aria-label="cifra tapada"></span><span class="resp" hidden>${duro(ct)}</span>`) : `${esc(corto(h))}: <span class="hueco" aria-label="cifra tapada"></span><span class="resp" hidden>${duro(ct)}</span>`; }
-  else q = `${esc(corto(h))}: <span class="hueco"></span><span class="resp" hidden>${esc(ct)}</span>`;
-  return `<div class="ficha" data-ficha-rep="${esc(h.id)}"><p class="num">${i + 1}<small>${r ? `repaso n.º ${r.n + 1}` : 'primera vez'}</small></p><p class="q">${q.replace(/(\d)\s(%|€)/g, '$1' + NB + '$2')}</p>
-    <div class="acciones"><button class="acc" type="button" data-ver="${esc(h.id)}">Ver la cifra</button><button class="acc suave" type="button" data-sabia="${esc(h.id)}" hidden>Lo sabía</button><button class="acc suave" type="button" data-nosabia="${esc(h.id)}" hidden>No lo sabía</button></div>
+  const preg = C.pregunta(h), ct = respuestaDe(h, preg);
+  const hueco = '<span class="hueco" aria-label="respuesta tapada"></span>', resp = `<span class="resp" hidden>${duro(ct)}</span>`;
+  // con pregunta, la pregunta y el hueco; si no, el enunciado con la cifra tapada; si la cifra no está escrita, su nombre corto
+  const tapada = !preg && h.cifra ? tapaCifra(h) : '';
+  const q = preg ? `${duro(preg)} ${hueco}${resp}` : tapada ? tapada.replace('\u0001', hueco + resp) : `${duro(corto(h))}: ${hueco}${resp}`;
+  return `<div class="ficha" data-ficha-rep="${esc(h.id)}"><p class="num">${i + 1}<small>${r ? `repaso n.º ${r.n + 1}` : 'primera vez'}</small></p><p class="q">${q}</p>
+    <div class="acciones"><button class="acc" type="button" data-ver="${esc(h.id)}">${deFecha(preg) && h.fecha ? 'Ver la fecha' : h.cifra ? 'Ver la cifra' : 'Ver la respuesta'}</button><button class="acc suave" type="button" data-sabia="${esc(h.id)}" hidden>Lo sabía</button><button class="acc suave" type="button" data-nosabia="${esc(h.id)}" hidden>No lo sabía</button></div>
     <div class="lado">${estadoHTML(h, false)}</div></div>`;
 }
 function repasa(pid, hid, sabia) {
@@ -1114,31 +1125,48 @@ function repasa(pid, hid, sabia) {
   const f = $(`[data-ficha-rep="${hid}"]`);
   if (f) { $('.acciones', f).innerHTML = `<p class="kick">${sabia ? `Vuelve dentro de ${dias} ${dias === 1 ? 'día' : 'días'}.` : 'Vuelve mañana.'}</p>`; if (sabia) f.querySelector('.q').classList.add('tuyo'); }
 }
-/* la pregunta sale del enunciado del hecho, con la cifra tapada (o de hecho.pregunta, cuando el motor la traiga);
+/* sin pregunta del motor, la pregunta es el enunciado con la cifra tapada (\u0001 marca el sitio del hueco);
    solo si la cifra no está escrita en el enunciado se pregunta por su nombre corto */
 function tapaCifra(h) {
   const n = v => String(num(v)).replace(/\./g, '\\.');
-  const re = new RegExp('(?<![\\d.,])' + n(h.cifra.valor) + (h.cifra.hasta != null ? '\\s?[–-]\\s?' + n(h.cifra.hasta) : '') + '\\s?(%|€|euros?)?(\\/mes| al mes)?');
-  return re.test(h.enunciado) ? duro(h.enunciado.replace(re, '\u0000')).replace('\u0000', '<span class="hueco" aria-label="cifra tapada"></span>') : '';
+  const re = new RegExp('(?<![\\d.,])' + n(h.cifra.valor) + (h.cifra.hasta != null ? '\\s?[–-]\\s?' + n(h.cifra.hasta) : '') + '\\s?(%|€|euros?)?(\\s?\\/\\s?mes| al mes)?');
+  return re.test(h.enunciado) ? duro(h.enunciado.replace(re, '\u0001')) : '';
+}
+/* «Ponte a prueba»: la pregunta del hecho y cuatro opciones de la MISMA unidad. Las malas, por este orden: la cifra que te
+   llegó y no era (el error que de verdad se comete) y las del proyecto más cercanas a la buena. Sin dos malas, no hay pregunta */
+const claveU = c => { const x = partes(c); return x ? x.u + '|' + x.peq : ''; };
+function llegadas(p, h) {   // las cifras de lo que te llegó que este hecho corrige («al 4%», «300 euros al mes»)
+  const u = (partes(h.cifra) || {}).u, out = [];
+  lista(p.entradas).forEach(e => lista(e.afirmaciones).forEach(a => {
+    if (a.hecho !== h.id || a.veredicto !== 'no es así') return;
+    const c = C.cifraDe(a.texto); if (c && c.unidad === u) out.push(cifraTxt({ valor: c.valor, unidad: h.cifra.unidad }));
+  }));
+  return out;
 }
 function pruebaDe(p) {
   const hs = vivos(p).filter(h => h.cifra && partes(h.cifra));
   const out = [];
   const rnd = semilla => () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
   const r = rnd(hs.length * 7 + 3);
-  hs.slice(0, 6).forEach(h => {
-    const buena = cifraTxt(h.cifra);
-    const malas = [...new Set(hs.filter(x => x !== h).map(x => cifraTxt(x.cifra)).filter(x => x !== buena))].slice(0, 3);
+  const lejos = (a, b) => Math.abs(Math.log((Math.abs(a) + 1e-6) / (Math.abs(b) + 1e-6)));
+  hs.forEach(h => {
+    if (out.length >= 6) return;
+    const preg = C.pregunta(h);
+    if (deFecha(preg)) return;   // una pregunta de «cuándo» va con las fechas, abajo
+    const buena = cifraTxt(h.cifra), k = claveU(h.cifra);
+    const mismas = hs.filter(x => x !== h && claveU(x.cifra) === k).sort((a, b) => lejos(a.cifra.valor, h.cifra.valor) - lejos(b.cifra.valor, h.cifra.valor)).map(x => cifraTxt(x.cifra));
+    const malas = [...new Set(llegadas(p, h).concat(mismas))].filter(x => x !== buena).slice(0, 3);
     if (malas.length < 2) return;
     const ops = malas.concat(buena).sort(() => r() - 0.5);
-    const tapada = h.pregunta ? duro(h.pregunta) : tapaCifra(h);
-    out.push({ q: tapada || `¿Qué cifra va con «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: !tapada || !!h.pregunta });
+    const tapada = preg ? duro(preg) : tapaCifra(h).replace('\u0001', '<span class="hueco" aria-label="cifra tapada"></span>');
+    out.push({ q: tapada || `¿Qué cifra va con «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: !tapada || !!preg });
   });
   const conFecha = vivos(p).filter(h => /^\d{4}-\d{2}/.test(h.fecha || ''));
-  if (conFecha.length >= 3) conFecha.slice(0, 2).forEach(h => {
+  if (conFecha.length >= 3) conFecha.filter(h => !C.pregunta(h) || deFecha(C.pregunta(h))).slice(0, 2).forEach(h => {
     const buena = fFecha(h.fecha), malas = [...new Set(conFecha.filter(x => x !== h).map(x => fFecha(x.fecha)).filter(x => x !== buena))].slice(0, 3);
     if (malas.length < 2) return; const ops = malas.concat(buena).sort(() => r() - 0.5);
-    out.push({ q: h.pregunta ? duro(h.pregunta) : `¿Cuándo es «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: true });
+    const preg = C.pregunta(h);
+    out.push({ q: preg ? duro(preg) : `¿Cuándo es «${esc(corto(h))}»?`, ops, buena: ops.indexOf(buena), h, entera: true });
   });
   return out.slice(0, 6);
 }

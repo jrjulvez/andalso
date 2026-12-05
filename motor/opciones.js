@@ -191,11 +191,11 @@
       // si la frase dice un día, tiene que ser el suyo
       const otro = (sinAcentos(texto).match(/\b\d{1,2} de [a-z]+/g) || []).some(d => d !== sinAcentos(dia));
       if (otro) return;
-      pon('vence', { verbo: 'Espera', texto, hace: `Guarda el ${dia} en tu diario. Ese día se mira solo este hecho.`, deja: 'fecha', vista: 'tiempo', gasta: 0, nombra: [h.id], hilo: hilo && hilo.id, accion: { op: 'vista', vista: 'tiempo', id: h.id, vence: h.vence } });
+      pon('vence', { verbo: 'Espera', texto, hace: `Queda apuntado en tu diario para el ${dia}.`, deja: 'fecha', vista: 'tiempo', gasta: 0, nombra: [h.id], hilo: hilo && hilo.id, accion: { op: 'vista', vista: 'tiempo', id: h.id, vence: h.vence } });
     });
     // 2. lo que comparte con otros proyectos
     const mias = new Map(vivos.filter(h => h.huella).map(h => [h.huella, h]));
-    lista(o.otros).filter(x => x && x.id !== p.id).forEach(x => { const h = lista(x.huellas).map(k => mias.get(k)).find(Boolean); if (h) pon('otros', { verbo: 'Une', texto: `Únelo con «${limpia(x.titulo)}»`, hace: `«${corto(h)}» está en los dos proyectos. Se dibuja en Conexiones, sin IA.`, deja: 'vista', vista: 'red', gasta: 0, nombra: [h.id], permite: [x.titulo], accion: { op: 'unir', proyecto: x.id, hecho: h.id } }); });
+    lista(o.otros).filter(x => x && x.id !== p.id).forEach(x => { const h = lista(x.huellas).map(k => mias.get(k)).find(Boolean); if (h) pon('otros', { verbo: 'Une', texto: `Únelo con «${limpia(x.titulo)}»`, hace: `«${corto(h)}» está en los dos proyectos. Se dibuja en Conexiones.`, deja: 'vista', vista: 'red', gasta: 0, nombra: [h.id], permite: [x.titulo], accion: { op: 'unir', proyecto: x.id, hecho: h.id } }); });
     // 3. construir, con el verbo de su forma
     const tipo = entrada && entrada.tipo;
     lista(p.obras).forEach(b => {
@@ -203,7 +203,7 @@
         if (!vivos.length) return;
         const de = deAsunto((entrada && entrada.original) || p.titulo);
         const texto = b.forma === 'apuntes' ? `Haz tus apuntes${de ? ' ' + de : ''}` : b.forma === 'sala' ? 'Monta tu sala' : ['pregunta', 'duda'].includes(tipo) ? 'Escribe tu respuesta' : 'Escribe tu noticia';
-        pon('construir', { verbo: b.forma === 'apuntes' ? 'Haz' : b.forma === 'sala' ? 'Monta' : 'Escribe', texto, hace: 'Escribes tú con tus hechos; la guarda comprueba cada cifra. El borrador con IA, solo si lo pides.', deja: 'obra', forma: b.forma, vista: '', gasta: 0, nombra: [b.id].concat(entrada ? [entrada.id] : []), accion: { op: 'redactar', obra: b.id, forma: b.forma, seleccion: vivos.map(h => h.id) } });
+        pon('construir', { verbo: b.forma === 'apuntes' ? 'Haz' : b.forma === 'sala' ? 'Monta' : 'Escribe', texto, hace: 'Eliges los hechos y escribes; cada cifra se revisa contra ellos mientras escribes. El borrador de la IA, solo si lo pides.', deja: 'obra', forma: b.forma, vista: '', gasta: 0, nombra: [b.id].concat(entrada ? [entrada.id] : []), accion: { op: 'redactar', obra: b.id, forma: b.forma, seleccion: vivos.map(h => h.id) } });
       } else if (b.tipo === 'lamina') {
         const eq = equipoDe(b, p);
         const texto = b.forma === 'campo' ? `Monta tu once${eq ? ' del ' + eq : ''}` : b.forma === 'dias' ? 'Repártelo en días' : 'Monta tu mapa';
@@ -216,23 +216,23 @@
       const nombra = [(vivos.find(h => lista(h.vistas).some(v => v.corrige)) || vivos[0]).id].concat(entrada ? [entrada.id] : []);
       if (forma === 'campo') { const z = lista(p.piezas).find(x => x.tipo === 'equipo'), eq = z ? limpia(z.corto || z.nombre) : ''; pon('construir', { verbo: 'Monta', texto: `Monta tu once${eq ? ' del ' + eq : ''}`, hace: 'Un campo vacío: pones tú los jugadores y and also te dice lo que sabe de cada uno.', deja: 'obra', forma: 'campo', vista: '', gasta: 0, nombra: nombra.concat(z ? [z.id] : []), accion: { op: 'lamina', forma: 'campo' } }); }
       else if (forma === 'mapa' || forma === 'dias') pon('construir', { verbo: 'Monta', texto: forma === 'dias' ? 'Repártelo en días' : 'Monta tu mapa', hace: 'Pones tú los sitios; and also avisa si algo choca.', deja: 'obra', forma, vista: forma === 'mapa' ? 'mapa' : '', gasta: 0, nombra, accion: { op: 'lamina', forma } });
-      else { const f = ['apuntes', 'sala'].includes(forma) ? forma : 'noticia'; const de = deAsunto((entrada && entrada.original) || p.titulo); pon('construir', { verbo: f === 'sala' ? 'Monta' : f === 'apuntes' ? 'Haz' : 'Escribe', texto: f === 'apuntes' ? `Haz tus apuntes${de ? ' ' + de : ''}` : f === 'sala' ? 'Monta tu sala' : 'Escribe tu noticia', hace: 'Eliges los hechos y escribes; la guarda comprueba cada cifra. El borrador con IA, solo si lo pides.', deja: 'obra', forma: f, vista: '', gasta: 0, nombra, accion: { op: 'redactar', forma: f, seleccion: vivos.map(h => h.id) } }); }
+      else { const f = ['apuntes', 'sala'].includes(forma) ? forma : 'noticia'; const de = deAsunto((entrada && entrada.original) || p.titulo); pon('construir', { verbo: f === 'sala' ? 'Monta' : f === 'apuntes' ? 'Haz' : 'Escribe', texto: f === 'apuntes' ? `Haz tus apuntes${de ? ' ' + de : ''}` : f === 'sala' ? 'Monta tu sala' : 'Escribe tu noticia', hace: 'Eliges los hechos y escribes; cada cifra se revisa contra ellos mientras escribes. El borrador de la IA, solo si lo pides.', deja: 'obra', forma: f, vista: '', gasta: 0, nombra, accion: { op: 'redactar', forma: f, seleccion: vivos.map(h => h.id) } }); }
     }
     // 4. una serie oficial con dos puntos: «Desde cuándo sube el euríbor» (mirarlo es gratis; llenar el hueco es investigar)
     const t = tendencia(p, vivos);
     if (t) { const hueco = huecosDe(p, o).find(a => a.tipo === 'hueco' && [a.desde, a.hasta].every(id => [t.a.id, t.b.id].includes(id) || H.has(id))) || null; pon('serie', { verbo: 'Mira', texto: t.texto, hace: `Abre Tiempo con ${t.s.sujeto} (${t.s.organismo}) y el hueco entre medias. Mirarlo es gratis; llenar el hueco es investigar.`, deja: 'vista', vista: 'tiempo', gasta: 0, nombra: [t.a.id, t.b.id], accion: Object.assign({ op: 'vista', vista: 'tiempo', serie: t.s.id }, hueco ? { hueco } : { hueco: { tipo: 'hueco', desde: t.a.id, hasta: t.b.id, pregunta: '¿' + t.texto + '?' } }) }); }
     // 5. lo tuyo: lo que la IA vio que te sirve apuntar («Apunta tu revisión»), en verde y sin IA
     const apunta = lista(p.entradas).map(e => limpia(e.apunta)).filter(Boolean).slice(-1)[0];
-    if (apunta && entrada) pon('nota', { verbo: 'Apunta', texto: apunta, hace: 'Una nota tuya, en verde, y el diario te espera con el dato. Sin IA.', deja: 'nota', vista: '', gasta: 0, nombra: [entrada.id], accion: { op: 'nota', sobre: entrada.id } });
+    if (apunta && entrada) pon('nota', { verbo: 'Apunta', texto: apunta, hace: 'Una nota tuya, en verde, y el diario te espera con el dato.', deja: 'nota', vista: '', gasta: 0, nombra: [entrada.id], accion: { op: 'nota', sobre: entrada.id } });
     // 6. seguir con lo que ya hay (gratis), dicho como lo diría una persona
     // lo corregido: lo que llegó y «no es así» o es «a medias»
     const malas = new Set(lista(p.entradas).flatMap(e => lista(e.afirmaciones).concat(e.premisa ? [e.premisa] : [])).filter(a => a && ['no es así', 'a medias'].includes(a.veredicto) && a.hecho).map(a => a.hecho));
     const corregidos = vivos.filter(h => malas.has(h.id) || lista(h.vistas).some(x => x.corrige));
     if (galerada && corregidos.length) pon('seguir', { verbo: 'Manda', texto: 'Manda la corrección', hace: 'Lo que te llegó, con las marcas del corrector y el dato bueno encima, listo para devolverlo.', deja: 'vista', vista: '', gasta: 0, nombra: [entrada.id, corregidos[0].id], accion: { op: 'compartir', entrada: entrada.id } });
     const conFecha = vivos.filter(h => /^\d{4}/.test(h.fecha || ''));
-    if (p.modo === 'estudiar' && conFecha.length >= 3) pon('seguir', { verbo: 'Ordena', texto: 'Ordénalo en el tiempo', hace: 'Tiempo con tus hechos, y los huecos a la vista. Sin IA.', deja: 'vista', vista: 'tiempo', gasta: 0, nombra: conFecha.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'tiempo' } });
+    if (p.modo === 'estudiar' && conFecha.length >= 3) pon('seguir', { verbo: 'Ordena', texto: 'Ordénalo en el tiempo', hace: 'Tiempo con tus hechos, y los huecos a la vista.', deja: 'vista', vista: 'tiempo', gasta: 0, nombra: conFecha.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'tiempo' } });
     const conLugar = vivos.filter(h => h.lugar && h.lugar.nombre), lugares = [...new Set(conLugar.map(h => h.lugar.nombre))];
-    if (lugares.length >= 3 && !galerada) pon('seguir', { verbo: 'Mira', texto: p.forma === 'dias' || tipo === 'plan' ? 'Junta lo que está cerca' : 'Míralo en el mapa', hace: p.forma === 'dias' || tipo === 'plan' ? 'Agrupa lo que se puede hacer andando en una tarde. Sin IA: son distancias.' : 'El Mapa con los sitios que ya tienes.', deja: 'vista', vista: 'mapa', gasta: 0, nombra: conLugar.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'mapa' } });
+    if (lugares.length >= 3 && !galerada) pon('seguir', { verbo: 'Mira', texto: p.forma === 'dias' || tipo === 'plan' ? 'Junta lo que está cerca' : 'Míralo en el mapa', hace: p.forma === 'dias' || tipo === 'plan' ? 'Agrupa lo que se puede hacer andando en una tarde.' : 'El Mapa con los sitios que ya tienes.', deja: 'vista', vista: 'mapa', gasta: 0, nombra: conLugar.slice(0, 3).map(h => h.id), accion: { op: 'vista', vista: 'mapa' } });
     const voces = lista(p.voces).filter(x => S.quienDe ? S.quienDe(x.quien) : x.quien); // solo las que tienen nombre (fase 4: separar.quienDe)
     if (voces.length >= 2) pon('seguir', { verbo: 'Mira', texto: 'Quién dice qué', hace: 'Las voces con nombre, apartadas de los hechos.', deja: 'vista', vista: 'red', gasta: 0, nombra: voces.slice(0, 2).map(x => x.id).concat(vivos.slice(0, 1).map(h => h.id)), accion: { op: 'vista', vista: 'red', voces: voces.map(x => x.id) } });
     // 7. las preguntas para seguir: las escribe la IA; el código tira las de fuera, las de etiqueta, las políticas y las mal formadas
@@ -248,7 +248,7 @@
       pon('obra', { verbo: 'Llena', texto: `Llena «${tit}»`, hace: 'Busca hechos con fuente para ese apartado.', deja: 'hecho', vista: '', gasta: 'hilo', nombra: [b.id], accion: { op: 'investigar', hueco: { tipo: 'apartado', obra: b.id, apartado: i, pregunta: tit } } });
     });
     // 9. repasar (estudio) y confirmar lo que falta (lo que cambia y solo tiene una fuente)
-    if (p.modo === 'estudiar' && vivos.length >= 3) pon('repasar', { verbo: 'Repasa', texto: 'Ponte a prueba', hace: 'Preguntas sacadas de tus hechos, sin IA. Las que falles vuelven en el repaso.', deja: 'vista', vista: '', gasta: 0, nombra: vivos.slice(0, 6).map(h => h.id), accion: { op: 'repasar', hechos: vivos.map(h => h.id) } });
+    if (p.modo === 'estudiar' && vivos.length >= 3) pon('repasar', { verbo: 'Repasa', texto: 'Ponte a prueba', hace: 'Preguntas sacadas de tus hechos. Las que falles vuelven en el repaso.', deja: 'vista', vista: '', gasta: 0, nombra: vivos.slice(0, 6).map(h => h.id), accion: { op: 'repasar', hechos: vivos.map(h => h.id) } });
     const flojos = vivos.filter(h => h.cambia && h.estado !== 'confirmado');
     if (!galerada && flojos.length >= 2) pon('confirma', { verbo: 'Confirma', texto: 'Confirma lo que falta', hace: 'Busca la fuente oficial de lo que aún no está confirmado.', deja: 'hecho', vista: '', gasta: 'hilo', nombra: flojos.slice(0, 4).map(h => h.id), accion: { op: 'investigar', hueco: { tipo: 'comprobar', ids: flojos.map(h => h.id) } } });
     return out;

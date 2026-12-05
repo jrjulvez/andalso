@@ -64,7 +64,7 @@ ok(rw.proyecto.voces.length === 1 && rw.proyecto.voces[0].quien === '', 'al sepa
 const nw = E.nota(ej, 'euribor-whatsapp').texto;
 ok(/^Dos cifras no son así y el resto es opinión\. /.test(nw), `el resumen: «${nw.split('. ')[0]}.»`);
 ok(/El euríbor cerró noviembre de 2026 en el 3,314 %, su máximo anual \(Banco de España, confirmado\), no en el 4 %\./.test(nw), 'el dato bueno, con el organismo y su estado entre paréntesis y la cifra que llegó: «… (Banco de España, confirmado), no en el 4 %»');
-ok(/ronda los 89-103 €\/mes, no los 300 €; eso solo lo respalda una fuente de referencia\./.test(nw) && !/una sola fuente/.test(nw), 'la cuota: lo que dice de sus fuentes cuadra con su recuento (3 fuentes, una de referencia), no «una sola fuente»');
+ok(/ronda los 89–103[ \u00a0]€ al mes, no los 300[ \u00a0]€; eso solo lo respalda una fuente de referencia\./.test(nw) && !/una sola fuente/.test(nw), 'la cuota: lo que dice de sus fuentes cuadra con su recuento (3 fuentes, una de referencia), no «una sola fuente»');
 ok(!/dato bueno|está confirmado|\bH\d+\b|USD|motor/.test(nw), 'sin «dato bueno», sin «está confirmado», sin ids ni palabras de dentro');
 // una sola fuente de verdad: entonces sí «eso lo da una sola fuente»
 ok(/no 300 €; eso lo da una sola fuente\./.test(E.nota(rw.proyecto, rw.entrada.id).texto), 'con una sola fuente, «eso lo da una sola fuente»');

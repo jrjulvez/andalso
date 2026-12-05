@@ -199,6 +199,8 @@ Encargo: `docs/equipo/REVISION-FASE3.md`, apartado D (paneles): arreglo 9, fecha
 
 - **Conexiones en el móvil** se abría con un acercamiento que cortaba piezas por la derecha. Ahora, al abrir, se ve todo con margen a 390x844 (el lienzo toma la altura de lo que hay a la escala que cabe); solo con muchos hechos (escala por debajo de 0,25) se empieza cerca del más relacionado, como en escritorio.
 - **«sin confirmar» del motor.** El motor ya llama así al estado (11-MOTOR, fase 4). Láminas y vistas lo aceptan con el mismo trato y peso que «una fuente», que queda como sinónimo para los ejemplos antiguos.
+- **Segunda pasada de la revisión (05-12-2026).** Las vistas ya no leen el estado en crudo (Causa, la ficha, el aviso y la etiqueta para lectores usan `estadoVer`); los tres ejemplos de `app/datos/` llevan los estados de ahora y «89–103 € al mes» con raya corta y espacio duro, y en el del euríbor el 3,314 % es un solo hecho (H4, «la media más alta del año», se junta en H1 con sus fuentes: 10 hechos y 9 relaciones). No se pasa por `aNucleo2` porque `separar.tipoFuente` da por oficial la página de Morningstar de H30 y la de euribor.com.es: está avisado en `herramientas/laminas/euribor-nucleo2.mjs`.
+- **Conexiones en el móvil**, en dos columnas a escala 1: cada capa se parte en filas de dos, el nombre entero en dos o tres líneas a 14 px, la cifra a 26 px (21 px si es larga; la unidad pequeña baja de línea si aún no cabe) y las flechas que saltan filas van por el margen; se abre arriba y «Ver todo» lo encaja entero.
 
 ### Pruebas
 | Prueba | Resultado |

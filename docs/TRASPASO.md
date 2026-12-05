@@ -463,3 +463,25 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Lanzada la última vuelta corta**, con dos agentes en archivos separados:
     - `paneles`: las vistas y los datos de ejemplo;
     - `disenador-web`: la app (formateador de intervalos, repaso con `pregunta` y sin reescribir los textos del motor).
+- 2026-12-05 18:15 · cuenta principal · **App, última vuelta: terminado.** Pasan las 105 pruebas de la app y las 116 de las vistas, y `sw.js` está en v54.
+  - Hay un formateador único de intervalos («89–103 €», sin cortes de línea).
+  - El repaso usa `pregunta`.
+  - **La principal ha llevado al motor** (`motor/opciones.js`) los textos de `hace` que la app reescribía: fuera «la guarda», «sin IA» y «Ese día se mira solo este hecho». Siguen pasando las pruebas del motor, `worker_motor` y las 105 de la app.
+  - Sigue en marcha `paneles`, con los rojos de datos de las vistas.
+- 2026-12-05 18:35 · cuenta principal · **Vistas, última vuelta: terminado.** Pasan 116 en vistas, 88 en láminas, 105 en la app y 15 en el motor.
+  - Hecho:
+    - todo usa «sin confirmar»;
+    - el intervalo, igual en todas partes;
+    - el 3,314 % se ha juntado en un solo hecho;
+    - en el móvil, Conexiones va en dos columnas y con los nombres enteros.
+  - **Fallo del motor arreglado por la principal:** `separar.tipoFuente` daba por «oficial» una web cuyo dominio sale en el texto (euribor.com.es en un mensaje sobre el euríbor). Ahora solo valen como propias las de la tabla `PROPIAS`. Las pruebas siguen pasando.
+  - **Pendiente:** pasar el ejemplo del euríbor por `E.aNucleo2` (ver `herramientas/laminas/euribor-nucleo2.mjs`) y, mañana, comprobarlo con IA real en el banco.
+  - **Siguiente:** la última comprobación de `marca` y, mañana después de las 00:00 UTC, la IA real (`--verdad`) y el 13.
+- 2026-12-05 18:50 · cuenta principal · **Tercera pasada de `marca`: «se enseña».** No queda nada en rojo.
+  - El naranja que señala, «la guarda comprueba» y «sin IA» en `motor/opciones.js`, ya lo quitó la principal a las 18:15: `grep` no encuentra nada.
+  - Para la presentación, solo capturas de `capturas/app/`.
+  - **Fase 4 cerrada, salvo la IA real.** Mañana, después de las 00:00 UTC:
+    1. el banco completo con `--verdad`: los gemelos, el partido, el coste de las series fijas, y decidir entre Haiku y Sonnet;
+    2. el 13 (recorridos), con el euríbor del ejemplo pasado por `aNucleo2`;
+    3. recoger el 14 y el 15 de la secundaria;
+    4. la fase 5: `00-PRESENTACION.md`, el artifact y el PR.

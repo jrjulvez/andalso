@@ -42,6 +42,14 @@ function corto(h) {
   if (t.length > 64) t = t.slice(0, 64).replace(/\s+\S*$/, '') + '…';
   return t.replace(/\.$/, '');
 }
+/* la pregunta del hecho para el repaso y «Ponte a prueba» (05 § 2.2): la que trae el motor; en lo guardado antes de la fase 4,
+   la que saca el motor con reglas; si no sale, vacía (mejor ninguna que una de plantilla) */
+function pregunta(h) {
+  if (!h) return '';
+  if (typeof h.pregunta === 'string') return h.pregunta.trim();
+  const S = M().separar;
+  try { return S && typeof S.preguntaDe === 'function' ? String(S.preguntaDe(h) || '') : ''; } catch (e) { return ''; }
+}
 /* la cifra de un enunciado, para lo grabado que aún no la trae (05-CONTRATO § 2.2): solo % y €, que no engañan */
 function cifraDe(enunciado) {
   const t = String(enunciado || '');
@@ -617,7 +625,7 @@ function proximas(proyectos, hoy, dias) {
 raiz.andalsoCliente = {
   reconoce, empezar, opciones, investigar, publicar, nota, sinIA, diario, proximas, entre, migra, vacio, incorpora, ejemplo, principal,
   relaciones, redacta, yo, sincroniza, traeProyectos, alCupo: f => { atentos.push(f); if (cupo) f(cupo); }, get cupo() { return cupo; },
-  corto, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor: conServidor, conServidor, REPASO, MENSAJE,
+  corto, pregunta, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor: conServidor, conServidor, REPASO, MENSAJE,
   set base(b) { base = b; }, get base() { return base; },
   _grabada: grabada, _banco: banco
 };

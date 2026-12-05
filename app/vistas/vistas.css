@@ -307,9 +307,15 @@
 .av.av-movil .av-cas li.rama .hh>.av-c,.av.av-movil .av-cas li.contra .hh>.av-c{font-size:36px}
 .av.av-movil .av-fuera,.av.av-movil .av-nota{padding-left:16px;padding-right:16px}
 .av.av-movil .av-tlm,.av.av-movil .av-lugm{padding-left:16px;padding-right:16px}
-.av.av-movil .av-h{width:158px;height:92px}
+.av.av-movil .av-h{width:146px;height:104px;padding-right:2px}
 .av.av-movil .av-h .av-c{font-size:26px}
-.av.av-movil .av-h .l{font-size:13.5px}
+.av.av-movil .av-h .av-c.larga{font-size:21px}
+.av.av-movil .av-h .av-c.partida{white-space:normal}
+.av.av-movil .av-h .av-c.partida .ut{display:inline-block;margin-top:2px}
+.av-c .nw,.av-c .ut{white-space:nowrap}
+.av.av-movil .av-h .l{font-size:14px;line-height:1.22;-webkit-line-clamp:3;color:var(--sala-tinta)}
+.av.av-movil .av-h .l.sola{font-size:15.5px;-webkit-line-clamp:4}
+.av.av-movil .av-h .e{margin-top:5px}
 
 @media (prefers-reduced-motion:reduce){
   .av *,.av *::before,.av *::after{animation:none!important;transition:none!important}

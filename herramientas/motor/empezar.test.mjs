@@ -94,8 +94,8 @@ ok(notas > 20 && !malas.length, `la nota nunca contradice el estado del grano ni
 
 // ---------- aNucleo2 (contrato § 7) ----------
 const e2 = E.aNucleo2(ejemplo());
-ok(e2.nucleo === 2 && Array.isArray(e2.obras) && !('noticias' in e2) && e2.modo === 'informarme' && Array.isArray(e2.piezas) && e2.n === 32 && e2.hechos.length === 11, 'el ejemplo del núcleo 1 pasa al 2 (obras, modo, piezas, n)');
-ok(E.aNucleo2(e2).hechos.length === 11 && E.aNucleo2(e2).nucleo === 2, 'un proyecto del núcleo 2 se queda como está');
+ok(e2.nucleo === 2 && Array.isArray(e2.obras) && !('noticias' in e2) && e2.modo === 'informarme' && Array.isArray(e2.piezas) && e2.n === 32 && e2.hechos.length === 10, 'el ejemplo del núcleo 1 pasa al 2 (obras, modo, piezas, n)');
+ok(E.aNucleo2(e2).hechos.length === 10 && E.aNucleo2(e2).nucleo === 2, 'un proyecto del núcleo 2 se queda como está');
 const mesa = { id: 't1', titulo: 'El apagón', modo: 'estudio', creado: '2026-11-01T00:00:00Z', bloques: [
   { id: 'b1', sec: 'pasa', titulo: 'Se fue la luz', texto: 'El 28 de abril de 2025 hubo un apagón en la península.', fuentes: [{ t: 'REE', u: 'https://www.ree.es/x' }, ['El País', 'https://elpais.com/y']], rel: [{ con: 'b2', tipo: 'explica', porque: 'mío' }, { con: 'b3', tipo: 'amplia' }] },
   { id: 'b2', sec: 'cambia', titulo: 'Se vuelve a encender', texto: 'La luz volvió por la noche.', fuentes: [{ t: 'RTVE', u: 'https://www.rtve.es/z' }] },

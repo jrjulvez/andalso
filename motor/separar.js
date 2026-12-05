@@ -105,8 +105,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
     if (!sobre) return false; const h = medioDe(u), t = plano(sobre), junto = t.replace(/[^a-z0-9]/g, '');
     const k = Object.keys(PROPIAS).find(d => h === d || h.endsWith('.' + d));
     if (k) return PROPIAS[k].some(n => new RegExp('\\b' + n + '\\b').test(t));
-    const nombre = (dominioDe(u).split('.')[0] || '').split('-')[0];
-    return nombre.length >= 6 && junto.includes(nombre);
+    // solo la tabla PROPIAS: adivinar por el nombre del dominio daba por oficial, por ejemplo, euribor.com.es en un texto sobre el euríbor
+    return false;
   }
   const tipoFuente = (u, sobre) => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || propiaDe(u, sobre) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
   // confirmado: un organismo oficial, o dos medios de referencia distintos.

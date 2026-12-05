@@ -67,7 +67,7 @@ function partesCifra(c) {
   else peq = u;
   return { v, gran, peq };
 }
-const cifraHTML = (c, cls = '') => { const p = partesCifra(c); if (!p) return ''; return `<span class="av-c ${cls}">${esc(p.v)}${p.gran ? FINO + '<span class="u">' + p.gran + '</span>' : ''}${p.peq ? NB + '<span class="ut">' + esc(p.peq) + '</span>' : ''}</span>`; };
+const cifraHTML = (c, cls = '') => { const p = partesCifra(c); if (!p) return ''; return `<span class="av-c ${cls}"><span class="nw">${esc(p.v)}${p.gran ? FINO + '<span class="u">' + p.gran + '</span>' : ''}</span>${p.peq ? NB + '<span class="ut">' + esc(p.peq) + '</span>' : ''}</span>`; };
 const cifraTxt = c => { const p = partesCifra(c); if (!p) return ''; return p.v + (p.gran ? NB + p.gran : '') + (p.peq ? NB + p.peq : ''); };
 
 /* nombre corto de un hecho para los paneles: el del motor si lo trae (04-ASPECTO § 12); si no, el arranque del enunciado */
@@ -580,7 +580,12 @@ class Vista {
 /* nodo de hecho reutilizable (Conexiones) */
 function nodoHTML(V, h, x, y, extra, estilo) {
   const fut = V.futuro(h), sup = h.estado === 'superado';
-  const c = cifraHTML(h.cifra);
+  // en el móvil (132 px de texto), una cifra que no cabe baja de 26 a 21 px; si aún no cabe, su unidad pequeña pasa a la línea de abajo
+  // (el número con su unidad grande nunca se parte: «89–103 €»)
+  const pc = partesCifra(h.cifra), ancho = fs => pc ? pc.v.length * 0.5 * fs + (pc.gran ? 0.62 * fs + 3 : 0) + (pc.peq ? 6 + pc.peq.length * 7.2 : 0) : 0;
+  const cl = !pc || ancho(26) <= 132 ? '' : ancho(21) <= 132 ? 'larga' : 'larga partida';
+  let c = cifraHTML(h.cifra, cl);
+  if (cl.includes('partida')) c = c.replace(NB + '<span class="ut">', ' <span class="ut">');
   return `<button type="button" class="av-h ${fut ? 'fut' : ''} ${sup ? 'sup' : ''} ${extra || ''}" data-h="${esc(h.id)}" style="left:${x}px;top:${y}px;${estilo || ''}" aria-label="${esc(V.aria(h))}">${c}<p class="l ${c ? '' : 'sola'}">${esc(corto(h))}</p><p class="e">${estadoHTML(h, false)}</p></button>`;
 }
 
@@ -828,7 +833,11 @@ function tiempoMovil(V, items) {
    (en el móvil, de arriba abajo). Capas por la relación más larga, orden
    por baricentro; los sueltos, aparte, cada uno con su pregunta.
    ====================================================================== */
-const R_NW = 190, R_NH = 98, R_GX = 124, R_GY = 34, M_NW = 158, M_NH = 92, M_GX = 18, M_GY = 66;
+const R_NW = 190, R_NH = 98, R_GX = 124, R_GY = 34;
+// en el móvil, dos columnas a tamaño de lectura (a 390 px caben a escala 1): cada capa se parte en filas de dos y se lee de arriba abajo;
+// M_GYI, el aire entre las filas de una misma capa; M_PAD, el margen del lienzo, que deja sitio a las flechas que bajan por el lado
+// (revisión de la fase 3, segunda pasada: los nombres no se cortan y la cifra no baja de 16 px)
+const M_NW = 146, M_NH = 104, M_GX = 18, M_GY = 54, M_GYI = 26, M_PAD = 30;
 function redAristas(V) {
   const out = [], vistas = new Set();
   lista(V.v.aristas || V.tema.relaciones).concat(V.provisionales).forEach(r => {
@@ -850,8 +859,9 @@ function redLayout(V) {
   aris.forEach(r => { padre[raizU(r.de)] = raizU(r.a); });
   const comps = {}; con.forEach(id => { (comps[raizU(id)] = comps[raizU(id)] || []).push(id); });
   const lc = Object.values(comps).sort((a, b) => b.length - a.length);
-  const pos = {}, prof = {};
-  let yBase = 0, anchoMax = 0;
+  const pos = {}, prof = {}, fila = {};
+  let yBase = 0, anchoMax = 0, nFila = 0;
+  const COLS = movil && (V.lienzo.clientWidth || V.ancho || 390) < 300 ? 1 : 2;
   lc.forEach(ids => {
     const set = new Set(ids), sal = {}, ent = {};
     ids.forEach(id => { sal[id] = []; ent[id] = []; });
@@ -891,6 +901,24 @@ function redLayout(V) {
         c.forEach(u => { y[u] += media - real; });
       });
     }
+    if (movil) {
+      // primero lo que llega de arriba y al final lo que baja: así las flechas de una capa a la siguiente no pasan por detrás de un hecho
+      const filaW = COLS * NW + (COLS - 1) * M_GX;
+      const llega = u => ent[u].filter(p => prof[p] < prof[u]).length, baja = u => sal[u].filter(v => prof[v] > prof[u]).length;
+      let yy = yBase;
+      capas.forEach(c => {
+        const ord = c.slice().sort((p, q) => (baja(p) - llega(p)) - (baja(q) - llega(q)) || y[p] - y[q]);
+        for (let i = 0; i < ord.length; i += COLS) {
+          const f = ord.slice(i, i + COLS).sort((p, q) => y[p] - y[q]);
+          const x0 = (filaW - (f.length * NW + (f.length - 1) * M_GX)) / 2;
+          f.forEach((u, j) => { pos[u] = { x: x0 + j * (NW + M_GX), y: yy }; fila[u] = nFila; });
+          nFila++; yy += NH + (i + COLS < ord.length ? M_GYI : M_GY);
+        }
+      });
+      anchoMax = Math.max(anchoMax, filaW);
+      yBase = yy - M_GY + 70; nFila++;
+      return;
+    }
     const ys = ids.map(u => y[u]), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const largo = capas.length;
     ids.forEach(u => {
@@ -906,11 +934,11 @@ function redLayout(V) {
   if (sueltos.length) {
     ySu = yBase + 10;
     const colW = NW + (movil ? M_GX : 40), cols = Math.max(1, Math.floor(Math.max(anchoMax, movil ? 2 * colW : 4 * colW) / colW));
-    sueltos.forEach((u, i) => { pos[u] = { x: (i % cols) * colW, y: ySu + 30 + Math.floor(i / cols) * (NH + 26) }; prof[u] = -1; });
+    sueltos.forEach((u, i) => { pos[u] = { x: (i % cols) * colW, y: ySu + 30 + Math.floor(i / cols) * (NH + 26) }; prof[u] = -1; fila[u] = nFila + 2 * Math.floor(i / cols); });
     anchoMax = Math.max(anchoMax, Math.min(sueltos.length, cols) * colW);
     yBase = ySu + 30 + Math.ceil(sueltos.length / cols) * (NH + 26);
   }
-  return { pos, prof, aris, sueltos, grado, comps: lc, ySu, NW, NH, w: Math.max(anchoMax, NW), h: Math.max(yBase, NH) };
+  return { pos, prof, fila, aris, sueltos, grado, comps: lc, ySu, NW, NH, w: Math.max(anchoMax, NW), h: Math.max(yBase, NH) };
 }
 function redCamino(L, r, movil) {
   const a = L.pos[r.de], b = L.pos[r.a], NW = L.NW, NH = L.NH, pa = L.prof[r.de], pb = L.prof[r.a];
@@ -924,9 +952,19 @@ function redCamino(L, r, movil) {
     } else if (pb > pa) { const x1 = a.x + NW, y1 = a.y + 24, x2 = b.x - 8, y2 = b.y + 24, m = (x1 + x2) / 2; d = `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; mx = m; my = (y1 + y2) / 2; }
     else { const x1 = a.x + NW / 2, y1 = a.y - 4, x2 = b.x + NW / 2 + 10, y2 = b.y - 8, top = Math.min(y1, y2) - 70; d = `M${x1} ${y1} C${x1} ${top} ${x2} ${top} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = top + 18; }
   } else {
-    if (salto > 1) { const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x + NW + 6, y2 = b.y + NH / 2, sx = Math.max(x1, x2) + 34 + 12 * salto; d = `M${x1} ${y1} C${sx} ${y1} ${sx} ${y2} ${x2} ${y2}`; mx = sx - 14; my = (y1 + y2) / 2; }
-    else if (pb > pa) { const x1 = a.x + NW / 2, y1 = a.y + NH, x2 = b.x + NW / 2, y2 = b.y - 8, m = (y1 + y2) / 2; d = `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = m; }
-    else { const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x + NW + 6, y2 = b.y + NH / 2 + 8, sx = Math.max(x1, x2) + 46; d = `M${x1} ${y1} C${sx} ${y1} ${sx} ${y2} ${x2} ${y2}`; mx = sx - 12; my = (y1 + y2) / 2; }
+    // de una fila a la siguiente, la flecha baja (o sube) por el aire entre las dos; si salta filas, va por el margen del lado de su hecho
+    // y entra por el aire de encima (o de debajo) del otro: nunca pasa por detrás de un hecho
+    const fa = L.fila[r.de], fb = L.fila[r.a];
+    if (fb === fa + 1) { const x1 = a.x + NW / 2, y1 = a.y + NH, x2 = b.x + NW / 2, y2 = b.y - 8, m = (y1 + y2) / 2; d = `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = m; }
+    else if (fb === fa - 1) { const x1 = a.x + NW / 2, y1 = a.y, x2 = b.x + NW / 2, y2 = b.y + NH + 8, m = (y1 + y2) / 2; d = `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; mx = (x1 + x2) / 2; my = m; }
+    else {
+      const izq = a.x + NW / 2 <= L.cx, baja = fb > fa, extra = (Math.abs(fb - fa) % 3) * 4;
+      const xg = izq ? L.x0 - 14 - extra : L.x1 + 14 + extra, x1 = izq ? a.x : a.x + NW, y1 = a.y + NH / 2;
+      const yb = baja ? b.y - 15 : b.y + NH + 15, x2 = b.x + NW / 2, y2 = baja ? b.y - 6 : b.y + NH + 6;
+      const h = x2 > xg ? 1 : -1, v = yb > y1 ? 1 : -1;
+      d = `M${x1} ${y1} Q${xg} ${y1} ${xg} ${y1 + v * 12} L${xg} ${yb - v * 12} Q${xg} ${yb} ${xg + h * 12} ${yb} L${x2 - h * 9} ${yb} Q${x2} ${yb} ${x2} ${y2}`;
+      mx = (xg + x2) / 2; my = yb;
+    }
   }
   const len = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 1.3 + 60);
   return { d, mx, my, len };
@@ -965,16 +1003,18 @@ VISTAS.red = {
       V.capa.innerHTML = '<p class="av-vacio" style="left:0">Aún no hay hechos que relacionar.<small>Cuando el tema tenga hechos, aquí verás qué explica qué, y podrás unirlos tú arrastrando de uno a otro.</small></p>';
       V.capa.style.transform = 'none'; V.mundo = { w: W, h: 240 }; return;
     }
-    const pad = 40;
+    const pad = V.movil ? M_PAD : 40;
     const xs = Object.values(L.pos), maxX = Math.max(...xs.map(p => p.x)) + L.NW, maxY = Math.max(...xs.map(p => p.y)) + L.NH;
     L.w = maxX; L.h = maxY;
-    V.mundo = { w: L.w + pad * 2 + (V.movil ? 60 : 0), h: L.h + pad * 2 };
+    V.mundo = { w: L.w + pad * 2, h: L.h + pad * 2 };
     const kfit = Math.min(1, (W - 20) / V.mundo.w);
     // en el móvil, el lienzo tiene la altura de todo lo que hay a la escala que cabe de ancho (con margen), para abrir viéndolo entero
-    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.25) + 32, 380, vh * 0.8) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
+    // (si no cabe de alto, se abre arriba a tamaño de lectura y lo demás se ve arrastrando o con «Ver todo»)
+    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.25) + 8, 380, vh * 0.86) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
     const off = p => ({ x: p.x + pad, y: p.y + pad });
     Object.keys(L.pos).forEach(id => { L.pos[id] = off(L.pos[id]); });
     if (L.ySu != null) L.ySu += pad;
+    const xsC = Object.values(L.pos).map(p => p.x); L.x0 = Math.min(...xsC); L.x1 = Math.max(...xsC) + L.NW; L.cx = (L.x0 + L.x1) / 2;
     const ysC = Object.keys(L.pos).filter(id => L.prof[id] >= 0).map(id => L.pos[id].y);
     L.medio = ysC.length ? (Math.min(...ysC) + Math.max(...ysC) + L.NH) / 2 : 0;
     // al rehacer (una relación nueva), cada hecho viaja desde donde estaba: se ve qué se ha movido
@@ -1015,6 +1055,9 @@ VISTAS.red = {
   encaja(V, todo) {
     const W = V.lienzo.clientWidth, Hh = V.lienzo.clientHeight, m = V.mundo || { w: W, h: Hh };
     // al abrir se ve todo, con margen (en el móvil también: antes se abría cerca de un hecho y cortaba piezas)
+    // en el móvil se abre a lo ancho, a tamaño de lectura, desde arriba; «Ver todo» lo encaja entero
+    const kw = Math.min(1, (W - 24) / m.w);
+    if (V.movil && !todo && kw >= 0.6) { const alto = m.h * kw; return { k: kw, x: (W - m.w * kw) / 2, y: alto <= Hh - 16 ? (Hh - alto) / 2 : 8 }; }
     const k = Math.min(1, (W - 24) / m.w, (Hh - 24) / m.h);
     const legible = V.movil ? 0.25 : 0.34;
     if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: (Hh - m.h * k) / 2 };
