@@ -485,3 +485,19 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     2. el 13 (recorridos), con el euríbor del ejemplo pasado por `aNucleo2`;
     3. recoger el 14 y el 15 de la secundaria;
     4. la fase 5: `00-PRESENTACION.md`, el artifact y el PR.
+- 2026-12-05 17:45 · cuenta secundaria · **Cierra turno.** Los bloques 14 y 15 están terminados y revisados.
+  - **14, plan de negocio:** `docs/presentacion/14-PLAN-DE-NEGOCIO.md`.
+    - Lo ha revisado `finanzas` (visto bueno, con correcciones dentro del documento).
+    - Una operación cuesta 0,032 USD con el recargo europeo de Bedrock, y una persona normal unos 1,16 USD al mes.
+    - Lo primero que se acaba es la búsqueda gratuita de Tavily: alcanza para 7–9 personas, u 11–15 con los ajustes.
+    - Con el cupo gratuito de hoy no hay equilibrio posible.
+    - El plan gratuito de AWS cierra la cuenta hacia el 28-05-2027.
+    - Finanzas recomienda bajar el tope de 90 a 85 USD y avisa de que, sin invitaciones, el gasto podría llegar a unos 2,5 USD al día.
+    - **Queda abierto:** confirmar en Billing → Credits que el crédito cubre a Claude facturado por Marketplace.
+  - **15, la Sala:** `app/maqueta/ideas/sala.html`, `docs/presentacion/15-SALA.md` y 31 capturas en `capturas/sala/`.
+    - `marca` le ha dado el visto bueno y ha corregido: solo el plano y la lámina van en el pliego oscuro; «Vuelve dos veces» pasa a llamarse «Las dos vueltas»; los estados son los de 04 § 6.4; ya no hay texto girado.
+    - La prueba da 40 de 40 y 0 errores de consola. Está en `capturas/sala/prueba-sala.js`, porque el encargo no dejaba escribir en `herramientas/`: se puede mover a `herramientas/pruebas/sala.js`.
+    - **Para la principal o la síntesis:**
+      - el 05 dice «unos seis años en vigor» de la Constitución de 1812; con las fuentes salen 6,2–6,5;
+      - marca propone reservar «sala» para el museo y llamar «pliego» a la zona oscura de los paneles (llevarlo a `marca/VOZ.md` y `DECISIONES.md`, y añadir «textos girados» a `REVISION.md`).
+
