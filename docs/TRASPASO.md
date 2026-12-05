@@ -429,5 +429,37 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - mañana, el banco con IA real y el 13.
 
   **Regla de siempre: nadie espera a nadie.** Al terminar, o al quedarse sin cuota, la secundaria sube lo que tenga y cierra turno aquí.
+- 2026-12-05 17:00 · cuenta principal · **Fase 4, motor: terminado.** Pasan las 15 pruebas, `worker_motor` y el banco en seco.
+  - `comprueba` deja pasar un titular que desmiente («no se ha disparado al 4 %») y sigue bloqueando el «5 %» inventado.
+  - El estado «una fuente» pasa a «sin confirmar», con el recuento aparte. Está anotado en `05-CONTRATO.md`.
+  - Un autor anónimo ya no cuenta como voz con nombre.
+  - La nota sigue la plantilla de marca.
+  - El hecho lleva `pregunta`.
+  - Avisados los agentes de la app y de las láminas para que acepten «sin confirmar».
 - 2026-12-05 16:55 · cuenta secundaria · **Abre turno** con los bloques 14 (plan de negocio; lo lleva `negocio` y lo revisa `finanzas`) y 15 (maqueta de la Sala; la lleva `creativo` y le da el visto bueno `marca`). Solo toca los archivos de esas dos entregas.
 
+- 2026-12-05 17:20 · cuenta principal · **Fase 4, app: terminado.** Pasan las 105 pruebas, `sw.js` está en v53 y las capturas están rehechas.
+  - Hecho: fuera la jerga, menos monoespaciada, la nota del corrector en la columna de la glosa, el lema en la primera pantalla, los recuentos cuadran y se acepta «sin confirmar».
+  - Para la siguiente vuelta:
+    - el repaso tiene que usar `hecho.pregunta`, que ya da el motor;
+    - quitar de la app las reescrituras de `opciones.hace` y `comprueba`, ahora que el motor ya los da bien.
+  - Pendiente del agente de láminas y vistas: su fase 4 y el zoom de Conexiones en el móvil. Después, `marca` vuelve a revisar.
+- 2026-12-05 17:40 · cuenta principal · **Fase 4, láminas y vistas: terminado.** Pasan 88 pruebas en láminas, 116 en vistas y 105 en la app.
+  - Hecho:
+    - Carvajal ha salido del campo;
+    - Días empieza en el plan y, en el móvil, es una agenda compacta;
+    - Mapa es un itinerario numerado;
+    - fechas y coordenadas, en español;
+    - Conexiones se abre entera en el móvil.
+  - Falta el mapa de calles. Va a la hoja de ruta.
+  - **Siguiente:** `marca` vuelve a revisar sobre las capturas nuevas. Después, una última vuelta corta de la app: el repaso con `pregunta` y sin reescrituras de los textos del motor.
+- 2026-12-05 17:55 · cuenta principal · **Segunda pasada de `marca`: «se puede enseñar cuando se arreglen dos rojos de datos».** De los 11 arreglos, 8 están hechos.
+  - Los dos rojos:
+    - Causa y efecto dice «una fuente» donde la galerada dice «sin confirmar»;
+    - el intervalo «89–103 €» sale escrito de tres maneras y se parte en dos líneas.
+  - Dos naranjas:
+    - el 3,314 % sale duplicado en Conexiones y en Tiempo;
+    - en el móvil, Conexiones corta los nombres.
+  - **Lanzada la última vuelta corta**, con dos agentes en archivos separados:
+    - `paneles`: las vistas y los datos de ejemplo;
+    - `disenador-web`: la app (formateador de intervalos, repaso con `pregunta` y sin reescribir los textos del motor).

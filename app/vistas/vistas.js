@@ -87,9 +87,9 @@ const TIPOS_F = ['oficial', 'referencia', 'otra'];
 const cuentaF = fs => { const o = { oficial: 0, referencia: 0, otra: 0 }; lista(fs).forEach(f => { o[TIPOS_F.includes(f && f.tipo) ? f.tipo : 'otra']++; }); return o; };
 const palotes = fs => { const o = cuentaF(fs); let h = ''; TIPOS_F.forEach(t => { for (let i = 0; i < Math.min(o[t], 12); i++) h += `<i class="p-${t}"></i>`; }); return `<span class="av-pal" aria-hidden="true">${h}</span>`; };
 const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`${o.oficial} oficial${o.oficial > 1 ? 'es' : ''}`); if (o.referencia) p.push(`${o.referencia} de referencia`); if (o.otra) p.push(`${o.otra} menor${o.otra > 1 ? 'es' : ''}`); return p.join(' · ') || 'sin fuentes'; };
-// el estado con el nombre que se enseña: «una fuente» es un estado, no un recuento (revisión de la fase 3, arreglo 3)
-const estadoVer = h => { const e = String(h.estado || 'sin estado'), n = lista(h.fuentes).length; return e === 'una fuente' || (e === 'fuentes menores' && n < 2) ? 'sin confirmar' : e; };
-const estadoHTML = (h, txt) => `<span class="av-el"><span class="av-est e-${slug(h.estado || 'sin estado')}">${esc(estadoVer(h))}</span>${palotes(h.fuentes)}${txt ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
+// el estado con el nombre que se enseña: «sin confirmar» (el motor ya lo llama así; «una fuente» queda como sinónimo antiguo) (revisión de la fase 3, arreglo 3)
+const estadoVer = h => { const e = String((h && h.estado) || 'sin estado'), n = lista(h.fuentes).length; return e === 'sin confirmar' || e === 'una fuente' || (e === 'fuentes menores' && n < 2) ? 'sin confirmar' : e; };
+const estadoHTML = (h, txt) => `<span class="av-el"><span class="av-est e-${slug(estadoVer(h))}">${esc(estadoVer(h))}</span>${palotes(h.fuentes)}${txt ? `<span>${esc(cuentaTxt(h.fuentes))}</span>` : ''}</span>`;
 
 const NOMBRE = { tiempo: 'Tiempo', red: 'Conexiones', causa: 'Causa y efecto', mapa: 'Mapa' };
 // grados de las coordenadas, con coma decimal y sin restos de coma flotante («2,5°», nunca «2.5000001°»)
@@ -183,7 +183,7 @@ class Vista {
   }
   hoy() { return (this.tipo === 'tiempo' && this.v.hoy) || hoyISO(); }
   futuro(h) { return !!(h && h.fecha && String(h.fecha) > this.hoy().slice(0, String(h.fecha).length)); }
-  aria(h) { return [cifraTxt(h.cifra), corto(h), h.estado, h.fecha ? fFecha(h.fecha) : '', this.futuro(h) ? 'aún no ha pasado' : ''].filter(Boolean).join(' · '); }
+  aria(h) { return [cifraTxt(h.cifra), corto(h), estadoVer(h), h.fecha ? fFecha(h.fecha) : '', this.futuro(h) ? 'aún no ha pasado' : ''].filter(Boolean).join(' · '); }
   accion(a) { this.acciones.push(a); return this.acciones.length - 1; }
 
   render(rehacer) {
@@ -285,7 +285,7 @@ class Vista {
     if (!this.H[id]) return;
     if (this.relDesde && this.relDesde !== id) { const el = this.root.querySelector(`[data-h="${CSS.escape(id)}"]`); const b = el ? el.getBoundingClientRect() : null, L = this.lienzo.getBoundingClientRect(); this.elige(this.relDesde, id, b ? b.left - L.left + 20 : 40, b ? b.top - L.top + 30 : 40); this.relDesde = null; return; }
     this.foco(id, { volar: true, ficha: true });
-    this.di(`${corto(this.H[id])}: ${this.H[id].estado || ''}`);
+    this.di(`${corto(this.H[id])}: ${estadoVer(this.H[id])}`);
     if (this.cb.alTocar) try { this.cb.alTocar(id); } catch (e) { console.error(e); }
   }
   abreFicha(html) {
@@ -639,8 +639,8 @@ VISTAS.tiempo = {
     const s0 = Math.max(0.02, (W - T_MARGEN - T_DER - T_HUECO * (segs.length - 1)) / dias);
     // importancia: qué tarjeta se queda cuando no caben todas
     const grado = {}; V.relaciones().forEach(r => { grado[r.de] = (grado[r.de] || 0) + 1; grado[r.a] = (grado[r.a] || 0) + 1; });
-    const PESO = { confirmado: 3, 'una fuente': 2, 'en disputa': 2, 'fuentes menores': 1 };
-    items.forEach(it => { const h = V.H[it.id]; it.im = (h.cifra ? 3 : 0) + (PESO[h.estado] || 0) + (grado[it.id] || 0) * 1.5 + (it.futuro ? 1 : 0) - (it.superado ? 2 : 0); });
+    const PESO = { confirmado: 3, 'sin confirmar': 2, 'una fuente': 2, 'en disputa': 2, 'fuentes menores': 1 }; // «una fuente», sinónimo antiguo de «sin confirmar»
+    items.forEach(it => { const h = V.H[it.id]; it.im = (h.cifra ? 3 : 0) + (PESO[estadoVer(h)] || 0) + (grado[it.id] || 0) * 1.5 + (it.futuro ? 1 : 0) - (it.superado ? 2 : 0); });
     const porIm = items.slice().sort((a, b) => b.im - a.im || a.t - b.t);
     V.est = { items, segs, huecos, s0, hoyT, hoySeg, porIm, W };
     // carriles necesarios con el tiempo encajado (máximo tres por lado); la altura no salta al acercarse
@@ -970,7 +970,8 @@ VISTAS.red = {
     L.w = maxX; L.h = maxY;
     V.mundo = { w: L.w + pad * 2 + (V.movil ? 60 : 0), h: L.h + pad * 2 };
     const kfit = Math.min(1, (W - 20) / V.mundo.w);
-    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.8) + 20, 380, vh * 0.66) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
+    // en el móvil, el lienzo tiene la altura de todo lo que hay a la escala que cabe de ancho (con margen), para abrir viéndolo entero
+    V.lienzo.style.height = Math.round(V.movil ? clamp(V.mundo.h * Math.max(kfit, 0.25) + 32, 380, vh * 0.8) : clamp(V.mundo.h + 20, 440, Math.max(560, vh * 0.76))) + 'px';
     const off = p => ({ x: p.x + pad, y: p.y + pad });
     Object.keys(L.pos).forEach(id => { L.pos[id] = off(L.pos[id]); });
     if (L.ySu != null) L.ySu += pad;
@@ -1013,14 +1014,14 @@ VISTAS.red = {
   },
   encaja(V, todo) {
     const W = V.lienzo.clientWidth, Hh = V.lienzo.clientHeight, m = V.mundo || { w: W, h: Hh };
-    let k = Math.min(1, (W - 20) / m.w, (Hh - 20) / m.h);
-    if (V.movil && !todo) k = Math.min(1, (W - 8) / m.w);
-    const legible = V.movil ? 0.66 : 0.34;
-    if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: V.movil && !todo ? 4 : (Hh - m.h * k) / 2 };
-    // muchos hechos (o el móvil): se empieza legible, cerca del más relacionado; «Ver todo» enseña la estructura entera
-    k = V.movil ? 0.8 : 0.5;
+    // al abrir se ve todo, con margen (en el móvil también: antes se abría cerca de un hecho y cortaba piezas)
+    const k = Math.min(1, (W - 24) / m.w, (Hh - 24) / m.h);
+    const legible = V.movil ? 0.25 : 0.34;
+    if (k >= legible || (todo && k >= 0.12)) return { k, x: (W - m.w * k) / 2, y: (Hh - m.h * k) / 2 };
+    // muchos hechos: se empieza legible, cerca del más relacionado; «Ver todo» enseña la estructura entera
+    const k2 = V.movil ? 0.8 : 0.5;
     const L = V.est.L, id = Object.keys(L.grado).sort((a, b) => L.grado[b] - L.grado[a])[0], p = L.pos[id] || { x: 0, y: 0 };
-    return { k, x: clamp(W / 2 - (p.x + L.NW / 2) * k, Math.min(20, W - m.w * k - 20), 20), y: clamp(Hh / 2 - (p.y + L.NH / 2) * k, Math.min(20, Hh - m.h * k - 20), 20) };
+    return { k: k2, x: clamp(W / 2 - (p.x + L.NW / 2) * k2, Math.min(20, W - m.w * k2 - 20), 20), y: clamp(Hh / 2 - (p.y + L.NH / 2) * k2, Math.min(20, Hh - m.h * k2 - 20), 20) };
   },
   limites(V) { const W = V.lienzo.clientWidth, m = V.mundo || { w: W }; return { kMin: Math.min(0.3, (W - 20) / m.w * 0.8), kMax: 2.2 }; },
   centro(V, id) { const L = V.est.L, p = L.pos[id]; return p ? { x: p.x + L.NW / 2, y: p.y + L.NH / 2 } : null; },
@@ -1126,7 +1127,7 @@ VISTAS.causa = {
           } else con = `<span class="con" style="color:${f.tuya ? TUYA : REL.contradice.hex}">${S('distinto')} salvo que</span>`;
           const fut = V.futuro(h), sup = h.estado === 'superado';
           const ind = f.nivel * paso + (f.hondo ? f.hondo * (V.movil ? 8 : 24) : 0);
-          html += `<li class="${f.tipo === 'paso' ? '' : f.tipo} ${fut ? 'fut' : ''} ${sup ? 'sup' : ''} ${V.anima ? 'nace' : ''}" data-fila="${esc(f.id)}" style="${d};padding-left:${ind}px">${con}<button type="button" class="hh" data-h="${esc(f.id)}" aria-label="${esc(V.aria(h))}">${cifraHTML(h.cifra) || '<span></span>'}<p class="l">${esc(corto(h))}<small>${esc([h.fecha ? fFecha(h.fecha) : 'sin fecha', h.estado, fut ? 'aún no ha pasado' : ''].filter(Boolean).join(' · '))}</small></p></button></li>`;
+          html += `<li class="${f.tipo === 'paso' ? '' : f.tipo} ${fut ? 'fut' : ''} ${sup ? 'sup' : ''} ${V.anima ? 'nace' : ''}" data-fila="${esc(f.id)}" style="${d};padding-left:${ind}px">${con}<button type="button" class="hh" data-h="${esc(f.id)}" aria-label="${esc(V.aria(h))}">${cifraHTML(h.cifra) || '<span></span>'}<p class="l">${esc(corto(h))}<small>${esc([h.fecha ? fFecha(h.fecha) : 'sin fecha', estadoVer(h), fut ? 'aún no ha pasado' : ''].filter(Boolean).join(' · '))}</small></p></button></li>`;
         });
       });
       const resto = cads.length - bloques.length - cads.slice(1).filter(c => c.hechos.some(id => cads[0].hechos.includes(id))).length;

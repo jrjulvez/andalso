@@ -1,4 +1,4 @@
-Estado: terminado (05-12, cuenta principal), sin commit. Motor (láminas, diario, huecos) con sus pruebas, los tres ejemplos del núcleo 2, `app/laminas/` con su página de prueba, la prueba de Playwright (72 de 72, escritorio y móvil táctil, 0 errores de consola) y las capturas revisadas tres veces. Las 116 pruebas de las vistas siguen pasando. Lo que falta está en el § 7.
+Estado: fase 4 hecha (05-12, agente de paneles), sin commit; ver § 8. Antes: terminado (05-12, cuenta principal). Motor (láminas, diario, huecos) con sus pruebas, los tres ejemplos del núcleo 2, `app/laminas/` con su página de prueba, la prueba de Playwright (72 de 72, escritorio y móvil táctil, 0 errores de consola) y las capturas revisadas tres veces. Las 116 pruebas de las vistas siguen pasando. Lo que falta está en el § 7.
 
 # 10 · Las láminas, el diario y el ejemplo del núcleo 2
 
@@ -181,3 +181,39 @@ La mejor: `escritorio-dias.png`.
   - `empezar.nota` pone mayúscula a media frase («… y Dos opiniones»). En el ejemplo del euríbor está corregido a mano por el script.
   - `opciones.test` falló una vez con el fichaje cuando había huecos (la deduplicación quitaba «construir»). Tras sus cambios pasa, pero conviene vigilarlo.
 - **Para la app:** `vistaLamina` funciona tal cual. Si la barra de la app cambia de altura, la ficha la sigue sola. Falta que llame a `est.lam.destruye()` al salir de la lámina, como ya hace con `est.handle` de las vistas: si no, se quedan escuchadores en la ventana (no dan errores, pero se acumulan).
+
+## 8. Fase 4: el pulido tras la revisión de marca
+
+Encargo: `docs/equipo/REVISION-FASE3.md`, apartado D (paneles): arreglo 9, fechas y coordenadas del 3, el 5, el 11 en lo que toca a láminas y vistas, B3–B5 y los textos del apartado C. Sin IA real.
+
+### Lo que ha cambiado
+- **Carvajal fuera del ejemplo (arreglo 5).** El lateral derecho queda vacío: de ningún otro jugador hay un hecho con fuente en 05-PRODUCTO. Lo cambia `herramientas/laminas/ejemplos.mjs`, que regenera `app/datos/ejemplo-campo.json` (el de los días sale igual). El aviso de Nico Paz usa las palabras del hecho con un campo nuevo, `ahora.dice`: «Nico Paz juega hoy en el Como; el Madrid conserva una opción de recompra (confirmado, 29 jun 2026).» Sin `dice`, el motor dice el equipo de la lámina, como antes.
+- **El campo (9).** Los puestos vacíos llevan su dorsal (1 a 11), tenue, con el puesto debajo; el círculo punteado ya no está. Fuera el pie «el campo es un dibujo…».
+- **Los días (9).** La rejilla empieza el primer día del plan: las columnas van con sus nombres desde ese día (el plan empieza en domingo, la semana también). No se pinta ningún día de fuera. En el móvil, una agenda que solo pinta lo que hay («20 dom · Las luces 18:00»); un día sin nada es una línea fina que sigue sirviendo para soltar. La agenda del plan de ejemplo ha bajado de 7.370 px a menos de 1.900.
+- **El mapa, como itinerario (9).** Sin capa de calles no se pinta mapa: una lista numerada por día, con el sitio de cada cosa (el de sus hechos), la franja y la distancia en línea recta entre dos sitios seguidos («410 m en línea recta»). Ni retícula ni coordenadas. Lo que no tiene lugar sale en su día, «sin sitio todavía». La dirección sale de `lugar.direccion` si el hecho la trae; si no, el nombre del lugar.
+- **Fechas y estados (3).** La ficha dice «jun 2026» o «jul 2027», nunca «2026-06». El estado «una fuente», y «fuentes menores» con una sola, se enseñan como «sin confirmar», con el recuento aparte («sin confirmar · 2 fuentes»); también en las vistas. En el mapa de las vistas, los grados van con coma decimal.
+- **Avisos (11).** La pista de la lámina se cierra sola a los 4 s, ya no se queda fija al repintar, va encima de la zona segura del móvil y, mientras se ve, la lámina deja 96 px abajo para no tapar el último bloque. No lleva banda.
+- **B3:** «Acercar» y «Alejar», con palabras, en lugar de los cuadrados − y +. **B4:** las piezas, en una lista con filetes, el nombre y a la derecha «1 hecho · en el plan» o «2 veces en el plan». **B5:** la casilla dice lo que significa: «Es cosa mía (no se comprueba)», marcada en los días y el itinerario; en el campo, «Es cosa mía, no un jugador (no se comprueba)», sin marcar. El selector de día va a línea, sin el control nativo.
+- **Textos (C).** Cabecera con datos («2 de 11 puestos · 2 avisos · comprobado el 5 dic 2026») y la línea de uso una sola vez, en Newsreader, hasta el primer gesto («Arrastra un nombre a su puesto.»). Fuera «Sin IA: la guarda mira tus hechos», la leyenda «lo tuyo, en verde» y «se te pregunta antes» (ahora «gasta 1 pregunta · antes se confirma»). «Lo que no cuadra · 1 choque · 3 avisos». En el motor: «De «Patinar sobre hielo» no tienes ningún hecho: compruébalo.», «Lo de «…» está en disputa: las fuentes no coinciden.», y ningún identificador interno (H1, Z9) en los avisos. La ficha de lo que no tiene hechos lo dice una vez: «Sin comprobar: no tienes ningún hecho de esto.» y «Nada con fuente todavía. Compruébalo y lo que salga quedará aquí.»
+- **Las vistas (C y 2).** Conexiones: «11 hechos · 10 relaciones de ejemplo» (con las tuyas, «5 hechos · 1 relación tuya») y, la primera vez, «Arrastra de un hecho a otro para relacionarlos.». Tiempo, Causa y Mapa, solo datos. La nota de abajo, solo la clave de las relaciones. Las preguntas de «Lo que falta» ya no repiten la misma línea debajo de cada una. La línea de gasto de la ficha, en Newsreader.
+
+- **Conexiones en el móvil** se abría con un acercamiento que cortaba piezas por la derecha. Ahora, al abrir, se ve todo con margen a 390x844 (el lienzo toma la altura de lo que hay a la escala que cabe); solo con muchos hechos (escala por debajo de 0,25) se empieza cerca del más relacionado, como en escritorio.
+- **«sin confirmar» del motor.** El motor ya llama así al estado (11-MOTOR, fase 4). Láminas y vistas lo aceptan con el mismo trato y peso que «una fuente», que queda como sinónimo para los ejemplos antiguos.
+
+### Pruebas
+| Prueba | Resultado |
+|---|---|
+| `node herramientas/pruebas/laminas.js` | **88 bien, 0 fallos** (eran 72; se añaden la cabecera, los dorsales, el aviso de Nico Paz, la retícula desde el primer día, la agenda sin franjas vacías, la ficha sin hechos, la pista a los 4 s y el itinerario) |
+| `node herramientas/pruebas/vistas.js` | **116 bien, 0 fallos** |
+| `herramientas/motor/*.test.mjs` (14) | Todo bien; `laminas.test.mjs` cambia el caso de Carvajal del ejemplo por un nombre de prueba y comprueba `ahora.dice` |
+
+### Revisión de las capturas
+Rehechas las de `capturas/laminas/` y `capturas/vistas/`, en escritorio y en móvil.
+- **Primera vuelta:** la captura del itinerario salía con la pista de deshacer encima (la prueba añadía y deshacía antes de capturar); «Casa de los abuelos», tuya, salía con el círculo gris en vez de verde; en el móvil, «lun · dic» y «1 vie · ene» se partían en dos líneas; el «1» del portero en Gloock parecía una cerradura y el punto de penalti asomaba a través.
+- **Segunda vuelta:** los dorsales pasan a Newsreader fina con fondo de sala; día y mes del itinerario en dos líneas; en Tiempo, «9 meses, 2 meses sin hechos» pasa a «2 tramos sin hechos»; «sin lugar: no está en el mapa» repetido cinco veces, fuera.
+
+### Lo que no está
+- **El mapa de calles** sigue pendiente de tecnología (§ 7). Hasta entonces, itinerario.
+- **«Proponer relaciones · gasta 1»** y los textos de la barra, el diario y Tu noticia están en `app/app.js`, que lleva otro agente.
+- **«(mismo origen)»** junto al recuento de fuentes: el dato no existe todavía; es del motor (11b).
+- La línea de uso se guarda por navegador (`aa_laminas_uso`, `aa_paneles_uso_<panel>`); si no hay almacenamiento, sale siempre, sin errores.

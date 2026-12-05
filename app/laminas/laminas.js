@@ -44,8 +44,8 @@ const NOMBRE = { campo: 'el campo', dias: 'los días', mapa: 'el itinerario' };
 const ESTADO_TXT = { ok: 'Se sostiene: lo dicen sus hechos, con fecha y fuente.', aviso: 'Se sostiene, con un aviso.', 'sin comprobar': 'Sin comprobar: lo que se sabe hay que volver a mirarlo.', problema: 'No cuadra con lo que se sabe.', tuyo: 'Es cosa tuya: no se comprueba.', vacio: 'Vacío.' };
 // una fecha de un hecho, como se dice: «29 jun 2026», «jun 2026» o «2027»; nunca el formato de máquina
 const fFecha = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(f || '')); if (!m) return ''; if (m[3]) return `${+m[3]} ${MES[+m[2] - 1]} ${m[1]}`; if (m[2]) return `${MES[+m[2] - 1]} ${m[1]}`; return m[1]; };
-// el estado de un hecho, con el nombre que se enseña: «una fuente» es un estado, no un recuento (revisión de la fase 3, arreglo 3)
-const estadoVer = h => { const e = String(h && h.estado || ''), n = lista(h && h.fuentes).length; if (e === 'una fuente' || (e === 'fuentes menores' && n < 2)) return 'sin confirmar'; return e; };
+// el estado de un hecho, con el nombre que se enseña: «sin confirmar» (el motor ya lo llama así; «una fuente» queda como sinónimo antiguo) (revisión de la fase 3, arreglo 3)
+const estadoVer = h => { const e = String(h && h.estado || ''), n = lista(h && h.fuentes).length; if (e === 'sin confirmar' || e === 'una fuente' || (e === 'fuentes menores' && n < 2)) return 'sin confirmar'; return e; };
 const coma = (v, d) => (+v).toFixed(d).replace('.', ',');
 // distancia en línea recta entre dos lugares (haversine), dicha en metros o kilómetros con coma
 const distancia = (a, b) => { const R = 6371e3, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };

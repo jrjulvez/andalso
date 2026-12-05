@@ -78,10 +78,13 @@ Los tipos son los trece comienzos del 07 (§ 2), con `titular` y `articulo` tal 
 Hecho {
   id, enunciado,
   corto,                                 // NUEVO: de 2 a 6 palabras, para vistas, botones y carteles («Euríbor de noviembre»)
+  pregunta,                              // NUEVO (fase 4): la que contesta su dato, sin decir la respuesta, para el repaso («¿En cuánto cerró el euríbor en noviembre de 2026?»); '' si no sale bien
   cifra: { valor, hasta?, unidad } | null,   // `hasta`, para horquillas (89–103 €/mes); ya lo usan vistas y componer
   fecha: 'AAAA' | 'AAAA-MM' | 'AAAA-MM-DD' | '',
   lugar: { nombre, lat, lon } | null,
-  estado: 'confirmado' | 'una fuente' | 'fuentes menores' | 'en disputa' | 'superado',
+  estado: 'confirmado' | 'sin confirmar' | 'fuentes menores' | 'en disputa' | 'superado',
+                                         // fase 4: «sin confirmar» sustituye a «una fuente», que se lee como «sin confirmar»;
+                                         // «fuentes menores» solo con más de una, de medios distintos (separar.recuento da el recuento aparte)
   vence: 'AAAA-MM-DD' | '',              // NUEVO: el día que hay que volver a mirarlo (el BCE, el IPC definitivo)
   cambia: bool,                          // NUEVO: es de lo que cambia (plantillas, fichajes, horarios, precios, carteleras)
   comprobado: ISO | '',                  // NUEVO: la última vez que se buscó
@@ -113,7 +116,7 @@ Hecho {
 Como en el borrador, con dos añadidos:
 
 ```
-Voz      { id, quien, dice, sobre: idHecho | '', entrada | hilo, fuente: Fuente | null }
+Voz      { id, quien, dice, sobre: idHecho | '', entrada | hilo, fuente: Fuente | null }   // quien: '' si no tiene nombre (fase 4: separar.quienDe)
 Paja     { id, texto, veredicto, por, entrada }
 Relacion { id, de: idHecho, a: idHecho,
            tipo: 'explica' | 'consecuencia' | 'contradice' | 'amplia' | 'ejemplo' | 'actualiza',

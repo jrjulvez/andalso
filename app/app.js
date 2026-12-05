@@ -59,7 +59,7 @@ const CL = { 'es así': 'si', 'a medias': 'medias', 'no es así': 'no', 'sin fue
 const VEREDICTOS = ['es así', 'a medias', 'no es así', 'sin fuente', 'dicho'];
 const muestra = v => `<span class="mu mu-${CL[v] || 'sin'}" aria-hidden="true"></span>`;
 const etVer = v => `<span class="v">${muestra(v)}${esc(v)}</span>`;
-const FIRME = { confirmado: 0, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };
+const FIRME = { confirmado: 0, 'sin confirmar': 1, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };   // «una fuente», nombre antiguo de «sin confirmar»
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
 
 /* ---------- la cifra: el número y su unidad, con espacio duro ---------- */
@@ -89,7 +89,7 @@ const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`
 // la cifra de un hecho confirmado se ha visto en su fuente (verificada: true) o está por comprobar (contrato § 2.2), como dice la nota
 const cifraVista = h => !h.cifra || h.estado !== 'confirmado' ? '' : h.verificada === true ? '<span class="vista">cifra vista en su fuente</span>' : '<span class="vista por">cifra por comprobar</span>';
 // el estado y el recuento no usan la misma palabra (revisión de la fase 3, § 3): «una fuente» es un estado, «2 fuentes» un recuento
-const estTxt = h => { const e = h && h.estado; if (e === 'una fuente' || (e === 'fuentes menores' && lista(h.fuentes).length < 2)) return 'sin confirmar'; return e || 'sin estado'; };
+const estTxt = h => { const e = h && h.estado; if (e === 'una fuente' || e === 'sin confirmar' || (e === 'fuentes menores' && lista(h.fuentes).length < 2)) return 'sin confirmar'; return e || 'sin estado'; };
 const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(estTxt(h))}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>${cifraVista(h)}` : ''}</span>`;
 // el emoji del original, en gris (04 § 6.2)
 const grisEmoji = html => String(html).replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emoji" aria-hidden="true">$1</span>');
@@ -238,13 +238,13 @@ function aviso(texto, o) {
   d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'deshacer' && o.deshacer) o.deshacer(); if (b.dataset.a === 'reintenta' && o.reintenta) o.reintenta(); quita(); });
   // se cierra solo a los 4 s; con algo que pulsar (deshacer, probar otra vez), a los 8
   clearTimeout(aviso.t); aviso.t = setTimeout(quita, o.ms || (o.deshacer || o.reintenta ? 8000 : 4000));
-  aviso.creado = Date.now();
+  aviso.creado = Date.now(); aviso.vivas = 1;
   ajustaAviso();
 }
 // mientras hay aviso, la página deja sitio abajo: el último bloque no queda tapado
 function ajustaAviso() { const d = $('#avisos .aviso'); doc.body.style.paddingBottom = d ? (d.offsetHeight + 28) + 'px' : ''; }
 // al cambiar de pantalla, el aviso de la anterior se va (el que acaba de salir con el cambio, se queda)
-function borraAvisos() { if (Date.now() - (aviso.creado || 0) < 700) return; clearTimeout(aviso.t); $('#avisos').innerHTML = ''; ajustaAviso(); }
+function borraAvisos() { if (aviso.vivas && Date.now() - (aviso.creado || 0) < 500) { aviso.vivas = 0; return; } clearTimeout(aviso.t); $('#avisos').innerHTML = ''; ajustaAviso(); }
 let antesDeCapa = null;
 function capa(html, o) {
   o = o || {};
@@ -384,7 +384,7 @@ function vistaCaja() {
   const hoy = new Date(), dd = `${SEMANA[hoy.getDay()]} ${hoy.getDate()} ${MES[hoy.getMonth()]} ${hoy.getFullYear()}`;
   const ps = est.proyectos;
   let h = `<section class="caja ret" aria-labelledby="t-caja">
-    <div class="ent-kick"><p class="kick"><b>Tu diario</b> · ${esc(dd)}</p>${ps.length ? `<p class="kick"><b>${ps.length}</b> ${ps.length === 1 ? 'proyecto' : 'proyectos'} · ${ps.reduce((n, p) => n + lista(p.hechos).length, 0)} hechos con fuente</p>` : '<p class="lema-c">Otra manera de informarte. Tu manera de informarte.</p>'}</div>
+    <div class="ent-kick"><p class="kick"><b>${esc(dd.charAt(0).toUpperCase() + dd.slice(1))}</b></p>${ps.length ? `<p class="kick"><b>${ps.length}</b> ${ps.length === 1 ? 'proyecto' : 'proyectos'} · ${ps.reduce((n, p) => n + lista(p.hechos).length, 0)} hechos con fuente</p>` : '<p class="lema-c">Otra manera de informarte. Tu manera de informarte.</p>'}</div>
     <h1 class="sr" id="t-caja">Empieza por lo que sea</h1>
     <form class="traer" id="traer" novalidate>
       <label class="sr" for="caja-t">Pega, comparte o escribe lo que sea</label>
@@ -563,7 +563,7 @@ function pintaSinIA(L) {
     <div class="sin-ia"><h1 class="h-sec" id="t-sin">${tit}</h1>
       <p style="margin-top:12px">${txt}</p>
       ${sinIA ? '' : linea(cupo ? 'Guárdalo como nota y compruébalo mañana.' : 'Lo pegado sigue aquí. Puedes guardarlo como nota y comprobarlo más tarde.')}
-      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Abrir uno ya separado</a></p>
+      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guardar como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Abrir uno ya separado</a></p>
       <p class="puerta-c">${desg ? '¿Querías comprobarlo y no desgranarlo?' : '¿Querías desgranarlo y no comprobarlo?'} <button class="acc" type="button" data-cambia-puerta="${desg ? 'separar' : 'desgranar'}">Cambiar</button></p></div>
   </section>`;
 }
@@ -750,7 +750,7 @@ const origenTxt = (p, x) => { const e = lista(p.entradas).find(z => z.id === (x.
 const NUM = ['ningún', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
 const enLetra = (n, fem) => n === 1 ? (fem ? 'una' : 'un') : n < NUM.length ? NUM[n] : String(n);
 const TIPO_ART = { articulo: 'un enlace', titular: 'un titular', mensaje: 'un mensaje', captura: 'una captura', cita: 'una cita', comentario: 'un comentario', fichaje: 'un fichaje', pregunta: 'una pregunta', idea: 'una idea', obra: 'una obra', tema: 'un tema', duda: 'una duda', partido: 'un partido', plan: 'un plan' };
-const sinFirma = v => !v.quien || /an[oó]nim|sin firma|desconocid/i.test(v.quien);
+const sinFirma = v => !String(v.quien || '').trim() || /an[oó]nim|sin firma|desconocid/i.test(v.quien);   // el motor ya manda el anónimo con quien vacío
 function entradilla(p) {
   const hs = lista(p.hechos), es = lista(p.entradas).slice().sort((a, b) => Date.parse(a.cuando || 0) - Date.parse(b.cuando || 0));
   const fr = [];
@@ -987,7 +987,7 @@ function pintaRevision(pid, oid) {
   const np = lista(c.problemas).length;
   const linea = (x, m, et) => `<li><span class="v">${muestra(m)}${esc(et)}</span>${duro(dice(typeof x === 'string' ? x : x.texto, p, o))}${x.donde ? `<span class="kick">${esc(donde(x.donde))}</span>` : ''}</li>`;
   $('#rev').innerHTML = `<h3 id="t-rev">${ok ? 'Revisada contra tus hechos' : vacio ? 'Todavía no hay texto' : 'No se publica así'}</h3>
-    <p class="ok">${ok ? `Cada párrafo cita sus hechos · ${cifras === 1 ? 'la única cifra está en ellos' : cifras ? `las ${cifras} cifras están en ellos` : 'sin cifras'} · lo dicho va como dicho · lo que no ha pasado, con cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: se revisa mientras escribes.' : `${np === 1 ? 'Un problema' : np + ' problemas'}, marcados abajo.`}</p>
+    <p class="ok">${ok ? `Cada párrafo cita sus hechos · ${cifras === 1 ? 'la única cifra está en ellos' : cifras ? `las ${cifras} cifras están en ellos` : 'sin cifras'} · lo dicho va como dicho · lo que no ha pasado, con cautela` : vacio ? 'Elige hechos, escribe el titular y un párrafo: se revisa mientras escribes.' : np === 1 ? 'Un problema, marcado abajo.' : `${np} problemas, marcados abajo.`}</p>
     <ul aria-live="polite">${lista(c.problemas).map(x => linea(x, 'no es así', PROBLEMA[x.tipo] || x.tipo)).join('')}${lista(c.avisos).slice(0, 4).map(x => linea(x, 'a medias', 'aviso')).join('')}</ul>
     <div class="acciones"><button class="btn" type="button" data-ed="publicar" aria-disabled="${!ok}" ${ok ? '' : 'title="Con problemas no se publica"'}>${o.publicada ? 'Volver a publicar' : 'Publicar enlace'}${S('flecha')}</button>
       <p class="por-que">${ok ? 'Se abre sin cuenta. Tus notas no salen.' : 'Arregla lo marcado y se puede publicar.'}</p>
@@ -1148,7 +1148,7 @@ function responde(i, j) {
   $$('button', caja).forEach((b, k) => { b.disabled = true; if (k === q.buena) b.classList.add('bien'); else if (k === j) b.classList.add('mal'); });
   const f = lista(q.h.fuentes).find(x => x.tipo === 'oficial') || lista(q.h.fuentes)[0];
   // la respuesta, en Newsreader: el dato bueno y de dónde sale (el enunciado solo si la pregunta no lo enseñaba ya)
-  $('.fb', caja).innerHTML = `<b>${j === q.buena ? 'Sí' : 'No'}: ${duro(q.ops[q.buena])}.</b> ${q.entera ? duro(q.h.enunciado) + ' ' : ''}${f ? `Lo da ${fuenteA(f)}${f.fecha ? ', ' + esc(fFecha(f.fecha)) : ''}.` : ''}`;
+  $('.fb', caja).innerHTML = `<b>${j === q.buena ? 'Sí' : 'No'}: ${duro(q.ops[q.buena])}.</b> ${q.entera ? duro(q.h.enunciado) + ' ' : ''}${f ? `Fuente: ${fuenteA(f)}${f.fecha ? ', ' + esc(fFecha(f.fecha)) : ''}.` : ''}`;
   if (P_.hechas === P_.preguntas.length) $('#marcador').innerHTML = `<span class="cifra">${P_.bien}<span class="u-txt">de ${P_.preguntas.length}</span></span><span class="kick">${P_.bien === P_.preguntas.length ? 'Todo bien. Lo que sabes vuelve dentro de unos días.' : 'Lo que has fallado vuelve mañana en el repaso.'}</span>`;
 }
 
@@ -1302,6 +1302,8 @@ doc.addEventListener('click', e => { if (e.target.closest('#llevar')) llevar(); 
 
 /* arranque */
 lee();
+// el sitio que deja el aviso abajo sigue al aviso, lo quite quien lo quite
+if (window.MutationObserver) new MutationObserver(ajustaAviso).observe($('#avisos'), { childList: true });
 render();
 C.alCupo(() => pintaBarra($('#miga').textContent));
 if (C.codigo()) {
