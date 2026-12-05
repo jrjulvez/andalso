@@ -595,7 +595,7 @@ const VArticula = (() => {
     enciende(id, els, hecho) { hecho(); },
     borradores() {}, quitaBorradores() {},
     nuevoMio(pos, n) { return { id: 'm-' + nid(), n, x: pos.x, y: pos.y, lado: 'mio', a: 'tuyo' }; },
-    herramientas() { return [{ id: 'mio', txt: '＋ Pon lo tuyo', ayuda: 'Toca un hueco para ponerlo.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos piezas para unirlas.' }]; },
+    herramientas(t) { return (t && t.estudiar && (t.estudiar.ideas || []).length ? [{ id: 'estudia', txt: 'Las ideas clave', fn: () => fichaEstudio(t) }] : []).concat([{ id: 'mio', txt: '＋ Pon lo tuyo', ayuda: 'Toca un hueco para ponerlo.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos piezas para unirlas.' }]); },
     extraPuertas(t) { return (t.lazos || []).length || t.mios.length ? [{ q: '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ') || 'nada'}. Mis relaciones: ${(t.lazos || []).map(l => `${nombreDe(l.de)} ${l.tipo} ${nombreDe(l.a)}`).join('; ') || 'ninguna'}. Dime con criterio qué se sostiene y qué no, y qué me falta. Añádelo como capa, con piezas en sus lados.` }] : []; }
   };
 })();
@@ -716,7 +716,7 @@ function abreFicha(e) {
   f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
 }
 const nombreDe = id => { const n = NODOS.get(id); return n ? n.e.n : id; };
-function cierraFicha() { $('#ficha').classList.remove('on'); document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco')); document.querySelectorAll('.vivo').forEach(x => x.classList.remove('vivo')); }
+function cierraFicha() { const a = document.querySelector('#articula'); if (a) a.classList.remove('estudia'); $('#ficha').classList.remove('on'); document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco')); document.querySelectorAll('.vivo').forEach(x => x.classList.remove('vivo')); }
 function fondo(pos) {
   if (modo === 'mio') { modo = null; pintaPuertas(); return fichaNuevo(pos); }
   if (modo === 'conecta') return;
@@ -745,13 +745,13 @@ function pintaCab() { const t = tema(); pintaInvita(); $('#tit').textContent = t
 function pintaHilo() {
   const t = tema(), h = $('#hilo'); if (!t) { h.innerHTML = ''; return; }
   const fila = (id, titulo, color, extra) => `<div class="cp${t.off[id] ? ' off' : ''}" style="--c:${color}"><button class="ojo" data-ojo="${id}" aria-label="Encender o apagar ${esc(titulo)}"></button><button class="vu" data-vuela="${id}" title="${esc(titulo)}">${esc(titulo)}</button>${extra || ''}</div>`;
-  const vf = c => { const v = c.verificacion || {}; if (v.demo) return ''; if (v.error) return '<small>sin comprobar</small>'; const n = (v.corregidos || []).length + (v.quitados || []).length; return `<small class="ok">✓ comprobado${n ? ' · ' + n + ' arreglos' : ''}</small>`; };
+  const vf = c => { const v = c.verificacion || {}; if (v.demo || v.grabada) return ''; if (v.error) return v.motivo === 'cupo' ? '<small>se comprueba mañana</small>' : '<small>sin comprobar</small>'; const n = (v.corregidos || []).length + (v.quitados || []).length; return `<small class="ok">✓ comprobado${n ? ' · ' + n + ' arreglos' : ''}</small>`; };
   h.innerHTML = t.capas.map(c => fila(c.id, c.titulo || c.q, colorDe(t, c.id), vf(c))).join('') + (t.mios.length || (t.lazos || []).length ? fila('mio', `Lo tuyo (${t.mios.length + (t.lazos || []).length})`, LUZ) : '');
   h.querySelectorAll('[data-ojo]').forEach(b => b.onclick = () => { const id = b.dataset.ojo; if (id === 'mio') return; t.off[id] = !t.off[id]; guarda(); b.parentNode.classList.toggle('off', !!t.off[id]); pintaTiempo(); filtra(); despeja(); });
   h.querySelectorAll('[data-vuela]').forEach(b => b.onclick = () => { const id = b.dataset.vuela; if (t.off[id]) { delete t.off[id]; guarda(); pintaHilo(); filtra(); } const c = t.capas.find(x => x.id === id); vista.vuela(c ? c.elementos : t.mios); });
   midePie();
 }
-const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relaciona', decide: 'tú decides' };
+const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relaciona', decide: 'tú decides', estudia: 'para estudiar', escapa: 'se te escapa' };
 function pintaPuertas() {
   const t = tema(), z = $('#puertas'); if (!t) { z.innerHTML = ''; return; }
   const ult = t.capas[t.capas.length - 1], ps = ((ult && ult.puertas) || []).filter(p => !p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)).map(p => Object.assign({}, p));
@@ -761,7 +761,7 @@ function pintaPuertas() {
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
   z.innerHTML = ps.map((p, i) => `<button class="puerta ${p.tipo || ''}" data-p="${i}"><i>${TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
-  z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); pregunta(p.pregunta || p.q, p.q); });
+  z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada); pregunta(p.pregunta || p.q, p.q); });
   [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {
     ev.stopPropagation(); const h = hs[+b.dataset.h]; if (h.fn) return h.fn();
     if (primero) { marca(primero.id, false); primero = null; }
@@ -803,17 +803,25 @@ function muestraInicio(volver) {
 $('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); };
 function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); }
 // ---------- los ejemplos de la primera visita: grabados, sin gastar IA, y nacen igual que lo tuyo ----------
-const EJEMPLOS = [
-  { id: 'ej-constantinopla', archivo: 'ejemplos/constantinopla.json', k: 'Un hecho', txt: 'Constantinopla, 1453' },
-  { id: 'ej-alejandria', archivo: 'ejemplos/alejandria.json', k: 'Una pregunta', txt: 'La Biblioteca de Alejandría' },
-  { id: 'demo-cafe', k: 'Un tema', txt: 'El café, en un mapa' }
+const EJEMPLOS = [ // de docs/contenido (comprobados a mano, con lo que añade cada opción ya grabado); si no cargan, los de ejemplos/
+  { id: 'ej-constantinopla-1453', contenido: 'constantinopla-1453', archivo: 'ejemplos/constantinopla.json', k: 'Un hecho', txt: 'Constantinopla, 1453' },
+  { id: 'ej-biblioteca-alejandria', contenido: 'biblioteca-alejandria', archivo: 'ejemplos/alejandria.json', k: 'Una pregunta', txt: 'La Biblioteca de Alejandría' },
+  { id: 'ej-roma-constantinopla', contenido: 'roma-constantinopla', k: 'De tu temario', txt: '¿Por qué Roma cayó y Bizancio no?' },
+  { id: 'ej-guernica-1937', contenido: 'guernica-1937', k: 'Una obra', txt: 'El Guernica, 1937' },
+  { id: 'demo-cafe', k: 'Un viaje', txt: 'El café, en un mapa' }
 ];
 const grabados = new Map();
 async function ejemplo(id, rapido) {
-  const ej = EJEMPLOS.find(x => x.id === id) || EJEMPLOS[0];
-  if (!ej.archivo) return abreDemo();
+  const ej = EJEMPLOS.find(x => x.id === id || x.id.startsWith(id + '-') || x.contenido === id) || EJEMPLOS[0];
+  if (!ej.archivo && !ej.contenido) return abreDemo();
   let g = grabados.get(ej.id);
-  if (!g) { try { g = await (await fetch(ej.archivo)).json(); grabados.set(ej.id, g); } catch (e) { return abreDemo(); } }
+  if (!g) {
+    const j = ej.contenido ? await cargaContenido(ej.contenido) : null;
+    if (j) { try { g = deContenido(j); } catch (e) { g = null; } }
+    if (!g && ej.archivo) { try { g = await (await fetch(ej.archivo)).json(); g.id = ej.id; } catch (e) {} }
+    if (!g) return abreDemo();
+    grabados.set(ej.id, g);
+  }
   const t = JSON.parse(JSON.stringify(g)), capas = t.capas; t.capas = []; t._recien = true; t.demo = true;
   est.temas = est.temas.filter(x => !(x.demo && x.ejemplo)); est.temas.unshift(t); abre(t.id);
   // la misma coreografía que cuando traes algo tuyo, más deprisa: llega la semilla, nacen las piezas como borrador y se sellan
@@ -836,7 +844,7 @@ function reconoce(q) { try { const me = (window.andalsoMotor || {}).empezar; ret
 // Si no, lo de aquí: reconoce de motor/empezar.js para la puerta y una forma provisional de mesa/escenario/motor.js.
 function escenarioDe(q) {
   const AR = (window.andalsoMotor || {}).articular;
-  if (AR && typeof AR.reconoce === 'function') { try { const r = AR.reconoce(q); if (r && r.escenario) return { escenario: r.escenario, forma: r.forma || '', tipo: r.tipo || '' }; } catch (e) {} }
+  if (AR && typeof AR.reconoce === 'function') { try { const r = AR.reconoce(q), f = r && AR_FORMA[r.tipo]; if (r && r.escenario) return { escenario: r.escenario, forma: r.forma || '', tipo: r.tipo || '' }; if (f && E.FORMAS[f] && !/^https?:\/\//.test(q.trim())) return { escenario: E.FORMAS[f].esc, forma: f, tipo: (reconoce(q) || {}).tipo || r.tipo }; } catch (e) {} }
   const rc = reconoce(q) || { puerta: 'desgranar', tipo: /\?\s*$|^¿/.test(q) ? 'pregunta' : 'tema', duda: false };
   let escenario = '';
   if (rc.puerta === 'separar') escenario = 'hecho';
@@ -848,8 +856,16 @@ function escenarioDe(q) {
   if (forma && E.FORMAS[forma] && E.FORMAS[forma].esc !== escenario) escenario = E.FORMAS[forma].esc;
   return { escenario, forma, tipo: rc.tipo };
 }
-function empieza(q) {
+async function empieza(q) {
   q = String(q || '').trim(); if (!q) return;
+  const g = await grabadoPara(q).catch(() => null);
+  if (g) { // ya lo teníamos compuesto y comprobado: se abre como tema tuyo, sin gastar ninguna pregunta
+    const t = deContenido(g); Object.assign(t, { id: 'e' + nid(), demo: false, ejemplo: false, creado: Date.now(), mod: Date.now() });
+    const capas = t.capas; t.capas = []; t._recien = true; est.temas = est.temas.filter(x => !(x.demo && x.ejemplo)); est.temas.unshift(t); abre(t.id);
+    setTimeout(() => { capas.forEach(c => { c.comprobando = true; t.capas.push(c); }); delete t._recien; pinta(capas[0].id); }, 700);
+    setTimeout(() => { capas.forEach(c => delete c.comprobando); VArticula.sella(capas[0].id); pinta(); guarda(t); aviso('Esto ya lo teníamos comprobado: no gasta ninguna de tus preguntas.'); }, 2200);
+    return;
+  }
   if (!codigo()) { pendiente = q; return abrePanel('Para traer algo tuyo necesitas tu cuenta (5 al día). Mientras, mira los ejemplos: no gastan nada.'); }
   const r = escenarioDe(q), t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario, forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo }, _recien: true });
   est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
@@ -1117,7 +1133,7 @@ function capaDeEsquema(es, t, q) {
   const escapa = (r.escapa || [])[0]; if (escapa && escapa.q && sigue.length < 5) sigue.push({ q: escapa.q, tipo: 'escapa' });
   return { id: Math.random().toString(36).slice(2, 8), q, escenario: FL.esc, titulo: es.titulo || q, resumen: es.subtitulo || '', tiempo: 'ninguno', elementos: els, rutas: (es.relaciones || []).map(x => ({ de: x.de, a: x.a, tipo: x.tipo || '', porque: x.porque || '' })), puertas: sigue, titulo_tema: es.titulo || '', subtitulo: es.subtitulo || '', esquema: es };
 }
-const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k => (k.elementos || []).forEach(e => { if (e.lado !== 'centro') ideas.push({ id: e.id, papel: e.lado, n: e.n }); })); return ideas.length ? { centro: c ? { n: c.n } : null, ideas, escenario: { principal: (t.formaLibre && t.formaLibre.ver) || 'ideas' } } : null; };
+const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k => (k.elementos || []).forEach(e => { if (e.lado !== 'centro') ideas.push({ id: e.id, papel: e.lado, n: e.n }); })); return ideas.length ? { centro: c ? { n: c.n } : null, ideas: ideas.slice(-30), escenario: { principal: (t.formaLibre && t.formaLibre.ver) || 'ideas' } } : null; };
 const centroDe_ = t => { for (const c of t.capas) { const e = (c.elementos || []).find(x => x.lado === 'centro'); if (e) return e; } return null; };
 // cuántas operaciones te quedan hoy (sin gastar ninguna): para no cortar el primer tema antes de verlo entero
 async function quedan() { try { const r = await fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return null; const y = await r.json(); return y.operaciones && y.operaciones.quedan != null ? y.operaciones.quedan : y.cupo ? Math.max(0, y.cupo - y.usadas) : null; } catch (e) { return null; } }
@@ -1165,6 +1181,16 @@ async function articula(t, q, etiqueta) {
   }
   ocupado = false; estado(null);
 }
+function fichaEstudio(t) { // las ideas clave del tema (para quien estudia): cada una enciende las piezas que la sostienen
+  const f = $('#ficha'), ideas = (t.estudiar && t.estudiar.ideas) || []; f.style.setProperty('--c', 'var(--luz)');
+  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Para estudiar</span><h2>Lo que tienes que llevarte</h2>${ideas.map((x, i) => `<button class="idea" data-i="${i}"><i>${i + 1}</i>${esc(x.idea)}<small>${x.piezas.length} piezas</small></button>`).join('')}<p class="nota">Toca una idea y se encienden las piezas que la sostienen.</p>`;
+  f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
+  f.querySelectorAll('.idea').forEach(b => b.onclick = () => {
+    const ids = new Set(ideas[+b.dataset.i].piezas); f.querySelectorAll('.idea').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('#articula .pz').forEach(x => x.classList.toggle('foco', ids.has(x.dataset.id))); document.querySelector('#articula').classList.add('estudia');
+    LAZOS.forEach(l => l.el.classList.toggle('vivo', ids.has(l.de) && ids.has(l.a)));
+  });
+}
 function fichaPerfil() {
   const f = $('#ficha'), p = perfil(); f.style.setProperty('--c', 'var(--luz)');
   f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu perfil</span><h2>Para que los hilos sean tuyos</h2><p>Con esto, and also te propone por dónde seguir pensando en ti: dónde vives y qué estudias. Se queda en este dispositivo.</p><input id="pdonde" maxlength="60" placeholder="Dónde vives (España, Sevilla…)" value="${esc(p.donde)}"><input id="pestudia" maxlength="80" placeholder="Qué estudias o qué te interesa (Historia en 2.º de Bachillerato…)" value="${esc(p.estudia)}"><div class="acc"><button class="si" id="pok">Guardar</button></div>`;
@@ -1209,7 +1235,7 @@ function aviso(html, largo) { const a = $('#aviso'); a.innerHTML = html; a.class
 const qs = new URLSearchParams(location.search);
 if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { ls.set('aa_codigo', qs.get('c')); history.replaceState(null, '', location.pathname); }
 midePie(); pintaCuenta();
-if (tema() && !tema().ejemplo) abre(est.actual); else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio(); else ejemplo(qs.get('ej') || 'ej-constantinopla');
+if (tema() && !tema().ejemplo) abre(est.actual); else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio(); else ejemplo(qs.get('ej') || EJEMPLOS[0].id);
 sincroniza(true);
 window.andalsoApp = { est, tema, pinta, abre, noticiaDe, cartel }; // para pruebas
 })();

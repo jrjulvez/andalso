@@ -343,6 +343,13 @@ body.en-inicio #articula{visibility:hidden}
 @media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
 
 
+/* las ideas clave (para estudiar) */
+.ficha .idea{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(242,238,230,.1);color:var(--blanco);font:400 15px/1.4 var(--leer);padding:10px 0;cursor:pointer}
+.ficha .idea i{font:500 11px var(--dato);color:var(--luz);font-style:normal;min-width:14px}
+.ficha .idea small{margin-left:auto;font:400 10px var(--dato);color:var(--gris);white-space:nowrap}
+.ficha .idea.on{color:#fff}.ficha .idea.on i{color:#fff}
+.ficha .nota{font-size:12.5px;color:var(--gris);margin-top:10px}
+#articula.estudia .pz:not(.foco):not(.centro){opacity:.28;transition:opacity .3s}
 /* tus herramientas, bajo el título (en el esquema) */
 .herr{display:flex;gap:6px;margin-top:12px;pointer-events:auto}
 .herr:empty{display:none}
@@ -438,6 +445,7 @@ body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08)
 <script src="../../motor/memoria.js"></script>
 <script src="../../motor/desgranar.js"></script>
 <script src="../../motor/empezar.js"></script>
+<script src="../../motor/articular.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
 </body>

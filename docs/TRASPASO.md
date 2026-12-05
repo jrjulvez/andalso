@@ -556,3 +556,4 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - cobrar por temporada.
 
   Los precios salen del buscador y van marcados como tales.
+- 2026-12-05 22:46 · cuenta principal · **Contenido (docs/contenido/) entregado, con 6 temas.** Se escribió solo con extractos del buscador, porque la red bloqueaba Wikipedia. El fundador aprobó añadir al entorno es/en.wikipedia.org, www.britannica.com y andalso.news. Se ha lanzado un verificador que abre cada fuente, corrige o quita lo que no se sostenga, y resuelve las dudas apuntadas en el LEEME (las cifras de 1453 y de Gernika, las citas, Renau o Aub, Teodosio). Nada de este contenido se publica sin esa verificación.
