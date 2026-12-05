@@ -356,13 +356,13 @@ function pideInvestigar(p, pedido, pregunta) {
    1 · LA CAJA: la pestaña siempre abierta, y debajo tu diario
    ====================================================================== */
 const GRABADAS = [
-  { t: '⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.', k: 'mensaje de WhatsApp · se separa' },
-  { t: '¿Qué decidirá el BCE el 17 de diciembre?', k: 'pregunta · se desgrana' },
-  { t: 'La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.', k: 'mensaje · se separa' },
-  { t: 'Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.', k: 'mensaje · se separa' },
-  { t: 'España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.', k: 'titular · se separa' },
-  { t: 'Navidad en Madrid con niños, del 20 de diciembre al 6 de enero', k: 'plan · se desgrana en días' },
-  { t: 'Nico Paz vuelve al Madrid el verano que viene', k: 'fichaje · se separa y se monta tu once' }
+  { t: '⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.', k: 'mensaje de WhatsApp' },
+  { t: '¿Qué decidirá el BCE el 17 de diciembre?', k: 'pregunta' },
+  { t: 'La Constitución se aprobó en referéndum el 6 de diciembre de 1978 y desde entonces nadie la ha tocado.', k: 'mensaje' },
+  { t: 'Las vacunas de ARN mensajero modifican tu ADN para siempre, lo reconoció un estudio de Harvard.', k: 'mensaje' },
+  { t: 'España, Portugal y Marruecos organizarán el Mundial de 2030, el primero que se jugará en tres continentes.', k: 'titular' },
+  { t: 'Navidad en Madrid con niños, del 20 de diciembre al 6 de enero', k: 'plan, por días' },
+  { t: 'Nico Paz vuelve al Madrid el verano que viene', k: 'fichaje, con tu once' }
 ];
 const PUERTA_TXT = { separar: 'lo compruebo', desgranar: 'lo desgrano' };
 const TIPO_TXT = { articulo: 'un enlace', titular: 'un titular', mensaje: 'un mensaje reenviado', captura: 'una captura', cita: 'una cita', comentario: 'un comentario', fichaje: 'un fichaje', pregunta: 'una pregunta', idea: 'una idea', obra: 'una obra', tema: 'un tema', duda: 'una duda', partido: 'un partido', plan: 'un plan' };
@@ -370,7 +370,8 @@ let puertaElegida = '';
 function pintaPuerta() {
   const t = $('#caja-t'); if (!t) return;
   const txt = t.value.trim(), el = $('#puerta');
-  if (!txt) { el.innerHTML = '<span>Lo que llegue con algo que comprobar se <b>separa</b>; una pregunta, un tema o un plan se <b>desgrana</b>.</span>'; puertaElegida = ''; return; }
+  el.classList.toggle('vacia', !txt);
+  if (!txt) { el.innerHTML = ''; puertaElegida = ''; return; }
   const r = C.reconoce({ texto: txt }), pu = puertaElegida || r.puerta;
   el.innerHTML = `<span>Parece ${esc(TIPO_TXT[r.tipo] || 'algo nuevo')}: <b>${PUERTA_TXT[pu]}</b>.</span>
     <span class="${r.duda ? 'duda' : ''}">${r.duda ? '¿Lo compruebo o lo desgrano?' : 'Si no, '}</span>
@@ -382,48 +383,64 @@ function vistaCaja() {
   const hoy = new Date(), dd = `${SEMANA[hoy.getDay()]} ${hoy.getDate()} ${MES[hoy.getMonth()]} ${hoy.getFullYear()}`;
   const ps = est.proyectos;
   let h = `<section class="caja ret" aria-labelledby="t-caja">
-    <div class="ent-kick"><p class="kick"><b>Tu diario</b> · ${esc(dd)}</p><p class="kick">${ps.length ? `<b>${ps.length}</b> ${ps.length === 1 ? 'proyecto' : 'proyectos'} · ${ps.reduce((n, p) => n + lista(p.hechos).length, 0)} hechos con fuente` : 'Otra manera de informarte. Tu manera de informarte.'}</p></div>
+    <div class="ent-kick"><p class="kick"><b>Tu diario</b> · ${esc(dd)}</p>${ps.length ? `<p class="kick"><b>${ps.length}</b> ${ps.length === 1 ? 'proyecto' : 'proyectos'} · ${ps.reduce((n, p) => n + lista(p.hechos).length, 0)} hechos con fuente</p>` : '<p class="lema-c">Otra manera de informarte. Tu manera de informarte.</p>'}</div>
     <h1 class="sr" id="t-caja">Empieza por lo que sea</h1>
     <form class="traer" id="traer" novalidate>
       <label class="sr" for="caja-t">Pega, comparte o escribe lo que sea</label>
       <textarea id="caja-t" rows="2" placeholder="Pega o escribe lo que sea: un enlace, un mensaje, una cita, un partido, una duda…"></textarea>
       <p class="puerta" id="puerta" aria-live="polite"></p>
       <div class="pie">
-        <p class="admite">Admite <b>enlaces</b>, mensajes reenviados, capturas, citas, preguntas, temas de examen y planes. También puedes soltarlo aquí.</p>
+        <p class="admite">Vale un enlace, un mensaje reenviado, una captura, una cita, una pregunta, un tema de examen o un plan. También puedes soltarlo aquí.</p>
         <label class="acc suave subir">Subir captura<input type="file" accept="image/*" id="caja-img"></label>
         <button class="btn" type="submit">Tirar del hilo${S('flecha')}</button>
       </div>
     </form>`;
   if (ps.length) h += diarioHTML() + proyectosHTML();
   h += `<section class="grabadas" aria-labelledby="t-grab">
-      <div class="sec-cab"><h2 class="h-sec" id="t-grab">Para probar sin gastar<small>ya separados</small></h2></div>
-      <p class="kick">Comienzos que el motor ya separó con la IA de verdad (3 de diciembre de 2026). Se abren al momento y no gastan nada. Lo demás de la app funciona igual con lo que tú traigas.</p>
-      <ol>${GRABADAS.map((g, i) => `<li><button type="button" data-grabada="${i}"><span class="t">${duro(g.t)}</span><span class="k">${esc(g.k)}</span></button></li>`).join('')}</ol>
+      <div class="sec-cab"><h2 class="h-sec" id="t-grab">Para empezar sin gastar</h2></div>
+      ${linea('Siete cosas que ya pasaron por el corrector el 3 de diciembre. Ábrelas: no gastan ninguna pregunta.')}
+      <ol>${GRABADAS.map((g, i) => `<li${i ? '' : ' class="mini"'}><button type="button" data-grabada="${i}"><span class="t">${grisEmoji(duro(g.t))}</span><span class="k">${esc(g.k)}</span></button></li>`).join('')}</ol>
     </section>`;
-  if (!ps.some(p => p.ejemploDe === 'ejemplo-euribor' || p.id === 'ejemplo-euribor')) h += `<div class="ejemplo-inv"><p>O abre un proyecto ya montado: <b>El euríbor y tu hipoteca</b>, con cuatro cosas que llegaron por cuatro sitios, once hechos con sus fuentes y una nota tuya.</p><button class="acc" type="button" data-accion="ejemplo">Abre el ejemplo${S('flecha')}</button></div>`;
+  if (!ps.some(p => p.ejemploDe === 'ejemplo-euribor' || p.id === 'ejemplo-euribor')) h += `<div class="ejemplo-inv"><p>O abre un proyecto ya montado: <b>${esc(EJEMPLO_T)}</b>, con cuatro cosas que llegaron por cuatro sitios, once hechos con sus fuentes y una nota tuya.</p><button class="acc" type="button" data-accion="ejemplo">Abre el ejemplo${S('flecha')}</button></div>`;
   h += '</section>';
   $('#app').innerHTML = h;
   pintaPuerta();
+  pintaMini();
   // «desde tu última visita»: se apunta ahora, para la próxima
   const ahora = new Date().toISOString(); let cambia = false;
   est.proyectos.forEach(p => { if (!p.visto || Date.now() - Date.parse(p.visto) > 6e4) { p.visto = ahora; cambia = true; } });
   if (cambia) guarda();
 }
+/* el primer comienzo, en galerada en miniatura: el tachado y la cifra buena encima, con las marcas de su separación real */
+function pintaMini() {
+  const t = $('[data-grabada="0"] .t'); if (!t || !C.ejemplo) return;
+  C.ejemplo().then(T => {
+    if (!T || !t.isConnected) return;
+    const e = lista(T.entradas).find(x => String(x.original || '').trim() === GRABADAS[0].t); if (!e) return;
+    t.innerHTML = galerada(e, T, { llamadas: false, pref: 'mini' }).html; t.classList.add('mini-g');
+    colocaGlosa(t.parentNode);
+  }).catch(() => { /* se queda el texto llano */ });
+}
+const EJEMPLO_T = 'El euríbor, de punta a punta';
 function diarioHTML() {
   const ps = est.proyectos, hoy = hoyISO();
   let d; try { d = C.diario(ps, hoy); } catch (e) { d = { cambios: [], fechas: [], aMedias: [], repaso: [], entre: [], cerrar: [] }; }
   const pro = id => P(id) || {}, he = (pid, hid) => H(P(pid), hid) || {};
   const li = (p, txt, extra) => `<li><p>${txt}</p><a class="acc suave" href="#/p/${esc(p.id)}">${esc(p.titulo)}</a>${extra ? `<p class="kick">${extra}</p>` : ''}</li>`;
   const grupos = [];
-  grupos.push(['Lo nuevo de lo tuyo', 'desde tu última visita', lista(d.cambios).length ? lista(d.cambios).map(c => li(pro(c.proyecto), `«${duro(corto(he(c.proyecto, c.hecho)))}» ${c.que === 'superado' ? 'ha quedado superado por un dato más nuevo' : c.que === 'cumplido' ? 'ya ha llegado' : 'está ahora en disputa'}`)).join('') : '<li><p class="nada">Nada ha cambiado en lo tuyo desde tu última visita. No te lo rellenamos con noticias.</p></li>']);
+  // «desde la última vez»: lo que ha cambiado; si no hay nada, una línea, y el primer día ni eso
+  const viejo = ps.some(p => (p.creado || hoy).slice(0, 10) < hoy);
+  if (lista(d.cambios).length) grupos.push(['Desde la última vez', lista(d.cambios).map(c => li(pro(c.proyecto), `«${duro(corto(he(c.proyecto, c.hecho)))}» ${c.que === 'superado' ? 'ha quedado superado por un dato más nuevo' : c.que === 'cumplido' ? 'ya ha llegado' : 'está ahora en disputa'}`)).join('')]);
+  else if (viejo) grupos.push(['Desde la última vez', '<li><p class="nada">Nada nuevo en lo tuyo. Aquí no se rellena con noticias.</p></li>']);
   const fechas = (C.proximas ? C.proximas(ps, hoy, 120) : lista(d.fechas)).slice(0, 5);
-  if (fechas.length) grupos.push(['Fechas que esperan', 'lo que tiene día', fechas.map(f => li(pro(f.proyecto), `<b class="nw">${esc(fFecha(f.vence))}</b> · ${duro(corto(he(f.proyecto, f.hecho)))}`, 'ese día se mira solo ese hecho')).join('')]);
+  if (fechas.length) grupos.push(['Lo que tiene fecha', fechas.map(f => li(pro(f.proyecto), `<b class="nw">${esc(fFecha(f.vence))}</b> · ${duro(corto(he(f.proyecto, f.hecho)))}`)).join('')]);
   const medias = lista(d.aMedias).slice(0, 4);
-  if (medias.length) grupos.push(['Lo que dejaste a medias', 'huecos, sueltos y obras', medias.map(m => { const p = pro(m.proyecto), n = lista(m.ids).length; const t = m.que === 'obra' ? 'Una obra empezada, sin terminar' : m.que === 'suelto' ? `${n === 1 ? 'Un hecho suelto' : n + ' hechos sueltos'}, sin relacionar` : `${n === 1 ? 'Un hueco' : n + ' huecos'} por llenar`; return li(p, t); }).join('')]);
-  if (lista(d.repaso).length) grupos.push(['Toca repasar', 'repaso espaciado, sin IA', lista(d.repaso).map(r => { const p = pro(r.proyecto); return `<li><p>${lista(r.hechos).length} hechos de «${esc(p.titulo)}»</p><a class="acc suave" href="#/p/${esc(p.id)}/repaso">Repasar</a></li>`; }).join('')]);
-  if (lista(d.entre).length) grupos.push(['Entre tus proyectos', 'el mismo hecho, en dos sitios', lista(d.entre).slice(0, 3).map(x => `<li><p>«${duro(x.corto)}» está en ${x.en.map(e => `«${esc(pro(e.proyecto).titulo)}»`).join(' y ')}</p></li>`).join('')]);
-  return `<section class="diario" aria-labelledby="t-diario"><div class="sec-cab"><h2 class="h-sec" id="t-diario">Tu diario<small>solo lo tuyo</small></h2></div>
-    ${grupos.map(g => `<div class="grupo"><h3>${g[0]}<small>${g[1]}</small></h3><ul>${g[2]}</ul></div>`).join('')}</section>`;
+  if (medias.length) grupos.push(['Lo que dejaste a medias', medias.map(m => { const p = pro(m.proyecto), n = lista(m.ids).length; const t = m.que === 'obra' ? 'Una obra sin terminar' : m.que === 'suelto' ? `${n === 1 ? 'Un hecho que aún no has relacionado' : n + ' hechos que aún no has relacionado'}` : `${n === 1 ? 'Una pregunta sin contestar' : n + ' preguntas sin contestar'}`; return li(p, t); }).join('')]);
+  if (lista(d.repaso).length) grupos.push(['Toca repasar', lista(d.repaso).map(r => { const p = pro(r.proyecto); return `<li><p>${lista(r.hechos).length} hechos de «${esc(p.titulo)}»</p><a class="acc suave" href="#/p/${esc(p.id)}/repaso">Repasar</a></li>`; }).join('')]);
+  if (lista(d.entre).length) grupos.push(['Entre tus proyectos', lista(d.entre).slice(0, 3).map(x => `<li><p>«${duro(x.corto)}» está en ${x.en.map(e => `«${esc(pro(e.proyecto).titulo)}»`).join(' y ')}</p></li>`).join('')]);
+  if (!grupos.length) return '';
+  return `<section class="diario" aria-labelledby="t-diario"><div class="sec-cab"><h2 class="h-sec" id="t-diario">Tu diario</h2></div>
+    ${grupos.map(g => `<div class="grupo"><h3>${g[0]}</h3><ul>${g[1]}</ul></div>`).join('')}</section>`;
 }
 function proyectosHTML() {
   return `<section class="proyectos" aria-labelledby="t-pr"><div class="sec-cab"><h2 class="h-sec" id="t-pr">Tus proyectos<small>${est.proyectos.length}</small></h2></div>
@@ -447,7 +464,7 @@ async function tira(texto, o) {
   est.llega = Object.assign({ texto, destino: pr ? pr.id : '', comienzo: { texto }, puertaPedida: puerta }, r, { trabajando: false });
   guardaLlega();
   if (location.hash === '#/llega') render();
-  if (r.aviso) aviso(r.aviso + ' Mientras, te enseño lo que ya estaba separado.', { ms: 12000 });
+  if (r.aviso) aviso(r.aviso + ' Mientras, aquí tienes lo que ya estaba separado.', { ms: 8000 });
 }
 
 /* ======================================================================
@@ -466,24 +483,31 @@ function vistaLlega() {
   if (L.error || !p || !e) return pintaSinIA(L);
   const desg = L.puerta === 'desgranar';
   const pr = L.destino ? P(L.destino) : null;
-  const cuando = madrid(e.cuando || new Date().toISOString());
   const nota = desg ? null : C.nota(p, e.id);
   const g = desg ? null : galerada(e, p, { pref: 'g' });
   const ids = new Set(lista(p.hechos).filter(h => lista(h.vistas).some(v => v.entrada === e.id)).map(h => h.id));
   const grano = lista(p.hechos).filter(h => ids.has(h.id));
-  const voces = lista(p.voces).filter(v => v.entrada === e.id), paja = lista(p.paja).filter(x => x.entrada === e.id);
-  const also = grano.filter(h => h.also);
+  // «also» enseña lo que el mensaje no contaba: no se repite en el grano
+  const also = desg ? [] : grano.filter(h => h.also), granoV = desg ? grano : grano.filter(h => !h.also);
+  const voces = lista(p.voces).filter(v => v.entrada === e.id);
+  // la paja solo enseña lo que no está ya corregido en el grano ni dicho en «Lo dicho» (cada cosa, una vez)
+  const nrm = t => String(t || '').toLowerCase().replace(/[«»"'.,;:¡!¿?\s]+/g, ' ').trim();
+  const ya = new Set(voces.map(v => nrm(v.dice)));
+  grano.forEach(h => { const v = lista(h.vistas).find(x => x.entrada === e.id); if (v && v.corrige) lista(e.afirmaciones).filter(a => lista(v.afirmaciones).includes(a.id)).forEach(a => ya.add(nrm(a.texto))); });
+  const paja = lista(p.paja).filter(x => x.entrada === e.id && !ya.has(nrm(x.texto)));
   const inf = L.informe || {};
   const unidos = lista(inf.unidos);
+  const ops = lista(L.opciones);
+  // una sola línea de datos: de dónde, cuándo se separó y si ha gastado
+  const sep = L.origen === 'grabada' ? (String(L.de || '').match(/\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic) \d{4}/) || [])[0] : '';
+  const gasto = L.origen === 'grabada' || (L.coste && L.coste.cache) || !(L.coste && L.coste.usd) ? 'no ha gastado' : 'ha gastado 1 pregunta';
   let h = `<section class="llega ret" aria-labelledby="t-llega">
-    <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ${esc(e.de || 'escrito por ti')} · ${esc(cuando.dia)} ${esc(cuando.anio || '')}</p>
-      <p class="kick">${desg ? 'desgranado' : 'separado con ERA'} · ${L.origen === 'grabada' ? 'respuesta grabada, no ha gastado' : L.coste && L.coste.usd ? `${String(L.coste.usd).replace('.', ',')} USD` : 'no ha gastado'}</p></header>
+    <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ${esc(e.de || 'escrito por ti')} · ${desg ? 'desgranado' : sep ? 'separado el ' + esc(sep) : 'separado ahora'} · ${gasto}</p></header>
     <h1 class="sr" id="t-llega">${desg ? 'El desgranado' : 'La galerada'}</h1>`;
   if (!desg) {
-    h += `${nota && nota.texto ? `<p class="nota-corr"><span class="kick">La nota del corrector · sale del estado de los hechos</span>${duro(nota.texto)}</p>` : ''}
-      ${e.de_que_va ? `<p class="dek sep-dek">${duro(e.de_que_va)}</p>` : ''}
-      <p class="galerada ${String(e.original || '').length > 260 ? 'largo' : ''} trazar" id="galerada">${g.html}</p>
-      <ol class="glosa" aria-label="Las notas del corrector">${g.notas.map(x => notaHTML(x, p, 'g')).join('')}</ol>
+    h += `<p class="galerada ${String(e.original || '').length > 260 ? 'largo' : ''} trazar" id="galerada">${g.html}</p>
+      <div class="margen">${nota && nota.texto ? `<p class="nota-corr"><span class="kick">La nota del corrector</span>${duro(nota.texto)}</p>` : ''}
+      <ol class="glosa" aria-label="Las notas del corrector">${g.notas.map(x => notaHTML(x, p, 'g')).join('')}</ol></div>
       ${leyendaHTML()}`;
   } else {
     const premisa = e.premisa;
@@ -491,18 +515,17 @@ function vistaLlega() {
       ${premisa ? `<p class="premisa">Tu pregunta da por hecho «${duro(premisa.texto)}». ${etVer(premisa.veredicto)} ${duro(premisa.porque || '')}</p>` : ''}
       ${e.de_que_va ? `<p class="dek sep-dek">${duro(e.de_que_va)}</p>` : ''}`;
   }
+  const dicho = voces.length ? `<div><h2 class="h-sec">Lo dicho<small>${voces.length}</small></h2><ul class="lista-voz">${voces.map(v => `<li><q>${duro(v.dice)}</q><p class="quien">${esc(v.quien || 'sin firma')}</p></li>`).join('')}</ul></div>` : '';
+  const pajaH = paja.length ? `<div><h2 class="h-sec">La paja<small>${paja.length}</small></h2><ul class="lista-paja">${paja.map(x => `<li><p class="t"><span class="m m-${CL[x.veredicto] || 'sin'}">${x.veredicto === 'dicho' ? esquinas(x.texto) : duro(x.texto)}</span></p><p class="v" style="margin-top:8px">${muestra(x.veredicto)}${esc(x.veredicto)}</p><p class="por">${duro(x.por)}</p></li>`).join('')}</ul></div>` : '';
   h += `<section class="queda" aria-labelledby="t-grano">
-      <div class="sec-cab"><h2 class="h-sec" id="t-grano">${desg ? 'Lo que ya se sabe' : 'El grano'}<small>${grano.length} ${grano.length === 1 ? 'hecho' : 'hechos'} con fuente</small></h2><p class="kick">${pr ? `se junta con lo que ya tenías en «${esc(pr.titulo)}»` : 'cada hecho, una sola vez, aunque te llegue de diez sitios'}</p></div>
-      ${grano.map(x => granoHTML(p, x, e, unidos)).join('') || '<p class="vacio">Nada que se sostenga con fuente. Lo que queda está abajo, con su porqué.</p>'}
-      ${voces.length || paja.length ? `<div class="dos">
-        <div><h2 class="h-sec">Lo dicho<small>${voces.length} · con nombre, no como hecho</small></h2><ul class="lista-voz">${voces.map(v => `<li><q>${duro(v.dice)}</q><p class="quien">${esc(v.quien || 'sin firma')}</p></li>`).join('') || '<li><p class="vacio">Nadie opina en lo que te llegó.</p></li>'}</ul></div>
-        <div><h2 class="h-sec">La paja<small>${paja.length} · y por qué</small></h2><ul class="lista-paja">${paja.map(x => `<li><p class="t"><span class="m m-${CL[x.veredicto] || 'sin'}">${x.veredicto === 'dicho' ? esquinas(x.texto) : duro(x.texto)}</span></p><p class="v" style="margin-top:8px">${muestra(x.veredicto)}${esc(x.veredicto)}</p><p class="por">${duro(x.por)}</p></li>`).join('') || '<li><p class="vacio">No hay paja.</p></li>'}</ul></div>
-      </div>` : ''}
-      ${also.map(x => `<div class="also-fila"><p class="k also-et"><em>also</em>lo que el mensaje no contaba</p><p class="e">${duro(x.enunciado)}</p></div>`).join('')}
+      <div class="sec-cab"><h2 class="h-sec" id="t-grano">${desg ? 'Lo que ya se sabe' : 'El grano'}<small>${granoV.length} ${granoV.length === 1 ? 'hecho' : 'hechos'} con fuente</small></h2>${pr ? linea(`Se junta con lo que ya tenías en «${esc(pr.titulo)}».`) : ''}</div>
+      ${granoV.map(x => granoHTML(p, x, e, unidos)).join('') || '<p class="vacio">Nada que se sostenga con fuente. Lo que queda está abajo, con su porqué.</p>'}
+      ${dicho || pajaH ? `<div class="dos${dicho && pajaH ? '' : ' uno'}">${dicho}${pajaH}</div>` : ''}
+      ${also.length ? `<div class="also-b"><div class="sec-cab"><h2 class="h-sec also-h"><em>also</em>Lo que el mensaje no contaba</h2></div>${also.map(x => granoHTML(p, x, e, unidos)).join('')}</div>` : ''}
     </section>`;
-  const ops = lista(L.opciones);
+  const conCartel = !desg && lista(e.afirmaciones).some(a => a.veredicto === 'no es así') && !ops.some(o => o.accion && o.accion.op === 'compartir');
   h += `<section class="tirar" aria-labelledby="t-tirar">
-      <header><h2 class="h-gran" id="t-tirar">Por dónde tirar</h2><p class="kick">caminos que salen de <b>esto</b> · cada uno dice si gasta</p></header>
+      <header><h2 class="h-gran" id="t-tirar">Por dónde tirar</h2>${invLinea(ops)}</header>
       ${opcionesHTML(ops)}
       <div class="llevar">${pr ? `<button class="btn" type="button" id="llevar">Guárdalo en «${esc(pr.titulo)}»${S('flecha')}</button>
         <p class="destino">${unidos.length ? `Se junta con ${unidos.length === 1 ? 'un hecho' : unidos.length + ' hechos'} que ya tenías; no se repite nada.` : 'Entra como cosa nueva del proyecto.'}</p>` : `
@@ -510,11 +533,10 @@ function vistaLlega() {
         <div class="destino"><label for="destino-n">Con este nombre</label><input id="destino-n" type="text" value="${esc(p.titulo || '')}" autocomplete="off">
         ${est.proyectos.length ? `<p style="margin-top:14px">o a uno tuyo, y se junta con lo que ya tiene:</p><ul>${est.proyectos.map(x => `<li><button type="button" data-destino="${esc(x.id)}" aria-pressed="false">${esc(x.titulo)}</button></li>`).join('')}</ul>` : ''}</div>`}
         <ul class="gestos">
-          ${!desg && lista(e.afirmaciones).some(a => a.veredicto === 'no es así') ? `<li><button class="acc" type="button" data-accion="cartel">Manda la corrección${S('flecha')}</button><span class="kick">la imagen para contestar en el grupo · corrige el mensaje, no a quien lo mandó · no gasta</span></li>` : ''}
-          <li><button class="acc suave" type="button" data-accion="otra">Pega otra cosa</button><span class="kick">esto se queda aquí hasta que lo lleves</span></li>
+          ${conCartel ? `<li><button class="acc" type="button" data-accion="cartel">Manda la corrección${S('flecha')}</button>${linea('La imagen para contestar en el grupo. Corrige el mensaje, no a quien lo mandó.')}</li>` : ''}
+          <li><button class="acc suave" type="button" data-accion="otra">Pega otra cosa</button>${linea('Esto se queda aquí hasta que lo lleves.')}</li>
         </ul></div>
     </section>
-    <p class="origen-grab">${L.origen === 'grabada' ? `<b>Respuesta grabada</b> · ${esc(L.de || '')}. Sin IA en esta sesión: se ha usado lo que el motor ya separó, tal cual.` : '<b>Motor</b> · separado ahora con la IA.'}${L.puertaPedida ? ' · la puerta la elegiste tú' : ''}</p>
   </section>`;
   $('#app').innerHTML = h;
   requestAnimationFrame(() => { colocaGlosa(); const ga = $('#galerada'); if (ga) setTimeout(() => ga.classList.add('listo'), quieto() ? 0 : 60); });
@@ -531,15 +553,18 @@ function granoHTML(p, h, e, unidos) {
     <div class="lado">${lista(h.fuentes).slice(0, 3).map(fuenteA).join('')}<button class="acc suave" type="button" data-ficha="${esc(h.id)}">La ficha</button></div></div>`;
 }
 function pintaSinIA(L) {
-  const sinIA = L.error === 'sin IA';
+  const sinIA = L.error === 'sin IA', cupo = L.tipoError === 'cupo', desg = L.puerta === 'desgranar';
+  const TIT = { ocupado: 'Tienes otra cosa en marcha', cola: 'Ahora mismo hay cola', ocupada: 'La IA está saturada', espera: 'Ha tardado demasiado', red: 'Sin conexión' };
+  const tit = sinIA ? 'Para esto hace falta la invitación' : cupo ? 'Hoy ya has preguntado lo tuyo' : (TIT[L.tipoError] || 'No ha salido');
+  const txt = sinIA ? 'Lo pegado no se pierde.' : cupo ? `Mañana vuelves a tener ${tusOps()}. Mientras, relaciona lo que tienes: eso no gasta.` : duro(L.error);
   $('#app').innerHTML = `<section class="llega ret" aria-labelledby="t-sin">
-    <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ahora</p><p class="kick">${L.puerta === 'desgranar' ? 'para desgranar' : 'para separar'}</p></header>
-    <p class="${L.puerta === 'desgranar' ? 'semilla' : 'galerada largo'}">${duro(L.texto)}</p>
-    <div class="sin-ia"><h1 class="h-sec" id="t-sin">${sinIA ? 'Esto hay que mirarlo con la IA, y aquí no hay' : ({ cupo: 'Hoy ya no te quedan operaciones', ocupado: 'Tienes otra cosa en marcha', cola: 'Ahora mismo hay cola', ocupada: 'La IA está saturada', espera: 'Ha tardado demasiado', red: 'Sin conexión' }[L.tipoError] || 'No ha salido')}</h1>
-      <p style="margin-top:12px">${sinIA ? `Para ${L.puerta === 'desgranar' ? 'desgranarlo' : 'comprobar cada afirmación'} hace falta una búsqueda en fuentes fiables, y esta sesión no tiene invitación. No se ha gastado nada.` : duro(L.error)}</p>
-      <p class="kick">${sinIA ? 'Lo que sí puedes hacer ya: guardarlo como nota tuya en un proyecto (sin IA; no se comprueba y va en verde), probar con algo que ya está separado o poner tu invitación.' : 'No se ha perdido nada: lo que pegaste sigue aquí. Puedes guardarlo como nota tuya (sin IA, en verde) y comprobarlo más tarde.'}</p>
-      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Probar con uno ya separado</a></p>
-      <p class="puerta">¿Era otra cosa? <button class="acc" type="button" data-cambia-puerta="${L.puerta === 'desgranar' ? 'separar' : 'desgranar'}">${L.puerta === 'desgranar' ? 'compruébalo' : 'desgránalo'}</button></p></div>
+    <header class="sep-cab"><p class="kick"><b>Lo que te llegó</b> · ahora</p></header>
+    <p class="${desg ? 'semilla' : 'galerada largo'}">${duro(L.texto)}</p>
+    <div class="sin-ia"><h1 class="h-sec" id="t-sin">${tit}</h1>
+      <p style="margin-top:12px">${txt}</p>
+      ${sinIA ? '' : linea(cupo ? 'Guárdalo como nota y compruébalo mañana.' : 'Lo pegado sigue aquí. Puedes guardarlo como nota y comprobarlo más tarde.')}
+      <p class="ed-mas"><button class="btn" type="button" data-accion="como-nota">Guárdalo como nota${S('flecha')}</button>${L.reintentar ? '<button class="acc" type="button" data-accion="reintenta">Prueba otra vez</button>' : sinIA ? '<button class="acc" type="button" data-accion="invitacion">Poner la invitación</button>' : ''}<a class="acc suave" href="#/">Abrir uno ya separado</a></p>
+      <p class="puerta-c">${desg ? '¿Querías comprobarlo y no desgranarlo?' : '¿Querías desgranarlo y no comprobarlo?'} <button class="acc" type="button" data-cambia-puerta="${desg ? 'separar' : 'desgranar'}">Cambiar</button></p></div>
   </section>`;
 }
 async function llevar() {
@@ -572,7 +597,7 @@ function guardaComoNota() {
   p.hilos = lista(p.hilos); if (L.puerta === 'desgranar' && /\?\s*$/.test(L.texto)) p.hilos.push({ id: sigId(p.hilos, 'L'), pregunta: L.texto.replace(/^¿?/, '¿'), desde: '', estado: 'abierto', resultado: null });
   pon(sello(C.migra(p)));
   est.llega = null; guardaLlega();
-  aviso(`Guardado como nota tuya en «${p.titulo}». No se ha comprobado: va en verde.`, { tuyo: true });
+  aviso(`Guardado como nota en «${p.titulo}». Sin comprobar.`);
   ir('#/p/' + p.id);
 }
 
@@ -583,7 +608,7 @@ async function cartel(p, e) {
   const s = capa(`<p class="kick"><b>La corrección</b> · para devolverla al grupo</p><h2 id="capa-t">Me llegó esto</h2>
     <p class="lect">El mensaje tal cual, con las marcas y el dato bueno encima. Corrige el mensaje, no a quien lo mandó; no lleva nombres ni la conversación.</p>
     <canvas class="cartel-img" id="cartel" width="1080" height="1350" role="img" aria-label="La corrección: el mensaje con las marcas del corrector y el dato bueno"></canvas>
-    <div class="acciones"><a class="btn" id="cartel-baja" download="la-correccion.png" href="#">Bajar la imagen${S('flecha')}</a><button class="acc" type="button" data-cierra>Cerrar</button></div>`);
+    <div class="acciones"><a class="btn" id="cartel-baja" download="la-correccion.png" href="#">Bajar la imagen${S('flecha')}</a></div>`);
   try {
     if (doc.fonts) await Promise.all(["400 40px Gloock", "400 40px Newsreader", "italic 560 40px Newsreader", "400 20px 'Spline Sans Mono'"].map(f => doc.fonts.load(f).catch(() => null)));
   } catch (x) { /* dibuja con lo que haya */ }
@@ -613,14 +638,16 @@ function dibujaCartel(cv, p, e) {
   g.font = `400 ${tam}px Newsreader`;
   const palabras = []; const re = /\S+/g; let m;
   while ((m = re.exec(og))) palabras.push({ t: m[0], i: m.index, a: verDe(m.index) });
+  // una cita lleva una esquina al abrir y otra al cerrar, aunque ocupe varias líneas; dos citas seguidas, con aire entre ellas
+  palabras.forEach((w, k) => { const d = w.a && w.a.veredicto === 'dicho', pr = palabras[k - 1], sg = palabras[k + 1]; w.abre = d && (!pr || pr.a !== w.a); w.cierra = d && (!sg || sg.a !== w.a); });
   let y = 222 + lh, cx = M; const lineas = [[]];
-  palabras.forEach(w => { const ww = g.measureText(w.t + ' ').width; if (cx + g.measureText(w.t).width > W - M && cx > M) { lineas.push([]); cx = M; } lineas[lineas.length - 1].push(Object.assign(w, { x: cx, w: g.measureText(w.t).width, sp: ww })); cx += ww; });
+  palabras.forEach((w, k) => { const sg = palabras[k + 1], ww = g.measureText(w.t + ' ').width + (w.cierra || (sg && sg.abre) ? 18 : 0); if (cx + g.measureText(w.t).width > W - M && cx > M) { lineas.push([]); cx = M; } lineas[lineas.length - 1].push(Object.assign(w, { x: cx, w: g.measureText(w.t).width, sp: ww })); cx += ww; });
   const corregido = new Set();
   lineas.slice(0, 7).forEach(l => {
     l.forEach((w, k) => {
       const a = w.a, v = a && a.veredicto;
       g.fillStyle = v === 'sin fuente' ? GRIS : TINTA; g.font = `400 ${tam}px Newsreader`; g.fillText(w.t, w.x, y);
-      const sig = l[k + 1], ancho = w.w + (sig && sig.a === a ? w.sp - w.w : 0);
+      const sig = l[k + 1], ancho = sig && sig.a === a ? sig.x - w.x : w.w;
       g.fillStyle = v === 'sin fuente' ? GRIS : TINTA;
       if (v === 'es así') g.fillRect(w.x, y + 8, ancho, 3);
       if (v === 'a medias') { g.fillRect(w.x, y + 8, ancho / 2, 3); for (let z = w.x + ancho / 2; z < w.x + ancho; z += 9) g.fillRect(z, y + 8, 3, 3); }
@@ -630,8 +657,8 @@ function dibujaCartel(cv, p, e) {
         const h = a.hecho && H(p, a.hecho);
         if (h && h.cifra && /\d/.test(w.t) && !corregido.has(a.id)) { corregido.add(a.id); g.font = `400 ${Math.round(tam * 0.62)}px Gloock`; g.fillStyle = TINTA; const ct = cifraTxt(h.cifra).replace(/ al mes$/, ''); g.fillText(ct, w.x + w.w / 2 - g.measureText(ct).width / 2, y - tam * 0.95); }
       }
-      if (v === 'dicho' && (!l[k - 1] || l[k - 1].a !== a)) { g.fillRect(w.x - 10, y - tam * 0.75, 3, 14); g.fillRect(w.x - 10, y - tam * 0.75, 12, 3); }
-      if (v === 'dicho' && (!sig || sig.a !== a)) { g.fillRect(w.x + w.w + 7, y - tam * 0.75, 3, 14); g.fillRect(w.x + w.w - 2, y - tam * 0.75, 12, 3); }
+      if (w.abre) { g.fillRect(w.x - 10, y - tam * 0.75, 3, 14); g.fillRect(w.x - 10, y - tam * 0.75, 12, 3); }
+      if (w.cierra) { g.fillRect(w.x + w.w + 7, y - tam * 0.75, 3, 14); g.fillRect(w.x + w.w - 2, y - tam * 0.75, 12, 3); }
     });
     y += lh;
   });
@@ -645,7 +672,7 @@ function dibujaCartel(cv, p, e) {
     if (ct) g.fillText(ct, M, y + 86);
     const xx = ct ? M + Math.min(g.measureText(ct).width + 36, 520) : M;
     g.font = '400 30px Newsreader'; envuelve(g, corto(h), xx, y + 46, W - M - xx, 36, 2);
-    g.font = '600 22px "Spline Sans Mono"'; g.fillStyle = h.estado === 'fuentes menores' ? GRIS : TINTA; envuelve(g, `${h.estado} · ${cuentaTxt(h.fuentes)}`, xx, y + 128, W - M - xx, 30, 2);
+    g.font = '600 22px "Spline Sans Mono"'; g.fillStyle = h.estado === 'fuentes menores' ? GRIS : TINTA; envuelve(g, `${estTxt(h)} · ${cuentaTxt(h.fuentes)}`, xx, y + 128, W - M - xx, 30, 2, ' · ');
     y += 170;
   });
   // las fuentes y la firma
@@ -653,11 +680,13 @@ function dibujaCartel(cv, p, e) {
   g.fillStyle = TINTA; g.fillRect(M, cv.height - 128, W - 2 * M, 2);
   g.font = '400 22px "Spline Sans Mono"'; g.fillStyle = GRIS; g.fillText(('fuentes: ' + (fs.join(' · ') || 'en el enlace')).slice(0, 70), M, cv.height - 88);
   g.fillStyle = TINTA; g.font = '400 30px Gloock'; g.fillText('andalso.news', M, cv.height - 44);
-  g.font = 'italic 400 26px Newsreader'; g.fillStyle = GRIS; const lema = 'separado con ERA'; g.fillText(lema, W - M - g.measureText(lema).width, cv.height - 44);
+  g.font = 'italic 400 26px Newsreader'; g.fillStyle = GRIS; const lema = 'Corrige el mensaje, no a quien lo mandó.'; g.fillText(lema, W - M - g.measureText(lema).width, cv.height - 44);
 }
-function envuelve(g, t, x, y, ancho, lh, max) {
-  const ps = String(t).split(' '); let l = '', n = 0;
-  for (const w of ps) { const prueba = l ? l + ' ' + w : w; if (g.measureText(prueba).width > ancho && l) { g.fillText(l, x, y); y += lh; l = w; if (++n >= max - 1) { l = ps.slice(ps.indexOf(w)).join(' '); break; } } else l = prueba; }
+// parte por palabras o, con sep, por grupos («4 de referencia» no se parte nunca)
+function envuelve(g, t, x, y, ancho, lh, max, sep) {
+  sep = sep || ' ';
+  const ps = String(t).split(sep); let l = '', n = 0;
+  for (const w of ps) { const prueba = l ? l + sep + w : w; if (g.measureText(prueba).width > ancho && l) { g.fillText(l, x, y); y += lh; l = w; if (++n >= max - 1) { l = ps.slice(ps.indexOf(w)).join(sep); break; } } else l = prueba; }
   if (l) { while (g.measureText(l).width > ancho && l.length > 4) l = l.slice(0, -2); g.fillText(l + (n >= max - 1 && g.measureText(l).width >= ancho - 20 ? '…' : ''), x, y); }
 }
 
@@ -680,35 +709,36 @@ function vistaProyecto(p, seccion) {
         <p class="acciones"><button class="acc suave" type="button" data-accion="renombra">Renombrar</button><button class="acc suave" type="button" data-accion="borra-proyecto">Borrar</button></p></div>
       <h1 id="pr-tit">${esc(p.titulo)}</h1>
       <p class="dek">${esc(entradilla(p))}</p>
-      <p class="modo">${estudiar ? 'Lo usas para estudiar: lo dicho es contenido y los años cuentan como cifras' : 'Lo usas para informarte'} · <button type="button" data-accion="modo">${estudiar ? 'cambiar a para informarte' : 'cambiar a para estudiar'}</button></p>
+      <p class="modo">${estudiar ? 'Para estudiar' : 'Para informarte'} · <button type="button" data-accion="modo">${estudiar ? 'Pasar a informarte' : 'Pasar a estudiar'}</button></p>
     </header>
     <div class="pr-nav"><div class="ret"><nav aria-label="Dentro del proyecto">
       <a href="#/p/${esc(p.id)}" data-ir="dias">Diario</a><a href="#/p/${esc(p.id)}" data-ir="sabes">Lo que sabes</a><a href="#/p/${esc(p.id)}" data-ir="sala">Paneles</a><a href="#/p/${esc(p.id)}" data-ir="obras">${estudiar ? 'Tus apuntes' : 'Construir'}</a><a href="#/p/${esc(p.id)}/repaso">Repaso</a></nav>
       <form class="anade" id="anade"><label class="sr" for="anade-t">Añade algo a este proyecto</label><input id="anade-t" type="text" placeholder="Pega o escribe algo más para este proyecto…" autocomplete="off"><button type="submit">Añadir</button></form></div></div>
     <div class="pr-cuerpo">
-    <div class="ret"><div class="nuevo"><div class="caja-n ${nuevos.length || cambios.length ? '' : 'nada'}"><h2>Desde tu última visita</h2>
-      ${nuevos.length || cambios.length ? `<ul>${cambios.map(x => `<li>«${duro(corto(x))}» <span class="kick">${esc(x.estado)}</span></li>`).join('')}${nuevos.slice(0, 4).map(x => `<li>Nuevo: ${duro(corto(x))} <span class="kick">${esc(x.estado)}</span></li>`).join('')}</ul>` : '<p>Nada ha cambiado. Cuando un hecho tuyo quede superado o llegue una fecha, sale aquí primero.</p>'}</div></div></div>`;
+    ${nuevos.length || cambios.length ? `<div class="ret"><div class="nuevo"><h2 class="h-sec">Desde la última vez</h2><ul>${cambios.map(x => `<li>«${duro(corto(x))}» <span class="kick">${esc(estTxt(x))}</span></li>`).join('')}${nuevos.slice(0, 4).map(x => `<li>Nuevo: ${duro(corto(x))} <span class="kick">${esc(estTxt(x))}</span></li>`).join('')}</ul></div></div>`
+      : (p.creado || hoyISO()).slice(0, 10) < hoyISO() ? `<div class="ret"><p class="nuevo nada-n">Nada nuevo desde la última vez.</p></div>` : ''}`;
   if (pr) h += `<section class="portada-p ret" aria-label="La cifra del proyecto">${cifraHTML(pr.cifra, 'cartel' + (futuro(pr) ? ' fut' : ''), '')}
-      <div class="que"><p class="kick">${veces > 1 ? `te ha llegado ${veces} veces · es un solo hecho` : 'el hecho que manda'}</p><p class="e">${duro(pr.enunciado)}</p>${estadoHTML(pr)}
+      <div class="que">${veces > 1 ? `<p class="kick">te ha llegado ${veces} veces · es un solo hecho</p>` : ''}<p class="e">${duro(pr.enunciado)}</p>${estadoHTML(pr)}
       ${aPr ? `<p class="antes">Te llegó como <span class="m m-${CL[aPr.a.veredicto] || 'sin'}">${duro(aPr.a.texto)}</span></p>` : ''}
       <p style="margin-top:12px"><button class="acc suave" type="button" data-ficha="${esc(pr.id)}">La ficha del hecho</button></p></div></section>`;
-  if (ops.length) h += `<div class="ret"><section class="tirar" aria-labelledby="t-seguir" style="margin-top:var(--e8)"><header><h2 class="h-sec" id="t-seguir">Por dónde seguir</h2><p class="kick">calculado con lo que ya tiene el proyecto · lo que gasta lo dice</p></header>${opcionesHTML(ops)}</section></div>`;
+  if (ops.length) h += `<div class="ret"><section class="tirar" aria-labelledby="t-seguir" style="margin-top:var(--e8)"><header><h2 class="h-sec" id="t-seguir">Por dónde seguir</h2>${invLinea(ops)}</header>${opcionesHTML(ops)}</section></div>`;
   h += diasHTML(p);
-  h += `<section class="sabes ret" id="sabes" aria-labelledby="t-sabes"><div class="sec-cab"><h2 class="h-sec" id="t-sabes">Lo que sabes<small>${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'} · de más a menos firme</small></h2><p class="kick">un hecho, una sola vez · toca uno para ver su ficha</p></div>
+  h += `<section class="sabes ret" id="sabes" aria-labelledby="t-sabes"><div class="sec-cab"><h2 class="h-sec" id="t-sabes">Lo que sabes<small>${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'}</small></h2></div>
       ${hs.slice().sort((a, b) => (FIRME[a.estado] || 0) - (FIRME[b.estado] || 0) || lista(b.vistas).length - lista(a.vistas).length).map(x => hechoHTML(p, x)).join('') || '<p class="vacio">Todavía no hay hechos. Pega algo arriba o investiga una pregunta.</p>'}</section>`;
-  if (lista(p.voces).length) h += `<section class="voces-t ret" aria-labelledby="t-voces"><div class="sec-cab"><h2 class="h-sec" id="t-voces">Lo dicho<small>quién dice qué · ${lista(p.voces).length}</small></h2><p class="kick">${estudiar ? 'en estudio, lo dicho es contenido' : 'opiniones y valoraciones: con nombre, nunca como hecho'}</p></div>
+  if (lista(p.voces).length) h += `<section class="voces-t ret" aria-labelledby="t-voces"><div class="sec-cab"><h2 class="h-sec" id="t-voces">Lo dicho<small>${lista(p.voces).length}</small></h2></div>
       ${lista(p.voces).map(v => `<div class="voz-fila"><p class="quien">${esc(v.quien || 'sin firma')}<span>${esc(origenTxt(p, v))}</span></p><q>${duro(v.dice)}</q></div>`).join('')}</section>`;
-  if (lista(p.paja).length) h += `<section class="paja-t ret" aria-labelledby="t-paja"><div class="sec-cab"><h2 class="h-sec" id="t-paja">La paja<small>${lista(p.paja).length} · no se tira: se ve y se sabe por qué</small></h2></div>
-      ${lista(p.paja).map(x => `<div class="paja-fila"><p class="t"><span class="m m-${CL[x.veredicto] || 'sin'}">${x.veredicto === 'dicho' ? esquinas(x.texto) : duro(x.texto)}</span></p><div class="por">${etVer(x.veredicto)}<p>${duro(x.por)}</p></div></div>`).join('')}</section>`;
-  if (lista(p.hilos).length) h += `<section class="hilos-t ret" aria-labelledby="t-hilos"><div class="sec-cab"><h2 class="h-sec" id="t-hilos">Tirar del hilo<small>${lista(p.hilos).filter(l => l.estado === 'abierto').length} preguntas abiertas</small></h2><p class="kick">cada una sale de algo que te llegó · investigar gasta 1 y se pregunta antes</p></div>
+  const dichos = new Set(lista(p.voces).map(v => String(v.dice || '').trim()));
+  const pajaP = lista(p.paja).filter(x => !(x.veredicto === 'dicho' && dichos.has(String(x.texto || '').trim())));
+  if (pajaP.length) h += `<section class="paja-t ret" aria-labelledby="t-paja"><div class="sec-cab"><h2 class="h-sec" id="t-paja">La paja<small>${pajaP.length}</small></h2></div>
+      ${pajaP.map(x => `<div class="paja-fila"><p class="t"><span class="m m-${CL[x.veredicto] || 'sin'}">${x.veredicto === 'dicho' ? esquinas(x.texto) : duro(x.texto)}</span></p><div class="por">${etVer(x.veredicto)}<p>${duro(x.por)}</p></div></div>`).join('')}</section>`;
+  if (lista(p.hilos).length) h += `<section class="hilos-t ret" aria-labelledby="t-hilos"><div class="sec-cab"><h2 class="h-sec" id="t-hilos">Tirar del hilo<small>${lista(p.hilos).filter(l => l.estado === 'abierto').length} preguntas abiertas</small></h2></div>
       <ol>${lista(p.hilos).map(l => `<li class="${l.estado !== 'abierto' ? 'hecho-ya' : ''}"><span><span class="preg">${duro(l.pregunta)}</span><span class="kick">${esc(origenTxt(p, l))}${l.estado !== 'abierto' ? ' · ' + esc(l.estado) : ''}</span></span>${l.estado === 'abierto' ? `<button class="acc" type="button" data-hilo="${esc(l.id)}">Investigar</button>` : ''}</li>`).join('')}</ol></section>`;
   // la sala: los paneles, en un pliego oscuro dentro de la página
-  const tuyas = lista(p.relaciones).filter(r => r.sostiene === 'tuya').length;
   const ej = p.ejemploDe === 'ejemplo-euribor' || p.id === 'ejemplo-euribor';
   h += `<section class="sala" id="sala" aria-labelledby="t-sala"><div class="sala-cab"><div class="ret"><p class="t" id="t-sala"><b>Paneles</b> · ${esc(p.titulo)}</p>
       <nav aria-label="Paneles">${[['tiempo', 'Tiempo'], ['red', 'Conexiones'], ['causa', 'Causa y efecto'], ['mapa', 'Mapa']].map(([k, n]) => `<a href="#/p/${esc(p.id)}" data-vista="${k}" class="${est.vista === k ? 'on' : ''}" aria-current="${est.vista === k ? 'true' : 'false'}">${n}</a>`).join('')}</nav></div></div>
       <div id="vista"></div>
-      <div class="sala-pie ret"><p>${vs.length} hechos vivos · ${lista(p.relaciones).length} relaciones${ej ? ' · <b>las relaciones del ejemplo son de ejemplo</b>' : ''} · <span class="tuya">${tuyas} ${tuyas === 1 ? 'tuya' : 'tuyas'}, en verde</span> · arrastra de un hecho a otro (o pulsa R sobre uno e Intro sobre otro) para relacionarlos tú.</p>${vs.length > 2 ? `<p class="pide"><button class="acc" type="button" data-accion="propone">Que la IA proponga relaciones</button><span class="gasta">gasta 1 · se pregunta antes</span></p>` : ''}</div></section>`;
+      <div class="sala-pie ret"><p class="cuenta">${cuentaSala(p)}${ej ? ' · las del ejemplo son de muestra' : ''}</p>${primeraVez('sala') ? linea('Arrastra de un hecho a otro para relacionarlos (con el teclado: R sobre uno e Intro sobre otro).') : ''}${vs.length > 2 ? `<p class="pide"><button class="acc" type="button" data-accion="propone">Proponer relaciones</button><span class="gasta">gasta 1</span></p>` : ''}</div></section>`;
   h += obrasHTML(p);
   h += '</div>';
   $('#app').innerHTML = h;
@@ -716,12 +746,29 @@ function vistaProyecto(p, seccion) {
   if (seccion) setTimeout(() => { const el = doc.getElementById(seccion); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
 }
 const origenTxt = (p, x) => { const e = lista(p.entradas).find(z => z.id === (x.entrada || x.desde)); if (e) return `de ${e.de || 'lo que te llegó'}`; const h = H(p, x.desde); return h ? `de «${corto(h)}»` : ''; };
+/* la entradilla, en prosa y con los recuentos bien hechos: «con nombre» solo cuenta las voces que lo tienen */
+const NUM = ['ningún', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+const enLetra = (n, fem) => n === 1 ? (fem ? 'una' : 'un') : n < NUM.length ? NUM[n] : String(n);
+const TIPO_ART = { articulo: 'un enlace', titular: 'un titular', mensaje: 'un mensaje', captura: 'una captura', cita: 'una cita', comentario: 'un comentario', fichaje: 'un fichaje', pregunta: 'una pregunta', idea: 'una idea', obra: 'una obra', tema: 'un tema', duda: 'una duda', partido: 'un partido', plan: 'un plan' };
+const sinFirma = v => !v.quien || /an[oó]nim|sin firma|desconocid/i.test(v.quien);
 function entradilla(p) {
-  const hs = lista(p.hechos), conf = hs.filter(h => h.estado === 'confirmado').length, e = lista(p.entradas).length;
-  const partes = [`${hs.length} ${hs.length === 1 ? 'hecho' : 'hechos'}${conf ? `, ${conf} ${conf === 1 ? 'confirmado' : 'confirmados'}` : ''}`];
-  if (lista(p.voces).length) partes.push(`${lista(p.voces).length} ${lista(p.voces).length === 1 ? 'voz con nombre' : 'voces con nombre'}`);
-  if (lista(p.paja).length) partes.push(`${lista(p.paja).length} ${lista(p.paja).length === 1 ? 'trozo de paja' : 'trozos de paja'}`);
-  return `${partes.join(', ')}${e ? `, de ${e === 1 ? 'una cosa que te llegó' : e + ' cosas que te llegaron'}` : ''}. Todo con su fuente; lo tuyo, en verde.`;
+  const hs = lista(p.hechos), es = lista(p.entradas).slice().sort((a, b) => Date.parse(a.cuando || 0) - Date.parse(b.cuando || 0));
+  const fr = [];
+  if (es.length) {
+    const e = es[0], de = e.de && !/escrito por ti/.test(e.de) ? ` de ${e.de.replace(/^un grupo de WhatsApp$/, 'WhatsApp')}` : '';
+    fr.push(`Empezó con ${TIPO_ART[e.tipo] || 'algo que te llegó'}${de}${es.length > 1 ? `; luego ${es.length === 2 ? 'llegó una cosa más' : `llegaron ${enLetra(es.length - 1)} cosas más`}` : ''}.`);
+  }
+  const conf = hs.filter(h => h.estado === 'confirmado');
+  const fo = conf.length === 1 ? (lista(conf[0].fuentes).find(f => f.tipo === 'oficial') || {}).medio : '';
+  let q = `Quedan ${hs.length === 1 ? 'un hecho' : hs.length + ' hechos'}`;
+  if (conf.length) q += hs.length === 1 ? ', confirmado' : `, ${conf.length === 1 ? 'uno' : conf.length} ${conf.length === 1 ? 'confirmado' : 'confirmados'}`;
+  if (fo) q += ` (${String(fo).replace(/\s*\(.*?\)\s*/g, '')})`;
+  const vs = lista(p.voces), con = vs.filter(v => !sinFirma(v)).length, sin = vs.length - con;
+  const op = [];
+  if (con) op.push(`${enLetra(con, true)} ${con === 1 ? 'voz con nombre' : 'voces con nombre'}`);
+  if (sin) op.push(`${enLetra(sin, true)} ${sin === 1 ? 'opinión sin firma' : 'opiniones sin firma'}`);
+  fr.push(q + (op.length ? `, y ${op.join(' y ')}` : '') + '.');
+  return fr.join(' ');
 }
 function hechoHTML(p, h) {
   const rels = lista(p.relaciones).filter(r => r.de === h.id || r.a === h.id).slice(0, 3);
@@ -786,8 +833,19 @@ function pintaSala(p) {
   } catch (e) { cont.innerHTML = `<div class="ret"><p class="kick" style="color:var(--sala-gris);padding:30px 0">Este panel no se ha podido dibujar con lo que hay.</p></div>`; }
 }
 function actualizaPie(p) {
-  const t = $('.sala-pie .tuya'); if (!t) return;
-  const n = lista(p.relaciones).filter(r => r.sostiene === 'tuya').length; t.textContent = `${n} ${n === 1 ? 'tuya' : 'tuyas'}, en verde`;
+  const t = $('.sala-pie .cuenta'); if (!t) return;
+  const ej = p.ejemploDe === 'ejemplo-euribor' || p.id === 'ejemplo-euribor';
+  t.innerHTML = cuentaSala(p) + (ej ? ' · las del ejemplo son de muestra' : '');
+}
+/* «5 hechos · 1 relación tuya»: lo tuyo, en verde, sin decirlo */
+function cuentaSala(p) {
+  const n = vivos(p).length, r = lista(p.relaciones).length, t = lista(p.relaciones).filter(x => x.sostiene === 'tuya').length;
+  const rel = !r ? 'sin relaciones' : t === r ? `<span class="tuya">${t} ${t === 1 ? 'relación tuya' : 'relaciones tuyas'}</span>` : `${r} ${r === 1 ? 'relación' : 'relaciones'}${t ? ` · <span class="tuya">${t} ${t === 1 ? 'tuya' : 'tuyas'}</span>` : ''}`;
+  return `${n} ${n === 1 ? 'hecho' : 'hechos'} · ${rel}`;
+}
+/* las instrucciones de uso se dicen la primera vez y luego se quitan (en este navegador) */
+function primeraVez(k) {
+  try { const c = 'aa_dicho_' + k; if (localStorage.getItem(c)) return false; localStorage.setItem(c, '1'); return true; } catch (e) { return true; }
 }
 function obrasHTML(p) {
   const estudiar = p.modo === 'estudiar';

@@ -61,7 +61,10 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
     await abre('campo');
     ok(await p.$$eval('.al-s', l => l.length) === 11, `${nom} · campo: pinta los once puestos`);
     ok(await p.$eval('.al-s[data-s="S9"]', e => e.classList.contains('e-aviso') && /Como/.test(e.textContent)), `${nom} · campo: Nico Paz con su aviso («hoy, en el Como»)`);
-    ok(await p.$eval('.al-s[data-s="S2"]', e => e.classList.contains('e-sin-comprobar')) && await p.$eval('.al-s[data-s="S11"]', e => e.classList.contains('e-tuyo')), `${nom} · campo: Carvajal sin comprobar, en gris; «Un nueve que fichar», tuyo, en verde`);
+    ok(await p.$eval('.al-s[data-s="S2"]', e => e.classList.contains('e-vacio') && /2/.test(e.querySelector('.al-vac b').textContent)) && await p.$eval('.al-s[data-s="S11"]', e => e.classList.contains('e-tuyo')), `${nom} · campo: el lateral derecho, vacío y con su dorsal (sin nombres de los que no hay hechos); «Un nueve que fichar», tuyo, en verde`);
+    ok(await p.$$eval('.al-s.e-vacio .al-vac', l => l.length === 9 && l.every(e => getComputedStyle(e).borderTopStyle === 'none')), `${nom} · campo: los puestos vacíos llevan su dorsal, sin círculo punteado`);
+    ok(await p.$eval('.al-cab', e => /2 de 11 puestos/.test(e.textContent) && /comprobado el 5 dic 2026/.test(e.textContent) && !/Sin IA|guarda|en verde/.test(e.textContent)), `${nom} · campo: la cabecera da datos, sin explicarse a sí misma`);
+    ok(await p.$eval('.al-guarda', e => /el Madrid conserva una opción de recompra/.test(e.textContent) && !/Carvajal/.test(e.textContent)), `${nom} · campo: el aviso de Nico Paz dice lo del hecho, y Carvajal ya no está`);
     ok(await p.$$eval('.al-campo-f img, .al-campo-f [style*="background-image"]', l => l.length) === 0, `${nom} · campo: a línea, sin imágenes (ni fotos ni escudos)`);
     ok(await sinScroll(), `${nom} · campo: sin scroll horizontal`);
     await cap('campo');
@@ -95,25 +98,30 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
     await capVista('campo-ficha');
     await tocaSel('.al-ficha [data-hecho="H1"]');
     ok((await reg()).some(r => r.startsWith('alTocar H1')), `${nom} · campo: tocar un hecho de la ficha llama a alTocar con el hecho`);
-    // quitar: sacar a Carvajal del puesto (el puesto se queda, vacío)
+    // quitar: sacar a Nico Paz del puesto (el puesto se queda, vacío)
     await tocaSel('.al-ficha [data-acc="cierra"]');
     await limpia();
-    await tocaSel('.al-s[data-s="S2"]');
+    await tocaSel('.al-s[data-s="S9"]');
     await tocaSel('.al-ficha [data-acc="quitar"]');
-    const s2 = await sitio('S2');
-    ok(s2 && !s2.texto && s2.puesto === 'LD' && (await reg()).some(r => r.startsWith('alMover')), `${nom} · campo: sacar del puesto lo vacía (alMover) y el puesto queda`);
+    const s9b = await sitio('S9');
+    ok(s9b && !s9b.pieza && s9b.puesto === 'MP' && (await reg()).some(r => r.startsWith('alMover')), `${nom} · campo: sacar del puesto lo vacía (alMover) y el puesto queda`);
     ok(await p.$eval('.al-pista', e => e.classList.contains('ver') && /Deshacer/.test(e.textContent)), `${nom} · campo: la pista ofrece deshacer`);
     await tocaSel('.al-pista [data-acc="deshacer"]');
-    ok((await sitio('S2')).texto === 'Carvajal', `${nom} · campo: deshacer desde la pista vuelve a poner a Carvajal`);
+    ok((await sitio('S9')).pieza === 'Z1', `${nom} · campo: deshacer desde la pista vuelve a poner a Nico Paz`);
+    await p.waitForTimeout(4300);
+    ok(await p.$eval('.al-pista', e => !e.classList.contains('ver')) && await p.$eval('.al', e => !e.classList.contains('con-pista')), `${nom} · campo: la pista se cierra sola a los 4 s y deja de reservar sitio`);
     // comprobar: alPedir
     await limpia();
     await tocaSel('.al-herr [data-acc="comprobar"]');
     const pedido = (await reg()).find(r => r.startsWith('alPedir'));
-    ok(pedido && /comprobar/.test(pedido) && /Nico Paz/.test(pedido) && /Carvajal/.test(pedido) && /H1/.test(pedido) && !/nueve/.test(pedido), `${nom} · campo: «Comprueba a los once» llama a alPedir con lo del mundo, sin lo tuyo`);
+    ok(pedido && /comprobar/.test(pedido) && /Nico Paz/.test(pedido) && /H1/.test(pedido) && !/nueve/.test(pedido), `${nom} · campo: «Comprueba a los once» llama a alPedir con lo del mundo, sin lo tuyo`);
 
     // ---------------- los días ----------------
     await abre('dias');
     ok(await p.$$eval('.al-dia[data-dia]', l => l.length) === 18, `${nom} · días: pinta los 18 días del plan`);
+    ok(await p.$eval('.al-dia[data-dia]', e => e.dataset.dia === '2026-12-20') && await p.$$eval('.al-dia.fuera', l => l.length) === 0, `${nom} · días: la retícula empieza el primer día del plan, sin días de fuera`);
+    if (movil) ok(await p.$$eval('.al-agenda.nada .al-dl', l => l.every(e => !e.children.length)) && await p.$$eval('.al-fr', l => l.length) === 0 && await p.evaluate(() => document.querySelector('.al-sem').getBoundingClientRect().height) < 1900, `${nom} · días: la agenda no pinta franjas vacías (${await p.evaluate(() => Math.round(document.querySelector('.al-sem').getBoundingClientRect().height))} px)`);
+    else ok(await p.$eval('.al-sem-c', e => e.textContent === 'dom'), `${nom} · días: la semana empieza en domingo, el día que empieza el plan`);
     ok(await p.$eval('.al-d[data-s="S5"]', e => e.classList.contains('e-problema')), `${nom} · días: Cortylandia el 25, tachada (no hay pases)`);
     ok(await p.$eval('.al-guarda', e => /El 25 no hay pases de Cortylandia/.test(e.textContent) && /El 5 por la tarde se pisan/.test(e.textContent)), `${nom} · días: la guarda dice lo del 25 y lo del 5 por la tarde`);
     ok(await sinScroll(), `${nom} · días: sin scroll horizontal`);
@@ -122,20 +130,21 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
     await limpia();
     let antes = await n();
     if (!movil) await arrastra(...await par('.al-z[data-z="Z1"]', '[data-zona="2026-12-22|tarde"]'));
-    else { await tocaSel('.al-z[data-z="Z1"]'); await tocaSel('[data-zona="2026-12-22|tarde"]'); }
+    else { await tocaSel('.al-z[data-z="Z1"]'); await tocaSel('[data-zona="2026-12-22|"]'); }
     let nuevo = await p.evaluate(() => window.__laminas.obra.sitios.slice(-1)[0]);
     ok(await n() === antes + 1 && nuevo.pieza === 'Z1' && nuevo.dia === '2026-12-22' && nuevo.hora === '18:00' && (await reg()).some(r => r.startsWith('alPoner')), `${nom} · días: ${movil ? 'tocar la pieza y tocar el día' : 'arrastrar una pieza a un día'} la pone (alPoner), con su hora (${JSON.stringify(nuevo)})`);
     // mover: Cortylandia del 25 al 26 por la tarde, y la guarda deja de quejarse
     await limpia();
-    await arrastra(...await par('.al-d[data-s="S5"]', '[data-zona="2026-12-26|tarde"]'));
+    await arrastra(...await par('.al-d[data-s="S5"]', movil ? '[data-zona="2026-12-26|"]' : '[data-zona="2026-12-26|tarde"]'));
     const s5 = await sitio('S5');
-    ok(s5.dia === '2026-12-26' && (await reg()).some(r => r.startsWith('alMover')), `${nom} · días: arrastrar ${movil ? 'con el dedo' : 'con el ratón'} mueve Cortylandia al 26 (alMover)`);
+    ok(s5.dia === '2026-12-26' && s5.hora === 'tarde' && (await reg()).some(r => r.startsWith('alMover')), `${nom} · días: arrastrar ${movil ? 'con el dedo' : 'con el ratón'} mueve Cortylandia al 26, por la tarde (alMover)`);
     ok(await p.$eval('.al-d[data-s="S5"]', e => !e.classList.contains('e-problema')) && await p.$eval('.al-guarda', e => !/El 25 no hay pases/.test(e.textContent)), `${nom} · días: el 26 sí hay pases: la guarda deja de avisar`);
     await cap('dias-movido');
     // quitar desde la ficha
     await limpia();
     antes = await n();
     await tocaSel('.al-d[data-s="S7"]');
+    ok(await p.$eval('.al-ficha', e => /no tienes ningún hecho de esto/.test(e.textContent) && (e.textContent.match(/ningún hecho/g) || []).length === 1 && /Nada con fuente todavía/.test(e.textContent)), `${nom} · días: la ficha de lo que no tiene hechos lo dice una sola vez`);
     await capVista('dias-ficha');
     await tocaSel('.al-ficha [data-acc="quitar"]');
     ok(await n() === antes - 1 && !(await sitio('S7')) && (await reg()).some(r => r.startsWith('alQuitar S7')), `${nom} · días: quitar llama a alQuitar y el sitio desaparece`);
@@ -160,8 +169,12 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
 
     // ---------------- el mapa ----------------
     await abre('mapa');
-    ok(await p.$$eval('.al-mp', l => l.length) === 2 && await p.$eval('.al-mapa-sin', e => /Casa de los abuelos/.test(e.textContent)), `${nom} · mapa: dos sitios con lugar, numerados por su día, y lo tuyo sin sitio aparte`);
-    ok(await p.$$eval('.al-mp', l => l.every(e => { const r = e.getBoundingClientRect(), f = document.querySelector('.al-mapa-f').getBoundingClientRect(); return r.left >= f.left - 1 && r.right <= f.right + 1; })), `${nom} · mapa: las etiquetas caben dentro del mapa`);
+    const it = await p.$$eval('.al-ip', l => l.map(e => e.textContent.replace(/\s+/g, ' ').trim()));
+    ok(it.length === 3 && /^21 lun · dic 1 Mercado de la Plaza Mayor Plaza Mayor · mañana/.test(it[0]) && /Cortylandia El Corte Inglés de Preciados/.test(it[1]) && /Casa de los abuelos sin sitio todavía/.test(it[2]), `${nom} · mapa: un itinerario numerado por día, con el sitio de cada cosa (${it.join(' | ')})`);
+    ok(await p.$eval('.al-tramo', e => /^4[0-9]0\u00a0m en línea recta$/.test(e.textContent.trim())) && await p.$$eval('.al-fondo svg, .al-fondo [class*="coord"]', l => l.length) === 0, `${nom} · mapa: la distancia entre dos sitios seguidos, sin retícula ni coordenadas`);
+    await tocaSel('.al-z[data-z="Z2"]');
+    ok(await p.$$eval('.al-ip', l => l.length) === 4 && (await reg()).some(r => r.startsWith('alPoner')), `${nom} · mapa: tocar una pieza la añade al itinerario (alPoner)`);
+    await tocaSel('.al-herr [data-acc="deshacer"]');
     ok(await sinScroll(), `${nom} · mapa: sin scroll horizontal`);
     await cap('mapa');
     // vacías

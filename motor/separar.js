@@ -108,10 +108,35 @@ Sé breve en todo: la respuesta tiene que caber entera.
     return nombre.length >= 6 && junto.includes(nombre);
   }
   const tipoFuente = (u, sobre) => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || propiaDe(u, sobre) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
-  // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
-  const estadoFuentes = (fs, sobre) => { fs = fs || []; const buenas = new Set(fs.filter(f => tipoFuente(f.url, sobre) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url, sobre) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
+  // confirmado: un organismo oficial, o dos medios de referencia distintos.
+  // Fase 4 (arreglo 3 de marca): el estado y el recuento no usan la misma palabra. Lo que no está confirmado es «sin confirmar»
+  // (antes «una fuente», que chocaba con «2 fuentes» al lado); «fuentes menores» solo si hay más de una, de medios distintos, y ninguna es buena.
+  const estadoFuentes = (fs, sobre) => { fs = (fs || []).filter(f => f && f.url); const buenas = new Set(fs.filter(f => tipoFuente(f.url, sobre) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url, sobre) === 'oficial') || buenas.size >= 2 ? 'confirmado' : !buenas.size && mediosDistintos(fs) >= 2 ? 'fuentes menores' : 'sin confirmar'; };
   // el estado de un hecho, con la comprobación de su cifra: verificada === false nunca deja «confirmado» (contrato § 2.2)
-  const estadoHecho = h => { const fs = (h && h.fuentes) || [], e = estadoFuentes(fs, h && h.enunciado); if (e !== 'confirmado' || !h || h.verificada !== false) return e; return fs.some(f => tipoFuente(f.url, h.enunciado) !== 'otra') ? 'una fuente' : 'fuentes menores'; };
+  const estadoHecho = h => { const fs = (h && h.fuentes) || [], e = estadoFuentes(fs, h && h.enunciado); return e === 'confirmado' && h && h.verificada === false ? 'sin confirmar' : e; };
+  const ESTADOS_HECHO = ['confirmado', 'sin confirmar', 'fuentes menores', 'en disputa', 'superado'];
+  // lo guardado antes de la fase 4 dice «una fuente»: se lee como «sin confirmar»
+  const estadoNorm = e => (e === 'una fuente' ? 'sin confirmar' : e);
+  // el recuento, aparte del estado: «1 fuente», «2 fuentes», «2 fuentes (mismo origen)», «3 fuentes de 2 medios»
+  function recuento(fs) {
+    const l = (Array.isArray(fs) ? fs : []).filter(f => f && f.url), n = l.length, m = mediosDistintos(l);
+    const buenas = new Set(l.filter(f => (f.tipo || tipoFuente(f.url)) !== 'otra').map(f => dominioDe(f.url))).size;
+    return { n, medios: m, buenas, texto: !n ? 'sin fuentes' : n === 1 ? '1 fuente' : m === 1 ? `${n} fuentes (mismo origen)` : m < n ? `${n} fuentes de ${m} medios` : `${n} fuentes` };
+  }
+  // la línea de estado de un hecho, igual en todas las pantallas: «sin confirmar · 2 fuentes (mismo origen)»
+  const lineaEstado = h => `${estadoNorm(h && h.estado) || 'sin confirmar'} · ${recuento(h && h.fuentes).texto}`;
+  // quién lo dice: una voz «con nombre» solo si lo tiene. «Autor anónimo del mensaje de WhatsApp» o «el autor de la columna» no son un nombre:
+  // la voz queda sin firma (quien: ''). Arreglo 3 de marca: «2 voces con nombre» no puede contar a un anónimo.
+  const ANONIMO = /\b(anonim[oa]s?|sin firma|sin firmar|desconocid[oa]s?|no identificad[oa]s?|sin identificar)\b/;
+  const GENERICO = /^(el |la |los |las |un |una |unos |unas )?(autor|autora|autores|remitente|usuari[oa]s?|internautas?|lector(a|es)?|vecin[oa]s?|alguien|gente|mensaje|texto|columna|columnista|tuitero|tuitera|perfil|cuenta|grupo|cadena)\b/;
+  const PLATAFORMA = /^(WhatsApp|Telegram|X|Twitter|Facebook|Instagram|TikTok|YouTube|Internet|Google)$/;
+  function quienDe(q) {
+    const t = limpia(q).replace(/^[«"“]+|[»"”]+$/g, '').trim(); if (!t) return '';
+    const p = sinAcentos(t);
+    if (ANONIMO.test(p)) return '';
+    if (GENERICO.test(p) && !t.split(/\s+/).slice(1).some(w => /^[A-ZÁÉÍÓÚÑ]/.test(w) && !PLATAFORMA.test(w.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '')))) return '';
+    return t;
+  }
   // los dominios en los que se busca: oficiales, de referencia y las webs propias
   const FIABLES = () => OFICIAL.concat(REFERENCIA, Object.keys(PROPIAS));
   // vuelve a poner el tipo de cada fuente sabiendo de qué habla el hecho
@@ -210,7 +235,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
       if (COMPROBADOS.includes(veredicto) && fuentes.length && fuentes.every(f => f.tipo === 'otra')) nota = nota || 'Solo fuentes menores: tómatelo con cautela.';
       const p = localizar(original, a.texto, pos) || localizar(original, a.texto, 0); if (p && p[0] >= pos) pos = p[1];
       const dh = COMPROBADOS.includes(veredicto) ? datosHecho(a.hecho, o) : null;
-      return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? limpia(a.quien) : '', fuentes, hecho: dh ? dh.enunciado : '', datos: dh, nota };
+      return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? quienDe(a.quien) : '', fuentes, hecho: dh ? dh.enunciado : '', datos: dh, nota };
     });
     // un trozo que está dentro de otro (con otro veredicto) confunde: se queda el más largo
     const dentro = (a, b) => a !== b && a.texto.length < b.texto.length && ((a.pos && b.pos && a.pos[0] >= b.pos[0] && a.pos[1] <= b.pos[1]) || (!a.pos && sinAcentos(b.texto).includes(sinAcentos(a.texto))));
@@ -279,6 +304,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, estadoHecho, apuntaDe, MESES_ES, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, REAL, modeloReal, usdDe };
+  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, estadoHecho, ESTADOS_HECHO, estadoNorm, recuento, lineaEstado, quienDe, preguntaDe, preguntaOK, apuntaDe, MESES_ES, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, REAL, modeloReal, usdDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);
