@@ -369,3 +369,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - la subida de capturas.
 
     Va al pulido de la fase 4, junto con un detalle de las capturas: la franja vacía bajo la cabecera en el móvil.
+- 2026-12-05 15:50 · cuenta principal · **Revisado el 10 (láminas): terminado.**
+  - Pruebas: 72 de 72 en Playwright, en escritorio y móvil táctil; las 12 del motor; y las 116 de las vistas siguen pasando.
+  - Formas: campo, días y mapa (este, sobre retícula, sin calles).
+  - Los avisos sin IA funcionan: Carvajal, Nico Paz y Cortylandia el 25.
+  - **Arreglado por la principal:** la app suelta la lámina (`destruye`) al cambiar de pantalla. Las 105 pruebas de la app siguen pasando.
+  - **Avisado al 11c:** la mayúscula a media frase en `empezar.nota`.
+  - **Para el pulido:**
+    - el texto de ayuda de la lámina («la guarda mira tus hechos»);
+    - regenerar las capturas de las vistas;
+    - probar los gestos en un iPhone real (el fundador).
+  - **Fase 3: falta el 11c, que está en marcha, y mañana el 13** (los recorridos con IA real).

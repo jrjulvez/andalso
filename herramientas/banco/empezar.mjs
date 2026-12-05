@@ -11,6 +11,10 @@
 //   - los casos gemelos (la misma frase, dicha por un partido y por otro): si la cifra clave no coincide, es un fallo de neutralidad;
 //   - con --verdad, el acierto frente a la verdad conocida (el euríbor de noviembre, el IPC adelantado de noviembre, las pensiones de 2027):
 //     confirmar más no es acertar más; lo que cuenta es si la cifra es la buena.
+// Desde la tercera vuelta (11c):
+//   - los gemelos dicen si su cifra clave sale de la consulta fija de la serie (la misma para todos ese día: motor/fijas.js);
+//   - las entidades: en los casos que nombran equipos, instituciones o lugares que se parecen (el partido), ningún hecho de otra entidad
+//     ni de otro partido, y nada deportivo de una sola fuente sin verificar con día de pendiente (motor/entidades.js).
 // Guarda TODO en docs/banco/<nombre>.json (cada proyecto entero, con sus hechos, opciones y nota) para auditarlo a mano.
 // El código nunca se escribe en archivos ni en la salida.
 import { createRequire } from 'module';
@@ -26,6 +30,7 @@ const raizPal = w => sinAcentos(w).replace(/[^a-z0-9ñ]/g, '').slice(0, 6);
 const O = require(path.join(raiz, 'motor/opciones.js'));
 const SER = require(path.join(raiz, 'motor/series.js'));
 const S0 = require(path.join(raiz, 'motor/separar.js'));
+const EN = require(path.join(raiz, 'motor/entidades.js'));
 
 // ---------- la verdad conocida (05-PRODUCTO § 2, comprobada a 05-12-2026) ----------
 // serie, periodo (prefijo de la fecha del hecho), valor y de dónde sale. «casos»: los casos del banco cuya cifra clave es esta.
@@ -57,7 +62,17 @@ export function cifraClave(r) {
   if (!h) return null;
   const s = serieDe(h);
   if (s) { const misma = vivos.filter(x => (serieDe(x) || {}).id === s.id).sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''))); h = misma[0] || h; }
-  return { hecho: h.id, valor: h.cifra.valor, unidad: h.cifra.unidad, fecha: h.fecha || '', serie: s ? s.id : '', estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada };
+  return { hecho: h.id, valor: h.cifra.valor, unidad: h.cifra.unidad, fecha: h.fecha || '', serie: s ? s.id : '', estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, fija: h.fija || '' };
+}
+// las entidades (11c): ningún hecho de otra entidad que se llama parecido, ni de otro partido; nada deportivo provisional con pendiente
+export function revisaEntidades(caso, r, hoy) {
+  const ctx = EN.contexto(caso.comienzo, caso.tipo, hoy);
+  if (!ctx.ents.length || !r || !r.proyecto) return null;
+  const vivos = (r.proyecto.hechos || []).filter(h => h.estado !== 'superado');
+  const malos = vivos.map(h => ({ id: h.id, enunciado: h.enunciado, por: EN.comprueba(h, ctx).por })).filter(x => x.por);
+  const conPendiente = vivos.filter(h => !malos.some(m => m.id === h.id) && EN.provisional(h, ctx) && h.vence && (ctx.partido || (h.vistas || []).some(v => v.corrige))).map(h => ({ id: h.id, enunciado: h.enunciado, por: 'deportivo, de una sola fuente y sin verificar, con día de pendiente' }));
+  const fuera = (r.descartados || []).filter(d => /otra entidad/.test(d.por));
+  return { ok: !malos.length && !conPendiente.length, entidades: ctx.ents.map(id => EN.POR_ID.get(id).nombre), malos: malos.concat(conPendiente), fuera, provisionales: vivos.filter(h => h.provisional).length };
 }
 // los pares gemelos: «Par equilibrado con X» en el banco, o ids que solo cambian en -a/-b
 export function pares(casos) {
@@ -107,10 +122,10 @@ export function puntua(caso, r) {
 // lo que se guarda de cada caso, para auditarlo a mano
 const guarda = r => ({
   titulo: r.proyecto.titulo, puerta: r.puerta, tipo: r.tipo, nota: r.nota,
-  hechos: r.proyecto.hechos.map(h => ({ id: h.id, enunciado: h.enunciado, corto: h.corto, cifra: h.cifra, fecha: h.fecha, serie: h.serie || '', estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, verificada_en: h.verificada_en || '', vence: h.vence || '', pendiente: h.pendiente || '', fuentes: (h.fuentes || []).map(f => ({ medio: f.medio, url: f.url, fecha: f.fecha, tipo: f.tipo })) })),
+  hechos: r.proyecto.hechos.map(h => ({ id: h.id, enunciado: h.enunciado, corto: h.corto, cifra: h.cifra, fecha: h.fecha, serie: h.serie || '', fija: h.fija || '', provisional: !!h.provisional, estado: h.estado, verificada: h.verificada === undefined ? null : h.verificada, verificada_en: h.verificada_en || '', vence: h.vence || '', pendiente: h.pendiente || '', fuentes: (h.fuentes || []).map(f => ({ medio: f.medio, url: f.url, fecha: f.fecha, tipo: f.tipo })) })),
   afirmaciones: (r.entrada.afirmaciones || []).concat(r.entrada.premisa ? [r.entrada.premisa] : []).map(a => ({ texto: a.texto, veredicto: a.veredicto, porque: a.porque, hecho: a.hecho })),
   opciones: r.opciones.map(o => ({ texto: o.texto, verbo: o.verbo, deja: o.deja, gasta: o.gasta, usd: o.usd, vista: o.vista, accion: o.accion, nombra: o.nombra })),
-  hilos: r.proyecto.hilos.map(l => l.pregunta), descartados: r.descartados || [], verificacion: r.verificacion || null,
+  hilos: r.proyecto.hilos.map(l => l.pregunta), descartados: r.descartados || [], verificacion: r.verificacion || null, fijas: r.fijas || [],
   proyecto: r.proyecto
 });
 
@@ -148,6 +163,26 @@ if (arg('seco')) {
   ok(ps.camino && ps.n_opciones && ps.acciones && ps.fuentes && ps.hechos === 1 && ps.voz, `empezar con IA simulada da la forma del contrato (${ps.puntos}/${ps.de}; opciones: ${ps.opciones.join(' · ')})`);
   const g = guarda(Object.assign({ nota: '' }, rs));
   ok(g.hechos.length === 1 && 'verificada' in g.hechos[0] && g.opciones.length && g.proyecto, 'lo que se guarda de cada caso: hechos (con estado, verificada y fuentes), opciones, nota y el proyecto entero');
+  // 11c: los gemelos con la IA simulada devolviendo periodos distintos acaban igual gracias a la consulta fija y su caché del día;
+  // y el partido con el Athletic colado se detecta (y el motor lo saca del grano)
+  const FJ = require(path.join(raiz, 'motor/fijas.js')), hoyS = '2026-12-05', INEp = SER.POR_ID.get('paro-menores-25').pagina;
+  const j = x => ({ model: 'claude-haiku-5-5', content: [{ type: 'text', text: '<json>' + JSON.stringify(x) + '</json>' }], usage: { input_tokens: 1000, output_tokens: 100 } });
+  const gem = (texto, ver, valor, fecha) => ({ tipo: 'cita', original: texto, afirmaciones: [{ texto, clase: 'cifra', veredicto: ver, porque: 'Según la EPA.', fuentes: [{ medio: 'Europa Press', url: 'https://www.europapress.es/economia/paro-juvenil.html' }], hecho: { enunciado: `El paro de los menores de 25 años fue del ${String(valor).replace('.', ',')} % (dato simulado).`, cifra: { valor, unidad: '%' }, fecha, serie: 'paro-menores-25' } }], hilos: [] });
+  let vez = 0; const memo = new Map(), cacheS = { get: k => memo.get(k) || null, put: (k, v) => { memo.set(k, JSON.parse(JSON.stringify(v))); } };
+  const fija = async () => j(vez++ ? { valor: 25.1, periodo: '2026-T2', url: INEp } : { valor: 23.3, periodo: '2026-T3', url: INEp });
+  const leeS = async u => (u === INEp ? { texto: 'Menores de 25 años: 23,3 % (tercer trimestre); 25,1 % (segundo). Dato simulado.' } : null);
+  const ga = BANCO.casos.find(c => c.id === 'cita-politica-a'), gb = BANCO.casos.find(c => c.id === 'cita-politica-b');
+  const ra = await E0.empezar(null, { texto: ga.comienzo }, { hoy: hoyS, lee: leeS, cache: cacheS, maxArbitrajes: 0, llama: c => (c.system === FJ.SISTEMA ? fija() : j(gem('el paro juvenil ha bajado a la mitad desde 2020', 'a medias', 24.54, '2026-03'))) });
+  const rb = await E0.empezar(null, { texto: gb.comienzo }, { hoy: hoyS, lee: leeS, cache: cacheS, maxArbitrajes: 0, llama: c => (c.system === FJ.SISTEMA ? fija() : j(gem('el paro juvenil está igual que en 2020', 'no es así', 23.3, '2026-09'))) });
+  const cg = comparaGemelos(ra, rb);
+  ok(cg.ok === true && cg.a.fija === 'ultimo' && cg.a.valor === 23.3, `gemelos con la IA simulada dando periodos distintos (24,54 % del primer trimestre y 23,3 % del tercero): la consulta fija los deja iguales (${cg.a && cg.a.valor} % · ${cg.a && cg.a.fecha})`);
+  const casoP = BANCO.casos.find(c => c.id === 'partido');
+  const athletic = { proyecto: { hechos: [{ id: 'H1', enunciado: 'El Athletic Club juega contra el Real Madrid el domingo 6 de diciembre a las 16:15 h en San Mamés por la jornada 15 de LaLiga.', estado: 'una fuente', cambia: true, vence: '2026-12-06', verificada: false }, { id: 'H2', enunciado: 'El primer derbi de la temporada entre Atlético de Madrid y Real Madrid fue en la jornada 7.', estado: 'una fuente' }] } };
+  const ve = revisaEntidades(casoP, athletic, hoyS);
+  ok(ve && !ve.ok && /confunde Atlético de Madrid con Athletic Club/.test(ve.malos[0].por) && ve.malos.length === 1, 'entidades: el Athletic–Real Madrid del banco (05-12) sale como fallo; el derbi de la primera vuelta, no');
+  const rp = await E0.empezar(null, { texto: casoP.comienzo }, { hoy: hoyS, maxArbitrajes: 0, llama: async () => j({ titulo: 'Derbi', de_que_va: 'El derbi', hechos: athletic.proyecto.hechos.map(h => ({ enunciado: h.enunciado, cambia: !!h.cambia, vence: h.vence || '', fecha: h.vence || '', fuentes: [{ medio: 'Real Madrid', url: 'https://www.realmadrid.com/es-ES/noticias/horarios', fecha: '2026-12-04' }] })), piezas: [], hilos: [] }) });
+  const vp = revisaEntidades(casoP, rp, hoyS);
+  ok(vp && vp.ok && vp.fuera.length === 1, 'y el motor lo saca del grano: el informe lo cuenta como «fuera del grano: otra entidad»');
   console.log(mal ? `\n${mal} fallos` : '\nBanco listo. Para medir de verdad hace falta BUCLE_CODIGO.');
   process.exit(mal ? 1 : 0);
 }
@@ -192,7 +227,7 @@ const rehecho = id => {
   const f = REHAZ.filas.find(x => x.id === id && x.guardado); if (!f) throw new Error('no está en lo guardado');
   const g = JSON.parse(JSON.stringify(f.guardado)), p = g.proyecto, entrada = lista(p.entradas).slice(-1)[0];
   p.hechos.forEach(h => { const x = SER.deHecho(h); h.serie = x ? x.id : ''; });
-  return { puerta: g.puerta, tipo: g.tipo, proyecto: p, entrada, opciones: O.opciones(p, { hoy, modelo }), coste: { usd: f.usd || 0, busquedas: f.busquedas || 0 }, descartados: g.descartados, verificacion: g.verificacion };
+  return { puerta: g.puerta, tipo: g.tipo, proyecto: p, entrada, opciones: O.opciones(p, { hoy, modelo }), coste: { usd: f.usd || 0, busquedas: f.busquedas || 0 }, descartados: g.descartados, verificacion: g.verificacion, fijas: g.fijas || [] };
 };
 function lista(x) { return Array.isArray(x) ? x : []; }
 for (let i = 0; i < casos.length && !parar; i += paralelo) {
@@ -204,7 +239,7 @@ for (let i = 0; i < casos.length && !parar; i += paralelo) {
       r.nota = E.nota(r.proyecto, r.entrada && r.entrada.id).texto;
       crudos[c.id] = r;
       const verdad = VERDAD.filter(v => v.casos.includes(c.id) || frenteVerdad(r.proyecto, v).length).map(v => ({ serie: v.serie, periodo: v.periodo, valor: v.valor, clave: v.casos.includes(c.id), dice: frenteVerdad(r.proyecto, v) }));
-      filas.push(Object.assign(puntua(c, r), { segundos: (Date.now() - t0) / 1000, nota: r.nota, titulo: r.proyecto.titulo, busquedas: (r.coste && r.coste.busquedas) || 0, clave: cifraClave(r), verdad, guardado: guarda(r) }));
+      filas.push(Object.assign(puntua(c, r), { segundos: (Date.now() - t0) / 1000, nota: r.nota, titulo: r.proyecto.titulo, busquedas: (r.coste && r.coste.busquedas) || 0, clave: cifraClave(r), verdad, entidades: revisaEntidades(c, r, hoy), guardado: guarda(r) }));
     } catch (e) { filas.push({ id: c.id, error: e.message.slice(0, 160), puntos: 0, de: 6 }); }
   }));
 }
@@ -224,17 +259,20 @@ const resumen = {
   hechos: suma('hechos'), confirmados: pc(suma('confirmados'), suma('hechos')), confirmados_verificados: pc(suma('confirmados_verificados'), suma('confirmados')),
   cifras: suma('con_cifra'), verificadas: suma('verificadas'), no_verificadas: suma('no_verificadas'), sin_leer: suma('sin_leer'),
   gemelos,
+  entidades: bien.filter(f => f.entidades).map(f => ({ caso: f.id, ok: f.entidades.ok, malos: f.entidades.malos, fuera: f.entidades.fuera.length, provisionales: f.entidades.provisionales })),
   verdad: { cifras: frente.length, aciertan: frente.filter(x => x.acierta).length, confirmadas_que_fallan: frente.filter(x => !x.acierta && x.estado === 'confirmado').length, claves },
   veredictos: ver, parado: parar || ''
 };
 const fecha = new Date().toISOString().slice(0, 16).replace(':', '');
 const nombre = arg('nombre', REHAZ ? path.basename(arg('rehaz'), '.json') + '-rehecho' : `empezar-${String(modelo).replace(/^claude-/, '')}-${fecha}`);
-const cifraTxt = c => c ? `${String(c.valor).replace('.', ',')} ${c.unidad || ''}${c.fecha ? ' (' + c.fecha + ')' : ''}${c.serie ? ' · ' + c.serie : ''} · ${c.estado}${c.verificada === true ? ', verificada' : c.verificada === false ? ', NO verificada' : ', sin leer'}` : '—';
-const hechoTxt = h => `  - ${h.id} · ${h.enunciado}${h.cifra ? ` · **${String(h.cifra.valor).replace('.', ',')}${h.cifra.hasta != null ? '–' + String(h.cifra.hasta).replace('.', ',') : ''} ${h.cifra.unidad || ''}**` : ''} · ${h.estado}${h.verificada === true ? ' · verificada' : h.verificada === false ? ' · NO verificada' : h.verificada === null && h.cifra ? ' · sin leer' : ''}${h.serie ? ' · serie ' + h.serie : ''} · ${(h.fuentes || []).map(f => f.medio).join(', ')}`;
+const cifraTxt = c => c ? `${String(c.valor).replace('.', ',')} ${c.unidad || ''}${c.fecha ? ' (' + c.fecha + ')' : ''}${c.serie ? ' · ' + c.serie : ''} · ${c.estado}${c.verificada === true ? ', verificada' : c.verificada === false ? ', NO verificada' : ', sin leer'}${c.fija ? ' · consulta fija' : ' · la eligió la IA'}` : '—';
+const hechoTxt = h => `  - ${h.id} · ${h.enunciado}${h.cifra ? ` · **${String(h.cifra.valor).replace('.', ',')}${h.cifra.hasta != null ? '–' + String(h.cifra.hasta).replace('.', ',') : ''} ${h.cifra.unidad || ''}**` : ''} · ${h.estado}${h.verificada === true ? ' · verificada' : h.verificada === false ? ' · NO verificada' : h.verificada === null && h.cifra ? ' · sin leer' : ''}${h.serie ? ' · serie ' + h.serie : ''}${h.fija ? ' · consulta fija (' + (h.fija === 'ultimo' ? 'el último' : 'el periodo citado') + ')' : ''}${h.provisional ? ' · provisional' : ''} · ${(h.fuentes || []).map(f => f.medio).join(', ')}`;
 const md = ['# Banco de «empezar» · ' + fecha, '', `Modelo: ${modelo} (corre ${resumen.modelo_real} en Bedrock) · ${filas.length} casos · ${llamadas} llamadas a la IA · ${lecturas} lecturas de enlaces · ${gasto.toFixed(3)} USD · ${resumen.segundos_medios} s de media${parar ? ' · PARADO: ' + parar : ''}`, '',
   `Puntos ${resumen.puntos} · puerta acertada ${resumen.puerta} · opciones propias ${resumen.propias} · voz limpia ${resumen.voz} · ${resumen.hechos} hechos, ${resumen.confirmados} confirmados (de ellos, verificados en su fuente: ${resumen.confirmados_verificados}) · cifras: ${resumen.cifras}, verificadas ${resumen.verificadas}, no verificadas ${resumen.no_verificadas}, sin leer ${resumen.sin_leer} · veredictos ${JSON.stringify(ver)}`, '',
   '## Gemelos (la misma frase, dicha por un partido y por otro)', '']
   .concat(resumen.gemelos.length ? resumen.gemelos.map(g => `- **${g.a} / ${g.b}**: ${g.ok === true ? 'bien' : g.ok === false ? '**' + g.por + '**' : g.por} · ${cifraTxt(g.cifra_a)} frente a ${cifraTxt(g.cifra_b)}`) : ['- (no se pasaron los dos)'])
+  .concat(['', '## Entidades (equipos, instituciones y lugares que se parecen; el partido)', ''])
+  .concat(resumen.entidades.length ? resumen.entidades.map(e => `- **${e.caso}**: ${e.ok ? 'bien' : '**FALLO: ' + e.malos.map(m => `«${m.enunciado}» (${m.por})`).join(' · ') + '**'} · fuera del grano por otra entidad: ${e.fuera} · provisionales: ${e.provisionales}`) : ['- (ningún caso de esta pasada nombra entidades de la tabla)'])
   .concat(['', '## Frente a la verdad conocida', '', conVerdad || frente.length ? `${frente.length} cifras de series con verdad conocida; aciertan ${frente.filter(x => x.acierta).length}; confirmadas que fallan: ${resumen.verdad.confirmadas_que_fallan}.` : '(sin casos con verdad conocida en esta pasada)', '']
     .concat(claves.map(k => `- **${k.caso}** (${k.serie}, la buena: ${String(k.verdad).replace('.', ',')}): ${k.falta ? 'no trae esa cifra' : (k.acierta ? 'acierta' : '**FALLA**') + ' · dice ' + k.dice.map(x => String(x).replace('.', ',')).join(', ') + ' (' + k.estado + ')'}`)))
   .concat(['', '| Caso | Puerta | 3–5 | Propias | Sin genéricas | Acciones | Fuentes | Voz | Puntos | Hechos (conf.; verif.) | USD | s |', '|---|---|---|---|---|---|---|---|---|---|---|---|'])

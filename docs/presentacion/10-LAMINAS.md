@@ -1,3 +1,183 @@
-Estado: en curso (05-12, cuenta principal). Hecho: motor/laminas.js, motor/diario.js y vistas.huecos, con sus pruebas (laminas, diario y vistas: todo bien, también la comparación de huecos con las vistas en el navegador); el ejemplo del euríbor en el núcleo 2 y los ejemplos del campo y de los días; las 116 pruebas de las vistas siguen pasando. Falta: app/laminas/ (pintar, poner, mover, quitar, deshacer), su prueba de Playwright, las capturas y este informe.
+Estado: terminado (05-12, cuenta principal), sin commit. Motor (láminas, diario, huecos) con sus pruebas, los tres ejemplos del núcleo 2, `app/laminas/` con su página de prueba, la prueba de Playwright (72 de 72, escritorio y móvil táctil, 0 errores de consola) y las capturas revisadas tres veces. Las 116 pruebas de las vistas siguen pasando. Lo que falta está en el § 7.
 
 # 10 · Las láminas, el diario y el ejemplo del núcleo 2
+
+Encargo: `docs/equipo/encargos/10-laminas.md`. Contrato: `05-CONTRATO.md` § 2.4, § 2.5, § 3.7, § 3.8, § 3.10 y § 4.2. Recorridos: `05-PRODUCTO.md` § 2.3 (el fichaje) y § 2.6 (la Navidad con niños). Todo funciona sin IA. En las pruebas no se ha llamado a ninguna IA real.
+
+## 1. Qué hay
+
+| Pieza | Archivo | Prueba |
+|---|---|---|
+| La guarda de las láminas (§ 3.7) | `motor/laminas.js` | `herramientas/motor/laminas.test.mjs` |
+| El diario y lo que vence (§ 3.10) | `motor/diario.js` | `herramientas/motor/diario.test.mjs` |
+| Los huecos (§ 3.8) | `motor/vistas.js` (solo se añade `huecos`) | `herramientas/motor/vistas.test.mjs`, también contra las vistas en el navegador |
+| Las láminas que se tocan (§ 4.2) | `app/laminas/laminas.js`, `laminas.css`, `index.html` | `herramientas/pruebas/laminas.js` |
+| El euríbor en el núcleo 2 (§ 5) | `app/datos/ejemplo-euribor.json` (lo genera `herramientas/laminas/euribor-nucleo2.mjs`) | `vistas.test.mjs` y las 116 de `herramientas/pruebas/vistas.js` |
+| El fichaje y la Navidad | `app/datos/ejemplo-campo.json`, `ejemplo-dias.json` (los genera `herramientas/laminas/ejemplos.mjs`) | `laminas.test.mjs`, `diario.test.mjs` |
+
+Para mirarlo: `python3 -m http.server 8767` en la raíz y abrir `http://localhost:8767/app/laminas/`. Admite `?forma=campo|dias|mapa`, `&datos=ejemplo|grande|vacio` (el grande añade unas 50 cosas sintéticas para probar la densidad) y `&hoy=AAAA-MM-DD`. En la app ya entra sola: «Nico Paz vuelve al Madrid…» o «Navidad en Madrid con niños…» en la portada, «Llévalo a un proyecto» y la lámina.
+
+## 2. El motor
+
+### 2.1 `motor/laminas.js`
+`compruebaLamina(proyecto, obra, o)`, `lamina(proyecto, idObra, o)` y `aplica(obra, op)`, como dice el § 3.7. La cabecera del archivo explica las cinco reglas. Además del contrato:
+- **Avisos de más, que no rompen nada.** Un hecho en disputa en un sitio; un día fuera del plan (`fondo.desde`–`hasta`); una hora fuera de `horario.horas` («Cortylandia es desde las 18:00: por la mañana no hay»).
+- **Campos que añade** (documentados en la cabecera): `sitio.puesto` (MP, LD…), `horario.dice` (cómo se dice el día cerrado: «El 25 no hay pases de Cortylandia») y `horario.hecho`.
+- **Coordenadas del campo:** de 0 a 100. La x va de la banda izquierda a la derecha; la y, de la portería rival (arriba) a la propia.
+- **El aviso de Carvajal** dice el hecho que lo respalda: «Nico Paz juega hoy en el Como, no en el Real Madrid. Lo dice «Opción de recompra» (confirmado, 29 jun 2026)». Si ningún hecho lo dice: «compruébalo».
+- **Nico Paz es un traspaso, no una cesión**, como en 05-PRODUCTO. Por eso sale como aviso y no como problema: un once soñado puede llevar a quien todavía no está.
+
+### 2.2 `motor/diario.js`
+`diario(proyectos, hoy)` devuelve `{ cambios, fechas, aMedias, repaso, entre, cerrar }`, y además `hoy`. `vencen(proyectos, hoy)` devuelve `[{ huella, hecho, proyectos }]`, una vez por huella.
+- La huella es la de `separar.huellaHecho` si está cargado, para casar con `relacionar.entre`.
+- Cada cambio lleva `obras`, las láminas que se apoyan en ese hecho: «Tu once tiene un jugador que ya no está».
+- Una lámina está a medias si está vacía, si algo no cuadra o si tiene piezas sin comprobar.
+- `hoy` (campo extra) son los sitios del plan para hoy, por hora: el 5 de enero, la Cabalgata y el autobús de las 19:00.
+
+### 2.3 `motor/vistas.js`
+`huecos(tema)` añade estos tipos:
+- **tiempo:** hueco y sin fecha;
+- **red:** puente y suelto;
+- **causa:** antes, después, eslabón y encaja;
+- **mapa:** sin lugar;
+- **ficha:** investigar lo que está en disputa.
+
+Cada uno lleva su `vista`. Los campos y las preguntas son los de `alPedir` de `app/vistas/vistas.js`. La prueba abre las vistas en el navegador y comprueba que las 19 preguntas del ejemplo coinciden. No se ha cambiado nada de lo que ya había.
+
+## 3. Los datos
+
+- **Euríbor (núcleo 2):**
+  - `modo: 'informarme'`, `corto` en cada hecho y `obras` (las dos noticias);
+  - `vence` el 17-12 en la reunión del BCE y en la probabilidad de subida;
+  - `cambia` en lo que se mueve;
+  - el 3,314 % con el **Banco de España** como primera fuente, que es la oficial;
+  - la nota del corrector sale del estado de cada hecho.
+- **El campo** (§ 2.3):
+  - 6 hechos con sus fuentes de 05-PRODUCTO; el de la cláusula «según Ámbito», en disputa;
+  - Nico Paz (ahora en el Como), el Real Madrid y el Como como piezas;
+  - un 4-2-3-1 con Nico Paz de mediapunta, Carvajal escrito a mano (sin comprobar) y «Un nueve que fichar», tuyo;
+  - el resto de puestos, vacíos.
+- **Los días** (§ 2.6):
+  - 7 hechos con fuente;
+  - 5 piezas con horario (Cortylandia no tiene pases el 25 ni el 1);
+  - un plan del 20-12 al 6-01 con lo que no cuadra a propósito: Cortylandia el 25 tachado y el 5 por la tarde pisado entre la Cabalgata y el autobús;
+  - dos cosas tuyas y «Patinar sobre hielo», sin comprobar.
+- **Nada inventado.** Lo que no trae fuente en 05-PRODUCTO o en 07 va como pieza sin comprobar o como nota. La Cabalgata se queda con una sola fuente (idealista) porque la otra no la nombra.
+
+## 4. La lámina que se toca: interfaz (§ 4.2)
+
+Necesita `motor/laminas.js` (antes) y `app/laminas/laminas.css`. La app ya lo carga así en `app/index.html`.
+
+```
+andalsoLaminas.pinta(contenedor, forma, datos, { alTocar, alPoner, alMover, alQuitar, alPedir })
+  forma: 'campo' | 'dias' | 'mapa'
+  datos: { proyecto, obra, lamina }   (si falta `lamina`, la calcula con motor/laminas.js)
+  → { el, forma, actualiza(datos), foco(id), deshacer(), destruye() }
+```
+
+**Las llamadas:**
+- **`alPoner(sitio)`:** un sitio nuevo (con `id: ''`, la app le da uno con `aplica`) o un puesto vacío que se llena (mismo id).
+- **`alMover(sitio)`:** solo el id y los campos que cambian.
+  - En el campo, «Saca del puesto» es un `alMover` que vacía el puesto: el puesto no se quita.
+  - Arrastrar un jugador sobre otro puesto los cambia: dos `alMover`.
+- **`alQuitar(id)`:** quita el sitio.
+- **`alTocar(id)`:** el id de la pieza del sitio tocado o el de un hecho de la ficha. La app abre su ficha si es un hecho.
+- **`alPedir({ tipo: 'comprobar', ids, sitios, pregunta })`:** «Comprueba a los once / el plan / los sitios». Lleva solo lo del mundo, nunca lo tuyo. La app enseña el coste y pide el sí.
+- **Deshacer:** con el botón, la pista o Ctrl+Z. Repite las llamadas inversas exactas (alQuitar, alPoner o alMover), así que la app no necesita saber deshacer.
+
+**Mientras la app no llama a `actualiza`**, la lámina pinta lo que calcula en local. La app de prueba (`index.html`) hace de app: `aplica`, `compruebaLamina`, `actualiza`. Deja el registro de llamadas en `window.__registro`.
+
+**Cómo se toca:**
+- **Ratón, trackpad y dedo**, con Pointer Events:
+  - arrastrar una pieza de la bandeja a un puesto o a un día y una franja;
+  - arrastrar lo puesto para moverlo, o soltarlo en la bandeja para quitarlo.
+- **Tocar y tocar:** tocar una pieza la coge «en la mano» y tocar un puesto o un día la pone.
+- **Sin arrastrar:** en la ficha se cambia el día y la hora con selectores (teclado y lector de pantalla). Con el foco en un jugador del campo, las flechas lo mueven y Supr lo quita.
+
+**Cómo se ve:**
+- **Los estados**, con las marcas del corrector (04-ASPECTO):
+  - tachado, lo que no cuadra;
+  - subrayado, el aviso;
+  - punteado gris, lo sin comprobar;
+  - verde, lo tuyo.
+- **El campo**, a línea: sin escudos, sin colores de club y sin fotos.
+- **Los días**, en una semana de lunes a domingo, con franjas de mañana, tarde y noche alineadas en toda la semana. En el móvil pasan a ser una agenda, con «Lo que no cuadra» arriba.
+- **La ficha**, fija a la ventana: a la derecha en escritorio, empezando bajo la barra fija de la app (se detecta sola, o con `--al-ficha-arriba`), y como hoja inferior en el móvil.
+- **Las clases** llevan el prefijo `al-` donde chocaban con la app (`.aviso`, `.tuyo`, `.m`).
+
+## 5. Pruebas
+
+| Prueba | Resultado |
+|---|---|
+| `node herramientas/pruebas/laminas.js` (servidor en 8767) | **72 bien, 0 fallos**, escritorio 1440x900 con ratón y móvil 390x844 con dedo (CDP) |
+| `herramientas/motor/*.test.mjs` (los 12) | Todo bien |
+| `SIN_CAPTURAS=1 node herramientas/pruebas/vistas.js` | **116 bien, 0 fallos** |
+
+`laminas.js` comprueba en las dos pantallas:
+- **Pintar:** los 11 puestos, los 18 días y el mapa con dos sitios.
+- **Los estados:** Nico Paz con su aviso, Carvajal en gris, lo tuyo en verde y Cortylandia del 25 tachada.
+- **Poner:**
+  - escribir un nombre y tocar un puesto;
+  - en los días, arrastrar una pieza en escritorio, o tocar la pieza y luego el día en el móvil.
+- **Mover:**
+  - arrastrar a Nico Paz a ED;
+  - arrastrar Cortylandia al 26, y la guarda deja de quejarse;
+  - cambiar el día en la ficha.
+- **Quitar:** sacar del puesto y quitar desde la ficha.
+- **Deshacer:** con el botón, con la pista y con Ctrl+Z.
+- **Las llamadas:** `alTocar` con la pieza y con el hecho, y `alPedir` sin lo tuyo.
+- **Más:**
+  - sin scroll horizontal, también con más de 50 cosas;
+  - las etiquetas del mapa no se salen;
+  - las láminas vacías;
+  - 0 errores de consola.
+
+## 6. Capturas y revisión
+
+En `docs/presentacion/capturas/laminas/`, para escritorio y para móvil:
+- `campo`, `campo-movido` y `campo-ficha`;
+- `dias`, `dias-movido`, `dias-ficha` y `dias-lleno`;
+- `mapa`.
+
+La mejor: `escritorio-dias.png`.
+
+### Primera vuelta
+- Las cosas de los días invadían la franja siguiente.
+- Los días fuera del plan llevaban un rayado que parecía textura.
+- En el móvil, la bandeja quedaba al final y la pista, fuera de la pantalla.
+- Las etiquetas del mapa se cortaban.
+
+### Segunda vuelta
+- **Ficha y pista:**
+  - La ficha se abría fuera de la vista en láminas altas: ahora va fija a la ventana.
+  - La pista quedaba debajo de la hoja del móvil.
+  - «Deshecho: nico Paz» salía en minúscula.
+- **Mapa:** los grados del mapa salían ilegibles en el móvil.
+- **Días:**
+  - Las franjas no se alineaban entre días.
+  - En el móvil, «Lo que no cuadra» quedaba tras 18 días de agenda.
+  - Con el plan lleno, las 28 cosas sin comprobar tapaban lo que no cuadra: ahora van juntas en una línea.
+- **Gestos:**
+  - Un clic justo después de arrastrar se perdía.
+  - Ctrl+Z no funcionaba tras tocar con el ratón: ahora el foco queda en la lámina.
+
+### Tercera vuelta, dentro de la app
+- Las marcas salían como cajas blancas: la clase `.aviso` de la app chocaba con la mía.
+- La barra de la app tapaba la cabecera de la ficha.
+
+### Los criterios
+- **5, gráfica:** se toca y cambia con el asunto.
+- **7, original:** la guarda sin IA.
+- **12, no parecer «hecho con IA»:** sin tarjetas con iconos ni degradados; tipografía de revista y sala oscura.
+- **14, muy profesional:** cada aviso dice el hecho y la fecha que lo sostienen, y el espacio entre cifra y unidad es duro.
+- **16, se comparte:** el once y el plan son carteles.
+
+## 7. Lo que no está y lo que hay que avisar
+
+- **El mapa no tiene fondo.** El contorno de `app/vistas/` es del mundo (escala 110m) y a escala de ciudad no dibuja nada. El mapa es una retícula con meridianos, paralelos y escala, con los sitios numerados por su día: honesto, pero pobre. Para que sea un mapa de verdad hace falta una capa de calles abierta (por ejemplo, teselas vectoriales de OpenStreetMap), que es red y decisión de tecnología.
+- **No se ha probado en un iPhone real.** El dedo se ha simulado con eventos táctiles de CDP. Queda probar en un iPhone el arrastre con desplazamiento de la página y la hoja de la ficha.
+- **Las capturas de las vistas** (`docs/presentacion/capturas/vistas/`) no se han regenerado: muestran los `corto` antiguos del euríbor. Las pruebas pasan con `SIN_CAPTURAS=1`.
+- **Para el agente del motor (11b):**
+  - `empezar.nota` pone mayúscula a media frase («… y Dos opiniones»). En el ejemplo del euríbor está corregido a mano por el script.
+  - `opciones.test` falló una vez con el fichaje cuando había huecos (la deduplicación quitaba «construir»). Tras sus cambios pasa, pero conviene vigilarlo.
+- **Para la app:** `vistaLamina` funciona tal cual. Si la barra de la app cambia de altura, la ficha la sigue sola. Falta que llame a `est.lam.destruye()` al salir de la lámina, como ya hace con `est.handle` de las vistas: si no, se quedan escuchadores en la ventana (no dan errores, pero se acumulan).

@@ -1,4 +1,4 @@
-Estado: terminado (segunda vuelta, 14:55 UTC del 05-12-2026). La sección «Segunda vuelta», al final, manda sobre lo anterior donde se contradigan.
+Estado: tercera vuelta (11c) terminada, 05-12-2026 15:30 UTC. La sección «Tercera vuelta», al final, manda sobre lo anterior donde se contradigan.
 
 # 11 · El motor del núcleo 2
 
@@ -123,3 +123,37 @@ Tres opciones tal como salen ahora: «Monta tu once del Real Madrid», «Haz tus
 - Fuera del asunto: distinguir equipos que comparten palabra (Atlético y Athletic) por la pieza del rival, no solo por el sujeto.
 - Pensiones y SMI no se pueden verificar: la Seguridad Social y el BOE no devuelven texto con `/lee`. Habrá que buscar una página oficial que sí.
 - Revisar la métrica de «opciones propias» del banco.
+
+## Tercera vuelta (05-12-2026, encargo 11c)
+
+### Qué ha cambiado
+
+- **Series fijas** (`motor/fijas.js`, nuevo). Si un hecho cae en una serie de `motor/series.js` (euríbor, IPC, paro de la EPA, SMI, pensiones, tipos del BCE…), la cifra ya no la elige la IA de la separación: sale de una **consulta fija**, igual para todas las entradas: la misma búsqueda, solo en los dominios del organismo, a temperatura 0, pidiendo el último periodo publicado. Se guarda en la caché del día con clave `serie:<id>:<día>`, así que dos entradas gemelas (escritas de distinta manera) reciben la misma cifra. La respuesta se valida: valor numérico, periodo no futuro y no más viejo de lo que el calendario de publicación permite, enlace del organismo y, si se ha leído la página, la cifra tiene que estar en ella. Si no pasa, se queda lo que había y no se guarda en caché.
+- **Calendario de publicación** en cada serie (`retraso`), con `esperado(serie, hoy)`: a 05-12-2026, euríbor de noviembre, IPC de octubre (adelantado de noviembre), EPA del tercer trimestre.
+- **Cuál es cuál.** Si la frase cita otro periodo («el paro juvenil del primer trimestre»), se consulta ese y además el último, y la nota los distingue: «El de/del <periodo>, X (organismo)…» y «El último publicado, Y…».
+- **Entidades** (`motor/entidades.js`, nuevo): tabla corta de pares que se confunden (Athletic y Atlético, Real Madrid y Real Sociedad, Supremo y Constitucional, Comunidad y Ayuntamiento de Madrid, Córdoba de España y de Argentina por coordenadas…). Un hecho de otra entidad o de su par se descarta («confunde X con Y»). En deportes, un partido programado tiene que coincidir en los dos equipos y en la competición. Las instrucciones a la IA piden el nombre completo.
+- **Provisional.** Un dato deportivo que cambia (fichajes, alineaciones, lesiones) con una sola fuente sin verificar no puede ser el dato bueno: la nota dice «está por comprobar: cambia a menudo y no hay dos fuentes».
+- El banco (`herramientas/banco/empezar.mjs`) cuenta ahora las entidades y en `--seco` añade los gemelos con consulta fija y el partido del Athletic.
+
+### Cómo se prueba
+
+```
+for t in herramientas/motor/*.test.mjs; do node $t | tail -1; done
+node herramientas/pruebas/worker_motor.mjs
+node herramientas/banco/empezar.mjs --seco
+```
+
+Las nuevas son `fijas.test.mjs` (los gemelos: sin caché, con IA simulada que da periodos distintos, difieren; con caché, la misma cifra clave) y `entidades.test.mjs` (el partido del banco: el hecho del Atlético fuera, el fichaje provisional).
+
+### Lo que necesita el intermediario
+
+- Conectar `o.cache` a KV para las claves `serie:` **tal cual**: sin el prefijo `sep:`/`ivg:` ni el modelo, para que las compartan empezar, investigar, Haiku y Sonnet. Vida de unas 36 h si salió bien.
+- Que un acierto de `serie:` no marque la operación como «de caché» (`ctx.deCache`): el resto sí ha costado.
+- Hasta 3 llamadas más por operación (caben en las 8) y una lectura de la página oficial por serie: con dos series y un periodo citado, el tope de 4 lecturas puede quedarse corto.
+- La app (`app/index.html`) no carga aún `motor/fijas.js` ni `motor/entidades.js`; sin ellos el motor funciona como antes.
+
+### Lo que queda para la IA real
+
+- Que Haiku encuentre el paro de los menores de 25 en ine.es (la página de últimos datos solo da el total).
+- Pasar el banco con `--verdad` y ver los gemelos y el partido con IA de verdad.
+- Medir lo que cuesta cada consulta fija y cuántas acierta a la primera.

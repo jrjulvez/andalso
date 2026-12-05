@@ -198,7 +198,7 @@
     const entrada = r.proyecto.entradas.find(e => e.id === r.informe.entrada);
     const O = op();
     const opciones = O ? O.opciones(r.proyecto, { hoy: o.hoy, otros: o.otros, modelo: o.modelo || MODELO }) : [];
-    return { proyecto: r.proyecto, puerta, duda: rec.duda, tipo: entrada.tipo, entrada, informe: r.informe, opciones, coste: sep.coste };
+    return { proyecto: r.proyecto, puerta, duda: rec.duda, tipo: entrada.tipo, entrada, informe: r.informe, opciones, coste: sep.coste, fijas: sep.fijas || [], descartados: sep.descartados || [], verificacion: sep.verificacion || null };
   }
 
   // ---------- lo provisional: lo deportivo que cambia, con una sola fuente y sin verificar ----------

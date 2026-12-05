@@ -1053,6 +1053,7 @@ function ir(hash, seccion) { est.seccion = seccion || ''; if (location.hash === 
 function render() {
   const h = location.hash || '#/';
   cierraCapa(true);
+  if (est.lam && est.lam.destruye) { try { est.lam.destruye(); } catch (e) { /* fuera */ } est.lam = null; } // la lámina se suelta al cambiar de pantalla
   if (est.handle && est.handle.destruye && !h.startsWith('#/p/')) { try { est.handle.destruye(); } catch (e) { /* fuera */ } est.handle = null; }
   const m = h.match(/^#\/p\/([^/]+)(?:\/(o)\/([^/]+)|\/(repaso))?$/);
   const sec = est.seccion; est.seccion = '';
