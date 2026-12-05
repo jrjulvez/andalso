@@ -28,6 +28,7 @@ Su definición del producto, literal: «Partimos de una cosa que puede ser: un l
   - las posturas, de qué depende, cuándo se sabrá y los hechos que la sostienen;
   - y las opciones para seguir.
 - Cada pieza nace a la vista, se toca y se puede relacionar con lo tuyo. Esto es lo que hay que clavar primero. Los escenarios especiales (el campo, el museo, el mapa) vienen después, si suman.
+- **Compartir, lo mínimo.** «Tampoco te mates con lo de compartir.» Se queda el cartel que ya existe, sin tocarlo, y no se invierte tiempo ahí.
 - La vara deja de ser «mejor que el Madrid»: es que un hecho y una pregunta se entiendan de un vistazo y den ganas de tirar del hilo.
 
 ## Qué hay que hacer
@@ -39,7 +40,7 @@ La base es `mesa/escenario/`, no `app/`. El motor del núcleo 2 (`motor/`) queda
    - Si es una afirmación o un mensaje con cifras, la comprobación del motor (`motor/separar.js`, `verifica.js`, `series.js`, `entidades.js`) sale **dentro** del escenario, como marca en cada elemento: «comprobado», «sin confirmar» o «no es así, es X». No hay tachados ni listas.
 3. **Opciones.** De 3 a 5 puertas dentro del escenario (`motor/opciones.js` como fuente de ideas). Cada una añade una capa nueva y no abre un texto.
 4. **Relaciona.** «Tu mundo» une los temas por lo que comparten, como ya hace la portada de escenarios.
-5. **Comparte.** El cartel de 1200×630 que ya existe.
+5. **Comparte.** Solo el cartel de 1200×630 que ya existe, tal cual. No se le dedica tiempo.
 6. **El aspecto.** El look «Noche» (`docs/LOOK.md`), que es el que funcionó. Nada que huela a hecho con IA (`docs/presentacion/04-ASPECTO.md` § 10, y lo rechazado en `CLAUDE.md`).
 7. **El coste.** El escenario gasta hoy Sonnet con búsqueda: 17,48 USD de los 19 gastados en diciembre. Prueba Haiku para las capas y deja Sonnet solo donde Haiku salga peor de forma visible, con la comparación apuntada.
 
