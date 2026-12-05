@@ -1,0 +1,171 @@
+# Traspaso: cómo seguir el trabajo del equipo de and also
+
+Última actualización: 05-12-2026, 09:55 UTC (cuenta principal).
+
+Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
+
+## Dónde estamos
+- **Encargo (05-12):**
+  - rescatar el proyecto, auditarlo y presentar al fundador un resultado muy mejorado, probado y pulido, hecho por un equipo de agentes autónomos;
+  - **no se le escribe hasta tener algo definitivo**;
+  - detalle, definición del producto y los 17 criterios con los que juzgará: `docs/equipo/BRIEF.md`.
+- **Fase actual:** 1 de 5 (rescate, auditoría, negocio, aspecto y nombre, marketing). Cinco agentes escriben en `docs/presentacion/`.
+- **Siguiente paso:**
+  - cuando la fase 1 esté terminada, revisar las entregas con los 17 criterios;
+  - después, lanzar la fase 2: el creativo y la síntesis del producto.
+
+## 1. Antes de empezar (siempre, también al volver)
+1. Trae lo último y mira qué se ha movido:
+   ```bash
+   git fetch origin
+   git for-each-ref --sort=-committerdate --count=8 --format='%(committerdate:iso) %(refname:short) · %(subject)' refs/remotes/origin
+   ```
+2. Ponte en la rama del trabajo y júntala con lo último:
+   ```bash
+   git checkout claude/fervent-noether-6hsn5l || git checkout -b claude/fervent-noether-6hsn5l origin/claude/fervent-noether-6hsn5l
+   git pull --no-rebase --no-edit origin claude/fervent-noether-6hsn5l
+   ```
+   Si en el paso 1 sale otra rama `claude/…` más reciente con trabajo del equipo (una sesión que no pudo subir a esta), júntala con `git merge --no-edit origin/<esa-rama>`.
+3. Lee el **Registro** del final. La última línea dice quién trabajó, qué hizo y cuál es el siguiente paso.
+   - Si la otra cuenta tiene un turno abierto (sin «cierra turno» después) **y** hay commits suyos de hace menos de 1 hora, no toques lo mismo. Haz algo independiente, o no hagas nada y vuelve más tarde.
+   - Si su turno abierto lleva más de 1 hora sin commits, se quedó sin créditos. Toma el relevo y apúntalo.
+4. Mira el estado de cada entrega en dos sitios:
+   - la primera línea `Estado:` de cada documento de `docs/presentacion/`;
+   - la tabla del apartado 4.
+5. Abre turno: añade una línea al Registro, haz commit y push.
+
+## 2. Mientras trabajas
+- **Haz commit y push a menudo:** al cerrar cada bloque y, como mucho, cada 20-30 minutos. Cualquiera de las dos cuentas puede quedarse sin créditos sin aviso, y lo que no esté subido se pierde.
+- Antes de cada push: `git pull --no-rebase --no-edit origin claude/fervent-noether-6hsn5l`.
+- Commits en castellano.
+- **Los agentes:**
+  - no hacen commit ni push; lo hace la sesión que los coordina;
+  - escriben su entrega en el repositorio por partes, con una línea `Estado:` arriba («en curso… Hecho… Falta…» o «terminado»).
+- **Al parar:**
+  - cierra turno en el Registro con lo hecho, lo que queda y el siguiente paso exacto;
+  - actualiza la tabla del apartado 4.
+
+## 3. Reglas que no se negocian
+- **El repositorio es público.** Nada de claves, tokens, códigos (tampoco el de evaluación ni el maestro), contraseñas, ni datos personales del fundador o de su familia.
+- **No se escribe al fundador durante el trabajo.** Solo para presentarle el resultado definitivo, o ante un bloqueo real que solo él pueda resolver.
+- **Nada en su nombre y nada de gasto.** No se publica en redes ni se envían mensajes o formularios por él.
+  - Política de gasto: 0 € además de los 100 USD de créditos de AWS.
+  - Anthropic de pago: 0.
+  - Tavily: en su plan gratuito.
+- No activar «Enable Access» en el Worker.
+- **Cuidado con `main`.**
+  - Lo que se fusiona ahí se publica en andalso.news.
+  - Si toca `proxy/**`, se publica también el Worker.
+  - Nada va a `main` sin el PR final de la fase 5.
+- **El contenido:**
+  - castellano de España;
+  - neutralidad política;
+  - sin fotos de personas;
+  - siempre con fuentes;
+  - nada de patrones oscuros.
+
+## 4. Plan por fases y estado
+Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/encargos/` (encargos).
+
+| Fase | Pieza | Quién (tipo de agente) | Entrega | Encargo | Estado (05-12, 09:55 UTC) |
+|---|---|---|---|---|---|
+| 1 | Rescate de lo que el fundador tiene en la cabeza | `general-purpose` | `01-LO-QUE-TIENES-EN-LA-CABEZA.md` | `01-rescate.md` | En curso |
+| 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | En curso (capturas subidas) |
+| 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | En curso |
+| 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
+| 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | En curso |
+| 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | Pendiente: se lanza al terminar la fase 1 |
+| 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
+| 3 | Construcción del motor | `tecnologia` | `motor/` y el banco de pruebas | Por escribir | Pendiente |
+| 3 | Construcción de la app | `disenador-web` | `app/` | Por escribir | Pendiente |
+| 3 | Construcción de las vistas | `paneles` | `app/vistas/` | Por escribir | Pendiente |
+| 4 | Pruebas, arreglos y revisión de marca | Todos, y `marca` al final | Informes en `docs/presentacion/` | Por escribir | Pendiente |
+| 5 | Presentación definitiva (Artifact) y PR | La sesión que coordina, con razonamiento máximo | `00-PRESENTACION.md` y su página | — | Pendiente |
+
+Hecho antes y vigente:
+- **Motor M1:** separa lo que llega y tiene memoria. Está medido en `docs/MOTOR.md` y `docs/banco/`.
+- **PR #18:** fusionado el 05-12 a las 09:31 UTC. El intermediario busca primero en fuentes fiables (`allowed_domains` → `include_domains` de Tavily), y el Worker está publicado. **Falta medirlo.**
+- **Tema de ejemplo del núcleo, con hechos reales:** `app/datos/ejemplo-euribor.json`.
+
+## 5. Qué hay que hacer en cada fase
+**Fase 1: cerrarla.**
+- Cuando un agente termine, revisa su entrega con los 17 criterios (`docs/equipo/BRIEF.md`) antes de darla por buena: que esté probada, sin relleno y sin datos personales.
+- Si una entrega se quedó a medias y su agente ya no existe (otra sesión, créditos agotados), relánzalo con su encargo (apartado 6).
+
+**Fase 2: la propuesta.**
+1. Lanza al `creativo` con `docs/equipo/encargos/07-creativo.md`.
+2. Cuando acabe, pide a `negocio` que ordene esa hoja de ruta con números (coste, ingreso y enganche) en un apartado de `03-MERCADO-Y-NEGOCIO.md`.
+3. La sesión que coordina escribe, con razonamiento máximo, dos documentos:
+   - `05-PRODUCTO.md`, el producto definitivo:
+     - empieza desde cualquier cosa (un enlace, una idea, un hecho, un partido, un tema, un comentario, una pregunta, una cita, una duda);
+     - separa o desgrana, da opciones, relaciona, representa y comparte;
+     - sirve a estudiantes;
+     - no es un chat;
+     - decide si la unidad es «tema» o «proyecto», y el nombre (con `04b-NOMBRE.md`).
+   - `05-CONTRATO.md`, el contrato final del núcleo, a partir de `docs/equipo/CONTRATO-borrador.md`.
+
+**Fase 3: la construcción.** Los encargos se escriben a partir de `05-PRODUCTO.md` y `05-CONTRATO.md`.
+- **Motor (`tecnologia`):**
+  - `empezar` (separar o desgranar, más opciones), memoria por proyecto, `investigar`, `relacionar`, `componer` con guardas, `vistas`, y el banco de pruebas;
+  - volver a medir con la búsqueda fiable;
+  - decidir entre Haiku y Sonnet;
+  - proponer que el cupo cuente por operación y no por llamada.
+- **App (`disenador-web`):** en `app/`, siguiendo `04-ASPECTO.md` y la maqueta.
+- **Vistas (`paneles`):** en `app/vistas/`, con `andalsoVistas.pinta(contenedor, tipo, datos, { alTocar, alRelacionar })`.
+
+**Fase 4: las pruebas.**
+- **Automáticas:** Playwright en escritorio (1440x900) y en móvil (390x844, táctil).
+- **Con IA real:** dentro del cupo.
+- **Juez ciego.**
+- **Personas reales:** 3-5, al menos un estudiante. Es lo único que habrá que pedir al fundador antes de presentar.
+- **Al final:** arreglos y revisión final de marca (`marca`).
+
+**Fase 5: la presentación.**
+- La presentación definitiva y pulida: página Artifact y `docs/presentacion/00-PRESENTACION.md`.
+- El PR.
+- Después, la cuenta principal borra su tarea programada «Retomar el equipo de and also».
+
+## 6. Cómo lanzar o relanzar un agente
+- Usa la herramienta Agent, en segundo plano, con el tipo de la tabla (las definiciones están en `.claude/agents/`).
+- El prompt es el archivo de su encargo entero. Si ya hay algo escrito, añade: «Sigue desde lo que ya haya en tu entrega; no empieces de cero».
+- Añade siempre la norma de guardado: «Escribe tu entrega en su ruta final del repositorio por partes, con la línea Estado: arriba. No hagas commit ni push».
+- Los agentes de una sesión no se ven desde la otra. Si la sesión que los lanzó ya no está, se dan por perdidos y se relanzan.
+
+## 7. IA real y cupos
+- **Cómo funciona la invitación de evaluación:**
+  - el intermediario acepta `Authorization: Bearer <código>` sin origen web;
+  - solo en las rutas `/`, `/yo` y `/lee`;
+  - solo para invitaciones cuyo nombre empieza por «bucle» (`proxy/worker.js`, `docs/METODOLOGIA.md` §8).
+- **Cupo:** 60 llamadas al día para todo el equipo. Se renueva a las 00:00 UTC.
+- **Tavily:** plan gratuito de 1.000 créditos al mes, ya muy usados.
+- **El código no está en el repositorio.**
+  - La sesión original lo guarda en un archivo privado de su espacio de trabajo.
+  - Otra sesión lo pide con el formulario seguro de credenciales del entorno: herramienta `request_credential`, host `api.andalso.news`, cabecera `Authorization`, prefijo `Bearer`.
+  - El fundador lo escribe en ese formulario. Vale el de la invitación «bucle», u otro que cree desde su panel con un nombre que empiece por «bucle».
+  - Con eso, los scripts pueden llevar un valor de relleno (`BUCLE_CODIGO=relleno …`): el proxy pone el verdadero.
+  - **Nunca** se pide ni se pega en el chat.
+- Sin código, se trabaja con respuestas grabadas: `docs/banco/*.json` y `page.route` en Playwright.
+
+## 8. Nivel de razonamiento recomendado
+- **Alto** para coordinar, guardar, esperar a los agentes y construir con un encargo claro.
+- **Máximo** para la síntesis del producto (fase 2), la revisión final y la presentación (fases 4 y 5).
+
+## 9. Lo que solo está en la sesión original (y qué hacer sin ello)
+- **Los mensajes del fundador en bruto:** son privados.
+  - Su versión limpia es `docs/presentacion/01-LO-QUE-TIENES-EN-LA-CABEZA.md`.
+  - El expediente `docs/equipo/BRIEF.md` recoge lo esencial, con citas literales.
+- **El código de evaluación:** ver el apartado 7.
+- **La tarea programada «Retomar el equipo de and also»:**
+  - es de la cuenta principal y despierta a la sesión original cada 2 horas, en el minuto 43;
+  - al despertar, esa sesión sigue el apartado 1, así que no pisa a la otra.
+
+## Registro
+Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir y cerrar turno, escribe «abre turno» o «cierra turno».
+
+- 2026-12-05 09:26 · cuenta principal · Fase 1 lanzada: rescate, auditoría, negocio, marca y comunidad.
+- 2026-12-05 09:31 · cuenta principal · PR #18 fusionado y Worker publicado (búsqueda en fuentes fiables).
+- 2026-12-05 09:55 · cuenta principal · **Abre turno.**
+  - Traspaso documentado: este archivo y `docs/equipo/` (expediente, contrato borrador y encargos).
+  - Agentes avisados de guardar por partes en el repositorio.
+  - Guardado automático cada 10 minutos mientras trabajan.
+  - Siguiente paso: revisar las entregas de la fase 1 cuando terminen y lanzar al creativo.

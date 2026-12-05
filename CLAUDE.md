@@ -2,6 +2,8 @@
 
 Este archivo resume el estado del proyecto para que cualquier sesión de Claude pueda retomarlo sin perder contexto. Respuestas e interfaz siempre en castellano.
 
+> **Trabajo en curso (desde el 05-12-2026):** un equipo de agentes prepara la propuesta definitiva para el fundador. Antes de hacer nada, lee `docs/TRASPASO.md` (rama `claude/fervent-noether-6hsn5l`) y sigue su protocolo: puede haber otra sesión de Claude trabajando en lo mismo.
+
 ## Qué es
 - Lema: «Otra manera de informarte. Tu manera de informarte.»
 - Es el diario vivo de **temas** de una persona. Captura cosas de cualquier fuente (X, Instagram, El País, El Confidencial, libros, apuntes, IAs) en un **bolsillo** con dos clics. Cada tema es una composición abierta que crece: investiga con un chat con IA (preguntas sugeridas, barra de lenguaje natural), añade piezas a apartados, las relaciona y amplía.
