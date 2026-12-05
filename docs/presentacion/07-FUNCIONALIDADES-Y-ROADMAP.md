@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 12:55 UTC). Hecho: §1 (el núcleo en una página). Falta: §2 (opciones por tipo de comienzo, con ejemplos comprobados), §3 (funcionalidades), §4 (las 5 ideas y las 2 maquetas con capturas), §5 (hoja de ruta), §6 (lo que no haríamos), «Dónde discrepo» y anexo de la IA real.
+Estado: en curso (05-12, 13:50 UTC). Hecho: §1 (el núcleo), §2 (las opciones de 13 tipos de comienzo, con la prueba con la IA real: 3 llamadas, 0,033 USD) y §3 (40 funcionalidades). Falta: §4 (las 5 ideas y las 2 maquetas con capturas), §5 (hoja de ruta), §6 (lo que no haríamos), «Dónde discrepo», «Si contestas distinto» y anexo A.
 
 # 07 · Funcionalidades y hoja de ruta
 
@@ -22,9 +22,9 @@ Una caja. Pegas, compartes o escribes lo que sea. Lo demás lo pone and also, y 
 
 | Paso | Lo que hace and also | Lo que haces tú | Lo que gasta |
 |---|---|---|---|
-| **1. Comienzo** | Reconoce qué le has dado. O **afirma algo** (un enlace, un mensaje reenviado, una captura, una cita, un comentario) o es **una semilla** (una pregunta, una idea, un tema, un partido, una duda, un plan). | Pegas, compartes desde otra app o escribes. Sin modos ni menús. | Reconocer y proponer caminos: una llamada corta a Haiku, sin búsqueda (medido en el anexo A) |
-| **2. Separar o desgranar** | **Separar**, si afirma algo: el texto tal cual, con las marcas del corrector; el grano (hechos con fuente y estado), lo dicho (con nombre) y la paja (con su porqué). Si es una pregunta, **se separa su premisa, no la pregunta**: «tu pregunta da por hecho que el BCE no ha subido tipos, y los ha subido dos veces este año». **Desgranar**, si es una semilla: los hechos de partida, las voces y los **huecos** que la componen (un once tiene once; un viaje, días; un tema de examen, epígrafes). | Lees tu propio texto corregido, o eliges qué hueco llenar primero. | Una llamada con búsqueda: 0,088 USD con Sonnet o 0,020 con Haiku, más 6 créditos de Tavily |
-| **3. Opciones** | De 3 a 5 caminos **de ese comienzo**. Cada uno dice qué hace, en qué vista acaba y si gasta. Nunca preguntas de plantilla. | Eliges uno, o ninguno. | Nada más: salen con el paso 1 |
+| **1. Comienzo** | Reconoce qué le has dado. O **afirma algo** (un enlace, un mensaje reenviado, una captura, una cita, un comentario) o es **una semilla** (una pregunta, una idea, un tema, un partido, una duda, un plan). | Pegas, compartes desde otra app o escribes. Sin modos ni menús. | Reconocer y proponer los primeros caminos: una llamada corta a Haiku, sin búsqueda. Medido: **0,003 USD y 4 s** (anexo A) |
+| **2. Separar o desgranar** | **Separar**, si afirma algo: el texto tal cual, con las marcas del corrector; el grano (hechos con fuente y estado), lo dicho (con nombre) y la paja (con su porqué). Si es una pregunta, **se separa su premisa, no la pregunta**: «tu pregunta da por hecho que el BCE no sube tipos, y los ha subido dos veces este año, en junio y en septiembre» (hecho H31 del ejemplo, con Expansión del 11-11-2026 como fuente). **Desgranar**, si es una semilla: los hechos de partida, las voces y los **huecos** que la componen (un once tiene once; un viaje, días; un tema de examen, epígrafes). | Lees tu propio texto corregido, o eliges qué hueco llenar primero. | Una llamada con búsqueda: 0,088 USD con Sonnet o 0,020 con Haiku, más 6 créditos de Tavily |
+| **3. Opciones** | De 3 a 5 caminos **de ese comienzo**. Cada uno dice qué hace, en qué vista acaba y si gasta. Nunca preguntas de plantilla. Salen en dos tiempos: las de forma, al instante; las que llevan nombres y fechas, cuando termina el paso 2, sacadas de lo separado (§2). | Eliges uno, o ninguno. | Nada más: las primeras salen con el paso 1 y las otras, del paso 2 |
 | **4. Relacionar** | Junta lo que ya sabías (la memoria: el mismo hecho que te llega por cuatro sitios es uno) y propone relaciones, solo con fuente. | Dibujas las tuyas. Van en verde. | Proponer: Haiku sin búsqueda, unos 0,011 USD (estimación de finanzas). Las tuyas: 0 |
 | **5. Representar** | Tiempo, Conexiones, Causa y efecto y Mapa, ya hechas y probadas (`08-VISTAS.md`, 116 de 116). Más la **pizarra**, que propongo en el §4. | Tocas, acercas, ordenas, llenas huecos. | 0: se dibujan con lo que ya hay, no se le piden a la IA |
 | **6. Compartir** | Tu noticia, tu once, tu mapa, «la corrección» para el grupo. Con enlace, y con «Sigue tú este tema» para quien lo recibe (`06-MARKETING-AUTOGESTIONADO.md`, M1). | Decides qué sale, cuándo y con qué nombre. | Redactar tu noticia: unos 0,03 USD (estimación). Verla o seguirla: 0 |
@@ -52,13 +52,343 @@ La ventaja es de tiempo, no una muralla: cada pieza existe por separado y un gig
 
 ## 2. Las opciones por tipo de comienzo
 
-(En curso.)
+Es lo que más engancha y lo más fácil de hacer mal. Un chat también ofrece «¿quieres que profundice?». La diferencia se tiene que ver en el primer botón.
+
+### Qué es una opción
+
+Un paso con nombre: un verbo, algo de **este** comienzo, la vista donde acaba y lo que gasta. Por ejemplo: **«9 o 80 millones, frente a frente»**, que acaba en Conexiones y no gasta.
+
+Siete reglas, para el motor y para quien lo construya:
+
+1. **De 3 a 5.** Más es un menú.
+2. **De este comienzo.** El botón lleva un nombre, una cifra o una fecha que ya está en lo que has dado o en lo que se ha separado. Si valdría igual para otro comienzo, no sale.
+3. **Una, al menos, es construir:** pones tú las piezas (tu once, tus días, tu tabla, tu cuota).
+4. **Una, al menos, no gasta.**
+5. **Las opciones no afirman nada: proponen qué mirar.** Un dato que no esté separado y con fuente no puede salir en un botón. Es el seguro contra lo de Carvajal: la IA sabe cosas caducadas, y un botón es donde menos se notaría.
+6. **Si el comienzo afirma algo, primero se separa.** Las opciones buenas salen después, del grano. En la prueba con la IA real, ante la captura de «Ladran, Sancho», propuso «buscar el capítulo y la escena exacta donde Quijote dice esto a Sancho». Ese capítulo no existe.
+7. **La vista y el gasto los pone el código, no la IA.** En la misma prueba, la IA llamó «mapa» a cualquier esquema y dio por gratis caminos que necesitaban buscar fuera (anexo A).
+
+### Cómo salen: en dos tiempos
+
+| Cuándo | Qué sale | De dónde | Gasta |
+|---|---|---|---|
+| **Al instante** (paso 1) | Dos o tres opciones de forma: «Pon tu once», «Calcula tu cuota», «Monta los cinco días» | Una plantilla por tipo de comienzo, rellena con las palabras del propio comienzo | 0,003 USD con Haiku y 4 s (medido), o 0 si se rellena sin IA |
+| **Al terminar de separar o desgranar** (paso 2) | Dos o tres opciones con nombre propio: «9 o 80 millones», «15 de diciembre: el dato que lo cierra», «La idea de debajo: el eterno retorno» | El grano, las voces y los huecos, que ya llevan fuente | Nada más: va en el precio del paso 2 |
+| **Al volver**, días después | Lo que ha cambiado y las fechas que han llegado | La memoria de hechos | 0, o un hilo por hecho el día que le toca |
+
+Las mejores son las del segundo tiempo, y no pueden salir antes. Sin buscar, la IA no puede nombrar a Nietzsche al hablar de *Atrapado en el tiempo* sin saltarse la regla 5. Cuando el paso 2 lo encuentra con su fuente, sí.
+
+### Cómo leer las tablas
+
+- **Acaba en**: una de las cuatro vistas ya hechas (Tiempo, Conexiones, Causa y efecto y Mapa; `08-VISTAS.md`), una de las que propongo (Pizarra, Frente a frente, Campo, Días y Sala; §3 y §4), las **Fechas que esperan** (§4) o una obra para enseñar (Tu noticia, Tu once, La corrección, Repaso).
+- **Gasta**: **0** (no llama a la IA), **1 hilo** (una investigación con búsqueda: unos 0,07 USD con Sonnet y 4 créditos de Tavily, según finanzas; unos 0,02 USD con Haiku, estimación mía a su precio) o **1 separación** (0,020–0,088 USD, medido). Son las unidades del plan de negocio: el plan gratis lleva 10 separaciones y 5 hilos al mes (`03-MERCADO-Y-NEGOCIO.md`).
+- Los ejemplos son reales y están mirados el 05-12-2026, con su fuente. Lo que tiene fecha futura va como lo que es: algo que aún no ha pasado.
+
+### 2.1 Un enlace
+
+**El ejemplo.** «Las pensiones contributivas subirán un 3,5 % en 2027» ([BBVA Mi Jubilación](https://www.bbvamijubilacion.es/blog/las-pensiones-contributivas-subiran-un-35-en-2027/) y [revista de la Seguridad Social](https://revista.seg-social.es/-/mas-de-10-6-millones-de-pensiones-contributivas%C2%A0subiran-el-3-5-por-ciento-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027), 27-11-2026).
+
+**Lo que separa.** El 3,5 % es la media del IPC de diciembre de 2025 a noviembre de 2026: un 3,52 %, redondeado ([Orain](https://orain.eus/es/actualidad/economia/2026/11/27/las-pensiones-contributivas-subiran-un-35-en-2027-las-minimas-un-142/), 27-11-2026). Las mínimas y las no contributivas suben entre el 8,8 % y el 14,2 %, según la modalidad. Y lo que lo cierra aún no ha pasado: el INE publica el IPC definitivo de noviembre el 15 de diciembre. El 3,5 % queda «confirmado, a falta del día 15».
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Cuánto sube la tuya** | Pones la cuantía (no sale de tu navegador) y te da la cifra de enero con el porcentaje que le toca | Pizarra: tu cuenta | 0 |
+| **15 de diciembre: el dato que lo cierra** | Guarda la fecha; ese día mira solo ese hecho y te dice si ha cambiado algo | Fechas que esperan | 0 hoy; 1 hilo ese día |
+| **Por qué unas suben 3,5 y otras 14,2** | La regla de cada tipo de pensión, con su norma | Causa y efecto | 1 hilo |
+| **Las subidas de otros años, en fila** | La serie oficial frente al IPC de cada año | Tiempo | 1 hilo |
+
+### 2.2 Un mensaje reenviado
+
+**El ejemplo.** La cadena del euríbor del ejemplo del repositorio (el texto es de ejemplo; los datos, reales): «el euríbor se ha disparado al 4 % y en enero las cuotas suben 300 euros al mes».
+
+**Lo que separa.** El euríbor cerró noviembre en el 3,314 % (Banco de España, 01-12-2026), no en el 4 %. Para una hipoteca de 150.000 € a 25 años, la subida ronda los 89–103 € al mes, no 300 (una fuente). «Los bancos se están forrando» es una opinión sin nombre: va a la paja. Y falta algo que el mensaje no dice: el BCE decide el 17 de diciembre.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Devuélvelo corregido al grupo** | Tu mensaje con las marcas del corrector y la cifra buena encima, en una imagen 4:5 | La corrección | 0 |
+| **Tu cuota, con tu hipoteca** | Pones capital, plazo, diferencial y mes de revisión. Tu revisión queda como fecha tuya, en verde | Pizarra y Fechas que esperan | 0 |
+| **17 de diciembre: lo que decida el BCE** | Ese día, solo ese hecho | Fechas que esperan | 0 hoy; 1 hilo ese día |
+| **De la inflación a tu cuota, paso a paso** | La cadena con lo ya separado: inflación, BCE, euríbor, tu revisión | Causa y efecto | 0 |
+| **¿Como en 2008?** | Las tres cimas del euríbor, en una línea | Tiempo | 1 hilo |
+
+### 2.3 Una captura
+
+**El ejemplo.** La imagen que circula con «Ladran, Sancho, señal que cabalgamos» y la firma de Cervantes.
+
+**Lo que separa** (lee el texto de la imagen). La frase no está en el *Quijote* ([Chequeado](https://chequeado.com/el-explicador/en-don-quijote-de-la-mancha-no-se-dice-ladran-sancho-senal-que-cabalgamos/); [El Espectador](https://www.elespectador.com/opinion/columnistas/manuel-drezner/don-quijote-no-hablo-de-perros-ladrando/)). La idea más parecida está en un poema de Goethe de 1808, «Kläffer», aunque tampoco con esas palabras. La firma es falsa; el origen, en disputa.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Devuélvela con la firma buena** | La misma imagen, con la firma tachada y la nota del corrector | La corrección | 0 |
+| **De Goethe a tu grupo** | Cómo ha viajado la frase: lo que se puede documentar y lo que no | Tiempo | 1 hilo |
+| **Tu colección de frases mal firmadas** | Un proyecto que crece cada vez que te llega otra | Pizarra | 0 |
+
+Leer la imagen añade unos 1.600 tokens de entrada (regla de Anthropic: ancho × alto / 750, con la imagen reducida a 1,15 megapíxeles): unos 0,002 USD con Haiku. **Estimación.**
+
+### 2.4 Una cita
+
+**El ejemplo.** «Lo que no te mata te hace más fuerte», de Nietzsche.
+
+**Lo que separa.** El autor, sí. La frase, a medias: Nietzsche escribe «me», no «te» («Was mich nicht umbringt, macht mich stärker»), bajo el título «De la escuela de guerra de la vida», en *Crepúsculo de los ídolos* (escrito en 1888; «Sentencias y flechas», 8). Lo que circula es un consejo para otros; lo que escribió es una frase sobre sí mismo.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Léela entera, en su sitio** | El aforismo con lo de antes y lo de después, en una edición de referencia | La ficha de la fuente | 1 hilo |
+| **Del «me» al «te»** | Cuándo empieza a circular cambiada, hasta donde se puede documentar | Tiempo | 1 hilo |
+| **Otras de Nietzsche que circulan** | Tu colección: firma buena, firma mala y frase cambiada | Pizarra | 0 |
+| **Llévala a «Atrapado en el tiempo»** | Solo si tienes ese proyecto: el puente es el autor | El also (§4) | 0 |
+
+### 2.5 Un comentario
+
+**El ejemplo.** Alguien dice en la comida: «Esto del euríbor es como en 2008».
+
+**Lo que separa.** A medias: sube, pero está lejos. La media de julio de 2008 fue del 5,393 %, su máximo histórico; la de octubre de 2023, del 4,160 %; la de noviembre de 2026, del 3,314 % (serie del Banco de España). Y algo que el comentario no ve: según el INE, citado por medios menores, el 62,5 % de las hipotecas nuevas de septiembre de 2026 se firmaron a tipo fijo (en el ejemplo, «fuentes menores» hasta leerlo en el INE).
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **2008, 2023 y hoy, en una línea** | Las tres cimas y el camino entre ellas | Tiempo | 0 si ya está en tu memoria; si no, 1 hilo |
+| **Lo que ha cambiado desde 2008** | Fijo y variable, plazos, condiciones al firmar | Frente a frente | 1 hilo |
+| **Contéstale con la línea** | La línea del tiempo, en una imagen para el grupo | La corrección | 0 |
+| **Súmalo a «Mi hipoteca»** | Si ya tienes ese proyecto, entra como un hecho más, sin repetir lo que ya sabías | Tu proyecto | 0 |
+
+### 2.6 Una pregunta
+
+**El ejemplo.** «¿Por qué el BCE no sube los tipos si la inflación está al 4 %?»
+
+**Lo que separa: la premisa, no la pregunta.** Da por hecho que el BCE no sube, y los subió en junio y en septiembre (Expansión, 11-11-2026). El 17 de diciembre vuelve a decidir, con una subida que el mercado da por hecha al 93 % (Morningstar y Raisin, 01-12-2026; fuentes menores). Y el 4 % es el de España (4,1 % adelantado de noviembre, INE). El BCE mira la inflación de la zona del euro, que fue del 4,0 % en octubre (Eurostat, citado por medios menores).
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Las subidas de 2026, en fila** | Junio, septiembre y lo que se espera el 17, con la inflación al lado | Tiempo | 0 |
+| **Cómo decide el BCE** | Del dato de inflación a la decisión, con lo que dice el propio banco | Causa y efecto | 1 hilo |
+| **17 de diciembre: guárdalo** | Ese día, solo ese hecho | Fechas que esperan | 0 hoy; 1 hilo ese día |
+| **Qué te toca a ti** | Si entre tus proyectos hay hipoteca, ahorro o pensiones, dónde entra cada cosa | Conexiones | 0 |
+
+### 2.7 Una idea
+
+**El ejemplo.** «Creo que los veranos son cada vez más largos».
+
+**Lo que desgrana**: qué tendría que ser verdad y qué dice quien lo mide. AEMET calcula que el verano dura unas cinco semanas más que a comienzos de los ochenta ([blog de AEMET](https://aemetblog.es/2024/07/06/el-avance-implacable-del-verano-en-espana-analisis-sobre-su-progresivo-alargamiento-2/), actualización de junio de 2024). No es una línea recta: un verano puede ser más corto que el anterior, y no se alarga igual en todas partes. El de 2026 lo resumió así el ministerio: «Un verano de cuatro meses bate récords de calor en, al menos, siglo y medio» ([MITECO](https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/septiembre/un-verano-de-cuatro-meses-bate-records-de-calor-en--al-menos--si.html), septiembre de 2026). El hueco: qué cuenta como verano (AEMET mide el verano térmico, no el del calendario).
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Qué cuenta como verano** | El verano térmico frente al del calendario | Frente a frente | 0 |
+| **Los veranos desde los setenta, en fila** | Cuándo empieza y acaba cada uno | Tiempo | 1 hilo |
+| **Dónde se ha alargado más** | Por zonas, con lo que publica AEMET | Mapa | 1 hilo |
+| **Tu argumento, con sus pruebas** | Lo escribes tú; and also comprueba que cada frase se sostiene | Tu noticia | unos 0,03 USD (estimación) |
+
+### 2.8 Una película, un libro o una serie
+
+**El ejemplo.** «Anoche vi *Atrapado en el tiempo* y no me la quito de la cabeza».
+
+**Lo que desgrana.** Es de 1993 y la dirigió Harold Ramis. Un hombre revive una y otra vez el mismo 2 de febrero, el Día de la Marmota, en Punxsutawney (Pensilvania), aunque se rodó en Woodstock (Illinois). Y la idea de debajo: el eterno retorno, que Nietzsche plantea en *La gaya ciencia* (1882, § 341) y con el que Kundera abre *La insoportable levedad del ser* (1984).
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **La idea de debajo: el eterno retorno** | De Nietzsche a Kundera, a la película y a *Muñeca rusa* (2019), con lo que dice cada uno en sus palabras | Conexiones | 1 hilo |
+| **Otras historias atrapadas en un día** | Las que se pueden documentar, en orden | Tiempo | 1 hilo |
+| **Dónde pasa y dónde se rodó** | Dos lugares para la misma historia | Mapa | 0 |
+| **Tu ciclo: qué leer o ver después** | Lo eliges tú; and also te dice qué tiene que ver cada pieza con las otras | Pizarra | 0 |
+
+### 2.9 Un tema o un hecho
+
+**El ejemplo.** «La caída de Constantinopla».
+
+**Lo que desgrana.** Cayó el 29 de mayo de 1453, tras un asedio que empezó el 6 de abril: Mehmed II frente a Constantino XI. El 22 de abril, los otomanos pasaron barcos por tierra hasta el Cuerno de Oro. Las voces: cronistas que lo vivieron, como el veneciano Nicolò Barbaro. Y un hueco que da juego: que marque «el fin de la Edad Media» es una convención, y hay quien pone el corte en 1492.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Recórrelo como un museo** | Sala por sala: la ciudad, el asedio, los barcos, la caída y lo que vino después | Sala (§3) | 0 con lo desgranado |
+| **El asedio, día a día** | Del 6 de abril al 29 de mayo | Tiempo | 1 hilo |
+| **¿Fin de la Edad Media? Las otras fechas** | Quién pone el corte dónde, y por qué | Conexiones | 1 hilo |
+| **Ponte a prueba** | Preguntas sacadas de tus hechos, sin IA | Repaso | 0 |
+
+### 2.10 Una duda de estudio
+
+**El ejemplo.** «Tema 5 de la oposición: no distingo bien una ley orgánica de un real decreto-ley».
+
+**Lo que desgrana**, en los epígrafes del tema y con la Constitución del BOE como fuente: quién la dicta (las Cortes o el Gobierno); cuándo (las materias del artículo 81.1, o la «extraordinaria y urgente necesidad» del 86.1); cómo se aprueba (mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto, 81.2; o convalidación del Congreso en treinta días, 86.2), y qué no puede tocar un decreto-ley (86.1).
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Frente a frente: la tabla** | Cinco filas: quién, cuándo, cómo, límites y control | Frente a frente | 0 |
+| **Los dos artículos, en su texto** | El 81 y el 86, literales, con tus subrayados | Tus apuntes | 0 |
+| **Un decreto-ley que no se convalidó** | Un caso real, con sus fechas | Tiempo | 1 hilo |
+| **Ponte a prueba** | Diez preguntas sacadas de la tabla; las que falles vuelven en el repaso | Repaso | 0 |
+| **Pega tus apuntes** | Te los marca como el corrector: bien, a medias o mal, con el artículo al lado | Tus apuntes, corregidos (§4) | 1 separación |
+
+### 2.11 Un partido
+
+**El ejemplo.** «Real Madrid 1–2 Alavés» (28-11-2026, jornada 14).
+
+**Lo que desgrana.** Abrió el marcador Toni Martínez, en el minuto 22. El Madrid se quedó tercero, con 33 puntos, a uno del Atlético y a tres del Barcelona, y cortó una racha de diez victorias seguidas ([Emisoras Unidas](https://emisorasunidas.com/deportes/2026/11/28/resultado-real-madrid-vs-alaves-jornada-14-lalia/), 28-11-2026). Un titular habla de una expulsión; con una sola fuente, se queda en «una fuente» hasta que haya otra.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Pon tu once para el próximo** | Lo montas tú, y and also mira cada nombre: si está lesionado, sancionado o ya no está en el equipo (lo de Carvajal) | Campo | 0 montar; 1 hilo comprobar |
+| **La racha, de principio a fin** | Las diez victorias y la derrota, en orden | Tiempo | 1 hilo |
+| **Lo que dijeron los dos entrenadores** | Sus palabras, con nombre y fecha | Lo dicho | 1 hilo |
+| **Mándalo al grupo** | La clasificación y tu once, en una imagen | Tu once | 0 |
+
+### 2.12 Un fichaje o un rumor
+
+**El ejemplo.** «El Madrid recompra a Nico Paz por 9 millones», que sigue circulando.
+
+**Lo que separa.** Está superado. La cláusula de 9 millones era la del acuerdo anterior y se extinguió en junio de 2026, cuando el Como pagó unos 60 millones por el 50 % que conservaba el Madrid ([El Español](https://www.elespanol.com/deportes/futbol/20260626/real-madrid-vende-nico-paz-millones-asegura-clausula-recompra/1003744301438_0.html), 26-06-2026; [Trivela](https://trivela.com.br/espanha/detalhes-negociacao-bizarra-paz-como-real-madrid/), que cita a The Athletic). Lo vigente es una opción de recompra de unos 80 millones, con una ventana del 1 al 15 de julio de 2027 ([Bloomberg Línea](https://www.bloomberglinea.com/linea-deportiva/el-contrato-y-el-salario-con-los-que-nico-paz-regresaria-al-real-madrid/)). Nadie ha confirmado que vaya a ejercerse.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **9 o 80 millones, frente a frente** | El dato viejo, tachado y apuntando al nuevo, con la fecha en que cambió | Conexiones (relación «actualiza») | 0 |
+| **Del 1 al 15 de julio de 2027** | La ventana, guardada. Ese día, solo ese hecho | Fechas que esperan | 0 hoy; 1 hilo ese día |
+| **Ponlo en tu once** | Con él y sin él. Si en julio no vuelve, tu once te lo dice | Campo | 0 |
+| **Su camino, club a club** | Dónde ha jugado y cuándo | Mapa y Tiempo | 1 hilo |
+
+### 2.13 Un plan o un viaje
+
+**El ejemplo.** «Navidad en Madrid con dos niños de 6 y 9 años, del 26 al 30 de diciembre».
+
+**Lo que desgrana.** Cinco días con mañana y tarde: diez huecos. Lo que ya tiene fecha: el mercado de Navidad de la Plaza Mayor, hasta el 31 de diciembre de 2026 ([esmadrid.com](https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor)). Lo que aún no: a 5 de diciembre no hemos encontrado publicadas las fechas de Cortylandia de este año, y la Cabalgata, que suele ser el 5 de enero, cae fuera de vuestras fechas.
+
+| Opción | Qué hace | Acaba en | Gasta |
+|---|---|---|---|
+| **Monta los cinco días** | Llevas cada plan a su hueco, y and also avisa si algo cierra ese día o pilla lejos del anterior | Días | 0 montar; 1 hilo comprobar |
+| **Lo que aún no tiene fecha** | Cortylandia y lo demás sin confirmar: se vuelve a mirar cuando toque, no cada día | Fechas que esperan | 1 hilo a la semana, como mucho |
+| **Si llueve** | Un plan bajo techo para cada día | Días | 1 hilo |
+| **Pásaselo a la familia** | Con «Sigue tú»: lo ven, lo cambian y se quedan su copia | Compartir | 0 |
+
+### Lo que dicen las trece tablas juntas
+
+| Acaba en | Comienzos que llevan ahí | ¿Existe? |
+|---|---|---|
+| **Tiempo** | 12 de 13 (todos menos el plan) | Sí |
+| **Pizarra** (construir a mano) | 5 | No: §4 |
+| **Fechas que esperan** | 5 (todos los que traen una fecha futura) | No: §4 |
+| **Conexiones** | 4 | Sí |
+| **Causa y efecto**, **Mapa**, **Frente a frente** | 3 cada una | Las dos primeras, sí |
+| **Campo**, **Repaso** | 2 cada una | Campo, no; el repaso existe en la mesa |
+| **Días**, **Sala** | 1 cada una | No |
+| **Algo que se enseña** (La corrección, Tu once, Tu noticia, «Sigue tú») | 6 | En parte: `componer.js` |
+
+Tres conclusiones para la hoja de ruta:
+
+1. **Las cuatro vistas hechas sirven para mirar; construir pide superficies nuevas.** La pizarra, Frente a frente, Campo y Días son el «tú pones los jugadores» del fundador. Sin ellas, cinco de los trece comienzos se quedan cojos.
+2. **Las fechas futuras están en todo lo que importa**: las pensiones, el BCE, el fichaje, la revisión de tu hipoteca, el plan. Es la razón honrada para volver (§4, idea 1).
+3. **Construir es barato: 31 de las 53 opciones no gastan nada al elegirlas.** Lo caro es separar e investigar, y eso ya tiene unidad y precio.
+
+### Lo que enseñó la prueba con la IA real
+
+Tres llamadas a Haiku 4.5, sin búsqueda: 0,033 USD en total (anexo A). Le di los trece comienzos con las siete reglas.
+
+- **Es barato y rápido**: 0,003 USD y 4,3 s con un comienzo; 0,024 USD y 20 s con doce a la vez (0,002 por comienzo).
+- **Casi cumple la regla 5**: no inventó ni una cifra ni un club. Ante Nico Paz propuso «buscar qué rol tiene ahora mismo», sin darlo por sabido. Solo coló un año que el comienzo no traía («Comparar con situación de 2008», en la cadena del euríbor).
+- **Pero se traga la premisa del comienzo.** Con la captura del *Quijote*, dos de sus cuatro caminos daban por buena la firma («Analizar la ironía de Cervantes»). Por eso, la regla 6.
+- **Pone mal la vista y el gasto.** Usó «mapa» para cualquier esquema y «campo» para cosas que no son fútbol, y dio por gratis «quién ocupa esa posición hoy» o un itinerario «en esas fechas», que necesitan buscar. Por eso, la regla 7.
+- **15 de las 48 opciones del lote eran de plantilla o se salían del tono** («Explorar reacciones», «Conectar con tu vida», «Listar lo que te ha hecho más fuerte»), pese a tenerlo prohibido. Hace falta una lista de palabras vetadas y la plantilla por tipo.
+- **Sin datos no llega a lo mejor.** No propuso «pon tu once», ni el museo, ni el eterno retorno: los dos primeros los pone la plantilla por tipo; el tercero, el paso 2.
 
 ---
 
 ## 3. Funcionalidades adicionales
 
-(Pendiente.)
+Cuarenta, en ocho grupos. Cada una lleva qué es y para quién, los criterios que mueve, lo que cuesta construirla y usarla, su riesgo y cuándo: **ahora** (la versión 1), **3, 6 o 12 meses**, o **nunca**. Las cuatro «nunca» están para que se vea por qué no.
+
+Recuento: 14 ahora, 11 a 3 meses, 7 a 6 meses, 4 a 12 meses o más y 4 nunca. Lo de ahora es casi todo de talla S: lo caro de la versión 1 es el núcleo (`05-PRODUCTO.md`), no esto.
+
+### 3.1 Enganche y vuelta
+
+Se vuelve porque algo tuyo ha cambiado, no porque te lo recuerden.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 1 | **Fechas que esperan** | Cada hecho con fecha futura es una cita: el 15-12, el IPC definitivo; el 17-12, el BCE; en marzo, tu revisión. Ese día se mira solo ese hecho. Se exporta a tu calendario (.ics) en vez de mandar avisos. Para todos | 2, 1, 7, 10 | M · 0 hasta la fecha; 1 hilo cuando llega | Que acabe siendo un avisador más: un aviso por fecha y nunca «hace días que no entras» | **Ahora** (§4) |
+| 2 | **El diario: lo que ha cambiado** | La portada te recibe con lo tuyo que ha cambiado desde tu última visita: lo superado, tachado y con la flecha al dato nuevo. Si no ha cambiado nada, lo dice y ya | 2, 1, 3 | S · 0: sale de la memoria y de las fechas | Que salga vacía al principio: con un solo proyecto, enseña sus próximas fechas | **Ahora** |
+| 3 | **La pregunta que te dejaste** | Al cerrar, el último hueco abierto queda escrito como tu siguiente pregunta, y es lo primero que ves al volver. Lo que queda a medias tira, y aquí es tuyo, no un truco | 2, 3 | S · 0 | Ninguno serio | **Ahora** |
+| 4 | **El also** | Cuando dos proyectos tuyos comparten un hecho, una fecha o un autor, una línea lo dice. Es la marca hecha función. Para quien lleva varios proyectos | 3, 6, 7, 2 | S · 0 si sale de la memoria; con Haiku, 0,006 USD por cada 5 proyectos (medido) | Puentes forzados o exagerados: en la prueba, la IA escribió que el IPC «impacta tu revisión de marzo», y no es directo. La línea sale de una plantilla por tipo de puente | **Ahora** lo que sale de la memoria; los puentes de idea, a 6 meses (§4) |
+| 5 | **El domingo, por correo** | Un correo a la semana, solo si algo tuyo ha cambiado o tiene fecha esa semana. Si no, no llega. Lo activas tú y se quita con un clic | 2, 16 | M · 0 de IA; un proveedor de correo con plan gratuito (pasa por finanzas) | El correo es el canal más fácil de quemar: nunca más de uno a la semana | **3 meses** |
+| 6 | **Rachas, puntos e insignias** | Lo que hace Duolingo para que no rompas la racha | — | — | Línea roja: castiga volver tarde y premia entrar por entrar | **Nunca** |
+
+### 3.2 Estudio
+
+Montar el material ya es estudiar. and also no te hace el trabajo: te lo corrige y te pregunta.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 7 | **Ponte a prueba** | Preguntas sacadas de tus propios hechos: la fecha, la cifra, el artículo, quién lo dijo y qué explica qué. Las que fallas vuelven antes; las que aciertas, más tarde. Sin récords ni rachas. Para estudiantes y opositores | 3, 2, 9 | S (el repaso ya existe en la mesa) · 0 con plantilla; 0,003 USD si Haiku las redacta (estimación) | Preguntas triviales si solo tira de cifras: se mezclan con las relaciones | **Ahora** |
+| 8 | **Tus apuntes, corregidos** | Pegas o fotografías tus apuntes y salen como la galerada: bien, a medias o mal, con el artículo o la fuente al lado. Lo tuyo en verde; la corrección, en tinta. Para opositores y universitarios | 3, 6, 7, 9 | M · 1 separación por página (0,020–0,088 USD y 6 créditos de Tavily); menos con fuentes fijas (n.º 39) | Que corrija mal: en una oposición, la fuente es la ley, no la web | **3 meses** (§4) |
+| 9 | **Frente a frente** | Una vista de dos columnas: ley orgánica y decreto-ley; 2008 y hoy; verano térmico y de calendario. Cada casilla es un hecho con fuente, y lo que difiere se marca | 3, 5, 4 | M · 0 con lo desgranado | Que parezca una hoja de cálculo: necesita el oficio de `04-ASPECTO.md` | **3 meses** |
+| 10 | **Ordena tú** | La línea del tiempo como ejercicio: los hechos, sueltos, y tú los llevas a su sitio. Con periodos (reinados, legislaturas, cursos) | 3, 1 | S, sobre la vista Tiempo · 0 | Ninguno serio | **3 meses** |
+| 11 | **La sala** | Un tema de historia o de arte como un museo: salas en orden, una pieza grande por sala (una fecha, una cifra, un lugar o un objeto de Commons, nunca personas), su cartela y «lo que no se sabe». Se comparte como una visita | 5, 7, 6, 15 | L · 0 con lo desgranado | Esfuerzo, licencias de imagen y que parezca una presentación | **6 meses** (§4) |
+| 12 | **El temario como semilla** | Un tema oficial (de oposición o de la PAU) se convierte en un proyecto con sus epígrafes como huecos, enlazado al documento oficial con su fecha | 9, 15, 3 | M por temario · 0 hasta desgranar | Los temarios cambian: solo se enlaza el documento oficial fechado, no se copia | **6 meses** |
+
+### 3.3 Compartir y difusión
+
+Lo que sale de and also lleva dentro la manera de seguirlo.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 13 | **La corrección** | El mensaje que te llegó, con las marcas del corrector y la cifra buena encima, en una imagen 4:5 para devolverla al grupo. Pie discreto: andalso.news | 16, 15, 1, 13 | S · 0: ya está separado | Que se lea como un «zasca»: nunca nombra a quien lo mandó, y el tono es de corrector, no de tribunal | **Ahora** |
+| 14 | **Sigue tú** | El enlace de un proyecto se abre entero, sin cuenta: hechos, fuentes y tu pieza. Con un botón te lo llevas y sigues tú (`06-MARKETING-AUTOGESTIONADO.md`, M1) | 16, 15, 2 | M · 0 al verlo; la IA, solo si quien lo recibe separa o investiga | Que se use para difundir algo falso: cada hecho viaja con su estado, y no se puede quitar | **Ahora** |
+| 15 | **Tu vista como imagen** | Tu once, tu línea, tu mapa o tu sala, en 4:5 y 16:9, con el estado de cada hecho | 16, 5, 13 | S · 0 | Ninguno serio | **Ahora** |
+| 16 | **Esto separado** | Una página pública e indexable por cada bulo separado que circula mucho, con la fecha en que se miró y «vigente a…». Para quien lo busca en Google | 16, 15, 8 | M · 0: ya se pagó al separar | Derechos de los editores de prensa: se cita solo la afirmación y se enlaza. Neutralidad: criterios públicos de qué se publica | **3 meses** |
+| 17 | **La separación del día** | En lugar de la noticia del día, que hoy gasta unos 0,12 USD diarios y no ve nadie (`02-DONDE-ESTAMOS.md`): una separación al día de lo que más llega, solo si tiene al menos tres fuentes fiables | 16, 15, 2 | S · 0,02–0,09 USD al día (0,6–2,7 al mes) | Neutralidad en la elección: criterios publicados | **6 meses**; la noticia del día, en pausa ya |
+| 18 | **Un proyecto dentro de otra web** | Un proyecto o una vista, insertado en un blog, una newsletter o el aula virtual | 16, 8 | M · 0 | Que se vea mal fuera de casa | **12 meses** |
+
+### 3.4 Captura
+
+Dos toques desde donde ya estás.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 19 | **Compartir desde Android** | and also aparece en el menú de compartir: ya está en `manifest.webmanifest` | 1, 2 | S, repasarlo · 0 | Ninguno | **Ahora** |
+| 20 | **El atajo del iPhone** | Safari no deja que una web aparezca en el menú de compartir del iPhone ([caniuse](https://caniuse.com/wf-app-share-targets), hasta iOS 26.5; [WebKit 194593](https://bugs.webkit.org/show_bug.cgi?id=194593)). Un Atajo de Apple hace lo mismo: compartir y «Mandar a and also» | 1, 2 | S · 0; publicarlo necesita una cuenta de Apple, la del fundador | Que Apple cambie los atajos; es poco probable | **Ahora** |
+| 21 | **La extensión, en las tiendas** | La extensión de Chrome que ya existe, en Chrome Web Store y en Firefox | 1, 16 | S · Chrome cobra una cuota de alta única de 5 USD: pasa por finanzas | La revisión de las tiendas; la cuenta es del fundador | **3 meses** |
+| 22 | **Una foto** | La página de un libro, el periódico en papel, tus apuntes o la pizarra de clase: se lee el texto y se separa | 4, 3 | M · unos 0,002 USD más por imagen con Haiku (estimación), más lo que cueste separar | Fotos con personas: se lee el texto y la imagen no se guarda | **3 meses** |
+| 23 | **Reenviar por correo** | Una dirección para reenviar newsletters y correos a tu bolsillo | 4, 2 | M · 0 con el enrutado de correo de Cloudflare | Datos personales en los correos: se guarda lo reenviado y nada más | **6 meses** |
+| 24 | **Un bot de WhatsApp** | Reenviar al número de and also | — | — | Meta veta los chatbots de IA de uso general en la API de WhatsApp Business desde el 15-01-2026, y los mensajes son de pago (`03-MERCADO-Y-NEGOCIO.md`) | **Nunca** |
+
+### 3.5 Colaboración
+
+Con quien ya conoces, no con desconocidos.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 25 | **Un proyecto a dos o tres manos** | Varias personas en el mismo proyecto: la familia del viaje, la pareja de la hipoteca, el grupo de estudio. Cada aportación lleva la inicial de quien la puso | 3, 2, 16 | L · 0 de IA; lo caro es sincronizar entre personas | Conflictos y permisos: es el trabajo más grande de la lista | **12 meses** |
+| 26 | **Tema de clase** | Un profesor monta un proyecto y lo reparte; cada alumno sigue con su copia y entrega la suya | 15, 16, 9 | M · 0 hasta que el alumno separa | Menores: por debajo de 14 años hace falta el consentimiento de los padres (LOPDGDD, art. 7). Solo Bachillerato, universidad y adultos | **6 meses** |
+| 27 | **El proyecto del mes** | Uno público que todo el mundo puede seguir y continuar: el eterno retorno en enero, Constantinopla en febrero. Lo elige comunidad | 16, 2, 13 | S · un desgranado al mes (0,02–0,09 USD) | Neutralidad: nunca un tema de partido | **6 meses** |
+| 28 | **Comentarios públicos en los hechos** | Que cualquiera escriba debajo de un hecho | — | — | Moderar es mantenimiento puro (criterio 10) y un imán para el ruido. Las correcciones entran como fuentes, no como comentarios | **Nunca** |
+
+### 3.6 Representación: vistas nuevas
+
+«Cuando hablo de fútbol debería ser otro a cuando hablo de filosofía o de historia o de un suceso» (el fundador, 02-12). Frente a frente y la sala están en Estudio.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 29 | **La pizarra** | Construir a mano: pones las piezas donde quieres, dibujas flechas y escribes. El motor comprueba cada flecha con fuentes y te dice cuáles se sostienen. Se apoya en Conexiones, que ya deja relacionar dibujando | 3, 5, 4, 1 | M para la primera versión · 0 al montar; comprobar una flecha, unos 0,011 USD (como relacionar) | Que acabe en el corcho que rechazaste: ni chinchetas ni notas amarillas; la sala oscura de `04-ASPECTO.md` | **Ahora**, mínima (§4) |
+| 30 | **Campo** | Tu once en el campo. Cada jugador es un hecho con estado: lesionado, sancionado o ya no está en el equipo. Sin fotos ni escudos: nombres y dorsales | 3, 5, 7 | M · 0 al montar; 1 hilo para comprobar la plantilla | Marcas de clubes y personas: ni escudos ni caras | **3 meses** |
+| 31 | **Días** | Un plan en días y franjas. Cada plan es una pieza con horario y estado («abre ese día», «sin confirmar»). Sirve para un viaje y para la semana de exámenes | 3, 4, 2 | M · 0 al montar; 1 hilo para comprobar | Querer competir con Google Maps: no lo hace; ordena y comprueba | **6 meses** |
+| 32 | **El mapa de cerca** | El mapa de ciudad que piden el plan de Navidad o el asedio de Constantinopla: el contorno del mundo que ya existe no da para calles | 5, 4 | L · 0 de IA; las calles de OpenStreetMap piden atribución y alojamiento (pasa por finanzas) | Mantenimiento y licencias: por eso va al final | **12 meses** |
+
+### 3.7 Monetización
+
+Se paga por la IA, nunca por mirar lo tuyo. Precios de `03-MERCADO-Y-NEGOCIO.md`.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 33 | **Socio fundador** | 29 € el primer año: quien cree en el proyecto paga su IA y la de los que empiezan, y tiene más cupo | 9, 17, 16 | S · la comisión de la pasarela de pago; la cuenta, del fundador | Poca gente al principio: es una señal, no un negocio | **Ahora** |
+| 34 | **Plus y Pase de exámenes** | Plus, 4,99 €/mes o 39 €/año. Pase de exámenes, 9,99 € por tres meses, sin renovación: Ponte a prueba, Tus apuntes corregidos y Frente a frente, con más cupo | 9, 17 | M · margen de 1,85–2,32 € por Plus al mes, según negocio | Que el pase llegue tarde a la temporada: tiene que estar antes de mayo | **3 meses** |
+| 35 | **Licencias para academias** | Una academia de oposiciones paga por sus alumnos | 9, 17 | M · como un Plus por alumno | Vender una a una es mantenimiento comercial | **Más de 12 meses** |
+| 36 | **Publicidad, afiliación y venta de datos** | Anuncios; la comisión del banco cuando calculas tu cuota; vender lo que lee la gente | — | — | Unos 30–90 € al mes con 1.000 personas activas (`03`), a cambio de la confianza y la privacidad. La afiliación es lo peor: un corrector que cobra del banco deja de ser corrector | **Nunca** |
+
+### 3.8 Escala sin mantenimiento
+
+Lo caro se hace una vez y sirve para todos.
+
+| N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
+|---|---|---|---|---|---|---|
+| 37 | **La memoria común de hechos públicos** | Un hecho público separado una vez (el euríbor de noviembre) sirve a todos los que lo reciben, con su fecha de caducidad. La cadena que llega a mil personas se separa una vez | 8, 11, 10 | M · abarata: negocio cuenta con un 30 % de aciertos | Privacidad: solo lo público; nunca tus notas ni lo que pegas de tu vida | **Ahora** |
+| 38 | **Cupos del presupuesto y parte de salud** | El cupo del día sale de lo que queda de crédito, y un parte diario avisa solo si algo falla | 10, 8, 11 | S · 0 | Ninguno: lo pide la auditoría (`02`) | **Ahora** |
+| 39 | **Fuentes fijas por materia** | La ley, del BOE; el IPC, del INE; el clima, de AEMET; el euríbor, del Banco de España. Se leen directamente, sin gastar búsqueda | 8, 11, 10 | M · ahorra créditos de Tavily, el cuello de botella: dan para unas 190 separaciones al mes, para todos | Que esas webs cambien de formato: un parte de salud por fuente | **3 meses** |
+| 40 | **Los proyectos, en D1** | La base de datos gratuita de Cloudflare en lugar de KV, que en el plan gratuito solo admite 1.000 escrituras al día (y cada guardado es una) | 8, 10 | M · 0 hasta 100.000 escrituras al día | Es una mudanza con datos de gente: con copia y vuelta atrás | **3 meses** |
 
 ---
 
