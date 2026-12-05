@@ -110,6 +110,11 @@ async function cuenta(ops) {
   return out;
 }
 const suma = (k, inc, ttl, max) => cuenta([{ k, inc, ttl, max }]).then(r => r[0]);
+// escrituras de KV que se vigilan (el plan gratuito admite 1.000 al día): las de /temas, y cuántas personas las hacen
+function kvTemas(pre) {
+  salud('kv:temas');
+  ESPERA(suma('kvp:' + hoy() + ':' + pre, 1, DIA * 2).then(r => { if (r.v === 1) salud('kv:personas'); }).catch(() => {}));
+}
 // parte de salud: un contador del día (en el Durable Object, sin gastar escrituras de KV); nunca rompe la petición
 const salud = (que, inc = 1) => ESPERA(suma('sd:' + hoy() + ':' + que, inc, VIDA_SALUD).catch(() => {}));
 const dormir = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
@@ -408,6 +413,7 @@ async function atender(req, env) {
         if (modPrevio > mod) { res.push({ id, ok: false, motivo: 'antiguo', mod: modPrevio }); continue; }
         await kv.put(pre + id, txt, { metadata: { mod } });
         res.push({ id, ok: true });
+        kvTemas(pre); // parte de salud: escrituras de /temas por persona y día (para decidir KV o D1)
       }
       return json({ ok: true, res });
     }
@@ -979,7 +985,7 @@ async function buscarTavily(entrada, key, opc = {}) {
     }
     if (!res.length) return 'Sin resultados para: ' + consulta + (periodo || noticias ? '. Prueba sin limitar el plazo o con tipo general.' : '. Prueba con otras palabras.');
     const txt = res.map((x, i) => `[${i + 1}] ${x.title || ''}\nURL: ${x.url}${x.published_date ? '\nFecha: ' + x.published_date : ''}\n${String(x.content || '').replace(/\s+/g, ' ').slice(0, 1400)}`).join('\n\n');
-    if (KVC) ESPERA(KVC.put(kc, txt, { expirationTtl: noticias || periodo === 'day' ? CACHE_TAVILY_NOTICIAS : CACHE_TAVILY_GENERAL }).catch(() => {}));
+    if (KVC) { salud('kv:cache'); ESPERA(KVC.put(kc, txt, { expirationTtl: noticias || periodo === 'day' ? CACHE_TAVILY_NOTICIAS : CACHE_TAVILY_GENERAL }).catch(() => {})); }
     return txt;
   } catch (e) { return 'La búsqueda no ha respondido. Si no puedes comprobar un dato, dilo con «sin fuente».'; }
 }
@@ -1458,7 +1464,7 @@ async function operaMotor(req, env, kv, cors, c) {
   const claveCache = async k => prefijo + (await huella(prefijo + k + '|' + (op.modelo || 'defecto'))).slice(0, 40);
   const cache = {
     get: async k => { try { const v = await kv.get(await claveCache(k)); if (v) { ctx.deCache = true; return JSON.parse(v); } } catch (e) {} return null; },
-    put: async (k, v) => { try { await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) }); } catch (e) {} }
+    put: async (k, v) => { try { salud('kv:cache'); await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) }); } catch (e) {} }
   };
   const corre = async () => {
     const t0 = Date.now();
@@ -1502,7 +1508,7 @@ async function parteDe(dia, cfg) {
   TIPOS_OP.forEach(t => ks.push('op:' + t, 'cache:' + t));
   ERRORES_SALUD.forEach(x => ks.push('err:' + x));
   CODIGOS_BEDROCK.forEach(x => ks.push('bedrock:' + x));
-  ks.push('reintento', 'usd', 'tavily', 'tokens');
+  ks.push('reintento', 'usd', 'tavily', 'tokens', 'kv:temas', 'kv:personas', 'kv:cache');
   const extra = ['tvc:' + dia, 'e:' + dia + ':llamada', 'e:' + dia + ':desmonta', 'e:' + dia + ':desmonta_cache'];
   const vals = await cuenta(ks.map(k => ({ k: 'sd:' + dia + ':' + k })).concat(extra.map(k => ({ k }))));
   const v = {}; ks.forEach((k, i) => { v[k] = vals[i].v; });
@@ -1515,11 +1521,14 @@ async function parteDe(dia, cfg) {
   const alerta = [];
   if (usd > umbral) alerta.push(`El gasto de Bedrock del día (${usd} USD) pasa del umbral de ${umbral} USD.`);
   if (nFallos >= 5 && nFallos > v['bedrock:ok'] * 0.2) alerta.push(`Fallan muchas llamadas a Bedrock (${nFallos} fallos frente a ${v['bedrock:ok']} buenas): mira la cuota de la cuenta (docs/presentacion/12-INTERMEDIARIO.md).`);
-  if (errores.cola) alerta.push(`${errores.cola} operaciones no encontraron sitio en la cola: hay más gente que capacidad.`);
+  const kvDia = v['kv:temas'] + v['kv:cache'];
+  if (kvDia > 600) alerta.push(`Hoy van ${kvDia} escrituras en KV (el plan gratuito admite 1.000): es hora de pasar los proyectos a D1 (docs/presentacion/12-INTERMEDIARIO.md).`);
+  if (errores.cola) alerta.push(`Operaciones que no encontraron sitio en la cola: ${errores.cola}. Hay más gente que capacidad.`);
   return {
     dia, operaciones, cache: { aciertos: deCache, con_ia: conIA, porcentaje: conIA + deCache ? Math.round(100 * deCache / (conIA + deCache)) : 0 },
     errores, bedrock: { llamadas_ok: v['bedrock:ok'], fallos, reintentos: v.reintento, tokens: v.tokens, usd },
-    tavily: { creditos: v.tavily, busquedas_de_cache: tvc }, otras: { preguntas_mesa: preguntas, desmontajes: desm, desmontajes_de_cache: desmC },
+    tavily: { creditos: v.tavily, busquedas_de_cache: tvc },
+    kv: { escrituras_temas: v['kv:temas'], personas_que_guardan: v['kv:personas'], por_persona: v['kv:personas'] ? Math.round(v['kv:temas'] / v['kv:personas']) : 0, escrituras_cache: v['kv:cache'], nota: 'Plan gratuito: 1.000 escrituras al día en todo KV.' }, otras: { preguntas_mesa: preguntas, desmontajes: desm, desmontajes_de_cache: desmC },
     alerta: alerta.length ? alerta : null
   };
 }

@@ -14,6 +14,8 @@
   const D = nodo ? require('./desgranar.js') : M.desgranar;
   const MEM = nodo ? require('./memoria.js') : M.memoria;
   const op = () => (nodo ? require('./opciones.js') : (raiz.andalsoMotor || {}).opciones); // se carga al usarla: así el orden de los <script> da igual
+  const VER = () => (nodo ? require('./verifica.js') : (raiz.andalsoMotor || {}).verifica);
+  const SER = () => (nodo ? require('./series.js') : (raiz.andalsoMotor || {}).series);
   const { limpia, sinAcentos } = S;
   const lista = x => (Array.isArray(x) ? x : []);
   const clona = x => JSON.parse(JSON.stringify(x));
@@ -117,6 +119,7 @@
     const ent = o.hilo ? { id: '' } : p.entradas[p.entradas.length - 1];
     const idDe = afId => { const g = lista(s.grano).find(h => lista(h.de).includes(afId)); return g ? aHecho[g.id] || '' : ''; };
     lista(ent.afirmaciones).forEach(a => { a.hecho = idDe(a.id); });
+    if (!o.hilo) ent.apunta = limpia(s.apunta); // «Apunta tu revisión»: lo que la IA vio que a la persona le sirve apuntar
     if (ent.premisa) ent.premisa = Object.assign({}, ent.premisa, { hecho: idDe(ent.premisa.id) });
     const de = o.hilo ? { hilo: o.hilo } : { entrada: ent.id };
     // voces, paja e hilos
@@ -173,6 +176,8 @@
       const oo = Object.assign({}, o, { modelo: o.modelo || MODELO, busquedas: o.busquedas || BUSQUEDAS, modo });
       sep = puerta === 'separar' ? await S.separar(entradaBase, oo) : await D.desgranar(entradaBase, oo);
       if (sep && sep.error) return Object.assign({ puerta, duda: rec.duda }, sep);
+      // cada cifra que saldría confirmada, y el dato bueno, se comprueba en su fuente (contrato § 2.2); sin o.lee queda «por comprobar»
+      const V = VER(); if (V) sep.verificacion = await V.verificaSeparacion(sep, o);
       sep.puerta = puerta; sep.entrada.tipo = puerta === 'separar' ? (TIPOS_SEPARAR.includes(rec.tipo) ? rec.tipo : TIPO_DE(sep.tipo)) : (TIPOS_DESGRANAR.includes(rec.tipo) ? rec.tipo : 'tema');
       if (o.cache && o.cache.put) await o.cache.put(clave, clona(sep));
     }
@@ -188,6 +193,10 @@
 
   // ---------- la nota del corrector: sale del estado de los hechos, nunca por su cuenta ----------
   const ESTADO_FRASE = { confirmado: 'está confirmado', 'una fuente': 'lo da una sola fuente', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado un dato más nuevo' };
+  // nunca «confirmado» sin haber visto la cifra en su fuente (verificada: true): si no, está por comprobar
+  const fraseDe = h => h.verificada === false ? 'está por comprobar: no aparece en sus fuentes' : h.estado === 'confirmado' && h.verificada !== true ? 'está por comprobar' : (ESTADO_FRASE[h.estado] || 'está por comprobar');
+  // el dato de una serie oficial dice su periodo y su organismo: «3,314 % (noviembre de 2026, Banco de España)»
+  const conSerie = (h, dato) => { const x = SER(), s = x && h.cifra && (x.POR_ID.get(h.serie) || x.deHecho(h)); if (!s || !dato) return dato; const per = x.periodoDe(s, h.fecha); return `${dato} (${[per, s.organismo].filter(Boolean).join(', ')})`; };
   const numES = n => String(n).replace('.', ',');
   const cifraES = c => c ? numES(c.valor) + (c.hasta != null ? '–' + numES(c.hasta) : '') + (c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : '') : '';
   const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][n] || n} ${varios}`;
@@ -213,8 +222,9 @@
     noEs.concat(aMedias).forEach(a => {
       const h = lista(proyecto.hechos).find(x => x.id === a.hecho); if (!h || hechos.some(x => x.id === h.id)) return;
       hechos.push({ id: h.id, estado: h.estado });
-      const dato = h.cifra ? cifraES(h.cifra) : (h.corto || '');
-      texto += ` ${hechos.length > 1 ? 'Y el' : 'El'} dato bueno${dato ? ', ' + dato + ',' : ''} ${ESTADO_FRASE[h.estado] || 'está por comprobar'}.`;
+      hechos[hechos.length - 1].verificada = h.verificada === undefined ? null : h.verificada;
+      const dato = h.cifra ? conSerie(h, cifraES(h.cifra)) : (h.corto || '');
+      texto += ` ${hechos.length > 1 ? 'Y el' : 'El'} dato bueno${dato ? ', ' + dato + ',' : ''} ${fraseDe(h)}.`;
     });
     return { texto: texto.trim(), hechos };
   }
@@ -288,6 +298,6 @@
     return p;
   }
 
-  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona } };
+  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fraseDe, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona } };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).empezar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

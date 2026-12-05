@@ -12,6 +12,10 @@
   const FORMAS = ['apuntes', 'sala', 'campo', 'dias', 'mapa', 'noticia'];
   const TIPOS_PIEZA = ['persona publica', 'lugar', 'obra', 'evento', 'concepto', 'organismo', 'equipo'];
   const RECIENTE = 120; // días: lo que cambia necesita una fuente así de reciente
+  const lista = x => (Array.isArray(x) ? x : []);
+  // los sujetos de un texto: sus palabras con contenido (raíz de 5 letras) y sus siglas, sin las que no dicen de qué va nada
+  const GENERICO = new Set('jornada partido partida temporada equipo equipos liga puntos punto goles victoria derrota resultado clasificacion historia tema temas datos dato fecha fechas parte parte anos meses semana semanas hecho hechos sobre segun desde hasta entre durante tiene tienen plan planes'.split(' '));
+  const sujetos = t => { const out = new Set(); S.palabras(t).forEach(w => { if (!GENERICO.has(w) && !GENERICO.has(w + 's') && !/^\d+$/.test(w)) out.add(w.slice(0, 5)); }); (String(t || '').match(/\b[A-ZÁÉÍÓÚÑ]{2,5}\b/g) || []).forEach(x => out.add(sinAcentos(x))); return out; };
   const DIA = 864e5;
   // la forma de la obra la pone el código según el comienzo; la IA solo propone cuando el tipo no lo dice
   const FORMA_DE = { plan: 'dias', partido: 'campo', fichaje: 'campo', obra: 'sala', pregunta: 'noticia', duda: 'noticia' };
@@ -29,20 +33,21 @@ ${reglas.slice(reglas.indexOf('Hoy es'), reglas.indexOf('Responde SOLO'))}12. Lo
 
 Responde SOLO con JSON válido entre <json> y </json>.`;
   };
-  const HECHO = '{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","fuentes":[{"medio":"","url":"","fecha":""}],"piezas":[""],"epigrafe":""}';
+  const HECHO = '{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","pendiente":"","serie":"","fuentes":[{"medio":"","url":"","fecha":""}],"piezas":[""],"epigrafe":""}';
   const PIDE = (tipo, estudio, forma, epigrafes) => `Desgrana esta semilla (es ${tipo === 'tema' ? 'un tema' : tipo === 'idea' ? 'una idea' : tipo === 'obra' ? 'una obra: película, libro o serie' : tipo === 'partido' ? 'un partido' : tipo === 'plan' ? 'un plan' : tipo === 'duda' ? 'una duda' : tipo === 'fichaje' ? 'un fichaje' : 'una pregunta'}${estudio ? ', para estudiar' : ''}). En este orden:
 1. «titulo»: el título del proyecto, de 3 a 7 palabras, con las palabras de la persona.
 2. «de_que_va»: en dos frases, de qué va y qué se puede construir con ello.
 3. «premisa»: SOLO si es una pregunta que da algo por hecho (una cifra, un suceso): {"texto": el trozo copiado EXACTAMENTE de la pregunta, "veredicto": uno de los cinco, "porque": la prueba en 20 palabras, "fuentes": [...], "hecho": ${HECHO.replace(',"piezas":[""],"epigrafe":""', '')} con la versión correcta}. Si no da nada por hecho, null.
-4. «hechos»: de 4 a 8 hechos de partida, comprobados en tu búsqueda, de los que más sirven para construir. Cada uno: «enunciado» (UNA frase que se entienda sola, con UN solo dato), «corto» (su nombre en 2 a 6 palabras), «cifra» ({"valor","hasta" si es horquilla,"unidad"} tal como sale en el enunciado, o null), «fecha» (AAAA, AAAA-MM o AAAA-MM-DD a la que se refiere), «lugar» ({"nombre","lat","lon"} si pasa en un sitio concreto, o null), «cambia» (true si es de lo que cambia), «vence» (AAAA-MM-DD si hay que volver a mirarlo porque depende de algo que aún no ha pasado), «fuentes» (OBLIGATORIAS: medio, url de tu búsqueda, fecha), «piezas» (los nombres de las piezas de las que habla) y «epigrafe» (el apartado${forma === 'dias' ? ' o el día (AAAA-MM-DD)' : ''} al que pertenece, si lo hay).
+4. «hechos»: de 4 a 8 hechos de partida, comprobados en tu búsqueda, de los que más sirven para construir. Cada uno: «enunciado» (UNA frase que se entienda sola, con UN solo dato), «corto» (su nombre en 2 a 6 palabras), «cifra» ({"valor","hasta" si es horquilla,"unidad"} tal como sale en el enunciado, o null), «fecha» (AAAA, AAAA-MM o AAAA-MM-DD a la que se refiere), «lugar» ({"nombre","lat","lon"} si pasa en un sitio concreto, o null), «cambia» (true si es de lo que cambia), «vence» (AAAA-MM-DD si hay que volver a mirarlo porque depende de algo que aún no ha pasado y tiene día fijado; un año suelto no es un día), «pendiente» (solo si tiene «vence»: el suceso que se espera, como lo diría un editor, de 4 a 9 palabras: «Cuándo sale el IPC definitivo», «Sigue la ventana de julio»), «serie» (el id de la serie oficial, si lo es), «fuentes» (OBLIGATORIAS: medio, url de tu búsqueda, fecha), «piezas» (los nombres de las piezas de las que habla) y «epigrafe» (el apartado${forma === 'dias' ? ' o el día (AAAA-MM-DD)' : ''} al que pertenece, si lo hay).
 5. «voces»: lo dicho con nombre (autores, organismos, figuras públicas; nunca personas privadas): {"quien","dice","fuente":{"medio","url","fecha"} o null}. De 0 a 4.
 6. «piezas»: de 3 a 11 cosas sobre las que se construye (${forma === 'campo' ? 'los jugadores de la plantilla ACTUAL con fuente de estos días, el equipo, el estadio' : forma === 'dias' ? 'los planes y sitios, con su lugar' : forma === 'sala' ? 'las obras, autores e ideas' : 'lugares, obras, organismos, conceptos, eventos, figuras públicas'}): {"nombre","corto","tipo":"${TIPOS_PIEZA.join('|')}","lugar":{"nombre","lat","lon"} o null}. Una pieza puede quedarse sin hechos: se verá como «sin comprobar».
 7. «obra»: ${epigrafes && epigrafes.length ? 'los epígrafes ya los ha dado la persona: no los cambies; pon {"forma":"' + forma + '"}' : forma === 'apuntes' || forma === 'sala' ? `{"forma":"${forma}","epigrafes":[de 3 a 6 ${forma === 'sala' ? 'paredes de la sala' : 'epígrafes del tema'}]}` : forma === 'campo' ? '{"forma":"campo","equipo":"el equipo del once"}' : forma === 'dias' ? '{"forma":"dias","desde":"AAAA-MM-DD","hasta":"AAAA-MM-DD"} si la semilla trae fechas' : `{"forma": una de ${FORMAS.filter(f => f !== 'campo' && f !== 'dias').join(', ')} (la que mejor deja construir con esto: un mapa si lo que importa son los sitios, una sala si es una historia que se recorre, unos apuntes si es para estudiar, una noticia si es una respuesta corta), "epigrafes": [de 3 a 5 apartados o paredes], "zona": {"lat","lon","zoom"} solo si es un mapa}`}.
 8. «also»: lo que también es verdad y amplía la semilla, con los campos de un hecho y sus fuentes, o null.
-9. «hilos»: 5 preguntas concretas para seguir construyendo, de 10 palabras como mucho.
+9. «hilos»: 5 preguntas para seguir construyendo con ESTE asunto, como las escribiría un editor: cortas (de 3 a 9 palabras), bien formadas y que se puedan contestar con hechos comprobables («Cómo llega el Atlético al derbi», «Por qué cae la Constitución en 1814»). Nunca qué hará o debería hacer un gobierno o un partido, ni juicios sobre ellos; nunca las etiquetas del texto.
+10. «apunta»: si a la persona le sirve apuntar algo suyo para seguirlo (su pensión de hoy, su fecha de examen), la opción en 2 a 4 palabras que empiezan por «Apunta» («Apunta tu pensión»); si no, vacío.
 Sé breve en todo: la respuesta tiene que caber entera.
 
-<json>{"titulo":"","de_que_va":"","premisa":null,"hechos":[${HECHO}],"voces":[{"quien":"","dice":"","fuente":null}],"piezas":[{"nombre":"","corto":"","tipo":"","lugar":null}],"obra":{"forma":"","epigrafes":[""]},"also":null,"hilos":["","","","",""]}</json>`;
+<json>{"titulo":"","de_que_va":"","premisa":null,"hechos":[${HECHO}],"voces":[{"quien":"","dice":"","fuente":null}],"piezas":[{"nombre":"","corto":"","tipo":"","lugar":null}],"obra":{"forma":"","epigrafes":[""]},"also":null,"hilos":["","","","",""],"apunta":""}</json>`;
 
   // ---------- lo que se saca en código, sin IA ----------
   // los epígrafes que pega la persona (un índice: «1. Antecedentes», «- Las Cortes»…) son suyos: mandan sobre los de la IA
@@ -96,6 +101,14 @@ Sé breve en todo: la respuesta tiene que caber entera.
       if (grano.some(g => S.parecido(g.enunciado, h.enunciado) >= .8)) return;
       grano.push(Object.assign(h, { de: [], corrige: '', also: false }));
     });
+    // fuera del asunto (11b): un hecho que no comparte sujeto con la semilla, su «de qué va», su título o sus piezas no entra como grano.
+    // El also es aparte: puede ser vecino. La premisa tampoco se mira: sale de la propia pregunta.
+    const asunto = sujetos([original, j.de_que_va, j.titulo].concat((Array.isArray(j.piezas) ? j.piezas : []).map(x => [x && x.nombre, x && x.corto, x && x.lugar && x.lugar.nombre].join(' '))).join(' '));
+    for (let i = grano.length - 1; i >= 0; i--) {
+      const h = grano[i]; if (lista(h.de).length) continue;
+      const suyo = sujetos([h.enunciado, h.corto, h.lugar && h.lugar.nombre].concat(h.piezas || []).join(' '));
+      if (asunto.size && ![...suyo].some(w => asunto.has(w))) { descartados.push({ enunciado: h.enunciado, por: 'fuera del asunto: no comparte sujeto con lo que llegó' }); grano.splice(i, 1); }
+    }
     const al = j.also && typeof j.also === 'object' ? hechoDe(j.also.hecho && typeof j.also.hecho === 'object' ? Object.assign({}, j.also.hecho, { fuentes: j.also.fuentes || j.also.hecho.fuentes }) : j.also.enunciado ? j.also : { enunciado: j.also.hecho, fuentes: j.also.fuentes }, o) : null;
     if (al && al.enunciado && al.fuentes.length && !(al.cambia && !reciente(al, o.hoy))) grano.push(Object.assign(al, { de: [], corrige: '', also: true }));
     grano.forEach((h, i) => { h.id = 'h' + (i + 1); h.estado = S.estadoFuentes(h.fuentes, h.enunciado); });
@@ -121,6 +134,7 @@ Sé breve en todo: la respuesta tiene que caber entera.
       afirmaciones: [], premisa, grano, dicho, paja,
       also: al && al.enunciado && al.fuentes.length ? { hecho: al.enunciado, fuentes: al.fuentes } : null,
       hilos: (Array.isArray(j.hilos) ? j.hilos : []).map(limpia).filter(q => q && q.length <= 120).slice(0, 5),
+      apunta: S.apuntaDe ? S.apuntaDe(j.apunta) : '',
       piezas, obra: obraEmpezada(forma, j.obra || {}, forma === 'apuntes' || forma === 'sala' ? ep : [], entrada, titulo, o), descartados
     };
   }
@@ -142,6 +156,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
     return sep;
   }
 
-  const api = { desgranar, normaliza, epigrafesDe, obraEmpezada, SISTEMA, PIDE, FORMAS, FORMA_DE, ONCE, TIPOS_PIEZA, RECIENTE };
+  const api = { desgranar, normaliza, epigrafesDe, obraEmpezada, sujetos, SISTEMA, PIDE, FORMAS, FORMA_DE, ONCE, TIPOS_PIEZA, RECIENTE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).desgranar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

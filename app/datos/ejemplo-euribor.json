@@ -1,13 +1,13 @@
 {
- "nota": "DATOS DE DESARROLLO. Hechos, voces, paja e hilos salen de separaciones REALES del motor (docs/banco/separar-2026-12-03-sonnet-x2.json). Cifra, fecha y lugar de cada hecho se han puesto a mano a partir de su enunciado. Las relaciones son de EJEMPLO (ejemplo: true) hasta que existan investigar y relacionar.",
+ "nota": "DATOS DE DESARROLLO, núcleo 2 (05-CONTRATO § 5). Hechos, voces, paja e hilos salen de separaciones REALES del motor (docs/banco/separar-2026-12-03-sonnet-x2.json). Cifra, fecha, lugar y nombre corto de cada hecho se han puesto a mano a partir de su enunciado. La fuente del 3,314 % es la nota del Banco de España del 01-12-2026; la nota del corrector sale del estado de cada hecho. Las relaciones son de EJEMPLO (ejemplo: true). Conversión: herramientas/laminas/euribor-nucleo2.mjs.",
  "tema": {
   "id": "ejemplo-euribor",
-  "nucleo": 1,
+  "nucleo": 2,
   "ejemplo": true,
   "titulo": "El euríbor y tu hipoteca",
   "creado": "2026-12-03T00:10:12.360Z",
-  "actualizado": "2026-12-05T09:30:01.472Z",
-  "mod": 1796463001472,
+  "actualizado": "2026-12-05T15:00:00.000Z",
+  "mod": 1796482800000,
   "entradas": [
    {
     "id": "euribor-whatsapp",
@@ -22,7 +22,7 @@
     "de_que_va": "El mensaje alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 €/mes en las hipotecas variables. Lo lanza un anónimo de WhatsApp y mezcla cifras inventadas con una tendencia alcista real.",
     "estado": {
      "etiqueta": "desmentido",
-     "explicacion": "Las dos cifras clave del mensaje (euríbor al 4% y subida de 300 €) son falsas; la subida real del euríbor es un hecho, pero con valores muy distintos a los del mensaje."
+     "explicacion": "Dos cifras que no son así y Dos opiniones. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 89–103 €/mes, lo da una sola fuente."
     },
     "afirmaciones": [
      {
@@ -39,20 +39,20 @@
       "quien": "",
       "fuentes": [
        {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
         "medio": "euribor.com.es",
         "url": "https://www.euribor.com.es/2026/12/02/el-euribor-marca-el-3314-el-nivel-mas-alto-del-ano",
         "fecha": "2026-12-02",
         "tipo": "otra"
-       },
-       {
-        "medio": "Banco de España / kelisto.es",
-        "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
-        "fecha": "2026-11-30",
-        "tipo": "otra"
        }
       ],
       "hecho": "H1",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": ""
      },
      {
       "id": "a2",
@@ -81,7 +81,7 @@
        }
       ],
       "hecho": "H2",
-      "nota": ""
+      "nota": "Lo da una sola fuente."
      },
      {
       "id": "a4",
@@ -122,7 +122,8 @@
      "busquedas": 3,
      "modelo": "eu.anthropic.claude-sonnet-4-6",
      "leyo_enlace": false
-    }
+    },
+    "huella": "t:1ls2hs1"
    },
    {
     "id": "euribor-titular",
@@ -137,7 +138,7 @@
     "de_que_va": "El titular informa del dato mensual del euríbor de noviembre de 2026, que marca el valor más alto del año. Importa porque determina la revisión de las hipotecas variables de miles de familias en España.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "La media provisional de noviembre en el 3,314% está confirmada por múltiples medios; el dato oficial del Banco de España se publicará en los primeros días de diciembre."
+     "explicacion": "Dos que son así a medias. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 3,314 %, lo da una sola fuente."
     },
     "afirmaciones": [
      {
@@ -154,6 +155,12 @@
       "quien": "",
       "fuentes": [
        {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
         "medio": "Expansión",
         "url": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
         "fecha": "2026-11-30",
@@ -164,12 +171,6 @@
         "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
         "fecha": "2026-11-30",
         "tipo": "referencia"
-       },
-       {
-        "medio": "BOE / Banco de España (octubre oficial)",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
-        "fecha": "2026-11-03",
-        "tipo": "oficial"
        }
       ],
       "hecho": "H1",
@@ -202,7 +203,7 @@
        }
       ],
       "hecho": "H4",
-      "nota": ""
+      "nota": "Lo da una sola fuente."
      }
     ],
     "coste": {
@@ -211,7 +212,8 @@
      "busquedas": 3,
      "modelo": "eu.anthropic.claude-sonnet-4-6",
      "leyo_enlace": false
-    }
+    },
+    "huella": "t:1sowtjl"
    },
    {
     "id": "euribor-columna",
@@ -226,7 +228,7 @@
     "de_que_va": "Una columna de opinión afirma que el euríbor ha cerrado noviembre al alza, superando el 3,3 %, y que eso encarecerá las hipotecas variables. Lo dice el autor de la columna y afecta a todos los hipotecados con tipo variable que tengan una revisión próxima.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "La subida del euríbor en noviembre está ampliamente confirmada por múltiples fuentes, aunque el dato oficial del Banco de España en el BOE se espera en los primeros días de diciembre."
+     "explicacion": "Dos que son así y una opinión."
     },
     "afirmaciones": [
      {
@@ -242,6 +244,12 @@
       "porque": "Media provisional de noviembre: 3,314 %, subida desde el 3,239 % de octubre.",
       "quien": "",
       "fuentes": [
+       {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
        {
         "medio": "El Mundo / Actualidad Económica",
         "url": "https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html",
@@ -279,7 +287,7 @@
        }
       ],
       "hecho": "H2",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": "Lo da una sola fuente."
      },
      {
       "id": "a3",
@@ -304,7 +312,8 @@
      "busquedas": 3,
      "modelo": "eu.anthropic.claude-sonnet-4-6",
      "leyo_enlace": false
-    }
+    },
+    "huella": "t:1sfkypz"
    },
    {
     "id": "euribor-elpais",
@@ -319,7 +328,7 @@
     "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto en más de dos años, impulsado por la inflación energética y la expectativa de nueva subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "El cierre del euríbor en noviembre al 3,314% está confirmado por varias fuentes; la subida del BCE en diciembre está muy descontada pero aún no se ha producido (reunión el 17 de diciembre)."
+     "explicacion": "Dos que son así a medias, Dos que son así, Dos opiniones y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 54 %, solo lo dan fuentes menores."
     },
     "afirmaciones": [
      {
@@ -333,6 +342,12 @@
       "quien": "",
       "fuentes": [
        {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
         "medio": "Bankinter Blog",
         "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
         "fecha": "",
@@ -340,7 +355,7 @@
        }
       ],
       "hecho": "H1",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": ""
      },
      {
       "id": "a2",
@@ -472,7 +487,8 @@
      "busquedas": 3,
      "modelo": "eu.anthropic.claude-sonnet-4-6",
      "leyo_enlace": true
-    }
+    },
+    "huella": "u:kfrsah"
    }
   ],
   "hechos": [
@@ -482,15 +498,15 @@
     "estado": "confirmado",
     "fuentes": [
      {
+      "medio": "Banco de España",
+      "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+      "fecha": "2026-12-01",
+      "tipo": "oficial"
+     },
+     {
       "medio": "euribor.com.es",
       "url": "https://www.euribor.com.es/2026/12/02/el-euribor-marca-el-3314-el-nivel-mas-alto-del-ano",
       "fecha": "2026-12-02",
-      "tipo": "otra"
-     },
-     {
-      "medio": "Banco de España / kelisto.es",
-      "url": "https://www.kelisto.es/hipotecas/actualidad/euribor-noviembre-2026",
-      "fecha": "2026-11-30",
       "tipo": "otra"
      },
      {
@@ -504,12 +520,6 @@
       "url": "https://amp.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
       "fecha": "2026-11-30",
       "tipo": "referencia"
-     },
-     {
-      "medio": "BOE / Banco de España (octubre oficial)",
-      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
-      "fecha": "2026-11-03",
-      "tipo": "oficial"
      },
      {
       "medio": "El Mundo / Actualidad Económica",
@@ -574,7 +584,14 @@
      "nombre": "Banco de España, Madrid",
      "lat": 40.4189,
      "lon": -3.6941
-    }
+    },
+    "corto": "Euríbor de noviembre",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-05T09:30:00.000Z",
+    "verificada": true,
+    "piezas": [],
+    "huella": "c:3.314%@2026-11"
    },
    {
     "id": "H2",
@@ -627,7 +644,14 @@
      "unidad": "€/mes"
     },
     "fecha": "",
-    "lugar": null
+    "lugar": null,
+    "corto": "Lo que sube la cuota",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-03T00:17:07.634Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "p:db5f86"
    },
    {
     "id": "H3",
@@ -668,7 +692,14 @@
      "nombre": "Banco Central Europeo, Fráncfort",
      "lat": 50.1096,
      "lon": 8.7036
-    }
+    },
+    "corto": "Reunión del BCE",
+    "vence": "2026-12-17",
+    "cambia": true,
+    "comprobado": "2026-12-03T00:17:05.563Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:25pb@2026-12"
    },
    {
     "id": "H4",
@@ -707,7 +738,14 @@
      "unidad": "%"
     },
     "fecha": "2026-11",
-    "lugar": null
+    "lugar": null,
+    "corto": "Media más alta del año",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:05.563Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:3.314%@2026-11"
    },
    {
     "id": "H5",
@@ -744,7 +782,14 @@
      "unidad": "%"
     },
     "fecha": "2025-11",
-    "lugar": null
+    "lugar": null,
+    "corto": "Euríbor un año antes",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:05.563Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:2.217%@2025-11"
    },
    {
     "id": "H6",
@@ -779,7 +824,14 @@
      "nombre": "INE, Madrid",
      "lat": 40.4545,
      "lon": -3.6907
-    }
+    },
+    "corto": "Hipotecas nuevas a tipo fijo",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:05.563Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:62.5%@2026-09"
    },
    {
     "id": "H28",
@@ -822,7 +874,14 @@
      "nombre": "Eurostat, Luxemburgo",
      "lat": 49.6116,
      "lon": 6.1319
-    }
+    },
+    "corto": "Inflación de la zona euro",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:07.641Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:4%@2026-10"
    },
    {
     "id": "H29",
@@ -861,7 +920,14 @@
      "unidad": "%"
     },
     "fecha": "2026-12-17",
-    "lugar": null
+    "lugar": null,
+    "corto": "Probabilidad de subida en diciembre",
+    "vence": "2026-12-17",
+    "cambia": true,
+    "comprobado": "2026-12-03T00:17:07.641Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:93%@2026-12"
    },
    {
     "id": "H30",
@@ -894,7 +960,14 @@
      "unidad": "%"
     },
     "fecha": "2027-03",
-    "lugar": null
+    "lugar": null,
+    "corto": "Probabilidad de subida en marzo",
+    "vence": "",
+    "cambia": true,
+    "comprobado": "2026-12-03T00:17:07.641Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:54%@2027-03"
    },
    {
     "id": "H31",
@@ -935,7 +1008,14 @@
      "nombre": "Banco Central Europeo, Fráncfort",
      "lat": 50.1096,
      "lon": 8.7036
-    }
+    },
+    "corto": "Las dos subidas del BCE",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:07.641Z",
+    "verificada": null,
+    "piezas": [],
+    "huella": "c:0.25puntos@2026-09"
    },
    {
     "id": "H32",
@@ -978,7 +1058,14 @@
      "nombre": "INE, Madrid",
      "lat": 40.4545,
      "lon": -3.6907
-    }
+    },
+    "corto": "IPC adelantado de noviembre",
+    "vence": "",
+    "cambia": false,
+    "comprobado": "2026-12-03T00:17:11.435Z",
+    "verificada": true,
+    "piezas": [],
+    "huella": "c:4.1%@2026-11"
    }
   ],
   "voces": [
@@ -1263,6 +1350,12 @@
     "cuando": "2026-12-05T09:30:01.472Z"
    }
   ],
-  "noticias": []
+  "modo": "informarme",
+  "para": "",
+  "cerrado": false,
+  "forma": "noticia",
+  "obras": [],
+  "piezas": [],
+  "n": 32
  }
 }

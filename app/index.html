@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F0ECE3">
+<meta name="description" content="Pega, comparte o escribe lo que sea. and also separa el grano de la paja, te da opciones y te deja construir encima.">
+<title>and also · Tu diario</title>
+<link rel="icon" href="../marca/aplicaciones/favicon-32.png">
+<link rel="preload" href="../fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="vistas/vistas.css">
+</head>
+<body>
+<a class="salta" href="#app">Ir al contenido</a>
+<header class="barra">
+  <a class="logo" href="#/" aria-label="and also · Tu diario">and<i aria-hidden="true"></i><em>also</em></a>
+  <nav aria-label="Principal"><a href="#/" data-nav="diario">Tu diario</a></nav>
+  <span class="miga" id="miga"></span>
+  <span class="sp"></span>
+  <span class="ia" id="ia" title="Las preguntas a la IA que te quedan hoy"></span>
+  <button class="inv" type="button" data-accion="invitacion">Invitación</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="colofon">
+  <div class="ret"><div>
+    <p class="logo" aria-hidden="true">and<i></i><em>also</em></p>
+    <p class="lema">Otra manera de informarte. Tu manera de informarte.</p>
+    <p>Lo que te llega, corregido y aumentado: el grano con sus fuentes, lo dicho con su nombre y la paja con su porqué. Lo tuyo va en verde; la IA nunca firma por ti.</p>
+    <p class="kick">Proyecto independiente · sin publicidad · tus proyectos se guardan en este navegador</p>
+  </div></div>
+</footer>
+<div id="capas"></div>
+<div id="avisos" aria-live="polite"></div>
+
+<script src="../motor/separar.js"></script>
+<script src="../motor/series.js"></script>
+<script src="../motor/verifica.js"></script>
+<script src="../motor/memoria.js"></script>
+<script src="../motor/desgranar.js"></script>
+<script src="../motor/empezar.js"></script>
+<script src="../motor/opciones.js"></script>
+<script src="../motor/investigar.js"></script>
+<script src="../motor/relacionar.js"></script>
+<script src="../motor/componer.js"></script>
+<script src="../motor/vistas.js"></script>
+<script src="../motor/laminas.js"></script>
+<script src="../motor/diario.js"></script>
+<script src="vistas/vistas.js"></script>
+<script src="cliente.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

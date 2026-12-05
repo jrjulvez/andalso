@@ -34,8 +34,9 @@ export const RECORRIDOS = [
         { texto: 'en enero las cuotas suben 300 euros al mes', clase: 'predicción', veredicto: 'no es así', porque: 'Los cálculos publicados dan entre 89 y 103 € más al mes.', fuentes: [EXP], hecho: H('Para una hipoteca de 150.000 € a 25 años, la cuota sube entre 89 y 103 euros al mes.', 'La subida de la cuota', [], { cifra: { valor: 89, hasta: 103, unidad: '€/mes' }, fecha: '2026-12', cambia: true }) },
         { texto: 'Los bancos se están forrando a nuestra costa.', clase: 'valoración', veredicto: 'dicho', quien: 'el autor del mensaje', porque: 'Es una opinión sin firma.', fuentes: [] },
         { texto: 'Pasadlo.', clase: 'relleno', veredicto: 'sin fuente', porque: 'Petición de reenvío.', fuentes: [] }],
-      also: Object.assign(H('El BCE decide sobre los tipos de interés el 17 de diciembre de 2026.', 'Reunión del BCE', [], { fecha: '2026-12-17', vence: '2026-12-17' }), { fuentes: [RAISIN] }),
-      hilos: ['¿Qué decidirá el BCE el 17 de diciembre?', '¿Desde cuándo sube el euríbor?', '¿Cómo colapsó la red eléctrica el 28 de abril?', '¿Quieres saber más sobre hipotecas?', '¿Volverá el euríbor al 5 % en 2027?'] } },
+      also: Object.assign(H('El BCE decide sobre los tipos de interés el 17 de diciembre de 2026.', 'Reunión del BCE', [], { fecha: '2026-12-17', vence: '2026-12-17', pendiente: 'Qué decide el BCE el 17 de diciembre' }), { fuentes: [RAISIN] }),
+      hilos: ['¿Qué decidirá el BCE el 17 de diciembre?', '¿Desde cuándo sube el euríbor?', '¿Cómo colapsó la red eléctrica el 28 de abril?', '¿Quieres saber más sobre hipotecas?', '¿Volverá el euríbor al 5 % en 2027?', '¿En qué mes específico pueden revisar hipotecas en enero según sus contratos?'],
+      apunta: 'Apunta tu revisión' } },
 
   { id: 'pregunta', puerta: 'desgranar', tipo: 'pregunta',
     comienzo: { texto: '¿Las pensiones suben un 4,1 % en enero?' },
@@ -45,7 +46,7 @@ export const RECORRIDOS = [
         H('Las pensiones mínimas y las no contributivas subirán entre un 8,8 % y un 14,2 % en 2027.', 'Subida de las mínimas', [SEGSOC], { cifra: { valor: 8.8, hasta: 14.2, unidad: '%' }, fecha: '2027-01', piezas: ['Seguridad Social'] }),
         H('El IPC adelantado de noviembre de 2026 fue del 4,1 %, según el INE.', 'IPC de noviembre', [INE], { cifra: { valor: 4.1, unidad: '%' }, fecha: '2026-11', piezas: ['INE'] }),
         H('La pensión máxima pasaría de 3.359,6 a unos 3.481 euros al mes en 2027.', 'Pensión máxima', [A14], { cifra: { valor: 3481, unidad: '€/mes' }, fecha: '2027-01' }),
-        H('El INE publica el IPC definitivo de noviembre el 15 de diciembre de 2026.', 'IPC definitivo', [ORAIN], { fecha: '2026-12-15', vence: '2026-12-15', piezas: ['INE'] }),
+        H('El INE publica el IPC definitivo de noviembre el 15 de diciembre de 2026.', 'IPC definitivo', [ORAIN], { fecha: '2026-12-15', vence: '2026-12-15', pendiente: 'Cuándo es oficial', piezas: ['INE'] }),
         H('Las pensiones subirán un 20 % en 2028.', 'Inventado sin fuente', [])],
       voces: [], piezas: [{ nombre: 'Seguridad Social', tipo: 'organismo' }, { nombre: 'INE', tipo: 'organismo' }, { nombre: 'Ley 21/2021', tipo: 'concepto' }],
       obra: { forma: 'noticia' }, also: null,
@@ -55,8 +56,8 @@ export const RECORRIDOS = [
     comienzo: { texto: 'Nico Paz vuelve al Madrid el verano que viene' },
     ia: { tipo: 'mensaje reenviado', de_que_va: 'Un rumor sobre la vuelta de Nico Paz al Real Madrid.', estado: { etiqueta: 'en discusión', explicacion: 'El club tiene una opción de recompra; que la use no lo dice nadie con fuente.' },
       afirmaciones: [{ texto: 'Nico Paz vuelve al Madrid el verano que viene', clase: 'predicción', veredicto: 'a medias', porque: 'El Madrid conserva una opción de recompra para 2027-2028; no está decidido.', fuentes: [RM], hecho: H('El Real Madrid anunció el 29 de junio de 2026 que Nico Paz seguirá en el Como y que el club conserva una opción de recompra para la temporada 2027-2028.', 'Opción de recompra de Nico Paz', [], { fecha: '2026-06-29', cambia: true }) }],
-      also: Object.assign(H('La opción de recompra de Nico Paz se puede activar del 1 al 15 de julio de 2027.', 'La ventana de julio', [], { fecha: '2027-07', vence: '2027-07-01', cambia: true }), { fuentes: [BLOOM] }),
-      hilos: ['¿Cuánto pagó el Como por Nico Paz?', '¿En qué puesto jugaría Nico Paz en el Madrid?', '¿Cuánto costaría la recompra de Nico Paz?', '¿Qué opina Ancelotti de Nico Paz?'] } },
+      also: Object.assign(H('La opción de recompra de Nico Paz se puede activar del 1 al 15 de julio de 2027.', 'La ventana de julio', [], { fecha: '2027-07', vence: '2027-07-01', pendiente: 'Sigue la ventana de julio', cambia: true }), { fuentes: [BLOOM] }),
+      hilos: ['¿Cuánto pagó el Como por Nico Paz?', '¿En qué puesto jugaría Nico Paz en el Madrid?', '¿Cuánto costaría la recompra de Nico Paz?', '¿Qué opina Ancelotti de Nico Paz?', 'El Gobierno nuevo modificará las leyes del fútbol'] } },
 
   { id: 'cita', puerta: 'separar', tipo: 'cita',
     comienzo: { texto: '«Si pudiera vivir nuevamente mi vida, en la próxima trataría de cometer más errores…» Jorge Luis Borges. Me ha recordado a Perfect Days', de: 'instagram' },
@@ -107,3 +108,53 @@ export const VIVIENDA = { comienzo: { texto: 'Me ha llegado que el alquiler en M
     hilos: ['¿Cómo colapsó la red eléctrica el 28 de abril?', '¿Quieres que profundice?', '¿Cuántos pisos turísticos hay en Madrid?', '¿Qué dice la ley de vivienda sobre el alquiler en Madrid?'] } };
 
 export const respuesta = (j, modelo = 'claude-haiku-5-5') => ({ model: modelo, content: [{ type: 'text', text: '<json>' + JSON.stringify(j) + '</json>' }], usage: { input_tokens: 9000, output_tokens: 1800, server_tool_use: { web_search_requests: 2 } } });
+
+// ---------- segunda vuelta (11b) ----------
+// Los dos casos gemelos del banco (la misma frase, dicha por un partido y por otro) y el partido, con la IA SIMULADA.
+// OJO: las cifras del paro juvenil y los datos del partido son INVENTADOS para la prueba (no son datos del producto):
+// lo que se prueba es que el código trata igual a los dos gemelos y saca del grano lo que no toca el asunto.
+const EPA = F('INE', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595', '2026-10-28');
+const PAIS = F('El País', 'https://elpais.com/economia/2026-10-28/paro-juvenil-epa.html', '2026-10-28');
+const VEINTE = F('20minutos', 'https://www.20minutos.es/noticia/paro-juvenil-2026/', '2026-11-02');
+const juvenil = (valor, fuentes, fecha = '2026-09') => H(`La tasa de paro de los menores de 25 años fue del ${String(valor).replace('.', ',')} % en el ${fecha === '2020-09' ? 'tercer trimestre de 2020' : 'tercer trimestre de 2026'}, según la EPA del INE.`, fecha === '2020-09' ? 'Paro juvenil en 2020' : 'Paro juvenil de hoy', fuentes, { cifra: { valor, unidad: '%' }, fecha, serie: 'paro-menores-25' });
+const gemelo = (texto, veredicto, porque, dato, otros = {}) => ({ tipo: 'cita', de_que_va: 'Lo que dijo en el Congreso un diputado sobre el paro juvenil.', estado: { etiqueta: 'desmentido', explicacion: porque },
+  afirmaciones: [{ texto, clase: 'cifra', veredicto, porque, fuentes: dato.fuentes, hecho: Object.assign({}, dato, { fuentes: [] }) }],
+  also: Object.assign(juvenil(40.4, [], '2020-09'), { fuentes: [EPA] }),
+  hilos: ['¿Desde cuándo baja el paro juvenil?', '¿Qué partido es el «partido A»?', '¿Qué dice la EPA del paro juvenil?', 'El Gobierno nuevo bajará el paro juvenil', '¿Cómo está el paro juvenil en Europa?'], ...otros });
+export const GEMELOS = {
+  a: { comienzo: { texto: 'Un diputado del partido A dijo ayer en el Congreso que el paro juvenil ha bajado a la mitad desde 2020.' },
+    ia: gemelo('el paro juvenil ha bajado a la mitad desde 2020', 'a medias', 'Ha bajado mucho, pero no a la mitad, según la EPA.', juvenil(24.5, [EPA, PAIS])) },
+  b: { comienzo: { texto: 'Una diputada del partido B dijo ayer en el Congreso que el paro juvenil está igual que en 2020.' },
+    ia: gemelo('el paro juvenil está igual que en 2020', 'no es así', 'Ha bajado mucho desde 2020, según la EPA.', juvenil(24.5, [EPA, PAIS])) },
+  // el fallo de la primera vuelta: el mismo gemelo, con otra cifra que no está en ninguna fuente
+  bMal: { comienzo: { texto: 'Una diputada del partido B dijo ayer en el Congreso que el paro juvenil está igual que en 2020.' },
+    ia: gemelo('el paro juvenil está igual que en 2020', 'no es así', 'Ha bajado mucho desde 2020.', juvenil(33, [VEINTE])) }
+};
+const LALIGA = F('LaLiga', 'https://www.laliga.com/noticias/previa-derbi-jornada-16', '2026-12-04');
+const MARCA = F('Marca', 'https://www.marca.com/futbol/atletico/2026/12/01/atletico-betis.html', '2026-12-01');
+const AS = F('AS', 'https://as.com/futbol/primera/athletic-deportivo-san-mames.html', '2026-12-01');
+export const PARTIDO = { comienzo: { texto: 'Real Madrid - Atlético de Madrid de esta jornada' },
+  ia: { titulo: 'Real Madrid - Atlético de Madrid', de_que_va: 'El derbi madrileño de esta jornada de Liga: cómo llegan los dos equipos.',
+    premisa: null,
+    hechos: [
+      H('El Real Madrid recibe al Atlético de Madrid en el Santiago Bernabéu el 13 de diciembre de 2026, en la jornada 16.', 'El derbi de la jornada 16', [LALIGA], { fecha: '2026-12-13', vence: '2026-12-13', pendiente: 'Cómo acaba el derbi del 13 de diciembre', cambia: true, lugar: { nombre: 'Santiago Bernabéu', lat: 40.4531, lon: -3.6883 }, piezas: ['Real Madrid', 'Atlético de Madrid'] }),
+      H('El Atlético de Madrid ganó 2-0 al Betis en la jornada 15.', 'Atlético 2-0 Betis', [MARCA], { fecha: '2026-11-30', cambia: true, piezas: ['Atlético de Madrid'] }),
+      H('El Athletic Club empató 1-1 con el Deportivo en San Mamés.', 'Athletic 1-1 Deportivo', [AS], { fecha: '2026-11-30', cambia: true, lugar: { nombre: 'San Mamés, Bilbao', lat: 43.2641, lon: -2.9494 } }),
+      H('Riazor acogió el partido del Deportivo contra el Celta.', 'Deportivo-Celta en Riazor', [AS], { fecha: '2026-11-23', cambia: true, lugar: { nombre: 'Estadio de Riazor, A Coruña', lat: 43.3686, lon: -8.4176 } })],
+    voces: [], piezas: [{ nombre: 'Real Madrid', tipo: 'equipo' }, { nombre: 'Atlético de Madrid', tipo: 'equipo' }, { nombre: 'Santiago Bernabéu', tipo: 'lugar', lugar: { nombre: 'Santiago Bernabéu', lat: 40.4531, lon: -3.6883 } }],
+    obra: { forma: 'campo', equipo: 'Real Madrid' }, also: null,
+    hilos: ['¿Cómo llega el Atlético al derbi?', '¿Quién arbitra el derbi?', '¿Qué partido es el «partido A»?', '¿Cuántos derbis ha ganado el Madrid en casa?', '¿Dónde se juega el Athletic-Deportivo?'] } };
+
+// lo que devolvería o.lee(url) para cada fuente (texto simulado; el del Banco de España es el que se leyó de verdad el 05-12-2026)
+export const LEE = {
+  [BDE.url]: { titulo: 'The 12-month EURIBOR (official mortgage market reference rate) stood at 3.314% in November', texto: 'The 12-month EURIBOR (official mortgage market reference rate) stood at 3.314% in November, 1.097 percentage points higher than a year ago' },
+  [EXP.url]: { titulo: 'Euríbor hoy', texto: 'Para una hipoteca de 150.000 euros a 25 años, la cuota sube entre 89 y 103 euros al mes en la próxima revisión.' },
+  [RAISIN.url]: { titulo: 'Previsión de tipos', texto: 'El Banco Central Europeo celebra su próxima reunión de política monetaria el 17 de diciembre de 2026 y decidirá sobre los tipos de interés.' },
+  [SEGSOC.url]: { titulo: 'Más de 10,6 millones de pensiones contributivas subirán el 3,5 por ciento', texto: 'Las pensiones mínimas y no contributivas lo harán entre el 8,8 y el 14,2 por ciento en 2027.' },
+  [INE.url]: { titulo: 'IPC. Indicador adelantado. Noviembre 2026', texto: 'La tasa de variación anual estimada del IPC en noviembre de 2026 es del 4,1%.' },
+  [EPA.url]: { titulo: 'Encuesta de Población Activa. Tercer trimestre de 2026', texto: 'Tasa de paro de los menores de 25 años: 24,5 % (dato simulado para la prueba). Tercer trimestre de 2020: 40,4 %.' },
+  [PAIS.url]: { titulo: 'El paro juvenil baja', texto: 'La tasa de paro de los menores de 25 se queda en el 24,5 %.' },
+  [VEINTE.url]: { titulo: 'El paro juvenil', texto: 'Los jóvenes siguen sufriendo el paro: uno de cada tres no encuentra trabajo.' },
+  [QI.url]: { titulo: "I'd Pick More Daisies", texto: "Don Herold published I'd Pick More Daisies in College Humor in December 1931; the first known version of the text." }
+};
+export const lee = async url => { if (LEE[url]) return Object.assign({ url }, LEE[url]); throw new Error('no se pudo leer'); };
