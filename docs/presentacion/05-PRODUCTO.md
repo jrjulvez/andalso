@@ -546,14 +546,14 @@ Nada se borra hasta que la app nueva haga lo mismo. Los temas que ya tiene la ge
 | 3 | **Investigar** y `relacionar.propone` | La memoria | Investigar: unos 0,02 USD con Haiku o 0,07 con Sonnet. Proponer relaciones: unos 0,011 (estimación) |
 | 4 | **Las vistas dentro del proyecto:** `alPedir` lleva a investigar, `alRelacionar` a `relacionar.tuya` y `alQuitar` a `relacionar.quita` | Las dos `vistas.js` | 0 |
 | 5 | **Construir:** el relato (tu noticia, tus apuntes, tu sala), con borrador y `comprueba`; la lámina (campo y días), con `compruebaLamina` | `componer.comprueba` | Borrador: unos 0,03 USD (estimación). Guardas: 0. «Comprueba a los once»: unos 0,02 |
-| 6 | **Compartir:** cualquier obra en `/n`, «Síguelo tú» y los carteles | `/n` | 0 |
-| 7 | **Estudiar:** modo estudio, repaso y «Ponte a prueba» | El repaso de la Mesa | 0 |
-| 8 | **Volver:** los pendientes que vencen, lo nuevo de lo tuyo y «Entre tus proyectos» | La huella de la memoria | Unos 0,02 USD por pendiente y día, una vez para todos los que lo tienen |
+| 6 | **Volver:** «Fechas que esperan» (los pendientes que vencen), lo nuevo de lo tuyo y el also entre tus proyectos | La huella de la memoria | Unos 0,02 USD por pendiente y día, una vez para todos los que lo tienen |
+| 7 | **Compartir:** cualquier obra en `/n`, «Síguelo tú» y los carteles | `/n` | 0 |
+| 8 | **Estudiar:** modo estudio, repaso y «Ponte a prueba» | El repaso de la Mesa | 0 |
 | 9 | **Que funcione solo:** cupos por operación, parte de salud diario y pruebas | El contador | 0 |
 
-Con los pasos 1 y 2 ya puedes probar la puerta con tus propios comienzos. Con el 5 hay obra, que es lo que más echabas en falta. El 7 tiene que estar antes de los exámenes de mayo de 2027. Y el parte de salud del paso 9 se adelanta si la beta abre antes.
+Con los pasos 1 y 2 ya puedes probar la puerta con tus propios comienzos. Con el 5 hay obra, que es lo que más echabas en falta. Volver va antes que compartir porque la beta, sin gasto, es de 10 a 15 personas y se juzga por cuántas vuelven, no por cuántas llegan (07, «Dónde discrepo», 1). El 8 tiene que estar antes de los exámenes de mayo de 2027. Y el parte de salud del paso 9 se adelanta si la beta abre antes.
 
-**Lo que cuesta una persona.** Con el perfil habitual de 03 (30 separaciones, 15 investigaciones y 4 noticias al mes): 1,15 USD al mes con Haiku 4.5, que es lo que hay hoy; entre 0,84 y 1,41 USD con la pila que propone negocio (Haiku 5.5 en la API de Anthropic, búsqueda de pago y caché), que necesita gasto. Los 90 USD útiles de AWS dan, con Haiku 4.5, para unos 78 meses-persona: por ejemplo, 15 personas durante 5 meses. Antes se acaba Tavily. Hoy, con tres búsquedas por separación, casi todas avanzadas, y unos 120 créditos al mes para el hilo, sus 1.000 créditos gratis dan para unas 190 separaciones (03). Con dos búsquedas básicas (paso 1) y el hilo en pausa (§ 4.6) son unas 500, y la beta sin gasto se queda en 10–15 personas habituales.
+**Lo que cuesta una persona.** Con el perfil habitual de 03 (30 separaciones, 15 investigaciones y 4 noticias al mes): 1,15 USD al mes con Haiku 4.5, que es lo que hay hoy; entre 0,84 y 1,41 USD con la pila que propone negocio (Haiku 5.5 en la API de Anthropic, búsqueda de pago y caché), que necesita gasto. Los 90 USD útiles de AWS dan, con Haiku 4.5, para unos 78 meses-persona (un 10 % menos si el perfil europeo de Bedrock cuesta más, como apunta el 07 en su anexo A; se confirma en la factura): por ejemplo, 15 personas durante 5 meses. Antes se acaba Tavily. Hoy, con tres búsquedas por separación, casi todas avanzadas, y unos 120 créditos al mes para el hilo, sus 1.000 créditos gratis dan para unas 190 separaciones (03). Con dos búsquedas básicas (paso 1) y el hilo en pausa (§ 4.6) son unas 500, y la beta sin gasto se queda en 10–15 personas habituales.
 
 ## 8. Lo que no hacemos
 
@@ -582,25 +582,30 @@ Con los pasos 1 y 2 ya puedes probar la puerta con tus propios comienzos. Con el
 4. **El primer gasto.** Con 0 € la beta se queda en 10–15 personas, por la búsqueda. Para pasar de ahí hay que pagar la búsqueda, y conviene la pila de negocio: 50 USD de primera recarga en Anthropic (03). Dinos a partir de cuántas personas das el «sí».
 5. **Probar la puerta en tu móvil.** Cuando estén los pasos 1 y 2, prueba tres comienzos tuyos: algo que te llegue, una pregunta y un partido. Si la galerada y las opciones no te enganchan, se cambian antes de seguir.
 
-## Lo que falta integrar del 07
+## Lo que se ha integrado del 07
 
-A las 13:28 UTC, el 07 (`07-FUNCIONALIDADES-Y-ROADMAP.md`) tiene hechos su § 1 (el núcleo), su § 2 (las opciones para 13 tipos de comienzo, con una prueba con la IA real) y su § 3 (40 funcionalidades, cada una con su plazo: 14 ahora, 11 a tres meses, 7 a seis, 4 a doce o más y 4 nunca). Le faltan el § 4 (las cinco ideas y dos maquetas), el § 5 (la hoja de ruta), el § 6, «Dónde discrepo», «Si contestas distinto» y el anexo A.
-
-**Ya está integrado aquí:**
-- separar la premisa de una pregunta, no la pregunta (§ 2.2);
+El 07 (`07-FUNCIONALIDADES-Y-ROADMAP.md`) está terminado. Esta propuesta ya recoge:
+- separar la premisa de una pregunta, y no la pregunta (§ 2.2);
 - la prueba del día siguiente (§ 5);
-- las opciones en dos tiempos y sus reglas: una al menos de construir, una al menos gratis, sin afirmar nada y con la vista y el gasto puestos por el código (§ 4.2);
-- los hechos con fecha futura como citas, con el nombre que les pone el 07, «Fechas que esperan», y lo superado tachado y apuntando a lo nuevo (§ 3.9 y el contrato);
-- lo de su § 3 que ya coincidía: el diario con lo que dejaste a medias, «Ponte a prueba», la corrección, «Síguelo tú», tu vista como imagen, la memoria común (aquí, la caché por entrada), los cupos con el parte de salud y el socio fundador;
-- sus cuatro «nunca» (rachas, bot de WhatsApp, comentarios públicos y publicidad), en el § 8;
-- dos datos que aquí faltaban: KV gratis solo admite 1.000 escrituras al día, así que los proyectos van a D1 desde el paso 1 (§ 7.3); y el iPhone no deja que una web salga en su menú de compartir, así que hace falta un Atajo (§ 3.1 y § 8), que tiene que publicar alguien con cuenta de Apple: el 07 propone que seas tú;
-- y una cifra que parecía no cuadrar: las 190 separaciones al mes que da Tavily gratis, según 03 y el 07, son las de hoy; las 500 de aquí cuentan con el motor nuevo (§ 7.3).
+- las opciones en dos tiempos y sus reglas (§ 4.2);
+- «Fechas que esperan» (§ 3.9 y el contrato);
+- sus «nunca» (§ 8);
+- los proyectos en D1 y el atajo del iPhone (§ 7.3 y § 8).
 
-**Lo que hay que cerrar cuando el 07 termine:**
-1. **Reconocer el comienzo.** Su § 1 propone una llamada corta a Haiku; aquí se hace en código (§ 3.1). Su propio § 2 admite rellenar la plantilla sin IA, así que no parece un choque.
-2. **El orden de las vistas nuevas.** Su § 3 pone ahora una pizarra mínima, Campo a tres meses, y Días y la Sala a seis. Aquí Campo, Días y la Sala van en el paso 5, porque sin ellos tres de tus seis comienzos (el fichaje, la película y el plan) se quedan en una lista. Su pizarra mínima es casi la vista de Conexiones, que ya deja relacionar dibujando (paso 4); comprobar una flecha sería `relacionar.propone` sobre esos dos hechos, unos 0,011 USD, y el resto llega con su § 4. Frente a frente y Ordena tú (sus n.º 9 y 10) van con el estudio, en el paso 7, sin tocar el contrato: la primera es una vista más con la misma interfaz, y la segunda, la línea del tiempo como ejercicio. Es discutible: retrasar Campo, Días y la Sala acorta la versión 1.
-3. **Un dato que no cuadra.** Su ejemplo de Navidad dice que a 5 de diciembre no encontró las fechas de Cortylandia; nosotros las encontramos en [esmadrid.com](https://www.esmadrid.com/navidad-madrid) (hasta el 5 de enero) y en [Time Out](https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826) (sin pases el 25 de diciembre ni el 1 de enero). Hay que unificarlo antes de enseñar los dos documentos juntos. Y su ejemplo trae una pieza buena que aquí falta: el [mercado de Navidad de la Plaza Mayor](https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor), hasta el 31 de diciembre.
-4. **«Esto separado» y «La separación del día»** (sus n.º 16 y 17). Una página pública por cada bulo y una separación diaria de lo que más llega harían de and also un verificador, que es justo lo que evita el § 4.5; y elegir cada día qué se separa es una decisión editorial que pone a prueba la neutralidad. Aquí se publica la obra de alguien, con su «Síguelo tú» (paso 6), y la noticia del día vuelve como dice el § 4.6. En lo principal coincidimos: pausarla ya y no publicar nada con menos de tres fuentes fiables. Es discutible: su página por bulo es el camino más corto para que te encuentren en Google.
-5. **El correo del domingo** (su n.º 5). No choca con el § 8: solo llega si algo tuyo ha cambiado o tiene fecha esa semana, y lo activas tú. Entra en el paso 8 cuando finanzas dé por bueno un proveedor de correo con plan gratuito.
-6. **La hoja de ruta.** Su § 5 tiene que casar con el orden del § 7.3. Si ordena distinto, el criterio aquí es: primero la puerta, después construir y después compartir.
-7. **Sus discrepancias** («Dónde discrepo» y «Si contestas distinto»): cuando lleguen, entran en el § 4 como líneas de «es discutible», y en el § 9 si alguna te toca decidirla a ti.
+Sus dos ideas con más chispa, **Fechas que esperan** y **el also**, son el corazón de volver (paso 6). Las dos tienen maqueta y capturas en el 07.
+
+Sus cinco discrepancias, decididas:
+1. **Volver va antes que compartir.** Aceptada: el paso 6 es volver y el 7, compartir (§ 7.3).
+2. **La memoria común, desde el principio.** Ya estaba aquí como caché por entrada. Se queda en el paso 1, y no en la etapa 5 de `03`.
+3. **Cada lámina, en su momento.** Campo y Días entran en la versión 1: ya están en construcción, y Días sirve igual para un viaje o un calendario de exámenes que para la Navidad. **La Sala, en dos tiempos:**
+   - ahora, una maqueta que se toca, para la presentación y para la prueba con cinco estudiantes que pide el 07;
+   - la de verdad, a 6 meses, si esa prueba sale bien.
+
+   Es discutible: sin la Sala en la versión 1, el comienzo de la película acaba en Conexiones y no en una obra.
+4. **Las fuentes fijas** (el BOE, el INE, AEMET y el Banco de España, leídos sin búsqueda) **y el correo del domingo, a 3 meses.** Aceptada, con un cambio: si no das el «sí» a ningún gasto (§ 9, punto 4), las fuentes fijas entran en la versión 1, porque son lo único que estira la búsqueda gratuita.
+5. **Las academias, con Tema de clase y no con licencias.** Aceptada: los contratos y el soporte son mantenimiento (criterio 10).
+
+Y tres cosas sueltas:
+- **La portada se llama «Tu diario»**, como aquí y en el 07, y no «Tu edición», como en 04. Es tu palabra: «Quiero que esté aquí mi diario» (01-12).
+- El 07 ya da las fechas de Cortylandia de esta propuesta (hasta el 5 de enero).
+- `esmadrid.com` pasa a la lista de fuentes oficiales del motor.

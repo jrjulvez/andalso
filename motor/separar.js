@@ -5,6 +5,8 @@
 // Sale de ERA (motor.js de la raíz): sus nueve reglas, sus cinco veredictos y su forma de leer capturas y localizar trozos.
 // Funciona igual en el navegador (window.andalsoMotor) y en Node (require). La llamada a la IA se inyecta: o.llama(cuerpo) → respuesta de la API.
 (function (raiz) {
+  // el modelo por defecto (contrato § 3.3); se puede cambiar con o.modelo
+  const MODELO = 'claude-sonnet-5-5';
   const VEREDICTOS = ['es así', 'a medias', 'no es así', 'sin fuente', 'dicho'];
   const ESTADOS = ['hecho asentado', 'confirmado', 'anunciado', 'en revisión', 'en discusión', 'desmentido', 'opinión', 'sin datos'];
   const CLASES = ['hecho', 'cifra', 'valoración', 'promesa', 'predicción', 'relleno'];
@@ -39,13 +41,20 @@ Responde SOLO con JSON válido entre <json> y </json>.`;
    «veredicto» y «porque»: la prueba concreta, en 20 palabras como mucho, que se entienda sola.
    «quien»: si es «dicho», quién lo dice.
    «fuentes»: las páginas de tu búsqueda que lo prueban (medio, url, fecha AAAA-MM-DD si la sabes). OBLIGATORIO en «es así», «a medias» y «no es así»: sin una url, ese veredicto se convierte en «sin fuente».
-   «hecho»: si hay algo comprobado, la versión correcta en UNA frase que se entienda sola y con UN solo dato (su cifra, su fecha y su lugar; si hay dos datos, quédate con el principal) (si es «no es así», lo que sí es; si es «a medias», la parte que sí). El hecho habla del mundo, no de lo que llegó: nunca «como dice el mensaje» ni comparaciones con él. Vacío si no hay nada comprobado.
+   «hecho»: si hay algo comprobado, un objeto (null si no hay nada comprobado) con:
+     «enunciado»: la versión correcta en UNA frase que se entienda sola y con UN solo dato (su cifra, su fecha y su lugar; si hay dos datos, quédate con el principal) (si es «no es así», lo que sí es; si es «a medias», la parte que sí). Habla del mundo, no de lo que llegó: nunca «como dice el mensaje» ni comparaciones con él.
+     «corto»: su nombre en 2 a 6 palabras, para un botón o un cartel («Euríbor de noviembre»).
+     «cifra»: el dato principal tal como sale en el enunciado: {"valor": número, "hasta": número solo si es una horquilla, "unidad": "%"}; null si no tiene cifra.
+     «fecha»: la fecha a la que se refiere el hecho (AAAA, AAAA-MM o AAAA-MM-DD); vacía si no la sabes.
+     «lugar»: {"nombre","lat","lon"} si pasa en un sitio concreto; si no, null.
+     «cambia»: true si es de lo que cambia con el tiempo (plantillas, fichajes, cargos, horarios, precios, carteleras).
+     «vence»: AAAA-MM-DD, el día que habrá que volver a mirarlo si depende de algo que aún no ha pasado (una reunión, un dato definitivo, una votación); vacío si no.
 4. «estado»: en qué punto está lo principal: «etiqueta» (una de ${ESTADOS.map(e => '«' + e + '»').join(', ')}) y «explicacion» en una frase.
-5. «also»: el hecho comprobado que más amplía lo que llegó: lo que también es verdad y no se cuenta, en UNA frase con UN solo dato que dé contexto (que hable del mundo, no de lo que llegó), y sus fuentes.
+5. «also»: el hecho comprobado que más amplía lo que llegó: lo que también es verdad y no se cuenta, en UNA frase con UN solo dato que dé contexto (que hable del mundo, no de lo que llegó), con los mismos campos que «hecho» y sus fuentes.
 6. «hilos»: 5 preguntas concretas para seguir investigando este caso (contexto, causas, comparación, a quién afecta, qué falta por saber), de 10 palabras como mucho.
 Sé breve en todo: la respuesta tiene que caber entera.
 
-<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":""}],"estado":{"etiqueta":"","explicacion":""},"also":{"hecho":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""]}</json>`;
+<json>{"tipo":"mensaje reenviado|titular|artículo|publicación|captura|pregunta","original":"","de_que_va":"","afirmaciones":[{"texto":"","clase":"","veredicto":"","porque":"","quien":"","fuentes":[{"medio":"","url":"","fecha":""}],"hecho":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":""}}],"estado":{"etiqueta":"","explicacion":""},"also":{"enunciado":"","corto":"","cifra":null,"fecha":"","lugar":null,"cambia":false,"vence":"","fuentes":[{"medio":"","url":"","fecha":""}]},"hilos":["","","","",""]}</json>`;
 
   // ---------- utilidades (de ERA) ----------
   const limpia = s => (typeof s === 'string' ? s : '').replace(/\s+/g, ' ').trim();
@@ -77,12 +86,70 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const mediosDistintos = fs => new Set(fs.map(f => dominioDe(f.url))).size;
   // ---------- separar también las fuentes: oficial, de referencia u otra ----------
   // Referencia: lista amplia y equilibrada (todas las líneas editoriales), agencias, verificadores y prensa especializada seria.
-  const OFICIAL = ['gob.es', 'boe.es', 'ine.es', 'bde.es', 'seg-social.es', 'poderjudicial.es', 'congreso.es', 'senado.es', 'lamoncloa.gob.es', 'aemet.es', 'cnmc.es', 'cis.es', 'csic.es', 'isciii.es', 'sepe.es', 'dgt.es', 'agenciatributaria.es', 'europa.eu', 'who.int', 'un.org', 'imf.org', 'oecd.org', 'worldbank.org', 'madrid.es', 'comunidad.madrid', 'gencat.cat', 'bcn.cat', 'juntadeandalucia.es', 'xunta.gal', 'euskadi.eus', 'gva.es', 'fifa.com', 'uefa.com', 'rfef.es', 'laliga.com', 'olympics.com', 'esa.int', 'gov.uk', 'gouv.fr'];
+  const OFICIAL = ['esmadrid.com', 'cervantesvirtual.com', 'ecb.europa.eu', 'gob.es', 'boe.es', 'ine.es', 'bde.es', 'seg-social.es', 'poderjudicial.es', 'congreso.es', 'senado.es', 'lamoncloa.gob.es', 'aemet.es', 'cnmc.es', 'cis.es', 'csic.es', 'isciii.es', 'sepe.es', 'dgt.es', 'agenciatributaria.es', 'europa.eu', 'who.int', 'un.org', 'imf.org', 'oecd.org', 'worldbank.org', 'madrid.es', 'comunidad.madrid', 'gencat.cat', 'bcn.cat', 'juntadeandalucia.es', 'xunta.gal', 'euskadi.eus', 'gva.es', 'fifa.com', 'uefa.com', 'rfef.es', 'laliga.com', 'olympics.com', 'esa.int', 'gov.uk', 'gouv.fr'];
   const REFERENCIA = ['elpais.com', 'elmundo.es', 'abc.es', 'lavanguardia.com', 'elconfidencial.com', 'eldiario.es', 'larazon.es', 'publico.es', 'elperiodico.com', '20minutos.es', 'elespanol.com', 'vozpopuli.com', 'theobjective.com', 'infolibre.es', 'efe.com', 'europapress.es', 'rtve.es', 'cadenaser.com', 'cope.es', 'ondacero.es', 'lasexta.com', 'antena3.com', 'telecinco.es', 'expansion.com', 'eleconomista.es', 'lavozdegalicia.es', 'elcorreo.com', 'diariovasco.com', 'heraldo.es', 'levante-emv.com', 'lasprovincias.es', 'ideal.es', 'diariodesevilla.es', 'lanuevaespana.es', 'elnortedecastilla.es', 'diariodenavarra.es', 'ara.cat', 'elnacional.cat', 'vilaweb.cat', 'naciodigital.cat', 'eitb.eus', 'ccma.cat', '3cat.cat', 'newtral.es', 'maldita.es', 'verificat.cat', 'chequeado.com', 'fullfact.org', 'politifact.com', 'reuters.com', 'apnews.com', 'afp.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'nytimes.com', 'washingtonpost.com', 'ft.com', 'economist.com', 'bloomberg.com', 'wsj.com', 'lemonde.fr', 'spiegel.de', 'as.com', 'marca.com', 'mundodeportivo.com', 'sport.es', 'relevo.com', 'idealista.com', 'agenciasinc.es', 'nature.com', 'science.org', 'thelancet.com', 'nejm.org', 'bmj.com', 'noticias.juridicas.com', 'wikipedia.org'];
+  // Webs propias (un club, una película, una editorial): fuente primaria SOLO de lo que dicen de sí mismas.
+  // Con un hecho que no habla de ellas cuentan como «otra». Además, cualquier web cuyo nombre sale en el hecho
+  // («realmadrid» en «El Real Madrid anunció…») cuenta como propia de ese hecho.
+  const PROPIAS = { 'realmadrid.com': ['real madrid'], 'atleticodemadrid.com': ['atletico de madrid', 'atletico'], 'fcbarcelona.es': ['barcelona', 'barca'], 'fcbarcelona.com': ['barcelona', 'barca'], 'comofootball.com': ['como'], 'perfectdays-movie.jp': ['perfect days'], 'wimwenders.com': ['wenders'], 'elcorteingles.es': ['corte ingles', 'cortylandia'] };
   const es = (host, l) => l.some(d => host === d || host.endsWith('.' + d));
-  const tipoFuente = u => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
+  const plano = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function propiaDe(u, sobre) {
+    if (!sobre) return false; const h = medioDe(u), t = plano(sobre), junto = t.replace(/[^a-z0-9]/g, '');
+    const k = Object.keys(PROPIAS).find(d => h === d || h.endsWith('.' + d));
+    if (k) return PROPIAS[k].some(n => new RegExp('\\b' + n + '\\b').test(t));
+    const nombre = (dominioDe(u).split('.')[0] || '').split('-')[0];
+    return nombre.length >= 6 && junto.includes(nombre);
+  }
+  const tipoFuente = (u, sobre) => { const h = medioDe(u); return !h ? 'otra' : es(h, OFICIAL) || propiaDe(u, sobre) || /\.gov$|\.gob\.[a-z]{2}$/.test(h) ? 'oficial' : es(h, REFERENCIA) || /\.edu$|\.ac\.uk$|^(www\.)?(u[a-z]{1,5}|uc3m|upm|upv|ucm|uam|uab|ub|uv|usal|unav|uned)\.(es|edu)$/.test(h) ? 'referencia' : 'otra'; };
   // confirmado: un organismo oficial, o dos medios de referencia distintos; si solo hay webs menores, «fuentes menores»
-  const estadoFuentes = fs => { const buenas = new Set(fs.filter(f => tipoFuente(f.url) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
+  const estadoFuentes = (fs, sobre) => { fs = fs || []; const buenas = new Set(fs.filter(f => tipoFuente(f.url, sobre) !== 'otra').map(f => dominioDe(f.url))); return fs.some(f => tipoFuente(f.url, sobre) === 'oficial') || buenas.size >= 2 ? 'confirmado' : buenas.size === 1 ? 'una fuente' : 'fuentes menores'; };
+  // los dominios en los que se busca: oficiales, de referencia y las webs propias
+  const FIABLES = () => OFICIAL.concat(REFERENCIA, Object.keys(PROPIAS));
+  // vuelve a poner el tipo de cada fuente sabiendo de qué habla el hecho
+  const tipaFuentes = (fs, sobre) => (fs || []).map(f => Object.assign({}, f, { tipo: tipoFuente(f.url, sobre) }));
+
+  // ---------- los datos de un hecho (contrato § 2.2): corto, cifra, fecha, lugar, cambia, vence y huella ----------
+  const numero = v => { if (typeof v === 'number') return isFinite(v) ? v : null; const t = limpia(String(v == null ? '' : v)).replace(/\s/g, ''); if (!/^-?\d+([.,]\d+)*$/.test(t)) return null; const n = /^\d{1,3}(\.\d{3})+$/.test(t) ? +t.replace(/\./g, '') : +t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return isFinite(n) ? n : null; };
+  // todos los números de un texto, años incluidos (para saber si la cifra que da la IA está de verdad en el enunciado)
+  const numerosDe = s => (sinAcentos(s).match(/\d+(?:[.,]\d+)*/g) || []).map(numero).filter(n => n !== null);
+  const fechaOK = f => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(limpia(f)); return m && (!m[2] || (+m[2] >= 1 && +m[2] <= 12)) && (!m[3] || (+m[3] >= 1 && +m[3] <= 31)) ? m[0] : ''; };
+  const hoyISO = hoy => (hoy ? new Date(hoy) : new Date()).toISOString().slice(0, 10);
+  const unidadNorm = u => sinAcentos(u).replace(/\s+/g, '').replace(/porciento/g, '%').replace(/^(euros?|eur)/, '€').replace(/puntosbasicos/, 'pb');
+  // firma corta y estable (FNV-1a de 32 bits), igual en el navegador y en Node
+  const firma = s => { let h = 0x811c9dc5; const t = String(s || ''); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+  // huella de un hecho: la misma cifra, con la misma unidad y del mismo mes, es el mismo dato aunque se cuente con otras palabras;
+  // sin cifra o sin fecha, la firma de sus palabras
+  function huellaHecho(enunciado, cifra, fecha) {
+    const f = fechaOK(fecha);
+    if (cifra && typeof cifra.valor === 'number' && f.length >= 7) return 'c:' + cifra.valor + (cifra.hasta != null ? '-' + cifra.hasta : '') + unidadNorm(cifra.unidad) + '@' + f.slice(0, 7);
+    return 'p:' + firma([...palabras(enunciado)].sort().join(' ') + '|' + numerosDe(enunciado).join(',') + '|' + f);
+  }
+  // huella de una entrada: la url sin adornos, o el texto normalizado
+  function huellaEntrada(c) {
+    c = c || {}; const t = limpia(c.texto), u = c.url || (/^\s*https?:\/\/\S+\s*$/.test(t) ? t : '');
+    if (u) { try { const x = new URL(u.trim()); x.hash = ''; [...x.searchParams.keys()].filter(k => /^(utm_|fbclid|gclid|igshid|ref$|s$)/.test(k)).forEach(k => x.searchParams.delete(k)); return 'u:' + firma(x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, '') + x.search); } catch (e) { } }
+    if (c.imagen && c.imagen.datos) return 'i:' + firma(c.imagen.datos.slice(0, 4000) + c.imagen.datos.length);
+    return 't:' + firma(sinAcentos(t).replace(/[^a-z0-9ñ%€]+/g, ' ').trim());
+  }
+  function datosHecho(x, o) {
+    o = o || {}; const d = x && typeof x === 'object' ? x : {};
+    const enunciado = limpia(typeof x === 'string' ? x : d.enunciado);
+    const nums = numerosDe(enunciado), esta = v => v !== null && nums.some(n => Math.abs(n - v) < 1e-9);
+    let corto = limpia(d.corto).replace(/[«»"“”.]+/g, '').trim(); const w = corto.split(' ').filter(Boolean); if (w.length > 6) corto = w.slice(0, 6).join(' ');
+    let cifra = null; const c = d.cifra;
+    if (c && typeof c === 'object') { const v = numero(c.valor), h = numero(c.hasta); if (esta(v)) { cifra = { valor: v, unidad: limpia(c.unidad).slice(0, 24) }; if (esta(h) && h > v) cifra.hasta = h; } } // la cifra tiene que estar en el enunciado: si no, no hay cifra
+    const fecha = fechaOK(d.fecha);
+    const l = d.lugar, lat = l && numero(l.lat), lon = l && numero(l.lon);
+    const lugar = l && limpia(l.nombre) && lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { nombre: limpia(l.nombre), lat, lon } : null;
+    const v = fechaOK(d.vence), vence = v.length === 10 && v >= hoyISO(o.hoy) ? v : ''; // lo pendiente es una fecha futura; una pasada no vale
+    const r = { enunciado, corto, cifra, fecha, lugar, cambia: d.cambia === true || d.cambia === 'true', vence };
+    r.huella = huellaHecho(enunciado, cifra, fecha);
+    return r;
+  }
+  // precio por millón de fichas, como en el intermediario (Bedrock): Sonnet 4.6 y Haiku 4.5
+  const PRECIOS = { 'claude-sonnet-5-5': [3, 15], 'claude-haiku-5-5': [1, 5] };
+  const usdDe = (r, modelo) => { const p = PRECIOS[modelo] || PRECIOS[(r && r.model) || ''] || [3, 15], u = (r && r.usage) || {}; return Math.round(((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e3) / 1e3; };
 
   // ---------- lo que llega ----------
   function contenido(entrada, leido) {
@@ -102,7 +169,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
   const busquedasDe = r => (r && r.usage && r.usage.server_tool_use && r.usage.server_tool_use.web_search_requests) || 0;
 
   // ---------- separar ----------
-  function normaliza(j, entrada, base) {
+  function normaliza(j, entrada, base, o) {
+    o = o || {};
     let original = limpia(j.original) || limpia(entrada.texto);
     let brutas = (Array.isArray(j.afirmaciones) ? j.afirmaciones : []).map(a => Object.assign({}, a, { texto: limpia(a && a.texto) })).filter(a => a.texto);
     if (!brutas.length) { const e = new Error('No he podido separar las afirmaciones. Vuelve a probar.'); e.codigo = 'formato'; throw e; }
@@ -121,7 +189,8 @@ Sé breve en todo: la respuesta tiene que caber entera.
       if (COMPROBADOS.includes(veredicto) && !fuentes.length) { nota = 'Ha llegado sin fuente que lo respalde: pasa a «sin fuente».'; veredicto = 'sin fuente'; } // regla 2 de ERA, comprobada aquí
       if (COMPROBADOS.includes(veredicto) && fuentes.length && fuentes.every(f => f.tipo === 'otra')) nota = nota || 'Solo fuentes menores: tómatelo con cautela.';
       const p = localizar(original, a.texto, pos) || localizar(original, a.texto, 0); if (p && p[0] >= pos) pos = p[1];
-      return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? limpia(a.quien) : '', fuentes, hecho: COMPROBADOS.includes(veredicto) ? limpia(a.hecho) : '', nota };
+      const dh = COMPROBADOS.includes(veredicto) ? datosHecho(a.hecho, o) : null;
+      return { id: 'a' + (i + 1), texto: a.texto, pos: p, literal: !!p, clase, veredicto, porque: limpia(a.porque), quien: veredicto === 'dicho' ? limpia(a.quien) : '', fuentes, hecho: dh ? dh.enunciado : '', datos: dh, nota };
     });
     // un trozo que está dentro de otro (con otro veredicto) confunde: se queda el más largo
     const dentro = (a, b) => a !== b && a.texto.length < b.texto.length && ((a.pos && b.pos && a.pos[0] >= b.pos[0] && a.pos[1] <= b.pos[1]) || (!a.pos && sinAcentos(b.texto).includes(sinAcentos(a.texto))));
@@ -131,11 +200,12 @@ Sé breve en todo: la respuesta tiene que caber entera.
     afirmaciones.filter(a => a.hecho && a.fuentes.length).forEach(a => {
       const igual = hechos.find(h => parecido(h.enunciado, a.hecho) >= .8);
       if (igual) { igual.de.push(a.id); a.fuentes.forEach(f => { if (!igual.fuentes.some(x => x.url === f.url)) igual.fuentes.push(f); }); return; }
-      hechos.push({ id: 'h' + (hechos.length + 1), enunciado: a.hecho, fuentes: a.fuentes.slice(), de: [a.id], corrige: a.veredicto === 'no es así' ? a.id : '', also: false });
+      hechos.push(Object.assign({ id: 'h' + (hechos.length + 1) }, a.datos, { enunciado: a.hecho, fuentes: a.fuentes.slice(), de: [a.id], corrige: a.veredicto === 'no es así' ? a.id : '', also: false }));
     });
-    const al = j.also || {}, fAlso = fuentesOK(al.fuentes);
-    if (limpia(al.hecho) && fAlso.length) hechos.push({ id: 'h' + (hechos.length + 1), enunciado: limpia(al.hecho), fuentes: fAlso, de: [], corrige: '', also: true });
-    hechos.forEach(h => { h.estado = estadoFuentes(h.fuentes); });
+    afirmaciones.forEach(a => { delete a.datos; });
+    const al = j.also || {}, fAlso = fuentesOK(al.fuentes), dAlso = datosHecho(typeof al.hecho === 'string' && !al.enunciado ? Object.assign({}, al, { enunciado: al.hecho }) : (al.hecho && typeof al.hecho === 'object' ? al.hecho : al), o);
+    if (dAlso.enunciado && fAlso.length) hechos.push(Object.assign({ id: 'h' + (hechos.length + 1) }, dAlso, { fuentes: fAlso, de: [], corrige: '', also: true }));
+    hechos.forEach(h => { h.fuentes = tipaFuentes(h.fuentes, h.enunciado); h.estado = estadoFuentes(h.fuentes, h.enunciado); });
     const e = j.estado || {};
     return {
       tipo: limpia(j.tipo) || (entrada.imagen ? 'captura' : entrada.url ? 'artículo' : 'mensaje reenviado'),
@@ -156,14 +226,14 @@ Sé breve en todo: la respuesta tiene que caber entera.
     let leido = null;
     if (url && !entrada.imagen && o.lee) { try { leido = await o.lee(url); if (leido && !leido.url) leido.url = url; } catch (e) { leido = null; } }
     const largo = ((leido && leido.texto) || entrada.texto || '').length > 900;
-    const cuerpo = { model: o.modelo || 'claude-sonnet-5-5', max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: OFICIAL.concat(REFERENCIA) })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
+    const cuerpo = { model: o.modelo || MODELO, max_tokens: o.maxTokens || 4500, system: REGLAS(o.hoy), messages: [{ role: 'user', content: contenido(entrada, leido).concat([{ type: 'text', text: PIDE(largo) }]) }], tools: [Object.assign({ type: 'web_search_20260209', name: 'web_search', max_uses: o.busquedas || 3 }, o.fiables === false ? {} : { allowed_domains: FIABLES() })] }; // buscar solo en fuentes fiables (si no hay nada, el intermediario busca en abierto y avisa)
     const r = await o.llama(cuerpo);
     const base = leido && (leido.texto || leido.titulo) ? [leido.titulo, leido.desc && !String(leido.texto || '').includes(String(leido.desc).slice(0, 60)) ? leido.desc : '', leido.texto].map(limpia).filter(Boolean).join('\n') : null;
-    const sep = normaliza(sacarJSON(textoDe(r)), entrada, base);
+    const sep = normaliza(sacarJSON(textoDe(r)), entrada, base, o);
     const leyoAlgo = !!(leido && (limpia(leido.texto) || limpia(leido.titulo)));
     sep.lectura = leyoAlgo ? (String(leido.texto || '').length >= 400 ? 'completa' : 'solo el titular y la entradilla') : (url && !entrada.imagen ? 'no se pudo leer el enlace' : '');
-    sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '' };
-    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, leyo_enlace: !!(leido && leido.texto) };
+    sep.entrada = { id: entrada.id, cuando: entrada.cuando, de: limpia(entrada.de), url: url || '', titulo: leido ? limpia(leido.titulo) : '', medio: leido ? (leido.sitio || medioDe(url)) : '', huella: entrada.huella || huellaEntrada({ texto: entrada.texto, url: entrada.url, imagen: entrada.imagen }) };
+    sep.coste = { segundos: Math.round((Date.now() - t0) / 100) / 10, llamadas: 1, busquedas: busquedasDe(r), modelo: (r && r.model) || cuerpo.model, usd: usdDe(r, cuerpo.model), cache: false, leyo_enlace: !!(leido && leido.texto) };
     return sep;
   }
 
@@ -183,6 +253,6 @@ Sé breve en todo: la respuesta tiene que caber entera.
   }
   const parecido = (a, b) => { const s = compara(a, b); return s.numChoca ? Math.min(s.jacc, .5) : Math.max(s.jacc, s.numComun ? s.over : 0); };
 
-  const api = { VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, textoDe };
+  const api = { MODELO, VEREDICTOS, ESTADOS, CLASES, REGLAS, PIDE, separar, normaliza, contenido, sacarJSON, localizar, compara, parecido, cifras, palabras, sinAcentos, limpia, medioDe, dominioDe, mediosDistintos, tipoFuente, estadoFuentes, tipaFuentes, fuentesOK, textoDe, busquedasDe, OFICIAL, REFERENCIA, PROPIAS, FIABLES, datosHecho, huellaHecho, huellaEntrada, firma, numero, numerosDe, fechaOK, hoyISO, unidadNorm, PRECIOS, usdDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).separar = api;
 })(typeof window !== 'undefined' ? window : globalThis);

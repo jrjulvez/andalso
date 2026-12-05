@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 13:31 UTC). Hecho: §1 (el núcleo), §2 (las opciones de 13 tipos de comienzo, con la prueba con la IA real: 3 llamadas, 0,033 USD), §3 (40 funcionalidades) y §4 (las 5 ideas, con 2 maquetas y sus capturas). Falta: §5 (hoja de ruta), §6 (lo que no haríamos), «Dónde discrepo», «Si contestas distinto» y anexo A.
+Estado: terminado (05-12, 13:42 UTC).
 
 # 07 · Funcionalidades y hoja de ruta
 
@@ -22,12 +22,12 @@ Una caja. Pegas, compartes o escribes lo que sea. Lo demás lo pone and also, y 
 
 | Paso | Lo que hace and also | Lo que haces tú | Lo que gasta |
 |---|---|---|---|
-| **1. Comienzo** | Reconoce qué le has dado. O **afirma algo** (un enlace, un mensaje reenviado, una captura, una cita, un comentario) o es **una semilla** (una pregunta, una idea, un tema, un partido, una duda, un plan). | Pegas, compartes desde otra app o escribes. Sin modos ni menús. | Reconocer y proponer los primeros caminos: una llamada corta a Haiku, sin búsqueda. Medido: **0,003 USD y 4 s** (anexo A) |
+| **1. Comienzo** | Reconoce qué le has dado. O **afirma algo** (un enlace, un mensaje reenviado, una captura, una cita, un comentario) o es **una semilla** (una pregunta, una idea, un tema, un partido, una duda, un plan). | Pegas, compartes desde otra app o escribes. Sin modos ni menús. | 0: lo reconoce el código, y la plantilla de su tipo da los primeros caminos. Si el código no sabe qué es, una llamada corta a Haiku, sin búsqueda: **0,003 USD y 4 s**, medido (anexo A) |
 | **2. Separar o desgranar** | **Separar**, si afirma algo: el texto tal cual, con las marcas del corrector; el grano (hechos con fuente y estado), lo dicho (con nombre) y la paja (con su porqué). Si es una pregunta, **se separa su premisa, no la pregunta**: «tu pregunta da por hecho que el BCE no sube tipos, y los ha subido dos veces este año, en junio y en septiembre» (hecho H31 del ejemplo, con Expansión del 11-11-2026 como fuente). **Desgranar**, si es una semilla: los hechos de partida, las voces y los **huecos** que la componen (un once tiene once; un viaje, días; un tema de examen, epígrafes). | Lees tu propio texto corregido, o eliges qué hueco llenar primero. | Una llamada con búsqueda: 0,088 USD con Sonnet o 0,020 con Haiku, más 6 créditos de Tavily |
 | **3. Opciones** | De 3 a 5 caminos **de ese comienzo**. Cada uno dice qué hace, en qué vista acaba y si gasta. Nunca preguntas de plantilla. Salen en dos tiempos: las de forma, al instante; las que llevan nombres y fechas, cuando termina el paso 2, sacadas de lo separado (§2). | Eliges uno, o ninguno. | Nada más: las primeras salen con el paso 1 y las otras, del paso 2 |
 | **4. Relacionar** | Junta lo que ya sabías (la memoria: el mismo hecho que te llega por cuatro sitios es uno) y propone relaciones, solo con fuente. | Dibujas las tuyas. Van en verde. | Proponer: Haiku sin búsqueda, unos 0,011 USD (estimación de finanzas). Las tuyas: 0 |
 | **5. Representar** | Tiempo, Conexiones, Causa y efecto y Mapa, ya hechas y probadas (`08-VISTAS.md`, 116 de 116). Más la **pizarra**, que propongo en el §4. | Tocas, acercas, ordenas, llenas huecos. | 0: se dibujan con lo que ya hay, no se le piden a la IA |
-| **6. Compartir** | Tu noticia, tu once, tu mapa, «la corrección» para el grupo. Con enlace, y con «Sigue tú este tema» para quien lo recibe (`06-MARKETING-AUTOGESTIONADO.md`, M1). | Decides qué sale, cuándo y con qué nombre. | Redactar tu noticia: unos 0,03 USD (estimación). Verla o seguirla: 0 |
+| **6. Compartir** | Tu noticia, tu once, tu mapa, «la corrección» para el grupo. Con enlace, y con «Sigue tú» para quien lo recibe (`06-MARKETING-AUTOGESTIONADO.md`, M1). | Decides qué sale, cuándo y con qué nombre. | Redactar tu noticia: unos 0,03 USD (estimación). Verla o seguirla: 0 |
 
 Lo que queda al final no es una respuesta. Es un **proyecto**: hechos con su estado, tus relaciones, tus huecos llenos, lo que no se sabe y una pieza tuya que se puede enseñar.
 
@@ -43,7 +43,7 @@ Seis cosas que un chat no tiene, y que hay que cuidar como el oro:
 2. **Sabe cuándo caduca.** Un hecho con fecha futura («el BCE decide el 17 de diciembre») es una cita: ese día se vuelve a mirar, solo ese hecho. Lo superado no se borra: se tacha y apunta al nuevo. Es la respuesta de producto a «Carvajal ni está ya en el Madrid».
 3. **Dos manos.** El mundo y la IA, en tinta; lo tuyo, en verde. Siempre se sabe qué pusiste tú. En un chat todo es la misma voz.
 4. **Construyes tú, y el motor te corrige.** Tú pones los jugadores, los días del viaje o los epígrafes; and also te dice qué sabe de cada pieza, con fuente, y qué no cuadra. Un chat te da la alineación hecha, y se equivoca con la plantilla.
-5. **Lo que construyes se sigue, no se reenvía.** Una respuesta de chat se comparte como captura. Un tema se sigue: quien lo recibe se lleva los hechos con sus fuentes y continúa, sin cuenta y sin IA.
+5. **Lo que construyes se sigue, no se reenvía.** Una respuesta de chat se comparte como captura. Un proyecto se sigue: quien lo recibe se lleva los hechos con sus fuentes y continúa, sin cuenta y sin IA.
 6. **Lo caro se paga una vez.** Separar o investigar gasta. Mirar, relacionar, ordenar, repasar, ponerse a prueba y compartir, no. En un chat, cada vuelta cuesta lo que la primera.
 
 La ventaja es de tiempo, no una muralla: cada pieza existe por separado y un gigante puede juntarlas (`03-MERCADO-Y-NEGOCIO.md`, §3). Lo que se defiende solo es lo que se acumula: la memoria de hechos, los proyectos de la gente y una marca de confianza. Todo lo que propongo después va a eso.
@@ -300,7 +300,7 @@ Se vuelve porque algo tuyo ha cambiado, no porque te lo recuerden.
 
 | N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
 |---|---|---|---|---|---|---|
-| 1 | **Fechas que esperan** | Cada hecho con fecha futura es una cita: el 15-12, el IPC definitivo; el 17-12, el BCE; en marzo, tu revisión. Ese día se mira solo ese hecho. Se exporta a tu calendario (.ics) en vez de mandar avisos. Para todos | 2, 1, 7, 10 | M · 0 hasta la fecha; 1 hilo cuando llega | Que acabe siendo un avisador más: un aviso por fecha y nunca «hace días que no entras» | **Ahora** (§4) |
+| 1 | **Fechas que esperan** | Cada hecho con fecha futura es una cita: el 15-12, el IPC definitivo; el 17-12, el BCE; en marzo, tu revisión. Ese día se mira solo ese hecho. Se exporta a tu calendario (.ics) en vez de mandar avisos. Para todos | 2, 1, 7, 10 | M · 0 hasta la fecha; 1 hilo cuando llega | Que acabe siendo un avisador más: and also no manda avisos, las fechas van a tu calendario, y nunca «hace días que no entras» | **Ahora** (§4) |
 | 2 | **El diario: lo que ha cambiado** | La portada te recibe con lo tuyo que ha cambiado desde tu última visita: lo superado, tachado y con la flecha al dato nuevo. Si no ha cambiado nada, lo dice y ya | 2, 1, 3 | S · 0: sale de la memoria y de las fechas | Que salga vacía al principio: con un solo proyecto, enseña sus próximas fechas | **Ahora** |
 | 3 | **La pregunta que te dejaste** | Al cerrar, el último hueco abierto queda escrito como tu siguiente pregunta, y es lo primero que ves al volver. Lo que queda a medias tira, y aquí es tuyo, no un truco | 2, 3 | S · 0 | Ninguno serio | **Ahora** |
 | 4 | **El also** | Cuando dos proyectos tuyos comparten un hecho, una fecha o un autor, una línea lo dice. Es la marca hecha función. Para quien lleva varios proyectos | 3, 6, 7, 2 | S · 0 si sale de la memoria; con Haiku, 0,006 USD por cada 5 proyectos (medido) | Puentes forzados o exagerados: en la prueba, la IA escribió que el IPC «impacta tu revisión de marzo», y no es directo. La línea sale de una plantilla por tipo de puente | **Ahora** lo que sale de la memoria; los puentes de idea, a 6 meses (§4) |
@@ -353,7 +353,7 @@ Con quien ya conoces, no con desconocidos.
 | N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
 |---|---|---|---|---|---|---|
 | 25 | **Un proyecto a dos o tres manos** | Varias personas en el mismo proyecto: la familia del viaje, la pareja de la hipoteca, el grupo de estudio. Cada aportación lleva la inicial de quien la puso | 3, 2, 16 | L · 0 de IA; lo caro es sincronizar entre personas | Conflictos y permisos: es el trabajo más grande de la lista | **12 meses** |
-| 26 | **Tema de clase** | Un profesor monta un proyecto y lo reparte; cada alumno sigue con su copia y entrega la suya | 15, 16, 9 | M · 0 hasta que el alumno separa | Menores: por debajo de 14 años hace falta el consentimiento de los padres (LOPDGDD, art. 7). Solo Bachillerato, universidad y adultos | **6 meses** |
+| 26 | **Tema de clase** | Un profesor monta un proyecto y lo reparte; cada alumno sigue con su copia y entrega la suya | 15, 16, 9 | M · 0 hasta que el alumno separa | Menores: `05` (§ 8) no abre cuentas de menores. En bachillerato, la cuenta es del profesor y cada alumno sigue con su copia, sin cuenta; por debajo de 14 años, ni eso (LOPDGDD, art. 7) | **6 meses** |
 | 27 | **El proyecto del mes** | Uno público que todo el mundo puede seguir y continuar: el eterno retorno en enero, Constantinopla en febrero. Lo elige comunidad | 16, 2, 13 | S · un desgranado al mes (0,02–0,09 USD) | Neutralidad: nunca un tema de partido | **6 meses** |
 | 28 | **Comentarios públicos en los hechos** | Que cualquiera escriba debajo de un hecho | — | — | Moderar es mantenimiento puro (criterio 10) y un imán para el ruido. Las correcciones entran como fuentes, no como comentarios | **Nunca** |
 
@@ -406,7 +406,7 @@ Chispa es que digas «esto no lo había visto» y que, además, te haga volver o
 
 ### 4.1 Fechas que esperan · maqueta
 
-**Qué es.** Cada hecho con fecha futura es una cita. El 15 de diciembre, el IPC definitivo; el 17, el BCE; el 20, la previsión del tiempo para vuestro viaje de Navidad, que AEMET da a siete días; en enero, el euríbor de diciembre; en marzo, tu revisión; del 1 al 15 de julio, la ventana de Nico Paz. Ese día, and also mira solo ese hecho y te lo cuenta en Tu edición: si ha cambiado, el dato viejo tachado y el nuevo encima. Si quieres un recordatorio, te llevas las fechas a tu calendario. and also no manda avisos.
+**Qué es.** Cada hecho con fecha futura es una cita. El 15 de diciembre, el IPC definitivo; el 17, el BCE; el 20, la previsión del tiempo para vuestro viaje de Navidad, que AEMET da a siete días; en enero, el euríbor de diciembre; en marzo, tu revisión; del 1 al 15 de julio, la ventana de Nico Paz. Ese día, and also mira solo ese hecho y te lo cuenta en tu diario: si ha cambiado, el dato viejo tachado y el nuevo encima. Si quieres un recordatorio, te llevas las fechas a tu calendario. and also no manda avisos.
 
 **A quién engancha y cuándo.** A cualquiera con un proyecto vivo, y sobre todo la semana en que algo suyo cambia. Es la respuesta de producto a lo de Carvajal: lo que caduca no se esconde, se cita.
 
@@ -496,28 +496,203 @@ Capturas: `capturas/ideas/escritorio-el-also.png` y `-entera.png`; `capturas/ide
 
 ## 5. La hoja de ruta
 
-(Pendiente.)
+Sigue el orden de `05-PRODUCTO.md` (§ 7.3): primero la puerta, después construir y después compartir. Encaja con las etapas de negocio (E0 a E5 de `03`) con tres cambios, que defiendo en «Dónde discrepo»: volver va antes que compartir; lo que abarata (la memoria común y las fuentes fijas) va antes de crecer, no después; y cada vista de construir llega en su momento del año.
+
+Una condición lo pesa todo: con 0 € la beta se queda en 10–15 personas, porque antes que el dinero se acaba la búsqueda gratuita (`05`, § 7.3). Por eso la versión 1 se juzga por la vuelta y no por la difusión.
+
+| Etapa | Cuándo | Lo principal | Desbloquea | Puerta para pasar |
+|---|---|---|---|---|
+| **Versión 1** | Diciembre de 2026 y enero de 2027 | El núcleo y lo que hace volver | Enganche | Vuelve a los 7 días el 40 % o más |
+| **3 meses** | De febrero a abril de 2027 | Cobrar, y estudiar para mayo | Ingresos | 25 socios fundadores o más en 4 semanas |
+| **6 meses** | De mayo a julio de 2027 | La sala, el curso de septiembre y la pila nueva antes del 28 de mayo | Difusión | 1.000 personas activas al mes y 70 de pago |
+| **12 meses** | De agosto a diciembre de 2027 | Proyectos a varias manos y el mapa de cerca | Difusión entre conocidos | 3.000 personas activas al mes y 200 de pago |
+
+### 5.1 Versión 1: hasta el 31 de enero de 2027
+
+**Para quién.** Para ti y para la beta cerrada, mitad adultos y mitad estudiantes (`03`): de 10 a 15 personas mientras no haya gasto.
+
+**Qué entra.** El núcleo entero, que son los nueve pasos de `05` (§ 7.3), con un cambio de orden: volver (su paso 8) va justo después de construir (su paso 5) y antes de compartir. Del paso 5 entra Campo; Días y la Sala llegan después. Y las dieciséis piezas del § 3 marcadas «ahora»:
+- **para volver:** Fechas que esperan (n.º 1), el diario (2), la pregunta que te dejaste (3) y el also que sale de la memoria (4);
+- **para construir:** la pizarra mínima (29), que es Conexiones en modo libre, y Campo (30);
+- **para estudiar:** Ponte a prueba (7) y la corrección (13);
+- **para compartir:** Sigue tú (14) y tu vista como imagen (15);
+- **para capturar:** Compartir desde Android (19) y el atajo del iPhone (20);
+- **para que funcione solo:** la memoria común (37), los cupos y el parte de salud (38) y los proyectos en D1 (40). Y la lista de socios fundadores (33), sin cobro.
+
+**Por qué esto y no más.** Casi todo es de talla S o M, y casi nada gasta al usarse: lo caro de la versión 1 es el núcleo. Y está elegido para la puerta de E0, que mide la vuelta. Con diez personas y sin gasto, compartir traería gente a la que no podríamos atender; una fecha, en cambio, te trae a ti de vuelta.
+
+**Qué desbloquea.**
+- *Enganche:* un motivo fechado para volver, y obra desde el primer día: el once, la pizarra y tu noticia.
+- *Ingresos:* todavía ninguno. La lista de socios mide las ganas de pagar sin cobrar a nadie.
+- *Difusión:* poca, y a propósito. Sigue tú y la imagen sirven para que la beta enseñe lo que hace, no para crecer.
+
+**Se pasa a la etapa siguiente si** se cumple la puerta de E0 de `03`: vuelve a los 7 días el 40 % o más; dos separaciones o más por persona y semana; ningún error grave sin corregir; el 60 % de los hechos, confirmados; y el 15 % pide el pase o «avísame». Además miro cuatro cosas mías:
+- más de la mitad de los proyectos tiene alguna fecha;
+- quien tiene una fecha vuelve en las 48 horas siguientes 15 puntos más que quien no tiene ninguna;
+- un tercio de las separaciones, o más, acaba dentro de un proyecto (el umbral de `05`, § 4.5);
+- el 30 % de los proyectos tiene al menos una relación tuya.
+
+Con 10–15 personas, estas cifras son señales y no pruebas. Se leen persona a persona, con las entrevistas de cinco personas de `creativo/EXPERIMENTOS.md`.
+
+**Si no das el «sí» a ningún gasto**, la hoja de ruta se para aquí, en 10–15 personas. En ese caso adelantaría a la versión 1 las fuentes fijas (n.º 39), que junto con la memoria común son lo único que estira la búsqueda gratuita.
+
+### 5.2 A 3 meses: de febrero a abril de 2027
+
+**Qué entra.**
+- **Cobrar**, en cuanto puedas facturar (el alta de autónomo de `03`): el cobro del socio fundador (n.º 33), Plus y el Pase de exámenes (34).
+- **Lo que hace que el Pase valga la pena, antes de mayo:** tus apuntes, corregidos (8), Frente a frente (9) y Ordena tú (10).
+- **Construir:** Días (31), antes de Semana Santa, del 21 al 28 de marzo.
+- **Capturar:** la extensión en las tiendas (21; Chrome cobra 5 USD de alta, que pasan por finanzas) y una foto (22).
+- **Volver:** el domingo, por correo (5).
+- **Difundir:** Esto separado (16), después de la revisión legal.
+- **Abaratar:** las fuentes fijas (39): el BOE, el INE, AEMET y el Banco de España, leídos sin búsqueda.
+
+**Por qué.** Mayo y junio son el primer gran momento de pago (`03`), y el Pase tiene que llevar algo que un chat no da: tus propios apuntes, corregidos y con el artículo al margen. Las fuentes fijas van antes de crecer porque la búsqueda es el 75–85 % del coste (`03`) y lo primero que se acaba.
+
+**Qué desbloquea.**
+- *Ingresos:* el primer cobro.
+- *Enganche:* el de la semana de exámenes y el de los viajes de Semana Santa.
+- *Difusión:* Esto separado trae gente desde los buscadores sin gastar IA, porque la separación ya se pagó.
+
+**Se pasa si** hay 25 socios fundadores o más en 4 semanas (la puerta de E2) y vuelve a los 30 días el 20 % o más (la de E1). Y una mía: la mitad de los estudiantes que corrigen una página corrige otra antes de una semana.
+
+### 5.3 A 6 meses: de mayo a julio de 2027
+
+**Qué entra.**
+- **La sala** (n.º 11), con una prueba antes: una maqueta estática de la caída de Constantinopla, sala a sala, enseñada a cinco estudiantes de Historia. Si no llegan al final, no se construye.
+- **El curso de septiembre:** Tema de clase (26), para que los profesores lo tengan al empezar, y el temario como semilla (12).
+- **Volver:** los puentes de idea del also (4) y la separación del día (17), voluntaria y sin avisos.
+- **Difundir:** el proyecto del mes (27) y reenviar por correo (23).
+- **Un hito que no es una función:** pasar a la pila prevista antes del 28 de mayo de 2027, cuando acaba el plan gratuito de AWS (`03`). Sin eso se para todo lo que usa IA, y necesita tu «sí» a un gasto, a través de finanzas.
+
+**Por qué.** La sala es la más cara de las cinco ideas (L), y su momento es el curso, no la beta: el verano es para hacerla bien. En la temporada de exámenes vende el Pase; la sala no ayuda a aprobar en junio.
+
+**Qué desbloquea.**
+- *Difusión:* la sala se comparte como una visita, no como una captura; el proyecto del mes es un escaparate con criterio, no una clasificación.
+- *Ingresos:* el Pase, en su temporada; Tema de clase prepara la venta a centros de septiembre.
+- *Enganche:* el also deja de depender de que dos proyectos compartan un dato.
+
+**Se pasa si** en el mes 6 hay 1.000 personas activas al mes y 70 de pago (la puerta de E3) y las bajas mensuales no pasan del 8 % (la de E4). Y una mía: la mitad de las visitas a una sala llega a la última. Este umbral se ajusta con la prueba de las cinco personas.
+
+### 5.4 A 12 meses: de agosto a diciembre de 2027
+
+**Qué entra.** Un proyecto a dos o tres manos (n.º 25); el mapa de cerca (32), con datos abiertos servidos por nosotros; y un proyecto dentro de otra web (18). Las licencias para academias (35), después del año.
+
+**Por qué.** Quien llega invitado a un proyecto ya conoce a quien le invita: es la difusión más barata y la que mejor retiene. Pero colaborar multiplica los casos raros (quién borra qué, quién ve qué), y eso solo se sostiene sin mantenimiento cuando lo demás ya es estable.
+
+**Qué desbloquea.** *Difusión* entre conocidos: cada invitado llega con un proyecto empezado. *Ingresos:* centros y academias, con el curso empezado.
+
+**Se pasa si** en el mes 12 hay 3.000 personas activas al mes y 200 de pago (la puerta de E5).
+
+### 5.5 Lo que se cuenta en todas las etapas
+
+Nada de rastreo de terceros: los contadores del Worker, agregados por día y sin datos de nadie. A los eventos de `03` (`separa`, `util`, `marca_error`, `quiere_pase`…) les sumo cinco: `vuelve_en_fecha` (abre and also en las 48 horas siguientes a una fecha suya; lo calcula el navegador y solo manda el contador), `ics` (se lleva las fechas al calendario), `also_toca`, `also_no_sirve` y `relacion_tuya`.
 
 ---
 
 ## 6. Lo que no haríamos
 
-(Pendiente.)
+`05` (§ 8) ya recoge buena parte de esta lista. Aquí cada «no» lleva al lado lo que hacemos en su lugar, que es lo que decide si la gente vuelve.
+
+| No haríamos | Por qué | Lo que hacemos en su lugar |
+|---|---|---|
+| **Rachas, puntos, insignias y clasificaciones** (n.º 6) | Castigan volver tarde y premian entrar por entrar. En estudio, una clasificación convierte repasar en competir con el de al lado | Se vuelve porque algo tuyo tiene fecha (n.º 1) o se quedó a medias (n.º 3) |
+| **Avisos diarios y «te echamos de menos»** | Son las notificaciones compulsivas de las líneas rojas, y gastan la confianza que necesita el único correo que sí mandamos | Las fechas, a tu calendario; y el domingo, un correo solo si algo tuyo ha cambiado (n.º 5) |
+| **Un muro de noticias o un scroll sin fin** | La portada es fija, de revista (decisión del 30-11), y un muro no se acaba nunca | Tu diario, que es solo lo tuyo y se acaba; si no ha pasado nada, lo dice (`05`, § 3.9) |
+| **Contestar y ya: un chat como puerta o «resúmeme esta noticia»** | No pasan la prueba del día siguiente: para eso ya está ChatGPT | Todo lo que sale deja hechos en un proyecto |
+| **Hacer la obra por ti** («hazme la alineación», «hazme los apuntes») | Lo que construyes lo valoras y lo recuerdas más (el efecto IKEA del § 4.4), y en estudio sería una máquina de copiar | Opciones de construir con tus piezas. El borrador de `05` sale de lo que has puesto tú, y lo cierras tú |
+| **Poner nota a medios, periodistas o políticos** | Nos haría parte. La neutralidad es decir de dónde viene cada cosa, no juzgar a quien la dice | Los palotes por tipo de fuente, y lo dicho con nombre y fecha |
+| **Fotos de personas, caras y escudos** | Línea roja, y derechos de imagen y de marca | Nombres y dorsales; lugares y objetos de Commons, con licencia abierta |
+| **Mapas con teselas de otros** (Google Maps, los servidores de OpenStreetMap) | Google cobra por carga de mapa a partir de un cupo ([precios](https://mapsplatform.google.com/pricing/)) y se entera de quién mira cada mapa. Los servidores de OpenStreetMap son de voluntarios: piden a las apps con mucho uso que monten los suyos, y bloquean sin aviso a quien degrada el servicio ([política de uso](https://operations.osmfoundation.org/policies/tiles/)) | El contorno propio de `app/vistas/`; para el mapa de cerca (n.º 32), datos abiertos servidos por nosotros |
+| **Una app nativa el primer año** | Apple cobra 99 USD al año ([Apple Developer Program](https://developer.apple.com/programs/)), revisa cada versión y son dos programas que mantener | La web, Compartir desde Android y el atajo del iPhone (n.º 19 y 20) |
+| **Una API pública o planes de empresa** | Contratos, soporte y abusos: mantenimiento que no tenemos | Un proyecto dentro de otra web (n.º 18), sin cuentas ni claves |
+| **Un bot de WhatsApp, comentarios públicos, publicidad o afiliación** (n.º 24, 28 y 36) | Lo explican el § 3 y `05` (§ 8) | Compartir de WhatsApp a and also; las correcciones entran como fuentes; los ingresos, de quien lo usa |
+| **Volver a las seis apps** | `05` (§ 7.2) las retira: dispersaban la entrada | Una sola puerta |
 
 ---
 
 ## Dónde discrepo
 
-(Pendiente.)
+Con `05-PRODUCTO.md` coincido en casi todo, y donde no, es en el orden, no en el qué. Con negocio (`03`), en cuatro plazos. Para que `05` los recoja como «es discutible», cada punto lleva lo que dicen, lo que propongo, por qué y qué pasa si gana lo otro.
+
+**1. Volver va antes que compartir.**
+- *Lo que dicen:* `05` pone volver en su paso 8, después de compartir y de estudiar; `03` deja los avisos para E4, de junio a septiembre.
+- *Lo que propongo:* Fechas que esperan y el diario, en la versión 1, justo después de construir.
+- *Por qué:* la puerta de E0 es la vuelta a los 7 días, no la difusión. Con 0 € la beta es de 10–15 personas, y el propio `03` pide no empujar la difusión antes del cobro y la pila prevista. Y cuesta poco: el contrato ya tiene `vence` y `vencen`, y cada fecha se mira una vez para todos.
+- *Si gana lo otro:* la beta mide la vuelta sin su motivo principal, y saldrá baja por una razón que no es del producto.
+
+**2. La memoria común, desde el principio.**
+- *Lo que dicen:* `03` deja la memoria colectiva para E5, de octubre a diciembre de 2027. `05` ya la tiene, como caché por entrada.
+- *Lo que propongo:* lo de `05`.
+- *Por qué:* no es una función social; es lo que abarata. La cadena del euríbor que llega a mil personas se separa una vez, y Fechas que esperan mira el BCE una vez para todos.
+- *Si gana lo otro:* cada persona paga su separación del mismo bulo, y la beta sin gasto se queda corta antes.
+
+**3. Las vistas de construir, cada una en su momento.**
+- *Lo que dicen:* `05` pone Campo, Días y la Sala en su paso 5, dentro de la versión 1, para que ningún comienzo acabe en una lista. Ya lo marca como discutible.
+- *Lo que propongo:* Campo, en la versión 1, porque es tu prueba del partido (`05`, § 9). Días, a 3 meses, antes de Semana Santa: cuando la versión 1 esté lista, la Navidad habrá pasado. La Sala, a 6 meses, para septiembre, y antes una prueba con una maqueta y cinco estudiantes.
+- *Por qué:* la Sala es la más cara de las cinco ideas (L), y tres láminas a la vez alargan la versión 1 y retrasan lo del punto 1.
+- *Si gana lo otro:* la versión 1 llega más tarde y con más que probar; a cambio, los seis comienzos acaban en obra desde el primer día.
+
+**4. Las fuentes fijas y el correo del domingo, antes del verano.**
+- *Lo que dicen:* `03` los pone en E4, de junio a septiembre («fuentes oficiales gratuitas» y «resumen semanal»).
+- *Lo que propongo:* a 3 meses; y en la versión 1, las fuentes fijas, si no hay gasto (§ 5.1).
+- *Por qué:* las fuentes fijas son lo que deja crecer sin gastar, y el Pase de mayo las necesita para corregir con el BOE. El correo del domingo es lo que `03` llama avisos, pero sin avisos.
+- *Si gana lo otro:* el Pase corrige con búsqueda general, que es más cara y menos fiable.
+
+**5. Las academias, con Tema de clase y no con licencias.**
+- *Lo que dicen:* `03` prueba dos academias en E4 y pone de puerta que una pague.
+- *Lo que propongo:* Tema de clase (n.º 26) a 6 meses, gratis para el profesor; la licencia, con contrato y soporte, después del año.
+- *Por qué:* contratos y soporte son mantenimiento, y con Tema de clase ya se ve si un aula lo usa.
+- *Si gana lo otro:* el producto no cambia; cambia quién atiende a las academias, que serías tú.
+
+**Donde estoy de acuerdo, para que no quede duda.**
+- Reconocer el comienzo en código (`05`, § 3.1). Haiku, solo cuando el código no sepa qué es: 0,003 USD y 4 s (anexo A).
+- La pizarra mínima es casi Conexiones («Lo que falta integrar del 07», en `05`), y comprobar una flecha es `relacionar.propone` sobre dos hechos.
+- Pausar ya la noticia del día (`05`, § 4.6), y que vuelva a 6 meses como la separación del día (n.º 17): voluntaria, sin avisos y con tres fuentes fiables o más.
+- Sin publicidad (`05`, § 4.7), y tampoco afiliación.
+- Separar es una puerta y no el producto (`05`, § 4.5). Mis tablas lo apoyan: 6 de los 13 comienzos no tienen nada que separar, se desgranan; y los 13 tienen al menos una opción de construir.
+- «Proyecto», y and also con ERA como motor. El also es la marca hecha función.
+
+Y dos cosas que he cambiado yo después de leer `05`: el ejemplo de Navidad ya da las fechas de Cortylandia que encontró su autor (hasta el 5 de enero), y en mi § 3 Campo y los proyectos en D1 pasan a «ahora» y Días, a 3 meses.
 
 ---
 
 ## Si contestas distinto a las preguntas a–e
 
-(Pendiente.)
+Las preguntas son las de `docs/equipo/DEFINICION.md`. Aquí digo qué cambia en lo mío; lo que cambia en el núcleo lo dice `05` (§ 4).
+
+**a) Si la unidad es el tema y no el proyecto.** Cambian las palabras, no las funciones: Fechas que esperan y el also funcionan igual entre temas. Lo que se pierde es el final: un proyecto se cierra (el viaje acaba el 30), y un tema no. Para que un tema no se quede en una lista de lecturas, las opciones de construir tendrían que pesar más.
+
+**b) Si las opciones son otra cosa.**
+- Si son preguntas libres que propone la IA, como las sugeridas de la Mesa, gastan cada vez, y vuelve el riesgo de Carvajal: la IA propone desde lo que recuerda. Las reglas 5 y 7 seguirían valiendo.
+- Si son herramientas («pon tu once», «monta los días»), mejor todavía: manda la plantilla por tipo, el segundo tiempo pesa menos y casi no gastan.
+
+**c) Si ERA es el nombre del producto.** El also pierde la gracia, porque la línea empieza por el logotipo; con otro nombre sería una línea más. La función se queda y se llama «Lo que se toca», que es el titular de su maqueta. Si ERA es solo el nombre de la primera versión, no cambia nada.
+
+**d) Si va primero otro estudiante.**
+- *Bachillerato y selectividad:* se entra por el profesor (`03`). Tema de clase y el temario como semilla pasan de 6 a 3 meses, Ponte a prueba se ajusta a la PAU y el Pase tiene que estar antes de junio.
+- *Oposiciones:* tus apuntes corregidos con el BOE (n.º 8 y 39) pasan a la versión 1, y el temario oficial como semilla (n.º 12), a 3 meses. Fechas que esperan les va como a nadie: la convocatoria, el plazo de instancias, el examen. Y como una oposición dura años, encaja mejor Plus anual que un pase de tres meses.
+
+**e) Si «Cafiz» era café o Cádiz.** A lo mío le da igual. Si era Cádiz, las Cortes de 1812 son una sala perfecta (`05`, § 2.5). Si era café, el mapa de cerca (n.º 32) gana interés, pero no lo adelantaría: no vamos a competir con Google Maps.
 
 ---
 
 ## Anexo A. La IA real que he usado
 
-(Pendiente.)
+Tres llamadas, todas por el intermediario (`api.andalso.news`) con el código de evaluación que me pasó el coordinador. El código se leyó del archivo en cada llamada; no se imprimió ni se copió. Ninguna llamada usó búsqueda.
+
+El cuerpo pedía `claude-haiku-5-5`. La cuenta de Bedrock no lo tiene, así que el intermediario lo sirvió con Haiku 4.5, perfil europeo (`eu.anthropic.claude-haiku-4-5-20251001-v1:0`). Los costes están calculados a 1 USD por millón de tokens de entrada y 5 por millón de salida, como en `finanzas/UNITARIA.md` y en el contador del Worker.
+
+| Llamada | Qué le pedí | Tokens (entrada / salida) | Tiempo | Coste |
+|---|---|---|---|---|
+| 1 | Un comienzo, el del fichaje: «Si Nico Paz vuelve al Madrid el año que viene, ¿cómo quedaría la alineación?». Reconocer qué es y proponer caminos con las siete reglas del § 2 | 657 / 427 | 4,3 s | 0,0028 USD |
+| 2 | Los otros doce tipos de comienzo del § 2 a la vez, como si fueran de doce personas distintas, con las mismas reglas | 1.172 / 4.590 | 20 s | 0,0241 USD |
+| 3 | El also: los cinco proyectos de una persona (su hipoteca, las pensiones de 2027, *Atrapado en el tiempo*, la frase de Nietzsche y la Navidad con niños) y sus diez pares | 1.019 / 1.020 | 4,9 s | 0,0061 USD |
+| **Total** | | **2.848 / 6.037** | | **0,033 USD** |
+
+**Lo que salió.**
+- *Llamada 1.* Cuatro caminos, tres de construir. Acertó en no dar nada por sabido («Buscar qué rol tiene Paz ahora mismo», con gasto). Falló en el gasto y en una vista: dio por gratis «quién ocupa esa posición hoy», que necesita buscar, y llevó a «días» unos escenarios de titular o suplente.
+- *Llamada 2.* 48 caminos. Ni una cifra ni un club inventados; un año que el comienzo no traía. Dio por buena la firma de Cervantes en la captura del *Quijote*. Puso mal vistas y gastos, y 15 de los 48 eran de plantilla o se salían del tono. De aquí salen las reglas 6 y 7 (§ 2).
+- *Llamada 3.* Vio el puente de la inflación entre la hipoteca y las pensiones, y no forzó ninguno de los ocho pares que no se tocan. Exageró la línea («el IPC… impacta tu revisión de marzo») y no vio el de Nietzsche, que no estaba en sus datos. De aquí sale cómo se hace el also (§ 4.2).
+
+**Una nota para finanzas.** El perfil europeo de Bedrock puede costar un 10 % más que el global. Según los resultados de búsqueda, un artículo del blog de AWS en Japón da 1,10 y 5,50 USD por millón para el perfil japonés frente a 1 y 5 del global, y dice que los de EE. UU., la UE y Australia siguen el mismo patrón ([AWS](https://aws.amazon.com/jp/blogs/news/amazon-bedrock-now-supports-japan-cross-region-inference)); la página no se pudo abrir desde este entorno. Si es así, estas tres llamadas costaron 0,036 USD, y el contador del Worker, que cuenta a 1 y 5, se queda un 10 % corto. Hay que confirmarlo en la factura de AWS. El perfil global sería más barato, pero puede procesar fuera de la UE: eso lo deciden tecnología y privacidad, no yo.
