@@ -1,0 +1,291 @@
+// and also · MOTOR · empezar: una sola puerta para cualquier cosa (contrato § 3.1, § 3.2, § 3.9 y § 7)
+//   reconoce(comienzo, o?) → { puerta: 'separar'|'desgranar', tipo, duda, modo, fechas }        sin IA: reglas en código
+//   empezar(proyecto|null, comienzo, o) → { proyecto, puerta, duda, entrada, informe, opciones }  una llamada, o ninguna si está en la caché
+//   incorporaEnProyecto(proyecto, sep, o) → { proyecto, informe }                                no muta lo que recibe
+//   nuevoProyecto(o) → Proyecto vacío (núcleo 2)
+//   aNucleo2(x) → Proyecto: del núcleo 1, de un tema de la Mesa (aa_temas) o de un escenario (aa_escenarios)
+//   nota(proyecto, idEntrada) → { texto, hechos }: la nota del corrector, escrita a partir del estado de los hechos
+//   comienzo: { texto?, url?, imagen?, de? }   o: { llama, lee, hoy, modelo?, busquedas?, puerta?, modo?, cache?: { get(huella), put(huella, sep) }, otros? }
+// Funciona en el navegador (window.andalsoMotor.empezar) y en Node (require).
+(function (raiz) {
+  const nodo = typeof module !== 'undefined' && module.exports;
+  const M = raiz.andalsoMotor || {};
+  const S = nodo ? require('./separar.js') : M.separar;
+  const D = nodo ? require('./desgranar.js') : M.desgranar;
+  const MEM = nodo ? require('./memoria.js') : M.memoria;
+  const op = () => (nodo ? require('./opciones.js') : (raiz.andalsoMotor || {}).opciones); // se carga al usarla: así el orden de los <script> da igual
+  const { limpia, sinAcentos } = S;
+  const lista = x => (Array.isArray(x) ? x : []);
+  const clona = x => JSON.parse(JSON.stringify(x));
+  const TIPOS_SEPARAR = ['articulo', 'titular', 'mensaje', 'captura', 'cita', 'comentario', 'fichaje'];
+  const TIPOS_DESGRANAR = ['pregunta', 'idea', 'obra', 'tema', 'duda', 'partido', 'plan'];
+  const RELACIONES = ['explica', 'consecuencia', 'contradice', 'amplia', 'ejemplo', 'actualiza'];
+  // el modelo por defecto para separar y desgranar (lo decide el banco: docs/presentacion/11-MOTOR.md)
+  const MODELO = 'claude-haiku-5-5';
+  const BUSQUEDAS = 2;
+
+  // ---------- reconoce: la puerta, con reglas ----------
+  const MESES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+  const iso = (a, m, d) => `${a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  // «del 20 de diciembre al 6 de enero», «del 26 al 30 de diciembre», «del 20/12 al 6/1»: el primer tramo que aún no ha pasado
+  function fechasDe(texto, hoy) {
+    const t = sinAcentos(texto), h = S.hoyISO(hoy), A = +h.slice(0, 4);
+    let m = /\bdel?\s+(\d{1,2})(?:\s+de\s+([a-z]+))?\s+(?:al|hasta el|a)\s+(\d{1,2})\s+de\s+([a-z]+)/.exec(t), d1, m1, d2, m2;
+    if (m && MESES[m[4]] && (!m[2] || MESES[m[2]])) { d1 = +m[1]; m1 = m[2] ? MESES[m[2]] : MESES[m[4]]; d2 = +m[3]; m2 = MESES[m[4]]; }
+    else if ((m = /\bdel?\s+(\d{1,2})\/(\d{1,2})\s+al\s+(\d{1,2})\/(\d{1,2})/.exec(t))) { d1 = +m[1]; m1 = +m[2]; d2 = +m[3]; m2 = +m[4]; }
+    else return null;
+    if (!(m1 >= 1 && m1 <= 12 && m2 >= 1 && m2 <= 12 && d1 >= 1 && d1 <= 31 && d2 >= 1 && d2 <= 31)) return null;
+    let a1 = A, desde = iso(a1, m1, d1); if (desde < h) { a1++; desde = iso(a1, m1, d1); }
+    let a2 = a1, hasta = iso(a2, m2, d2); if (hasta < desde) { a2++; hasta = iso(a2, m2, d2); }
+    return { desde, hasta };
+  }
+  const VERBO = /\b(es|son|esta|estan|era|eran|fue|fueron|sera|seran|ha|han|hay|habia|tiene|tienen|sube|suben|subio|subira|baja|bajan|bajo|cae|caen|cayo|cura|curan|contamina|contaminan|cuesta|cuestan|multa|multan|multara|vuelve|vuelven|volvera|gana|ganan|gano|pierde|pierden|perdio|dice|dicen|dijo|llega|llegan|supera|superan|crece|crecen|paga|pagan|aprueba|aprobo|prohibe|prohibira|obliga|cierra|cerro|abre|abrio|empezo|termino|murio|nacio|se\s+[a-z]+)\b/;
+  const VALORA = /\b(se dispara|dispara|se desploma|desploma|se hunde|hunde|record|historic|brutal|escandal|increible|nunca visto|por eso|la culpa|se estan forrando|a nuestra costa|es como en)\b/;
+  function reconoce(c, o) {
+    c = c || {}; o = o || {};
+    const texto = limpia(c.texto), t = sinAcentos(texto), pal = t.split(/\s+/).filter(Boolean).length;
+    const estudio = /\b(tema \d+|examen|examenes|selectividad|ebau|evau|pau|oposicion|oposiciones|bachillerato|temario|asignatura|epigrafes?|parcial|repaso|apuntes)\b/.test(t);
+    const fechas = fechasDe(texto, o.hoy);
+    const r = (puerta, tipo, duda, extra) => Object.assign({ puerta, tipo, duda: !!duda, modo: estudio ? 'estudiar' : 'informarme', fechas: tipo === 'plan' ? fechas : null }, extra);
+    const pregunta = /\?\s*$|^¿/.test(texto) || /¿[^?]+\?/.test(texto);
+    const url = c.url || (texto.match(/https?:\/\/[^\s"'<>]+/) || [])[0];
+    if (c.imagen) return r('separar', 'captura', false);
+    if (url) return r('separar', 'articulo', pregunta && texto.replace(url, '').trim().length > 20);
+    // una cita: un texto entre comillas con una firma («…» — Borges; Churchill dijo: «…»; «…», de Nietzsche) o una firma al final
+    const citaComillas = /[«"“][^»"”]{12,}[»"”]/.test(texto);
+    const firma = /[»"”]\s*[,.]?\s*(?:—|–|-|,)?\s*(?:de\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3}/.test(texto) || /\b(dijo|decia|escribio|afirmo|segun)\b\s*:?\s*[«"“]/.test(t) || /(?:…|\.\.\.|\.)\s*[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,3}\s*\.?(\s|$)/.test(texto) && /^[«"“]?[A-ZÁÉÍÓÚÑ¿¡]/.test(texto) && pal > 8 && /(?:…|\.\.\.)/.test(texto);
+    const obraMarca = /\b(pelicula|peli|serie|novela|libro|documental|me ha recordado|me recuerda)\b/.test(t);
+    if ((citaComillas && firma) || (firma && /(?:…|\.\.\.)/.test(texto) && !pregunta)) return r('separar', 'cita', pregunta || obraMarca);
+    if (/^(apuntes|mis apuntes|notas de clase)\b[^:]*:\s*\S.{40,}/.test(t)) return r('separar', 'articulo', false, { modo: 'estudiar' });
+    // lo que llega reenviado, lo que «dicen» y los comentarios vistos en redes se separan
+    if (/(pasadlo|compartidlo|compartid|difundid|difundelo|avisad|reenviad|reenviado|que no lo quieren contar|ojo los que|⚠|‼|urgente:)/.test(t) || /[⚠‼]/.test(texto)) return r('separar', 'mensaje', false);
+    if (/^(comentario|hilo viral|visto en|leido en|lei en|en (x|twitter|instagram|tiktok|facebook|whatsapp))\b/.test(t) || /\b(dicen que|me han dicho que|he oido que|he leido que|dice que|asegura que|afirma que)\b/.test(t) || /\b(dijo|dijeron|ha dicho|afirmo|aseguro|declaro|sostuvo)\b[^.?]{0,50}\bque\b/.test(t))
+      return r('separar', /\b(dijo|dijeron|ha dicho|afirmo|aseguro|declaro|sostuvo)\b/.test(t) ? 'cita' : 'comentario', pregunta);
+    // una frase entre comillas y una pregunta sobre ella («¿de dónde es?»): se comprueba la cita, con interruptor
+    if (citaComillas && pregunta && /[«"“]([^»"”]+\s){5,}/.test(texto)) return r('separar', 'cita', true);
+    if (citaComillas && pal > 6 && !pregunta) return r('separar', 'cita', true); // unas comillas sin firma: probablemente una cita, con interruptor
+    if (pregunta) {
+      const tipo = estudio || /\b(me|mi|mis|tengo|puedo|debo|necesito)\b/.test(t) || /(obligatori|me afecta|me queda|me corresponde)/.test(t) ? 'duda' : 'pregunta';
+      return r('desgranar', tipo, false);
+    }
+    // un fichaje o un rumor: se comprueba
+    if (/\b(fichaje|ficha por|fichara|cedido|cedida|cesion|recompra|recomprar|clausula|traspaso|vuelve al|volvera al|renueva|renovara|se marcha al|deja el)\b/.test(t) && pal >= 4) return r('separar', 'fichaje', false);
+    // un partido: «Real Madrid 1–2 Alavés», «Real Madrid - Atlético», un derbi o una jornada
+    if (/^[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚáéíóúñ.' ]{1,40}\s+(\d+\s*[-–]\s*\d+|[-–]|vs\.?|contra)\s+[A-ZÁÉÍÓÚÑ]/.test(texto) || /\b(derbi|derby|jornada \d+|clasico|final de (la )?copa)\b/.test(t)) return r('desgranar', 'partido', false);
+    // un plan: fechas con palabras de plan, un viaje
+    if (/\b(viaje|viajar|planes|plan de|plan para|escapada|vacaciones|itinerario|ruta por|que hacer en|fin de semana en|puente en)\b/.test(t) || (fechas && /\b(navidad|con ninos|en familia|visitar|ver)\b/.test(t))) return r('desgranar', 'plan', false);
+    // estudiar: un tema, un temario, un examen
+    if (estudio) return r('desgranar', /\b(no (entiendo|distingo|se)|diferencia entre|duda)\b/.test(t) ? 'duda' : 'tema', false);
+    // una obra que has visto o leído
+    if (/\b(pelicula|peli|serie|novela|documental|anoche vi|he visto|he leido|estoy leyendo|estoy viendo)\b/.test(t)) return r('desgranar', /\b(me dejo pensando|creo que|pienso)\b/.test(t) ? 'idea' : 'obra', false);
+    // una idea propia
+    if (/^(creo que|pienso que|me pregunto|se me ocurre|quiero|me gustaria|abrir|montar|crear|hacer)\b/.test(t)) return r('desgranar', 'idea', false);
+    // una frase con verbo: si valora, exagera o comenta, se separa; si es un dato escueto, se desgrana con interruptor
+    if (VERBO.test(t) && pal >= 4) {
+      if (VALORA.test(t) || /^(esto|eso|aquello)\b/.test(t) || (pal > 9 && / y /.test(t))) return r('separar', /^(esto|eso|aquello)\b/.test(t) || /\bes como\b/.test(t) ? 'comentario' : 'titular', false);
+      if (pal > 25) return r('separar', 'articulo', false);
+      return r('desgranar', 'tema', true);
+    }
+    if (pal > 25) return r('separar', 'articulo', true);
+    return r('desgranar', 'tema', false); // un nombre, un título, un tema: «El café», «Bizancio»
+  }
+
+  // ---------- un proyecto vacío ----------
+  function nuevoProyecto(o) {
+    o = o || {}; const ahora = Date.now(), cuando = new Date(ahora).toISOString();
+    return { id: o.id || 'p' + ahora.toString(36) + Math.random().toString(36).slice(2, 6), titulo: limpia(o.titulo), creado: cuando, actualizado: cuando, mod: ahora, nucleo: 2, modo: o.modo === 'estudiar' ? 'estudiar' : 'informarme', para: S.fechaOK(o.para).length === 10 ? o.para : '', cerrado: false, forma: o.forma || '', n: 0, entradas: [], hechos: [], voces: [], paja: [], relaciones: [], hilos: [], piezas: [], notas: [], obras: [] };
+  }
+  const maxId = (l, letra) => lista(l).reduce((m, x) => Math.max(m, +(String(x && x.id || '').match(new RegExp('^' + letra + '(\\d+)$')) || [0, 0])[1]), 0);
+  const sello = p => { const ahora = Math.max(Date.now(), (p.mod || 0) + 1); p.mod = ahora; p.actualizado = new Date(ahora).toISOString(); return p; };
+  const asegura = p => { ['entradas', 'hechos', 'voces', 'paja', 'relaciones', 'hilos', 'piezas', 'notas', 'obras'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; }); p.n = Math.max(+p.n || 0, maxId(p.hechos, 'H')); return p; };
+  const TIPO_DE = t => { const x = sinAcentos(t); return TIPOS_SEPARAR.concat(TIPOS_DESGRANAR).find(k => x === k) || (/captura/.test(x) ? 'captura' : /titular/.test(x) ? 'titular' : /articulo|enlace/.test(x) ? 'articulo' : /mensaje|reenviado/.test(x) ? 'mensaje' : /publicacion|comentario/.test(x) ? 'comentario' : /cita/.test(x) ? 'cita' : /pregunta/.test(x) ? 'pregunta' : 'mensaje'); };
+
+  // ---------- incorporar lo separado o desgranado al proyecto ----------
+  async function incorporaEnProyecto(proyecto, sep, o) {
+    o = o || {};
+    if (!sep || sep.error) return { error: (sep && sep.error) || 'Nada que incorporar.' };
+    const p = asegura(clona(proyecto || nuevoProyecto())), s = clona(sep);
+    const cuando = (s.entrada && s.entrada.cuando) || new Date().toISOString();
+    const origen = s.puerta === 'desgranar' || (!s.afirmaciones.length && s.obra !== undefined) ? 'desgranar' : (o.origen || 'separar');
+    s.puerta = s.puerta || (origen === 'desgranar' ? 'desgranar' : 'separar');
+    s.entrada.tipo = s.entrada.tipo || TIPO_DE(s.tipo);
+    lista(s.grano).forEach(h => { h.origen = h.origen || origen; if (h.fuentes && h.fuentes.length) h.comprobado = h.comprobado || cuando; });
+    const informe = await MEM.incorpora(p, s, { llama: o.llama, completa: true, maxArbitrajes: o.maxArbitrajes });
+    const aHecho = {}; lista(informe.mapa).forEach(m => { aHecho[m.grano] = m.hecho; });
+    // la entrada guardada: cada afirmación apunta a su hecho
+    const ent = p.entradas[p.entradas.length - 1];
+    const idDe = afId => { const g = lista(s.grano).find(h => lista(h.de).includes(afId)); return g ? aHecho[g.id] || '' : ''; };
+    lista(ent.afirmaciones).forEach(a => { a.hecho = idDe(a.id); });
+    if (ent.premisa) ent.premisa = Object.assign({}, ent.premisa, { hecho: idDe(ent.premisa.id) });
+    // voces, paja e hilos
+    let nv = maxId(p.voces, 'V'), np = maxId(p.paja, 'P'), nl = maxId(p.hilos, 'L');
+    lista(s.dicho).forEach(d => { const dice = limpia(d.texto || d.dice); if (dice && !p.voces.some(v => v.dice === dice && v.quien === limpia(d.quien))) p.voces.push({ id: 'V' + (++nv), quien: limpia(d.quien) || 'sin firma', dice, sobre: '', entrada: ent.id, fuente: d.fuente || null }); });
+    lista(s.paja).forEach(x => { if (p.modo === 'estudiar' && x.veredicto === 'dicho') return; p.paja.push({ id: 'P' + (++np), texto: x.texto, veredicto: x.veredicto, por: x.por || '', entrada: ent.id }); }); // en estudio, lo dicho nunca es paja
+    lista(s.hilos).forEach(q => { if (!p.hilos.some(h => S.parecido(h.pregunta, q) >= .7)) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: ent.id, estado: 'abierto', resultado: null }); });
+    // las piezas: una por nombre; los hechos dicen de cuáles hablan
+    let nz = maxId(p.piezas, 'Z');
+    const clave = n => sinAcentos(n).replace(/[^a-z0-9ñ]+/g, ' ').trim();
+    const piezaDe = n => p.piezas.find(z => clave(z.nombre) === clave(n) || clave(z.corto) === clave(n));
+    lista(s.piezas).forEach(z => { if (!piezaDe(z.nombre)) p.piezas.push(Object.assign({ hechos: [], lugar: null, ahora: null, horario: null, origen: 'motor' }, z, { id: 'Z' + (++nz), hechos: [] })); });
+    p.hechos.forEach(h => {
+      if (!Array.isArray(h.piezas)) return;
+      h.piezas = [...new Set(h.piezas.map(x => (p.piezas.some(z => z.id === x) ? x : (piezaDe(x) || (x && p.piezas[p.piezas.push({ id: 'Z' + (++nz), nombre: x, corto: x, tipo: 'concepto', hechos: [], lugar: null, ahora: null, horario: null, origen: 'motor' }) - 1]) || {}).id)).filter(Boolean))];
+      h.piezas.forEach(id => { const z = p.piezas.find(x => x.id === id); if (z && !z.hechos.includes(h.id)) z.hechos.push(h.id); });
+    });
+    // la obra empezada, si aún no hay una de esa forma
+    if (s.obra && !p.obras.some(x => x.forma === s.obra.forma)) { p.obras.push(Object.assign({}, s.obra, { id: 'O' + (maxId(p.obras, 'O') + 1) })); if (!p.forma) p.forma = s.obra.forma; }
+    // las relaciones que la memoria deja dentro de cada hecho pasan al proyecto
+    moverRelaciones(p);
+    if (!p.titulo) p.titulo = tituloDe(s);
+    if (o.modo && !proyecto) p.modo = o.modo;
+    return { proyecto: sello(p), informe: Object.assign(informe, { entrada: ent.id }) };
+  }
+  function moverRelaciones(p) {
+    let nr = maxId(p.relaciones, 'R');
+    const hay = (de, a, tipo) => p.relaciones.some(r => (r.de === de && r.a === a || (tipo === 'contradice' && r.de === a && r.a === de)) && r.tipo === tipo);
+    p.hechos.forEach(h => {
+      lista(h.relaciones).forEach(r => {
+        const tipo = r.tipo === 'actualiza' ? 'actualiza' : r.tipo === 'contradice' ? 'contradice' : null;
+        if (!tipo || !p.hechos.some(x => x.id === r.con) || hay(h.id, r.con, tipo)) return;
+        p.relaciones.push({ id: 'R' + (++nr), de: h.id, a: r.con, tipo, porque: tipo === 'actualiza' ? 'Es el mismo dato, más nuevo.' : 'Hablan de lo mismo y no pueden ser verdad a la vez.', sostiene: 'fuente', fuentes: lista(h.fuentes).slice(0, 2) });
+      });
+      delete h.relaciones;
+    });
+  }
+  const tituloDe = s => { if (limpia(s.titulo)) return limpia(s.titulo).slice(0, 80); const g = lista(s.grano).find(h => h.corto && h.de && h.de.length) || lista(s.grano).find(h => h.corto); if (g) return g.corto; const t = limpia(s.de_que_va || s.original).split(/[.:;]/)[0]; return t.split(' ').slice(0, 8).join(' '); };
+
+  // ---------- empezar ----------
+  async function empezar(proyecto, comienzo, o) {
+    o = o || {}; comienzo = comienzo || {};
+    const rec = reconoce(comienzo, o), puerta = o.puerta === 'separar' || o.puerta === 'desgranar' ? o.puerta : rec.puerta;
+    const modo = o.modo || (proyecto && proyecto.modo) || rec.modo;
+    const huella = S.huellaEntrada(comienzo), clave = huella + '|' + puerta + (modo === 'estudiar' ? '|estudiar' : '');
+    let sep = o.cache && o.cache.get ? await o.cache.get(clave) : null;
+    const entradaBase = { texto: comienzo.texto || comienzo.url || '', url: comienzo.url, imagen: comienzo.imagen, de: comienzo.de, huella, tipo: rec.tipo, fechas: rec.fechas || undefined };
+    if (sep) {
+      sep = clona(sep);
+      sep.entrada = Object.assign({}, sep.entrada, { id: 'e' + Math.random().toString(36).slice(2, 9), cuando: new Date().toISOString() });
+      sep.coste = Object.assign({}, sep.coste, { segundos: 0, llamadas: 0, busquedas: 0, usd: 0, cache: true });
+    } else {
+      if (!o.llama) return { error: 'sin IA', puerta, duda: rec.duda, tipo: rec.tipo };
+      const oo = Object.assign({}, o, { modelo: o.modelo || MODELO, busquedas: o.busquedas || BUSQUEDAS, modo });
+      sep = puerta === 'separar' ? await S.separar(entradaBase, oo) : await D.desgranar(entradaBase, oo);
+      if (sep && sep.error) return Object.assign({ puerta, duda: rec.duda }, sep);
+      sep.puerta = puerta; sep.entrada.tipo = puerta === 'separar' ? (TIPOS_SEPARAR.includes(rec.tipo) ? rec.tipo : TIPO_DE(sep.tipo)) : (TIPOS_DESGRANAR.includes(rec.tipo) ? rec.tipo : 'tema');
+      if (o.cache && o.cache.put) await o.cache.put(clave, clona(sep));
+    }
+    sep.puerta = puerta;
+    const base = proyecto ? proyecto : nuevoProyecto({ modo, forma: '' });
+    const r = await incorporaEnProyecto(base, sep, { llama: o.llama, modo });
+    if (r.error) return Object.assign({ puerta, duda: rec.duda }, r);
+    const entrada = r.proyecto.entradas.find(e => e.id === r.informe.entrada);
+    const O = op();
+    const opciones = O ? O.opciones(r.proyecto, { hoy: o.hoy, otros: o.otros, modelo: o.modelo || MODELO }) : [];
+    return { proyecto: r.proyecto, puerta, duda: rec.duda, tipo: entrada.tipo, entrada, informe: r.informe, opciones, coste: sep.coste };
+  }
+
+  // ---------- la nota del corrector: sale del estado de los hechos, nunca por su cuenta ----------
+  const ESTADO_FRASE = { confirmado: 'está confirmado', 'una fuente': 'lo da una sola fuente', 'fuentes menores': 'solo lo dan fuentes menores', 'en disputa': 'está en disputa', superado: 'ya lo ha superado un dato más nuevo' };
+  const numES = n => String(n).replace('.', ',');
+  const cifraES = c => c ? numES(c.valor) + (c.hasta != null ? '–' + numES(c.hasta) : '') + (c.unidad ? (c.unidad === '%' ? ' %' : ' ' + c.unidad) : '') : '';
+  const cuenta = (n, uno, varios) => n === 1 ? uno : `${['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][n] || n} ${varios}`;
+  function nota(proyecto, idEntrada) {
+    const e = lista(proyecto && proyecto.entradas).find(x => x.id === idEntrada) || lista(proyecto && proyecto.entradas).slice(-1)[0];
+    if (!e) return { texto: '', hechos: [] };
+    const afs = lista(e.afirmaciones).concat(e.premisa ? [e.premisa] : []);
+    const por = v => afs.filter(a => a.veredicto === v);
+    const partes = [];
+    const pon = (n, uno, varios) => { if (n) partes.push(cuenta(n, uno, varios)); };
+    const noEs = por('no es así'), aMedias = por('a medias'), dicho = por('dicho'), sinF = por('sin fuente'), esAsi = por('es así');
+    const reenvio = sinF.filter(a => a.clase === 'relleno' || /pasad|compart|difund|reenv|avisad/i.test(a.texto));
+    pon(noEs.length, noEs[0] && /cifra|prediccion|predicción/.test(noEs[0].clase) ? 'una cifra que no es así' : 'una afirmación que no es así', noEs.every(a => /cifra|predicción/.test(a.clase)) ? 'cifras que no son así' : 'afirmaciones que no son así');
+    pon(aMedias.length, 'una que es así a medias', 'que son así a medias');
+    pon(esAsi.length, 'una que es así', 'que son así');
+    pon(dicho.length, 'una opinión', 'opiniones');
+    pon(sinF.length - reenvio.length, 'una sin fuente', 'sin fuente');
+    pon(reenvio.length, 'una petición de reenvío', 'peticiones de reenvío');
+    let texto = partes.length ? (partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes.slice(-1) : partes[0]) + '.' : '';
+    texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+    // el dato bueno: el hecho de cada corrección, con SU estado
+    const hechos = [];
+    noEs.concat(aMedias).forEach(a => {
+      const h = lista(proyecto.hechos).find(x => x.id === a.hecho); if (!h || hechos.some(x => x.id === h.id)) return;
+      hechos.push({ id: h.id, estado: h.estado });
+      const dato = h.cifra ? cifraES(h.cifra) : (h.corto || '');
+      texto += ` ${hechos.length > 1 ? 'Y el' : 'El'} dato bueno${dato ? ', ' + dato + ',' : ''} ${ESTADO_FRASE[h.estado] || 'está por comprobar'}.`;
+    });
+    return { texto: texto.trim(), hechos };
+  }
+
+  // ---------- la migración al núcleo 2 (contrato § 7) ----------
+  const TIPO_PIEZA = { jugador: 'persona publica', persona: 'persona publica', personaje: 'persona publica', lugar: 'lugar', sitio: 'lugar', ciudad: 'lugar', obra: 'obra', libro: 'obra', pelicula: 'obra', evento: 'evento', hito: 'evento', concepto: 'concepto', idea: 'concepto', organismo: 'organismo', equipo: 'equipo', club: 'equipo' };
+  const FORMA_ESC = { mapa: 'mapa', plan: 'dias', campo: 'campo', museo: 'sala' };
+  function aNucleo2(x) {
+    if (Array.isArray(x)) return x.map(aNucleo2);
+    if (x && Array.isArray(x.temas) && !x.hechos && !x.bloques && !x.esc) return x.temas.map(aNucleo2);
+    if (!x || typeof x !== 'object') return nuevoProyecto();
+    if (x.esc) return deEscenario(x);
+    if (Array.isArray(x.bloques)) return deMesa(x);
+    // núcleo 1 → 2 (o un 2 al que le falta algo)
+    const p = asegura(clona(x));
+    if (!Array.isArray(x.obras)) p.obras = lista(x.noticias).map((n, i) => Object.assign({ id: n.id || 'O' + (i + 1) }, n, { tipo: 'relato', forma: 'noticia' }));
+    delete p.noticias;
+    p.modo = p.modo === 'estudiar' ? 'estudiar' : 'informarme';
+    ['para', 'forma'].forEach(k => { if (typeof p[k] !== 'string') p[k] = ''; });
+    p.cerrado = !!p.cerrado; p.nucleo = 2;
+    p.hechos.forEach(h => { if (!h.origen) h.origen = 'separar'; });
+    moverRelaciones(p);
+    return p;
+  }
+  function deMesa(t) {
+    const ahora = new Date().toISOString();
+    const p = nuevoProyecto({ id: 'mesa-' + t.id, titulo: t.titulo || 'Sin título', modo: t.modo === 'estudio' ? 'estudiar' : 'informarme' });
+    Object.assign(p, { creado: t.creado || p.creado, actualizado: t.actualizado || p.actualizado, mod: t.mod || p.mod, de: { app: 'mesa', id: t.id } });
+    const aId = {}; let nh = 0, nn = 0, nr = 0, nl = 0;
+    lista(t.bloques).forEach(b => {
+      const fs = S.fuentesOK(lista(b.fuentes).map(f => Array.isArray(f) ? { medio: f[0], url: f[1] } : { medio: f && (f.t || f.medio), url: f && (f.u || f.url) })).concat(S.fuentesOK(lista(b.puntos).filter(q => q && q.url).map(q => ({ medio: q.fuente, url: q.url }))));
+      const enunciado = limpia(b.texto) ? limpia(b.texto).slice(0, 600) : limpia(b.titulo);
+      if (fs.length && enunciado) {
+        const fuentes = S.tipaFuentes(fs, enunciado);
+        const h = { id: 'H' + (++nh), enunciado, corto: limpia(b.titulo).split(' ').slice(0, 6).join(' '), cifra: null, fecha: S.fechaOK(String(b.fecha || '').slice(0, 10)), lugar: null, estado: S.estadoFuentes(fuentes, enunciado), vence: '', cambia: false, comprobado: '', huella: S.huellaHecho(enunciado, null, ''), piezas: [], fuentes, vistas: [], origen: 'tuyo', desmiente: 0, also: false, creado: b.cuando || ahora, actualizado: b.cuando || ahora };
+        p.hechos.push(h); aId[b.id] = h.id;
+      } else if (enunciado) p.notas.push({ id: 'N' + (++nn), texto: [limpia(b.titulo), limpia(b.texto)].filter(Boolean).join(': '), sobre: '', cuando: b.cuando || ahora });
+    });
+    lista(t.bloques).forEach(b => lista(b.rel).forEach(r => {
+      const de = aId[b.id], a = aId[r && r.con]; if (!de || !a || de === a) return;
+      const tipo = RELACIONES.includes(sinAcentos(r.tipo)) ? sinAcentos(r.tipo) : 'amplia';
+      if (!p.relaciones.some(x => x.de === de && x.a === a && x.tipo === tipo)) p.relaciones.push({ id: 'R' + (++nr), de, a, tipo, porque: limpia(r.porque).slice(0, 280), sostiene: 'tuya', fuentes: [] });
+    }));
+    lista(t.notas).forEach(n => { const tx = limpia(n && (n.txt || n.texto)); if (tx) p.notas.push({ id: 'N' + (++nn), texto: tx, sobre: '', cuando: ahora }); });
+    lista(t.caminos).forEach(c => { const q = limpia(c && c.q); if (q) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: '', estado: 'abierto', resultado: null }); });
+    p.n = nh;
+    return p;
+  }
+  function deEscenario(t) {
+    const ahora = new Date().toISOString();
+    const p = nuevoProyecto({ id: 'esc-' + t.id, titulo: t.titulo || 'Sin título' });
+    Object.assign(p, { creado: t.creado || p.creado, mod: t.mod || p.mod, de: { app: 'escenarios', id: t.id } });
+    let nz = 0, ns = 0;
+    const sitios = [];
+    const pieza = (e, origen) => {
+      const nombre = limpia(e && (e.n || e.nombre)); if (!nombre) return null;
+      const ya = p.piezas.find(z => z.nombre === nombre); if (ya) return ya;
+      const lat = S.numero(e.lat), lon = S.numero(e.lon != null ? e.lon : e.lng);
+      const z = { id: 'Z' + (++nz), nombre, corto: nombre.split(' ').slice(0, 6).join(' '), tipo: TIPO_PIEZA[sinAcentos(e.tipo)] || 'concepto', hechos: [], lugar: lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { nombre, lat, lon } : null, ahora: null, horario: null, origen };
+      p.piezas.push(z); return z;
+    };
+    lista(t.capas).forEach((c, i) => {
+      if (limpia(c.q)) p.entradas.push({ id: 'e-' + (c.id || i + 1), cuando: ahora, de: 'escenarios', url: '', titulo: limpia(c.titulo), medio: '', tipo: 'pregunta', puerta: 'desgranar', original: limpia(c.q), lectura: '', de_que_va: limpia(c.resumen), estado: null, afirmaciones: [], premisa: null, huella: S.huellaEntrada({ texto: c.q }), coste: null });
+      lista(c.elementos).forEach(e => { const z = pieza(e, 'motor'); if (!z) return; const x = S.numero(e.px != null ? e.px : e.x), y = S.numero(e.py != null ? e.py : e.y); sitios.push({ id: 'S' + (++ns), pieza: z.id, hecho: '', texto: z.nombre, x: x === null ? undefined : x, y: y === null ? undefined : y, dia: e.dia || undefined, tuyo: false }); });
+    });
+    lista(t.mios).forEach(e => { const z = pieza(e, 'tuyo'); if (z) sitios.push({ id: 'S' + (++ns), pieza: z.id, hecho: '', texto: z.nombre, tuyo: true }); });
+    const forma = FORMA_ESC[t.escenario];
+    if (forma === 'sala') p.obras.push({ id: 'O1', tipo: 'relato', forma: 'sala', titular: p.titulo, entradilla: '', seleccion: [], apartados: lista(t.capas).map(c => ({ titulo: limpia(c.titulo) || limpia(c.q), parrafos: [] })), nosabe: [], fuentes: [], creado: ahora, actualizado: ahora, comprobacion: null, publicada: null });
+    else if (forma) p.obras.push({ id: 'O1', tipo: 'lamina', forma, titular: p.titulo, fondo: forma === 'mapa' ? { tipo: 'mapa', zona: null } : forma === 'dias' ? { tipo: 'dias', desde: '', hasta: '' } : { tipo: 'campo', equipo: '' }, sitios, creado: ahora, actualizado: ahora, comprobacion: null, publicada: null });
+    p.forma = forma || '';
+    return p;
+  }
+
+  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR };
+  if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).empezar = api;
+})(typeof window !== 'undefined' ? window : globalThis);
