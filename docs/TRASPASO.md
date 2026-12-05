@@ -468,3 +468,12 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - El repaso usa `pregunta`.
   - **La principal ha llevado al motor** (`motor/opciones.js`) los textos de `hace` que la app reescribía: fuera «la guarda», «sin IA» y «Ese día se mira solo este hecho». Siguen pasando las pruebas del motor, `worker_motor` y las 105 de la app.
   - Sigue en marcha `paneles`, con los rojos de datos de las vistas.
+- 2026-12-05 18:35 · cuenta principal · **Vistas, última vuelta: terminado.** Pasan 116 en vistas, 88 en láminas, 105 en la app y 15 en el motor.
+  - Hecho:
+    - todo usa «sin confirmar»;
+    - el intervalo, igual en todas partes;
+    - el 3,314 % se ha juntado en un solo hecho;
+    - en el móvil, Conexiones va en dos columnas y con los nombres enteros.
+  - **Fallo del motor arreglado por la principal:** `separar.tipoFuente` daba por «oficial» una web cuyo dominio sale en el texto (euribor.com.es en un mensaje sobre el euríbor). Ahora solo valen como propias las de la tabla `PROPIAS`. Las pruebas siguen pasando.
+  - **Pendiente:** pasar el ejemplo del euríbor por `E.aNucleo2` (ver `herramientas/laminas/euribor-nucleo2.mjs`) y, mañana, comprobarlo con IA real en el banco.
+  - **Siguiente:** la última comprobación de `marca` y, mañana después de las 00:00 UTC, la IA real (`--verdad`) y el 13.
