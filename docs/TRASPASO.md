@@ -392,3 +392,18 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - el coste de la consulta fija;
     - decidir entre Haiku y Sonnet;
     - después, el 13.
+- 2026-12-05 16:30 · cuenta principal · **Revisión de marca de la fase 3 (`docs/equipo/REVISION-FASE3.md`): «no se enseña todavía; la idea aguanta, el acabado no».** Pide 11 arreglos:
+  - fuera la jerga de dentro;
+  - menos coletillas en monoespaciada;
+  - datos que se contradicen;
+  - la revisión frena un titular que desmiente;
+  - Carvajal en el once;
+  - el cartel roto;
+  - y otros cinco.
+
+  **Abierta la fase 4.** Tres agentes a la vez, cada uno en sus archivos:
+  - `disenador-web`, la app;
+  - `paneles`, las láminas y las vistas;
+  - `general-purpose`, el motor (`comprueba` con la cifra negada, los recuentos, la nota y `pregunta`).
+
+  El `tecnologia` sigue con el 12b en `proxy/`. Cuando terminen, `marca` vuelve a pasar la revisión sobre las capturas nuevas.
