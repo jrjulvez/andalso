@@ -844,8 +844,11 @@ function cuentaSala(p) {
   return `${n} ${n === 1 ? 'hecho' : 'hechos'} · ${rel}`;
 }
 /* las instrucciones de uso se dicen la primera vez y luego se quitan (en este navegador) */
+const dichoAhora = new Set();   // lo que se está diciendo por primera vez en esta visita sigue a la vista hasta recargar
 function primeraVez(k) {
-  try { const c = 'aa_dicho_' + k; if (localStorage.getItem(c)) return false; localStorage.setItem(c, '1'); return true; } catch (e) { return true; }
+  if (dichoAhora.has(k)) return true;
+  try { const c = 'aa_dicho_' + k; if (localStorage.getItem(c)) return false; localStorage.setItem(c, '1'); } catch (e) { /* sin almacenamiento */ }
+  dichoAhora.add(k); return true;
 }
 function obrasHTML(p) {
   const estudiar = p.modo === 'estudiar';
