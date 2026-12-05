@@ -819,7 +819,6 @@ const madrid = iso => { const d = new Date(iso); const p = new Intl.DateTimeForm
 /* signos dibujados (las fuentes del repositorio no traen → ⇢ ≠ ↗) */
 const SIG = {
   flecha: '<path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5"/>',
-  izq: '<path d="M15 5H2M5.5 1.5 2 5l3.5 3.5"/>',
   conse: '<path d="M1 5h2.6M5.7 5h2.6M10.4 5h3.6M10.5 1.5 14 5l-3.5 3.5"/>',
   distinto: '<path d="M2 3.4h12M2 6.6h12M10.6 .6 5.4 9.4"/>',
   mas: '<path d="M8 1v8M3.6 5h8.8"/>',
@@ -997,7 +996,7 @@ function imagenCorreccion(e) {
   const fs = [...new Map(hs.flatMap(h => h.fuentes).filter(f => f.tipo !== 'otra').map(f => [medioCorto(f.medio), f])).values()].slice(0, 3);
   return `<div class="in"><div class="arr"><span class="logo">and<i></i><em>also</em></span><span class="kick">me llegó esto</span></div>
     <div class="msg">${g.html}</div>
-    <div class="hay">${hs.map(h => `${cifraIn(h.cifra)}<p>${esc(CORTO[h.id])} · <span class="kick">${esc(h.estado)}</span></p>`).join('')}</div>
+    <div class="hay">${hs.map(h => `${cifraIn(h.cifra)}<p>${esc(CORTO[h.id])}<span class="kick" style="display:block;margin-top:2px">${esc(h.estado)}</span></p>`).join('')}</div>
     <p class="pie">Fuentes: ${fs.map(f => esc(medioCorto(f.medio))).join(' · ')} y más · Separado con and also · andalso.news</p></div>`;
 }
 

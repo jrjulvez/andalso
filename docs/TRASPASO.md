@@ -9,7 +9,7 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
   - rescatar el proyecto, auditarlo y presentar al fundador un resultado muy mejorado, probado y pulido, hecho por un equipo de agentes autónomos;
   - **no se le escribe hasta tener algo definitivo**;
   - detalle, definición del producto y los 17 criterios con los que juzgará: `docs/equipo/BRIEF.md`.
-- **Fase actual:** 1 de 5 (rescate, auditoría, negocio, aspecto y nombre, marketing). Cinco agentes escriben en `docs/presentacion/`.
+- **Fase actual:** la fase 1 está **terminada** (05-12, mediodía). La fase 2 espera a que el fundador corrija la definición (`docs/equipo/DEFINICION.md`).
 - **Siguiente paso:**
   - cuando la fase 1 esté terminada, revisar las entregas con los 17 criterios;
   - después, lanzar la fase 2: el creativo y la síntesis del producto.
@@ -72,7 +72,7 @@ Las rutas sin carpeta son de `docs/presentacion/` (entregas) y de `docs/equipo/e
 | 1 | Rescate de lo que el fundador tiene en la cabeza | `general-purpose` | `01-LO-QUE-TIENES-EN-LA-CABEZA.md` | `01-rescate.md` | **Terminado** (10:03 UTC) |
 | 1 | Auditoría de dónde estamos | `tecnologia` | `02-DONDE-ESTAMOS.md` y `capturas/auditoria/` | `02-auditoria.md` | **Terminado** (10:2x UTC) |
 | 1 | Mercado y plan de negocio | `negocio` | `03-MERCADO-Y-NEGOCIO.md` | `03-negocio.md` | **Terminado** |
-| 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | En curso |
+| 1 | Aspecto definitivo y valoración del nombre (ERA) | `marca` | `04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html` y `capturas/aspecto/` | `04-marca.md` | **Terminado** |
 | 1 | Marketing autogestionado y gratuito | `comunidad` | `06-MARKETING-AUTOGESTIONADO.md` | `06-comunidad.md` | **Terminado** |
 | 2 | Funcionalidades adicionales y hoja de ruta | `creativo`; después `negocio` la ordena con números | `07-FUNCIONALIDADES-Y-ROADMAP.md` | `07-creativo.md` | En espera: se lanza cuando el fundador corrija `docs/equipo/DEFINICION.md` |
 | 2 | Propuesta de producto y contrato final del núcleo | La sesión que coordina, con razonamiento máximo | `05-PRODUCTO.md` y `05-CONTRATO.md` | Apartado 5 de este archivo | Pendiente |
@@ -205,4 +205,11 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - `motor/vistas.js`: `tiempo` (orden, huecos, lo que está por llegar), `red` (aristas válidas, sueltos, grupos), `causa` (cadenas causa → efecto con su porqué, a prueba de ciclos) y `mapa` (sitios agrupados). Prueba: `node herramientas/motor/vistas.test.mjs` (18 de 18 sobre el ejemplo del euríbor). Sentido acordado: en «explica» y «consecuencia» la flecha va de `de` (causa) a `a` (efecto). Va al contrato final.
   - Quedan de 8.1: #5 (`POST /separa` en el servidor), mejor dentro del motor M2 de la fase 3; #7 (caché en Bedrock), que hay que medir con IA real; #1 y #6, que son del fundador.
   - Siguiente paso: la principal sigue coordinando. Si su turno se queda más de 1 hora sin commits, esta cuenta toma el relevo con el apartado 5.
-
+- 2026-12-05 10:19 · cuenta principal · Aspecto y nombre terminados (`04-ASPECTO.md`, `04b-NOMBRE.md`, `app/maqueta/aspecto.html`, 27 capturas). **La fase 1 está completa.**
+  - **Aspecto «Corregida y aumentada».** Lo que te llega va en grande sobre papel, con las marcas del corrector en tinta: cinco formas para los cinco veredictos y la cifra buena encima del tachado.
+    - El dato, a tamaño de cartel.
+    - Lo tuyo, en verde.
+    - Los paneles, en un pliego oscuro dentro de la misma página.
+    - Veredictos por forma, nunca por color.
+  - **Nombre.** Marca (y también negocio) recomienda mantener «and also» y usar ERA como sello del método («separado con ERA»). La unidad, «tema», pendiente de lo que diga el fundador (pregunta a de la definición).
+  - **Siguiente paso:** con las correcciones del fundador, lanzar al creativo (`07-creativo.md`) y escribir 05-PRODUCTO y 05-CONTRATO con razonamiento máximo.
