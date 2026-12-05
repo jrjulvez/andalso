@@ -31,7 +31,10 @@ ok(!L.compruebaLamina(mismo, mismo.obras[0], HOY).avisos.some(a => a.tipo === 'e
 // el ejemplo: Nico Paz en el once del Madrid, aviso (juega en el Como) y no problema: un once soñado puede llevar a quien aún no está
 c = L.compruebaLamina(campo, campo.obras[0], HOY);
 ok(c.ok && c.avisos.some(a => a.tipo === 'equipo' && a.sitio === 'S9' && /Como/.test(a.texto)), 'Nico Paz: aviso «juega hoy en el Como», sin problema');
-ok(c.avisos.some(a => a.tipo === 'sin comprobar' && a.sitio === 'S2' && /Carvajal/.test(a.texto)), '«Carvajal», escrito a mano sin hechos: sin comprobar');
+ok(c.avisos.some(a => a.tipo === 'equipo' && a.sitio === 'S9' && /el Madrid conserva una opción de recompra/.test(a.texto) && /29 jun 2026/.test(a.texto)), 'Nico Paz: el aviso usa las palabras del hecho (`ahora.dice`) y su fecha');
+ok(!c.avisos.some(a => a.sitio === 'S2') && !campo.obras[0].sitios.find(s => s.id === 'S2').texto, 'el lateral derecho del ejemplo, vacío: ningún nombre del que no haya un hecho (revisión de la fase 3, arreglo 5)');
+const aMano = conSitios(campo, campo.obras[0].sitios.map(s => s.id === 'S2' ? Object.assign({}, s, { texto: 'Un lateral de prueba' }) : s));
+ok(L.compruebaLamina(aMano, aMano.obras[0], HOY).avisos.some(a => a.tipo === 'sin comprobar' && a.sitio === 'S2' && /no tienes ningún hecho/.test(a.texto)), 'un nombre escrito a mano, sin hechos: sin comprobar («no tienes ningún hecho»)');
 
 // ---- 2 · Cortylandia el 25: un día de `horario.no` es un problema ----
 c = L.compruebaLamina(dias, dias.obras[0], HOY);
@@ -99,7 +102,7 @@ ok(L.compruebaLamina(dias, dias.obras[0], HOY).avisos.some(a => a.sitio === 'S3'
 const lc = L.lamina(campo, 'O1', HOY), ld = L.lamina(dias, 'O1', HOY);
 const est = l => Object.fromEntries(l.sitios.map(s => [s.id, s.estado]));
 ok(lc.fondo.tipo === 'campo' && lc.fondo.equipo === 'Real Madrid' && lc.sitios.length === 11, 'lamina(campo): fondo y once sitios');
-ok(JSON.stringify(est(lc)) === JSON.stringify({ S1: 'vacio', S2: 'sin comprobar', S3: 'vacio', S4: 'vacio', S5: 'vacio', S6: 'vacio', S7: 'vacio', S8: 'vacio', S9: 'aviso', S10: 'vacio', S11: 'tuyo' }), `lamina(campo): estados (${JSON.stringify(est(lc))})`);
+ok(JSON.stringify(est(lc)) === JSON.stringify({ S1: 'vacio', S2: 'vacio', S3: 'vacio', S4: 'vacio', S5: 'vacio', S6: 'vacio', S7: 'vacio', S8: 'vacio', S9: 'aviso', S10: 'vacio', S11: 'tuyo' }), `lamina(campo): estados (${JSON.stringify(est(lc))})`);
 const s9 = lc.sitios.find(s => s.id === 'S9');
 ok(s9.nombre === 'Nico Paz' && s9.pieza.id === 'Z1' && s9.hechos.length === 6 && s9.ahora.en === 'Como' && s9.comprobado === '2026-12-05', 'lamina: cada sitio con su pieza, sus hechos, dónde está y cuándo se miró');
 ok(ld.dias.length === 18 && ld.dias[0].dia === '2026-12-20' && ld.dias[0].semana === 'dom' && ld.dias[17].dia === '2027-01-06', 'lamina(días): los 18 días del 20 de diciembre al 6 de enero');
@@ -107,7 +110,7 @@ ok(est(ld).S5 === 'problema' && est(ld).S4 === 'tuyo' && est(ld).S7 === 'sin com
 ok(ld.sitios.find(s => s.id === 'S2').franja === 'mañana' && ld.sitios.find(s => s.id === 'S3').franja === 'tarde' && ld.sitios.find(s => s.id === 'S4').franja === 'noche', 'lamina(días): la franja de cada sitio');
 ok(ld.bandeja.length === 5 && ld.bandeja.every(b => b.origen === 'motor'), 'lamina(días): la bandeja trae las cinco piezas del plan');
 ok(lc.bandeja.length === 0, 'lamina(campo): la bandeja no repite a quien ya está en el campo');
-ok(ld.cuenta.problemas === 1 && ld.cuenta.tuyos === 2 && lc.cuenta.llenos === 3, 'lamina: la cuenta');
+ok(ld.cuenta.problemas === 1 && ld.cuenta.tuyos === 2 && lc.cuenta.llenos === 2, 'lamina: la cuenta');
 ok(L.lamina(campo, 'NO') === null, 'lamina: una obra que no existe da null');
 
 // ---- 8 · aplica: poner, mover y quitar, sin mutar ----

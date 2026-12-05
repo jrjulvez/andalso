@@ -76,7 +76,7 @@ const escribe = (nombre, j) => { fs.writeFileSync(new URL('../../app/datos/' + n
       { id: 'L2', pregunta: '¿En qué puesto jugaría Nico Paz en el Madrid?', desde: 'H1', estado: 'abierto', resultado: null }
     ],
     piezas: [
-      { id: 'Z1', nombre: 'Nico Paz', corto: 'Nico Paz', tipo: 'persona publica', hechos: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'], lugar: null, ahora: { en: 'Como', desde: '', hecho: 'H1' }, horario: null, origen: 'motor' },
+      { id: 'Z1', nombre: 'Nico Paz', corto: 'Nico Paz', tipo: 'persona publica', hechos: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'], lugar: null, ahora: { en: 'Como', desde: '', hecho: 'H1', dice: 'el Madrid conserva una opción de recompra' }, horario: null, origen: 'motor' },
       { id: 'Z2', nombre: 'Real Madrid', corto: 'Real Madrid', tipo: 'equipo', hechos: ['H1', 'H2', 'H5'], lugar: null, ahora: null, horario: null, origen: 'motor' },
       { id: 'Z3', nombre: 'Como', corto: 'Como', tipo: 'equipo', hechos: ['H1', 'H3'], lugar: null, ahora: null, horario: null, origen: 'motor' }
     ],
@@ -87,7 +87,7 @@ const escribe = (nombre, j) => { fs.writeFileSync(new URL('../../app/datos/' + n
       // 4-2-3-1. x de 0 (banda izquierda) a 100; y de 0 (portería rival, arriba) a 100 (la propia)
       sitios: [
         { id: 'S1', puesto: 'POR', pieza: '', hecho: '', texto: '', x: 50, y: 91, tuyo: false },
-        { id: 'S2', puesto: 'LD', pieza: '', hecho: '', texto: 'Carvajal', x: 85, y: 71, tuyo: false },
+        { id: 'S2', puesto: 'LD', pieza: '', hecho: '', texto: '', x: 85, y: 71, tuyo: false }, // vacío: de ningún otro jugador hay un hecho con fuente (revisión de la fase 3, arreglo 5)
         { id: 'S3', puesto: 'DFC', pieza: '', hecho: '', texto: '', x: 62, y: 77, tuyo: false },
         { id: 'S4', puesto: 'DFC', pieza: '', hecho: '', texto: '', x: 38, y: 77, tuyo: false },
         { id: 'S5', puesto: 'LI', pieza: '', hecho: '', texto: '', x: 15, y: 71, tuyo: false },
@@ -103,7 +103,7 @@ const escribe = (nombre, j) => { fs.writeFileSync(new URL('../../app/datos/' + n
   };
   escribe('ejemplo-campo.json', envuelve(
     'DATOS DE DESARROLLO, núcleo 2. El recorrido del fichaje de 05-PRODUCTO § 2.3, con sus fuentes (comprobadas por el equipo a 05-12-2026); el estado de cada hecho lo da el motor por sus fuentes. '
-    + 'El once lo pone la persona: Nico Paz de mediapunta (el motor avisa de que hoy juega en el Como); «Carvajal», escrito a mano, sin ningún hecho en el proyecto, queda «sin comprobar»; «Un nueve que fichar» es suyo, en verde. '
+    + 'El once lo pone la persona: Nico Paz de mediapunta (el motor avisa de que hoy juega en el Como y de que el Madrid conserva una opción de recompra); «Un nueve que fichar» es suyo, en verde. El resto de puestos, vacíos: de ningún otro jugador hay un hecho con fuente en 05-PRODUCTO, y no se pone un nombre del que no se sabe nada (revisión de la fase 3, arreglo 5). '
     + 'Ningún dato de otros jugadores: lo que no está en 05-PRODUCTO no se pone. Generado con herramientas/laminas/ejemplos.mjs.', tema));
 }
 

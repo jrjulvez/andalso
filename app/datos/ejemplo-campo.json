@@ -1,5 +1,5 @@
 {
- "nota": "DATOS DE DESARROLLO, núcleo 2. El recorrido del fichaje de 05-PRODUCTO § 2.3, con sus fuentes (comprobadas por el equipo a 05-12-2026); el estado de cada hecho lo da el motor por sus fuentes. El once lo pone la persona: Nico Paz de mediapunta (el motor avisa de que hoy juega en el Como); «Carvajal», escrito a mano, sin ningún hecho en el proyecto, queda «sin comprobar»; «Un nueve que fichar» es suyo, en verde. Ningún dato de otros jugadores: lo que no está en 05-PRODUCTO no se pone. Generado con herramientas/laminas/ejemplos.mjs.",
+ "nota": "DATOS DE DESARROLLO, núcleo 2. El recorrido del fichaje de 05-PRODUCTO § 2.3, con sus fuentes (comprobadas por el equipo a 05-12-2026); el estado de cada hecho lo da el motor por sus fuentes. El once lo pone la persona: Nico Paz de mediapunta (el motor avisa de que hoy juega en el Como y de que el Madrid conserva una opción de recompra); «Un nueve que fichar» es suyo, en verde. El resto de puestos, vacíos: de ningún otro jugador hay un hecho con fuente en 05-PRODUCTO, y no se pone un nombre del que no se sabe nada (revisión de la fase 3, arreglo 5). Ningún dato de otros jugadores: lo que no está en 05-PRODUCTO no se pone. Generado con herramientas/laminas/ejemplos.mjs.",
  "tema": {
   "id": "ejemplo-campo",
   "nucleo": 2,
@@ -460,7 +460,8 @@
     "ahora": {
      "en": "Como",
      "desde": "",
-     "hecho": "H1"
+     "hecho": "H1",
+     "dice": "el Madrid conserva una opción de recompra"
     },
     "horario": null,
     "origen": "motor"
@@ -533,7 +534,7 @@
       "puesto": "LD",
       "pieza": "",
       "hecho": "",
-      "texto": "Carvajal",
+      "texto": "",
       "x": 85,
       "y": 71,
       "tuyo": false

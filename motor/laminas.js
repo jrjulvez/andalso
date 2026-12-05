@@ -10,6 +10,7 @@
 //      Una pieza sin ningún hecho, o un texto que habla del mundo sin pieza ni hecho, es «sin comprobar» (aviso, en gris).
 //   2. si un hecho del sitio `cambia` y su `comprobado` tiene más de 30 días o está vacío: aviso «sin comprobar».
 //   3. en el campo, si el fondo tiene `equipo` y la pieza tiene `ahora.en` distinto: aviso, con el hecho que lo dice (lo de Carvajal).
+//      Si la pieza trae `ahora.dice` («el Madrid conserva una opción de recompra»), el aviso usa esas palabras.
 //      Aviso y no problema: un once soñado puede llevar a quien todavía no está (Nico Paz).
 //   4. en los días, un sitio fuera de `horario.desde`–`horario.hasta` o en un día de `horario.no` es un problema
 //      («El 25 no hay pases»); dos sitios que se pisan en hora el mismo día, un aviso. Además, avisos: fuera de las
@@ -100,7 +101,7 @@
       // regla 1: el hecho del sitio existe y está vivo
       if (s.hecho) {
         const h = H.get(s.hecho);
-        if (!h) mal(s, 'hecho', `El hecho ${s.hecho} no está en el proyecto.`, [s.hecho]);
+        if (!h) mal(s, 'hecho', 'El hecho de esta pieza ya no está en el proyecto.', [s.hecho]);
         else if (h.estado === 'superado') { const n = nuevoDe(proyecto, h.id); mal(s, 'superado', `«${corto(h)}» está superado${n && H.get(n) ? `: ahora vale «${corto(H.get(n))}»` : ''}.`, n ? [h.id, n] : [h.id]); }
         else apoyos.push(h);
       }
@@ -108,22 +109,22 @@
       let p = null;
       if (s.pieza) {
         p = Z.get(s.pieza);
-        if (!p) mal(s, 'pieza', `La pieza ${s.pieza} no está en el proyecto.`, []);
+        if (!p) mal(s, 'pieza', 'Esta pieza ya no está en el proyecto.', []);
         else {
           const ids = lista(p.hechos).concat(p.ahora && p.ahora.hecho ? [p.ahora.hecho] : [], p.horario ? [].concat(p.horario.hecho || []) : []);
           const unicos = [...new Set(ids)];
-          if (!unicos.length) ojo(s, 'sin comprobar', `Nada en el proyecto respalda «${nom}» todavía: sin comprobar.`, []);
+          if (!unicos.length) ojo(s, 'sin comprobar', `De «${nom}» no tienes ningún hecho: compruébalo.`, []);
           else {
             const vivos = unicos.map(id => H.get(id)).filter(h => h && h.estado !== 'superado');
             const faltan = unicos.filter(id => !H.get(id));
-            if (faltan.length) mal(s, 'hecho', `«${nom}» cita ${faltan.length > 1 ? 'hechos que no están' : 'un hecho que no está'} en el proyecto (${faltan.join(', ')}).`, faltan);
+            if (faltan.length) mal(s, 'hecho', `«${nom}» se apoya en ${faltan.length > 1 ? `${faltan.length} hechos que ya no están` : 'un hecho que ya no está'} en el proyecto.`, faltan);
             if (!vivos.length && !faltan.length) mal(s, 'superado', `Todo lo que se sabía de «${nom}» está superado.`, unicos);
             apoyos.push(...vivos);
           }
         }
       }
       // un texto que habla del mundo, sin pieza ni hecho: nada lo respalda
-      if (!s.pieza && !s.hecho) ojo(s, 'sin comprobar', `«${nom}» no está en tus hechos: sin comprobar.`, []);
+      if (!s.pieza && !s.hecho) ojo(s, 'sin comprobar', `De «${nom}» no tienes ningún hecho: compruébalo.`, []);
 
       // regla 2: lo que cambia caduca a los 30 días sin mirarlo
       const vistos = new Set();
@@ -131,8 +132,8 @@
         if (vistos.has(h.id) || !h.cambia) continue;
         vistos.add(h.id);
         const c = diaUTC(h.comprobado);
-        if (!isFinite(c)) ojo(s, 'sin comprobar', `«${corto(h)}» es de lo que cambia y no consta cuándo se miró: sin comprobar.`, [h.id]);
-        else if (hoy - c > caduca) ojo(s, 'sin comprobar', `«${corto(h)}» es de lo que cambia y se miró hace ${Math.round((hoy - c) / DIA)} días: sin comprobar.`, [h.id]);
+        if (!isFinite(c)) ojo(s, 'sin comprobar', `«${corto(h)}» cambia con el tiempo y no consta cuándo se miró: compruébalo.`, [h.id]);
+        else if (hoy - c > caduca) ojo(s, 'sin comprobar', `«${corto(h)}» cambia con el tiempo y se miró hace ${Math.round((hoy - c) / DIA)} días: compruébalo.`, [h.id]);
       }
 
       // regla 3: en el campo, la pieza juega hoy en otro equipo
@@ -140,12 +141,14 @@
         const h = p.ahora.hecho && H.get(p.ahora.hecho);
         const desde = p.ahora.desde ? ` desde el ${fDiaLargo(p.ahora.desde)}` : '';
         const cuando = h && /^\d{4}-\d{2}-\d{2}/.test(h.fecha || '') ? `, ${fDiaLargo(h.fecha)}` : '';
-        ojo(s, 'equipo', `${nom} juega hoy en ${conArticulo(p.ahora.en)}${desde}, no en ${conArticulo(fondo.equipo)}. ${h ? `Lo dice «${corto(h)}» (${h.estado || 'sin estado'}${cuando}).` : 'Ningún hecho del proyecto lo dice: compruébalo.'}`, h ? [h.id] : []);
+        // con `ahora.dice` («el Madrid conserva una opción de recompra»), el aviso lo dice con las palabras del hecho
+        const dice = p.ahora.dice && h ? `; ${p.ahora.dice} (${h.estado || 'sin estado'}${cuando})` : `, no en ${conArticulo(fondo.equipo)}${h ? ` (lo dice «${corto(h)}», ${h.estado || 'sin estado'}${cuando})` : ''}`;
+        ojo(s, 'equipo', `${nom} juega hoy en ${conArticulo(p.ahora.en)}${desde}${dice}.${h ? '' : ' Ningún hecho del proyecto lo dice: compruébalo.'}`, h ? [h.id] : []);
       }
 
       // lo que está en disputa se pinta, pero con su aviso: hay fuentes que dicen otra cosa
       const disputa = apoyos.filter(h => h.estado === 'en disputa');
-      if (disputa.length) ojo(s, 'en disputa', `«${corto(disputa[0])}» está en disputa: las fuentes no cuadran.`, disputa.map(h => h.id));
+      if (disputa.length) ojo(s, 'en disputa', `Lo de «${corto(disputa[0])}» está en disputa: las fuentes no coinciden.`, disputa.map(h => h.id));
 
       // regla 4: en los días, el horario de la pieza
       if (forma === 'dias' && s.dia) {
