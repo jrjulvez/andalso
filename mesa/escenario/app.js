@@ -771,7 +771,8 @@ function ponDemo(k) { const t = tema(); if (t.capas.some(c => c.id === DEMO[k].i
 // ---------- temas ----------
 function pintaMenu() {
   const m = $('#menu');
-  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(t.titulo || 'Tu tema')} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(NOMBRE_ESC[t.escenario] || '')}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(tema().titulo || 'este tema')}»</button>` : '') + `<button class="borra" id="mvieja">Tu mesa de antes</button>`;
+  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(t.titulo || 'Tu tema')} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(NOMBRE_ESC[t.escenario] || '')}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(tema().titulo || 'este tema')}»</button>` : '') + `<button class="borra" id="mperfil">Tu perfil: ${esc(perfil().donde)}${perfil().estudia ? ' · ' + esc(perfil().estudia) : ''}</button><button class="borra" id="mvieja">Tu mesa de antes</button>`;
+  $('#mperfil').onclick = () => { m.classList.remove('on'); fichaPerfil(); };
   m.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { m.classList.remove('on'); abre(b.dataset.abre); });
   $('#mnuevo').onclick = $('#mmundo').onclick = () => { m.classList.remove('on'); muestraInicio(true); };
   $('#mvieja').onclick = () => { location.href = '../?vieja=1'; };
@@ -788,11 +789,11 @@ function abre(id) {
   est.actual = id; ls.set('aa_escenarios', JSON.stringify(est)); $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); cierraFicha(); momento = null; modo = null; primero = null;
   const t = tema(); ponVista(t); pintaCab(); pinta(); setTimeout(() => vista.vuela(todos(t)), 150);
 }
-const CHIPS = [{ q: '¿De dónde viene el café?', demo: true }, { q: 'Navidad con niños en Madrid: qué hacer este mes' }, { q: '¿Cómo podría formar el Real Madrid la temporada que viene?' }, { q: 'La insoportable levedad del ser y Perfect Days' }, { q: 'La caída de Constantinopla' }, { q: 'Un fin de semana en Oporto' }];
+const CHIPS = [{ q: 'Constantinopla cayó el 29 de mayo de 1453', ej: 'ej-constantinopla' }, { q: '¿Por qué se perdió la Biblioteca de Alejandría?', ej: 'ej-alejandria' }, { q: '¿Tenemos libre albedrío?' }, { q: '¿Por qué importa Taiwán?' }, { q: '¿Nos quitará el trabajo la inteligencia artificial?' }, { q: 'Un fin de semana en Oporto' }];
 function muestraInicio(volver) {
   $('#inicio').classList.add('on'); document.body.classList.add('en-inicio'); ponAmbiente(adivina($('#qini').value)); $('#aviso').classList.remove('on'); modo = null; primero = null; cierraFicha(); $('#vuelve').hidden = !(volver && tema());
-  $('#chips').innerHTML = CHIPS.map((c, i) => `<button data-chip="${i}"><i>${c.demo ? 'prueba' : 'pregunta'}</i>${esc(c.q)}</button>`).join('');
-  $('#chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const c = CHIPS[+b.dataset.chip]; if (c.demo) return abreDemo(); empieza(c.q); });
+  $('#chips').innerHTML = CHIPS.map((c, i) => `<button data-chip="${i}"><i>${c.ej ? 'ejemplo' : 'trae'}</i>${esc(c.q)}</button>`).join('');
+  $('#chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const c = CHIPS[+b.dataset.chip]; if (c.ej) { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); return ejemplo(c.ej); } empieza(c.q); });
   pintaMundo(); pintaBolsillo();
   if (innerWidth > 760) setTimeout(() => $('#qini').focus({ preventScroll: true }), 100);
 }
@@ -865,8 +866,9 @@ function comparten(a, b) {
 function pintaMundo() {
   const z = $('#mundo'), ts = est.temas.filter(t => !t.ejemplo && (t.capas.length || t.mios.length));
   $('#inicio').classList.toggle('con-mundo', ts.length > 0); z.classList.toggle('on', ts.length > 0);
-  $('#inicio h1').textContent = ts.length ? 'Tu mundo' : 'Pregunta. El mapa hace el resto.';
-  $('#inicio p').textContent = ts.length ? 'Tus temas, unidos por lo que comparten. Abre uno o empieza otro.' : 'Un tema, un plan o una duda. Cada pregunta enciende una capa: lugares, equipos, ideas, épocas. Lo tuyo lo pones tú.';
+  $('#inicio h1').textContent = ts.length ? 'Tu mundo' : 'Trae algo que te interese.';
+  $('#inicio p').textContent = ts.length ? 'Tus temas, unidos por lo que comparten. Abre uno o empieza otro.' : 'Un hecho, una pregunta, un enlace o un tema. Crece delante de ti y lo compones tú.';
+  pintaEspera(ts);
   z.innerHTML = ''; if (!ts.length) return;
   const W = z.clientWidth || 900, H = z.clientHeight || 400, ns = ts.map(t => ({ t, id: t.id, r: 10 + Math.min(14, (t.capas.length + t.mios.length) * 2.5) })), ls_ = [];
   for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) { const c = comparten(ns[i].t, ns[j].t); if (c) ls_.push({ source: ns[i].id, target: ns[j].id, c }); }
@@ -1072,6 +1074,38 @@ async function articula(t, q, etiqueta) {
     if (!t.capas.length && !t.mios.length) { est.temas = est.temas.filter(x => x.id !== t.id); est.actual = null; ls.set('aa_escenarios', JSON.stringify(est)); muestraInicio(); } else pinta();
   }
   ocupado = false; estado(null);
+}
+function fichaPerfil() {
+  const f = $('#ficha'), p = perfil(); f.style.setProperty('--c', 'var(--luz)');
+  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu perfil</span><h2>Para que los hilos sean tuyos</h2><p>Con esto, and also te propone por dónde seguir pensando en ti: dónde vives y qué estudias. Se queda en este dispositivo.</p><input id="pdonde" maxlength="60" placeholder="Dónde vives (España, Sevilla…)" value="${esc(p.donde)}"><input id="pestudia" maxlength="80" placeholder="Qué estudias o qué te interesa (Historia en 2.º de Bachillerato…)" value="${esc(p.estudia)}"><div class="acc"><button class="si" id="pok">Guardar</button></div>`;
+  f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
+  $('#pok').onclick = () => { ls.set('aa_perfil', JSON.stringify({ donde: $('#pdonde').value.trim() || 'España', estudia: $('#pestudia').value.trim() })); cierraFicha(); aviso('Hecho: tus próximos hilos lo tendrán en cuenta.'); };
+}
+// lo que te espera al volver: los hilos que no has abierto y las fechas que se acercan en lo que ya tienes
+function pintaEspera(ts) {
+  let z = $('#espera'); if (!z) { z = document.createElement('div'); z.id = 'espera'; z.className = 'espera'; $('#mundo').before(z); }
+  const hoy = new Date().toISOString().slice(0, 10), filas = [];
+  ts.forEach(t => {
+    const ult = t.capas[t.capas.length - 1], hechas = new Set(t.capas.map(c => c.q)), hilos = ((ult && ult.puertas) || []).filter(p => !hechas.has(p.q));
+    const prox = todos(t).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.fecha || '') && e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+    if (prox) { const d = Math.round((new Date(prox.fecha) - new Date(hoy)) / 864e5); filas.push({ t, txt: `${prox.n}: ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'en ' + d + ' días'}`, k: 'se acerca' }); }
+    if (hilos.length) filas.push({ t, txt: hilos[0].q, k: hilos.length + (hilos.length === 1 ? ' hilo por tirar' : ' hilos por tirar'), q: hilos[0].q });
+  });
+  z.innerHTML = filas.length ? '<span class="k">Te espera</span>' + filas.slice(0, 4).map((f, i) => `<button data-esp="${i}"><b>${esc(f.t.titulo || 'Tu tema')}</b><i>${esc(f.k)}</i>${esc(f.txt)}</button>`).join('') : '';
+  z.querySelectorAll('[data-esp]').forEach(b => b.onclick = () => { const f = filas[+b.dataset.esp]; abre(f.t.id); if (f.q) setTimeout(() => pregunta(f.q), 400); });
+}
+// traer algo con un gesto: pegarlo en cualquier sitio de la página o soltarlo encima
+document.addEventListener('paste', ev => {
+  if (ev.target.closest && ev.target.closest('input,textarea,[contenteditable]')) return;
+  const txt = (ev.clipboardData && ev.clipboardData.getData('text')) || ''; if (!txt.trim()) return;
+  ev.preventDefault(); trae(txt);
+});
+document.addEventListener('dragover', ev => { if (ev.dataTransfer && [...ev.dataTransfer.types].some(x => /text/.test(x))) ev.preventDefault(); });
+document.addEventListener('drop', ev => { const txt = ev.dataTransfer && (ev.dataTransfer.getData('text/uri-list') || ev.dataTransfer.getData('text/plain')); if (!txt || !txt.trim()) return; ev.preventDefault(); trae(txt); });
+function trae(txt) { // lo que traes empieza un tema nuevo (en Tu mundo o en un ejemplo) o crece en el que tienes abierto
+  txt = txt.trim().slice(0, 4000); const t = tema();
+  if ($('#inicio').classList.contains('on') || !t || t.demo) { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); return empieza(txt); }
+  $('#q').value = txt; $('#q').focus(); aviso('¿Lo añades a este tema? Pulsa «Preguntar». Para empezar otro, abre Tu mundo.');
 }
 // quién eres (para que las opciones sean tuyas): dónde vives, qué estudias, tus otros temas y lo que ya has preguntado
 const perfil = () => { try { return Object.assign({ donde: 'España', estudia: '' }, JSON.parse(ls.get('aa_perfil') || '{}')); } catch (e) { return { donde: 'España', estudia: '' }; } };
