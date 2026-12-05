@@ -639,7 +639,7 @@ VISTAS.tiempo = {
     const s0 = Math.max(0.02, (W - T_MARGEN - T_DER - T_HUECO * (segs.length - 1)) / dias);
     // importancia: qué tarjeta se queda cuando no caben todas
     const grado = {}; V.relaciones().forEach(r => { grado[r.de] = (grado[r.de] || 0) + 1; grado[r.a] = (grado[r.a] || 0) + 1; });
-    const PESO = { confirmado: 3, 'una fuente': 2, 'en disputa': 2, 'fuentes menores': 1 };
+    const PESO = { confirmado: 3, 'sin confirmar': 2, 'una fuente': 2, 'en disputa': 2, 'fuentes menores': 1 }; // «una fuente», sinónimo antiguo de «sin confirmar»
     items.forEach(it => { const h = V.H[it.id]; it.im = (h.cifra ? 3 : 0) + (PESO[h.estado] || 0) + (grado[it.id] || 0) * 1.5 + (it.futuro ? 1 : 0) - (it.superado ? 2 : 0); });
     const porIm = items.slice().sort((a, b) => b.im - a.im || a.t - b.t);
     V.est = { items, segs, huecos, s0, hoyT, hoySeg, porIm, W };

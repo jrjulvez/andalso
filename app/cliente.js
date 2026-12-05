@@ -334,7 +334,7 @@ async function incorpora(proyecto, sep, o) {
   const sepM = Object.assign({}, sep, { grano: lista(sep.grano).map(g => Object.assign({}, g, { fuentes: lista(g.fuentes) })) });
   const mem = M().memoria;
   if (mem && typeof mem.incorpora === 'function') Object.assign(informe, await mem.incorpora(p, sepM, { llama: o && o.llama }));
-  else lista(sepM.grano).forEach(g => { const h = { id: 'H' + (++p.n), enunciado: g.enunciado, fuentes: g.fuentes, vistas: [{ entrada: eid, afirmaciones: g.de || [], corrige: !!g.corrige }], desmiente: g.corrige ? 1 : 0, also: !!g.also, creado: ahoraISO(), actualizado: ahoraISO(), estado: g.estado || 'una fuente', relaciones: [] }; p.hechos.push(h); informe.nuevos.push({ hecho: h.id, enunciado: h.enunciado }); });
+  else lista(sepM.grano).forEach(g => { const h = { id: 'H' + (++p.n), enunciado: g.enunciado, fuentes: g.fuentes, vistas: [{ entrada: eid, afirmaciones: g.de || [], corrige: !!g.corrige }], desmiente: g.corrige ? 1 : 0, also: !!g.also, creado: ahoraISO(), actualizado: ahoraISO(), estado: g.estado || 'sin confirmar', relaciones: [] }; p.hechos.push(h); informe.nuevos.push({ hecho: h.id, enunciado: h.enunciado }); });
   // la entrada completa, con sus afirmaciones (la memoria solo guarda un resumen)
   const entrada = Object.assign(e, { puerta: sep.puerta || o && o.puerta || 'separar', original: sep.original || '', de_que_va: sep.de_que_va || '', estado: sep.estado || null, afirmaciones: copia(lista(sep.afirmaciones)), premisa: sep.premisa || null, huella: huella(sep.original || eid), coste: sep.coste || null });
   p.entradas = p.entradas.filter(x => x.id !== eid).concat(entrada);
@@ -498,7 +498,7 @@ function opciones(p, o) {
   return sel;
 }
 /* el hecho que manda: el que más veces te ha llegado; a igualdad, el más firme con cifra */
-const FIRME = { confirmado: 0, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };
+const FIRME = { confirmado: 0, 'sin confirmar': 1, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };   // «una fuente», nombre antiguo de «sin confirmar»
 function principal(p) {
   const vivos = lista(p && p.hechos).filter(h => h.estado !== 'superado');
   return vivos.slice().sort((a, b) => lista(b.vistas).length - lista(a.vistas).length || (b.cifra ? 1 : 0) - (a.cifra ? 1 : 0) || (FIRME[a.estado] || 0) - (FIRME[b.estado] || 0))[0] || null;

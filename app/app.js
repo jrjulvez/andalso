@@ -59,7 +59,7 @@ const CL = { 'es así': 'si', 'a medias': 'medias', 'no es así': 'no', 'sin fue
 const VEREDICTOS = ['es así', 'a medias', 'no es así', 'sin fuente', 'dicho'];
 const muestra = v => `<span class="mu mu-${CL[v] || 'sin'}" aria-hidden="true"></span>`;
 const etVer = v => `<span class="v">${muestra(v)}${esc(v)}</span>`;
-const FIRME = { confirmado: 0, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };
+const FIRME = { confirmado: 0, 'sin confirmar': 1, 'una fuente': 1, 'fuentes menores': 2, 'en disputa': 3, superado: 4 };   // «una fuente», nombre antiguo de «sin confirmar»
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
 
 /* ---------- la cifra: el número y su unidad, con espacio duro ---------- */
@@ -89,7 +89,7 @@ const cuentaTxt = fs => { const o = cuentaF(fs), p = []; if (o.oficial) p.push(`
 // la cifra de un hecho confirmado se ha visto en su fuente (verificada: true) o está por comprobar (contrato § 2.2), como dice la nota
 const cifraVista = h => !h.cifra || h.estado !== 'confirmado' ? '' : h.verificada === true ? '<span class="vista">cifra vista en su fuente</span>' : '<span class="vista por">cifra por comprobar</span>';
 // el estado y el recuento no usan la misma palabra (revisión de la fase 3, § 3): «una fuente» es un estado, «2 fuentes» un recuento
-const estTxt = h => { const e = h && h.estado; if (e === 'una fuente' || (e === 'fuentes menores' && lista(h.fuentes).length < 2)) return 'sin confirmar'; return e || 'sin estado'; };
+const estTxt = h => { const e = h && h.estado; if (e === 'una fuente' || e === 'sin confirmar' || (e === 'fuentes menores' && lista(h.fuentes).length < 2)) return 'sin confirmar'; return e || 'sin estado'; };
 const estadoHTML = (h, txt) => `<span class="est-linea"><span class="est est-${slug(h.estado)}">${esc(estTxt(h))}</span>${palotes(h.fuentes)}${txt !== false ? `<span>${esc(cuentaTxt(h.fuentes))}</span>${cifraVista(h)}` : ''}</span>`;
 // el emoji del original, en gris (04 § 6.2)
 const grisEmoji = html => String(html).replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emoji" aria-hidden="true">$1</span>');
@@ -750,7 +750,7 @@ const origenTxt = (p, x) => { const e = lista(p.entradas).find(z => z.id === (x.
 const NUM = ['ningún', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
 const enLetra = (n, fem) => n === 1 ? (fem ? 'una' : 'un') : n < NUM.length ? NUM[n] : String(n);
 const TIPO_ART = { articulo: 'un enlace', titular: 'un titular', mensaje: 'un mensaje', captura: 'una captura', cita: 'una cita', comentario: 'un comentario', fichaje: 'un fichaje', pregunta: 'una pregunta', idea: 'una idea', obra: 'una obra', tema: 'un tema', duda: 'una duda', partido: 'un partido', plan: 'un plan' };
-const sinFirma = v => !v.quien || /an[oó]nim|sin firma|desconocid/i.test(v.quien);
+const sinFirma = v => !String(v.quien || '').trim() || /an[oó]nim|sin firma|desconocid/i.test(v.quien);   // el motor ya manda el anónimo con quien vacío
 function entradilla(p) {
   const hs = lista(p.hechos), es = lista(p.entradas).slice().sort((a, b) => Date.parse(a.cuando || 0) - Date.parse(b.cuando || 0));
   const fr = [];
