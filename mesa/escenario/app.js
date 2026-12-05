@@ -447,8 +447,8 @@ $('#museo').addEventListener('wheel', ev => { // la rueda recorre el pasillo; de
 // =====================================================================
 const COLOR_MARCA = { 'comprobado': '#8FD1A0', 'no es así': '#F07A5A', 'a medias': '#F2B544', 'sin confirmar': '#E8D3A0', 'opinión': '#B79CF2', 'previsto': '#6FC3E8' };
 const ROTULO = {
-  explica: 'De dónde viene', provoca: 'Consecuencias', voces: 'Quién dice qué', falta: 'Lo que no se sabe', viene: 'Y después',
-  sostienen: 'Lo que la sostiene', posturas: 'Las posturas', depende: 'De qué depende', cuando: 'Cuándo se sabrá'
+  explica: 'De dónde viene', provoca: 'Lo que provoca', voces: 'Quién dice qué', falta: 'Lo que no se sabe', viene: 'Lo que viene',
+  sostienen: 'Lo que la sostiene', posturas: 'Las posturas', depende: 'De qué depende', abierto: 'Lo que sigue abierto'
 };
 const fechaCorta = f => { f = String(f || ''); if (/^\d{4}-\d{2}-\d{2}$/.test(f)) { const d = new Date(f + 'T12:00:00'); return `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}`; } if (/^\d{4}-\d{2}$/.test(f)) return `${MESES[+f.slice(5) - 1]} ${f.slice(0, 4)}`; return f; };
 const textoMarca = e => { const m = e.marca || ''; if (!m) return ''; if (m === 'no es así') return 'No es así' + (e.es ? ' · es ' + e.es : ''); if (m === 'a medias') return 'A medias' + (e.es ? ' · ' + e.es : ''); if (m === 'previsto') return 'Previsto' + (e.fecha ? ' · ' + fechaCorta(e.fecha) : ''); return m[0].toUpperCase() + m.slice(1); };
@@ -456,7 +456,9 @@ const VArticula = (() => {
   let caja, plano, svg, zoom, k0 = null, sello = null;
   const ancho = () => innerWidth > 760;
   const ladosDe = t => (E.LADOS[t.escenario] || E.LADOS.hecho).map(l => l[0]);
-  const rotulo = (t, lado, P) => lado === 'cuando' && !P.some(e => e.lado === 'cuando' && /^\d{4}-\d{2}/.test(e.fecha || '') && e.fecha >= new Date().toISOString().slice(0, 7)) ? 'Qué lo aclararía' : ROTULO[lado] || lado;
+  // un hecho pasado se cuenta en pasado: «Lo que provocó», «Lo que vino después»
+  const pasado = t => { const c = centroDe(t), f = String((c && c.fecha) || ''); return /^\d{3,4}/.test(f) ? f.slice(0, 10) < new Date().toISOString().slice(0, 10) : !!(c && /^\d{3,4}$/.test(String(c.a || '').trim())); };
+  const rotulo = (t, lado) => lado === 'provoca' && pasado(t) ? 'Lo que provocó' : lado === 'viene' ? (pasado(t) ? 'Lo que vino después' : 'Lo que viene') : ROTULO[lado] || lado;
   // el centro: el de la primera capa que lo tenga; si aún no hay capa, la semilla (lo que has traído)
   const centroDe = t => { for (const c of t.capas) { const e = c.elementos.find(x => x.lado === 'centro'); if (e) return Object.assign({}, e, t.ajustes[e.id] || {}, { capa: c.id }); } return null; };
   function tarjeta(t, e, cls, nace, d) {
@@ -488,7 +490,7 @@ const VArticula = (() => {
       pos.set(centro.dataset.id, [-cw / 2, -ch / 2]);
       const W = 236, G = 12, colX = cw / 2 + 150 + W / 2;
       // hecho: izquierda «de dónde viene»; arriba «quién dice qué»; derecha «consecuencias» e «y después»; abajo «lo que no se sabe»
-      const sitio = t.escenario === 'pregunta' ? { sostienen: 'izq', posturas: 'arr', depende: 'der', cuando: 'aba' } : { explica: 'izq', voces: 'arr', provoca: 'der', viene: 'der', falta: 'aba' };
+      const sitio = t.escenario === 'pregunta' ? { sostienen: 'izq', posturas: 'arr', depende: 'der', abierto: 'aba' } : { explica: 'izq', voces: 'arr', provoca: 'der', viene: 'der', falta: 'aba' };
       const grupos = { izq: [], der: [], arr: [], aba: [] };
       lados.forEach(l => grupos[sitio[l]].push(l));
       ['izq', 'der'].forEach(g => {
@@ -552,7 +554,7 @@ const VArticula = (() => {
       const { pos, rot } = coloca(t, nodos, cEl, P);
       const pon = (el, p) => { el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; };
       pon(cEl, pos.get(cEl.dataset.id));
-      rot.forEach(r => { const d = document.createElement('div'); d.className = 'rot' + (P.some(e => e.lado === r.l) ? '' : ' vacio') + (!t.capas.length || nace ? ' nace' : ''); d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.setProperty('--d', '.2s'); d.textContent = rotulo(t, r.l, P); plano.appendChild(d); });
+      rot.forEach(r => { const d = document.createElement('div'); d.className = 'rot' + (P.some(e => e.lado === r.l) ? '' : ' vacio') + (!t.capas.length || nace ? ' nace' : ''); d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.setProperty('--d', '.2s'); d.textContent = rotulo(t, r.l); plano.appendChild(d); });
       nodos.forEach(n => pon(n.el, pos.get(n.e.id)));
       // los hilos: del centro a cada pieza; los tuyos, entre las dos que has unido
       const C = caja_(cEl, pos.get(cEl.dataset.id)), movil = !ancho();

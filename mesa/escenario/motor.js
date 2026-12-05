@@ -6,7 +6,7 @@
   // los dos casos base (corrección del fundador, 05-12): un HECHO y una PREGUNTA se articulan alrededor de su centro
   const LADOS = {
     hecho: [['explica', 'De dónde viene'], ['provoca', 'Qué provoca'], ['voces', 'Quién dice qué'], ['falta', 'Lo que falta'], ['viene', 'Lo que viene']],
-    pregunta: [['sostienen', 'Lo que la sostiene'], ['posturas', 'Las posturas'], ['depende', 'De qué depende'], ['cuando', 'Cuándo se sabrá']]
+    pregunta: [['sostienen', 'Lo que la sostiene'], ['posturas', 'Las posturas'], ['depende', 'De qué depende'], ['abierto', 'Lo que sigue abierto']]
   };
   const MARCAS = ['comprobado', 'sin confirmar', 'no es así', 'a medias', 'opinión', 'previsto'];
   const MODELO = 'claude-haiku-5-5'; // las capas van con Haiku (encargo 16: Sonnet era 17,48 de los 19 USD de diciembre)
@@ -28,22 +28,22 @@
 - "constelacion": ideas, obras, autores, conceptos, películas o causas (filosofía, cine, literatura, ciencia, por qué pasa algo). Elementos con "tipo" (idea, obra, autor, concepto, escena, hecho) y "y" (año) si lo tienen. Lo importante son los enlaces.
 - "museo": la historia de una época, una ciudad, un imperio, un objeto o una figura pública contada en salas. Elementos "tipo":"sala" (con "y" = año de inicio y "a" = «1453–1461») y "tipo":"pieza" (con "sala" = id de su sala, "y" si tiene año). 3-5 salas con 2-4 piezas cada una.`;
   const ARTICULA = {
-    hecho: `ESCENARIO "hecho": la persona ha traído algo que afirma un hecho (un mensaje, un titular, un enlace, una cita). Se ARTICULA alrededor de su centro:
+    hecho: `ESCENARIO "hecho": la persona ha traído algo que afirma un hecho (de historia, de cultura, de ciencia o de actualidad; puede ser un mensaje, un titular, un enlace o una cita) porque le interesa y quiere entenderlo. Se ARTICULA alrededor de su centro:
 - UN elemento con "lado":"centro": el hecho principal tal como llega, en limpio ("n", máx. 12 palabras), y su comprobación: "marca" (comprobado | no es así | a medias | sin confirmar), "es" (si no es así o a medias: el dato bueno, corto, p. ej. «3,314 % en noviembre»), "quien" (quién lo publica o lo dice de verdad), "fuente" (url real), "fecha" (AAAA-MM-DD del dato o de su publicación), "d" (2-3 frases: qué es exactamente y qué no).
 - Alrededor, 2 o 3 elementos por lado ("lado"):
   · "explica": de dónde viene (causas, antecedentes, cómo se calcula);
-  · "provoca": qué pasa ahora y a quién le toca (con cifras concretas si las hay);
+  · "provoca": lo que provocó o provoca y a quién le tocó o le toca (con cifras concretas si las hay);
   · "voces": quién dice qué (instituciones, partes, expertos con nombre; también lo que dice el propio mensaje, con su comprobación). Con neutralidad: si hay partes enfrentadas, todas. "quien" obligatorio y "marca":"opinión" si es una valoración;
-  · "falta": lo que falta por saber (preguntas abiertas, "n" en forma de pregunta corta, "marca":"sin confirmar");
-  · "viene": lo que viene, con "fecha" (AAAA-MM-DD) y "marca":"previsto" (solo fechas que confirmes).
+  · "falta": lo que no se sabe (lo que discuten los historiadores o los expertos, lo que falta por saber; "n" en forma de pregunta corta);
+  · "viene": lo que vino después (si el hecho es pasado) o lo que viene (si es actual), cada uno con "fecha" (AAAA-MM-DD, o AAAA si es antiguo); "marca":"previsto" solo para lo que aún no ha pasado y tiene fecha confirmada.
 - Cada elemento de hecho o cifra lleva su "marca" (comprobado | sin confirmar | no es así | a medias) y su "fuente".`,
-    pregunta: `ESCENARIO "pregunta": la persona trae una pregunta. Se ARTICULA alrededor de su centro:
+    pregunta: `ESCENARIO "pregunta": la persona trae una pregunta porque quiere saber más. Se ARTICULA alrededor de su centro:
 - UN elemento con "lado":"centro": "n" = la pregunta en limpio (máx. 12 palabras), "sabe" = lo que se sabe (1-2 frases con datos), "nosabe" = lo que no se sabe (1 frase), "fecha" (AAAA-MM-DD en que se sabrá, si la hay), "d" (2-3 frases de contexto).
 - Alrededor, 2 o 3 elementos por lado ("lado"):
   · "sostienen": los hechos que la sostienen (datos comprobados, con "marca" y "fuente");
   · "posturas": las posturas (quién espera o defiende qué, con "quien" y "marca":"opinión"); con neutralidad: todas las partes;
   · "depende": de qué depende (factores, datos que se esperan);
-  · "cuando": cuándo se sabrá (fechas con "fecha" AAAA-MM-DD y "marca":"previsto").`
+  · "abierto": lo que sigue abierto (lo que aún se discute o se investiga; "n" en forma de pregunta corta; si hay fecha en que se sabrá, "fecha" AAAA-MM-DD y "marca":"previsto").`
   };
   const formaArt = (esc, nuevo) => `Devuelve SOLO esto dentro de <json></json>:
 {${nuevo ? '"titulo_tema":"1-4 palabras","subtitulo":"una frase que enganche, sin opinar",' : ''}
