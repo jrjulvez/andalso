@@ -134,16 +134,18 @@ async function banco() {
   return out;
 }
 
-/* una entrada del ejemplo como Separacion (los hechos son los del ejemplo, con su cifra, fecha, lugar y fuentes) */
+/* una entrada del ejemplo como Separacion (los hechos son los del ejemplo, con su cifra, fecha, lugar y fuentes).
+   El grano lleva id, de qué afirmaciones sale y si corrige lo que llegó, como lo devuelve separar() */
 function sepDeEjemplo(T, e) {
+  let n = 0;
   const grano = T.hechos.filter(h => lista(h.vistas).some(v => v.entrada === e.id)).map(h => {
-    const v = h.vistas.find(x => x.entrada === e.id);
-    return { enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: lista(v.afirmaciones), corrige: v.corrige ? 'sí' : '', also: !!h.also, piezas: [] };
+    const v = h.vistas.find(x => x.entrada === e.id), de = lista(v.afirmaciones);
+    return { id: 'h' + (++n), enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra ? copia(h.cifra) : null, fecha: h.fecha || '', lugar: h.lugar ? copia(h.lugar) : null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de, corrige: v.corrige ? (de[0] || 'si') : '', also: !!h.also, estado: h.estado, piezas: [] };
   });
   return {
-    tipo: e.tipo, original: e.original, de_que_va: e.de_que_va, estado: e.estado || null,
-    afirmaciones: copia(lista(e.afirmaciones)), premisa: null, grano,
-    dicho: T.voces.filter(v => v.entrada === e.id).map(v => ({ quien: v.quien, dice: v.dice, fuente: v.fuente || null })),
+    titulo: T.titulo || '', tipo: e.tipo, original: e.original, de_que_va: e.de_que_va, estado: e.estado || null,
+    afirmaciones: copia(lista(e.afirmaciones)).map(a => Object.assign(a, { hecho: '' })), premisa: null, grano,
+    dicho: T.voces.filter(v => v.entrada === e.id).map(v => ({ texto: v.dice, quien: v.quien, fuente: v.fuente || null })),
     paja: T.paja.filter(p => p.entrada === e.id).map(p => ({ texto: p.texto, veredicto: p.veredicto, por: p.por })),
     also: null, hilos: T.hilos.filter(l => l.desde === e.id).map(l => l.pregunta), piezas: [], obra: null,
     entrada: { id: e.id, cuando: e.cuando, de: e.de, url: e.url || '', titulo: e.titulo || '', medio: e.medio || '', tipo: e.tipo, lectura: e.lectura || '' },
@@ -153,7 +155,7 @@ function sepDeEjemplo(T, e) {
 /* una separación del banco como Separacion del contrato (la cifra sale del enunciado si no viene) */
 function sepDeBanco(b) {
   const s = copia(b.sep);
-  s.grano = lista(s.grano).map(g => Object.assign({ corto: '', cifra: cifraDe(g.enunciado), fecha: '', lugar: null, cambia: false, vence: '', piezas: [] }, g));
+  s.grano = lista(s.grano).map((g, i) => Object.assign({ id: 'h' + (i + 1), corto: '', cifra: cifraDe(g.enunciado), fecha: '', lugar: null, cambia: false, vence: '', piezas: [] }, g));
   s.dicho = lista(s.dicho); s.paja = lista(s.paja); s.hilos = lista(s.hilos).filter(Boolean); s.piezas = []; s.obra = null; s.premisa = null;
   s.entrada = Object.assign({ id: 'b-' + b.id, cuando: ahoraISO(), de: 'algo que te llegó' }, s.entrada || {}, { id: 'b-' + b.id });
   s.coste = Object.assign({}, s.coste || {}, { cache: true });
@@ -185,7 +187,7 @@ async function grabada(texto, puerta) {
       return { puerta: 'desgranar', origen: 'el ejemplo del euríbor: los hechos de partida son los suyos, con sus fuentes', sep: {
         tipo: 'pregunta', original: texto, de_que_va: 'Lo que ya se sabe de esto en hechos comprobados, antes de investigar nada nuevo.', estado: null,
         afirmaciones: [], premisa: null,
-        grano: usados.map(h => ({ enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: [], corrige: '', also: false, piezas: [] })),
+        grano: usados.map((h, i) => ({ id: 'h' + (i + 1), estado: h.estado, enunciado: h.enunciado, corto: h.corto || '', cifra: h.cifra || null, fecha: h.fecha || '', lugar: h.lugar || null, cambia: !!h.cambia, vence: h.vence || '', fuentes: copia(lista(h.fuentes)), de: [], corrige: '', also: false, piezas: [] })),
         dicho: [], paja: [], also: null,
         hilos: [hilo ? hilo.pregunta : texto].concat(T.hilos.filter(l => l !== hilo && cubre(texto, l.pregunta) > 0.2).slice(0, 3).map(l => l.pregunta)),
         piezas: [], obra: null,
@@ -286,31 +288,52 @@ async function empezar(proyecto, comienzo, o) {
   const r = reconoce(c), puerta = o.puerta || r.puerta;
   const clave = huella((c.texto || c.url || '') + '|' + puerta);
   const t0 = Date.now();
-  // 1 · el motor real
+  const hoy = o.hoy || new Date().toISOString().slice(0, 10);
+  const otros = lista(o.otros);
+  // 1 · el motor real, con la IA (hay motor y código de invitación)
   if (hayMotor()) {
     try {
-      const res = await M().empezar.empezar(proyecto, c, { llama, lee, hoy: new Date().toISOString().slice(0, 10), puerta, cache: o.cache });
-      if (res && !res.error) return Object.assign({ tipo: r.tipo, origen: 'motor' }, res, { proyecto: migra(res.proyecto), opciones: res.opciones || opciones(res.proyecto, o) });
-      if (res && res.error) return { error: res.error, puerta, tipo: r.tipo, duda: r.duda };
-    } catch (e) { return { error: e.message || 'El motor no ha contestado.', puerta, tipo: r.tipo, duda: r.duda }; }
+      const res = await M().empezar.empezar(proyecto, c, { llama, lee, hoy, puerta, otros, cache: o.cache });
+      if (res && !res.error) return Object.assign({ tipo: r.tipo, origen: 'motor' }, res, { proyecto: migra(res.proyecto), opciones: lista(res.opciones).length ? res.opciones : opciones(res.proyecto, { hoy, otros }), ms: Date.now() - t0 });
+      if (res && res.error) return { error: res.error, puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' };
+    } catch (e) { return { error: e.message || 'El motor no ha contestado.', puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' }; }
   }
   // 2 · respuestas grabadas
   let g = cache.get(clave);
   if (!g) { g = await grabada(c.texto || c.url || '', puerta); if (g) cache.set(clave, g); }
   if (g && g.proyecto) {   // un ejemplo entero (las láminas): es el desgranado
-    const P = proyecto ? Object.assign(copia(proyecto), {}) : Object.assign(copia(g.proyecto), { id: vacio().id, ejemploDe: g.proyecto.id });
-    return { proyecto: migra(P), puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada: g.entrada, sep: null, informe: { nuevos: [], unidos: [] }, opciones: opciones(P, o), origen: 'grabada', de: g.origen };
+    const P = proyecto ? copia(proyecto) : Object.assign(copia(g.proyecto), { id: vacio().id, ejemploDe: g.proyecto.id, provisional: true });
+    return { proyecto: migra(P), puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada: g.entrada, sep: null, informe: { nuevos: [], unidos: [] }, opciones: opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen };
   }
   if (g && g.sep) {
-    const sep = Object.assign({}, g.sep, { puerta: g.puerta });
-    const base = proyecto || Object.assign(vacio(tituloDe(sep, c.texto || '')), { provisional: true });
+    const sep = Object.assign({}, copia(g.sep), { puerta: g.puerta });
+    const me = M().empezar;
+    // con el motor cargado, el recorrido es el suyo (incorporar, nota, opciones): la IA la pone la grabación, a través de su caché
+    if (me && typeof me.empezar === 'function') {
+      const res = await me.empezar(proyecto ? copia(proyecto) : null, c, { hoy, puerta: g.puerta, otros, cache: { get: async () => copia(sep), put: async () => {} } });
+      if (res && !res.error) {
+        const P = migra(res.proyecto);
+        if (!proyecto) { P.provisional = true; if (sep.titulo) P.titulo = sep.titulo; }
+        const entrada = P.entradas.find(x => x.id === (res.entrada && res.entrada.id)) || P.entradas[P.entradas.length - 1];
+        return { proyecto: P, puerta: g.puerta, tipo: res.tipo || r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: lista(res.opciones).length ? res.opciones : opciones(P, { hoy, otros }), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
+      }
+    }
+    const base = proyecto || Object.assign(vacio(sep.titulo || tituloDe(sep, c.texto || '')), { provisional: true });
     const res = await incorpora(base, sep, { puerta: g.puerta });
     const entrada = res.proyecto.entradas.find(x => x.id === sep.entrada.id);
-    return { proyecto: res.proyecto, puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: opciones(res.proyecto, Object.assign({}, o, { entrada: entrada && entrada.id })), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
+    return { proyecto: res.proyecto, puerta: g.puerta, tipo: r.tipo, duda: r.duda, entrada, sep, informe: res.informe, opciones: opciones(res.proyecto, { hoy, otros, entrada: entrada && entrada.id }), origen: 'grabada', de: g.origen, ms: Date.now() - t0 };
   }
   // 3 · sin IA y sin grabación: se dice, y se puede seguir sin IA
-  const base = proyecto || Object.assign(vacio(String(c.texto || '').replace(/^¿|\?$/g, '').slice(0, 70) || 'Sin título'), { provisional: true });
-  return { error: 'sin IA', puerta, tipo: r.tipo, duda: r.duda, proyecto: base, texto: c.texto || '' };
+  return { error: 'sin IA', puerta, tipo: r.tipo, duda: r.duda, proyecto: proyecto || null, texto: c.texto || '' };
+}
+
+/* la nota del corrector: la escribe el motor a partir del estado de los hechos (nunca por su cuenta) */
+function nota(p, idEntrada) {
+  const me = M().empezar;
+  let r = me && typeof me.nota === 'function' ? me.nota(p, idEntrada) : { texto: '', hechos: [] };
+  // en mitad de la frase, los números van en minúscula («Dos cifras … y dos opiniones»)
+  const t = String(r.texto || '').replace(/(, | y )(Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho)\b/g, (m, a, n) => a + n.toLowerCase());
+  return Object.assign({}, r, { texto: t });
 }
 
 /* ==========================================================================
@@ -389,16 +412,35 @@ function principal(p) {
    INVESTIGAR (05-CONTRATO § 3.5): primero, lo que ya sabe el proyecto
    ========================================================================== */
 async function investigar(p, pedido, o) {
+  o = o || {};
+  const hoy = o.hoy || new Date().toISOString().slice(0, 10);
+  const mi = M().investigar;
+  if (mi && typeof mi.investigar === 'function') {
+    // el motor mira antes lo que el proyecto ya sabe (coste 0); solo con invitación llama a la IA
+    try {
+      const r = await mi.investigar(p, pedido, Object.assign({ hoy }, codigo() ? { llama, lee } : {}));
+      if (r && r.proyecto) r.proyecto = migra(r.proyecto);
+      return r || { error: 'No se pudo investigar.' };
+    } catch (e) { return { error: e.message || 'No se pudo investigar.' }; }
+  }
   const pregunta = pedido.pregunta || (pedido.hilo && (p.hilos.find(l => l.id === pedido.hilo) || {}).pregunta) || (pedido.hueco && pedido.hueco.pregunta) || '';
   const ya = pregunta ? p.hechos.filter(h => h.estado !== 'superado' && cubre(pregunta, h.enunciado + ' ' + (h.corto || '')) >= 0.6).map(h => h.id) : [];
-  if (ya.length && !(o && o.aFondo)) return { proyecto: p, hechos: ya, conocido: true, usd: 0 };
-  const mi = M().investigar;
-  if (mi && typeof mi.investigar === 'function' && codigo()) {
-    try { const r = await mi.investigar(p, pedido, { llama, lee, hoy: new Date().toISOString().slice(0, 10) }); if (r && r.proyecto) r.proyecto = migra(r.proyecto); return r; }
-    catch (e) { return { error: e.message || 'No se pudo investigar.' }; }
-  }
+  if (ya.length) return { proyecto: p, hechos: ya, informe: { yaLoSabia: true }, usd: 0 };
   return { error: 'sin IA' };
 }
+
+/* lo que va sin IA, a través de esta capa (las pantallas no llaman al motor directamente) */
+const sinIA = {
+  comprueba: (p, obra) => { const c = M().componer; return c && c.comprueba ? c.comprueba(p, obra, { hoy: new Date().toISOString() }) : { ok: false, problemas: [{ tipo: 'motor', donde: '', texto: 'Falta la guarda (motor/componer.js).' }], avisos: [] }; },
+  tuya: (p, de, a, tipo, porque) => M().relacionar.tuya(p, de, a, tipo, porque || ''),
+  quita: (p, id) => M().relacionar.quita(p, id),
+  une: (o, d, h) => { const r = M().relacionar; return r && r.une ? r.une(o, d, h) : { error: 'No se pueden unir todavía.' }; },
+  vistas: p => { const V = M().vistas; return { tema: p, tiempo: V.tiempo(p), red: V.red(p), causa: V.causa(p), mapa: V.mapa(p) }; },
+  lamina: (p, id) => { const L = M().laminas; return L && L.lamina ? L.lamina(p, id, { hoy: new Date().toISOString().slice(0, 10) }) : null; },
+  compruebaLamina: (p, obra) => { const L = M().laminas; return L && L.compruebaLamina ? L.compruebaLamina(p, obra, { hoy: new Date().toISOString().slice(0, 10) }) : null; },
+  aplicaLamina: (obra, op) => { const L = M().laminas; return L && L.aplica ? L.aplica(obra, op) : obra; },
+  nuevo: o => { const me = M().empezar; return me && me.nuevoProyecto ? me.nuevoProyecto(o) : vacio(o && o.titulo); }
+};
 
 /* ==========================================================================
    COMPARTIR (05-CONTRATO § 3.11): /n del intermediario
@@ -456,7 +498,7 @@ function proximas(proyectos, hoy, dias) {
 }
 
 raiz.andalsoCliente = {
-  reconoce, empezar, opciones, investigar, publicar, diario, proximas, entre, migra, vacio, incorpora, ejemplo, principal,
+  reconoce, empezar, opciones, investigar, publicar, nota, sinIA, diario, proximas, entre, migra, vacio, incorpora, ejemplo, principal,
   corto, cifraDe, huella, huellaHecho, norm, jaccard, codigo, hayMotor, REPASO,
   set base(b) { base = b; }, get base() { return base; },
   _grabada: grabada, _banco: banco
