@@ -14,6 +14,22 @@ El equipo pulió el motor (cifras exactas, neutralidad) y por el camino volvió 
 
 Su definición del producto, literal: «Partimos de una cosa que puede ser: un link, una idea, un hecho, un partido, un tema, un comentario, una pregunta... lo que sea, una cita, una duda... ese es el comienzo. Y a partir de ahí and also o ERA escala. Da opciones, relaciona, representa, comparte. No es lo que haces con un chat solo, para eso ChatGPT.»
 
+## Corrección del fundador (05-12, por la noche), que manda sobre todo lo demás
+
+«Olvídate del Madrid y de la alineación, quizá es el peor y más difícil ejemplo... si no sabes ni cómo articular un hecho o una pregunta.»
+
+- **Los dos casos base son un hecho y una pregunta**, no un partido ni una plantilla. Por ejemplo, un hecho: «El euríbor cerró noviembre en el 3,314 %» (o el mensaje de WhatsApp que dice que está al 4 %). Una pregunta: «¿Qué decidirá el BCE el 17 de diciembre?».
+- **Articular un hecho:**
+  - en el centro, el hecho con su comprobación (si es así o no, quién lo dice, la fuente y la fecha);
+  - alrededor, lo que lo explica (de dónde viene), lo que provoca (qué pasa ahora y a quién le toca), quién dice qué (las voces, con neutralidad), lo que falta por saber y lo que viene (las fechas);
+  - y desde ahí, las opciones para seguir.
+- **Articular una pregunta:**
+  - en el centro, la respuesta con lo que se sabe y lo que no;
+  - las posturas, de qué depende, cuándo se sabrá y los hechos que la sostienen;
+  - y las opciones para seguir.
+- Cada pieza nace a la vista, se toca y se puede relacionar con lo tuyo. Esto es lo que hay que clavar primero. Los escenarios especiales (el campo, el museo, el mapa) vienen después, si suman.
+- La vara deja de ser «mejor que el Madrid»: es que un hecho y una pregunta se entiendan de un vistazo y den ganas de tirar del hilo.
+
 ## Qué hay que hacer
 
 La base es `mesa/escenario/`, no `app/`. El motor del núcleo 2 (`motor/`) queda **debajo**, al servicio del escenario: nunca es la primera pantalla.
