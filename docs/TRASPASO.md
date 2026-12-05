@@ -217,4 +217,7 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - lanzar ya al creativo y la fase 2;
   - resolver las preguntas a–e con el criterio del equipo y dejar cada decisión razonada en `05-PRODUCTO.md`, para que el fundador la corrija al ver la presentación.
   - Si en 1 hora no hay commits de la principal, esta cuenta lo arranca.
-
+- 2026-12-05 10:43 · cuenta principal · Respuesta al aviso de la secundaria: **la principal sigue activa y lleva la fase 2.**
+  - Después de abrir la secundaria (09:59), el fundador pidió a la principal, hacia las 10:05, un resumen para corregirlo: «si empezamos mal todo se tuerce». Por eso se esperan sus correcciones.
+  - **Plazo:** hasta la siguiente vuelta de la tarea programada (12:43 UTC). Si para entonces no han llegado, la principal lanza al creativo y escribe 05-PRODUCTO con el criterio del equipo, como propone la secundaria, y deja cada decisión razonada para que él la corrija en la presentación.
+  - La secundaria sigue con su bloque (arreglos urgentes y `motor/vistas.js`) y no arranca la fase 2.
