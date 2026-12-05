@@ -9,8 +9,8 @@ const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { ret
 const codigo = () => ls.get('aa_codigo') || '';
 const nid = () => Math.random().toString(36).slice(2, 9);
 const COLORES = ['#F2B544', '#F07A5A', '#6FC3E8', '#8FD1A0', '#B79CF2', '#E8D3A0'], LUZ = '#8FD1A0';
-const COLOR_ESC = { mapa: '#F2B544', plan: '#8FD1A0', campo: '#6FC3E8', constelacion: '#B79CF2', museo: '#F07A5A' };
-const NOMBRE_ESC = { mapa: 'mapa', plan: 'plan', campo: 'campo', constelacion: 'constelación', museo: 'museo' };
+const COLOR_ESC = { mapa: '#F2B544', plan: '#8FD1A0', campo: '#6FC3E8', constelacion: '#B79CF2', museo: '#F07A5A', hecho: '#F2B544', pregunta: '#6FC3E8' };
+const NOMBRE_ESC = { mapa: 'mapa', plan: 'plan', campo: 'campo', constelacion: 'constelación', museo: 'museo', hecho: 'hecho', pregunta: 'pregunta' };
 const COLOR_REL = { explica: '#6FC3E8', contradice: '#F07A5A', consecuencia: '#F2B544', amplia: '#8FD1A0', ejemplo: '#B79CF2' };
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], SEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const diaCorto = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : `${SEM[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`; };
@@ -439,8 +439,161 @@ $('#museo').addEventListener('wheel', ev => { // la rueda recorre el pasillo; de
   if (s && s.scrollHeight > s.clientHeight + 4 && ((ev.deltaY > 0 && s.scrollTop + s.clientHeight < s.scrollHeight - 2) || (ev.deltaY < 0 && s.scrollTop > 0))) return;
   $('#museo').scrollLeft += ev.deltaY; ev.preventDefault(); }, { passive: false });
 
+// =====================================================================
+// VISTA ARTICULACIÓN: un HECHO o una PREGUNTA en el centro y, alrededor, lo que los explica (corrección del fundador, 05-12)
+//   hecho: de dónde viene · consecuencias · quién dice qué · lo que no se sabe · y después
+//   pregunta: lo que la sostiene · las posturas · de qué depende · cuándo se sabrá (o qué lo aclararía)
+// Cada pieza es una tarjeta que nace a la vista, se toca (ficha), se arrastra y se relaciona con lo tuyo.
+// =====================================================================
+const COLOR_MARCA = { 'comprobado': '#8FD1A0', 'no es así': '#F07A5A', 'a medias': '#F2B544', 'sin confirmar': '#E8D3A0', 'opinión': '#B79CF2', 'previsto': '#6FC3E8' };
+const ROTULO = {
+  explica: 'De dónde viene', provoca: 'Consecuencias', voces: 'Quién dice qué', falta: 'Lo que no se sabe', viene: 'Y después',
+  sostienen: 'Lo que la sostiene', posturas: 'Las posturas', depende: 'De qué depende', cuando: 'Cuándo se sabrá'
+};
+const fechaCorta = f => { f = String(f || ''); if (/^\d{4}-\d{2}-\d{2}$/.test(f)) { const d = new Date(f + 'T12:00:00'); return `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}`; } if (/^\d{4}-\d{2}$/.test(f)) return `${MESES[+f.slice(5) - 1]} ${f.slice(0, 4)}`; return f; };
+const textoMarca = e => { const m = e.marca || ''; if (!m) return ''; if (m === 'no es así') return 'No es así' + (e.es ? ' · es ' + e.es : ''); if (m === 'a medias') return 'A medias' + (e.es ? ' · ' + e.es : ''); if (m === 'previsto') return 'Previsto' + (e.fecha ? ' · ' + fechaCorta(e.fecha) : ''); return m[0].toUpperCase() + m.slice(1); };
+const VArticula = (() => {
+  let caja, plano, svg, zoom, k0 = null, sello = null;
+  const ancho = () => innerWidth > 760;
+  const ladosDe = t => (E.LADOS[t.escenario] || E.LADOS.hecho).map(l => l[0]);
+  const rotulo = (t, lado, P) => lado === 'cuando' && !P.some(e => e.lado === 'cuando' && /^\d{4}-\d{2}/.test(e.fecha || '') && e.fecha >= new Date().toISOString().slice(0, 7)) ? 'Qué lo aclararía' : ROTULO[lado] || lado;
+  // el centro: el de la primera capa que lo tenga; si aún no hay capa, la semilla (lo que has traído)
+  const centroDe = t => { for (const c of t.capas) { const e = c.elementos.find(x => x.lado === 'centro'); if (e) return Object.assign({}, e, t.ajustes[e.id] || {}, { capa: c.id }); } return null; };
+  function tarjeta(t, e, cls, nace, d) {
+    const x = document.createElement('div'), m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)';
+    x.className = `pz ${cls || ''}${e.capa === 'mio' ? ' mio' : ''}${nace ? ' nace' : ''}`; x.dataset.id = e.id;
+    x.style.setProperty('--c', e.capa === 'mio' ? LUZ : colorDe(t, e.capa)); x.style.setProperty('--m', cm); x.style.setProperty('--d', (d || 0) + 's');
+    const sub = (['voces', 'posturas'].includes(e.lado) && e.quien) ? e.quien : (e.a || '');
+    x.innerHTML = `${m ? `<span class="se">${esc(m)}</span>` : (cls || '').includes('borr') ? '<span class="se esp">Comprobando…</span>' : ''}<b>${esc(e.n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}`;
+    return x;
+  }
+  function tarjetaCentro(t, e, nace) {
+    const x = document.createElement('div'), sem = !e;
+    if (sem) e = { id: '_semilla', n: t.semilla ? t.semilla.texto : (t.titulo || ''), capa: '' };
+    const m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)', preg = t.escenario === 'pregunta';
+    x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
+    const tipo = t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
+    const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
+    let pie = '';
+    if (sem) pie = `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
+    else if (preg) pie = `${e.sabe ? `<p class="sabe"><i>Se sabe</i>${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p class="nosabe"><i>No se sabe</i>${esc(e.nosabe)}</p>` : ''}${e.fecha ? `<span class="se" style="--m:#6FC3E8">Se sabrá · ${esc(fechaCorta(e.fecha))}</span>` : ''}`;
+    else { const fu = urlSegura(e.fuente || ''), h = fu ? new URL(fu).hostname.replace(/^www\./, '') : ''; pie = `${m ? `<span class="se grande">${esc(m)}</span>` : t._comprobando ? '<span class="se esp">Comprobando…</span>' : ''}<small class="de">${esc([e.quien, h && h !== e.quien ? h : '', fechaCorta(e.fecha)].filter(Boolean).join(' · '))}</small>`; }
+    x.innerHTML = `<span class="k">${esc(tipo)}</span><h3>${txt}</h3>${pie}`;
+    return { x, e };
+  }
+  // dónde va cada cosa (coordenadas del plano; el centro, en 0,0)
+  function coloca(t, nodos, centro, P) {
+    const pos = new Map(), lados = ladosDe(t), cw = centro.offsetWidth, ch = centro.offsetHeight, rot = [];
+    if (ancho()) {
+      pos.set(centro.dataset.id, [-cw / 2, -ch / 2]);
+      const W = 236, G = 12, colX = cw / 2 + 150 + W / 2;
+      // hecho: izquierda «de dónde viene»; arriba «quién dice qué»; derecha «consecuencias» e «y después»; abajo «lo que no se sabe»
+      const sitio = t.escenario === 'pregunta' ? { sostienen: 'izq', posturas: 'arr', depende: 'der', cuando: 'aba' } : { explica: 'izq', voces: 'arr', provoca: 'der', viene: 'der', falta: 'aba' };
+      const grupos = { izq: [], der: [], arr: [], aba: [] };
+      lados.forEach(l => grupos[sitio[l]].push(l));
+      ['izq', 'der'].forEach(g => {
+        const bloques = grupos[g].map(l => ({ l, ns: nodos.filter(n => n.e.lado === l) })), alto = bloques.reduce((s, b) => s + 26 + b.ns.reduce((s2, n) => s2 + n.el.offsetHeight + G, 0) + 22, 0);
+        let y = -alto / 2; const cx = g === 'izq' ? -colX : colX;
+        bloques.forEach(b => { rot.push({ l: b.l, x: cx - W / 2, y, al: 'left' }); y += 26; b.ns.forEach(n => { pos.set(n.e.id, [cx - W / 2, y]); y += n.el.offsetHeight + G; }); y += 22; });
+      });
+      ['arr', 'aba'].forEach(g => grupos[g].forEach(l => {
+        const ns = nodos.filter(n => n.e.lado === l), por = Math.max(1, Math.min(3, ns.length)), filas = Math.ceil(ns.length / por) || 1;
+        const altoF = r => Math.max(60, ...ns.slice(r * por, r * por + por).map(n => n.el.offsetHeight));
+        const total = Array.from({ length: filas }, (_, r) => altoF(r) + G).reduce((a, b) => a + b, 0);
+        let y = g === 'arr' ? -ch / 2 - 70 - total : ch / 2 + 70 + 26;
+        rot.push({ l, x: -((por * W + (por - 1) * 16) / 2), y: y - 26, al: 'left' });
+        for (let r = 0; r < filas; r++) { const fila = ns.slice(r * por, r * por + por), w = fila.length * W + (fila.length - 1) * 16; fila.forEach((n, i) => pos.set(n.e.id, [-w / 2 + i * (W + 16), y])); y += altoF(r) + G; }
+      }));
+    } else {
+      // móvil: el centro arriba y cada lado debajo, colgando de un hilo
+      pos.set(centro.dataset.id, [-cw / 2, 0]);
+      let y = ch + 40; const W = Math.min(300, cw - 24), x0 = -cw / 2 + 24;
+      lados.forEach(l => { const ns = nodos.filter(n => n.e.lado === l); rot.push({ l, x: x0, y, al: 'left' }); y += 26; ns.forEach(n => { pos.set(n.e.id, [x0, y]); y += n.el.offsetHeight + 10; }); if (!ns.length) y += 30; y += 26; });
+    }
+    nodos.filter(n => n.e.capa === 'mio' && n.e.x != null).forEach(n => pos.set(n.e.id, [n.e.x, n.e.y]));
+    nodos.forEach(n => { const p = t.pos[n.e.id]; if (p) pos.set(n.e.id, [p.x, p.y]); });
+    return { pos, rot };
+  }
+  const caja_ = (el, p) => ({ x: p[0], y: p[1], w: el.offsetWidth, h: el.offsetHeight });
+  function hilo(a, b, movil) { // de la caja a a la caja b: curva suave entre los lados que se miran
+    const ac = [a.x + a.w / 2, a.y + a.h / 2], bc = [b.x + b.w / 2, b.y + b.h / 2];
+    if (movil) { const sx = a.x + 12, sy = a.y + a.h, ex = b.x, ey = b.y + 18; return `M${sx},${sy} C${sx},${ey} ${sx},${ey} ${ex},${ey}`; }
+    const dx = bc[0] - ac[0], dy = bc[1] - ac[1];
+    if (Math.abs(dx) * .6 > Math.abs(dy) || Math.abs(dx) > a.w / 2 + 40) { const s = dx > 0 ? 1 : -1, sx = s > 0 ? a.x + a.w : a.x, ex = s > 0 ? b.x : b.x + b.w, sy = Math.max(a.y + 18, Math.min(a.y + a.h - 18, bc[1])), ey = b.y + Math.min(b.h / 2, 22), mx = (sx + ex) / 2; return `M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey}`; }
+    const s = dy > 0 ? 1 : -1, sy = s > 0 ? a.y + a.h : a.y, ey = s > 0 ? b.y : b.y + b.h, sx = Math.max(a.x + 30, Math.min(a.x + a.w - 30, bc[0])), ex = bc[0], my = (sy + ey) / 2;
+    return `M${sx},${sy} C${sx},${my} ${ex},${my} ${ex},${ey}`;
+  }
+  let ultimo = null;
+  return {
+    muestra() {
+      caja = $('#articula'); caja.innerHTML = '<div class="plano"><svg class="hilos" width="1" height="1"></svg></div>'; plano = caja.firstChild; svg = plano.firstChild;
+      zoom = d3.zoom().scaleExtent([.3, 2.2]).filter(ev => (ev.type === 'wheel' || !ev.target.closest('.pz')) && !ev.button).on('zoom', ev => { plano.style.transform = `translate(${ev.transform.x}px,${ev.transform.y}px) scale(${ev.transform.k})`; });
+      d3.select(caja).call(zoom).on('dblclick.zoom', null); k0 = null;
+      caja.onclick = ev => { if (ev.target.closest('.pz')) return; const tr = d3.zoomTransform(caja), r = caja.getBoundingClientRect(), [x, y] = tr.invert([ev.clientX - r.left, ev.clientY - r.top]); fondo({ x, y }); };
+    },
+    oculta() { if (caja) caja.innerHTML = ''; caja = null; },
+    pinta(t, nueva) {
+      if (!caja) this.muestra();
+      [...plano.querySelectorAll('.pz,.rot')].forEach(x => x.remove()); svg.innerHTML = '';
+      const P = todos(t), cen = centroDe(t), nace = nueva && cen && cen.capa === nueva;
+      const { x: cEl, e: ce } = tarjetaCentro(t, cen, nace || (!t.capas.length && t._recien));
+      plano.appendChild(cEl);
+      if (cen) NODOS.set(cen.id, { els: [cEl], e: cen });
+      cEl.onclick = ev => { ev.stopPropagation(); if (cen) toca(cen); };
+      const lados = ladosDe(t), nodos = []; let k = 0;
+      const nuevos = P.filter(e => e.lado !== 'centro' && e.capa === nueva).length;
+      P.filter(e => e.lado !== 'centro').forEach(e => {
+        if (e.capa !== 'mio' && !lados.includes(e.lado)) e.lado = lados[lados.length - 1];
+        const c = t.capas.find(x => x.id === e.capa), n = e.capa === nueva, d = n ? .5 + (k++ / Math.max(nuevos, 1)) * 1.6 : 0;
+        const el = tarjeta(t, e, (c && c.comprobando ? 'borr' : '') + (sello === e.capa ? ' sella' : ''), n, d); plano.appendChild(el); nodos.push({ e, el, d });
+        NODOS.set(e.id, { els: [el], e });
+        el.onclick = ev => { ev.stopPropagation(); if (!el._movido) toca(e); };
+      });
+      const { pos, rot } = coloca(t, nodos, cEl, P);
+      const pon = (el, p) => { el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; };
+      pon(cEl, pos.get(cEl.dataset.id));
+      rot.forEach(r => { const d = document.createElement('div'); d.className = 'rot' + (P.some(e => e.lado === r.l) ? '' : ' vacio') + (!t.capas.length || nace ? ' nace' : ''); d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.setProperty('--d', '.2s'); d.textContent = rotulo(t, r.l, P); plano.appendChild(d); });
+      nodos.forEach(n => pon(n.el, pos.get(n.e.id)));
+      // los hilos: del centro a cada pieza; los tuyos, entre las dos que has unido
+      const C = caja_(cEl, pos.get(cEl.dataset.id)), movil = !ancho();
+      const dibuja = (de, a, cls, color, d, nace_) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', hilo(de, a, movil && cls.includes('cen'))); p.setAttribute('class', 'hl ' + cls); p.style.setProperty('--c', color); svg.appendChild(p); if (nace_) { const L_ = p.getTotalLength(); p.style.strokeDasharray = L_; p.style.strokeDashoffset = L_; p.style.animation = `traza 1.1s cubic-bezier(.3,.6,.2,1) ${d}s forwards`; } return p; };
+      nodos.forEach(n => { if (n.e.capa === 'mio') return; const p = dibuja(C, caja_(n.el, pos.get(n.e.id)), 'cen', colorDe(t, n.e.capa), Math.max(0, n.d - .35), n.e.capa === nueva); LAZOS.push({ el: p, de: cen ? cen.id : '_', a: n.e.id, capa: n.e.capa }); });
+      const cajas = new Map(nodos.map(n => [n.e.id, caja_(n.el, pos.get(n.e.id))])); if (cen) cajas.set(cen.id, C);
+      enlacesDe(t).forEach(r => { const a = cajas.get(r.de), b = cajas.get(r.a); if (!a || !b || (cen && (r.de === cen.id || r.a === cen.id))) return; const p = dibuja(a, b, 'lz' + (r.mio ? ' mio' : ''), r.mio ? LUZ : colorDe(t, r.capa), 0, false); LAZOS.push({ el: p, de: r.de, a: r.a, capa: r.capa }); });
+      // arrastrar: la pieza se queda donde la dejes (y sus hilos la siguen)
+      nodos.concat([{ e: cen || { id: '_semilla' }, el: cEl }]).forEach(n => {
+        let x0, y0, p0, kz;
+        d3.select(n.el).call(d3.drag().clickDistance(5).container(caja)
+          .on('start', ev => { n.el._movido = false; kz = d3.zoomTransform(caja).k; p0 = [parseFloat(n.el.style.left), parseFloat(n.el.style.top)]; x0 = ev.x; y0 = ev.y; })
+          .on('drag', ev => { n.el._movido = true; n.el.classList.add('cogida'); n.el.style.left = (p0[0] + (ev.x - x0) / kz) + 'px'; n.el.style.top = (p0[1] + (ev.y - y0) / kz) + 'px'; })
+          .on('end', () => { n.el.classList.remove('cogida'); if (!n.el._movido) return; const x = parseFloat(n.el.style.left), y = parseFloat(n.el.style.top); if (n.e.capa === 'mio') { const m = t.mios.find(z => z.id === n.e.id); if (m) { m.x = x; m.y = y; } } else if (n.e.id !== '_semilla') t.pos[n.e.id] = { x: Math.round(x), y: Math.round(y) }; guarda(); setTimeout(() => { n.el._movido = false; pinta(); }, 0); }));
+      });
+      sello = null;
+      if (k0 === null || nueva || !t.capas.length) this.encuadra(t, !k0);
+    },
+    // encuadre: todo el tema en la zona libre (bajo la cabecera y sobre la barra); en el móvil, a lo ancho y desde arriba
+    encuadra(t, quieto) {
+      const els = [...plano.querySelectorAll('.pz,.rot')]; if (!els.length) return;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; els.forEach(el => { const x = parseFloat(el.style.left), y = parseFloat(el.style.top); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + el.offsetWidth); y1 = Math.max(y1, y + el.offsetHeight); });
+      const top = $('#cab').getBoundingClientRect().bottom + 14, bot = innerHeight - $('#abajo').offsetHeight - 24, left = ancho() ? 24 : 12, right = innerWidth - (ancho() ? 24 : 12);
+      let k = Math.min((right - left) / (x1 - x0 + 40), (bot - top) / (y1 - y0 + 40), 1.15); if (!ancho()) k = Math.min(1, (right - left) / (x1 - x0 + 10));
+      k = Math.max(.3, k); k0 = k;
+      const tx = (left + right) / 2 - (x0 + x1) / 2 * k, ty = ancho() ? (top + bot) / 2 - (y0 + y1) / 2 * k : top - y0 * k;
+      const tr = d3.zoomIdentity.translate(tx, ty).scale(k);
+      if (quieto) d3.select(caja).call(zoom.transform, tr); else d3.select(caja).transition().duration(900).ease(d3.easeCubicInOut).call(zoom.transform, tr);
+    },
+    sella(id) { sello = id; },
+    vuela(els) { const t = tema(); if (!t || !caja) return; if (!ancho() && els && els.length) { const n = NODOS.get(els[0].id); if (n) { const y = parseFloat(n.els[0].style.top), tr = d3.zoomTransform(caja); d3.select(caja).transition().duration(800).call(zoom.transform, d3.zoomIdentity.translate(tr.x, $('#cab').getBoundingClientRect().bottom + 20 - y * tr.k).scale(tr.k)); return; } } this.encuadra(t); },
+    enciende(id, els, hecho) { hecho(); },
+    borradores() {}, quitaBorradores() {},
+    nuevoMio(pos, n) { return { id: 'm-' + nid(), n, x: pos.x, y: pos.y, lado: 'mio', a: 'tuyo' }; },
+    herramientas() { return [{ id: 'mio', txt: '＋ Pon lo tuyo', ayuda: 'Toca un hueco para ponerlo.' }, { id: 'conecta', txt: 'Relaciona dos', ayuda: 'Toca dos piezas para unirlas.' }]; },
+    extraPuertas(t) { return (t.lazos || []).length || t.mios.length ? [{ q: '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ') || 'nada'}. Mis relaciones: ${(t.lazos || []).map(l => `${nombreDe(l.de)} ${l.tipo} ${nombreDe(l.a)}`).join('; ') || 'ninguna'}. Dime con criterio qué se sostiene y qué no, y qué me falta. Añádelo como capa, con piezas en sus lados.` }] : []; }
+  };
+})();
+
 // ---------- ambientes: el fondo se adapta a la pregunta; al instante por las palabras, luego lo confirma la IA ----------
-const AMB_DEF = { campo: 'estadio', constelacion: 'cielo', museo: 'galeria', plan: 'ciudad', mapa: 'mundo' };
+const AMB_DEF = { campo: 'estadio', constelacion: 'cielo', museo: 'galeria', plan: 'ciudad', mapa: 'mundo', hecho: 'archivo', pregunta: 'cielo' };
 function adivina(q) {
   q = ' ' + norm(q) + ' ';
   if (/futbol|liga |laliga|real madrid|barca|barcelona|atletico|fichaj|alineaci| once |champions|mundial|seleccion|nba|baloncesto|tenis|formula 1| f1 |entrenador|plantilla|partido| gol|ciclismo|tour de/.test(q)) return 'estadio';
@@ -457,7 +610,7 @@ const ponAmbiente = a => { document.body.dataset.amb = a || ''; };
 $('#qini').addEventListener('input', () => ponAmbiente(adivina($('#qini').value)));
 $('#q').addEventListener('input', () => { const t = tema(); if (t && !t.capas.length) ponAmbiente(adivina($('#q').value) || ambEf(t)); });
 
-const VISTAS = { mapa: VMapa, plan: VMapa, campo: VCampo, constelacion: VConst, museo: VMuseo };
+const VISTAS = { mapa: VMapa, plan: VMapa, campo: VCampo, constelacion: VConst, museo: VMuseo, hecho: VArticula, pregunta: VArticula };
 function ponVista(t) {
   const esc_ = (t && VISTAS[t.escenario]) ? t.escenario : 'mapa', v = VISTAS[esc_];
   if (vista && vista !== v) vista.oculta();
