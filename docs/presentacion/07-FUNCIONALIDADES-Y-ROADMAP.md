@@ -1,4 +1,4 @@
-Estado: en curso (05-12, 13:50 UTC). Hecho: §1 (el núcleo), §2 (las opciones de 13 tipos de comienzo, con la prueba con la IA real: 3 llamadas, 0,033 USD) y §3 (40 funcionalidades). Falta: §4 (las 5 ideas y las 2 maquetas con capturas), §5 (hoja de ruta), §6 (lo que no haríamos), «Dónde discrepo», «Si contestas distinto» y anexo A.
+Estado: en curso (05-12, 13:31 UTC). Hecho: §1 (el núcleo), §2 (las opciones de 13 tipos de comienzo, con la prueba con la IA real: 3 llamadas, 0,033 USD), §3 (40 funcionalidades) y §4 (las 5 ideas, con 2 maquetas y sus capturas). Falta: §5 (hoja de ruta), §6 (lo que no haríamos), «Dónde discrepo», «Si contestas distinto» y anexo A.
 
 # 07 · Funcionalidades y hoja de ruta
 
@@ -247,12 +247,12 @@ Leer la imagen añade unos 1.600 tokens de entrada (regla de Anthropic: ancho ×
 
 **El ejemplo.** «Navidad en Madrid con dos niños de 6 y 9 años, del 26 al 30 de diciembre».
 
-**Lo que desgrana.** Cinco días con mañana y tarde: diez huecos. Lo que ya tiene fecha: el mercado de Navidad de la Plaza Mayor, hasta el 31 de diciembre de 2026 ([esmadrid.com](https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor)). Lo que aún no: a 5 de diciembre no hemos encontrado publicadas las fechas de Cortylandia de este año, y la Cabalgata, que suele ser el 5 de enero, cae fuera de vuestras fechas.
+**Lo que desgrana.** Cinco días con mañana y tarde: diez huecos. Lo que ya tiene fecha: el mercado de Navidad de la Plaza Mayor, hasta el 31 de diciembre de 2026 ([esmadrid.com](https://www.esmadrid.com/agenda/mercado-de-navidad-de-la-plaza-mayor)). También Cortylandia, hasta el 5 de enero ([esmadrid.com](https://www.esmadrid.com/agenda/cortylandia-el-corte-ingles-preciados-callao)); sus ocho pases al día, y que no haya ninguno el 25 ni el 1, los da una sola fuente, y así se marca ([Time Out](https://www.timeout.es/madrid/es/noticias/arranca-cortylandia-2026-el-espectaculo-familiar-que-marca-la-navidad-en-el-centro-de-madrid-fechas-y-horarios-del-plan-imprescindible-con-ninos-111826)). Lo que aún no se sabe es el tiempo: AEMET da la predicción por municipios a siete días, y avisa de que es «la tendencia más probable» ([AEMET](https://www.aemet.es/es/eltiempo/prediccion/municipios/ayuda)). La del 26 no existe hasta el 20. La Cabalgata, que suele ser el 5 de enero, cae fuera de vuestras fechas.
 
 | Opción | Qué hace | Acaba en | Gasta |
 |---|---|---|---|
 | **Monta los cinco días** | Llevas cada plan a su hueco, y and also avisa si algo cierra ese día o pilla lejos del anterior | Días | 0 montar; 1 hilo comprobar |
-| **Lo que aún no tiene fecha** | Cortylandia y lo demás sin confirmar: se vuelve a mirar cuando toque, no cada día | Fechas que esperan | 1 hilo a la semana, como mucho |
+| **Lo que aún no se sabe** | El tiempo de esos días: se mira el 20, cuando AEMET lo da, y el 25, la víspera; no cada día | Fechas que esperan | 1 hilo cada vez, 2 en total (0 con las fuentes fijas, n.º 39) |
 | **Si llueve** | Un plan bajo techo para cada día | Días | 1 hilo |
 | **Pásaselo a la familia** | Con «Sigue tú»: lo ven, lo cambian y se quedan su copia | Compartir | 0 |
 
@@ -292,7 +292,7 @@ Tres llamadas a Haiku 4.5, sin búsqueda: 0,033 USD en total (anexo A). Le di lo
 
 Cuarenta, en ocho grupos. Cada una lleva qué es y para quién, los criterios que mueve, lo que cuesta construirla y usarla, su riesgo y cuándo: **ahora** (la versión 1), **3, 6 o 12 meses**, o **nunca**. Las cuatro «nunca» están para que se vea por qué no.
 
-Recuento: 14 ahora, 11 a 3 meses, 7 a 6 meses, 4 a 12 meses o más y 4 nunca. Lo de ahora es casi todo de talla S: lo caro de la versión 1 es el núcleo (`05-PRODUCTO.md`), no esto.
+Recuento: 16 ahora, 10 a 3 meses, 6 a 6 meses, 4 a 12 meses o más y 4 nunca. Lo de ahora es sobre todo de talla S y M: lo caro de la versión 1 es el núcleo (`05-PRODUCTO.md`), no esto. Al cerrar la hoja de ruta (§ 5) cambié tres plazos para casar con `05`: Campo y los proyectos en D1 pasan a ahora, y Días, a 3 meses.
 
 ### 3.1 Enganche y vuelta
 
@@ -364,8 +364,8 @@ Con quien ya conoces, no con desconocidos.
 | N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
 |---|---|---|---|---|---|---|
 | 29 | **La pizarra** | Construir a mano: pones las piezas donde quieres, dibujas flechas y escribes. El motor comprueba cada flecha con fuentes y te dice cuáles se sostienen. Se apoya en Conexiones, que ya deja relacionar dibujando | 3, 5, 4, 1 | M para la primera versión · 0 al montar; comprobar una flecha, unos 0,011 USD (como relacionar) | Que acabe en el corcho que rechazaste: ni chinchetas ni notas amarillas; la sala oscura de `04-ASPECTO.md` | **Ahora**, mínima (§4) |
-| 30 | **Campo** | Tu once en el campo. Cada jugador es un hecho con estado: lesionado, sancionado o ya no está en el equipo. Sin fotos ni escudos: nombres y dorsales | 3, 5, 7 | M · 0 al montar; 1 hilo para comprobar la plantilla | Marcas de clubes y personas: ni escudos ni caras | **3 meses** |
-| 31 | **Días** | Un plan en días y franjas. Cada plan es una pieza con horario y estado («abre ese día», «sin confirmar»). Sirve para un viaje y para la semana de exámenes | 3, 4, 2 | M · 0 al montar; 1 hilo para comprobar | Querer competir con Google Maps: no lo hace; ordena y comprueba | **6 meses** |
+| 30 | **Campo** | Tu once en el campo. Cada jugador es un hecho con estado: lesionado, sancionado o ya no está en el equipo. Sin fotos ni escudos: nombres y dorsales | 3, 5, 7 | M · 0 al montar; 1 hilo para comprobar la plantilla | Marcas de clubes y personas: ni escudos ni caras | **Ahora**: un partido es uno de los tres comienzos con que vas a probar la puerta (`05`, § 9) |
+| 31 | **Días** | Un plan en días y franjas. Cada plan es una pieza con horario y estado («abre ese día», «sin confirmar»). Sirve para un viaje y para la semana de exámenes | 3, 4, 2 | M · 0 al montar; 1 hilo para comprobar | Querer competir con Google Maps: no lo hace; ordena y comprueba | **3 meses**, antes de Semana Santa (del 21 al 28 de marzo de 2027) |
 | 32 | **El mapa de cerca** | El mapa de ciudad que piden el plan de Navidad o el asedio de Constantinopla: el contorno del mundo que ya existe no da para calles | 5, 4 | L · 0 de IA; las calles de OpenStreetMap piden atribución y alojamiento (pasa por finanzas) | Mantenimiento y licencias: por eso va al final | **12 meses** |
 
 ### 3.7 Monetización
@@ -374,7 +374,7 @@ Se paga por la IA, nunca por mirar lo tuyo. Precios de `03-MERCADO-Y-NEGOCIO.md`
 
 | N.º | Funcionalidad | Qué es y para quién | Criterios | Construir · uso | Riesgo | Cuándo |
 |---|---|---|---|---|---|---|
-| 33 | **Socio fundador** | 29 € el primer año: quien cree en el proyecto paga su IA y la de los que empiezan, y tiene más cupo | 9, 17, 16 | S · la comisión de la pasarela de pago; la cuenta, del fundador | Poca gente al principio: es una señal, no un negocio | **Ahora** |
+| 33 | **Socio fundador** | 29 € el primer año: quien cree en el proyecto paga su IA y la de los que empiezan, y tiene más cupo | 9, 17, 16 | S · la comisión de la pasarela de pago; la cuenta, del fundador | Poca gente al principio: es una señal, no un negocio | **Ahora**, la lista; el cobro, cuando el fundador pueda facturar (marzo–abril, según `03`) |
 | 34 | **Plus y Pase de exámenes** | Plus, 4,99 €/mes o 39 €/año. Pase de exámenes, 9,99 € por tres meses, sin renovación: Ponte a prueba, Tus apuntes corregidos y Frente a frente, con más cupo | 9, 17 | M · margen de 1,85–2,32 € por Plus al mes, según negocio | Que el pase llegue tarde a la temporada: tiene que estar antes de mayo | **3 meses** |
 | 35 | **Licencias para academias** | Una academia de oposiciones paga por sus alumnos | 9, 17 | M · como un Plus por alumno | Vender una a una es mantenimiento comercial | **Más de 12 meses** |
 | 36 | **Publicidad, afiliación y venta de datos** | Anuncios; la comisión del banco cuando calculas tu cuota; vender lo que lee la gente | — | — | Unos 30–90 € al mes con 1.000 personas activas (`03`), a cambio de la confianza y la privacidad. La afiliación es lo peor: un corrector que cobra del banco deja de ser corrector | **Nunca** |
@@ -388,13 +388,109 @@ Lo caro se hace una vez y sirve para todos.
 | 37 | **La memoria común de hechos públicos** | Un hecho público separado una vez (el euríbor de noviembre) sirve a todos los que lo reciben, con su fecha de caducidad. La cadena que llega a mil personas se separa una vez | 8, 11, 10 | M · abarata: negocio cuenta con un 30 % de aciertos | Privacidad: solo lo público; nunca tus notas ni lo que pegas de tu vida | **Ahora** |
 | 38 | **Cupos del presupuesto y parte de salud** | El cupo del día sale de lo que queda de crédito, y un parte diario avisa solo si algo falla | 10, 8, 11 | S · 0 | Ninguno: lo pide la auditoría (`02`) | **Ahora** |
 | 39 | **Fuentes fijas por materia** | La ley, del BOE; el IPC, del INE; el clima, de AEMET; el euríbor, del Banco de España. Se leen directamente, sin gastar búsqueda | 8, 11, 10 | M · ahorra créditos de Tavily, el cuello de botella: dan para unas 190 separaciones al mes, para todos | Que esas webs cambien de formato: un parte de salud por fuente | **3 meses** |
-| 40 | **Los proyectos, en D1** | La base de datos gratuita de Cloudflare en lugar de KV, que en el plan gratuito solo admite 1.000 escrituras al día (y cada guardado es una) | 8, 10 | M · 0 hasta 100.000 escrituras al día | Es una mudanza con datos de gente: con copia y vuelta atrás | **3 meses** |
+| 40 | **Los proyectos, en D1** | La base de datos gratuita de Cloudflare en lugar de KV, que en el plan gratuito solo admite 1.000 escrituras al día (y cada guardado es una) | 8, 10 | M · 0 hasta 100.000 escrituras al día | Si se hace desde el principio, no hay mudanza: `05` la pone en su paso 1 | **Ahora** |
 
 ---
 
 ## 4. Las 5 ideas con más chispa
 
-(Pendiente.)
+Chispa es que digas «esto no lo había visto» y que, además, te haga volver o enseñarlo. Las puntúo como en `creativo/IDEAS.md`: impacto (I), confianza (C) y esfuerzo (E), del 1 al 5; la nota es I × C ÷ E. Las dos primeras tienen maqueta.
+
+| | Idea | En una frase | I | C | E | Nota |
+|---|---|---|---|---|---|---|
+| 1 | **Fechas que esperan** | and also no te avisa cada día: te dice qué día volver | 5 | 4 | 3 | **6,7** |
+| 2 | **El also** | Cuando dos proyectos tuyos se tocan, una línea que empieza por el logotipo te lo dice | 4 | 3 | 2 | **6,0** |
+| 3 | **Tus apuntes, corregidos** | La galerada del corrector, sobre tus propios apuntes | 4 | 4 | 3 | **5,3** |
+| 4 | **La pizarra** | Tú pones los jugadores; and also te dice qué flechas se sostienen | 5 | 3 | 3 | **5,0** |
+| 5 | **La sala** | Un tema de historia que se recorre como un museo | 4 | 3 | 4 | **3,0** |
+
+### 4.1 Fechas que esperan · maqueta
+
+**Qué es.** Cada hecho con fecha futura es una cita. El 15 de diciembre, el IPC definitivo; el 17, el BCE; el 20, la previsión del tiempo para vuestro viaje de Navidad, que AEMET da a siete días; en enero, el euríbor de diciembre; en marzo, tu revisión; del 1 al 15 de julio, la ventana de Nico Paz. Ese día, and also mira solo ese hecho y te lo cuenta en Tu edición: si ha cambiado, el dato viejo tachado y el nuevo encima. Si quieres un recordatorio, te llevas las fechas a tu calendario. and also no manda avisos.
+
+**A quién engancha y cuándo.** A cualquiera con un proyecto vivo, y sobre todo la semana en que algo suyo cambia. Es la respuesta de producto a lo de Carvajal: lo que caduca no se esconde, se cita.
+
+**Por qué funciona.** Volver tiene un motivo real y fechado. Decidir de antemano cuándo vas a hacer algo multiplica la probabilidad de hacerlo (Gollwitzer, 1999, sobre las «intenciones de implementación»); aquí la fecha la pone el mundo y el motivo es tuyo. Y es lo contrario de una racha: no castiga no venir. La frase de la maqueta lo dice: «Vigilar es cosa nuestra; tú vuelve a construir».
+
+**Cómo se ve.** `app/maqueta/ideas/fechas-que-esperan.html`. Una tira con el tiempo cortado donde no pasa nada (como la vista Tiempo), y las fechas una a una: el día en grande, qué cambia, qué hará and also ese día y «lo que hay hoy» con su estado y sus palotes. Lo tuyo, en verde: tu revisión de marzo y vuestro viaje. Lo superado se ve tachado: los 9 millones de Nico Paz.
+
+![Fechas que esperan, escritorio](capturas/ideas/escritorio-fechas-que-esperan.png)
+
+Capturas: `capturas/ideas/escritorio-fechas-que-esperan.png` y `-entera.png`; `capturas/ideas/movil-fechas-que-esperan.png` y `-entera.png`. Sin desplazamiento lateral en 1440 ni en 390, sin errores de consola.
+
+**Cómo medirla**, con los contadores del Worker (sin rastreo de terceros):
+- qué parte de los proyectos tiene al menos una fecha (se espera más de la mitad: 5 de los 13 comienzos del §2 la traen);
+- **la vuelta en fecha**: de quienes tenían una fecha, cuántos abren and also en las 48 horas siguientes. Se da por buena si supera en 15 puntos la vuelta de quienes no tenían ninguna;
+- descargas del calendario.
+
+**Cuesta** M de construir. Y escala bien: la fecha del BCE se mira **una vez para todos** los que la esperan, gracias a la memoria común (n.º 37). Un hilo por fecha, no por persona.
+
+**Lo que la maqueta no enseña** y habrá que diseñar: el día después. El 16 de diciembre, la tarjeta del IPC pasa a «cambió» o «se confirma», con las marcas del corrector. Es el momento que se recuerda.
+
+### 4.2 El also · maqueta
+
+**Qué es.** Cuando dos proyectos tuyos comparten un hecho, una fecha o un autor, una línea te lo dice, y empieza por el logotipo: «*and also:* la inflación decide dos cosas tuyas la misma semana». Es la marca hecha función: el nombre se explica sin explicarlo.
+
+**A quién engancha y cuándo.** A quien ya tiene dos proyectos o más, el día que abre el segundo. Es el «ajá» que un chat no puede dar, porque un chat no sabe qué más llevas entre manos.
+
+**Por qué funciona.** Ver una relación que no habías visto da un placer propio, y aquí es sobre lo tuyo, no sobre lo de todos. Y enseña que and also es honrado: la maqueta tiene una sección entera para lo que no se toca («Que dos cosas pasen en diciembre no las une»).
+
+**Cómo se ve.** `app/maqueta/ideas/el-also.html`. Tres columnas: tu proyecto, lo que comparten y el otro proyecto, con la unión dibujada. Dos clases de puente:
+- **fuerte**, que sale de la memoria (el mismo dato en los dos proyectos), con raya continua;
+- **de idea**, por confirmar (que *Atrapado en el tiempo* hable del eterno retorno es una lectura, no un hecho), con raya discontinua y un botón para buscar quién la firma.
+
+Debajo, «Lo que no dice»: que el IPC suba tu cuota. Eso lo escribió la IA en la prueba, y por eso la línea sale de una plantilla.
+
+![El also, escritorio](capturas/ideas/escritorio-el-also.png)
+
+Capturas: `capturas/ideas/escritorio-el-also.png` y `-entera.png`; `capturas/ideas/movil-el-also.png` y `-entera.png`. Sin desplazamiento lateral, sin errores de consola.
+
+**Lo medido con la IA real** (anexo A, llamada 3). Cinco proyectos y sus diez pares: 0,006 USD y 4,9 s. Encontró el puente de la inflación y no forzó ninguno de los ocho que no existen. Exageró la línea («el IPC… impacta tu revisión de marzo») y no vio el de Nietzsche, que no estaba en sus datos. Conclusión: el puente fuerte sale de la memoria, gratis; la IA solo propone los de idea, y van marcados.
+
+**Cómo medirla.**
+- De quienes tienen dos proyectos o más, cuántos tocan un also.
+- Cuántos usan «Llevar el hecho a los dos proyectos».
+- Cuántos pulsan «No me sirve». Si pasa del 30 %, el umbral está mal puesto.
+
+**Cuesta** S con la memoria; los puentes de idea, M, a 6 meses.
+
+### 4.3 Tus apuntes, corregidos
+
+**Qué es.** Pegas o fotografías tus apuntes y te los devuelve como la galerada de `04-ASPECTO.md`: lo que está bien, a medias o mal, con el artículo o la fuente al margen. Tus apuntes siguen siendo tuyos (en verde); la corrección va en tinta. Lo que tenías mal se convierte en preguntas de Ponte a prueba.
+
+**A quién engancha y cuándo.** Al opositor y al universitario, la noche que ve su propio error marcado con el artículo 86.2 al lado. Es el «and also para estudiantes» que pediste el 05-12.
+
+**Por qué funciona.** Corregirse y luego ponerse a prueba es de lo que mejor funciona para recordar (Roediger y Karpicke, 2006, sobre el efecto de la evaluación). Y no te hace los apuntes: te los corrige. Montar el material sigue siendo estudiar.
+
+**Cómo se vería.** La galerada, con una página de apuntes en lugar de un mensaje de WhatsApp: tu texto con las cinco marcas del corrector y, al margen, la fuente citada. Abajo, «Ponte a prueba con lo que tenías mal».
+
+**Cómo medirla.** Páginas corregidas por estudiante y semana; cuántas pasan a Ponte a prueba; y la conversión al Pase de exámenes.
+
+**Cuesta** M. Por página, una separación: 0,020–0,088 USD y 6 créditos de Tavily. Con fuentes fijas (el BOE para la ley; n.º 39), baja a lo que cueste el modelo y no gasta búsqueda.
+
+**Riesgo.** Una corrección mal hecha antes de un examen hunde la confianza. Solo marca «mal» con fuente oficial; si no la tiene, «sin fuente».
+
+### 4.4 La pizarra
+
+**Qué es.** El sitio para construir a mano: llevas los hechos donde quieres, escribes tus piezas (en verde) y dibujas flechas. Cada flecha se comprueba: «se sostiene, con 2 fuentes», «contradice lo que dice el INE» o «no encuentro fuente: queda como tuya». El campo (tu once) y los días (tu plan) son pizarras con tablero.
+
+**Por qué ella.** «El usuario tiene que poner a los jugadores y tú tienes que darle herramientas que le enganchen» (01-12). Lo que construyes tú lo valoras más (Norton, Mochon y Ariely, 2012, el «efecto IKEA»), y lo recuerdas mejor que lo que lees hecho.
+
+**Cómo se vería.** La sala oscura de `04-ASPECTO.md` con Conexiones en modo libre. Nunca vacía: empieza con los hechos ya colocados, y tú los mueves. Ni corcho ni notas amarillas, que ya rechazaste.
+
+**Cómo medirla.** Proyectos con al menos una relación tuya; relaciones tuyas por persona y semana; y si los que construyen vuelven más que los que solo leen (se espera que sí; si no, la pizarra es un adorno).
+
+**Cuesta** M, porque relacionar dibujando ya existe en `app/vistas/`. Comprobar una flecha, unos 0,011 USD.
+
+### 4.5 La sala
+
+**Qué es.** Un tema de historia o de arte que se recorre como un museo, sala a sala: la ciudad, el asedio, los barcos por tierra, la caída y lo que vino después. Cada sala tiene una pieza grande (una fecha, una cifra, un lugar o un objeto de Commons, nunca una persona), su cartela con fuente y «lo que no se sabe». La última sala es la tuya: lo que añadirías.
+
+**Por qué ella.** «Quiero estudiar un tema de historia y acabar con mi página como un museo, con hechos, historias trepidantes, animaciones» (01-12). Es lo más disruptivo a la vista (criterio 5), y se comparte como una visita, no como una captura. El recorrido en orden ayuda a recordar: es el viejo método de los lugares.
+
+**Cómo medirla.** Visitas que llegan a la última sala; visitas compartidas por visita hecha; y si los alumnos de un tema de clase la terminan.
+
+**Cuesta** L. Es la más cara de las cinco, y por eso va a 6 meses y no antes. **Riesgo:** que parezca una presentación. Si no se puede hacer con el oficio de una revista, mejor no hacerla.
 
 ---
 

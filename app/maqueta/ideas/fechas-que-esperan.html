@@ -127,6 +127,8 @@ code{font:400 .92em var(--dato)}
 .mk i{display:block;width:12px;height:12px;border-radius:50%;background:var(--tinta);border:2px solid var(--papel);box-shadow:0 0 0 1.5px var(--tinta)}
 .mk.izq{transform:translateX(calc(-100% + 7px));align-items:flex-end}
 .mk.izq .t{text-align:right}
+.mk.der{transform:translateX(-7px);align-items:flex-start}
+.mk.der .t{text-align:left}
 .mk .tallo{display:block;width:1.5px;height:58px;background:var(--tinta);margin-bottom:1px}
 .mk.tuya i{background:var(--verde);box-shadow:0 0 0 1.5px var(--verde)}
 .mk.tuya .t,.mk.tuya .d{color:var(--verde)}
@@ -157,6 +159,7 @@ code{font:400 .92em var(--dato)}
 .fecha .acciones{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
 .fecha .hoyes{grid-column:10/-1;border-left:1px solid var(--filete);padding-left:22px}
 .fecha .hoyes .kick{margin-bottom:10px}
+.fecha .hoyes .cifra.otra{margin-top:20px;padding-top:16px;border-top:1px solid var(--filete-2)}
 .fecha .hoyes .est-linea{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font:400 12.5px/1.45 var(--dato);color:var(--gris)}
 .fecha .hoyes .viejo{margin-top:18px;padding-top:12px;border-top:1px solid var(--filete-2);font:400 12.5px/1.5 var(--dato);color:var(--gris)}
 .fecha .hoyes .viejo s{text-decoration:none}
@@ -253,8 +256,8 @@ code{font:400 .92em var(--dato)}
       <div class="tr"><span class="mes">diciembre</span>
         <span class="mk izq" style="left:38.5%"><span class="t">El IPC definitivo</span><span class="d">mar 15</span><i></i></span>
         <span class="mk" style="left:46%"><span class="t">El BCE decide</span><span class="d">jue 17</span><b class="tallo"></b><i></i></span>
-        <span class="mk vago" style="left:68%"><span class="t">Cortylandia, sin fecha</span><span class="d">antes del 26</span><i></i></span>
-        <span class="ventana tuya" style="left:81%;width:15.4%"><span>vuestro viaje</span></span>
+        <span class="mk der" style="left:57.25%"><span class="t">La previsión del viaje</span><span class="d">dom 20</span><i></i></span>
+        <span class="ventana tuya" style="left:79.75%;width:15%"><span>vuestro viaje</span></span>
       </div>
       <div class="corte"><span>nada</span></div>
       <div class="tr"><span class="mes">enero</span>
@@ -272,11 +275,11 @@ code{font:400 .92em var(--dato)}
     </div>
     <p class="lee"><b>Cómo se lee:</b> cada punto es un hecho que aún no ha pasado. El eje se corta donde no hay nada que esperar, como en la vista Tiempo. Lo verde es tuyo; el punto hueco, una fecha sin día exacto.</p>
     <div class="tira-m">
-      <p>6 fechas · dos, la misma semana · la última, en julio de 2027</p>
+      <p>6 fechas · dos dependen de la inflación y caen en tres días · la última, en julio de 2027</p>
       <ol>
         <li><b>mar 15 dic</b> El IPC definitivo</li>
         <li><b>jue 17 dic</b> El BCE decide</li>
-        <li><b>antes del 26</b> Cortylandia, sin fecha</li>
+        <li><b>dom 20 dic</b> La previsión del viaje</li>
         <li><b>principios ene</b> El euríbor de diciembre</li>
         <li class="tuya"><b>marzo</b> Tu revisión</li>
         <li><b>1–15 jul</b> La ventana de Nico Paz</li>
@@ -288,7 +291,7 @@ code{font:400 .92em var(--dato)}
 <!-- ======================= del 14 al 20 de diciembre ======================= -->
 <section class="bloque" aria-labelledby="b1">
   <div class="ret">
-    <header><h2 class="h-sec" id="b1">Del 14 al 20 de diciembre</h2><p>dos cosas, la misma semana · las dos dependen de la inflación</p></header>
+    <header><h2 class="h-sec" id="b1">Del 15 al 17 de diciembre</h2><p>dos cosas en tres días · las dos dependen de la inflación</p></header>
 
     <article class="fecha">
       <div class="dia"><b>15 <small>dic</small></b><span>martes · dentro de 10 días</span></div>
@@ -338,23 +341,25 @@ code{font:400 .92em var(--dato)}
 <!-- ======================= antes de vuestra Navidad ======================= -->
 <section class="bloque" aria-labelledby="b2">
   <div class="ret">
-    <header><h2 class="h-sec" id="b2">Antes del 26 de diciembre</h2><p>lo que aún no tiene día</p></header>
+    <header><h2 class="h-sec" id="b2">Antes de vuestro viaje</h2><p>lo que aún no se sabe, y lo que ya sí</p></header>
     <article class="fecha">
-      <div class="dia"><b class="vago">sin fecha</b><span>se mira el lunes · una vez a la semana, como mucho</span></div>
+      <div class="dia"><b>20 <small>dic</small></b><span>domingo · dentro de 15 días</span></div>
       <div class="que">
         <p class="kick"><b>Navidad con niños en Madrid</b> · proyecto de ejemplo · del 26 al 30 de diciembre</p>
-        <h3>Cortylandia de este año</h3>
+        <h3>El tiempo de vuestros cinco días</h3>
         <dl>
           <dt>Lo que falta</dt>
-          <dd>A 5 de diciembre no hemos encontrado publicadas sus fechas ni sus horarios. Sin eso, no entra en vuestros días.</dd>
+          <dd>La previsión. AEMET la da por municipios a siete días: la del 26 sale el 20, y la del 30, el 24. Hoy cualquier cifra sería inventada.<span class="nota">a siete días es «la tendencia más probable», no un pronóstico exacto · AEMET</span></dd>
           <dt>Lo que hará and also</dt>
-          <dd>Mirarlo una vez a la semana hasta que salga, o hasta el 26, que empezáis. Después deja de mirar: ya no os sirve.</dd>
+          <dd>Mirarla dos veces: el 20, cuando sale, y el 25, la víspera. Si da lluvia, os marca los planes al aire libre y os ofrece el de bajo techo de ese día. Después deja de mirar.</dd>
         </dl>
       </div>
-      <aside class="hoyes" aria-label="Lo que hay hoy">
-        <p class="kick">lo que sí tiene fecha</p>
+      <aside class="hoyes" aria-label="Lo que ya tiene fecha">
+        <p class="kick">lo que ya tiene fecha</p>
         <p class="cifra">31<span class="u">&#8239;dic</span><span class="ud">cierra el mercado de Navidad de la Plaza Mayor · esmadrid.com</span></p>
         <p class="est-linea"><span class="est">confirmado</span><span class="pal" aria-hidden="true"><i class="p-oficial"></i></span>1 oficial</p>
+        <p class="cifra otra">5<span class="u">&#8239;ene</span><span class="ud">último día de Cortylandia · esmadrid.com y Time Out</span></p>
+        <p class="est-linea"><span class="est">confirmado</span><span class="pal" aria-hidden="true"><i class="p-oficial"></i><i class="p-otra"></i></span>1 oficial · 1 menor</p>
       </aside>
     </article>
   </div>
@@ -437,7 +442,7 @@ code{font:400 .92em var(--dato)}
     <p class="col"><b>Se mira ese día, y solo eso</b>Un hilo por fecha, unos 0,02–0,07 USD. Lo superado no se borra: se tacha y apunta al dato nuevo, como el 9 de Nico Paz.</p>
     <p class="col"><b>El recordatorio es tuyo</b>Si quieres que algo te avise, llévate las fechas a tu calendario. and also no te escribe para que vuelvas.</p>
     <p class="no"><b>Lo que no hace:</b> contar días seguidos · avisarte de que hace tiempo que no entras · inventarse una fecha sin fuente · mirar todos los días lo que solo cambia una vez.</p>
-    <p class="colofon">Fuentes de los datos de ejemplo, mirados el 05-12-2026: pensiones, BBVA Mi Jubilación y revista de la Seguridad Social (27-11-2026); IPC adelantado, INE (27-11-2026); BCE, hechos H3, H29, H30 y H31 de <code>app/datos/ejemplo-euribor.json</code>; euríbor, H1 del mismo archivo; mercado de la Plaza Mayor, esmadrid.com; Cortylandia, búsqueda sin resultado a 05-12-2026; Nico Paz, Bloomberg Línea, El Español (26-06-2026) y Trivela, que cita a The Athletic. La nota de la revisión de marzo es la N1 del ejemplo.</p>
+    <p class="colofon">Fuentes de los datos de ejemplo, mirados el 05-12-2026: pensiones, BBVA Mi Jubilación y revista de la Seguridad Social (27-11-2026); IPC adelantado, INE (27-11-2026); BCE, hechos H3, H29, H30 y H31 de <code>app/datos/ejemplo-euribor.json</code>; euríbor, H1 del mismo archivo; mercado de la Plaza Mayor, esmadrid.com; Cortylandia 2026, esmadrid.com y Time Out Madrid; la predicción a siete días, ayuda de la predicción por municipios de AEMET; Nico Paz, Bloomberg Línea, El Español (26-06-2026) y Trivela, que cita a The Athletic. La nota de la revisión de marzo es la N1 del ejemplo.</p>
   </div>
 </section>
 </main>
