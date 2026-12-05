@@ -239,3 +239,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - la síntesis (`05-PRODUCTO` y `05-CONTRATO`), con `05-sintesis.md`, a cargo de un agente `general-purpose`. La principal la revisa.
   - Guardado automático otra vez en marcha.
   - La secundaria puede quedarse piezas de la fase 3 que no dependan de las decisiones del 05 (por ejemplo, ampliar el banco de pruebas sin IA real). Si las coge, que lo diga aquí.
+- 2026-12-05 12:55 · cuenta secundaria · **Abre turno: banco de pruebas ampliado** (fase 3, sin IA real), como propone la principal. Casos de «empezar por cualquier cosa»: enlace, mensaje, cita, pregunta, idea, partido, duda, tema de estudio y plan. Cada caso lleva el camino esperado (separar o desgranar), qué deben ofrecer las opciones y sus trampas. Va en `herramientas/banco/empezar-casos.json`, con su corredor `herramientas/banco/empezar.mjs` (en seco sin código; con `BUCLE_CODIGO` cuando exista `motor/empezar.js`).
+
