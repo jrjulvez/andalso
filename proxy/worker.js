@@ -49,13 +49,18 @@ const INTENTOS_BEDROCK = 3, ESPERAS_BEDROCK = [1000, 3000, 7000], ESPERA_MAX = 7
 // Plan gratuito de Workers: 50 subpeticiones externas (fetch a Bedrock, Tavily, páginas) por petición. Se deja margen:
 // si una operación llega a 45, ya no reintenta ni busca más y termina con lo que tiene o con un mensaje claro.
 const LIMITE_EXTERNAS = 45;
+// Búsquedas y lecturas se cortan antes, dejando sitio a las llamadas que cierran la respuesta (la última vuelta y una reparación):
+// así, al quedarse sin presupuesto, la IA contesta con lo que tiene en vez de fallar la operación entera (12b).
+const RESERVA_RESPUESTA = 3;
+const SIN_PRESUPUESTO = 'Esta operación ha llegado al límite de consultas externas de una petición. No te ha contado; prueba con algo más corto.';
 const SATURADA = 'La IA está saturada ahora mismo: lo hemos intentado tres veces. No te ha contado; prueba otra vez en un minuto.';
 // ---- el motor en el servidor: operaciones, cupos, caché y salud ----
 const OPS_MOTOR = { '/empezar': 'empezar', '/investigar': 'investigar', '/relaciones': 'relaciones', '/redacta': 'redacta' };
 const TIPOS_OP = Object.values(OPS_MOTOR);
 const MAX_CUERPO_MOTOR = 1000000;  // caracteres: un proyecto grande cabe; más, no (CPU y coste)
-const MAX_LECTURAS_OP = 4;         // o.lee por operación (cada una son 2 subpeticiones)
-const MAX_LLAMADAS_OP = 8;         // llamadas a la IA por operación (separar 1-3 + arbitrajes; redacta 2)
+const MAX_LECTURAS_OP = 7;         // o.lee por operación (cada una son 2 subpeticiones): el enlace, la página oficial de 2 series y 4 comprobaciones (12b)
+const MAX_LLAMADAS_OP = 8;         // llamadas a la IA por operación: separar o investigar 1 + consultas fijas 3 + arbitrajes 2 (redacta 2)
+const VIDA_SERIE = 36 * 3600;      // s: la consulta fija de una serie (clave serie:<id>:<día>) vale para todos ese día y algo más
 const MAX_LLAMADAS_CACHE = 2;      // las que puede hacer una operación servida desde la caché (solo arbitrajes de la memoria; no gastan cupo)
 const OPS_A_LA_VEZ = 2;            // operaciones con IA a la vez en todo and also (se cambia en /cfg: ops_a_la_vez)
 const VIDA_CANDADO = 240;          // s: si una operación muere sin soltar su sitio, se libera solo
@@ -787,6 +792,7 @@ async function invocaBedrock(modelo, peticion, env, opc = {}) {
   const ext = opc.externas || { n: 0 };
   const escala = Number.isFinite(Number(env.REINTENTO_ESCALA)) && env.REINTENTO_ESCALA !== undefined ? Number(env.REINTENTO_ESCALA) : 1; // solo las pruebas la bajan
   for (let intento = 1; ; intento++) {
+    if (ext.n + 1 > LIMITE_EXTERNAS) { salud('externas:limite'); return { estado: 503, texto: 'límite de subpeticiones externas', intentos: intento - 1, limite: true }; }
     ext.n++;
     let r;
     try { r = await fetch(`https://bedrock-runtime.${REGION_BEDROCK}.amazonaws.com/model/${encodeURIComponent(modelo)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(opc.timeout || 60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(peticion) }); }
@@ -839,6 +845,7 @@ async function viaBedrockCon(modelo, cuerpo, env, avisa, opc = {}) {
   const llama = async peticion => {
     const x = await invocaBedrock(modelo, peticion, env, { externas: opc.externas, avisa });
     if (x.red) throw falla('Bedrock sin respuesta: ' + x.red, 504);
+    if (x.limite) throw falla('límite de subpeticiones externas', 503, SIN_PRESUPUESTO);
     if (x.estado !== 200) throw falla('Bedrock ' + x.estado + ': ' + x.texto.slice(0, 300), x.estado, x.saturada ? SATURADA : undefined);
     const t = x.texto;
     let d; try { d = JSON.parse(t); } catch (e) { throw falla('Bedrock: respuesta ilegible', 502); }
@@ -964,7 +971,7 @@ async function buscarTavily(entrada, key, opc = {}) {
   if (periodo) cuerpo.time_range = periodo; else if (noticias) cuerpo.time_range = 'month';
   if (dominios) cuerpo.include_domains = dominios;
   const ext = opc.externas || { n: 0 };
-  if (ext.n + 1 > LIMITE_EXTERNAS) return 'No quedan búsquedas en esta petición. Responde con lo que tienes y marca como «sin fuente» lo que no puedas comprobar.';
+  if (ext.n + 1 + RESERVA_RESPUESTA > LIMITE_EXTERNAS) { salud('externas:sin_busqueda'); return 'No quedan búsquedas en esta petición. Responde con lo que tienes y marca como «sin fuente» lo que no puedas comprobar.'; }
   const pedir = async c => {
     ext.n++;
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
@@ -972,7 +979,7 @@ async function buscarTavily(entrada, key, opc = {}) {
   };
   try {
     let r = await pedir(cuerpo), creditos = avanzada ? 2 : 1;
-    if (!r.ok && avanzada && ext.n + 1 <= LIMITE_EXTERNAS) { creditos = 1; r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); } // respaldo barato
+    if (!r.ok && avanzada && ext.n + 1 + RESERVA_RESPUESTA <= LIMITE_EXTERNAS) { creditos = 1; r = await pedir({ query: cuerpo.query, topic: cuerpo.topic, time_range: cuerpo.time_range, search_depth: 'basic', max_results: 6, include_answer: false }); } // respaldo barato
     if (r.ok) { ESPERA(suma('tavily:' + mes(), creditos, DIA * 40)); salud('tavily', creditos); }
     ESPERA(suma('tvq:' + hoy(), 1, DIA * 3));
     if (!r.ok) return 'La búsqueda ha fallado (' + r.status + '). Si no puedes comprobar un dato, dilo con «sin fuente».';
@@ -1453,7 +1460,8 @@ async function operaMotor(req, env, kv, cors, c) {
   };
   // ---- o.lee: la misma lectura que /lee, para que el motor compruebe las cifras en sus fuentes (contrato § 2.2) ----
   const lee = async url => {
-    if (++ctx.lecturas > MAX_LECTURAS_OP || ctx.externas.n + 3 > LIMITE_EXTERNAS) return null;
+    if (ctx.lecturas >= MAX_LECTURAS_OP || ctx.externas.n + 2 + RESERVA_RESPUESTA > LIMITE_EXTERNAS) { salud('externas:sin_lectura'); return null; }
+    ctx.lecturas++;
     const u = urlPublica(String(url || '').trim().slice(0, 1000)); if (!u) return null;
     ctx.externas.n += 2; // metaDe y la página
     const p = await leePagina(u);
@@ -1462,15 +1470,30 @@ async function operaMotor(req, env, kv, cors, c) {
   // ---- la caché por huella: la misma entrada separada una vez vale para todos ----
   const prefijo = tipo === 'investigar' ? 'ivg:' : 'sep:';
   const claveCache = async k => prefijo + (await huella(prefijo + k + '|' + (op.modelo || 'defecto'))).slice(0, 40);
+  // Las consultas fijas de las series (motor/fijas.js, 11c) van aparte: la clave serie:<id>:<día> se guarda tal cual, sin prefijo
+  // ni modelo, para que la compartan empezar, investigar, Haiku y Sonnet (la neutralidad de los gemelos); solo si salió bien,
+  // unas 36 h; y un acierto ahí no hace «de caché» la operación: el resto sí ha costado (12b).
+  const esSerie = k => typeof k === 'string' && /^serie:[a-z0-9-]{1,60}:[0-9A-Za-z:-]{4,40}$/.test(k);
   const cache = {
-    get: async k => { try { const v = await kv.get(await claveCache(k)); if (v) { ctx.deCache = true; return JSON.parse(v); } } catch (e) {} return null; },
-    put: async (k, v) => { try { salud('kv:cache'); await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) }); } catch (e) {} }
+    get: async k => {
+      try {
+        if (esSerie(k)) { const v = await kv.get(k); salud(v ? 'serie:acierto' : 'serie:fallo'); return v ? JSON.parse(v) : null; }
+        const v = await kv.get(await claveCache(k)); if (v) { ctx.deCache = true; return JSON.parse(v); }
+      } catch (e) {}
+      return null;
+    },
+    put: async (k, v) => {
+      try {
+        if (esSerie(k)) { if (!v || v.ok !== true) return; salud('kv:cache'); salud('serie:guardada'); await kv.put(k, JSON.stringify(v), { expirationTtl: VIDA_SERIE }); return; }
+        salud('kv:cache'); await kv.put(await claveCache(k), JSON.stringify(v), { expirationTtl: vidaCache(tipo, k, v) });
+      } catch (e) {}
+    }
   };
   const corre = async () => {
     const t0 = Date.now();
     let st = 200, fin;
     try {
-      const r = await op.ejecuta({ llama, lee, cache, hoy: hoy() });
+      const r = await op.ejecuta({ llama, lee, cache, hoy: hoy(), maxLecturas: op.lecturas });
       if (!r || r.error) { st = 422; fin = { error: { type: 'motor', message: (r && r.error) || 'El motor no ha devuelto nada.' } }; salud('err:motor'); await devuelve(true); }
       else { fin = r; salud((ctx.cobrando ? 'op:' : 'cache:') + tipo); }
     } catch (e) {
