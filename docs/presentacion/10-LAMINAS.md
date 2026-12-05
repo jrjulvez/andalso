@@ -197,6 +197,9 @@ Encargo: `docs/equipo/REVISION-FASE3.md`, apartado D (paneles): arreglo 9, fecha
 - **Textos (C).** Cabecera con datos («2 de 11 puestos · 2 avisos · comprobado el 5 dic 2026») y la línea de uso una sola vez, en Newsreader, hasta el primer gesto («Arrastra un nombre a su puesto.»). Fuera «Sin IA: la guarda mira tus hechos», la leyenda «lo tuyo, en verde» y «se te pregunta antes» (ahora «gasta 1 pregunta · antes se confirma»). «Lo que no cuadra · 1 choque · 3 avisos». En el motor: «De «Patinar sobre hielo» no tienes ningún hecho: compruébalo.», «Lo de «…» está en disputa: las fuentes no coinciden.», y ningún identificador interno (H1, Z9) en los avisos. La ficha de lo que no tiene hechos lo dice una vez: «Sin comprobar: no tienes ningún hecho de esto.» y «Nada con fuente todavía. Compruébalo y lo que salga quedará aquí.»
 - **Las vistas (C y 2).** Conexiones: «11 hechos · 10 relaciones de ejemplo» (con las tuyas, «5 hechos · 1 relación tuya») y, la primera vez, «Arrastra de un hecho a otro para relacionarlos.». Tiempo, Causa y Mapa, solo datos. La nota de abajo, solo la clave de las relaciones. Las preguntas de «Lo que falta» ya no repiten la misma línea debajo de cada una. La línea de gasto de la ficha, en Newsreader.
 
+- **Conexiones en el móvil** se abría con un acercamiento que cortaba piezas por la derecha. Ahora, al abrir, se ve todo con margen a 390x844 (el lienzo toma la altura de lo que hay a la escala que cabe); solo con muchos hechos (escala por debajo de 0,25) se empieza cerca del más relacionado, como en escritorio.
+- **«sin confirmar» del motor.** El motor ya llama así al estado (11-MOTOR, fase 4). Láminas y vistas lo aceptan con el mismo trato y peso que «una fuente», que queda como sinónimo para los ejemplos antiguos.
+
 ### Pruebas
 | Prueba | Resultado |
 |---|---|

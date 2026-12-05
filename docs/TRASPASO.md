@@ -444,3 +444,12 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
     - el repaso tiene que usar `hecho.pregunta`, que ya da el motor;
     - quitar de la app las reescrituras de `opciones.hace` y `comprueba`, ahora que el motor ya los da bien.
   - Pendiente del agente de láminas y vistas: su fase 4 y el zoom de Conexiones en el móvil. Después, `marca` vuelve a revisar.
+- 2026-12-05 17:40 · cuenta principal · **Fase 4, láminas y vistas: terminado.** Pasan 88 pruebas en láminas, 116 en vistas y 105 en la app.
+  - Hecho:
+    - Carvajal ha salido del campo;
+    - Días empieza en el plan y, en el móvil, es una agenda compacta;
+    - Mapa es un itinerario numerado;
+    - fechas y coordenadas, en español;
+    - Conexiones se abre entera en el móvil.
+  - Falta el mapa de calles. Va a la hoja de ruta.
+  - **Siguiente:** `marca` vuelve a revisar sobre las capturas nuevas. Después, una última vuelta corta de la app: el repaso con `pregunta` y sin reescrituras de los textos del motor.
