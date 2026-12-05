@@ -170,6 +170,7 @@
       if (revisa(p, c, ix, c.permite).length) continue;
       const k = c.accion.op + ':' + JSON.stringify(c.accion.hilo || c.accion.hueco || c.accion.obra || c.accion.id || c.accion.vista || c.accion.proyecto || c.accion.sobre || '');
       if (vistas.has(k) || buenas.some(b => S.parecido(b.texto, c.texto) >= .7)) continue;
+      if (c.fuente === 'hilo' && buenas.some(b => b.fuente === 'vence' && c.nombra.includes(b.nombra[0]))) continue; // ya está la fecha de ese hecho
       vistas.add(k); buenas.push(c);
     }
     // de 3 a 5: una de cada fuente primero (en el orden del contrato), sin más de dos hilos; luego, lo que quede

@@ -106,22 +106,24 @@
     if (!sep || sep.error) return { error: (sep && sep.error) || 'Nada que incorporar.' };
     const p = asegura(clona(proyecto || nuevoProyecto())), s = clona(sep);
     const cuando = (s.entrada && s.entrada.cuando) || new Date().toISOString();
-    const origen = s.puerta === 'desgranar' || (!s.afirmaciones.length && s.obra !== undefined) ? 'desgranar' : (o.origen || 'separar');
+    const origen = s.puerta === 'desgranar' || (!o.origen && !lista(s.afirmaciones).length && s.obra !== undefined) ? 'desgranar' : (o.origen || 'separar');
     s.puerta = s.puerta || (origen === 'desgranar' ? 'desgranar' : 'separar');
     s.entrada.tipo = s.entrada.tipo || TIPO_DE(s.tipo);
     lista(s.grano).forEach(h => { h.origen = h.origen || origen; if (h.fuentes && h.fuentes.length) h.comprobado = h.comprobado || cuando; });
-    const informe = await MEM.incorpora(p, s, { llama: o.llama, completa: true, maxArbitrajes: o.maxArbitrajes });
+    // al investigar (o.hilo) no hay entrada: los hechos apuntan al hilo
+    const informe = await MEM.incorpora(p, s, { llama: o.llama, completa: !o.hilo, hilo: o.hilo, maxArbitrajes: o.maxArbitrajes });
     const aHecho = {}; lista(informe.mapa).forEach(m => { aHecho[m.grano] = m.hecho; });
     // la entrada guardada: cada afirmación apunta a su hecho
-    const ent = p.entradas[p.entradas.length - 1];
+    const ent = o.hilo ? { id: '' } : p.entradas[p.entradas.length - 1];
     const idDe = afId => { const g = lista(s.grano).find(h => lista(h.de).includes(afId)); return g ? aHecho[g.id] || '' : ''; };
     lista(ent.afirmaciones).forEach(a => { a.hecho = idDe(a.id); });
     if (ent.premisa) ent.premisa = Object.assign({}, ent.premisa, { hecho: idDe(ent.premisa.id) });
+    const de = o.hilo ? { hilo: o.hilo } : { entrada: ent.id };
     // voces, paja e hilos
     let nv = maxId(p.voces, 'V'), np = maxId(p.paja, 'P'), nl = maxId(p.hilos, 'L');
-    lista(s.dicho).forEach(d => { const dice = limpia(d.texto || d.dice); if (dice && !p.voces.some(v => v.dice === dice && v.quien === limpia(d.quien))) p.voces.push({ id: 'V' + (++nv), quien: limpia(d.quien) || 'sin firma', dice, sobre: '', entrada: ent.id, fuente: d.fuente || null }); });
-    lista(s.paja).forEach(x => { if (p.modo === 'estudiar' && x.veredicto === 'dicho') return; p.paja.push({ id: 'P' + (++np), texto: x.texto, veredicto: x.veredicto, por: x.por || '', entrada: ent.id }); }); // en estudio, lo dicho nunca es paja
-    lista(s.hilos).forEach(q => { if (!p.hilos.some(h => S.parecido(h.pregunta, q) >= .7)) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: ent.id, estado: 'abierto', resultado: null }); });
+    lista(s.dicho).forEach(d => { const dice = limpia(d.texto || d.dice); if (dice && !p.voces.some(v => v.dice === dice && v.quien === limpia(d.quien))) p.voces.push(Object.assign({ id: 'V' + (++nv), quien: limpia(d.quien) || 'sin firma', dice, sobre: o.desde && /^H/.test(o.desde) ? o.desde : '' }, de, { fuente: d.fuente || null })); });
+    lista(s.paja).forEach(x => { if (p.modo === 'estudiar' && x.veredicto === 'dicho') return; p.paja.push(Object.assign({ id: 'P' + (++np), texto: x.texto, veredicto: x.veredicto, por: x.por || '' }, de)); }); // en estudio, lo dicho nunca es paja
+    lista(s.hilos).forEach(q => { if (!p.hilos.some(h => S.parecido(h.pregunta, q) >= .7)) p.hilos.push({ id: 'L' + (++nl), pregunta: q, desde: o.desde || ent.id, estado: 'abierto', resultado: null }); });
     // las piezas: una por nombre; los hechos dicen de cuáles hablan
     let nz = maxId(p.piezas, 'Z');
     const clave = n => sinAcentos(n).replace(/[^a-z0-9ñ]+/g, ' ').trim();
@@ -138,7 +140,7 @@
     moverRelaciones(p);
     if (!p.titulo) p.titulo = tituloDe(s);
     if (o.modo && !proyecto) p.modo = o.modo;
-    return { proyecto: sello(p), informe: Object.assign(informe, { entrada: ent.id }) };
+    return { proyecto: sello(p), informe: Object.assign(informe, { entrada: ent.id, aHecho }) };
   }
   function moverRelaciones(p) {
     let nr = maxId(p.relaciones, 'R');
@@ -176,7 +178,7 @@
     }
     sep.puerta = puerta;
     const base = proyecto ? proyecto : nuevoProyecto({ modo, forma: '' });
-    const r = await incorporaEnProyecto(base, sep, { llama: o.llama, modo });
+    const r = await incorporaEnProyecto(base, sep, { llama: o.llama, modo, maxArbitrajes: o.maxArbitrajes });
     if (r.error) return Object.assign({ puerta, duda: rec.duda }, r);
     const entrada = r.proyecto.entradas.find(e => e.id === r.informe.entrada);
     const O = op();
@@ -286,6 +288,6 @@
     return p;
   }
 
-  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR };
+  const api = { reconoce, empezar, incorporaEnProyecto, nuevoProyecto, aNucleo2, nota, fechasDe, MODELO, BUSQUEDAS, TIPOS_SEPARAR, TIPOS_DESGRANAR, RELACIONES, _: { asegura, sello, maxId, moverRelaciones, clona } };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).empezar = api;
 })(typeof window !== 'undefined' ? window : globalThis);
