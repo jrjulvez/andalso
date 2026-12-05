@@ -29,9 +29,9 @@ ok(!C.comprueba(tema, noticia(buena.apartados[0].parrafos, { titular: 'El euríb
 ok(C.comprueba(tema, noticia(buena.apartados[0].parrafos, { nosabe: [] })).avisos.some(a => a.tipo === 'lo que no se sabe'), 'avisa si no dice qué falta por saber');
 
 const t1 = R.tuya(tema, 'H32', 'H1', 'explica', 'la inflación empuja al BCE y el euríbor lo descuenta');
-ok(t1.relacion && t1.relacion.sostiene === 'tuya' && t1.tema.relaciones.length === tema.relaciones.length + 1 && tema.relaciones.length === 10, 'relación tuya añadida sin tocar el tema original');
+ok(t1.relacion && t1.relacion.sostiene === 'tuya' && t1.tema.relaciones.length === tema.relaciones.length + 1 && tema.relaciones.length === 9, 'relación tuya añadida sin tocar el tema original');
 ok(R.tuya(t1.tema, 'H32', 'H1', 'explica').error, 'no repite una relación');
 ok(R.tuya(tema, 'H1', 'H1', 'explica').error && R.tuya(tema, 'H1', 'X', 'explica').error && R.tuya(tema, 'H1', 'H2', 'causa').error, 'rechaza sí misma, hecho inexistente y tipo inventado');
-ok(R.quita(t1.tema, t1.relacion.id).relaciones.length === 10, 'quita la relación');
+ok(R.quita(t1.tema, t1.relacion.id).relaciones.length === 9, 'quita la relación');
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);

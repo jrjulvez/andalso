@@ -19,10 +19,10 @@
     "medio": "",
     "original": "⚠️ Ojo los que tenéis hipoteca: el euríbor se ha disparado al 4% y en enero las cuotas suben 300 euros al mes. Los bancos se están forrando a nuestra costa. Pasadlo.",
     "lectura": "",
-    "de_que_va": "El mensaje alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 €/mes en las hipotecas variables. Lo lanza un anónimo de WhatsApp y mezcla cifras inventadas con una tendencia alcista real.",
+    "de_que_va": "El mensaje alerta sobre una supuesta subida del euríbor al 4% y un encarecimiento de 300 € al mes en las hipotecas variables. Lo lanza un anónimo de WhatsApp y mezcla cifras inventadas con una tendencia alcista real.",
     "estado": {
      "etiqueta": "desmentido",
-     "explicacion": "Dos cifras que no son así y dos opiniones. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 89–103 €/mes, lo da una sola fuente."
+     "explicacion": "Dos cifras no son así y el resto es opinión. El euríbor cerró noviembre de 2026 en el 3,314 %, su máximo anual (Banco de España, confirmado), no en el 4 %. Para una hipoteca de 150.000 € a 25 años con diferencial del 1 %, la subida estimada en la revisión ronda los 89–103 € al mes, no los 300 €; eso solo lo respalda una fuente de referencia."
     },
     "afirmaciones": [
      {
@@ -64,7 +64,7 @@
       "literal": true,
       "clase": "predicción",
       "veredicto": "no es así",
-      "porque": "Las fuentes calculan subidas de entre 89 € y 103 €/mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
+      "porque": "Las fuentes calculan subidas de entre 89 € y 103 € al mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
       "quien": "",
       "fuentes": [
        {
@@ -81,7 +81,7 @@
        }
       ],
       "hecho": "H2",
-      "nota": "Lo da una sola fuente."
+      "nota": "Eso solo lo respalda una fuente de referencia."
      },
      {
       "id": "a4",
@@ -138,7 +138,7 @@
     "de_que_va": "El titular informa del dato mensual del euríbor de noviembre de 2026, que marca el valor más alto del año. Importa porque determina la revisión de las hipotecas variables de miles de familias en España.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "Dos que son así a medias. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 3,314 %, lo da una sola fuente."
+     "explicacion": "Dos son así a medias. El euríbor cerró noviembre de 2026 en el 3,314 %, su máximo anual (Banco de España, confirmado)."
     },
     "afirmaciones": [
      {
@@ -190,6 +190,12 @@
       "quien": "",
       "fuentes": [
        {
+        "medio": "Banco de España",
+        "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+        "fecha": "2026-12-01",
+        "tipo": "oficial"
+       },
+       {
         "medio": "Finanzas.com",
         "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
         "fecha": "2026-11-30",
@@ -202,8 +208,8 @@
         "tipo": "referencia"
        }
       ],
-      "hecho": "H4",
-      "nota": "Lo da una sola fuente."
+      "hecho": "H1",
+      "nota": ""
      }
     ],
     "coste": {
@@ -228,7 +234,7 @@
     "de_que_va": "Una columna de opinión afirma que el euríbor ha cerrado noviembre al alza, superando el 3,3 %, y que eso encarecerá las hipotecas variables. Lo dice el autor de la columna y afecta a todos los hipotecados con tipo variable que tengan una revisión próxima.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "Dos que son así y una opinión."
+     "explicacion": "Dos son así y el resto es opinión."
     },
     "afirmaciones": [
      {
@@ -276,7 +282,7 @@
       "literal": true,
       "clase": "predicción",
       "veredicto": "es así",
-      "porque": "Revisión anual compara con noviembre 2025 (2,217 %): la cuota sube ~86-90 € al mes.",
+      "porque": "Revisión anual compara con noviembre 2025 (2,217 %): la cuota sube ~86–90 € al mes.",
       "quien": "",
       "fuentes": [
        {
@@ -287,7 +293,7 @@
        }
       ],
       "hecho": "H2",
-      "nota": "Lo da una sola fuente."
+      "nota": "Eso solo lo respalda una fuente de referencia."
      },
      {
       "id": "a3",
@@ -328,7 +334,7 @@
     "de_que_va": "El artículo de El País explica que el euríbor cerró noviembre de 2026 en el 3,314%, su nivel más alto en más de dos años, impulsado por la inflación energética y la expectativa de nueva subida de tipos del BCE en diciembre. Importa porque afecta directamente a las cuotas de millones de hipotecas variables en España.",
     "estado": {
      "etiqueta": "confirmado",
-     "explicacion": "Dos que son así a medias, dos que son así, dos opiniones y una sin fuente. El dato bueno, 3,314 % (noviembre de 2026, Banco de España), está confirmado. Y el dato bueno, 54 %, solo lo dan fuentes menores."
+     "explicacion": "Dos son así a medias, dos son así, una no tiene fuente y el resto es opinión. El euríbor cerró noviembre de 2026 en el 3,314 %, su máximo anual (Banco de España, confirmado). Los mercados de derivados asignan un 54 % de probabilidad a una subida adicional del BCE en marzo de 2027; eso lo da una sola fuente."
     },
     "afirmaciones": [
      {
@@ -381,7 +387,7 @@
        }
       ],
       "hecho": "H28",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": "Eso solo lo dan fuentes menores."
      },
      {
       "id": "a3",
@@ -407,7 +413,7 @@
        }
       ],
       "hecho": "H29",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": "Eso solo lo dan fuentes menores."
      },
      {
       "id": "a4",
@@ -478,7 +484,7 @@
        }
       ],
       "hecho": "H30",
-      "nota": "Solo fuentes menores: tómatelo con cautela."
+      "nota": "Eso lo da una sola fuente."
      }
     ],
     "coste": {
@@ -538,6 +544,18 @@
       "url": "https://www.bankinter.com/blog/economia/euribor-mensual",
       "fecha": "",
       "tipo": "otra"
+     },
+     {
+      "medio": "Finanzas.com",
+      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
+      "fecha": "2026-11-30",
+      "tipo": "otra"
+     },
+     {
+      "medio": "Expansión",
+      "url": "https://www.expansion.com/mercados/euribor/2026/11/20/euribor-hoy-20-noviembre-euribor-cierra-semana-nuevo-maximo-acerca-3-4.html",
+      "fecha": "2026-11-20",
+      "tipo": "referencia"
      }
     ],
     "vistas": [
@@ -551,7 +569,8 @@
      {
       "entrada": "euribor-titular",
       "afirmaciones": [
-       "a1"
+       "a1",
+       "a2"
       ],
       "corrige": false
      },
@@ -595,8 +614,8 @@
    },
    {
     "id": "H2",
-    "enunciado": "Para una hipoteca de 150.000 € a 25 años con diferencial del 1%, la subida estimada en la revisión ronda los 89-103 €/mes, según varios medios especializados.",
-    "estado": "una fuente",
+    "enunciado": "Para una hipoteca de 150.000 € a 25 años con diferencial del 1%, la subida estimada en la revisión ronda los 89–103 € al mes, según varios medios especializados.",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "finanzas.com",
@@ -656,7 +675,7 @@
    {
     "id": "H3",
     "enunciado": "El BCE celebra reunión el 17 de diciembre de 2026, y el mercado descuenta una subida de tipos de 25 puntos básicos que podría llevar el euríbor por encima del 3,4% por primera vez desde 2024.",
-    "estado": "una fuente",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "Expansión",
@@ -702,55 +721,9 @@
     "huella": "c:25pb@2026-12"
    },
    {
-    "id": "H4",
-    "enunciado": "El 3,314% de noviembre es la media mensual más alta de 2026, superando el 3,247% de septiembre.",
-    "estado": "una fuente",
-    "fuentes": [
-     {
-      "medio": "Finanzas.com",
-      "url": "https://www.finanzas.com/inmobiliario/euribor-cierra-noviembre-encima-33-cifra-alta-2026.html",
-      "fecha": "2026-11-30",
-      "tipo": "otra"
-     },
-     {
-      "medio": "Expansión",
-      "url": "https://www.expansion.com/mercados/euribor/2026/11/20/euribor-hoy-20-noviembre-euribor-cierra-semana-nuevo-maximo-acerca-3-4.html",
-      "fecha": "2026-11-20",
-      "tipo": "referencia"
-     }
-    ],
-    "vistas": [
-     {
-      "entrada": "euribor-titular",
-      "afirmaciones": [
-       "a2"
-      ],
-      "corrige": false
-     }
-    ],
-    "origen": "separar",
-    "desmiente": 0,
-    "also": false,
-    "creado": "2026-12-03T00:17:05.563Z",
-    "actualizado": "2026-12-03T00:17:05.563Z",
-    "cifra": {
-     "valor": 3.314,
-     "unidad": "%"
-    },
-    "fecha": "2026-11",
-    "lugar": null,
-    "corto": "Media más alta del año",
-    "vence": "",
-    "cambia": false,
-    "comprobado": "2026-12-03T00:17:05.563Z",
-    "verificada": null,
-    "piezas": [],
-    "huella": "c:3.314%@2026-11"
-   },
-   {
     "id": "H5",
     "enunciado": "En noviembre de 2025 el euríbor estaba en el 2,217%, lo que supone que en un año ha subido más de 1 punto porcentual.",
-    "estado": "una fuente",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "RTVE",
@@ -794,7 +767,7 @@
    {
     "id": "H6",
     "enunciado": "El 62,5 % de las nuevas hipotecas sobre vivienda firmadas en septiembre de 2026 fueron a tipo fijo, según el INE, por lo que la subida del euríbor no afecta a más de la mitad de los nuevos hipotecados.",
-    "estado": "fuentes menores",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "Roams (con dato INE)",
@@ -932,7 +905,7 @@
    {
     "id": "H30",
     "enunciado": "Los mercados de derivados asignan un 54% de probabilidad a una subida adicional del BCE en marzo de 2027, según Morningstar a 1 de diciembre de 2026.",
-    "estado": "fuentes menores",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "Morningstar",
@@ -972,7 +945,7 @@
    {
     "id": "H31",
     "enunciado": "El BCE ya aplicó dos subidas de tipos en 2026 (junio y septiembre, +0,25% cada una), llevando la facilidad de depósito del 2,00% al 2,50% actual antes de la reunión de diciembre.",
-    "estado": "una fuente",
+    "estado": "sin confirmar",
     "fuentes": [
      {
       "medio": "Rankia",
@@ -1122,7 +1095,7 @@
     "id": "P2",
     "texto": "en enero las cuotas suben 300 euros al mes",
     "veredicto": "no es así",
-    "por": "Las fuentes calculan subidas de entre 89 € y 103 €/mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
+    "por": "Las fuentes calculan subidas de entre 89 € y 103 € al mes en hipotecas tipo de 150.000 €; 300 € triplica esa cifra.",
     "entrada": "euribor-whatsapp"
    },
    {
@@ -1241,16 +1214,6 @@
    },
    {
     "id": "R8",
-    "de": "H4",
-    "a": "H1",
-    "tipo": "amplia",
-    "porque": "la media más alta del año",
-    "sostiene": "fuente",
-    "fuentes": [],
-    "ejemplo": true
-   },
-   {
-    "id": "R9",
     "de": "H30",
     "a": "H29",
     "tipo": "amplia",
@@ -1260,7 +1223,7 @@
     "ejemplo": true
    },
    {
-    "id": "R10",
+    "id": "R9",
     "de": "H6",
     "a": "H2",
     "tipo": "contradice",

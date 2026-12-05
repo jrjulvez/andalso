@@ -212,7 +212,7 @@ const ok = (c, txt) => { if (c) { oks++; console.log('OK    ' + txt); } else { f
       r = await reg();
       ok(r[r.length - 1] === 'alTocar', 'escritorio · teclado: Intro sobre un hecho llama a alTocar');
       await p.keyboard.press('Escape');
-      await p.locator('#vista .av-capa [data-h="H4"]').focus(); await p.keyboard.press('r');
+      await p.locator('#vista .av-capa [data-h="H5"]').focus(); await p.keyboard.press('r');
       await p.locator('#vista .av-capa [data-h="H6"]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
       ok(await p.locator('#vista .av-elige').count() === 1, 'escritorio · teclado: R sobre un hecho y después Intro sobre otro abre «qué relación hay»');
       await p.keyboard.press('Escape');

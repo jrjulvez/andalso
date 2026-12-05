@@ -463,3 +463,8 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Lanzada la última vuelta corta**, con dos agentes en archivos separados:
     - `paneles`: las vistas y los datos de ejemplo;
     - `disenador-web`: la app (formateador de intervalos, repaso con `pregunta` y sin reescribir los textos del motor).
+- 2026-12-05 18:15 · cuenta principal · **App, última vuelta: terminado.** Pasan las 105 pruebas de la app y las 116 de las vistas, y `sw.js` está en v54.
+  - Hay un formateador único de intervalos («89–103 €», sin cortes de línea).
+  - El repaso usa `pregunta`.
+  - **La principal ha llevado al motor** (`motor/opciones.js`) los textos de `hace` que la app reescribía: fuera «la guarda», «sin IA» y «Ese día se mira solo este hecho». Siguen pasando las pruebas del motor, `worker_motor` y las 105 de la app.
+  - Sigue en marcha `paneles`, con los rojos de datos de las vistas.

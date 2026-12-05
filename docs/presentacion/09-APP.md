@@ -145,3 +145,13 @@ Encargo: `docs/equipo/REVISION-FASE3.md`, apartado D. Solo `app/` (app.js, clien
 - **Láminas:** la página sintética (B9) vive en `app/laminas/index.html`; no sale en las capturas de la app, pero no la he tocado.
 - **Vistas:** en móvil, Conexiones abre con un zoom que corta piezas.
 - **Repaso:** la ficha y la pregunta enseñan el mismo enunciado tapado; se puede quitar uno.
+
+**Última vuelta corta (05-12, tras la segunda pasada de `REVISION-FASE3.md`; `sw.js` a `andalso-v54`)**
+- **Rojo B, las cifras.** Un solo formateador al pintar (`duro` y `rangoTxt` en `app.js`): el intervalo va «89–103 €», con raya corta sin espacios y espacio duro antes de la unidad, y entero en un `.nw` (no se parte ni «89-» ni «103 €/mes»). Pasa por él todo lo que se pinta: la nota del corrector, la glosa, las fichas, el grano, los avisos y el lienzo del cartel. Fuera los espacios finos de la corrección sobre el tachado. Una fecha ISO no se toma por intervalo.
+- **La raya a tamaño cartel** (🟠 3): en `.cifra` y en el lienzo se dibuja como filete a media altura de las cifras; en Gloock grande ya no se lee «89 103 €».
+- **Repaso y «Ponte a prueba»** usan la pregunta del hecho (`cliente.pregunta`: `h.pregunta` o, en lo guardado antes, `separar.preguntaDe`); sin pregunta, el enunciado con la cifra tapada, como antes. «¿Cuándo…?» se contesta con la fecha.
+- **Distractores de la misma unidad** (🟠 4): primero la cifra que te llegó y no era (el 4 %), luego las del proyecto más cercanas; sin dos, no hay pregunta (en el proyecto corto de la prueba quedan 2). La mala, solo tachada (el fondo al 58 % caía en la línea base y parecía subrayado).
+- **Fuera de la app lo que ya da el motor:** «La cifra N», «párrafo N de…», «Hay preguntas abiertas…» y la regla de «la guarda avisa». Se quedan, porque el motor aún los escribe: los ids H y las fechas ISO de `comprueba` (a propósito, para `redacta`) y los textos de `opciones.hace` («la guarda comprueba», «El borrador con IA», «Ese día se mira solo este hecho», «sin IA»). **Pendiente en `motor/opciones.js`.**
+- **Pulido:** «Para informarte · Pasar a estudiar» con su aire; «6 preguntas con tus hechos…» en Newsreader gris; el pie dice «lo dicho, con quien lo dice»; el aviso lleva sombra para leerse como capa encima.
+- **Sin tocar** (otro encargo): Causa y efecto con «una fuente», el 3,314 % repetido en los paneles y Conexiones en el móvil.
+- Pruebas: `app.js` 105 bien, `vistas.js` 116 bien. Capturas de `capturas/app/` rehechas.
