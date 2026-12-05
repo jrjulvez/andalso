@@ -462,11 +462,12 @@ const VArticula = (() => {
   // el centro: el de la primera capa que lo tenga; si aún no hay capa, la semilla (lo que has traído)
   const centroDe = t => { for (const c of t.capas) { const e = c.elementos.find(x => x.lado === 'centro'); if (e) return Object.assign({}, e, t.ajustes[e.id] || {}, { capa: c.id }); } return null; };
   function tarjeta(t, e, cls, nace, d) {
-    const x = document.createElement('div'), m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)';
-    x.className = `pz ${cls || ''}${e.capa === 'mio' ? ' mio' : ''}${nace ? ' nace' : ''}`; x.dataset.id = e.id;
+    const x = document.createElement('div'), abierta = ['falta', 'abierto'].includes(e.lado) && e.marca !== 'previsto', ok_ = e.marca === 'comprobado', m = abierta || ok_ ? '' : textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)';
+    x.className = `pz ${cls || ''}${e.capa === 'mio' ? ' mio' : ''}${nace ? ' nace' : ''}${ok_ ? ' ok' : ''}${abierta ? ' abierta' : ''}`; x.dataset.id = e.id;
     x.style.setProperty('--c', e.capa === 'mio' ? LUZ : colorDe(t, e.capa)); x.style.setProperty('--m', cm); x.style.setProperty('--d', (d || 0) + 's');
     const sub = (['voces', 'posturas'].includes(e.lado) && e.quien) ? e.quien : (e.a || '');
-    x.innerHTML = `${m ? `<span class="se">${esc(m)}</span>` : (cls || '').includes('borr') ? '<span class="se esp">Comprobando…</span>' : ''}<b>${esc(e.n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}`;
+    const borr = (cls || '').includes('borr');
+    x.innerHTML = `${borr ? '<span class="se esp">Comprobando…</span>' : m ? `<span class="se">${esc(m)}</span>` : ''}${ok_ && !borr ? '<i class="ok" title="Comprobado"></i>' : ''}<b>${esc(e.n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}`;
     return x;
   }
   function tarjetaCentro(t, e, nace) {
@@ -474,7 +475,8 @@ const VArticula = (() => {
     if (sem) e = { id: '_semilla', n: t.semilla ? t.semilla.texto : (t.titulo || ''), capa: '' };
     const m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)', preg = t.escenario === 'pregunta';
     x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
-    const tipo = t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
+    const nombreF = t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
+    const tipo = nombreF && (!t.semilla || !SEPARAR.includes(t.semilla.tipo)) ? nombreF : t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
     const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
     let pie = '';
     if (sem) pie = `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
@@ -488,7 +490,7 @@ const VArticula = (() => {
     const pos = new Map(), lados = ladosDe(t), cw = centro.offsetWidth, ch = centro.offsetHeight, rot = [];
     if (ancho()) {
       pos.set(centro.dataset.id, [-cw / 2, -ch / 2]);
-      const W = 236, G = 12, colX = cw / 2 + 150 + W / 2;
+      const W = 236, G = 12, colX = Math.max(cw / 2 + 110, (3 * W + 32) / 2 + 48) + W / 2;
       // hecho: izquierda «de dónde viene»; arriba «quién dice qué»; derecha «consecuencias» e «y después»; abajo «lo que no se sabe»
       const sitio = Object.fromEntries(F_(t).lados.map(l => [l[0], l[2]]));
       const grupos = { izq: [], der: [], arr: [], aba: [] };
@@ -579,7 +581,8 @@ const VArticula = (() => {
     encuadra(t, quieto) {
       const els = [...plano.querySelectorAll('.pz,.rot')]; if (!els.length) return;
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; els.forEach(el => { const x = parseFloat(el.style.left), y = parseFloat(el.style.top); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + el.offsetWidth); y1 = Math.max(y1, y + el.offsetHeight); });
-      const top = $('#cab').getBoundingClientRect().bottom + 14, bot = innerHeight - $('#abajo').offsetHeight - 24, left = ancho() ? 24 : 12, right = innerWidth - (ancho() ? 24 : 12);
+      let top = (ancho() ? $('#cab').getBoundingClientRect().bottom : Math.max($('#cab').getBoundingClientRect().bottom, $('#hilo').getBoundingClientRect().bottom)) + 14, bot = innerHeight - $('#abajo').offsetHeight - 24; let left = ancho() ? 24 : 12; const right = innerWidth - (ancho() ? 24 : 12);
+      const hl = $('#hilo').getBoundingClientRect(); if (ancho() && hl.width) left = Math.max(left, hl.right + 20);
       let k = Math.min((right - left) / (x1 - x0 + 40), (bot - top) / (y1 - y0 + 40), 1.15); if (!ancho()) k = Math.min(1, (right - left) / (x1 - x0 + 10));
       k = Math.max(.3, k); k0 = k;
       const tx = (left + right) / 2 - (x0 + x1) / 2 * k, ty = ancho() ? (top + bot) / 2 - (y0 + y1) / 2 * k : top - y0 * k;
@@ -691,6 +694,7 @@ addEventListener('resize', () => { midePie(); if (vista === VCampo) pinta(); els
 function abreFicha(e) {
   const t = tema(), c = t.capas.find(x => x.id === e.capa), f = $('#ficha'); f.style.setProperty('--c', e.capa === 'mio' ? 'var(--luz)' : colorDe(t, e.capa));
   document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco')); const nd = NODOS.get(e.id); if (nd) nd.els.forEach(x => x.classList.add('foco'));
+  LAZOS.forEach(l => l.el.classList.toggle('vivo', l.de === e.id || l.a === e.id)); // sus relaciones se encienden
   const lz = (t.lazos || []).filter(l => l.de === e.id || l.a === e.id);
   if (e.capa === 'mio') {
     f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Lo tuyo</span><h2>${esc(e.n)}</h2><p>${vista === VMuseo ? 'Tu nota en esta sala.' : 'Arrástralo para moverlo.'} and also lo tiene en cuenta cuando preguntas.</p><div class="acc"><button data-quita>Quitar</button></div>`;
@@ -711,7 +715,7 @@ function abreFicha(e) {
   f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
 }
 const nombreDe = id => { const n = NODOS.get(id); return n ? n.e.n : id; };
-function cierraFicha() { $('#ficha').classList.remove('on'); document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco')); }
+function cierraFicha() { $('#ficha').classList.remove('on'); document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco')); document.querySelectorAll('.vivo').forEach(x => x.classList.remove('vivo')); }
 function fondo(pos) {
   if (modo === 'mio') { modo = null; pintaPuertas(); return fichaNuevo(pos); }
   if (modo === 'conecta') return;
@@ -736,7 +740,7 @@ function fichaLazo(a, b) {
 }
 
 // ---------- hilo (capas), puertas y cabecera ----------
-function pintaCab() { const t = tema(); $('#tit').textContent = t ? (t.titulo || 'Tu tema') : ''; $('#sub').textContent = t ? (t.sub || '') : ''; document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
+function pintaCab() { const t = tema(); pintaInvita(); $('#tit').textContent = t ? (t.titulo || (t.semilla ? '' : 'Tu tema')) : ''; $('#sub').textContent = t ? (t.sub || '') : ''; document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
 function pintaHilo() {
   const t = tema(), h = $('#hilo'); if (!t) { h.innerHTML = ''; return; }
   const fila = (id, titulo, color, extra) => `<div class="cp${t.off[id] ? ' off' : ''}" style="--c:${color}"><button class="ojo" data-ojo="${id}" aria-label="Encender o apagar ${esc(titulo)}"></button><button class="vu" data-vuela="${id}" title="${esc(titulo)}">${esc(titulo)}</button>${extra || ''}</div>`;
@@ -794,6 +798,33 @@ function muestraInicio(volver) {
 }
 $('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); };
 function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); }
+// ---------- los ejemplos de la primera visita: grabados, sin gastar IA, y nacen igual que lo tuyo ----------
+const EJEMPLOS = [
+  { id: 'ej-constantinopla', archivo: 'ejemplos/constantinopla.json', k: 'Un hecho', txt: 'Constantinopla, 1453' },
+  { id: 'ej-alejandria', archivo: 'ejemplos/alejandria.json', k: 'Una pregunta', txt: 'La Biblioteca de Alejandría' },
+  { id: 'demo-cafe', k: 'Un tema', txt: 'El café, en un mapa' }
+];
+const grabados = new Map();
+async function ejemplo(id, rapido) {
+  const ej = EJEMPLOS.find(x => x.id === id) || EJEMPLOS[0];
+  if (!ej.archivo) return abreDemo();
+  let g = grabados.get(ej.id);
+  if (!g) { try { g = await (await fetch(ej.archivo)).json(); grabados.set(ej.id, g); } catch (e) { return abreDemo(); } }
+  const t = JSON.parse(JSON.stringify(g)), capas = t.capas; t.capas = []; t._recien = true; t.demo = true;
+  est.temas = est.temas.filter(x => !(x.demo && x.ejemplo)); est.temas.unshift(t); abre(t.id);
+  // la misma coreografía que cuando traes algo tuyo, más deprisa: llega la semilla, nacen las piezas como borrador y se sellan
+  const pasos = rapido ? [0, 50, 100] : [900, 2600, 4400];
+  setTimeout(() => { if (tema() !== t) return; t.titulo = g.titulo; t.sub = g.sub; pintaCab(); capas.forEach(c => { c.comprobando = true; t.capas.push(c); }); delete t._recien; pinta(capas[0].id); }, pasos[0]);
+  setTimeout(() => { if (tema() !== t) return; capas.forEach(c => delete c.comprobando); VArticula.sella(capas[0].id); pinta(); ls.set('aa_escenarios', JSON.stringify(est)); }, pasos[1]);
+}
+function pintaInvita() {
+  const t = tema(), z = $('#invita'), ver = !!(t && t.demo);
+  z.hidden = !ver; $('#q').placeholder = ver ? 'Trae lo que te interese: un hecho, una pregunta, un enlace, un tema…' : 'Pregunta algo y mira cómo crece…'; $('#enviar').textContent = ver ? 'Traer' : 'Preguntar';
+  if (!ver) return midePie();
+  z.innerHTML = `<span class="lema"><b>Trae algo que te interese y míralo crecer.</b> Esto es un ejemplo: toca cualquier pieza.</span>` + EJEMPLOS.map(x => `<button data-ej="${x.id}" class="${x.id === t.id ? 'act' : ''}"><i>${esc(x.k)}</i>${esc(x.txt)}</button>`).join('');
+  z.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => ejemplo(b.dataset.ej));
+  midePie();
+}
 // lo que traes se reconoce sin IA (motor/empezar.js): lo que afirma algo nace como HECHO; una pregunta o una duda, como PREGUNTA
 const SEPARAR = ['articulo', 'titular', 'mensaje', 'captura', 'cita', 'comentario', 'fichaje'];
 function reconoce(q) { try { const me = (window.andalsoMotor || {}).empezar; return me && me.reconoce ? me.reconoce({ texto: q }) : null; } catch (e) { return null; } }
@@ -820,7 +851,7 @@ function empieza(q) {
   est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
 }
 $('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; $('#qini').value = ''; empieza(q); };
-$('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = ''; pregunta(q); };
+$('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = ''; const t = tema(); if (t && t.demo) return empieza(q); pregunta(q); };
 document.addEventListener('click', ev => { const b = ev.target.closest('.ficha [data-q]'); if (b) { cierraFicha(); pregunta(b.dataset.q); } });
 
 // ---------- Tu mundo: tus temas unidos por lo que comparten ----------
@@ -832,7 +863,7 @@ function comparten(a, b) {
   return comun.length ? A.get(comun[0]).split(/[(,·–-]/)[0].trim() : null;
 }
 function pintaMundo() {
-  const z = $('#mundo'), ts = est.temas.filter(t => t.capas.length || t.mios.length);
+  const z = $('#mundo'), ts = est.temas.filter(t => !t.ejemplo && (t.capas.length || t.mios.length));
   $('#inicio').classList.toggle('con-mundo', ts.length > 0); z.classList.toggle('on', ts.length > 0);
   $('#inicio h1').textContent = ts.length ? 'Tu mundo' : 'Pregunta. El mapa hace el resto.';
   $('#inicio p').textContent = ts.length ? 'Tus temas, unidos por lo que comparten. Abre uno o empieza otro.' : 'Un tema, un plan o una duda. Cada pregunta enciende una capa: lugares, equipos, ideas, épocas. Lo tuyo lo pones tú.';
@@ -1054,7 +1085,7 @@ function aviso(html, largo) { const a = $('#aviso'); a.innerHTML = html; a.class
 const qs = new URLSearchParams(location.search);
 if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { ls.set('aa_codigo', qs.get('c')); history.replaceState(null, '', location.pathname); }
 midePie(); pintaCuenta();
-if (tema()) abre(est.actual); else muestraInicio();
+if (tema() && !tema().ejemplo) abre(est.actual); else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio(); else ejemplo(qs.get('ej') || 'ej-constantinopla');
 sincroniza(true);
 window.andalsoApp = { est, tema, pinta, abre, noticiaDe, cartel }; // para pruebas
 })();

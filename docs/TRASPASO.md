@@ -538,3 +538,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   7. **Mercado** (`16d-MERCADO.md`).
 
   IA real después de las 00:00 UTC, 45 de las 60 llamadas del día: 25 para la integración y 20 para el laboratorio. Los seis tipos son ejemplos: «vale para todo».
+- 2026-12-05 22:36 · cuenta principal · **El fundador: «Me parece bien la primera versión, adelante».** Se toma como visto bueno al alcance de la versión 1 con el concepto de esta noche (CONCEPTO.md):
+  - traer cualquier cosa con un gesto;
+  - el tema se adapta a su escenario;
+  - hilos personales;
+  - el esquema que relaciona ideas y se ve de forma espectacular;
+  - «ponte a prueba» para estudiar;
+  - volver y encontrar algo;
+  - verificado por debajo;
+  - compartir, solo con el cartel que ya existe.
+
+  Sigue fuera lo que se dejó para después: la Sala de verdad, el pago y el correo del domingo.
