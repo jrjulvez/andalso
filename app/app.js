@@ -304,11 +304,12 @@ const HACE = [
 const haceTxt = t => HACE.reduce((x, [a, b]) => x.replace(a, b), String(t || '')).trim();
 // lo que hace investigar se dice una vez, en la cabecera; cada fila lleva solo «gasta 1»
 const invLinea = ops => lista(ops).some(esInv) ? linea('Investigar busca en fuentes fiables y engancha lo nuevo a lo que ya tienes.') : '';
-function opcionesHTML(ops) {
+// en lo que llega, «Manda la corrección» abre la imagen ahí mismo, sin llevarlo antes a un proyecto
+function opcionesHTML(ops, llega) {
   return `<ol class="opciones">${lista(ops).map((o, i) => { const hace = esInv(o) ? '' : haceTxt(o.hace), g = gastaTxt(o); return `<li>
     <p class="t${/^¿|\?$/.test(o.texto) || esInv(o) ? ' preg' : ''}">${duro(o.texto)}</p>
     ${hace || g ? `<p class="hace">${duro(hace)}${hace && g ? ' · ' : ''}${g ? `<b class="gasta">${g}</b>` : ''}</p>` : ''}
-    <button class="acc" type="button" data-opcion="${i}">${esc(ETIQ[o.accion && o.accion.op] || o.verbo || 'Hacer')}${S('flecha')}</button></li>`; }).join('')}</ol>`;
+    <button class="acc" type="button" ${llega && o.accion && o.accion.op === 'compartir' ? 'data-accion="cartel"' : `data-opcion="${i}"`}>${esc(ETIQ[o.accion && o.accion.op] || o.verbo || 'Hacer')}${S('flecha')}</button></li>`; }).join('')}</ol>`;
 }
 async function haz(p, o) { // ejecuta una opción sobre un proyecto ya guardado
   const a = o.accion || {};
@@ -526,7 +527,7 @@ function vistaLlega() {
   const conCartel = !desg && lista(e.afirmaciones).some(a => a.veredicto === 'no es así') && !ops.some(o => o.accion && o.accion.op === 'compartir');
   h += `<section class="tirar" aria-labelledby="t-tirar">
       <header><h2 class="h-gran" id="t-tirar">Por dónde tirar</h2>${invLinea(ops)}</header>
-      ${opcionesHTML(ops)}
+      ${opcionesHTML(ops, true)}
       <div class="llevar">${pr ? `<button class="btn" type="button" id="llevar">Guárdalo en «${esc(pr.titulo)}»${S('flecha')}</button>
         <p class="destino">${unidos.length ? `Se junta con ${unidos.length === 1 ? 'un hecho' : unidos.length + ' hechos'} que ya tenías; no se repite nada.` : 'Entra como cosa nueva del proyecto.'}</p>` : `
         <button class="btn" type="button" id="llevar">Llévalo a un proyecto${S('flecha')}</button>
