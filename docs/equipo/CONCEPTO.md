@@ -8,6 +8,8 @@ Página única y obligatoria para todos los agentes, desde el 05-12-2026 por la 
 
 > «Partimos de una cosa que puede ser: un link, una idea, un hecho, un partido, un tema, un comentario, una pregunta... lo que sea, una cita, una duda... ese es el comienzo. Y a partir de ahí and also escala. Da opciones, relaciona, representa, comparte. No es lo que haces con un chat solo, para eso ChatGPT.»
 
+> «Imagina que preguntas sobre un hecho histórico de algo que has leído: lo copias o preguntas aquí. Con lo que te devuelve, sugieres hilos por donde tirar, o preguntas que hacer: ¿cómo afectó eso a España en este siglo? Que te dé opciones personalizadas, no random. Que construyas algo que luego puedas visualizar de manera espectacular. Como cuando estudias y te creas un esquema que relaciona ideas y así te lo aprendes. Por eso tiene mucho que ver con quien estudia, y a eso debe servir.» (05-12, por la noche)
+
 ## En una frase
 
 **Traes algo que te interesa y crece delante de ti: le preguntas, lo relacionas con lo tuyo, entiendes su contexto y lo compones a tu manera. Lo puedes ver de varias formas y todo es verdad.**
@@ -41,17 +43,31 @@ Alguien curioso o que estudia: le interesa la historia, la cultura o algo que ha
 
 Cada pieza nace a la vista, se toca, se puede relacionar con lo tuyo y se puede componer.
 
+## Las tres claves del 05-12 por la noche
+
+1. **Opciones personalizadas, no al azar.** Los hilos y las preguntas que se sugieren salen de lo que acaba de devolver y de **quién eres tú**:
+   - dónde vives («¿cómo afectó eso a España en este siglo?»);
+   - qué estudias o qué temas tienes ya («esto se cruza con tu tema de la Reconquista»);
+   - qué has preguntado antes y qué te falta por entender.
+
+   Una opción genérica que valdría para cualquiera («Saber más», «Contexto histórico») no sirve.
+2. **Lo que construyes es un esquema que relaciona ideas**, como el que te haces al estudiar: cada pregunta añade ideas al esquema y las une con las que ya había. Montarlo es aprenderlo.
+3. **Ese esquema se puede ver de manera espectacular:** como mapa de ideas, línea del tiempo, mapa o causa y efecto. La visualización es la recompensa de lo que has construido, no el punto de partida.
+
+**Para quien estudia:** el producto tiene que servirle a un estudiante para entender y aprenderse un tema. Para eso sirven el esquema, el repaso, el «¿qué se me escapa?» y el «ponte a prueba con lo tuyo».
+
 ## Lo que el fundador ha dicho que no
 
 - No pierdas tiempo en compartir: se queda el cartel que ya existe, tal cual.
 - El Madrid y las alineaciones quedan fuera: son el peor ejemplo y el más difícil.
 - Nada de corcho, flúor, diseño plano, paneles que no se tocan, ni nada que parezca «hecho con IA».
 
-## La prueba (la única vara)
+## La prueba (la única vara: cinco preguntas)
 
 1. Alguien entra por primera vez: ¿entiende en 5 segundos que aquí se trae algo que te interesa y crece?
 2. Pega un hecho o una pregunta: ¿nace algo que se mira y se toca, y que da ganas de tirar del hilo?
-3. ¿Es claramente mejor que preguntárselo a un chat?
-4. ¿Se ve distinto a todo lo que hay, sin parecer hecho con IA?
+3. ¿Las opciones para seguir son personales (España, tus temas, lo que estudias) y no genéricas?
+4. ¿Al final queda un esquema tuyo que relaciona ideas y se ve de forma espectacular, claramente mejor que preguntárselo a un chat?
+5. ¿Se ve distinto a todo lo que hay, sin parecer hecho con IA?
 
 Si una respuesta es «no», no se enseña.
