@@ -518,3 +518,13 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
 - 2026-12-05 22:11 · cuenta principal · **Publicado en la web, a petición del fundador** («publica en la web lo que tienes ahora para probarlo»): https://github.com/jrjulvez/andalso/pull/19, juntado en `main`. Pages y el intermediario se publicaron bien (los dos workflows en verde; `/salud` responde). La portada no cambia: la app nueva está en `andalso.news/app/`, las láminas en `/app/laminas/` y la Sala en `/app/maqueta/ideas/sala.html`. Antes, todas las pruebas sin red en verde. **Ojo, otra cuenta:** desde ahora `main` lleva el intermediario nuevo; lo que se cambie en `proxy/` o `motor/` y se junte se publica solo. La presentación final irá en otro PR.
 - 2026-12-05 22:17 · cuenta principal · **ALTO. El fundador ha visto la app publicada en `/app/` y la rechaza:** «esto que me pasas es una auténtica mierda». No se sigue con el plan de esta noche (banco con `--verdad`, el 13, la fase 5) ni con el pulido del corrector hasta replantear con él. Lectura de la principal: lo construido es un verificador en texto, que se parece a lo que ya existe, mientras que el producto que pidió parte de cualquier cosa y crece, da opciones, relaciona y lo representa (criterios 1, 5, 6 y 7). Ninguna cuenta toca `app/`, `motor/` ni la presentación hasta que haya un plan nuevo apuntado aquí.
 - 2026-12-05 22:19 · cuenta principal · **Plan nuevo tras el rechazo («todo junto, es lo peor que hemos tenido»):** se vuelve a los escenarios (`mesa/escenario/`, look «Noche»), que es lo mejor que ha tenido el fundador, y el motor del núcleo 2 queda debajo, nunca como primera pantalla. Encargo `docs/equipo/encargos/16-escenario-primero.md`, lanzado en la principal. `app/` queda congelada. El banco con `--verdad` y el 13 se aplazan: solo se gasta IA real en el 16.
+- 2026-12-05 22:27 · cuenta principal · **El fundador pide un equipo en bucle con todos los tokens** («esta cuenta es para sacar esto adelante… llévalo hasta el final»). Lo hecho:
+  - **`docs/equipo/CONCEPTO.md`:** la página única del concepto, con sus palabras. La leen todos los agentes antes de nada.
+  - **La tarea programada pasa a ser cada hora** (minuto 17), con el bucle del 16:
+    1. construir;
+    2. mirar;
+    3. críticas en paralelo;
+    4. volver a construir.
+  - **Lo que está en marcha:** el 16 (constructor, en `mesa/escenario/`) y, en paralelo, dos exploradores:
+    - `creativo`, con maquetas de cómo se articula un hecho y una pregunta, en `mesa/escenario/ideas/`;
+    - contenido verificado de historia y cultura para la primera visita, en `docs/contenido/`.
