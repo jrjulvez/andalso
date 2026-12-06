@@ -1,0 +1,841 @@
+{
+  "id": "desamortizacion-mendizabal",
+  "tipo": "hecho",
+  "clase": "tema de estudio",
+  "entrada": "La desamortización de Mendizábal (1836)",
+  "centro": {
+    "texto": "Entre 1835 y 1837 los gobiernos liberales suprimieron casi todas las órdenes religiosas y el Estado vendió sus bienes en subasta, sobre todo para recoger deuda pública y pagar la guerra carlista. Los decretos clave son del 19 de febrero y el 8 de marzo de 1836.",
+    "estado": "confirmado",
+    "nota": "Es un tema de estudio, no una frase que se confirme o no: el centro resume lo que fue. Lo que se discute son sus efectos sociales.",
+    "fuentes": [
+      {
+        "medio": "Wikipedia (español): Desamortización española",
+        "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+        "fecha": "06-12-2026"
+      },
+      {
+        "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+        "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+        "fecha": "06-12-2026"
+      },
+      {
+        "medio": "Wikipedia (inglés): Ecclesiastical confiscations of Mendizábal",
+        "url": "https://en.wikipedia.org/wiki/Ecclesiastical_confiscations_of_Mendiz%C3%A1bal",
+        "fecha": "06-12-2026"
+      }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "manos-muertas",
+      "papel": "explica",
+      "titulo": "Qué eran las «manos muertas»",
+      "texto": "Eran los bienes que no se podían vender, hipotecar ni ceder, sobre todo los de la Iglesia y las órdenes religiosas y las tierras de los municipios. Desamortizar era expropiarlos y venderlos en subasta pública.",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "definicion",
+      "papel": "voces",
+      "titulo": "La definición de Tomás y Valiente",
+      "texto": "El historiador Francisco Tomás y Valiente la resumió como «apropiación por parte del Estado y por decisión unilateral suya de bienes inmuebles pertenecientes a «manos muertas»; venta de los mismos, y asignación del importe obtenido con las ventas a la amortización de los títulos de la deuda».",
+      "fecha": "1971",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "deuda",
+      "papel": "explica",
+      "titulo": "Una deuda enorme",
+      "texto": "La finalidad prioritaria de las desamortizaciones fue conseguir ingresos extraordinarios para amortizar los títulos de deuda pública, sobre todo los vales reales que el Estado emitía para financiarse.",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "guerra-carlista",
+      "papel": "explica",
+      "titulo": "Pagar la guerra carlista",
+      "texto": "Desde 1833 se libraba la primera guerra carlista entre los partidarios de Carlos María Isidro y los de Isabel II. El gobierno no tenía recursos para pagar al ejército isabelino.",
+      "fecha": "1833-1840",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Primera guerra carlista",
+          "url": "https://es.wikipedia.org/wiki/Primera_guerra_carlista",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "precedentes",
+      "papel": "explica",
+      "titulo": "No era la primera",
+      "texto": "Hubo antes una desamortización en 1798 (la llamada de Godoy, aunque la decretó su sucesor Urquijo), un decreto de las Cortes de Cádiz de 1813 que habló de «bienes nacionales» y otro del Trienio Liberal en 1820.",
+      "fecha": "1798-1820",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización de Godoy",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_de_Godoy",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "mendizabal",
+      "papel": "explica",
+      "titulo": "Un financiero gaditano",
+      "texto": "Juan Álvarez Mendizábal (Cádiz, 1790-Madrid, 1853) hizo negocios y contactos financieros en Londres durante su exilio. Volvió en 1835 y el 14 de septiembre pasó a presidir el gobierno.",
+      "fecha": "14-09-1835",
+      "lugar": "Madrid",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "exclaustracion-1835",
+      "papel": "explica",
+      "titulo": "Primero, cerrar conventos",
+      "texto": "Ya el gobierno del conde de Toreno, por Real Orden del 25 de julio de 1835, suprimió los conventos con menos de doce religiosos profesos. El 11 de octubre se suprimieron los monasterios de órdenes monacales y militares.",
+      "fecha": "25-07-1835",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "decretos-1836",
+      "papel": "explica",
+      "titulo": "Los decretos de 1836",
+      "texto": "El 19 de febrero de 1836 se decretó la venta de los bienes inmuebles de esos monasterios, y el 8 de marzo la supresión se extendió a todos los monasterios y congregaciones de varones. Mendizábal gobernaba con plenos poderes por la Ley del Voto de Confianza del 16 de enero.",
+      "fecha": "19-02-1836",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "monjas-1837",
+      "papel": "explica",
+      "titulo": "En 1837, también las monjas",
+      "texto": "Un real decreto de julio de 1837 extendió la desamortización a las casas de religiosas.",
+      "fecha": "07-1837",
+      "estado": "matizado",
+      "nota": "La misma página de Wikipedia da dos fechas para el decreto: el 27 y el 29 de julio de 1837.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "titulos",
+      "papel": "explica",
+      "titulo": "Pagar con papel devaluado",
+      "texto": "En las subastas se aceptaron títulos de la deuda por su valor nominal, muy por encima de lo que valían en el mercado. Así bajaba la deuda y subía su cotización, pero los compradores pagaban mucho menos de lo que valían las fincas.",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "grandes-lotes",
+      "papel": "provoco",
+      "titulo": "Lotes para ricos",
+      "texto": "Las comisiones municipales hicieron lotes grandes que los pequeños labradores no podían pagar. Las tierras las compraron nobles y burgueses urbanos adinerados, y no surgió la clase media de propietarios que se buscaba.",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "excomunion",
+      "papel": "provoco",
+      "titulo": "Excomunión y testaferros",
+      "texto": "La Iglesia excomulgó a quienes expropiaban y a quienes compraban, así que muchos compraron a través de intermediarios o testaferros. El papa Gregorio XVI protestó en una alocución del 1 de febrero de 1836 y retiró a su representante en España.",
+      "fecha": "01-02-1836",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): Ecclesiastical confiscations of Mendizábal",
+          "url": "https://en.wikipedia.org/wiki/Ecclesiastical_confiscations_of_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "frailes",
+      "papel": "provoco",
+      "titulo": "Miles de frailes en la calle",
+      "texto": "La exclaustración dejó sin convento a miles de religiosos. Julio Caro Baroja describió al viejo fraile exclaustrado «soportando su miseria, escuálido, enlevitado, dando clases de latín en los colegios, o realizando otros trabajillos mal pagados».",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "ciudades",
+      "papel": "provoco",
+      "titulo": "De ciudad conventual a burguesa",
+      "texto": "Muchos conventos pasaron a ser museos, hospitales, oficinas o cuarteles, y otros se derribaron para abrir calles y plazas. En Madrid, el gobernador Salustiano de Olózaga mandó derribar diecisiete conventos.",
+      "lugar": "Madrid",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "patrimonio",
+      "papel": "provoco",
+      "titulo": "Cuadros, libros y ruinas",
+      "texto": "Muchos cuadros y libros de los monasterios se vendieron baratos y acabaron fuera de España, aunque gran parte de los libros fue a bibliotecas públicas y universidades. Monasterios como Poblet quedaron abandonados en 1835.",
+      "fecha": "1835",
+      "lugar": "Poblet (Tarragona)",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Monasterio de Poblet",
+          "url": "https://es.wikipedia.org/wiki/Monasterio_de_Poblet",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "herr",
+      "papel": "voces",
+      "titulo": "¿Cambió quién tenía la tierra?",
+      "texto": "Según los trabajos de Richard Herr, la desamortización concentró la propiedad en proporción a como ya estaba en cada región: en el sur latifundista reforzó el latifundio y en el norte no fue así. No hubo un cambio radical en la estructura de la propiedad.",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "quien-compro",
+      "papel": "no-se-sabe",
+      "titulo": "¿Quién compró de verdad?",
+      "texto": "Al comprar muchos a través de testaferros, el comprador real queda oculto en parte. Durante mucho tiempo se dijo que Mendizábal no compró nada; hoy se sabe que sí compró tierras, aunque pocas y las tuvo que vender.",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "campo",
+      "papel": "despues",
+      "titulo": "Más tierra cultivada",
+      "texto": "Aumentaron la superficie cultivada y la productividad, con nuevas inversiones de los propietarios; en Andalucía se extendieron mucho el olivar y la vid. A cambio, creció la deforestación.",
+      "estado": "matizado",
+      "nota": "La Wikipedia lo dice del conjunto de las desamortizaciones del siglo XIX, no solo de la de Mendizábal.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desamortización española",
+          "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "deuda-sin-resolver",
+      "papel": "despues",
+      "titulo": "La deuda siguió ahí",
+      "texto": "En su segundo paso por el gobierno, ya como ministro de Hacienda, la Hacienda tuvo que suspender el pago de los intereses de la deuda que vencían el 1 de noviembre de 1836.",
+      "fecha": "01-11-1836",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "mito",
+      "papel": "voces",
+      "titulo": "Dos mitos de Mendizábal",
+      "texto": "A su muerte nació un mito positivo, el del estadista revolucionario que murió pobre, que recogió Galdós en un Episodio nacional, y otro negativo, el del anticlerical que quitó sus bienes a la Iglesia en beneficio de especuladores y tenedores de deuda.",
+      "fecha": "1853",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Juan Álvarez Mendizábal",
+          "url": "https://es.wikipedia.org/wiki/Juan_%C3%81lvarez_Mendiz%C3%A1bal",
+          "fecha": "06-12-2026"
+        }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "campo",
+      "a": "herr",
+      "tipo": "amplia",
+      "porque": "Cambió cómo se cultivaba la tierra, aunque no tanto quién la tenía."
+    },
+    {
+      "de": "deuda",
+      "a": "decretos-1836",
+      "tipo": "explica",
+      "porque": "Las ventas servían para recoger y amortizar títulos de deuda."
+    },
+    {
+      "de": "guerra-carlista",
+      "a": "decretos-1836",
+      "tipo": "explica",
+      "porque": "Hacía falta dinero para pagar al ejército isabelino."
+    },
+    {
+      "de": "manos-muertas",
+      "a": "decretos-1836",
+      "tipo": "explica",
+      "porque": "Lo que se vendía eran bienes que hasta entonces no podían salir al mercado."
+    },
+    {
+      "de": "precedentes",
+      "a": "decretos-1836",
+      "tipo": "amplia",
+      "porque": "Mendizábal siguió un camino abierto en 1798, 1813 y 1820."
+    },
+    {
+      "de": "exclaustracion-1835",
+      "a": "decretos-1836",
+      "tipo": "consecuencia",
+      "porque": "Primero se suprimieron las comunidades; después se vendieron sus bienes."
+    },
+    {
+      "de": "mendizabal",
+      "a": "decretos-1836",
+      "tipo": "explica",
+      "porque": "Sus contactos financieros y los plenos poderes de 1836 hicieron posible la operación."
+    },
+    {
+      "de": "decretos-1836",
+      "a": "monjas-1837",
+      "tipo": "consecuencia",
+      "porque": "La supresión se amplió de los varones a las religiosas."
+    },
+    {
+      "de": "titulos",
+      "a": "grandes-lotes",
+      "tipo": "explica",
+      "porque": "Quien tenía títulos de deuda compraba barato; el pequeño labrador no los tenía."
+    },
+    {
+      "de": "grandes-lotes",
+      "a": "herr",
+      "tipo": "amplia",
+      "porque": "Herr matiza dónde se concentró la tierra: en el sur, sí; en el norte, no tanto."
+    },
+    {
+      "de": "excomunion",
+      "a": "quien-compro",
+      "tipo": "explica",
+      "porque": "Los testaferros ocultan quién compró."
+    },
+    {
+      "de": "decretos-1836",
+      "a": "frailes",
+      "tipo": "consecuencia",
+      "porque": "Sin conventos, los religiosos quedaron en la calle."
+    },
+    {
+      "de": "decretos-1836",
+      "a": "ciudades",
+      "tipo": "consecuencia",
+      "porque": "Los edificios vaciados cambiaron la cara de las ciudades."
+    },
+    {
+      "de": "decretos-1836",
+      "a": "patrimonio",
+      "tipo": "consecuencia",
+      "porque": "Lo que había dentro de los monasterios se vendió, se salvó o se perdió."
+    },
+    {
+      "de": "titulos",
+      "a": "deuda-sin-resolver",
+      "tipo": "contradice",
+      "porque": "Bajar la deuda era el objetivo, y aun así hubo que dejar de pagar intereses."
+    },
+    {
+      "de": "definicion",
+      "a": "deuda",
+      "tipo": "explica",
+      "porque": "La definición pone la deuda en el centro, por encima de la reforma agraria."
+    },
+    {
+      "de": "mito",
+      "a": "excomunion",
+      "tipo": "amplia",
+      "porque": "El mito negativo recoge la visión de quienes se sintieron despojados."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Si vas a un museo de tu ciudad, ¿cuántas obras vienen de conventos desamortizados?",
+      "anade": [
+        {
+          "id": "junta-1836",
+          "papel": "explica",
+          "titulo": "Una junta para salvar el arte",
+          "texto": "Para proteger los bienes artísticos de las órdenes suprimidas, una Real Orden del 13 de enero de 1836 creó una junta, con un papel importante de la Real Academia de Bellas Artes de San Fernando.",
+          "fecha": "13-01-1836",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Museo de la Trinidad",
+              "url": "https://es.wikipedia.org/wiki/Museo_de_la_Trinidad",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "trinidad",
+          "papel": "despues",
+          "titulo": "El Museo de la Trinidad",
+          "texto": "Una Real Orden del 31 de diciembre de 1837 dispuso un Museo Nacional con las obras incautadas, en el antiguo convento madrileño de la Trinidad Calzada. Reunió obras de Ávila, Burgos, Madrid, Segovia, Toledo y Valladolid.",
+          "fecha": "31-12-1837",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Museo de la Trinidad",
+              "url": "https://es.wikipedia.org/wiki/Museo_de_la_Trinidad",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "al-prado",
+          "papel": "despues",
+          "titulo": "Al Prado en 1872",
+          "texto": "El museo se disolvió en 1872 y sus fondos, más de mil seiscientas piezas, pasaron al Museo del Prado.",
+          "fecha": "1872",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Museo de la Trinidad",
+              "url": "https://es.wikipedia.org/wiki/Museo_de_la_Trinidad",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "patrimonio",
+          "a": "junta-1836",
+          "tipo": "consecuencia",
+          "porque": "El riesgo de perder el arte de los conventos llevó a crear la junta."
+        },
+        {
+          "de": "junta-1836",
+          "a": "trinidad",
+          "tipo": "consecuencia",
+          "porque": "Lo incautado acabó formando un museo."
+        },
+        {
+          "de": "ciudades",
+          "a": "trinidad",
+          "tipo": "ejemplo",
+          "porque": "Un convento desamortizado convertido en museo."
+        }
+      ]
+    },
+    {
+      "texto": "Para tu examen: ¿en qué se diferencia de la de Madoz de 1855?",
+      "anade": [
+        {
+          "id": "madoz",
+          "papel": "despues",
+          "titulo": "Madoz, 1855",
+          "texto": "En el bienio progresista, el ministro de Hacienda Pascual Madoz hizo una nueva desamortización, publicada en la Gaceta de Madrid el 3 de mayo de 1855 y ejecutada con más control que la de Mendizábal.",
+          "fecha": "03-05-1855",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Pascual Madoz",
+              "url": "https://es.wikipedia.org/wiki/Pascual_Madoz",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "comunales",
+          "papel": "explica",
+          "titulo": "Ahora, también los comunales",
+          "texto": "Se vendieron tierras del Estado, del clero, de las órdenes militares y, sobre todo, los bienes propios y comunes de los pueblos, que completaban la economía de los campesinos con leña y pastos.",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "cifras-madoz",
+          "papel": "explica",
+          "titulo": "Casi el doble de dinero",
+          "texto": "Hasta 1867 se vendieron 198.523 fincas rústicas y 27.442 urbanas, y entre 1855 y 1895 el Estado ingresó 7.856 millones de reales, casi el doble que con Mendizábal.",
+          "fecha": "1855-1895",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (inglés): Spanish confiscation",
+              "url": "https://en.wikipedia.org/wiki/Spanish_confiscation",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "emigracion",
+          "papel": "provoco",
+          "titulo": "Emigrar o ir a la ciudad",
+          "texto": "La pérdida de los comunales empujó a muchos campesinos a emigrar a zonas industriales o a América, y las desamortizaciones del XIX supusieron una gran deforestación.",
+          "estado": "matizado",
+          "nota": "La relación con la emigración la señala Wikipedia; su peso exacto no está medido en las fuentes consultadas.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (inglés): Spanish confiscation",
+              "url": "https://en.wikipedia.org/wiki/Spanish_confiscation",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "madoz",
+          "a": "decretos-1836",
+          "tipo": "amplia",
+          "porque": "Es la otra gran desamortización liberal: más ventas, con más control."
+        },
+        {
+          "de": "comunales",
+          "a": "manos-muertas",
+          "tipo": "amplia",
+          "porque": "Mendizábal vendió sobre todo bienes del clero regular; Madoz añadió los de los pueblos."
+        },
+        {
+          "de": "comunales",
+          "a": "emigracion",
+          "tipo": "consecuencia",
+          "porque": "Sin leña ni pastos comunes, muchos campesinos se fueron."
+        }
+      ]
+    },
+    {
+      "texto": "¿Cómo se reconcilió el Estado con la Iglesia? El Concordato de 1851",
+      "anade": [
+        {
+          "id": "espartero-1841",
+          "papel": "despues",
+          "titulo": "1841: el clero secular",
+          "texto": "El 2 de septiembre de 1841 el regente Baldomero Espartero extendió la desamortización a los bienes del clero secular. La ley duró unos tres años.",
+          "fecha": "02-09-1841",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "devolucion-1845",
+          "papel": "despues",
+          "titulo": "Devolver lo no vendido",
+          "texto": "En la Década Moderada, una ley de 1845 devolvió a la Iglesia los bienes desamortizados que no se habían vendido.",
+          "fecha": "1845",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Concordato entre el Estado español y la Santa Sede de 1851",
+              "url": "https://es.wikipedia.org/wiki/Concordato_entre_el_Estado_espa%C3%B1ol_y_la_Santa_Sede_de_1851",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "concordato",
+          "papel": "despues",
+          "titulo": "El Concordato de 1851",
+          "texto": "El gobierno de Juan Bravo Murillo firmó con el papa Pío IX un concordato que reconocía a la católica como única religión de la nación y el derecho de la Iglesia a poseer bienes.",
+          "fecha": "1851",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Concordato entre el Estado español y la Santa Sede de 1851",
+              "url": "https://es.wikipedia.org/wiki/Concordato_entre_el_Estado_espa%C3%B1ol_y_la_Santa_Sede_de_1851",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "excomunion",
+          "a": "concordato",
+          "tipo": "consecuencia",
+          "porque": "El choque de 1836 se cerró con un acuerdo quince años después."
+        },
+        {
+          "de": "devolucion-1845",
+          "a": "concordato",
+          "tipo": "explica",
+          "porque": "La devolución preparó el acuerdo con Roma."
+        }
+      ]
+    },
+    {
+      "texto": "¿De dónde venía la idea? De Jovellanos a las Cortes de Cádiz",
+      "anade": [
+        {
+          "id": "ilustrados",
+          "papel": "explica",
+          "titulo": "Los ilustrados y el atraso",
+          "texto": "Casi todos los ilustrados que estudiaron el campo vieron en la propiedad amortizada una causa principal del atraso agrario. Jovellanos defendió vender los bienes de los municipios en su Informe sobre la ley agraria de 1795.",
+          "fecha": "1795",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "iglesia-ilustrados",
+          "papel": "explica",
+          "titulo": "La Iglesia, aún no",
+          "texto": "Los ilustrados no defendieron desamortizar las tierras de la Iglesia: querían limitar por medios «dulces y pacíficos», en palabras de Floridablanca, que siguiera adquiriendo más.",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización española",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "godoy-1798",
+          "papel": "explica",
+          "titulo": "1798: por la guerra",
+          "texto": "La desamortización de 1798 buscaba cubrir el déficit causado por las guerras con la Francia revolucionaria y con Gran Bretaña, que cortó la llegada de ingresos de América.",
+          "fecha": "09-1798",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desamortización de Godoy",
+              "url": "https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_de_Godoy",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "ilustrados",
+          "a": "precedentes",
+          "tipo": "explica",
+          "porque": "La idea de poner en circulación la tierra amortizada venía del siglo XVIII."
+        },
+        {
+          "de": "godoy-1798",
+          "a": "deuda",
+          "tipo": "ejemplo",
+          "porque": "Ya en 1798 la desamortización se ligó a la deuda y a la guerra."
+        },
+        {
+          "de": "iglesia-ilustrados",
+          "a": "decretos-1836",
+          "tipo": "contradice",
+          "porque": "Lo que los ilustrados no se atrevieron a tocar es lo que vendió Mendizábal."
+        }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      {
+        "id": "i-causas",
+        "idea": "Causas: una deuda enorme y una guerra carlista que pagar; la desamortización era sobre todo una operación de Hacienda.",
+        "piezas": [
+          "deuda",
+          "guerra-carlista",
+          "definicion",
+          "precedentes"
+        ]
+      },
+      {
+        "id": "i-como",
+        "idea": "Cómo: se suprimieron las órdenes religiosas y sus bienes se subastaron en grandes lotes, pagaderos con títulos de deuda.",
+        "piezas": [
+          "exclaustracion-1835",
+          "decretos-1836",
+          "monjas-1837",
+          "titulos"
+        ]
+      },
+      {
+        "id": "i-quien",
+        "idea": "Quién ganó: nobles y burgueses ricos; no surgió la clase media de propietarios que se buscaba.",
+        "piezas": [
+          "grandes-lotes",
+          "herr",
+          "quien-compro"
+        ]
+      },
+      {
+        "id": "i-huella",
+        "idea": "La huella: frailes exclaustrados, ruptura con la Iglesia hasta 1851, ciudades nuevas y patrimonio perdido o llevado a museos.",
+        "piezas": [
+          "frailes",
+          "excomunion",
+          "ciudades",
+          "patrimonio"
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "de": "i-causas",
+        "a": "i-como",
+        "tipo": "explica",
+        "porque": "Las urgencias de Hacienda explican el procedimiento: vender rápido y aceptar deuda."
+      },
+      {
+        "de": "i-como",
+        "a": "i-quien",
+        "tipo": "consecuencia",
+        "porque": "Lotes grandes y pago en títulos favorecían a quien ya era rico."
+      },
+      {
+        "de": "i-como",
+        "a": "i-huella",
+        "tipo": "consecuencia",
+        "porque": "Vaciar conventos cambió la sociedad y las ciudades."
+      }
+    ]
+  },
+  "visualizacion": "Línea del tiempo de 1798 a 1855 (precedentes, decretos de 1835-1837, Concordato, Madoz), con las consecuencias colgando de los decretos, porque se estudia como un proceso con fechas y efectos."
+}

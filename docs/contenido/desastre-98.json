@@ -1,0 +1,940 @@
+{
+  "id": "desastre-98",
+  "tipo": "pregunta",
+  "entrada": "El desastre del 98: ¿por qué perdió España Cuba y Filipinas?",
+  "centro": {
+    "texto": "Lo que se sabe: España llevaba años sin poder acabar con las guerras de independencia de Cuba y Filipinas, y en 1898 perdió en cuatro meses la guerra contra Estados Unidos, mucho más fuerte en el mar. Lo que se discute: por qué intervino Estados Unidos, qué hundió el Maine y por qué el gobierno fue a una guerra que daba por perdida.",
+    "estado": "matizado",
+    "nota": "La pregunta tiene varias respuestas que se suman: causas cubanas y filipinas, causas estadounidenses y causas españolas.",
+    "fuentes": [
+      {
+        "medio": "Wikipedia (español): Desastre del 98",
+        "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+        "fecha": "06-12-2026"
+      },
+      {
+        "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+        "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+        "fecha": "06-12-2026"
+      },
+      {
+        "medio": "Wikipedia (inglés): Spanish–American War",
+        "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+        "fecha": "06-12-2026"
+      }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "cuba-guerra",
+      "papel": "explica",
+      "titulo": "Una guerra que venía de 1895",
+      "texto": "El 24 de febrero de 1895 se alzaron 35 localidades cubanas (el «Grito de Baire») y empezó la guerra de independencia. Era el tercer levantamiento: la guerra de los Diez Años (1868-1878) había acabado con la Paz de Zanjón, que fue solo una tregua.",
+      "fecha": "24-02-1895",
+      "lugar": "Cuba",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra de Independencia cubana",
+          "url": "https://es.wikipedia.org/wiki/Guerra_de_Independencia_cubana",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Paz de Zanjón",
+          "url": "https://es.wikipedia.org/wiki/Paz_de_Zanj%C3%B3n",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "aranceles",
+      "papel": "explica",
+      "titulo": "Un mercado cautivo",
+      "texto": "La Ley de Relaciones Comerciales con las Antillas (1882) y el Arancel Cánovas (1891), impulsados por los textiles catalanes, gravaban lo extranjero con aranceles del 40 al 46 %. Según la Wikipedia en español, eso perjudicaba a la burguesía cubana y fue un estímulo esencial de la revuelta.",
+      "fecha": "1882-1891",
+      "estado": "matizado",
+      "nota": "El pasaje de la Wikipedia tiene referencias, pero las frases de alrededor llevan la marca «cita requerida»: es una explicación, no un dato cerrado.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "economia-eeuu",
+      "papel": "explica",
+      "titulo": "Cuba ya miraba al norte",
+      "texto": "En 1894 el 90 % de las exportaciones de Cuba iba a Estados Unidos, que aportaba el 40 % de sus importaciones. Cuba vendía casi doce veces más a Estados Unidos que a España.",
+      "fecha": "1894",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "reconcentracion",
+      "papel": "explica",
+      "titulo": "La reconcentración de Weyler",
+      "texto": "Nombrado capitán general en febrero de 1896, Valeriano Weyler obligó a los campesinos a concentrarse en poblaciones fortificadas para dejar sin apoyo a los rebeldes. En diciembre de 1896 se calcula que había unos 400 000 reconcentrados, con hambre y epidemias.",
+      "fecha": "1896-1898",
+      "lugar": "Cuba",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Valeriano Weyler",
+          "url": "https://es.wikipedia.org/wiki/Valeriano_Weyler",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): Reconcentration policy",
+          "url": "https://en.wikipedia.org/wiki/Reconcentration_policy",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "victimas-reconc",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuántos murieron allí?",
+      "texto": "Los investigadores no se ponen de acuerdo: las estimaciones de civiles muertos van de 150 000 a 400 000. Los estudios más recientes parten de unos 170 000, un 10 % de la población de la isla.",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Valeriano Weyler",
+          "url": "https://es.wikipedia.org/wiki/Valeriano_Weyler",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): Reconcentration policy",
+          "url": "https://en.wikipedia.org/wiki/Reconcentration_policy",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "filipinas",
+      "papel": "explica",
+      "titulo": "Filipinas también se alzó",
+      "texto": "La revolución filipina empezó el 24 de agosto de 1896, cuando las autoridades descubrieron la sociedad secreta Katipunan; José Rizal, acusado injustamente de complicidad, fue detenido, juzgado y fusilado. El Pacto de Biak-na-Bató (14-12-1897) llevó al exilio a Emilio Aguinaldo, que volvió en 1898 con apoyo estadounidense.",
+      "fecha": "1896-1898",
+      "lugar": "Filipinas",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Revolución filipina",
+          "url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_filipina",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Sitio de Baler",
+          "url": "https://es.wikipedia.org/wiki/Sitio_de_Baler",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "autonomia-tarde",
+      "papel": "depende",
+      "titulo": "¿Una autonomía tardía?",
+      "texto": "El 25 de noviembre de 1897 el gobierno de Sagasta dio a Cuba una constitución autonómica, y el 1 de enero de 1898 tomó posesión un gobierno autónomo; los rebeldes respondieron que era tarde. El historiador Ramón Villares escribe que el gobierno la reconoció «sólo de modo apresurado y forzado por los acontecimientos».",
+      "fecha": "25-11-1897",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra de Independencia cubana",
+          "url": "https://es.wikipedia.org/wiki/Guerra_de_Independencia_cubana",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "apoyo-guerra",
+      "papel": "explica",
+      "titulo": "«Hasta la última peseta»",
+      "texto": "Salvo los republicanos federales de Pi y Margall, los anarquistas y los socialistas, todas las fuerzas políticas apoyaron defender Cuba. Cánovas usó en 1891 la fórmula «hasta el último hombre y hasta la última peseta», que repitieron otros.",
+      "fecha": "1891-1898",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "prensa-espanola",
+      "papel": "postura",
+      "titulo": "La prensa de aquí, también",
+      "texto": "El historiador Tomás Pérez Vejo sostiene que las «soflamas patrioteras» de la prensa española «crearon un estado de opinión que hizo extremadamente difícil gestionar un conflicto en gran parte inevitable». Añade que la prensa fue «también víctima de una opinión pública predispuesta a creerse sus propias soflamas».",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "maine",
+      "papel": "sostiene",
+      "titulo": "Estalla el Maine",
+      "texto": "El 15 de febrero de 1898 el acorazado estadounidense Maine explotó y se hundió en el puerto de La Habana; murieron más de 250 de sus unos 355 tripulantes. El 19 de abril el Congreso de Estados Unidos exigió la independencia de Cuba y el 25 de abril se declaró la guerra.",
+      "fecha": "15-02-1898",
+      "lugar": "La Habana",
+      "estado": "confirmado",
+      "nota": "El número exacto de muertos cambia según la fuente: ver «Las cifras no cuadran».",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): USS Maine (ACR-1)",
+          "url": "https://en.wikipedia.org/wiki/USS_Maine_%28ACR-1%29",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "maine-causa",
+      "papel": "no-se-sabe",
+      "titulo": "¿Qué hundió el Maine?",
+      "texto": "Las comisiones estadounidenses de 1898 y 1911 concluyeron que fue una explosión externa, una mina según la primera; la española, que fue una combustión espontánea en la carbonera, y la investigación del almirante Rickover (libro de 1976) apuntó a una causa interna. Un análisis encargado por National Geographic en 1998 no fue concluyente, y entre historiadores cubanos y españoles ha estado extendida la idea de una provocación estadounidense.",
+      "fecha": "1898-1998",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (inglés): USS Maine (ACR-1)",
+          "url": "https://en.wikipedia.org/wiki/USS_Maine_%28ACR-1%29",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "prensa-amarilla",
+      "papel": "postura",
+      "titulo": "El peso de la prensa amarilla",
+      "texto": "Los periódicos de Hearst y Pulitzer culparon a España sin esperar a ninguna investigación; según la Wikipedia en español, el de Hearst tituló al día siguiente «El barco de guerra Maine partido por la mitad por un artefacto infernal secreto del enemigo». Aun así, la Wikipedia en inglés recoge que los historiadores ya no la consideran la gran fuerza que movió a la opinión, porque era poco común fuera de Nueva York.",
+      "fecha": "16-02-1898",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): USS Maine (ACR-1)",
+          "url": "https://en.wikipedia.org/wiki/USS_Maine_%28ACR-1%29",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): Spanish–American War",
+          "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "humanitaria",
+      "papel": "postura",
+      "titulo": "Por los cubanos",
+      "texto": "Según la Wikipedia en inglés, el consenso de los observadores de 1890 y de los historiadores desde entonces es que el motor principal de la intervención fue la preocupación humanitaria por los cubanos. Desde los años cincuenta, autores como el politólogo Robert Osgood (1953) la criticaron como una cruzada idealista alimentada por la propaganda.",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (inglés): Spanish–American War",
+          "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "papel": "postura",
+      "titulo": "Por expandirse",
+      "texto": "El historiador Louis Pérez sostiene que el relato del Maine ha servido para negar que la guerra fuera deliberada, un instrumento de expansión territorial. Antes, el teórico naval Alfred Thayer Mahan había defendido una gran flota, y Theodore Roosevelt, subsecretario de Marina en 1897-1898, apoyó la guerra.",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (inglés): Spanish–American War",
+          "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "desigualdad",
+      "papel": "sostiene",
+      "titulo": "Una pelea desigual",
+      "texto": "En 1890 Estados Unidos tenía más de 62 millones de habitantes y España unos 18; además tenía grandes zonas industriales y luchaba cerca de casa. España, sobre todo agrícola, tenía que abastecer Cuba y Filipinas desde muy lejos.",
+      "fecha": "1890",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "dilema",
+      "papel": "postura",
+      "titulo": "Perder antes que caer",
+      "texto": "Para el historiador Carlos Dardé, «una vez planteada la guerra, el gobierno español creyó que no tenía otra solución que luchar, y perder. Pensaron que la derrota —segura— era preferible a la revolución —también segura—».",
+      "estado": "matizado",
+      "nota": "Según la Wikipedia en español, otros historiadores comparten este punto de vista; es una interpretación, no un documento del gobierno.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): Spanish–American War",
+          "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "cavite",
+      "papel": "sostiene",
+      "titulo": "Cavite, 1 de mayo",
+      "texto": "La escuadra estadounidense destruyó la española en la bahía de Manila. España tuvo 60 muertos y 222 heridos en la escuadra y 17 muertos en el arsenal; Estados Unidos reconoció 1 muerto y 9 heridos, cifras que pusieron en duda autoridades españolas y testigos neutrales.",
+      "fecha": "01-05-1898",
+      "lugar": "Bahía de Manila",
+      "estado": "matizado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Batalla de Cavite",
+          "url": "https://es.wikipedia.org/wiki/Batalla_de_Cavite",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "santiago",
+      "papel": "sostiene",
+      "titulo": "Santiago, 3 de julio",
+      "texto": "Por orden del capitán general Ramón Blanco, la escuadra del almirante Cervera salió de la bahía de Santiago de Cuba, aunque él estaba convencido de que no lo lograría, y fue destruida con un solo marinero estadounidense muerto. Santiago se rindió el 16 de julio.",
+      "fecha": "03-07-1898",
+      "lugar": "Santiago de Cuba",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Batalla naval de Santiago de Cuba",
+          "url": "https://es.wikipedia.org/wiki/Batalla_naval_de_Santiago_de_Cuba",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "papel": "sostiene",
+      "titulo": "El Tratado de París",
+      "texto": "Tras el protocolo de Washington (12 de agosto), por el tratado firmado el 10 de diciembre de 1898 España renunció a Cuba, que quedó bajo protección estadounidense, y cedió Puerto Rico, Filipinas y Guam. Por Filipinas, Estados Unidos ofreció veinte millones de dólares.",
+      "fecha": "10-12-1898",
+      "lugar": "París",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Tratado de París (1898)",
+          "url": "https://es.wikipedia.org/wiki/Tratado_de_Par%C3%ADs_%281898%29",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "cifras",
+      "papel": "no-se-sabe",
+      "titulo": "Las cifras no cuadran",
+      "texto": "Muertos del Maine: 266 según «Desastre del 98», 256 según «Guerra hispano-estadounidense» y 261 en el recuento detallado de la Wikipedia en inglés. Muertos españoles en Santiago: 332 según el primero de esos artículos y 343 según «Batalla naval de Santiago de Cuba», que dice usar los datos más fiables.",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Desastre del 98",
+          "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+          "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (inglés): USS Maine (ACR-1)",
+          "url": "https://en.wikipedia.org/wiki/USS_Maine_%28ACR-1%29",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Batalla naval de Santiago de Cuba",
+          "url": "https://es.wikipedia.org/wiki/Batalla_naval_de_Santiago_de_Cuba",
+          "fecha": "06-12-2026"
+        }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "cuba-guerra",
+      "a": "maine",
+      "tipo": "explica",
+      "porque": "Estados Unidos intervino en una guerra que España llevaba tres años sin ganar."
+    },
+    {
+      "de": "aranceles",
+      "a": "cuba-guerra",
+      "tipo": "explica",
+      "porque": "El trato comercial de la metrópoli alimentó el descontento cubano."
+    },
+    {
+      "de": "economia-eeuu",
+      "a": "expansion",
+      "tipo": "amplia",
+      "porque": "Si Cuba ya dependía de Estados Unidos, los intereses económicos pesan en la intervención."
+    },
+    {
+      "de": "reconcentracion",
+      "a": "humanitaria",
+      "tipo": "explica",
+      "porque": "Las noticias de los campos movilizaron a la opinión estadounidense."
+    },
+    {
+      "de": "victimas-reconc",
+      "a": "reconcentracion",
+      "tipo": "amplia",
+      "porque": "Cuánto costó en vidas la reconcentración sigue en discusión."
+    },
+    {
+      "de": "autonomia-tarde",
+      "a": "cuba-guerra",
+      "tipo": "contradice",
+      "porque": "La autonomía quiso cerrar la guerra, pero llegó cuando los rebeldes ya solo aceptaban la independencia."
+    },
+    {
+      "de": "apoyo-guerra",
+      "a": "dilema",
+      "tipo": "explica",
+      "porque": "Con todo el país a favor de luchar, ceder Cuba sin pelear parecía imposible."
+    },
+    {
+      "de": "prensa-espanola",
+      "a": "apoyo-guerra",
+      "tipo": "amplia",
+      "porque": "La prensa alimentó, y a la vez reflejó, ese consenso."
+    },
+    {
+      "de": "maine",
+      "a": "maine-causa",
+      "tipo": "amplia",
+      "porque": "El hecho es seguro; su causa, no."
+    },
+    {
+      "de": "prensa-amarilla",
+      "a": "maine",
+      "tipo": "consecuencia",
+      "porque": "Los periódicos convirtieron la explosión en una acusación."
+    },
+    {
+      "de": "humanitaria",
+      "a": "expansion",
+      "tipo": "contradice",
+      "porque": "Son dos explicaciones opuestas de por qué intervino Estados Unidos."
+    },
+    {
+      "de": "desigualdad",
+      "a": "cavite",
+      "tipo": "explica",
+      "porque": "La diferencia de flotas y recursos se vio en el mar."
+    },
+    {
+      "de": "desigualdad",
+      "a": "santiago",
+      "tipo": "explica",
+      "porque": "Las dos batallas navales decidieron la guerra en pocos meses."
+    },
+    {
+      "de": "dilema",
+      "a": "santiago",
+      "tipo": "explica",
+      "porque": "El gobierno aceptó una derrota que daba por segura."
+    },
+    {
+      "de": "cavite",
+      "a": "paris",
+      "tipo": "consecuencia",
+      "porque": "Tras perder las dos flotas, España pidió la paz."
+    },
+    {
+      "de": "santiago",
+      "a": "paris",
+      "tipo": "consecuencia",
+      "porque": "La caída de Santiago dejó a España sin opciones en Cuba."
+    },
+    {
+      "de": "filipinas",
+      "a": "cavite",
+      "tipo": "explica",
+      "porque": "En Filipinas la flota estadounidense llegó con una revolución ya en marcha."
+    },
+    {
+      "de": "cifras",
+      "a": "maine",
+      "tipo": "amplia",
+      "porque": "Las fuentes no dan el mismo número de muertos."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Cómo se vivió aquí? Los soldados que volvieron y un diputado valenciano",
+      "anade": [
+        {
+          "id": "repatriados",
+          "papel": "explica",
+          "titulo": "Los que volvieron",
+          "texto": "A Cuba se habían enviado unos 220 000 hombres, «el mayor contingente de tropas movilizado hasta ese momento en una guerra colonial por ninguno de los países europeos», según Pérez Vejo. Murieron cerca de 56 000 en toda la guerra, la gran mayoría por enfermedades como la fiebre amarilla, el paludismo y la disentería.",
+          "estado": "matizado",
+          "nota": "La Wikipedia en inglés habla de 230 000 soldados españoles en Cuba, de los que unos 55 000 quedaron incapacitados por enfermedad.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (inglés): Spanish–American War",
+              "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "blasco",
+          "papel": "explica",
+          "titulo": "Blasco Ibáñez en las Cortes",
+          "texto": "El diputado republicano valenciano Vicente Blasco Ibáñez, que había apoyado la guerra, intervino el 6 de septiembre de 1898 con una de las protestas de mayor impacto contra la actuación del gobierno. Julián Marías lo incluyó después en la Generación del 98.",
+          "fecha": "06-09-1898",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Generación del 98",
+              "url": "https://es.wikipedia.org/wiki/Generaci%C3%B3n_del_98",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "mito-indiferencia",
+          "papel": "postura",
+          "titulo": "¿Le dio igual a la gente?",
+          "texto": "El 16 de agosto de 1898 Francisco Silvela escribió en El Tiempo: «La guerra con los ingratos hijos de Cuba no movió ni una sola fibra del sentimiento popular». Pérez Vejo considera un mito esa supuesta indiferencia de las clases populares.",
+          "fecha": "16-08-1898",
+          "estado": "en disputa",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "repatriados",
+          "a": "desigualdad",
+          "tipo": "amplia",
+          "porque": "La guerra se perdió también por la enfermedad, no solo en el combate."
+        },
+        {
+          "de": "blasco",
+          "a": "apoyo-guerra",
+          "tipo": "contradice",
+          "porque": "Muchos que apoyaron la guerra la criticaron al perderla."
+        },
+        {
+          "de": "mito-indiferencia",
+          "a": "prensa-espanola",
+          "tipo": "amplia",
+          "porque": "La misma prensa que pedía guerra habló luego de indiferencia."
+        }
+      ]
+    },
+    {
+      "texto": "Para el examen: qué dejó el 98 en España",
+      "anade": [
+        {
+          "id": "costa",
+          "papel": "explica",
+          "titulo": "Costa: escuela y despensa",
+          "texto": "El regeneracionista aragonés Joaquín Costa publicó en 1901 Oligarquía y caciquismo, donde culpaba al sistema de la Restauración del atraso de España. Pedía un «cirujano de hierro» y un cambio basado en «escuela y despensa».",
+          "fecha": "1901",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Regeneracionismo",
+              "url": "https://es.wikipedia.org/wiki/Regeneracionismo",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "sin-pulso",
+          "papel": "postura",
+          "titulo": "«España sin pulso»",
+          "texto": "Ese es el título del artículo que el líder conservador Francisco Silvela publicó en El Tiempo el 16 de agosto de 1898, un ejemplo pionero de la «literatura del Desastre». Veía la derrota como la expresión de la «decadencia» de la nación.",
+          "fecha": "16-08-1898",
+          "estado": "confirmado",
+          "nota": "La Wikipedia en español lo titula «España sin pulso» en «Desastre del 98» y «Sin pulso» en «Regeneracionismo».",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Regeneracionismo",
+              "url": "https://es.wikipedia.org/wiki/Regeneracionismo",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "gen98",
+          "papel": "explica",
+          "titulo": "La Generación del 98",
+          "texto": "Azorín acuñó el nombre en unos ensayos de 1913 para escritores como Unamuno, Baroja, Maeztu, Antonio Machado o Valle-Inclán, que se preguntaron por el «problema de España». El propio concepto se discute: Baroja y Maeztu negaron que existiera tal generación.",
+          "fecha": "1913",
+          "estado": "matizado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Generación del 98",
+              "url": "https://es.wikipedia.org/wiki/Generaci%C3%B3n_del_98",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "nacionalismos",
+          "papel": "explica",
+          "titulo": "Catalanismo y nacionalismo vasco",
+          "texto": "Según Ramón Villares, la gran novedad abierta por la crisis del 98 fue la irrupción de los regionalismos periféricos en la política española. En 1901 nació la Lliga Regionalista, y en septiembre de 1898 Sabino Arana fue elegido diputado provincial de Vizcaya.",
+          "fecha": "1898-1901",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Desastre del 98",
+              "url": "https://es.wikipedia.org/wiki/Desastre_del_98",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "sin-pulso",
+          "a": "paris",
+          "tipo": "consecuencia",
+          "porque": "La derrota abrió el debate sobre la decadencia."
+        },
+        {
+          "de": "costa",
+          "a": "sin-pulso",
+          "tipo": "amplia",
+          "porque": "El regeneracionismo llevó esa crítica a propuestas concretas."
+        },
+        {
+          "de": "gen98",
+          "a": "costa",
+          "tipo": "amplia",
+          "porque": "Los escritores del 98 compartieron preguntas con los regeneracionistas, aunque no son lo mismo."
+        }
+      ]
+    },
+    {
+      "texto": "Los últimos de Filipinas: ¿por qué siguieron un año más?",
+      "anade": [
+        {
+          "id": "baler-sitio",
+          "papel": "sostiene",
+          "titulo": "337 días en una iglesia",
+          "texto": "Un destacamento español de unos 50 soldados resistió en la iglesia de Baler (Luzón) del 1 de julio de 1898 al 2 de junio de 1899. Seguía allí meses después de que el Tratado de París cediera Filipinas.",
+          "fecha": "01-07-1898",
+          "lugar": "Baler (Filipinas)",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Sitio de Baler",
+              "url": "https://es.wikipedia.org/wiki/Sitio_de_Baler",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "baler-periodicos",
+          "papel": "explica",
+          "titulo": "No se lo creían",
+          "texto": "Los sitiados desconfiaron de todos los enviados que les anunciaban el fin de la guerra. El teniente Saturnino Martín Cerezo se convenció al leer en unos periódicos dejados en la iglesia una noticia que los filipinos no podían haber inventado.",
+          "fecha": "1899",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Sitio de Baler",
+              "url": "https://es.wikipedia.org/wiki/Sitio_de_Baler",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "baler-salida",
+          "papel": "sostiene",
+          "titulo": "Salieron sin ser prisioneros",
+          "texto": "Las autoridades filipinas aceptaron una capitulación honrosa y Aguinaldo firmó un decreto que exaltaba su valor. El libro de Martín Cerezo, El sitio de Baler (1904), es la fuente más conocida y la base de la película Los últimos de Filipinas.",
+          "fecha": "02-06-1899",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Sitio de Baler",
+              "url": "https://es.wikipedia.org/wiki/Sitio_de_Baler",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "baler-sitio",
+          "a": "paris",
+          "tipo": "contradice",
+          "porque": "La guerra había acabado sobre el papel, pero no para ellos."
+        },
+        {
+          "de": "baler-periodicos",
+          "a": "filipinas",
+          "tipo": "amplia",
+          "porque": "El sitio forma parte de la revolución filipina reanudada en 1898."
+        }
+      ]
+    },
+    {
+      "texto": "¿Y el resto del Pacífico? Las islas que España vendió a Alemania",
+      "anade": [
+        {
+          "id": "alemania",
+          "papel": "sostiene",
+          "titulo": "Vendidas en 1899",
+          "texto": "El 12 de febrero de 1899 España acordó con Alemania la entrega de las Carolinas, las Marianas (menos Guam) y Palaos a cambio de 25 millones de pesetas, unos 16,6 millones de marcos. El tratado se cerró el 30 de junio de 1899.",
+          "fecha": "12-02-1899",
+          "lugar": "Océano Pacífico",
+          "estado": "matizado",
+          "nota": "El artículo «Desastre del 98» dice 25 millones de dólares; el texto del tratado, que cita «Tratado germano-español (1899)», dice pesetas.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Tratado germano-español (1899)",
+              "url": "https://es.wikipedia.org/wiki/Tratado_germano-espa%C3%B1ol_%281899%29",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+              "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "carolinas-1885",
+          "papel": "explica",
+          "titulo": "Ya lo intentaron en 1885",
+          "texto": "En 1885 Alemania quiso hacerse con las Carolinas y envió un cañonero a la isla de Yap. El conflicto acabó con un laudo arbitral del papa León XIII que reconoció la soberanía española.",
+          "fecha": "1885",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Tratado germano-español (1899)",
+              "url": "https://es.wikipedia.org/wiki/Tratado_germano-espa%C3%B1ol_%281899%29",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+              "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "carbon",
+          "papel": "depende",
+          "titulo": "Imposibles de defender",
+          "texto": "Sin Filipinas ni Guam, aquellas islas perdieron valor para España, que no podía defenderlas. El tratado le dejó conservar depósitos de carbón para sus barcos en los tres archipiélagos.",
+          "fecha": "1899",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Tratado germano-español (1899)",
+              "url": "https://es.wikipedia.org/wiki/Tratado_germano-espa%C3%B1ol_%281899%29",
+              "fecha": "06-12-2026"
+            },
+            {
+              "medio": "Wikipedia (español): Guerra hispano-estadounidense",
+              "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "paris",
+          "a": "alemania",
+          "tipo": "consecuencia",
+          "porque": "Perdidas Filipinas y Guam, el resto del Pacífico no se podía sostener."
+        },
+        {
+          "de": "carolinas-1885",
+          "a": "alemania",
+          "tipo": "explica",
+          "porque": "El interés alemán por esas islas venía de antes."
+        },
+        {
+          "de": "cifras",
+          "a": "alemania",
+          "tipo": "amplia",
+          "porque": "Otra cifra en la que las fuentes no coinciden."
+        }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      {
+        "id": "i-colonias",
+        "idea": "Causas de dentro: Cuba y Filipinas ya estaban en guerra por su independencia, y la represión y la autonomía tardía no la frenaron.",
+        "piezas": [
+          "cuba-guerra",
+          "aranceles",
+          "reconcentracion",
+          "filipinas",
+          "autonomia-tarde"
+        ]
+      },
+      {
+        "id": "i-eeuu",
+        "idea": "Causas de fuera: Estados Unidos tenía intereses en Cuba y una opinión pública a favor de intervenir; el Maine fue el detonante.",
+        "piezas": [
+          "economia-eeuu",
+          "maine",
+          "prensa-amarilla",
+          "humanitaria",
+          "expansion"
+        ]
+      },
+      {
+        "id": "i-espana",
+        "idea": "Causas españolas: nadie quería ceder Cuba, y el gobierno prefirió una derrota a una revolución.",
+        "piezas": [
+          "apoyo-guerra",
+          "prensa-espanola",
+          "dilema"
+        ]
+      },
+      {
+        "id": "i-guerra",
+        "idea": "La guerra: desigual y decidida en el mar en Cavite y Santiago; el Tratado de París cerró el imperio.",
+        "piezas": [
+          "desigualdad",
+          "cavite",
+          "santiago",
+          "paris"
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "de": "i-colonias",
+        "a": "i-eeuu",
+        "tipo": "explica",
+        "porque": "Estados Unidos intervino en una guerra que ya existía."
+      },
+      {
+        "de": "i-espana",
+        "a": "i-guerra",
+        "tipo": "explica",
+        "porque": "Sin margen para negociar, España fue a una guerra que no podía ganar."
+      },
+      {
+        "de": "i-eeuu",
+        "a": "i-guerra",
+        "tipo": "consecuencia",
+        "porque": "La intervención llevó a la guerra abierta y a la derrota."
+      }
+    ]
+  },
+  "visualizacion": "Causa y efecto: tres columnas de causas (Cuba y Filipinas, Estados Unidos, España) que confluyen en el Maine y la guerra, y de ahí al Tratado de París; las dudas (el Maine, las cifras) cuelgan como notas."
+}

@@ -1,8 +1,8 @@
 # Contenido verificado de los ejemplos de la primera visita
 
-Seis temas de historia, cultura, filosofía e IA para enseñar cómo nace y crece un tema en and also. Preparado el 05-12-2026 siguiendo `docs/equipo/CONCEPTO.md` (incluidas «Las tres claves» y «Lo que entra»).
+Nueve temas de historia, cultura, filosofía e IA para enseñar cómo nace y crece un tema en and also. Los seis primeros se prepararon el 05-12-2026 siguiendo `docs/equipo/CONCEPTO.md` (incluidas «Las tres claves» y «Lo que entra»). Los tres últimos, de Historia de España de los siglos XIX y XX, se añadieron el 06-12-2026 porque la estudiante simulada (`docs/equipo/criticas/pasada2-estudiante.md`) echaba en falta su temario.
 
-## Los seis temas
+## Los nueve temas
 
 | Archivo | Tipo | Entrada | Piezas | Piezas en opciones |
 |---|---|---|---|---|
@@ -12,6 +12,9 @@ Seis temas de historia, cultura, filosofía e IA para enseñar cómo nace y crec
 | `roma-constantinopla.json` | pregunta | «¿Por qué Roma cayó y Constantinopla aguantó mil años más?» | 14 | 12 |
 | `libre-albedrio.json` | pregunta (filosófica) | «¿Tenemos libre albedrío?» | 14 | 12 |
 | `ia-entender.json` | pregunta (IA y su futuro) | «¿Puede una IA llegar a entender lo que dice?» | 12 | 12 |
+| `desamortizacion-mendizabal.json` | hecho (`clase`: tema de estudio) | «La desamortización de Mendizábal (1836)» | 20 | 13 |
+| `desastre-98.json` | pregunta | «El desastre del 98: ¿por qué perdió España Cuba y Filipinas?» | 20 | 13 |
+| `constitucion-1978.json` | hecho | «La Constitución de 1978 y la Transición» | 20 | 15 |
 
 Los dos temas libres del encargo inicial (un hecho de ciencia o cultura y una pregunta de estudiante) se cambiaron, por indicación del fundador, por la pregunta filosófica y la de IA.
 
@@ -21,7 +24,7 @@ Los dos temas libres del encargo inicial (un hecho de ciencia o cultura y una pr
 {
   "id", "tipo": "hecho" | "pregunta", "entrada",
   "centro": { "texto", "estado", "nota"?, "fuentes": [ { "medio", "url", "fecha" } ] },
-  "piezas": [ { "id", "papel", "titulo", "texto", "fecha"?, "lugar"?, "estado", "nota"?, "leyenda"?, "fuentes" } ],   // 8 a 14
+  "piezas": [ { "id", "papel", "titulo", "texto", "fecha"?, "lugar"?, "estado", "nota"?, "leyenda"?, "fuentes" } ],   // 8 a 14 (14 a 20 en los tres de Historia de España)
   "relaciones": [ { "de", "a", "tipo", "porque" } ],
   "opciones": [ { "texto", "anade": [ 3 o 4 piezas ], "relaciones"? } ],   // 4
   "para_estudiar": { "ideas": [ { "id", "idea", "piezas": [ids] } ], "relaciones": [ { "de", "a", "tipo", "porque" } ] },
@@ -37,6 +40,7 @@ Los dos temas libres del encargo inicial (un hecho de ciencia o cultura y una pr
   - `leyenda: true` marca las piezas que cuentan una leyenda o una anécdota sin prueba (el emperador dormido, los libros de Amr, «No, ustedes» del Guernica, la frase de Bayezid). En ellas, `estado` se refiere a lo que se sabe de la leyenda (por ejemplo, que es una invención tardía), y el texto lo dice.
   - `nota` en una pieza explica el matiz cuando el estado no es «confirmado» o cuando una cifra es solo una convención.
   - `opciones[].relaciones` une las piezas nuevas con las que ya había: así cada pregunta añade ideas al esquema y las engancha (clave 2 del concepto). Pueden apuntar a piezas principales o de la misma opción.
+  - `clase` (opcional, solo en `desamortizacion-mendizabal.json`): «tema de estudio». Es un tema del temario, no una frase que se confirme; lleva `tipo: "hecho"` porque la app trata como hecho todo lo que no es pregunta, y sus papeles (causas, cómo, consecuencias) son los de un hecho.
   - `para_estudiar`: 3 o 4 ideas clave que se llevaría un estudiante, cada una con las piezas que la sostienen, y las relaciones entre ideas que forman su esquema.
 - Las opciones están pensadas para un estudiante en España (Castilla y Aragón, 1492, Lepanto y Cervantes, la Guerra Civil en el Norte, Alhakén II y la Escuela de Traductores de Toledo, Teodosio y Coca, la Spania bizantina, Molina y Báñez, Ortega, Descartes, Hume y Kant, el examen de Historia del Arte).
 - Sin fotos. Ninguna persona privada. En las preguntas de filosofía e IA, todas las posturas llevan nombre y fuente, y no hay pronósticos (la única predicción que aparece en las fuentes, la de Turing en 1950, no se ha incluido).
@@ -175,3 +179,48 @@ Una segunda pasada abrió cada fuente y comprobó, pieza a pieza y en cada centr
 - Que el MoMA alegara que la monarquía no era la república exigida por Picasso sigue constando solo en la Wikipedia en inglés.
 - Dos fuentes de Wikipedia se contradicen en algún dato, y la pieza lo indica: el 24 o el 25 de mayo para la apertura de la Exposición; 87 o «cerca de setenta» obras de Gerardo; 7 o 10 segundos en el estudio de 2008.
 - Britannica, la Stanford Encyclopedia y las webs de los museos no se pudieron abrir. Si se quieren como fuente, hay que volver a comprobarlas desde otra red.
+
+## Historia de España: tres temas nuevos (06-12-2026)
+
+Encargo: tres ejemplos del temario de 2.º de Bachillerato (siglos XIX y XX), con el mismo formato y rigor que los seis anteriores.
+
+| Tema | Tipo | Visualización | Piezas | En opciones | Relaciones |
+|---|---|---|---|---|---|
+| Desamortización de Mendizábal | hecho, `clase: "tema de estudio"` | Línea del tiempo de 1798 a 1855 | 20 | 13 | 28 |
+| Desastre del 98 | pregunta | Causa y efecto en tres columnas (Cuba y Filipinas, Estados Unidos, España) | 20 | 13 | 29 |
+| Constitución de 1978 y Transición | hecho | Línea del tiempo de 1975 a 1982 | 20 | 15 | 31 |
+
+**Método**
+- Cada pieza se escribió después de leer el artículo entero de Wikipedia (español o inglés) por su API, y cada una lleva el artículo del que sale. Se han usado 36 artículos (10 para la desamortización, 16 para el 98 y 10 para la Transición; se leyeron algunos más que no aportaron datos).
+- Las citas son literales de esos artículos, y los historiadores llevan nombre: Tomás y Valiente, Richard Herr y Caro Baroja (desamortización); Pérez Vejo, Ramón Villares, Carlos Dardé, Louis Pérez y Robert Osgood (98); Molinero e Ysàs, Fishman y Sánchez-Cuenca, Sophie Baby, Núñez Seixas, Santos Juliá, David Ruiz y Juan Francisco Fuentes (Transición).
+- Cuando dos artículos dan cifras distintas se dan las dos y se explica la diferencia, si la hay.
+- Los tres archivos pasan el mismo validador que los seis anteriores, con el límite de 14 a 20 piezas. Los papeles de cada pieza son los que la app espera para su tipo (`CONT_LADO` en `mesa/escenario/app.js`).
+- Las opciones son para una estudiante de Valencia: Blasco Ibáñez en las Cortes y el 23-F en Valencia, además de otras de examen (Madoz, Concordato de 1851, regeneracionismo y Generación del 98, los artículos 1 y 2).
+
+**Corregido al contrastar fuentes**
+- Venta de las islas a Alemania (1899): «Desastre del 98» dice 25 millones de dólares. El texto del tratado, citado en «Tratado germano-español (1899)», dice 25 millones de pesetas (unos 16,6 millones de marcos). Se dan pesetas, con nota.
+- Votos de las Cortes franquistas a la Ley para la Reforma Política: 425 según su artículo y 435 según «Transición española». Se usa 435, porque es la cifra que, con 59 en contra, 13 abstenciones y 24 ausentes, suma 531.
+- Referéndum de 1976: un artículo da un 94,2 % de síes y el otro un 97,36 %. El primero cuenta todos los votos y el segundo deja fuera los blancos. Se da el primero, con nota.
+- Muertos del Maine: 266, 256 o 261 según el artículo. Muertos españoles en Santiago: 332 o 343. Una pieza («Las cifras no cuadran») recoge todas las versiones en vez de elegir una.
+- Matanza de Atocha: un mismo artículo habla de «cinco abogados» en un sitio y, en otro, nombra a tres abogados, un estudiante y un administrativo. La pieza dice «cinco personas».
+- Soldados enviados a Cuba: unos 220.000 según la Wikipedia en español y 230.000 según la inglesa. Va en nota.
+- Se quitó lo que solo tenía la marca «cita requerida» o dependía de una sola frase sin apoyo:
+  - el Merrimac como «único barco estadounidense hundido», que en realidad hundieron los propios estadounidenses;
+  - la «demolición controlada» de las colonias;
+  - la comparación del comercio de La Habana con el de Barcelona;
+  - la fecha del fusilamiento de Rizal, que el artículo no da.
+
+**Dudas**
+1. El artículo 2 de la Constitución se cita como lo trae la Wikipedia; no se ha podido abrir el BOE (el proxy lo bloquea, igual que Wikisource), así que no se ha cotejado su redacción literal.
+2. Los papeles del rey en el 23-F y en la Transición son terreno sensible.
+   - Se dan los hechos: el mensaje de la 1:14 y las condenas.
+   - Se recogen las teorías tal como las clasifica Juan Francisco Fuentes.
+   - Se cuenta la desclasificación de documentos de febrero de 2026 solo tal como la recoge la Wikipedia, porque los documentos no se han leído.
+   - No entran ni las polémicas posteriores sobre el rey emérito ni nada de política actual. La reforma constitucional de 2026 queda fuera a propósito.
+3. Lo que Suárez dijo a Victoria Prego sobre las encuestas de monarquía o república solo consta como declaración en una entrevista. Va marcado como matizado y dentro de una opción, junto a las dos posturas contrarias: la «gran renuncia» y la de Molinero e Ysàs, que dicen que no había mayoría republicana.
+4. Que la Ley de Relaciones Comerciales con las Antillas (1882) y el Arancel Cánovas (1891) estimularan la revuelta cubana tiene referencias, pero lo rodean frases con «cita requerida». Va como matizado.
+5. Los efectos agrarios (más superficie cultivada y más deforestación) la Wikipedia los da para el conjunto de las desamortizaciones, no solo para la de Mendizábal. Va con nota.
+
+**Pendiente fuera de esta carpeta**
+- La app aún no conoce estos tres ids: `VER_EJ`, `CONTENIDO` y `EJEMPLOS`, en `mesa/escenario/app.js`, solo listan los seis primeros. Quien lleve la app tiene que añadir `desamortizacion-mendizabal`, `desastre-98` y `constitucion-1978` para que aparezcan.
+- La «clase» de tema de estudio la app no la lee todavía. Hoy se verá como un hecho más.
