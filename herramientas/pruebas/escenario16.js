@@ -1,9 +1,9 @@
-// Prueba del encargo 16 (mesa/escenario/): la primera visita con el ejemplo vivo, un hecho y una pregunta que nacen al traerlos.
+// Prueba del encargo 16 (mesa/v2/): la primera visita con el ejemplo vivo, un hecho y una pregunta que nacen al traerlos.
 // Sin IA: la API se simula con page.route (las respuestas, en herramientas/pruebas/datos16/ si existen; si no, las de los ejemplos).
 // Uso: node herramientas/pruebas/escenario16.js   (servidor en PUERTO, 8767 por defecto). Capturas en docs/presentacion/capturas/escenario/.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'); fs.mkdirSync(dir, { recursive: true });
-const URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 const solo = process.argv[2] || '';
 let fallos = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fallos++; };
 const datos = path.join(__dirname, 'datos16');

@@ -625,7 +625,7 @@ Devuelve SOLO esto dentro de <json></json>:
     };
   }
 
-  // ---------- para mesa/escenario/: el esquema como una capa {elementos, enlaces, puertas} (lo adopta el agente del escenario) ----------
+  // ---------- para mesa/v2/: el esquema como una capa {elementos, enlaces, puertas} (lo adopta el agente del escenario) ----------
   const PUERTA = { donde: 'relaciona', cruza: 'relaciona', nosabe: 'profundiza', decide: 'decide' };
   function aCapa(es, q) {
     const campo = es.escenario && es.escenario.principal === 'campo';

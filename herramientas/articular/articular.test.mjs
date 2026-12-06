@@ -133,7 +133,7 @@ const cf = A.normaliza({ tipo: 'noticia', centro: { n: 'x' }, ideas: [{ id: 'a',
 await A.compruebaFuentes(cf, { lee: async u => ({ texto: u.endsWith('/a') ? 'El euríbor se situó en el 3.314 % en noviembre. '.repeat(8) : 'Otra cosa sin la cifra. '.repeat(12) }) });
 ok(idea(cf, 'a').cifra_en_fuente === true && idea(cf, 'a').estado === 'comprobado' && idea(cf, 'b').cifra_en_fuente === false && idea(cf, 'b').estado === 'sin confirmar' && cf.verificacion.fuentes.halladas === 1, 'compruebaFuentes: 3,314 hallado como 3.314; la cifra que no está queda sin confirmar');
 
-// ---------- como capa para mesa/escenario/ ----------
+// ---------- como capa para mesa/v2/ ----------
 const capaL = A.aCapa(leeCaso('lisboa'), '4 días en Lisboa'), capaB = A.aCapa(leeCaso('barca'));
 const jer = capaL.elementos.find(e => e.id === 'jeronimos');
 ok(capaL.escenario === 'mapa' && capaL.elementos[0].lado === 'centro' && jer.lat === 38.6979 && jer.paso === 2 && capaL.rutas.some(r => r.tipo === 'ruta') && capaL.puertas.length === 4 && capaL.lados.some(l => l.id === 'parada'), 'aCapa: Lisboa como capa de mapa (centro, lugares, días, rutas, puertas, lados)');

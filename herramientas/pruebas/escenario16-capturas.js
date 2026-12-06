@@ -2,7 +2,7 @@
 // una pregunta (Alejandría) y algo imprevisto («¿Por qué el cielo es azul?», articulado con IA real y vuelto a pintar sin red).
 // Uso: node herramientas/pruebas/escenario16-capturas.js (servidor en PUERTO, 8767 por defecto). Sin IA: la API se corta.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 const cielo = path.join(raiz, 'docs/bucle/escenario/imprevisto.json');
 (async () => {
   const b = await chromium.launch(); let mal = 0;

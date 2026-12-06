@@ -130,7 +130,7 @@
       lista(tema.voces).filter(v => v && v.dice).forEach(v => T.ideas.push({ id: v.id, n: limpia(v.dice), lado: 'voces', a: '', d: '', quien: limpia(v.quien), fuente: v.fuente ? 'si' : '', marca: '', fecha: '', tira: [] }));
       T.tipo = ['pregunta', 'duda', 'idea'].includes(e.tipo) ? 'pregunta' : 'hecho';
     } else {
-      // una semilla recién traída (mesa/escenario, sin cuenta): solo lo que escribiste y, si Wikipedia contestó, su primera frase
+      // una semilla recién traída (mesa/v2, sin cuenta): solo lo que escribiste y, si Wikipedia contestó, su primera frase
       const c = tema.centro || (tema.semilla && limpia(tema.semilla.texto) ? { n: limpia(tema.semilla.texto).replace(/[.!]$/, ''), d: limpia(tema.wiki && tema.wiki.frase) } : null);
       if (!tema.centro && c) { T.semilla = true; if (!T.titulo) T.titulo = c.n; if (tema.semilla.tipo === 'pregunta' || /\?\s*$/.test(c.n) || INTERROGA.test(c.n) || /^por qu[eé]\s/i.test(c.n)) T.tipo = 'pregunta'; }
       T.centro = typeof c === 'string' ? { id: 'centro', n: limpia(c), lado: 'centro', a: '', d: '' } : Object.assign({ id: 'centro', lado: 'centro', a: '', d: '' }, c || {}, { n: limpia((c && (c.n || c.texto)) || tema.titulo) });
@@ -1408,7 +1408,7 @@
     return elige(iaOK.concat(reg), T, P, H, o).map((h, i) => { const r = Object.assign({}, h, { id: 'h' + (i + 1) }); delete r.peso; return r; });
   }
 
-  // lo mismo, con la forma de las puertas de mesa/escenario (q, tipo, porque, grabada…)
+  // lo mismo, con la forma de las puertas de mesa/v2 (q, tipo, porque, grabada…)
   const puertas = (tema, perfil, historial, o) => hilos(tema, perfil, historial, o).map(h => Object.assign({ q: h.pregunta, tipo: h.tipo, porque: h.porque, anade: h.anade, gasta: h.gasta, hilo: true, de: h.de }, h.grabada != null ? { grabada: h.grabada } : {}));
 
   const api = { hilos, puertas, prompt, deIA, afina, revisa, generica, normaliza, perfilDe, espanaEn, lugarDe, ponEjemplos, TIPOS, ABRE, LADOS, DOMINIOS, CONOCIDOS, EJEMPLOS, RESPALDO, ANCLAS };

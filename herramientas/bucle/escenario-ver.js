@@ -1,7 +1,7 @@
 // Vuelve a pintar, sin red ni IA, los temas que dejó herramientas/bucle/escenario-real.js (docs/bucle/escenario/<caso>.json),
 // en escritorio y en móvil. Uso: node herramientas/bucle/escenario-ver.js [caso…]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const dir = path.resolve(__dirname, '../../docs/bucle/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const dir = path.resolve(__dirname, '../../docs/bucle/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 const casos = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dir).filter(f => /^[a-z]+\.json$/.test(f)).map(f => f.slice(0, -5));
 (async () => {
   const b = await chromium.launch();

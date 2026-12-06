@@ -280,174 +280,6 @@ body[data-amb="estadio"] .inicio,body[data-amb="cielo"] .inicio,body[data-amb="c
 .panel .alt{border:0;background:none;color:var(--luz);font:500 13px var(--ui);padding:0;margin-top:12px}
 .panel .er{color:#F07A5A;font:500 13px var(--ui);min-height:1em;margin:4px 0}
 
-
-/* ===== articulación: un hecho o una pregunta en el centro y lo que los explica alrededor ===== */
-#articula{position:fixed;inset:0;display:none;overflow:hidden;touch-action:none;cursor:grab}
-#articula:active{cursor:grabbing}
-body[data-esc="hecho"] #articula,body[data-esc="pregunta"] #articula{display:block}
-body[data-esc="hecho"] #mapa,body[data-esc="pregunta"] #mapa{visibility:hidden}
-body.en-inicio #articula{visibility:hidden}
-#articula .plano{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-#articula svg.hilos{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.hl{fill:none;stroke:var(--c);stroke-width:1.3;opacity:.55;stroke-linecap:round}
-.hl.lz{stroke-width:1.6;opacity:.28;stroke-dasharray:2 5;transition:opacity .3s}
-.hl.vivo{opacity:1;stroke-width:2}
-.hl.mio{stroke:var(--luz);opacity:.9}
-.hl.apagado,.hl.oculto{opacity:0}
-@keyframes traza{to{stroke-dashoffset:0}}
-.pz{position:absolute;box-sizing:border-box;width:236px;padding:11px 14px 12px;border-radius:14px;background:rgba(18,20,26,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--borde);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--c) 85%,transparent),0 10px 30px rgba(0,0,0,.35);cursor:pointer;transition:border-color .2s,box-shadow .2s,opacity .4s;user-select:none;-webkit-user-select:none;touch-action:none}
-.pz:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
-.pz b{display:block;font:600 15px/1.25 var(--ui);letter-spacing:-.01em;color:var(--blanco)}
-.pz small{display:block;font:400 11px/1.35 var(--dato);color:var(--gris);margin-top:5px}
-.pz .se{display:inline-flex;align-items:center;gap:6px;font:500 10px/1.2 var(--dato);color:var(--m);text-transform:uppercase;letter-spacing:.05em;margin:0 0 7px}
-.pz .se::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m);box-shadow:0 0 8px var(--m);flex:none}
-.pz .se.esp{color:var(--gris)}.pz .se.esp::before{background:var(--gris);box-shadow:none;animation:respira 1.4s infinite}
-
-.pz i.ok{position:absolute;right:11px;top:11px;width:14px;height:14px;border-radius:50%;background:rgba(143,209,160,.14)}
-.pz i.ok::after{content:"";position:absolute;left:4.5px;top:2.5px;width:3.5px;height:6.5px;border:solid var(--luz);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.pz.ok b{padding-right:16px}
-.pz.sella i.ok{animation:sella .6s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--d) + .1s)}
-.pz.abierta{background:rgba(18,20,26,.6);border-style:dashed;border-color:rgba(255,255,255,.16)}
-.pz.abierta b{font-weight:500;color:#E7E2D9}
-#articula::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--abajo,160px) + 50px);background:linear-gradient(180deg,rgba(11,13,18,0),rgba(11,13,18,.88) 45%);pointer-events:none}
-@media (max-width:760px){.hl.lz:not(.vivo){display:none}}
-@media (min-width:761px){body[data-esc="hecho"] .puertas,body[data-esc="pregunta"] .puertas{flex-wrap:wrap;justify-content:center;overflow:visible}}
-.pz.mio{border-color:rgba(143,209,160,.5);box-shadow:inset 0 2px 0 var(--luz),0 0 0 1px rgba(143,209,160,.15),0 10px 30px rgba(0,0,0,.35)}
-.pz.foco,.pz.marcado{border-color:var(--c);box-shadow:inset 0 2px 0 var(--c),0 0 0 1px var(--c),0 0 26px color-mix(in srgb,var(--c) 35%,transparent)}
-.pz.marcado{border-color:var(--luz)}
-.pz.cogida{opacity:.85;cursor:grabbing;z-index:5}
-.pz.borr{opacity:.62}.pz.borr b{color:#CFCAC1}
-.pz.apagado,.pz.oculto{opacity:0;pointer-events:none}
-.pz.nace{animation:brota .75s cubic-bezier(.2,.8,.2,1.15) both;animation-delay:var(--d)}
-.pz.sella .se{animation:sella .6s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--d) + .1s)}
-@keyframes brota{from{opacity:0;transform:translateY(10px) scale(.94)}}
-@keyframes sella{0%{opacity:0;transform:scale(1.6)}100%{opacity:1;transform:none}}
-.pz.centro{width:min(400px,calc(100vw - 32px));padding:20px 22px 18px;border-radius:20px;background:rgba(20,22,29,.92);box-shadow:inset 0 3px 0 color-mix(in srgb,var(--m) 90%,transparent),0 0 0 1px rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.55),0 0 90px color-mix(in srgb,var(--m) 14%,transparent)}
-.pz.centro .k{display:block;font:500 10.5px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
-.pz.centro h3{font:650 26px/1.12 var(--ui);letter-spacing:-.025em;margin:0 0 14px;color:var(--blanco)}
-.pz.centro h3 em{font-style:normal;color:#F6D99A;text-shadow:0 0 12px rgba(242,181,68,.4)}
-.pz.centro .se{font-size:11px;margin:0}
-.pz.centro .se.grande{font:600 13px/1.3 var(--dato);letter-spacing:.03em}
-.pz.centro .se.grande::before{width:9px;height:9px}
-.pz.centro small.de{margin-top:8px;font-size:11px}
-.pz.centro p{font:400 15.5px/1.5 var(--leer);color:#DCD7CE;margin:0 0 10px}
-.pz.centro p i{display:block;font:500 10px var(--dato);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--luz);margin-bottom:3px}
-.pz.centro p.nosabe i{color:#E8D3A0}
-.pz.centro.semilla{background:rgba(20,22,29,.78);border-style:dashed;border-color:rgba(255,255,255,.2)}
-.pz.centro.semilla h3{font:italic 400 21px/1.4 var(--leer);letter-spacing:0}
-.pz.centro.semilla h3 em{font:inherit;font-style:italic;color:#F6D99A;animation:respira 1.6s infinite}
-.pz.centro.nace{animation:brota .7s cubic-bezier(.2,.8,.2,1.1) both}
-.rot{position:absolute;font:500 10.5px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
-.rot.vacio{color:var(--gris2)}.rot.vacio::after{content:" · …";animation:respira 1.6s infinite}
-.rot.conhueco::after{content:none}.rot.conhueco small{display:block;margin-top:5px;font:italic 400 15px/1.3 var(--leer);letter-spacing:0;text-transform:none;color:#A9A49B;white-space:normal;width:220px}
-.rot.nace{animation:aparece .6s ease-out both;animation-delay:var(--d)}
-@media (max-width:760px){.pz{width:300px}.pz.centro{width:calc(100vw - 32px)}.pz.centro h3{font-size:22px}}
-
-
-/* el visor de esquemas, dentro de la app */
-#visorE{position:fixed;left:0;right:0;top:0;bottom:calc(var(--pie,160px) + 18px);--arriba:16px;--abajo:4px;z-index:1}
-#visorE[hidden]{display:none}
-#visorE>.hoja{position:absolute;inset:0}
-#visorE .esq{background:transparent}
-body.primera .hilo{display:none}
-#articula.con-visor .plano,#articula.con-visor svg{display:none}
-body.visor-on #articula::after{display:none}
-@media (max-width:760px){#visorE{top:calc(var(--cab,120px) + 4px)}body.visor-on .hilo{display:none}#articula::before{display:none}}
-/* el lenguaje del esquema (articula-a): nodos tipográficos sin caja, el centro grande */
-#articula .pz.pz{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:2px 0 2px 22px;width:auto;max-width:236px}
-#articula .pz.pz::before{content:"";position:absolute;left:2px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-#articula .pz.pz.abierta::before{background:none;border:1.5px dashed var(--c);box-shadow:none}
-#articula .pz.pz b{font:600 15.5px/1.25 var(--ui)}
-#articula .pz.pz small{font:400 11.5px var(--dato);color:var(--gris)}
-#articula .pz.centro.centro{background:none;border:0;box-shadow:none;padding:0 0 0 0;max-width:460px}
-#articula .pz.centro.centro::before{display:none}
-#articula .pz.centro h3{font:650 28px/1.1 var(--ui);letter-spacing:-.02em}
-/* la franja de hilos: «Sigue por aquí · pensado para ti» */
-@media (min-width:761px){
-  body[data-esc="hecho"] .abajo,body[data-esc="pregunta"] .abajo{width:calc(100vw - 48px)}
-  body[data-esc="hecho"] .pide,body[data-esc="pregunta"] .pide{width:min(780px,100%)}
-  .puertas.franja{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));width:100%;gap:0;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);overflow:visible}
-  .puertas.franja .sigue{display:flex;flex-direction:column;justify-content:center;padding:12px 0;font:500 10.5px/1.5 var(--dato);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
-  .puertas.franja .sigue b{color:var(--luz);font-weight:500}
-  .puertas.franja .puerta{border:0;border-left:1px solid var(--borde);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 20px 14px;max-width:none;white-space:normal;font:500 15.5px/1.3 var(--ui);color:var(--blanco)}
-  .puertas.franja .puerta:hover{background:rgba(255,255,255,.03)}
-  .puertas.franja .puerta i{display:block;margin:0 0 6px;font:500 10.5px/1.4 var(--dato);letter-spacing:.08em;color:var(--gris)}
-  .puertas.franja .puerta.relaciona i,.puertas.franja .puerta.acercar i{color:#F2B544}
-}
-#visorE .esq-formas{top:auto;bottom:2px;left:24px;right:auto}
-#visorE .esq-formas .k{font-size:0;margin-right:14px}#visorE .esq-formas .k::before{content:"tu esquema, visto como";font-size:13px}
-#visorE .esq-leyenda{display:none}
-#visorE .esq-zoom{bottom:2px}
-@media (max-width:760px){#visorE .esq-formas{top:0;bottom:auto;left:0;right:0}#visorE .esq-formas .k::before{content:""}.puertas.franja .sigue{display:none}}
-/* los hilos: cada uno dice por qué es para ti */
-.puerta small.porque{display:block;font:400 11.5px/1.35 var(--ui);color:var(--gris);margin-top:3px;white-space:normal;text-align:left;max-width:46ch}
-.puerta.conporque{text-align:left;border-radius:14px;padding-top:8px;padding-bottom:8px;white-space:normal;max-width:350px;flex:0 1 350px}
-.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:760px){.puerta.conporque i{display:block;margin:0 0 4px}.puerta.conporque{white-space:normal;max-width:74vw;width:74vw;flex:none;display:block}.puerta.conporque small.porque{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
-/* las ideas clave (para estudiar) */
-.ficha .idea{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(242,238,230,.1);color:var(--blanco);font:400 15px/1.4 var(--leer);padding:10px 0;cursor:pointer}
-.ficha .idea i{font:500 11px var(--dato);color:var(--luz);font-style:normal;min-width:14px}
-.ficha .idea small{margin-left:auto;font:400 10px var(--dato);color:var(--gris);white-space:nowrap}
-.ficha .idea.on{color:#fff}.ficha .idea.on i{color:#fff}
-.ficha .nota{font-size:12.5px;color:var(--gris);margin-top:10px}
-#articula.estudia .pz:not(.foco):not(.centro){opacity:.28;transition:opacity .3s}
-@media (max-width:760px){#articula::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--cab,120px) + 58px);background:linear-gradient(180deg,rgba(11,13,18,.96) 0%,rgba(11,13,18,.9) 78%,rgba(11,13,18,0));z-index:2;pointer-events:none}}
-/* tus herramientas, bajo el título (en el esquema) */
-.herr{display:flex;gap:6px;margin-top:12px;pointer-events:auto}
-.herr:empty{display:none}
-.herr .bmio{padding:6px 12px;font-size:12.5px}
-/* te espera: lo que ha crecido o se acerca */
-.espera{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;max-width:900px}
-.espera:empty{display:none}
-.espera .k{flex-basis:100%;font:500 10.5px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
-.espera button{border:1px solid var(--borde);background:var(--vidrio);border-radius:14px;padding:9px 13px;text-align:left;max-width:300px;font:400 13px/1.35 var(--ui);color:var(--gris)}
-.espera button b{display:block;font:600 13.5px var(--ui);color:var(--blanco)}
-.espera button i{font:500 9.5px var(--dato);font-style:normal;color:#F2B544;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
-.espera button:hover{border-color:var(--luz)}
-/* primera visita: el ejemplo vivo y la invitación a traer lo tuyo */
-.invita{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;justify-content:center;font:400 12.5px/1.4 var(--ui);color:var(--gris);text-align:center;max-width:100%}
-.invita[hidden]{display:none}
-.invita .lema{font:400 13px var(--ui);color:var(--gris2)}
-.invita button{border:0;background:none;padding:2px 0;font:500 13px var(--ui);color:var(--gris);text-decoration:underline;text-decoration-color:rgba(138,143,153,.35);text-underline-offset:3px}
-.invita button:hover{color:var(--blanco)}
-.invita .pt{color:var(--gris2)}
-/* primera visita: qué es esto, grande arriba; el campo de traer, protagonista */
-body.primera .cab h1{font-size:clamp(28px,3.2vw,42px);max-width:13ch;line-height:1.04}
-body.primera .cab{max-width:min(400px,calc(100vw - 32px))}
-body.primera .cab p{font-size:15px;max-width:46ch;color:#B9BDC6}
-body.primera .cab p b{color:var(--blanco);font-weight:600}
-@media (min-width:761px){ /* escritorio: la cabecera arriba en dos filas y el esquema a todo el ancho debajo (como articula-a) */
-  body.visor-on .cab{display:grid;grid-template-columns:auto auto 1fr;column-gap:26px;align-items:center;max-width:calc(100vw - 420px)}
-  body.visor-on .cab .fila{grid-column:1;grid-row:1}
-  /* pasada 2: el título hasta dos líneas, equilibrado; el subtítulo, dos líneas de 70ch; nada cortado con puntos suspensivos */
-  body.visor-on .cab h1{grid-column:2;grid-row:1;font-size:clamp(20px,1.8vw,26px);line-height:1.12;max-width:min(30ch,calc(100vw - 900px));min-width:18ch;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
-  body.primera .cab h1{font-size:clamp(22px,2vw,28px);max-width:none;display:block;white-space:nowrap}
-  body.visor-on .hilo{display:none} /* las capas ya están en el esquema: cada hilo nace por fuera, junto a lo suyo */
-  body.visor-on .cab p{grid-column:1/-1;grid-row:2;max-width:70ch!important;font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  body.visor-on .cab .herr{grid-column:3;grid-row:1;margin-top:0}
-  body.primera .cab .herr .bmio:not(:first-child){display:none}
-  /* abajo: el campo de traer y, a su lado, los otros ejemplos; encima, una sola fila de 40 px con las vistas, «Ponte a prueba» y el zoom */
-  body.visor-on #visorE{bottom:calc(var(--pie,160px) + 24px);--abajo:0px}
-  body.visor-on.en-prueba #visorE{bottom:calc(var(--piefijo,var(--pie,160px)) + 24px)}
-  body.visor-on #visorE .esq-formas{flex-direction:row;align-items:center;gap:2px;bottom:0;left:24px;height:40px}
-  body.visor-on #visorE .esq-formas .k{padding:0;margin:0 12px 0 0;font-size:0;letter-spacing:0;text-transform:none}
-  body.visor-on #visorE .esq-formas .k::before{font:400 13px var(--ui);color:var(--gris2);text-transform:none;letter-spacing:0}
-  body.visor-on #visorE .esq-formas button{padding:10px 9px 11px;font-size:14px}
-  body.visor-on #visorE .esq-formas .sep{margin:0 8px}
-  body.visor-on #visorE .esq-zoom{bottom:0;height:40px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  body.visor-on #visorE .esq-zoom .enc{border-left:0}
-  body.visor-on .puertas.franja .puerta{padding:10px 20px 11px;font-size:14.5px}
-  body.visor-on .puertas.franja .puerta i{margin-bottom:4px}
-  body.primera .abajo{display:grid;grid-template-columns:1fr minmax(0,700px) minmax(0,480px) 1fr;justify-content:center;column-gap:28px;row-gap:10px}
-  body.primera .abajo>*{grid-column:1/-1}
-  body.primera .abajo>.pide{grid-column:2;width:100%}
-  body.primera .abajo>.invita{grid-column:3;align-self:center;justify-content:flex-start;text-align:left;line-height:1.7}
-}
-body.primera .pide{border-color:rgba(143,209,160,.55);box-shadow:0 0 0 4px rgba(143,209,160,.08),0 18px 50px rgba(0,0,0,.5)}
-body.primera .pide input{font-size:16.5px}
-@media (max-width:760px){.invita{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);padding:0 16px;box-sizing:border-box;white-space:nowrap}.invita::-webkit-scrollbar{display:none}.invita button{flex:none}body.primera .cab h1{font-size:27px}body.primera .cab p{font-size:13.5px}}
-.cab .k-ej{display:inline-block;font:500 10px var(--dato);color:var(--gris);text-transform:uppercase;letter-spacing:.07em;margin-top:14px;pointer-events:none}
-
 /* ===== ambientes: el fondo se adapta a la pregunta (docs/LOOK.md) ===== */
 #fondo{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease;background:var(--fondo);overflow:hidden}
 #fondo::before,#fondo::after{content:"";position:absolute;inset:0}
@@ -475,182 +307,33 @@ body[data-amb="galeria"] #fondo::after{background:radial-gradient(ellipse 110% 8
 /* archivo: sucesos y actualidad, pautado de expediente */
 body[data-amb="archivo"] #fondo{background:repeating-linear-gradient(180deg,rgba(170,185,205,.075) 0 1px,transparent 1px 30px),linear-gradient(90deg,transparent 71px,rgba(240,122,90,.24) 71px 72px,transparent 72px),linear-gradient(180deg,#0C0F13,#0A0C10)}
 body[data-amb="archivo"] #fondo::before{background:linear-gradient(180deg,transparent 0%,rgba(170,185,205,.05) 48%,transparent 52%);background-size:100% 220%;animation:barrido 11s linear infinite}
-/* la semilla que aún no ha crecido: el cielo del visor, sin pautado ni margen que crucen sus huecos */
-body.con-semilla #fondo{background:radial-gradient(ellipse 90% 70% at 50% 35%,#12151C,#0B0D12)!important}body.con-semilla #fondo::before{display:none}
 body[data-amb="archivo"] #fondo::after{background:radial-gradient(ellipse 110% 80% at 50% 45%,transparent 50%,rgba(0,0,0,.55))}
 @keyframes barrido{from{background-position:0 100%}to{background-position:0 -120%}}
 /* ciencia: retícula de plano */
 body[data-amb="ciencia"] #fondo{background:linear-gradient(rgba(111,195,232,.08) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(90deg,rgba(111,195,232,.08) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(rgba(111,195,232,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(111,195,232,.035) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(ellipse 60% 50% at 50% 45%,rgba(111,195,232,.08),transparent 70%),#081013}
 @media (prefers-reduced-motion:reduce){#fondo::before,#fondo::after{animation:none!important}}
-
-/* ===== pasada 2 ===== */
-/* el perfil, a la vista y en una línea: ¿Tú? tres botones y dónde vives */
-.tu{display:flex;align-items:center;gap:2px;font:400 13px/1 var(--ui);color:var(--gris);pointer-events:auto;white-space:nowrap}
-.tu .k{color:var(--gris2);margin-right:6px}
-.tu .ct{display:none}
-.tu button{border:0;background:none;padding:6px 8px;border-radius:999px;font:500 13px/1 var(--ui);color:var(--gris);cursor:pointer;transition:color .2s,background .2s}
-.tu button:hover{color:var(--blanco)}
-.tu button.on{color:#0B0D12;background:var(--luz)}
-.tu .donde{display:flex;align-items:center;gap:6px;margin-left:10px;padding-left:12px;border-left:1px solid var(--borde)}
-.tu select{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid rgba(138,143,153,.45);background:none;color:var(--blanco);font:500 13px var(--ui);padding:4px 16px 4px 0;border-radius:0;background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),linear-gradient(135deg,var(--gris) 50%,transparent 50%);background-position:right 5px center,right 1px center;background-size:4px 4px;background-repeat:no-repeat;cursor:pointer}
-.tu select option{background:#14161C;color:var(--blanco)}
-@media (min-width:761px){.tu{position:fixed;right:24px;top:max(18px,env(safe-area-inset-top));z-index:520}body.visor-on .tu{top:calc(max(14px,env(safe-area-inset-top)) + 46px)}}
-/* los hilos cambian delante de ti cuando dices quién eres */
-.puertas.cambian .puerta{animation:cambia .55s cubic-bezier(.2,.7,.2,1) both}
-.puertas.cambian .puerta:nth-child(3){animation-delay:.06s}.puertas.cambian .puerta:nth-child(4){animation-delay:.12s}
-@keyframes cambia{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.puerta.tuyo i::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--luz);margin:0 0 2px 7px;vertical-align:middle}
-.puertas.franja .sigue .cuenta{font-style:normal;color:var(--gris2);margin-top:4px}.puertas.franja .sigue .cuenta::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--luz);margin:0 6px 2px 0;vertical-align:middle}
-@media (max-width:760px){.puerta.tuyo1 i::after{width:auto;height:auto;border-radius:0;background:none;content:"· con tu cuenta";color:var(--gris2);margin:0 0 0 6px;vertical-align:baseline}}
-/* traer sin muro: la semilla y, después, «para que crezca, entra» */
-.entra{pointer-events:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:760px;padding:14px 18px;border:1px solid rgba(143,209,160,.35);border-radius:14px;background:rgba(18,20,26,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:cambia .6s cubic-bezier(.2,.7,.2,1) both}
-.entra p{flex:1 1 320px;margin:0;font:400 14px/1.45 var(--ui);color:var(--gris)}.entra p b{color:var(--blanco);font-weight:600}
-.entra button{border:1px solid var(--borde);background:none;color:var(--blanco);border-radius:999px;padding:9px 16px;font:500 13.5px var(--ui);cursor:pointer}
-.entra button.si{background:var(--luz);border-color:var(--luz);color:#0B0D12}
-.entra button.no{border:0;color:var(--gris)}
-.entra.luego{padding:0;border:0;background:none}
-/* las ideas clave encendidas en el esquema; lo demás, apagado */
-#visorE.estudia .esq-idea:not(.clave):not(.centro){opacity:.2;transition:opacity .3s}
-#visorE.estudia .esq-idea.clave .p{box-shadow:0 0 0 2px var(--fondo),0 0 0 4px var(--luz),0 0 22px 4px rgba(143,209,160,.5)}
-/* «Ponte a prueba»: lo de alrededor se aparta y no se queda nada colgado */
-body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none!important}
-@media (max-width:760px){
-  /* la cabecera: título corto, el perfil en una fila que se desliza; al tocar el esquema se pliega a la fila del logotipo */
-  body.primera .cab h1{font-size:22px;line-height:1.1;margin-top:10px;max-width:none}
-  body.primera .cab p{font-size:13px;margin-top:2px}
-  .cab .tu{margin:10px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none;max-width:100vw}
-  .cab .tu::-webkit-scrollbar{display:none}
-  .tu button{flex:none;padding:7px 8px;font-size:13px}
-  .tu .lg{display:none}.tu .ct{display:inline}.tu .donde{margin-left:4px;padding-left:8px}
-  .puertas .bmio{align-self:center}
-  body.plegada .cab p,body.plegada .cab .tu{display:none}
-  body.plegada .cab h1{font-size:15px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
-  body.plegada .cab h1::after{content:" ▾";color:var(--gris)}
-  body.en-prueba .cab h1,body.en-prueba .cab p,body.en-prueba .cab .tu{display:none}
-  /* abajo: hilos compactos, con un degradado de 24 px que dice que hay más; el primer hilo entero a la vista, luego las ideas clave y el resto deslizando */
-  .puertas .puerta{order:2}.puertas .puerta[data-p="0"]{order:0}.puertas .bmio{order:1}
-  .puerta.conporque{width:68vw;max-width:68vw;padding:8px 12px 9px;font-size:14px;line-height:1.3}
-  .puerta.conporque i{font-size:10px}
-  .puertas.franja{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
-  .entra{margin:0 0 2px;padding:12px 14px}.entra p{font-size:13.5px}
-  .entra .lg{display:none}.entra{gap:8px;padding:10px 12px}.entra p{flex-basis:100%}.entra button{padding:8px 13px;font-size:13px}
-  /* pasada 7 · N1: con hilos, «para que crezca, entra» en una línea; los huecos de la semilla, en dos columnas y enteros sobre la pila */
-  .entra.conhilos{flex-wrap:nowrap;padding:6px 6px 6px 14px;gap:6px;border-radius:999px}.entra.conhilos p{flex:1 1 auto;font-size:13.5px;white-space:nowrap}
-  .entra.conhilos p .pr,.entra.conhilos .alta{display:none}.entra.conhilos button{padding:7px 12px}
-  .entra.conhilos{flex-wrap:wrap;row-gap:0}.entra.conhilos:has(.separece){border-radius:18px;padding-bottom:7px}
-  .entra.conhilos p.separece{order:3;flex:1 1 100%;margin:0;padding:0 0 0 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entra.conhilos p.separece button{font-size:12.5px}
-  /* la cabecera, con fondo cuando no hay visor: lo que se desliza (la semilla) no pasa por debajo del logotipo a la vista */
-  body:not(.visor-on) .cab::before{content:"";position:absolute;z-index:-1;left:-16px;width:100vw;top:calc(-1 * max(14px,env(safe-area-inset-top)));bottom:-12px;background:linear-gradient(180deg,var(--fondo) 0,var(--fondo) calc(100% - 14px),rgba(11,13,18,0));pointer-events:none}
-  .rot.conhueco small{width:calc(50vw - 30px);font-size:14px;margin-top:4px}
-  .pz.centro.semilla .wiki .fr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-  .pz.centro.semilla .wiki{font-size:14.5px;margin:10px 0 8px;padding-top:8px}
-  /* el esquema: «Ponte a prueba» siempre a la vista en la fila de vistas */
-  #visorE .esq-formas button.prueba{position:sticky;right:0;background:linear-gradient(90deg,rgba(11,13,18,0),var(--fondo) 18px);padding-left:22px}
-  /* la ficha de una idea, a pantalla completa */
-  #visorE:has(.esq-ficha.on),#visorE:has(.con-ficha){z-index:650}
-  body.con-ficha .cab,body.con-ficha .abajo{visibility:hidden} /* la ficha del visor ocupa la pantalla (evento «ficha») */
-  /* las ideas clave: una hoja baja, para ver el esquema encendido encima */
-  .ficha.estudio{max-height:44vh;bottom:max(10px,env(safe-area-inset-bottom));z-index:640}
-  .ficha.estudio .idea{padding:8px 0;font-size:14.5px}.ficha.estudio h2{font-size:20px;margin-bottom:4px}
-}
-
-/* pasada 2 · visor v2: el aviso de lo nuevo va abajo, junto a los hilos, nunca sobre la cabecera */
-.aviso.bajo{top:auto;bottom:calc(var(--pie,160px) + 72px);transform:translate(-50%,8px)}
-.aviso.bajo.on{transform:translate(-50%,0)}
-/* pasada 7: en el móvil, el aviso sale abajo del todo (sobre el campo, un momento), nunca a media pantalla encima del esquema */
-@media (max-width:760px){.aviso.bajo{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 32px);max-width:none}}
-/* los rótulos de los hilos: Instrument Sans, en minúscula y con color (diseño pide menos mayúsculas monoespaciadas) */
-@media (min-width:761px){
-  .puertas.franja .sigue{font:400 13px/1.35 var(--ui);letter-spacing:0;text-transform:none;color:var(--gris2)}
-  .puertas.franja .sigue b{font-weight:500}
-  .puertas.franja .puerta i{font:500 13px/1.35 var(--ui);letter-spacing:0;text-transform:none}
-}
-.puerta.conporque i{font-style:normal;font-family:var(--ui);letter-spacing:0;text-transform:none}
-.puertas.franja .puerta i{color:var(--gris)}
-.puertas.franja .puerta.relaciona i,.puertas.franja .puerta.acercar i{color:#F2B544}
-.puertas.franja .puerta.estudia i,.puertas.franja .puerta.prueba i{color:var(--luz)}
-.puertas.franja .puerta.escapa i,.puertas.franja .puerta.amplia i,.puertas.franja .puerta.despues i{color:#6FC3E8}
-.puertas.franja .puerta.postura i,.puertas.franja .puerta.cruzar i{color:#B79CF2}
-@media (max-width:760px){.puerta.conporque i{font-size:12.5px}}
-/* pasada 3: volver (repasar lo último y el siguiente hilo), perfil que cambia a la vista, semilla con Wikipedia */
-.cab p .vuelta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;pointer-events:auto}
-.cab p .vuelta button{border:1px solid var(--borde);background:rgba(18,20,26,.82);color:var(--blanco);border-radius:999px;padding:7px 13px;font:500 13px/1.2 var(--ui);cursor:pointer;text-shadow:none;text-align:left}
-.cab p .vuelta button#repasa{background:var(--luz);border-color:var(--luz);color:#0B0D12}
-.cab p .vuelta button:hover{border-color:rgba(143,209,160,.6)}
-.puerta.brilla{animation:brilla .7s ease-out both}
-@keyframes brilla{0%{box-shadow:0 0 0 0 rgba(143,209,160,0);background-color:rgba(143,209,160,0)}35%{box-shadow:0 0 0 2px rgba(143,209,160,.75),0 0 22px rgba(143,209,160,.35);background-color:rgba(143,209,160,.12)}100%{box-shadow:0 0 0 0 rgba(143,209,160,0);background-color:rgba(143,209,160,0)}}
-@media (prefers-reduced-motion:reduce){.puerta.brilla{animation:none;outline:1px solid var(--luz)}}
-.tu .tuestudia{display:inline-flex;margin:0 4px}
-.tu .tuestudia input{width:150px;border:0;border-bottom:1px solid rgba(143,209,160,.6);background:none;color:var(--blanco);font:500 13px var(--ui);padding:4px 0;border-radius:0;outline:none}
-.tu .tuestudia input::placeholder{color:var(--gris)}
-.pz.centro.semilla .wiki{font:400 15px/1.5 var(--leer);color:#DCD7CE;margin:12px 0 10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
-.pz.centro.semilla .wiki a{display:block;margin-top:6px;font:500 12px/1.3 var(--ui);color:var(--gris);text-decoration:none;pointer-events:auto}
-.pz.centro.semilla .wiki a:hover{color:var(--blanco)}
-.pz.centro.semilla .wiki.espera{font:italic 400 14px/1.45 var(--leer);color:var(--gris)}
-.entraz{display:contents}
-body.en-prueba #entraz{display:none!important}
-.entra p.separece{flex-basis:100%;order:3;font-size:13.5px}
-.entra p.separece button{border:0;padding:0;background:none;color:var(--luz);font:500 13.5px var(--ui);text-decoration:underline;text-underline-offset:3px}
-.tu .dondeb{border:0;border-bottom:1px solid rgba(138,143,153,.45);border-radius:0;padding:4px 14px 4px 0;color:var(--blanco);background:none;background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),linear-gradient(135deg,var(--gris) 50%,transparent 50%);background-position:calc(100% - 6px) 55%,calc(100% - 2px) 55%;background-size:4px 4px;background-repeat:no-repeat}
-.tu .dondeb.on{color:var(--luz);background-color:transparent}
-.dondes{position:fixed;z-index:900;max-height:min(420px,60vh);display:flex;flex-direction:column;background:rgba(18,20,26,.97);border:1px solid var(--borde);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.dondes form{display:flex;gap:8px;margin-bottom:8px}
-.dondes input{flex:1;min-width:0;border:0;border-bottom:1px solid rgba(143,209,160,.6);background:none;color:var(--blanco);font:500 14px var(--ui);padding:6px 0;outline:none}
-.dondes input::placeholder{color:var(--gris)}
-.dondes .si{border:0;border-radius:999px;background:var(--luz);color:#0B0D12;font:600 13px var(--ui);padding:6px 12px;cursor:pointer}
-.dondes .l{overflow:auto;overscroll-behavior:contain}
-.dondes .g{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
-.dondes .g span{flex-basis:100%;font:500 11px var(--ui);color:var(--gris2);margin-bottom:2px}
-.dondes .g button,.dondes .quita{border:1px solid var(--borde);background:none;color:var(--blanco);border-radius:999px;padding:5px 10px;font:500 13px var(--ui);cursor:pointer}
-.dondes .g button.on{background:var(--luz);border-color:var(--luz);color:#0B0D12}
-.dondes .quita{margin-top:6px;align-self:flex-start;color:var(--gris);border:0;padding-left:0}
-.aviso .mas{pointer-events:auto;margin-left:8px;border:1px solid rgba(143,209,160,.55);background:none;color:var(--luz);border-radius:999px;padding:4px 10px;font:500 12.5px/1.2 var(--ui);cursor:pointer;white-space:nowrap}
-#visto{position:fixed;z-index:560;margin:0;transform:translateY(-50%);font:400 12.5px/1.35 var(--ui);color:var(--gris);opacity:0;pointer-events:none;transition:opacity .6s}
-#visto b{color:var(--blanco);font-weight:500}#visto.on{opacity:1}
-.cab p.visto{animation:visto 5s ease both}
-@keyframes visto{0%{opacity:0}8%,85%{opacity:1}100%{opacity:.35}}
-@media (min-width:761px){body.visor-on .cab p:has(.vuelta){display:block;-webkit-line-clamp:unset;overflow:visible}body.visor-on .cab p .vuelta{margin-top:8px}.cab p .vuelta button{padding:5px 12px;font-size:12.5px}}
-/* la semilla, con el ancho de un centro (no una palabra por línea); en el móvil, todo el ancho útil (16 px de margen) */
-#articula .pz.centro.semilla.semilla{width:min(440px,calc(100vw - 48px));max-width:none}
-@media (max-width:760px){#articula .pz.centro.centro,#articula .pz.centro.semilla.semilla{width:calc(100vw - 32px);max-width:none;box-sizing:border-box}
-  /* la etiqueta del centro, como la del visor: Instrument Sans 14 px, sin mayúsculas */
-  .pz.centro .k{font:500 14px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--gris)}}
-@media (max-width:760px){
-  /* cabecera compacta al entrar en un tema (unos 80 px más de esquema): titular en una línea, subtítulo en dos, perfil y vuelta en filas finas */
-  body.visor-on:not(.plegada) .cab h1{font-size:20px;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  body.visor-on:not(.plegada) .cab p{font-size:13px;line-height:1.3;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  body.visor-on:not(.plegada) .cab p:has(.vuelta){display:block;-webkit-line-clamp:unset;overflow:visible}
-  body.visor-on .cab p .vuelta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:6px -16px 0;padding:0 16px}
-  body.visor-on .cab p .vuelta::-webkit-scrollbar{display:none}
-  body.visor-on .cab p .vuelta button{flex:none;padding:5px 10px;font-size:12.5px;white-space:nowrap}
-  body.visor-on:not(.plegada) .cab .tu{margin-top:4px}
-  body.visor-on .tu button{padding:4px 8px}
-}
 </style>
-<link rel="stylesheet" href="esquema/esquema.css">
 </head>
 <body>
 <div id="fondo" aria-hidden="true"></div>
 <div id="mapa" aria-label="Mapa del tema"></div>
 <div id="lienzo" aria-label="Escenario del tema"></div>
-<div id="articula" aria-label="El tema, articulado"></div>
 <div id="museo" aria-label="Museo del tema"><div class="pasillo" id="pasillo"></div></div>
 <aside class="agenda vidrio" id="agenda" aria-label="Tu plan por días"></aside>
-<header class="cab" id="cab"><div class="fila"><a class="logo" href="./" id="alogo" title="Tu mundo">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button><button class="bcuenta" id="bcuenta"></button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p><div class="herr" id="herr"></div></header>
+<header class="cab" id="cab"><div class="fila"><a class="logo" href="./" id="alogo" title="Tu mundo">and<b></b><i>also</i></a><button class="btemas" id="btemas" aria-haspopup="true">Tus temas ▾</button><button class="bcuenta" id="bcuenta"></button></div><div class="menu" id="menu"></div><h1 id="tit"></h1><p id="sub"></p></header>
 <nav class="hilo" id="hilo" aria-label="Tus capas"></nav>
 <div class="abajo" id="abajo">
   <div class="tiempo vidrio" id="tiempo" aria-label="Línea del tiempo"><button id="play" aria-label="Recorrer el tiempo">▶</button><div class="riel" id="riel"><div class="barra"></div><div class="lleno" id="lleno"></div><input type="range" id="t" min="0" max="1" step="1" value="1" aria-label="Momento"></div><span class="val" id="tv"></span></div>
   <div class="pensando" id="pensando" role="status"><i></i><span id="pt"></span></div>
-  <div class="invita" id="invita" hidden></div>
   <div class="puertas" id="puertas"></div>
-  <form class="pide" id="pide"><input id="q" autocomplete="off" placeholder="Pregunta algo y mira cómo crece…" aria-label="Pregunta"><button id="enviar">Preguntar</button></form>
+  <form class="pide" id="pide"><input id="q" autocomplete="off" placeholder="Pregunta algo y mira qué se enciende…" aria-label="Pregunta"><button id="enviar">Preguntar</button></form>
 </div>
 <aside class="ficha" id="ficha" aria-live="polite"></aside>
 <section class="inicio" id="inicio">
   <a class="logo" href="../../">and<b></b><i>also</i></a>
-  <h1>Trae algo que te interese.</h1>
-  <p>Un hecho, una pregunta, un enlace o un tema. Crece delante de ti y lo compones tú.</p>
-  <form id="fini"><input id="qini" autocomplete="off" placeholder="Pega o escribe: un hecho, una pregunta, un enlace…" aria-label="Lo que traes"><button>Traer</button></form>
+  <h1>Pregunta. El mapa hace el resto.</h1>
+  <p>Un tema, un plan o una duda. Cada pregunta enciende una capa: lugares, rutas, fechas. Lo tuyo lo pones tú.</p>
+  <form id="fini"><input id="qini" autocomplete="off" placeholder="¿De dónde viene el chocolate?" aria-label="Tu pregunta"><button>Empezar</button></form>
   <div class="chips" id="chips"></div>
   <div class="bolsi" id="bolsi"></div>
   <div class="mundo" id="mundo"></div>
@@ -661,16 +344,6 @@ body.en-prueba #entraz{display:none!important}
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <script src="../../vendor/d3/d3.min.js"></script>
 <script src="../../vendor/d3/topojson-client.min.js"></script>
-<script src="../../motor/separar.js"></script>
-<script src="../../motor/entidades.js"></script>
-<script src="../../motor/series.js"></script>
-<script src="../../motor/memoria.js"></script>
-<script src="../../motor/desgranar.js"></script>
-<script src="../../motor/empezar.js"></script>
-<script src="../../motor/articular.js"></script>
-<script src="../../motor/opciones.js"></script>
-<script src="../../motor/hilos.js"></script>
-<script src="esquema/esquema.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
 </body>

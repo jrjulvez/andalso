@@ -1,11 +1,11 @@
-// Prueba con IA REAL de mesa/escenario/ (encargo 16): la app de verdad, en Chromium, contra api.andalso.news.
+// Prueba con IA REAL de mesa/v2/ (encargo 16): la app de verdad, en Chromium, contra api.andalso.news.
 // Lo que traes nace con UNA llamada a motor/articular.js (con los hilos de motor/hilos.js en la misma) y una comprobación.
 // Uso: BUCLE_CODIGO="$(cat <archivo privado>)" node herramientas/bucle/escenario-real.js [caso…] [--max N]
 // El código solo vive en la memoria del navegador de la prueba: no se imprime ni se escribe en ningún archivo.
 // Guarda en docs/bucle/escenario/: <caso>.json (el tema), <caso>-llamadas.json (modelo, tokens, USD, segundos) y la captura.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/bucle/escenario'); fs.mkdirSync(dir, { recursive: true });
-const URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 const CODIGO = process.env.BUCLE_CODIGO || ''; if (!CODIGO) { console.error('Falta BUCLE_CODIGO'); process.exit(1); }
 const PRECIO = { haiku: [1, 5], sonnet: [3, 15] };
 const CASOS = {

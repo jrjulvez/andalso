@@ -1,4 +1,4 @@
-// Bucle de ARTICULACIÓN (encargo 16): hace las mismas llamadas que mesa/escenario/ al traer algo (capa + verificación, y /empezar
+// Bucle de ARTICULACIÓN (encargo 16): hace las mismas llamadas que mesa/v2/ al traer algo (capa + verificación, y /empezar
 // si es algo que hay que comprobar) con la IA real, mide tiempo y coste, y guarda el tema listo para abrirlo en la página.
 // Uso: BUCLE_CODIGO=… node herramientas/bucle/articula.mjs --nombre alejandria [--modelo sonnet] [--motor] "lo que se trae" ["puerta 1" …]
 // El código nunca se escribe en archivos ni en la salida.
@@ -8,7 +8,7 @@ import fs from 'fs';
 import path from 'path';
 const require = createRequire(import.meta.url);
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const M = require(path.join(raiz, 'mesa/escenario/motor.js')), EMP = require(path.join(raiz, 'motor/empezar.js'));
+const M = require(path.join(raiz, 'mesa/v2/motor.js')), EMP = require(path.join(raiz, 'motor/empezar.js'));
 const args = process.argv.slice(2), saca = (k, def) => { const i = args.indexOf('--' + k); if (i < 0) return def; const v = args[i + 1]; args.splice(i, 2); return v; }, bandera = k => { const i = args.indexOf('--' + k); if (i < 0) return false; args.splice(i, 1); return true; };
 const nombre = saca('nombre', 'tema'), modeloN = saca('modelo', 'haiku'), conMotor = bandera('motor');
 const MODELO = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5' }[modeloN] || modeloN, PRECIO = { 'claude-haiku-5-5': [1, 5], 'claude-sonnet-5-5': [3, 15] }[MODELO];
@@ -27,7 +27,7 @@ function llama(cuerpo) {
   const t0 = Date.now(), j = curl('/', cuerpo), u = j.usage || {}, usd = ((u.input_tokens || 0) * PRECIO[0] + (u.output_tokens || 0) * PRECIO[1]) / 1e6; gasto += usd;
   return { txt: (j.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), modelo: j.model, uso: u, usd, s: (Date.now() - t0) / 1000 };
 }
-// el mismo reconocimiento que la página (mesa/escenario/app.js, escenarioDe)
+// el mismo reconocimiento que la página (mesa/v2/app.js, escenarioDe)
 function escenarioDe(q) {
   const rc = EMP.reconoce({ texto: q }); let escenario = '';
   if (rc.puerta === 'separar') escenario = 'hecho'; else if (['pregunta', 'duda', 'idea'].includes(rc.tipo)) escenario = 'pregunta'; else if (rc.tipo === 'tema' && rc.duda) escenario = 'hecho'; else if (['tema', 'obra'].includes(rc.tipo)) escenario = 'pregunta';

@@ -223,7 +223,7 @@ for (const [id, ej] of Object.entries(Hm.EJEMPLOS)) ej.ops.forEach((op, i) => op
   ok(CONTENIDO[id].opciones[i] && op.cuelga.every(c => CONTENIDO[id].piezas.some(x => x.id === c)), `${id} · opción ${i}: existe y cuelga de piezas que están`);
 }));
 ok(variantes >= 80, `ejemplos: ${variantes} maneras de decir 36 opciones`);
-// el tema tal y como lo hace la app (mesa/escenario: «grabado», capas, puertas): lo ya crecido no se vuelve a ofrecer
+// el tema tal y como lo hace la app (mesa/v2: «grabado», capas, puertas): lo ya crecido no se vuelve a ofrecer
 const comoApp = (j, crecidas) => ({ id: 'ej-' + j.id, grabado: j.id, titulo: Hm.EJEMPLOS[j.id].titulo, escenario: j.tipo === 'pregunta' ? 'pregunta' : 'hecho', capas: [
   { id: j.id + '-1', q: j.entrada, escenario: j.tipo === 'pregunta' ? 'pregunta' : 'hecho', elementos: [{ id: 'centro', lado: 'centro', n: j.entrada, d: j.centro.texto }].concat(j.piezas.map(p => ({ id: p.id, lado: { explica: 'explica', voces: 'voces', provoco: 'provoca', despues: 'viene', 'no-se-sabe': 'falta', sostiene: 'sostienen', postura: 'posturas', depende: 'depende' }[p.papel], n: p.titulo, a: p.fecha || '', d: p.texto }))),
     rutas: j.relaciones, puertas: j.opciones.map((o, i) => ({ q: o.texto, grabada: i })) }]
@@ -233,7 +233,7 @@ const app1 = Hm.hilos(comoApp(CONTENIDO['constantinopla-1453'], [0]), NUEVOS.val
 ok(app0.some(x => x.grabada === 0) && !app1.some(x => x.grabada === 0) && app1.length >= 3, 'como en la app: la opción ya crecida (capa «-o0») no vuelve a salir');
 ok(!Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.curiosidad, [Hm.EJEMPLOS['constantinopla-1453'].ops[1].v[0][1]]).some(x => x.grabada === 1), 'lo ya preguntado (con cualquiera de sus maneras) no vuelve a salir');
 const pu = Hm.puertas(comoApp(CONTENIDO['libre-albedrio'], []), NUEVOS.ba, []);
-ok(pu.length >= 3 && pu.every(x => x.q && x.porque && x.hilo) && pu.some(x => x.grabada != null), 'puertas(): la forma que pinta mesa/escenario, con «grabada» para crecer sin IA');
+ok(pu.length >= 3 && pu.every(x => x.q && x.porque && x.hilo) && pu.some(x => x.grabada != null), 'puertas(): la forma que pinta mesa/v2, con «grabada» para crecer sin IA');
 ok(Hm.hilos(comoApp(CONTENIDO['libre-albedrio'], []), NUEVOS.ba, []).some(x => /^Porque estudias Derecho/.test(x.porque) && /castigar/.test(x.pregunta)), 'libre albedrío · Derecho: el castigo, porque estudias Derecho');
 ok(Hm.hilos(CONTENIDO['libre-albedrio'], PERFILES.bach, []).some(x => /^Se cruza con tu tema «Kant»/.test(x.porque)), 'libre albedrío · con «Kant» entre tus temas: se cruza con él');
 
@@ -436,7 +436,7 @@ const viveG = (id, d, re) => Hm.puertas(CONTENIDO[id], { donde: d }, []).some(x 
 ok(viveG('roma-constantinopla', 'Sevilla', /Itálica/) && viveG('roma-constantinopla', 'Cartagena', /Cartagena/) && viveG('biblioteca-alejandria', 'Córdoba', /Córdoba/) && viveG('biblioteca-alejandria', 'Toledo', /Toledo/), 'hilos.json: las maneras de ciudad (Sevilla, Cartagena, Córdoba, Toledo) salen con «Vives en» y su ciudad');
 ok(!Hm.puertas(CONTENIDO['roma-constantinopla'], { donde: 'Madrid' }, []).some(x => /Itálica/.test(x.q)), 'hilos.json: la manera de Sevilla no le sale a quien vive en Madrid');
 
-// 2. la semilla recién traída, tal y como la crea mesa/escenario sin cuenta (solo el título; a veces, la primera frase de Wikipedia)
+// 2. la semilla recién traída, tal y como la crea mesa/v2 sin cuenta (solo el título; a veces, la primera frase de Wikipedia)
 const semilla = (q, wiki) => Object.assign({ id: 'e1', esc: 1, titulo: '', sub: '', escenario: 'pregunta', capas: [], mios: [], semilla: { texto: q, tipo: 'tema' }, sinCuenta: true }, wiki ? { wiki } : {});
 const WIKI6 = {
   'la Guerra de Independencia de 1808': { titulo: 'Guerra de la Independencia española', frase: 'La guerra de la Independencia española fue un conflicto bélico desarrollado entre 1808 y 1814 dentro del contexto de las guerras napoleónicas.' },

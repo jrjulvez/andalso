@@ -1,4 +1,4 @@
-// Prueba del visor de esquemas (mesa/escenario/esquema/): escritorio 1440x900 y móvil 390x844 táctil.
+// Prueba del visor de esquemas (mesa/v2/esquema/): escritorio 1440x900 y móvil 390x844 táctil.
 // Uso: python3 -m http.server 8767 (desde la raíz) y  node herramientas/pruebas/esquema.js [salida]
 // Hace capturas de cada escenario, prueba el pellizco por CDP, el arrastre, unir dibujando, la ficha, el hilo nuevo y «ponte a prueba».
 // Segunda pasada: abre en las ideas y se transforma en la forma del tema; ningún punto sin rótulo ni «…»; la pregunta del hilo
@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const PUERTO = process.env.PUERTO || 8767;
 const SAL = process.argv[2] || path.join(__dirname, '../../docs/presentacion/capturas/esquema');
-const BASE = `http://localhost:${PUERTO}/mesa/escenario/esquema/`;
+const BASE = `http://localhost:${PUERTO}/mesa/v2/esquema/`;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const fallos = [];
 // rótulos: cuántas ideas sin nombre, cuántas fuera de la vista y cuántos «…»
@@ -290,7 +290,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     await ctx.close();
     ok(errores.length === 0, 'cero errores de consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));
   }
-  // 9. dentro de la app (mesa/escenario/): los nueve ejemplos, en cada forma, en escritorio y móvil.
+  // 9. dentro de la app (mesa/v2/): los nueve ejemplos, en cada forma, en escritorio y móvil.
   // La hoja mide de verdad (un choque de clases con andalso.css la dejó vacía); nada sale del área útil
   // (en el móvil, ni por los lados: de alto se recorre, hacia abajo y, desde la sexta pasada, también hacia arriba, porque la cámara baja hasta el centro);
   // sin cabeceras repetidas ni rótulos que se pisan;
@@ -304,7 +304,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       const p = await ctx.newPage();
       p.on('pageerror', e => errs.push(id + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(id + ': ' + m.text().slice(0, 160)); });
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }).catch(() => {}); await espera(3800);
+      await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }).catch(() => {}); await espera(3800);
       const ini = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), api = h && h.esquema; if (!api) return null; const ideas = api.esquema ? api.esquema().ideas : []; const sit = []; ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sit.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sit.push(l); }); return { alto: Math.round(h.getBoundingClientRect().height), formas: api.formas(), sitios: sit.length }; });
       if (!ini) { malos.push(id + ': sin visor'); await p.close(); continue; }
       hojas.push(ini.alto);
@@ -370,7 +370,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     for (const C of CASOS_F) {
       const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${C.id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+      await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${C.id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
       if (C.hilo) { // el hilo de Madoz, tocado en la franja de la app (o, si no está a la vista, el mismo hilo grabado puesto con la API)
         const hecho = await p.evaluate(async re => { const b = [...document.querySelectorAll('[data-p]')].find(x => new RegExp(re).test(x.textContent)); if (b) { b.click(); return 'app'; }
           const j = await (await fetch('../../docs/contenido/desamortizacion-mendizabal.json')).json(), o = j.opciones.find(x => new RegExp(re).test(x.texto)); document.querySelector('#visorE .hoja').esquema.poner({ q: o.texto, ideas: o.anade, relaciones: o.relaciones }, { halo: false }); return 'api'; }, C.hilo.source);
@@ -437,7 +437,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     for (const id of EJS) {
       const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+      await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
       const fs = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas()), f0 = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo());
       for (const f of [f0].concat(fs.filter(x => x !== f0))) {
         if (f !== f0) { await p.evaluate(f => document.querySelector('#visorE .hoja').esquema.verComo(f), f); await espera(1500); }
@@ -453,7 +453,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     // (c) móvil: deslizar el dedo sobre una idea recorre el esquema y no la mueve (así se montaba «Cuadros, libros y ruinas» encima de «Primero, cerrar conventos»)
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
     await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-desamortizacion-mendizabal`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+    await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=ej-desamortizacion-mendizabal`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
     await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('tiempo')); await espera(1500);
     const d = await p.evaluate(async () => {
       const h = document.querySelector('#visorE .hoja'), n = h.querySelector('.esq-idea[data-id="patrimonio"] .p'), o = h.querySelector('.esq-idea[data-id="exclaustracion-1835"] .p');
@@ -477,7 +477,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     for (const [id, fs] of [['ej-desastre-98', ['causa', 'constelacion', 'tiempo']], ['ej-constantinopla-1453', ['constelacion', 'ideas']], ['ej-desamortizacion-mendizabal', ['constelacion']]]) {
       const q = await ctx.newPage(); q.on('pageerror', e => errs.push(e.message));
       await q.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-      await q.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+      await q.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
       for (const f of fs) {
         await q.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, f); await espera(1500);
         await q.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(true)); await espera(1300);
@@ -507,7 +507,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-constitucion-1978`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+    await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=ej-constitucion-1978`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
     await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('causa')); await espera(1700);
     const c = await p.evaluate(() => {
       const h = document.querySelector('#visorE .hoja'), cx = h.querySelector('.esq-idea.centro .p').getBoundingClientRect().left;
@@ -520,7 +520,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     ok(c.n >= 2 && c.max <= 6 && c.gap >= 40, `escritorio 1978, causa: el lado de antes no es una lista (${c.n} columnas: ${c.cabs.join(' · ')}; como mucho ${c.max} ideas por columna, ${c.gap} px entre ideas)`);
     await p.screenshot({ path: `${SAL}/app-escritorio-1978-causa-columnas.png` });
     // la ficha del escritorio no tapa la pregunta del 98: el esquema se corre lo justo
-    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-desastre-98`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+    await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=ej-desastre-98`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
     await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('causa')); await espera(1700);
     const m = await p.$eval('#visorE .esq-idea[data-id="maine"] .p', e => { const r = e.getBoundingClientRect(); return [r.x + 3, r.y + 3]; }); await p.mouse.click(m[0], m[1]); await espera(1100);
     const f = await p.evaluate(() => { const c = document.querySelector('#visorE .esq-idea.centro .et').getBoundingClientRect(), fi = document.querySelector('#visorE .esq-ficha').getBoundingClientRect(), mm = document.querySelector('#visorE .esq-idea[data-id="maine"] .p').getBoundingClientRect(); return { tapa: c.right > fi.left + 4, maine: mm.left > 0 }; });
@@ -529,7 +529,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     // la crítica de la pasada 6: Bachillerato y Madrid, 1978, el hilo de los artículos 1 y 2, la constelación y «Ponte a prueba» (varias rondas):
     // ningún rótulo pisa a otro (Atocha y la Amnistía se pisaban 135x11 px). Si ningún lado cabe, la idea se corre un poco hacia donde hay sitio.
     {
-      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/`); await espera(2500);
+      await p.goto(`http://localhost:${PUERTO}/mesa/v2/`); await espera(2500);
       await p.click('[data-niv="bach"]').catch(() => {}); await espera(400); await p.click('#tudonde').catch(() => {}); await espera(300); await p.click('#dondes [data-d="Madrid"]').catch(() => {}); await espera(600);
       const l = p.locator('[data-ej="ej-constitucion-1978"]').first(); await l.scrollIntoViewIfNeeded().catch(() => {}); await l.click(); await espera(3600);
       const como = await p.evaluate(async () => { const b = [...document.querySelectorAll('[data-p]')].find(x => /artículos/.test(x.textContent)); if (b) { b.click(); return 'app'; } const j = await (await fetch('../../docs/contenido/constitucion-1978.json')).json(), o = j.opciones.find(x => /artículos/.test(x.texto)); document.querySelector('#visorE .hoja').esquema.poner({ q: o.texto, ideas: o.anade, relaciones: o.relaciones }, { halo: false }); return 'api'; });
@@ -548,7 +548,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       const cx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
       const q = await cx.newPage(); q.on('pageerror', e => errs.push(e.message));
       await q.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-      await q.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+      await q.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
       for (const fo of (fs || await q.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas()))) {
         for (const ronda of [0, 1]) {
           await q.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, fo); await espera(1400);
@@ -588,7 +588,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       for (const id of EJ9) {
         const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
         await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
-        await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+        await p.goto(`http://localhost:${PUERTO}/mesa/v2/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
         const fs = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas());
         for (const f of fs) {
           await p.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, f); await espera(1400);

@@ -6,7 +6,7 @@
 // el perfil (Universidad, Curiosidad, dónde), el toque fantasma, «+2 más abajo», «Un tema» y los ejemplos de Historia de España.
 // Uso: node herramientas/pruebas/escenario17-capturas.js (servidor en PUERTO, 8767 por defecto). Sin IA: la API se corta.
 const { chromium } = require('playwright'); const path = require('path');
-const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 // Wikipedia simulada para la semilla sin cuenta (la de verdad solo se llama desde el navegador del usuario)
 const WIKI = [{ busca: 'Paz%20de%20Westfalia', titulo: 'Paz de Westfalia', extracto: 'La paz de Westfalia es el nombre de los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648. Con ellos terminó la guerra de los Treinta Años en el Sacro Imperio.' },
   { busca: 'toma%20de%20Granada', titulo: 'Guerra de Granada', extracto: 'La guerra de Granada fue el conjunto de campañas que los Reyes Católicos libraron entre 1482 y 1492 contra el reino nazarí de Granada. Terminó con la toma de la ciudad.' }];
