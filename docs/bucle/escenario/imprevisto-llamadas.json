@@ -1,27 +1,27 @@
 {
  "entrada": "¿Por qué el cielo es azul?",
- "segundos": 59,
- "usd": 0.09,
+ "segundos": 57,
+ "usd": 0.077,
  "llamadas": [
   {
    "tipo": "esquema",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 21.4,
-   "entrada": 13541,
-   "salida": 3791,
+   "segundos": 24.9,
+   "entrada": 14043,
+   "salida": 4285,
    "busquedas": 2,
-   "usd": 0.032
+   "usd": 0.035
   },
   {
    "tipo": "comprobación",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 33.1,
-   "entrada": 29728,
-   "salida": 5706,
+   "segundos": 28.2,
+   "entrada": 17630,
+   "salida": 4932,
    "busquedas": 3,
-   "usd": 0.058
+   "usd": 0.042
   }
  ],
  "errores": []

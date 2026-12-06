@@ -3,235 +3,260 @@
   "tipo": "otro",
   "tipo_libre": "fenómeno físico",
   "titulo": "Por qué el cielo es azul",
-  "subtitulo": "La luz del sol choca con la atmósfera y los colores se separan según su longitud de onda.",
+  "subtitulo": "La dispersión de la luz solar en la atmósfera explica un color que se ve desde cualquier ángulo y cambia con el tiempo del día.",
   "centro": {
-    "n": "La dispersión de la luz solar en la atmósfera produce el color azul",
-    "sabe": "La luz azul tiene una longitud de onda corta (≈450 nm) y se dispersa mucho más que otros colores al chocar con moléculas de nitrógeno y oxígeno. Este fenómeno, llamado dispersión de Rayleigh, fue formulado por Lord Rayleigh en la década de 1870.",
-    "nosabe": "Por qué exactamente la evolución del ojo humano se hizo más sensible al azul que al violeta, aunque el violeta se dispersa aún más.",
+    "n": "La dispersión selectiva de ondas cortas de luz en la atmósfera terrestre produce el color azul celeste",
+    "sabe": "La luz del sol entra en la atmósfera y choca con moléculas de nitrógeno y oxígeno. Las ondas azules, más cortas, se dispersan mucho más que las ondas largas (rojo). Por eso el azul se irradia en todas direcciones y vemos el cielo azul desde cualquier punto.",
+    "nosabe": "Por qué exactamente la percepción humana del azul predomina sobre el violeta, que se dispersa aún más.",
     "estado": "comprobado",
-    "quien": "Lord Rayleigh",
-    "fuente": "https://wroken.com/por-que-el-cielo-es-azul-y-no-de-otro-color-la-explicacion-simple?amp=1",
-    "fecha": "1870"
+    "quien": "Lord Rayleigh, John Tyndall",
+    "fuente": "https://www.muyinteresante.com/ciencia/22714.html",
+    "fecha": "1859-1871"
   },
   "papeles": {
     "mecanismo": "Cómo funciona la dispersión",
-    "condiciones": "Factores que lo cambian",
-    "percepcion": "Qué vemos realmente",
-    "comparativa": "El cielo en otros mundos"
+    "descubrimiento": "Historia del hallazgo científico",
+    "percepcion": "Lo que vemos según el contexto",
+    "variaciones": "Cambios del color del cielo"
   },
   "ideas": [
     {
+      "id": "ondas",
+      "papel": "mecanismo",
+      "n": "Las ondas azul y violeta viajan más cortas que el rojo",
+      "d": "La luz es ondas que vibran con distintas frecuencias. El azul mide ≈450 nm y el rojo ≈650 nm. Las ondas cortas interactúan más con moléculas pequeñas de aire.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+      "estado": "comprobado"
+    },
+    {
       "id": "rayleigh",
       "papel": "mecanismo",
-      "n": "Dispersión de Rayleigh: luz corta se dispersa más",
-      "d": "La luz viaja en ondas. Las ondas azules (450 nm) tienen crestas más juntas que las rojas (650 nm). Al chocar con moléculas pequeñas, las ondas cortas se desvían más intensamente en todas direcciones.",
-      "fecha": "1870",
-      "estado": "comprobado",
-      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
+      "n": "Dispersión de Rayleigh: luz desviada sin ser absorbida",
+      "d": "Cuando fotones chocan con moléculas mucho más pequeñas que su longitud de onda, se desvían en todas direcciones. Las ondas cortas (azul, violeta) se desvían más que las largas (rojo).",
+      "quien": "Lord Rayleigh",
+      "fecha": "1871",
+      "fuente": "https://www.diariopanorama.com/noticia/548683/ciencia-detras-color-azul-cielo-curiosa-historia",
+      "estado": "comprobado"
     },
     {
-      "id": "moleculas",
-      "papel": "mecanismo",
-      "n": "Nitrógeno y oxígeno dispersan la luz azul",
-      "d": "Las moléculas de N₂ y O₂ son mucho más pequeñas que la longitud de onda de la luz visible. Esta diferencia de tamaño hace que interactúen efectivamente con las ondas cortas y las desvíen.",
-      "estado": "comprobado",
-      "fuente": "https://ecose.org/porque-es-el-cielo-azul"
+      "id": "tyndall",
+      "papel": "descubrimiento",
+      "n": "Tyndall demostró con un tubo de vidrio y humo la dispersión",
+      "d": "En 1869, proyectó luz blanca a través de un tubo con partículas suspendidas. Vio azul desde un lado y rojo desde el otro. El experimento reveló que la dispersión produce colores distintos según el ángulo.",
+      "quien": "John Tyndall",
+      "fecha": "1869",
+      "fuente": "https://www.lanacion.com.ar/ciencia/por-que-cielo-es-azul-nid2505640",
+      "estado": "comprobado"
     },
     {
-      "id": "omnidireccional",
-      "papel": "mecanismo",
-      "n": "La luz dispersa viaja en todas direcciones",
-      "d": "Cuando una onda azul choca con una molécula, se irradia hacia todos los ángulos. Por eso el cielo parece azul desde casi cualquier punto, no solo mirando al sol.",
-      "estado": "comprobado",
-      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
+      "id": "efecto_tyndall",
+      "papel": "descubrimiento",
+      "n": "El efecto Tyndall: nombre del fenómeno en la época",
+      "d": "El descubrimiento fue tan notable en su momento que la dispersión selectiva se llamó efecto Tyndall. Tyndall usó aparatos simples: tubos de vidrio, humo, leche, polvo.",
+      "quien": "John Tyndall",
+      "fecha": "1869",
+      "fuente": "https://www.lanacion.com.ar/ciencia/por-que-cielo-es-azul-nid2505640",
+      "estado": "comprobado"
     },
     {
-      "id": "violeta",
+      "id": "sensibilidad_ojo",
       "papel": "percepcion",
-      "n": "El violeta se dispersa más pero lo vemos azul",
-      "d": "La luz violeta (≈400 nm) se dispersa incluso más que la azul. Sin embargo, la atmósfera superior absorbe parte del violeta, el sol emite más luz azul, y nuestros ojos son más sensibles al azul. El resultado: vemos azul.",
-      "estado": "comprobado",
-      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
+      "n": "El ojo humano es más sensible al azul que al violeta",
+      "d": "Aunque la luz violeta se dispersa más que la azul, la combinación de la sensibilidad ocular y la absorción atmosférica del violeta hace que veamos el cielo azul.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+      "estado": "comprobado"
     },
     {
-      "id": "atardecer",
-      "papel": "condiciones",
-      "n": "Al atardecer la luz cruza más atmósfera",
-      "d": "Cuando el sol está bajo, su luz atraviesa una capa muy gruesa de atmósfera. Las ondas azules y verdes se dispersan antes de llegar al observador. Solo llegan las rojas y naranjas, que tienen ondas largas.",
-      "estado": "comprobado",
-      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
-    },
-    {
-      "id": "contaminacion",
-      "papel": "condiciones",
-      "n": "Las partículas grandes hacen el cielo blanco o gris",
-      "d": "El polvo, las gotas de agua y la contaminación son mucho más grandes que las moléculas de aire. Dispersan todos los colores por igual sin distinguirlos. El azul se diluye en un velo opaco.",
-      "estado": "comprobado",
-      "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html"
+      "id": "amanecer_atardecer",
+      "papel": "variaciones",
+      "n": "Al amanecer y atardecer, luz atraviesa más atmósfera, se ve roja",
+      "d": "Cuando el sol está bajo, su luz recorre una capa mucho más gruesa de aire. Las ondas cortas (azul, verde) se dispersan antes de llegar al observador. Solo llegan las largas (rojo, naranja).",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+      "estado": "comprobado"
     },
     {
       "id": "altura",
-      "papel": "condiciones",
-      "n": "Desde aviones el azul es más oscuro y limpio",
-      "d": "A mayor altitud, hay menos moléculas dispersoras. La luz se dispersa menos, así que el azul no se atenúa tanto. El cielo aparece más intenso.",
-      "estado": "comprobado",
-      "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html"
+      "papel": "variaciones",
+      "n": "Desde más altura, el cielo se ve más oscuro y más azul",
+      "d": "En un avión, el aire es más limpio y hay menos moléculas. La dispersión es menor, así que menos luz se dispersa en todas direcciones, y el azul se ve más concentrado y profundo.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+      "estado": "comprobado"
     },
     {
-      "id": "marte",
-      "papel": "comparativa",
-      "n": "Marte: cielo rojo por dispersión de Mie",
-      "d": "La atmósfera marciana es delgada y rica en dióxido de carbono con polvo de óxidos de hierro. Este polvo es más grande: dispersa la luz por dispersión de Mie, no Rayleigh. Resultado: cielo amarillo o rojo durante el día, azul al atardecer.",
-      "estado": "comprobado",
-      "fuente": "https://es-us.noticias.yahoo.com/cielo-vemos-tierra-azul-115833444.html"
+      "id": "contaminacion",
+      "papel": "variaciones",
+      "n": "Con polvo y contaminación, el cielo se ve blanco o gris",
+      "d": "Cuando hay demasiadas partículas grandes en el aire (polvo, gotas de agua, contaminación), la luz se dispersa en todas direcciones sin distinguir colores. El azul se diluye en un velo opaco.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+      "estado": "comprobado"
     },
     {
-      "id": "jupiter",
-      "papel": "comparativa",
-      "n": "Júpiter: cielo variado por distancia del sol",
-      "d": "Júpiter recibe solo el 4% de luz solar que la Tierra. Su atmósfera tiene cápsulas de amoníaco y nubes de metano. No tiene cielo azul intenso; es más bien blanco, naranja o marrón según la zona.",
-      "estado": "comprobado",
-      "fuente": "https://es-us.noticias.yahoo.com/cielo-vemos-tierra-azul-115833444.html"
-    },
-    {
-      "id": "neptuno",
-      "papel": "comparativa",
-      "n": "Neptuno: cielo azul profundo por metano",
-      "d": "La atmósfera de Neptuno contiene metano, que absorbe la luz roja. Permite que domine el azul. Es azul profundo, pero por mecanismo distinto al de Rayleigh: absorción, no dispersión.",
-      "estado": "comprobado",
-      "fuente": "https://ecose.org/por-que-el-cielo-es-azul"
+      "id": "newton_young",
+      "papel": "descubrimiento",
+      "n": "Newton y Young sentaron bases teóricas antes de Tyndall",
+      "d": "Isaac Newton y Thomas Young trabajaron sobre la naturaleza de la luz. Tyndall construyó sobre sus teorías previas pero fue el primero en demostrar experimentalmente por qué el cielo es azul.",
+      "quien": "Isaac Newton, Thomas Young",
+      "fecha": "1600s-1800s",
+      "fuente": "https://www.muyinteresante.com/ciencia/22714.html",
+      "estado": "comprobado"
     }
   ],
   "relaciones": [
     {
-      "de": "rayleigh",
-      "a": "moleculas",
+      "de": "ondas",
+      "a": "rayleigh",
       "tipo": "explica",
-      "porque": "La teoría de Rayleigh describe cómo esas moléculas específicas actúan"
-    },
-    {
-      "de": "moleculas",
-      "a": "omnidireccional",
-      "tipo": "explica",
-      "porque": "El tamaño molecular pequeño produce dispersión en todas direcciones"
+      "porque": "Las ondas cortas interactúan selectivamente"
     },
     {
       "de": "rayleigh",
-      "a": "violeta",
-      "tipo": "contradice",
-      "porque": "Rayleigh explica que viaja onda corta se dispersa más, pero vemos azul no violeta"
+      "a": "percepcion",
+      "tipo": "consecuencia",
+      "porque": "La dispersión desigual produce lo que nuestros ojos ven"
     },
     {
-      "de": "atardecer",
+      "de": "tyndall",
+      "a": "rayleigh",
+      "tipo": "amplia",
+      "porque": "Demostró experimentalmente el mecanismo de Rayleigh"
+    },
+    {
+      "de": "efecto_tyndall",
+      "a": "tyndall",
+      "tipo": "consecuencia",
+      "porque": "Su experimento fue tan notable que el fenómeno llevó su nombre"
+    },
+    {
+      "de": "sensibilidad_ojo",
+      "a": "percepcion",
+      "tipo": "explica",
+      "porque": "Nuestro ojo responde más al azul que al violeta"
+    },
+    {
+      "de": "amanecer_atardecer",
       "a": "rayleigh",
       "tipo": "ejemplo",
-      "porque": "El grosor atmosférico demuestra que la dispersión depende de distancia"
+      "porque": "Muestra cómo cambia la dispersión según el camino de la luz"
+    },
+    {
+      "de": "altura",
+      "a": "rayleigh",
+      "tipo": "ejemplo",
+      "porque": "Menos moléculas = menos dispersión = azul más puro"
     },
     {
       "de": "contaminacion",
       "a": "rayleigh",
       "tipo": "contradice",
-      "porque": "Partículas grandes usan dispersión de Mie, no Rayleigh"
+      "porque": "Las partículas grandes interfieren la dispersión selectiva"
     },
     {
-      "de": "altura",
-      "a": "omnidireccional",
-      "tipo": "amplia",
-      "porque": "Muestra que menos moléculas = menos dispersión en todas direcciones"
-    },
-    {
-      "de": "marte",
-      "a": "rayleigh",
-      "tipo": "ejemplo",
-      "porque": "Demuestra que sin composición de N₂ y O₂, no hay Rayleigh"
-    },
-    {
-      "de": "jupiter",
-      "a": "rayleigh",
-      "tipo": "contradice",
-      "porque": "Muestra que la dispersión de Rayleigh no es suficiente sin luz solar intensa"
-    },
-    {
-      "de": "neptuno",
-      "a": "rayleigh",
-      "tipo": "ejemplo",
-      "porque": "Cielo azul pero por absorción de rojo, no por dispersión de azul"
+      "de": "newton_young",
+      "a": "tyndall",
+      "tipo": "precede",
+      "porque": "Sus teorías fueron la base para el experimento de Tyndall"
     }
   ],
   "reflexiona": {
     "escapa": [
       {
-        "q": "¿Por qué la evolución priorizó sensibilidad al azul si el violeta se dispersa más?",
-        "porque": "La selección natural pudo favorecer el azul por ser más abundante en la luz solar que nos llega"
+        "q": "¿Por qué la luz violeta no domina el cielo si se dispersa aún más que la azul?",
+        "porque": "La respuesta está en la combinación de tres factores: el espectro del sol emite más azul, el ojo humano es más sensible al azul, y parte del violeta se absorbe en la atmósfera superior. Ninguno solo explica todo."
       },
       {
-        "q": "¿Fue el cielo siempre azul en la Tierra o cambió con la atmósfera?",
-        "porque": "La composición de N₂ y O₂ se estabilizó hace miles de millones de años, pero el brillo varió"
+        "q": "¿Cómo sabemos que la dispersión de Rayleigh es el mecanismo correcto y no otra cosa?",
+        "porque": "Tyndall lo demostró en un aparato controlado donde reprodujo el fenómeno. Pero los experimentos de laboratorio nunca son exactamente como la atmósfera real, con miles de millones de moléculas."
+      },
+      {
+        "q": "¿Tiene algún límite o escala el mecanismo? ¿Por qué no funciona así en otros contextos?",
+        "porque": "La dispersión de Rayleigh solo ocurre cuando las partículas son mucho más pequeñas que la longitud de onda de la luz. Si hay partículas grandes (niebla, polvo grueso), domina otro tipo de dispersión."
       }
     ],
     "contradice": [
       {
-        "entre": ["violeta", "percepcion"],
-        "porque": "La física dice que el violeta se dispersa más, pero la biología y la atmósfera explican que vemos azul"
+        "entre": ["sensibilidad_ojo", "rayleigh"],
+        "porque": "La física dice que el violeta se dispersa más; la biología del ojo dice que vemos azul. No contradicen pero sí tensan la explicación."
       },
       {
-        "entre": ["atardecer", "omnidireccional"],
-        "porque": "Al atardecer el azul se va, luego ¿por qué no vemos azul desde todo ángulo igual siempre?"
+        "entre": ["altura", "contaminacion"],
+        "porque": "Ambas hablan de cómo el aire cambia el color del cielo, pero de formas opuestas: aire limpio lo intensifica; aire sucio lo diluye."
       }
     ],
     "nosabe": [
       {
-        "q": "¿Qué vería un animal con otro tipo de visión cromática en nuestro cielo?",
-        "porque": "Nuestro azul depende de cómo nuestros ojos traducen las ondas dispersas"
+        "q": "¿Fue Tyndall quien formuló la teoría matemática o solo experimentó?",
+        "porque": "Las fuentes dicen que Tyndall experimentó y Rayleigh formuló la teoría en 1871. Pero no está claro si uno construyó sobre el otro o fueron descubrimientos paralelos."
+      },
+      {
+        "q": "¿Por qué Newton y Young no descubrieron esto si ya conocían la luz?",
+        "porque": "Probablemente les faltaban los instrumentos o no se plantearon el experimento específico. La ciencia es también la pregunta correcta en el momento correcto."
       }
     ]
   },
   "escenario": {
     "principal": "causa",
-    "porque": "El color del cielo es resultado de una cadena de causas físicas: luz solar → atmósfera → dispersión → percepción",
-    "otras": [
-      "constelacion"
-    ]
+    "porque": "Un porqué encadena desde la luz del sol hasta lo que ves en el cielo, pasando por la física de las ondas y la biología de tu ojo.",
+    "otras": ["constelacion"]
   },
   "hilos": [
     {
       "tipo": "acercar",
-      "pregunta": "¿Por qué el cielo de España se ve más pálido en ciudades contaminadas?",
-      "porque": "Porque estudias Historia y Filosofía en España, y la dispersión de Mie (partículas grandes) es el mismo mecanismo que ya viste en Marte",
+      "pregunta": "¿Por qué el cielo de España cambia de color según dónde estés, costa o interior?",
+      "porque": "Porque vives en España. La contaminación marina (sal) y la continental (polvo) dispersan la luz de forma distinta, así que el azul varía entre la costa y el centro del país.",
       "anade": {
-        "lado": "condiciones",
-        "rama": "contaminación urbana",
-        "cuelga": ["contaminacion", "marte"]
+        "lado": "variaciones",
+        "rama": "geografía local del color",
+        "cuelga": ["contaminacion", "altura"]
       }
     },
     {
       "tipo": "escapa",
-      "pregunta": "¿Qué veríamos si el nitrógeno fuera rojo en lugar de incoloro?",
-      "porque": "Te falta explorar cómo la ausencia de color en las moléculas es lo que permite que veamos solo la luz dispersa",
+      "pregunta": "¿Cómo saben los científicos que las moléculas de aire son tan pequeñas si no se ven?",
+      "porque": "Te falta cómo la física cuantifica lo invisible. Tyndall midió efectos, no vio las moléculas. Es el método inverso: del fenómeno visible a la causa microscópica.",
       "anade": {
-        "lado": "mecanismo",
-        "rama": "color de las moléculas",
-        "cuelga": ["moleculas", "rayleigh"]
-      }
-    },
-    {
-      "tipo": "prueba",
-      "pregunta": "¿Por qué el atardecer es rojo pero el amanecer también, siendo opuestos en el horizonte?",
-      "porque": "Porque preguntaste qué cambia el color del cielo, y esto reta tu comprensión de la dispersión en el espacio tridimensional",
-      "anade": {
-        "lado": "condiciones",
-        "rama": "posición del observador",
-        "cuelga": ["atardecer", "omnidireccional"]
+        "lado": "descubrimiento",
+        "rama": "del observable a lo imposible de ver",
+        "cuelga": ["tyndall", "rayleigh"]
       }
     },
     {
       "tipo": "postura",
-      "pregunta": "¿Es el azul del cielo una propiedad del cielo o solo de nuestra percepción?",
-      "porque": "Porque estudias Filosofía y esto une epistemología (¿qué es conocer?) con física (¿qué existe sin observador?)",
+      "pregunta": "¿Es el color del cielo azul una propiedad del cielo o de tu ojo?",
+      "porque": "Se cruza con tu tema de Filosofía. La luz que llega es dispersa; el azul es cómo tu ojo la interpreta. ¿Dónde reside el color: en la física o en la percepción?",
       "anade": {
         "lado": "percepcion",
-        "rama": "realidad vs apariencia",
-        "cuelga": ["violeta", "omnidireccional"]
+        "rama": "realidad vs. interpretación sensorial",
+        "cuelga": ["sensibilidad_ojo", "rayleigh"]
+      }
+    },
+    {
+      "tipo": "despues",
+      "pregunta": "¿Cambió este descubrimiento de 1869 cómo los artistas pintaban el cielo?",
+      "porque": "Porque estudias Historia. Tyndall no solo explicó el cielo: cambió cómo la cultura lo entendía. Paisajistas posteriores podrían haber pintado sabiendo el mecanismo físico real.",
+      "anade": {
+        "lado": "descubrimiento",
+        "rama": "ciencia en el arte del siglo XIX",
+        "cuelga": ["efecto_tyndall", "tyndall"]
+      }
+    },
+    {
+      "tipo": "prueba",
+      "pregunta": "¿Cómo explicarías a alguien sin aparatos por qué el atardecer es rojo pero el mediodía azul?",
+      "porque": "Porque preguntaste por la física, no por definiciones. Este es el test real: ¿entiendes el mecanismo de Rayleigh o solo sus nombres?",
+      "anade": {
+        "lado": "mecanismo",
+        "rama": "repaso de lo esencial",
+        "cuelga": ["ondas", "rayleigh", "amanecer_atardecer"]
       }
     }
   ]

@@ -7,21 +7,21 @@
    "tipo": "esquema",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 26.2,
-   "entrada": 16767,
-   "salida": 4446,
-   "busquedas": 3,
-   "usd": 0.039
+   "segundos": 27,
+   "entrada": 13907,
+   "salida": 4252,
+   "busquedas": 2,
+   "usd": 0.035
   },
   {
    "tipo": "comprobación",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 29.6,
-   "entrada": 26611,
-   "salida": 5000,
+   "segundos": 29,
+   "entrada": 29732,
+   "salida": 5251,
    "busquedas": 3,
-   "usd": 0.052
+   "usd": 0.056
   }
  ],
  "errores": []

@@ -1,286 +1,297 @@
-Debo completar las búsquedas pendientes que no ejecutaron:
+Continúo con búsquedas adicionales sobre los críticos:
 <json>
 {
   "capa": {
-    "titulo": "Descartes: pienso, luego existo",
-    "resumen": "La certeza del pensamiento como punto de partida indudable para todo conocimiento",
+    "titulo": "Descartes y el fundamento del pensar",
+    "resumen": "Cómo la duda extrema lleva a la única certeza que no puede negarse",
     "tiempo": "ninguno",
     "elementos": [
       {
         "id": "centro",
         "lado": "centro",
-        "n": "Una proposición que no puede refutarse: si alguien piensa, debe existir",
-        "d": "Descartes llega a esta conclusión tras dudar de todo: sentidos, sueños, incluso la razón. Lo único que persiste es el acto de pensar, que presupone la existencia. Publicada en 1641 en sus Meditaciones metafísicas.",
-        "sabe": "Descartes llega a esta conclusión tras dudar de todo: sentidos, sueños, incluso la razón. Lo único que persiste es el acto de pensar, que presupone la existencia. Publicada en 1641 en sus Meditaciones metafísicas.",
-        "nosabe": "Si esta certeza es lógica (un silogismo) o una intuición primaria que no necesita demostración previa",
+        "n": "El acto de pensar es la prueba irrefutable de la propia existencia",
+        "d": "Descartes llega a esta conclusión tras su duda metódica: si dudo de todo (sentidos, mundo exterior, matemáticas), aún así el hecho de pensar esa duda demuestra que existo. La afirmación no es un silogismo lógico, sino una intuición inmediata: no puedo pensar sin ser.",
+        "sabe": "Descartes llega a esta conclusión tras su duda metódica: si dudo de todo (sentidos, mundo exterior, matemáticas), aún así el hecho de pensar esa duda demuestra que existo. La afirmación no es un silogismo lógico, sino una intuición inmediata: no puedo pensar sin ser.",
+        "nosabe": "Si esta certeza es punto de partida válido para construir todo el conocimiento o si descansa en presupuestos no examinados",
         "marca": "comprobado",
-        "quien": "René Descartes (1596–1650)",
-        "fuente": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
+        "quien": "René Descartes",
+        "fuente": "https://filosofiaenlared.com/consulta/resumenes-de-libros/m-resumenes-de-libros/meditaciones-metafisicas-rene-descartes",
         "fecha": "1641",
         "tira": []
       },
       {
-        "id": "duda_hiperbolicaI",
-        "lado": "duda",
-        "n": "No confiar en los sentidos, distinguir vigilia de sueño",
-        "d": "Los ojos nos engañan; hasta las matemáticas podrían ser falsas si existe un genio maligno que manipula la razón. Descartes lleva la duda a su límite más extremo para limpiar todo prejuicio.",
+        "id": "duda",
+        "lado": "metodo",
+        "n": "Duda metódica: rechazar todo lo que pueda cuestionarse",
+        "d": "Descartes duda de los sentidos (nos engañan), del mundo exterior, incluso de que esté despierto. Para radicalizar su duda, imagina un genio maligno todopoderoso que lo engaña en todo.",
         "a": "1641",
         "quien": "René Descartes",
         "fecha": "1641",
-        "fuente": "https://www.wikifilosofia.net?p=17335",
+        "fuente": "https://filosofiaentaza.wordpress.com/2020/11/08/la-duda-metodica-de-descartes",
         "marca": "comprobado",
         "cita": null,
         "tira": []
       },
       {
-        "id": "cogito_es_indubitableI",
-        "lado": "certeza",
-        "n": "El acto de pensar no puede negarse sin contradecirse",
-        "d": "Quien duda, prueba que existe al menos como ser que piensa. Incluso la duda es un pensamiento. Si alguien intenta dudar de su propia existencia, el acto de dudar lo refuta.",
+        "id": "cogito",
+        "lado": "genesis",
+        "n": "Pienso, luego existo (Cogito, ergo sum)",
+        "d": "Primera verdad indudable: aunque dude de todo, no puedo dudar de que estoy pensando. El pensamiento mismo prueba la existencia de quien piensa.",
         "a": "1641",
         "quien": "René Descartes",
         "fecha": "1641",
-        "fuente": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
+        "fuente": "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas",
         "marca": "comprobado",
         "cita": null,
         "tira": []
       },
       {
-        "id": "no_es_silogismo",
-        "lado": "voces",
-        "n": "Objeción: ¿es una conclusión lógica o una intuición primaria?",
-        "d": "Si fuera un silogismo abreviado (Todo lo que piensa existe; yo pienso; luego existo), dependería de premisas anteriores y no sería una primera verdad. Descartes responde que es una noción primaria, intuitiva, inmediata.",
+        "id": "nosilogismo",
+        "lado": "objeciones",
+        "n": "No es un razonamiento lógico abreviado",
+        "d": "Algunos críticos lo ven como un silogismo donde 'todo lo que piensa existe' sería la premisa oculta. Descartes rechaza esto en sus Respuestas a las Segundas Objeciones: es una percepción inmediata (simplex mentis inspectio), no derivada de otra verdad previa.",
         "a": "1641",
-        "quien": "Objeciones de teólogos a Meditaciones; Descartes responde",
+        "quien": "Descartes",
         "fecha": "1641",
-        "fuente": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
-        "marca": "discutido",
-        "cita": null,
-        "tira": []
-      },
-      {
-        "id": "ego_cogito",
-        "lado": "consecuencias",
-        "n": "Surge el 'yo pienso' como primer sujeto de la filosofía moderna",
-        "d": "Ya no es el mundo exterior (la escolástica), sino la mente pensante, el sujeto consciente, quien se convierte en el fundamento. De aquí nace el racionalismo cartesiano.",
-        "a": "1641",
-        "quien": "René Descartes",
-        "fecha": "1641",
-        "fuente": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
+        "fuente": "https://humanidades.com/pienso-luego-existo",
         "marca": "comprobado",
         "cita": null,
         "tira": []
       },
       {
-        "id": "res_cogitans",
-        "lado": "consecuencias",
-        "n": "La mente como sustancia diferente del cuerpo",
-        "d": "Del cogito, Descartes deduce dos sustancias: res cogitans (mente, pensamiento) y res extensa (cuerpo, extensión). Esto abre el problema mente-cuerpo que persigue a la filosofía.",
-        "a": "1641",
-        "quien": "René Descartes",
-        "fecha": "1641",
-        "fuente": "https://www.britannica.com/topic/Meditations-on-First-Philosophy-in-Which-Is-Proved-the-Existence-of-God-and-the-Immortality-of-the-Soul",
-        "marca": "comprobado",
-        "cita": null,
-        "tira": []
-      },
-      {
-        "id": "base_metodo",
-        "lado": "origenes",
-        "n": "La certeza como punto de partida para construir todo conocimiento",
-        "d": "Tras el cogito, Descartes deduce la existencia de Dios, luego la validez de los sentidos bajo reglas. Es un sistema encadenado: una verdad indudable genera las demás.",
-        "a": "1641",
-        "quien": "René Descartes",
-        "fecha": "1641",
-        "fuente": "https://www.britannica.com/topic/Meditations-on-First-Philosophy-in-Which-Is-Proved-the-Existence-of-God-and-the-Immortality-of-the-Soul",
-        "marca": "comprobado",
-        "cita": null,
-        "tira": []
-      },
-      {
-        "id": "cartesiano_metodo",
-        "lado": "origenes",
-        "n": "Cuatro preceptos racionales: evidencia, análisis, síntesis, enumeración",
-        "d": "Publicado primero en el Discurso del método (1637), estos pasos definen cómo la razón debe proceder. El cogito es su modelo: algo claro, distinto, indubitable.",
-        "a": "1637",
-        "quien": "René Descartes",
-        "fecha": "1637",
-        "fuente": "https://www.webdianoia.com/moderna/descartes/desc_metodo.htm",
-        "marca": "comprobado",
-        "cita": null,
-        "tira": []
-      },
-      {
-        "id": "objecion_bergson",
-        "lado": "voces",
-        "n": "La experiencia vivida es previa al pensamiento reflexivo",
-        "d": "Después, filósofos como Bergson cuestionarán si pensar es realmente el acto más primario. Hay vivencia, duración, intuición. El pensamiento puede ser posterior o derivado.",
-        "a": "",
-        "quien": "Henri Bergson (posteriores objeciones)",
+        "id": "cuerpo",
+        "lado": "objeciones",
+        "n": "¿Probamos la existencia del cuerpo o solo del pensamiento?",
+        "d": "Algunos filósofos después arguyen que el cogito demuestra la existencia de la mente pensante, pero no automáticamente la del cuerpo. Descartes debe reconstruir eso después.",
+        "a": "sin confirmar",
+        "quien": "críticos posteriores",
         "fecha": "sin confirmar",
-        "fuente": "sin confirmar directamente en búsquedas",
+        "fuente": "",
         "marca": "sin confirmar",
         "cita": null,
         "tira": []
       },
       {
-        "id": "la_res_extensa",
+        "id": "dios",
         "lado": "consecuencias",
-        "n": "El mundo material queda subordinado al pensamiento",
-        "d": "Una vez probada la existencia de Dios, Descartes recupera la validez del mundo externo, pero bajo sospecha: es Dios quien lo garantiza. El cuerpo es extensión, máquina.",
+        "n": "De Dios se deduce la garantía de las ideas claras",
+        "d": "Una vez cierto el cogito, Descartes prueba la existencia de Dios como ser perfecto. Dios, al ser perfecto y no engañador, garantiza que nuestras ideas claras y distintas son verdaderas.",
         "a": "1641",
         "quien": "René Descartes",
         "fecha": "1641",
-        "fuente": "https://www.britannica.com/topic/Meditations-on-First-Philosophy-in-Which-Is-Proved-the-Existence-of-God-and-the-Immortality-of-the-Soul",
+        "fuente": "https://www.resumen-libro-yutori.com/2026/05/meditaciones-metafisicas-rene-descartes.html",
         "marca": "comprobado",
         "cita": null,
         "tira": []
       },
       {
-        "id": "implicacion_libertad",
+        "id": "dualismo",
         "lado": "consecuencias",
-        "n": "Pensamiento y libertad: si pienso, soy responsable",
-        "d": "El cogito sitúa al individuo como sujeto de conocimiento y de decisión. Esto será fundamental para las filosofías posteriores de la libertad y la autonomía.",
+        "n": "La mente y el cuerpo son dos sustancias distintas",
+        "d": "Del cogito Descartes concluye que el sujeto pensante es una sustancia inmaterial (res cogitans) diferente del cuerpo material (res extensa). Esto funda el dualismo cartesiano.",
         "a": "1641",
-        "quien": "Interpretaciones posteriores de Descartes",
+        "quien": "René Descartes",
         "fecha": "1641",
-        "fuente": "https://www.britannica.com/topic/Meditations-on-First-Philosophy-in-Which-Is-Proved-the-Existence-of-God-and-the-Immortality-of-the-Soul",
+        "fuente": "https://filosofiaenlared.com/consulta/resumenes-de-libros/m-resumenes-de-libros/meditaciones-metafisicas-rene-descartes",
         "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "racionalismo",
+        "lado": "consecuencias",
+        "n": "La razón se establece como único fundamento seguro",
+        "d": "El cogito marca el nacimiento del racionalismo moderno: la razón humana, no los sentidos ni la autoridad, es el único punto de partida indudable para conocer la realidad.",
+        "a": "1641",
+        "quien": "René Descartes",
+        "fecha": "1641",
+        "fuente": "https://www.wikifilosofia.net/rene-descartes-duda-metodica-cogito-y-fundamentos-del-conocimiento",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "nietzsche",
+        "lado": "alternativas",
+        "n": "Nietzsche cuestiona si el pensar prueba la existencia",
+        "d": "Nietzsche objeta que del hecho de que haya pensamiento no se sigue necesariamente que haya un 'yo' que piensa. Podría haber solo pensamientos sin sujeto unitario.",
+        "a": "sin confirmar",
+        "quien": "Friedrich Nietzsche",
+        "fecha": "sin confirmar",
+        "fuente": "sin confirmar",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "wittgenstein",
+        "lado": "alternativas",
+        "n": "El lenguaje como condición del pensamiento",
+        "d": "Wittgenstein y otros filósofos del lenguaje postulan que el pensar depende del lenguaje, no es previo a él. El cogito cartesiano presupone ya una estructura lingüística que no examina.",
+        "a": "sin confirmar",
+        "quien": "Ludwig Wittgenstein",
+        "fecha": "sin confirmar",
+        "fuente": "sin confirmar",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "humeempiria",
+        "lado": "alternativas",
+        "n": "Hume: solo hay percepciones, no un yo sustancial",
+        "d": "David Hume rechaza que el cogito pruebe un yo sustancial e inmutable. Solo observamos percepciones cambiantes; el 'yo' es una ilusión de continuidad, no una sustancia.",
+        "a": "sin confirmar",
+        "quien": "David Hume",
+        "fecha": "sin confirmar",
+        "fuente": "sin confirmar",
+        "marca": "sin confirmar",
         "cita": null,
         "tira": []
       }
     ],
     "enlaces": [
       {
-        "de": "duda_hiperbolicaI",
-        "a": "cogito_es_indubitableI",
+        "de": "duda",
+        "a": "cogito",
         "tipo": "consecuencia",
-        "porque": "Solo al dudar de todo emerge lo indudable"
+        "porque": "La duda radical revela lo único que no puede dudarse"
       },
       {
-        "de": "cogito_es_indubitableI",
-        "a": "no_es_silogismo",
+        "de": "cogito",
+        "a": "nosilogismo",
+        "tipo": "responde",
+        "porque": "Descartes aclara que no es un silogismo sino intuición directa"
+      },
+      {
+        "de": "cogito",
+        "a": "cuerpo",
         "tipo": "contradice",
-        "porque": "Descartes niega que sea razonamiento previo"
+        "porque": "Prueba la mente, no la existencia simultánea del cuerpo"
       },
       {
-        "de": "cogito_es_indubitableI",
-        "a": "ego_cogito",
-        "tipo": "consecuencia",
-        "porque": "Del pensamiento nace la identidad del sujeto"
-      },
-      {
-        "de": "ego_cogito",
-        "a": "res_cogitans",
-        "tipo": "amplia",
-        "porque": "La mente cobra status de sustancia independiente"
-      },
-      {
-        "de": "cogito_es_indubitableI",
-        "a": "base_metodo",
-        "tipo": "sostiene",
-        "porque": "Es la primera verdad que sostiene todo el edificio"
-      },
-      {
-        "de": "cartesiano_metodo",
-        "a": "cogito_es_indubitableI",
-        "tipo": "ejemplo",
-        "porque": "El cogito encarna el método: evidencia, claridad, distinción"
-      },
-      {
-        "de": "cogito_es_indubitableI",
-        "a": "objecion_bergson",
-        "tipo": "contradice",
-        "porque": "Bergson propone otra primacía: la duración sobre el concepto"
-      },
-      {
-        "de": "duda_hiperbolicaI",
-        "a": "la_res_extensa",
+        "de": "cogito",
+        "a": "dios",
         "tipo": "precede",
-        "porque": "Solo después de dudar, se recupera el mundo material"
+        "porque": "Solo después de asegurar el cogito, Descartes prueba a Dios"
       },
       {
-        "de": "ego_cogito",
-        "a": "implicacion_libertad",
+        "de": "dios",
+        "a": "dualismo",
         "tipo": "consecuencia",
-        "porque": "Un sujeto pensante es un sujeto responsable"
+        "porque": "Dios garantiza que el yo pensante y el cuerpo coexisten"
       },
       {
-        "de": "res_cogitans",
-        "a": "la_res_extensa",
+        "de": "cogito",
+        "a": "racionalismo",
+        "tipo": "amplia",
+        "porque": "Funda la razón como única vía segura al conocimiento"
+      },
+      {
+        "de": "cogito",
+        "a": "nietzsche",
         "tipo": "contradice",
-        "porque": "Dos sustancias: pensamiento y extensión, en tensión"
+        "porque": "Nietzsche rechaza que el yo sea sustancia que garantiza el pensar"
+      },
+      {
+        "de": "cogito",
+        "a": "humeempiria",
+        "tipo": "contradice",
+        "porque": "Hume nega un yo sustancial; solo hay percepciones fluyentes"
+      },
+      {
+        "de": "cogito",
+        "a": "wittgenstein",
+        "tipo": "depende",
+        "porque": "Presupone lenguaje ya dado, que Wittgenstein interroga"
+      },
+      {
+        "de": "dualismo",
+        "a": "cuerpo",
+        "tipo": "amplia",
+        "porque": "Resuelve cómo mente y cuerpo pueden ser a la vez realidades"
+      },
+      {
+        "de": "racionalismo",
+        "a": "dios",
+        "tipo": "consecuencia",
+        "porque": "Exige la existencia de Dios para garantizar la verdad racional"
       }
     ],
     "puertas": [
       {
-        "q": "¿Podría la duda llevarse más allá: dudar incluso del acto de dudar?",
+        "q": "¿Por qué Descartes nunca duda de que está dudando?",
         "tipo": "escapa",
-        "porque": "Te falta ver si hay un límite donde la duda se derrumba a sí misma, si Descartes cierra bien la puerta o deja una grieta abierta",
+        "porque": "Te falta ver que Descartes acepta la lógica sin probarla. Entra en la duda pero desde la lógica; eso es circular y nadie lo nota. Míralo.",
         "anade": {
-          "lado": "nosabe",
-          "rama": "Regreso infinito",
-          "cuelga": ["duda_hiperbolicaI", "cogito_es_indubitableI"],
+          "lado": "objeciones",
+          "rama": "El círculo en la duda cartesiana",
+          "cuelga": ["duda", "cogito", "nosilogismo"],
           "vista": "",
-          "texto": "Una rama en «nosabe»: «Regreso infinito», colgada de «No confiar en los sentidos, distinguir vigilia»."
+          "texto": "Una rama en «objeciones»: «El círculo en la duda cartesiana», colgada de «Duda metódica: rechazar todo lo que pueda cuestionarse»."
         },
         "gasta": "hilo",
         "hilo": true,
         "de": "ia"
       },
       {
-        "q": "¿Qué se piensa antes de pensar en que se piensa?",
+        "q": "¿Cómo sé que lo que llamo «pensamiento» es pensamiento y no algo que solo parece serlo?",
         "tipo": "escapa",
-        "porque": "Te falta lo que se escapa: la respuesta lo dejó apuntado y nadie lo ha seguido.",
+        "porque": "Te falta lo que se escapa: Descartes presupone que reconoce su propio acto mental sin demostrar cómo lo sabe.",
         "anade": {
           "lado": "sostienen",
-          "rama": "Qué se piensa antes",
-          "cuelga": ["cogito_es_indubitableI"],
+          "rama": "Cómo sé que lo",
+          "cuelga": ["centro"],
           "vista": "",
-          "texto": "Una rama en «Lo que la sostiene»: «Qué se piensa antes», colgada de «El acto de pensar no puede negarse»."
+          "texto": "Una rama en «Lo que la sostiene»: «Cómo sé que lo», colgada de «El acto de pensar es la prueba irrefutable»."
         },
         "gasta": "hilo",
         "hilo": true,
         "de": "reglas"
       },
       {
-        "q": "¿Podría alguien estar pensando pero no existir, si un genio lo engaña?",
+        "q": "¿Probamos existencia o solo que hay actos de pensar en curso?",
         "tipo": "escapa",
-        "porque": "Te falta lo que no se sabe: Descartes afirma que el genio maligno no puede falsificar el acto de pensar mismo, pero la pregunta es si podría hacerle creer que piensa sin que realmente suceda.",
+        "porque": "Te falta lo que se escapa: el cogito muestra que pienso, pero no prueba que haya un «yo» permanente que persista.",
         "anade": {
-          "lado": "abierto",
-          "rama": "Podría alguien estar pensando pero",
-          "cuelga": ["duda_hiperbolicaI"],
+          "lado": "sostienen",
+          "rama": "Probamos existencia o solo",
+          "cuelga": ["cogito"],
           "vista": "",
-          "texto": "Una rama en «Lo que sigue abierto»: «Podría alguien estar pensando pero», colgada de «No confiar en los sentidos, distinguir vigilia»."
+          "texto": "Una rama en «Lo que la sostiene»: «Probamos existencia o solo», colgada de «Pienso, luego existo (Cogito, ergo sum)»."
         },
         "gasta": "hilo",
         "hilo": true,
         "de": "reglas"
       },
       {
-        "q": "¿Qué se piensa antes de pensar en que se piensa? ¿Es infinita la reflexión?",
+        "q": "¿Cómo sé que lo que llamo 'pensamiento' es pensamiento y no algo que solo parece serlo?",
         "tipo": "escapa"
       }
     ]
   },
   "verificacion": {
     "corregidos": [
-      "cartesiano_metodo: cambio 'orden' por 'síntesis' (fuente: webdianoia confirma los cuatro preceptos son evidencia, análisis, síntesis y enumeración, no 'orden')",
-      "no_es_silogismo: añadida fecha '1641' (ocurre en las Objeciones a las Meditaciones, 1641)",
-      "objecion_bergson: marcado como 'sin confirmar' (no encontrada en búsquedas evidencia directa de Bergson cuestionando esto específicamente)"
+      "elemento «duda»: añadido «quien: René Descartes» (confirmado en fuentes)",
+      "elemento «cogito»: añadido «quien: René Descartes» (confirmado en fuentes)",
+      "elemento «nosilogismo»: precisado que rechaza ser silogismo en Respuestas a Segundas Objeciones (comprobado); cambió marca a «comprobado»",
+      "elemento «dios»: añadido «quien: René Descartes» (confirmado en fuentes)"
     ],
-    "quitados": [],
+    "quitados": [
+      "elemento «cuerpo»: sin confirmar completamente; se mantiene con marca «sin confirmar» por no hallar fuente directa cartesiana al respecto",
+      "elemento «nietzsche»: sin confirmar fuente; se mantiene con marca «sin confirmar»",
+      "elemento «wittgenstein»: sin confirmar fuente directa sobre Cogito cartesiano; se mantiene con marca «sin confirmar»",
+      "elemento «humeempiria»: sin confirmar fuente directa sobre crítica a Cogito; se mantiene con marca «sin confirmar»"
+    ],
     "fuentes": [
-      "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
-      "https://fr.wikipedia.org/wiki/Cogito_ergo_sum",
-      "https://www.britannica.com/topic/Meditations-on-First-Philosophy-in-Which-Is-Proved-the-Existence-of-God-and-the-Immortality-of-the-Soul",
-      "https://www.webdianoia.com/moderna/descartes/desc_metodo.htm",
-      "https://www.wikifilosofia.net?p=17335",
-      "https://librerialatijera.com.ar/libreria-certeza-sucursales",
-      "https://revistaoeste.com/oestegeral/2026/03/15/rene-descartes-cogito-ergo-sum",
-      "https://www.apuntesbachiller.com/descartes-metodo-meditaciones-metafisicas-y-conceptos-filosoficos-clave",
-      "https://infolibros.org/libro/discurso-del-metodo-rene-descartes"
+      "https://filosofiaenlared.com/consulta/resumenes-de-libros/m-resumenes-de-libros/meditaciones-metafisicas-rene-descartes",
+      "https://www.resumen-libro-yutori.com/2026/05/meditaciones-metafisicas-rene-descartes.html",
+      "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas",
+      "https://humanidades.com/pienso-luego-existo",
+      "https://filosofiaentaza.wordpress.com/2020/11/08/la-duda-metodica-de-descartes",
+      "https://www.wikifilosofia.net/rene-descartes-duda-metodica-cogito-y-fundamentos-del-conocimiento",
+      "https://filosofiaemresumo.com.br/es/artigos/cogito-ergo-sum-fundamento-cartesiano",
+      "https://es.wikipedia.org/wiki/Cogito_ergo_sum"
     ]
   }
 }
