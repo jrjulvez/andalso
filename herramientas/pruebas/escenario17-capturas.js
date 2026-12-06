@@ -284,6 +284,33 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       console.log('     visto antes:', antes5.slice(0, 50), '| en causa:', des5.slice(0, 60));
       ok(/línea del tiempo/.test(antes5) && !/línea del tiempo/.test(des5) && await forma(p) === 'causa', 'al pasar a «Causa y efecto», el subtítulo ya no dice «Visto como línea del tiempo»');
       await foto(p, '62-subtitulo-causa'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
+    // pasada 7 · N1: la semilla sin cuenta se ve entera: sus huecos con nombre, sobre la pila de abajo, con 0 a 3 hilos y con Wikipedia bien o en 429
+    for (const [nh, w429] of [[0, false], [1, false], [3, false], [2, true], [0, true]]) {
+      c = await contexto(); p = await abre(c);
+      const EXT = 'El término de Paz de Westfalia se refiere a los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648, este último en la Sala de la Paz del Ayuntamiento de Münster, en la región histórica de Westfalia, con los cuales finalizó la guerra de los Treinta Años en Alemania y la guerra de los Ochenta Años entre España y los Países Bajos.';
+      await p.route('https://es.wikipedia.org/**', r => { const u = r.request().url(); if (w429) return r.fulfill({ status: 429, body: 'x' }); if (/list=search/.test(u)) return r.fulfill({ json: { query: { search: [{ title: 'Paz de Westfalia' }] } } });
+        return r.fulfill({ json: { type: 'standard', title: 'Paz de Westfalia', extract: EXT, content_urls: { desktop: { page: 'https://es.wikipedia.org/wiki/Paz_de_Westfalia' } } } }); });
+      await p.evaluate(n => { const H = window.andalsoMotor.hilos, F = [['¿Qué pasó en Madrid cuando se firmó la paz con las Provincias Unidas?', 'acercar', 'Porque vives en Madrid: la corte de Felipe IV firmó en Münster'], ['¿Por qué se dice que Westfalia inventó los Estados modernos?', 'postura', 'Te falta la otra postura: muchos historiadores lo discuten'], ['¿Qué perdió España en Münster?', 'despues', 'Te falta lo que vino después']];
+        H.puertas = () => F.slice(0, n).map(([q, tipo, porque]) => ({ q, tipo, porque, gasta: 'hilo', hilo: true })); }, nh); // el motor, simulado con 0 a 3 hilos
+      await p.fill('#q', 'la Paz de Westfalia'); await p.locator('#enviar').click(); await p.waitForTimeout(3500);
+      const m = await p.evaluate(mv => { const vis = s => [...document.querySelectorAll(s)].filter(x => x.offsetParent && x.getBoundingClientRect().height);
+        const pila = Math.min(...['.entra', '#puertas .puerta', '#pide'].flatMap(s => vis(s).map(x => x.getBoundingClientRect().top))), cab = document.querySelector('#cab').getBoundingClientRect().bottom, W = innerWidth;
+        const hz = vis('#articula .rot').map(x => x.getBoundingClientRect()); return { n: hz.length, dentro: hz.filter(r => r.top >= cab && r.bottom <= pila && r.left >= 0 && r.right <= W).length, pila: Math.round(pila), hilos: vis('#puertas .puerta').length, entra: vis('.entra').length }; }, mov);
+      ok(m.n >= 4 && m.dentro === m.n && m.entra === 1 && m.hilos === nh, `semilla con ${nh} hilos${w429 ? ', Wikipedia en 429' : ''}: los ${m.n} huecos se ven enteros sobre la pila (que empieza en y=${m.pila}) y «para que crezca, entra» sigue (${m.dentro}/${m.n}, ${m.hilos} hilos)`);
+      if (nh === 3 && !w429) await foto(p, '63-semilla-3hilos'); if (nh === 0 && w429) await foto(p, '64-semilla-0hilos-429');
+      ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    }
+    // pasada 7: el aviso de lo nuevo sale abajo y no tapa el centro (en el móvil, abajo del todo); y la fila de vistas no salta al entrar en «Ponte a prueba»
+    { c = await contexto(); p = await abre(c);
+      const fy = () => p.evaluate(() => Math.round(document.querySelector('#visorE .esq-formas').getBoundingClientRect().top));
+      if (!mov) { const y0 = await fy(); await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200); const y1 = await fy();
+        ok(Math.abs(y1 - y0) <= 4, `en escritorio, la fila de vistas no salta al entrar en «Ponte a prueba» (${y0} → ${y1})`);
+        await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(800); }
+      await p.evaluate(() => document.querySelector('#puertas .puerta').click()); await p.waitForTimeout(2400);
+      const av = await p.evaluate(() => { const a = document.querySelector('#aviso'), r = a.getBoundingClientRect(), c = document.querySelector('#visorE .esq-idea.centro .et') || document.querySelector('#visorE .esq-idea.centro'), q = c.getBoundingClientRect();
+        return { on: a.classList.contains('on'), top: Math.round(r.top), bottom: Math.round(r.bottom), tapa: r.bottom > q.top && r.top < q.bottom && r.right > q.left && r.left < q.right, h: innerHeight }; });
+      ok(av.on && !av.tapa && (!mov || av.bottom >= av.h - 40), `el aviso de lo nuevo sale abajo (${av.top}–${av.bottom} de ${av.h}) y no tapa el centro`);
+      if (mov) await foto(p, '65-aviso-abajo'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
     // 13. lo que escribes en la pregunta abierta y guardas en la nota se queda en el tema (al recargar y al volver desde otro ejemplo)
     c = await contexto(); p = await abre(c, '?ej=ej-constitucion-1978'); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200);

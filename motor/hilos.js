@@ -159,6 +159,8 @@
     T.anio = tema.anio != null ? +tema.anio : T.ej && T.ej.anio != null ? T.ej.anio : anioDe([T.centro.a, T.centro.fecha, T.centro.n].join(' ')) ?? anioDe(T.titulo);
     T.texto = [T.titulo, T.centro.n, T.centro.d, tema.sub, ...T.ideas.map(i => [i.n, i.t, i.d, i.a].join(' ')), ...T.tira.map(x => x.q)].filter(Boolean).join(' ');
     // una semilla sin año en lo que escribiste: el de la frase de Wikipedia («entre 1789 y 1799») o el del asunto que reconoce la base
+    // (antes, lo que reconoce la tabla de asuntos: «Chernóbil», «Lepanto», «el Quijote»; con su año y, si es una obra, su clase)
+    if (T.semilla) { T.asuntoT = asuntoTabla(T.centro.n) || asuntoTabla(tema.wiki && tema.wiki.titulo); if (T.asuntoT && T.asuntoT.obra && !T.clase) T.clase = 'obra'; if (T.anio == null && T.asuntoT) T.anio = T.asuntoT.anio; }
     if (T.semilla && T.anio == null && T.tipo === 'hecho') T.anio = anioDe(T.centro.d);
     if (T.semilla && T.anio == null) { const d = domsDe(T).find(x => x.anio != null); if (d) T.anio = d.anio; }
     T.grado = id => T.rels.filter(r => r.de === id || r.a === id).length;
@@ -231,6 +233,10 @@
       // encargo 18 (06-12-2026): el 23-F del Congreso, la plaza de la Constitución y las Cortes de 1789, comprobados en es.wikipedia.org (anclas.md)
       { a: 1981, q: '¿Qué pasó en el Congreso la tarde del 23-F?', f: 'a las 18:23 del 23 de febrero de 1981 Tejero asaltó allí el Congreso y retuvo a los diputados hasta el mediodía siguiente', temas: /23-f|golpe de estado de 1981|tejero|transicion|constitucion de 1978/, verificar: false },
       { a: 1812, hasta: 1814, q: '¿Por qué la Plaza Mayor de Madrid se llamó plaza de la Constitución?', f: 'en 1812 un decreto mandó llamar plaza de la Constitución a todas las plazas mayores de España, y la suya lo fue hasta 1814', temas: /constitucion (de cadiz|de 1812|espanola de 1812|politica de la monarquia)|cortes de cadiz|\bla pepa\b/, verificar: false },
+      // pasada 7 (06-12-2026): el Quijote de la calle de Atocha, Prim en la calle del Turco y la Puerta del Sol del 14 de abril (anclas.md)
+      { a: 1605, q: '¿Qué tiene que ver la calle de Atocha con el Quijote?', f: 'en su calle de Atocha, en la imprenta de Juan de la Cuesta, se imprimió la primera parte del Quijote, que salió en 1605', temas: /quijote|cervantes/, verificar: false },
+      { a: 1870, q: '¿Qué pasó en la calle del Turco la noche del 27 de diciembre de 1870?', f: 'en su calle del Turco dispararon contra el general Prim la noche del 27 de diciembre de 1870, y murió tres días después', temas: /sexenio|gloriosa|revolucion de 1868|septembrina|\bprim\b|amadeo de saboya|primera republica/, verificar: false },
+      { a: 1931, q: '¿Qué pasó en la Puerta del Sol la tarde del 14 de abril de 1931?', f: 'a las ocho de la tarde del 14 de abril de 1931 los republicanos entraron en Gobernación, en la Puerta del Sol, y formaron el Gobierno Provisional', temas: /segunda republica|ii republica|14 de abril de 1931|elecciones municipales de 1931|caida de la monarquia/, verificar: false },
       { a: 1789, q: '¿Por qué Floridablanca cerró a toda prisa las Cortes de Madrid en 1789?', f: 'en 1789, por miedo al contagio de Francia, Floridablanca cerró a toda prisa las Cortes reunidas allí para jurar al heredero', temas: /revolucion francesa|toma de la bastilla|floridablanca|estados generales de 1789/, verificar: false }] },
     { nombre: 'Alcalá de Henares', re: /\balcala de henares\b/, hechos: [
       { persona: true, a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto/, verificar: false }] },
@@ -401,7 +407,8 @@
     lugaresDe(P).forEach(l => l.hechos.forEach(({ h, en, como }, k) => {
       const a1 = h.a, a2 = h.hasta != null ? h.hasta : h.a;
       const d = anio == null ? null : anio < a1 ? a1 - anio : anio > a2 ? anio - a2 : 0;
-      const porTema = !!(h.temas && h.temas.test(txt)) && (h.persona || enEpoca(a1, a2)), porEpoca = d != null && d <= ventana && a2 < hoy;
+      // (en una semilla, solo lo que casa por el tema: «Las Meninas» no sale con Westfalia por caer ocho años después; pasada 7)
+      const porTema = !!(h.temas && h.temas.test(txt)) && (h.persona || enEpoca(a1, a2)), porEpoca = !T.semilla && d != null && d <= ventana && a2 < hoy;
       if (!porTema && !porEpoca) return;
       const cola = porTema ? '' : d === 0 ? ', justo en los años de tu tema' : `, a ${num(d)} año${d > 1 ? 's' : ''} de tu tema`;
       const porque = !en ? `Porque vives en ${l.nombre}: ${h.f}${cola}.` : como === 'cerca' ? `Porque vives en ${l.nombre}, cerca de ${en}: ${h.f}${cola}.` : `Porque vives en ${l.nombre}, la de ${en}: ${h.f}${cola}.`;
@@ -466,6 +473,60 @@
     [1975, 1982, 'la de la Transición', 'la España de la Transición'], [1982, 2100, 'la democracia que conoces, en la Unión Europea desde 1986', 'la España de hoy']
   ];
   const espanaEn = a => { if (a == null) return null; const e = ESPANA.find(([d, h]) => a >= d && a < h); return e ? { que: e[2], de: e[3], corta: e[3].replace(/^la España del /, 'el ').replace(/^la España de (la |los |las )?/, (m, x) => x || '') } : null; };
+
+  // ---------- lo que se trae sin cuenta y no está en la base: el respaldo (pasada 7) ----------
+  // Asuntos que la gente escribe a secas («Chernóbil», «Lepanto», «Primo de Rivera»): su año, si es de España y cómo se dicen
+  // dentro de una frase. Años comprobados en es.wikipedia.org (anclas.md, pasada 7). hasta: el final de un periodo; fin: cómo
+  // acabó, si no es «acabó»; bach: no es de España pero entra en su historia (Westfalia); obra: el tipo de obra.
+  const ASUNTOS = [
+    { re: /toma de granada|conquista de granada|guerra de granada|rendicion de granada|granada,? (en |de )?1492/, anio: 1492, es: true, nombre: 'la toma de Granada' },
+    { re: /descubrimiento de america|llegada de colon|1492.{0,20}america|america.{0,20}1492/, anio: 1492, es: true, nombre: 'la llegada de Colón a América' },
+    { re: /chernobil|chernobyl/, anio: 1986, nombre: 'el accidente de Chernóbil' },
+    { re: /caida del muro|muro de berlin.{0,12}1989|1989.{0,20}muro de berlin/, anio: 1989, nombre: 'la caída del muro de Berlín' },
+    { re: /muro de berlin/, anio: 1961, hasta: 1989, fin: 'cayó', nombre: 'el muro de Berlín' },
+    { re: /\bquijote\b/, anio: 1605, es: true, obra: 'novela', nombre: 'el Quijote' },
+    { re: /\blepanto\b/, anio: 1571, es: true, nombre: 'la batalla de Lepanto' },
+    { re: /peste negra|muerte negra/, anio: 1347, tipo: 'epidemia', nombre: 'la peste negra' },
+    { re: /segunda republica|ii republica/, anio: 1931, hasta: 1939, es: true, nombre: 'la Segunda República' },
+    { re: /primo de rivera/, anio: 1923, hasta: 1930, es: true, nombre: 'la dictadura de Primo de Rivera', finQ: '¿Por qué dimitió Primo de Rivera en 1930?' },
+    { re: /\bsexenio\b|revolucion de 1868|\bla gloriosa\b|revolucion gloriosa|septembrina/, anio: 1868, hasta: 1874, es: true, nombre: 'el Sexenio Democrático' },
+    { re: /paz de westfalia|tratados? de westfalia/, anio: 1648, bach: true, nombre: 'la Paz de Westfalia' },
+    { re: /primera guerra mundial|\bla gran guerra\b/, anio: 1914, hasta: 1918, nombre: 'la Primera Guerra Mundial' },
+    { re: /segunda guerra mundial/, anio: 1939, hasta: 1945, nombre: 'la Segunda Guerra Mundial' },
+    { re: /revolucion rusa|revolucion de octubre/, anio: 1917, nombre: 'la Revolución rusa' },
+    { re: /crac del 29|crack del 29|gran depresion/, anio: 1929, nombre: 'el crac del 29' },
+    { re: /guerra civil espanola|^(la )?guerra civil$/, anio: 1936, hasta: 1939, es: true, nombre: 'la Guerra Civil' },
+    { re: /^(la )?transicion( espanola| democratica)?$/, anio: 1975, hasta: 1982, es: true, nombre: 'la Transición' },
+    { re: /franquismo|dictadura de franco|dictadura franquista/, anio: 1939, hasta: 1975, es: true, nombre: 'el franquismo' },
+    { re: /restauracion borbonica|^(la )?restauracion$/, anio: 1874, hasta: 1931, es: true, nombre: 'la Restauración' },
+    { re: /guerra de sucesion/, anio: 1701, hasta: 1714, es: true, nombre: 'la Guerra de Sucesión' },
+    { re: /hiroshima|nagasaki/, anio: 1945, nombre: 'la bomba de Hiroshima' },
+    { re: /\b11-s\b|11 de septiembre de 2001|torres gemelas/, anio: 2001, nombre: 'el 11-S' },
+    { re: /apolo 11|llegada a la luna|hombre en la luna/, anio: 1969, nombre: 'la llegada a la Luna' },
+    { re: /semana tragica/, anio: 1909, es: true, nombre: 'la Semana Trágica' },
+    { re: /desamortizacion de madoz/, anio: 1855, es: true, nombre: 'la desamortización de Madoz' }
+  ];
+  const asuntoTabla = s => { const t = sinAcentos(limpia(s)).replace(/[¿?¡!.]/g, '').trim(); return t ? ASUNTOS.find(a => a.re.test(t)) || null : null; };
+  // lo que delata que algo pasó en España (para lo que no está en la tabla: lo que escribiste y la frase de Wikipedia)
+  const MARCAS_ES = new RegExp('\\b(espan|castell?an|castilla|aragon|navarr|al-?andalus|reyes catolicos|cervantes|franquis|franco\\b|carlis|isabel ii\\b|fernando vii\\b|alfonso xii|felipe ii\\b|' + ANCLAS.filter(l => !l.region).map(l => sinAcentos(l.nombre)).join('|') + ')');
+  // cómo era España en un año, dicho para el porqué de lo que vino de fuera («en 1986 España era una democracia joven…»)
+  const ERA = [[1479, 1516, 'la de los Reyes Católicos'], [1516, 1700, 'la monarquía de los Austrias'], [1700, 1808, 'la monarquía de los primeros Borbones'],
+    [1808, 1814, 'un país en guerra con Napoleón'], [1814, 1833, 'la de Fernando VII'], [1833, 1868, 'la de Isabel II'], [1868, 1874, 'un país en pleno Sexenio Democrático'],
+    [1874, 1923, 'una monarquía, la de la Restauración'], [1923, 1930, 'una dictadura, la de Primo de Rivera'], [1930, 1931, 'una monarquía a punto de caer'],
+    [1931, 1936, 'la Segunda República'], [1936, 1939, 'un país en guerra civil'], [1939, 1975, 'una dictadura, la de Franco'], [1975, 1982, 'un país en plena Transición'],
+    [1982, 1986, 'una democracia joven, a las puertas de la Comunidad Europea'], [1986, 1993, 'una democracia joven, recién entrada en la Comunidad Europea'], [1993, 2100, 'una democracia, ya en la Unión Europea']];
+  // las etapas de la Historia de España de 2.º de Bachillerato, por fechas (desde los Reyes Católicos); re: el asunto es la etapa misma
+  const TEMARIO = [[1474, 1516, 'el reinado de los Reyes Católicos', /reyes catolicos/], [1516, 1598, 'los Austrias del siglo XVI', /carlos v\b|felipe ii\b/],
+    [1598, 1700, 'los Austrias del siglo XVII', /austrias menores|felipe iii\b|felipe iv\b/], [1700, 1788, 'el reformismo de los primeros Borbones', /reformismo|primeros borbones/],
+    [1788, 1808, 'el reinado de Carlos IV', /carlos iv\b/], [1808, 1814, 'la Guerra de la Independencia', /guerra de (la )?independencia/], [1814, 1833, 'el reinado de Fernando VII', /fernando vii\b/],
+    [1833, 1868, 'el reinado de Isabel II', /isabel ii\b/], [1868, 1874, 'el Sexenio Democrático', /\bsexenio\b/], [1874, 1902, 'la Restauración', /restauracion/],
+    [1902, 1923, 'la crisis de la Restauración', /crisis de la restauracion/], [1923, 1930, 'la dictadura de Primo de Rivera', /dictadura de primo de rivera/], [1930, 1931, 'la caída de la monarquía', /caida de la monarquia/],
+    [1931, 1936, 'la Segunda República', /segunda republica/], [1936, 1939, 'la Guerra Civil', /guerra civil/], [1939, 1975, 'el franquismo', /franquismo|dictadura de franco/],
+    [1975, 1982, 'la Transición', /transicion/], [1982, null, 'la democracia', /^la democracia$/]];
+  // un periodo (se pregunta cómo acabó) y un fenómeno sin fecha (qué pasaría sin él)
+  const PERIODO = /^(el|la) (dictadura|(primera |segunda )?republica|sexenio|franquismo|restauracion|transicion|regencia|reinado|guerra|muro|imperio)\b/;
+  const FENOMENO = /^(el|la|los|las) (fotosintesis|respiracion celular|evolucion de las especies|seleccion natural|gravedad|gravitacion|mitosis|meiosis|fermentacion|digestion|erosion|efecto invernadero|mareas|eclipses?|arco iris|auroras? boreal(es)?|magnetismo|electricidad|radiactividad|fusion nuclear|fision nuclear|tectonica de placas|deriva continental|ciclo del agua|ciclo de krebs|osmosis|polinizacion|sinapsis)$/;
+  const FENOMENO_WIKI = /^(el|la|los|las) [^.]{2,40}? (es|son) (un|una|el|la) (proceso|fenomeno|reaccion|mecanismo|fuerza|interaccion|conjunto de procesos)\b/;
 
   // ---------- hilos escritos a mano para los asuntos que más salen ----------
   // Cada uno: q (la pregunta), por (el porque, con su apertura), rama (lo que añade), lado (opcional), vista (opcional).
@@ -897,6 +958,72 @@
     return DOMINIOS.filter(d => { if (d.re.test(cab)) return true; const g = new RegExp(d.re.source, 'g'); return (txt.match(g) || []).length >= 2; });
   }
 
+  // ---------- el respaldo de una semilla que no casa con nada de la base (pasada 7) ----------
+  // Honesto y tuyo, o nada: (1) lo que vino de fuera, con tu sitio y su siglo («¿Cómo afectó la peste negra a la península
+  // Ibérica en el siglo XIV?»); (2) para 2.º de Bachillerato, en qué etapa de la Historia de España cae por su fecha; (3) la
+  // estructura que vale para ese tipo de asunto: el antes y el después de un suceso, cómo acabó un periodo, quién leía una
+  // novela, quién dice que sí y quién que no en una pregunta de sí o no, y qué pasaría sin un fenómeno. Si la frase no queda
+  // perfecta con lo que escribiste, no sale.
+  function respaldo(T, P, pon) {
+    const A = T.asuntoT, tit = limpia(T.centro.n), frase = limpia(T.centro.d), hoy = new Date().getFullYear(), a = T.anio;
+    const contrae = t => t.replace(/(^|\s)de el\s/g, '$1del ').replace(/(^|\s)a el\s/g, '$1al ');
+    const cuando = a == null ? '' : a < 0 ? -a + ' a. C.' : String(a);
+    // el asunto dentro de una frase: lo que escribiste, si es un sintagma con artículo; si no, el nombre de la tabla
+    const escrito = tit.replace(/[.!]$/, '').replace(/,?\s+(?:en|de|del año)\s+(?:el año\s+)?\d{3,4}$/i, '').replace(/\s+\(?\d{3,4}\)?$/, '');
+    const vale = /^(el|la|los|las)\s/i.test(escrito) && palabras(escrito) <= 8 && !ORACION(escrito) && !/[,;:«»"¿?]/.test(escrito);
+    const nom = vale ? enMinuscula(escrito) : A && A.nombre ? A.nombre : '';
+    const sn = sinAcentos(nom), plural = /^(los|las)\s/.test(sn), fem = /^(la|las)\s/.test(sn);
+    const marcas = MARCAS_ES.test(sinAcentos(tit + ' ' + frase));
+    const es = A ? !!A.es : marcas, fuera = A ? !A.es : !!frase && !marcas;
+    if (T.tipo === 'hecho' && a != null && a < hoy - 1 && nom) {
+      // (1) lo que vino de fuera, si vives en España: el siglo solo antes de 1900; antes de 1479 no había España, sino la península
+      if (fuera && P.espana && a >= 1212) {
+        const pen = a < 1479, era = (ERA.find(([d, h]) => a >= d && a < h) || [])[2];
+        if (pen || era) pon('acercar', 'pais', 4, { pregunta: contrae(`¿Cómo afectó ${nom} a ${pen ? 'la península Ibérica' : 'España'}${a < 1900 ? ' en ' + siglo(a) : ''}?`), porque: `Porque vives en ${P.ciudad || P.pais}: en ${cuando} ${pen ? 'la península eran Castilla, Aragón, Navarra, Portugal y la Granada nazarí' : 'España era ' + era}, y tu semilla aún no dice qué le tocó.`, anade: { lado: 'provoca', rama: pen ? 'En la península' : 'En España', vista: 'mapa' } });
+      }
+      // (2) la etapa del temario, por su fecha (Historia de España es de 2.º; con «1.º de Bachillerato», no)
+      if ((es || (A && A.bach)) && P.nivel === 'bach' && P.dicho && !/\b(1|primero)\b/.test(sinAcentos(P.estudia)) && (P.espana || !P.pais) && a >= 1474) {
+        const k = TEMARIO.findIndex(([d, h]) => a >= d && (h == null || a < h)), [d, h, n, re] = TEMARIO[k], ant = k ? TEMARIO[k - 1][2] : 'la Edad Media', sig = TEMARIO[k + 1] && TEMARIO[k + 1][2];
+        const misma = re.test(sn) && (PERIODO.test(sn) || /^la (democracia|transicion)$/.test(sn));
+        const entre = sig ? `, entre ${ant} y ${sig}` : `, después de ${ant}`;
+        const porque = misma ? `Porque estudias ${P.dicho}: es una etapa entera de la Historia de España, ${h ? `de ${d} a ${h}` : `desde ${d}`}${entre}.`
+          : `Porque estudias ${P.dicho}: por su fecha, ${cuando}, cae ${a === d ? 'justo al empezar' : 'en'} ${n} (${h ? d + '-' + h : 'desde ' + d})${entre}.`;
+        pon('acercar', 'estudia', 4.4, { pregunta: contrae(`Para el examen, ¿dónde entra ${nom} en el temario?`), porque, anade: { lado: 'explica', rama: n.charAt(0).toUpperCase() + n.slice(1), vista: 'tiempo' } });
+      }
+      // (3) la estructura de un asunto con fecha
+      const novela = (A && A.obra === 'novela') || (T.clase === 'obra' && /\bnovela\b/.test(sinAcentos(frase)));
+      const periodo = (A && A.hasta && nom === A.nombre) || PERIODO.test(sn);
+      if (novela) {
+        pon('escapa', 'esquema', 1.9, { pregunta: contrae(`¿Quién leía ${nom} cuando salió, en ${cuando}?`), porque: `Te falta quién lo leía: tu semilla dice qué es, y aún no quién lo tuvo en las manos en ${cuando}.`, anade: { lado: 'provoca', rama: 'Quién lo leía', vista: 'tiempo' } });
+        pon('despues', 'esquema', 1.8, { pregunta: contrae(`¿Qué cambió en la novela después de ${nom}?`), porque: `Te falta lo que vino después: tu semilla se queda en ${cuando} y aún no dice qué dejó.`, anade: { lado: 'viene', rama: 'Lo que dejó', vista: 'tiempo' } });
+      } else if (T.clase !== 'obra') {
+        const epidemia = (A && A.tipo === 'epidemia') || /^(la|el) (peste|epidemia|pandemia|gripe)\b/.test(sn);
+        pon('escapa', 'esquema', 1.9, epidemia ? { pregunta: contrae(`¿De dónde vino ${nom}?`), porque: `Te falta el origen: tu semilla dice ${cuando} y aún no cuenta de dónde llegó.`, anade: { lado: 'explica', rama: 'De dónde vino', vista: 'mapa' } }
+          : { pregunta: contrae(`¿Cómo se llegó a ${nom}?`), porque: `Te falta el antes: tu semilla dice ${cuando} y aún no cuenta de dónde venía.`, anade: { lado: 'explica', rama: `Antes de ${cuando}`, vista: 'tiempo' } });
+        const fin = (A && A.fin) || 'acabó';
+        if (periodo && !plural) pon('despues', 'esquema', 1.8, { pregunta: A && A.finQ && nom === A.nombre ? A.finQ : contrae(`¿Cómo ${fin} ${nom}?`), porque: `Te falta el final: tu semilla empieza en ${cuando} y aún no dice cómo ${fin}.`, anade: { lado: 'viene', rama: 'Cómo ' + fin, vista: 'tiempo' } });
+        else pon('despues', 'esquema', 1.8, { pregunta: contrae(`¿Qué cambió después de ${nom}?`), porque: `Te falta el después: tu semilla se queda en ${cuando} y aún no dice qué vino luego.`, anade: { lado: 'viene', rama: `Después de ${cuando}`, vista: 'tiempo' } });
+      }
+      return;
+    }
+    if (a != null) return;
+    // (3) sin fecha: una pregunta de sí o no («¿existe Dios?»): quién dice que sí y quién que no; y, si es «existe X», qué entiende cada uno por X
+    const cuerpo = tit.replace(/^¿|\?$/g, '').trim();
+    const sino = /^(existe|existen|hay|es|son|fue|fueron|puede|pueden|tiene|tienen|debe|deben|sirve|sirven|vale|valen)\s/i.exec(cuerpo);
+    if (T.tipo === 'pregunta' && sino && palabras(cuerpo) <= 9 && !/[,;:«»"]/.test(cuerpo)) {
+      const c = cuerpo.charAt(0).toLowerCase() + cuerpo.slice(1);
+      pon('postura', 'esquema', 1.9, { pregunta: `¿Quién dice que ${c}, y quién que no?`, porque: 'Te falta quién dice qué: es una pregunta de sí o no, y tu semilla aún no tiene a nadie de cada lado.', anade: { lado: 'posturas', rama: 'Quién dice que sí y quién que no' } });
+      const x = /^existen?\s+(.+)$/i.exec(cuerpo);
+      if (x && palabras(x[1]) <= 3) pon('escapa', 'esquema', 1.8, { pregunta: `¿Qué entiende cada uno por ${x[1]}?`, porque: `Te falta fijar la palabra: según lo que cada uno entienda por «${x[1]}», la respuesta cambia.`, anade: { lado: 'depende', rama: `Qué es ${x[1]}` } });
+      return;
+    }
+    // (3) sin fecha: un fenómeno («la fotosíntesis»): qué pasaría si no existiera y quién lo explicó primero
+    if (T.tipo === 'hecho' && nom && (FENOMENO.test(sn) || FENOMENO_WIKI.test(sinAcentos(frase)))) {
+      pon('escapa', 'esquema', 1.9, { pregunta: `¿Qué pasaría si no ${plural ? 'existieran' : 'existiera'} ${nom}?`, porque: `Te falta lo que está en juego: tu semilla dice qué es, y aún no qué se perdería sin ${plural ? (fem ? 'ellas' : 'ellos') : fem ? 'ella' : 'él'}.`, anade: { lado: 'provoca', rama: 'Sin ' + nom, vista: 'causa' } });
+      pon('despues', 'esquema', 1.8, { pregunta: `¿Quién explicó por primera vez cómo ${plural ? 'funcionan' : 'funciona'} ${nom}?`, porque: 'Te falta la historia: tu semilla cuenta qué es, y aún no quién lo averiguó ni cuándo.', anade: { lado: 'explica', rama: 'Quién lo explicó', vista: 'tiempo' } });
+    }
+  }
+
   // ---------- las candidatas ----------
   function candidatas(T, P, H) {
     const out = [], txt = sinAcentos(T.texto), centro = T.centro, hecho = T.tipo === 'hecho';
@@ -937,7 +1064,7 @@
       const excluido = doms.some(d => d.espana && (d.espana.no || []).includes(P.area));
       if (excluido) { /* lo de España ya va en lo que estudias */ }
       // solo con una obra (una canción, un cuadro, un libro): qué significaba en la España de su año, o cómo llegó a ella; con hechos salía sin sentido («la Revolución Gloriosa… a la España isabelina», «la Segunda República en la España de la República»: crítica 5 de Lucía)
-      else if (e && T.anio < 1982 && asuntoOK(T) && T.clase === 'obra') pon('acercar', 'pais', 2.5, { pregunta: deAqui ? `¿Qué significaba ${asunto(T)} en ${e.de}?` : `¿Cómo llegó ${asunto(T)} a ${e.de}?`, porque: deAqui ? `Porque vives en España, y en ${cuando} España era otro país: ${e.que}.` : `Porque vives en España, y en ${cuando} España era ${e.que}.`, anade: { lado: L('provoca', 'depende'), rama: e.de.charAt(0).toUpperCase() + e.de.slice(1), vista: deAqui ? 'tiempo' : 'mapa' } });
+      else if (e && T.anio < 1982 && asuntoOK(T) && T.clase === 'obra' && !T.semilla) pon('acercar', 'pais', 2.5, { pregunta: deAqui ? `¿Qué significaba ${asunto(T)} en ${e.de}?` : `¿Cómo llegó ${asunto(T)} a ${e.de}?`, porque: deAqui ? `Porque vives en España, y en ${cuando} España era otro país: ${e.que}.` : `Porque vives en España, y en ${cuando} España era ${e.que}.`, anade: { lado: L('provoca', 'depende'), rama: e.de.charAt(0).toUpperCase() + e.de.slice(1), vista: deAqui ? 'tiempo' : 'mapa' } });
       // (sin hecho no hay hilo: «¿A quién le ha tocado en España…?» o «¿Cómo llegó… a Argentina?» solo cambiaban el rótulo)
     }
     // 3. lo que estudias: lo escrito a mano para tu área
@@ -1085,6 +1212,8 @@
       pon('acercar', 'estudia', 3, { pregunta: `¿De quién son hoy los derechos de ${asuntoOK(T)}, y hasta cuándo?`, porque: 'Porque estudias Derecho: propiedad intelectual de manual, y la cuenta de los setenta años empieza cuando muere el autor.', anade: { lado: L('explica', 'depende'), rama: 'Los derechos de autor' } });
     // (9. «lo que estudias, sin nada escrito a mano»: fuera. «¿Qué autor del temario…?», «¿Qué fuentes de AAAA cuentan…?» o
     // «¿Quién paga y quién cobra en…?» valían para cualquier tema; lo que estudias entra por la base, los ejemplos o la prueba.)
+    // 10. una semilla que no casa con nada de la base: el respaldo (pasada 7)
+    if (T.semilla && !doms.length && !T.ideas.length) respaldo(T, P, pon);
     // el «porque» de lo que estudias nombra tu carrera tal y como la dijiste («Porque estudias 3.º de Derecho»)
     out.forEach(c => { if (c.para === 'estudia' && P.dicho && P.area === 'bach') c.porque = c.porque.replace(/^Porque estudias 2\.º de Bachillerato/, 'Porque estudias ' + P.dicho); if (c.para === 'estudia' && P.dicho && P.area !== 'bach' && !P.oposicion && !c.porque.startsWith('Porque estudias ' + P.dicho)) c.porque = c.porque.replace(/^Porque estudias [A-ZÁÉÍÓÚ][a-záéíóúñ]+( [A-ZÁÉÍÓÚ][a-záéíóúñ]+)?/, 'Porque estudias ' + P.dicho); if (c.para === 'estudia' && P.oposicion) c.porque = c.porque.replace(/^Porque estudias [^:,]+/, 'Porque estudias ' + P.dicho); });
     return out;

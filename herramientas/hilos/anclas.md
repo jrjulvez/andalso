@@ -92,6 +92,9 @@ Incluye los hechos de: Xàtiva.
 | [x] | 1981 | a las 18:23 del 23 de febrero de 1981 Tejero asaltó allí el Congreso y retuvo a los diputados hasta el mediodía siguiente | ¿Qué pasó en el Congreso la tarde del 23-F? | `23-f · golpe de estado de 1981 · tejero · transicion · constitucion de 1978` | [es: Golpe de Estado en España de 1981](https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981) («a las 18:23 horas… asaltó el Palacio de las Cortes»; «El secuestro del Congreso terminó al mediodía del día 24») · añadido el 06-12-2026 (encargo 18) |
 | [x] | 1812–1814 | en 1812 un decreto mandó llamar plaza de la Constitución a todas las plazas mayores de España, y la suya lo fue hasta 1814 | ¿Por qué la Plaza Mayor de Madrid se llamó plaza de la Constitución? | `constitucion de cadiz · de 1812 · cortes de cadiz · la pepa` | [es: Plaza Mayor de Madrid](https://es.wikipedia.org/wiki/Plaza_Mayor_de_Madrid) («En 1812, cumpliendo el decreto que disponía que todas la plazas mayores de España pasasen a llamarse «plaza de la Constitución», cambió de nombre, pero solo duraría hasta 1814») · añadido el 06-12-2026 |
 | [x] | 1789 | en 1789, por miedo al contagio de Francia, Floridablanca cerró a toda prisa las Cortes reunidas allí para jurar al heredero | ¿Por qué Floridablanca cerró a toda prisa las Cortes de Madrid en 1789? | `revolucion francesa · toma de la bastilla · floridablanca · estados generales de 1789` | [es: Pánico de Floridablanca](https://es.wikipedia.org/wiki/P%C3%A1nico_de_Floridablanca) («cerró precipitadamente las Cortes de Madrid de 1789, que desde el 19 de septiembre estaban reunidas para jurar al heredero al trono, debido a los últimos acontecimientos de Francia») · añadido el 06-12-2026 |
+| [x] | 1605 | en su calle de Atocha, en la imprenta de Juan de la Cuesta, se imprimió la primera parte del Quijote, que salió en 1605 | ¿Qué tiene que ver la calle de Atocha con el Quijote? | `quijote · cervantes` | [es: Juan de la Cuesta (impresor)](https://es.wikipedia.org/wiki/Juan_de_la_Cuesta_(impresor)) («Antigua imprenta de Cuesta, Atocha 87, Madrid») · [es: Don Quijote de la Mancha](https://es.wikipedia.org/wiki/Don_Quijote_de_la_Mancha) (Robles «encargó la impresión de esta primera parte a la casa de Juan de la Cuesta, una de las imprentas que habían permanecido en Madrid»; publicación, 1605) · añadido el 06-12-2026 (pasada 7) |
+| [x] | 1870 | en su calle del Turco dispararon contra el general Prim la noche del 27 de diciembre de 1870, y murió tres días después | ¿Qué pasó en la calle del Turco la noche del 27 de diciembre de 1870? | `sexenio · gloriosa · revolucion de 1868 · septembrina · prim · amadeo de saboya · primera republica` | [es: Juan Prim](https://es.wikipedia.org/wiki/Juan_Prim) («Atentado contra la vida del general Juan Prim en la calle del Turco, la noche del 27 de diciembre de 1870»; muere en Madrid el 30 de diciembre de 1870) · añadido el 06-12-2026 (pasada 7) |
+| [x] | 1931 | a las ocho de la tarde del 14 de abril de 1931 los republicanos entraron en Gobernación, en la Puerta del Sol, y formaron el Gobierno Provisional | ¿Qué pasó en la Puerta del Sol la tarde del 14 de abril de 1931? | `segunda republica · ii republica · 14 de abril de 1931 · elecciones municipales de 1931 · caida de la monarquia` | [es: Proclamación de la Segunda República española](https://es.wikipedia.org/wiki/Proclamaci%C3%B3n_de_la_Segunda_Rep%C3%BAblica_espa%C3%B1ola) (Maura llama al portalón del Ministerio de la Gobernación, en la Puerta del Sol: «Señores, paso al Gobierno de la República»; el comité se constituye en Gobierno Provisional; «Eran las ocho de la tarde del 14 de abril») · añadido el 06-12-2026 (pasada 7) |
 
 ## Alcalá de Henares
 
@@ -448,3 +451,42 @@ Incluye los hechos de: Madrid, Alcalá de Henares.
 | Revolución francesa | 18 de brumario: 9 de noviembre de 1799, fin del Directorio | [es: Golpe de Estado del 18 de brumario](https://es.wikipedia.org/wiki/Golpe_de_Estado_del_18_de_brumario) |
 | Revolución francesa | Izquierda y derecha: la votación del veto real, 28 de agosto de 1789 | [es: Izquierda política](https://es.wikipedia.org/wiki/Izquierda_pol%C3%ADtica) |
 | Constitución de 1978 (23-F) | Asalto a las 18:23; fin del secuestro al mediodía del 24; en Valencia, dos mil hombres y cincuenta carros | [es: Golpe de Estado en España de 1981](https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981) |
+
+## Pasada 7 (06-12-2026): el respaldo de lo que no está en la base
+
+Lo que se trae sin cuenta y no casa con ningún asunto de `DOMINIOS` ya no se queda sin hilos (`respaldo` en `motor/hilos.js`). Sale solo si la frase queda bien con lo que escribiste, y no se inventa nada del asunto:
+
+- **Lo que vino de fuera, si vives en España**: «¿Cómo afectó X a España en el siglo Y?» (el siglo, solo antes de 1900; antes de 1479, «a la península Ibérica»). El porqué dice cómo era España ese año (tabla `ERA`).
+- **2.º de Bachillerato**: «Para el examen, ¿dónde entra X en el temario?», con la etapa de la Historia de España en la que cae por su fecha (tabla `TEMARIO`, desde 1474). No dice «bloque» ni número: solo la etapa y sus fechas, que son ciertas sea cual sea el currículo.
+- **La estructura de cada tipo de asunto**: el antes y el después de un suceso, cómo acabó un periodo, de dónde vino una epidemia, quién leía una novela, quién dice que sí y quién que no en una pregunta de sí o no, y qué pasaría sin un fenómeno.
+- **Las anclas de ciudad, en una semilla, solo casan por el tema**: «Las Meninas» (1656) ya no sale con la Paz de Westfalia (1648) por caer cerca.
+
+Años de la tabla `ASUNTOS`, comprobados en es.wikipedia.org el 06-12-2026:
+
+| Asunto | Año | De España | Fuente |
+|---|---|---|---|
+| La toma de Granada | 1492 (rendición de Boabdil; guerra de 1482 a 1492) | sí | [es: Guerra de Granada](https://es.wikipedia.org/wiki/Guerra_de_Granada) |
+| La llegada de Colón a América | 12 de octubre de 1492 | sí | [es: Descubrimiento de América](https://es.wikipedia.org/wiki/Descubrimiento_de_Am%C3%A9rica) |
+| El accidente de Chernóbil | 26 de abril de 1986 | no | [es: Accidente de Chernóbil](https://es.wikipedia.org/wiki/Accidente_de_Chern%C3%B3bil) |
+| El muro de Berlín / su caída | del 13 de agosto de 1961 al 9 de noviembre de 1989 | no | [es: Muro de Berlín](https://es.wikipedia.org/wiki/Muro_de_Berl%C3%ADn) · [es: Caída del muro de Berlín](https://es.wikipedia.org/wiki/Ca%C3%ADda_del_muro_de_Berl%C3%ADn) |
+| El Quijote | 1605 (primera parte) | sí | [es: Don Quijote de la Mancha](https://es.wikipedia.org/wiki/Don_Quijote_de_la_Mancha) |
+| La batalla de Lepanto | 7 de octubre de 1571 | sí | [es: Batalla de Lepanto](https://es.wikipedia.org/wiki/Batalla_de_Lepanto) |
+| La peste negra | máximo entre 1347 y 1353 | no | [es: Peste negra](https://es.wikipedia.org/wiki/Peste_negra) |
+| La Segunda República | del 14 de abril de 1931 al 1 de abril de 1939 | sí | [es: Segunda República española](https://es.wikipedia.org/wiki/Segunda_Rep%C3%BAblica_espa%C3%B1ola) |
+| La dictadura de Primo de Rivera | del 13 de septiembre de 1923 a la dimisión del 28 de enero de 1930 | sí | [es: Dictadura de Primo de Rivera](https://es.wikipedia.org/wiki/Dictadura_de_Primo_de_Rivera) |
+| El Sexenio Democrático (la Gloriosa) | de septiembre de 1868 a diciembre de 1874 | sí | [es: Sexenio Democrático](https://es.wikipedia.org/wiki/Sexenio_Democr%C3%A1tico) · [es: Revolución de 1868](https://es.wikipedia.org/wiki/Revoluci%C3%B3n_de_1868) |
+| La Paz de Westfalia | 24 de octubre de 1648; acaba también la guerra de los Ochenta Años entre España y los Países Bajos (por eso entra en la Historia de España) | no | [es: Paz de Westfalia](https://es.wikipedia.org/wiki/Paz_de_Westfalia) |
+| La Primera Guerra Mundial | del 28 de julio de 1914 al 11 de noviembre de 1918 | no | [es: Primera Guerra Mundial](https://es.wikipedia.org/wiki/Primera_Guerra_Mundial) |
+| La Segunda Guerra Mundial | de 1939 a 1945 | no | [es: Segunda Guerra Mundial](https://es.wikipedia.org/wiki/Segunda_Guerra_Mundial) |
+| La Revolución rusa | 1917 | no | [es: Revolución rusa](https://es.wikipedia.org/wiki/Revoluci%C3%B3n_rusa) |
+| El crac del 29 | 1929 | no | [es: Crac del 29](https://es.wikipedia.org/wiki/Crac_del_29) |
+| La Guerra Civil | de 1936 a 1939 | sí | [es: Guerra civil española](https://es.wikipedia.org/wiki/Guerra_civil_espa%C3%B1ola) |
+| La Transición | de 1975 a 1982 | sí | [es: Transición española](https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola) |
+| El franquismo | de 1939 a 1975 | sí | [es: Franquismo](https://es.wikipedia.org/wiki/Franquismo) |
+| La Restauración | del 29 de diciembre de 1874 al 14 de abril de 1931 | sí | [es: Restauración borbónica en España](https://es.wikipedia.org/wiki/Restauraci%C3%B3n_borb%C3%B3nica_en_Espa%C3%B1a) |
+| La Guerra de Sucesión | de 1701 al Tratado de Utrecht, en 1714 | sí | [es: Guerra de sucesión española](https://es.wikipedia.org/wiki/Guerra_de_sucesi%C3%B3n_espa%C3%B1ola) |
+| La bomba de Hiroshima | 1945 | no | [es: Bombardeos atómicos de Hiroshima y Nagasaki](https://es.wikipedia.org/wiki/Bombardeos_at%C3%B3micos_de_Hiroshima_y_Nagasaki) |
+| El 11-S | 11 de septiembre de 2001 | no | [es: Atentados del 11 de septiembre de 2001](https://es.wikipedia.org/wiki/Atentados_del_11_de_septiembre_de_2001) |
+| La llegada a la Luna | 1969 | no | [es: Apolo 11](https://es.wikipedia.org/wiki/Apolo_11) |
+| La Semana Trágica | del 26 de julio al 2 de agosto de 1909 | sí | [es: Semana Trágica (España)](https://es.wikipedia.org/wiki/Semana_Tr%C3%A1gica_(Espa%C3%B1a)) |
+| La desamortización de Madoz | 1855 | sí | [es: Desamortización de Madoz](https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_de_Madoz) |

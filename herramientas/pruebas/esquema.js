@@ -4,6 +4,7 @@
 // Segunda pasada: abre en las ideas y se transforma en la forma del tema; ningún punto sin rótulo ni «…»; la pregunta del hilo
 // como nodo con halo «nuevo» y la cámara en lo nuevo; la constelación con ejes; 28 ideas; en el móvil, esquema (no lista),
 // ficha a pantalla completa y huecos que no tapa el banco.
+// Séptima pasada (bloque 11): la causa de 1978 sin lista, columnas de antes por fecha, nombres en orden, huecos que no pisan y la ficha que no tapa.
 // Sexta pasada: en causa y efecto mandan las fechas (el 98, Mendizábal tras Madoz y 1978); en el móvil, el centro a la vista al entrar,
 // el dedo que recorre sin arrastrar, la nota que no tapa y «Ponte a prueba» sin huecos iguales.
 // Datos: el contenido verificado de docs/contenido/ (lo que se enseña) y, para la API, la salida de motor/articular.js con las
@@ -357,7 +358,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
   // Casos: el 98 (Cavite y Santiago no van más atrás que el Maine), Mendizábal tras el hilo de Madoz (lo de 1855 va después) y 1978
   // (la Ley de Amnistía de 1977, la reforma, el referéndum de 1976 y las elecciones no van en «lo que provocó»).
   const CASOS_F = [
-    { id: 'ej-desastre-98', antes: [], despues: [], noMasAtras: [['cavite', 'maine'], ['santiago', 'maine']] },
+    { id: 'ej-desastre-98', antes: [], despues: [], noMasAtras: [['cavite', 'maine'], ['santiago', 'maine'], ['paris', 'maine']], noMasCerca: [['reconcentracion', 'maine'], ['apoyo-guerra', 'maine']] },
     { id: 'ej-desamortizacion-mendizabal', hilo: /1855/, antes: [], despues: ['comunales', 'monjas-1837'], margen: ['cifras-madoz'] },
     { id: 'ej-constitucion-1978', antes: ['amnistia', 'ley-reforma', 'referendum-1976', 'elecciones-1977'], despues: [], noProvoco: ['amnistia', 'ley-reforma', 'referendum-1976', 'elecciones-1977'] }
   ];
@@ -383,6 +384,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
           if ((m = s.match(/^siglo\s+([IVX]+)$/i))) { const R = { I: 1, V: 5, X: 10 }; let n = 0; const x = m[1].toUpperCase(); for (let i = 0; i < x.length; i++) { const v = R[x[i]], w = R[x[i + 1]] || 0; n += v < w ? -v : v; } return [(n - 1) * 100, n * 100]; }
           if ((m = s.match(/(\d{3,4})/))) return [+m[1], +m[1] + 1]; return null; };
         const antes = (a, b) => a && b && a[1] <= b[0] + 1e-9;
+        // séptima pasada: también va antes lo que empezó un año anterior (Weyler, 1896-1898, antes que el Maine, 1898), salvo tramos de más de 30 años
+        const previo = (a, b) => antes(a, b) || (a && b && a[1] - a[0] <= 30 && b[1] - b[0] <= 30 && Math.floor(a[0]) < Math.floor(b[0]));
         const h = document.querySelector('#visorE .hoja'), api = h.esquema, E = api.esquema(), c = E.ideas.find(i => i.centro), cI = iv(c.fecha);
         const cabs = [...h.querySelectorAll('.esq-rotulos-f:not(.off) .r.cabeza')].map(e => ({ t: e.firstChild ? e.firstChild.textContent.trim() : e.textContent.trim(), r: e.getBoundingClientRect() }));
         const rolDe = i => /^(posturas|falta|abierto|especula)$/.test(i.papel) ? 'fuera' : 'cadena';
@@ -396,7 +399,11 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
         ideas.forEach(o => { if (o.i.centro || rolDe(o.i) !== 'cadena') return; const v = iv(o.i.fecha); if (!v || !cI) return; if (lado(o) < 0 && antes(cI, v)) malos.push(o.i.id + ' (' + o.i.fecha + ') en «de dónde viene»'); if (lado(o) > 0 && antes(v, cI)) malos.push(o.i.id + ' (' + o.i.fecha + ') en «lo que provocó»'); });
         // dentro de un lado: más lejos del centro, nunca más cerca en el tiempo
         const cad = ideas.filter(o => !o.i.centro && rolDe(o.i) === 'cadena' && iv(o.i.fecha));
-        cad.forEach(a => cad.forEach(b => { if (a === b || lado(a) !== lado(b) || !lado(a)) return; const da = Math.abs(pos(a) - p0), db = Math.abs(pos(b) - p0); if (da <= db) return; const A = iv(a.i.fecha), B = iv(b.i.fecha); if (lado(a) < 0 ? antes(B, A) : antes(A, B)) malos.push(`${a.i.id} (${a.i.fecha}) más lejos que ${b.i.id} (${b.i.fecha})`); }));
+        cad.forEach(a => cad.forEach(b => { if (a === b || lado(a) !== lado(b) || !lado(a)) return; const da = Math.abs(pos(a) - p0), db = Math.abs(pos(b) - p0); if (da <= db) return; const A = iv(a.i.fecha), B = iv(b.i.fecha); if (lado(a) < 0 ? previo(B, A) : previo(A, B)) malos.push(`${a.i.id} (${a.i.fecha}) más lejos que ${b.i.id} (${b.i.fecha})`); }));
+        // los nombres de las columnas de antes, de lo más lejano a lo más cercano, siempre en este orden
+        const ORDEN_N = ['El origen', 'Mucho antes', 'Antes de eso', 'Causa de la causa', 'Causa directa'];
+        const nAntes = orden.filter(n => cabs[n] && ORDEN_N.includes(cabs[n].t) && (movil ? cabs[n].r.top < C0.y : cabs[n].r.left < C0.x)).map(n => cabs[n].t);
+        nAntes.forEach((t, k) => { if (k && ORDEN_N.indexOf(t) <= ORDEN_N.indexOf(nAntes[k - 1])) malos.push(`cabeceras fuera de orden: ${nAntes.join(' → ')}`); });
         const ladoId = id => { const o = ideas.find(x => x.i.id === id); return o ? lado(o) : null; }, dist = id => { const o = ideas.find(x => x.i.id === id); return o ? Math.abs(pos(o) - p0) : null; };
         const pista = id => { const e = h.querySelector(`.esq-idea[data-id="${id}"] b`); return e ? e.dataset.pista : ''; };
         return { malos, cabs: cabs.map(x => x.t), ladoId: Object.fromEntries(E.ideas.map(i => [i.id, ladoId(i.id)])), dist: Object.fromEntries(E.ideas.map(i => [i.id, dist(i.id)])), pistas: Object.fromEntries(E.ideas.map(i => [i.id, pista(i.id)])), enMargen: [...h.querySelectorAll('.esq-idea.baldas')].map(e => e.dataset.id) };
@@ -408,6 +415,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       C.despues.forEach(id => ok(r.ladoId[id] === 1, `${pre} ${nom}: «${id}» va después del centro (${r.ladoId[id]})`));
       (C.margen || []).forEach(id => ok(r.enMargen.includes(id) || r.ladoId[id] === 1, `${pre} ${nom}: «${id}» (1855-1895, sin relación) al margen o después`));
       (C.noMasAtras || []).forEach(([a, b]) => ok(r.dist[a] != null && r.dist[b] != null && r.dist[a] <= r.dist[b], `${pre} ${nom}: «${a}» no va más atrás que «${b}» (${r.dist[a]} y ${r.dist[b]})`));
+      (C.noMasCerca || []).forEach(([a, b]) => ok(r.dist[a] != null && r.dist[b] != null && r.dist[a] >= r.dist[b], `${pre} ${nom}: «${a}» no va más cerca del centro que «${b}» (${r.dist[a]} y ${r.dist[b]})`));
       for (const id of (C.noProvoco || [])) {
         ok(!/provoc/i.test(r.pistas[id]), `${pre} ${nom}: la pista del hueco de «${id}» no dice «provocó» (${r.pistas[id]})`);
         if (!movil) { await p.evaluate(id => document.querySelector('#visorE .hoja').esquema.abre(id), id); await espera(350); const k = await p.$eval('#visorE .esq-ficha .k', e => e.textContent); ok(!/provoc/i.test(k), `${pre} ${nom}: la ficha de «${id}» no dice «Lo que provocó» (${k})`); await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.cierra()); }
@@ -487,6 +495,69 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     if (cambio) ok(cambio.aHecho && cambio.bHueco && !cambio.falla, 'móvil, «Ponte a prueba»: dos huecos iguales son intercambiables (la pieza vale en el gemelo)');
     ok(errs.length === 0, 'móvil (centro, dedo, nota, prueba): sin errores de consola' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     await ctx.close();
+  }
+  // 11. séptima pasada. (1) La causa de 1978 en el escritorio no es una lista: el lado de antes en dos columnas o más, ninguna con más de 6 ideas
+  //     y con aire entre ellas; si sobra ancho no se juntan columnas. (3) Los nombres de antes, de lo más lejano a lo más cercano (en el bloque 10).
+  //     (4) Los huecos de «Ponte a prueba»: ninguno pisa un rótulo ni un punto ni se sale por el borde (1978 en el móvil, el mapa de ideas del 98
+  //     en el móvil, la línea del tiempo de Mendizábal); el de un tramo dice el tramo; en la línea del tiempo, el lado del hueco casa con su pista.
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-constitucion-1978`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+    await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('causa')); await espera(1700);
+    const c = await p.evaluate(() => {
+      const h = document.querySelector('#visorE .hoja'), cx = h.querySelector('.esq-idea.centro .p').getBoundingClientRect().left;
+      const cabs = [...h.querySelectorAll('.esq-rotulos-f:not(.off) .r.cabeza')].map(e => ({ t: e.firstChild.textContent.trim(), x: e.getBoundingClientRect().left })).sort((a, b) => a.x - b.x);
+      const ps = [...h.querySelectorAll('.esq-idea:not(.fuera):not(.baldas):not(.colgada):not(.centro) .p')].map(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; }).filter(o => o.x < cx - 20);
+      const cols = {}; ps.forEach(o => { const k = Math.round(o.x / 10); (cols[k] = cols[k] || []).push(o.y); });
+      const xs = Object.values(cols), gap = Math.min(...xs.map(ys => { ys.sort((a, b) => a - b); return Math.min(1e9, ...ys.slice(1).map((y, k) => y - ys[k])); }));
+      return { n: xs.length, max: Math.max(...xs.map(ys => ys.length)), gap: Math.round(gap), cabs: cabs.filter(x => x.x < cx - 20).map(x => x.t) };
+    });
+    ok(c.n >= 2 && c.max <= 6 && c.gap >= 40, `escritorio 1978, causa: el lado de antes no es una lista (${c.n} columnas: ${c.cabs.join(' · ')}; como mucho ${c.max} ideas por columna, ${c.gap} px entre ideas)`);
+    await p.screenshot({ path: `${SAL}/app-escritorio-1978-causa-columnas.png` });
+    // la ficha del escritorio no tapa la pregunta del 98: el esquema se corre lo justo
+    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-desastre-98`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+    await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('causa')); await espera(1700);
+    const m = await p.$eval('#visorE .esq-idea[data-id="maine"] .p', e => { const r = e.getBoundingClientRect(); return [r.x + 3, r.y + 3]; }); await p.mouse.click(m[0], m[1]); await espera(1100);
+    const f = await p.evaluate(() => { const c = document.querySelector('#visorE .esq-idea.centro .et').getBoundingClientRect(), fi = document.querySelector('#visorE .esq-ficha').getBoundingClientRect(), mm = document.querySelector('#visorE .esq-idea[data-id="maine"] .p').getBoundingClientRect(); return { tapa: c.right > fi.left + 4, maine: mm.left > 0 }; });
+    ok(!f.tapa && f.maine, `escritorio 98, causa: la ficha no tapa la pregunta y el Maine sigue a la vista (${JSON.stringify(f)})`);
+    ok(await p.$eval('#visorE .esq-formas [data-f="constelacion"]', e => e.textContent.trim()) === 'Constelación', 'el 98 sin ejes: la pestaña se llama «Constelación»');
+    await ctx.close();
+    // los huecos
+    const malos = [];
+    for (const [movil, id, fs] of [[true, 'ej-constitucion-1978', null], [true, 'ej-desastre-98', ['ideas']], [true, 'ej-desamortizacion-mendizabal', ['tiempo', 'causa']], [false, 'ej-desamortizacion-mendizabal', ['tiempo']], [false, 'ej-constitucion-1978', ['tiempo', 'constelacion']]]) {
+      const cx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+      const q = await cx.newPage(); q.on('pageerror', e => errs.push(e.message));
+      await q.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      await q.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+      for (const fo of (fs || await q.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas()))) {
+        for (const ronda of [0, 1]) {
+          await q.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, fo); await espera(1400);
+          await q.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(true)); await espera(1400);
+          const r = await q.evaluate(fo => {
+            const h = document.querySelector('#visorE .hoja'), E = h.esquema.esquema(), movil = innerWidth <= 760;
+            const xs = [...h.querySelectorAll('.esq-idea:not(.fuera):not(.sin)')].map(e => { const hu = e.classList.contains('hueco'), b = e.querySelector('.et b'); return { id: e.dataset.id, hu, r: (hu ? b : e.querySelector('.et')).getBoundingClientRect(), p: e.querySelector('.p').getBoundingClientRect(), pista: b.dataset.pista || '', suf: b.dataset.sufijo || '' }; });
+            const cr = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2, out = [];
+            const C = xs.find(x => E.ideas.find(i => i.id === x.id && i.centro));
+            xs.filter(x => x.hu).forEach(x => {
+              xs.forEach(y => { if (y !== x && cr(x.r, y.r)) out.push(`${x.id} pisa el rótulo de ${y.id}`); if (cr(x.r, y.p)) out.push(`${x.id} pisa el punto de ${y.id}`); });
+              if (x.r.left < 2 || x.r.right > innerWidth - 2) out.push(`${x.id} se sale por el borde`);
+              const i = E.ideas.find(z => z.id === x.id), tramo = /^\d{3,4}\s*[-–]\s*\d{3,4}$/.test(String(i.fecha || '').trim());
+              if (x.suf && tramo && !/[–-]/.test(x.suf)) out.push(`${x.id} (${i.fecha}) dice «${x.suf}» y no el tramo`);
+              if (fo === 'tiempo' && C) { const tras = movil ? x.p.top > C.p.top : x.p.left > C.p.left; if (/provoc|vino después|y más tarde/i.test(x.pista) && !tras) out.push(`${x.id} «${x.pista}» cae antes del centro`); if (/viene|causa|origen|antes de eso/i.test(x.pista) && tras) out.push(`${x.id} «${x.pista}» cae después del centro`); }
+            });
+            return out;
+          }, fo);
+          r.forEach(x => malos.push(`${movil ? 'móvil' : 'escritorio'} ${id.replace('ej-', '')}/${fo}: ${x}`));
+        }
+        if (movil && id === 'ej-constitucion-1978' && fo === 'constelacion') await q.screenshot({ path: `${SAL}/movil-prueba-1978-constelacion.png` });
+        if (id === 'ej-desamortizacion-mendizabal' && fo === 'tiempo') await q.screenshot({ path: `${SAL}/${movil ? 'movil' : 'escritorio'}-prueba-mendizabal-tiempo.png` });
+      }
+      await cx.close();
+    }
+    ok(malos.length === 0, '«Ponte a prueba»: los huecos no pisan nada, no se salen, dicen su tramo y caen del lado de su pista' + (malos.length ? ': ' + [...new Set(malos)].slice(0, 5).join(' | ') : ''));
+    ok(errs.length === 0, 'séptima pasada: sin errores de consola' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   }
   // movimiento reducido
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));

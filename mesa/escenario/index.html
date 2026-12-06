@@ -428,6 +428,7 @@ body.primera .cab p b{color:var(--blanco);font-weight:600}
   body.primera .cab .herr .bmio:not(:first-child){display:none}
   /* abajo: el campo de traer y, a su lado, los otros ejemplos; encima, una sola fila de 40 px con las vistas, «Ponte a prueba» y el zoom */
   body.visor-on #visorE{bottom:calc(var(--pie,160px) + 24px);--abajo:0px}
+  body.visor-on.en-prueba #visorE{bottom:calc(var(--piefijo,var(--pie,160px)) + 24px)}
   body.visor-on #visorE .esq-formas{flex-direction:row;align-items:center;gap:2px;bottom:0;left:24px;height:40px}
   body.visor-on #visorE .esq-formas .k{padding:0;margin:0 12px 0 0;font-size:0;letter-spacing:0;text-transform:none}
   body.visor-on #visorE .esq-formas .k::before{font:400 13px var(--ui);color:var(--gris2);text-transform:none;letter-spacing:0}
@@ -474,6 +475,8 @@ body[data-amb="galeria"] #fondo::after{background:radial-gradient(ellipse 110% 8
 /* archivo: sucesos y actualidad, pautado de expediente */
 body[data-amb="archivo"] #fondo{background:repeating-linear-gradient(180deg,rgba(170,185,205,.075) 0 1px,transparent 1px 30px),linear-gradient(90deg,transparent 71px,rgba(240,122,90,.24) 71px 72px,transparent 72px),linear-gradient(180deg,#0C0F13,#0A0C10)}
 body[data-amb="archivo"] #fondo::before{background:linear-gradient(180deg,transparent 0%,rgba(170,185,205,.05) 48%,transparent 52%);background-size:100% 220%;animation:barrido 11s linear infinite}
+/* la semilla que aún no ha crecido: el cielo del visor, sin pautado ni margen que crucen sus huecos */
+body.con-semilla #fondo{background:radial-gradient(ellipse 90% 70% at 50% 35%,#12151C,#0B0D12)!important}body.con-semilla #fondo::before{display:none}
 body[data-amb="archivo"] #fondo::after{background:radial-gradient(ellipse 110% 80% at 50% 45%,transparent 50%,rgba(0,0,0,.55))}
 @keyframes barrido{from{background-position:0 100%}to{background-position:0 -120%}}
 /* ciencia: retícula de plano */
@@ -531,6 +534,13 @@ body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none
   .puertas.franja{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
   .entra{margin:0 0 2px;padding:12px 14px}.entra p{font-size:13.5px}
   .entra .lg{display:none}.entra{gap:8px;padding:10px 12px}.entra p{flex-basis:100%}.entra button{padding:8px 13px;font-size:13px}
+  /* pasada 7 · N1: con hilos, «para que crezca, entra» en una línea; los huecos de la semilla, en dos columnas y enteros sobre la pila */
+  .entra.conhilos{flex-wrap:nowrap;padding:6px 6px 6px 14px;gap:6px;border-radius:999px}.entra.conhilos p{flex:1 1 auto;font-size:13.5px;white-space:nowrap}
+  .entra.conhilos p .pr,.entra.conhilos .alta{display:none}.entra.conhilos button{padding:7px 12px}
+  .entra.conhilos p.separece{display:none}
+  .rot.conhueco small{width:calc(50vw - 30px);font-size:14px;margin-top:4px}
+  .pz.centro.semilla .wiki .fr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .pz.centro.semilla .wiki{font-size:14.5px;margin:10px 0 8px;padding-top:8px}
   /* el esquema: «Ponte a prueba» siempre a la vista en la fila de vistas */
   #visorE .esq-formas button.prueba{position:sticky;right:0;background:linear-gradient(90deg,rgba(11,13,18,0),var(--fondo) 18px);padding-left:22px}
   /* la ficha de una idea, a pantalla completa */
@@ -544,6 +554,8 @@ body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none
 /* pasada 2 · visor v2: el aviso de lo nuevo va abajo, junto a los hilos, nunca sobre la cabecera */
 .aviso.bajo{top:auto;bottom:calc(var(--pie,160px) + 72px);transform:translate(-50%,8px)}
 .aviso.bajo.on{transform:translate(-50%,0)}
+/* pasada 7: en el móvil, el aviso sale abajo del todo (sobre el campo, un momento), nunca a media pantalla encima del esquema */
+@media (max-width:760px){.aviso.bajo{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 32px);max-width:none}}
 /* los rótulos de los hilos: Instrument Sans, en minúscula y con color (diseño pide menos mayúsculas monoespaciadas) */
 @media (min-width:761px){
   .puertas.franja .sigue{font:400 13px/1.35 var(--ui);letter-spacing:0;text-transform:none;color:var(--gris2)}

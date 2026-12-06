@@ -531,7 +531,8 @@ const VVisor = (() => {
     if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
     // «Ponte a prueba» y la ficha: la franja de hilos, los ejemplos y (en el móvil) la cabecera se apartan mientras duran
     if (api.on) {
-      api.on('prueba', on => { document.body.classList.toggle('en-prueba', !!on); if (on) cierraFicha(); midePie(); });
+      api.on('prueba', on => { if (on && !document.body.classList.contains('en-prueba')) document.documentElement.style.setProperty('--piefijo', $('#abajo').offsetHeight + 'px'); // la fila de vistas no salta al entrar en la prueba
+        document.body.classList.toggle('en-prueba', !!on); if (on) cierraFicha(); midePie(); });
       api.on('ficha', on => document.body.classList.toggle('con-ficha', !!on));
       api.on('prueba', on => { if (on) marcaToque(t); });
       api.on('tocar', i => { if (i && !i.centro) marcaToque(t, { id: i.id, n: i.titulo }); else if (i) marcaToque(t); }); // leer una ficha cuenta como tocar el tema
@@ -609,7 +610,7 @@ const VArticula = (() => {
     const tipoV = (sem || t.clase === 'tema de estudio') && t.semilla && t.semilla.rotulo ? t.semilla.rotulo : tipo;
     const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
     let pie = '';
-    const wk = sem && t.sinCuenta && t.wiki && urlSegura(t.wiki.url) ? `<p class="wiki">${esc(t.wiki.frase)} <a href="${esc(urlSegura(t.wiki.url))}" target="_blank" rel="noopener">Wikipedia · ${esc(t.wiki.titulo)} ↗</a></p>`
+    const wk = sem && t.sinCuenta && t.wiki && urlSegura(t.wiki.url) ? `<p class="wiki"><span class="fr">${esc(t.wiki.frase)}</span> <a href="${esc(urlSegura(t.wiki.url))}" target="_blank" rel="noopener">Wikipedia · ${esc(t.wiki.titulo)} ↗</a></p>`
       : sem && t.sinCuenta && t.wikiPend ? '<p class="wiki espera">Wikipedia no contesta ahora. Lo intento otra vez en unos segundos; mientras, mira sus huecos.</p>' : '';
     if (sem) pie = t.sinCuenta ? wk + (!t._recien ? '<span class="se" style="--m:var(--luz)">Tu semilla · aún sin crecer</span>' : '') : `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
     else if (preg) pie = `${e.sabe ? `<p class="sabe"><i>Se sabe</i>${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p class="nosabe"><i>No se sabe</i>${esc(e.nosabe)}</p>` : ''}${e.fecha ? `<span class="se" style="--m:#6FC3E8">Se sabrá · ${esc(fechaCorta(e.fecha))}</span>` : ''}`;
@@ -646,6 +647,9 @@ const VArticula = (() => {
       // móvil: el centro arriba y cada lado debajo, colgando de un hilo
       pos.set(centro.dataset.id, [-cw / 2, 0]);
       let y = ch + 40; const W = Math.min(300, cw - 24), x0 = -cw / 2 + 24;
+      if (!t.capas.length && t.sinCuenta && !nodos.length) { // la semilla: sus huecos con nombre en dos columnas, para que quepan enteros sobre la pila de abajo
+        y = ch + 26; const col = cw / 2; lados.forEach((l, i) => rot.push({ l, x: -cw / 2 + 4 + (i % 2) * col, y: y + Math.floor(i / 2) * 76, al: 'left' }));
+      } else
       lados.forEach(l => { const ns = nodos.filter(n => n.e.lado === l); rot.push({ l, x: x0, y, al: 'left' }); y += 26; ns.forEach(n => { pos.set(n.e.id, [x0, y]); y += n.el.offsetHeight + 10; }); if (!ns.length) y += !t.capas.length && t.sinCuenta ? 44 : 30; y += 26; });
     }
     nodos.filter(n => n.e.capa === 'mio' && n.e.x != null).forEach(n => pos.set(n.e.id, [n.e.x, n.e.y]));
@@ -887,7 +891,7 @@ function fichaLazo(a, b) {
 }
 
 // ---------- hilo (capas), puertas y cabecera ----------
-function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
+function pintaCab() { const t = tema(); pintaInvita(); pintaTu(); document.body.classList.toggle('con-semilla', !!(t && t.sinCuenta && !t.capas.length));
   if (t && t.demo && t.ejemplo) { // primera visita: arriba, grande, qué es esto; el ejemplo es solo eso, un ejemplo
     $('#tit').textContent = 'Trae algo que te interese y míralo crecer.';
     const u = t.ultima && t.ultima.ids && t.ultima.ids.length ? t.ultima : null, ahoraMismo = ahora.has(t.id), sig = u && !ahoraMismo ? siguienteHilo(t) : null;
@@ -989,6 +993,7 @@ function hilosSemilla(t) {
 function pintaPuertas() {
   const t = tema(), z = $('#puertas'); let ez = $('#entraz'); if (!ez) { ez = document.createElement('div'); ez.id = 'entraz'; ez.className = 'entraz'; z.before(ez); }
   ez.innerHTML = ''; if (!t) { z.innerHTML = ''; return; }
+  let hsS = []; // los hilos de la semilla sin cuenta
   if (t.sinCuenta) { // traer sin muro: la semilla ya está; para que crezca, entra (lo escrito no se pierde)
     { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); }
     z.classList.remove('franja'); $('#herr').innerHTML = '';
@@ -997,16 +1002,16 @@ function pintaPuertas() {
       $('#ecrece').onclick = () => { delete t.sinCuenta; delete t._entra; guarda(t); pintaPuertas(); pregunta(t.semilla.texto); };
       return midePie();
     }
-    const ent = t._recien ? null : (t._entra || true);
+    const ent = t._recien ? null : (t._entra || true); hsS = ent ? hilosSemilla(t) : [];
     const pz = ent ? parecido(t) : null;
     z.innerHTML = '';
-    ez.innerHTML = ent === 'luego' ? `<div class="entra luego"><button class="si" id="eentra">Entrar para que crezca</button></div>` : ent ? `<div class="entra"><p><b>Para que crezca, entra.</b> <span class="lg">Buscamos de dónde viene, lo comprobamos y lo vemos crecer aquí mismo. </span>5 preguntas al día, gratis.</p>${pz ? `<p class="separece">Se parece a <button id="epar" data-ej="${esc(pz.id)}">${esc(pz.txt)} →</button>, que ya está compuesto: míralo mientras.</p>` : ''}<button class="si" id="eentra">Entrar<span class="lg"> y que crezca</span></button><button id="ealta">Crear cuenta</button><button class="no" id="eno">Ahora no</button></div>` : '';
+    ez.innerHTML = ent === 'luego' ? `<div class="entra luego"><button class="si" id="eentra">Entrar para que crezca</button></div>` : ent ? `<div class="entra${hsS.length && !pz ? ' conhilos' : ''}"><p><b>Para que crezca, entra.</b> <span class="lg">Buscamos de dónde viene, lo comprobamos y lo vemos crecer aquí mismo. </span><span class="pr">5 preguntas al día, gratis.</span></p>${pz ? `<p class="separece">Se parece a <button id="epar" data-ej="${esc(pz.id)}">${esc(pz.txt)} →</button>, que ya está compuesto: míralo mientras.</p>` : ''}<button class="si" id="eentra">Entrar<span class="lg"> y que crezca</span></button><button id="ealta" class="alta">Crear cuenta</button><button class="no" id="eno">Ahora no</button></div>` : '';
     if (ent) { $('#eentra').onclick = () => { pendiente = t.semilla.texto; abrePanel('Entra y tu semilla empieza a crecer. Lo que has traído se queda aquí.'); }; if ($('#ealta')) $('#ealta').onclick = () => { pendiente = t.semilla.texto; alta = true; abrePanel('Crea tu cuenta y tu semilla empieza a crecer: 5 preguntas al día, gratis.'); }; if ($('#epar')) $('#epar').onclick = () => ejemplo($('#epar').dataset.ej); const no = $('#eno'); if (no) no.onclick = () => { t._entra = 'luego'; pintaPuertas(); aviso('Se queda aquí, esperándote. Mientras, mira un ejemplo: no gastan nada.'); }; }
     if (!ent) return midePie(); // mientras nace la semilla, nada más
   }
   let ult = t.capas[t.capas.length - 1], hechas = new Set(t.capas.map(c => c.q)), ps = ((ult && ult.puertas) || []).filter(p => (!p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)) && !hechas.has(p.q)).map(p => Object.assign({}, p));
   if (ps.length < 3 && !t.demo && E.LADOS[t.escenario] && t.capas.length) { const hs = hilosPara(t, null, null) || []; hs.filter(h => !ps.some(p => p.q === h.q)).slice(0, 3 - ps.length).forEach(h => ps.push(h)); }
-  if (t.sinCuenta) ps = hilosSemilla(t); // la semilla sin cuenta: hilos del motor, sin IA
+  if (t.sinCuenta) ps = hsS; // la semilla sin cuenta: hilos del motor, sin IA
   if (t.grabado && E.LADOS[t.escenario]) ps = puertasEjemplo(t, ps); // lo grabado (ejemplos y lo que ya teníamos comprobado): sus puertas, según quién eres, calculadas al momento
   if (E.LADOS[t.escenario]) ps.splice(3); // tres hilos para seguir, cada uno con su porqué
   if (vista.extraPuertas && !t.demo) ps.unshift(...vista.extraPuertas(t));
@@ -1266,6 +1271,7 @@ async function empieza(q) {
   est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
 }
 $('#fini').onsubmit = ev => { ev.preventDefault(); const q = $('#qini').value; if (!q.trim()) return; $('#qini').value = ''; $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); empieza(q); };
+$('#q').addEventListener('focus', () => { if (innerWidth <= 760) $('#aviso').classList.remove('on'); }); // en el móvil el aviso va sobre el campo: al escribir, se aparta
 $('#pide').onsubmit = ev => { ev.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const t = tema(); if (codigo() || (t && (t.demo || t.sinCuenta))) $('#q').value = ''; if (t && (t.demo || t.sinCuenta)) return empieza(q); pregunta(q); };
 document.addEventListener('click', ev => { const b = ev.target.closest('.ficha [data-q]'); if (b) { cierraFicha(); pregunta(b.dataset.q); } });
 

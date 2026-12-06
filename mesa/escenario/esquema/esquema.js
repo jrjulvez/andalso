@@ -92,6 +92,8 @@
     const n = String(f).match(/^(\d{1,2})-(\d{3,4})$/); if (n && +n[1] <= 12) return MESES[n[1] - 1] + ' ' + n[2];
     return String(f);
   }
+  // el año o, si es un tramo de años («1835-1837»), el tramo: lo que dice un hueco o la columna de años cuando hace falta
+  const anoTramo = i => { const v = intervalo(i.fecha), s = String(i.fecha || '').trim(); if (v && /^-?\d{3,4}\s*[-–]\s*\d{3,4}$/.test(s)) { const a = anoTxt(v[0]), b = anoTxt(v[1] - 1); return a === b ? a : a + '–' + b; } return anoCorto(i); };
   const anoCorto = i => { const t = tiempoDe(i.fecha); if (t == null) return ''; if (t <= -1e4) return anoTxt(t).replace('hace ', '−').replace(' millones de años', ' Ma').replace(' mil años', ' ka'); return anoTxt(t); };
 
   // ---------- normalizar: acepta el esquema propio o un tema de escenario (capas, elementos, rutas, mios, lazos) ----------
@@ -233,7 +235,7 @@
     const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sitios.push(l); });
     // y si al menos un tercio de las ideas tiene sitio: con menos, el mapa sería una lista «Sin lugar» encima del mar
     const conLugar = I.filter(i => i.lugar && isFinite(i.lugar.lat)).length;
-    if (sitios.length >= 3 && conLugar >= 6 && conLugar * 3 > I.length) f.push('mapa'); // y al menos seis ideas con sitio: con menos, una lista «Sin lugar» sobre el mar
+    if (sitios.length >= 3 && conLugar * 3 >= I.length) f.push('mapa');
     f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
     if (roles.has('jugador') || I.some(i => i.px != null) || /campo|futbol/.test(sinAc(E.visualizacion + ' ' + E.forma))) f.push('campo');
@@ -422,7 +424,9 @@
     const anoDe = i => (String(i.fecha || '').match(/-?\d{3,4}/) || [])[0];
     function anoRepetido() { const I = E.ideas.filter(i => !i.centro), n = {}; I.forEach(i => { const a = anoDe(i); if (a) n[a] = (n[a] || 0) + 1; }); const [a, c] = Object.entries(n).sort((x, y) => y[1] - x[1])[0] || []; return c * 2 > I.length ? a : null; }
     function ponMeta(N) { const i = N.i, rep = S.forma !== 'tiempo' && !i.centro && !i.pregunta && anoDe(i) && anoDe(i) === anoRepetido(); const m = rep ? (S.forma === 'ideas' ? (i.sub && i.sub.length < 40 && !i.sub.includes(anoDe(i)) ? i.sub : '') : (i.lugar && i.lugar.n) || '') : S.forma === 'ideas' ? N.metaIdeas : N.meta, sm = N.el.querySelector('small'); if (sm.textContent !== m) sm.textContent = m || ''; sm.style.display = m ? '' : 'none'; }
-    function mide(N) { N.w = N.et.offsetWidth || 120; N.h = N.et.offsetHeight || 34; const bq = N.el.querySelector('.bloque'); if (bq) { N.bw = bq.offsetWidth || 520; N.bh = bq.offsetHeight || 220; } }
+    function mide(N) {
+      let w0 = 0, h0 = 0; if (N.el.classList.contains('hueco')) { N.el.classList.remove('hueco'); w0 = N.et.offsetWidth; h0 = N.et.offsetHeight; N.el.classList.add('hueco'); }
+      N.w = Math.max(w0, N.et.offsetWidth || 120); N.h = Math.max(h0, N.et.offsetHeight || 34); const bq = N.el.querySelector('.bloque'); if (bq) { N.bw = bq.offsetWidth || 520; N.bh = bq.offsetHeight || 220; } }
     // en el mapa de ideas la ficha del centro crece y mengua con el zoom (como el anillo que la rodea)
     const escBloque = k => lim(k != null ? k : S.kPrueba != null ? S.kPrueba : S.cam.k, .74, 1.1);
     E.ideas.forEach(creaNodo);
@@ -675,7 +679,11 @@
     // 2. TIEMPO: lo que tiene fecha sobre un eje (comprimido donde no pasa nada); épocas como salas de un museo
     L.tiempo = () => {
       const movil = esMovil(), pos = {}, rot = [], svg = [], lazos = [];
-      const con = visibles().filter(i => tiempoDe(i.fecha) != null && !(i.centro && i.sintetico)).map((i, k) => ({ i, t: tiempoDe(i.fecha), k })).sort((a, b) => a.t - b.t || a.k - b.k);
+      // lo que solapa con el centro va del lado que dice su papel: «lo que provocó» que empezó antes (1835-1837 frente a 1836), justo después del centro,
+      // y lo que lo explica, justo antes; su año dice entonces el tramo entero
+      const cI = E.centro && !E.centro.sintetico ? intervalo(E.centro.fecha) : null;
+      const tDe = i => { const t = tiempoDe(i.fecha), v = intervalo(i.fecha), r_ = rol(i); if (!cI || !v || i.centro) return [t, false]; if ((r_ === 'despues' || r_ === 'luego') && v[0] < cI[0] && v[1] > cI[0]) return [cI[0] + 1e-4, true]; if (r_ === 'antes' && v[0] >= cI[0] && v[0] < cI[1]) return [cI[0] - 1e-4, false]; return [t, false]; };
+      const con = visibles().filter(i => tiempoDe(i.fecha) != null && !(i.centro && i.sintetico)).map((i, k) => { const [t, tramo] = tDe(i), N = S.nodos.get(i.id); if (N) N.el.querySelector('.ano').textContent = tramo ? anoTramo(i) : anoCorto(i); return { i, t, k, ano: tramo ? anoTramo(i) : anoCorto(i) }; }).sort((a, b) => a.t - b.t || a.k - b.k);
       const sin = visibles().filter(i => tiempoDe(i.fecha) == null && !i.centro), cSin = E.centro && !E.centro.sintetico && tiempoDe(E.centro.fecha) == null;
       const hueco = d => (d <= 0 ? 0 : 28 + 42 * Math.log10(1 + 12 * d));
       const ep = (E.epocas || []).map(e => ({ n: e.n || e.nombre, t0: tiempoDe(e.desde), t1: tiempoDe(e.hasta), txt: e.txt || '' })).filter(e => e.n && e.t0 != null && e.t1 != null);
@@ -745,7 +753,7 @@
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
       // en el móvil, los años van a la izquierda del eje: el encuadre los cuenta (no se pegan al borde)
-      const anoW = movil ? Math.max(0, ...con.filter(o => !o.i.centro && pos[o.i.id] && !pos[o.i.id].balda).map(o => anoCorto(o.i).length)) * 7.4 + 22 : 0;
+      const anoW = movil ? Math.max(0, ...con.filter(o => !o.i.centro && pos[o.i.id] && !pos[o.i.id].balda).map(o => o.ano.length)) * 7.4 + 22 : 0;
       return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0, arriba: movil, caja: movil && anoW > 22 ? [-anoW, 0, 0, 1] : null };
     };
 
@@ -796,17 +804,19 @@
       if (cI) vis.forEach(i => { if (i.centro || capa[i.id] == null || !ivDe[i.id]) return; if (capa[i.id] < 0 && antesDe(cI, ivDe[i.id])) capa[i.id] = 1; else if (capa[i.id] > 0 && antesDe(ivDe[i.id], cI)) capa[i.id] = -1; });
       [-1, 1].forEach(s => {
         const lado = vis.filter(i => !i.centro && capa[i.id] != null && Math.sign(capa[i.id]) === s && rol(i) !== 'postura' && rol(i) !== 'abierto'), fe = lado.filter(i => ivDe[i.id]);
-        const pares = []; fe.forEach(a => fe.forEach(b => { if (a !== b && antesDe(ivDe[a.id], ivDe[b.id])) pares.push([a.id, b.id]); })); // a acaba antes de que empiece b
+        // a va antes que b si acaba antes de que empiece b, o si empezó un año anterior (Weyler, 1896-1898, antes que el Maine, 1898); los tramos de más de 30 años solo por lo primero
+        const previo = (A, B) => antesDe(A, B) || (A[1] - A[0] <= 30 && B[1] - B[0] <= 30 && Math.floor(A[0]) < Math.floor(B[0]));
+        const pares = []; fe.forEach(a => fe.forEach(b => { if (a !== b && previo(ivDe[a.id], ivDe[b.id])) pares.push([a.id, b.id]); }));
         const D = {}; lado.forEach(i => { D[i.id] = Math.abs(capa[i.id]); });
         if (pares.some(([a, b]) => capa[a] > capa[b])) {
         const enLado = new Set(lado.map(i => i.id)); lado.forEach(i => { D[i.id] = s > 0 ? Math.max(1, base[rol(i)] || 1) : 1; });
-        const ar = aristas.filter(e => enLado.has(e.a) && enLado.has(e.b) && !antesDe(ivDe[e.b], ivDe[e.a])); // las causales que no van contra las fechas
+        const ar = aristas.filter(e => enLado.has(e.a) && enLado.has(e.b) && !(ivDe[e.a] && ivDe[e.b] && previo(ivDe[e.b], ivDe[e.a]))); // las causales que no van contra las fechas
         const sube = (id, v) => { v = Math.min(v, 12); if (D[id] < v) { D[id] = v; return true; } return false; };
         for (let it = 0; it < lado.length * 2 + 4; it++) { let mueve = false; ar.forEach(e => { mueve = (s < 0 ? sube(e.a, D[e.b] + 1) : sube(e.b, D[e.a] + 1)) || mueve; }); pares.forEach(([a, b]) => { mueve = (s < 0 ? sube(a, D[b]) : sube(b, D[a])) || mueve; }); if (!mueve) break; }
         for (let it = 0; it < 80; it++) { let mueve = false; pares.forEach(([a, b]) => { mueve = (s < 0 ? sube(a, D[b]) : sube(b, D[a])) || mueve; }); if (!mueve) break; } // al final, solo las fechas
         }
         // si no caben de ancho, se juntan columnas vecinas (sin romper el orden): en el escritorio se prueba con menos hasta que caben
-        const vs = [...new Set(Object.values(D))].sort((a, b) => a - b), K = (tope && tope[s]) || (movil ? 5 : 4);
+        const vs = [...new Set(Object.values(D))].sort((a, b) => a - b), K = Math.min((tope && tope[s]) || (movil ? 5 : 4), s < 0 ? 4 : 5); // antes, como mucho cuatro: cada una con su nombre
         if (vs.length > K) lado.forEach(i => { capa[i.id] = s * Math.ceil((vs.indexOf(D[i.id]) + 1) * K / vs.length); });
         else lado.forEach(i => { capa[i.id] = s * (vs.indexOf(D[i.id]) + 1); });
       });
@@ -817,7 +827,7 @@
       // lo que sigue abierto (sin idea de la que colgar), al final: el centro lo deja abierto
       const maxC = Math.max(0, ...vis.filter(i => capa[i.id] != null).map(i => capa[i.id]));
       const abiertos = vis.filter(i => !cuelga[i.id] && !i.centro && capa[i.id] == null && rol(i) === 'abierto' && !tieneCausal(i.id));
-      abiertos.forEach(i => { capa[i.id] = maxC + 1; implicitas.push({ a: c.id, b: i.id, abierto: true }); });
+      abiertos.forEach(i => { capa[i.id] = tope && tope.ab && maxC > 0 ? maxC : maxC + 1; implicitas.push({ a: c.id, b: i.id, abierto: true }); });
       const cadena = vis.filter(i => capa[i.id] != null), margen = vis.filter(i => capa[i.id] == null && !cuelga[i.id]);
       let niveles = [...new Set(cadena.map(i => capa[i.id]))].sort((a, b) => a - b), cols = niveles.map(v => cadena.filter(i => capa[i.id] === v));
       // una columna con demasiadas ideas se parte por papel
@@ -841,20 +851,23 @@
       const vecinos = aristas.concat(implicitas);
       const yi = {}; cols.forEach(cs => { cs.sort((a, b) => (tiempoDe(a.fecha) ?? 1e12) - (tiempoDe(b.fecha) ?? 1e12)); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
       for (let pase = 0; pase < 4; pase++) cols.forEach(cs => { cs.forEach(i => { const v = vecinos.filter(r => (r.a === i.id || r.b === i.id) && r.a !== c.id && r.b !== c.id).map(r => yi[r.a === i.id ? r.b : r.a]).filter(x => x != null); i._b = v.length ? v.reduce((a, b) => a + b, 0) / v.length : yi[i.id]; }); cs.sort((a, b) => a._b - b._b); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
-      // y lo que tiene fecha, de arriba abajo en orden (los huecos que deja el baricentro se rellenan por fecha; lo que no tiene fecha se queda donde cae)
-      cols.forEach(cs => { const k = cs.map((i, n) => (ivDe[i.id] ? n : -1)).filter(n => n >= 0), cl = i => { const [x, y] = ivDe[i.id]; return y - x > 30 ? (x + y) / 2 : x; }, fe = k.map(n => cs[n]).sort((a, b) => cl(a) - cl(b) || ivDe[a.id][1] - ivDe[b.id][1]); k.forEach((n, j) => { cs[n] = fe[j]; }); });
+      // y lo que tiene fecha, de arriba abajo en orden (los huecos que deja el baricentro se rellenan por fecha; lo que no tiene fecha se queda donde cae);
+      // un tramo de años cuenta por su mitad («Siete ponentes», 1977-1978, no va antes que Atocha, enero de 1977)
+      cols.forEach(cs => { const k = cs.map((i, n) => (ivDe[i.id] ? n : -1)).filter(n => n >= 0), cl = i => { const [x, y] = ivDe[i.id]; return y - x > 1.01 ? (x + y) / 2 : x; }, fe = k.map(n => cs[n]).sort((a, b) => cl(a) - cl(b) || ivDe[a.id][1] - ivDe[b.id][1]); k.forEach((n, j) => { cs[n] = fe[j]; }); });
+      cols.forEach(cs => { const ab = cs.filter(i => rol(i) === 'abierto'); if (ab.length && ab.length < cs.length) { const resto = cs.filter(i => rol(i) !== 'abierto'); cs.length = 0; cs.push(...resto, ...ab); } }); // lo abierto, al pie de su columna
       const pregunta = /\?\s*$/.test(c.titulo);
       // cabeceras por nivel, nunca repetidas (se eligen del centro hacia fuera): el nombre dice a qué distancia del hecho está la columna
       // las de antes dicen el orden sin dudas (causa directa, causa de la causa… y el origen, lo más lejano) y llevan los años que cubren
       const DESP_N = ['Lo que provocó', 'Lo que vino después', 'Y más tarde', 'A la larga', 'Lo último'];
-      const antesN = (k, G) => (G === 1 ? 'De dónde viene' : k === 0 ? 'Causa directa' : k === 1 ? 'Causa de la causa' : k === G - 1 ? 'El origen' : 'Antes de eso');
+      // de lo más cercano a lo más lejano: causa directa, causa de la causa, antes de eso, mucho antes… y la última, el origen
+      const antesN = (k, G) => (G === 1 ? 'De dónde viene' : k === G - 1 && k >= 2 ? 'El origen' : ['Causa directa', 'Causa de la causa', 'Antes de eso', 'Mucho antes'][k] || 'Antes (' + (k + 1) + ')');
       const todas = (cs, r_) => cs.every(i => rol(i) === r_), hayPost = cols.some(cs => todas(cs, 'postura'));
       const cabezas = cols.map(() => ''), usadas = new Set(), especial = {};
       cols.forEach((cs, n) => { const d = n - n0; especial[n] = !d ? (pregunta ? 'La pregunta' : 'El hecho') : todas(cs, 'postura') ? 'Las explicaciones' : d > 0 && todas(cs, 'abierto') ? 'Lo que sigue abierto' : d === -1 && pregunta && hayPost && todas(cs, 'antes') ? 'Lo que pasó' : ''; });
       const genericas = s => cols.map((_, n) => n).filter(n => Math.sign(n - n0) === s && !especial[n]), gA = genericas(-1).reverse(), gD = genericas(1);
       cols.map((_, n) => n).sort((x, y) => Math.abs(x - n0) - Math.abs(y - n0) || x - y).forEach(n => {
         const d = n - n0, k = d < 0 ? gA.indexOf(n) : gD.indexOf(n);
-        const cand = especial[n] ? [especial[n]] : d < 0 ? [antesN(k, gA.length), 'Antes de eso', 'Lo más lejano'] : (todas(cols[n], 'luego') ? ['Lo que vino después'] : []).concat(DESP_N.slice(Math.min(k, DESP_N.length - 1)), DESP_N);
+        const cand = especial[n] ? [especial[n]] : d < 0 ? [antesN(k, gA.length)] : (todas(cols[n], 'luego') ? ['Lo que vino después'] : []).concat(DESP_N.slice(Math.min(k, DESP_N.length - 1)), DESP_N);
         cabezas[n] = cand.find(h => h && !usadas.has(h)) || (d < 0 ? 'Antes' : 'Después') + ' (' + Math.abs(d) + ')';
         usadas.add(cabezas[n]);
       });
@@ -878,7 +891,9 @@
         const anchos = cols.map((cs, n) => Math.max(13 + wMax(cs), cajaRot({ x: 0, y: 0, dx: -8, html: cabezaHtml(n), cl: 'cabeza izq' }, 1)[2] + 4)), suma = anchos.reduce((t, w) => t + w, 0);
         if (suma + 56 * (cols.length - 1) > aw) { // no cabe: una columna menos en el lado que más tiene (las fechas siguen en orden)
           const nA = new Set(cadena.filter(i => capa[i.id] < 0 && rol(i) !== 'postura').map(i => capa[i.id])).size, nD = new Set(cadena.filter(i => capa[i.id] > 0 && rol(i) !== 'abierto').map(i => capa[i.id])).size;
-          const t = { '-1': (tope && tope[-1]) || nA, 1: (tope && tope[1]) || nD };
+          const t = { '-1': (tope && tope[-1]) || nA, 1: (tope && tope[1]) || nD, ab: !!(tope && tope.ab) };
+          // primero, lo que sigue abierto deja de tener columna propia (va al pie de la última); luego, una columna menos donde haya más
+          if (!t.ab && abiertos.length && maxC > 0) { t.ab = true; return L.causa(t); }
           if (nA > 1 && nA >= nD) { t[-1] = nA - 1; return L.causa(t); } if (nD > 1) { t[1] = nD - 1; return L.causa(t); }
         }
         const gapX = cols.length > 1 ? lim((aw - suma) / (cols.length - 1), 56, 120) : 0, X = [0];
@@ -1135,6 +1150,7 @@
       if (!L[forma]) forma = 'ideas';
       const cambia = forma !== S.forma; S.forma = forma; cont.dataset.forma = forma;
       S.nodos.forEach(N => { N.el.classList.remove('izq', 'arr', 'aba', 'der', 'sin', 'medio', 'breve1'); N.el.classList.add('der'); N.el.style.setProperty('--desp', '0px'); N.dox = N.doy = 0; if (forma !== 'ideas') N.el.classList.remove('breve', 'breve2'); ponMeta(N); });
+      if (S.prueba) marcaHuecos();
       S.nodos.forEach(mide);
       const R = L[forma](); S.L = R;
       // lo que tú has movido manda
@@ -1315,10 +1331,21 @@
       const q = ficha.querySelector('[data-quita]'); if (q) q.onclick = () => quitaMia(id);
       resalta();
       if (o && o.vuela) vuelaA(id);
+      else if (!esMovil() && !S.prueba) apartaDeFicha(N);
       if (op.onIdea) try { op.onIdea(i); } catch (e) { }
       emite('tocar', i);
     }
     function cierra() { if (S.recoloca) { S.recoloca = false; if (ficha.classList.contains('on')) setTimeout(() => { if (!S.muerto) aplica(S.forma, { sinCamara: true }); }, 0); } ficha.classList.remove('on'); if (cont.classList.contains('con-ficha')) { cont.classList.remove('con-ficha'); emite('ficha', false); } S.foco = null; S.uniendo = null; resalta(); }
+    // en el escritorio, si la ficha tapa el centro (la pregunta del 98 en causa y efecto), el esquema se corre a la izquierda lo justo,
+    // sin sacar de la pantalla la idea que has tocado
+    function apartaDeFicha(N) {
+      const C = S.nodos.get(E.centro.id); if (!C || !C.vis) return;
+      const { W } = tam(), m = margenes(), [cx] = pantN(C), [nx] = pantN(N), fl = W - (ficha.offsetWidth || 370) - 30;
+      const der = C.lado === 'izq' ? cx + 14 : cx + C.w + 24;
+      if (der <= fl || cx > W + 40 || cx < 0) return;
+      const d = Math.min(der - fl, nx - m.l - 12 - (N.lado === 'izq' ? N.w : 0));
+      if (d > 24) viaja({ k: S.cam.k, x: S.cam.x - d, y: S.cam.y }, quieto() ? 0 : 450, despeja);
+    }
     function vuelaA(id) {
       const N = S.nodos.get(id); if (!N || !N.vis) return;
       const { W, H } = tam(), m = margenes(), k = Math.max(S.cam.k, .9), movil = esMovil();
@@ -1380,7 +1407,7 @@
     function pintaFormas() {
       const nav = $('.esq-formas'); if (op.barra === false) { nav.style.display = 'none'; return; }
       const fs = formasDe(E), suya = formaDe(E);
-      nav.innerHTML = `<span class="k">Ver como</span><div class="fs">` + fs.map(f => `<button data-f="${f}" class="${f === S.forma && !S.prueba ? 'on' : ''}" title="${f === suya ? 'La forma que le va a este tema' : ''}">${esc(f === 'tiempo' && (E.epocas || []).length ? 'Épocas' : f === 'constelacion' && (E.ejes || E.ideas.some(i => rol(i) === 'postura')) ? 'Posturas' : FORMAS[f])}</button>`).join('') + `</div><span class="sep"></span><button class="prueba ${S.prueba ? 'on' : ''}" data-prueba>Ponte a prueba</button>`;
+      nav.innerHTML = `<span class="k">Ver como</span><div class="fs">` + fs.map(f => `<button data-f="${f}" class="${f === S.forma && !S.prueba ? 'on' : ''}" title="${f === suya ? 'La forma que le va a este tema' : ''}">${esc(f === 'tiempo' && (E.epocas || []).length ? 'Épocas' : f === 'constelacion' && (E.ejes || E.ideas.some(i => i.eje)) ? 'Posturas' : FORMAS[f])}</button>`).join('') + `</div><span class="sep"></span><button class="prueba ${S.prueba ? 'on' : ''}" data-prueba>Ponte a prueba</button>`;
       nav.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (S.prueba) salPrueba(); forma(b.dataset.f); });
       nav.querySelector('[data-prueba]').onclick = () => (S.prueba ? salPrueba() : prueba());
       const act = nav.querySelector('.fs .on'), fsEl = nav.querySelector('.fs'); if (act && fsEl.scrollWidth > fsEl.clientWidth) fsEl.scrollLeft = Math.max(0, act.offsetLeft - fsEl.clientWidth / 2 + act.offsetWidth / 2);
@@ -1450,12 +1477,12 @@
       if (pedidas.length) huecos = pool.slice(0, Math.min(n, pool.length)).map(i => i.id);
       else {
         const orden = pool.slice().sort((a, b) => pesa(b) - pesa(a)), vistas = new Map(); huecos = [];
-        orden.forEach(i => { if (huecos.length >= n) return; const k = pistaDe(i), ya = vistas.get(k) || []; if (!ya.length || (S.forma === 'tiempo' && ya.length < 2 && anoCorto(i) && !ya.some(j => anoCorto(j) === anoCorto(i)))) { ya.push(i); vistas.set(k, ya); huecos.push(i.id); } });
+        orden.forEach(i => { if (huecos.length >= n) return; const k = pistaDe(i), ya = vistas.get(k) || []; if (!ya.length || (S.forma === 'tiempo' && ya.length < 2 && anoTramo(i) && !ya.some(j => anoTramo(j) === anoTramo(i)))) { ya.push(i); vistas.set(k, ya); huecos.push(i.id); } });
         // con muy pocos rótulos a la vista: se repite un rótulo si el año distingue los huecos, luego como mucho dos iguales (valen las dos),
         // luego otro rótulo aunque haya que desplazarse
         const falta = () => huecos.length < Math.min(3, n), cuenta = k => huecos.filter(id => pistaDe(porId(id)) === k).length;
-        const llave = i => pistaDe(i) + '|' + (anoCorto(i) || ''), iguales = i => huecos.filter(id => llave(porId(id)) === llave(i)).length;
-        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && anoCorto(i) && !iguales(i)) huecos.push(i.id); }); // el año las distingue
+        const llave = i => pistaDe(i) + '|' + (anoTramo(i) || ''), iguales = i => huecos.filter(id => llave(porId(id)) === llave(i)).length;
+        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && anoTramo(i) && !iguales(i)) huecos.push(i.id); }); // el año las distingue
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && iguales(i) < 2) huecos.push(i.id); }); // como mucho dos iguales (intercambiables)
         if (falta()) cand.slice().sort((a, b) => pesa(b) - pesa(a)).forEach(i => { if (falta() && !huecos.includes(i.id) && !cuenta(pistaDe(i))) huecos.push(i.id); });
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id)) huecos.push(i.id); });
@@ -1464,10 +1491,11 @@
       // si aún quedan dos huecos con el mismo rótulo, el año los distingue (y el hueco lo dice);
       // si ni eso, son intercambiables (comprueba acepta cualquiera de las dos)
       const sufijo = {}, grupos_ = {}; huecos.forEach(id => { const k = pistaDe(porId(id)); (grupos_[k] = grupos_[k] || []).push(id); });
-      Object.values(grupos_).forEach(xs => { if (xs.length < 2) return; const as = xs.map(id => anoCorto(porId(id))); xs.forEach((id, j) => { if (as[j] && as.filter(a => a === as[j]).length === 1) sufijo[id] = ' · ' + as[j]; }); });
+      Object.values(grupos_).forEach(xs => { if (xs.length < 2) return; const as = xs.map(id => anoTramo(porId(id))); xs.forEach((id, j) => { if (as[j] && as.filter(a => a === as[j]).length === 1) sufijo[id] = as[j]; }); });
       S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos), pista: true, repaso: !!pedidas.length, sufijo };
       aviso.classList.remove('on'); cont.classList.add('prueba'); marcaHuecos(); pintaBanco(); pintaFormas();
-      if (pedidas.length) { viaja(camaraA(huecos, Object.assign({}, S.cam)), quieto() ? 0 : 600, despeja); } else encuadra();
+      // se recoloca con lo que miden los huecos (un hueco con año ocupa dos líneas) y la cámara los enseña
+      aplica(S.forma, { enfoca: huecos });
     }
     function marcaHuecos() { S.nodos.forEach(N => { const h = !!S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id); N.el.classList.toggle('hueco', h); N.el.classList.toggle('listo', h && !!S.prueba.sel); N.el.querySelector('b').dataset.sufijo = (h && S.prueba.sufijo && S.prueba.sufijo[N.id]) || ''; }); }
     function salPrueba() { S.prueba = null; S.nodos.forEach(N => N.el.classList.remove('pieza')); resalta(); cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); if (S.recoloca) { S.recoloca = false; aplica(S.forma); } else encuadra(); emite('prueba', false); }
