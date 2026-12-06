@@ -1439,7 +1439,7 @@ function perfilDe(t) {
   const p = perfil(), otros = est.temas.filter(x => x.id !== t.id && !x.demo && x.titulo).slice(0, 8).map(x => x.titulo), antes = t.capas.map(c => c.q).filter(Boolean).slice(-6);
   return { donde: p.donde, estudia: p.estudia, otros, antes };
 }
-function aviso(html, largo, donde) { const a = $('#aviso'); a.innerHTML = html; a.classList.toggle('abajo', donde === 'abajo'); a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
+function aviso(html, largo, donde) { const a = $('#aviso'); a.innerHTML = html; a.classList.toggle('bajo', donde === 'abajo'); a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
 
 // ---------- arranque ----------
 const qs = new URLSearchParams(location.search);

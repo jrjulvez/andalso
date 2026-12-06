@@ -2,6 +2,7 @@
 // Uso: node herramientas/articular/articular.test.mjs
 import { createRequire } from 'module';
 import { CASOS, respuesta } from './simuladas.mjs';
+import fs from 'fs';
 const require = createRequire(import.meta.url);
 const A = require('../../motor/articular.js');
 let fallos = 0;
@@ -167,7 +168,7 @@ ok(iz('blogcifra').debil && iz('blogcifra').estado === 'sin confirmar' && iz('bl
 ok(iz('varias').fuente === 'https://www.cervantesvirtual.com/z' && !iz('varias').debil && !iz('citamala').fuente && !iz('citamala').cita, 'normaliza: la mejor fuente manda; la de una cita sin autor no cuenta');
 ok(fz.verificacion.clases.enciclopedia === 2 && fz.verificacion.clases.otros === 2 && fz.verificacion.clases.debiles === 2 && fz.verificacion.clases.sin === 1 && fz.verificacion.avisos.some(a => /solo un blog/.test(a)), 'normaliza: recuento de clases en la verificación y aviso de cifras con solo un blog');
 ok(leeCaso('sentencia').ideas.filter(i => i.fuente).every(i => i.clase_fuente === 'oficial' || i.clase_fuente === 'enciclopedia' || i.clase_fuente === 'prensa') && leeCaso('noticia').ideas.find(i => i.id === 'raisin').debil, 'simuladas: la sentencia, sin débiles; en la noticia, la previsión de Raisin queda débil');
-ok(/FUENTES \(quien lo usa estudia/.test(p) && /es\.wikipedia\.org/.test(p) && /"fuentes":\["url","url"\]/.test(p) && p.length < 11000, `prompt: pide fuentes de referencia y «fuentes» si hay varias (${p.length} caracteres)`);
+ok(/FUENTES \(quien lo usa estudia/.test(p) && /es\.wikipedia\.org/.test(p) && /"fuentes":\["url","url"\]/.test(p) && /"fuentes":\["url","url"\]/.test(p), `prompt: pide fuentes de referencia y «fuentes» si hay varias`);
 const cfi = A.cuerpo('¿Qué dijo el Constitucional sobre la amnistía?', { fiables: true, hoy: HOY });
 ok(!c1.tools[0].allowed_domains && cfi.tools[0].allowed_domains.length === 150 && cfi.tools[0].allowed_domains.slice(0, 3).join() === 'boe.es,wikipedia.org,elpais.com' && cfi.tools[0].allowed_domains.includes('tribunalconstitucional.es'), 'cuerpo: búsqueda en dominios fiables solo si se pide (o.fiables), 150 como mucho, por turnos y en el orden del tipo');
 const dos = A.normaliza({ tipo: 'noticia', centro: { n: 'x' }, ideas: [{ id: 'a', papel: 'explica', n: 'El 3,314 % de noviembre', d: 'La media.', fuente: 'https://www.bde.es/a', fuentes: ['https://www.expansion.com/b'] }] }, { hoy: HOY });
@@ -195,6 +196,57 @@ const wr = await wf('toma de Granada'); await wf('toma de Granada');
 ok(wr[0].url === 'https://es.wikipedia.org/wiki/Guerra_de_Granada' && wr[0].texto === 'Texto del artículo' && /origin=\*/.test(pedidas[0][0]) && pedidas[0][1].headers['User-Agent'] === 'prueba' && pedidas.length === 3, 'wikipedia: busca, trae el texto del artículo y no repite los artículos ya leídos');
 const capaF = A.aCapa(fz);
 ok(capaF.elementos.find(e => e.id === 'varias').clase_fuente === 'enciclopedia' && capaF.elementos.find(e => e.id === 'varias').fuentes.length === 2, 'aCapa: la clase de la fuente y todas las fuentes pasan a la capa');
+
+
+// ---------- 06-12: el centro según el tipo, los ejes de las posturas y el tamaño del prompt ----------
+const RAIZ = new URL('../../', import.meta.url).pathname;
+const grabado = f => fs.readFileSync(RAIZ + 'docs/bucle/escenario/' + f, 'utf8');
+// el tamaño: la app solo añade los hilos (unos 2 500 caracteres) si el prompt y el anexo caben en 15 500
+ok(p.length < 9000, `prompt: menos de 9 000 caracteres (${p.length})`);
+const pMax = A.prompt({ texto: 'x'.repeat(1500), url: 'https://www.elpais.com/x', leido: { sitio: 'El País', titulo: 't'.repeat(200), desc: 'd'.repeat(300), texto: 'c'.repeat(2500) } }, { perfil, hoy: HOY });
+ok(p2.length + 2500 < 15500 && pMax.length + 2500 < 15500, `prompt: con un esquema previo (${p2.length}) o un enlace largo (${pMax.length}), caben los hilos`);
+ok(/EL CENTRO según lo que es/.test(p) && /nunca "comprobado"/.test(p) && /"ejes":\{"x":\["polo -","polo \+"\]/.test(p) && /"eje":\[x,y\]/.test(p), 'prompt: el centro según lo que es y los ejes de la constelación');
+// el centro: lo garantiza el código
+const cogito = A.lee(grabado('filosofica-1-esquema.txt'), { hoy: HOY, entrada: 'Pienso, luego existo' });
+ok(cogito.centro.forma === 'posturas' && cogito.centro.estado === 'discutido' && cogito.centro.sabe && cogito.verificacion.avisos.some(a => /sin el sello «comprobado»/.test(a)), 'grabado: el cogito (la IA dijo «comprobado») queda como posturas, «se discute»');
+const cielo = A.lee(grabado('imprevisto-1-esquema.txt'), { hoy: HOY, entrada: '¿Por qué el cielo es azul?' });
+ok(cielo.centro.forma === 'sabe' && cielo.centro.estado === '' && /dispers|Rayleigh/i.test(cielo.centro.sabe) && cielo.centro.nosabe, 'grabado: el cielo azul, sin sello: su centro es el mecanismo (lo que se sabe y lo que no)');
+const hechosG = ['hecho-1', 'hecho-3', 'noticia-1', 'sentencia-1'].map(f => A.lee(grabado(f + '-esquema.txt'), { hoy: HOY }));
+ok(hechosG.every(es => es.centro.forma === 'hecho' && ['comprobado', 'no es así', 'discutido', 'a medias', 'sin confirmar'].includes(es.centro.estado) && (es.centro.estado !== 'comprobado' || es.centro.fuente)), `grabado: hecho, noticia y sentencia llevan su sello con su fuente (${hechosG.map(es => es.centro.estado).join(', ')})`);
+const PREG = new Set(['filosofica', 'ia', 'geopolitica']);
+const filas = ['haiku', 'haiku-1', 'haiku-v2', 'sonnet'].flatMap(v => JSON.parse(fs.readFileSync(RAIZ + `docs/banco/articular-2026-12-06-${v}.json`, 'utf8')).filas).filter(f => f.texto);
+const banco = filas.map(f => ({ f, es: A.lee(f.texto, { hoy: HOY, entrada: f.entrada }) }));
+const malos = banco.filter(({ f, es }) => (PREG.has(es.tipo) || /^¿/.test(f.entrada)) && !['noticia', 'hecho', 'sentencia'].includes(es.tipo) && ['comprobado', 'no es así'].includes(es.centro.estado));
+ok(banco.length >= 15 && !malos.length, `grabado: ninguna de las ${banco.filter(({ es }) => es.centro.forma !== 'hecho').length} preguntas del banco (${banco.length} respuestas) sale «es así» (${malos.map(m => m.f.entrada).join('; ') || 'ninguna'})`);
+ok(banco.filter(({ es }) => ['noticia', 'hecho', 'sentencia'].includes(es.tipo)).every(({ es }) => es.centro.forma === 'hecho' && es.centro.estado), 'grabado: los hechos del banco conservan su sello');
+const meninas = banco.find(({ f }) => f.entrada === 'Las Meninas');
+ok(!meninas || (meninas.es.centro.forma === 'sabe' && meninas.es.centro.estado === ''), 'grabado: un cuadro (tema suelto, «otro») es lo que se sabe y lo que no, sin sello');
+const bulo = A.normaliza({ tipo: 'otro', centro: { n: 'Los vikingos no llevaban cuernos', sabe: 'Ningún casco hallado los tiene.', estado: 'no es así', fuente: 'https://es.wikipedia.org/wiki/Vikingo' }, ideas: [] }, { hoy: HOY, entrada: 'Los vikingos llevaban cascos con cuernos' });
+const sinF = A.normaliza({ tipo: 'hecho', centro: { n: 'Granada se rinde en 1492', estado: 'comprobado' }, ideas: [] }, { hoy: HOY });
+ok(bulo.centro.forma === 'hecho' && bulo.centro.estado === 'no es así' && sinF.centro.estado === 'sin confirmar', 'centro: un bulo comprobado es un hecho («no es así»); un hecho «comprobado» sin fuente queda «sin confirmar»');
+const ia0 = A.normaliza({ tipo: 'ia', centro: { n: '¿Nos quitará el trabajo la IA?', estado: 'comprobado' }, ideas: [{ id: 'm', papel: 'medido', n: 'Lo medido', d: 'Un estudio mide la exposición.', fuente: 'https://www.oecd.org/x' }], reflexiona: { nosabe: [{ q: 'Cuánto empleo nuevo crea' }] } }, { hoy: HOY });
+ok(ia0.centro.estado === 'discutido' && ia0.centro.sabe === 'Un estudio mide la exposición.' && ia0.centro.nosabe === 'Cuánto empleo nuevo crea', 'centro: una pregunta sin «sabe» ni «nosabe» los toma de sus ideas y de lo que no se sabe');
+// los ejes de las posturas (16g-ESQUEMA.md, API v2)
+const crudo = A.jsonTolerante(grabado('filosofica-1-esquema.txt'));
+const EJ = { x: ['La razón basta sola', 'Hace falta algo más que la razón'], y: ['El yo es una cosa', 'El yo es solo actividad'] };
+const conEjes = (ejes, sitios, mas) => A.normaliza(Object.assign({}, crudo, { ejes, ideas: crudo.ideas.map(i => sitios[i.id] ? Object.assign({}, i, { eje: sitios[i.id] }) : i) }, mas || {}), { hoy: HOY, entrada: 'Pienso, luego existo' });
+const SITIOS = { cogito: [-0.7, 0.4], gassendi: [0.6, -0.5], silogismo: [0.5, 0.6], dios: ['0.8', '-0.2'] };
+const e1 = conEjes(EJ, SITIOS), cp = A.aCapa(e1, 'Pienso, luego existo');
+ok(e1.ejes && e1.ejes.x[1] === 'Hace falta algo más que la razón' && idea(e1, 'cogito').eje.join() === '-0.7,0.4' && idea(e1, 'dios').eje.join() === '0.8,-0.2' && !idea(e1, 'duda').eje, 'ejes: válidos, se quedan (y un número en texto se lee)');
+ok(cp.ejes === e1.ejes && cp.elementos.find(x => x.id === 'gassendi').eje.join() === '0.6,-0.5' && cp.elementos[0].forma === 'posturas', 'ejes: la capa los lleva (ejes y eje) y el centro dice su forma');
+const quitados = (es, re) => !es.ejes && !es.ideas.some(i => i.eje) && es.verificacion.avisos.some(a => re.test(a));
+ok(quitados(conEjes({ x: EJ.x }, SITIOS), /dos polos/), 'ejes: sin el eje y, fuera todos (los calcula el visor)');
+ok(quitados(conEjes({ x: EJ.x, y: ['Lo mismo', 'lo mismo'] }, SITIOS), /dos polos/) && quitados(conEjes({ x: EJ.x, y: EJ.x }, SITIOS), /iguales/), 'ejes: polos repetidos o dos ejes iguales, fuera');
+ok(quitados(conEjes(EJ, { cogito: [40, 80], gassendi: [-60, 20], silogismo: [0.2, 0.3] }), /menos de dos/), 'ejes: posiciones fuera de -1…1 (en otra escala), fuera');
+ok(quitados(conEjes(EJ, { cogito: [0.1, 0.1], gassendi: [0.2, 0.15], silogismo: [0.15, 0.2] }), /mismo sitio/), 'ejes: todas las posturas amontonadas, fuera');
+ok(quitados(conEjes(EJ, { cogito: [0.5, 0.5], gassendi: [0.55, 0.45], silogismo: [-0.8, -0.6] }), /se contradicen/), 'ejes: dos posturas que se contradicen en el mismo sitio, fuera');
+ok(quitados(conEjes(undefined, SITIOS), /dos polos/), 'ejes: posiciones sin ejes, fuera');
+const enEsc = conEjes(undefined, SITIOS, { escenario: Object.assign({}, crudo.escenario, { ejes: EJ }) });
+ok(enEsc.ejes && enEsc.ejes.y[0] === 'El yo es una cosa', 'ejes: también se aceptan dentro de «escenario»');
+const hj = A.jsonTolerante(grabado('hecho-1-esquema.txt'));
+const hEj = A.normaliza(Object.assign({}, hj, { ejes: EJ, ideas: hj.ideas.map((i, k) => Object.assign({}, i, { eje: [k % 2 ? 0.8 : -0.8, k % 3 ? 0.5 : -0.5] })) }), { hoy: HOY });
+ok(!hEj.escenario.viable.constelacion && quitados(hEj, /sin posturas/), `ejes: en un esquema sin posturas que los pidan, fuera (${hEj.escenario.principal})`);
+ok(!A.lee(grabado('filosofica-1-esquema.txt'), { hoy: HOY }).ejes && !A.lee(grabado('filosofica-1-esquema.txt'), { hoy: HOY }).verificacion.avisos.some(a => /ejes/.test(a)), 'ejes: si la IA no los da, ni ejes ni aviso');
 
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien.');
 process.exit(fallos ? 1 : 0);

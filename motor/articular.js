@@ -32,13 +32,13 @@
   // ---------- los ejemplos guía (no un switch cerrado) ----------
   // Cada uno: cómo se reconoce de un vistazo, su forma propia (papeles) y el escenario que suele irle.
   const TIPOS = {
-    noticia: { nombre: 'Noticia de actualidad', papeles: ['comprobacion', 'explica', 'provoco', 'voces', 'nosabe', 'despues'], escenario: 'causa', guia: 'el hecho en el centro con su comprobación (es así o no, quién lo dice, fuente y fecha); alrededor, de dónde viene, qué provoca y a quién le toca (con cifras), quién dice qué (todas las partes), lo que no se sabe y lo que viene (con fecha confirmada).' },
-    hecho: { nombre: 'Hecho histórico', papeles: ['comprobacion', 'contexto', 'explica', 'provoco', 'voces', 'nosabe', 'despues'], escenario: 'tiempo', guia: 'comprobación del centro (fecha exacta, fuente); el contexto de la época; las causas; lo que provocó y a quién le tocó; qué dicen los historiadores (con nombre) y en qué discrepan; lo que vino después, con fechas. Si es una época larga, museo por salas; si es un lugar, mapa.' },
-    filosofica: { nombre: 'Pregunta filosófica', papeles: ['postura', 'argumento', 'contraargumento', 'depende', 'sostiene', 'nosabe'], escenario: 'constelacion', guia: 'en el centro, la pregunta y en qué consiste; las posturas con su autor y obra (con fecha), los argumentos de cada una y los contraargumentos que se le hacen, de qué depende (definiciones, supuestos) y los datos empíricos que la tocan, si los hay. Ninguna postura gana: la persona decide.' },
-    geopolitica: { nombre: 'Duda geopolítica', papeles: ['actor', 'interes', 'historia', 'voces', 'escenario', 'nosabe'], escenario: 'actores', guia: 'los actores (países, bloques, empresas, organismos) con su interés concreto y su posición (con "lugar" si tienen sede); la historia que lo explica, con fechas; quién dice qué; los escenarios posibles, cada uno atribuido a quien lo plantea y marcado "especulativo"; lo que no se sabe. Neutralidad entre todos.' },
-    sentencia: { nombre: 'Sentencia o decisión', papeles: ['dice', 'cambia', 'afecta', 'opina', 'despues', 'nosabe'], escenario: 'causa', guia: 'qué dice exactamente (tribunal u órgano, fecha, número si lo hay, con fuente oficial); qué cambia respecto a antes; a quién afecta (con cifras si las hay); quién opina qué (partes, juristas, votos particulares, con nombre); lo que viene (recursos, plazos, aplicación).' },
-    ia: { nombre: 'Pregunta sobre la IA y su futuro', papeles: ['medido', 'postura', 'especula', 'depende', 'nosabe'], escenario: 'constelacion', guia: 'separa lo MEDIDO (estudios, pruebas, cifras, con fuente y fecha) de lo ESPECULADO; las posturas de investigadores con nombre (y dónde lo dijeron); lo especulado siempre con quién lo plantea y "especulativo"; de qué depende. NUNCA un pronóstico tuyo ni una fecha futura que no sea de alguien con nombre.' },
-    otro: { nombre: 'Otra cosa', papeles: [], escenario: 'ideas', guia: 'decide TÚ los 3 a 6 papeles que mejor la articulan. Ejemplos: un cuadro → la obra (autor, fecha, dónde está), lo que se ve, lo que significa (lecturas, con quién las propone), cómo se hizo, lo que influyó en otros; un fenómeno de la ciencia → el fenómeno, la explicación, la prueba o el experimento, los malentendidos, dónde más se ve; un viaje → los sitios por días con su orden, cómo moverse, lo que hay que saber; un deporte o un equipo → la idea de juego, quién la trae, cómo se ve en el campo, qué cambió después; una canción o una frase → de dónde viene, qué dice, quién la usa y cómo.' }
+    noticia: { nombre: 'Noticia de actualidad', papeles: ['comprobacion', 'explica', 'provoco', 'voces', 'nosabe', 'despues'], escenario: 'causa', guia: 'el hecho y su comprobación (es así o no, quién lo dice, fuente, fecha); de dónde viene, qué provoca y a quién (con cifras), quién dice qué (todas las partes), lo que no se sabe y lo que viene (con fecha confirmada).' },
+    hecho: { nombre: 'Hecho histórico', papeles: ['comprobacion', 'contexto', 'explica', 'provoco', 'voces', 'nosabe', 'despues'], escenario: 'tiempo', guia: 'fecha exacta y fuente; el contexto de la época; las causas; lo que provocó y a quién; qué dicen los historiadores (con nombre) y en qué discrepan; lo que vino después. Una época larga: museo; un lugar: mapa.' },
+    filosofica: { nombre: 'Pregunta filosófica', papeles: ['postura', 'argumento', 'contraargumento', 'depende', 'sostiene', 'nosabe'], escenario: 'constelacion', guia: 'la pregunta y en qué consiste; las posturas con autor y obra (fecha), sus argumentos y lo que se les objeta; de qué depende y los datos empíricos que la tocan. Ninguna gana: decide la persona.' },
+    geopolitica: { nombre: 'Duda geopolítica', papeles: ['actor', 'interes', 'historia', 'voces', 'escenario', 'nosabe'], escenario: 'actores', guia: 'los actores (países, bloques, empresas, organismos) con su interés y su posición; la historia, con fechas; quién dice qué; los escenarios posibles, atribuidos y "especulativo"; lo que no se sabe. Neutral entre todos.' },
+    sentencia: { nombre: 'Sentencia o decisión', papeles: ['dice', 'cambia', 'afecta', 'opina', 'despues', 'nosabe'], escenario: 'causa', guia: 'qué dice (tribunal, fecha, número, fuente oficial); qué cambia; a quién afecta (cifras); quién opina qué (partes, juristas, votos particulares); lo que viene (recursos, plazos).' },
+    ia: { nombre: 'Pregunta sobre la IA y su futuro', papeles: ['medido', 'postura', 'especula', 'depende', 'nosabe'], escenario: 'constelacion', guia: 'separa lo MEDIDO (estudios, cifras, con fuente y fecha) de lo ESPECULADO (siempre con quién y "especulativo"); posturas de investigadores con nombre; de qué depende. NUNCA un pronóstico tuyo.' },
+    otro: { nombre: 'Otra cosa', papeles: [], escenario: 'ideas', guia: 'decide TÚ de 3 a 6 papeles. Ej.: un cuadro → la obra (autor, fecha, dónde está), lo que se ve, sus lecturas (de quién), cómo se hizo, su huella; un fenómeno → la explicación, la prueba, los malentendidos, dónde más se ve; un viaje → los sitios por días, cómo moverse; un equipo → la idea de juego, quién la trae, cómo se ve en el campo.' }
   };
   // papeles conocidos (la IA puede declarar otros propios para su entrada)
   const PAPELES = {
@@ -58,14 +58,14 @@
   // ---------- los escenarios: la forma sigue al tema (CONCEPTO.md, «La app se adapta al tema») ----------
   // pinta: qué función de motor/vistas.js lo dibuja hoy, mientras el escenario no tenga la suya.
   const ESCENARIOS = {
-    mapa: { nombre: 'Mapa', pinta: 'mapa', para: 'un viaje, un lugar, una ruta o algo que pasa por el mundo', pide: 'CADA SITIO es una idea propia (nunca «día 1» con varios sitios dentro) con "lugar":{"n","lat","lon"} exactos (4 decimales), al menos 5; en un viaje, cada sitio con "dia" (1, 2, 3…) y "orden" dentro del día, y relaciones "ruta" entre sitios seguidos del mismo día' },
-    tiempo: { nombre: 'Línea del tiempo', pinta: 'tiempo', para: 'la historia de algo, una sucesión de hechos', pide: 'cada idea con "fecha" (AAAA, AAAA-MM o AAAA-MM-DD; antes de Cristo, con signo: "-0399")' },
-    museo: { nombre: 'Museo por épocas', pinta: 'tiempo', para: 'una época, un imperio, una obra o una figura contada por salas', pide: 'en "escenario.salas" de 3 a 5 salas {"id","n","desde","hasta"} y cada idea con "sala" (id de su sala)' },
-    constelacion: { nombre: 'Constelación de posturas', pinta: 'red', para: 'ideas, filosofía, debates, arte y su significado', pide: 'posturas y argumentos con "quien"; muchas relaciones "sostiene", "responde" y "contradice"' },
-    campo: { nombre: 'El campo', pinta: 'red', para: 'el fútbol u otro deporte de equipo: tácticas, ideas de juego, partidos', pide: 'al menos 4 ideas que ocurren en el césped (un puesto, un movimiento, una zona: el pivote, el falso nueve, la presión arriba, los extremos abiertos) con "campo":{"x","y"} (0-100; x de banda izquierda a derecha, y de la portería propia al ataque); nunca alineaciones ni plantillas actuales sin comprobar' },
-    actores: { nombre: 'Mapa de actores', pinta: 'red', para: 'geopolítica, conflictos, negociaciones: quién está en juego y qué quiere', pide: 'cada actor es una idea propia con "papel":"actor", "quien" = el actor (país, bloque, empresa, organismo) y su interés en "d"; si tiene sede, "lugar"; al menos 3 actores y relaciones entre ellos' },
-    causa: { nombre: 'Causa y efecto', pinta: 'causa', para: 'por qué pasa algo: ciencia, economía, decisiones y sus efectos', pide: 'cadenas de relaciones "explica" y "consecuencia" (de la causa al efecto)' },
-    ideas: { nombre: 'Mapa de ideas', pinta: 'red', para: 'lo que no encaja en los demás', pide: 'relaciones variadas entre ideas' }
+    mapa: { nombre: 'Mapa', pinta: 'mapa', para: 'un viaje, un lugar o una ruta', pide: 'cada sitio, una idea propia (nunca «día 1» con varios dentro) con "lugar":{"n","lat","lon"} (4 decimales), al menos 5; en un viaje, "dia" y "orden" dentro del día, y relaciones "ruta" entre sitios seguidos' },
+    tiempo: { nombre: 'Línea del tiempo', pinta: 'tiempo', para: 'la historia de algo', pide: 'cada idea con "fecha" (AAAA, AAAA-MM o AAAA-MM-DD; antes de Cristo, con signo: "-0399")' },
+    museo: { nombre: 'Museo por épocas', pinta: 'tiempo', para: 'una época, un imperio, una obra o una figura por salas', pide: 'en "escenario.salas" de 3 a 5 {"id","n","desde","hasta"} y cada idea con "sala"' },
+    constelacion: { nombre: 'Constelación de posturas', pinta: 'red', para: 'la filosofía, las ideas, los debates, el arte', pide: 'posturas con "quien" y muchas relaciones "sostiene", "responde" y "contradice"; y "ejes":{"x":["polo -","polo +"],"y":["polo -","polo +"]}, las dos tensiones de fondo, con cada postura en "eje":[x,y] (de -1 a 1)' },
+    campo: { nombre: 'El campo', pinta: 'red', para: 'el fútbol u otro deporte de equipo', pide: 'al menos 4 ideas que pasan en el césped (un puesto, un movimiento, una zona) con "campo":{"x","y"} (0-100; x de banda izquierda a derecha, y de la portería propia al ataque); nunca alineaciones actuales sin comprobar' },
+    actores: { nombre: 'Mapa de actores', pinta: 'red', para: 'la geopolítica, un conflicto, una negociación', pide: 'al menos 3 actores, cada uno una idea con "papel":"actor", "quien" = el actor (país, bloque, empresa, organismo), su interés en "d" y, si tiene sede, "lugar"; relaciones entre ellos' },
+    causa: { nombre: 'Causa y efecto', pinta: 'causa', para: 'un porqué: ciencia, economía, decisiones y sus efectos', pide: 'cadenas de "explica" y "consecuencia" (de la causa al efecto)' },
+    ideas: { nombre: 'Mapa de ideas', pinta: 'red', para: 'lo que no encaja en los demás', pide: 'relaciones variadas' }
   };
 
   // ---------- reconocer (una pista local y barata; la última palabra es de la IA) ----------
@@ -103,8 +103,8 @@ ${pr.ideas.map(i => `- ${i.id} [${i.papel}] ${i.n}`).join('\n')}
 Escenario actual: ${(pr.escenario && pr.escenario.principal) || 'ideas'}.
 `;
   }
-  const guias = () => Object.entries(TIPOS).map(([k, v]) => `- ${k} (${v.nombre}; suele ir en "${v.escenario}"): ${v.papeles.length ? 'papeles ' + v.papeles.join(', ') + '. ' : ''}${v.guia}`).join('\n');
-  const escTxt = () => Object.entries(ESCENARIOS).map(([k, v]) => `- "${k}" (${v.nombre}): para ${v.para}. Necesita: ${v.pide}.`).join('\n');
+  const guias = () => Object.entries(TIPOS).map(([k, v]) => `- ${k} (${v.nombre} → "${v.escenario}"): ${v.papeles.length ? v.papeles.join(', ') + '. ' : ''}${v.guia}`).join('\n');
+  const escTxt = () => Object.entries(ESCENARIOS).map(([k, v]) => `- "${k}": ${v.para} → ${v.pide}.`).join('\n');
   function prompt(entrada, o) {
     o = o || {};
     const e = typeof entrada === 'string' ? { texto: entrada } : (entrada || {}), p = o.pista || reconoce(e), previo = o.previo;
@@ -112,39 +112,40 @@ Escenario actual: ${(pr.escenario && pr.escenario.principal) || 'ideas'}.
     return `Hoy es ${hoyTxt(o.hoy)} (${hoyISO(o.hoy)}).
 ${previo ? 'Pregunta nueva de la persona sobre su tema' : 'Lo que ha traído la persona'}: «${String(e.texto || '').slice(0, 1500)}»${e.url ? ' ' + e.url : ''}${leido}
 ${previoTxt(previo)}
-QUÉ HACES: ARTICULAS esto en un ESQUEMA QUE RELACIONA IDEAS, como el que se hace quien estudia: un centro, ideas alrededor con su papel, relaciones con su porqué, y una reflexión sobre lo que se escapa. Vale para CUALQUIER cosa: la forma sigue a lo que ha traído.
-1. Reconoce qué es. Una pista automática dice «${p.tipo}»${p.pista ? ` (por «${p.pista}»)` : ''}: puede fallar, decide tú. "tipo" es uno de ${Object.keys(TIPOS).join(', ')}; si es "otro", di en "tipo_libre" qué es en 1-3 palabras (un cuadro, un fenómeno físico, un viaje, una canción…).
-2. Elige su FORMA: los papeles de sus ideas. EJEMPLOS GUÍA (no son un catálogo cerrado: si a esta entrada le va mejor otra forma, crea tus papeles):
+QUÉ HACES: ARTICULAS esto en un ESQUEMA QUE RELACIONA IDEAS, como el de quien estudia: un centro, ideas alrededor con su papel, relaciones con su porqué y lo que se escapa. Vale para CUALQUIER cosa: la forma sigue a lo que ha traído.
+1. Qué es. La pista automática dice «${p.tipo}»${p.pista ? ` (por «${p.pista}»)` : ''}: puede fallar, decide tú. "tipo": ${Object.keys(TIPOS).join(', ')}; si es "otro", "tipo_libre" en 1-3 palabras (un cuadro, un fenómeno físico, un viaje…).
+2. EL CENTRO según lo que es. Un hecho (noticia, hecho, sentencia): "estado" comprobado | no es así | discutido | a medias, con su "fuente". Una pregunta (filosofía, ideas, IA, geopolítica, un porqué): "sabe" (en un porqué, el mecanismo) y "nosabe", o las posturas; nunca "comprobado".
+3. Su FORMA: los papeles de sus ideas. EJEMPLOS GUÍA (no son un catálogo cerrado: si le va mejor otra forma, crea tus papeles):
 ${guias()}
-3. Elige el ESCENARIO en que se pinta, el que mejor deja VER esto (la persona podrá cambiarlo). La forma sigue al tema: un viaje o un lugar → mapa; la historia → tiempo o museo; la filosofía, las ideas o el arte → constelacion; el fútbol o un deporte → campo; la geopolítica → actores; la ciencia o un porqué → causa. Si eliges un escenario, sus DATOS SON OBLIGATORIOS (sin ellos no se puede pintar y se pierde):
+4. El ESCENARIO que mejor deja VER esto (la persona podrá cambiarlo). Sus DATOS SON OBLIGATORIOS (sin ellos no se pinta):
 ${escTxt()}
-4. Reflexiona: qué se le escapa a quien solo mire lo evidente, qué se contradice entre las ideas o las fuentes, y qué no se sabe.
-5. Opciones para seguir, PERSONALES y nunca genéricas («saber más», «contexto histórico», «profundiza» no valen). QUIÉN ES: ${perfilTxt(o.perfil)} Una la lleva a donde vive (p. ej. «¿Cómo afectó esto a ${(o.perfil && o.perfil.donde) || 'España'}…?»); si tiene otros temas, una cruza este con uno de ellos por algo concreto; una va a lo que no se sabe o a lo que se le escapa; una le invita a decidir o a poner algo suyo.
+5. Reflexiona: qué se le escapa a quien solo mire lo evidente, qué se contradice y qué no se sabe.
+6. Opciones para seguir, PERSONALES y nunca genéricas («saber más», «contexto histórico», «profundiza» no valen). QUIÉN ES: ${perfilTxt(o.perfil)} Una la lleva a donde vive (p. ej. «¿Cómo afectó esto a ${(o.perfil && o.perfil.donde) || 'España'}…?»); si tiene otros temas, una cruza este con uno por algo concreto; una va a lo que no se sabe; una le invita a decidir o a poner algo suyo.
 
 REGLAS DE VERDAD (se comprueban después; lo que no las cumple se quita)
 - Busca en la web lo que dependa de la actualidad o de una cifra. Solo lo que confirmes o sea conocimiento asentado.
 - Cada cifra, con su "fuente" (url real que hayas visto). Sin fuente, no pongas la cifra.
-- FUENTES (quien lo usa estudia con esto): primero enciclopedias y universidades (es.wikipedia.org, Britannica, revistas académicas), organismos, tribunales y museos (en una sentencia, el boletín o el tribunal) y prensa de referencia. Un blog o una web de viajes o SEO, solo si no hay otra cosa, y "sin confirmar". Al buscar, añade «Wikipedia», el organismo o el tribunal a la consulta. Varias fuentes buenas: "fuentes" (máx. 3, la mejor primero).
-- Citas: solo literales, en "cita":{"texto","autor","fuente"}; si no la tienes literal y con fuente, no la pongas (resúmela sin comillas).
+- FUENTES (quien lo usa estudia con esto): primero enciclopedias y universidades (es.wikipedia.org, Britannica, revistas), organismos, tribunales y museos, y prensa de referencia; un blog o una web de viajes, solo si no hay otra cosa, y "sin confirmar". Al buscar, añade «Wikipedia», el organismo o el tribunal.
+- Citas: solo literales, en "cita":{"texto","autor","fuente"}; si no, resúmela sin comillas.
 - Toda voz, postura, actor o especulación lleva "quien" (con nombre). Nunca personas privadas.
 - Nada de pronósticos tuyos: lo futuro, solo si alguien con nombre lo plantea ("especulativo") o tiene fecha confirmada ("previsto").
-- Neutralidad: si hay partes, todas, cada una con sus palabras; sin adjetivos que juzguen. Lo legendario, "leyenda".
-- "estado" de cada idea: ${ESTADOS.join(' | ')}.
-- Castellano de España, tono de revista cultural: concreto, con nombres, fechas y cifras; nada de relleno.
+- Neutralidad: todas las partes, cada una con sus palabras; sin adjetivos que juzguen. Lo legendario, "leyenda".
+- "estado": ${ESTADOS.join(' | ')}.
+- Castellano de España, tono de revista cultural: concreto, con nombres, fechas y cifras; sin relleno.
 
 Devuelve SOLO esto dentro de <json></json>:
 {"tipo":"","tipo_libre":"","titulo":"1-4 palabras","subtitulo":"una frase que enganche, sin opinar",
- "centro":{"n":"el centro en limpio (máx. 14 palabras)","sabe":"lo que se sabe (1-2 frases)","nosabe":"lo que no (1 frase)","estado":"","quien":"","fuente":"","fecha":""},
- "papeles":{"id_de_papel":"su etiqueta visible (2-4 palabras)"},
- "ideas":[{"id":"corto","papel":"id de papel","n":"máx. 8 palabras","d":"1-2 frases (máx. 40 palabras)","quien":"","fecha":"","fuente":"url","estado":"", …y solo si tocan: "lugar":{"n","lat","lon"}, "dia", "orden", "sala", "campo":{"x","y"}, "cita":{"texto","autor","fuente"}}],
+ "centro":{"n":"máx. 14 palabras","sabe":"1-2 frases","nosabe":"1 frase","estado":"","quien":"","fuente":"","fecha":""},
+ "papeles":{"id":"etiqueta (2-4 palabras)"},
+ "ideas":[{"id":"corto","papel":"id","n":"máx. 8 palabras","d":"máx. 40 palabras","quien":"","fecha":"","fuente":"url","estado":""}],
  "relaciones":[{"de":"id","a":"id","tipo":"${RELACIONES.join('|')}","porque":"3-8 palabras"}],
  "reflexiona":{"escapa":[{"q":"","porque":""}],"contradice":[{"entre":["id","id"],"porque":""}],"nosabe":[{"q":"","porque":""}]},
  "escenario":{"principal":"${Object.keys(ESCENARIOS).join('|')}","porque":"una frase","otras":["…"],"salas":[]},
- "sigue":[{"q":"pregunta concreta (máx. 12 palabras)","tipo":"donde|cruza|nosabe|decide"}]}
-- "papeles" son solo las ETIQUETAS de los grupos (p. ej. {"contexto":"El contexto","explica":"Por qué cayó"}): ningún dato va ahí. TODO el contenido va en "ideas": cada idea es una pieza con su "papel" (uno de esos ids) y su "fuente". Las relaciones unen IDEAS (o el "centro"), nunca papeles.
-- ${previo ? 'Entre 4 y 8 ideas NUEVAS, y cada una unida con alguna de las que ya había.' : 'Entre 8 y 12 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 14 relaciones; "de" y "a" son ids (el centro es "centro"). 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
-- OMITE los campos que no uses (nada de null ni ""): "fuentes":["url","url"] solo si hay más de una, "lugar" solo si hay sitio, "campo" solo en el campo, "dia" y "orden" solo en un viaje, "sala" solo en el museo, "cita" solo si es literal.
-- Breve en todo: la respuesta tiene que caber entera.`;
+ "sigue":[{"q":"máx. 12 palabras","tipo":"donde|cruza|nosabe|decide"}]}
+- "papeles" son solo ETIQUETAS ({"contexto":"El contexto"}); TODO el contenido va en "ideas", cada una con su "papel" y su "fuente". Las relaciones unen ideas (o "centro"), nunca papeles.
+- ${previo ? 'Entre 4 y 8 ideas NUEVAS, cada una unida con alguna de las que ya había.' : 'Entre 8 y 12 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 14 relaciones. 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
+- OMITE lo que no uses (nada de null ni ""). Solo si toca: "fuentes":["url","url"] (varias buenas, máx. 3, la mejor primero), "lugar", "campo", "dia" y "orden", "sala", "cita", "eje" y "ejes".
+- Breve: la respuesta tiene que caber entera.`;
   }
   function cuerpo(entrada, o) {
     o = o || {};
@@ -279,7 +280,7 @@ Devuelve SOLO esto dentro de <json></json>:
       avisos.push('la IA metió las ideas dentro de los papeles: rescatadas');
     }
     // listas sueltas de nivel superior con piezas («campo», «lugares», «actores»…): se suman a las ideas
-    const CONOCIDAS = new Set(['tipo', 'tipo_libre', 'titulo', 'subtitulo', 'centro', 'papeles', 'ideas', 'relaciones', 'reflexiona', 'escenario', 'sigue']);
+    const CONOCIDAS = new Set(['tipo', 'tipo_libre', 'titulo', 'subtitulo', 'centro', 'papeles', 'ideas', 'relaciones', 'reflexiona', 'escenario', 'sigue', 'ejes']);
     Object.keys(j).filter(k => !CONOCIDAS.has(k) && Array.isArray(j[k]) && j[k].some(x => x && typeof x === 'object' && limpia(x.n))).forEach(k => {
       const ya = new Set((Array.isArray(j.ideas) ? j.ideas : []).map(x => x && idOK(x.id)));
       const mas = j[k].filter(x => x && limpia(x.n) && !ya.has(idOK(x.id))).map(x => Object.assign({ papel: k }, x));
@@ -300,6 +301,7 @@ Devuelve SOLO esto dentro de <json></json>:
       if (!vistos.has(papel)) { vistos.add(papel); papeles.push({ id: papel, nombre: PAPELES[papel] || papel.replace(/_/g, ' '), que: '' }); }
       const i = ponFuentes({ id, papel, n: limpia(x.n), d: limpia(x.d), quien: limpia(x.quien), fecha: fechaOK(x.fecha), fuente: '', estado: ESTADOS.includes(x.estado) ? x.estado : '' }, fuentesDe(x, tipo));
       const texto = i.n + ' ' + i.d;
+      const ej = ejeOK(x.eje); if (ej) i.eje = ej; // su sitio entre los dos ejes de las posturas (se valida al final, con todas)
       // escenario: datos que necesita
       const L = x.lugar || x.coordenadas || x.coords || (num(x.lat) && num(x.lon) ? { n: x.n, lat: x.lat, lon: x.lon } : null);
       if (!x.campo) x = Object.assign({}, x, { campo: x.field || x.posicion || x.pos || null });
@@ -371,11 +373,70 @@ Devuelve SOLO esto dentro de <json></json>:
     const principal = [pedido].concat(otras, TIPOS[tipo].escenario, 'ideas').find(x => x && viable[x]);
     if (pedido && principal !== pedido) avisos.push(`escenario «${pedido}» sin datos suficientes: se pinta como «${principal}»`);
     esquema.escenario = { principal, nombre: ESCENARIOS[principal].nombre, pinta: ESCENARIOS[principal].pinta, porque: limpia(e0.porque), otras: Object.keys(ESCENARIOS).filter(x => x !== principal && viable[x] && (otras.includes(x) || x !== 'ideas')).slice(0, 3), salas, pedido, viable };
+    ponEjes(esquema, j, e0, previo, avisos);
+    ponCentro(esquema, formaCentro(esquema, o), avisos);
     const rf0 = recuentoFuentes(esquema), rebajadas = ideas.filter(i => i.rebaja === 'blog').length;
     if (rebajadas) avisos.push(`${rebajadas} cifra${rebajadas > 1 ? 's' : ''} con solo un blog u otra web de fuente: «sin confirmar»`);
     if (rf0.piezas - rf0.sin > 0 && rf0.debiles * 2 > rf0.piezas - rf0.sin) avisos.push(`fuentes débiles: ${rf0.debiles} de ${rf0.piezas - rf0.sin} piezas con fuente se apoyan solo en blogs u otras webs`);
     esquema.verificacion = { descartadas, avisos, neutralidad: neutralidad(esquema), clases: rf0 };
     return esquema;
+  }
+
+  // ---------- el centro según lo que es (lo garantiza el código, no solo el prompt) ----------
+  // Un hecho (noticia, hecho, sentencia) lleva su sello con su fuente: es así, no es así, se discute, a medias.
+  // Una pregunta (filosofía, IA, geopolítica, ideas, un porqué) lleva lo que se sabe y lo que no, o las posturas: nunca «es así».
+  const HECHOS = new Set(['noticia', 'hecho', 'sentencia']), POSTURAS = new Set(['filosofica', 'ia']);
+  const SELLOS = ['comprobado', 'no es así', 'discutido', 'a medias', 'sin confirmar', 'previsto', 'leyenda'];
+  const esPregunta = t => /^\s*[¿?]|\?\s*$/.test(String(t || ''));
+  function formaCentro(es, o) {
+    if (HECHOS.has(es.tipo)) return 'hecho';
+    const entrada = textoDe((o || {}).entrada), pregunta = esPregunta(entrada || es.titulo);
+    if (POSTURAS.has(es.tipo) || (es.escenario.principal === 'constelacion' && (pregunta || es.tipo === 'geopolitica'))) return 'posturas';
+    if (es.tipo === 'geopolitica') return 'sabe';
+    // «otro»: un porqué o un tema suelto (un cuadro), lo que se sabe y lo que no (el cielo azul: su centro es el mecanismo);
+    // una afirmación que se comprueba y resulta falsa o a medias (un bulo) sí es un hecho
+    return !pregunta && ['no es así', 'a medias'].includes(es.centro.estado) ? 'hecho' : 'sabe';
+  }
+  function ponCentro(es, forma, avisos) {
+    const c = es.centro, antes = c.estado; c.forma = forma;
+    if (forma === 'hecho') {
+      if (!SELLOS.includes(c.estado)) c.estado = ['opinión', 'especulativo'].includes(c.estado) ? 'discutido' : c.fuente ? 'comprobado' : 'sin confirmar';
+      if (['comprobado', 'no es así'].includes(c.estado) && !c.fuente) { c.estado = 'sin confirmar'; avisos.push(`el centro es un hecho sin fuente: queda «sin confirmar» (decía «${antes}»)`); }
+      return;
+    }
+    const de = papeles => (es.ideas.find(i => papeles.includes(i.papel) && i.d) || {}).d || '';
+    if (!c.sabe) c.sabe = de(['explica', 'sostiene', 'medido', 'comprobacion', 'contexto', 'argumento']) || c.n;
+    if (!c.nosabe) c.nosabe = (es.reflexiona.nosabe[0] || {}).q || (es.ideas.find(i => i.papel === 'nosabe') || {}).n || '';
+    // sin sello: lo que se sabe va en «sabe» con su fuente (y su debilidad, en «debil»/«rebaja»); un sello «sin confirmar» se pintaría «se discute»
+    c.estado = forma === 'posturas' || c.estado === 'discutido' ? 'discutido' : '';
+    avisos.forEach((a, k) => { if (/^el centro da una cifra/.test(a)) avisos[k] = a.replace('queda «sin confirmar»', 'en una pregunta no lleva sello'); });
+    if (antes === 'comprobado' || antes === 'no es así') avisos.push(`el centro es una pregunta: sin el sello «${antes}» (${forma === 'posturas' ? 'las posturas, se discute' : 'lo que se sabe y lo que no'})`);
+  }
+
+  // ---------- los ejes de la constelación de posturas (16g-ESQUEMA.md, «API v2»: ejes {x:[-,+], y:[-,+]} y eje [x,y] en cada postura) ----------
+  // Se validan; si faltan o no casan, fuera todos: el visor los calcula solo.
+  const polos = p => { const l = Array.isArray(p) ? p.map(limpia).filter(Boolean) : []; return l.length === 2 && sinAcentos(l[0]) !== sinAcentos(l[1]) && l.every(x => x.length <= 80) ? l : null; };
+  function ejeOK(e) {
+    if (!Array.isArray(e) || e.length !== 2) return null;
+    const v = e.map(x => typeof x === 'string' && x.trim() ? +x : x);
+    return v.every(x => typeof x === 'number' && isFinite(x) && Math.abs(x) <= 1.05) ? v.map(x => Math.round(Math.max(-1, Math.min(1, x)) * 100) / 100) : null;
+  }
+  function ponEjes(es, j, e0, previo, avisos) {
+    const crudos = j.ejes || (e0 && e0.ejes), con = es.ideas.filter(i => i.eje);
+    if (!crudos && !con.length) return;
+    const ejes = crudos && typeof crudos === 'object' ? { x: polos(crudos.x), y: polos(crudos.y) } : {};
+    const todas = con.filter(i => i.quien).concat(previo ? (previo.ideas || []).filter(i => i.eje && i.quien) : []);
+    const xs = todas.map(i => i.eje[0]), ys = todas.map(i => i.eje[1]), por = new Map(todas.map(i => [i.id, i.eje]));
+    const lejos = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.25;
+    const motivo = !es.escenario.viable.constelacion ? 'sin posturas que los pidan'
+      : !ejes.x || !ejes.y ? 'sin dos polos claros en cada eje'
+      : sinAcentos(ejes.x.join('|')) === sinAcentos(ejes.y.join('|')) ? 'iguales'
+      : todas.length < 2 ? 'con menos de dos posturas situadas'
+      : new Set(todas.map(i => i.eje.join())).size < 2 || Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) < 0.4 ? 'con todas las posturas en el mismo sitio'
+      : es.relaciones.some(r => r.tipo === 'contradice' && por.has(r.de) && por.has(r.a) && !lejos(por.get(r.de), por.get(r.a))) ? 'con dos posturas que se contradicen en el mismo sitio' : '';
+    if (motivo) { es.ideas.forEach(i => { delete i.eje; }); avisos.push(`ejes de las posturas ${motivo}: quitados (los calcula el visor)`); return; }
+    con.forEach(i => { if (!i.quien) delete i.eje; }); // una postura siempre es de alguien
+    es.ejes = ejes;
   }
   // qué escenarios se pueden pintar de verdad con los datos que hay
   function viables(es, salas, previo) {
@@ -572,12 +633,12 @@ Devuelve SOLO esto dentro de <json></json>:
       if (i.lugar) Object.assign(o, { lat: i.lugar.lat, lon: i.lugar.lon, lugar: i.lugar.n });
       if (i.dia) o.paso = i.dia; if (i.orden != null) o.orden = i.orden; if (i.sala) o.sala = i.sala; if (i.cita) o.cita = i.cita;
       if (i.campo) { o.px = i.campo.x; o.py = i.campo.y; } if (!campo && y != null) o.y = y;
-      if (i.fuentes) o.fuentes = i.fuentes; if (i.clase_fuente) o.clase_fuente = i.clase_fuente; if (i.debil) o.debil = true; if (i.lectura) o.lectura = i.lectura;
+      if (i.fuentes) o.fuentes = i.fuentes; if (i.clase_fuente) o.clase_fuente = i.clase_fuente; if (i.debil) o.debil = true; if (i.lectura) o.lectura = i.lectura; if (i.eje) o.eje = i.eje;
       if (i.estado === 'leyenda') o.leyenda = true; if (i.estado === 'especulativo') o.especulativo = true; return o; };
-    const centro = Object.assign(el(Object.assign({ id: 'centro', papel: 'centro' }, es.centro)), { nosabe: es.centro.nosabe, sabe: es.centro.sabe });
+    const centro = Object.assign(el(Object.assign({ id: 'centro', papel: 'centro' }, es.centro)), { nosabe: es.centro.nosabe, sabe: es.centro.sabe, forma: es.centro.forma });
     return { q: q || es.entrada || '', titulo: es.titulo, resumen: es.subtitulo, escenario: es.escenario.principal, tiempo: es.escenario.viable && es.escenario.viable.tiempo ? 'anos' : 'ninguno',
       elementos: [centro].concat(es.ideas.map(el)), rutas: es.relaciones.map(r => ({ de: r.de, a: r.a, tipo: r.tipo, porque: r.porque })),
-      puertas: es.sigue.map(x => ({ q: x.q, tipo: PUERTA[x.tipo] || 'amplia' })), lados: es.papeles, reflexiona: es.reflexiona, verificacion: es.verificacion, salas: es.escenario.salas || [] };
+      puertas: es.sigue.map(x => ({ q: x.q, tipo: PUERTA[x.tipo] || 'amplia' })), lados: es.papeles, reflexiona: es.reflexiona, verificacion: es.verificacion, salas: es.escenario.salas || [], ejes: es.ejes || undefined };
   }
 
   // ---------- coste ----------
@@ -602,12 +663,12 @@ Devuelve SOLO esto dentro de <json></json>:
     const t0 = Date.now(), c = cuerpo(entrada, o);
     const r = await o.llama(c);
     if (r && r.error) return { error: (r.error && r.error.message) || String(r.error) };
-    const es = lee(textoRespuesta(r), o);
+    const es = lee(textoRespuesta(r), Object.assign({ entrada }, o));
     es.entrada = typeof entrada === 'string' ? entrada : limpia(entrada.texto || entrada.url);
     es.coste = coste(r, c.model, t0);
     return es;
   }
 
-  const api = { aCapa, compruebaFuentes, refuerzaFuentes, wikipedia, anclasDe, sostiene, aTema, FUENTES, CLASES_FUENTE, PREFIERE, claseFuente, fuentesDe, recuentoFuentes, dominiosFiables, numerosDe, MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
+  const api = { formaCentro, ejeOK, aCapa, compruebaFuentes, refuerzaFuentes, wikipedia, anclasDe, sostiene, aTema, FUENTES, CLASES_FUENTE, PREFIERE, claseFuente, fuentesDe, recuentoFuentes, dominiosFiables, numerosDe, MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).articular = api;
 })(typeof window !== 'undefined' ? window : globalThis);
