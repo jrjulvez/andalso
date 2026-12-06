@@ -1489,8 +1489,12 @@
       if (S.L && !pedidas.length) {
         // la cámara de la prueba enseña el centro: los huecos se eligen entre lo que se ve con él
         const cam0 = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho), cam = camaraPrueba([], cam0), { W, H } = tam(), m = margenes();
-        const ve = cand.filter(i => { const p = S.L.pos[i.id], N = S.nodos.get(i.id); if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0), c = N ? cajaEt(N, p.lado || N.lado) : [0, -10, 0, 10]; return x > m.l && x < W - m.r && y + Math.min(-8, c[1]) > m.t && y + Math.max(8, c[3]) < H - m.b; });
-        if (ve.length >= 3) pool = ve;
+        const vistos = cam => cand.filter(i => { const p = S.L.pos[i.id], N = S.nodos.get(i.id); if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0), c = N ? cajaEt(N, p.lado || N.lado) : [0, -10, 0, 10]; return x > m.l && x < W - m.r && y + Math.min(-8, c[1]) > m.t && y + Math.max(8, c[3]) < H - m.b; });
+        let ve = vistos(cam);
+        // si con el centro se ven pocas, se prueba con el centro más arriba o más abajo (en el móvil, el esquema es más alto que la pantalla)
+        const Cp = S.L.pos[E.centro.id];
+        if (ve.length < 3 && Cp && !Cp.fuera) { const NC = S.nodos.get(E.centro.id), cc = NC ? cajaEt(NC, Cp.lado || NC.lado) : [0, -10, 0, 10], cy = Cp.y * cam.k + (Cp.oy || 0); [.08, .25, .45, .65, .85].forEach(f => { const yy = m.t + (H - m.t - m.b) * f - cy, c2 = { k: cam.k, x: cam.x, y: lim(yy, H - m.b - cy - Math.max(10, cc[3]), m.t - cy - Math.min(-10, cc[1])) }, v2 = vistos(c2); if (v2.length > ve.length) ve = v2; }); }
+        if (ve.length) pool = ve; // lo de fuera de la vista solo entra si cabe con el centro (más abajo)
       }
       // huecos que se distingan: como mucho uno por rótulo (cinco «Las posturas» iguales eran una lotería); en la línea del tiempo,
       // dos del mismo rótulo valen si su año es distinto (el sitio en el eje lo dice). En «Repásalas» van las que se piden.
@@ -1506,8 +1510,13 @@
         const llave = i => pistaDe(i) + '|' + (anoTramo(i) || ''), iguales = i => huecos.filter(id => llave(porId(id)) === llave(i)).length;
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && anoTramo(i) && !iguales(i)) huecos.push(i.id); }); // el año las distingue
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && iguales(i) < 2) huecos.push(i.id); }); // como mucho dos iguales (intercambiables)
-        if (falta()) cand.slice().sort((a, b) => pesa(b) - pesa(a)).forEach(i => { if (falta() && !huecos.includes(i.id) && !cuenta(pistaDe(i))) huecos.push(i.id); });
+        // otro rótulo fuera de la vista, solo si cabe en la cámara con el centro y los demás huecos (nada queda fuera ni bajo el banco)
+        const cabenCon = ids => !S.L || camaraPrueba(ids, encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho)).cabe;
+        if (falta()) cand.slice().sort((a, b) => pesa(b) - pesa(a)).forEach(i => { if (falta() && !huecos.includes(i.id) && !cuenta(pistaDe(i)) && cabenCon(huecos.concat(i.id))) huecos.push(i.id); });
+        // si no, un tercero igual a la vista (todos los iguales son intercambiables); y si ni eso, cualquiera a la vista
+        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && iguales(i) < 3) huecos.push(i.id); });
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id)) huecos.push(i.id); });
+        if (huecos.length < 2) cand.slice().sort((a, b) => pesa(b) - pesa(a)).forEach(i => { if (huecos.length < Math.min(3, n) && !huecos.includes(i.id) && !cuenta(pistaDe(i))) huecos.push(i.id); }); // último recurso
       }
       // sin cartel flotante (tapaba el primer hueco): cómo se juega va en la cabecera del banco hasta la primera pieza
       // si aún quedan dos huecos con el mismo rótulo, el año los distingue (y el hueco lo dice);

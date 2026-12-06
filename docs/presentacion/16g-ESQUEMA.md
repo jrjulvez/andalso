@@ -1,4 +1,4 @@
-Estado: octava pasada hecha (06-12-2026; ver «Octava pasada», «Séptima pasada» y «Sexta pasada» abajo, y antes «Tercera», «Cuarta» y «Quinta pasada»). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
+Estado: novena pasada hecha (06-12-2026; ver «Novena pasada», «Octava pasada», «Séptima pasada» y «Sexta pasada» abajo, y antes «Tercera», «Cuarta» y «Quinta pasada»). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -184,6 +184,22 @@ Medido en la app (`mesa/escenario/`) con los nueve ejemplos, en cada forma y en 
   - no hay ningún error de consola.
 
 Capturas nuevas: `app-escritorio-*.png` y `app-movil-*.png` (Constitución, desamortización y 98 en constelación, causa y tiempo) y `app-escritorio-ficha.png`.
+
+## Novena pasada (06-12-2026): «Ponte a prueba» sin nada fuera y la flecha que tachaba
+
+Crítica `docs/equipo/criticas/pasada6-diseno.md`, defectos 1 a 3.
+
+- **El 98, causa y efecto en escritorio.** Desde la pasada 7, «Hasta la última peseta» va en «Causa de la causa», y su flecha hacia «Perder antes que caer» (en «Las explicaciones», más a la izquierda) iba hacia atrás y atravesaba ese rótulo. Ahora una causa que va hacia una columna más lejana del centro no se dibuja como flecha de la cadena: sale al tocar la idea, como las demás relaciones. En el móvil sigue igual (allí baja por la izquierda y no cruza nada).
+- **«Ponte a prueba», con los huecos y el centro dentro del área útil:**
+  - la cámara de la prueba ya no se acerca (`camaraA` con zoom fijo): al acercarse a 0,85 sobre los huecos, el mapa de Constantinopla en escritorio subía el centro hasta la fila del perfil y dejaba un hueco bajo el banco;
+  - `camaraPrueba` encuadra los huecos más el centro y, si no caben, aleja la cámara (hasta el mínimo de la forma; en las formas de columnas, como mucho a 0,8). La usan la entrada en la prueba y los cambios de alto durante ella;
+  - los huecos se eligen entre lo que se ve con el centro. En el móvil, si se ven pocos, se prueba con el centro más arriba o más abajo y se queda la cámara que más enseña;
+  - lo que está fuera de la vista solo entra si cabe con el centro y con los demás huecos. Si no, vale un tercer hueco igual a la vista (todos los iguales son intercambiables). En 1978, en el mapa de ideas del móvil, quedan dos huecos: el centro ocupa media pantalla.
+- **Prueba, bloque 12.** Recorre los nueve ejemplos en todas sus vistas, en escritorio y móvil, y comprueba tres cosas:
+  - al entrar en «Ponte a prueba», todos los huecos y el centro caen dentro del área útil, bajo la cabecera y sobre el banco;
+  - hay al menos dos huecos;
+  - en causa y efecto (escritorio), ninguna flecha de la cadena atraviesa un rótulo.
+  - Captura: `app-escritorio-98-causa-sin-tachar.png`.
 
 ## Octava pasada (06-12-2026): un solape y unas cabeceras
 

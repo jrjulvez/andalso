@@ -4,6 +4,7 @@
 // Segunda pasada: abre en las ideas y se transforma en la forma del tema; ningún punto sin rótulo ni «…»; la pregunta del hilo
 // como nodo con halo «nuevo» y la cámara en lo nuevo; la constelación con ejes; 28 ideas; en el móvil, esquema (no lista),
 // ficha a pantalla completa y huecos que no tapa el banco.
+// Novena (bloque 12): en «Ponte a prueba», huecos y centro dentro del área útil en las 9 × vistas; ninguna flecha de la causa tacha un rótulo.
 // Octava (bloque 11): 1978 con el hilo de los artículos, constelación y prueba, sin rótulos que se pisan; cabeceras que se leen en los dos sentidos.
 // Séptima pasada (bloque 11): la causa de 1978 sin lista, columnas de antes por fecha, nombres en orden, huecos que no pisan y la ficha que no tapa.
 // Sexta pasada: en causa y efecto mandan las fechas (el 98, Mendizábal tras Madoz y 1978); en el móvil, el centro a la vista al entrar,
@@ -575,6 +576,48 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     }
     ok(malos.length === 0, '«Ponte a prueba»: los huecos no pisan nada, no se salen, dicen su tramo y caen del lado de su pista' + (malos.length ? ': ' + [...new Set(malos)].slice(0, 5).join(' | ') : ''));
     ok(errs.length === 0, 'séptima pasada: sin errores de consola' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  }
+  // 12. al entrar en «Ponte a prueba», todos los huecos y el centro dentro del área útil (bajo la cabecera, sobre el banco), en los nueve ejemplos,
+  //     en todas sus vistas, en escritorio y móvil (Constantinopla en el mapa, Guernica en el mapa de ideas y el 98 en la constelación se salían).
+  //     Y en causa y efecto (escritorio), ninguna flecha de la cadena atraviesa un rótulo (la del 98 tachaba «Perder antes que caer»).
+  {
+    const EJ9 = ['ej-constantinopla-1453', 'ej-biblioteca-alejandria', 'ej-libre-albedrio', 'ej-roma-constantinopla', 'ej-guernica-1937', 'ej-ia-entender', 'ej-desamortizacion-mendizabal', 'ej-desastre-98', 'ej-constitucion-1978'];
+    for (const movil of [false, true]) {
+      const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+      const fuera = [], tachan = [], pocos = [], errs = [];
+      for (const id of EJ9) {
+        const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+        await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+        await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+        const fs = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas());
+        for (const f of fs) {
+          await p.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, f); await espera(1400);
+          if (!movil && f === 'causa') {
+            const t = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), ets = [...h.querySelectorAll('.esq-idea:not(.fuera):not(.sin)')].map(e => ({ id: e.dataset.id, r: e.querySelector('.et').getBoundingClientRect() })), out = [];
+              [...h.querySelectorAll('.esq-lazos path.flujo')].filter(l => { const cs = getComputedStyle(l); return cs.display !== 'none' && +cs.opacity > .05 && !l.classList.contains('cruza'); }).forEach(l => { let L = 0; try { L = l.getTotalLength(); } catch (e) { } const M = l.getScreenCTM(); for (let k = 2; k < 49 && L; k++) { const q = l.getPointAtLength(L * k / 50), x = q.x * M.a + M.e, y = q.y * M.d + M.f; const z = ets.find(o => x > o.r.left + 2 && x < o.r.right - 2 && y > o.r.top + 2 && y < o.r.bottom - 2); if (z) { out.push(z.id); break; } } });
+              return [...new Set(out)]; });
+            t.forEach(x => tachan.push(`${id.replace('ej-', '')}: una flecha atraviesa «${x}»`));
+            if (id === 'ej-desastre-98') await p.screenshot({ path: `${SAL}/app-escritorio-98-causa-sin-tachar.png` });
+          }
+          await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(true)); await espera(1800);
+          const r = await p.evaluate(() => {
+            const h = document.querySelector('#visorE .hoja'), A = h.esquema.area(), hr = h.getBoundingClientRect(), T = hr.top + A.t, B = Math.min(hr.top + A.b, h.querySelector('.esq-banco').getBoundingClientRect().top), L = hr.left + A.l, R = hr.left + A.r;
+            const xs = [...h.querySelectorAll('.esq-idea.hueco, .esq-idea.centro')].filter(e => !e.classList.contains('fuera')).map(e => { const r = e.querySelector('.p').getBoundingClientRect(); return { id: e.dataset.id, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+            return { n: h.querySelectorAll('.esq-idea.hueco').length, fuera: xs.filter(o => o.y < T - 2 || o.y > B + 2 || o.x < L - 2 || o.x > R + 2).map(o => `${o.id} (${Math.round(o.x)}, ${Math.round(o.y)})`) };
+          });
+          r.fuera.forEach(x => fuera.push(`${id.replace('ej-', '')}/${f}: ${x}`));
+          if (r.n < 2) pocos.push(`${id.replace('ej-', '')}/${f}: ${r.n}`);
+          if (r.fuera.length) await p.screenshot({ path: `${SAL}/${movil ? 'movil' : 'escritorio'}-prueba-fuera-${id.replace('ej-', '')}-${f}.png` });
+        }
+        await p.close();
+      }
+      const pre = movil ? 'móvil' : 'escritorio';
+      ok(fuera.length === 0, `${pre}, «Ponte a prueba» en los nueve ejemplos y todas sus vistas: los huecos y el centro, dentro del área útil` + (fuera.length ? ': ' + fuera.slice(0, 5).join(' | ') : ''));
+      ok(pocos.length === 0, `${pre}, «Ponte a prueba»: al menos dos huecos en cada vista` + (pocos.length ? ': ' + pocos.join(' | ') : ''));
+      if (!movil) ok(tachan.length === 0, 'escritorio, causa y efecto: ninguna flecha de la cadena atraviesa un rótulo' + (tachan.length ? ': ' + tachan.slice(0, 5).join(' | ') : ''));
+      ok(errs.length === 0, `${pre}, bloque 12: sin errores de consola` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+      await ctx.close();
+    }
   }
   // movimiento reducido
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
