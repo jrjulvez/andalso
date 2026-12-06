@@ -233,7 +233,7 @@
     const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sitios.push(l); });
     // y si al menos un tercio de las ideas tiene sitio: con menos, el mapa sería una lista «Sin lugar» encima del mar
     const conLugar = I.filter(i => i.lugar && isFinite(i.lugar.lat)).length;
-    if (sitios.length >= 3 && conLugar * 3 >= I.length) f.push('mapa');
+    if (sitios.length >= 3 && conLugar >= 6 && conLugar * 3 > I.length) f.push('mapa'); // y al menos seis ideas con sitio: con menos, una lista «Sin lugar» sobre el mar
     f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
     if (roles.has('jugador') || I.some(i => i.px != null) || /campo|futbol/.test(sinAc(E.visualizacion + ' ' + E.forma))) f.push('campo');

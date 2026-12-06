@@ -58,7 +58,7 @@
     },
     {
       "id": "ley-reforma",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "La Ley para la Reforma Política",
       "texto": "Redactada por Torcuato Fernández-Miranda, presidente de las Cortes, derogaba de forma tácita el sistema franquista en solo cinco artículos y convocaba elecciones democráticas. Las propias Cortes franquistas la aprobaron el 18 de noviembre de 1976 con 435 votos de 531 procuradores.",
       "fecha": "18-11-1976",
@@ -79,7 +79,7 @@
     },
     {
       "id": "referendum-1976",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "El referéndum de 1976",
       "texto": "El 15 de diciembre de 1976 se abstuvo el 22,3 % del censo y el sí ganó con el 94,2 % de los votos; Coordinación Democrática, que agrupaba a la oposición, había pedido la abstención porque no se votaba la forma de Estado. El historiador Xosé Manoel Núñez Seixas lo llama «un rotundo éxito para el Gobierno de Suárez».",
       "fecha": "15-12-1976",
@@ -126,7 +126,7 @@
     },
     {
       "id": "pce",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "El «Sábado Santo Rojo»",
       "texto": "El 9 de abril de 1977, Sábado Santo, el Gobierno legalizó el Partido Comunista; el ministro de Marina dimitió y la cúpula del Ejército expresó su repulsa. Suárez escribió años después: «La clave de la credibilidad interna y externa del proceso político [de la transición] era el reconocimiento del PCE», y Manuel Fraga la llamó entonces «un verdadero golpe de Estado».",
       "fecha": "09-04-1977",
@@ -141,7 +141,7 @@
     },
     {
       "id": "elecciones-1977",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "Las primeras elecciones",
       "texto": "El 15 de junio de 1977 se votó por primera vez desde febrero de 1936, con una participación cercana al 80 %: ganó UCD (34 %, 165 escaños) sin mayoría absoluta, seguida del PSOE (29,3 %, 118). El PCE logró el 9,4 % y 20 diputados, y Alianza Popular el 8,3 % y 16.",
       "fecha": "15-06-1977",
@@ -161,7 +161,7 @@
     },
     {
       "id": "amnistia",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "La Ley de Amnistía",
       "texto": "El 15 de octubre de 1977 el Congreso aprobó, con 296 votos a favor, la amnistía para los actos de intencionalidad política cometidos hasta el 15 de junio de 1977. Incluía también a autoridades, funcionarios y agentes que hubieran cometido delitos al perseguirlos.",
       "fecha": "15-10-1977",
@@ -176,7 +176,7 @@
     },
     {
       "id": "moncloa",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "Los Pactos de la Moncloa",
       "texto": "El 25 de octubre de 1977 el Gobierno y los principales partidos firmaron dos acuerdos, uno económico y otro político, con una inflación que había superado el 26 % a mediados de año. Alianza Popular firmó el económico, pero no el político.",
       "fecha": "25-10-1977",
@@ -227,7 +227,7 @@
     },
     {
       "id": "aprobacion",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "Las Cortes la aprueban",
       "texto": "El 31 de octubre de 1978 el Congreso la aprobó con 325 votos a favor, 6 en contra y 14 abstenciones (las del PNV entre ellas), y el Senado con 226 a favor y 5 en contra.",
       "fecha": "31-10-1978",
@@ -247,7 +247,7 @@
     },
     {
       "id": "referendum-1978",
-      "papel": "provoco",
+      "papel": "explica",
       "titulo": "El referéndum del 6 de diciembre",
       "texto": "El 6 de diciembre de 1978 la Constitución se ratificó con el 87,78 % de los votos, que eran el 58,97 % del censo, y una participación del 67,11 %. En el País Vasco, donde el PNV hizo campaña por la abstención, la aprobó solo el 43,6 % del censo.",
       "fecha": "06-12-1978",

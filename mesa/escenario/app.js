@@ -1092,6 +1092,7 @@ $('#alogo').onclick = ev => { ev.preventDefault(); muestraInicio(true); }; // el
 $('#btemas').onclick = ev => { ev.stopPropagation(); pintaMenu(); $('#menu').classList.toggle('on'); };
 document.addEventListener('click', ev => { if (!ev.target.closest('#menu')) $('#menu').classList.remove('on'); });
 function abre(id) {
+  { const a = document.getElementById('aviso'); if (a) { a.classList.remove('on'); clearTimeout(aviso.t); } } // el aviso de un tema no se arrastra a otro
   est.actual = id; ls.set('aa_escenarios', JSON.stringify(est)); $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); cierraFicha(); momento = null; modo = null; primero = null;
   const t = tema(); ponVista(t); pintaCab(); pinta(); setTimeout(() => vista.vuela(todos(t)), 150);
   if (t && t.sinCuenta && t.wikiPend && !t.wiki) { t.wikiPend = 1; setTimeout(reintentaWiki, 800); } // Wikipedia no contestó la otra vez: se intenta de nuevo

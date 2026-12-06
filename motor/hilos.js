@@ -936,7 +936,8 @@
       const deAqui = /\bespan|madrid|barcelon|cataluñ|catalun|andaluc|castilla|valencia|galicia|prado|sevilla|bilbao|calella|toledo|zaragoza/.test(txt);
       const excluido = doms.some(d => d.espana && (d.espana.no || []).includes(P.area));
       if (excluido) { /* lo de España ya va en lo que estudias */ }
-      else if (e && T.anio < 1982 && asuntoOK(T) && (T.tipo === 'hecho' || T.clase === 'obra')) pon('acercar', 'pais', 2.5, { pregunta: deAqui ? `¿Qué significaba ${asunto(T)} en ${e.de}?` : `¿Cómo llegó ${hecho ? 'la noticia de ' : ''}${asunto(T)} a ${e.de}?`, porque: deAqui ? `Porque vives en España, y en ${cuando} España era otro país: ${e.que}.` : `Porque vives en España, y en ${cuando} España era ${e.que}.`, anade: { lado: L('provoca', 'depende'), rama: e.de.charAt(0).toUpperCase() + e.de.slice(1), vista: deAqui ? 'tiempo' : 'mapa' } });
+      // solo con una obra (una canción, un cuadro, un libro): qué significaba en la España de su año, o cómo llegó a ella; con hechos salía sin sentido («la Revolución Gloriosa… a la España isabelina», «la Segunda República en la España de la República»: crítica 5 de Lucía)
+      else if (e && T.anio < 1982 && asuntoOK(T) && T.clase === 'obra') pon('acercar', 'pais', 2.5, { pregunta: deAqui ? `¿Qué significaba ${asunto(T)} en ${e.de}?` : `¿Cómo llegó ${asunto(T)} a ${e.de}?`, porque: deAqui ? `Porque vives en España, y en ${cuando} España era otro país: ${e.que}.` : `Porque vives en España, y en ${cuando} España era ${e.que}.`, anade: { lado: L('provoca', 'depende'), rama: e.de.charAt(0).toUpperCase() + e.de.slice(1), vista: deAqui ? 'tiempo' : 'mapa' } });
       // (sin hecho no hay hilo: «¿A quién le ha tocado en España…?» o «¿Cómo llegó… a Argentina?» solo cambiaban el rótulo)
     }
     // 3. lo que estudias: lo escrito a mano para tu área
