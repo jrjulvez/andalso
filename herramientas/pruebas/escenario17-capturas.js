@@ -29,8 +29,13 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
     ok(await p.locator('#tu [data-niv]').count() === 3 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: tres botones y dónde vives');
     ok(/esquema/.test(await p.locator('#sub').textContent()) && /fuente/.test(await p.locator('#sub').textContent()), 'debajo del titular, una línea dice qué hace (un esquema de ideas, con sus fuentes)');
-    const avF = await p.locator('#aviso').textContent(); console.log('     al transformarse:', avF);
-    ok(/Visto como/.test(avF) && /mapa de ideas/.test(avF), 'la transformación automática se explica y dice cómo volver');
+    const vF = await p.evaluate(mov => { const x = mov ? document.querySelector('#sub') : document.querySelector('#visto.on'); if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
+      const tapa = [...document.querySelectorAll('#visorE .esq-idea')].some(n => { const q = n.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
+      return { txt: x.textContent, tapa, enAviso: /Visto como/.test(document.querySelector('#aviso').textContent) && document.querySelector('#aviso').classList.contains('on') }; }, mov);
+    console.log('     al transformarse:', vF.txt);
+    ok(/Visto como/.test(vF.txt) && /mapa de ideas/.test(vF.txt), 'la transformación automática se explica y dice cómo volver');
+    ok(!vF.tapa && !vF.enAviso, 'esa explicación no tapa ninguna idea del esquema');
+    await p.waitForTimeout(5600); ok(!(await p.locator('#visto.on').count()) && !/Visto como/.test(await p.locator('#sub').textContent()), 'y se desvanece a los pocos segundos');
     // 2. tirar de un hilo: antes y después (la pregunta se vuelve ideas, con halo, y el rótulo dice de dónde vienen)
     await foto(p, '31-hilo-antes'); const cuenta = () => p.$$eval('#visorE .esq-idea[data-id]', xs => xs.filter(x => !/^q-/.test(x.dataset.id)).length), n0 = await cuenta();
     const tocada = await p.evaluate(() => { const b = document.querySelector('#puertas .puerta'); const i = b.querySelector('i'), sm = b.querySelector('small'); const q = b.textContent.replace(i ? i.textContent : '', '').replace(sm ? sm.textContent : '', '').trim(); b.click(); return q; }); await p.waitForTimeout(1400); await foto(p, '32-hilo-despues');
@@ -134,10 +139,13 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // el toque abre la idea que tocas (antes, «Un sultán de 21 años» abría «Saqueo, mezquita y capital» en el móvil)
     c = await contexto(); p = await abre(c);
-    const sb = await p.evaluate(() => { const n = [...document.querySelectorAll('#visorE .esq-idea')].find(x => /sultán/i.test(x.textContent)); const r = (n.querySelector('.p, b, span') || n).getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 30), y: r.top + r.height / 2 }; });
+    const sb = await p.evaluate(() => { const n = [...document.querySelectorAll('#visorE .esq-idea')].find(x => /sultán/i.test(x.textContent)); const r = (n.querySelector('b') || n).getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 40), y: r.top + r.height / 2 }; });
     if (mov) await p.touchscreen.tap(sb.x, sb.y); else await p.mouse.click(sb.x, sb.y);
     await p.waitForTimeout(900); const fic = await p.evaluate(() => { const f = document.querySelector('#visorE .esq-ficha.on'); return f ? f.textContent : ''; });
     ok(/sultán/i.test(fic) && !/^\s*×?\s*Lo que provocó\s*Saqueo/.test(fic), 'tocar «Un sultán de 21 años» abre su ficha, no otra'); await foto(p, '53-toque-sultan');
+    if (mov) { await p.evaluate(() => { const c = document.querySelector('#visorE .esq-ficha .cierra'); if (c) c.click(); }); await p.waitForTimeout(800);
+      const hv = await p.evaluate(() => ({ h: Math.round(document.querySelector('#visorE').getBoundingClientRect().height), pl: document.body.classList.contains('plegada') }));
+      ok(hv.pl && hv.h > 500, `en el móvil, con la cabecera plegada, el esquema pasa de 500 px (${hv.h})`); }
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // lo que se estudia no es una pregunta: «La desamortización de Mendizábal» nace como «Un tema»
     c = await contexto(); p = await abre(c); await p.fill('#q', 'La Restauración borbónica'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);

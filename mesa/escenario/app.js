@@ -470,7 +470,8 @@ const VVisor = (() => {
     let c = document.getElementById('visorE'); if (c) return c;
     c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c);
     // «Ponte a prueba»: mientras dura, la franja de hilos y los ejemplos se apartan; al salir, no se queda nada colgado
-    // cada visor se monta en su propia hoja dentro de #visorE: al rehacerlo, la vieja se suelta y se destruye después (sus temporizadores no tocan la nueva)
+    // una sola hoja dentro de #visorE: el visor ya limpia bien en destruye() (temporizadores, observadores y clases), así que se rehace en la misma
+    const hoja = document.createElement('div'); hoja.className = 'hoja'; c.appendChild(hoja); caja.hoja = hoja;
     caja.mo = new MutationObserver(() => { const h = c.querySelector(':scope > .esq'), p = !!(h && h.classList.contains('prueba')); if (p === document.body.classList.contains('en-prueba')) return; document.body.classList.toggle('en-prueba', p); if (p) cierraFicha(); else { const a = c.querySelector('.esq-aviso'); if (a) a.classList.remove('on'); } midePie(); });
     // en el móvil, al tocar el esquema la cabecera se pliega a la fila del logotipo
     // (después del toque, no en pointerdown: plegar mueve el esquema y el toque caía en otra idea, «Un sultán» abría «Saqueo»)
@@ -491,9 +492,21 @@ const VVisor = (() => {
   function cuentaForma(f) {
     if (f === 'ideas' || !PORQUE_F[f]) return;
     const b = document.querySelector(`#visorE .esq-formas button[data-f="${f}"]`), nom = ((b && b.textContent) || f).trim().toLowerCase(), por = f === 'constelacion' && nom !== 'posturas' ? 'porque estas ideas se agrupan por afinidad' : f === 'tiempo' && nom === 'épocas' ? 'porque esto va de épocas' : PORQUE_F[f];
-    aviso(`Visto como <b>${esc(nom)}</b>, ${por}. Para volver al <b>mapa de ideas</b>, tócalo abajo, en «Ver como».`, true, 'abajo');
+    // nunca encima del esquema: en el escritorio, texto pequeño en la fila de «Ver como»; en el móvil, en la cabecera. Unos 5 s y se desvanece
+    if (innerWidth > 760) {
+      const fs = document.querySelector('#visorE .esq-formas'), zm = document.querySelector('#visorE .esq-zoom'); if (!fs) return;
+      const r = fs.getBoundingClientRect(), z = zm ? zm.getBoundingClientRect() : { left: innerWidth - 24 };
+      let x = document.getElementById('visto'); if (!x) { x = document.createElement('p'); x.id = 'visto'; x.setAttribute('role', 'status'); document.body.appendChild(x); }
+      x.innerHTML = `Visto como <b>${esc(nom)}</b>, ${por}. Puedes volver al <b>mapa de ideas</b> aquí al lado.`;
+      x.style.left = (r.right + 20) + 'px'; x.style.top = (r.top + r.height / 2) + 'px'; x.style.maxWidth = Math.max(200, z.left - r.right - 40) + 'px';
+      x.classList.add('on'); clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => x.classList.remove('on'), 5000);
+    } else {
+      const sub = $('#sub'); if (!sub || document.body.classList.contains('plegada')) return;
+      sub.classList.add('visto'); sub.innerHTML = `Visto como <b>${esc(nom)}</b>, ${por}. Puedes volver al <b>mapa de ideas</b> en las vistas.`;
+      clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => { sub.classList.remove('visto'); const t = tema(); if (t && t.id === (V && V.id)) pintaCab(); }, 5000);
+    }
   }
-  function quita() { document.body.classList.remove('con-ficha'); if (V) { clearTimeout(V.auto); const v = V; if (v.hoja) v.hoja.remove(); setTimeout(() => { try { v.api.destruye(); } catch (e) {} }, 600); V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
+  function quita() { document.body.classList.remove('con-ficha'); if (V) { clearTimeout(V.auto); const v = V; try { v.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
@@ -502,7 +515,7 @@ const VVisor = (() => {
       onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
     if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
-    const hoja = document.createElement('div'); hoja.className = 'hoja'; c.appendChild(hoja); caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
+    const hoja = caja.hoja; hoja.innerHTML = ''; caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
     const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
     V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino, hecho: !op.desde };
     if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
