@@ -485,9 +485,9 @@
       }
       // en el móvil, el centro siempre a la vista al entrar: si empezar arriba lo deja fuera, la cámara baja hasta él
       // (queda algo por encima de la mitad, con lo que lleva a él encima y lo que provocó debajo; lo de antes se recorre hacia arriba)
-      if (esMovil()) {
+      if (esMovil() && !soloAncho) {
         const cp = pos[E.centro.id];
-        if (cp && !cp.fuera) { const cy = cp.y * kk + (cp.oy || 0) + y; if (cy < m.t + 24 || cy > m.t + ah - 90) y = lim(m.t + ah * .5 - cp.y * kk - (cp.oy || 0), Math.min(m.t + ah - b[3], m.t + 26 - b[1]), m.t + 26 - b[1]); }
+        if (cp && !cp.fuera) { const cy = cp.y * kk + (cp.oy || 0) + y; if (cy < m.t + 10 || cy > m.t + ah - 36) y = lim(m.t + ah * .5 - cp.y * kk - (cp.oy || 0), Math.min(m.t + ah - b[3], m.t + 26 - b[1]), m.t + 26 - b[1]); }
       }
       return { x, y, k: kk };
     }
@@ -1234,6 +1234,8 @@
       const caja = (N, l, d) => { const [x, y] = pantN(N), c = cajaEt(N, l); return [x + d[0] + c[0], y + d[1] + c[1], x + d[0] + c[2], y + d[1] + c[3]]; };
       ns.forEach(N => {
         const [x, y] = pantN(N), dentro = x > -40 && x < W + 40 && y > -40 && y < H + 40;
+        // una idea que ya está bajo la cabecera (en el móvil, al recorrer hacia arriba) no se fía de ella: solo cuenta no pisar a nadie
+        const fueraV = B => B[0] < 4 || B[2] > W - 4 || (y >= (S.M ? S.M.t : 0) && B[1] < (S.M ? S.M.t : 0) - 4);
         const lados = N.lado === 'medio' ? ['medio'] : S.forma === 'ideas' ? [N.lado] : (fijos ? [N.lado, OPUESTO[N.lado], 'arr', 'aba'] : [N.lado, 'der', 'izq', 'arr', 'aba']).filter((v, k, a) => v && a.indexOf(v) === k);
         const intenta = () => {
           for (const l of lados) {
@@ -1457,9 +1459,9 @@
         if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id)) huecos.push(i.id); });
       }
       // sin cartel flotante (tapaba el primer hueco): cómo se juega va en la cabecera del banco hasta la primera pieza
-      // si aún quedan dos huecos con el mismo rótulo (fuera de la línea del tiempo, donde ya lo dice el eje), el año los distingue;
+      // si aún quedan dos huecos con el mismo rótulo, el año los distingue (y el hueco lo dice);
       // si ni eso, son intercambiables (comprueba acepta cualquiera de las dos)
-      const sufijo = {}, grupos_ = {}; if (S.forma !== 'tiempo') huecos.forEach(id => { const k = pistaDe(porId(id)); (grupos_[k] = grupos_[k] || []).push(id); });
+      const sufijo = {}, grupos_ = {}; huecos.forEach(id => { const k = pistaDe(porId(id)); (grupos_[k] = grupos_[k] || []).push(id); });
       Object.values(grupos_).forEach(xs => { if (xs.length < 2) return; const as = xs.map(id => anoCorto(porId(id))); xs.forEach((id, j) => { if (as[j] && as.filter(a => a === as[j]).length === 1) sufijo[id] = ' · ' + as[j]; }); });
       S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos), pista: true, repaso: !!pedidas.length, sufijo };
       aviso.classList.remove('on'); cont.classList.add('prueba'); marcaHuecos(); pintaBanco(); pintaFormas();

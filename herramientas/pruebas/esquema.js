@@ -418,7 +418,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     ok(errs.length === 0, `${pre}: sin errores de consola` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     await ctx.close();
   }
-  // (b) móvil: el centro a la vista al entrar en cada ejemplo, y en cada forma; los años no se pegan al borde (16 px como mínimo)
+  // (b) móvil: el centro a la vista al entrar en cada ejemplo, y en cada forma (menos el mapa, que se ajusta al ancho y de alto se recorre);
+  //     nada se pega al borde (los años de la línea del tiempo tampoco)
   {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
     const fuera = [], pegados = [], errs = [];
@@ -430,7 +431,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       for (const f of [f0].concat(fs.filter(x => x !== f0))) {
         if (f !== f0) { await p.evaluate(f => document.querySelector('#visorE .hoja').esquema.verComo(f), f); await espera(1500); }
         const r = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), A = h.esquema.area(), hr = h.getBoundingClientRect(), q = h.querySelector('.esq-idea.centro .p').getBoundingClientRect(); const xs = [...h.querySelectorAll('.esq-idea:not(.fuera) .et, .esq-idea:not(.fuera) .ano')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width).map(e => e.getBoundingClientRect().left); return { y: q.top + q.height / 2, T: hr.top + A.t, B: hr.top + A.b, minx: Math.min(...xs) }; });
-        if (r.y < r.T || r.y > r.B) fuera.push(`${id.replace('ej-', '')}/${f}${f === f0 ? ' (entrada)' : ''}: y=${Math.round(r.y)} fuera de ${Math.round(r.T)}-${Math.round(r.B)}`);
+        if (f !== 'mapa' && (r.y < r.T || r.y > r.B)) fuera.push(`${id.replace('ej-', '')}/${f}${f === f0 ? ' (entrada)' : ''}: y=${Math.round(r.y)} fuera de ${Math.round(r.T)}-${Math.round(r.B)}`);
         if (r.minx < 12) pegados.push(`${id.replace('ej-', '')}/${f}: x=${Math.round(r.minx)}`);
         if (['ej-desastre-98', 'ej-roma-constantinopla', 'ej-constitucion-1978'].includes(id) && f === f0) await p.screenshot({ path: `${SAL}/app-movil-entrada-${id.replace('ej-', '')}.png` });
       }
