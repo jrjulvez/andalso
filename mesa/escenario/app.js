@@ -1364,7 +1364,7 @@ async function pregunta(q, etiqueta) {
     capa.elementos.forEach(e => { if (e.sala && cambia[e.sala] && !ya.has(e.sala)) e.sala = cambia[e.sala]; });
     capa.rutas.forEach(r => { if (cambia[r.de] && !ya.has(r.de)) r.de = cambia[r.de]; if (cambia[r.a] && !ya.has(r.a)) r.a = cambia[r.a]; });
     capa.q = etiqueta || q; t.capas.push(capa); t.actualizado = Date.now(); momento = null; guarda(t); vista.quitaBorradores(); enciende(capa.id, capa.elementos);
-    const v = capa.verificacion || {}, nq = (v.quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`);
+    const v = capa.verificacion || {}, nq = (v.quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`, false, 'abajo');
     pintaCuenta();
   } catch (e) {
     vista.quitaBorradores(); aviso('No ha salido: ' + esc(e.message), true);
@@ -1572,7 +1572,7 @@ async function articula(t, q, etiqueta) {
     v.id = capa.id; v.q = capa.q; v.tiempo = 'ninguno'; if (!v.puertas || v.puertas.length < 3) v.puertas = capa.puertas; delete v.comprobando;
     const i = t.capas.findIndex(c => c.id === capa.id); if (i >= 0) t.capas[i] = v; guarda(t);
     VArticula.sella(v.id); pinta();
-    const nq = ((v.verificacion || {}).quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`);
+    const nq = ((v.verificacion || {}).quitados || []).length; if (nq) aviso(`He quitado ${nq} ${nq === 1 ? 'dato que no he podido' : 'datos que no he podido'} comprobar.`, false, 'abajo');
     pintaCuenta();
   } catch (e) {
     aviso('No ha salido: ' + esc(e.message), true);
