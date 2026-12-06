@@ -2,6 +2,8 @@
 // primera visita, tirar de un hilo (antes y después), al volver («Te dejaste a medias»), cada ejemplo en su forma,
 // traer algo nuevo sin cuenta (nace la semilla y luego «para que crezca, entra»), el perfil cambiando los hilos,
 // las ideas clave encendidas en el esquema y «Ponte a prueba» (y que al salir no se queda nada colgado).
+// Pasada 3: volver («La última vez tiraste de…», Repásalas), el hilo que tocaste, «el guernica», la semilla con Wikipedia (simulada),
+// el perfil (Universidad, Curiosidad, dónde), el toque fantasma, «+2 más abajo», «Un tema» y los ejemplos de Historia de España.
 // Uso: node herramientas/pruebas/escenario17-capturas.js (servidor en PUERTO, 8767 por defecto). Sin IA: la API se corta.
 const { chromium } = require('playwright'); const path = require('path');
 const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
@@ -28,7 +30,6 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
     ok(await p.locator('#tu [data-niv]').count() === 3 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: tres botones y dónde vives');
-    ok(/esquema/.test(await p.locator('#sub').textContent()) && /fuente/.test(await p.locator('#sub').textContent()), 'debajo del titular, una línea dice qué hace (un esquema de ideas, con sus fuentes)');
     const vF = await p.evaluate(mov => { const x = mov ? document.querySelector('#sub') : document.querySelector('#visto.on'); if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
       const tapa = [...document.querySelectorAll('#visorE .esq-idea')].some(n => { const q = n.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
       return { txt: x.textContent, tapa, enAviso: /Visto como/.test(document.querySelector('#aviso').textContent) && document.querySelector('#aviso').classList.contains('on') }; }, mov);
@@ -36,6 +37,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(/Visto como/.test(vF.txt) && /mapa de ideas/.test(vF.txt), 'la transformación automática se explica y dice cómo volver');
     ok(!vF.tapa && !vF.enAviso, 'esa explicación no tapa ninguna idea del esquema');
     await p.waitForTimeout(5600); ok(!(await p.locator('#visto.on').count()) && !/Visto como/.test(await p.locator('#sub').textContent()), 'y se desvanece a los pocos segundos');
+    ok(/esquema/.test(await p.locator('#sub').textContent()) && /fuente/.test(await p.locator('#sub').textContent()), 'debajo del titular, una línea dice qué hace (un esquema de ideas, con sus fuentes)');
     // 2. tirar de un hilo: antes y después (la pregunta se vuelve ideas, con halo, y el rótulo dice de dónde vienen)
     await foto(p, '31-hilo-antes'); const cuenta = () => p.$$eval('#visorE .esq-idea[data-id]', xs => xs.filter(x => !/^q-/.test(x.dataset.id)).length), n0 = await cuenta();
     const tocada = await p.evaluate(() => { const b = document.querySelector('#puertas .puerta'); const i = b.querySelector('i'), sm = b.querySelector('small'); const q = b.textContent.replace(i ? i.textContent : '', '').replace(sm ? sm.textContent : '', '').trim(); b.click(); return q; }); await p.waitForTimeout(1400); await foto(p, '32-hilo-despues');
@@ -55,7 +57,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     await p.reload(); await p.waitForTimeout(4200); const subV = await p.locator('#sub').textContent(); console.log('     al volver:', subV);
     ok(/La última vez tiraste de/.test(subV) && subV.includes(corta(tocada)) && /añadiste (\d+ ideas|una idea)/.test(subV) && /¿Te acuerdas\?/.test(subV), 'al volver: «La última vez tiraste de «…» y añadiste N ideas. ¿Te acuerdas?»');
     ok(!/Te dejaste a medias/.test(subV), 'al volver no dice «Te dejaste a medias» de lo que ya terminaste');
-    ok(await p.locator('#repasa').isVisible() && await p.locator('#osigue').isVisible(), 'al volver: «Repásalas» y el siguiente hilo que te espera');
+    ok(await p.evaluate(() => ['#repasa', '#osigue'].every(sel => { const b = document.querySelector(sel); if (!b) return false; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + Math.min(20, r.width / 2), r.top + r.height / 2); return r.width > 0 && e && b.contains(e); })), 'al volver: «Repásalas» y el siguiente hilo que te espera, a la vista y tocables');
     ok(await cuenta() === n1, 'al volver: el ejemplo sigue con lo que creció'); await foto(p, '33-al-volver');
     await p.evaluate(() => document.querySelector('#repasa').click()); await p.waitForTimeout(1800); await foto(p, '45-repasalas');
     const rep = await p.evaluate(() => ({ prueba: document.body.classList.contains('en-prueba'), huecos: [...document.querySelectorAll('#visorE .esq-idea.hueco')].map(x => x.dataset.id) }));

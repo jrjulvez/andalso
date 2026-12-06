@@ -5,7 +5,7 @@ Estado: pasada 3 lista para que la mire el coordinador (06-12). Encima de la pas
 - el perfil: los tres botones cambian algo a la vista, y «dónde vives» tiene un selector propio;
 - tres ejemplos de Historia de España;
 - `sw.js` en v58;
-- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (RECUENTO comprobaciones, 0 errores).
+- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (34 y 173 comprobaciones, 0 errores).
 
 Pasada 2 (06-12, 01:30 UTC). Hecho:
 - cada tema abre en su forma y nace con la transformación;
@@ -56,13 +56,21 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
 
 **De la estudiante**
 - La etiqueta del hilo ya no empieza por «º de Bachillerato»: al buscar el punto se salta «2.º». Las etiquetas largas se cortan por una coma, una «y» o un «que» antes de recurrir a «…».
-- La transformación automática se explica: «Visto como línea del tiempo, porque esto va de fechas. Para volver al mapa de ideas, tócalo abajo, en «Ver como»».
+- La transformación automática se explica: «Visto como línea del tiempo, porque esto va de fechas. Puedes volver al mapa de ideas…».
+  - No tapa nunca el esquema. En el escritorio es texto pequeño en la fila de «Ver como», a la derecha de «Ponte a prueba». En el móvil ocupa el subtítulo de la cabecera.
+  - Dura 5 s y se desvanece.
 - Debajo del titular hay una línea que dice qué hace: «Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente.»
 - **El toque que abría otra idea** («Un sultán…» abría «Saqueo…»): no era el plegado de la cabecera, sino un *toque fantasma*.
   - El visor abre la ficha en `pointerup`. El `click` que el navegador manda justo después cae dentro de la ficha recién abierta, en un botón de «Se une con».
   - La app ahora descarta ese `click` si el `pointerup` fue en el lienzo hace menos de 0,5 s.
   - El plegado de la cabecera se hace 450 ms después del toque, no en `pointerdown`.
 - Al tirar de un hilo, si alguna idea nueva queda fuera de la vista, el aviso trae «+2 más abajo →», que lleva a cada una.
+- Nada supone el curso ni la PAU si no lo has dicho:
+  - la etiqueta de reserva de lo grabado es «Para estudiarlo»;
+  - el ejemplo del campo del perfil es «Historia, Derecho, por curiosidad…»;
+  - lo tuyo lo dice `motor/hilos.js`.
+- El visor vuelve a montarse en una sola hoja, porque su `destruye()` ya limpia bien.
+- En el móvil, con la cabecera plegada, el esquema pasa de 500 px de alto (hay una comprobación).
 
 **Ejemplos de Historia de España** (`docs/contenido/`)
 - Son tres: desamortización de Mendizábal (línea del tiempo), desastre del 98 (causa y efecto) y Constitución de 1978 (línea del tiempo).
@@ -75,7 +83,7 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
 **La pregunta como nodo**
 - Se pasa siempre en `poner(…, {pregunta})`.
 - Se pinta en la línea del tiempo (Constantinopla).
-- En «Posturas» (libre albedrío): POSTURAS.
+- En «Posturas» (libre albedrío, forma `constelacion`) también, después de tirar de un hilo. Las dos cosas tienen comprobación.
 
 **Pruebas y capturas**
 - `escenario17-capturas.js` tiene comprobaciones nuevas para todo lo de arriba, con Wikipedia simulada.
