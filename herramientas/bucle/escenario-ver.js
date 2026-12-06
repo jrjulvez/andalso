@@ -11,9 +11,9 @@ const casos = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirS
     p.on('pageerror', e => err.push(e.message));
     await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} })); await p.route(/tile\.openstreetmap\.org/, r => r.abort());
     await p.addInitScript(s => { if (!sessionStorage.getItem('_v')) { localStorage.setItem('aa_escenarios', s); sessionStorage.setItem('_v', 1); } }, JSON.stringify({ temas: [t], actual: t.id }));
-    await p.goto(URL_); await p.waitForTimeout(3000);
+    await p.goto(URL_); await p.waitForTimeout(5000);
     await p.screenshot({ path: path.join(dir, `${caso}-${mov ? 'movil' : 'escritorio'}-ver.png`) });
-    console.log(caso, mov ? 'móvil' : 'escritorio', 'piezas', await p.locator('#articula .pz').count(), 'errores', err.length);
+    console.log(caso, mov ? 'móvil' : 'escritorio', 'ideas en el visor', await p.locator('#visorE .esq-idea').count(), 'errores', err.length);
     await c.close();
   }
   await b.close();
