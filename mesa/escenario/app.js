@@ -963,7 +963,7 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
   $('#tudonde').onclick = ev => { ev.stopPropagation(); abreDonde($('#tudonde')); };
 }
 // el nombre de un tema en las listas: su título o, en una semilla sin título, lo que trajiste (corto)
-const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); const y = x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : ''; return y ? (/^https?:/i.test(y) ? y : y.charAt(0).toLocaleUpperCase('es') + y.slice(1)) : 'Tu tema'; };
+const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); const y = x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : ''; return y ? (/^https?:/i.test(y) ? y : y.replace(/^([¿¡«"'(\s]*)(\S)/, (m, a, b) => a + b.toLocaleUpperCase('es'))) : 'Tu tema'; };
 const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /bachiller|eso\b|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
 function cambiaPerfil(c) { // se guarda en este dispositivo y los hilos cambian delante de ti
   ls.set('aa_perfil', JSON.stringify(Object.assign(perfil(), c))); pintaTu(); try { pintaInvita(); } catch (e) {}
@@ -1219,7 +1219,7 @@ function parecido(t) { // «Se parece a…»: un ejemplo grabado que comparte pa
     const ya = ej.anio, comun = [...G].filter(w => !/^\d+$/.test(w) && P.has(w)).length;
     if (ya != null && anios.length) { const d = Math.min(...anios.map(a => Math.abs(a - ya))); if (d > 25) continue; } // Cádiz 1812 no se parece a la Constitución de 1978
     const cerca = ya != null && anios.some(a => Math.abs(a - ya) <= (comun ? 25 : 10)) ? 1 : 0; // solo por la época, muy cerca (la guerra de Cuba de 1895 y el 98)
-    if (comun < 2 && !cerca) continue; // una palabra suelta no basta («Constitución»)
+    if (!comun || (comun < 2 && !cerca)) continue; // una palabra suelta no basta («Constitución»), ni la época sola (Chernóbil no se parece a 1978)
     const s = comun * 2 + cerca; if (!mejor || s > mejor.s) mejor = { s, ej };
   }
   return mejor && mejor.ej;
