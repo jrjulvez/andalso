@@ -1148,7 +1148,12 @@ function primeraFrase(x) {
   return x.length <= 320 ? x : x.slice(0, 300).replace(/\s\S*$/, '') + '…';
 }
 async function buscaWiki(q) {
-  const lim = (u, ms) => { const c = new AbortController(), tt = setTimeout(() => c.abort(), ms || 5000); return fetch(u, { signal: c.signal }).finally(() => clearTimeout(tt)); };
+  const lim1 = (u, ms) => { const c = new AbortController(), tt = setTimeout(() => c.abort(), ms || 5000); return fetch(u, { signal: c.signal }).finally(() => clearTimeout(tt)); };
+  const lim = async u => { // si Wikipedia dice «demasiadas peticiones» (429), falla o se cae la red, otra vez a los 1,5 s; si vuelve a fallar, nada (la semilla honesta)
+    try { const r = await lim1(u); if (r.ok || (r.status !== 429 && r.status < 500)) return r; } catch (e) {}
+    await new Promise(ok => setTimeout(ok, 1500));
+    try { return await lim1(u); } catch (e) { return { ok: false, status: 0, json: async () => null }; }
+  };
   const limpio = q.replace(/[¿?¡!«»"]/g, ' ').replace(/\s+/g, ' ').trim(); if (!limpio) return null;
   const r = await lim(`${WIKI}/w/api.php?action=query&list=search&srlimit=1&srprop=&format=json&formatversion=2&origin=*&srsearch=` + encodeURIComponent(limpio));
   if (!r.ok) return null; const j = await r.json(), hit = j && j.query && j.query.search && j.query.search[0]; if (!hit || !hit.title) return null;

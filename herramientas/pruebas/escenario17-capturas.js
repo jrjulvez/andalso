@@ -217,6 +217,17 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       ok(/Los relojes de sol de mi barrio/.test(menu) && /Me han contado que en el pueblo/.test(menu) && !/Tu tema/.test(menu), '«Tus temas» lleva el título de cada semilla');
       await foto(p, '58-tus-temas'); await p.locator('#btemas').click(); }
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // Wikipedia con 429: un reintento a los 1,5 s; si sale bien, la frase; si vuelve a fallar, la semilla honesta sin errores
+    for (const [veces, cuenta] of [[1, 'un 429 y luego bien'], [9, 'dos 429 seguidos']]) {
+      c = await contexto(); p = await abre(c); let n429 = 0, tSearch = [];
+      await p.route('https://es.wikipedia.org/**', async r => { const u = r.request().url(); if (/list=search/.test(u)) { tSearch.push(Date.now()); if (n429 < veces) { n429++; return r.fulfill({ status: 429, body: 'Too Many Requests' }); } } return r.fallback(); });
+      await p.fill('#q', 'La Paz de Westfalia de 1648'); await p.locator('#enviar').click(); await p.waitForTimeout(4200);
+      const wk = await p.locator('#articula .wiki').count(), hueco = tSearch.length > 1 ? tSearch[1] - tSearch[0] : 0;
+      ok(tSearch.length === 2 && hueco >= 1300, `Wikipedia con ${cuenta}: reintenta una vez, a los ${hueco} ms (${tSearch.length} búsquedas)`);
+      if (veces === 1) ok(wk === 1, 'tras el reintento, la semilla trae la frase de Wikipedia');
+      else ok(!wk && /Tu semilla/.test(await p.locator('#articula').textContent()), 'si vuelve a fallar, la semilla honesta');
+      ok(!p.err.length, 'sin errores de consola: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    }
     // 13. lo que escribes en la pregunta abierta y guardas en la nota se queda en el tema (al recargar y al volver desde otro ejemplo)
     c = await contexto(); p = await abre(c, '?ej=ej-constitucion-1978'); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200);
