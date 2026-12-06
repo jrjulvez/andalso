@@ -601,7 +601,7 @@ const VArticula = (() => {
   }
   function tarjetaCentro(t, e, nace) {
     const x = document.createElement('div'), sem = !e;
-    if (sem) e = { id: '_semilla', n: t.semilla ? t.semilla.texto : (t.titulo || ''), capa: '' };
+    if (sem) e = { id: '_semilla', n: t.semilla ? nombreTema({ semilla: t.semilla }) : (t.titulo || ''), capa: '' };
     const m = textoMarca(e), cm = COLOR_MARCA[e.marca] || 'var(--gris)', preg = t.escenario === 'pregunta';
     x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
     const nombreF = t.formaLibre ? t.formaLibre.nombre : t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
@@ -959,7 +959,7 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
   $('#tudonde').onclick = ev => { ev.stopPropagation(); abreDonde($('#tudonde')); };
 }
 // el nombre de un tema en las listas: su título o, en una semilla sin título, lo que trajiste (corto)
-const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); return x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : 'Tu tema'; };
+const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); const y = x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : ''; return y ? (/^https?:/i.test(y) ? y : y.charAt(0).toLocaleUpperCase('es') + y.slice(1)) : 'Tu tema'; };
 const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /bachiller|eso\b|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
 function cambiaPerfil(c) { // se guarda en este dispositivo y los hilos cambian delante de ti
   ls.set('aa_perfil', JSON.stringify(Object.assign(perfil(), c))); pintaTu(); try { pintaInvita(); } catch (e) {}
