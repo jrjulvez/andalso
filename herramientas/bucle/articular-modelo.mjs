@@ -7,7 +7,7 @@ const [m, entrada, nombre] = process.argv.slice(2), modelo = m === 'sonnet' ? 'c
 const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../docs/bucle/escenario');
 const perfil = { donde: 'España', estudia: 'Historia y Filosofía en 2.º de Bachillerato', otros: [], antes: [] };
 const t0 = Date.now(), cu = AR.cuerpo(entrada, { perfil, modelo, max_tokens: 5000 });
-const r = await fetch('https://api.andalso.news/', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://andalso.news', 'x-andalso-codigo': process.env.BUCLE_CODIGO || '' }, body: JSON.stringify(cu) });
+const r = await fetch('https://api.andalso.news/', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (process.env.BUCLE_CODIGO || '') } /* carril de evaluación: sin origen (docs/METODOLOGIA.md §8) */, body: JSON.stringify(cu) });
 const j = await r.json().catch(() => ({})), txt = AR.textoRespuesta(j);
 fs.writeFileSync(path.join(dir, `${nombre}-${m}.txt`), txt);
 let es = null; try { es = AR.lee(txt, { entrada }); } catch (e) {}

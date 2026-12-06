@@ -14,7 +14,8 @@ const CASOS = {
   filosofica: '¿Qué quiso decir Descartes con pienso, luego existo?',
   geopolitica: '¿Por qué importa Taiwán?',
   sentencia: '¿Qué significa que el Constitucional anulara el estado de alarma de 2020?',
-  ia: '¿Nos quitará el trabajo la inteligencia artificial?'
+  ia: '¿Nos quitará el trabajo la inteligencia artificial?',
+  imprevisto: '¿Por qué el cielo es azul?'
 };
 const args = process.argv.slice(2), iMax = args.indexOf('--max'), MAX = iMax >= 0 ? +args[iMax + 1] : 16, crece = args.includes('--crece');
 const elegidos = args.filter((a, i) => CASOS[a] && args[i - 1] !== '--max');
