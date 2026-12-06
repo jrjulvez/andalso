@@ -1,4 +1,4 @@
-Estado: cuarta pasada hecha (06-12-2026; ver «Tercera pasada» y «Cuarta pasada» abajo). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
+Estado: sexta pasada hecha (06-12-2026; ver «Sexta pasada» abajo, y antes «Tercera», «Cuarta» y «Quinta pasada»). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -184,6 +184,36 @@ Medido en la app (`mesa/escenario/`) con los nueve ejemplos, en cada forma y en 
   - no hay ningún error de consola.
 
 Capturas nuevas: `app-escritorio-*.png` y `app-movil-*.png` (Constitución, desamortización y 98 en constelación, causa y tiempo) y `app-escritorio-ficha.png`.
+
+## Sexta pasada (06-12-2026)
+
+Encargo `docs/equipo/encargos/18-pasada6.md` (puntos 2 y 6) y lo que la crítica de diseño `docs/equipo/criticas/pasada4-diseno.md` marcó como bloqueo (B1, B2 y B3).
+
+- **Mandan las fechas** (punto 2 y B3). Dos reglas, en todas las vistas:
+  - **De lado.** Una idea con fecha posterior al centro no es «De dónde viene», y una anterior no es «Lo que provocó». Al normalizar, `ladoPorFecha` la cambia de lado: lo posterior pasa a «Lo que vino después» (`viene`) y lo anterior a «De dónde viene» (`explica`). Así lo dicen igual la columna, el anillo del mapa de ideas, la ficha y la pista del hueco. El papel de los datos queda en `papelDato` y el cambio en `giro`. Se compara por tramos: «1836» es todo el año, «07-1837» todo julio, «1855-1895» los cuarenta años y «siglo XIX» de 1800 a 1900. Lo que solapa con el centro no se toca. Vale también para lo que llega por un hilo (`poner`). Si lo cambiado no se une con nada, va «Al margen».
+  - **Dentro de un lado.** Una columna más alejada del centro nunca tiene algo más cercano en el tiempo que la siguiente. Si la cadena causal y las fechas chocan, se recalcula el lado con las causas que no van contra las fechas, y al final solo con las fechas. Dentro de cada columna, lo que tiene fecha va de arriba abajo en orden.
+  - Si no cabe de ancho, se juntan columnas vecinas (en el lado que más tiene) sin romper el orden. Una columna demasiado llena se parte por papel solo si eso no rompe las fechas; si lo rompe, se parte por fechas.
+  - **Casos**: en el 98, Cavite y Santiago van en la misma columna que el Maine, debajo de él, y no más atrás. En Mendizábal, «En 1837, también las monjas», «Ahora, también los comunales (1855)» y lo demás de Madoz van después del centro, y «Casi el doble de dinero (1855-1895)», que no se une con nada, va al margen. En 1978, la Ley para la Reforma Política, el referéndum de 1976, las elecciones de 1977, la Amnistía y la Moncloa van en «De dónde viene», de arriba abajo por fecha.
+- **Cabeceras que dicen el orden** (B3). Se quitan «Antes aún» y «Más atrás». Las de antes son «Causa directa», «Causa de la causa», «Antes de eso» y «El origen» (con una sola columna, «De dónde viene»). Cada columna de la cadena lleva debajo, en mono, los años que cubre (sin tramos de más de 30 años, salvo que no haya otros). En «Ponte a prueba», la pista del hueco en causa y efecto es la cabecera de su columna.
+- **Móvil, el centro a la vista al entrar** (B1). Si empezar arriba deja el centro fuera (el 98 y Roma en causa, 1978 en tiempo), la cámara baja hasta él: queda hacia la mitad, con lo que lleva a él encima. Lo de antes se recorre hacia arriba. Vale para todas las formas, también el mapa.
+- **Móvil, el dedo no arrastra ideas** (punto 6). Deslizar el dedo sobre una idea recorre el esquema. Antes la movía, y así «Cuadros, libros y ruinas» acababa encima de «Primero, cerrar conventos». En el móvil no se aplican las posiciones guardadas (sus formas son fijas) ni sale «Reordenar». En el escritorio, el ratón sigue moviendo.
+- **La nota no tapa** (punto 6). Al cerrar la ficha tras escribir una nota, todo se recoloca con el alto nuevo. Pasa lo mismo al salir de «Ponte a prueba» si guardaste la respuesta en la nota del centro.
+- **«Ponte a prueba» sin lotería** (punto 6 y B2):
+  - como mucho un hueco por rótulo; en la línea del tiempo, dos si su año es distinto;
+  - si a la vista no hay rótulos bastantes, se repite un rótulo cuando el año distingue los huecos, y entonces el hueco lo dice («Lo que provocó · 1836»); si no, como mucho dos por rótulo;
+  - dos huecos que no se distinguen (mismo rótulo y año) son intercambiables: la pieza vale en cualquiera de los dos, y las dos ideas se cambian de sitio para que en el hueco quede la que pusiste;
+  - el evento `prueba` sale antes de elegir los huecos: la app esconde su franja, el visor cambia de alto y los huecos se eligen ya con el alto final (antes el centro y algún hueco caían bajo el banco en la constelación del móvil);
+  - si el visor cambia de alto durante la prueba, la cámara vuelve a los huecos.
+- **Detalles**: el centro no repite el año si ya va en su título («Mendizábal (1836)»). En la línea del tiempo del móvil, el encuadre cuenta la columna de años: «250 a. C.» ya no queda pegado al borde.
+- **API**: sin cambios de firma. En `visor.esquema().ideas`, una idea que cambió de lado lleva `papelDato` (el papel original) y `giro` (`'antes'` o `'despues'`).
+- **Prueba**: `herramientas/pruebas/esquema.js`, bloque 10, en escritorio y móvil (ahora con `deviceScaleFactor` 1):
+  - en causa y efecto, ninguna idea al lado equivocado del centro ni más lejos de lo que le toca por fecha, en el 98, en Mendizábal tras tirar del hilo de Madoz en la app y en 1978;
+  - casos concretos: Cavite y Santiago no van más atrás que el Maine; los comunales y las monjas van después; la Amnistía, la reforma, el referéndum de 1976 y las elecciones van antes, y ni su ficha ni su hueco dicen «provocó»;
+  - sin «Antes aún» ni «Más atrás»;
+  - en el móvil, el centro a la vista al entrar y en cada forma de los nueve ejemplos, y nada pegado al borde;
+  - el dedo recorre sin mover la idea, y una nota larga no pisa ninguna pieza;
+  - en «Ponte a prueba», como mucho dos huecos iguales, el centro fuera del banco en la constelación y dos huecos iguales intercambiables.
+  - Capturas: `app-*-fechas-*.png`, `app-movil-entrada-*.png`, `app-movil-nota-larga.png` y `movil-prueba-constelacion.png`.
 
 ## Cómo lo enchufa `mesa/escenario/`
 

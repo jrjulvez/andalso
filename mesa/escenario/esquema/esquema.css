@@ -162,7 +162,8 @@
 
 /* ponte a prueba */
 .esq-idea.hueco .et b{position:relative;font-size:0!important;line-height:0;height:21px;width:150px;border-bottom:1.5px dashed rgba(143,209,160,.65);cursor:pointer}
-.esq-idea.hueco .et b::after{content:attr(data-pista);position:absolute;left:0;right:0;top:4px;color:rgba(143,209,160,.75);font:500 12px/1.2 var(--dato);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.esq-idea.hueco .et b::after{content:attr(data-pista) attr(data-sufijo);position:absolute;left:0;right:0;top:4px;color:rgba(143,209,160,.75);font:500 12px/1.2 var(--dato);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.esq-idea.hueco .et b:not([data-sufijo=""]){width:210px}
 .esq-idea.hueco.izq .et b{margin-left:auto}
 .esq-idea.hueco.izq .et b::after{text-align:right}
 .esq-idea.hueco.arr .et b,.esq-idea.hueco.aba .et b{margin:0 auto}
@@ -386,7 +387,7 @@
   .esq-banco .fichas button{flex:none;min-height:44px}
 }
 /* en la espina del móvil el nombre del anillo ya está encima: el hueco pregunta */
-@media (max-width:760px){.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:'¿Cuál va aquí?';text-transform:none;letter-spacing:.02em;font-size:12.5px}}
+@media (max-width:760px){.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:"¿Cuál va aquí?" attr(data-sufijo);text-transform:none;letter-spacing:.02em;font-size:12.5px}}
 .esq-fondo .eje.sinfecha{stroke-dasharray:3 5;stroke:rgba(242,238,230,.26)}
 /* causa y efecto: implícitas, saltos por el carril de arriba y matices que cuelgan */
 .esq-lazos path.flujo.implicito{stroke-width:1.2px;opacity:.42}

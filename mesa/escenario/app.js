@@ -58,6 +58,7 @@ function guarda(cambiado) {
   ls.set('aa_escenarios', JSON.stringify(est)); ls.set('aa_esc_borrados', JSON.stringify(borrados.slice(-200)));
 }
 // lo último que hiciste en un tema (un hilo, una nota, una prueba, una ficha leída, mover o unir): al recargar se abre ese tema
+const INICIO = Date.now(); // lo que tocas en esta visita no es «la última vez»
 function marcaToque(t, leida) { if (!t) return; t.toque = Date.now(); t.tocado = t.tocado || t.toque; if (leida && leida.n) t.leida = { id: leida.id, n: String(leida.n).slice(0, 120) }; guarda(t); }
 async function sube() {
   if (!codigo() || !porSubir.size) return;
@@ -892,8 +893,8 @@ function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
     const u = t.ultima && t.ultima.ids && t.ultima.ids.length ? t.ultima : null, ahoraMismo = ahora.has(t.id), sig = u && !ahoraMismo ? siguienteHilo(t) : null;
     $('#sub').innerHTML = u && ahoraMismo ? (innerWidth > 760 ? `Ha crecido con <b>«${esc(u.q)}»</b>. Sigue tirando aquí abajo, o trae lo tuyo.` : `Ha crecido con <b>«${esc(u.q)}»</b>`)
       : u ? `La última vez tiraste de <b>«${esc(u.q)}»</b> y añadiste ${u.ids.length === 1 ? 'una idea' : u.ids.length + ' ideas'}. ¿Te acuerdas? <span class="vuelta"><button id="repasa">Repásalas (${u.ids.length} ${u.ids.length === 1 ? 'hueco' : 'huecos'})</button>${sig ? `<button id="osigue">O sigue: «${esc(sig.q)}»</button>` : ''}</span>`
-      : t.tocado && t.leida && t.leida.n ? `La última vez leíste <b>«${esc(t.leida.n)}»</b>. Sigue donde estabas, o trae lo tuyo abajo.`
-      : t.tocado ? 'Lo dejaste así, como lo ordenaste. Sigue donde estabas, o trae lo tuyo abajo.'
+      : t.tocado && !(t.toque > INICIO) && t.leida && t.leida.n ? `La última vez leíste <b>«${esc(t.leida.n)}»</b>. Sigue donde estabas, o trae lo tuyo abajo.`
+      : t.tocado && !(t.toque > INICIO) ? 'Lo dejaste así, como lo ordenaste. Sigue donde estabas, o trae lo tuyo abajo.'
       : innerWidth > 760 ? 'Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente. Esto de aquí es <b>un ejemplo</b>: toca una idea o tira de un hilo.' : 'Pega lo que estudias o te interesa y lo convertimos en un esquema de ideas con sus fuentes. Esto es <b>un ejemplo</b>.';
     if (u && !ahoraMismo) { $('#repasa').onclick = () => repasa(t, u.ids); if (sig) $('#osigue').onclick = () => { if (sig.grabada != null && t.grabado) creceGrabado(t, sig.grabada, sig.q); else pregunta(sig.pregunta || sig.q, sig.q); }; }
     document.body.classList.add('primera'); document.title = 'and also · trae algo y míralo crecer'; return midePie();
@@ -999,7 +1000,7 @@ function pintaPuertas() {
     const ent = t._recien ? null : (t._entra || true);
     const pz = ent ? parecido(t) : null;
     z.innerHTML = '';
-    ez.innerHTML = ent === 'luego' ? `<div class="entra luego"><button class="si" id="eentra">Entrar para que crezca</button></div>` : ent ? `<div class="entra"><p><b>Para que crezca, entra.</b> Buscamos de dónde viene, lo comprobamos y lo vemos crecer aquí mismo. 5 preguntas al día, gratis.</p>${pz ? `<p class="separece">Se parece a <button id="epar" data-ej="${esc(pz.id)}">${esc(pz.txt)} →</button>, que ya está compuesto: míralo mientras.</p>` : ''}<button class="si" id="eentra">Entrar y que crezca</button><button id="ealta">Crear cuenta</button><button class="no" id="eno">Ahora no</button></div>` : '';
+    ez.innerHTML = ent === 'luego' ? `<div class="entra luego"><button class="si" id="eentra">Entrar para que crezca</button></div>` : ent ? `<div class="entra"><p><b>Para que crezca, entra.</b> <span class="lg">Buscamos de dónde viene, lo comprobamos y lo vemos crecer aquí mismo. </span>5 preguntas al día, gratis.</p>${pz ? `<p class="separece">Se parece a <button id="epar" data-ej="${esc(pz.id)}">${esc(pz.txt)} →</button>, que ya está compuesto: míralo mientras.</p>` : ''}<button class="si" id="eentra">Entrar<span class="lg"> y que crezca</span></button><button id="ealta">Crear cuenta</button><button class="no" id="eno">Ahora no</button></div>` : '';
     if (ent) { $('#eentra').onclick = () => { pendiente = t.semilla.texto; abrePanel('Entra y tu semilla empieza a crecer. Lo que has traído se queda aquí.'); }; if ($('#ealta')) $('#ealta').onclick = () => { pendiente = t.semilla.texto; alta = true; abrePanel('Crea tu cuenta y tu semilla empieza a crecer: 5 preguntas al día, gratis.'); }; if ($('#epar')) $('#epar').onclick = () => ejemplo($('#epar').dataset.ej); const no = $('#eno'); if (no) no.onclick = () => { t._entra = 'luego'; pintaPuertas(); aviso('Se queda aquí, esperándote. Mientras, mira un ejemplo: no gastan nada.'); }; }
     if (!ent) return midePie(); // mientras nace la semilla, nada más
   }
@@ -1211,7 +1212,7 @@ function parecido(t) { // «Se parece a…»: un ejemplo grabado que comparte pa
     const G = palabrasDe(ej.txt + ' ' + ej.contenido.replace(/-/g, ' ')); ['puede', 'tenemos', 'entender'].forEach(w => G.delete(w));
     const ya = ej.anio, comun = [...G].filter(w => !/^\d+$/.test(w) && P.has(w)).length;
     if (ya != null && anios.length) { const d = Math.min(...anios.map(a => Math.abs(a - ya))); if (d > 25) continue; } // Cádiz 1812 no se parece a la Constitución de 1978
-    const cerca = ya != null && anios.some(a => Math.abs(a - ya) <= 25) ? 1 : 0;
+    const cerca = ya != null && anios.some(a => Math.abs(a - ya) <= (comun ? 25 : 10)) ? 1 : 0; // solo por la época, muy cerca (la guerra de Cuba de 1895 y el 98)
     if (comun < 2 && !cerca) continue; // una palabra suelta no basta («Constitución»)
     const s = comun * 2 + cerca; if (!mejor || s > mejor.s) mejor = { s, ej };
   }
@@ -1699,7 +1700,7 @@ midePie(); pintaCuenta();
 const cuandoToque = t => t.toque || (t.ejemplo ? t.tocado || 0 : t.mod || t.creado || 0);
 const ultimoTema = () => est.temas.filter(t => !t.borrado && (!t.ejemplo || t.tocado) && (!t.demo || t.ejemplo)).sort((a, b) => cuandoToque(b) - cuandoToque(a))[0] || null;
 { const ej_ = qs.get('ej'), ult = ultimoTema();
-  if (ej_) ejemplo(ej_); // un enlace a un ejemplo manda
+  if (ej_) { ejemplo(ej_); history.replaceState(null, '', location.pathname); } // un enlace a un ejemplo manda (una vez: al recargar, lo último que tocaste)
   else if (ult && ult.ejemplo) ejemplo(ult.id);
   else if (ult) abre(ult.id);
   else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio();

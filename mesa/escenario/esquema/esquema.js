@@ -485,7 +485,7 @@
       }
       // en el móvil, el centro siempre a la vista al entrar: si empezar arriba lo deja fuera, la cámara baja hasta él
       // (queda algo por encima de la mitad, con lo que lleva a él encima y lo que provocó debajo; lo de antes se recorre hacia arriba)
-      if (esMovil() && !soloAncho) {
+      if (esMovil()) {
         const cp = pos[E.centro.id];
         if (cp && !cp.fuera) { const cy = cp.y * kk + (cp.oy || 0) + y; if (cy < m.t + 24 || cy > m.t + ah - 90) y = lim(m.t + ah * .5 - cp.y * kk - (cp.oy || 0), Math.min(m.t + ah - b[3], m.t + 26 - b[1]), m.t + 26 - b[1]); }
       }
@@ -744,7 +744,9 @@
         if (cSin) pos[E.centro.id] = { x: 0, y: -60 - hDe(E.centro.id), lado: 'der' };
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0, arriba: movil };
+      // en el móvil, los años van a la izquierda del eje: el encuadre los cuenta (no se pegan al borde)
+      const anoW = movil ? Math.max(0, ...con.filter(o => !o.i.centro && pos[o.i.id] && !pos[o.i.id].balda).map(o => anoCorto(o.i).length)) * 7.4 + 22 : 0;
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0, arriba: movil, caja: movil && anoW > 22 ? [-anoW, 0, 0, 1] : null };
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después
@@ -889,7 +891,7 @@
         const conAnos = anosCol.some(Boolean), cabeH = 40 + (conAnos ? 15 : 0) + (hayLargos ? 24 : 0);
         let g = 30; for (const g_ of [30, 24, 18, 14, 10, 6]) { g = g_; if (cabeH + Math.max(...cols.map(cs => altoC(cs, g_))) + altoM <= ah) break; }
         const maxA = Math.max(...cols.map(cs => altoC(cs, g)), 40);
-        cols.forEach((cs, n) => { const x = xCol(n); let y = -altoC(cs, g) / 2 + 9; cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; ponColgados(i, x, y); y += altoI(i) + g; }); });
+        cols.forEach((cs, n) => { const x = xCol(n); let y = -altoC(cs, g) / 2 + 9; cs.forEach(i => { pos[i.id] = { x, y, lado: 'der', pista: n === n0 ? '' : cabezas[n] }; ponColgados(i, x, y); y += altoI(i) + g; }); });
         const top = -maxA / 2 - 12, yCab = top - 26 - (conAnos ? 15 : 0);
         cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: yCab, html: cabezaHtml(n), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = xCol(n) - gapX / 2; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${maxA / 2 + 10}"/>`); } });
         if (hayLargos) carril = yCab - 24;
@@ -906,7 +908,7 @@
         let y = 0;
         cols.forEach((cs, n) => {
           const v = niveles[n]; rot.push({ x: 0, dx: -6, y, html: cabezaHtml(n), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); y += 34 + (anosCol[n] ? 15 : 0);
-          cs.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der' }; ponColgados(i, 0, y + 9); y += altoI(i) + 24; });
+          cs.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der', pista: n === n0 ? '' : cabezas[n] }; ponColgados(i, 0, y + 9); y += altoI(i) + 24; });
           y += 22;
         });
         if (margen.length) { y += 20; rot.push({ x: 0, dx: -6, y, html: 'Al margen', cl: 'balda' }); y += 34; margen.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der', balda: true }; y += hDe(i.id) + 24; }); }
@@ -1136,7 +1138,7 @@
       S.nodos.forEach(mide);
       const R = L[forma](); S.L = R;
       // lo que tú has movido manda
-      Object.entries(S.est.pos[forma] || {}).forEach(([id, p]) => { if (R.pos[id] && !R.pos[id].fuera) { R.pos[id].x = p[0]; R.pos[id].y = p[1]; R.pos[id].ox = 0; R.pos[id].oy = 0; } });
+      if (!esMovil()) Object.entries(S.est.pos[forma] || {}).forEach(([id, p]) => { if (R.pos[id] && !R.pos[id].fuera) { R.pos[id].x = p[0]; R.pos[id].y = p[1]; R.pos[id].ox = 0; R.pos[id].oy = 0; } });
       // nodos
       const nacen = new Set(o.nacen || []);
       let k = 0;
@@ -1183,7 +1185,7 @@
         despeja(); resalta();
       });
       pintaFormas(); pintaLeyenda(); zoomBoton();
-      if (S.prueba && cambia) marcaHuecos();
+      if (S.prueba) marcaHuecos();
     }
     function dibuja(l) {
       const el = l.el; el.classList.remove('fuera');
@@ -1304,7 +1306,7 @@
       ficha.querySelector('.cierra').onclick = cierra;
       ficha.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { vuelaA(b.dataset.ir); abre(b.dataset.ir); });
       const ta = ficha.querySelector('textarea'); let tN = 0;
-      ta.oninput = () => { clearTimeout(tN); tN = setTimeout(() => { i.nota = ta.value.trim(); if (i.nota) S.est.notas[i.id] = i.nota; else delete S.est.notas[i.id]; const m = S.est.mias.find(x => x.id === i.id); if (m) m.nota = i.nota; pintaNodo(N); mide(N); despeja(); emite('nota', { id: i.id, texto: i.nota, idea: i }); cambio(); }, 250); };
+      ta.oninput = () => { clearTimeout(tN); tN = setTimeout(() => { i.nota = ta.value.trim(); if (i.nota) S.est.notas[i.id] = i.nota; else delete S.est.notas[i.id]; const m = S.est.mias.find(x => x.id === i.id); if (m) m.nota = i.nota; pintaNodo(N); mide(N); despeja(); S.recoloca = true; emite('nota', { id: i.id, texto: i.nota, idea: i }); cambio(); }, 250); };
       ficha.querySelector('[data-unir]').onclick = () => { S.uniendo = id; avisa('Unir', 'Toca la idea con la que quieres unirla', ''); };
       const q = ficha.querySelector('[data-quita]'); if (q) q.onclick = () => quitaMia(id);
       resalta();
@@ -1312,7 +1314,7 @@
       if (op.onIdea) try { op.onIdea(i); } catch (e) { }
       emite('tocar', i);
     }
-    function cierra() { ficha.classList.remove('on'); if (cont.classList.contains('con-ficha')) { cont.classList.remove('con-ficha'); emite('ficha', false); } S.foco = null; S.uniendo = null; resalta(); }
+    function cierra() { if (S.recoloca) { S.recoloca = false; if (ficha.classList.contains('on')) setTimeout(() => { if (!S.muerto) aplica(S.forma, { sinCamara: true }); }, 0); } ficha.classList.remove('on'); if (cont.classList.contains('con-ficha')) { cont.classList.remove('con-ficha'); emite('ficha', false); } S.foco = null; S.uniendo = null; resalta(); }
     function vuelaA(id) {
       const N = S.nodos.get(id); if (!N || !N.vis) return;
       const { W, H } = tam(), m = margenes(), k = Math.max(S.cam.k, .9), movil = esMovil();
@@ -1384,7 +1386,7 @@
       z.innerHTML = ps.map(p => `<button data-p="${esc(p)}" class="${S.apagados.has(p) ? 'off' : ''}" style="--c:${COLOR[p]}"><i></i>${esc(rotulo(p))}</button>`).join('');
       z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = b.dataset.p; if (S.apagados.has(p)) S.apagados.delete(p); else S.apagados.add(p); b.classList.toggle('off'); resalta(); despeja(); });
     }
-    const zoomBoton = () => { const b = $('[data-z="r"]'); if (b) b.hidden = !Object.keys(S.est.pos[S.forma] || {}).length; };
+    const zoomBoton = () => { const b = $('[data-z="r"]'); if (b) b.hidden = esMovil() || !Object.keys(S.est.pos[S.forma] || {}).length; };
     $('.esq-zoom').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === '0') return encuadra(true); if (z === 'r') { delete S.est.pos[S.forma]; cambio(); return aplica(S.forma); } const { W, H } = tam(); zoomEn(W / 2, H / 2, z === '1' ? 1.3 : 1 / 1.3, true); });
     function zoomEn(sx, sy, f, suave) {
       const k = lim(S.cam.k * f, .2, 3.2), ff = k / S.cam.k, cam = { k, x: sx - (sx - S.cam.x) * ff, y: sy - (sy - S.cam.y) * ff };
@@ -1425,6 +1427,8 @@
       const cand = pedidas.length ? pedidas : E.ideas.filter(i => vale(i) && !i.mia && !S.nodos.get(i.id).el.classList.contains('baldas'));
       if (!pedidas.length && cand.length < 3) return avisa('Ponte a prueba', 'Aún hay pocas ideas para ponerte a prueba', 'Tira de algún hilo y vuelve');
       S.rondas++;
+      // se avisa antes de elegir los huecos: la app esconde su franja y el visor cambia de alto; los huecos se eligen ya con el alto final
+      if (!S.prueba) emite('prueba', true);
       const pesa = i => (S.repaso[i.id] || 0) * 100 + grado(i.id) * 3 + hash(i.id + S.rondas) * 8 - (S.acertadas && S.acertadas.has(i.id) ? 40 : 0);
       const n = pedidas.length ? Math.min(pedidas.length, 8) : lim(Math.round(cand.length * .35), 3, 6);
       // primero se monta el banco (vacío) para saber cuánto alto queda; los huecos se eligen entre lo que se ve sin desplazarse
@@ -1435,15 +1439,34 @@
         const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
         if (ve.length >= 3) pool = ve;
       }
-      const huecos = pool.slice().sort((a, b) => pesa(b) - pesa(a)).slice(0, Math.min(n, pool.length)).map(i => i.id);
+      // huecos que se distingan: como mucho uno por rótulo (cinco «Las posturas» iguales eran una lotería); en la línea del tiempo,
+      // dos del mismo rótulo valen si su año es distinto (el sitio en el eje lo dice). En «Repásalas» van las que se piden.
+      const pistaDe = i => { const N = S.nodos.get(i.id); return (N && N.el.querySelector('b').dataset.pista) || rotulo(i.papel); };
+      let huecos;
+      if (pedidas.length) huecos = pool.slice(0, Math.min(n, pool.length)).map(i => i.id);
+      else {
+        const orden = pool.slice().sort((a, b) => pesa(b) - pesa(a)), vistas = new Map(); huecos = [];
+        orden.forEach(i => { if (huecos.length >= n) return; const k = pistaDe(i), ya = vistas.get(k) || []; if (!ya.length || (S.forma === 'tiempo' && ya.length < 2 && anoCorto(i) && !ya.some(j => anoCorto(j) === anoCorto(i)))) { ya.push(i); vistas.set(k, ya); huecos.push(i.id); } });
+        // con muy pocos rótulos a la vista: se repite un rótulo si el año distingue los huecos, luego como mucho dos iguales (valen las dos),
+        // luego otro rótulo aunque haya que desplazarse
+        const falta = () => huecos.length < Math.min(3, n), cuenta = k => huecos.filter(id => pistaDe(porId(id)) === k).length;
+        const llave = i => pistaDe(i) + '|' + (anoCorto(i) || ''), iguales = i => huecos.filter(id => llave(porId(id)) === llave(i)).length;
+        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && anoCorto(i) && !iguales(i)) huecos.push(i.id); }); // el año las distingue
+        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id) && iguales(i) < 2) huecos.push(i.id); }); // como mucho dos iguales (intercambiables)
+        if (falta()) cand.slice().sort((a, b) => pesa(b) - pesa(a)).forEach(i => { if (falta() && !huecos.includes(i.id) && !cuenta(pistaDe(i))) huecos.push(i.id); });
+        if (falta()) orden.forEach(i => { if (falta() && !huecos.includes(i.id)) huecos.push(i.id); });
+      }
       // sin cartel flotante (tapaba el primer hueco): cómo se juega va en la cabecera del banco hasta la primera pieza
-      S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos), pista: true, repaso: !!pedidas.length };
+      // si aún quedan dos huecos con el mismo rótulo (fuera de la línea del tiempo, donde ya lo dice el eje), el año los distingue;
+      // si ni eso, son intercambiables (comprueba acepta cualquiera de las dos)
+      const sufijo = {}, grupos_ = {}; if (S.forma !== 'tiempo') huecos.forEach(id => { const k = pistaDe(porId(id)); (grupos_[k] = grupos_[k] || []).push(id); });
+      Object.values(grupos_).forEach(xs => { if (xs.length < 2) return; const as = xs.map(id => anoCorto(porId(id))); xs.forEach((id, j) => { if (as[j] && as.filter(a => a === as[j]).length === 1) sufijo[id] = ' · ' + as[j]; }); });
+      S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos), pista: true, repaso: !!pedidas.length, sufijo };
       aviso.classList.remove('on'); cont.classList.add('prueba'); marcaHuecos(); pintaBanco(); pintaFormas();
       if (pedidas.length) { viaja(camaraA(huecos, Object.assign({}, S.cam)), quieto() ? 0 : 600, despeja); } else encuadra();
-      emite('prueba', true);
     }
-    function marcaHuecos() { S.nodos.forEach(N => { const h = !!S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id); N.el.classList.toggle('hueco', h); N.el.classList.toggle('listo', h && !!S.prueba.sel); }); }
-    function salPrueba() { S.prueba = null; S.nodos.forEach(N => N.el.classList.remove('pieza')); resalta(); cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); encuadra(); emite('prueba', false); }
+    function marcaHuecos() { S.nodos.forEach(N => { const h = !!S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id); N.el.classList.toggle('hueco', h); N.el.classList.toggle('listo', h && !!S.prueba.sel); N.el.querySelector('b').dataset.sufijo = (h && S.prueba.sufijo && S.prueba.sufijo[N.id]) || ''; }); }
+    function salPrueba() { S.prueba = null; S.nodos.forEach(N => N.el.classList.remove('pieza')); resalta(); cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); if (S.recoloca) { S.recoloca = false; aplica(S.forma); } else encuadra(); emite('prueba', false); }
     function pintaBanco() {
       const P = S.prueba; if (!P) return;
       const hechos = P.hechos.size, total = P.huecos.length;
@@ -1520,12 +1543,21 @@
       const c = E.ideas.find(i => i.centro), N = c && S.nodos.get(c.id); if (!N) return;
       const txt = P.texto.trim(); if (!txt) return;
       c.nota = (c.nota && !c.nota.includes(txt) ? c.nota + '\n\n' : '') + (c.nota && c.nota.includes(txt) ? c.nota : A.q + '\n' + txt);
-      S.est.notas[c.id] = c.nota; pintaNodo(N); mide(N); despeja(); emite('nota', { id: c.id, texto: c.nota, idea: c }); cambio();
+      S.est.notas[c.id] = c.nota; pintaNodo(N); mide(N); despeja(); S.recoloca = true; emite('nota', { id: c.id, texto: c.nota, idea: c }); cambio();
       P.guardada = true; pintaBanco();
     }
     function comprueba(opc, id) {
       const P = S.prueba; if (!P || !P.huecos.includes(id) || P.hechos.has(id)) return;
-      const N = S.nodos.get(id);
+      let N = S.nodos.get(id);
+      // dos huecos que no se distinguen (mismo rótulo y, en la línea del tiempo, mismo año): vale cualquiera de las dos piezas;
+      // se cambian de sitio para que en el hueco quede la que pusiste
+      const O = S.nodos.get(opc), pistaN = X => X && (X.el.querySelector('b').dataset.pista + (X.el.querySelector('b').dataset.sufijo || ''));
+      if (opc !== id && O && P.huecos.includes(opc) && !P.hechos.has(opc) && pistaN(O) === pistaN(N) && (S.forma !== 'tiempo' || anoDe(O.i) === anoDe(N.i))) {
+        ['x', 'y', 'tx', 'ty', 'ox', 'oy', 'tox', 'toy'].forEach(k => { const t = O[k]; O[k] = N[k]; N[k] = t; });
+        if (O.lado !== N.lado) { const lo = O.lado, ln = N.lado; O.el.classList.replace(lo, ln); N.el.classList.replace(ln, lo); O.lado = ln; N.lado = lo; }
+        if (S.L && S.L.pos[opc] && S.L.pos[id]) { const t = S.L.pos[opc]; S.L.pos[opc] = S.L.pos[id]; S.L.pos[id] = t; }
+        id = opc; N = O; pinta(); despejaLuego();
+      }
       if (opc === id) { P.hechos.add(id); P.sel = null; N.el.classList.remove('acierta'); void N.el.offsetWidth; N.el.classList.add('acierta'); setTimeout(() => N.el.classList.remove('acierta'), 1300); }
       // «a la primera» cuenta piezas: falla la pieza que pusiste mal, no el hueco donde cayó (ese aún puede acertarse con su pieza a la primera)
       else { P.fallos++; P.aLaPrimera.delete(opc); S.repaso[opc] = (S.repaso[opc] || 0) + 1; S.repaso[id] = (S.repaso[id] || 0) + .5; P.sel = null; N.el.classList.remove('falla'); void N.el.offsetWidth; N.el.classList.add('falla'); }
@@ -1544,7 +1576,7 @@
       const [x, y] = local(e), asa = e.target.closest('.asa'), nod = e.target.closest('.esq-idea');
       const N = nod && S.nodos.get(nod.dataset.id);
       if (asa && N && !S.prueba) gesto = { tipo: 'une', N, x0: x, y0: y };
-      else if (N) { gesto = { tipo: 'nodo', N, x0: x, y0: y, movido: false, wx0: N.x, wy0: N.y }; if (e.pointerType !== 'mouse' && !S.prueba) tLargo = setTimeout(() => { if (gesto && gesto.tipo === 'nodo' && !gesto.movido) { gesto = { tipo: 'une', N, x0: x, y0: y }; N.el.classList.add('foco'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (err) { } } }, 520); }
+      else if (N) { gesto = { tipo: 'nodo', N, x0: x, y0: y, movido: false, wx0: N.x, wy0: N.y, cam0: Object.assign({}, S.cam), dedo: e.pointerType !== 'mouse' && esMovil() }; if (e.pointerType !== 'mouse' && !S.prueba) tLargo = setTimeout(() => { if (gesto && gesto.tipo === 'nodo' && !gesto.movido) { gesto = { tipo: 'une', N, x0: x, y0: y }; N.el.classList.add('foco'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (err) { } } }, 520); }
       else { gesto = { tipo: 'pan', x0: x, y0: y, cam0: Object.assign({}, S.cam), movido: false }; lienzo.classList.add('arrastra'); if (e.pointerType !== 'mouse') tLargo = setTimeout(() => { if (gesto && gesto.tipo === 'pan' && !gesto.movido) { const [wx, wy] = aMundo(x, y); gesto = null; nuevaMia(wx, wy, x, y); } }, 600); }
     });
     lienzo.addEventListener('pointermove', e => {
@@ -1563,6 +1595,8 @@
       if (gesto.tipo === 'pan') { if (Math.hypot(x - gesto.x0, y - gesto.y0) > 4) { gesto.movido = true; clearTimeout(tLargo); } S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); despejaLuego(); }
       else if (gesto.tipo === 'nodo') {
         if (!gesto.movido && Math.hypot(x - gesto.x0, y - gesto.y0) > 5) { gesto.movido = true; clearTimeout(tLargo); }
+        // en el móvil, deslizar el dedo sobre una idea recorre el esquema (no la arrastra: así se montaba una idea encima de otra sin querer)
+        if (gesto.movido && gesto.dedo) { gesto = { tipo: 'pan', x0: gesto.x0, y0: gesto.y0, cam0: gesto.cam0, movido: true }; lienzo.classList.add('arrastra'); S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); despejaLuego(); return; }
         if (gesto.movido) { const N = gesto.N; N.x = gesto.wx0 + (x - gesto.x0) / S.cam.k; N.y = gesto.wy0 + (y - gesto.y0) / S.cam.k; N.tx = N.x; N.ty = N.y; pinta(); }
       } else if (gesto.tipo === 'une') {
         const [sx, sy] = pantN(gesto.N); trazo.setAttribute('d', `M${sx},${sy}L${x},${y}`);
@@ -1616,7 +1650,7 @@
     };
     document.addEventListener('keydown', teclas);
     let anchoPrevio = tam().W, tRs = 0;
-    const ro = raiz.ResizeObserver ? new ResizeObserver(() => { clearTimeout(tRs); tRs = setTimeout(() => { const w = tam().W; const salto = (w <= 760) !== (anchoPrevio <= 760); anchoPrevio = w; aplica(S.forma, { rapido: true, sinCamara: false }); if (salto && S.prueba) marcaHuecos(); }, 120); }) : null;
+    const ro = raiz.ResizeObserver ? new ResizeObserver(() => { clearTimeout(tRs); tRs = setTimeout(() => { const w = tam().W; const salto = (w <= 760) !== (anchoPrevio <= 760); anchoPrevio = w; aplica(S.forma, { rapido: true, sinCamara: false, enfoca: S.prueba ? S.prueba.huecos.filter(id => !S.prueba.hechos.has(id)) : null }); if (salto && S.prueba) marcaHuecos(); }, 120); }) : null;
     if (ro) ro.observe(cont);
 
     // ---------- un hilo nuevo: lo nuevo nace y se une a lo que ya había ----------

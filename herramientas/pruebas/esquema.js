@@ -4,6 +4,8 @@
 // Segunda pasada: abre en las ideas y se transforma en la forma del tema; ningún punto sin rótulo ni «…»; la pregunta del hilo
 // como nodo con halo «nuevo» y la cámara en lo nuevo; la constelación con ejes; 28 ideas; en el móvil, esquema (no lista),
 // ficha a pantalla completa y huecos que no tapa el banco.
+// Sexta pasada: en causa y efecto mandan las fechas (el 98, Mendizábal tras Madoz y 1978); en el móvil, el centro a la vista al entrar,
+// el dedo que recorre sin arrastrar, la nota que no tapa y «Ponte a prueba» sin huecos iguales.
 // Datos: el contenido verificado de docs/contenido/ (lo que se enseña) y, para la API, la salida de motor/articular.js con las
 // respuestas simuladas de herramientas/articular/simuladas.mjs (solo prueban el formato; no es contenido).
 const { chromium } = require('playwright');
@@ -24,7 +26,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
   const articulados = {}; CASOS.forEach(c => { articulados[c.id] = A.lee('<json>' + JSON.stringify(c.r) + '</json>', { hoy: '2026-12-05' }); });
   const b = await chromium.launch();
   for (const movil of [false, true]) {
-    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage(); const pre = movil ? 'movil' : 'escritorio';
     const errores = []; p.on('pageerror', e => errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
     console.log('==', pre);
@@ -112,10 +114,16 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     const toca = async (sel) => { const r = await p.$eval(sel, e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }); if (movil) await p.touchscreen.tap(r[0], r[1]); else await p.mouse.click(r[0], r[1]); };
     const pon = async (pieza, hueco) => { await p.click(`.esq-banco [data-o="${pieza}"]`); await espera(150); await toca(`.esq-idea[data-id="${hueco}"] .p`); await espera(350); };
     // acierta uno (tocar pieza y luego su hueco), falla otro (la pieza 3 en el hueco 2) y luego lo completa bien
-    await pon(huecos[0], huecos[0]);
-    ok(!(await p.$eval(`.esq-idea[data-id="${huecos[0]}"]`, e => e.classList.contains('hueco'))), 'acertar un hueco lo rellena');
-    await pon(huecos[2], huecos[1]); await p.screenshot({ path: `${SAL}/${pre}-11-prueba-jugando.png` });
-    for (const h of huecos.slice(1)) await pon(h, h);
+    // el fallo, entre dos huecos que se distinguen (dos iguales son intercambiables y no fallan); el acierto, en otro
+    const et = await p.$$eval('.esq-idea.hueco', xs => Object.fromEntries(xs.map(x => [x.dataset.id, x.querySelector('b').dataset.pista + (x.querySelector('b').dataset.sufijo || '')])));
+    let fA = null, fB = null; huecos.forEach(a => huecos.forEach(b => { if (!fA && a !== b && et[a] !== et[b]) { fA = a; fB = b; } }));
+    const h0 = huecos.find(h => h !== fA && h !== fB) || huecos[0];
+    await pon(h0, h0);
+    ok(!(await p.$eval(`.esq-idea[data-id="${h0}"]`, e => e.classList.contains('hueco'))), 'acertar un hueco lo rellena');
+    ok(!!fA, 'hay dos huecos que se distinguen para fallar uno a propósito');
+    if (fA) await pon(fA, fB);
+    await p.screenshot({ path: `${SAL}/${pre}-11-prueba-jugando.png` });
+    for (const h of huecos) if (await p.$(`.esq-idea.hueco[data-id="${h}"]`)) await pon(h, h);
     const cuenta = await p.$eval('.esq-banco .bcab', e => e.textContent);
     ok(cuenta.includes(`${huecos.length - 1} de ${huecos.length}`), `con un solo fallo, «a la primera» cuenta ${huecos.length - 1} de ${huecos.length}: «${cuenta.trim()}»`);
     // la pregunta abierta, tipo examen, con «Compara con el esquema» (sin IA)
@@ -281,11 +289,12 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
   }
   // 9. dentro de la app (mesa/escenario/): los nueve ejemplos, en cada forma, en escritorio y móvil.
   // La hoja mide de verdad (un choque de clases con andalso.css la dejó vacía); nada sale del área útil
-  // (en el móvil, ni por arriba ni por los lados: de alto se recorre); sin cabeceras repetidas ni rótulos que se pisan;
+  // (en el móvil, ni por los lados: de alto se recorre, hacia abajo y, desde la sexta pasada, también hacia arriba, porque la cámara baja hasta el centro);
+  // sin cabeceras repetidas ni rótulos que se pisan;
   // el mapa solo con tres lugares o más; sin estrellas ni órbitas; cero errores de consola.
   const EJS = ['ej-constantinopla-1453', 'ej-biblioteca-alejandria', 'ej-libre-albedrio', 'ej-roma-constantinopla', 'ej-guernica-1937', 'ej-ia-entender', 'ej-desamortizacion-mendizabal', 'ej-desastre-98', 'ej-constitucion-1978'];
   for (const movil of [false, true]) {
-    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } });
+    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const malos = [], errs = [], hojas = [];
     let mapaBien = true, sinCielo = true, fichaBien = null, porqueBien = null;
     for (const id of EJS) {
@@ -305,7 +314,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
           const cajas = [];
           hoja.querySelectorAll('.esq-idea:not(.fuera)').forEach(e => { const et = e.querySelector('.et'), n = e.querySelector('.et b').textContent; if (!e.classList.contains('sin') && vis(et)) { const r = et.getBoundingClientRect(); if (r.width) cajas.push({ n, r, t: 'et' }); } const bq = e.querySelector('.bloque'); cajas.push(e.classList.contains('centro') && bq && vis(bq) ? { n: 'bloque', r: bq.getBoundingClientRect(), t: 'bloque' } : { n: '·' + n, r: e.querySelector('.p').getBoundingClientRect(), t: 'p' }); });
           [...hoja.querySelectorAll('.esq-rotulos-f:not(.off) .r')].filter(vis).forEach(e => { const r = e.getBoundingClientRect(); if (r.width && e.textContent.trim()) cajas.push({ n: '[' + e.textContent.trim().slice(0, 24) + ']', r, t: 'rot' }); });
-          const fuera = cajas.filter(c => c.r.top < T - 2 || (!movil && c.r.bottom > B + 2) || c.r.left < L - 2 || c.r.right > R + 2).map(c => c.n.slice(0, 26));
+          const fuera = cajas.filter(c => (!movil && c.r.top < T - 2) || (!movil && c.r.bottom > B + 2) || c.r.left < L - 2 || c.r.right > R + 2).map(c => c.n.slice(0, 26));
           const cr = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2, ts = cajas.filter(c => c.t !== 'p'), pisan = [];
           for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) if (cr(ts[i].r, ts[j].r)) pisan.push(ts[i].n.slice(0, 18) + '×' + ts[j].n.slice(0, 18));
           const cab = [...hoja.querySelectorAll('.esq-rotulos-f:not(.off) .r.cabeza')].map(e => e.textContent.trim()), rep = cab.filter((x, i) => cab.indexOf(x) !== i);
@@ -341,6 +350,142 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     ok(malos.length === 0, `${pre}: en los nueve ejemplos y todas sus formas, nada fuera del área útil, sin rótulos que se pisen ni cabeceras repetidas` + (malos.length ? ': ' + malos.slice(0, 6).join(' | ') : ''));
     if (!movil) { ok(fichaBien === true, `${pre}: la ficha empieza dentro del área útil y, abierta, no hay bocadillos de porqué`); ok(porqueBien === true, `${pre}: el bocadillo de porqué va en Instrument Sans, no en mono`); }
     ok(errs.length === 0, `${pre}: cero errores de consola en los nueve y todas sus formas` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  }
+  // 10. sexta pasada: causa y efecto manda por fechas, el centro a la vista en el móvil, huecos que se distinguen y el dedo que no arrastra.
+  // (a) en causa y efecto, nada posterior al centro en «de dónde viene» ni anterior en «lo que provocó»; dentro de un lado, una columna
+  //     más alejada no tiene nada más cercano en el tiempo que la siguiente; sin «Antes aún» ni «Más atrás»; la ficha y el hueco dicen lo mismo.
+  // Casos: el 98 (Cavite y Santiago no van más atrás que el Maine), Mendizábal tras el hilo de Madoz (lo de 1855 va después) y 1978
+  // (la Ley de Amnistía de 1977, la reforma, el referéndum de 1976 y las elecciones no van en «lo que provocó»).
+  const CASOS_F = [
+    { id: 'ej-desastre-98', antes: [], despues: [], noMasAtras: [['cavite', 'maine'], ['santiago', 'maine']] },
+    { id: 'ej-desamortizacion-mendizabal', hilo: /1855/, antes: [], despues: ['comunales', 'monjas-1837'], margen: ['cifras-madoz'] },
+    { id: 'ej-constitucion-1978', antes: ['amnistia', 'ley-reforma', 'referendum-1976', 'elecciones-1977'], despues: [], noProvoco: ['amnistia', 'ley-reforma', 'referendum-1976', 'elecciones-1977'] }
+  ];
+  for (const movil of [false, true]) {
+    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const pre = movil ? 'fechas móvil' : 'fechas escritorio', errs = [];
+    for (const C of CASOS_F) {
+      const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+      await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${C.id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3600);
+      if (C.hilo) { // el hilo de Madoz, tocado en la franja de la app (o, si no está a la vista, el mismo hilo grabado puesto con la API)
+        const hecho = await p.evaluate(async re => { const b = [...document.querySelectorAll('[data-p]')].find(x => new RegExp(re).test(x.textContent)); if (b) { b.click(); return 'app'; }
+          const j = await (await fetch('../../docs/contenido/desamortizacion-mendizabal.json')).json(), o = j.opciones.find(x => new RegExp(re).test(x.texto)); document.querySelector('#visorE .hoja').esquema.poner({ q: o.texto, ideas: o.anade, relaciones: o.relaciones }, { halo: false }); return 'api'; }, C.hilo.source);
+        await espera(3200); ok(await p.evaluate(() => !!document.querySelector('#visorE .esq-idea[data-id="comunales"]')), `${movil ? 'móvil' : 'escritorio'}: el hilo de Madoz añade sus piezas (${hecho})`);
+      }
+      await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('causa')); await espera(1700);
+      const r = await p.evaluate(movil => {
+        // el tramo de una fecha (como intervalo() del visor): «1836» es todo el año, «07-1837» todo julio, «1855-1895» los cuarenta años
+        const iv = f => { const s = String(f || '').trim(); if (!s) return null; let m;
+          if ((m = s.match(/^(\d{1,2})-(\d{1,2})-(\d{3,4})$/))) { const t = +m[3] + (m[2] - 1) / 12 + (m[1] - 1) / 365; return [t, t + 1 / 365]; }
+          if ((m = s.match(/^(\d{1,2})-(\d{3,4})$/))) { const t = +m[2] + (m[1] - 1) / 12; return [t, t + 1 / 12]; }
+          if ((m = s.match(/^(\d{3,4})\s*[-–]\s*(\d{3,4})$/))) return [+m[1], +m[2] + 1];
+          if ((m = s.match(/^siglo\s+([IVX]+)$/i))) { const R = { I: 1, V: 5, X: 10 }; let n = 0; const x = m[1].toUpperCase(); for (let i = 0; i < x.length; i++) { const v = R[x[i]], w = R[x[i + 1]] || 0; n += v < w ? -v : v; } return [(n - 1) * 100, n * 100]; }
+          if ((m = s.match(/(\d{3,4})/))) return [+m[1], +m[1] + 1]; return null; };
+        const antes = (a, b) => a && b && a[1] <= b[0] + 1e-9;
+        const h = document.querySelector('#visorE .hoja'), api = h.esquema, E = api.esquema(), c = E.ideas.find(i => i.centro), cI = iv(c.fecha);
+        const cabs = [...h.querySelectorAll('.esq-rotulos-f:not(.off) .r.cabeza')].map(e => ({ t: e.firstChild ? e.firstChild.textContent.trim() : e.textContent.trim(), r: e.getBoundingClientRect() }));
+        const rolDe = i => /^(posturas|falta|abierto|especula)$/.test(i.papel) ? 'fuera' : 'cadena';
+        const ideas = [...h.querySelectorAll('.esq-idea:not(.fuera):not(.baldas):not(.colgada)')].map(e => { const i = E.ideas.find(x => x.id === e.dataset.id), r = e.querySelector('.p').getBoundingClientRect(); return { i, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }).filter(o => o.i);
+        const C0 = ideas.find(o => o.i.centro);
+        // la columna de cada idea: en el escritorio, la cabecera que tiene encima (x); en el móvil, la última cabecera por encima (y)
+        const colDe = o => { let k = -1; cabs.forEach((cb, n) => { if (movil ? cb.r.top < o.y : cb.r.left - 4 < o.x) { if (k < 0 || (movil ? cb.r.top > cabs[k].r.top : cb.r.left > cabs[k].r.left)) k = n; } }); return k; };
+        const orden = cabs.map((cb, n) => n).sort((a, b) => (movil ? cabs[a].r.top - cabs[b].r.top : cabs[a].r.left - cabs[b].r.left));
+        const pos = o => orden.indexOf(colDe(o)), p0 = pos(C0), malos = [];
+        const lado = o => Math.sign(pos(o) - p0);
+        ideas.forEach(o => { if (o.i.centro || rolDe(o.i) !== 'cadena') return; const v = iv(o.i.fecha); if (!v || !cI) return; if (lado(o) < 0 && antes(cI, v)) malos.push(o.i.id + ' (' + o.i.fecha + ') en «de dónde viene»'); if (lado(o) > 0 && antes(v, cI)) malos.push(o.i.id + ' (' + o.i.fecha + ') en «lo que provocó»'); });
+        // dentro de un lado: más lejos del centro, nunca más cerca en el tiempo
+        const cad = ideas.filter(o => !o.i.centro && rolDe(o.i) === 'cadena' && iv(o.i.fecha));
+        cad.forEach(a => cad.forEach(b => { if (a === b || lado(a) !== lado(b) || !lado(a)) return; const da = Math.abs(pos(a) - p0), db = Math.abs(pos(b) - p0); if (da <= db) return; const A = iv(a.i.fecha), B = iv(b.i.fecha); if (lado(a) < 0 ? antes(B, A) : antes(A, B)) malos.push(`${a.i.id} (${a.i.fecha}) más lejos que ${b.i.id} (${b.i.fecha})`); }));
+        const ladoId = id => { const o = ideas.find(x => x.i.id === id); return o ? lado(o) : null; }, dist = id => { const o = ideas.find(x => x.i.id === id); return o ? Math.abs(pos(o) - p0) : null; };
+        const pista = id => { const e = h.querySelector(`.esq-idea[data-id="${id}"] b`); return e ? e.dataset.pista : ''; };
+        return { malos, cabs: cabs.map(x => x.t), ladoId: Object.fromEntries(E.ideas.map(i => [i.id, ladoId(i.id)])), dist: Object.fromEntries(E.ideas.map(i => [i.id, dist(i.id)])), pistas: Object.fromEntries(E.ideas.map(i => [i.id, pista(i.id)])), enMargen: [...h.querySelectorAll('.esq-idea.baldas')].map(e => e.dataset.id) };
+      }, movil);
+      const nom = C.id.replace('ej-', '');
+      ok(r.malos.length === 0, `${pre} ${nom}: en causa y efecto mandan las fechas` + (r.malos.length ? ': ' + r.malos.slice(0, 4).join(' | ') : ''));
+      ok(!r.cabs.some(t => /^(antes aún|más atrás)$/i.test(t)), `${pre} ${nom}: cabeceras que dicen el orden (${r.cabs.join(' · ')})`);
+      C.antes.forEach(id => ok(r.ladoId[id] === -1, `${pre} ${nom}: «${id}» va en el lado de antes (${r.ladoId[id]})`));
+      C.despues.forEach(id => ok(r.ladoId[id] === 1, `${pre} ${nom}: «${id}» va después del centro (${r.ladoId[id]})`));
+      (C.margen || []).forEach(id => ok(r.enMargen.includes(id) || r.ladoId[id] === 1, `${pre} ${nom}: «${id}» (1855-1895, sin relación) al margen o después`));
+      (C.noMasAtras || []).forEach(([a, b]) => ok(r.dist[a] != null && r.dist[b] != null && r.dist[a] <= r.dist[b], `${pre} ${nom}: «${a}» no va más atrás que «${b}» (${r.dist[a]} y ${r.dist[b]})`));
+      for (const id of (C.noProvoco || [])) {
+        ok(!/provoc/i.test(r.pistas[id]), `${pre} ${nom}: la pista del hueco de «${id}» no dice «provocó» (${r.pistas[id]})`);
+        if (!movil) { await p.evaluate(id => document.querySelector('#visorE .hoja').esquema.abre(id), id); await espera(350); const k = await p.$eval('#visorE .esq-ficha .k', e => e.textContent); ok(!/provoc/i.test(k), `${pre} ${nom}: la ficha de «${id}» no dice «Lo que provocó» (${k})`); await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.cierra()); }
+      }
+      if (!movil || C.id !== 'ej-desamortizacion-mendizabal') await p.screenshot({ path: `${SAL}/app-${movil ? 'movil' : 'escritorio'}-fechas-${nom}.png` });
+      await p.close();
+    }
+    ok(errs.length === 0, `${pre}: sin errores de consola` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+    await ctx.close();
+  }
+  // (b) móvil: el centro a la vista al entrar en cada ejemplo, y en cada forma; los años no se pegan al borde (16 px como mínimo)
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+    const fuera = [], pegados = [], errs = [];
+    for (const id of EJS) {
+      const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+      await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+      const fs = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.formas()), f0 = await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo());
+      for (const f of [f0].concat(fs.filter(x => x !== f0))) {
+        if (f !== f0) { await p.evaluate(f => document.querySelector('#visorE .hoja').esquema.verComo(f), f); await espera(1500); }
+        const r = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), A = h.esquema.area(), hr = h.getBoundingClientRect(), q = h.querySelector('.esq-idea.centro .p').getBoundingClientRect(); const xs = [...h.querySelectorAll('.esq-idea:not(.fuera) .et, .esq-idea:not(.fuera) .ano')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width).map(e => e.getBoundingClientRect().left); return { y: q.top + q.height / 2, T: hr.top + A.t, B: hr.top + A.b, minx: Math.min(...xs) }; });
+        if (r.y < r.T || r.y > r.B) fuera.push(`${id.replace('ej-', '')}/${f}${f === f0 ? ' (entrada)' : ''}: y=${Math.round(r.y)} fuera de ${Math.round(r.T)}-${Math.round(r.B)}`);
+        if (r.minx < 12) pegados.push(`${id.replace('ej-', '')}/${f}: x=${Math.round(r.minx)}`);
+        if (['ej-desastre-98', 'ej-roma-constantinopla', 'ej-constitucion-1978'].includes(id) && f === f0) await p.screenshot({ path: `${SAL}/app-movil-entrada-${id.replace('ej-', '')}.png` });
+      }
+      await p.close();
+    }
+    ok(fuera.length === 0, 'móvil: el centro se ve al entrar y en cada forma' + (fuera.length ? ': ' + fuera.slice(0, 4).join(' | ') : ''));
+    ok(pegados.length === 0, 'móvil: nada pegado al borde (años incluidos)' + (pegados.length ? ': ' + pegados.slice(0, 4).join(' | ') : ''));
+    // (c) móvil: deslizar el dedo sobre una idea recorre el esquema y no la mueve (así se montaba «Cuadros, libros y ruinas» encima de «Primero, cerrar conventos»)
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+    await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=ej-desamortizacion-mendizabal`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+    await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('tiempo')); await espera(1500);
+    const d = await p.evaluate(async () => {
+      const h = document.querySelector('#visorE .hoja'), n = h.querySelector('.esq-idea[data-id="patrimonio"] .p'), o = h.querySelector('.esq-idea[data-id="exclaustracion-1835"] .p');
+      const r0 = n.getBoundingClientRect(), o0 = o.getBoundingClientRect(), x = r0.left + 4, y = r0.top + 4, ev = (t, el, dy) => el.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y + dy, button: 0 }));
+      ev('pointerdown', n, 0); for (let k = 1; k <= 8; k++) { ev('pointermove', n, -k * 12); await new Promise(r => setTimeout(r, 16)); } ev('pointerup', n, -96);
+      await new Promise(r => setTimeout(r, 400));
+      const r1 = n.getBoundingClientRect(), o1 = o.getBoundingClientRect();
+      return { rel0: r0.top - o0.top, rel1: r1.top - o1.top, movido: Math.round(r1.top - r0.top), pos: Object.keys((h.esquema.estado().pos || {}).tiempo || {}).length };
+    });
+    ok(Math.abs(d.rel1 - d.rel0) < 2 && d.pos === 0 && Math.abs(d.movido) > 30, `móvil: el dedo sobre una idea recorre el esquema (se movió todo ${d.movido} px) y no la arrastra`);
+    // (d) móvil: una nota larga no tapa las piezas de abajo (al cerrar la ficha se recoloca)
+    await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.abre('mendizabal')); await espera(600);
+    await p.fill('#visorE .esq-ficha textarea', 'Olózaga le acusó de vender a precio de saldo; mirar el debate de 1836 en las Cortes y lo que dijo de los conventos de Madrid'); await espera(700);
+    await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.cierra()); await espera(1400);
+    const pisan = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), xs = [...h.querySelectorAll('.esq-idea:not(.fuera)')].map(e => ({ id: e.dataset.id, r: e.querySelector('.et').getBoundingClientRect() })).filter(o => o.r.width); const out = []; for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) { const a = xs[i].r, b = xs[j].r; if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) out.push(xs[i].id + '×' + xs[j].id); } return out; });
+    ok(pisan.length === 0, 'móvil: con una nota larga, ninguna pieza pisa a otra' + (pisan.length ? ': ' + pisan.join(', ') : ''));
+    await p.screenshot({ path: `${SAL}/app-movil-nota-larga.png` });
+    await p.close();
+    // (e) «Ponte a prueba»: como mucho dos huecos con el mismo rótulo, y dos iguales son intercambiables (la pieza vale en cualquiera de los dos)
+    const reps = []; let cambio = null;
+    for (const [id, fs] of [['ej-desastre-98', ['causa', 'constelacion', 'tiempo']], ['ej-constantinopla-1453', ['constelacion', 'ideas']], ['ej-desamortizacion-mendizabal', ['constelacion']]]) {
+      const q = await ctx.newPage(); q.on('pageerror', e => errs.push(e.message));
+      await q.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      await q.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await q.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }); await espera(3800);
+      for (const f of fs) {
+        await q.evaluate(f => { const a = document.querySelector('#visorE .hoja').esquema; a.prueba(false); a.verComo(f); }, f); await espera(1500);
+        await q.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(true)); await espera(1300);
+        const r = await q.evaluate(() => { const h = document.querySelector('#visorE .hoja'), bn = h.querySelector('.esq-banco').getBoundingClientRect(), hs = [...h.querySelectorAll('.esq-idea.hueco')], c = h.querySelector('.esq-idea.centro .p').getBoundingClientRect(); const et = hs.map(e => { const b = e.querySelector('b'); return { id: e.dataset.id, k: b.dataset.pista + (b.dataset.sufijo || '') }; }); const n = {}; et.forEach(x => { n[x.k] = (n[x.k] || 0) + 1; }); const par = et.find((x, i) => et.some((y, j) => j !== i && y.k === x.k)); return { max: Math.max(0, ...Object.values(n)), n, par: par ? [par.id, et.find(y => y.k === par.k && y.id !== par.id).id] : null, centroBajo: c.top > bn.top }; });
+        if (r.max > 2) reps.push(`${id.replace('ej-', '')}/${f}: ${JSON.stringify(r.n)}`);
+        if (r.centroBajo && f === 'constelacion') reps.push(`${id.replace('ej-', '')}/${f}: el centro queda bajo el banco`);
+        if (f === 'constelacion' && id === 'ej-constantinopla-1453') await q.screenshot({ path: `${SAL}/movil-prueba-constelacion.png` });
+        if (r.par && !cambio) { // la pieza de un hueco, puesta en su gemelo: vale
+          const [a, bb] = r.par;
+          await q.tap(`#visorE .esq-banco [data-o="${a}"]`); await espera(200);
+          const bx = await q.$eval(`#visorE .esq-idea[data-id="${bb}"] .p`, e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await q.touchscreen.tap(bx[0], bx[1]); await espera(500);
+          cambio = await q.evaluate(([a, b]) => { const h = document.querySelector('#visorE .hoja'); return { aHecho: !h.querySelector(`.esq-idea[data-id="${a}"]`).classList.contains('hueco'), bHueco: h.querySelector(`.esq-idea[data-id="${b}"]`).classList.contains('hueco'), falla: !!h.querySelector('.esq-idea.falla') }; }, [a, bb]);
+        }
+      }
+      await q.close();
+    }
+    ok(reps.length === 0, 'móvil, «Ponte a prueba»: como mucho dos huecos iguales y el centro a la vista' + (reps.length ? ': ' + reps.join(' | ') : ''));
+    if (cambio) ok(cambio.aHecho && cambio.bHueco && !cambio.falla, 'móvil, «Ponte a prueba»: dos huecos iguales son intercambiables (la pieza vale en el gemelo)');
+    ok(errs.length === 0, 'móvil (centro, dedo, nota, prueba): sin errores de consola' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+    await ctx.close();
   }
   // movimiento reducido
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));

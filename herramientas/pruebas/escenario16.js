@@ -15,7 +15,7 @@ const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? 
   const b = await chromium.launch();
   for (const mov of [false, true]) {
     const nom = mov ? 'movil' : 'escritorio';
-    const c = await b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } });
+    const c = await b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const p = await c.newPage(); const errores = [];
     p.on('pageerror', e => errores.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|tile\.openstreetmap|ERR_/.test(m.text())) errores.push(m.text()); });
     let respuesta = null, esquema = null, llamadas = 0, quedanOps = 4;

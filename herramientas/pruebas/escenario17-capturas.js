@@ -20,7 +20,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
   const ok = (c, txt) => { console.log((c ? '  ok  ' : '  MAL ') + txt); if (!c) mal++; };
   for (const mov of [false, true]) {
     const nom = mov ? 'movil' : 'escritorio'; console.log('— ' + nom);
-    const contexto = () => b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } });
+    const contexto = () => b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const abre = async (c, q) => { const p = await c.newPage(), err = []; p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) err.push(m.text()); });
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
       p.wiki = []; await p.route('https://es.wikipedia.org/**', r => { const u = r.request().url(); p.wiki.push(decodeURIComponent(u)); const W = WIKI.find(w => u.includes(w.busca)) || (/rest_v1/.test(u) ? WIKI.find(w => u.includes(encodeURIComponent(w.titulo.replace(/ /g, '_')))) : null);
@@ -194,11 +194,16 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(/dos tratados de paz/.test(wk) && !/guerra de los Treinta/.test(wk), 'la semilla trae solo la primera frase de Wikipedia');
     ok(await p.locator('#articula .wiki a[href^="https://es.wikipedia.org/wiki/"]').count() === 1, 'con crédito y enlace a Wikipedia');
     await foto(p, '48-semilla-wikipedia'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
-    c = await contexto(); p = await abre(c); await p.fill('#q', 'La toma de Granada en 1492'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La guerra de Cuba de 1895'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
     const par = await p.locator('.entra .separece').textContent().catch(() => ''); console.log('     se parece:', par);
-    ok(/Se parece a/.test(par) && /Constantinopla/.test(par), '«Se parece a…» con un ejemplo de su época');
+    ok(/Se parece a/.test(par) && /desastre del 98/.test(par), '«Se parece a…» con un ejemplo de su época (1895 y 1898)');
     await foto(p, '49-se-parece'); await p.evaluate(() => document.querySelector('#epar').click()); await p.waitForTimeout(2200);
-    ok(await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).actual) === 'ej-constantinopla-1453', '«Se parece a…» abre ese ejemplo');
+    ok(await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).actual) === 'ej-desastre-98', '«Se parece a…» abre ese ejemplo');
+    // pasada 6: con años separados más de 25, no hay parecido aunque compartan una palabra (Cádiz 1812 no es la Constitución de 1978); una palabra suelta tampoco basta
+    for (const [qq, txt] of [['La Constitución de 1812 y las Cortes de Cádiz', 'Cádiz 1812 no se parece a la Constitución de 1978'], ['La toma de Granada en 1492', 'Granada 1492 no se parece a Constantinopla 1453 (39 años)'], ['La constitución de mi comunidad de vecinos', 'una palabra suelta («constitución») no basta']]) {
+      await p.fill('#q', qq); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+      const pp = await p.locator('.entra .separece').textContent().catch(() => ''); ok(!pp, txt + (pp ? ` (${pp})` : ''));
+    }
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // lo largo y los enlaces no salen hacia Wikipedia; sin respuesta, la semilla honesta de siempre
     c = await contexto(); p = await abre(c); const largo = 'Me han contado que en el pueblo de mi abuela hubo una inundación enorme hace muchos años y que nadie se acuerda ya de por qué pasó ni de quién la vio';
@@ -222,12 +227,63 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       c = await contexto(); p = await abre(c); let n429 = 0, tSearch = [];
       await p.route('https://es.wikipedia.org/**', async r => { const u = r.request().url(); if (/list=search/.test(u)) { tSearch.push(Date.now()); if (n429 < veces) { n429++; return r.fulfill({ status: 429, body: 'Too Many Requests' }); } } return r.fallback(); });
       await p.fill('#q', 'La Paz de Westfalia de 1648'); await p.locator('#enviar').click(); await p.waitForTimeout(4200);
-      const wk = await p.locator('#articula .wiki').count(), hueco = tSearch.length > 1 ? tSearch[1] - tSearch[0] : 0;
+      const wk = await p.locator('#articula .wiki a').count(), hueco = tSearch.length > 1 ? tSearch[1] - tSearch[0] : 0;
       ok(tSearch.length === 2 && hueco >= 1300, `Wikipedia con ${cuenta}: reintenta una vez, a los ${hueco} ms (${tSearch.length} búsquedas)`);
       if (veces === 1) ok(wk === 1, 'tras el reintento, la semilla trae la frase de Wikipedia');
-      else ok(!wk && /Tu semilla/.test(await p.locator('#articula').textContent()), 'si vuelve a fallar, la semilla honesta');
+      else {
+        ok(!wk && /Tu semilla/.test(await p.locator('#articula').textContent()), 'si vuelve a fallar, la semilla honesta');
+        // pasada 6: no se queda vacía (huecos con nombre y aviso) y se reintenta al volver a la pestaña
+        const hz = await p.$$eval('#articula .rot.conhueco small', xs => xs.map(x => x.textContent));
+        ok(hz.length >= 4 && await p.locator('#articula .wiki.espera').count() === 1, `mientras, la semilla enseña sus huecos con nombre (${hz.join(' · ')}) y dice que lo intentará otra vez`);
+        if (!mov) await foto(p, '60-semilla-429');
+        n429 = 1e9; await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(1500);
+        ok(await p.locator('#articula .wiki a').count() === 1 && !(await p.locator('#articula .wiki.espera').count()), `al volver a la pestaña, se reintenta y llega la frase (${tSearch.length} búsquedas)`);
+      }
       ok(!p.err.length, 'sin errores de consola: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }
+    // pasada 6 · 1: Wikipedia en 429 de forma seguida; a los 20 s se reintenta sola
+    if (!mov) { c = await contexto(); p = await abre(c); let caida = true, nb = 0;
+      await p.route('https://es.wikipedia.org/**', async r => { if (/list=search/.test(r.request().url())) nb++; if (caida) return r.fulfill({ status: 429, body: 'x' }); return r.fallback(); });
+      await p.fill('#q', 'La Paz de Westfalia de 1648'); await p.locator('#enviar').click(); await p.waitForTimeout(4000); const nb0 = nb; caida = false;
+      await p.waitForTimeout(19000); ok(nb > nb0 && await p.locator('#articula .wiki a').count() === 1, `sin tocar nada, a los 20 s se reintenta y llega la frase (${nb0} → ${nb} búsquedas)`);
+      ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
+    // pasada 6 · 1: «la Guerra de Independencia de 1808», sin cuenta, Bachillerato y Madrid, con Wikipedia en 429: hilos del motor, sin IA
+    { c = await contexto(); await c.addInitScript(() => { localStorage.aa_perfil = JSON.stringify({ donde: 'Madrid', nivel: 'bach', estudia: 'Bachillerato' }); });
+      p = await abre(c); await p.route('https://es.wikipedia.org/**', r => r.fulfill({ status: 429, body: 'x' }));
+      await p.fill('#q', 'la Guerra de Independencia de 1808'); await p.locator('#enviar').click(); await p.waitForTimeout(4500);
+      const hs = await p.$$eval('#puertas .puerta', bs => bs.map(b => b.textContent)); console.log('     1808 · Madrid:', hs.join(' / '));
+      ok(hs.length >= 2 && hs.some(x => /Madrid/.test(x)) && await p.locator('.entra').count() === 1, `la semilla de 1808 trae hilos del motor sin IA (${hs.length}), uno de Madrid, junto a «para que crezca, entra»`);
+      ok(await p.locator('#articula .rot.conhueco').count() >= 4 && !(await p.locator('.entra .separece').count()), 'con sus huecos con nombre y sin un «se parece a» falso (1808 no es 1836)');
+      await foto(p, '59-semilla-1808');
+      await p.evaluate(() => document.querySelector('#puertas .puerta').click()); await p.waitForTimeout(300);
+      ok(await p.locator('#panel.on').count() === 1 && /tu semilla tiene que crecer/.test(await p.locator('#ctxt').textContent()), 'tirar de un hilo de la semilla pide entrar, sin perder nada');
+      ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
+    // pasada 6 · 4: al recargar se abre el último tema donde hiciste algo (leer una ficha cuenta)
+    { c = await contexto(); p = await abre(c); const clic = async txt => { await p.evaluate(x => { const b = [...document.querySelectorAll('#invita [data-ej]')].find(y => y.textContent.includes(x)); b.click(); }, txt); await p.waitForTimeout(2600); };
+      await clic('desastre del 98'); await p.evaluate(() => document.querySelector('#puertas .puerta').click()); await p.waitForTimeout(1600);
+      await clic('Constitución de 1978'); await p.waitForTimeout(1500);
+      const xy = await p.evaluate(() => { const vis = document.querySelector('#visorE').getBoundingClientRect(); const e = [...document.querySelectorAll('#visorE .esq-idea:not(.centro) .et')].map(x => [x, x.getBoundingClientRect()]).find(([x, r]) => r.width > 20 && r.top > vis.top + 60 && r.bottom < vis.bottom - 60 && !/^q-/.test(x.closest('.esq-idea').dataset.id)); return e ? [e[1].left + Math.min(e[1].width / 2, 30), e[1].top + e[1].height / 2] : null; });
+      if (xy) { if (mov) await p.touchscreen.tap(xy[0], xy[1]); else await p.mouse.click(xy[0], xy[1]); }
+      await p.waitForTimeout(800); const fichaOn = await p.locator('#visorE .esq-ficha.on').count();
+      await p.reload(); await p.waitForTimeout(3500);
+      const id4 = await p.evaluate(() => window.andalsoApp.tema() && window.andalsoApp.tema().id), sub4 = await p.locator('#sub').textContent();
+      console.log('     tras leer una ficha de 1978 y recargar:', id4, '|', sub4.slice(0, 90));
+      ok(fichaOn === 1 && id4 === 'ej-constitucion-1978', 'al recargar se abre el último tema donde hiciste algo: leer una ficha de 1978 cuenta');
+      ok(/La última vez leíste/.test(sub4), 'y dice qué leíste la última vez'); await foto(p, '61-vuelve-ficha');
+      await clic('Constantinopla'); await p.reload(); await p.waitForTimeout(3500);
+      ok(await p.evaluate(() => window.andalsoApp.tema().id) === 'ej-constitucion-1978', 'abrir otro ejemplo sin hacer nada no cuenta: al recargar, sigue 1978');
+      await clic('desastre del 98'); await p.waitForTimeout(500); const sub98 = await p.locator('#sub').textContent();
+      ok(/La última vez tiraste de/.test(sub98), 'y el «¿Te acuerdas?» del 98 sigue ahí al volver a él');
+      ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
+    // pasada 6 · 5: el subtítulo sigue a la vista: en «Causa y efecto» no puede decir «Visto como línea del tiempo»
+    { c = await contexto(); p = await abre(c);
+      await p.goto(URL_); await p.waitForTimeout(2600); // Constantinopla se transforma sola en línea del tiempo y lo explica
+      const antes5 = mov ? await p.locator('#sub').textContent() : await p.locator('#visto.on').textContent().catch(() => '');
+      await p.evaluate(() => document.querySelector('#visorE .esq-formas button[data-f="causa"]').click()); await p.waitForTimeout(500);
+      const des5 = mov ? await p.locator('#sub').textContent() : await p.locator('#visto.on').textContent().catch(() => '');
+      console.log('     visto antes:', antes5.slice(0, 50), '| en causa:', des5.slice(0, 60));
+      ok(/línea del tiempo/.test(antes5) && !/línea del tiempo/.test(des5) && await forma(p) === 'causa', 'al pasar a «Causa y efecto», el subtítulo ya no dice «Visto como línea del tiempo»');
+      await foto(p, '62-subtitulo-causa'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
     // 13. lo que escribes en la pregunta abierta y guardas en la nota se queda en el tema (al recargar y al volver desde otro ejemplo)
     c = await contexto(); p = await abre(c, '?ej=ej-constitucion-1978'); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200);
