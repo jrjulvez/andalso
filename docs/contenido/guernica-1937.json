@@ -30,7 +30,7 @@
       "id": "encargo",
       "papel": "explica",
       "titulo": "Un encargo de la República",
-      "texto": "A principios de enero de 1937 visitó a Picasso en París una delegación de la República: el director general de Bellas Artes, Josep Renau, el arquitecto Luis Lacasa y los escritores Juan Larrea, Max Aub y José Bergamín. El Gobierno republicano le encargó una gran obra para su pabellón de la Exposición. La Wikipedia en español atribuye el encargo a Max Aub y lo llama director general de Bellas Artes, aunque en otro pasaje da ese cargo a Renau.",
+      "texto": "A principios de enero de 1937 visitó a Picasso en París una delegación de la República (el director general de Bellas Artes, Josep Renau, el arquitecto Luis Lacasa y los escritores Juan Larrea, Max Aub y José Bergamín), y el Gobierno republicano le encargó una gran obra para su pabellón de la Exposición. La Wikipedia en español atribuye el encargo a Max Aub y lo llama director general de Bellas Artes, aunque en otro pasaje da ese cargo a Renau.",
       "fecha": "01-1937",
       "lugar": "París",
       "estado": "matizado",
@@ -93,7 +93,7 @@
       "id": "victimas",
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos murieron?",
-      "texto": "No hay recuento definitivo, y las estimaciones van de 126 a unos 2.000 muertos. El Gobierno vasco dio 1.654 muertos y 889 heridos; la asociación Gernikazarra contaba 153 en mayo de 2012, provisionales; Corum y Beevor hablan de unos 300, Solé i Sabaté y Villarroya de 250 a 300, Hugh Thomas de quizá un millar, y Xabier Irujo (2017) acepta los 1.654 y los eleva a unos 2.000. Según la Wikipedia en inglés, los historiadores sitúan hoy la cifra entre 170 y 300.",
+      "texto": "No hay recuento definitivo: las estimaciones van de 126 a unos 2.000 muertos, con 1.654 muertos y 889 heridos según el Gobierno vasco, 153 provisionales según la asociación Gernikazarra en mayo de 2012, unos 300 para Corum y Beevor, de 250 a 300 para Solé i Sabaté y Villarroya, quizá un millar para Hugh Thomas y unos 2.000 para Xabier Irujo (2017), que parte de los 1.654. Según la Wikipedia en inglés, los historiadores sitúan hoy la cifra entre 170 y 300.",
       "fecha": "26-04-1937",
       "estado": "en disputa",
       "fuentes": [
@@ -117,7 +117,7 @@
       "id": "pago",
       "papel": "no-se-sabe",
       "titulo": "¿Lo cobró Picasso?",
-      "texto": "Picasso recibió de la República un primer pago de 50.000 francos y un segundo de 150.000 en concepto de gastos. Una nota de Max Aub del 28 de mayo de 1937 al embajador Luis Araquistáin lo presenta como un pago simbólico, porque el pintor no quería cobrar; Joaquín de la Puente discute que la suma fuera simbólica. El recibo sirvió después para que el Estado reclamara la propiedad.",
+      "texto": "Picasso recibió de la República un primer pago de 50.000 francos y un segundo de 150.000 en concepto de gastos, y el recibo sirvió después para que el Estado reclamara la propiedad. Una nota de Max Aub del 28 de mayo de 1937 al embajador Luis Araquistáin lo presenta como un pago simbólico, porque el pintor no quería cobrar; Joaquín de la Puente discute que la suma fuera simbólica.",
       "fecha": "1937",
       "estado": "matizado",
       "fuentes": [

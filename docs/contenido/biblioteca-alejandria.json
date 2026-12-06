@@ -40,7 +40,7 @@
       "id": "rollos",
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos rollos tenía?",
-      "texto": "Nadie lo sabe. Las estimaciones modernas van de 40.000 a 700.000 rollos. De los autores antiguos, Aulo Gelio da 700.000 y Tzetzes, 490.000 en la biblioteca principal y 40.000 en la del Serapeo. La historiadora Diana Delia advierte que ninguna cifra antigua es fiable.",
+      "texto": "Nadie lo sabe: las estimaciones modernas van de 40.000 a 700.000 rollos, y entre los autores antiguos Aulo Gelio da 700.000 y Tzetzes, 490.000 en la biblioteca principal y 40.000 en la del Serapeo. La historiadora Diana Delia advierte que ninguna cifra antigua es fiable.",
       "estado": "en disputa",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Library of Alexandria", "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria", "fecha": "05-12-2026" },

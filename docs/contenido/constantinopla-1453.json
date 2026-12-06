@@ -67,7 +67,7 @@
       "id": "cifras",
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos eran?",
-      "texto": "Los testigos occidentales dieron cifras enormes para el ejército otomano: 160.000 (Barbaro), 200.000 (Sfrantzés y Tedaldi), 300.000 (Isidoro de Kiev y Leonardo de Quíos). Estudios recientes y archivos otomanos lo dejan en 50.000-80.000. Los defensores no llegaban a 8.000: Sfrantzés contó 4.773 griegos y 200 extranjeros, a los que se sumaron unos 3.000 genoveses, venecianos y voluntarios de Gálata.",
+      "texto": "Los testigos occidentales dieron cifras enormes para el ejército otomano, 160.000 (Barbaro), 200.000 (Sfrantzés y Tedaldi) y 300.000 (Isidoro de Kiev y Leonardo de Quíos), y estudios recientes y archivos otomanos lo dejan en 50.000-80.000. Los defensores no llegaban a 8.000: Sfrantzés contó 4.773 griegos y 200 extranjeros, a los que se sumaron unos 3.000 genoveses, venecianos y voluntarios de Gálata.",
       "fecha": "1453",
       "estado": "en disputa",
       "fuentes": [
@@ -90,7 +90,7 @@
       "id": "giustiniani",
       "papel": "provoco",
       "titulo": "Cae herido Giustiniani",
-      "texto": "El genovés Giovanni Giustiniani, uno de los jefes de la defensa, dejó su puesto en el asalto final. El veneciano Barbaro escribió que fingió la herida y huyó; Leonardo de Quíos, Ducas y Calcocondilas cuentan que estaba herido de verdad. Murió el 1 de junio.",
+      "texto": "El genovés Giovanni Giustiniani, uno de los jefes de la defensa, dejó su puesto en el asalto final y murió el 1 de junio. El veneciano Barbaro escribió que fingió la herida y huyó; Leonardo de Quíos, Ducas y Calcocondilas cuentan que estaba herido de verdad.",
       "fecha": "29-05-1453",
       "estado": "en disputa",
       "fuentes": [
@@ -113,7 +113,7 @@
       "id": "emperador",
       "papel": "no-se-sabe",
       "titulo": "Cómo murió Constantino XI",
-      "texto": "No se sabe. Barbaro escribió que nadie sabía si estaba vivo o muerto: unos decían haber visto su cuerpo entre los caídos, otros que se ahorcó. Las fuentes otomanas hablan de decapitación, tres relatos lo hacen escapar y la mayoría dice que cayó luchando.",
+      "texto": "No se sabe: Barbaro escribió que nadie sabía si estaba vivo o muerto, y que unos decían haber visto su cuerpo entre los caídos y otros que se ahorcó. Las fuentes otomanas hablan de decapitación, tres relatos lo hacen escapar y la mayoría dice que cayó luchando.",
       "fecha": "29-05-1453",
       "estado": "no se sabe",
       "fuentes": [
@@ -137,7 +137,7 @@
       "id": "barbaro",
       "papel": "voces",
       "titulo": "Un diario, día a día",
-      "texto": "Nicolò Barbaro, veneciano embarcado en las galeras mercantes (él se presenta como su médico; estudios recientes dicen que era ballestero), escribió un diario del asedio día a día. El historiador Steven Runciman lo consideró la fuente occidental más útil. Tiene un sesgo claro contra los genoveses.",
+      "texto": "Nicolò Barbaro, veneciano embarcado en las galeras mercantes (él se presenta como su médico; estudios recientes dicen que era ballestero), escribió un diario del asedio día a día, con un sesgo claro contra los genoveses. El historiador Steven Runciman lo consideró la fuente occidental más útil.",
       "fecha": "1453",
       "estado": "confirmado",
       "fuentes": [
@@ -148,7 +148,7 @@
       "id": "cronistas",
       "papel": "voces",
       "titulo": "Dos griegos, dos miradas",
-      "texto": "Sfrantzés estuvo dentro, fue esclavizado y rescatado, y era hombre de confianza de Constantino. Critóbulo, notable de Imbros que entregó las islas al sultán, sirvió después a Mehmed, le dedicó su Historia y lo admira. Con Ducas y Calcocondilas son los historiadores griegos de la caída.",
+      "texto": "Sfrantzés estuvo dentro, fue esclavizado y rescatado, y era hombre de confianza de Constantino; Critóbulo, notable de Imbros que entregó las islas al sultán, sirvió después a Mehmed, le dedicó su Historia y lo admira. Con Ducas y Calcocondilas son los historiadores griegos de la caída.",
       "estado": "confirmado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): George Sphrantzes", "url": "https://en.wikipedia.org/wiki/George_Sphrantzes", "fecha": "05-12-2026" },
@@ -160,7 +160,7 @@
       "id": "capital",
       "papel": "provoco",
       "titulo": "Saqueo, mezquita y capital",
-      "texto": "Mehmed había prometido a sus tropas tres días de saqueo; fuentes posteriores dicen que lo detuvo el primer día. Trasladó su capital de Edirne a la ciudad tomada. Santa Sofía pasó a ser mezquita y su primera oración del viernes fue el 1 de junio de 1453.",
+      "texto": "Mehmed había prometido a sus tropas tres días de saqueo; fuentes posteriores dicen que lo detuvo el primer día. Trasladó su capital de Edirne a la ciudad tomada, y Santa Sofía pasó a ser mezquita, con su primera oración del viernes el 1 de junio de 1453.",
       "fecha": "01-06-1453",
       "lugar": "Constantinopla",
       "estado": "matizado",
@@ -207,7 +207,7 @@
           "id": "pere-julia",
           "papel": "voces",
           "titulo": "Los catalanes, los últimos",
-          "texto": "Tropas catalanas defendieron con las genovesas la zona del Gran Palacio. Mantuvieron hasta el final el tramo de muralla que les asignó el emperador y fueron las últimas en caer. El sultán mandó decapitar a Pere Julià, a sus hijos y al cónsul Joan de la Via, entre otros.",
+          "texto": "Tropas catalanas defendieron con las genovesas la zona del Gran Palacio, mantuvieron hasta el final el tramo de muralla que les asignó el emperador y fueron las últimas en caer. El sultán mandó decapitar a Pere Julià, a sus hijos y al cónsul Joan de la Via, entre otros.",
           "fecha": "1453",
           "lugar": "Constantinopla",
           "estado": "confirmado",

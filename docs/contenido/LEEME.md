@@ -215,7 +215,7 @@ Encargo: tres ejemplos del temario de 2.º de Bachillerato (siglos XIX y XX), co
 2. Los papeles del rey en el 23-F y en la Transición son terreno sensible.
    - Se dan los hechos: el mensaje de la 1:14 y las condenas.
    - Se recogen las teorías tal como las clasifica Juan Francisco Fuentes.
-   - Se cuenta la desclasificación de documentos de febrero de 2026 solo tal como la recoge la Wikipedia, porque los documentos no se han leído.
+   - La desclasificación de documentos de febrero de 2026 va marcada como «sin confirmar» en el texto y en la nota de la pieza `teorias`: solo se apoya en la Wikipedia y los documentos no se han leído.
    - No entran ni las polémicas posteriores sobre el rey emérito ni nada de política actual. La reforma constitucional de 2026 queda fuera a propósito.
 3. Lo que Suárez dijo a Victoria Prego sobre las encuestas de monarquía o república solo consta como declaración en una entrevista. Va marcado como matizado y dentro de una opción, junto a las dos posturas contrarias: la «gran renuncia» y la de Molinero e Ysàs, que dicen que no había mayoría republicana.
 4. Que la Ley de Relaciones Comerciales con las Antillas (1882) y el Arancel Cánovas (1891) estimularan la revuelta cubana tiene referencias, pero lo rodean frases con «cita requerida». Va como matizado.
@@ -224,3 +224,5 @@ Encargo: tres ejemplos del temario de 2.º de Bachillerato (siglos XIX y XX), co
 **Pendiente fuera de esta carpeta**
 - La app aún no conoce estos tres ids: `VER_EJ`, `CONTENIDO` y `EJEMPLOS`, en `mesa/escenario/app.js`, solo listan los seis primeros. Quien lleve la app tiene que añadir `desamortizacion-mendizabal`, `desastre-98` y `constitucion-1978` para que aparezcan.
 - La «clase» de tema de estudio la app no la lee todavía. Hoy se verá como un hecho más.
+
+**Retoque (06-12-2026)**: 19 piezas de los seis primeros temas tenían tres o más frases. Se acortaron uniendo frases, sin quitar cifras, nombres ni fuentes: `rollos` (biblioteca); `cifras`, `giustiniani`, `emperador`, `barbaro`, `cronistas`, `capital` y `pere-julia` (Constantinopla); `encargo`, `victimas` y `pago` (Guernica); `sin-prueba`, `descartes-critica` y `confabulacion` (IA); `depende-libre`, `frankfurt` y `dudas-experimentos` (libre albedrío); `riqueza` y `transformacion` (Roma). Los nueve temas pasan ya el validador.

@@ -16,7 +16,7 @@
       "id": "depende-libre",
       "papel": "depende",
       "titulo": "Depende de qué es «libre»",
-      "texto": "Para los compatibilistas clásicos, ser libre era poder hacer lo que quieres sin impedimentos: si hubieras querido otra cosa, la habrías hecho. Muchos compatibilistas actuales hablan más bien de elegir por razones. Los incompatibilistas exigen más: haber podido hacer otra cosa de verdad.",
+      "texto": "Para los compatibilistas clásicos, ser libre era poder hacer lo que quieres sin impedimentos (si hubieras querido otra cosa, la habrías hecho), y muchos compatibilistas actuales hablan más bien de elegir por razones. Los incompatibilistas exigen más: haber podido hacer otra cosa de verdad.",
       "estado": "matizado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" },
@@ -85,7 +85,7 @@
       "id": "frankfurt",
       "papel": "sostiene",
       "titulo": "El caso de Frankfurt",
-      "texto": "En 1969 Harry Frankfurt imaginó a alguien, Black, que quiere que Jones haga algo y solo intervendría, incluso manipulando su cerebro, si Jones fuera a decidir otra cosa. Como Jones decide por sí mismo, parece responsable aunque no pudiera hacer otra cosa. Sus críticos lo acusan de dar por supuesto lo que quiere probar.",
+      "texto": "En 1969 Harry Frankfurt imaginó a alguien, Black, que quiere que Jones haga algo y solo intervendría, incluso manipulando su cerebro, si Jones fuera a decidir otra cosa; como Jones decide por sí mismo, parece responsable aunque no pudiera hacer otra cosa. Sus críticos lo acusan de dar por supuesto lo que quiere probar.",
       "fecha": "1969",
       "estado": "en disputa",
       "fuentes": [
@@ -154,7 +154,7 @@
       "id": "dudas-experimentos",
       "papel": "no-se-sabe",
       "titulo": "Lo que los datos no dicen",
-      "texto": "Un metaanálisis de 2021 vio el patrón, pero lo calificó de incierto y basado en pocos estudios. Daniel Dennett critica que el momento de la decisión dependa de lo que cada voluntario dice al mirar un reloj. Y en 2016 un estudio de Berlín halló que aún se podía frenar el movimiento si se intentaba al menos unos 200 milisegundos antes.",
+      "texto": "Un metaanálisis de 2021 vio el patrón, pero lo calificó de incierto y basado en pocos estudios, y Daniel Dennett critica que el momento de la decisión dependa de lo que cada voluntario dice al mirar un reloj. En 2016 un estudio de Berlín halló que aún se podía frenar el movimiento si se intentaba al menos unos 200 milisegundos antes.",
       "fecha": "2016-2021",
       "estado": "no se sabe",
       "fuentes": [

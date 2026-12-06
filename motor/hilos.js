@@ -219,10 +219,10 @@
       { a: 1561, q: '¿Por qué Felipe II llevó la corte a Madrid en 1561?', f: 'en 1561 Felipe II llevó allí la corte, y desde entonces es la capital', temas: /felipe ii\b|austrias|capitalidad/, verificar: V },
       { a: 1808, q: '¿Qué pasó en Madrid el 2 de mayo de 1808?', f: 'el 2 de mayo de 1808 se levantó contra las tropas francesas, y Goya lo pintó', temas: /napoleon|guerra de la independencia|1808|goya|josé bonaparte|jose bonaparte/, verificar: V },
       { a: 1656, q: '¿Dónde se pintó «Las Meninas», y dónde cuelga hoy?', f: 'Velázquez pintó «Las Meninas» en 1656 en el Alcázar de Madrid, y hoy está en el Prado', temas: /meninas|velazquez|felipe iv/, verificar: V },
-      { a: 1819, q: '¿Cómo nació el Museo del Prado en 1819?', f: 'el Prado abrió en 1819 con las colecciones reales', temas: /prado|velazquez|goya|museo/, verificar: V },
+      { a: 1819, q: '¿Cómo nació el Museo del Prado en 1819?', f: 'el Prado abrió en 1819 con las colecciones reales', temas: /\bprado\b|velazquez|goya|meninas|colecciones reales/, verificar: V },
       { a: 1936, hasta: 1939, q: '¿Cómo aguantó Madrid casi tres años de asedio?', f: 'estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939', temas: /guerra civil|gernika|guernica/, verificar: V }] },
     { nombre: 'Alcalá de Henares', re: /\balcala de henares\b/, hechos: [
-      { a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto|siglo de oro/, verificar: V }] },
+      { a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto/, verificar: V }] },
     { nombre: 'Sevilla', re: /\bsevilla\b/, hechos: [
       { a: 1503, q: '¿Por qué todo lo que venía de América pasaba por Sevilla?', f: 'desde 1503 la Casa de Contratación controlaba allí todo el comercio con las Indias', temas: /indias|carrera de indias|casa de contratacion|plata americana|galeones/, verificar: V },
       { a: 1519, q: '¿Qué se llevó de Sevilla la expedición de Magallanes en 1519?', f: 'de allí salió en 1519 la expedición de Magallanes, que Elcano cerró dando la vuelta al mundo en 1522', temas: /magallanes|elcano|vuelta al mundo|especias/, verificar: V },
@@ -260,7 +260,7 @@
       { a: 1469, q: '¿Por qué Isabel y Fernando se casaron en Valladolid en 1469?', f: 'Isabel y Fernando se casaron allí en 1469', temas: /reyes catolicos|isabel la catolica/, verificar: V }] },
     { nombre: 'Burgos', re: /\bburgos|atapuerca\b/, hechos: [
       { a: 1512, q: '¿Qué decían las Leyes de Burgos de 1512 sobre los indios?', f: 'en 1512 se dieron allí las Leyes de Burgos, las primeras para los indígenas de América', temas: /indios|indigenas|encomienda|leyes de indias/, verificar: V },
-      { a: -850000, q: '¿Qué cuentan de nosotros los huesos de Atapuerca?', f: 'en Atapuerca aparecieron los restos del Homo antecessor, de hace unos 850.000 años', temas: /evolucion|prehistoria|homo|darwin|neandertal/, verificar: V }] },
+      { a: -850000, q: '¿Qué cuentan de nosotros los huesos de Atapuerca?', f: 'en Atapuerca aparecieron los restos del Homo antecessor, de hace unos 850.000 años', temas: /atapuerca|evolucion humana|prehistoria|\bhomo (sapiens|erectus|antecessor)|darwin|neandertal/, verificar: V }] },
     { nombre: 'León', re: /\bleon\b/, hechos: [
       { a: 1188, q: '¿Por qué se dice que las Cortes de León de 1188 fueron las primeras?', f: 'en 1188 Alfonso IX reunió allí unas Cortes con representantes de las ciudades, de las primeras de Europa', temas: /parlament|democracia representativa|cortes de leon|representacion politica/, verificar: V }] },
     { nombre: 'Mérida', re: /\bmerida\b/, hechos: [
@@ -281,7 +281,7 @@
     { nombre: 'San Sebastián', re: /\bsan sebastian|donostia\b/, hechos: [
       { a: 1813, q: '¿Por qué ardió San Sebastián en 1813?', f: 'ardió casi entera en agosto de 1813, durante el asalto anglo-portugués contra los franceses', temas: /napoleon|guerra de la independencia|wellington/, verificar: V }] },
     { nombre: 'Pamplona', re: /\bpamplona|iruna|roncesvalles\b/, hechos: [
-      { a: 778, q: '¿Qué pasó en Roncesvalles en 778, el del Cantar de Roldán?', f: 'en 778 la retaguardia de Carlomagno fue destruida en Roncesvalles', temas: /carlomagno|roldan|francos/, verificar: V },
+      { a: 778, q: '¿Qué pasó en Roncesvalles en 778, el del Cantar de Roldán?', f: 'en 778 la retaguardia de Carlomagno fue destruida en Roncesvalles', temas: /carlomagno|roldan|roncesvalles|carolingi/, verificar: V },
       { a: 1512, q: '¿Cómo conquistó Fernando el Católico Navarra en 1512?', f: 'en 1512 Fernando el Católico conquistó el reino de Navarra', temas: /reyes catolicos|fernando el catolico|navarra/, verificar: V }] },
     { nombre: 'Oviedo', re: /\boviedo|gijon|aviles|covadonga|asturias\b/, hechos: [
       { a: 722, q: '¿Qué pasó de verdad en Covadonga, según la tradición en 722?', f: 'según la tradición, en Covadonga empezó hacia 722 el reino de Asturias, con Pelayo', temas: /reconquista|al-andalus|\b711\b|visigod|pelayo/, verificar: V },
@@ -305,7 +305,7 @@
       { a: 552, hasta: 624, q: '¿Qué quedó en Cartagena de los bizantinos?', f: 'de mediados del siglo VI a 624 fue la capital de la provincia bizantina de Spania', temas: /bizanc|justiniano|spania/, verificar: V },
       { a: 1873, q: '¿Qué fue el Cantón de Cartagena de 1873?', f: 'en 1873, en la Primera República, se proclamó allí el Cantón de Cartagena', temas: /primera republica|canton|federal/, verificar: V }] },
     { nombre: 'Palma', re: /^palma( de mallorca)?$|\bmallorca\b/, hechos: [
-      { a: 1275, q: '¿Qué tiene que ver la máquina de pensar de Llull con esto?', f: 'allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación', temas: /inteligencia artificial|\bia\b|computa|logica|maquinas? que piens/, verificar: V },
+      { a: 1275, q: '¿Qué tiene que ver la máquina de pensar de Llull con esto?', f: 'allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación', temas: /inteligencia artificial|\bia\b|computa|maquinas? que piens|ars magna/, verificar: V },
       { a: 1229, q: '¿Cómo conquistó Jaime I Mallorca en 1229?', f: 'Jaime I la conquistó en 1229', temas: /reconquista|corona de aragon|jaime i\b/, verificar: V }] },
     { nombre: 'Canarias', re: /\bcanarias|tenerife|las palmas|gran canaria|la gomera|lanzarote|fuerteventura|la palma\b/, hechos: [
       { a: 1492, q: '¿Por qué Colón paró en La Gomera antes de cruzar el Atlántico?', f: 'en 1492 Colón hizo su última escala en La Gomera antes de cruzar el Atlántico', temas: /colon|1492|descubrimiento de america/, verificar: V },
@@ -315,26 +315,26 @@
     // América (algunas capitales)
     { nombre: 'Buenos Aires', re: /\bbuenos aires|caba\b/, hechos: [
       { a: 1941, q: '¿Qué tiene que ver «El jardín de senderos que se bifurcan» de Borges con elegir?', f: 'allí publicó Borges en 1941 «El jardín de senderos que se bifurcan», un laberinto de futuros según lo que se elige', temas: /libre albedrio|determinismo|bifurca|futuros posibles/, verificar: V },
-      { a: 1942, q: '¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra?', f: 'en 1942 unos exiliados vascos fundaron allí la editorial Ekin', temas: /gernika|guernica|guerra civil|exilio|vasco/, verificar: V },
+      { a: 1942, q: '¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra?', f: 'en 1942 unos exiliados vascos fundaron allí la editorial Ekin', temas: /gernika|guernica|guerra civil|exilio (vasco|republicano)|exiliados/, verificar: V },
       { a: 1810, q: '¿Qué tuvo que ver la Revolución de Mayo de 1810 con Napoleón?', f: 'el 25 de mayo de 1810, con España ocupada por Napoleón, se formó allí la Primera Junta', temas: /napoleon|1808|independencia|cortes de cadiz|emancipacion/, verificar: V },
       { a: 1776, q: '¿Por qué Buenos Aires pasó a ser capital de un virreinato en 1776?', f: 'en 1776 fue la capital del nuevo Virreinato del Río de la Plata', temas: /virreinato|carlos iii|borbon|ilustracion/, verificar: V },
       { a: 1580, q: '¿Por qué hubo que fundar Buenos Aires dos veces?', f: 'Pedro de Mendoza la fundó en 1536 y Juan de Garay tuvo que refundarla en 1580', temas: /rio de la plata|fundacion de buenos aires/, verificar: V }] },
     { nombre: 'Ciudad de México', re: /\bciudad de mexico|cdmx|mexico df\b/, hechos: [
       { a: 1453, q: '¿Quién gobernaba Tenochtitlan mientras caía Constantinopla?', f: 'en 1453 Tenochtitlan, la ciudad sobre la que se levanta, la gobernaba Moctezuma I', temas: /constantinopla|otoman|bizanc|1453/, verificar: V },
       { a: 1521, q: '¿Cómo cayó Tenochtitlan en agosto de 1521?', f: 'el 13 de agosto de 1521 Tenochtitlan cayó ante Cortés y sus aliados indígenas', temas: /conquista de mexico|tenochtitlan|azteca|mexica|hernan cortes/, verificar: V },
-      { a: 1939, q: '¿Cómo llegaron a México los exiliados españoles de la guerra?', f: 'tras la guerra, México acogió a unos veinte mil exiliados republicanos españoles', temas: /guerra civil|gernika|guernica|exilio/, verificar: V },
+      { a: 1939, q: '¿Cómo llegaron a México los exiliados españoles de la guerra?', f: 'tras la guerra, México acogió a unos veinte mil exiliados republicanos españoles', temas: /guerra civil|gernika|guernica|exilio republicano|exiliados/, verificar: V },
       { a: 1539, q: '¿Qué se imprimió en la primera imprenta de América, en México?', f: 'en 1539 se instaló allí la primera imprenta de América', temas: /imprenta|gutenberg/, verificar: V }] },
     { nombre: 'Bogotá', re: /\bbogota\b/, hechos: [
       { a: 1783, q: '¿Qué buscaba la Expedición Botánica de Mutis desde Bogotá?', f: 'en 1783 José Celestino Mutis empezó allí la Expedición Botánica', temas: /botanica|expedicion cientifica|humboldt|mutis/, verificar: V },
       { a: 1810, q: '¿Qué pasó en Bogotá el 20 de julio de 1810?', f: 'el 20 de julio de 1810, con España ocupada por Napoleón, empezó allí el camino a la independencia', temas: /napoleon|1808|independencia|emancipacion/, verificar: V },
       { a: 1538, q: '¿Cómo fundó Jiménez de Quesada Bogotá en 1538?', f: 'Gonzalo Jiménez de Quesada la fundó en 1538', temas: /muisca|nueva granada|jimenez de quesada/, verificar: V }] },
     { nombre: 'Lima', re: /\blima\b/, hechos: [
-      { a: 1535, q: '¿Por qué Pizarro fundó Lima junto al mar en 1535?', f: 'Pizarro la fundó en 1535 como Ciudad de los Reyes, y fue la capital del Virreinato del Perú', temas: /\binca|pizarro|virreinato del peru|conquista del peru/, verificar: V },
+      { a: 1535, q: '¿Por qué Pizarro fundó Lima junto al mar en 1535?', f: 'Pizarro la fundó en 1535 como Ciudad de los Reyes, y fue la capital del Virreinato del Perú', temas: /\bincas?\b|pizarro|virreinato del peru|conquista del peru/, verificar: V },
       { a: 1551, q: '¿Qué se enseñaba en la Universidad de San Marcos en 1551?', f: 'su Universidad de San Marcos se fundó en 1551, de las primeras de América', temas: /universidades de america|universidad de san marcos/, verificar: V },
-      { a: 1746, q: '¿Qué destruyó el terremoto de Lima de 1746?', f: 'el terremoto y el maremoto de 1746 arrasaron Lima y el Callao', temas: /terremoto|maremoto|lisboa 1755|ilustracion/, verificar: V },
+      { a: 1746, q: '¿Qué destruyó el terremoto de Lima de 1746?', f: 'el terremoto y el maremoto de 1746 arrasaron Lima y el Callao', temas: /terremoto de lisboa|lisboa,? 1755|maremoto|tsunami/, verificar: V },
       { a: 1821, q: '¿Cómo proclamó San Martín la independencia en Lima en 1821?', f: 'el 28 de julio de 1821 San Martín proclamó allí la independencia del Perú', temas: /independencia|emancipacion|napoleon/, verificar: V }] },
     { nombre: 'Santiago de Chile', re: /\bsantiago de chile\b/, hechos: [
-      { a: 1939, q: '¿Qué fue el Winnipeg, el barco que Neruda llenó de exiliados?', f: 'en 1939 Neruda organizó el Winnipeg, que llevó a Chile a unos 2.200 refugiados españoles', temas: /guerra civil|gernika|guernica|exilio/, verificar: V },
+      { a: 1939, q: '¿Qué fue el Winnipeg, el barco que Neruda llenó de exiliados?', f: 'en 1939 Neruda organizó el Winnipeg, que llevó a Chile a unos 2.200 refugiados españoles', temas: /guerra civil|gernika|guernica|exilio republicano|exiliados/, verificar: V },
       { a: 1541, q: '¿Cómo fundó Pedro de Valdivia Santiago en 1541?', f: 'Pedro de Valdivia la fundó en 1541', temas: /mapuche|valdivia|conquista de chile/, verificar: V },
       { a: 1810, q: '¿Qué pasó en Santiago el 18 de septiembre de 1810?', f: 'el 18 de septiembre de 1810 se formó allí la Primera Junta de Gobierno', temas: /napoleon|1808|independencia|emancipacion/, verificar: V }] },
     // las comunidades: si tu ciudad no tiene ficha, la de tu comunidad
@@ -345,8 +345,8 @@
     { nombre: 'Castilla y León', region: true, re: /\b(castilla y leon|segovia|avila|zamora|palencia|soria)\b/, de: ['Valladolid', 'Salamanca', 'Burgos', 'León'] },
     { nombre: 'Castilla-La Mancha', region: true, re: /\b(castilla-la mancha|castilla la mancha|la mancha|albacete|cuenca|guadalajara|talavera)\b/, de: ['Toledo', 'Ciudad Real'] },
     { nombre: 'Extremadura', region: true, re: /\b(extremadura|badajoz|caceres|trujillo|plasencia)\b/, hechos: [
-      { a: 1485, q: '¿Por qué tantos conquistadores de América salieron de Extremadura?', f: 'de allí salieron Cortés, de Medellín, y Pizarro, de Trujillo', temas: /hernan cortes|pizarro|azteca|\binca|conquistadores|conquista de america/, verificar: V },
-      { a: 1557, hasta: 1558, q: '¿Por qué Carlos V se retiró a morir a Yuste?', f: 'Carlos V se retiró al monasterio de Yuste en 1557 y murió allí en 1558', temas: /carlos v\b|carlos i\b|imperio|lutero|reforma/, verificar: V }], de: ['Mérida'] },
+      { a: 1485, q: '¿Por qué tantos conquistadores de América salieron de Extremadura?', f: 'de allí salieron Cortés, de Medellín, y Pizarro, de Trujillo', temas: /hernan cortes|pizarro|azteca|\bincas?\b|conquistadores|conquista de america/, verificar: V },
+      { a: 1557, hasta: 1558, q: '¿Por qué Carlos V se retiró a morir a Yuste?', f: 'Carlos V se retiró al monasterio de Yuste en 1557 y murió allí en 1558', temas: /carlos v\b|carlos i de espana|yuste|emperador carlos/, verificar: V }], de: ['Mérida'] },
     { nombre: 'Galicia', region: true, re: /\b(galicia|vigo|ourense|pontevedra|ferrol)\b/, de: ['Santiago de Compostela', 'A Coruña', 'Lugo'] },
     { nombre: 'Euskadi', region: true, re: /\b(euskadi|pais vasco|vitoria|gasteiz|gipuzkoa|guipuzcoa|araba|alava)\b/, de: ['Bilbao', 'Gernika', 'Getaria', 'San Sebastián'] },
     { nombre: 'Navarra', region: true, re: /\bnavarra\b/, de: ['Pamplona'] },

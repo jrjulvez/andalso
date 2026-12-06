@@ -123,7 +123,7 @@
       "id": "sin-prueba",
       "papel": "no-se-sabe",
       "titulo": "No hay prueba aceptada",
-      "texto": "No hay una prueba aceptada por todos. La de Turing ha sido muy influyente y muy criticada, y algunas críticas, como la habitación china, son a su vez polémicas. Ni siquiera hay una manera aceptada de saber si un modelo de lenguaje siente algo.",
+      "texto": "No hay una prueba aceptada por todos: la de Turing ha sido muy influyente y muy criticada, y algunas críticas, como la habitación china, son a su vez polémicas. Ni siquiera hay una manera aceptada de saber si un modelo de lenguaje siente algo.",
       "estado": "no se sabe",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Computing Machinery and Intelligence", "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence", "fecha": "05-12-2026" },
@@ -171,7 +171,7 @@
           "id": "descartes-critica",
           "papel": "no-se-sabe",
           "titulo": "Una prueba discutida",
-          "texto": "Ya en su época lo criticaron Gassendi, Malebranche o los platónicos de Cambridge. En 1978 John Cottingham sostuvo que Descartes quizá no negó toda sensación a los animales y que su postura es menos clara de lo que dicen los resúmenes. Y no previó que una máquina futura pudiera superar su prueba.",
+          "texto": "Ya en su época lo criticaron Gassendi, Malebranche o los platónicos de Cambridge, y no previó que una máquina futura pudiera superar su prueba. En 1978 John Cottingham sostuvo que Descartes quizá no negó toda sensación a los animales y que su postura es menos clara de lo que dicen los resúmenes.",
           "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Animal machine", "url": "https://en.wikipedia.org/wiki/Animal_machine", "fecha": "05-12-2026" },
@@ -244,7 +244,7 @@
           "id": "confabulacion",
           "papel": "voces",
           "titulo": "¿Alucinar o confabular?",
-          "texto": "Algunos investigadores evitan la palabra. Usama Fayyad la criticó porque personifica a los modelos y es vaga; la informática Mary Shaw dice que humaniza el programa. Entre las alternativas que se usan están «confabulación» o «fabricación».",
+          "texto": "Algunos investigadores evitan la palabra: Usama Fayyad la criticó porque personifica a los modelos y es vaga, y la informática Mary Shaw dice que humaniza el programa. Entre las alternativas que se usan están «confabulación» o «fabricación».",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Hallucination (artificial intelligence)", "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)", "fecha": "05-12-2026" }

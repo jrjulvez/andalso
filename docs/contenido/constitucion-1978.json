@@ -543,10 +543,10 @@
           "id": "teorias",
           "papel": "no-se-sabe",
           "titulo": "Teorías y documentos",
-          "texto": "Sobre quién más estaba detrás han circulado muchas teorías, que el historiador Juan Francisco Fuentes analiza como teorías conspirativas. En febrero de 2026 se desclasificaron documentos que, según la Wikipedia en español, desmienten que el rey estuviera implicado y recogen que seis agentes del CESID participaron.",
+          "texto": "Sobre quién más estaba detrás han circulado muchas teorías, que el historiador Juan Francisco Fuentes analiza como teorías conspirativas. Sin confirmar: según la Wikipedia en español, en febrero de 2026 se desclasificaron documentos que desmienten que el rey estuviera implicado y recogen que seis agentes del CESID participaron.",
           "fecha": "1981-2026",
           "estado": "matizado",
-          "nota": "Lo de 2026 se cuenta solo con la Wikipedia; no se han leído los documentos.",
+          "nota": "Sin confirmar: lo de 2026 solo se apoya en la Wikipedia en español; no se han leído los documentos desclasificados.",
           "fuentes": [
             {
               "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
