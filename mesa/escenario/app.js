@@ -473,20 +473,33 @@ const VVisor = (() => {
     // cada visor se monta en su propia hoja dentro de #visorE: al rehacerlo, la vieja se suelta y se destruye después (sus temporizadores no tocan la nueva)
     caja.mo = new MutationObserver(() => { const h = c.querySelector(':scope > .esq'), p = !!(h && h.classList.contains('prueba')); if (p === document.body.classList.contains('en-prueba')) return; document.body.classList.toggle('en-prueba', p); if (p) cierraFicha(); else { const a = c.querySelector('.esq-aviso'); if (a) a.classList.remove('on'); } midePie(); });
     // en el móvil, al tocar el esquema la cabecera se pliega a la fila del logotipo
-    c.addEventListener('pointerdown', () => { if (innerWidth <= 760 && !document.body.classList.contains('plegada')) { document.body.classList.add('plegada'); setTimeout(midePie, 30); } }, true);
+    // (después del toque, no en pointerdown: plegar mueve el esquema y el toque caía en otra idea, «Un sultán» abría «Saqueo»)
+    const pliega = () => { if (innerWidth <= 760 && !document.body.classList.contains('plegada')) { document.body.classList.add('plegada'); setTimeout(midePie, 30); } };
+    c.addEventListener('pointerup', () => { clearTimeout(caja.tP); caja.tP = setTimeout(pliega, 450); }, true);
+    // toque fantasma: el visor abre la ficha al soltar y el «click» que llega después cae dentro de la ficha recién abierta
+    // («Un sultán de 21 años» acababa en «Saqueo, mezquita y capital»). Un click cuyo pointerup fue en el lienzo no vale dentro de la ficha.
+    c.addEventListener('pointerup', ev => { caja.up = { t: performance.now(), lienzo: !!(ev.target.closest && ev.target.closest('.esq-lienzo')) }; }, true);
+    document.addEventListener('click', ev => { const u = caja.up; if (!u || !u.lienzo || performance.now() - u.t > 500) return; if (ev.target.closest && ev.target.closest('#visorE .esq-ficha')) { ev.stopPropagation(); ev.preventDefault(); caja.up = null; } }, true);
     return c;
   }
   const nIdeas = t => t.capas.reduce((s, c) => s + c.elementos.filter(e => e.lado !== 'centro').length, 0) + t.mios.length;
   function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
     // escritorio: la cabecera arriba, el esquema a todo el ancho debajo y la fila de vistas al pie (pasada 1 de diseño, punto 1)
     return { t: cab.bottom + 28, l: 36, r: 36, b: 56 }; }
+  // la transformación automática se explica: qué forma, por qué, y que puedes volver al mapa de ideas
+  const PORQUE_F = { tiempo: 'porque esto va de fechas', causa: 'porque esto va de qué llevó a qué', mapa: 'porque esto pasa en lugares', constelacion: 'porque aquí hay posturas enfrentadas', actores: 'porque esto va de quién hizo qué', campo: 'porque esto se juega en un campo' };
+  function cuentaForma(f) {
+    if (f === 'ideas' || !PORQUE_F[f]) return;
+    const b = document.querySelector(`#visorE .esq-formas button[data-f="${f}"]`), nom = ((b && b.textContent) || f).trim().toLowerCase(), por = f === 'constelacion' && nom !== 'posturas' ? 'porque estas ideas se agrupan por afinidad' : f === 'tiempo' && nom === 'épocas' ? 'porque esto va de épocas' : PORQUE_F[f];
+    aviso(`Visto como <b>${esc(nom)}</b>, ${por}. Para volver al <b>mapa de ideas</b>, tócalo abajo, en «Ver como».`, true, 'abajo');
+  }
   function quita() { document.body.classList.remove('con-ficha'); if (V) { clearTimeout(V.auto); const v = V; if (v.hoja) v.hoja.remove(); setTimeout(() => { try { v.api.destruye(); } catch (e) {} }, 600); V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
     const destino = suya(t), tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), primera = !t.verComo;
     const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
-      onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) V.hecho = true; t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
+      onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
     if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
     const hoja = document.createElement('div'); hoja.className = 'hoja'; c.appendChild(hoja); caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
@@ -503,7 +516,19 @@ const VVisor = (() => {
   function creceVisto(ids, q) {
     const api = V && V.api; if (!api) return;
     if (ids && ids.length && !V.v2) { try { if (api.enfoca) api.enfoca(ids); } catch (e) {} try { if (api.halo) api.halo(ids); } catch (e) {} } // el visor v2 ya lo hace al poner
-    const n = ids && ids.filter(x => !/^q-/.test(x)).length; if (n && q) aviso(`<b>+${n}</b> · de tu pregunta «${esc(q)}»`, false, 'abajo');
+    const reales = (ids || []).filter(x => !/^q-/.test(x)), n = reales.length; if (n && q) aviso(`<b>+${n}</b> · de tu pregunta «${esc(q)}»`, false, 'abajo');
+    // ¿se ven todas? Si alguna nueva queda fuera (en el móvil, la línea del tiempo es larga), un «+2 más abajo» que lleva a cada una
+    if (n > 1 && q) setTimeout(() => {
+      if (!V || V.api !== api) return;
+      const vis = document.querySelector('#visorE').getBoundingClientRect(), pie = document.querySelector('.abajo'), abajo = Math.min(vis.bottom, pie && !pie.hidden ? pie.getBoundingClientRect().top : innerHeight), arriba = Math.max(vis.top, 56);
+      const pos = id => { const x = document.querySelector(`#visorE .esq-idea[data-id="${CSS.escape(id)}"]`); if (!x) return null; const r = x.getBoundingClientRect(); return r.top + r.height / 2; };
+      const fuera = reales.filter(id => { const y = pos(id); return y != null && (y < arriba + 10 || y > abajo - 10); }); if (!fuera.length) return;
+      const dir = fuera.every(id => pos(id) > abajo - 10) ? 'más abajo' : fuera.every(id => pos(id) < arriba + 10) ? 'más arriba' : 'fuera de la vista';
+      let k = 0; const boton = () => k < fuera.length ? (k ? `Ver la siguiente (${k + 1}/${fuera.length}) →` : `+${fuera.length} ${dir} →`) : 'Ya las has visto todas';
+      aviso(`<b>+${n}</b> · de tu pregunta «${esc(q)}» <button class="mas" id="vernuevas">${boton()}</button>`, true, 'abajo');
+      const b = document.getElementById('vernuevas'); if (!b) return;
+      b.onclick = () => { if (k >= fuera.length) return; try { api.enfoca([fuera[k]], { halo: true }); } catch (e) {} k++; b.textContent = boton(); clearTimeout(aviso.t); aviso.t = setTimeout(() => $('#aviso').classList.remove('on'), 7000); };
+    }, 1500);
   }
   return {
     pinta(t, nueva) {
@@ -550,13 +575,14 @@ const VArticula = (() => {
     x.className = `pz centro${sem ? ' semilla' : ''}${nace ? ' nace' : ''}${t._comprobando ? ' borr' : ''}`; x.dataset.id = e.id; x.style.setProperty('--m', cm); x.style.setProperty('--c', sem ? 'var(--blanco)' : colorDe(t, e.capa)); x.style.setProperty('--d', '0s');
     const nombreF = t.formaLibre ? t.formaLibre.nombre : t.forma && E.FORMAS[t.forma] ? E.FORMAS[t.forma].nombre : '';
     const tipo = nombreF && (t.formaLibre || !t.semilla || !SEPARAR.includes(t.semilla.tipo)) ? nombreF : t.semilla && t.semilla.tipo ? ({ mensaje: 'Un mensaje', titular: 'Un titular', articulo: 'Un enlace', cita: 'Una cita', comentario: 'Un comentario', captura: 'Una captura', fichaje: 'Un rumor', pregunta: 'Una pregunta', duda: 'Una duda' }[t.semilla.tipo] || (preg ? 'Una pregunta' : 'Un hecho')) : (preg ? 'Una pregunta' : 'Un hecho');
+    const tipoV = sem && t.semilla && t.semilla.rotulo ? t.semilla.rotulo : tipo;
     const txt = sem ? esc(e.n).replace(/(\d+(?:[.,]\d+)?\s?(?:%|€|euros|millones|mil)?)/g, '<em>$1</em>') : esc(e.n);
     let pie = '';
     const wk = sem && t.sinCuenta && t.wiki && urlSegura(t.wiki.url) ? `<p class="wiki">${esc(t.wiki.frase)} <a href="${esc(urlSegura(t.wiki.url))}" target="_blank" rel="noopener">Wikipedia · ${esc(t.wiki.titulo)} ↗</a></p>` : '';
     if (sem) pie = t.sinCuenta ? wk + (!t._recien ? '<span class="se" style="--m:var(--luz)">Tu semilla · aún sin crecer</span>' : '') : `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
     else if (preg) pie = `${e.sabe ? `<p class="sabe"><i>Se sabe</i>${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p class="nosabe"><i>No se sabe</i>${esc(e.nosabe)}</p>` : ''}${e.fecha ? `<span class="se" style="--m:#6FC3E8">Se sabrá · ${esc(fechaCorta(e.fecha))}</span>` : ''}`;
     else { const fu = urlSegura(e.fuente || ''), h = fu ? new URL(fu).hostname.replace(/^www\./, '') : ''; pie = `${m ? `<span class="se grande">${esc(m)}</span>` : t._comprobando ? '<span class="se esp">Comprobando…</span>' : ''}<small class="de">${esc([e.quien, h && h !== e.quien ? h : '', fechaCorta(e.fecha)].filter(Boolean).join(' · '))}</small>`; }
-    x.innerHTML = `<span class="k">${esc(tipo)}</span><h3>${txt}</h3>${pie}`;
+    x.innerHTML = `<span class="k">${esc(tipoV)}</span><h3>${txt}</h3>${pie}`;
     return { x, e };
   }
   // dónde va cada cosa (coordenadas del plano; el centro, en 0,0)
@@ -834,7 +860,7 @@ function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
     $('#sub').innerHTML = u && ahoraMismo ? (innerWidth > 760 ? `Ha crecido con <b>«${esc(u.q)}»</b>. Sigue tirando aquí abajo, o trae lo tuyo.` : `Ha crecido con <b>«${esc(u.q)}»</b>`)
       : u ? `La última vez tiraste de <b>«${esc(u.q)}»</b> y añadiste ${u.ids.length === 1 ? 'una idea' : u.ids.length + ' ideas'}. ¿Te acuerdas? <span class="vuelta"><button id="repasa">Repásalas (${u.ids.length} ${u.ids.length === 1 ? 'hueco' : 'huecos'})</button>${sig ? `<button id="osigue">O sigue: «${esc(sig.q)}»</button>` : ''}</span>`
       : t.tocado ? 'Lo dejaste así, como lo ordenaste. Sigue donde estabas, o trae lo tuyo abajo.'
-      : innerWidth > 760 ? 'Esto es <b>un ejemplo</b>. Toca una idea o tira de un hilo; luego trae lo tuyo abajo.' : 'Un ejemplo. Toca una idea o tira de un hilo.';
+      : innerWidth > 760 ? 'Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente. Esto de aquí es <b>un ejemplo</b>: toca una idea o tira de un hilo.' : 'Pega un hecho, una pregunta o lo que estudias: lo convertimos en un esquema de ideas, cada una con su fuente. Esto es <b>un ejemplo</b>.';
     if (u && !ahoraMismo) { $('#repasa').onclick = () => repasa(t, u.ids); if (sig) $('#osigue').onclick = () => { if (sig.grabada != null && t.grabado) creceGrabado(t, sig.grabada, sig.q); else pregunta(sig.pregunta || sig.q, sig.q); }; }
     document.body.classList.add('primera'); document.title = 'and also · trae algo y míralo crecer'; return midePie();
   }
@@ -843,6 +869,27 @@ function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
 $('#tit').addEventListener('click', () => { if (document.body.classList.contains('plegada')) { document.body.classList.remove('plegada'); setTimeout(midePie, 30); } }); // el título plegado se despliega al tocarlo
 const NIVEL = { bach: ['Estudio Bachillerato', 'Bachillerato', 'Bachillerato'], uni: ['Estudio en la universidad', 'la universidad', 'Universidad'], cur: ['Por curiosidad', 'por curiosidad', 'Curiosidad'] };
 const DONDE = ['España', 'México', 'Argentina', 'Colombia', 'Chile', 'Perú'];
+// dónde vives, con un selector propio (sin ventanas del navegador): una lista corta y un campo para escribir lo que no esté
+const LUGARES = [['España', ['España', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Zaragoza', 'Málaga', 'Bilbao', 'Murcia', 'Palma', 'Las Palmas', 'Valladolid', 'Vigo', 'Granada', 'Alicante']],
+  ['Comunidades', ['Andalucía', 'Aragón', 'Asturias', 'Canarias', 'Castilla y León', 'Castilla-La Mancha', 'Cataluña', 'Comunitat Valenciana', 'Comunidad de Madrid', 'Extremadura', 'Galicia', 'Illes Balears', 'Navarra', 'País Vasco', 'Región de Murcia']],
+  ['América', ['Ciudad de México', 'Buenos Aires', 'Bogotá', 'Santiago de Chile', 'Lima', 'Montevideo', 'Quito', 'Caracas', 'México', 'Argentina', 'Colombia', 'Chile', 'Perú', 'Uruguay']]];
+const PAIS_DE = (() => { const m = {}; LUGARES[0][1].concat(LUGARES[1][1]).forEach(x => { if (x !== 'España') m[x] = 'España'; }); Object.assign(m, { 'Ciudad de México': 'México', 'Buenos Aires': 'Argentina', 'Bogotá': 'Colombia', 'Santiago de Chile': 'Chile', 'Lima': 'Perú', 'Montevideo': 'Uruguay', 'Quito': 'Ecuador', 'Caracas': 'Venezuela' }); return m; })();
+function abreDonde(btn) {
+  let z = $('#dondes'); if (z) { z.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+  z = document.createElement('div'); z.id = 'dondes'; z.className = 'dondes'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Dónde vives');
+  const p = perfil(), r = btn.getBoundingClientRect(), W = Math.min(340, innerWidth - 32);
+  z.style.width = W + 'px'; z.style.left = Math.max(16, Math.min(r.left, innerWidth - W - 16)) + 'px'; z.style.top = (r.bottom + 8) + 'px';
+  const lista = f => { const n = norm(f).trim(); return LUGARES.map(([g, xs]) => { const v = xs.filter(x => !n || norm(x).includes(n)); return v.length ? `<div class="g"><span>${esc(g)}</span>${v.map(x => `<button type="button" data-d="${esc(x)}"${p.donde === x ? ' class="on"' : ''}>${esc(x)}</button>`).join('')}</div>` : ''; }).join(''); };
+  z.innerHTML = `<form><input id="dondeq" maxlength="60" autocomplete="off" placeholder="Escribe tu ciudad, tu comunidad o tu país" value=""><button class="si">Vale</button></form><div class="l">${lista('')}</div>${p.donde ? '<button type="button" class="quita" data-d="">No decirlo</button>' : ''}`;
+  document.body.appendChild(z); btn.setAttribute('aria-expanded', 'true');
+  const elige = d => { z.remove(); btn.setAttribute('aria-expanded', 'false'); d = String(d || '').trim().slice(0, 60); if (d !== (p.donde || '')) cambiaPerfil({ donde: d }); };
+  const ata = () => z.querySelectorAll('[data-d]').forEach(b => b.onclick = ev => { ev.stopPropagation(); elige(b.dataset.d); });
+  ata(); z.onclick = ev => ev.stopPropagation();
+  z.querySelector('#dondeq').oninput = ev => { z.querySelector('.l').innerHTML = lista(ev.target.value); ata(); };
+  z.querySelector('form').onsubmit = ev => { ev.preventDefault(); const v = z.querySelector('#dondeq').value.trim(), b1 = z.querySelector('.l [data-d]'); elige(v ? (b1 && norm(b1.dataset.d) === norm(v) ? b1.dataset.d : v) : ''); };
+  setTimeout(() => { const fuera = ev => { if (!z.isConnected) return document.removeEventListener('click', fuera); if (!z.contains(ev.target)) { z.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', fuera); } }; document.addEventListener('click', fuera); }, 0);
+  if (innerWidth > 760) z.querySelector('#dondeq').focus();
+}
 // al volver: el siguiente hilo que te espera y el repaso de lo que añadiste la última vez (solo esas piezas)
 function siguienteHilo(t) { try { const hechas = new Set(t.capas.map(c => c.q)), ult = t.capas[t.capas.length - 1]; const ps = t.grabado && E.LADOS[t.escenario] ? puertasEjemplo(t, []) : ((ult && ult.puertas) || []); return (ps || []).find(p => !hechas.has(p.q) && p.tipo !== 'prueba') || null; } catch (e) { return null; } }
 function repasa(t, ids) {
@@ -855,7 +902,7 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
   let z = $('#tu'); if (!z) { z = document.createElement('div'); z.id = 'tu'; z.className = 'tu'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Quién eres, para que los hilos sean tuyos'); }
   const sitio = innerWidth > 760 ? document.body : $('#cab'); if (z.parentNode !== sitio) sitio.appendChild(z);
   const p = perfil(), n = p.nivel || nivelDe(p.estudia), otro = p.donde && !DONDE.includes(p.donde);
-  z.innerHTML = `<span class="k">¿Tú?</span>${Object.keys(NIVEL).map(k => `<button data-niv="${k}" aria-pressed="${n === k}"${n === k ? ' class="on"' : ''}><span class="lg">${NIVEL[k][0]}</span><span class="ct">${NIVEL[k][2]}</span></button>`).join('')}<label class="donde"><span class="lg">Vivo en</span><select id="tudonde" aria-label="Dónde vives"><option value="">${innerWidth > 760 ? 'dime dónde' : '¿dónde?'}</option>${DONDE.concat(otro ? [p.donde] : []).map(d => `<option${p.donde === d ? ' selected' : ''}>${esc(d)}</option>`).join('')}<option value="_otro">otro sitio…</option></select></label>`;
+  z.innerHTML = `<span class="k">¿Tú?</span>${Object.keys(NIVEL).map(k => `<button data-niv="${k}" aria-pressed="${n === k}"${n === k ? ' class="on"' : ''}><span class="lg">${NIVEL[k][0]}</span><span class="ct">${NIVEL[k][2]}</span></button>`).join('')}<span class="donde"><span class="lg">Vivo en</span><button id="tudonde" class="dondeb${p.donde ? ' on' : ''}" aria-haspopup="listbox" aria-expanded="false" aria-label="Dónde vives">${p.donde ? esc(p.donde) : innerWidth > 760 ? 'dime dónde' : '¿dónde?'}</button></span>`;
   if (n === 'uni') { // «Universidad» pide qué estudias: un campo corto, y los hilos cambian al decirlo
     const yaE = p.estudia && !/^(la )?universidad$/i.test(p.estudia) ? p.estudia : '', f = document.createElement('form'); f.className = 'tuestudia';
     f.innerHTML = `<input id="tuestudia" maxlength="40" placeholder="¿qué estudias?" aria-label="Qué estudias" value="${esc(yaE)}">`; z.querySelector('[data-niv="uni"]').after(f);
@@ -863,7 +910,7 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
     $('#tuestudia').onblur = () => f.requestSubmit ? f.requestSubmit() : f.onsubmit(new Event('submit'));
   }
   z.querySelectorAll('[data-niv]').forEach(b => b.onclick = () => { const k = b.dataset.niv, ya = n === k; cambiaPerfil({ nivel: ya ? '' : k, estudia: ya ? '' : NIVEL[k][1] }); if (!ya && k === 'uni') setTimeout(() => { const i = $('#tuestudia'); if (i) i.focus(); }, 30); });
-  $('#tudonde').onchange = ev => { let d = ev.target.value; if (d === '_otro') { d = (prompt('¿Dónde vives? Un país o una ciudad.') || '').trim().slice(0, 60); if (!d) return pintaTu(); } cambiaPerfil({ donde: d }); };
+  $('#tudonde').onclick = ev => { ev.stopPropagation(); abreDonde($('#tudonde')); };
 }
 const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /bachiller|eso\b|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
 function cambiaPerfil(c) { // se guarda en este dispositivo y los hilos cambian delante de ti
@@ -901,8 +948,8 @@ function pintaPuertas() {
   const conVisor = vista === VArticula && !!window.Esquema && t.capas.length > 0; // con el visor, poner lo tuyo y unir se hacen en el propio esquema
   const hs = vista.herramientas(t).filter(h => !conVisor || !['mio', 'conecta'].includes(h.id)).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
-  const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); return y.length > 60 ? y.slice(0, 60).replace(/\s+\S*$/, '') + '…' : y; };
-  const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^[^:,;.]*[:,;.]\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
+  const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); if (y.length <= 64) return y; const c = y.slice(0, 64), k = Math.max(c.lastIndexOf(', '), c.lastIndexOf(' y '), c.lastIndexOf(' que ')); return k > 24 ? c.slice(0, k) : c.replace(/\s+\S*$/, '').replace(/\s+(y|e|o|de|del|la|el|en|que|con|a|al|los|las)$/i, '') + '…'; };
+  const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^(?:[^:,;.]|\.(?!\s|$))*(?:[:,;]|\.(?=\s|$))\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
   z.classList.toggle('franja', !!franja);
   z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}${p.tuyo ? ' tuyo' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(rot[i]) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
@@ -1077,6 +1124,7 @@ async function semillaWiki(t, q) {
   if (!w || !est.temas.includes(t) || !t.sinCuenta) return;
   t.wiki = w; guarda(t); if (tema() === t) { pinta(); pintaPuertas(); }
 }
+const esPregunta = q => /[?¿]/.test(q) || /^\s*(qu[eé]|por\s*qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|qui[eé]n(es)?|cu[aá]l(es)?|cu[aá]nt[oa]s?|para\s+qu[eé])(?![a-záéíóúñü])/i.test(q);
 async function empieza(q) {
   q = String(q || '').trim(); if (!q) return;
   const ej = ejemploPara(q); if (ej) { const tt = tema(); if (tt && tt.id === ej.id) { aviso('Ya estás en «' + esc(ej.txt) + '».'); return; } return ejemplo(ej.id); }
@@ -1091,7 +1139,10 @@ async function empieza(q) {
     return;
   }
   if (!codigo()) { // sin cuenta no hay muro: nace la semilla con lo que has escrito y después se ofrece entrar para que crezca
-    const r = escenarioDe(q), t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario || 'pregunta', forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo }, sinCuenta: true, _recien: true });
+    let r = escenarioDe(q), rotulo = '';
+    // sin IA no se decide que es una pregunta si no lo parece («La desamortización de Mendizábal» es un tema): sin saberlo, «Un tema»
+    if ((r.escenario || 'pregunta') === 'pregunta' && !esPregunta(q)) { const f = E.reconoceForma ? E.reconoceForma(q, 'hecho') : ''; r = { escenario: 'hecho', forma: f && E.FORMAS[f] && E.FORMAS[f].esc === 'hecho' ? f : '', tipo: 'tema' }; if (!r.forma || r.forma === 'noticia') rotulo = 'Un tema'; }
+    const t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario || 'pregunta', forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo, rotulo }, sinCuenta: true, _recien: true });
     est.temas = est.temas.filter(x => !(x.demo && x.ejemplo && !x.tocado) && !(x.sinCuenta && !x.capas.length)); est.temas.unshift(t); pendiente = q; abre(t.id); guarda(t);
     semillaWiki(t, q);
     setTimeout(() => { if (tema() !== t || !t.sinCuenta) return; delete t._recien; t._entra = true; pinta(); pintaPuertas(); }, 1400);
@@ -1342,9 +1393,11 @@ const palabrasDe = s => new Set(norm(s).split(/\s+/).filter(w => w.length > 3 &&
 // el nombre corto de un ejemplo («el guernica», «GUERNICA», «la biblioteca de alejandria»): sin tildes, mayúsculas ni artículos → abre su ejemplo
 function ejemploPara(q) {
   if (q.length > 80 || /^https?:\/\//i.test(q.trim())) return null;
-  const P = palabrasDe(q); if (!P.size || P.size > 3) return null; let mejor = null;
+  const ART = new Set(['el', 'la', 'los', 'las', 'lo', 'un', 'una', 'de', 'del', 'y', 'e', 'en', 'a', 'al']);
+  const toks = x => new Set(norm(x).split(/\s+/).filter(w => w && !ART.has(w)).map(w => w.length > 4 ? w.replace(/(es|s)$/, '') : w));
+  const P = toks(q); if (!P.size || P.size > 4) return null; let mejor = null; // solo el nombre: cualquier otra palabra («por qué cayó…») ya es tu pregunta
   for (const ej of EJEMPLOS) {
-    const G = palabrasDe(ej.txt + ' ' + ej.contenido.replace(/-/g, ' '));
+    const G = toks(ej.txt + ' ' + ej.contenido.replace(/-/g, ' '));
     if ([...P].every(w => G.has(w))) { const s = P.size / G.size; if (!mejor || s > mejor.s) mejor = { s, ej }; }
   }
   return mejor && mejor.ej;
@@ -1388,7 +1441,7 @@ const HI = () => (window.andalsoMotor || {}).hilos;
 const PAISES = /^(espa[nñ]a|m[eé]xico|argentina|chile|colombia|per[uú]|uruguay|venezuela|ecuador|bolivia|paraguay|cuba|portugal|francia|italia|alemania|reino unido|estados unidos)$/i;
 function perfilH(t) {
   const p = perfil(), d = String(p.donde || '').trim();
-  return { pais: PAISES.test(d) ? d : '', ciudad: PAISES.test(d) ? '' : d, estudia: p.estudia || '', temas: est.temas.filter(x => x.id !== (t && t.id) && !x.demo && x.titulo).slice(0, 8).map(x => ({ id: x.id, titulo: x.titulo })) };
+  return { pais: PAISES.test(d) ? d : PAIS_DE[d] || '', ciudad: PAISES.test(d) ? '' : d, estudia: p.estudia || '', temas: est.temas.filter(x => x.id !== (t && t.id) && !x.demo && x.titulo).slice(0, 8).map(x => ({ id: x.id, titulo: x.titulo })) };
 }
 const historialDe = t => t.capas.map(c => c.q).filter(Boolean);
 function anexoHilos(t, capaNueva) { // lo que se añade al prompt de la capa para que traiga también los hilos (sin otra operación)

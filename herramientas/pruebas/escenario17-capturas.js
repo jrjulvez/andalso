@@ -28,11 +28,19 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
     ok(await p.locator('#tu [data-niv]').count() === 3 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: tres botones y dónde vives');
+    ok(/esquema/.test(await p.locator('#sub').textContent()) && /fuente/.test(await p.locator('#sub').textContent()), 'debajo del titular, una línea dice qué hace (un esquema de ideas, con sus fuentes)');
+    const avF = await p.locator('#aviso').textContent(); console.log('     al transformarse:', avF);
+    ok(/Visto como/.test(avF) && /mapa de ideas/.test(avF), 'la transformación automática se explica y dice cómo volver');
     // 2. tirar de un hilo: antes y después (la pregunta se vuelve ideas, con halo, y el rótulo dice de dónde vienen)
     await foto(p, '31-hilo-antes'); const cuenta = () => p.$$eval('#visorE .esq-idea[data-id]', xs => xs.filter(x => !/^q-/.test(x.dataset.id)).length), n0 = await cuenta();
     const tocada = await p.evaluate(() => { const b = document.querySelector('#puertas .puerta'); const i = b.querySelector('i'), sm = b.querySelector('small'); const q = b.textContent.replace(i ? i.textContent : '', '').replace(sm ? sm.textContent : '', '').trim(); b.click(); return q; }); await p.waitForTimeout(1400); await foto(p, '32-hilo-despues');
     const n1 = await cuenta(); ok(n1 > n0, `el hilo hace crecer el esquema (${n0} → ${n1})`);
     ok(/de tu pregunta/.test(await p.locator('#aviso').textContent()), 'un rótulo dice de qué pregunta viene lo nuevo');
+    await p.waitForTimeout(1700);
+    const nv = await p.evaluate(() => { const vis = document.querySelector('#visorE').getBoundingClientRect(), pie = document.querySelector('.abajo'), ab = Math.min(vis.bottom, pie ? pie.getBoundingClientRect().top : innerHeight);
+      return { fuera: [...document.querySelectorAll('#visorE .esq-idea.nuevo')].filter(x => !/^q-/.test(x.dataset.id)).filter(x => { const r = x.getBoundingClientRect(); return r.top > ab - 10 || r.top < Math.max(vis.top, 56); }).length, boton: !!document.querySelector('#vernuevas') }; });
+    ok(!nv.fuera || nv.boton, `las ideas nuevas se ven, o hay un «+${nv.fuera} más abajo» que lleva a ellas`);
+    if (nv.boton) { await foto(p, '51-mas-abajo'); await p.evaluate(() => document.querySelector('#vernuevas').click()); await p.waitForTimeout(1300); }
     const subH = await p.locator('#sub').textContent(), avH = await p.locator('#aviso').textContent(), corta = s => s.replace(/[«»¿?]/g, '').trim().slice(0, 18);
     console.log('     tocaste:', tocada, '| sub:', subH.slice(0, 90), '| aviso:', avH.slice(0, 90));
     ok(!!tocada && subH.includes(corta(tocada)) && avH.includes(corta(tocada)), 'el aviso y el subtítulo nombran el hilo que tocaste');
@@ -85,7 +93,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // 8. el perfil cambia los hilos al momento
     c = await contexto(); p = await abre(c); const antes = await etiquetas(p);
-    await p.evaluate(() => document.querySelector('#tu [data-niv="bach"]').click()); await p.selectOption('#tudonde', 'España'); await p.waitForTimeout(900);
+    await p.evaluate(() => document.querySelector('#tu [data-niv="bach"]').click()); await p.evaluate(() => document.querySelector('#tudonde').click()); await p.waitForTimeout(200); await p.evaluate(() => document.querySelector('#dondes [data-d="España"]').click()); await p.waitForTimeout(900);
     const desp = await etiquetas(p); await foto(p, '44-perfil');
     console.log('     antes:', antes.join(' / ')); console.log('     después:', desp.join(' / '));
     ok(antes.join() !== desp.join(), 'el perfil cambia los hilos al momento');
@@ -96,7 +104,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     const brilla = await p.locator('#puertas .puerta.brilla').count(); await p.waitForTimeout(700); let e1 = await etiquetas(p);
     console.log('     curiosidad:', e1.join(' / '));
     ok(e1.join() !== e0.join() && brilla > 0, `«Curiosidad» cambia los hilos y los que cambian brillan (${brilla})`);
-    ok(e1.some(x => /asombr|curios|sorprend|escapa/i.test(x)), '«Curiosidad» trae el hilo de asombro');
+    ok(e1.some(x => /casi nadie|asombr|curios|sorprend/i.test(x)), '«Curiosidad» trae el hilo de asombro');
     await p.evaluate(() => document.querySelector('#tu [data-niv="uni"]').click()); await p.waitForTimeout(300);
     ok(await p.locator('#tuestudia').isVisible(), '«Universidad» pide qué estudias'); await foto(p, '46-perfil-universidad');
     await p.fill('#tuestudia', 'Derecho'); await p.press('#tuestudia', 'Enter'); await p.waitForTimeout(900); const e2 = await etiquetas(p);
@@ -106,7 +114,31 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     await p.evaluate(() => document.querySelector('#tu [data-niv="bach"]').click()); await p.waitForTimeout(900); const e3 = await etiquetas(p);
     console.log('     bachillerato:', e3.join(' / '));
     ok(e3.join() !== e2.join() && !e3.some(x => /\d\.º|primero de|segundo de/i.test(x)), '«Bachillerato» cambia los hilos y no supone el curso');
+    // dónde vives: un selector propio, sin ventanas del navegador
+    let dialogo = false; p.on('dialog', d => { dialogo = true; d.dismiss(); });
+    await p.evaluate(() => document.querySelector('#tudonde').click()); await p.waitForTimeout(300); await foto(p, '52-donde');
+    ok(await p.locator('#dondes').isVisible() && await p.locator('#dondes [data-d="Valencia"]').count() === 1, '«¿dónde?» abre un selector propio con ciudades y comunidades');
+    await p.fill('#dondeq', 'Segovia'); await p.press('#dondeq', 'Enter'); await p.waitForTimeout(600);
+    ok(!dialogo && await p.evaluate(() => JSON.parse(localStorage.aa_perfil || '{}').donde === 'Segovia') && /Segovia/.test(await p.locator('#tudonde').textContent()), 'se puede escribir un sitio que no está en la lista, sin ventanas del navegador');
+    await p.close(); p = await abre(c, '?ej=ej-guernica-1937'); await p.waitForTimeout(400);
+    const eg = await etiquetas(p); console.log('     guernica · bachillerato:', eg.join(' / '));
+    ok(eg.every(x => !/^\s*[º°ª]/.test(x)), 'ninguna etiqueta de hilo empieza cortada («º de Bachillerato»)');
+    await p.close(); p = await abre(c, '?ej=ej-ia-entender'); await p.waitForTimeout(400);
+    const ei = await etiquetas(p); console.log('     IA · bachillerato:', ei.join(' / '));
+    ok(ei.every(x => !/^\s*[º°ª]/.test(x)), 'tampoco en «¿Puede una IA entender?»');
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // el toque abre la idea que tocas (antes, «Un sultán de 21 años» abría «Saqueo, mezquita y capital» en el móvil)
+    c = await contexto(); p = await abre(c);
+    const sb = await p.evaluate(() => { const n = [...document.querySelectorAll('#visorE .esq-idea')].find(x => /sultán/i.test(x.textContent)); const r = (n.querySelector('.p, b, span') || n).getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 30), y: r.top + r.height / 2 }; });
+    if (mov) await p.touchscreen.tap(sb.x, sb.y); else await p.mouse.click(sb.x, sb.y);
+    await p.waitForTimeout(900); const fic = await p.evaluate(() => { const f = document.querySelector('#visorE .esq-ficha.on'); return f ? f.textContent : ''; });
+    ok(/sultán/i.test(fic) && !/^\s*×?\s*Lo que provocó\s*Saqueo/.test(fic), 'tocar «Un sultán de 21 años» abre su ficha, no otra'); await foto(p, '53-toque-sultan');
+    ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // lo que se estudia no es una pregunta: «La desamortización de Mendizábal» nace como «Un tema»
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La desamortización de Mendizábal'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    const kd = await p.locator('#articula .pz.centro .k').textContent().catch(() => ''); const ard = await p.locator('#articula').textContent();
+    console.log('     desamortización:', kd); ok(kd === 'Un tema' && !/Las posturas|Lo que la sostiene/.test(ard), 'sin «?» ni interrogativo, la semilla es «Un tema», sin apartados de debate');
+    await foto(p, '54-un-tema'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // 10. «el guernica» (sin tildes, mayúsculas ni artículos) abre su ejemplo
     for (const nombre of ['el guernica', 'EL GUÉRNICA', 'guernica', 'la biblioteca de alejandria']) {
       c = await contexto(); p = await abre(c); await p.fill('#q', nombre); await p.locator('#enviar').click(); await p.waitForTimeout(2200);

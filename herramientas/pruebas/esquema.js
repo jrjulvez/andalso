@@ -107,21 +107,88 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     const vistos = await p.evaluate(() => { const bt = document.querySelector('.esq-banco').getBoundingClientRect().top, t = innerWidth <= 760 ? document.querySelector('.esq-formas').getBoundingClientRect().bottom : 0; return [...document.querySelectorAll('.esq-idea.hueco .p')].filter(e => { const r = e.getBoundingClientRect(); return r.top > t && r.bottom < bt && r.left > 0 && r.right < innerWidth; }).length; });
     ok(vistos === huecos.length, `el banco no tapa los huecos: ${vistos} de ${huecos.length} a la vista`);
     await p.screenshot({ path: `${SAL}/${pre}-10-prueba.png` });
-    // acierta uno (tocar pieza y luego su hueco) y falla otro
-    await p.click(`.esq-banco [data-o="${huecos[0]}"]`); await espera(150);
-    const h0 = await caja(huecos[0]); await p.evaluate(([x, y]) => { const t = document.elementFromPoint(x, y); }, h0);
-    await p.$eval(`.esq-idea[data-id="${huecos[0]}"] .p`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + b.width / 2, b.y + b.height / 2]; });
-    const hb = await p.evaluate(() => window.__h);
-    if (movil) await p.touchscreen.tap(hb[0], hb[1]); else await p.mouse.click(hb[0], hb[1]);
-    await espera(400);
+    // el hueco no delata la respuesta: ni fecha ni lugar
+    ok(await p.$$eval('.esq-idea.hueco', xs => xs.every(x => [...x.querySelectorAll('.et small, .ano')].every(e => getComputedStyle(e).display === 'none' || !e.textContent.trim()))), 'los huecos no enseñan fecha ni lugar');
+    const toca = async (sel) => { const r = await p.$eval(sel, e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }); if (movil) await p.touchscreen.tap(r[0], r[1]); else await p.mouse.click(r[0], r[1]); };
+    const pon = async (pieza, hueco) => { await p.click(`.esq-banco [data-o="${pieza}"]`); await espera(150); await toca(`.esq-idea[data-id="${hueco}"] .p`); await espera(350); };
+    // acierta uno (tocar pieza y luego su hueco), falla otro (la pieza 3 en el hueco 2) y luego lo completa bien
+    await pon(huecos[0], huecos[0]);
     ok(!(await p.$eval(`.esq-idea[data-id="${huecos[0]}"]`, e => e.classList.contains('hueco'))), 'acertar un hueco lo rellena');
-    await p.click(`.esq-banco [data-o="${huecos[2]}"]`); await espera(150);
-    await p.$eval(`.esq-idea[data-id="${huecos[1]}"] .p`, e => { const b = e.getBoundingClientRect(); window.__h = [b.x + b.width / 2, b.y + b.height / 2]; });
-    const hb2 = await p.evaluate(() => window.__h);
-    if (movil) await p.touchscreen.tap(hb2[0], hb2[1]); else await p.mouse.click(hb2[0], hb2[1]);
-    await espera(300); await p.screenshot({ path: `${SAL}/${pre}-11-prueba-jugando.png` });
-    await p.click('.esq-banco [data-ver]'); await espera(500); await p.screenshot({ path: `${SAL}/${pre}-12-prueba-fin.png` });
+    await pon(huecos[2], huecos[1]); await p.screenshot({ path: `${SAL}/${pre}-11-prueba-jugando.png` });
+    for (const h of huecos.slice(1)) await pon(h, h);
+    const cuenta = await p.$eval('.esq-banco .bcab', e => e.textContent);
+    ok(cuenta.includes(`${huecos.length - 1} de ${huecos.length}`), `con un solo fallo, «a la primera» cuenta ${huecos.length - 1} de ${huecos.length}: «${cuenta.trim()}»`);
+    // la pregunta abierta, tipo examen, con «Compara con el esquema» (sin IA)
+    const preg = await p.$eval('.esq-banco .abierta .q', e => e.textContent).catch(() => '');
+    ok(/^(Explica|Responde) en tres líneas/.test(preg) || /^Explica .* en tres líneas/.test(preg), 'al final, una pregunta abierta: ' + preg);
+    await p.fill('.esq-banco .abierta textarea', 'No me acuerdo de nada.');
+    await p.click('.esq-banco [data-compara]'); await espera(500);
+    const c0 = await p.evaluate(() => ({ si: document.querySelectorAll('.esq-banco .compara li.si').length, tit: [...document.querySelectorAll('.esq-banco .compara li b')].map(e => e.textContent) }));
+    // ahora una respuesta que nombra dos de las piezas
+    await p.fill('.esq-banco .abierta textarea', `Por ${c0.tit[0]}, y además ${c0.tit[1]}; por eso cambió todo.`);
+    await p.click('.esq-banco [data-compara]'); await espera(700);
+    const cmp = await p.evaluate(() => ({ n: document.querySelectorAll('.esq-banco .compara li').length, si: document.querySelectorAll('.esq-banco .compara li.si').length, ver: (document.querySelector('.esq-banco .veredicto') || {}).textContent || '', piezas: document.querySelectorAll('.esq-idea.pieza').length }));
+    ok(c0.si === 0 && cmp.n >= 2 && cmp.si >= 2 && cmp.piezas === cmp.n && cmp.ver, `«Compara con el esquema»: sin nombrar nada, 0; nombrando dos, ${cmp.si} de ${cmp.n} piezas usadas, encendidas en el esquema; «${cmp.ver}»`);
+    await p.screenshot({ path: `${SAL}/${pre}-12-prueba-fin.png` });
+    await p.click('.esq-banco [data-nota]'); await espera(400);
+    ok(await p.evaluate(() => { const c = visor.esquema().ideas.find(i => i.centro); return /cambió todo/.test(c.nota || '') && /cambió todo/.test(JSON.stringify(visor.estado().notas || {})); }), 'tu respuesta se guarda en tu nota (en el centro)');
     await p.click('.esq-banco [data-sal]'); await espera(500);
+    ok(await p.$$eval('.esq-idea.pieza', xs => xs.length) === 0, 'al salir, el esquema vuelve a encenderse entero');
+    // en el móvil, tocar una idea abre esa idea (no la que cae bajo el dedo en la ficha que se abre: clic fantasma)
+    if (movil) {
+      await p.goto(BASE + '?limpio=1&f=ideas'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1400);
+      const malas = [];
+      for (const k of [0, 1, 2, 3, 4]) {
+        const d = await p.evaluate(k => { const xs = [...document.querySelectorAll('.esq-idea:not(.fuera):not(.sin):not(.centro)')].filter(e => { const r = e.querySelector('.et b').getBoundingClientRect(); const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.width && h && h.closest('.esq-idea') === e; }); const e = xs[k * 2 % xs.length]; const r = e.querySelector('.et b').getBoundingClientRect(); return { t: e.querySelector('.et b').textContent, x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, k);
+        await p.touchscreen.tap(d.x, d.y); await espera(600);
+        const h2 = await p.$eval('.esq-ficha.on h2', e => e.textContent).catch(() => '');
+        if (h2 !== d.t) malas.push(`${d.t} → ${h2 || 'nada'}`);
+        await p.click('.esq-ficha .cierra').catch(() => {}); await espera(400);
+      }
+      ok(malas.length === 0, 'tocar una idea abre su ficha, sin clic fantasma' + (malas.length ? ': ' + malas.join(' | ') : ''));
+    }
+    // 6b. pasada 3: línea del tiempo que usa el alto, causa como cadena, posturas en el móvil y destruye limpio
+    for (const k of ['constantinopla', 'c-guernica', 'c-alejandria']) {
+      await p.goto(BASE + '?limpio=1&f=tiempo&ej=' + k); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1500);
+      const t = await p.evaluate(() => {
+        const v = document.getElementById('visor').getBoundingClientRect(), eje = document.querySelector('.esq-fondo line.eje:not(.sinfecha)'), sf = document.querySelector('.esq-fondo line.eje.sinfecha');
+        const ys = [...document.querySelectorAll('.esq-idea:not(.fuera):not(.centro) .p')].map(e => e.getBoundingClientRect()).map(r => r.y + r.height / 2);
+        const e = eje.getBoundingClientRect(), horiz = e.width > e.height;
+        const sinF = visor.esquema().ideas.filter(i => !i.centro && (i.fecha == null || i.fecha === '')).length;
+        return { horiz, y: (e.y - v.y) / v.height, arriba: ys.filter(y => y < e.y - 4).length, abajo: ys.filter(y => y > e.y + 4).length, sinF, sf: !!sf };
+      });
+      if (!movil) ok(t.horiz && t.y > .3 && t.y < .7 && t.arriba && t.abajo && (!t.sinF || t.sf), `tiempo «${k}»: eje a ${Math.round(t.y * 100)} % del alto, ${t.arriba} ideas arriba y ${t.abajo} abajo` + (t.sinF ? `, ${t.sinF} sin fecha al final del eje` : ''));
+      await p.screenshot({ path: `${SAL}/${pre}-17-tiempo-${k}.png` });
+    }
+    await p.goto(BASE + '?limpio=1&f=causa&ej=c-roma'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1600);
+    { const c = await p.evaluate(() => { const E = visor.esquema(), cid = E.ideas.find(i => i.centro).id, fl = [...document.querySelectorAll('.esq-lazos path.flujo')]; const t210 = E.ideas.find(i => /210/.test(i.titulo));
+        return { llegan: fl.filter(e => e.dataset.b === cid).length, salen: fl.filter(e => e.dataset.a === cid).length, t210: t210 ? fl.some(e => e.dataset.a === cid && e.dataset.b === t210.id) : null, colg: document.querySelectorAll('.esq-idea.colgada').length, llave: !!document.querySelector('.esq-fondo .flujo-llave'), cols: document.querySelectorAll('.esq-rotulos .r.cabeza, .esq-rotulos .r.col').length, sin: document.querySelectorAll('.esq-idea.sin:not(.fuera)').length }; });
+      ok(c.llegan >= 1 && c.salen >= 1 && (movil || c.llave) && c.cols >= 4 && c.t210 !== false && c.sin === 0, `causa «Roma y Bizancio» es una cadena de ${c.cols} columnas: ${movil ? "" : "las explicaciones entran con una llave, "}${c.llegan} flecha llega al centro y ${c.salen} sale` + (c.t210 ? ', «210 teorías» cuelga del centro' : '') + `, ${c.colg} matices colgados, ${c.sin} sin rótulo`); }
+    await p.screenshot({ path: `${SAL}/${pre}-18-causa-roma.png` });
+    await p.goto(BASE + '?limpio=1&f=constelacion&ej=c-albedrio'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1800);
+    { const c = await p.evaluate(() => {
+        const cruza = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+        const polos = [...document.querySelectorAll('.esq-rotulos .polo')].map(e => e.getBoundingClientRect()), ets = [...document.querySelectorAll('.esq-idea:not(.fuera) .et')].filter(e => getComputedStyle(e).opacity !== '0').map(e => e.getBoundingClientRect());
+        const choques = polos.reduce((n, p) => n + ets.filter(r => cruza(p, r)).length, 0);
+        const E = visor.esquema(), post = E.ideas.filter(i => i.papel === 'posturas');
+        const vistas = post.filter(i => { const e = document.querySelector(`.esq-idea[data-id="${i.id}"]`); if (!e || e.classList.contains('fuera') || e.classList.contains('sin')) return false; const r = e.querySelector('.p').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+        return { polos: polos.length, choques, post: post.length, vistas: vistas.length };
+      });
+      ok(c.polos >= 2 && c.choques === 0 && c.post >= 3 && c.vistas === c.post, `posturas: ${c.polos} polos sin pisar ideas, ${c.vistas} de ${c.post} posturas a lo ancho de la pantalla`); }
+    await p.screenshot({ path: `${SAL}/${pre}-19-posturas.png` });
+    if (!movil) {
+      const d = await p.evaluate(async () => {
+        const errs = []; const oe = window.onerror; window.onerror = m => { errs.push(String(m)); };
+        const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:900px;height:700px;z-index:100'; document.body.appendChild(el);
+        const d = await (await fetch('../../../docs/contenido/constantinopla-1453.json')).json();
+        const v = Esquema.montar(el, d, { forma: 'tiempo', desde: 'ideas', espera: 200 });
+        el.style.width = '700px'; await new Promise(r => setTimeout(r, 30)); // un cambio de tamaño en marcha (tRs) y la transformación pendiente (tDesde)
+        v.prueba(true); v.destruye(); await new Promise(r => setTimeout(r, 700));
+        const limpio = el.innerHTML === '' && !el.classList.contains('esq'); el.style.width = '500px'; await new Promise(r => setTimeout(r, 400));
+        const sigue = el.innerHTML === ''; el.remove(); window.onerror = oe; return { limpio, sigue, errs };
+      });
+      ok(d.limpio && d.sigue && !d.errs.length, 'destruye() limpia temporizadores (tamaño y transformación) y desconecta el observador' + (d.errs.length ? ': ' + d.errs.join(' | ') : ''));
+    }
     // 7. otros temas en su escenario propio
     for (const [k, nombre] of [['c-guernica', 'tiempo'], ['c-alejandria', 'tiempo'], ['c-roma', 'causa'], ['c-albedrio', 'constelacion'], ['c-ia', 'constelacion'], ['constantinopla', 'tiempo'], ['taiwan', 'actores'], ['dinosaurios', 'causa'], ['oporto', 'mapa'], ['final', 'campo'], ['kundera', 'constelacion']]) {
       await p.goto(BASE + '?limpio=1&ej=' + k); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(k === 'oporto' ? 4600 : 4200);

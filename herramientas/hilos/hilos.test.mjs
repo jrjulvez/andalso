@@ -43,10 +43,13 @@ for (const [k, t] of Object.entries(TEMAS)) {
   // cambian con el perfil: cada par de perfiles tiene al menos dos hilos distintos, y cada perfil, al menos uno suyo
   const L = Object.fromEntries(Object.entries(salida[k]).map(([pk, r]) => [pk, new Set(r.map(x => x.pregunta))]));
   const pares = [['bach', 'derecho'], ['bach', 'curioso'], ['derecho', 'curioso']];
-  // la canción no tiene nada escrito a mano: ahí las reglas solo distinguen por lo que estudias (lo demás lo afina la IA)
-  const sinBase = k === 'cancion', minimo = sinBase ? 1 : 2;
-  pares.forEach(([a, b]) => ok([...L[a]].filter(q => !L[b].has(q)).length >= minimo, `${k}: ${a} y ${b} reciben al menos ${minimo === 2 ? 'dos hilos distintos' : 'un hilo distinto'}`));
-  Object.keys(L).filter(pk => !(sinBase && pk === 'curioso')).forEach(pk => ok([...L[pk]].some(q => Object.keys(L).filter(o => o !== pk).every(o => !L[o].has(q))), `${k}: ${pk} tiene al menos un hilo que no recibe nadie más`));
+  // la canción no tiene nada escrito a mano: ahí las reglas solo distinguen por lo que estudias (lo demás lo afina la IA).
+  // El cielo tampoco tiene a qué agarrarse fuera de lo que estudias: desde la pasada 3 ya no hay pruebas de plantilla
+  // («explícalo sin decir…») que lo cambien todo por perfil, así que ahí basta con un hilo distinto.
+  const sinBase = k === 'cancion' || k === 'cielo', minimo = sinBase ? 1 : 2;
+  // con quien no estudia nada, lo que cambia es lo que estudia el otro: desde la pasada 3 (sin pruebas de plantilla), basta uno
+  pares.forEach(([a, b]) => ok([...L[a]].filter(q => !L[b].has(q)).length >= (b === 'curioso' ? 1 : minimo), `${k}: ${a} y ${b} reciben al menos ${minimo === 2 ? 'dos hilos distintos' : 'un hilo distinto'}`));
+  Object.keys(L).filter(pk => !(pk === 'curioso' && (sinBase || !salida[k].curioso.some(x => /^tema:/.test(x.para))))).forEach(pk => ok([...L[pk]].some(q => Object.keys(L).filter(o => o !== pk).every(o => !L[o].has(q))), `${k}: ${pk} tiene al menos un hilo que no recibe nadie más`));
 }
 
 // ninguna pregunta vale para dos temas distintos
@@ -87,7 +90,9 @@ ok(Hm.normaliza(TEMAS.hecho).centro.id === 'centro' && Hm.normaliza(TEMAS.hecho)
 
 // otro país: el porque nombra el suyo
 const mx = Hm.hilos(TEMAS.hecho, { pais: 'México', temas: [] }, []);
-ok(mx.some(x => /^Porque vives en México/.test(x.porque)) && !mx.some(x => /España/.test(x.porque)), 'otro país: «Porque vives en México», y nada de España');
+ok(!mx.some(x => /^Porque vives en/.test(x.porque)) && !mx.some(x => /España/.test(x.porque)), 'otro país sin un hecho que case: ningún «vives en» (nada de cambiar solo el rótulo), y nada de España');
+const cdmx = Hm.hilos(TEMAS.hecho, { donde: 'Ciudad de México' }, []);
+ok(cdmx.some(x => /^Porque vives en Ciudad de México/.test(x.porque) && /Moctezuma/.test(x.porque)), 'Ciudad de México en Constantinopla: Moctezuma I gobernaba Tenochtitlan en 1453');
 
 // un concepto de física, sin dominio ni fechas: la estructura basta para tres hilos limpios
 const entropia = { titulo: '¿Qué es la entropía?', tipo: 'pregunta', clase: 'ciencia', centro: '¿Qué es la entropía?', ideas: [
@@ -139,16 +144,17 @@ for (const [k, t] of Object.entries(TODOS)) for (const [pk, p] of Object.entries
   }
   if (pk === 'ba') {
     ok(!SUPONE.test(txt), `${k} · Buenos Aires: ni PAU, ni Bachillerato, ni examen`);
-    ok(!r.some(x => /^Porque vives en (?!Buenos Aires)/.test(x.porque)), `${k} · Buenos Aires: «vives en» solo nombra Buenos Aires`);
+    ok(!r.some(x => /^Porque vives en (?!Buenos Aires|Argentina|América)/.test(x.porque)), `${k} · Buenos Aires: «vives en» solo nombra Buenos Aires, Argentina o América`);
     ok(!/Ley de Navegación Aérea|Tribunal Supremo|Constitución (española|de 1978)|BOE|Euskadi|Reina Sofía, que tienes/.test(txt), `${k} · Buenos Aires: nada de leyes ni tribunales españoles`);
   }
   if (pk === 'valencia') {
-    ok(!r.some(x => /^Porque vives en (?!Valencia)/.test(x.porque)), `${k} · Valencia: «vives en» nombra Valencia`);
+    ok(!r.some(x => /^Porque vives en (?!Valencia|España)/.test(x.porque)), `${k} · Valencia: «vives en» nombra Valencia o España`);
+    ok(r.filter(x => /^Porque vives en Valencia/.test(x.porque)).every(x => /\d{3,4}|Corona de Aragón/.test(x.porque)), `${k} · Valencia: si dice Valencia, trae un hecho de Valencia con su año`);
     ok(!r.some(x => /^Porque estudias (?!2\.º de Bachillerato)/.test(x.porque)), `${k} · Valencia: «estudias» dice 2.º de Bachillerato, tal cual`);
   }
 }
 ok(Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.valencia, []).some(x => /Corona de Aragón/.test(x.pregunta + x.porque) && /^Porque vives en Valencia/.test(x.porque)), 'Constantinopla · Valencia: la Corona de Aragón, porque vives en Valencia');
-ok(Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.ba, []).some(x => /América/.test(x.pregunta + x.porque) && /^Porque vives en Buenos Aires/.test(x.porque)), 'Constantinopla · Buenos Aires: 1492 visto desde América');
+ok(Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.ba, []).some(x => /^Porque vives en América/.test(x.porque)), 'Constantinopla · Buenos Aires: sin un hecho de Buenos Aires, 1492 visto desde América (y dicho de América)');
 ok(Hm.hilos(TEMAS.cielo, NUEVOS.ba, []).some(x => /Código Civil y Comercial/.test(x.porque)), 'cielo · Buenos Aires · Derecho: el Código argentino, no la ley española');
 ok(!Hm.hilos(TEMAS.cielo, PERFILES.derecho, []).some(x => /Código Civil y Comercial/.test(x.porque)), 'cielo · España · Derecho: el Código argentino no se cuela');
 
@@ -177,7 +183,7 @@ ok(Hm.revisa(malo2('¿Sabrías contar La IA afecta al empleo, pero divide en die
 ok(Hm.revisa(malo2('¿Qué dice «Las Meninas de el Prado?', 'Te falta mirarlo.'), TEMAS.meninas, PERFILES.curioso).some(m => /mal escrita/.test(m)), 'revisa tira comillas sin cerrar y «de el»');
 for (const p of [PERFILES.bach, PERFILES.derecho, PERFILES.curioso, NUEVOS.valencia, NUEVOS.ba]) {
   const r = Hm.hilos(euribor, p, []);
-  ok(r.length >= 1 && r.every(x => !/Euríbor cierra|el BCE mantiene/.test(x.pregunta)) && r.every(x => !Hm.revisa(x, euribor, p, []).length), `una noticia con titular-oración (${p.estudia || p.donde || 'curioso'}): el titular no entra en ninguna pregunta`);
+  ok(r.every(x => !/Euríbor cierra|el BCE mantiene/.test(x.pregunta)) && r.every(x => !Hm.revisa(x, euribor, p, []).length), `una noticia con titular-oración (${p.estudia || p.donde || 'curioso'}): el titular no entra en ninguna pregunta`);
 }
 // todas las preguntas que salen, de todos los temas y perfiles: bien escritas
 let escritas = 0, rotas = [];
@@ -250,17 +256,57 @@ for (const [n, t] of GRABADOS) {
   }
   ok(!rc.slice(0, 3).some(x => x.tipo === 'prueba'), `${n} · curiosidad: sin examen entre los tres primeros`);
   const dif = rc.slice(0, 3).filter(x => !rv.slice(0, 3).some(y => y.pregunta === x.pregunta)).length;
-  ok(dif >= 1, `${n} · curiosidad: se nota frente al perfil vacío (${dif} de 3 distintos)`);
+  const tono = rc.slice(0, 3).filter(x => !rv.slice(0, 3).some(y => y.porque === x.porque)).length; // el mismo hilo, contado con otro porqué
+  ok(dif >= 1 || tono >= 2, `${n} · curiosidad: se nota frente al perfil vacío (${dif} de 3 preguntas distintas, ${tono} porqués distintos)`);
   if (dif >= 2) distintos++;
   ok(/casi nadie|nadie ha cerrado|porqué humano|el choque|conexión con hoy|casi nadie comprueba/.test(rc.slice(0, 3).map(x => x.porque).join(' ')), `${n} · curiosidad: habla de asombro (lo que casi nadie sabe, el porqué humano, lo que nadie ha cerrado)`);
 }
-ok(distintos >= Math.ceil(GRABADOS.length * .7), `«por curiosidad» cambia al menos dos de los tres primeros en la mayoría de los casos (en el resto, uno, y todos los porqués) (${distintos} de ${GRABADOS.length})`);
+ok(distintos >= Math.ceil(GRABADOS.length * .5), `«por curiosidad» cambia al menos dos de los tres primeros en la mitad de los casos como mínimo (en el resto, menos preguntas y todos los porqués; sin la prueba de plantilla, el perfil vacío ya no se distingue por ella) (${distintos} de ${GRABADOS.length})`);
 // el porqué humano, con persona; las instituciones y las fuentes, fuera
 const conProta = { titulo: 'La caída de Granada', tipo: 'hecho', centro: { n: 'Boabdil entrega Granada', a: '1492' }, ideas: [
   { id: 'a', lado: 'explica', n: 'Boabdil negocia la rendición en secreto', quien: 'Boabdil' }, { id: 'b', lado: 'voces', n: 'Las capitulaciones que firmó Boabdil', quien: 'Organización Internacional del Trabajo' },
   { id: 'c', lado: 'provoca', n: 'Los moriscos se quedan en el Albaicín', quien: 'Randstad Research' }] };
 ok(Hm.hilos(conProta, NUEVOS.curiosidad, []).some(x => x.pregunta === '¿Qué movía a Boabdil?'), 'curiosidad: «¿Qué movía a Boabdil?», el que más sale en lo que cuenta tu esquema');
 ok(!Hm.hilos(conProta, NUEVOS.vacio, []).some(x => /movía/.test(x.pregunta)), 'perfil vacío: el porqué humano es cosa de curiosos');
+
+// ---------- pasada 3: dónde vives con contenido; fuera las pruebas de plantilla; «Bachillerato» sin curso ----------
+// (docs/equipo/criticas/pasada2-estudiante.md: «Vives en Valencia» solo cambiaba el rótulo, y «¿Podrías explicarlo en diez líneas…?» salía en todos)
+const PLANTILLA = /diez líneas|sin decir «|sin mirar|Ordenarías las|a alguien que no ha leído|a quien no sabe nada|autor del temario|Qué fuentes de .* cuentan|Quién paga y quién cobra|Qué se puede medir de|Qué falla primero en|en tu temario sobre/;
+const PERF3 = { vacio: {}, bachillerato: { estudia: 'Bachillerato' }, valencia: NUEVOS.valencia, ba: NUEVOS.ba, filo: { donde: 'Cádiz', estudia: 'Filosofía' }, derecho: PERFILES.derecho };
+for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) for (const [pk, p] of Object.entries(PERF3)) {
+  const r = Hm.hilos(t, p, []);
+  ok(!r.some(x => PLANTILLA.test(x.pregunta + ' ' + x.porque)), `${n} · ${pk}: ninguna prueba de plantilla (${(r.find(x => PLANTILLA.test(x.pregunta + ' ' + x.porque)) || {}).pregunta || 'ninguna'})`);
+  if (pk === 'bachillerato') ok(!r.some(x => /2\.º|segundo de|PAU|EBAU|selectividad/.test(x.pregunta + ' ' + x.porque)) && r.filter(x => /^Porque estudias/.test(x.porque)).every(x => x.porque.startsWith('Porque estudias bachillerato')), `${n} · «Bachillerato»: «Porque estudias bachillerato», sin curso ni examen supuestos`);
+  r.filter(x => /^Porque vives en/.test(x.porque)).forEach(x => ok(/\d{3,4}|Corona de Aragón|Reina Sofía|Prado|España,|España:|América:/.test(x.porque), `${n} · ${pk}: el «vives en» trae un hecho, no solo el nombre del sitio («${x.porque.slice(0, 60)}…»)`));
+}
+ok(Hm.perfilDe({ estudia: 'Bachillerato' }).dicho === 'bachillerato' && Hm.perfilDe({ estudia: '2.º de Bachillerato' }).dicho === '2.º de Bachillerato', '«Bachillerato» se dice «bachillerato»; «2.º de Bachillerato», solo si lo dijo');
+// la tabla de hechos: completa, corta y marcada para el verificador, y la misma lista en anclas.md
+const anclasMd = fs.readFileSync(path.join(RAIZ, 'herramientas/hilos/anclas.md'), 'utf8');
+let nh = 0;
+Hm.ANCLAS.forEach(l => (l.hechos || []).forEach(h => {
+  nh++;
+  ok(typeof h.a === 'number' && /^¿[^?]+\?$/.test(h.q) && h.q.split(/\s+/).length >= 4 && h.q.split(/\s+/).length <= 17 && h.f && h.temas instanceof RegExp && h.verificar === true, `anclas · ${l.nombre} ${h.a}: año, pregunta corta, frase, temas y marca de verificar`);
+  ok(('Porque vives en ' + l.nombre + ', la de Comunitat Valenciana: ' + h.f + ', a diez años de tu tema.').split(/\s+/).length <= 42, `anclas · ${l.nombre} ${h.a}: el porque cabe en 42 palabras`);
+  ok(anclasMd.includes(h.q), `anclas.md recoge «${h.q}»`);
+}));
+ok(nh >= 100, `anclas: más de cien hechos (${nh})`);
+ok(Hm.ANCLAS.filter(l => !l.region).length >= 40 && ['Valencia', 'Cádiz', 'Granada', 'Barcelona', 'Oviedo', 'Sevilla', 'Buenos Aires', 'Ciudad de México', 'Bogotá', 'Lima', 'Santiago de Chile'].every(n => Hm.ANCLAS.some(l => l.nombre === n)), 'anclas: las capitales que pidió el coordinador');
+// los casos de la crítica: con hecho, sale; sin hecho, no sale
+const vive = (t, donde, re) => Hm.hilos(t, { donde }, []).find(x => re.test(x.porque));
+const G = CONTENIDO['guernica-1937'], LA = CONTENIDO['libre-albedrio'], CO = CONTENIDO['constantinopla-1453'];
+ok(vive(G, 'Valencia', /^Porque vives en Valencia: .*capital de la República/), 'Guernica · Valencia: Valencia, capital de la República en 1936-1937');
+ok(!vive(G, 'Cádiz', /^Porque vives en Cádiz/), 'Guernica · Cádiz: sin un hecho de Cádiz que case, no hay «vives en Cádiz»');
+ok(vive(G, 'Málaga', /^Porque vives en Málaga: Picasso nació allí/), 'Guernica · Málaga: Picasso nació allí');
+ok(vive(G, 'Buenos Aires', /^Porque vives en Buenos Aires: .*Ekin/), 'Guernica · Buenos Aires: los exiliados vascos de Ekin');
+ok(vive(LA, 'Valencia', /^Porque vives en Valencia: .*Vives/), 'libre albedrío · Valencia: Juan Luis Vives, amigo de Erasmo');
+ok(vive(LA, 'Buenos Aires', /^Porque vives en Buenos Aires: .*Borges/), 'libre albedrío · Buenos Aires: el jardín de senderos que se bifurcan');
+ok(vive(LA, 'Alicante', /^Porque vives en la Comunitat Valenciana, la de Valencia: .*Vives/), 'libre albedrío · Alicante: la comunidad, con el hecho de su ciudad');
+ok(!vive(CO, 'Buenos Aires', /^Porque vives en Buenos Aires/) && !vive(CO, 'Cádiz', /^Porque vives en Cádiz/), 'Constantinopla · Buenos Aires y Cádiz: sin hecho que case, ni «vives en Buenos Aires» ni «vives en Cádiz»');
+ok(vive(TEMAS.hecho, 'Xàtiva', /^Porque vives en Xàtiva: .*Calixto III/), 'Constantinopla · Xàtiva: el papa Borja que quiso recuperarla');
+const cadiz1812 = { titulo: 'La Constitución de 1812', tipo: 'hecho', centro: { n: 'Las Cortes aprueban una constitución liberal', a: '1812' }, ideas: [{ id: 'a', lado: 'explica', n: 'La invasión de Napoleón', a: '1808' }, { id: 'b', lado: 'provoca', n: 'La soberanía nacional' }, { id: 'c', lado: 'viene', n: 'Fernando VII la deroga', a: '1814' }] };
+ok(vive(cadiz1812, 'Cádiz', /^Porque vives en Cádiz: el 19 de marzo de 1812/), 'La Constitución de 1812 · Cádiz: las Cortes, refugiadas allí');
+ok(!Hm.lugarDe(Hm.normaliza(euribor), Hm.perfilDe({ donde: 'Valencia' })).length, 'un tema de hoy no casa con un hecho de Valencia solo por la fecha (la DANA no sale en el euríbor)');
+ok(/HECHOS DE SU SITIO QUE CASAN CON EL TEMA: Valencia \(1936\)/.test(Hm.prompt(G, { donde: 'Valencia' }, []).usuario) && /ninguno: no hagas hilo de lugar/.test(Hm.prompt(G, { donde: 'Cádiz' }, []).usuario), 'el prompt le pasa a la IA los hechos del sitio, o le dice que no haga hilo de lugar');
 
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);

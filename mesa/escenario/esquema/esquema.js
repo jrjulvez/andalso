@@ -328,6 +328,9 @@
       <aside class="esq-ficha" aria-live="polite"></aside><div class="esq-aviso"></div><div class="esq-banco"></div>`;
     const $ = s => cont.querySelector(s);
     const lienzo = $('.esq-lienzo'), gCam = $('.esq-fondo .cam'), capaRot = $('.esq-rotulos'), gLazos = $('.esq-lazos .ls'), defs = $('.esq-lazos defs'), trazo = $('.esq-lazos .trazo'), capaPq = $('.esq-porques'), capaIdeas = $('.esq-ideas'), ficha = $('.esq-ficha'), aviso = $('.esq-aviso'), banco = $('.esq-banco');
+    // el «clic fantasma»: en táctil, el clic que sigue al toque cae sobre la ficha que ese toque acaba de abrir (a pantalla completa en el móvil)
+    // y abría otra idea de «Se une con». Lo que llegue a la ficha en los 450 ms después de abrirla no cuenta.
+    let tFicha = 0; ficha.addEventListener('click', e => { if (performance.now() - tFicha < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
     const marcadores = new Set();
     const flecha = c => { const id = uid + 'f' + c.slice(1); if (!marcadores.has(id)) { marcadores.add(id); defs.insertAdjacentHTML('beforeend', `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>`); } return `url(#${id})`; };
     const grads = new Map();
@@ -1132,7 +1135,7 @@
       const estado = { comprobado: ['ok', 'comprobado'], discutido: ['duda', /disputa/i.test(i.estadoTxt) ? 'en disputa' : 'se discute'], matizado: ['duda', 'con matices'], nosesabe: ['no', 'no se sabe'], falso: ['no', 'no es así'], previsto: ['duda', /especula/i.test(i.estadoTxt) ? 'especulativo' : 'previsto'], otro: ['', i.estadoTxt] }[i.estado];
       if (estado && i.estado === 'discutido' && /medias|opini|sin confirmar/i.test(i.estadoTxt)) estado[1] = sinAc(i.estadoTxt) === 'opinion' ? 'opinión' : i.estadoTxt;
       const fs = (i.fuentes && i.fuentes.length ? i.fuentes : i.fuente ? [i.fuente] : []).slice(0, 4), fl = f => f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || 'enlace')}</a>` : `<b>${esc(f.n)}</b>`;
-      ficha.style.setProperty('--c', c);
+      ficha.style.setProperty('--c', c); if (!ficha.classList.contains('on')) tFicha = performance.now();
       ficha.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button>
         <div class="k">${esc(i.centro ? (/\?\s*$/.test(i.titulo) ? 'La pregunta' : 'El centro') : rotulo(i.papel))}</div><h2>${esc(i.titulo)}</h2>
         ${[fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).length ? `<p class="dato">${esc([fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).join(' · '))}</p>` : ''}
@@ -1164,7 +1167,7 @@
     }
     function fichaLazo(r) {
       const A = porId(r.a), B = porId(r.b);
-      S.foco = null; ficha.style.setProperty('--c', LUZ);
+      S.foco = null; ficha.style.setProperty('--c', LUZ); if (!ficha.classList.contains('on')) tFicha = performance.now();
       ficha.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><div class="k">Lo has unido tú</div><h2>${esc(A.titulo)} → ${esc(B.titulo)}</h2>
         <h3>¿Qué relación es?</h3><div class="tipos">${['explica', 'provoca', 'contradice', 'amplia', 'ejemplo', 'tuya'].map(t => `<button data-t="${t}" class="${r.tipo === t ? 'on' : ''}">${t === 'tuya' ? 'otra' : TIPOS[t][0]}</button>`).join('')}</div>
         <h3>¿Por qué?</h3><input maxlength="90" placeholder="En pocas palabras" value="${esc(r.porque)}">
@@ -1261,7 +1264,7 @@
 
     // ---------- ponte a prueba ----------
     function prueba() {
-      cierra();
+      cierra(); S.nodos.forEach(N => N.el.classList.remove('pieza'));
       const cand = E.ideas.filter(i => !i.centro && !i.mia && !i.pregunta && S.nodos.get(i.id).vis && !S.nodos.get(i.id).el.classList.contains('baldas'));
       if (cand.length < 3) return avisa('Ponte a prueba', 'Aún hay pocas ideas para ponerte a prueba', 'Tira de algún hilo y vuelve');
       S.rondas++;
@@ -1281,7 +1284,7 @@
       avisa('Ponte a prueba', 'Rellena los huecos de tu esquema', 'Toca una pieza y luego su sitio, o arrástrala', 2400);
     }
     function marcaHuecos() { S.nodos.forEach(N => { const h = !!S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id); N.el.classList.toggle('hueco', h); N.el.classList.toggle('listo', h && !!S.prueba.sel); }); }
-    function salPrueba() { S.prueba = null; cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); encuadra(); emite('prueba', false); }
+    function salPrueba() { S.prueba = null; S.nodos.forEach(N => N.el.classList.remove('pieza')); resalta(); cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); encuadra(); emite('prueba', false); }
     function pintaBanco() {
       const P = S.prueba; if (!P) return;
       const hechos = P.hechos.size, total = P.huecos.length;
@@ -1289,8 +1292,20 @@
         const primera = [...P.aLaPrimera].filter(id => P.hechos.has(id)).length;
         S.acertadas = new Set(P.huecos.filter(id => P.aLaPrimera.has(id)));
         const txt = P.vistas ? (primera ? `Acertaste ${primera} de ${total}; las demás te las he enseñado y vuelven en la próxima ronda. ` : 'Te las he enseñado: vuelven en la próxima ronda. ') : primera === total ? 'Te lo sabes. ' : 'Las que fallaste vuelven en la próxima ronda. ';
-        banco.innerHTML = `<div class="bcab"><b>Esquema completo</b><span>${P.vistas && !primera ? '' : `<b>${primera} de ${total}</b> a la primera`}</span></div><p class="fin">${txt}<button data-otra>Otra ronda</button><button data-sal>Volver al esquema</button></p>`;
-        banco.querySelector('[data-otra]').onclick = prueba; banco.querySelector('[data-sal]').onclick = salPrueba; return;
+        const A = P.abierta || (P.abierta = preguntaAbierta()), C = P.comparada;
+        banco.innerHTML = `<div class="bcab"><b>Esquema completo</b><span>${P.vistas && !primera ? '' : `<b>${primera} de ${total}</b> a la primera`}</span></div>` +
+          (A ? `<div class="abierta"><div class="k">Ahora con tus palabras</div><p class="q">${esc(A.q)}</p><textarea rows="3" placeholder="Escribe aquí, sin mirar">${esc(P.texto || '')}</textarea>` +
+            (C ? `<ul class="compara">${C.map(x => `<li class="${x.usada ? 'si' : 'no'}" data-ir="${esc(x.id)}"><i>${x.usada ? 'La usas' : 'Te falta'}</i><b>${esc(x.titulo)}</b>${x.lema ? `<small>${esc(x.lema)}</small>` : ''}</li>`).join('')}</ul><p class="veredicto">${esc(veredicto(C, A))}</p>` : '') +
+            `<p class="acc"><button data-compara class="${C ? '' : 'pri'}">${C ? 'Compara otra vez' : 'Compara con el esquema'}</button>${C && P.texto ? `<button data-nota>${P.guardada ? 'Guardado en tu nota' : 'Guárdalo en tu nota'}</button>` : ''}</p></div>` : '') +
+          `<p class="fin">${txt}<button data-otra>Otra ronda</button><button data-sal>Volver al esquema</button></p>`;
+        banco.querySelector('[data-otra]').onclick = prueba; banco.querySelector('[data-sal]').onclick = salPrueba;
+        if (A) {
+          const ta = banco.querySelector('textarea'); ta.oninput = () => { P.texto = ta.value; P.guardada = false; };
+          banco.querySelector('[data-compara]').onclick = () => { P.texto = ta.value; P.comparada = compara(P.texto, A); muestraPiezas(A.piezas); pintaBanco(); }; // la cámara no se mueve: el esquema sigue donde lo dejaste
+          const bn = banco.querySelector('[data-nota]'); if (bn) bn.onclick = () => guardaRespuesta(A, P);
+          banco.querySelectorAll('[data-ir]').forEach(li => li.onclick = () => enfoca([li.dataset.ir]));
+        }
+        return;
       }
       const orden = P.huecos.slice().sort((a, b) => hash(a + S.rondas) - hash(b + S.rondas));
       banco.innerHTML = `<div class="bcab"><b>¿Qué va en cada hueco?</b><span><b>${hechos} de ${total}</b>${P.fallos ? ` · ${P.fallos} ${P.fallos === 1 ? 'fallo' : 'fallos'}` : ''} · <button data-ver style="color:var(--gris);font:inherit;border-bottom:1px solid var(--borde)">Enséñamelas</button></span></div><div class="fichas">${orden.map(id => `<button data-o="${esc(id)}" class="${P.hechos.has(id) ? 'usada' : ''}${P.sel === id ? ' sel' : ''}">${esc(porId(id).titulo)}</button>`).join('')}</div>`;
@@ -1306,11 +1321,55 @@
         };
       });
     }
+    // la pregunta abierta del final, tipo examen, hecha con las piezas del esquema (sin IA): qué pide y qué piezas debería usar
+    function preguntaAbierta() {
+      const c = E.ideas.find(i => i.centro); if (!c) return null;
+      const esPreg = /\?\s*$/.test(c.titulo), T = esPreg ? `la pregunta «${c.titulo.trim()}»` : `«${c.titulo.replace(/[.]+$/, '')}»`;
+      const deC = new Set(E.relaciones.filter(r => r.a === c.id || r.b === c.id).map(r => (r.a === c.id ? r.b : r.a)));
+      const vale = i => !i.centro && !i.mia && !i.pregunta && S.nodos.get(i.id) && S.nodos.get(i.id).vis !== false;
+      const peso = i => (deC.has(i.id) ? 10 : 0) + grado(i.id) * 2 + (S.prueba && S.prueba.huecos.includes(i.id) ? 4 : 0) + (i.estado === 'comprobado' ? 1 : 0);
+      const de = (f, n) => E.ideas.filter(i => vale(i) && f(rol(i))).sort((a, b) => peso(b) - peso(a)).slice(0, n);
+      const post = de(r => r === 'postura', 3), antes = de(r => r === 'antes', 2), desp = de(r => r === 'despues' || r === 'luego', 1), voz = de(r => r === 'voz', 2);
+      if (post.length >= 2) return { q: `Explica en tres líneas qué responden dos posturas a ${T} y en qué se separan.`, piezas: post, min: 2 };
+      if (antes.length >= 2 && desp.length) return { q: esPreg ? `Responde en tres líneas a ${T}: dos razones y lo que se sigue de ellas.` : `Explica en tres líneas por qué pasó ${T}: dos causas y una consecuencia.`, piezas: antes.concat(desp), min: 3 };
+      if (antes.length + desp.length >= 2) return { q: esPreg ? `Responde en tres líneas a ${T}, apoyándote en lo que pasó antes y después.` : `Explica en tres líneas cómo se llegó a ${T} y qué vino después.`, piezas: antes.concat(desp), min: 2 };
+      if (voz.length >= 2) return { q: `Explica en tres líneas qué dicen sobre ${T} dos fuentes distintas y en qué no coinciden.`, piezas: voz, min: 2 };
+      const xs = de(() => true, 3); return xs.length >= 2 ? { q: esPreg ? `Responde en tres líneas a ${T} con tres ideas del esquema.` : `Explica ${T} en tres líneas con tres ideas del esquema.`, piezas: xs, min: Math.min(3, xs.length) } : null;
+    }
+    const VACIAS = new Set('sobre entre desde hasta donde cuando porque pero para segun quien tiene tenia todos todas esta este estos estas otra otro otros otras mucho mucha muchos nada cada tambien siglo siglos años antes despues luego aunque mientras habia hacia fueron puede sigue nunca siempre'.split(' '));
+    const raices = t => sinAc(t).replace(/[^a-z0-9ñ ]+/g, ' ').split(/\s+/).filter(w => (w.length >= 5 && !VACIAS.has(w)) || /^\d{3,4}$/.test(w)).map(w => (/^\d/.test(w) ? w : w.slice(0, 5)));
+    function compara(texto, A) {
+      const mias = new Set(raices(texto));
+      return A.piezas.map(i => {
+        const propios = (i.texto || '').match(/(?:^|[^.!?]\s)([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,})/g) || [];
+        const ks = new Set(raices(i.titulo).concat(raices(propios.join(' ')), raices(anoCorto(i)), raices(i.lema || '').slice(0, 3)));
+        return { id: i.id, titulo: i.titulo, lema: corta(i.lema || i.texto || '', 110), usada: [...ks].some(k => mias.has(k)) };
+      });
+    }
+    function veredicto(C, A) {
+      const n = C.filter(x => x.usada).length;
+      if (!n) return 'No nombras ninguna pieza del esquema. Vuelve a escribirlo apoyándote en las que te marco.';
+      if (n >= A.min) return `Usas ${n} de las ${C.length} piezas: así se responde. Mira si las has unido con un «porque».`;
+      return `Usas ${n} de las ${C.length}. Te falta ${A.min - n === 1 ? 'una' : A.min - n} para que se sostenga.`;
+    }
+    // las piezas que debería haber usado se encienden en el esquema; lo demás se apaga
+    function muestraPiezas(xs) {
+      const ids = new Set(xs.map(i => i.id)); S.nodos.forEach(N => N.el.classList.toggle('apaga', !ids.has(N.id) && !N.i.centro)); S.lazos.forEach(l => l.el.classList.toggle('apaga', !(ids.has(l.a) || ids.has(l.b))));
+      S.nodos.forEach(N => N.el.classList.toggle('pieza', ids.has(N.id)));
+    }
+    function guardaRespuesta(A, P) {
+      const c = E.ideas.find(i => i.centro), N = c && S.nodos.get(c.id); if (!N) return;
+      const txt = P.texto.trim(); if (!txt) return;
+      c.nota = (c.nota && !c.nota.includes(txt) ? c.nota + '\n\n' : '') + (c.nota && c.nota.includes(txt) ? c.nota : A.q + '\n' + txt);
+      S.est.notas[c.id] = c.nota; pintaNodo(N); mide(N); despeja(); emite('nota', { id: c.id, texto: c.nota, idea: c }); cambio();
+      P.guardada = true; pintaBanco();
+    }
     function comprueba(opc, id) {
       const P = S.prueba; if (!P || !P.huecos.includes(id) || P.hechos.has(id)) return;
       const N = S.nodos.get(id);
       if (opc === id) { P.hechos.add(id); P.sel = null; N.el.classList.remove('acierta'); void N.el.offsetWidth; N.el.classList.add('acierta'); setTimeout(() => N.el.classList.remove('acierta'), 1300); }
-      else { P.fallos++; P.aLaPrimera.delete(id); P.aLaPrimera.delete(opc); S.repaso[id] = (S.repaso[id] || 0) + 1; S.repaso[opc] = (S.repaso[opc] || 0) + 1; P.sel = null; N.el.classList.remove('falla'); void N.el.offsetWidth; N.el.classList.add('falla'); }
+      // «a la primera» cuenta piezas: falla la pieza que pusiste mal, no el hueco donde cayó (ese aún puede acertarse con su pieza a la primera)
+      else { P.fallos++; P.aLaPrimera.delete(opc); S.repaso[opc] = (S.repaso[opc] || 0) + 1; S.repaso[id] = (S.repaso[id] || 0) + .5; P.sel = null; N.el.classList.remove('falla'); void N.el.offsetWidth; N.el.classList.add('falla'); }
       marcaHuecos(); pintaBanco();
     }
 

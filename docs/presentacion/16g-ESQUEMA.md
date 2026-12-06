@@ -1,4 +1,4 @@
-Estado: segunda pasada hecha (06-12-2026). Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
+Estado: tercera pasada hecha (06-12-2026; ver «Tercera pasada» abajo). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -131,6 +131,19 @@ La pregunta es una idea más: `id` = `'q-' + base36(hash(q))`, `papel:'pregunta'
 **Interfaz.** En escritorio, la fila de abajo: formas a la izquierda, zoom a la derecha y la leyenda encima. El margen de abajo respeta esa fila (`margen.b` como mínimo la altura de la fila + 56, y 30 más con leyenda); con `barra:false` la app pone la suya. En el móvil, las pestañas van arriba con «Ponte a prueba» fijo a la derecha, el mapa de ideas es una espina (los anillos en orden, ideas a izquierda y derecha) y el banco de la prueba es una tira que se desliza: los huecos se eligen entre lo que se ve sin desplazarse.
 
 **Lo que la app debería hacer con esto**: montar con `{forma:'suya', desde:'ideas'}`; pedir al motor `ejes` y `eje` en las preguntas de ideas; pasar la pregunta del hilo en `q` al hacer `poner`; esconder su franja con el evento `prueba` y su cabecera fija con `ficha` en el móvil.
+
+## Tercera pasada (06-12-2026)
+
+Con la app ya enchufada (`docs/presentacion/capturas/escenario/30–44`) y la crítica de la estudiante (`docs/equipo/criticas/pasada2-estudiante.md`):
+
+- **`destruye()`** limpia todos los temporizadores (tamaño `tRs`, transformación `tDesde`, despeje, aviso, toque largo, halos), desconecta el `ResizeObserver` y deja de pintar lo que llegue tarde. La app ya puede reutilizar una sola hoja.
+- **Línea del tiempo**: el eje va en el centro de la banda útil (`medioY`), con los rótulos repartidos arriba y abajo (3 o 4 niveles según el alto, más aire entre ellos). «Sin fecha» es una columna al final del eje, unida por un tramo discontinuo.
+- **Causa y efecto** se lee como cadena: causas → lo que pasó → la pregunta o el hecho → lo que vino después. Las explicaciones sueltas entran con una llave y una flecha. Los matices cuelgan de la idea a la que matizan, y lo abierto cuelga del centro con una flecha discontinua. Los flujos que saltan columnas las rodean. Las cabeceras no se repiten («Las explicaciones», «Lo que pasó», «La pregunta»…).
+- **Posturas en el móvil**: los polos van a los extremos del eje y nunca pisan una idea. Las ideas se colocan en el hueco libre más cercano (`coloca`), sin salirse de lo ancho. Ya están todas las posturas, también la compatibilista.
+- **Ponte a prueba**: los huecos ya no enseñan fecha ni lugar, que delataban la pieza. «A la primera» cuenta piezas: si pones mal una pieza, falla esa pieza, no el hueco donde cayó. Antes, un fallo restaba dos y salía «1 de 3» con dos aciertos. Al final hay una **pregunta abierta tipo examen**, hecha con las piezas del esquema y sin IA: causas y consecuencia si es un hecho, dos posturas si es una pregunta con posturas, antes y después si es una línea del tiempo, y dos fuentes si es «quién lo cuenta». Escribes la respuesta y «Compara con el esquema» enseña qué piezas usas y cuáles te faltan (se encienden en el esquema). «Guárdalo en tu nota» la deja en la nota del centro.
+- **Toque que abría otra idea** (móvil): era un clic fantasma. El clic que sigue al toque caía en la ficha a pantalla completa recién abierta, sobre un enlace de «Se une con». Ahora la ficha ignora los clics de los primeros 450 ms.
+
+Capturas nuevas: `*-11-prueba-jugando.png`, `*-12-prueba-fin.png` (la pregunta abierta comparada), `*-17-tiempo-*.png`, `*-18-causa-roma.png`, `*-19-posturas.png`.
 
 ## Cómo lo enchufa `mesa/escenario/`
 
