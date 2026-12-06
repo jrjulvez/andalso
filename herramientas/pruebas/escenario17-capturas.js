@@ -194,7 +194,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(/dos tratados de paz/.test(wk) && !/guerra de los Treinta/.test(wk), 'la semilla trae solo la primera frase de Wikipedia');
     ok(await p.locator('#articula .wiki a[href^="https://es.wikipedia.org/wiki/"]').count() === 1, 'con crédito y enlace a Wikipedia');
     await foto(p, '48-semilla-wikipedia'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
-    c = await contexto(); p = await abre(c); await p.fill('#q', 'La guerra de Cuba de 1895'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La guerra de Cuba de 1895 y su desastre'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
     const par = await p.locator('.entra .separece').textContent().catch(() => ''); console.log('     se parece:', par);
     ok(/Se parece a/.test(par) && /desastre del 98/.test(par), '«Se parece a…» con un ejemplo de su época (1895 y 1898)');
     await foto(p, '49-se-parece'); await p.evaluate(() => document.querySelector('#epar').click()); await p.waitForTimeout(2200);

@@ -1268,8 +1268,8 @@
         };
         let ok = intenta();
         for (let n = 1; !ok && n <= 3 && dentro && N.lado !== 'medio' && !N.i.centro; n++) { const f = HACIA[N.lado] || [16, 0], d = [f[0] * n, f[1] * n], B = caja(N, N.lado, d); if (!choca(B, N) && !fueraV(B)) { N.dox = d[0]; N.doy = d[1]; ocup.push([...B, N]); ok = true; } }
-        // en las formas libres (la constelación), si ningún lado cabe, la idea entera se corre un poco hacia donde haya sitio, antes de acortar el rótulo
-        if (!ok && dentro && !fijos && N.lado !== 'medio' && !N.i.centro && S.forma !== 'ideas') {
+        // en la constelación sin ejes (donde el sitio exacto no significa nada; en el mapa sí), si ningún lado cabe, la idea entera se corre un poco hacia donde haya sitio, antes de acortar el rótulo
+        if (!ok && dentro && !fijos && !S.L.ejes && (S.forma === 'constelacion' || S.forma === 'actores') && N.lado !== 'medio' && !N.i.centro) {
           busca: for (let n = 1; n <= 4; n++) for (const [ux, uy] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) for (const l of lados) {
             const d = [ux * 14 * n, uy * 14 * n], B = caja(N, l, d), P = [x + d[0] - N.r - 1, y + d[1] - N.r - 1, x + d[0] + N.r + 1, y + d[1] + N.r + 1];
             if (!choca(B, N) && !choca(P, N) && !fueraV(B)) { N.dox = d[0]; N.doy = d[1]; N.edx = 0; N.el.style.setProperty('--edx', '0px'); ponLado(N, l); ocup.push([...B, N], [...P, N]); ok = true; break busca; }
