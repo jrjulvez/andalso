@@ -321,7 +321,7 @@
     const porId = id => E.ideas.find(i => i.id === id);
 
     // ---------- DOM ----------
-    cont.classList.add('esq'); cont.classList.toggle('barra', op.barra !== false); // con su fila de mando al pie, el banco de la prueba va encima de ella
+    cont.classList.add('esq'); cont.classList.toggle('con-barra', op.barra !== false); // con su fila de mando al pie, el banco de la prueba va encima de ella
     cont.innerHTML = `<div class="esq-lienzo"><svg class="esq-fondo"><g class="cam"></g></svg><div class="esq-capa esq-rotulos"></div><svg class="esq-lazos"><defs></defs><g class="ls"></g><path class="trazo" d=""/></svg><div class="esq-capa esq-porques"></div><div class="esq-capa esq-ideas"></div></div>
       <nav class="esq-formas" aria-label="Ver el esquema como"></nav><div class="esq-leyenda"></div>
       <div class="esq-escala" hidden><i></i><span></span></div>
@@ -1553,7 +1553,7 @@
         S.muerto = true; // lo que llegue tarde (el contorno del mundo, un temporizador) ya no pinta
         [tDesde, tRs, tDespeja, tAviso, tLargo].forEach(clearTimeout); S.nodos.forEach(N => clearTimeout(N.tHalo));
         if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf);
-        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha', 'barra');
+        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha', 'con-barra');
       }
     };
   }

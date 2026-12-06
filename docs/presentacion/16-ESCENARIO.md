@@ -85,6 +85,22 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
 - Se pinta en la línea del tiempo (Constantinopla).
 - En «Posturas» (libre albedrío, forma `constelacion`) también, después de tirar de un hilo. Las dos cosas tienen comprobación.
 
+**Pulido antes de publicar** (`docs/equipo/criticas/pasada3-creativo.md`)
+- **«Repásalas» siempre con los huecos de lo último.**
+  - Espera a que el visor esté montado y quieto: las piezas existen y no se mueven entre dos lecturas.
+  - Lanza `prueba(true, {ids})` y comprueba que los huecos son esas piezas. Si no lo son, sale de la prueba y lo intenta otra vez.
+  - Se ha repetido 5 veces seguidas recargando y pulsando a 0, 250, 700, 1500 y 3000 ms: siempre 3 de 3, en escritorio y en móvil. Captura 45 rehecha.
+- **«con tu cuenta» sale una sola vez.**
+  - En escritorio va en la cabecera de la franja; cada hilo que la pide lleva solo un punto verde.
+  - En el móvil, donde esa cabecera no se ve, va en el primer hilo que la pide.
+- **«Visto como…»** no sale ni asoma mientras esté «Para que crezca, entra». Al quitar el visor se apaga.
+- **Móvil, franja de hilos:** el primer hilo va entero a la vista; después «Las ideas clave» y el resto, que se desliza con el degradado.
+- **La semilla:** en el móvil ocupa el ancho útil (16 px de margen). La etiqueta del centro va en Instrument Sans de 14 px, sin mayúsculas, como en el visor.
+- **Choque de nombres:** el visor marca su hoja con la clase `barra`, que en `andalso.css` es la barra superior de la web (56 px de alto, papel y estilos de su `nav`).
+  - Con eso, el esquema quedaba en una franja de 52 px y la pestaña activa salía en negrita con un filete oscuro.
+  - La app la renombra a `esq-barra` al montar y copia la regla del banco de la prueba.
+- **Hilos escritos a mano:** al arrancar se lee `../../docs/contenido/hilos.json` y se pasa a `hilos.ponEjemplos()`; después se repintan las puertas. Si el archivo no llega, se sigue con el respaldo, sin errores. Hay una comprobación de que los dos primeros hilos de cada ejemplo salen de `hilos.json`.
+
 **Pruebas y capturas**
 - `escenario17-capturas.js` tiene comprobaciones nuevas para todo lo de arriba, con Wikipedia simulada.
 - Capturas nuevas:

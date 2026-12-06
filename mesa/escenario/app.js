@@ -1473,6 +1473,7 @@ const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k =>
 const centroDe_ = t => { for (const c of t.capas) { const e = (c.elementos || []).find(x => x.lado === 'centro'); if (e) return e; } return null; };
 // los hilos para seguir (motor/hilos.js): personales, cada uno con su «porque». La IA los afina en la MISMA llamada que crea la capa
 const HI = () => (window.andalsoMotor || {}).hilos;
+let hilosCargados = null; // lo que dijo ponEjemplos al cargar docs/contenido/hilos.json
 const PAISES = /^(espa[nñ]a|m[eé]xico|argentina|chile|colombia|per[uú]|uruguay|venezuela|ecuador|bolivia|paraguay|cuba|portugal|francia|italia|alemania|reino unido|estados unidos)$/i;
 function perfilH(t) {
   const p = perfil(), d = String(p.donde || '').trim();
@@ -1617,5 +1618,7 @@ if (/^[A-Za-z0-9_-]{6,64}$/.test(qs.get('c') || '')) { ls.set('aa_codigo', qs.ge
 midePie(); pintaCuenta();
 if (tema() && !tema().ejemplo) abre(est.actual); else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio(); else ejemplo(qs.get('ej') || (tema() && tema().ejemplo && tema().tocado ? tema().id : EJEMPLOS[0].id));
 sincroniza(true);
-window.andalsoApp = { est, tema, pinta, abre, noticiaDe, cartel }; // para pruebas
+// los hilos escritos a mano de los ejemplos (docs/contenido/hilos.json) mandan sobre el respaldo de motor/hilos.js; si no llegan, sigue el respaldo
+(async () => { try { const H = HI(); if (!H || !H.ponEjemplos) return; const r = await fetch('../../docs/contenido/hilos.json'); if (!r.ok) return; const j = await r.json(); hilosCargados = H.ponEjemplos(j); const t = tema(); if (t && t.grabado && !t.sinCuenta) pintaPuertas(); } catch (e) {} })();
+window.andalsoApp = { est, tema, pinta, abre, noticiaDe, cartel, hilos: () => hilosCargados }; // para pruebas
 })();

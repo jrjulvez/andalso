@@ -439,4 +439,4 @@
   .esq-idea .bloque .k .d{font:400 12.5px var(--dato);letter-spacing:.02em}
 }
 /* en escritorio, el banco de la prueba queda encima de la fila de mando: «Ponte a prueba» y las vistas siguen a mano */
-@media (min-width:761px){.esq.barra .esq-banco{bottom:calc(var(--abajo) + 48px);max-height:calc(100% - var(--arriba) - var(--abajo) - 140px)}}
+@media (min-width:761px){.esq.con-barra .esq-banco{bottom:calc(var(--abajo) + 48px);max-height:calc(100% - var(--arriba) - var(--abajo) - 140px)}}

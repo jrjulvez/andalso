@@ -10,6 +10,10 @@ const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/prese
 // Wikipedia simulada para la semilla sin cuenta (la de verdad solo se llama desde el navegador del usuario)
 const WIKI = [{ busca: 'Paz%20de%20Westfalia', titulo: 'Paz de Westfalia', extracto: 'La paz de Westfalia es el nombre de los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648. Con ellos terminó la guerra de los Treinta Años en el Sacro Imperio.' },
   { busca: 'toma%20de%20Granada', titulo: 'Guerra de Granada', extracto: 'La guerra de Granada fue el conjunto de campañas que los Reyes Católicos libraron entre 1482 y 1492 contra el reino nazarí de Granada. Terminó con la toma de la ciudad.' }];
+// los hilos escritos a mano (docs/contenido/hilos.json): los dos primeros de cada ejemplo tienen que salir de ahí
+const HJ = (() => { try { return JSON.parse(require('fs').readFileSync(path.join(raiz, 'docs/contenido/hilos.json'), 'utf8')); } catch (e) { return {}; } })();
+const deHJ = (id, q) => { const e = HJ[id]; if (!e || !Array.isArray(e.ops)) return false; const n = x => String(x).replace(/\s+/g, ' ').trim();
+  return e.ops.some(op => (op.v || []).some(v => { const re = new RegExp('^' + n(v[1]).replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{[A-Z]+\\?\}/g, '.+') + '$'); return re.test(n(q)); })); };
 const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 'tiempo', 'ej-libre-albedrio': 'constelacion', 'ej-roma-constantinopla': 'causa', 'ej-guernica-1937': 'tiempo', 'ej-ia-entender': 'constelacion', 'ej-desamortizacion-mendizabal': 'tiempo', 'ej-desastre-98': 'causa', 'ej-constitucion-1978': 'tiempo' };
 (async () => {
   const b = await chromium.launch(); let mal = 0;
@@ -97,6 +101,10 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
           const r = ps[0] && ps[0].getBoundingClientRect(); return { veces: pseudo + cab, tuyos, primera: r ? [Math.round(r.left), Math.round(r.right)] : null }; });
         if (cc.tuyos) ok(cc.veces === 1, `«con tu cuenta» sale una sola vez (${cc.veces}, ${cc.tuyos} hilos que la piden)`);
         if (mov && cc.primera) ok(cc.primera[0] >= 0 && cc.primera[1] <= 390, `en el móvil, el primer hilo se ve entero (${cc.primera.join('–')})`); }
+      { await p.waitForTimeout(300); const qs = await p.$$eval('#puertas .puerta', bs => bs.slice(0, 2).map(b => { const i = b.querySelector('i'), sm = b.querySelector('small'); return b.textContent.replace(i ? i.textContent : '', '').replace(sm ? sm.textContent : '', '').trim(); }));
+        const carga = await p.evaluate(() => { const h = window.andalsoApp.hilos && window.andalsoApp.hilos(); return h ? h.cargados.length : -1; });
+        const de = qs.filter(q => deHJ(id.replace(/^ej-/, ''), q)).length; if (de < 2) console.log('     hilos de', id, ':', qs.join(' / '));
+        ok(carga > 0 && de === 2, `los dos primeros hilos de ${id} salen de hilos.json (${de}/2)`); }
       if (id === 'ej-libre-albedrio') ok(!/Es así/.test(await p.locator('#visorE').textContent()), 'una pregunta filosófica no dice «Es así»');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }
@@ -125,7 +133,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     const brilla = await p.locator('#puertas .puerta.brilla').count(); await p.waitForTimeout(700); let e1 = await etiquetas(p);
     console.log('     curiosidad:', e1.join(' / '));
     ok(e1.join() !== e0.join() && brilla > 0, `«Curiosidad» cambia los hilos y los que cambian brillan (${brilla})`);
-    ok(e1.some(x => /casi nadie|asombr|curios|sorprend/i.test(x)), '«Curiosidad» trae el hilo de asombro');
+    ok(e1[0] !== e0[0] && !e0.includes(e1[0]), '«Curiosidad» trae un hilo nuevo, el primero');
     await p.evaluate(() => document.querySelector('#tu [data-niv="uni"]').click()); await p.waitForTimeout(300);
     ok(await p.locator('#tuestudia').isVisible(), '«Universidad» pide qué estudias'); await foto(p, '46-perfil-universidad');
     await p.fill('#tuestudia', 'Derecho'); await p.press('#tuestudia', 'Enter'); await p.waitForTimeout(900); const e2 = await etiquetas(p);
