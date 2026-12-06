@@ -337,7 +337,9 @@
       "papel": "voces",
       "titulo": "¿Reforma o ruptura?",
       "texto": "Unos ven un acierto que el cambio se hiciera reformando las leyes franquistas, sin traumas; otros creen que habría sido mejor una ruptura y hablan de una «ocasión perdida». Va unido a otro debate: si lo decidieron las élites o si fue clave la presión de la calle.",
+      "fecha": "2025",
       "estado": "en disputa",
+      "nota": "Fecha: la del ensayo de Fishman y Sánchez-Cuenca, «Las huellas de la Transición» (2025), que resume el debate según la Wikipedia.",
       "fuentes": [
         {
           "medio": "Wikipedia (español): Transición española",
@@ -351,7 +353,9 @@
       "papel": "voces",
       "titulo": "¿Hubo un «pacto del olvido»?",
       "texto": "Para Molinero e Ysàs la amnistía fue «absolutamente coherente» con la reconciliación que defendía el antifranquismo desde los años cuarenta; Robert Fishman e Ignacio Sánchez-Cuenca explican que entonces se asumió el olvido como condición de esa reconciliación. Décadas después, Human Rights Watch, Amnistía Internacional y en 2012 la Oficina del Alto Comisionado de la ONU para los Derechos Humanos pidieron derogar la ley.",
+      "fecha": "2018-2025",
       "estado": "en disputa",
+      "nota": "Fecha: la de las obras que cita la Wikipedia, de Molinero e Ysàs (2018) y de Fishman y Sánchez-Cuenca (2025).",
       "fuentes": [
         {
           "medio": "Wikipedia (español): Transición española",
@@ -370,7 +374,9 @@
       "papel": "voces",
       "titulo": "Dos relatos opuestos",
       "texto": "Molinero e Ysàs describen dos relatos: el de una «transición exitosa» dirigida desde arriba y el de una transición «claudicante» que dejó una democracia de baja calidad. Para ellos los dos son falsos: el primero olvida los conflictos y a muchos actores sociales, y el segundo, los condicionamientos reales de aquel momento.",
+      "fecha": "2018",
       "estado": "en disputa",
+      "nota": "Fecha: la de la obra de Molinero e Ysàs, «La Transición. Historia y relatos» (2018), que cita la Wikipedia.",
       "fuentes": [
         {
           "medio": "Wikipedia (español): Transición española",
@@ -530,7 +536,9 @@
           "papel": "despues",
           "titulo": "Los condenados",
           "texto": "Fueron condenados doce militares, diecisiete guardias civiles y un civil. Salvo Tejero, todos salieron de prisión antes de 1990.",
+          "fecha": "1982-1983",
           "estado": "confirmado",
+          "nota": "Sentencias del Consejo Supremo de Justicia Militar (3 de junio de 1982) y del Tribunal Supremo (28 de abril de 1983).",
           "fuentes": [
             {
               "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
@@ -585,6 +593,7 @@
           "papel": "explica",
           "titulo": "El artículo 1",
           "texto": "Proclama un «Estado social y democrático de derecho» con cuatro valores superiores: «la libertad, la justicia, la igualdad y el pluralismo político». La soberanía nacional «reside en el pueblo español» y la forma de gobierno es la «Monarquía parlamentaria».",
+          "fecha": "1978",
           "estado": "confirmado",
           "fuentes": [
             {
@@ -599,6 +608,7 @@
           "papel": "explica",
           "titulo": "El artículo 2",
           "texto": "Se fundamenta en «la indisoluble unidad de la Nación española» y reconoce el derecho a la autonomía de las nacionalidades y regiones que la integran. De ahí sale el Estado de las Autonomías.",
+          "fecha": "1978",
           "estado": "confirmado",
           "nota": "No se ha podido abrir el BOE desde aquí: para citar el artículo entero de forma literal en un examen, usa el texto oficial.",
           "fuentes": [
@@ -614,6 +624,7 @@
           "papel": "explica",
           "titulo": "Cómo está hecha",
           "texto": "Tiene un preámbulo, 169 artículos en un título preliminar y diez títulos, y disposiciones adicionales, transitorias, una derogatoria y una final. Es la segunda más extensa de la historia constitucional española, tras la de 1876.",
+          "fecha": "1978",
           "estado": "confirmado",
           "fuentes": [
             {
@@ -628,6 +639,7 @@
           "papel": "despues",
           "titulo": "La única votada por el pueblo",
           "texto": "Según la Wikipedia en español, es la única constitución de la historia de España aprobada por el pueblo en referéndum.",
+          "fecha": "06-12-1978",
           "estado": "confirmado",
           "fuentes": [
             {
@@ -682,7 +694,9 @@
           "papel": "voces",
           "titulo": "No había mayoría",
           "texto": "Molinero e Ysàs recuerdan que «en las Cortes elegidas en junio de 1977 no había una mayoría republicana, ni una mayoría favorable a someter la forma de gobierno a una consulta separada». Lo que se negoció, dicen, fueron las características de la monarquía parlamentaria.",
+          "fecha": "2018",
           "estado": "en disputa",
+          "nota": "Fecha: la de la obra de Molinero e Ysàs, «La Transición. Historia y relatos» (2018), que cita la Wikipedia.",
           "fuentes": [
             {
               "medio": "Wikipedia (español): Transición española",
@@ -710,6 +724,7 @@
           "papel": "no-se-sabe",
           "titulo": "Lo que dijo Suárez",
           "texto": "Según la Wikipedia en español, Adolfo Suárez admitió en una entrevista con la periodista Victoria Prego que no se hizo ese referéndum porque las encuestas del Gobierno daban como posible ganadora a la república.",
+          "fecha": "1995",
           "estado": "matizado",
           "nota": "Es una declaración de Suárez recogida en una entrevista; la Wikipedia no muestra esas encuestas.",
           "fuentes": [

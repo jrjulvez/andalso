@@ -18,6 +18,7 @@
       "papel": "depende",
       "titulo": "Depende de qué es entender",
       "texto": "En la encuesta de 2022 se preguntaba si estos modelos podrían llegar a entender el lenguaje en algún sentido no trivial, sin fijar qué cuenta como entender. Para el neurocientífico Terrence Sejnowski, que los expertos discrepen tanto indica que nuestras viejas ideas, sacadas de la inteligencia natural, no bastan.",
+      "fecha": "2022",
       "estado": "confirmado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Large language model", "url": "https://en.wikipedia.org/wiki/Large_language_model", "fecha": "05-12-2026" }
@@ -84,7 +85,9 @@
       "papel": "postura",
       "titulo": "LeCun: falta el mundo",
       "texto": "Defensores de los «modelos del mundo», como Yann LeCun, sostienen que un modelo entrenado solo con texto no puede predecir nada más allá del texto, como los hechos del mundo real.",
+      "fecha": "2022",
       "estado": "en disputa",
+      "nota": "Fecha: la del artículo de LeCun «A Path Towards Autonomous Machine Intelligence» (2022), según la Wikipedia en inglés.",
       "fuentes": [
         { "medio": "Wikipedia (inglés): World model (artificial intelligence)", "url": "https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)", "fecha": "05-12-2026" }
       ]
@@ -162,6 +165,7 @@
           "papel": "explica",
           "titulo": "Animales como autómatas",
           "texto": "Con esas pruebas, Descartes concluyó que los animales son autómatas: sus sonidos y actos, por complejos que sean, salen de la organización de su cuerpo, no de entender.",
+          "fecha": "1637",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Animal machine", "url": "https://en.wikipedia.org/wiki/Animal_machine", "fecha": "05-12-2026" }
@@ -204,6 +208,7 @@
           "papel": "explica",
           "titulo": "El juego de imitación",
           "texto": "Un interrogador hace preguntas por escrito a dos jugadores ocultos y debe adivinar quién es quién. En la versión con máquina, un ordenador ocupa uno de los puestos y gana si el juez no logra distinguirlo del humano.",
+          "fecha": "10-1950",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Computing Machinery and Intelligence", "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence", "fecha": "05-12-2026" }
@@ -214,6 +219,7 @@
           "papel": "depende",
           "titulo": "Parecer no es entender",
           "texto": "La prueba de Turing mide si una máquina se comporta como alguien que piensa. Para Searle eso no basta: en la habitación china, él pasaría la prueba siguiendo el programa a mano, sin entender nada.",
+          "fecha": "1980",
           "estado": "en disputa",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Chinese room", "url": "https://en.wikipedia.org/wiki/Chinese_room", "fecha": "05-12-2026" },
@@ -255,7 +261,9 @@
           "papel": "postura",
           "titulo": "Hecho y ficción",
           "texto": "Quienes usan la idea de «loro estocástico» señalan que estos modelos a veces no distinguen hecho de ficción, y lo toman como señal de que no conectan las palabras con el mundo.",
+          "fecha": "2021",
           "estado": "en disputa",
+          "nota": "Fecha: la del artículo que acuñó «loro estocástico» (2021), según la Wikipedia en inglés.",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Stochastic parrot", "url": "https://en.wikipedia.org/wiki/Stochastic_parrot", "fecha": "05-12-2026" }
           ]

@@ -71,6 +71,7 @@
       "papel": "explica",
       "titulo": "Casi ocho metros en grises",
       "texto": "El lienzo mide 349,3 por 776,6 centímetros, sin más tonos que blancos, negros y grises. Según el historiador del arte John Richardson, las fotos de Dora Maar ayudaron a Picasso a renunciar al color y a dar a la obra la inmediatez en blanco y negro de una fotografía.",
+      "fecha": "1937",
       "estado": "confirmado",
       "fuentes": [
         { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
@@ -194,6 +195,7 @@
           "papel": "voces",
           "titulo": "¿Monarquía o república?",
           "texto": "Según la Wikipedia en inglés, el MoMA se resistía a devolverlo y argumentó que una monarquía no era la república que Picasso había puesto como condición.",
+          "fecha": "1978-1981",
           "estado": "matizado",
           "nota": "Viene de Wikipedia; no se ha visto el documento original del MoMA.",
           "fuentes": [

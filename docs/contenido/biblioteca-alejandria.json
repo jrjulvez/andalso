@@ -207,6 +207,7 @@
           "papel": "no-se-sabe",
           "titulo": "Una biblioteca que ya no estaba",
           "texto": "La gran biblioteca ya no existía en vida de Hipatia: lo que se destruyó en su época fue el Serapeo, en 391. Asociar su muerte con el fin de la biblioteca es ficción moderna.",
+          "fecha": "391",
           "estado": "confirmado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Hypatia", "url": "https://en.wikipedia.org/wiki/Hypatia", "fecha": "05-12-2026" },
@@ -241,6 +242,7 @@
           "papel": "explica",
           "titulo": "Un catálogo de 44 tomos",
           "texto": "Se dice que su catálogo ocupaba 44 volúmenes. Es un dato que se afirma en las fuentes, no algo comprobado.",
+          "fecha": "siglo X",
           "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Al-Hakam II", "url": "https://en.wikipedia.org/wiki/Al-Hakam_II", "fecha": "05-12-2026" }

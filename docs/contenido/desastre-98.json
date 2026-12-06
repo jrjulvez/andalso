@@ -108,6 +108,7 @@
       "papel": "no-se-sabe",
       "titulo": "¿Cuántos murieron allí?",
       "texto": "Los investigadores no se ponen de acuerdo: las estimaciones de civiles muertos van de 150 000 a 400 000. Los estudios más recientes parten de unos 170 000, un 10 % de la población de la isla.",
+      "fecha": "1896-1898",
       "estado": "en disputa",
       "fuentes": [
         {
@@ -400,6 +401,7 @@
       "papel": "no-se-sabe",
       "titulo": "Las cifras no cuadran",
       "texto": "Muertos del Maine: 266 según «Desastre del 98», 256 según «Guerra hispano-estadounidense» y 261 en el recuento detallado de la Wikipedia en inglés. Muertos españoles en Santiago: 332 según el primero de esos artículos y 343 según «Batalla naval de Santiago de Cuba», que dice usar los datos más fiables.",
+      "fecha": "1898",
       "estado": "en disputa",
       "fuentes": [
         {
@@ -544,6 +546,7 @@
           "papel": "explica",
           "titulo": "Los que volvieron",
           "texto": "A Cuba se habían enviado unos 220 000 hombres, «el mayor contingente de tropas movilizado hasta ese momento en una guerra colonial por ninguno de los países europeos», según Pérez Vejo. Murieron cerca de 56 000 en toda la guerra, la gran mayoría por enfermedades como la fiebre amarilla, el paludismo y la disentería.",
+          "fecha": "1895-1898",
           "estado": "matizado",
           "nota": "La Wikipedia en inglés habla de 230 000 soldados españoles en Cuba, de los que unos 55 000 quedaron incapacitados por enfermedad.",
           "fuentes": [

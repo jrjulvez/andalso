@@ -68,6 +68,7 @@
       "papel": "postura",
       "titulo": "Comprar la paz",
       "texto": "Con esa riqueza, Oriente podía pagar a los invasores: Atila lo atacó hasta 450 y le sacó enormes sumas y concesiones, pero sus ingresos siguieron bastando para lo esencial.",
+      "fecha": "hasta 450",
       "estado": "matizado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
@@ -102,6 +103,7 @@
       "papel": "postura",
       "titulo": "Generales que mandaban más",
       "texto": "Occidente llegó a depender de caudillos y federados germánicos, y en 476 fue uno de ellos, Odoacro, quien depuso al último emperador. Peter Heather sostiene que el contacto con Roma había hecho a esos pueblos más ricos y numerosos.",
+      "fecha": "siglo V",
       "estado": "matizado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
@@ -212,6 +214,7 @@
           "papel": "postura",
           "titulo": "¿O en Itálica?",
           "texto": "La historiadora Alicia M. Canto defendió en 2006, en la revista Latomus, un origen bético y un improbable nacimiento en Cauca, en un artículo titulado «Sobre el origen bético de Teodosio I el Grande, y su improbable nacimiento en Cauca de Gallaecia».",
+          "fecha": "2006",
           "lugar": "Itálica (Sevilla)",
           "estado": "en disputa",
           "fuentes": [
@@ -269,6 +272,7 @@
           "papel": "no-se-sabe",
           "titulo": "Las Baleares, más tiempo",
           "texto": "Las Baleares siguieron siendo bizantinas después de 624, aunque solo de nombre; se separaron del imperio con las incursiones sarracenas de los siglos VIII a X.",
+          "fecha": "después de 624",
           "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Spania", "url": "https://en.wikipedia.org/wiki/Spania", "fecha": "05-12-2026" }
@@ -299,6 +303,7 @@
           "papel": "postura",
           "titulo": "Roma no se apagó en 476",
           "texto": "Julio Nepote siguió reclamando el título de emperador de Occidente hasta su muerte en 480, el Senado de Roma duró al menos otro siglo y los reyes ostrogodos de Italia se veían como continuadores de la tradición romana.",
+          "fecha": "después de 476",
           "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },

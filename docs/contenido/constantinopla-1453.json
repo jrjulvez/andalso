@@ -149,6 +149,7 @@
       "papel": "voces",
       "titulo": "Dos griegos, dos miradas",
       "texto": "Sfrantzés estuvo dentro, fue esclavizado y rescatado, y era hombre de confianza de Constantino; Critóbulo, notable de Imbros que entregó las islas al sultán, sirvió después a Mehmed, le dedicó su Historia y lo admira. Con Ducas y Calcocondilas son los historiadores griegos de la caída.",
+      "fecha": "siglo XV",
       "estado": "confirmado",
       "fuentes": [
         { "medio": "Wikipedia (inglés): George Sphrantzes", "url": "https://en.wikipedia.org/wiki/George_Sphrantzes", "fecha": "05-12-2026" },
@@ -322,6 +323,7 @@
           "papel": "despues",
           "titulo": "Sabios griegos hacia Italia",
           "texto": "Tras la caída, estudiosos griegos como Juan Argirópulo y Constantino Láscaris huyeron a Italia con sus textos, y eso se cuenta entre los impulsos del Renacimiento. Pero el intercambio venía de antes: en 1396 el canciller florentino Coluccio Salutati llevó a Manuel Crisoloras a enseñar en Florencia.",
+          "fecha": "después de 1453",
           "estado": "matizado",
           "fuentes": [
             { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },

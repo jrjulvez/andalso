@@ -250,3 +250,16 @@ Encargo: tres ejemplos del temario de 2.º de Bachillerato (siglos XIX y XX), co
 - Los nueve temas pasan el validador.
 
 **Fuera de esta carpeta**: las preguntas de plantilla que señala el creativo («¿Dónde se nota hoy…?», «¿Aguanta «…» un contrainterrogatorio?», «¿Qué cuenta la prensa de aquí…?») no salen de estos archivos. Las generan las reglas de `motor/hilos.js` para los hilos que no están grabados. Hay que cambiarlas allí.
+
+## Fechas (06-12-2026)
+Se ha dado fecha, comprobada en su fuente, a 38 piezas que la tenían y no la llevaban: 8 en la desamortización, 3 en el 98, 10 en la Constitución, 2 en Alejandría, 2 en Constantinopla, 2 en el Guernica, 5 en Roma y 6 en IA. Libre albedrío no tiene ninguna nueva, porque sus fuentes no dan el año de las obras.
+
+- **Dónde la fecha es una deducción o es la de una obra**, la pieza lo explica en su `nota`:
+  - los derribos de Olózaga (por los años en que fue gobernador civil con Mendizábal);
+  - las posturas de Molinero e Ysàs (2018), Fishman y Sánchez-Cuenca (2025), LeCun (2022) y el «loro estocástico» (2021);
+  - las sentencias del 23-F (1982-1983).
+- **Formatos**: «después de 1453» y «hasta 450» siguen el modelo de «después de 976». La línea del tiempo de la app los lee por el año.
+- **Siguen sin fecha** las definiciones, las explicaciones generales y las posturas cuya obra no consta en la fuente. Por ejemplo:
+  - «manos muertas», la deuda y Herr, en la desamortización;
+  - la prensa española, Dardé y las dos lecturas de la intervención de Estados Unidos, en el 98;
+  - «la gran renuncia», en la Constitución.

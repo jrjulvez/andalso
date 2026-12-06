@@ -181,6 +181,7 @@
       "papel": "explica",
       "titulo": "Pagar con papel devaluado",
       "texto": "En las subastas se aceptaron títulos de la deuda por su valor nominal, muy por encima de lo que valían en el mercado. Así bajaba la deuda y subía su cotización, pero los compradores pagaban mucho menos de lo que valían las fincas.",
+      "fecha": "1836-1837",
       "estado": "confirmado",
       "fuentes": [
         {
@@ -195,6 +196,7 @@
       "papel": "provoco",
       "titulo": "Lotes para ricos",
       "texto": "Las comisiones municipales hicieron lotes grandes que los pequeños labradores no podían pagar. Las tierras las compraron nobles y burgueses urbanos adinerados, y no surgió la clase media de propietarios que se buscaba.",
+      "fecha": "1836-1837",
       "estado": "confirmado",
       "fuentes": [
         {
@@ -234,6 +236,7 @@
       "papel": "provoco",
       "titulo": "Miles de frailes en la calle",
       "texto": "La exclaustración dejó sin convento a miles de religiosos. Julio Caro Baroja describió al viejo fraile exclaustrado «soportando su miseria, escuálido, enlevitado, dando clases de latín en los colegios, o realizando otros trabajillos mal pagados».",
+      "fecha": "1835-1837",
       "estado": "confirmado",
       "fuentes": [
         {
@@ -248,8 +251,10 @@
       "papel": "provoco",
       "titulo": "De ciudad conventual a burguesa",
       "texto": "Muchos conventos pasaron a ser museos, hospitales, oficinas o cuarteles, y otros se derribaron para abrir calles y plazas. En Madrid, el gobernador Salustiano de Olózaga mandó derribar diecisiete conventos.",
+      "fecha": "1835-1836",
       "lugar": "Madrid",
       "estado": "confirmado",
+      "nota": "Fecha deducida: la Wikipedia en español dice que Olózaga fue gobernador civil de Madrid con Mendizábal (que presidió el Gobierno de septiembre de 1835 a 1836), pero no da el año de los derribos.",
       "fuentes": [
         {
           "medio": "Wikipedia (español): Desamortización española",
@@ -298,6 +303,7 @@
       "papel": "no-se-sabe",
       "titulo": "¿Quién compró de verdad?",
       "texto": "Al comprar muchos a través de testaferros, el comprador real queda oculto en parte. Durante mucho tiempo se dijo que Mendizábal no compró nada; hoy se sabe que sí compró tierras, aunque pocas y las tuvo que vender.",
+      "fecha": "1836-1837",
       "estado": "matizado",
       "fuentes": [
         {
@@ -317,6 +323,7 @@
       "papel": "despues",
       "titulo": "Más tierra cultivada",
       "texto": "Aumentaron la superficie cultivada y la productividad, con nuevas inversiones de los propietarios; en Andalucía se extendieron mucho el olivar y la vid. A cambio, creció la deforestación.",
+      "fecha": "siglo XIX",
       "estado": "matizado",
       "nota": "La Wikipedia lo dice del conjunto de las desamortizaciones del siglo XIX, no solo de la de Mendizábal.",
       "fuentes": [
@@ -564,6 +571,7 @@
           "papel": "explica",
           "titulo": "Ahora, también los comunales",
           "texto": "Se vendieron tierras del Estado, del clero, de las órdenes militares y, sobre todo, los bienes propios y comunes de los pueblos, que completaban la economía de los campesinos con leña y pastos.",
+          "fecha": "1855",
           "estado": "confirmado",
           "fuentes": [
             {
@@ -727,6 +735,7 @@
           "papel": "explica",
           "titulo": "La Iglesia, aún no",
           "texto": "Los ilustrados no defendieron desamortizar las tierras de la Iglesia: querían limitar por medios «dulces y pacíficos», en palabras de Floridablanca, que siguiera adquiriendo más.",
+          "fecha": "siglo XVIII",
           "estado": "confirmado",
           "fuentes": [
             {
