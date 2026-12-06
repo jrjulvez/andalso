@@ -586,10 +586,17 @@
   const ANGULOS = [['causa', /\bpor que\b|\bcausa|\bprovoc|\bmotivo/, 'por qué'], ['despues', /\bdespues\b|\bluego\b|\bconsecuenc|\bque paso con\b|\bafecto\b|\bque vino\b/, 'qué vino después'], ['quien', /\bquien(es)?\b/, 'quién lo cuenta'], ['cuando', /\bcuando\b|\ben que ano\b/, 'cuándo'], ['como', /\bcomo\b/, 'cómo']];
   const anguloDe = q => { const s = sinAcentos(q); const a = ANGULOS.find(([, re]) => re.test(s)); return a ? a[0] : 'que'; };
 
+  // los dominios del tema: los que nombra su título o su centro, o los que salen más de una vez (una mención de pasada, como
+  // «la neurociencia, la física cuántica y la IA» en el libre albedrío, no convierte el tema en uno de IA)
+  function domsDe(T) {
+    const txt = sinAcentos(T.texto), cab = sinAcentos([T.titulo, T.centro && T.centro.n].join(' '));
+    return DOMINIOS.filter(d => { if (d.re.test(cab)) return true; const g = new RegExp(d.re.source, 'g'); return (txt.match(g) || []).length >= 2; });
+  }
+
   // ---------- las candidatas ----------
   function candidatas(T, P, H) {
     const out = [], txt = sinAcentos(T.texto), centro = T.centro, hecho = T.tipo === 'hecho';
-    const doms = DOMINIOS.filter(d => d.re.test(txt));
+    const doms = domsDe(T);
     const L = (pref, alt) => (hecho ? pref : alt);
     const pon = (tipo, para, peso, h) => out.push(Object.assign({ tipo, para, peso, de: 'reglas' }, h));
     const deKB = (d, h, tipo, para, peso, ladoPorDefecto) => { const v = h.paises && h.paises[P.pais]; if (h.es && !P.espana && !v) return null; const x = v ? Object.assign({}, h, v) : h; pon(tipo, para, peso, { pregunta: x.q, porque: x.por, anade: { lado: x.lado || ladoPorDefecto, rama: x.rama, vista: x.vista || '' }, dominio: d.id }); return out[out.length - 1]; };
@@ -779,7 +786,7 @@
     if (!ABRE.some(a => por.startsWith(a))) mal.push('el porque no empieza por una de las cinco aperturas');
     if (palabras(por) > 42) mal.push('el porque es largo');
     // el ancla: la pregunta y su porque comparten algo con el tema, sus dominios o el perfil
-    const doms = DOMINIOS.filter(d => d.re.test(sinAcentos(T.texto)));
+    const doms = domsDe(T);
     const base = raices([TX.texto, doms.map(d => d.anclas + ' ' + ['espana', 'postura', 'despues', 'escapa', 'bach', 'derecho', 'historia', 'filosofia', 'ciencias', 'arte', 'economia', 'ingenieria'].map(k => d[k] ? d[k].q : '').join(' ') + ' ' + Object.values(d.puentes || {}).map(x => x.q).join(' ')).join(' '), P.temas.map(t => t.titulo).join(' ')].join(' '));
     const anclas = [...raices(q)].filter(w => base.has(w));
     const deTuEsquema = h.tipo === 'prueba' && lista(h.anade && h.anade.cuelga).some(id => id !== T.centro.id && T.ideas.some(i => i.id === id)); // una prueba de repaso se ancla en tus piezas
