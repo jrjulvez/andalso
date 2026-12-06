@@ -1368,7 +1368,7 @@ async function cargaContenido(id) {
 }
 const pieza = (p, esc) => { const f = (p.fuentes || [])[0] || {}, lado = (CONT_LADO[esc] || {})[p.papel] || (esc === 'pregunta' ? 'sostienen' : 'explica');
   return { id: p.id, lado, n: p.titulo, a: p.fecha && /^-?\d{1,4}/.test(p.fecha) ? fechaCorta(p.fecha) : (p.lugar || ''), d: p.texto, nota: p.nota || '', fuente: urlSegura(f.url || '') ? f.url : '', quien: f.medio || '', fuentes: (p.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: p.fecha || '', lugar: p.lugar || '', marca: p.leyenda ? 'leyenda' : (CONT_MARCA[p.estado] ?? ''), eje: Array.isArray(p.eje) ? p.eje : undefined, tira: [] }; };
-const porqueGrabado = q => { const t = tipoOpcion(q); return t === 'relaciona' ? 'España · también pasó aquí' : t === 'estudia' ? 'Tu examen · 2.º de Bachillerato y PAU' : 'Lo que aún no has abierto'; };
+const porqueGrabado = q => { const t = tipoOpcion(q); return t === 'relaciona' ? 'También pasó en España' : t === 'estudia' ? 'Para estudiarlo' : 'Lo que aún no has abierto'; }; // sin suponer curso ni examen: lo tuyo lo dice motor/hilos.js según tu perfil
 const tipoOpcion = q => /examen|libro|estudias|selectividad|pau\b/i.test(q) ? 'estudia' : /espa[nñ]a|hispan|arag[oó]n|catal|castilla|toledo|c[oó]rdoba|segovia|sevilla|madrid|gernika|reina sof[ií]a|lepanto|1492/i.test(q) ? 'relaciona' : 'amplia';
 function deContenido(j) { // docs/contenido → un tema de este escenario (forma «historia» para un hecho, «pregunta» para una pregunta)
   const esc = j.tipo === 'pregunta' ? 'pregunta' : 'hecho', forma = esc === 'pregunta' ? 'pregunta' : 'historia', c = j.centro || {}, f = (c.fuentes || [])[0] || {};
@@ -1544,7 +1544,7 @@ function fichaEstudio(t) { // las ideas clave del tema (para quien estudia): cad
 }
 function fichaPerfil() {
   const f = $('#ficha'), p = perfil(); f.style.setProperty('--c', 'var(--luz)');
-  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu perfil</span><h2>Para que los hilos sean tuyos</h2><p>Con esto, and also te propone por dónde seguir pensando en ti: dónde vives y qué estudias. Se queda en este dispositivo.</p><input id="pdonde" maxlength="60" placeholder="Dónde vives (España, Sevilla…)" value="${esc(p.donde)}"><input id="pestudia" maxlength="80" placeholder="Qué estudias o qué te interesa (Historia en 2.º de Bachillerato…)" value="${esc(p.estudia)}"><div class="acc"><button class="si" id="pok">Guardar</button></div>`;
+  f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Tu perfil</span><h2>Para que los hilos sean tuyos</h2><p>Con esto, and also te propone por dónde seguir pensando en ti: dónde vives y qué estudias. Se queda en este dispositivo.</p><input id="pdonde" maxlength="60" placeholder="Dónde vives (España, Sevilla…)" value="${esc(p.donde)}"><input id="pestudia" maxlength="80" placeholder="Qué estudias o qué te interesa (Historia, Derecho, por curiosidad…)" value="${esc(p.estudia)}"><div class="acc"><button class="si" id="pok">Guardar</button></div>`;
   f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha;
   $('#pok').onclick = () => { const es_ = $('#pestudia').value.trim(); ls.set('aa_perfil', JSON.stringify(Object.assign(perfil(), { donde: $('#pdonde').value.trim(), estudia: es_, nivel: nivelDe(es_) }))); cierraFicha(); pintaTu(); pintaPuertas(); aviso('Hecho: tus próximos hilos lo tendrán en cuenta.'); };
 }
