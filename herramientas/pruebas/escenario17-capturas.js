@@ -105,6 +105,10 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
         const carga = await p.evaluate(() => { const h = window.andalsoApp.hilos && window.andalsoApp.hilos(); return h ? h.cargados.length : -1; });
         const de = qs.filter(q => deHJ(id.replace(/^ej-/, ''), q)).length; if (de < 2) console.log('     hilos de', id, ':', qs.join(' / '));
         ok(carga > 0 && de === 2, `los dos primeros hilos de ${id} salen de hilos.json (${de}/2)`); }
+      { const et = await p.$$eval('#puertas .puerta.conporque i', xs => xs.map(x => x.textContent.trim())); const pre = x => x.toLowerCase().split(/\s+/).slice(0, 2).join(' ');
+        if (et.length > 1) ok(new Set(et).size === et.length && !(et.length > 2 && new Set(et.map(pre)).size === 1), `las etiquetas de los hilos no se repiten ni empiezan igual las tres (${et.join(' · ')})`); }
+      if (mov) { const y = await p.evaluate(() => { const f = document.querySelector('#visorE .esq-formas'), a = document.querySelector('#puertas'); return f && a ? [Math.round(f.getBoundingClientRect().bottom), Math.round(a.getBoundingClientRect().top)] : null; });
+        if (y) ok(y[0] <= 190 && y[1] - y[0] >= 440, `en el móvil, el esquema empieza a ${y[0]} px y se ven ${y[1] - y[0]} px (antes, 249 y 392)`); }
       if (id === 'ej-libre-albedrio') ok(!/Es así/.test(await p.locator('#visorE').textContent()), 'una pregunta filosófica no dice «Es así»');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }

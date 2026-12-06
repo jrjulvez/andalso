@@ -503,7 +503,7 @@ const VVisor = (() => {
       x.classList.add('on'); clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => x.classList.remove('on'), 5000);
     } else {
       const sub = $('#sub'); if (!sub || document.body.classList.contains('plegada')) return;
-      sub.classList.add('visto'); sub.innerHTML = `Visto como <b>${esc(nom)}</b>, ${por}. Puedes volver al <b>mapa de ideas</b> en las vistas.`;
+      sub.classList.add('visto'); sub.innerHTML = `Visto como <b>${esc(nom)}</b>, ${por}. El <b>mapa de ideas</b> sigue en las vistas.`;
       clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => { sub.classList.remove('visto'); const t = tema(); if (t && t.id === (V && V.id)) pintaCab(); }, 5000);
     }
   }

@@ -4,8 +4,9 @@ Estado: pasada 3 lista para que la mire el coordinador (06-12). Encima de la pas
 - la semilla sin cuenta trae la primera frase de Wikipedia y, si hay parecido, «Se parece a…»;
 - el perfil: los tres botones cambian algo a la vista, y «dónde vives» tiene un selector propio;
 - tres ejemplos de Historia de España;
-- `sw.js` en v58;
-- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (34 y 173 comprobaciones, 0 errores).
+- traer sin cuenta ya no borra el tema anterior, «Tus temas» lleva títulos, más esquema en el móvil, etiquetas de hilos sin repetir y la nota de la pregunta abierta se queda;
+- `sw.js` en v59;
+- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (34 y NNN comprobaciones, 0 errores).
 
 Pasada 2 (06-12, 01:30 UTC). Hecho:
 - cada tema abre en su forma y nace con la transformación;
@@ -96,10 +97,26 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
 - **«Visto como…»** no sale ni asoma mientras esté «Para que crezca, entra». Al quitar el visor se apaga.
 - **Móvil, franja de hilos:** el primer hilo va entero a la vista; después «Las ideas clave» y el resto, que se desliza con el degradado.
 - **La semilla:** en el móvil ocupa el ancho útil (16 px de margen). La etiqueta del centro va en Instrument Sans de 14 px, sin mayúsculas, como en el visor.
-- **Choque de nombres:** el visor marca su hoja con la clase `barra`, que en `andalso.css` es la barra superior de la web (56 px de alto, papel y estilos de su `nav`).
-  - Con eso, el esquema quedaba en una franja de 52 px y la pestaña activa salía en negrita con un filete oscuro.
-  - La app la renombra a `esq-barra` al montar y copia la regla del banco de la prueba.
+- **Choque de nombres:** el visor marcaba su hoja con la clase `barra`, que en `andalso.css` es la barra superior de la web. Ahora el visor la llama `con-barra`, y la app ya no la renombra.
 - **Hilos escritos a mano:** al arrancar se lee `../../docs/contenido/hilos.json` y se pasa a `hilos.ponEjemplos()`; después se repintan las puertas. Si el archivo no llega, se sigue con el respaldo, sin errores. Hay una comprobación de que los dos primeros hilos de cada ejemplo salen de `hilos.json`.
+
+**Críticas de la pasada 3** (`docs/equipo/criticas/pasada3-estudiante.md` con su anexo y `pasada3-diseno.md`)
+- **Traer sin cuenta ya no borra nada.** Cada cosa que traes es un tema propio y se queda en «Tus temas». Solo se sustituye una semilla vacía con el mismo texto, para no duplicarla. Antes, Westfalia borraba Madoz.
+- **«Tus temas» lleva el título.** Si el tema no tiene título, sale el texto de la semilla, acortado a 60 caracteres; ya no sale «Tu tema · hecho». Lo mismo en «Te espera», en el mapa de tus temas y en «Borrar…».
+- **Una semilla antigua, al entrar:** tiene un botón «Que crezca» que la hace crecer con tu cuenta.
+- **Móvil, más esquema al entrar:**
+  - el titular va en una línea;
+  - el subtítulo, en dos, con un texto más corto;
+  - el perfil y la vuelta van en filas finas que se deslizan.
+  - Resultado: el esquema empieza a 183 px (antes, 249) y se ven unos 460 px hasta los hilos (antes, 392).
+  - Plegada, la cabecera deja el esquema en 122 px y se ven unos 520.
+  - La franja de vistas (46 px, botones de 44 px para el dedo) es del visor y no se ha tocado.
+- **Las etiquetas de los hilos no se repiten.** Si los porqués empiezan igual («Te falta…» en los tres), la etiqueta dice el tipo de hilo:
+  - «Para entenderlo», «Lo que vino después», «La otra postura», «Lo que no se sabe», «Para comprobarlo», «Para compararlo»;
+  - «Desde Valencia» si has dicho dónde vives.
+  - Si dos hilos son del mismo tipo, el segundo dice lo que sigue a «Te falta» («La segunda gran venta», «El desenlace»).
+- **La nota de la pregunta abierta se queda en el tema.** Al pulsar «Guárdalo en tu nota», la app la guarda al momento (`t.esq.notas`) y marca el tema como tocado. Sigue ahí al recargar y al volver desde otro ejemplo.
+- **«Visto como…» en el móvil** dice «El mapa de ideas sigue en las vistas», para caber en las dos líneas del subtítulo.
 
 **Pruebas y capturas**
 - `escenario17-capturas.js` tiene comprobaciones nuevas para todo lo de arriba, con Wikipedia simulada.
@@ -113,7 +130,8 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
   - 52 (dónde);
   - 53 (el toque);
   - 54 (Un tema);
-  - 55–57 (los tres ejemplos nuevos).
+  - 55–57 (los tres ejemplos nuevos);
+  - 58 (tus temas, con sus títulos).
 
 ## Pasada 2 (encargo 17, 06-12)
 

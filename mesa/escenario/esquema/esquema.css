@@ -26,8 +26,6 @@
 .esq-fondo .muro{stroke:rgba(255,255,255,.06);stroke-width:1px;vector-effect:non-scaling-stroke}
 .esq-fondo .sala{fill:rgba(255,255,255,.018)}
 .esq-fondo .columna{stroke:rgba(255,255,255,.05);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-dasharray:2 6}
-.esq-fondo .estrella{fill:#F2EEE6}
-.esq-fondo .orbita{fill:none;stroke:rgba(183,156,242,.13);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-dasharray:1 5}
 .esq-fondo .cesped{fill:#0F1712}
 .esq-fondo .franja{fill:rgba(255,255,255,.018)}
 .esq-fondo .raya{fill:none;stroke:rgba(242,238,230,.2);stroke-width:1.2px;vector-effect:non-scaling-stroke}

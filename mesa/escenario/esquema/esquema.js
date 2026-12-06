@@ -255,7 +255,8 @@
   // separa cajas (punto y rótulo) que se pisan
   // lim: [x0, x1] opcional; las cajas no salen de esa franja (en el móvil, el ancho de la pantalla) y los choques se resuelven en vertical
   function separa(nodos, iter, lim_) {
-    const encaja = n => { if (!lim_ || n.fijo) return; if (n.x + n.caja[0] < lim_[0]) n.x = lim_[0] - n.caja[0]; if (n.x + n.caja[2] > lim_[1]) n.x = lim_[1] - n.caja[2]; };
+    // lim_: [x0, x1] o [x0, x1, y0, y1]: nada sale de ahí (el área útil)
+    const encaja = n => { if (!lim_ || n.fijo) return; if (n.x + n.caja[0] < lim_[0]) n.x = lim_[0] - n.caja[0]; if (n.x + n.caja[2] > lim_[1]) n.x = lim_[1] - n.caja[2]; if (lim_.length > 2) { if (n.y + n.caja[1] < lim_[2]) n.y = lim_[2] - n.caja[1]; if (n.y + n.caja[3] > lim_[3]) n.y = lim_[3] - n.caja[3]; } };
     nodos.forEach(encaja);
     for (let it = 0; it < iter; it++) {
       let mov = false;
@@ -266,9 +267,11 @@
         if (ox <= 0 || oy <= 0) continue; mov = true;
         const wa = a.fijo ? 0 : b.fijo ? 1 : .5, wb = 1 - wa;
         const sgx = (A[0] + A[2]) < (B[0] + B[2]) ? -1 : 1, cabeX = !lim_ || ((a.fijo || (A[0] + sgx * ox * wa >= lim_[0] && A[2] + sgx * ox * wa <= lim_[1])) && (b.fijo || (B[0] - sgx * ox * wb >= lim_[0] && B[2] - sgx * ox * wb <= lim_[1])));
-        if (ox < oy && cabeX) { a.x += sgx * ox * wa; b.x -= sgx * ox * wb; }
-        else { const sg = (A[1] + A[3]) < (B[1] + B[3]) ? -1 : 1; a.y += sg * oy * wa; b.y -= sg * oy * wb; }
+        const sg = (A[1] + A[3]) < (B[1] + B[3]) ? -1 : 1, cabeY = !lim_ || lim_.length < 3 || ((a.fijo || (A[1] + sg * oy * wa >= lim_[2] && A[3] + sg * oy * wa <= lim_[3])) && (b.fijo || (B[1] - sg * oy * wb >= lim_[2] && B[3] - sg * oy * wb <= lim_[3])));
+        if ((ox < oy || !cabeY) && cabeX) { a.x += sgx * ox * wa; b.x -= sgx * ox * wb; }
+        else { a.y += sg * oy * wa; b.y -= sg * oy * wb; }
       }
+      nodos.forEach(encaja);
       if (!mov) break;
     }
   }
@@ -277,13 +280,14 @@
   function coloca(nodos, lim_) {
     const cj = (n, x, y) => [x + n.caja[0], y + n.caja[1], x + n.caja[2], y + n.caja[3]];
     const pisa = (B, q) => { const Q = cj(q, q.x, q.y); return !(B[2] <= Q[0] || B[0] >= Q[2] || B[3] <= Q[1] || B[1] >= Q[3]); };
-    const dentro = B => !lim_ || (B[0] >= lim_[0] && B[2] <= lim_[1]);
+    const dentro = B => !lim_ || (B[0] >= lim_[0] && B[2] <= lim_[1] && (lim_.length < 3 || (B[1] >= lim_[2] && B[3] <= lim_[3])));
+    const DX = lim_ ? Math.min(900, Math.ceil((lim_[1] - lim_[0]) / 10) * 10) : 260;
     const puestos = nodos.filter(n => n.fijo), resto = nodos.filter(n => !n.fijo).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
     resto.forEach(n => {
       const B0 = cj(n, n.x, n.y);
       if (dentro(B0) && !puestos.some(q => pisa(B0, q))) { puestos.push(n); return; }
       let mejor = null;
-      for (let dy = -720; dy <= 720; dy += 8) for (let dx = -260; dx <= 260; dx += 10) {
+      for (let dy = -720; dy <= 720; dy += 8) for (let dx = -DX; dx <= DX; dx += 10) {
         const c = dx * dx + dy * dy * 1.15; if (mejor && c >= mejor.c) continue;
         const B = cj(n, n.x + dx, n.y + dy); if (!dentro(B) || puestos.some(q => pisa(B, q))) continue; mejor = { c, dx, dy };
       }
@@ -419,13 +423,13 @@
       const y0 = tipo === 'anillo' ? Y - h / 2 : tipo === 'polo' ? (tiene('arr') ? Y - h : tiene('aba') ? Y : Y - h / 2) : Y;
       return [x0, y0, x0 + w, y0 + h];
     }
-    function encuadre(pos, kmin, kmax, enfoque, rot, arriba, medioY) {
+    function encuadre(pos, kmin, kmax, enfoque, rot, arriba, medioY, extra) {
       const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b;
       const ns = [...S.nodos.values()].filter(N => pos[N.id] && !pos[N.id].fuera);
       if (!ns.length) return { x: W / 2, y: H / 2, k: 1 };
       const caja = (k) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const suma = b => { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); };
         ns.forEach(N => { const p = pos[N.id], c = cajaTodo(Object.assign({}, N, { desp: p.desp || 0 }), p.lado), X = p.x * k + (p.ox || 0), Y = p.y * k + (p.oy || 0); suma([X + c[0], Y + c[1], X + c[2], Y + c[3]]); });
-        (rot || []).forEach(z => { const b = cajaRot(z, k); if (b) suma(b); }); return [x0, y0, x1, y1]; };
+        (rot || []).forEach(z => { const b = cajaRot(z, k); if (b) suma(b); }); if (extra) suma(extra.map(v => v * k)); return [x0, y0, x1, y1]; };
       let lo = .05, hi = kmax || 1.25;
       const cabe = k => { const b = caja(k); return b[2] - b[0] <= aw && b[3] - b[1] <= ah; };
       let k;
@@ -661,7 +665,7 @@
         con.forEach((o, n) => { if (!n) return; const d = o.t - con[n - 1].t; if (d >= 60) { const mx = (o.x + con[n - 1].x) / 2; svg.push(`<line class="corte" x1="${mx - 7}" y1="7" x2="${mx - 1}" y2="-7"/><line class="corte" x1="${mx + 1}" y1="7" x2="${mx + 7}" y2="-7"/><rect x="${mx - 4}" y="-1.5" width="4" height="3" fill="#0B0D12"/>`); const libre = l => !ocupa0[l].some(([a, b]) => mx > a - 36 && mx < b + 36); const html = d >= 1e6 ? fmtNum(d / 1e6) + ' Ma' : Math.round(d) + ' años'; if (libre('aba')) rot.push({ x: mx, y: 8, html, cl: 'ano' }); else if (libre('arr')) rot.push({ x: mx, y: -30, html, cl: 'ano' }); } });
         if (cSin) pos[E.centro.id] = { x: x0 - 30, y: 0, lado: 'izq' }; // la pregunta, a la entrada de la línea
         if (bal) {
-          const anchoB = Math.min(bal.cols, sin.length) * bal.colW, medio = (x0 + x1) / 2, bx0 = Math.max(x0 + 20, Math.min(medio - anchoB / 2, x1 - anchoB)), yb = 18 + Lb * LH + 10 + 26 + 18;
+          const anchoB = Math.min(bal.cols, sin.length) * bal.colW, cL = cSin ? x0 - 50 - wDe(E.centro.id) : x0 + 20, cR = Math.max(x1, cL + anchoB), bx0 = Math.max(cL, Math.min((x0 + x1) / 2 - anchoB / 2, cR - anchoB)), yb = 18 + Lb * LH + 10 + 26 + 18;
           sin.forEach((i, k) => { const c = k % bal.cols, r = Math.floor(k / bal.cols); pos[i.id] = { x: bx0 + c * bal.colW, y: yb + r * bal.rowH, lado: 'der', balda: true }; });
           svg.push(`<line class="eje sinfecha" x1="${bx0 - 10}" y1="${yb - 20}" x2="${bx0 + anchoB - 30}" y2="${yb - 20}"/>`);
           rot.push({ x: bx0 - 10, y: yb - 20, dy: -18, html: 'Sin fecha', cl: 'balda' });
@@ -906,29 +910,38 @@
       resto.forEach(i => { if (!unida(i)) return; const v = vuelta(i); co[i.id] = [lim(co[i.id][0] + v[0] * .2, -.95, .95), lim(co[i.id][1] + v[1] * .2, -.95, .95)]; }); // las que caen en el mismo sitio se abren un poco
       // sin pisarse: se separan las cajas de punto y rótulo, con holgura
       const ns = [c].concat(xs).map(i => { const N = S.nodos.get(i.id), b = cajaTodo(Object.assign({}, N, { desp: 0, r: i.centro ? 9 : rol(i) === 'postura' ? 9 : 6 }), 'aba'); const px = movil ? 6 : 12, py = movil ? 4 : 8; return { id: i.id, x: co[i.id][0] * Rx, y: -co[i.id][1] * Ry, caja: [b[0] - px, b[1] - py, b[2] + px, b[3] + py + 2], fijo: i.centro || (movil && rol(i) === 'postura') }; });
+      // área útil estricta: el plano entero (ideas, polos y flechas) cabe en ella a zoom 1; en el móvil, de ancho (de alto se recorre)
+      const aw = W - M.l - M.r, ah = H - M.t - M.b, hx = aw / 2 - 4, hy = movil ? 1e6 : ah / 2 - 4;
+      const anchoPolo = t => { const b = cajaRot({ x: 0, y: 0, html: esc(t), cl: 'polo' }, 1); return b[2] - b[0]; }, altoPolo = t => { const b = cajaRot({ x: 0, y: 0, html: esc(t), cl: 'polo arr' }, 1); return b[3] - b[1]; };
+      const ex = movil ? Math.min(Rx + 24, hx) : Math.min(Rx + 60, hx - (E.ejes ? Math.max(...E.ejes.x.map(anchoPolo)) + 14 : 8));
+      const eyMaxA = hy - (E.ejes ? altoPolo(E.ejes.y[1]) + 12 : 4), eyMaxB = hy - (E.ejes ? altoPolo(E.ejes.y[0]) + 12 : 4);
+      const area = [-hx, hx, -eyMaxA, eyMaxB];
       // en el móvil, las posturas se quedan donde caen (dentro de la pantalla) y lo demás se aparta: ninguna postura se sale de la vista
-      if (movil) ns.forEach(n => { if (!n.fijo || n.id === c.id) return; n.x = lim(n.x, -W / 2 + 10 - n.caja[0], W / 2 - 10 - n.caja[2]); });
+      if (movil) ns.forEach(n => { if (!n.fijo || n.id === c.id) return; n.x = lim(n.x, -hx - n.caja[0], hx - n.caja[2]); });
       // los rótulos de los polos horizontales (si los hay) son obstáculos fijos: ninguna idea se pone encima;
       // los verticales se ponen después, más allá de la idea más alta y de la más baja
-      const ex = Rx + (movil ? 24 : 60);
       if (E.ejes) {
         const [xi, xd] = E.ejes.x;
         if (movil) rot.push({ x: -ex, y: 0, dy: -8, html: esc(xi), cl: 'polo arr ini' }, { x: ex, y: 0, dy: -8, html: esc(xd), cl: 'polo arr fin' });
         else rot.push({ x: -ex, y: 0, dx: -12, html: esc(xi), cl: 'polo izq' }, { x: ex, y: 0, dx: 12, html: esc(xd), cl: 'polo' });
         rot.forEach((z, k) => { const b = cajaRot(z, 1); if (b) ns.push({ id: '_polo' + k, x: 0, y: 0, caja: [b[0] - 10, b[1] - 8, b[2] + 10, b[3] + 8], fijo: true }); });
       }
-      separa(ns, 800, movil ? [-W / 2 + 10, W / 2 - 10] : null);
-      coloca(ns, movil ? [-W / 2 + 10, W / 2 - 10] : null);
+      separa(ns, 800, area);
+      coloca(ns, area);
       const reales = ns.filter(n => !n.id.startsWith('_polo'));
       reales.forEach(n => { pos[n.id] = { x: n.x, y: n.y, lado: 'aba' }; });
-      const eyA = Math.max(Ry + 40, -Math.min(...reales.map(n => n.y + n.caja[1])) + 14), eyB = Math.max(Ry + 40, Math.max(...reales.map(n => n.y + n.caja[3])) + 14);
-      if (E.ejes || !(polos && polos.length)) svg.push(`<path class="ejec" d="M${-ex},0H${ex}M0,${-eyA}V${eyB}"/>`, `<path class="ejec punta" d="M${-ex + 7},-5L${-ex},0L${-ex + 7},5M${ex - 7},-5L${ex},0L${ex - 7},5M-5,${-eyA + 7}L0,${-eyA}L5,${-eyA + 7}M-5,${eyB - 7}L0,${eyB}L5,${eyB - 7}"/>`);
-      if (E.ejes) { const [ya, yr] = E.ejes.y; rot.push({ x: 0, y: -eyA, dy: -10, html: esc(yr), cl: 'polo arr' }, { x: 0, y: eyB, dy: 10, html: esc(ya), cl: 'polo aba' }); }
+      const eyA = Math.min(eyMaxA, Math.max(Ry + 40, -Math.min(...reales.map(n => n.y + n.caja[1])) + 14)), eyB = Math.min(eyMaxB, Math.max(Ry + 40, Math.max(...reales.map(n => n.y + n.caja[3])) + 14));
+      // las flechas de los ejes solo si tienen nombre (unos ejes sin nombre no dicen nada)
+      if (E.ejes) {
+        svg.push(`<path class="ejec" d="M${-ex},0H${ex}M0,${-eyA}V${eyB}"/>`, `<path class="ejec punta" d="M${-ex + 7},-5L${-ex},0L${-ex + 7},5M${ex - 7},-5L${ex},0L${ex - 7},5M-5,${-eyA + 7}L0,${-eyA}L5,${-eyA + 7}M-5,${eyB - 7}L0,${eyB}L5,${eyB - 7}"/>`);
+        const [ya, yr] = E.ejes.y; rot.push({ x: 0, y: -eyA, dy: -10, html: esc(yr), cl: 'polo arr' }, { x: 0, y: eyB, dy: 10, html: esc(ya), cl: 'polo aba' });
+      }
+      const caja = E.ejes ? [-ex, -eyA, ex, eyB] : null;
       if (!E.ejes && polos && polos.length) {
         polos.forEach(([a, b]) => { const A = pos[a.id], B = pos[b.id], d = Math.hypot(B.x - A.x, B.y - A.y) || 1, ux = (B.x - A.x) / d, uy = (B.y - A.y) / d; svg.push(`<path class="ejec" d="M${A.x + ux * 16},${A.y + uy * 16}L${B.x - ux * 16},${B.y - uy * 16}"/>`); });
-        return { pos, lazos: lazosEjes(c), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: false, ejes: true };
+        return { pos, lazos: lazosEjes(c), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: false, ejes: true, arriba: movil };
       }
-      return { pos, lazos: lazosEjes(c, pos), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: false, ejes: true };
+      return { pos, lazos: lazosEjes(c, pos), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: false, ejes: true, caja, arriba: movil };
       function lazosEjes() { return E.relaciones.filter(r => pos[r.a] && pos[r.b]).map(r => ({ clave: r.a + '>' + r.b, a: r.a, b: r.b, forma: 'recta', cl: (r.mia ? 'mia' : r.tipo === 'trae' ? 'hilo' : (r.a === c.id || r.b === c.id) ? 'tenue' : '') + (r.tipo === 'contradice' ? ' contradice' : ''), c: r.tipo === 'contradice' ? PALETA[1] : r.tipo === 'trae' ? LUZ : (COLOR[(porId(r.a) || {}).papel] || HUESO), rel: r })); }
     }
     // 6. ACTORES E INTERESES: los actores en corro; lo que se juega cada uno, entre ellos
@@ -965,14 +978,13 @@
         return n;
       });
       fuerzas(ns, E.relaciones.map(r => ({ a: r.a, b: r.b, len: r.tipo === 'contradice' ? 260 : 170 })), 260);
+      // área útil estricta (a zoom 1): nada se sale por arriba ni por los lados; en el móvil, de alto se recorre
+      { const { W, H } = tam(), M = margenes(), hx = (W - M.l - M.r) / 2 - 4, hy = movil ? 1e6 : (H - M.t - M.b) / 2 - 4, area = [-hx, hx, -hy, hy]; separa(ns, 400, area); coloca(ns, area); }
       ns.forEach(n => { pos[n.id] = { x: n.x, y: n.y, lado: 'aba' }; });
-      // el cielo: estrellas fijas (deterministas) y una órbita tenue
-      const bx = Math.max(Rx, 300) * 2.4, by = Math.max(Ry, 300) * 2.2;
-      if (forma === 'constelacion') { for (let k = 0; k < 260; k++) { const x = (hash('x' + k) - .5) * bx * 2, y = (hash('y' + k) - .5) * by * 2, r = .4 + hash('r' + k) * 1.1; svg.push(`<circle class="estrella" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(2)}" opacity="${(.12 + hash('o' + k) * .45).toFixed(2)}"/>`); } }
-      if (forma === 'actores') svg.push(`<ellipse class="orbita" cx="0" cy="0" rx="${Rx}" ry="${Ry}"/>`, `<ellipse class="orbita" cx="0" cy="0" rx="${Rx * .5}" ry="${Ry * .5}"/>`);
+      // sin estrellas ni órbitas de fondo: el cielo es el propio esquema
       const lazos = E.relaciones.filter(r => pos[r.a] && pos[r.b]).map(r => ({ clave: r.a + '>' + r.b, a: r.a, b: r.b, forma: 'recta', cl: (r.mia ? 'mia' : (r.a === c.id || r.b === c.id) && !anillo.length ? 'tenue' : '') + (r.tipo === 'contradice' ? ' contradice' : ''), c: r.tipo === 'contradice' ? PALETA[1] : (COLOR[(porId(r.a) || {}).papel] || HUESO), rel: r }));
       if (forma === 'actores' && c.sintetico) pos[c.id] = { fuera: true, x: 0, y: 0 };
-      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: movil ? .85 : .8, kmax: 1.05, fijos: false };
+      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: false, arriba: movil };
     }
 
     // 7. CAMPO: el once sobre el césped (las medidas y la 4-3-3 de app.js)
@@ -1051,7 +1063,7 @@
         if (nacen.has(l.a) || nacen.has(l.b)) { x.el.classList.add('fuera'); x.nuevo = true; }
       });
       // cámara y viaje
-      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY);
+      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY, R.caja);
       if (o.enfoca && o.enfoca.length) destino = camaraA(o.enfoca, destino, R.pos);
       viaja(destino, (quieto() || o.rapido) ? 0 : (cambia ? 1050 : 800), () => {
         S.lazos.forEach(l => { if (l.nuevo) { l.nuevo = false; dibuja(l); } });
@@ -1262,7 +1274,7 @@
       if (suave && !quieto()) viaja(cam, 300, despeja); else { Object.assign(S.cam, cam); pinta(); despejaLuego(); }
     }
     function encuadra(aviso_) {
-      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY);
+      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja);
       viaja(cam, quieto() ? 0 : 700, despeja);
       if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
     }
@@ -1302,7 +1314,7 @@
       S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null, pista: true, repaso: !!pedidas.length }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
       if (S.L && !pedidas.length) {
-        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY), { W, H } = tam(), m = margenes();
+        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja), { W, H } = tam(), m = margenes();
         const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
         if (ve.length >= 3) pool = ve;
       }
