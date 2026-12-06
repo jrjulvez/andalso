@@ -192,7 +192,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿El emperador que partió el imperio era de Segovia?",
+      "texto": "¿Quién partió el imperio en dos, y de dónde había salido?",
       "anade": [
         {
           "id": "teodosio-coca",
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "texto": "¿Y en Hispania? ¿Llegó a haber bizantinos en Cartagena?",
+      "texto": "¿Llegó Constantinopla a recuperar algo de Occidente?",
       "anade": [
         {
           "id": "spania",
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "texto": "Para tu examen: ¿por qué 476 abre la Edad Media si la gente seguía sintiéndose romana?",
+      "texto": "¿Por qué 476 abre la Edad Media si la gente seguía sintiéndose romana?",
       "anade": [
         {
           "id": "convencion",

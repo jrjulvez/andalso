@@ -226,3 +226,27 @@ Encargo: tres ejemplos del temario de 2.º de Bachillerato (siglos XIX y XX), co
 - La «clase» de tema de estudio la app no la lee todavía. Hoy se verá como un hecho más.
 
 **Retoque (06-12-2026)**: 19 piezas de los seis primeros temas tenían tres o más frases. Se acortaron uniendo frases, sin quitar cifras, nombres ni fuentes: `rollos` (biblioteca); `cifras`, `giustiniani`, `emperador`, `barbaro`, `cronistas`, `capital` y `pere-julia` (Constantinopla); `encargo`, `victimas` y `pago` (Guernica); `sin-prueba`, `descartes-critica` y `confabulacion` (IA); `depende-libre`, `frankfurt` y `dudas-experimentos` (libre albedrío); `riqueza` y `transformacion` (Roma). Los nueve temas pasan ya el validador.
+
+## Hilos grabados (06-12-2026)
+`hilos.json` trae, para los nueve temas, los cuatro hilos de cada uno escritos a mano: la pregunta, su porqué y las variantes por perfil. El contenido que añade cada hilo es el de `opciones[i].anade` del tema, ya comprobado, así que crece sin IA y no gasta.
+
+**Forma**: la misma que `EJEMPLOS` en `motor/hilos.js`, sin campos nuevos: `{ id: { titulo, anio, obvia, ops: [{ tipo, lado, rama, cuelga, ancla, anio, v: [[si, pregunta, porque, tipo?]] }] } }`. La operación `i` es `opciones[i]` del JSON del tema (el motor la marca `grabada: i`). En `si`, la primera variante que casa con el perfil gana. Se usan `bach|eso`, `derecho`, `historia`, `arte`, `economia`, `politicas`, `ciencias|ingenieria` y `filosofia`, y lugar (`espana`, `madrid`, `aragon`, `america`) solo cuando hay un hecho real detrás. `''` es la de quien llega por curiosidad.
+
+**Para que se vea**: el motor aún lleva en el código los `EJEMPLOS` de los seis primeros temas. Hay que cargar `hilos.json` en `EJEMPLOS` o pegarlo ahí. Esta carpeta no toca el motor.
+
+**Qué ha cambiado**
+- Los tres temas de Historia de España tienen hilos nuevos.
+- En los seis primeros se reescribieron las preguntas que sonaban a plantilla o daban algo por hecho:
+  - Constantinopla: los hilos 0, 1 y 3.
+  - Guernica: el hilo 0. El porqué de Derecho se apoya en el recibo de 150.000 francos; el de Madrid, en el Casón y en el traslado al Reina Sofía en 1992.
+  - Alejandría: el hilo 0. Se quitó la variante de España sobre Amenábar.
+  - Libre albedrío: los hilos 0 y 2. Bachillerato ya no da por hecho un temario, y se quitó la variante de España.
+- El `texto` de cada opción en los nueve JSON es ahora la pregunta por defecto de su hilo. La excepción es Alejandría 3, «¿Qué ciencia salió de allí? La medida de la Tierra, por ejemplo», que se escribió así para que la variante de bachillerato del motor actual siga anclada.
+
+**Comprobación**:
+- `revisa` del motor pasa en las 87 variantes, sin fallos.
+- Con los perfiles Valencia y bachillerato, Buenos Aires y Derecho, curiosidad, y Madrid y Derecho, salen al menos tres grabados entre los cinco primeros.
+- `herramientas/hilos/hilos.test.mjs` da 2730 de 2730.
+- Los nueve temas pasan el validador.
+
+**Fuera de esta carpeta**: las preguntas de plantilla que señala el creativo («¿Dónde se nota hoy…?», «¿Aguanta «…» un contrainterrogatorio?», «¿Qué cuenta la prensa de aquí…?») no salen de estos archivos. Las generan las reglas de `motor/hilos.js` para los hilos que no están grabados. Hay que cambiarlas allí.

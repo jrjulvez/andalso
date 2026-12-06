@@ -187,7 +187,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Cómo lo resolvieron Hume y Kant, los autores que te tocan en Filosofía?",
+      "texto": "¿Cómo lo resolvieron Hume y Kant?",
       "anade": [
         {
           "id": "hume",
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "texto": "¿Se peleó por esto en la España del Siglo de Oro? Molina contra Báñez",
+      "texto": "¿Se peleó alguien por esto hace cuatro siglos?",
       "anade": [
         {
           "id": "molina",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "texto": "Ortega dijo «yo soy yo y mi circunstancia»: ¿eso es ser libre o no?",
+      "texto": "Si lo que te rodea te condiciona, ¿sigues siendo libre?",
       "anade": [
         {
           "id": "ortega",

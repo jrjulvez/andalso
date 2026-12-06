@@ -166,7 +166,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Es verdad lo que cuenta «Ágora», la película de Amenábar?",
+      "texto": "¿Es verdad lo que cuenta «Ágora», la película?",
       "anade": [
         {
           "id": "hipatia",
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "texto": "¿Hubo algo parecido en Córdoba, con Alhakén II?",
+      "texto": "¿Hubo otra gran biblioteca que se perdiera por decisiones de poder?",
       "anade": [
         {
           "id": "cordoba",
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "texto": "¿Cómo llegó a tus libros lo que sí se salvó? Pasa por Toledo",
+      "texto": "¿Cómo llegó a Europa lo que sí se salvó?",
       "anade": [
         {
           "id": "raimundo",
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "texto": "¿Qué de lo que estudias en Matemáticas y Geografía salió de allí?",
+      "texto": "¿Qué ciencia salió de allí? La medida de la Tierra, por ejemplo",
       "anade": [
         {
           "id": "eratostenes",

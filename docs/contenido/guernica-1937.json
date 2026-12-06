@@ -187,7 +187,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Por qué está en el Reina Sofía y no en Gernika ni en Nueva York?",
+      "texto": "¿Por qué está en Madrid y no en Gernika ni en Nueva York?",
       "anade": [
         {
           "id": "monarquia",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "texto": "¿Qué más se veía en el pabellón de la República: Miró, Calder, González?",
+      "texto": "¿Qué más se veía en el pabellón: Miró, Calder, González?",
       "anade": [
         {
           "id": "calder",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "texto": "Para el examen de Historia del Arte: ¿qué se dice del toro, el caballo y la bombilla?",
+      "texto": "¿Qué significan el toro, el caballo y la bombilla?",
       "anade": [
         {
           "id": "caballo",
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "texto": "¿Cómo encaja con lo que estudias de la Guerra Civil: la campaña del Norte de 1937?",
+      "texto": "¿Qué pasaba en la guerra mientras Picasso pintaba?",
       "anade": [
         {
           "id": "durango",

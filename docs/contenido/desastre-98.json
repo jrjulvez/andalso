@@ -537,7 +537,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Cómo se vivió aquí? Los soldados que volvieron y un diputado valenciano",
+      "texto": "¿Le dio igual a la gente perder Cuba, como se suele decir?",
       "anade": [
         {
           "id": "repatriados",
@@ -618,7 +618,7 @@
       ]
     },
     {
-      "texto": "Para el examen: qué dejó el 98 en España",
+      "texto": "¿Por qué una derrota tan lejana dio para tantos libros sobre España?",
       "anade": [
         {
           "id": "costa",
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "texto": "Los últimos de Filipinas: ¿por qué siguieron un año más?",
+      "texto": "¿Por qué unos soldados siguieron un año en Filipinas después de perderla?",
       "anade": [
         {
           "id": "baler-sitio",
@@ -784,7 +784,7 @@
       ]
     },
     {
-      "texto": "¿Y el resto del Pacífico? Las islas que España vendió a Alemania",
+      "texto": "¿Qué fue de las islas del Pacífico que no entraron en el tratado?",
       "anade": [
         {
           "id": "alemania",

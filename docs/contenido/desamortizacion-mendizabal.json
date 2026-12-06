@@ -464,7 +464,7 @@
   ],
   "opciones": [
     {
-      "texto": "Si vas a un museo de tu ciudad, ¿cuántas obras vienen de conventos desamortizados?",
+      "texto": "¿Adónde fueron los cuadros de los conventos cerrados?",
       "anade": [
         {
           "id": "junta-1836",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "texto": "Para tu examen: ¿en qué se diferencia de la de Madoz de 1855?",
+      "texto": "¿Qué pasó cuando, en 1855, se vendieron las tierras de los pueblos?",
       "anade": [
         {
           "id": "madoz",
@@ -636,7 +636,7 @@
       ]
     },
     {
-      "texto": "¿Cómo se reconcilió el Estado con la Iglesia? El Concordato de 1851",
+      "texto": "¿Cómo acabó la pelea entre el Estado y la Iglesia?",
       "anade": [
         {
           "id": "espartero-1841",
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "texto": "¿De dónde venía la idea? De Jovellanos a las Cortes de Cádiz",
+      "texto": "¿De quién era la idea antes de Mendizábal?",
       "anade": [
         {
           "id": "ilustrados",

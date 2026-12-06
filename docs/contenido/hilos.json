@@ -1,0 +1,940 @@
+{
+ "constantinopla-1453": {
+  "titulo": "La caída de Constantinopla",
+  "anio": 1453,
+  "obvia": "cañones",
+  "ops": [
+   {
+    "tipo": "acercar",
+    "lado": "voces",
+    "rama": "Los catalanes en la muralla",
+    "cuelga": [
+     "cifras"
+    ],
+    "ancla": "catalanes aragoneses Corona de Aragón Pere Julià Alfonso V murallas defensores ayuda Europa",
+    "anio": 1453,
+    "v": [
+     [
+      "aragon",
+      "¿Qué pintaban unos catalanes en las murallas de Constantinopla?",
+      "Porque vives en {D}, que en 1453 era Corona de Aragón: los catalanes defendieron el tramo del Gran Palacio y fueron de los últimos en caer."
+     ],
+     [
+      "espana",
+      "¿Qué hizo la Corona de Aragón cuando el emperador pidió auxilio?",
+      "Porque vives en {D}: Constantino XI prometió la isla de Lemnos a Alfonso V a cambio de ayuda, y llegó poca."
+     ],
+     [
+      "",
+      "¿Quién defendía las murallas, si la ayuda de Europa no llegó?",
+      "Te falta quién estaba dentro: menos de 8.000 defensores, genoveses y catalanes entre ellos, frente a un ejército muchas veces mayor.",
+      "escapa"
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "viene",
+    "rama": "Lo que llegó en 1492",
+    "cuelga": [
+     "capital"
+    ],
+    "ancla": "1492 Colón América rutas Asia Portugal sefardíes Estambul expulsión",
+    "anio": 1492,
+    "v": [
+     [
+      "america",
+      "¿Tiene algo que ver la caída con que Colón acabara en América?",
+      "Porque vives en {D}: la lectura clásica dice que, cerrado el paso a Asia, Europa buscó otras rutas. Portugal, eso sí, ya navegaba desde 1415."
+     ],
+     [
+      "espana",
+      "¿Adónde fueron los judíos expulsados de Castilla y Aragón en 1492?",
+      "Porque vives en {D}: el sultán Bayezid II mandó barcos a recogerlos y los dejó asentarse en su imperio, en la ciudad que había caído en 1453."
+     ],
+     [
+      "",
+      "¿Empujó la caída a buscar otro camino hacia Asia?",
+      "Te falta lo que vino después: la lectura clásica une 1453 con las rutas atlánticas, aunque Portugal doblaba cabos africanos desde 1434."
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "explica",
+    "rama": "Dónde acaba la Edad Media",
+    "cuelga": [
+     "capital"
+    ],
+    "ancla": "Edad Media frontera 1453 1492 convención Renacimiento sabios griegos Italia",
+    "anio": 1453,
+    "v": [
+     [
+      "bach|eso",
+      "En tu libro, ¿la Edad Media acaba en 1453 o en 1492?",
+      "Porque estudias {E}: hay dos fronteras de manual para cerrar la Edad Media, y conviene saber por qué tu libro elige la suya."
+     ],
+     [
+      "historia",
+      "¿La Edad Media acaba en 1453 o en 1492?",
+      "Porque estudias {E}: son dos convenciones para la misma frontera, y elegir una es decidir qué pesa más, Bizancio o Colón."
+     ],
+     [
+      "",
+      "¿La Edad Media acaba en 1453 o en 1492?",
+      "Te falta por qué esta fecha es una frontera: hay dos de manual, y cada una cuenta una historia distinta."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "viene",
+    "rama": "Lepanto, 1571",
+    "cuelga": [
+     "capital"
+    ],
+    "ancla": "Lepanto 1571 Liga Santa Monarquía Hispánica otomanos Cervantes galera Marquesa",
+    "anio": 1571,
+    "v": [
+     [
+      "espana",
+      "¿Y cuando la Monarquía Hispánica se enfrentó a los otomanos en Lepanto?",
+      "Porque vives en {D}: el imperio que se quedó con Constantinopla es el que la Liga Santa derrotó en 1571, con Cervantes en la galera Marquesa."
+     ],
+     [
+      "",
+      "¿Qué fue de los vencedores cuando chocaron con la Liga Santa?",
+      "Te falta qué fue de ellos: en 1571 perdieron en Lepanto, y Cervantes salió de allí con la mano izquierda inutilizada."
+     ]
+    ]
+   }
+  ]
+ },
+ "roma-constantinopla": {
+  "titulo": "Roma y Constantinopla",
+  "obvia": "bárbaros",
+  "ops": [
+   {
+    "tipo": "acercar",
+    "lado": "posturas",
+    "rama": "De dónde era Teodosio",
+    "cuelga": [
+     "division"
+    ],
+    "ancla": "Teodosio emperador Coca Segovia Itálica Sevilla Hispania 395 partió imperio",
+    "anio": 395,
+    "v": [
+     [
+      "espana",
+      "¿El emperador que partió el imperio era de Segovia?",
+      "Porque vives en {D}: Teodosio I nació en Hispania, en Coca (Segovia) o en Itálica (Sevilla), y todavía se discute en cuál."
+     ],
+     [
+      "",
+      "¿Quién partió el imperio en dos, y de dónde había salido?",
+      "Te falta el hombre de 395: Teodosio I, el último que gobernó el imperio entero, nacido en Hispania.",
+      "escapa"
+     ]
+    ]
+   },
+   {
+    "tipo": "acercar",
+    "lado": "sostienen",
+    "rama": "Bizantinos en Hispania",
+    "cuelga": [
+     "riqueza"
+    ],
+    "ancla": "Hispania bizantinos Cartagena Málaga Spania Justiniano Suintila recuperar Occidente",
+    "anio": 552,
+    "v": [
+     [
+      "espana",
+      "¿Y en Hispania? ¿Llegó a haber bizantinos en Cartagena?",
+      "Porque vives en {D}: hacia 552 Justiniano se quedó con una franja del sur, con Málaga y Cartagena, y la tuvo unos setenta años."
+     ],
+     [
+      "",
+      "¿Llegó Constantinopla a recuperar algo de Occidente?",
+      "Te falta la vuelta: un siglo después de 476, Oriente aún tenía dinero para intentarlo, y llegó hasta el sur de Hispania.",
+      "despues"
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "depende",
+    "rama": "476, una convención",
+    "cuelga": [
+     "fin-476"
+    ],
+    "ancla": "476 Edad Media romana convención Senado Nepote continuidad transformación",
+    "anio": 476,
+    "v": [
+     [
+      "bach|eso",
+      "Si 476 abre la Edad Media, ¿por qué la gente seguía sintiéndose romana?",
+      "Porque estudias {E}: 476 es la fecha que se aprende, y es una convención: el Senado de Roma duró al menos otro siglo."
+     ],
+     [
+      "historia",
+      "Si 476 abre la Edad Media, ¿por qué la gente seguía sintiéndose romana?",
+      "Porque estudias {E}: es el debate entre caída y transformación, y 476 es donde mejor se ve."
+     ],
+     [
+      "",
+      "¿Por qué 476 abre la Edad Media si la gente seguía sintiéndose romana?",
+      "Te falta que 476 es una convención: el Senado de Roma duró al menos otro siglo."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "depende",
+    "rama": "El saqueo de 1204",
+    "cuelga": [
+     "parentesis"
+    ],
+    "ancla": "1204 cruzados saquearon Constantinopla Cuarta Cruzada reparto Venecia 1261",
+    "anio": 1204,
+    "v": [
+     [
+      "derecho",
+      "¿Cómo se reparte un imperio por contrato, como en 1204?",
+      "Porque estudias {E}: tras el saqueo, el imperio se repartió en un tratado firmado, y tres octavos fueron para Venecia."
+     ],
+     [
+      "",
+      "¿Qué pasó en 1204, cuando unos cruzados saquearon Constantinopla?",
+      "Te falta el paréntesis de los mil años: entre 1204 y 1261 la ciudad fue de los cruzados."
+     ]
+    ]
+   }
+  ]
+ },
+ "guernica-1937": {
+  "titulo": "El Guernica en París",
+  "anio": 1937,
+  "obvia": "Picasso",
+  "ops": [
+   {
+    "tipo": "acercar",
+    "lado": "viene",
+    "rama": "Hasta el Reina Sofía",
+    "cuelga": [
+     "condicion"
+    ],
+    "ancla": "Reina Sofía Madrid Gernika Nueva York MoMA 1981 Casón Prado condición Picasso democracia",
+    "anio": 1981,
+    "v": [
+     [
+      "derecho",
+      "¿De quién era el Guernica, y por qué tardó tanto en volver?",
+      "Porque estudias {E}: la República pagó a Picasso 150.000 francos en concepto de gastos, y ese recibo sirvió luego para reclamar el cuadro."
+     ],
+     [
+      "madrid",
+      "¿Por qué está en el Reina Sofía y no en Gernika ni en Nueva York?",
+      "Porque vives en {D}: llegó en septiembre de 1981, se vio primero en el Casón del Buen Retiro y pasó al Reina Sofía en 1992."
+     ],
+     [
+      "espana",
+      "¿Por qué está en el Reina Sofía y no en Gernika ni en Nueva York?",
+      "Porque vives en {D}: volvió en 1981, y antes hubo que discutir si una monarquía cumplía la condición de Picasso."
+     ],
+     [
+      "",
+      "¿Por qué está en Madrid y no en Gernika ni en Nueva York?",
+      "Te falta su viaje: Picasso puso una condición para que volviera a España, y se discutió si una monarquía la cumplía.",
+      "despues"
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "explica",
+    "rama": "Lo que había alrededor",
+    "cuelga": [
+     "pabellon"
+    ],
+    "ancla": "pabellón República Miró Calder González fuente mercurio Almadén segador Montserrat",
+    "anio": 1937,
+    "v": [
+     [
+      "arte",
+      "¿Qué más se veía en el pabellón de la República: Miró, Calder, González?",
+      "Porque estudias {E}: el cuadro no colgaba solo; compartía pórtico con la fuente de mercurio de Calder."
+     ],
+     [
+      "",
+      "¿Qué más se veía en el pabellón: Miró, Calder, González?",
+      "Te falta la sala: el cuadro compartía pórtico con una fuente de mercurio de Calder, y Miró pintó un mural en la planta de arriba."
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "voces",
+    "rama": "Qué dice cada figura",
+    "cuelga": [
+     "simbolos"
+    ],
+    "ancla": "toro caballo bombilla quinqué figuras lecturas símbolos Picasso",
+    "v": [
+     [
+      "arte",
+      "¿Qué se dice del toro, el caballo y la bombilla?",
+      "Porque estudias {E}: cada figura tiene varias lecturas documentadas, y del toro Picasso solo dijo «brutalidad y oscuridad»."
+     ],
+     [
+      "bach|eso",
+      "¿Qué se dice del toro, el caballo y la bombilla?",
+      "Porque estudias {E}: comentar una obra pasa por sus figuras, y aquí Picasso no fijó casi ningún significado."
+     ],
+     [
+      "",
+      "¿Qué significan el toro, el caballo y la bombilla?",
+      "Te falta mirar el cuadro de cerca: cada figura tiene varias lecturas, y Picasso apenas explicó ninguna."
+     ]
+    ]
+   },
+   {
+    "tipo": "acercar",
+    "lado": "explica",
+    "rama": "La campaña del Norte",
+    "cuelga": [
+     "bombardeo"
+    ],
+    "ancla": "Guerra Civil campaña Norte 1937 Durango Bilbao Vizcaya Cinturón de Hierro ofensiva",
+    "anio": 1937,
+    "v": [
+     [
+      "bach-es|historia",
+      "¿Cómo encaja con la Guerra Civil que estudias: la campaña del Norte?",
+      "Porque estudias {E}: Gernika no fue el primer bombardeo de la ofensiva sobre Vizcaya; un mes antes fue Durango."
+     ],
+     [
+      "",
+      "¿Qué pasaba en la guerra mientras Picasso pintaba?",
+      "Te falta la guerra alrededor: Gernika no fue el primer bombardeo de la ofensiva sobre Vizcaya, y Bilbao cayó en junio.",
+      "despues"
+     ]
+    ]
+   }
+  ]
+ },
+ "biblioteca-alejandria": {
+  "titulo": "La Biblioteca de Alejandría",
+  "obvia": "incendio",
+  "ops": [
+   {
+    "tipo": "escapa",
+    "lado": "abierto",
+    "rama": "Lo que cuenta «Ágora»",
+    "cuelga": [
+     "serapeo"
+    ],
+    "ancla": "Ágora película Amenábar Hipatia Cosmos Sagan Serapeo cristianos biblioteca quema",
+    "anio": 415,
+    "v": [
+     [
+      "",
+      "¿Es verdad lo que cuenta «Ágora», la película?",
+      "Te falta separar el cine de la historia: la biblioteca que se quema en «Ágora» ya no existía en tiempos de Hipatia."
+     ]
+    ]
+   },
+   {
+    "tipo": "acercar",
+    "lado": "sostienen",
+    "rama": "La biblioteca de Córdoba",
+    "cuelga": [
+     "rollos"
+    ],
+    "ancla": "Córdoba Alhakén califa biblioteca volúmenes catálogo Almanzor purga",
+    "anio": 976,
+    "v": [
+     [
+      "espana",
+      "¿Hubo algo parecido en Córdoba, con Alhakén II?",
+      "Porque vives en {D}: en el siglo X el califa reunió en Córdoba una biblioteca que, según las crónicas, pasaba de 400.000 volúmenes."
+     ],
+     [
+      "derecho",
+      "¿Quién decide que se purgue una biblioteca? En Córdoba pasó",
+      "Porque estudias {E}: tras morir el califa en 976, Almanzor mandó destruir los libros de «ciencias antiguas» de la biblioteca de Córdoba.",
+      "acercar"
+     ],
+     [
+      "",
+      "¿Hubo otra gran biblioteca que se perdiera por decisiones de poder?",
+      "Te falta un caso con el que compararla: la de Córdoba, en el siglo X, que Almanzor purgó tras morir el califa.",
+      "cruzar"
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "abierto",
+    "rama": "Lo que se salvó, por Toledo",
+    "cuelga": [
+     "sin-final"
+    ],
+    "ancla": "Toledo traducciones árabe latín Almagesto Ptolomeo Gerardo Cremona Alfonso X castellano salvó Europa",
+    "anio": 1150,
+    "v": [
+     [
+      "espana",
+      "¿Cómo llegó a Europa lo que sí se salvó? Pasa por Toledo",
+      "Porque vives en {D}: en el Toledo del siglo XII se tradujo del árabe el Almagesto de Ptolomeo, astrónomo de Alejandría.",
+      "acercar"
+     ],
+     [
+      "",
+      "¿Cómo llegó a Europa lo que sí se salvó?",
+      "Te falta lo que sobrevivió: en Toledo, en el siglo XII, se tradujo del árabe el Almagesto de Ptolomeo, astrónomo de Alejandría."
+     ]
+    ]
+   },
+   {
+    "tipo": "acercar",
+    "lado": "sostienen",
+    "rama": "Eratóstenes mide la Tierra",
+    "cuelga": [
+     "fundacion"
+    ],
+    "ancla": "Eratóstenes bibliotecario Tierra medir sombra ángulo Siena estadio circunferencia",
+    "v": [
+     [
+      "ciencias|ingenieria",
+      "¿Cómo midió Eratóstenes la Tierra desde la biblioteca?",
+      "Porque estudias {E}: con una sombra, un ángulo de unos siete grados y una distancia; cuánto acertó depende de cuánto medía su estadio."
+     ],
+     [
+      "bach|eso",
+      "¿Qué de lo que ves en clase salió de esa biblioteca?",
+      "Porque estudias {E}: Eratóstenes, que llegó a bibliotecario jefe, midió la Tierra con una sombra y un ángulo de siete grados."
+     ],
+     [
+      "",
+      "¿Cómo midió alguien de esa biblioteca el tamaño de la Tierra?",
+      "Te falta quién trabajaba allí: Eratóstenes, que llegó a bibliotecario jefe, la midió con una sombra y un ángulo.",
+      "escapa"
+     ]
+    ]
+   }
+  ]
+ },
+ "libre-albedrio": {
+  "titulo": "El libre albedrío",
+  "obvia": "determinismo",
+  "ops": [
+   {
+    "tipo": "postura",
+    "lado": "posturas",
+    "rama": "Hume frente a Kant",
+    "cuelga": [
+     "compatibilismo"
+    ],
+    "ancla": "Hume Kant libertad voluntad hacer querer compatibilista fenómenos",
+    "anio": 1748,
+    "v": [
+     [
+      "tema:kant|hume",
+      "¿Cómo lo resolvieron Hume y Kant?",
+      "Se cruza con tu tema «{TEMA}»: Kant pone la libertad en la voluntad, y Hume, en poder hacer lo que quieres.",
+      "cruzar"
+     ],
+     [
+      "filosofia",
+      "¿Cómo lo resolvieron Hume y Kant?",
+      "Porque estudias {E}: es el cruce de manual, libertad de hacer contra libertad de querer."
+     ],
+     [
+      "bach-es",
+      "¿Cómo lo resolvieron Hume y Kant?",
+      "Porque estudias {E}: Hume pone la libertad en poder hacer lo que quieres, y Kant en la voluntad, antes de cualquier acción."
+     ],
+     [
+      "",
+      "¿Cómo lo resolvieron Hume y Kant?",
+      "Te falta la diferencia de fondo: Hume habla de la libertad de hacer lo que quieres, y Kant, de la libertad de querer."
+     ]
+    ]
+   },
+   {
+    "tipo": "acercar",
+    "lado": "posturas",
+    "rama": "Molina contra Báñez",
+    "cuelga": [
+     "libertarismo"
+    ],
+    "ancla": "Molina Báñez Concordia Valladolid jesuitas dominicos gracia Siglo de Oro papa 1607",
+    "anio": 1594,
+    "v": [
+     [
+      "espana",
+      "¿Se peleó por esto en la España del Siglo de Oro? Molina contra Báñez",
+      "Porque vives en {D}: en 1594 la disputa estalló en público en Valladolid, y el papa acabó mandando callar a las dos partes."
+     ],
+     [
+      "",
+      "¿Se peleó alguien por esto hace cuatro siglos?",
+      "Te falta que no es nuevo: jesuitas y dominicos discutieron libertad y gracia durante años, hasta que el papa los mandó callar en 1607.",
+      "escapa"
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "posturas",
+    "rama": "Yo y mi circunstancia",
+    "cuelga": [
+     "compatibilismo"
+    ],
+    "ancla": "Ortega circunstancia Meditaciones Quijote Sartre condenados libres",
+    "anio": 1914,
+    "v": [
+     [
+      "filosofia",
+      "Ortega dijo «yo soy yo y mi circunstancia»: ¿eso es ser libre o no?",
+      "Porque estudias {E}: Ortega pone la circunstancia en el centro y Sartre una libertad de la que no se escapa; enfrentarlos es el ejercicio."
+     ],
+     [
+      "",
+      "Si lo que te rodea te condiciona, ¿sigues siendo libre?",
+      "Te falta la versión de Ortega, «yo soy yo y mi circunstancia», frente a Sartre, para quien estamos condenados a ser libres."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "depende",
+    "rama": "Castigar sin libertad",
+    "cuelga": [
+     "incompatibilismo-duro"
+    ],
+    "ancla": "castigar castigo delito cuarentena Pereboom Eagleman merecimiento responsabilidad",
+    "v": [
+     [
+      "derecho",
+      "Si no fuéramos libres, ¿tendría sentido castigar?",
+      "Porque estudias {E}: la culpa sostiene la responsabilidad penal, y hay filósofos que proponen apartar sin castigar, como en una cuarentena.",
+      "acercar"
+     ],
+     [
+      "",
+      "Si no fuéramos libres, ¿tendría sentido castigar?",
+      "Te falta la consecuencia práctica: hay quien propone tratar el delito como una cuarentena, apartar sin castigar."
+     ]
+    ]
+   }
+  ]
+ },
+ "ia-entender": {
+  "titulo": "¿Entiende una IA?",
+  "obvia": "Turing",
+  "ops": [
+   {
+    "tipo": "postura",
+    "lado": "posturas",
+    "rama": "Descartes y las máquinas",
+    "cuelga": [
+     "searle"
+    ],
+    "ancla": "Descartes Discurso del método máquina palabras autómatas 1637 pensar",
+    "anio": 1637,
+    "v": [
+     [
+      "filosofia|bach",
+      "¿Qué diría Descartes, que ya pensó en máquinas que hablan?",
+      "Porque estudias {E}: en 1637 Descartes escribió que una máquina podría pronunciar palabras, pero nunca contestar con sentido a todo."
+     ],
+     [
+      "",
+      "¿Qué diría Descartes, que ya pensó en máquinas que hablan?",
+      "Te falta el abuelo de la pregunta: en 1637 Descartes escribió que una máquina podría pronunciar palabras, pero nunca contestar con sentido a todo."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "posturas",
+    "rama": "La prueba de Turing",
+    "cuelga": [
+     "sin-prueba"
+    ],
+    "ancla": "Turing 1950 juego imitación prueba Mind pensar máquinas conducta",
+    "anio": 1950,
+    "v": [
+     [
+      "ingenieria|ciencias",
+      "¿Qué propuso Turing en 1950 y por qué no lo zanja?",
+      "Porque estudias {E}: Turing cambió «¿pueden pensar las máquinas?» por un juego de imitación, que mide conducta y no comprensión.",
+      "acercar"
+     ],
+     [
+      "",
+      "¿Qué propuso Turing en 1950 y por qué no lo zanja?",
+      "Te falta la prueba más famosa: mide si una máquina se comporta como alguien que piensa, no si entiende."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "sostienen",
+    "rama": "Cuando se inventa una cita",
+    "cuelga": [
+     "loros"
+    ],
+    "ancla": "alucinación confabulación cita inventada falsa IA hecho ficción",
+    "v": [
+     [
+      "derecho",
+      "Cuando una IA se inventa una cita, ¿es que no entiende?",
+      "Porque estudias {E}: una cita inventada en un escrito es justo el error que no te puedes permitir, y llamarlo alucinar ya da por hecho algo.",
+      "acercar"
+     ],
+     [
+      "estudia",
+      "Cuando una IA se inventa una cita, ¿es que no entiende?",
+      "Porque estudias {E}: si la usas para tus trabajos te la encontrarás, y llamarlo alucinar o confabular ya da por hecha una respuesta.",
+      "acercar"
+     ],
+     [
+      "",
+      "Cuando una IA se inventa una cita, ¿es que no entiende?",
+      "Te falta nombrar el error: llamarlo «alucinar» o «confabular» ya da por hecha una respuesta a la pregunta."
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "depende",
+    "rama": "Entender y ser consciente",
+    "cuelga": [
+     "depende-entender"
+    ],
+    "ancla": "consciente consciencia Chalmers Harnad anclaje entender representaciones",
+    "anio": 2023,
+    "v": [
+     [
+      "filosofia",
+      "¿Entender es lo mismo que ser consciente?",
+      "Porque estudias {E}: Chalmers separa las dos cosas, y Harnad pide anclar el significado en los sentidos."
+     ],
+     [
+      "",
+      "¿Entender es lo mismo que ser consciente?",
+      "Te falta separar dos preguntas: Chalmers ve improbable que los modelos actuales sean conscientes, y eso no zanja si entienden."
+     ]
+    ]
+   }
+  ]
+ },
+ "desamortizacion-mendizabal": {
+  "titulo": "La desamortización de Mendizábal",
+  "anio": 1836,
+  "obvia": "Iglesia",
+  "ops": [
+   {
+    "tipo": "despues",
+    "lado": "viene",
+    "rama": "Del convento al Prado",
+    "cuelga": [
+     "patrimonio"
+    ],
+    "ancla": "museo Prado Trinidad cuadros conventos arte Academia San Fernando junta obras incautadas",
+    "anio": 1837,
+    "v": [
+     [
+      "madrid",
+      "¿Cuánto del Prado salió de los conventos cerrados?",
+      "Porque vives en {D}: lo incautado formó el Museo de la Trinidad, y en 1872 sus más de mil seiscientas piezas pasaron al Prado."
+     ],
+     [
+      "arte",
+      "¿Qué pasó con el arte de los conventos cerrados?",
+      "Porque estudias {E}: una junta de 1836, con la Academia de San Fernando, debía proteger esas obras, y muchas acabaron en el Prado vía la Trinidad."
+     ],
+     [
+      "",
+      "¿Adónde fueron los cuadros de los conventos cerrados?",
+      "Te falta el arte: con ellos se abrió en Madrid el Museo de la Trinidad, cuyas más de mil seiscientas piezas pasaron al Prado en 1872."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "viene",
+    "rama": "La de Madoz, 1855",
+    "cuelga": [
+     "decretos-1836"
+    ],
+    "ancla": "Madoz 1855 bienio progresista comunales pueblos ayuntamientos reales fincas desamortización",
+    "anio": 1855,
+    "v": [
+     [
+      "bach|eso",
+      "Para el examen, ¿en qué se diferencia la de Madoz, de 1855?",
+      "Porque estudias {E}: la de Madoz vendió sobre todo bienes de los pueblos, con más control, y recaudó casi el doble."
+     ],
+     [
+      "economia",
+      "¿Cuánto ingresó el Estado con la desamortización de Madoz?",
+      "Porque estudias {E}: entre 1855 y 1895 entraron 7.856 millones de reales, casi el doble que con Mendizábal."
+     ],
+     [
+      "",
+      "¿Qué pasó cuando, en 1855, se vendieron las tierras de los pueblos?",
+      "Te falta la segunda gran venta: la de Madoz se llevó los comunales, que daban leña y pastos a muchos campesinos."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "viene",
+    "rama": "El Concordato de 1851",
+    "cuelga": [
+     "excomunion"
+    ],
+    "ancla": "Concordato 1851 Iglesia Estado Pío IX Bravo Murillo bienes 1845 Espartero paces",
+    "anio": 1851,
+    "v": [
+     [
+      "derecho",
+      "¿Qué firmaron Bravo Murillo y Pío IX en 1851?",
+      "Porque estudias {E}: el Concordato hizo de la católica la única religión de la nación y reconoció a la Iglesia el derecho a poseer bienes."
+     ],
+     [
+      "",
+      "¿Cómo acabó la pelea entre el Estado y la Iglesia?",
+      "Te falta el desenlace: tras devolver en 1845 lo que no se había vendido, el Concordato de 1851 reconoció a la Iglesia el derecho a poseer bienes."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "explica",
+    "rama": "Jovellanos y los ilustrados",
+    "cuelga": [
+     "precedentes"
+    ],
+    "ancla": "Jovellanos ilustrados 1795 Informe ley agraria municipios Floridablanca Godoy 1798 idea",
+    "anio": 1795,
+    "v": [
+     [
+      "bach|eso",
+      "¿De quién era la idea antes de Mendizábal?",
+      "Porque estudias {E}: une la Ilustración con el liberalismo; Jovellanos ya pedía en 1795 vender las tierras de los municipios."
+     ],
+     [
+      "",
+      "¿De quién era la idea antes de Mendizábal?",
+      "Te falta de dónde venía: Jovellanos ya pedía en 1795 vender las tierras de los municipios, aunque los ilustrados no se atrevieron con las de la Iglesia."
+     ]
+    ]
+   }
+  ]
+ },
+ "desastre-98": {
+  "titulo": "El desastre del 98",
+  "anio": 1898,
+  "obvia": "Maine",
+  "ops": [
+   {
+    "tipo": "acercar",
+    "lado": "depende",
+    "rama": "Cómo se vivió aquí",
+    "cuelga": [
+     "apoyo-guerra"
+    ],
+    "ancla": "soldados repatriados enfermedades Silvela indiferencia sentimiento popular Blasco Ibáñez Cortes Cuba guerra",
+    "anio": 1898,
+    "v": [
+     [
+      "espana",
+      "¿Cómo volvieron los soldados que se mandaron a Cuba?",
+      "Porque vives en {D}: se enviaron unos 220.000 hombres, y la gran mayoría de los cerca de 56.000 muertos de la guerra cayó por enfermedad."
+     ],
+     [
+      "",
+      "¿Le dio igual a la gente perder Cuba, como se suele decir?",
+      "Te falta cómo se vivió en la calle: Silvela escribió que la guerra no movió «ni una sola fibra del sentimiento popular», y Pérez Vejo lo considera un mito.",
+      "escapa"
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "depende",
+    "rama": "Lo que dejó el 98",
+    "cuelga": [
+     "paris"
+    ],
+    "ancla": "regeneracionismo Costa Silvela pulso Generación Azorín catalanismo Lliga nacionalismo decadencia libros derrota",
+    "anio": 1901,
+    "v": [
+     [
+      "bach|eso",
+      "Para el examen, ¿qué dejó el 98 además de cuatro territorios menos?",
+      "Porque estudias {E}: el regeneracionismo, la Generación del 98 y el empuje del catalanismo y del nacionalismo vasco crecen tras esta derrota."
+     ],
+     [
+      "",
+      "¿Por qué una derrota tan lejana dio para tantos libros sobre España?",
+      "Te falta lo que vino después: Silvela habló de una España sin pulso, Costa pidió escuela y despensa, y Azorín bautizó en 1913 a toda una generación."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "abierto",
+    "rama": "Los últimos de Filipinas",
+    "cuelga": [
+     "paris"
+    ],
+    "ancla": "Baler iglesia sitio soldados Filipinas Martín Cerezo periódicos días destacamento",
+    "anio": 1899,
+    "v": [
+     [
+      "historia",
+      "¿Cómo se sabe lo que pasó dentro de la iglesia de Baler?",
+      "Porque estudias {E}: la fuente más conocida es el libro de su teniente, Martín Cerezo, de 1904; un protagonista contando su propio sitio."
+     ],
+     [
+      "",
+      "¿Por qué unos soldados siguieron un año en Filipinas después de perderla?",
+      "Te falta el epílogo más raro: unos 50 soldados aguantaron 337 días en Baler sin creerse que España ya había cedido Filipinas."
+     ]
+    ]
+   },
+   {
+    "tipo": "despues",
+    "lado": "sostienen",
+    "rama": "Las islas vendidas",
+    "cuelga": [
+     "paris"
+    ],
+    "ancla": "Carolinas Marianas Palaos Alemania pesetas islas Pacífico 1899 León XIII Guam",
+    "anio": 1899,
+    "v": [
+     [
+      "derecho",
+      "¿Cómo pasaron las Carolinas de un laudo papal a una venta?",
+      "Porque estudias {E}: en 1885 un laudo de León XIII reconoció esas islas como españolas, y en 1899 un tratado las vendió a Alemania."
+     ],
+     [
+      "",
+      "¿Qué fue de las islas del Pacífico que no entraron en el tratado?",
+      "Te falta la letra pequeña: en 1899 España vendió a Alemania las Carolinas, las Marianas sin Guam y Palaos por 25 millones de pesetas."
+     ]
+    ]
+   }
+  ]
+ },
+ "constitucion-1978": {
+  "titulo": "La Constitución de 1978",
+  "anio": 1978,
+  "obvia": "consenso",
+  "ops": [
+   {
+    "tipo": "acercar",
+    "lado": "viene",
+    "rama": "El 23-F en Valencia",
+    "cuelga": [
+     "golpe-23f"
+    ],
+    "ancla": "Valencia Milans del Bosch tanques carros estado de excepción 23-F golpe condenas penas noche Congreso",
+    "anio": 1981,
+    "v": [
+     [
+      "espana",
+      "¿Qué pasó en Valencia la noche del 23-F?",
+      "Porque vives en {D}: mientras Tejero tomaba el Congreso, Milans del Bosch sacó a las calles de Valencia dos mil hombres y cincuenta carros de combate."
+     ],
+     [
+      "derecho",
+      "¿Qué penas hubo por el 23-F, y cuánto se cumplieron?",
+      "Porque estudias {E}: el Supremo condenó a 30 años a Milans, Tejero y Armada, y salvo Tejero todos los condenados salieron antes de 1990."
+     ],
+     [
+      "",
+      "¿Qué pasó fuera del Congreso la noche del 23-F?",
+      "Te falta el otro escenario: en Valencia, Milans del Bosch declaró el estado de excepción y sacó dos mil hombres y cincuenta carros de combate."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "explica",
+    "rama": "Los artículos 1 y 2",
+    "cuelga": [
+     "en-vigor"
+    ],
+    "ancla": "artículo Estado social democrático derecho valores soberanía Monarquía parlamentaria autonomía nacionalidades regiones Constitución",
+    "anio": 1978,
+    "v": [
+     [
+      "bach|eso",
+      "Para el examen, ¿qué dicen los artículos 1 y 2?",
+      "Porque estudias {E}: son los que definen el Estado, sus cuatro valores superiores y la autonomía de nacionalidades y regiones."
+     ],
+     [
+      "derecho",
+      "¿Qué dicen exactamente los artículos 1 y 2 de la Constitución?",
+      "Porque estudias {E}: cítalos del BOE y no de un resumen; aquí van tal como los recoge la Wikipedia."
+     ],
+     [
+      "",
+      "¿Qué dice la Constitución en sus dos primeros artículos?",
+      "Te falta el texto: el artículo 1 define el Estado y sus cuatro valores superiores, y el 2 reconoce la autonomía de nacionalidades y regiones."
+     ]
+    ]
+   },
+   {
+    "tipo": "postura",
+    "lado": "voces",
+    "rama": "Monarquía o república",
+    "cuelga": [
+     "consenso"
+    ],
+    "ancla": "monarquía república referéndum forma de gobierno enmienda PSOE Molinero Ysàs renuncia votó separado",
+    "anio": 1978,
+    "v": [
+     [
+      "historia|politicas",
+      "¿Por qué no se votó por separado monarquía o república?",
+      "Porque estudias {E}: el PSOE mantuvo su enmienda republicana y se abstuvo al votarla; David Ruiz lo llama «una rebuscada fórmula»."
+     ],
+     [
+      "",
+      "¿Por qué no se votó por separado monarquía o república?",
+      "Te falta una pregunta que aún se discute: para unos fue la gran renuncia de la oposición; para Molinero e Ysàs, en aquellas Cortes no había mayoría republicana."
+     ]
+    ]
+   },
+   {
+    "tipo": "escapa",
+    "lado": "provoca",
+    "rama": "La economía de la Moncloa",
+    "cuelga": [
+     "moncloa"
+    ],
+    "ancla": "Moncloa inflación salarios peseta pacto acuerdo económico político Fraga Suárez González Carrillo",
+    "anio": 1977,
+    "v": [
+     [
+      "economia",
+      "¿Cómo se frena con un pacto una inflación del 26 %?",
+      "Porque estudias {E}: se topó la subida de los salarios en el 22 %, la inflación prevista para 1978, y se devaluó la peseta."
+     ],
+     [
+      "",
+      "¿Qué firmaron en la Moncloa Suárez, González, Carrillo y Fraga?",
+      "Te falta la economía: con la inflación por encima del 26 %, Gobierno y partidos firmaron un acuerdo económico y otro político; Fraga, solo el económico."
+     ]
+    ]
+   }
+  ]
+ }
+}

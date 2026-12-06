@@ -143,7 +143,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Qué diría Descartes, que estudias en Filosofía?",
+      "texto": "¿Qué diría Descartes, que ya pensó en máquinas que hablan?",
       "anade": [
         {
           "id": "descartes",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "texto": "Cuando una IA se inventa una cita en tus deberes, ¿es que no entiende?",
+      "texto": "Cuando una IA se inventa una cita, ¿es que no entiende?",
       "anade": [
         {
           "id": "alucinacion",

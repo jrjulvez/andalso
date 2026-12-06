@@ -201,7 +201,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Había catalanes y aragoneses en las murallas? ¿Qué hizo la Corona de Aragón?",
+      "texto": "¿Quién defendía las murallas, si la ayuda de Europa no llegó?",
       "anade": [
         {
           "id": "pere-julia",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "texto": "¿Qué tiene que ver con 1492?",
+      "texto": "¿Empujó la caída a buscar otro camino hacia Asia?",
       "anade": [
         {
           "id": "rutas",
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "texto": "En tu libro, ¿la Edad Media acaba en 1453 o en 1492?",
+      "texto": "¿La Edad Media acaba en 1453 o en 1492?",
       "anade": [
         {
           "id": "fin-1453",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "texto": "¿Y cuando la Monarquía Hispánica se enfrentó a los otomanos en Lepanto?",
+      "texto": "¿Qué fue de los vencedores cuando chocaron con la Liga Santa?",
       "anade": [
         {
           "id": "lepanto",

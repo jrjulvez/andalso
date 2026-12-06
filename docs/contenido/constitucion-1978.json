@@ -492,7 +492,7 @@
   ],
   "opciones": [
     {
-      "texto": "¿Qué pasó en Valencia el 23-F?",
+      "texto": "¿Qué pasó fuera del Congreso la noche del 23-F?",
       "anade": [
         {
           "id": "valencia-tanques",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "texto": "Para el examen: qué dice la Constitución",
+      "texto": "¿Qué dice la Constitución en sus dos primeros artículos?",
       "anade": [
         {
           "id": "articulo-1",
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "texto": "¿Por qué no se votó monarquía o república?",
+      "texto": "¿Por qué no se votó por separado monarquía o república?",
       "anade": [
         {
           "id": "enmienda-psoe",
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "texto": "La economía de la Transición: qué se pactó en la Moncloa",
+      "texto": "¿Qué firmaron en la Moncloa Suárez, González, Carrillo y Fraga?",
       "anade": [
         {
           "id": "crisis-economica",
