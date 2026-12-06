@@ -463,14 +463,20 @@ Devuelve SOLO esto dentro de <json></json>:
     t.split(/[.!?:;¿¡]\s+/).forEach(fr => fr.split(/[\s,()«»"“”/]+/).forEach((w, k) => {
       const p = w.replace(/[^\wÁÉÍÓÚÑÜáéíóúñü-]/g, ''), q = sinAcentos(p);
       if (k > 0 && /^[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{3,}$/.test(p) && !VACIAS.has(q)) { if (!deTema.has(q)) nombres.add(q); }
-      else if (/^[a-z-]{6,}$/.test(q) && !VACIAS.has(q) && !GENERALES.has(q.slice(0, 6)) && !deTema.has(q.slice(0, 6))) claves.add(q.slice(0, 6)); // por su raíz (eruditos ≈ erudito)
+      else if (/^[a-z-]{6,}$/.test(q) && !VACIAS.has(q) && !GENERALES.has(q.slice(0, 6))) claves.add(q.slice(0, 6)); // por su raíz (eruditos ≈ erudito)
     }));
     const n = [...nombres].filter(x => !deTema.has(x.slice(0, 6)));
-    return { nums, pct, anyos, nombres: n, claves: [...claves].filter(c => !n.some(x => x.startsWith(c)) && !(fuera && fuera.nombres.some(x => x.startsWith(c)))).slice(0, 14) };
+    return { nums, pct, anyos, nombres: n, claves: [...claves].filter(c => !n.some(x => x.startsWith(c)) && !(fuera && fuera.nombres.some(x => x.startsWith(c)))).slice(0, 16) };
   }
-  // ¿el título del artículo tiene que ver con la idea o con el tema? (sin esto, «Amerika (miniserie)» sostenía una idea sobre EE. UU.)
+  // ¿el artículo es el del tema, o su título nombra algo de la idea? (sin esto, «Amerika (miniserie)» o «Relaciones internacionales
+  // de la República Popular China» sostenían ideas sobre Taiwán solo por compartir el país)
   const palabrasDe = t => sinAcentos(t).split(/[^a-z0-9ñ]+/).filter(w => (w.length >= 4 || /^\d{3,}$/.test(w)) && !VACIAS.has(w));
-  const aTema = (titulo, texto) => { const t = ' ' + palabrasDe(texto).join(' ') + ' '; return palabrasDe(titulo).some(w => t.includes(' ' + w.slice(0, Math.max(4, w.length - 2)))); };
+  function aTema(titulo, idea, tema) {
+    const delTema = new Set(palabrasDe(tema || '')), propias = palabrasDe(titulo).filter(w => !delTema.has(w));
+    if (!propias.length) return true; // el artículo del tema
+    const t = ' ' + palabrasDe(idea).join(' ') + ' ';
+    return propias.some(w => t.includes(' ' + w.slice(0, Math.max(4, w.length - 2))));
+  }
   const plana = t => sinAcentos(String(t || '')).replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/\s+/g, ' ');
   function posiciones(pag, re) { const out = []; let m; re.lastIndex = 0; while ((m = re.exec(pag)) && out.length < 60) { out.push(m.index + (m[1] || '').length); if (re.lastIndex === m.index) re.lastIndex++; } return out; }
   const posNum = (pag, x, pct) => posiciones(pag, new RegExp('(^|[^\\d.,])(?:' + variantes(x).map(escRe).join('|') + ')' + (pct ? '\\s?(?:%|por ciento)' : '(?![\\d]|[.,]\\d)'), 'g'));
@@ -489,7 +495,7 @@ Devuelve SOLO esto dentro de <json></json>:
     // sin cifras: en un mismo párrafo, la mitad de sus nombres y años (al menos uno) y dos de sus palabras con contenido
     // (las palabras dan lo concreto: un artículo que solo comparte «China» y «Taiwán» no sostiene una idea sobre un bloqueo naval)
     if (!fuertes.length || claves.length < 2 || otras.length < 3) return false;
-    const pideF = Math.max(1, Math.ceil(0.5 * fuertes.length)), pideC = Math.min(claves.length, Math.max(2, Math.ceil(0.3 * claves.length)));
+    const pideF = Math.max(1, Math.ceil(0.5 * fuertes.length)), pideC = Math.min(claves.length, Math.max(2, Math.ceil(0.25 * claves.length)));
     const ev = []; otras.forEach(([k, l]) => l.forEach(p => ev.push([p, k]))); ev.sort((x, y) => x[0] - y[0]);
     const cuenta = new Map(); let ini = 0;
     for (let fin = 0; fin < ev.length; fin++) {
@@ -518,7 +524,7 @@ Devuelve SOLO esto dentro de <json></json>:
       const texto = i.n + '. ' + (i.d || i.sabe || ''), a = anclasDe(texto, i === es.centro ? '' : temaTxt);
       if (!a.nums.length && (!(a.nombres.length + a.anyos.length) || a.claves.length < 2)) continue; // sin nada propio que se pueda comprobar
       let hallada = null;
-      for (const q of [tema, i.n]) { for (const r of await busca(q)) { if (aTema(r.titulo, texto + ' ' + temaTxt) && sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
+      for (const q of [tema, i.n]) { for (const r of await busca(q)) { if (aTema(r.titulo, texto, temaTxt) && sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
       if (!hallada) continue;
       const u = urlOK(hallada.url), antes = i.fuente;
       ponFuentes(i, fuentesDe({ fuentes: [u].concat(i.fuentes || (i.fuente ? [i.fuente] : [])) }, es.tipo));

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T01:10:48.304Z",
+ "fecha": "2026-12-06T01:17:18.334Z",
  "datos": [
   "docs/banco/articular-2026-12-06-haiku.json",
   "docs/banco/articular-2026-12-06-haiku-v2.json",
@@ -47,64 +47,64 @@
  },
  "wikipedia": {
   "piezas": 176,
-  "con_fuente": 167,
-  "enciclopedia": 51,
+  "con_fuente": 166,
+  "enciclopedia": 33,
   "oficial": 11,
   "prensa": 24,
-  "otros": 81,
-  "debiles": 81,
+  "otros": 98,
+  "debiles": 98,
   "cifras": 46,
   "cifras_buena": 16,
   "cifras_blog": 30,
   "comprobado": 106,
   "sin_confirmar": 38,
   "cifras_en_fuente": 1,
-  "urls_unicas": 127,
-  "urls_enciclopedia": 25,
+  "urls_unicas": 122,
+  "urls_enciclopedia": 20,
   "urls_oficial": 8,
   "urls_prensa": 15,
   "urls_otros": 79
  },
  "escenario": {
   "antes": {
-   "piezas": 85,
-   "con_fuente": 70,
-   "enciclopedia": 19,
-   "oficial": 7,
+   "piezas": 92,
+   "con_fuente": 76,
+   "enciclopedia": 24,
+   "oficial": 8,
    "prensa": 14,
    "otros": 30,
    "debiles": 30,
    "cifras": 19,
    "cifras_buena": 10,
    "cifras_blog": 9,
-   "comprobado": 49,
-   "sin_confirmar": 17,
+   "comprobado": 55,
+   "sin_confirmar": 19,
    "cifras_en_fuente": 0,
-   "urls_unicas": 48,
-   "urls_enciclopedia": 12,
-   "urls_oficial": 5,
+   "urls_unicas": 53,
+   "urls_enciclopedia": 13,
+   "urls_oficial": 6,
    "urls_prensa": 7,
-   "urls_otros": 24
+   "urls_otros": 27
   },
   "wikipedia": {
-   "piezas": 85,
-   "con_fuente": 72,
-   "enciclopedia": 21,
-   "oficial": 7,
+   "piezas": 92,
+   "con_fuente": 77,
+   "enciclopedia": 25,
+   "oficial": 8,
    "prensa": 14,
    "otros": 30,
    "debiles": 30,
    "cifras": 19,
    "cifras_buena": 10,
    "cifras_blog": 9,
-   "comprobado": 49,
-   "sin_confirmar": 17,
+   "comprobado": 55,
+   "sin_confirmar": 19,
    "cifras_en_fuente": 0,
-   "urls_unicas": 50,
+   "urls_unicas": 54,
    "urls_enciclopedia": 14,
-   "urls_oficial": 5,
+   "urls_oficial": 6,
    "urls_prensa": 7,
-   "urls_otros": 24
+   "urls_otros": 27
   }
  },
  "cifras_leidas": {
@@ -236,11 +236,11 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 5,
+    "enciclopedia": 4,
     "oficial": 0,
     "prensa": 1,
-    "otros": 6,
-    "debiles": 6,
+    "otros": 7,
+    "debiles": 7,
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
@@ -254,9 +254,9 @@
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 7,
+    "consultas": 9,
     "fallos": 0,
-    "reforzadas": 2,
+    "reforzadas": 1,
     "cifras": 0,
     "devueltas": 0
    },
@@ -267,15 +267,7 @@
      "d": "Último emperador romano. Se arrojó espada en mano contra las tropas enemigas para evitar captura. Su cabeza fue cercenada y colgada de una columna desde la que ",
      "por": "anclas",
      "antes": "https://www.despertaferro-ediciones.com/revistas/numero/desperta-ferro-antigua-y-medieval-caida-de-constantinopla-1453-bizancio-otomano",
-     "ahora": "https://es.wikipedia.org/wiki/Grecia_otomana"
-    },
-    {
-     "id": "renacimiento",
-     "n": "Fuga de eruditos griegos hacia Italia",
-     "d": "Miles de eruditos bizantinos huyeron a Italia con sus manuscritos y conocimiento. Esto aceleró el Renacimiento italiano al llevar el conocimiento clásico greco-",
-     "por": "anclas",
-     "antes": "https://civilizaciones-antiguas.com/bizantinos/caida-constantinopla-1453-fin-imperio-romano",
-     "ahora": "https://es.wikipedia.org/wiki/Grecia_otomana"
+     "ahora": "https://es.wikipedia.org/wiki/Constantino_XI_Pale%C3%B3logo"
     }
    ]
   },
@@ -397,11 +389,11 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 7,
-    "enciclopedia": 4,
+    "enciclopedia": 2,
     "oficial": 0,
     "prensa": 2,
-    "otros": 1,
-    "debiles": 1,
+    "otros": 3,
+    "debiles": 3,
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
@@ -415,9 +407,9 @@
     "urls_otros": 3
    },
    "refuerzo": {
-    "consultas": 5,
+    "consultas": 7,
     "fallos": 0,
-    "reforzadas": 4,
+    "reforzadas": 2,
     "cifras": 1,
     "devueltas": 1
    },
@@ -436,22 +428,6 @@
      "d": "Taiwan Semiconductor Manufacturing Company es el cuello de botella de la inteligencia artificial, smartphones, armas y toda la tecnología avanzada. Una ruptura ",
      "por": "cifra",
      "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
-     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
-    },
-    {
-     "id": "escudo",
-     "n": "El «escudo de silicio»: disuasión por dependencia mutua",
-     "d": "La teoría estratégica sugiere que China no puede atacar Taiwán sin dañar su propia economía (depende de chips taiwanese) y la mundial. Sin embargo, expertos adv",
-     "por": "anclas",
-     "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
-     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
-    },
-    {
-     "id": "washington",
-     "n": "EE.UU. presiona por trasladar fabricación para reducir dependencia",
-     "d": "Washington reconoce el riesgo de apostar la tecnología mundial a una isla frágil. Busca que aliados (especialmente Europa y Japón) expandan capacidad de chips, ",
-     "por": "anclas",
-     "antes": "https://www.malditoespejo.com/2026-09-07-taiwan-semiconductores-poder-geopolitico",
      "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
     }
    ]
@@ -646,11 +622,11 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 10,
-    "enciclopedia": 7,
+    "enciclopedia": 3,
     "oficial": 3,
     "prensa": 0,
-    "otros": 0,
-    "debiles": 0,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
@@ -664,9 +640,9 @@
     "urls_otros": 4
    },
    "refuerzo": {
-    "consultas": 1,
+    "consultas": 2,
     "fallos": 0,
-    "reforzadas": 7,
+    "reforzadas": 3,
     "cifras": 1,
     "devueltas": 0
    },
@@ -685,38 +661,6 @@
      "d": "En la pared del fondo cuelga un espejo pequeño. En su reflejo aparecen solo dos rostros: el rey Felipe IV y su esposa Mariana de Austria. El resto de la escena ",
      "por": "anclas",
      "antes": "https://educadua.com/el-significado-y-la-importancia-de-las-meninas-de-velazquez",
-     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
-    },
-    {
-     "id": "poder_visual",
-     "n": "¿Quién observa a quién?: el juego de miradas invierte el poder",
-     "d": "La composición juega con la perspectiva: el espectador entra en el taller como si fuera el modelo que Velázquez pinta. Los reyes, aunque están presentes en el e",
-     "por": "anclas",
-     "antes": "https://artisangallery.es/Blog_Cuadros/arte-y-pintura/las-meninas-de-velazquez",
-     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
-    },
-    {
-     "id": "jer_social",
-     "n": "La jerarquía social de la corte española en cada posición",
-     "d": "La ubicación de cada figura muestra su estatus: la infanta al centro, las damas nobles cerca de ella, los enanos (Maribárbola y Nicolasito) en segundo plano. El",
-     "por": "anclas",
-     "antes": "https://histomex.org/meninas-significado",
-     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
-    },
-    {
-     "id": "arte_proceso",
-     "n": "Velázquez reclama la pintura como acto intelectual, no artesanal",
-     "d": "Al autorretratarse como pintor activo, ante su lienzo, Velázquez eleva la pintura al rango de disciplina mental. Esto era radical: los pintores estaban aún en e",
-     "por": "anclas",
-     "antes": "https://artisangallery.es/Blog_Cuadros/arte-y-pintura/las-meninas-de-velazquez",
-     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
-    },
-    {
-     "id": "claroscuro",
-     "n": "La luz cae desigual: destaca a la infanta, oscurece personajes",
-     "d": "La luz de la ventana de la derecha ilumina el rostro y el cuerpo de Margarita. Las otras figuras quedan en diferentes grados de sombra. Esta iluminación diferen",
-     "por": "anclas",
-     "antes": "https://sunclubnetwork.com/es/revista/las-meninas-de-velazquez-personajes-y-significado",
      "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
     {
@@ -919,56 +863,31 @@
    "wikipedia": {
     "piezas": 11,
     "con_fuente": 11,
-    "enciclopedia": 3,
+    "enciclopedia": 0,
     "oficial": 4,
     "prensa": 0,
-    "otros": 4,
-    "debiles": 4,
+    "otros": 7,
+    "debiles": 7,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 1,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 0,
     "urls_oficial": 4,
     "urls_prensa": 0,
     "urls_otros": 5
    },
    "refuerzo": {
-    "consultas": 4,
+    "consultas": 5,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": [
-    {
-     "id": "sistema_43",
-     "n": "Sistema 4-3-3 con triángulos de pase cerrados",
-     "d": "Guardiola heredó y adaptó el 4-3-3 que conocía como jugador del Barcelona de Cruyff. Los jugadores formaban triángulos posicionales estrechos (rondos) desde don",
-     "por": "anclas",
-     "antes": "https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html",
-     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
-    },
-    {
-     "id": "tiki_taka_etiqueta",
-     "n": "El término 'tiki-taka' que Guardiola rechazaba",
-     "d": "La prensa llamó así a su estilo de pases cortos, pero él mismo lo criticaba: 'tiki-taka sin propósito es basura'. Para él el término triviializaba la complejida",
-     "por": "anclas",
-     "antes": "https://touchlinenotes.com/notes/tiki-taka",
-     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
-    },
-    {
-     "id": "replicacion",
-     "n": "Replicación global: otros equipos copiaron el modelo",
-     "d": "Tras el éxito, muchos equipos internacionales intentaron reproducir el tiki-taka. Bayern, Manchester City y luego la selección española ganadora copiaron el sis",
-     "por": "anclas",
-     "antes": "https://sportyaura.com/football/barcelonas-tiki-taka-revolution-that-changed-football",
-     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
-    }
-   ]
+   "reforzadas": []
   },
   {
    "id": "geopolitica",
@@ -1016,19 +935,19 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 9,
-    "enciclopedia": 3,
+    "enciclopedia": 2,
     "oficial": 0,
     "prensa": 2,
-    "otros": 4,
-    "debiles": 4,
+    "otros": 5,
+    "debiles": 5,
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
     "comprobado": 5,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 2,
     "urls_otros": 5
@@ -1036,20 +955,11 @@
    "refuerzo": {
     "consultas": 5,
     "fallos": 0,
-    "reforzadas": 1,
+    "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": [
-    {
-     "id": "desinformacion",
-     "n": "China usa desinformación extranjera contra Taiwán",
-     "d": "Taiwán es objeto frecuente de ataques de desinformación por su influencia geopolítica. China ha intentado sembrar desconfianza en el sistema electoral. Las auto",
-     "por": "anclas",
-     "antes": "https://taiwan.md/es/society/taiwan-political-landscape-and-electoral-system",
-     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
-    }
-   ]
+   "reforzadas": []
   },
   {
    "id": "lisboa",
@@ -1097,19 +1007,19 @@
    "wikipedia": {
     "piezas": 17,
     "con_fuente": 17,
-    "enciclopedia": 4,
+    "enciclopedia": 0,
     "oficial": 0,
     "prensa": 0,
-    "otros": 13,
-    "debiles": 13,
+    "otros": 17,
+    "debiles": 17,
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
     "comprobado": 11,
     "sin_confirmar": 6,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 7,
+    "urls_enciclopedia": 0,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
@@ -1117,44 +1027,11 @@
    "refuerzo": {
     "consultas": 10,
     "fallos": 0,
-    "reforzadas": 4,
-    "cifras": 1,
+    "reforzadas": 0,
+    "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": [
-    {
-     "id": "siete",
-     "n": "Las siete colinas",
-     "d": "Lisboa está construida sobre siete colinas que caen al Tajo. Los barrios antiguos (Alfama, Chiado) están en las laderas; los mercados y plazas principales en la",
-     "por": "anclas",
-     "antes": "https://cometeelmundo.net/lisboa-en-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
-    },
-    {
-     "id": "b1",
-     "n": "Baixa: Praça do Comércio, Rua Augusta",
-     "d": "Centro administrativo y comercial. Recta larga desde la plaza de Rossio hasta la plaza de Figueira. Tiendas, cafés, punto de partida natural del viaje.",
-     "por": "anclas",
-     "antes": "https://cometeelmundo.net/lisboa-en-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Rua_Augusta_(Lisboa)"
-    },
-    {
-     "id": "b4",
-     "n": "Alfama: Castelo, miradores, Convento do Carmo",
-     "d": "Barrio medieval en la ladera este, el más antiguo de Lisboa. Castillo de São Jorge (vistas al Tajo y ciudad), callejuelas empedradas, fado en las noches, Conven",
-     "por": "cifra",
-     "antes": "https://queverdeviajes.com/lisboa-en-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
-    },
-    {
-     "id": "b5",
-     "n": "Mirador de San Pedro de Alcántara: atardecer",
-     "d": "Desde Chiado, arriba hacia San Pedro. Vista panorámica al Tajo, Castillo y Alfama al fondo. Lugar de reencuentro al caer el sol con gente local, música a veces ",
-     "por": "anclas",
-     "antes": "https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Jard%C3%ADn_de_S%C3%A3o_Pedro_de_Alc%C3%A2ntara"
-    }
-   ]
+   "reforzadas": []
   },
   {
    "id": "barca",
@@ -1201,8 +1078,8 @@
    },
    "wikipedia": {
     "piezas": 15,
-    "con_fuente": 12,
-    "enciclopedia": 5,
+    "con_fuente": 11,
+    "enciclopedia": 4,
     "oficial": 2,
     "prensa": 0,
     "otros": 5,
@@ -1213,8 +1090,8 @@
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 12,
-    "urls_enciclopedia": 5,
+    "urls_unicas": 11,
+    "urls_enciclopedia": 4,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 6
@@ -1222,7 +1099,7 @@
    "refuerzo": {
     "consultas": 9,
     "fallos": 0,
-    "reforzadas": 4,
+    "reforzadas": 3,
     "cifras": 2,
     "devueltas": 0
    },
@@ -1250,14 +1127,6 @@
      "por": "cifra",
      "antes": "https://josep-guardiola.com/es/achievements-es/",
      "ahora": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2008-09"
-    },
-    {
-     "id": "laterales-altos",
-     "n": "Laterales subidos: Daniel Alves carrilero ofensivo",
-     "d": "No solo defienden. Suben como extremos. Crean amplitud. Guardiola evoluciona la posición. Alves participa en tiki-taka mismo desde banda.",
-     "por": "anclas",
-     "antes": "",
-     "ahora": "https://es.wikipedia.org/wiki/Defensa_(f%C3%BAtbol)"
     }
    ]
   },
@@ -1307,54 +1176,38 @@
    "wikipedia": {
     "piezas": 13,
     "con_fuente": 13,
-    "enciclopedia": 9,
+    "enciclopedia": 7,
     "oficial": 0,
     "prensa": 0,
-    "otros": 4,
-    "debiles": 4,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 11,
+    "urls_enciclopedia": 4,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
    },
    "refuerzo": {
-    "consultas": 6,
+    "consultas": 9,
     "fallos": 0,
-    "reforzadas": 5,
+    "reforzadas": 3,
     "cifras": 0,
     "devueltas": 0
    },
    "reforzadas": [
-    {
-     "id": "bizancio_debil",
-     "n": "Imperio Bizantino reducido a su propia capital",
-     "d": "En 1453 Bizancio controlaba apenas Constantinopla y unos pocos enclaves. Dos siglos de pérdidas territoriales, conflictos internos y declive demográfico lo habí",
-     "por": "anclas",
-     "antes": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
-     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
-    },
     {
      "id": "union_iglesias",
      "n": "Cisma cristiano: Ortodoxos contra Roma",
      "d": "La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencie",
      "por": "anclas",
      "antes": "https://timelessmyths.com/stories/why-did-constantinople-fall",
-     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
-    },
-    {
-     "id": "canones",
-     "n": "Los cañones de Urbano rompieron las murallas",
-     "d": "El fundidor húngaro Urbano construyó para Mehmed II cañones capaces de derribar las murallas teodosias. Supusieron una ventaja técnica decisiva, aunque los hist",
-     "por": "anclas",
-     "antes": "https://historytimelineatlas.com/events/fall-of-constantinople-1453",
-     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
+     "ahora": "https://es.wikipedia.org/wiki/Iglesia_ortodoxa"
     },
     {
      "id": "rutas_comerciales",
@@ -1438,7 +1291,7 @@
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 6,
+    "consultas": 7,
     "fallos": 0,
     "reforzadas": 1,
     "cifras": 0,
@@ -1451,7 +1304,7 @@
      "d": "El estrecho conecta el Pacífico con el mar de China Meridional y el índico. Una crisis allí interrumpiría cadenas de suministro, transporte marítimo, energía y ",
      "por": "anclas",
      "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
-     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
+     "ahora": "https://es.wikipedia.org/wiki/Relaciones_internacionales_de_la_Rep%C3%BAblica_Popular_China"
     }
    ]
   }
@@ -1460,47 +1313,47 @@
   {
    "id": "filosofica",
    "antes": {
-    "piezas": 12,
-    "con_fuente": 8,
-    "enciclopedia": 5,
-    "oficial": 0,
+    "piezas": 19,
+    "con_fuente": 14,
+    "enciclopedia": 10,
+    "oficial": 1,
     "prensa": 0,
     "otros": 3,
     "debiles": 3,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
-    "comprobado": 7,
-    "sin_confirmar": 3,
+    "comprobado": 13,
+    "sin_confirmar": 5,
     "cifras_en_fuente": 0,
-    "urls_unicas": 5,
-    "urls_enciclopedia": 2,
-    "urls_oficial": 0,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
+    "urls_oficial": 1,
     "urls_prensa": 0,
-    "urls_otros": 3
+    "urls_otros": 6
    },
    "wikipedia": {
-    "piezas": 12,
-    "con_fuente": 8,
-    "enciclopedia": 5,
-    "oficial": 0,
+    "piezas": 19,
+    "con_fuente": 14,
+    "enciclopedia": 10,
+    "oficial": 1,
     "prensa": 0,
     "otros": 3,
     "debiles": 3,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
-    "comprobado": 7,
-    "sin_confirmar": 3,
+    "comprobado": 13,
+    "sin_confirmar": 5,
     "cifras_en_fuente": 0,
-    "urls_unicas": 5,
-    "urls_enciclopedia": 2,
-    "urls_oficial": 0,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
+    "urls_oficial": 1,
     "urls_prensa": 0,
-    "urls_otros": 3
+    "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 3,
+    "consultas": 4,
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
@@ -1581,8 +1434,8 @@
    },
    "wikipedia": {
     "piezas": 18,
-    "con_fuente": 17,
-    "enciclopedia": 7,
+    "con_fuente": 16,
+    "enciclopedia": 6,
     "oficial": 1,
     "prensa": 0,
     "otros": 9,
@@ -1593,8 +1446,8 @@
     "comprobado": 8,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
-    "urls_unicas": 16,
-    "urls_enciclopedia": 7,
+    "urls_unicas": 15,
+    "urls_enciclopedia": 6,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 8
@@ -1602,7 +1455,7 @@
    "refuerzo": {
     "consultas": 4,
     "fallos": 0,
-    "reforzadas": 2,
+    "reforzadas": 1,
     "cifras": 0,
     "devueltas": 0
    }
