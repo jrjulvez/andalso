@@ -201,7 +201,9 @@
     if (E.ideas.filter(i => tiempoDe(i.fecha) != null).length >= 3) f.push('tiempo');
     const roles = new Set(I.map(i => (PAPELES[i.papel] || [])[2]));
     if (E.relaciones.filter(r => CAUSAL.has(r.tipo)).length >= 2 || (roles.has('antes') && (roles.has('despues') || roles.has('luego')))) f.push('causa');
-    if (E.ideas.filter(i => i.lugar).length >= 2) f.push('mapa');
+    // el mapa, solo con tres sitios distintos o más (los de una misma ciudad cuentan como uno)
+    const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .08 && Math.abs(s.lon - l.lon) < .08)) sitios.push(l); });
+    if (sitios.length >= 3) f.push('mapa');
     f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
     if (roles.has('jugador') || I.some(i => i.px != null) || /campo|futbol/.test(sinAc(E.visualizacion + ' ' + E.forma))) f.push('campo');
@@ -209,6 +211,9 @@
   }
   function formaDe(E) {
     const ok = formasDe(E);
+    // la línea del tiempo no es la de entrada si más de un tercio de las ideas no tiene fecha: lo sin fecha le robaría la línea
+    const I = E.ideas.filter(i => !i.centro), sinF = I.filter(i => tiempoDe(i.fecha) == null).length;
+    if (sinF * 3 > I.length) { const j = ok.indexOf('tiempo'); if (j >= 0) ok.splice(j, 1); }
     for (const k of [E.visualizacion, E.forma]) { const f = FORMA_DE[sinAc(k).replace(/[^a-z]/g, '')]; if (f && ok.includes(f)) return f; }
     // texto libre («Línea del tiempo con un mapa del viaje…»): la primera forma que nombra y que estos datos pueden pintar
     const t = sinAc(E.visualizacion + ' ' + E.forma), PAL = [['mapa', 'mapa'], ['viaje', 'mapa'], ['ruta', 'mapa'], ['linea del tiempo', 'tiempo'], ['cronolog', 'tiempo'], ['epoca', 'tiempo'], ['museo', 'tiempo'], ['causa', 'causa'], ['constelacion', 'constelacion'], ['posturas', 'constelacion'], ['actores', 'actores'], ['campo', 'campo'], ['alineacion', 'campo']];

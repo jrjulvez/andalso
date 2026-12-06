@@ -381,7 +381,8 @@
     const fp = T.ideas.map(i => anioDe(String(i.fecha || i.a || ''))).filter(x => x != null && Math.abs(x) < 3000).sort((x, y) => x - y);
     const eje = anio != null ? anio : fp.length ? fp[Math.floor(fp.length / 2)] : null;
     const cerca = eje == null ? [] : fp.filter(x => Math.abs(x - eje) <= 60);
-    const historico = eje != null && eje <= 1990 && (anio != null && T.tipo === 'hecho' || cerca.length >= 4 && cerca[cerca.length - 1] - cerca[0] <= 120);
+    // (una obra no: vive después de su fecha, y «Las Meninas» casa con el Prado de 1819)
+    const historico = T.clase !== 'obra' && eje != null && eje <= 1990 && (anio != null && T.tipo === 'hecho' || cerca.length >= 4 && cerca[cerca.length - 1] - cerca[0] <= 120);
     const fechas = historico ? (anio != null ? [anio] : []).concat(cerca) : [];
     const desde = historico ? Math.min(...fechas) : null, hasta = historico ? Math.max(...fechas) : null;
     // (salvo los hechos de una persona, `persona: true`: Picasso nació en Málaga en 1881 y casa con el Guernica por su obra, no por la fecha)
