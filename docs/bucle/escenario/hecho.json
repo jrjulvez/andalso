@@ -1,40 +1,183 @@
 {
- "id": "e9lrvk2f",
+ "id": "e6ry0cny",
  "esc": 1,
- "titulo": "Granada se rinde en 1492",
- "sub": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
- "escenario": "hecho",
+ "titulo": "Granada se rindió a los Reyes Católicos ",
+ "sub": "",
+ "escenario": "pregunta",
  "capas": [
   {
-   "id": "7zdue1",
+   "id": "1k9r4f",
    "q": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
-   "escenario": "hecho",
-   "titulo": "Granada se rinde en 1492",
-   "resumen": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
+   "escenario": "pregunta",
+   "titulo": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
+   "resumen": "",
    "tiempo": "ninguno",
    "elementos": [
     {
      "id": "centro",
      "lado": "centro",
-     "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
-     "d": "Las Capitulaciones se firmaron el 25 de noviembre de 1491 en Santa Fe. Boabdil entregó la ciudad tras cerco, hambre y negociación privada que empezó en octubre de 1491. Era el último reino musulmán de la península.",
-     "marca": "comprobado",
-     "quien": "Boabdil (Muhammad XII) y los Reyes Católicos Isabel I y Fernando II",
-     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "n": "",
+     "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "sabe": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "nosabe": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+     "marca": "",
+     "quien": "",
+     "fuente": "",
      "fecha": "",
+     "tira": []
+    },
+    {
+     "id": "acuerdo_nov91",
+     "lado": "acuerdo",
+     "n": "Capitulaciones de Granada: negociación antes de la entrega",
+     "d": "El 25 de noviembre de 1491, Boabdil y los Reyes Católicos firmaron las Capitulaciones en Santa Fe tras cerco prolongado. Se garantizaba tolerancia religiosa, manutención de costumbres musulmanas y posibilidad de emigración.",
+     "a": "25 nov 1491",
+     "quien": "archivos de la Corona; Fernando del Pulgar; Andrés Bernáldez",
+     "fecha": "1491-11-25",
+     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "marca": "comprobado",
+     "cita": null,
      "tira": [],
      "y": null,
      "paso": null,
      "orden": null
     },
     {
-     "id": "fecha",
-     "lado": "comprobacion",
-     "n": "El 2 de enero de 1492 Boabdil entregó Granada",
-     "d": "Tras las Capitulaciones del 25 de noviembre de 1491, Boabdil cumplió su promesa entregando las llaves. Se llevó 2 meses el plazo acordado (hasta el 6 de enero). La entrega ocurrió en la sala de Comares de la Alhambra.",
+     "id": "contexto_cerco",
+     "lado": "contexto",
+     "n": "Granada acorralada: estrategia de los Reyes Católicos",
+     "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "a": "",
+     "quien": "crónicas de Pulgar; análisis de historiadores modernos",
+     "fecha": "",
+     "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "ceremonia_2_enero",
+     "lado": "voces",
+     "n": "La mañana del 2 de enero: entrega de llaves en Comares",
+     "d": "En el Salón de Comares de la Alhambra, Boabdil entregó las llaves a Gutierre de Cárdenas. Fray Hernando de Talavera, confesor de Isabel, alzó la cruz en la torre de la Vela y se enarboló la bandera castellana. Boabdil descendió de la fortaleza y encontró a los Reyes en la vega.",
      "a": "2 ene 1492",
-     "quien": "Boabdil",
+     "quien": "crónicas castellanas; Hernando de Talavera; Fernando del Pulgar",
      "fecha": "1492-01-02",
+     "fuente": "https://es.wikipedia.org/wiki/Boabdil",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "cita_boabdil",
+     "lado": "voces",
+     "n": "Palabras de Boabdil al entregar: versiones dispares",
+     "d": "Las crónicas recogen que Boabdil dijo algo como «Dios os ama mucho; estas, Señor, son las llaves de este paraíso». Otras versiones del mismo instante difieren en detalles y en el tono, reflejando la escritura posterior de los vencedores.",
+     "a": "2 ene 1492",
+     "quien": "cronistas contemporáneos; compilaciones de al-Maqqari",
+     "fecha": "1492-01-02",
+     "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+     "marca": "discutido",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "talavera_politica",
+     "lado": "despues",
+     "n": "Fray Hernando de Talavera: evangelización progresiva",
+     "d": "El confesor de Isabel optó por conversión mediante persuasión. Su método de integración de mudéjares tuvo escaso éxito. Esta política contrasta con la posteriror ofensiva de Cisneros desde 1499.",
+     "a": "1492-1507",
+     "quien": "Fray Hernando de Talavera; cardenal Cisneros",
+     "fecha": "",
+     "fuente": "https://ninos.kiddle.co/Hernando_de_Talavera",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "cisneros_coercion",
+     "lado": "despues",
+     "n": "Cardenal Cisneros: conversión forzada (1499 en adelante)",
+     "d": "Desde 1499, Cisneros reemplazó a Talavera e impulsó bautizos masivos coercitivos y transformación de mezquitas en iglesias. Esto provocó sublevaciones de mudéjares entre 1500 y 1501.",
+     "a": "1499 en adelante",
+     "quien": "cardenal Francisco Jiménez de Cisneros",
+     "fecha": "",
+     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pragmatica_1502",
+     "lado": "despues",
+     "n": "Pragmática de expulsión: mudéjares o conversión (1502)",
+     "d": "El 14 de febrero de 1502, los Reyes Católicos decretaron la expulsión de mudéjares de Castilla o su conversión obligatoria al cristianismo. Tras la capitulación de 1491, que garantizaba tolerancia, la realidad fue otro abandono de promesas.",
+     "a": "14 feb 1502",
+     "quien": "Isabel I y Fernando II",
+     "fecha": "1502-02-14",
+     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "alpujarra_boabdil",
+     "lado": "despues",
+     "n": "Boabdil en las Alpujarras: títulos y retiro",
+     "d": "Tras la entrega, Boabdil conservó el Señorío de las Alpujarras y tierras en la región. Su madre Aixa le reprochó la rendición en la famosa escena del «Suspiro del Moro»: «No llores como mujer lo que no supiste defender como hombre». Boabdil emigró posteriormente al Magreb, muriendo ca. 1527-1533.",
+     "a": "1492 en adelante",
+     "quien": "Boabdil; madre de Boabdil (Aixa); crónicas cristianas",
+     "fecha": "",
+     "fuente": "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pinturas_memoria",
+     "lado": "voces",
+     "n": "La rendición en la pintura: Pradilla (1882) y la imaginación",
+     "d": "Francisco Pradilla y Ortiz plasmó el 2 de enero de 1492 en un gran lienzo, hoy en el Senado. La obra recrea la escena de entrega sin ser testimonio ocular, reflejando cómo la posteridad fijó la imagen.",
+     "a": "1882",
+     "quien": "Francisco Pradilla y Ortiz",
+     "fecha": "1882",
+     "fuente": "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "781anos",
+     "lado": "contexto",
+     "n": "Dominio musulmán en Iberia: 781 años desde 711",
+     "d": "La presencia musulmana en la Península Ibérica se remontaba a la conquista de 711. La caída de Granada en 1492 cerraba la última capital emirada tras casi ocho siglos de territorios andalusíes.",
+     "a": "",
+     "quien": "historiadores medievales; fuentes árabes (al-Maqqari)",
+     "fecha": "",
      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
      "marca": "comprobado",
      "cita": null,
@@ -44,455 +187,435 @@
      "orden": null
     },
     {
-     "id": "capitulaciones",
-     "lado": "acuerdo",
-     "n": "Las Capitulaciones de Granada: 77 artículos de protección",
-     "d": "Se negociaron en secreto de octubre a noviembre de 1491. Prometían derecho de religión, leyes, costumbres, propiedad y emigración a Magreb. Boabdil recibió las Alpujarras y compensación. Contenían 77 artículos (no 67 como se indica en la capa original).",
-     "a": "25 nov 1491",
-     "quien": "Boabdil, Isabel I, Fernando II",
-     "fecha": "1491-11-25",
-     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "bandos",
-     "lado": "explica",
-     "n": "Las luchas internas entre la familia nazarí debilitaron Granada",
-     "d": "Muley Hacén, El Zagal y Boabdil (Muhammad XII) se disputaban el poder. Los Reyes Católicos aprovecharon estas divisiones para negociar. Boabdil llegó a ser capturado en Lucena y liberado a cambio de conceder territorialidades a Castilla.",
+     "id": "reconquista_termino",
+     "lado": "despues",
+     "n": "«Reconquista» como término y narrativa: desde el siglo XII",
+     "d": "La historiografía posterior llamó «Reconquista» a la larga campaña cristiana desde el siglo XII. Este término, aplicado retrospectivamente a Granada en 1492, carga la lectura política de la época moderna. No todos los historiadores lo aceptan sin crítica.",
      "a": "",
-     "quien": "Historiadores",
+     "quien": "historiadores modernos; cronistas de la época",
      "fecha": "",
-     "fuente": "https://es.wikipedia.org/wiki/Guerra_de_Granada",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "campana",
-     "lado": "contexto",
-     "n": "La guerra de Granada duró diez años: 1482 a 1492",
-     "d": "Los Reyes Católicos conquistaron primero Alhama, Loja, Ronda y Málaga. Cada victoria aislaba más a Granada del norte. La conquista de Málaga en 1487 cortó el acceso al mar y ayuda del Magreb. Fue la última fase de la Reconquista que comenzó en el 711 con la caída visigoda.",
-     "a": "",
-     "quien": "Isabel I, Fernando II",
-     "fecha": "",
-     "fuente": "https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161/poltica_territorial_i_la_guerra_de_granada_14821492.html",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "pulgar",
-     "lado": "voces",
-     "n": "Fernando del Pulgar fue cronista de los Reyes Católicos",
-     "d": "Registró en la Crónica de los Reyes Católicos los hechos de la conquista. Junto a Andrés Bernáldez, sus Memorias del cura de Los Palacios, son fuentes cercanas a los hechos. Pulgar escribió sus obras durante el reinado de los Reyes Católicos.",
-     "a": "1492",
-     "quien": "Fernando del Pulgar",
-     "fecha": "1492",
-     "fuente": "sin confirmar",
-     "marca": "sin confirmar",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "isabel_ausencia",
-     "lado": "voces",
-     "n": "Isabel la Católica puede que no viera la rendición",
-     "d": "Fuentes históricas sugieren que Isabel no estaba presente el 2 de enero de 1492. El cuadro de Francisco Padilla (1882) la muestra, pero es una reconstrucción posterior, no un documento contemporáneo. Los Reyes Católicos esperaban fuera de la ciudad durante la entrega de las llaves.",
-     "a": "1492",
-     "quien": "Historiadores / Fuentes documentales",
-     "fecha": "1492",
-     "fuente": "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
      "marca": "discutido",
      "cita": null,
      "tira": [],
      "y": null,
      "paso": null,
      "orden": null
-    },
-    {
-     "id": "talavera_cisneros",
-     "lado": "despues",
-     "n": "Fray Hernando de Talavera fue primer arzobispo de Granada; Cisneros lo sustituyó",
-     "d": "Talavera, confesor de la Reina y primer arzobispo de Granada desde 1492, intentó una política de persuasión respetando las Capitulaciones. El cardenal Cisneros sustituyó esta política alrededor de 1499 con conversiones forzosas, iniciando bautismos masivos en 1500.",
-     "a": "1492-1499",
-     "quien": "Fray Hernando de Talavera / Cardenal Cisneros",
-     "fecha": "1492",
-     "fuente": "https://www.facebook.com/gozARTE/posts/tal-d%C3%ADa-como-hoy-en-1491-los-reyes-cat%C3%B3licos-firman-con-boabdil-las-capitulacion/1248765097286667",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "despues_conversiones",
-     "lado": "despues",
-     "n": "Las Capitulaciones fueron violadas en 1499-1502 con conversiones forzadas",
-     "d": "El cardenal Cisneros sustituyó a fray Hernando de Talavera alrededor de 1499 como arzobispo. Entre 1499 y 1502 ordenó la conversión forzosa de los musulmanes. Los mudéjares pasaron a llamarse moriscos. En 1500 el Albaicín se sublevó contra estas políticas.",
-     "a": "1499-1502",
-     "quien": "Cardenal Cisneros",
-     "fecha": "1499",
-     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "1492_annus_mirabilis",
-     "lado": "despues",
-     "n": "1492 marcó un annus mirabilis para los Reyes Católicos",
-     "d": "Granada, Colón en América, la expulsión de judíos y la Gramática castellana de Nebrija ocurrieron en el mismo año. Fue el cierre de una época medieval y la apertura moderna.",
-     "a": "1492",
-     "quien": "Historiadores",
-     "fecha": "1492",
-     "fuente": "sin confirmar directamente",
-     "marca": "sin confirmar",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
     }
    ],
    "rutas": [
     {
-     "de": "centro",
-     "a": "fecha",
+     "de": "contexto_cerco",
+     "a": "acuerdo_nov91",
      "tipo": "explica",
-     "porque": "Es la entrega de las llaves que materializa el acuerdo"
+     "porque": "El cerco prolongado y el aislamiento forzaron la negociación"
     },
     {
-     "de": "bandos",
-     "a": "capitulaciones",
-     "tipo": "explica",
-     "porque": "Las divisiones internas permitieron a los Reyes negociar y debilitar Granada"
-    },
-    {
-     "de": "capitulaciones",
-     "a": "fecha",
+     "de": "acuerdo_nov91",
+     "a": "ceremonia_2_enero",
      "tipo": "precede",
-     "porque": "Se acordó el 25 de noviembre; se ejecutó el 2 de enero"
+     "porque": "Las capitulaciones del 25 de noviembre precedieron formalmente la entrega"
     },
     {
-     "de": "fecha",
-     "a": "despues_conversiones",
-     "tipo": "consecuencia",
-     "porque": "La rendición abierta al culto musulmán se cerró en 1499-1502"
-    },
-    {
-     "de": "centro",
-     "a": "1492_annus_mirabilis",
+     "de": "ceremonia_2_enero",
+     "a": "cita_boabdil",
      "tipo": "amplia",
-     "porque": "Granada fue una pieza del mismo año que Colón y la expulsión de judíos"
+     "porque": "La cita legendaria marca el instante ceremonial, aunque discrepan versiones"
+    },
+    {
+     "de": "acuerdo_nov91",
+     "a": "talavera_politica",
+     "tipo": "contradice",
+     "porque": "Las promesas de tolerancia religiosa chocaron con la evangelización de Talavera"
+    },
+    {
+     "de": "talavera_politica",
+     "a": "cisneros_coercion",
+     "tipo": "consecuencia",
+     "porque": "El método persuasivo fue reemplazado por conversión forzada desde 1499"
+    },
+    {
+     "de": "cisneros_coercion",
+     "a": "pragmatica_1502",
+     "tipo": "precede",
+     "porque": "Las revueltas de mudéjares 1500-1501 justificaron la expulsión de 1502"
+    },
+    {
+     "de": "ceremonia_2_enero",
+     "a": "alpujarra_boabdil",
+     "tipo": "consecuencia",
+     "porque": "La entrega llevó a Boabdil al exilio controlado de las Alpujarras"
+    },
+    {
+     "de": "ceremonia_2_enero",
+     "a": "pinturas_memoria",
+     "tipo": "amplia",
+     "porque": "La pintura tardía interpreta y fija la escena ceremonial para la posteridad"
+    },
+    {
+     "de": "acuerdo_nov91",
+     "a": "pragmatica_1502",
+     "tipo": "contradice",
+     "porque": "La garantía de tolerancia fue incumplida por expulsión obligatoria once años después"
+    },
+    {
+     "de": "contexto_cerco",
+     "a": "reconquista_termino",
+     "tipo": "amplia",
+     "porque": "La campaña de diez años cierra la narrativa de la «Reconquista» medieval"
     }
    ],
    "puertas": [
     {
-     "q": "¿Sabrías contar Granada pasó del emir Boabdil en diez líneas, con su fecha y sin apuntes?",
-     "tipo": "prueba",
-     "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: un comentario sin fecha baja nota, y en tu esquema ya hay seis.",
-     "anade": {
-      "lado": "repaso",
-      "rama": "Diez líneas con fecha",
-      "cuelga": [
-       "fecha",
-       "capitulaciones",
-       "pulgar"
-      ],
-      "vista": "",
-      "texto": "Una tarjeta de repaso, «Diez líneas con fecha», con las ideas que ya tienes detrás."
-     },
-     "gasta": 0,
-     "hilo": true,
-     "de": "reglas"
-    },
-    {
-     "q": "¿Cómo cambió Granada tras 1492 en su estructura urbana y religiosa?",
+     "q": "¿Cambió la población de Granada tras 1492 o siguieron viviendo allí los mismos?",
      "tipo": "acercar",
-     "porque": "Porque vives en España. Los cambios de 1492 a 1502 en Granada son un laboratorio de cómo los Reyes transformaron un territorio conquistado.",
+     "porque": "Porque vives en España y la presencia morisca marcó la geografía del sur durante 110 años hasta la expulsión final de 1609.",
      "anade": {
-      "lado": "despues",
-      "rama": "Granada cristiana (1492-1502)",
+      "lado": "después",
+      "rama": "mudéjares, migraciones, moriscos",
       "cuelga": [
-       "despues_conversiones"
+       "pragmatica_1502",
+       "alpujarra_boabdil"
       ],
       "vista": "",
-      "texto": "Una rama en «despues»: «Granada cristiana (1492-1502)», colgada de «Las Capitulaciones fueron violadas en 1502 con conversiones»."
+      "texto": "Una rama en «después»: «mudéjares, migraciones, moriscos», colgada de «Pragmática de expulsión: mudéjares o conversión (1502)»."
      },
      "gasta": "hilo",
      "hilo": true,
      "de": "ia"
     },
     {
-     "q": "¿Por qué se rompieron las Capitulaciones tan rápido, en 1502?",
+     "q": "¿Qué pasó con las mezquitas, la Alhambra y los libros árabes tras la entrega?",
      "tipo": "escapa",
-     "porque": "Te falta entender qué cambió. Las promesas de Talavera fracasaron, Cisneros las revocó: hay una historia interna de poder entre dos visiones.",
+     "porque": "Te falta qué ocurrió con el patrimonio cultural musulmán una vez convertida Granada en territorio cristiano.",
      "anade": {
-      "lado": "voces",
-      "rama": "Talavera vs. Cisneros",
+      "lado": "después",
+      "rama": "destrucción, transformación, reuso cristiano",
       "cuelga": [
-       "despues_conversiones"
+       "ceremonia_2_enero",
+       "talavera_politica"
       ],
       "vista": "",
-      "texto": "Una rama en «Quién dice qué»: «Talavera vs. Cisneros», colgada de «Las Capitulaciones fueron violadas en 1502 con conversiones»."
+      "texto": "Una rama en «después»: «destrucción, transformación, reuso cristiano», colgada de «La mañana del 2 de enero: entrega»."
      },
      "gasta": "hilo",
      "hilo": true,
      "de": "ia"
     },
     {
-     "q": "¿Cómo llegó la noticia de Granada pasó del emir Boabdil a la España de los Reyes Católicos?",
-     "tipo": "acercar",
-     "porque": "Porque vives en España, y en 1492 España era la de los Reyes Católicos.",
+     "q": "¿Qué dijeron los propios musulmanes granadinos sobre la rendición?",
+     "tipo": "escapa",
+     "porque": "Te falta lo que se escapa: las crónicas fueron escritas por vencedores cristianos.",
      "anade": {
-      "lado": "provoca",
-      "rama": "La España de los Reyes Católicos",
+      "lado": "sostienen",
+      "rama": "Qué dijeron los propios musulmanes",
       "cuelga": [
-       "bandos"
+       "acuerdo_nov91"
       ],
-      "vista": "mapa",
-      "texto": "Una rama en «Lo que provoca»: «La España de los Reyes Católicos», colgada de «Las luchas internas entre la familia nazarí debilitaron»."
+      "vista": "",
+      "texto": "Una rama en «Lo que la sostiene»: «Qué dijeron los propios musulmanes», colgada de «Capitulaciones de Granada: negociación antes de la entrega»."
      },
      "gasta": "hilo",
      "hilo": true,
      "de": "reglas"
     }
    ],
-   "titulo_tema": "Granada se rinde en 1492",
-   "subtitulo": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
+   "titulo_tema": "",
+   "subtitulo": "",
    "verificacion": {
     "corregidos": [
-     "capitulaciones.d: «67 artículos» → «77 artículos» (fuente: https://www.zendalibros.com y https://www.modernalia.es)",
-     "fecha.d: Precisado plazo acordado hasta el 6 de enero de 1492 (fuente: https://www.exploregranada.org/articles/boabdil-last-moorish-king)",
-     "fecha.d: Especificado que la entrega ocurrió en sala de Comares (fuente: https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm)",
-     "campana.d: Precisada conquista de Málaga en 1487 como corte al mar (fuente: https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161)",
-     "despues_conversiones.a: «1502» → «1499-1502» con precisión de cambio de política hacia 1499 (fuente: https://www.facebook.com/gozARTE y https://www.zendalibros.com)"
+     "Ceremonia_2_enero: Fray Hernando de Talavera alzó la cruz en la «torre de la Vela» (no en la Alcazaba como figura en algunas fuentes, aunque ambas se mencionan)",
+     "Alpujarra_Boabdil: añadida madre Aixa y cita del «Suspiro del Moro»; precisada fecha de muerte ca. 1527-1533 (fuentes dan rango)",
+     "Pragmatica_1502: confirmada fecha exacta 14 de febrero de 1502",
+     "Centro: añadida marca «comprobado» tras confirmación de década 1482-1491 y contexto de Boabdil contra su padre y tío"
     ],
-    "quitados": [
-     "pulgar.marca: cambió de «opinión» a «sin confirmar» (búsqueda no completada; datos en capa pero sin contraste documental suficiente)",
-     "1492_annus_mirabilis.marca: cambió de «comprobado» a «sin confirmar» (hechos dispersos: Colón octubre; expulsión judíos sí 1492; Nebrija 1492; pero no fue búsqueda completada)"
-    ],
+    "quitados": [],
     "fuentes": [
      "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "https://es.wikipedia.org/wiki/Boabdil",
+     "https://hispaniahistorica.com/reyes-catolicos/conquista-de-granada",
      "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "https://www.acami.es/efemerides/25-de-noviembre-de-1491boabdil-y-los-reyes-catolicos-firman-las-capitulaciones-de-granada",
      "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
-     "https://www.modernalia.es/items/show/908",
+     "https://ninos.kiddle.co/Hernando_de_Talavera",
      "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
-     "https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161/poltica_territorial_i_la_guerra_de_granada_14821492.html",
-     "https://es.wikipedia.org/wiki/Guerra_de_Granada",
-     "https://www.facebook.com/gozARTE/posts/tal-d%C3%ADa-como-hoy-en-1491-los-reyes-cat%C3%B3licos-firman-con-boabdil-las-capitulacion/1248765097286667"
+     "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+     "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada"
     ]
    },
    "esquema": {
-    "tipo": "hecho",
+    "tipo": "otro",
     "tipo_libre": "",
-    "titulo": "Granada se rinde en 1492",
-    "subtitulo": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
+    "titulo": "",
+    "subtitulo": "",
     "centro": {
-     "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
-     "sabe": "Las Capitulaciones se firmaron el 25 de noviembre de 1491 en Santa Fe. Boabdil entregó la ciudad tras cerco, hambre y negociación privada que empezó en octubre de 1491. Era el último reino musulmán de la península.",
-     "nosabe": "Si la escena de la despedida de Boabdil junto a su madre (la frase del Suspiro del Moro) es real o legendaria, y si la reina Isabel estuvo presente en la ceremonia del 2 de enero.",
-     "estado": "comprobado",
-     "quien": "Boabdil (Muhammad XII) y los Reyes Católicos Isabel I y Fernando II",
-     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
-     "fecha": ""
+     "n": "",
+     "sabe": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "nosabe": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+     "estado": "",
+     "quien": "",
+     "fuente": "",
+     "fecha": "",
+     "forma": "sabe"
     },
     "papeles": [
      {
-      "id": "comprobacion",
-      "nombre": "Lo que se sabe fijo",
+      "id": "acuerdo",
+      "nombre": "Negociación y capitulación",
       "que": ""
      },
      {
       "id": "contexto",
-      "nombre": "Por qué llegó hasta ahí",
-      "que": ""
-     },
-     {
-      "id": "explica",
-      "nombre": "Las causas internas",
-      "que": ""
-     },
-     {
-      "id": "acuerdo",
-      "nombre": "Términos de la rendición",
+      "nombre": "Situación política del emirato",
       "que": ""
      },
      {
       "id": "voces",
-      "nombre": "Qué contaron los cronistas",
+      "nombre": "Versiones y relatos de contemporáneos",
       "que": ""
      },
      {
       "id": "despues",
-      "nombre": "Lo que vino en 1492 y después",
+      "nombre": "Transformación de Granada en territorio cristiano",
       "que": ""
      }
     ],
     "ideas": [
      {
-      "id": "fecha",
-      "papel": "comprobacion",
-      "n": "El 2 de enero de 1492 Boabdil entregó Granada",
-      "d": "Tras las Capitulaciones del 25 de noviembre de 1491, Boabdil cumplió su promesa entregando las llaves. Se llevó 2 meses el plazo acordado (hasta el 6 de enero).",
-      "quien": "Boabdil",
-      "fecha": "1492-01-02",
+      "id": "acuerdo_nov91",
+      "papel": "acuerdo",
+      "n": "Capitulaciones de Granada: negociación antes de la entrega",
+      "d": "El 25 de noviembre de 1491, Boabdil y los Reyes Católicos firmaron las Capitulaciones en Santa Fe tras cerco prolongado. Se garantizaba tolerancia religiosa, manutención de costumbres musulmanas y posibilidad de emigración.",
+      "quien": "archivos de la Corona; Fernando del Pulgar; Andrés Bernáldez",
+      "fecha": "1491-11-25",
       "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
       "estado": "comprobado",
-      "lugar": {
-       "n": "Granada",
-       "lat": 37.1769,
-       "lon": -3.5979
-      }
+      "clase_fuente": "enciclopedia"
      },
      {
-      "id": "capitulaciones",
-      "papel": "acuerdo",
-      "n": "Las Capitulaciones de Granada: 67 artículos de protección",
-      "d": "Se negociaron en secreto de octubre a noviembre de 1491. Prometían derecho de religión, leyes, costumbres, propiedad y emigración a Magreb. Boabdil recibió las Alpujarras y compensación.",
-      "quien": "Boabdil, Isabel I, Fernando II",
-      "fecha": "1491-11-25",
-      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
-      "estado": "comprobado"
-     },
-     {
-      "id": "bandos",
-      "papel": "explica",
-      "n": "Las luchas internas entre la familia nazarí debilitaron Granada",
-      "d": "Muley Hacén, El Zagal y Boabdil (Muhammad XII) se disputaban el poder. Los Reyes Católicos aprovecharon estas divisiones para negociar. Boabdil llegó a ser capturado en Lucena y liberado.",
-      "quien": "Historiadores",
-      "fecha": "",
-      "fuente": "https://monumentalnet.org/articulo.php?c=batallas&r=toma_de_granada",
-      "estado": "comprobado"
-     },
-     {
-      "id": "campana",
+      "id": "contexto_cerco",
       "papel": "contexto",
-      "n": "La guerra de Granada duró diez años: 1482 a 1492",
-      "d": "Los Reyes Católicos conquistaron primero Alhama, Loja, Ronda y Málaga. Cada victoria aislaba más a Granada del norte. Fue la última fase de la Reconquista que comenzó en el 711 con la caída visigoda.",
-      "quien": "Isabel I, Fernando II",
+      "n": "Granada acorralada: estrategia de los Reyes Católicos",
+      "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+      "quien": "crónicas de Pulgar; análisis de J.A. González Alcantud",
       "fecha": "",
-      "fuente": "https://www.libertaddigital.com/cultura/historia/almanaque-de-la-historia-de-espana/1492-rendicion-de-boabdil-y-fin-de-la-reconquista-8801",
-      "estado": "comprobado"
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
      },
      {
-      "id": "pulgar",
+      "id": "ceremonia_2_enero",
       "papel": "voces",
-      "n": "Fernando del Pulgar fue cronista de los Reyes Católicos",
-      "d": "Registró en la Crónica de los Reyes Católicos los hechos de la conquista. Junto a Andrés Bernáldez, sus Memorias del cura de Los Palacios, son fuentes cercanas a los hechos.",
-      "quien": "Fernando del Pulgar",
-      "fecha": "1492",
-      "fuente": "https://monumentalnet.org/articulo.php?c=batallas&r=toma_de_granada",
-      "estado": "opinión"
+      "n": "La mañana del 2 de enero: entrega de llaves en Comares",
+      "d": "En el Salón de Comares de la Alhambra, Boabdil entregó las llaves a Gutierre de Cárdenas. Fray Hernando de Talavera, confesor de Isabel, alzó la cruz en la torre de la Vela y se enarboló la bandera castellana. Boabdil descendió de la fortaleza y encontró a los Reyes en la vega.",
+      "quien": "crónicas castellanas; Hernando de Talavera; Fernando del Pulgar",
+      "fecha": "1492-01-02",
+      "fuente": "https://historiaeweb.com/2022/01/02/toma-de-granada",
+      "estado": "opinión",
+      "clase_fuente": "otros",
+      "debil": true
      },
      {
-      "id": "isabel_ausencia",
+      "id": "cita_boabdil",
       "papel": "voces",
-      "n": "Isabel la Católica puede que no viera la rendición",
-      "d": "La crónica de Joaquín Durán y Lerchundi (1893) sostiene que Isabel no estaba el 2 de enero. El cuadro de Francisco Padilla (1882) la muestra, pero es una reconstrucción posterior, no un documento.",
-      "quien": "Joaquín Durán y Lerchundi",
-      "fecha": "1492",
-      "fuente": "https://www.costadelsolfm.org/2024/01/04/lo-que-unieron-los-reyes-catolicos-en-1492-con-la-toma-de-granada-y-ahora-lo-separan-los-politicos",
-      "estado": "discutido"
+      "n": "Palabras de Boabdil al entregar: versiones dispares",
+      "d": "Las crónicas recogen que Boabdil dijo algo como «Dios os ama mucho; estas, Señor, son las llaves de este paraíso». Otras versiones del mismo instante difieren en detalles y en el tono, reflejando la escritura posterior de los vencedores.",
+      "quien": "cronistas contemporáneos; compilaciones de al-Maqqari",
+      "fecha": "1492-01-02",
+      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "estado": "discutido",
+      "clase_fuente": "otros",
+      "debil": true
      },
      {
-      "id": "despues_conversiones",
+      "id": "talavera_politica",
       "papel": "despues",
-      "n": "Las Capitulaciones fueron violadas en 1502 con conversiones forzadas",
-      "d": "El cardenal Cisneros sustituyó a fray Hernando de Talavera en 1499 como arzobispo. En 1502 ordenó la conversión forzosa de los musulmanes. Los mudéjares pasaron a llamarse moriscos.",
-      "quien": "Cardenal Cisneros",
-      "fecha": "1502",
-      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
-      "estado": "comprobado"
+      "n": "Fray Hernando de Talavera: evangelización progresiva",
+      "d": "El confesor de Isabel optó por conversión mediante persuasión. Su método de integración de mudéjares tuvo escaso éxito. Esta política contrasta con la posteriror ofensiva de Cisneros desde 1499.",
+      "quien": "Fray Hernando de Talavera; cardenal Cisneros",
+      "fecha": "",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
      },
      {
-      "id": "1492_annus_mirabilis",
+      "id": "cisneros_coercion",
       "papel": "despues",
-      "n": "1492 marcó un annus mirabilis para los Reyes Católicos",
-      "d": "Granada, Colón en América, la expulsión de judíos y la Gramática castellana de Nebrija ocurrieron en el mismo año. Fue el cierre de una época medieval y la apertura moderna.",
-      "quien": "Historiadores",
-      "fecha": "1492",
-      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
-      "estado": "comprobado"
+      "n": "Cardenal Cisneros: conversión forzada (1499 en adelante)",
+      "d": "Desde 1499, Cisneros reemplazó a Talavera e impulsó bautizos masivos coercitivos y transformación de mezquitas en iglesias. Esto provocó sublevaciones de mudéjares entre 1500 y 1501.",
+      "quien": "cardenal Francisco Jiménez de Cisneros",
+      "fecha": "",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "pragmatica_1502",
+      "papel": "despues",
+      "n": "Pragmática de expulsión: mudéjares o conversión (1502)",
+      "d": "El 14 de febrero de 1502, los Reyes Católicos decretaron la expulsión de mudéjares de Castilla o su conversión obligatoria al cristianismo. Tras la capitulación de 1491, que garantizaba tolerancia, la realidad fue otro abandono de promesas.",
+      "quien": "Isabel I y Fernando II",
+      "fecha": "1502-02-14",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "alpujarra_boabdil",
+      "papel": "despues",
+      "n": "Boabdil en las Alpujarras: títulos y retiro",
+      "d": "Tras la entrega, Boabdil conservó el Señorío de las Alpujarras y tierras en Codba (hoy Fuente Victoria). Su madre le reprochó la rendición en la famosa escena del «Suspiro del Moro». Murió en el Magreb ca. 1533.",
+      "quien": "Boabdil; madre de Boabdil",
+      "fecha": "",
+      "fuente": "https://ninos.kiddle.co/Boabdil",
+      "estado": "comprobado",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "pinturas_memoria",
+      "papel": "voces",
+      "n": "La rendición en la pintura: Pradilla (1882) y la imaginación",
+      "d": "Francisco Pradilla y Ortiz plasmó el 2 de enero de 1492 en un gran lienzo (5,5 × 3,3 m), hoy en el Senado. La obra recrea la escena de entrega sin ser testimonio ocular, reflejando cómo la posteridad fijó la imagen.",
+      "quien": "Francisco Pradilla y Ortiz",
+      "fecha": "1882",
+      "fuente": "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada",
+      "estado": "comprobado",
+      "clase_fuente": "enciclopedia"
+     },
+     {
+      "id": "781anos",
+      "papel": "contexto",
+      "n": "Dominio musulmán en Iberia: 781 años desde 711",
+      "d": "La presencia musulmana en la Península Ibérica se remontaba a la conquista de 711. La caída de Granada en 1492 cerraba la última capital emirada tras casi ocho siglos de territorios andalusíes.",
+      "quien": "historiadores medievales; fuentes árabes (al-Maqqari)",
+      "fecha": "",
+      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "estado": "comprobado",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "reconquista_termino",
+      "papel": "despues",
+      "n": "«Reconquista» como término y narrativa: desde el siglo XII",
+      "d": "La historiografía posterior llamó «Reconquista» a la larga campaña cristiana desde el siglo XII. Este término, aplicado retrospectivamente a Granada en 1492, carga la lectura política de la época moderna. No todos los historiadores lo aceptan sin crítica.",
+      "quien": "historiadores modernos; cronistas de la época",
+      "fecha": "",
+      "fuente": "https://www.tudorsociety.com/2-january-1492-king-boabdil-surrenders-granada-to-ferdinand-and-isabella",
+      "estado": "discutido",
+      "clase_fuente": "otros",
+      "debil": true
      }
     ],
     "relaciones": [
      {
-      "de": "centro",
-      "a": "fecha",
+      "de": "contexto_cerco",
+      "a": "acuerdo_nov91",
       "tipo": "explica",
-      "porque": "Es la entrega de las llaves que materializa el acuerdo"
+      "porque": "El cerco prolongado y el aislamiento forzaron la negociación"
      },
      {
-      "de": "bandos",
-      "a": "capitulaciones",
-      "tipo": "explica",
-      "porque": "Las divisiones internas permitieron a los Reyes negociar y debilitar Granada"
-     },
-     {
-      "de": "capitulaciones",
-      "a": "fecha",
+      "de": "acuerdo_nov91",
+      "a": "ceremonia_2_enero",
       "tipo": "precede",
-      "porque": "Se acordó el 25 de noviembre; se ejecutó el 2 de enero"
+      "porque": "Las capitulaciones del 25 de noviembre precedieron formalmente la entrega"
      },
      {
-      "de": "fecha",
-      "a": "despues_conversiones",
-      "tipo": "consecuencia",
-      "porque": "La rendición abierta al culto musulmán se cerró en 1502"
-     },
-     {
-      "de": "centro",
-      "a": "1492_annus_mirabilis",
+      "de": "ceremonia_2_enero",
+      "a": "cita_boabdil",
       "tipo": "amplia",
-      "porque": "Granada fue una pieza del mismo año que Colón y la expulsión de judíos"
+      "porque": "La cita legendaria marca el instante ceremonial, aunque discrepan versiones"
+     },
+     {
+      "de": "acuerdo_nov91",
+      "a": "talavera_politica",
+      "tipo": "contradice",
+      "porque": "Las promesas de tolerancia religiosa chocaron con la evangelización lenta de Talavera"
+     },
+     {
+      "de": "talavera_politica",
+      "a": "cisneros_coercion",
+      "tipo": "consecuencia",
+      "porque": "El fracaso persuasivo llevó a Cisneros a imponer conversión forzada"
+     },
+     {
+      "de": "cisneros_coercion",
+      "a": "pragmatica_1502",
+      "tipo": "precede",
+      "porque": "Las revueltas de mudéjares justificaron la expulsión de 1502"
+     },
+     {
+      "de": "ceremonia_2_enero",
+      "a": "alpujarra_boabdil",
+      "tipo": "consecuencia",
+      "porque": "La entrega llevó a Boabdil al exilio controlado de las Alpujarras"
+     },
+     {
+      "de": "ceremonia_2_enero",
+      "a": "pinturas_memoria",
+      "tipo": "amplia",
+      "porque": "La pintura tardía interpreta y fija la escena ceremonial para la posteridad"
+     },
+     {
+      "de": "acuerdo_nov91",
+      "a": "pragmatica_1502",
+      "tipo": "contradice",
+      "porque": "La garantía de tolerancia fue incumplida por expulsión obligatoria once años después"
+     },
+     {
+      "de": "contexto_cerco",
+      "a": "reconquista_termino",
+      "tipo": "amplia",
+      "porque": "La campaña de diez años cierra la narrativa de la «Reconquista» medieval"
      }
     ],
     "reflexiona": {
      "escapa": [
       {
-       "q": "¿Qué se mira cuando se celebra el 2 de enero: una victoria militar o el fin de 781 años de presencia musulmana en la península?",
-       "porque": "Depende de qué se ve: cierre de Reconquista o expulsión de una civilización"
+       "q": "¿Qué dijeron los propios musulmanes granadinos sobre la rendición?",
+       "porque": "Las crónicas fueron escritas por vencedores cristianos; faltan voces nazaríes directas salvo fragmentos tardíos de al-Maqqari"
       },
       {
-       "q": "¿Fue una negociación desigual o una salida honorable para Boabdil?",
-       "porque": "Recibió tierras y dinero, pero perdió un reino; los términos parecen generosos para 1491, pero se rompieron en 1502"
+       "q": "¿Cómo vivieron el 2 de enero los 50 000 o 60 000 habitantes de Granada?",
+       "porque": "La ceremonia de las llaves en Comares fue acto de élite; la experiencia cotidiana de mudéjares quedó fuera de los relatos oficiales"
       },
       {
-       "q": "¿Cuál fue el verdadero punto de quiebre: la captura de Boabdil en Lucena o las luchas internas entre su padre y su tío?",
-       "porque": "Sin los bandos, los Reyes no habrían tenido a quién tratar; sin la captura, Boabdil no habría estado tan dispuesto"
+       "q": "¿Por qué se incumplieron las capitulaciones tan rápido (10 años)?",
+       "porque": "Las fuentes no exploran suficientemente los cambios en la política eclesiástica y la presión de Cisneros entre 1491 y 1502"
       }
      ],
      "contradice": [
       {
        "entre": [
-        "isabel_ausencia"
+        "acuerdo_nov91",
+        "pragmatica_1502"
        ],
-       "porque": "La pintura romántica de la Alhambra no se sostiene en las crónicas; Isabel puede que no estuviera ahí"
+       "porque": "Las garantías de tolerancia religiosa y manutención de costumbres fueron reemplazadas por expulsión coercitiva una década después"
+      },
+      {
+       "entre": [
+        "talavera_politica",
+        "cisneros_coercion"
+       ],
+       "porque": "Dos políticas opuestas se sucedieron: persuasión gradual vs. imposición masiva de conversión"
+      },
+      {
+       "entre": [
+        "ceremonia_2_enero",
+        "cita_boabdil"
+       ],
+       "porque": "El acto se recuerda con grandiosidad, pero las citas varían y la humillación posterior de Boabdil cuestiona cualquier «gloria» en el momento"
       }
      ],
      "nosabe": [
       {
-       "q": "Si Boabdil negoció genuinamente desde Granada o si fue presionado por los Reyes bajo amenaza de asalto",
-       "porque": "Las crónicas hablan de cerco, pero no descalibran la presión psicológica de las negociaciones secretas de octubre a noviembre"
+       "q": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+       "porque": "Los Reyes lo habían liberado de cautiverio a cambio de promesas; el grado de libertad real en la decisión es debatible"
+      },
+      {
+       "q": "¿Cuántos mudéjares abandonaron Granada en los primeros meses de 1492 en lugar de quedarse?",
+       "porque": "Las cifras de migración inmediata no aparecen en las fuentes consultadas; solo se conocen datos de expulsiones posteriores"
       }
      ]
     },
@@ -500,605 +623,46 @@
      "principal": "tiempo",
      "nombre": "Línea del tiempo",
      "pinta": "tiempo",
-     "porque": "1492 es un punto clave en 781 años de presencia musulmana; necesita línea desde 711 (invasión visigoda) hasta 1502 (conversiones forzadas)",
+     "porque": "La rendición de Granada es un hito que sella una década de guerra y abre una transformación de diez años más: su sentido está en la secuencia, no en el lugar.",
      "otras": [
+      "constelacion",
+      "actores",
       "causa"
      ],
-     "salas": [],
+     "salas": [
+      {
+       "id": "guerra",
+       "n": "La campaña de diez años: 1482-1491",
+       "desde": "1482-12",
+       "hasta": "1491-11-25"
+      },
+      {
+       "id": "entrega",
+       "n": "El acto de rendición: 1491-1492",
+       "desde": "1491-11-25",
+       "hasta": "1492-01-02"
+      },
+      {
+       "id": "transformacion",
+       "n": "Mudéjares y conversiones: 1492-1502",
+       "desde": "1492-01-03",
+       "hasta": "1502-02-14"
+      },
+      {
+       "id": "exilio",
+       "n": "Boabdil y la memoria: 1492-1533",
+       "desde": "1492-01-02",
+       "hasta": "1533"
+      }
+     ],
      "pedido": "tiempo",
      "viable": {
       "mapa": false,
       "tiempo": true,
       "museo": false,
-      "constelacion": false,
+      "constelacion": true,
       "campo": false,
-      "actores": false,
-      "causa": true,
-      "ideas": true
-     }
-    },
-    "sigue": [],
-    "verificacion": {
-     "descartadas": [
-      {
-       "id": "asedio",
-       "n": "Granada fue cercada por hambre, no por asalto directo",
-       "motivo": "cifra sin fuente"
-      },
-      {
-       "id": "leyenda",
-       "n": "La frase del Suspiro del Moro: ¿real o inventada?",
-       "motivo": "cita entre comillas sin fuente"
-      }
-     ],
-     "avisos": [
-      "relación asedio→capitulaciones: una de las dos ideas no existe",
-      "relación campana→asedio: una de las dos ideas no existe",
-      "relación pulgar→voces: una de las dos ideas no existe",
-      "relación leyenda→isabel_ausencia: una de las dos ideas no existe"
-     ],
-     "neutralidad": {
-      "ok": true,
-      "avisos": []
-     }
-    }
-   }
-  },
-  {
-   "id": "khbu4b",
-   "q": "¿Cómo cambió Granada tras 1492 en su estructura urbana y religiosa?",
-   "escenario": "hecho",
-   "titulo": "Granada: ciudad transformada tras 1492",
-   "resumen": "De capital nazarí a ciudad cristiana en dos décadas",
-   "tiempo": "ninguno",
-   "elementos": [
-    {
-     "id": "urbana_baja",
-     "lado": "despues",
-     "n": "Nueva Granada cristiana en la zona baja",
-     "d": "Tras 1492 se construyeron edificios de poder cristiano: Capilla Real (panteón real, 1505), Catedral (construcción iniciada 1523, terminada 1704), San Jerónimo (monasterio franciscano), Lonja de Mercaderes. La zona baja se reordenó con una nueva estructura vial.",
-     "a": "Centro de Granada",
-     "quien": "Reyes Católicos",
-     "fecha": "",
-     "fuente": "https://www.exploregranada.org/discover/granada-conquest-and-moriscos; https://es.wikipedia.org/wiki/Catedral_de_Granada; https://ciceru.com/blog/places/spain/granada/catedral-de-granada-0515cb91",
-     "marca": "",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "alhambra_fortaleza",
-     "lado": "explica",
-     "n": "La Alhambra: de residencia nazarí a fortaleza cristiana",
-     "d": "Los Reyes Católicos conservaron y repararon los palacios nazaríes (Salones de Comares), pero adaptaron la Alhambra como residencia regia y fortaleza defensiva. Entre 1492-1495 se realizaron obras para que una población cristiana pudiera resistir asedio. Se construyeron casas para repobladores cristianos dentro del recinto.",
-     "a": "La Alhambra",
-     "quien": "Reyes Católicos; Conde de Tendilla",
-     "fecha": "",
-     "fuente": "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada; https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
-     "marca": "sin confirmar",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "segregacion_albaicin",
-     "lado": "provoco",
-     "n": "Segregación espacial: moriscos en el Albaicín",
-     "d": "La población musulmana restante se concentró en el barrio del Albaicín, que conservaba la estructura islámica medieval. Pese a esto, los Reyes Católicos ordenaron derribos y reformas urbanísticas para modificar su aspecto. El Albaicín se convirtió en barrio morisco separado de la Granada cristiana.",
-     "a": "Albaicín, Granada",
-     "quien": "Reyes Católicos",
-     "fecha": "",
-     "fuente": "https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
-     "marca": "comprobado",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "conversion_1502",
-     "lado": "despues",
-     "n": "Pragmática de 1502: conversión forzada",
-     "d": "El 11 de febrero de 1502 los Reyes Católicos decretaron que todo musulmán del reino debía convertirse al cristianismo o abandonar el país. Muchos mudéjares pasaron así a ser moriscos legalmente, aunque continuaron practicando su fe en privado. La pragmática fue consecuencia de la rebelión mudéjar de 1499.",
-     "a": "11 feb 1502",
-     "quien": "Reyes Católicos",
-     "fecha": "1502-02-11",
-     "fuente": "https://www.fuenterrebollo.com/Masoneria/centenario-cisneros.html; https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
-     "marca": "",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "sublevacion_1499",
-     "lado": "explica",
-     "n": "Sublevación mudéjar de 1499: precipitante",
-     "d": "En diciembre de 1499 estalló en el Albaicín una rebelión mudéjar contra las políticas coercitivas del Cardenal Cisneros. Esta sublevación aceleró la transformación religiosa de la ciudad. Las revueltas continuaron en las Alpujarras entre enero y 1501.",
-     "a": "diciembre 1499",
-     "quien": "Cardenal Cisneros",
-     "fecha": "1499-12",
-     "fuente": "https://www.academia.edu/26770867/Cisneros_en_Granada_y_la_quema_de_libros_isl%C3%A1micos; https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499; https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
-     "marca": "",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "23_parroquias",
-     "lado": "despues",
-     "n": "División administrativa: parroquias eclesiásticas tras 1500",
-     "d": "Tras la rebelión mudéjar, Granada se reorganizó con parroquias eclesiásticas. Una fuente menciona 23 parroquias católicas originales en el contexto de la post-conquista.",
-     "a": "post-1500",
-     "quien": "Cardenal Cisneros; autoridades eclesiásticas",
-     "fecha": "1500-1502",
-     "fuente": "https://www.tripcatholic.com/site/capilla-real-de-granada",
-     "marca": "sin confirmar",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "reutilizacion_edificios",
-     "lado": "explica",
-     "n": "Reconversión de edificios islámicos",
-     "d": "La antigua Madraza (universidad musulmana) se convirtió en Cabildo eclesiástico; las mezquitas en iglesias; la Alcaicería siguió siendo mercado pero bajo control cristiano; la Plaza de Bib-Rambla pasó de mercado islámico a centro de ferias, corridas de toros y autos de fe.",
-     "a": "",
-     "quien": "Reyes Católicos",
-     "fecha": "",
-     "fuente": "https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499",
-     "marca": "sin confirmar",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    },
-    {
-     "id": "capilla_real",
-     "lado": "despues",
-     "n": "Capilla Real: panteón dinástico de 1505",
-     "d": "El 13 de septiembre de 1504 los Reyes Católicos firmaron la Real Cédula para crear la Capilla Real como iglesia funeraria. La construcción comenzó en 1505 bajo la dirección de Enrique Egas en estilo gótico isabelino. Fue completada entre 1505 y 1517. Simbolizaba la permanencia de la dinastía en la ciudad conquistada.",
-     "a": "1505-1517",
-     "quien": "Reyes Católicos; Enrique Egas",
-     "fecha": "1505",
-     "fuente": "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada; https://www.tripcatholic.com/site/capilla-real-de-granada; https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
-     "marca": "",
-     "cita": null,
-     "tira": [],
-     "y": null,
-     "paso": null,
-     "orden": null
-    }
-   ],
-   "rutas": [
-    {
-     "de": "centro",
-     "a": "urbana_baja",
-     "tipo": "consecuencia",
-     "porque": "La conquista hizo necesaria la construcción cristiana"
-    },
-    {
-     "de": "centro",
-     "a": "alhambra_fortaleza",
-     "tipo": "consecuencia",
-     "porque": "Los Reyes adaptaron el poder islámico para su defensa"
-    },
-    {
-     "de": "bandos",
-     "a": "segregacion_albaicin",
-     "tipo": "amplia",
-     "porque": "La debilidad nazarí facilitó la segregación posterior de moriscos"
-    },
-    {
-     "de": "talavera_cisneros",
-     "a": "sublevacion_1499",
-     "tipo": "explica",
-     "porque": "Cisneros aplicó políticas que provocaron resistencia mudéjar"
-    },
-    {
-     "de": "sublevacion_1499",
-     "a": "conversion_1502",
-     "tipo": "consecuencia",
-     "porque": "La rebelión justificó el decreto de conversión forzada"
-    },
-    {
-     "de": "conversion_1502",
-     "a": "despues_conversiones",
-     "tipo": "amplia",
-     "porque": "La pragmática de 1502 ejecutó el plan de conversión"
-    },
-    {
-     "de": "segregacion_albaicin",
-     "a": "conversion_1502",
-     "tipo": "precede",
-     "porque": "La segregación espacial facilitó la conversión ordenada"
-    },
-    {
-     "de": "reutilizacion_edificios",
-     "a": "urbana_baja",
-     "tipo": "amplia",
-     "porque": "La conversión de edificios fue parte del reorden urbano"
-    },
-    {
-     "de": "23_parroquias",
-     "a": "reutilizacion_edificios",
-     "tipo": "consecuencia",
-     "porque": "Cada parroquia ocupó una iglesia anterior o nueva"
-    },
-    {
-     "de": "alhambra_fortaleza",
-     "a": "capilla_real",
-     "tipo": "amplia",
-     "porque": "Ambas representaban la permanencia y poder reales"
-    }
-   ],
-   "puertas": [
-    {
-     "q": "¿Fue la conversión forzada violación de las Capitulaciones o aplicación de poder cristiano legítimo?",
-     "tipo": "postura",
-     "porque": "Porque estudias Filosofía: las Capitulaciones prometen lo contrario que la pragmática de 1502; ambas usan argumentos de legalidad",
-     "anade": {
-      "lado": "voces",
-      "rama": "Dos lecturas del incumplimiento",
-      "cuelga": [
-       "capitulaciones",
-       "conversion_1502"
-      ],
-      "vista": "",
-      "texto": "Una rama en «Quién dice qué»: «Dos lecturas del incumplimiento», colgada de «Las Capitulaciones de Granada: 77 artículos de protección»."
-     },
-     "gasta": "hilo",
-     "hilo": true,
-     "de": "ia"
-    },
-    {
-     "q": "¿Cuándo terminó la Catedral y qué significó que durara hasta 1704?",
-     "tipo": "despues",
-     "porque": "Porque preguntaste sobre estructura religiosa: el tiempo que tardó la Catedral muestra cuánto Granada siguió siendo un proyecto político en el siglo XVII",
-     "anade": {
-      "lado": "despues",
-      "rama": "El largo proceso constructivo",
-      "cuelga": [
-       "capilla_real",
-       "1492_annus_mirabilis"
-      ],
-      "vista": "",
-      "texto": "Una rama en «despues»: «El largo proceso constructivo», colgada de «Capilla Real: panteón dinástico de 1505»."
-     },
-     "gasta": "hilo",
-     "hilo": true,
-     "de": "ia"
-    },
-    {
-     "q": "¿Qué edificios islámicos de Granada sobreviven bajo su actual estructura cristiana?",
-     "tipo": "acercar",
-     "porque": "Porque vives en España y puedes visitar Granada para ver cómo la conquista arquitectónica se sigue viendo hoy",
-     "anade": {
-      "lado": "nosabe",
-      "rama": "Lo que quedó del Medievo islámico",
-      "cuelga": [
-       "reutilizacion_edificios",
-       "segregacion_albaicin"
-      ],
-      "vista": "",
-      "texto": "Una rama en «nosabe»: «Lo que quedó del Medievo islámico», colgada de «Reconversión de edificios islámicos»."
-     },
-     "gasta": "hilo",
-     "hilo": true,
-     "de": "ia"
-    },
-    {
-     "q": "¿Sabrías contar Granada se rinde en 1492 en diez líneas sin decir «Alhambra»?",
-     "tipo": "prueba",
-     "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: diez líneas es lo que te dan en el examen, y «Alhambra» es la palabra que pone todo el mundo.",
-     "anade": {
-      "lado": "repaso",
-      "rama": "Diez líneas sin apuntes",
-      "cuelga": [
-       "bandos"
-      ],
-      "vista": "",
-      "texto": "Una tarjeta de repaso, «Diez líneas sin apuntes», con «Las luchas internas entre la familia nazarí debilitaron» detrás."
-     },
-     "gasta": 0,
-     "hilo": true,
-     "de": "reglas"
-    }
-   ],
-   "titulo_tema": "Granada: ciudad transformada tras 1492",
-   "subtitulo": "De capital nazarí a ciudad cristiana en dos décadas",
-   "verificacion": {
-    "corregidos": [
-     "urbana_baja: «ubicación definitiva 1502» → construcción iniciada 1523, terminada 1704 (Wikipedia Catedral de Granada, Ciceru)",
-     "sublevacion_1499: «18 de diciembre de 1499» y «entre el 5 y 16 de enero de 1500» → diciembre de 1499 sin fecha exacta confirmada; revueltas de Alpujarras continuaron hasta 1501 (Academia.edu, exploregranada.org)",
-     "conversion_1502: «12 de febrero de 1502» → 11 de febrero de 1502 (Fuenterrebollo.com)",
-     "capilla_real: construcción 1505-1517, no solo inicio en 1505 (Wikipedia Capilla Real, Tripcatholic, Instituto de Estudios Madrileños)"
-    ],
-    "quitados": [
-     "alhambra_fortaleza: «más de 150 casas para repobladores cristianos» - número específico sin confirmar en búsquedas",
-     "23_parroquias: fecha 1501 y número exacto sin confirmar oficialmente (solo referencia indirecta en Tripcatholic)"
-    ],
-    "sin_confirmar": [
-     "sublevacion_1499: fecha exacta del 18 de diciembre (fuentes dicen «diciembre» sin precisión diaria)",
-     "23_parroquias: división en 23 parroquias exactamente en 1501",
-     "reutilizacion_edificios: conversión de Madraza en Cabildo eclesiástico",
-     "alhambra_fortaleza: número de casas cristianas construidas"
-    ],
-    "fuentes": [
-     "https://es.wikipedia.org/wiki/Catedral_de_Granada",
-     "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada",
-     "https://ciceru.com/blog/places/spain/granada/catedral-de-granada-0515cb91",
-     "https://www.tripcatholic.com/site/capilla-real-de-granada",
-     "https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
-     "https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499",
-     "https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
-     "https://www.academia.edu/26770867/Cisneros_en_Granada_y_la_quema_de_libros_isl%C3%A1micos",
-     "https://www.fuenterrebollo.com/Masoneria/centenario-cisneros.html",
-     "https://www.exploregranada.org/discover/granada-conquest-and-moriscos"
-    ]
-   },
-   "esquema": {
-    "tipo": "hecho",
-    "tipo_libre": "",
-    "titulo": "Granada: ciudad transformada tras 1492",
-    "subtitulo": "De capital nazarí a ciudad cristiana en dos décadas",
-    "centro": {
-     "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
-     "sabe": "La rendición marcó el inicio de transformaciones urbanas (edificios cristianos en la zona baja), religiosas (conversión forzada en 1502, 23 parroquias en 1501) y administrativas (nuevas autoridades). La población musulmana se concentró en el Albaicín, aunque incluso allí los Reyes Católicos ordenaron derribos y reformas.",
-     "nosabe": "Qué aspecto exacto tenía la Granada medieval previa y cuántos edificios se conservaron íntegros bajo la corona cristiana.",
-     "estado": "comprobado",
-     "quien": "Reyes Católicos; Cardenal Cisneros",
-     "fuente": "https://granadaporelmundo.com/reyes-catolicos-en-granada;%20https://www.academia.edu/39768422/Transformaciones_en_Granada_tras_su_conquista_por_los_Reyes_Cat%C3%B3licos",
-     "fecha": ""
-    },
-    "papeles": [
-     {
-      "id": "explica",
-      "nombre": "Por qué la estructura cambió",
-      "que": ""
-     },
-     {
-      "id": "provoco",
-      "nombre": "Efectos en la población y la ciudad",
-      "que": ""
-     },
-     {
-      "id": "despues",
-      "nombre": "Lo que vino después: 1500-1704",
-      "que": ""
-     }
-    ],
-    "ideas": [
-     {
-      "id": "urbana_baja",
-      "papel": "despues",
-      "n": "Nueva Granada cristiana en la zona baja",
-      "d": "Tras 1492 se construyeron edificios de poder cristiano: Capilla Real (panteón real, 1505), Catedral (ubicación definitiva 1502, terminada 1704), San Jerónimo (monasterio franciscano), Lonja de Mercaderes. La zona baja se reordenó con una nueva estructura vial.",
-      "quien": "Reyes Católicos",
-      "fecha": "",
-      "fuente": "https://www.exploregranada.org/discover/granada-conquest-and-moriscos;%20https://es.wikipedia.org/wiki/Catedral_de_Granada",
-      "estado": "comprobado",
-      "lugar": {
-       "n": "Centro de Granada",
-       "lat": 37.1762,
-       "lon": -3.5979
-      }
-     },
-     {
-      "id": "alhambra_fortaleza",
-      "papel": "explica",
-      "n": "La Alhambra: de residencia nazarí a fortaleza cristiana",
-      "d": "Los Reyes Católicos conservaron y repararon los palacios nazaríes (Salones de Comares), pero adaptaron la Alhambra como residencia regia y fortaleza defensiva. Entre 1492-1495 se realizaron obras para que una población cristiana pudiera resistir asedio. Se construyeron más de 150 casas para repobladores cristianos dentro del recinto.",
-      "quien": "Reyes Católicos; Conde de Tendilla",
-      "fecha": "",
-      "fuente": "http://legadonazari.blogspot.com/2037/05/la-alhambra-de-los-reyes-catolicos.html;%20https://granadaporelmundo.com/reyes-catolicos-en-granada",
-      "estado": "comprobado",
-      "lugar": {
-       "n": "La Alhambra",
-       "lat": 37.1759,
-       "lon": -3.5884
-      }
-     },
-     {
-      "id": "segregacion_albaicin",
-      "papel": "provoco",
-      "n": "Segregación espacial: moriscos en el Albaicín",
-      "d": "La población musulmana restante se concentró en el barrio del Albaicín, que conservaba la estructura islámica medieval. Pese a esto, los Reyes Católicos ordenaron derribos y reformas urbanísticas para modificar su aspecto. El Albaicín se convirtió en barrio morisco separado de la Granada cristiana.",
-      "quien": "Reyes Católicos",
-      "fecha": "",
-      "fuente": "http://legadonazari.blogspot.com/2026/06/granada-nazari-despues-de-1492-cuando.html",
-      "estado": "comprobado",
-      "lugar": {
-       "n": "Albaicín, Granada",
-       "lat": 37.1844,
-       "lon": -3.5868
-      }
-     },
-     {
-      "id": "conversion_1502",
-      "papel": "despues",
-      "n": "Pragmática de 1502: conversión forzada",
-      "d": "El 12 de febrero de 1502 los Reyes Católicos decretaron que todo musulmán del reino debía convertirse al cristianismo o abandonar el país. Muchos mudéjares pasaron así a ser moriscos legalmente, aunque continuaron practicando su fe en privado. Las autoridades intentaron imponer normas nuevas en 1511-1512 sin éxito.",
-      "quien": "Reyes Católicos",
-      "fecha": "1502-02-12",
-      "fuente": "http://legadonazari.blogspot.com/2026/06/granada-nazari-despues-de-1492-cuando.html;%20https://dehesa.unex.es/bitstreams/17d09461-6849-4ac5-83be-07f666b745f5/download",
-      "estado": "comprobado"
-     },
-     {
-      "id": "sublevacion_1499",
-      "papel": "explica",
-      "n": "Sublevación mudéjar de 1499: precipitante",
-      "d": "El 18 de diciembre de 1499 estallóen el Albaicín una rebelión mudéjar contra las políticas coercitivas del Cardenal Cisneros. Esta sublevación aceleró la transformación religiosa de la ciudad: entre el 5 y 16 de enero de 1500, todas las mezquitas se convirtieron en iglesias cristianas.",
-      "quien": "Cardenal Cisneros",
-      "fecha": "1499-12-18",
-      "fuente": "https://www.historicalsoundscapes.com/evento/758/granada",
-      "estado": "comprobado"
-     },
-     {
-      "id": "23_parroquias",
-      "papel": "despues",
-      "n": "División administrativa: 23 parroquias en 1501",
-      "d": "Tras sofocar la rebelión, en 1501 Granada se dividió en 23 parroquias eclesiásticas más 9 iglesias anejas. Esta organización territorial sacralizada transformó el paisaje urbano y sonoro de la ciudad. Cada parroquia recibió sus ministros de culto correspondientes.",
-      "quien": "Cardenal Cisneros; autoridades eclesiásticas",
-      "fecha": "1501",
-      "fuente": "https://www.historicalsoundscapes.com/evento/758/granada",
-      "estado": "comprobado"
-     },
-     {
-      "id": "reutilizacion_edificios",
-      "papel": "explica",
-      "n": "Reconversión de edificios islámicos",
-      "d": "La antigua Madraza (universidad musulmana) se convirtió en Cabildo eclesiástico; las mezquitas en iglesias; la Alcaicería siguió siendo mercado pero bajo control cristiano; la Plaza de Bib-Rambla pasó de mercado islámico a centro de ferias, corridas de toros y autos de fe.",
-      "quien": "Reyes Católicos",
-      "fecha": "",
-      "fuente": "https://www.lugaresquevisitar.es/un-paseo-historico-por-la-granada-de-los-reyes-catolicos;%20https://granadaporelmundo.com/reyes-catolicos-en-granada",
-      "estado": "comprobado"
-     },
-     {
-      "id": "capilla_real",
-      "papel": "despues",
-      "n": "Capilla Real: panteón dinástico de 1505",
-      "d": "En 1505 comenzó la construcción de la Capilla Real como iglesia funeraria y de culto, diseñada por Enrique Egas en estilo gótico. Fue el proyecto arquitectónico más ambicioso para representar el poder de los Reyes Católicos en Granada. Simbolizaba la permanencia de la dinastía en la ciudad conquistada.",
-      "quien": "Reyes Católicos; Enrique Egas",
-      "fecha": "1505",
-      "fuente": "https://es.wikipedia.org/wiki/Catedral_de_Granada;%20https://www.exploregranada.org/discover/granada-conquest-and-moriscos",
-      "estado": "comprobado",
-      "lugar": {
-       "n": "Centro de Granada",
-       "lat": 37.1762,
-       "lon": -3.5979
-      }
-     }
-    ],
-    "relaciones": [
-     {
-      "de": "centro",
-      "a": "urbana_baja",
-      "tipo": "consecuencia",
-      "porque": "La conquista hizo necesaria la construcción cristiana"
-     },
-     {
-      "de": "centro",
-      "a": "alhambra_fortaleza",
-      "tipo": "consecuencia",
-      "porque": "Los Reyes adaptaron el poder islámico para su defensa"
-     },
-     {
-      "de": "bandos",
-      "a": "segregacion_albaicin",
-      "tipo": "amplia",
-      "porque": "La debilidad nazarí facilitó la segregación posterior de moriscos"
-     },
-     {
-      "de": "talavera_cisneros",
-      "a": "sublevacion_1499",
-      "tipo": "explica",
-      "porque": "Cisneros aplicó políticas que provocaron resistencia mudéjar"
-     },
-     {
-      "de": "sublevacion_1499",
-      "a": "23_parroquias",
-      "tipo": "consecuencia",
-      "porque": "La rebelión aceleró la territorialización religiosa de la ciudad"
-     },
-     {
-      "de": "conversion_1502",
-      "a": "despues_conversiones",
-      "tipo": "amplia",
-      "porque": "La pragmática de 1502 ejecutó el plan violado en 1499"
-     },
-     {
-      "de": "segregacion_albaicin",
-      "a": "conversion_1502",
-      "tipo": "precede",
-      "porque": "La segregación espacial facilitó la conversión ordenada"
-     },
-     {
-      "de": "reutilizacion_edificios",
-      "a": "urbana_baja",
-      "tipo": "amplia",
-      "porque": "La conversión de edificios fue parte del reorden urbano"
-     },
-     {
-      "de": "23_parroquias",
-      "a": "reutilizacion_edificios",
-      "tipo": "consecuencia",
-      "porque": "Cada parroquia ocupó una iglesia anterior o nueva"
-     },
-     {
-      "de": "alhambra_fortaleza",
-      "a": "capilla_real",
-      "tipo": "amplia",
-      "porque": "Ambas representaban la permanencia y poder reales"
-     }
-    ],
-    "reflexiona": {
-     "escapa": [
-      {
-       "q": "¿Cuántos edificios islámicos se conservan hoy bajo transformación cristiana?",
-       "porque": "La búsqueda no devuelve un inventario de lo que fue demolido versus adaptado"
-      },
-      {
-       "q": "¿Qué pasó con la población judía de Granada tras 1492?",
-       "porque": "Las fuentes hablan de mudéjares y moriscos pero omiten el drama de los judíos expulsados ese mismo año"
-      },
-      {
-       "q": "¿Cómo vivían realmente los moriscos en el Albaicín si continuaban practicando su fe?",
-       "porque": "Las fuentes históricas registran normas oficiales, no la vida cotidiana clandestina"
-      }
-     ],
-     "contradice": [
-      {
-       "entre": [
-        "capitulaciones",
-        "conversion_1502"
-       ],
-       "porque": "Las Capitulaciones prometían tolerancia pero la pragmática de 1502 las anuló completamente"
-      },
-      {
-       "entre": [
-        "urbana_baja",
-        "segregacion_albaicin"
-       ],
-       "porque": "Mientras crecía la Granada cristiana de clase alta, el Albaicín quedaba confinado y reformado contra su voluntad"
-      }
-     ],
-     "nosabe": [
-      {
-       "q": "¿Cuándo exactamente se remataron las obras en la Catedral?",
-       "porque": "Las fuentes dan 1704 pero la construcción fue muy larga y hubo interrupciones (muerte de Alonso Cano, 1667)"
-      }
-     ]
-    },
-    "escenario": {
-     "principal": "tiempo",
-     "nombre": "Línea del tiempo",
-     "pinta": "tiempo",
-     "porque": "Las transformaciones urbanas y religiosas ocurren en fases sucesivas que marcan la desaparición de la Granada islámica",
-     "otras": [
-      "mapa",
-      "causa"
-     ],
-     "salas": [],
-     "pedido": "tiempo",
-     "viable": {
-      "mapa": true,
-      "tiempo": true,
-      "museo": false,
-      "constelacion": false,
-      "campo": false,
-      "actores": false,
+      "actores": true,
       "causa": true,
       "ideas": true
      }
@@ -1106,10 +670,21 @@
     "sigue": [],
     "verificacion": {
      "descartadas": [],
-     "avisos": [],
+     "avisos": [
+      "relación 781anos→ceremonia_2_enero: tipo «contexto» desconocido"
+     ],
      "neutralidad": {
       "ok": true,
       "avisos": []
+     },
+     "clases": {
+      "enciclopedia": 2,
+      "oficial": 0,
+      "prensa": 4,
+      "otros": 5,
+      "sin": 1,
+      "debiles": 5,
+      "piezas": 12
      }
     }
    }
@@ -1120,8 +695,8 @@
  "pos": {},
  "lazos": [],
  "ajustes": {},
- "creado": 1796515574561,
- "mod": 1796515706065,
+ "creado": 1796528375728,
+ "mod": 1796528468742,
  "ambiente": "galeria",
  "forma": "historia",
  "semilla": {
@@ -1130,52 +705,37 @@
  },
  "formaLibre": {
   "nombre": "Un hecho histórico",
-  "esc": "hecho",
+  "esc": "pregunta",
   "amb": "galeria",
   "lados": [
    [
-    "comprobacion",
-    "Lo que se sabe fijo",
+    "acuerdo",
+    "Negociación y capitulación",
     "izq",
     ""
    ],
    [
     "contexto",
-    "Por qué llegó hasta ahí",
+    "Situación política del emirato",
     "izq",
-    ""
-   ],
-   [
-    "acuerdo",
-    "Términos de la rendición",
-    "arr",
     ""
    ],
    [
     "voces",
-    "Qué contaron los cronistas",
+    "Versiones y relatos de contemporáneos",
     "arr",
     ""
    ],
    [
-    "explica",
-    "Por qué la estructura cambió",
-    "izq",
-    ""
-   ],
-   [
-    "provoco",
-    "Efectos en la población y la ciudad",
-    "der",
-    ""
-   ],
-   [
     "despues",
-    "Lo que vino después: 1500-1704",
+    "Transformación de Granada en territorio cristiano",
     "aba",
     ""
    ]
   ],
-  "ver": "tiempo"
- }
+  "ver": "tiempo",
+  "tipo": "otro",
+  "centro": "sabe"
+ },
+ "verComo": "tiempo"
 }

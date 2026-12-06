@@ -1,47 +1,27 @@
 {
  "entrada": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
- "segundos": 135,
- "usd": 0.195,
+ "segundos": 97,
+ "usd": 0.104,
  "llamadas": [
   {
    "tipo": "esquema",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 30.9,
-   "entrada": 17049,
-   "salida": 4391,
+   "segundos": 57.7,
+   "entrada": 16219,
+   "salida": 5229,
    "busquedas": 3,
-   "usd": 0.039
+   "usd": 0.042
   },
   {
    "tipo": "comprobación",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 33.5,
-   "entrada": 29938,
-   "salida": 5608,
+   "segundos": 34.8,
+   "entrada": 31340,
+   "salida": 6082,
    "busquedas": 3,
-   "usd": 0.058
-  },
-  {
-   "tipo": "esquema",
-   "modelo": "claude-haiku-5-5",
-   "estado": 200,
-   "segundos": 29.3,
-   "entrada": 17495,
-   "salida": 4751,
-   "busquedas": 3,
-   "usd": 0.041
-  },
-  {
-   "tipo": "comprobación",
-   "modelo": "claude-haiku-5-5",
-   "estado": 200,
-   "segundos": 33.3,
-   "entrada": 29302,
-   "salida": 5495,
-   "busquedas": 3,
-   "usd": 0.057
+   "usd": 0.062
   }
  ],
  "errores": []

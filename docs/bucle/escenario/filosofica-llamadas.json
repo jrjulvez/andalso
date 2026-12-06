@@ -1,15 +1,15 @@
 {
  "entrada": "¿Qué quiso decir Descartes con pienso, luego existo?",
- "segundos": 126,
- "usd": 0.178,
+ "segundos": 61,
+ "usd": 0.091,
  "llamadas": [
   {
    "tipo": "esquema",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 30.2,
-   "entrada": 17498,
-   "salida": 4207,
+   "segundos": 26.2,
+   "entrada": 16767,
+   "salida": 4446,
    "busquedas": 3,
    "usd": 0.039
   },
@@ -17,31 +17,11 @@
    "tipo": "comprobación",
    "modelo": "claude-haiku-5-5",
    "estado": 200,
-   "segundos": 28.7,
-   "entrada": 23933,
-   "salida": 4736,
+   "segundos": 29.6,
+   "entrada": 26611,
+   "salida": 5000,
    "busquedas": 3,
-   "usd": 0.048
-  },
-  {
-   "tipo": "esquema",
-   "modelo": "claude-haiku-5-5",
-   "estado": 200,
-   "segundos": 30.1,
-   "entrada": 18735,
-   "salida": 4564,
-   "busquedas": 3,
-   "usd": 0.042
-  },
-  {
-   "tipo": "comprobación",
-   "modelo": "claude-haiku-5-5",
-   "estado": 200,
-   "segundos": 28,
-   "entrada": 27693,
-   "salida": 4291,
-   "busquedas": 3,
-   "usd": 0.049
+   "usd": 0.052
   }
  ],
  "errores": []
