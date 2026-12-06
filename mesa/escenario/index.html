@@ -419,23 +419,26 @@ body.primera .cab{max-width:min(400px,calc(100vw - 32px))}
 body.primera .cab p{font-size:15px;max-width:46ch;color:#B9BDC6}
 body.primera .cab p b{color:var(--blanco);font-weight:600}
 @media (min-width:761px){ /* escritorio: la cabecera arriba en dos filas y el esquema a todo el ancho debajo (como articula-a) */
-  body.primera .cab{display:grid;grid-template-columns:auto auto 1fr;column-gap:26px;align-items:center;max-width:calc(100vw - 420px)}
-  body.primera .cab .fila{grid-column:1;grid-row:1}
-  body.primera .cab h1{grid-column:2;grid-row:1;font-size:clamp(26px,2.3vw,33px);max-width:none;white-space:nowrap;margin:0}
-  body.primera .cab p{grid-column:1/-1;grid-row:2;max-width:none;font-size:14px;margin-top:6px}
-  body.primera .cab .herr{grid-column:3;grid-row:1;margin-top:0}
+  body.visor-on .cab{display:grid;grid-template-columns:auto auto 1fr;column-gap:26px;align-items:center;max-width:calc(100vw - 420px)}
+  body.visor-on .cab .fila{grid-column:1;grid-row:1}
+  body.visor-on .cab h1{grid-column:2;grid-row:1;font-size:clamp(22px,2vw,28px);width:max-content;max-width:min(620px,calc(100vw - 760px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+  body.primera .cab h1{font-size:clamp(26px,2.3vw,33px);max-width:none;overflow:visible}
+  body.visor-on .cab p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(640px,48vw)!important}
+  body.visor-on .hilo{display:none} /* las capas ya están en el esquema: cada hilo nace por fuera, junto a lo suyo */
+  body.visor-on .cab p{grid-column:1/-1;grid-row:2;max-width:none;font-size:14px;margin-top:6px}
+  body.visor-on .cab .herr{grid-column:3;grid-row:1;margin-top:0}
   body.primera .cab .herr .bmio:not(:first-child){display:none}
   /* abajo: el campo de traer y, a su lado, los otros ejemplos; así el esquema gana alto */
-  body.primera #visorE{bottom:calc(var(--pie,160px) + 6px)}
+  body.visor-on #visorE{bottom:calc(var(--pie,160px) + 6px)}
   /* las vistas, en columna en la esquina de abajo a la izquierda (el anillo deja ese hueco libre) */
-  body.primera #visorE .esq-formas{flex-direction:column;align-items:flex-start;gap:0;bottom:0}
-  body.primera #visorE .esq-formas .k{padding-bottom:4px;margin:0}
-  body.primera #visorE .esq-formas .k::before{font-size:10.5px}
-  body.primera #visorE .esq-formas button{padding:4px 0 5px;font-size:14px}
-  body.primera #visorE .esq-formas button::after{left:0;right:0;bottom:1px}
-  body.primera #visorE .esq-formas .sep{width:18px;height:1px;margin:4px 0}
-  body.primera .puertas.franja .puerta{padding:10px 20px 11px;font-size:14.5px}
-  body.primera .puertas.franja .puerta i{margin-bottom:4px}
+  body.visor-on #visorE .esq-formas{flex-direction:column;align-items:flex-start;gap:0;bottom:0}
+  body.visor-on #visorE .esq-formas .k{padding-bottom:4px;margin:0}
+  body.visor-on #visorE .esq-formas .k::before{font-size:10.5px}
+  body.visor-on #visorE .esq-formas button{padding:4px 0 5px;font-size:14px}
+  body.visor-on #visorE .esq-formas button::after{left:0;right:0;bottom:1px}
+  body.visor-on #visorE .esq-formas .sep{width:18px;height:1px;margin:4px 0}
+  body.visor-on .puertas.franja .puerta{padding:10px 20px 11px;font-size:14.5px}
+  body.visor-on .puertas.franja .puerta i{margin-bottom:4px}
   body.primera .abajo{display:grid;grid-template-columns:1fr minmax(0,700px) minmax(0,480px) 1fr;justify-content:center;column-gap:28px;row-gap:10px}
   body.primera .abajo>*{grid-column:1/-1}
   body.primera .abajo>.pide{grid-column:2;width:100%}
