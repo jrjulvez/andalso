@@ -1289,7 +1289,7 @@
       const pesa = i => (S.repaso[i.id] || 0) * 100 + grado(i.id) * 3 + hash(i.id + S.rondas) * 8 - (S.acertadas && S.acertadas.has(i.id) ? 40 : 0);
       const n = pedidas.length ? Math.min(pedidas.length, 8) : lim(Math.round(cand.length * .35), 3, 6);
       // primero se monta el banco (vacío) para saber cuánto alto queda; los huecos se eligen entre lo que se ve sin desplazarse
-      S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null }; cont.classList.add('prueba'); pintaBanco();
+      S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null, pista: true, repaso: !!pedidas.length }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
       if (S.L && !pedidas.length) {
         const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY), { W, H } = tam(), m = margenes();

@@ -1,4 +1,4 @@
-Estado: tercera pasada hecha (06-12-2026; ver «Tercera pasada» abajo). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
+Estado: cuarta pasada hecha (06-12-2026; ver «Tercera pasada» y «Cuarta pasada» abajo). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -144,6 +144,17 @@ Con la app ya enchufada (`docs/presentacion/capturas/escenario/30–44`) y la cr
 - **Toque que abría otra idea** (móvil): era un clic fantasma. El clic que sigue al toque caía en la ficha a pantalla completa recién abierta, sobre un enlace de «Se une con». Ahora la ficha ignora los clics de los primeros 450 ms.
 
 Capturas nuevas: `*-11-prueba-jugando.png`, `*-12-prueba-fin.png` (la pregunta abierta comparada), `*-17-tiempo-*.png`, `*-18-causa-roma.png`, `*-19-posturas.png`.
+
+## Cuarta pasada (06-12-2026)
+
+- **`prueba(true, {ids})`** (o `{solo}`): solo esas piezas se vuelven huecos, aunque sean una o dos. La cámara va a ellas y el banco dice «Repasa: ¿qué va en cada hueco?». Es lo que usa «Repásalas» en la app.
+- **Un tema de estudio**: con `tipo:'tema'` o `clase:'tema de estudio'`, el centro dice «Un tema · 1836», sin el sello de «Es así», y la ficha dice «Un tema». La pregunta abierta del final pide «Desarrolla en tres líneas «…»: sus causas y sus consecuencias».
+- **Sin cartel sobre los huecos**: «Ponte a prueba» ya no saca el aviso flotante. «Toca una pieza y luego su hueco, o arrástrala» va en la cabecera del banco hasta la primera pieza. En escritorio, el banco queda encima de la fila de mando, que antes tapaba (también «Ponte a prueba»).
+- **Línea del tiempo más ancha que la pantalla**: primero prueba un nivel más de rótulos (hasta 5, si hay alto). Si aun así no cabe, el encuadre se va a la derecha para que «Sin fecha» se vea entera, sin perder el centro; lo más antiguo se recorre arrastrando.
+- **El centro en el móvil**: ocupa el ancho útil (16 px de margen). Su etiqueta es la de la marca (Instrument Sans, sin mayúsculas) y la fecha sigue en mono.
+- **Toque fantasma**: comprobado de nuevo en la app (Mapa de ideas, Línea del tiempo y al abrir): el toque abre la idea tocada.
+
+Capturas nuevas: `*-20-tema-desamortizacion.png`, `*-21-repasalas.png`, `escritorio-22-tiempo-ancho-sinfecha.png`.
 
 ## Cómo lo enchufa `mesa/escenario/`
 

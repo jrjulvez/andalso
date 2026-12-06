@@ -491,6 +491,7 @@ const VVisor = (() => {
   const PORQUE_F = { tiempo: 'porque esto va de fechas', causa: 'porque esto va de qué llevó a qué', mapa: 'porque esto pasa en lugares', constelacion: 'porque aquí hay posturas enfrentadas', actores: 'porque esto va de quién hizo qué', campo: 'porque esto se juega en un campo' };
   function cuentaForma(f) {
     if (f === 'ideas' || !PORQUE_F[f]) return;
+    const tt = tema(); if (!tt || tt.sinCuenta || (V && V.id !== tt.id) || document.querySelector('#puertas .entra')) return; // nunca detrás de «Para que crezca, entra»
     const b = document.querySelector(`#visorE .esq-formas button[data-f="${f}"]`), nom = ((b && b.textContent) || f).trim().toLowerCase(), por = f === 'constelacion' && nom !== 'posturas' ? 'porque estas ideas se agrupan por afinidad' : f === 'tiempo' && nom === 'épocas' ? 'porque esto va de épocas' : PORQUE_F[f];
     // nunca encima del esquema: en el escritorio, texto pequeño en la fila de «Ver como»; en el móvil, en la cabecera. Unos 5 s y se desvanece
     if (innerWidth > 760) {
@@ -506,7 +507,7 @@ const VVisor = (() => {
       clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => { sub.classList.remove('visto'); const t = tema(); if (t && t.id === (V && V.id)) pintaCab(); }, 5000);
     }
   }
-  function quita() { document.body.classList.remove('con-ficha'); if (V) { clearTimeout(V.auto); const v = V; try { v.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
+  function quita() { document.body.classList.remove('con-ficha'); clearTimeout(cuentaForma.t); { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); } if (V) { clearTimeout(V.auto); const v = V; try { v.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
@@ -517,6 +518,8 @@ const VVisor = (() => {
     if (quieto) op.quieto = true;
     const hoja = caja.hoja; hoja.innerHTML = ''; caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
     const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
+    // el visor marca su hoja con «barra», que en andalso.css es la barra superior de la web (56 px, papel, su nav): aquí se llama «esq-barra»
+    if (hoja.classList.contains('barra')) { hoja.classList.remove('barra'); hoja.classList.add('esq-barra'); }
     V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino, hecho: !op.desde };
     if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
     // «Ponte a prueba» y la ficha: la franja de hilos, los ejemplos y (en el móvil) la cabecera se apartan mientras duran
@@ -905,11 +908,22 @@ function abreDonde(btn) {
 }
 // al volver: el siguiente hilo que te espera y el repaso de lo que añadiste la última vez (solo esas piezas)
 function siguienteHilo(t) { try { const hechas = new Set(t.capas.map(c => c.q)), ult = t.capas[t.capas.length - 1]; const ps = t.grabado && E.LADOS[t.escenario] ? puertasEjemplo(t, []) : ((ult && ult.puertas) || []); return (ps || []).find(p => !hechas.has(p.q) && p.tipo !== 'prueba') || null; } catch (e) { return null; } }
-function repasa(t, ids) {
-  const api = VVisor.api(); if (!api || !api.prueba) return;
-  const vivos = ids.filter(id => document.querySelector(`#visorE .esq-idea[data-id="${CSS.escape(id)}"]`));
-  try { if (api.enfoca) api.enfoca(vivos, { halo: true }); } catch (e) {}
-  setTimeout(() => { try { api.prueba(true, { ids: vivos, solo: vivos }); } catch (e) {} }, api.enfoca ? 700 : 0); // el visor deja los huecos en esas piezas (si su prueba acepta ids)
+function repasa(t, ids) { // «Repásalas»: siempre los huecos de lo último. Espera a que el visor esté montado y quieto, lanza la prueba con esas piezas y lo comprueba
+  const b = document.getElementById('repasa'); if (b) b.disabled = true;
+  let antes = '', intentos = 0;
+  const sitio = () => ids.map(id => { const x = document.querySelector(`#visorE .esq-idea[data-id="${CSS.escape(id)}"]`); if (!x) return null; if (x.classList.contains('fuera')) return 'f'; const r = x.getBoundingClientRect(); return Math.round(r.left) + ',' + Math.round(r.top); });
+  const lanza = () => {
+    const api = VVisor.api(), V_ = api && api.prueba ? sitio() : null, ya = V_ && V_.every(Boolean) ? V_.join(';') : '';
+    if (!ya || ya !== antes) { antes = ya; if (++intentos < 60) return setTimeout(lanza, 120); }
+    if (!api || !api.prueba) { if (b) b.disabled = false; return; }
+    try { api.prueba(true, { ids: ids.slice() }); } catch (e) {}
+    setTimeout(() => { // si la prueba salió con otras piezas (visor sin filtro, o repintado a medias), se sale y se vuelve a intentar una vez
+      const huecos = [...document.querySelectorAll('#visorE .esq-idea.hueco')].map(x => x.dataset.id);
+      if (huecos.length && huecos.some(h => !ids.includes(h)) && !repasa.otra) { repasa.otra = true; try { api.prueba(false); } catch (e) {} antes = ''; intentos = 0; return setTimeout(lanza, 300); }
+      repasa.otra = false; if (b) b.disabled = false;
+    }, 250);
+  };
+  lanza();
 }
 function pintaTu() { // quién eres, a la vista y en una línea: tres botones y dónde vives. Cambia los hilos al momento (motor/hilos.js)
   let z = $('#tu'); if (!z) { z = document.createElement('div'); z.id = 'tu'; z.className = 'tu'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Quién eres, para que los hilos sean tuyos'); }
@@ -945,6 +959,7 @@ const TIPO = { amplia: 'amplía', profundiza: 'profundiza', relaciona: 'relacion
 function pintaPuertas() {
   const t = tema(), z = $('#puertas'); if (!t) { z.innerHTML = ''; return; }
   if (t.sinCuenta) { // traer sin muro: la semilla ya está; para que crezca, entra (lo escrito no se pierde)
+    { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); }
     z.classList.remove('franja'); $('#herr').innerHTML = '';
     const ent = t._recien ? null : (t._entra || true);
     const pz = ent ? parecido(t) : null;
@@ -964,7 +979,8 @@ function pintaPuertas() {
   const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); if (y.length <= 64) return y; const c = y.slice(0, 64), k = Math.max(c.lastIndexOf(', '), c.lastIndexOf(' y '), c.lastIndexOf(' que ')); return k > 24 ? c.slice(0, k) : c.replace(/\s+\S*$/, '').replace(/\s+(y|e|o|de|del|la|el|en|que|con|a|al|los|las)$/i, '') + '…'; };
   const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^(?:[^:,;.]|\.(?!\s|$))*(?:[:,;]|\.(?=\s|$))\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
   z.classList.toggle('franja', !!franja);
-  z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}${p.tuyo ? ' tuyo' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(rot[i]) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
+  const t1 = ps.findIndex(p => p.tuyo); // «con tu cuenta» una sola vez: en la cabecera de la franja (y en el móvil, en el primero que la pide)
+  z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b>${t1 >= 0 ? '<i class="cuenta">con tu cuenta</i>' : ''}</div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}${p.tuyo ? ' tuyo' : ''}${i === t1 ? ' tuyo1' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(rot[i]) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
   z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada, p.q); if (p.tipo === 'prueba') return fichaPrueba(t, p); pregunta(p.pregunta || p.q, p.q); });
   [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {

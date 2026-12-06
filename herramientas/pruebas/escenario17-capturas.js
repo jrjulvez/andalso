@@ -59,13 +59,18 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!/Te dejaste a medias/.test(subV), 'al volver no dice «Te dejaste a medias» de lo que ya terminaste');
     ok(await p.evaluate(() => ['#repasa', '#osigue'].every(sel => { const b = document.querySelector(sel); if (!b) return false; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + Math.min(20, r.width / 2), r.top + r.height / 2); return r.width > 0 && e && b.contains(e); })), 'al volver: «Repásalas» y el siguiente hilo que te espera, a la vista y tocables');
     ok(await cuenta() === n1, 'al volver: el ejemplo sigue con lo que creció'); await foto(p, '33-al-volver');
-    await p.evaluate(() => document.querySelector('#repasa').click()); await p.waitForTimeout(1800); await foto(p, '45-repasalas');
-    const rep = await p.evaluate(() => ({ prueba: document.body.classList.contains('en-prueba'), huecos: [...document.querySelectorAll('#visorE .esq-idea.hueco')].map(x => x.dataset.id) }));
+    // «Repásalas», cinco veces seguidas recargando y pulsando a distintos tiempos: siempre los huecos de lo último, nunca la prueba general
     const ult = await p.evaluate(() => { const e = JSON.parse(localStorage.aa_escenarios); return (e.temas.find(t => t.id === 'ej-constantinopla-1453').ultima || {}).ids || []; });
-    console.log('     repaso: huecos', rep.huecos.join(','), '| añadidas', ult.join(','));
-    ok(rep.prueba && rep.huecos.length > 0, '«Repásalas» lanza «Ponte a prueba»');
-    if (rep.huecos.every(h => ult.includes(h))) ok(true, '«Repásalas»: los huecos son solo lo que añadiste');
-    else console.log('     AVISO: el visor aún no filtra la prueba por ids (prueba(true, {ids})); los huecos no son solo lo añadido');
+    let bien = 0;
+    for (const d of [0, 250, 700, 1500, 3000]) {
+      if (d) { await p.reload(); await p.waitForSelector('#repasa'); await p.waitForTimeout(d); }
+      await p.evaluate(() => document.querySelector('#repasa').click()); await p.waitForTimeout(2600);
+      const rep = await p.evaluate(() => ({ prueba: document.body.classList.contains('en-prueba'), huecos: [...document.querySelectorAll('#visorE .esq-idea.hueco')].map(x => x.dataset.id) }));
+      const vale = rep.prueba && rep.huecos.length === ult.length && rep.huecos.every(h => ult.includes(h)); if (vale) bien++;
+      if (!vale) console.log('     repaso (' + d + ' ms): huecos', rep.huecos.join(','), '| añadidas', ult.join(','));
+      if (d === 0) await foto(p, '45-repasalas');
+    }
+    ok(bien === 5, `«Repásalas» abre siempre los huecos de lo último (${bien} de 5)`);
     await p.evaluate(() => { const b = document.querySelector('#visorE .esq-formas button.prueba'); if (b) b.click(); }); await p.waitForTimeout(1200);
     // 4. las ideas clave se encienden en el esquema y, al cambiar de vista, no se quedan colgadas
     await p.evaluate(() => [...document.querySelectorAll('.bmio')].find(x => /ideas clave/i.test(x.textContent)).click()); await p.waitForTimeout(400);
@@ -87,6 +92,11 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       if (id === 'ej-desamortizacion-mendizabal') { const kc = await p.evaluate(() => { const b = document.querySelector('#visorE .bloque .k'); return b ? b.textContent : ''; }); console.log('     desamortización, centro:', kc);
         if (/^Un tema/.test(kc)) ok(true, 'la desamortización (tema de estudio) dice «Un tema»'); else console.log('     AVISO: el visor no lee tipo «tema» y el centro dice «' + kc + '»');
         ok(!/Es así/.test(await p.locator('#visorE .bloque').textContent()), 'un tema de estudio no lleva el sello «Es así»'); }
+      { const cc = await p.evaluate(() => { const ps = [...document.querySelectorAll('#puertas .puerta')]; const pseudo = ps.filter(b => /con tu cuenta/.test(getComputedStyle(b.querySelector('i') || b, '::after').content)).length;
+          const cab = [...document.querySelectorAll('#puertas .sigue .cuenta')].filter(x => x.offsetParent).length, tuyos = ps.filter(b => b.classList.contains('tuyo')).length;
+          const r = ps[0] && ps[0].getBoundingClientRect(); return { veces: pseudo + cab, tuyos, primera: r ? [Math.round(r.left), Math.round(r.right)] : null }; });
+        if (cc.tuyos) ok(cc.veces === 1, `«con tu cuenta» sale una sola vez (${cc.veces}, ${cc.tuyos} hilos que la piden)`);
+        if (mov && cc.primera) ok(cc.primera[0] >= 0 && cc.primera[1] <= 390, `en el móvil, el primer hilo se ve entero (${cc.primera.join('–')})`); }
       if (id === 'ej-libre-albedrio') ok(!/Es así/.test(await p.locator('#visorE').textContent()), 'una pregunta filosófica no dice «Es así»');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }
@@ -96,6 +106,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!(await p.locator('#panel.on').count()), 'traer sin cuenta: no sale el muro de entrada');
     await p.waitForTimeout(1500); await foto(p, '42-traer-sin-cuenta');
     ok(await p.locator('.entra').count() === 1, 'después aparece «para que crezca, entra»');
+    ok(!(await p.locator('#visto.on').count()) && !/Visto como/.test(await p.locator('#sub').textContent()), 'con «para que crezca, entra» a la vista no asoma «Visto como…»');
     ok((await p.locator('#articula').textContent()).includes(q), 'la semilla muestra lo que trajiste');
     await p.evaluate(() => document.querySelector('#eentra').click()); await p.waitForTimeout(300); await foto(p, '43-traer-entra');
     ok(await p.locator('#panel.on').count() === 1, 'al pedir entrar se abre la cuenta'); await p.evaluate(() => document.querySelector('#cno').click());
