@@ -131,8 +131,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     // 7b. constelación de posturas con ejes y polos (coordenadas dadas y calculadas)
     for (const q of ['', '&sinejes']) {
       await p.goto(BASE + '?limpio=1&f=constelacion&ej=c-albedrio' + q); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1800);
-      const m = await mide(p), polos = await p.$$eval('.esq-rot.polo, .polo', x => x.length);
-      ok(polos >= 4 && m.sin === 0, `constelación ${q ? 'calculada' : 'con coordenadas'}: ${polos} polos, ${m.sin} sin rótulo`);
+      const m = await mide(p), polos = await p.$$eval('.polo', x => x.length), ejes = await p.$$eval('path.ejec:not(.punta)', x => x.length);
+      ok((q ? ejes >= 2 : polos >= 4) && m.sin === 0, `constelación ${q ? 'calculada: ' + ejes + ' ejes entre posturas opuestas' : 'con coordenadas: ' + polos + ' polos'}, ${m.sin} sin rótulo`);
       await p.screenshot({ path: `${SAL}/${pre}-15-albedrio-ejes${q ? '-calculados' : ''}.png` });
     }
     // 7c. 28 ideas (Constantinopla + Roma) en el mapa de ideas

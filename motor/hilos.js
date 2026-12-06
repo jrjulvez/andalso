@@ -77,21 +77,37 @@
     if (sg && !/\d{3}/.test(t)) { const r = { I: 1, V: 5, X: 10, L: 50 }; let n = 0; const c = sg[1].split(''); c.forEach((ch, i) => { const v = r[ch], w = r[c[i + 1]] || 0; n += v < w ? -v : v; }); return (n - 1) * 100 + 50; }
     m = /(?:^|[^\d])(1\d{3}|20\d{2}|[5-9]\d{2})(?!\d)/.exec(t); return m ? +m[1] : null;
   };
+  // un papel libre («lo_que_se_ve · Composición visual», «critica · Lo que se cuestionó») → uno de nuestros lados
+  function ladoDe(id, nombre, hecho) {
+    const s = sinAcentos([id, nombre].join(' ').replace(/_/g, ' '));
+    if (/nosabe|no se sabe|falta|abierto|duda|incierto|pendiente|aclarar|sin resolver/.test(s)) return hecho ? 'falta' : 'abierto';
+    if (/despues|vino|influencia|repercus|legado|herencia|futuro|emerge|que provoca|posterior/.test(s)) return 'viene';
+    if (/provoc|afecta|impacto|efecto|cambia|muertes|consecuencia|resultado|desaparece/.test(s)) return hecho ? 'provoca' : 'depende';
+    if (/voces|postura|opina|critica|cuestion|contra|discute|impugna|actor|actitud|interpret|significa|lectura|malentendido|lo que no es|cronista|tension/.test(s)) return hecho ? 'voces' : 'posturas';
+    if (/depende|dependencia|variacion|percepcion|condicion/.test(s)) return hecho ? 'explica' : 'depende';
+    return hecho ? 'explica' : 'sostienen';
+  }
   function normaliza(tema) {
     tema = tema || {};
+    if (tema.proyecto && lista(tema.proyecto.hechos).length) tema = tema.proyecto; // un proyecto del núcleo 2 con su envoltorio
     const T = { id: tema.id || 'tema', titulo: limpia(tema.titulo), tipo: '', clase: limpia(tema.clase), centro: null, ideas: [], rels: [], tira: [], texto: '', anio: null };
+    const papeles = {}; let refl = tema.reflexiona || null; // los papeles libres que pone articular («lo_que_se_ve», «critica»…) y su reflexión (lo que se escapa, se contradice o no se sabe)
     if (lista(tema.capas).length) {
       tema.capas.forEach((c, ci) => {
         lista(c.elementos).forEach(e => {
-          const idea = { id: e.id, n: limpia(e.n), lado: e.lado || '', a: limpia(e.a), d: limpia(e.d), t: limpia(e.t), fuente: e.fuente || '', marca: e.marca || '', fecha: e.fecha || '', tira: lista(e.tira).map(limpia).filter(Boolean), capa: ci };
+          const idea = { id: e.id, n: limpia(e.n), lado: e.lado || '', a: limpia(e.a), d: limpia(e.d), t: limpia(e.t), fuente: e.fuente || '', marca: e.marca || '', fecha: e.fecha || '', quien: limpia(e.quien), tira: lista(e.tira).map(limpia).filter(Boolean), capa: ci };
+          if (e.lado === 'centro' && e.nosabe) idea.nosabe = limpia(e.nosabe);
           if (e.lado === 'centro' && !T.centro) T.centro = idea; else T.ideas.push(idea);
           idea.tira.forEach(q => T.tira.push({ q, desde: e.id }));
         });
         lista(c.rutas).forEach(r => T.rels.push({ de: r.de, a: r.a, tipo: r.tipo || '' }));
-        lista(c.puertas).forEach(p => T.tira.push({ q: limpia(p.q), desde: '', tipo: p.tipo || '' }));
+        lista(c.puertas).filter(p => p && !p.hilo && !p.porque && p.grabada == null).forEach(p => T.tira.push({ q: limpia(p.q), desde: '', tipo: p.tipo || '' })); // lo que puso este motor no es tema
+        if (c.esquema) { lista(c.esquema.papeles).forEach(x => x && x.id && (papeles[x.id] = limpia(x.nombre))); if (c.esquema.reflexiona) refl = c.esquema.reflexiona; }
         if (!T.tipo && ['hecho', 'pregunta'].includes(c.escenario)) T.tipo = c.escenario;
       });
       lista(tema.lazos).forEach(r => r && r.de && r.a && T.rels.push({ de: r.de, a: r.a, tipo: r.tipo || '' }));
+      lista(tema.formaLibre && tema.formaLibre.lados).forEach(l => Array.isArray(l) && l[0] && !papeles[l[0]] && (papeles[l[0]] = limpia(l[1])));
+      if (!T.tipo && tema.formaLibre && tema.formaLibre.esc) T.tipo = tema.formaLibre.esc;
       if (!T.centro && tema.semilla) T.centro = { id: 'centro', n: limpia(tema.semilla.texto), lado: 'centro', a: '', d: '' };
       if (!T.tipo && tema.semilla && tema.semilla.tipo) T.tipo = tema.semilla.tipo === 'pregunta' ? 'pregunta' : 'hecho';
     } else if (lista(tema.piezas).length && tema.centro && typeof tema.centro === 'object') { // docs/contenido/*.json tal cual
@@ -112,7 +128,13 @@
     } else {
       const c = tema.centro;
       T.centro = typeof c === 'string' ? { id: 'centro', n: limpia(c), lado: 'centro', a: '', d: '' } : Object.assign({ id: 'centro', lado: 'centro', a: '', d: '' }, c || {}, { n: limpia((c && (c.n || c.texto)) || tema.titulo) });
-      lista(tema.ideas).forEach((x, i) => { const idea = { id: x.id || 'i' + (i + 1), n: limpia(x.n || x.texto), lado: x.lado || '', a: limpia(x.a || x.fecha), d: limpia(x.d), fuente: x.fuente || '', marca: x.marca || '', fecha: x.fecha || '', tira: lista(x.tira).map(limpia).filter(Boolean) }; T.ideas.push(idea); idea.tira.forEach(q => T.tira.push({ q, desde: idea.id })); });
+      if (c && typeof c === 'object' && c.nosabe) { T.centro.nosabe = limpia(c.nosabe); T.centro.d = T.centro.d || limpia(c.sabe); }
+      lista(tema.papeles).forEach(x => x && x.id && (papeles[x.id] = limpia(x.nombre)));
+      lista(tema.ideas).forEach((x, i) => { const idea = { id: x.id || 'i' + (i + 1), n: limpia(x.n || x.texto), lado: x.lado || x.papel || '', a: limpia(x.a || x.fecha), d: limpia(x.d), fuente: x.fuente || '', marca: x.marca || x.estado || '', fecha: x.fecha || '', quien: limpia(x.quien), tira: lista(x.tira).map(limpia).filter(Boolean) }; T.ideas.push(idea); idea.tira.forEach(q => T.tira.push({ q, desde: idea.id })); });
+      lista(tema.sigue).forEach(x => x && x.q && T.tira.push({ q: limpia(x.q), desde: '' }));
+      // un esquema de articular: es pregunta si su centro dice lo que no se sabe y no es una noticia, un hecho o una sentencia
+      if (c && typeof c === 'object' && c.nosabe && !['noticia', 'hecho', 'sentencia'].includes(tema.tipo) && !tema.capas) T.tipo = 'pregunta';
+      if (!T.clase && ['noticia', 'sentencia', 'obra'].includes(tema.tipo)) T.clase = tema.tipo;
       lista(tema.relaciones).forEach(r => T.rels.push({ de: r.de, a: r.a, tipo: r.tipo || '' }));
       lista(tema.puertas).forEach(p => T.tira.push({ q: limpia(p.q || p), desde: '' }));
     }
@@ -120,6 +142,10 @@
     if (!T.titulo) T.titulo = T.centro.n;
     if (!T.tipo) T.tipo = tema.tipo === 'pregunta' || /\?\s*$/.test(T.centro.n) || /^¿/.test(T.centro.n) ? 'pregunta' : 'hecho';
     if (!['hecho', 'pregunta'].includes(T.tipo)) T.tipo = /\?/.test(T.centro.n) ? 'pregunta' : 'hecho';
+    // los papeles que no son los nuestros se leen por su id y su nombre; el original queda en «grupo»
+    const validos = (T.tipo === 'hecho' ? DE_HECHO : DE_PREGUNTA).concat(['viene']);
+    T.ideas.forEach(i => { i.grupo = i.lado; i.nombreGrupo = papeles[i.lado] || ''; if (!validos.includes(i.lado)) i.lado = ladoDe(i.lado, papeles[i.lado], T.tipo === 'hecho'); i.mito = /malentendido|lo que no es|\bmito|leyenda|no es asi/.test(sinAcentos(i.grupo + ' ' + i.nombreGrupo + ' ' + i.marca)); });
+    T.refl = { escapa: lista(refl && refl.escapa), contradice: lista(refl && refl.contradice), nosabe: lista(refl && refl.nosabe) };
     // ¿es un ejemplo grabado? (el tema que hace la app lleva «grabado»; el JSON crudo, su id). Lo que ya ha crecido no se vuelve a ofrecer
     const gid = tema.grabado || (lista(tema.piezas).length && tema.id) || '';
     T.ej = EJEMPLOS[gid] || null; T.grabado = T.ej ? gid : '';
@@ -264,7 +290,7 @@
       }
     },
     {
-      id: 'hipoteca', obvia: 'abusiva', re: /clausulas? suelo|hipotec|\birph\b|clausulas? abusiva|93\/13/, anclas: 'hipoteca suelo cláusula banca Supremo Luxemburgo devolución',
+      id: 'hipoteca', obvia: 'abusiva', re: /clausulas? suelo|\birph\b|clausulas? abusiva|93\/13|hipotec[^.]{0,80}\bsuelo\b|\bsuelo\b[^.]{0,80}hipotec/, anclas: 'hipoteca suelo cláusula banca Supremo Luxemburgo devolución',
       espana: { q: '¿Llevaba suelo la hipoteca de tu casa?', por: 'Porque vives en España, donde casi todas las hipotecas eran a tipo variable y muchas traían suelo.', rama: 'La hipoteca de casa', lado: 'provoca' },
       derecho: { es: true, q: '¿Cómo pudo un tribunal de Luxemburgo enmendar al Supremo?', por: 'Porque estudias Derecho, y esto es primacía del Derecho de la UE en estado puro: la Directiva 93/13 frente a la sentencia del Supremo de 2013.', rama: 'Luxemburgo y el Supremo', lado: 'explica' },
       bach: { q: '¿Qué es exactamente un suelo en una hipoteca variable?', por: 'Porque estudias 2.º de Bachillerato y, dentro de no tanto, la firma de una hipoteca puede ser la tuya.', rama: 'Qué es un suelo', lado: 'explica' },
@@ -499,6 +525,7 @@
     if (/\s(de|a) el\s/.test(t)) return '«de el» o «a el» sin contraer';
     if (/\b(\w{3,})\s+\1\b/i.test(t)) return 'una palabra repetida';
     if (/\s[,.;:]|,,|\s{2}/.test(t)) return 'puntuación rota';
+    if (/\b(la|una|esta|esa) [a-záéíóúñ]+(miento|ento)\b/i.test(t)) return 'un artículo femenino con un nombre masculino';
     // lo que va en el hueco de «contar X en diez líneas / sin decir / a quien…» tiene que ser un sintagma, no una oración
     const hueco = /\b(?:contar|explicar|contestar|contarías|explicarías|contestarías)\s+(.+?)(?:\s+en diez líneas|\s+a (?:quien|alguien)|,?\s+(?:y\s+)?sin (?:decir|mirar)|\?)/.exec(t.replace(/«[^»]*»/g, '«»'));
     if (hueco && (/,/.test(hueco[1]) || !/^(por qué|si|qué|cómo|cuándo|dónde|quién|cuál)(?=\s)/i.test(hueco[1]) && VERBOS.test(hueco[1]))) return 'una oración metida en el hueco de la plantilla';
@@ -529,6 +556,20 @@
   const esPregunta = s => /^¿.+\?$/.test(limpia(s));
   const conSignos = s => { s = limpia(s).replace(/^¿|\?$/g, ''); return '¿' + s.charAt(0).toUpperCase() + s.slice(1) + '?'; };
   const palabras = s => limpia(s).split(' ').filter(Boolean).length;
+
+  // una pregunta que trae la reflexión de articular, tal y como se puede ofrecer: entre ¿ y ?, corta, en castellano; si no, nada
+  const INTERROGA = /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]nt[oa]s?|cu[aá]l(es)?|qui[eé]n(es)?|d[oó]nde|cu[aá]ndo|hay|existe|existi[oó]|es|fue|era|tiene|puede)\s/i;
+  function preguntaLimpia(q) {
+    let t = limpia(q).replace(/\.$/, '');
+    if (!t) return '';
+    if (/^¿/.test(t)) { const k = t.indexOf('?'); if (k < 0) return ''; t = t.slice(0, k + 1); }
+    else if (INTERROGA.test(t) && !/[?¿]/.test(t)) t = conSignos(t);
+    else return '';
+    if (/^¿Y\s/.test(t) || /\bgobierno|partido|ministr|presidente del/i.test(t)) return ''; // un fragmento suelto, o los motivos de un gobierno o un partido
+    if (palabras(t) < 4 || palabras(t) > 16 || /\b(the|were|was|among|and|with|which)\b/i.test(t) || /'|"/.test(t) || malEscrita(t)) return '';
+    if (/^¿Por qué \w+ar\b|^¿Por qué \w+er\b|^¿Por qué \w+ir\b/i.test(t)) return ''; // «¿Por qué funcionar en Barcelona…?»: infinitivo suelto
+    return t;
+  }
 
   // ---------- qué ha preguntado ya ----------
   const ANGULOS = [['causa', /\bpor que\b|\bcausa|\bprovoc|\bmotivo/, 'por qué'], ['despues', /\bdespues\b|\bluego\b|\bconsecuenc|\bque paso con\b|\bafecto\b|\bque vino\b/, 'qué vino después'], ['quien', /\bquien(es)?\b/, 'quién lo cuenta'], ['cuando', /\bcuando\b|\ben que ano\b/, 'cuándo'], ['como', /\bcomo\b/, 'cómo']];
@@ -588,7 +629,7 @@
     // 6. la estructura del tema
     const huecos = T.ideas.filter(i => ['falta', 'abierto'].includes(i.lado));
     huecos.slice().sort((a, b) => T.grado(a.id) - T.grado(b.id)).slice(0, 1).forEach(i => {
-      const q = esPregunta(i.n) ? i.n : conSignos(`Qué se sabe de verdad de ${enMinuscula(i.n)}`);
+      const q = esPregunta(i.n) ? i.n : INTERROGA.test(i.n) ? conSignos(i.n) : ARTICULOS.test(i.n) && !VERBOS.test(i.n) ? conSignos(`Qué se sabe de verdad de ${enMinuscula(i.n)}`) : `¿Qué se sabe de verdad de ${cita(i.n)}?`;
       pon('escapa', 'esquema', 1.8, { pregunta: q, porque: T.grado(i.id) ? `Te falta cerrar este hueco: está en tu esquema desde el principio y solo le cuelga ${num(T.grado(i.id))} flecha${T.grado(i.id) > 1 ? 's' : ''}.` : `Te falta cerrar este hueco: está en tu esquema y no le cuelga nada.`, anade: { lado: i.lado, rama: corto(q.replace(/^¿|\?$/g, ''), 5), cuelga: [i.id] } });
     });
     const sueltas = T.ideas.filter(i => !['falta', 'abierto', 'voces', 'posturas'].includes(i.lado) && !T.grado(i.id) && !esPregunta(i.n));
@@ -600,12 +641,47 @@
     const posturas = T.ideas.filter(i => ['voces', 'posturas'].includes(i.lado));
     if (posturas.length >= 2) {
       const orden = posturas.slice().sort((a, b) => T.grado(a.id) - T.grado(b.id)), floja = orden[0], fuerte = orden[orden.length - 1];
-      const q = esPregunta(floja.n) ? floja.n : conSignos(`Qué cuenta ${enMinuscula(floja.n)} que no cuenten los demás`);
-      if (palabras(q) <= 16 && T.grado(fuerte.id) > T.grado(floja.id)) pon('postura', 'esquema', 2, { pregunta: q, porque: `Te falta equilibrar: «${corto(fuerte.n, 8)}» tiene ${num(T.grado(fuerte.id))} flecha${T.grado(fuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(floja.n, 8)}», ${T.grado(floja.id) ? num(T.grado(floja.id)) : 'ninguna'}.`, anade: { lado: floja.lado, rama: corto(floja.n, 5), cuelga: [floja.id] } });
+      const q = esPregunta(floja.n) ? floja.n : INTERROGA.test(floja.n) ? '' : ARTICULOS.test(floja.n) && !VERBOS.test(floja.n) && palabras(floja.n) <= 6 ? conSignos(`Qué cuenta ${enMinuscula(floja.n)} que no cuenten los demás`) : `¿Qué cuenta ${cita(floja.n)} que no cuenten los demás?`;
+      if (q && palabras(q) <= 16 && T.grado(fuerte.id) > T.grado(floja.id)) pon('postura', 'esquema', 2, { pregunta: q, porque: `Te falta equilibrar: «${corto(fuerte.n, 8)}» tiene ${num(T.grado(fuerte.id))} flecha${T.grado(fuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(floja.n, 8)}», ${T.grado(floja.id) ? num(T.grado(floja.id)) : 'ninguna'}.`, anade: { lado: floja.lado, rama: corto(floja.n, 5), cuelga: [floja.id] } });
     }
     // el tramo sin nada: de la fecha del centro a lo primero que viene
     const viene = T.ideas.filter(i => i.lado === 'viene').map(i => ({ i, a: anioDe(i.a || i.n) })).filter(x => x.a != null && T.anio != null && x.a > T.anio).sort((a, b) => a.a - b.a)[0];
     if (viene && viene.a - T.anio >= 10) pon('despues', 'esquema', 1.9, { pregunta: `¿Qué pasó en los ${viene.a - T.anio} años que van de ${T.anio} a ${viene.a}?`, porque: `Te falta el tramo de en medio: tu esquema salta de ${T.anio} a «${corto(viene.i.n, 5)}» sin nada entre los dos.`, anade: { lado: 'viene', rama: `De ${T.anio} a ${viene.a}`, cuelga: [centro.id, viene.i.id], vista: 'tiempo' }, angulo: 'despues' });
+    // 6b. lo que el propio tema deja abierto (vale para cualquier cosa, sin saber nada de ti): lo que no se sabe, lo que se escapa,
+    // lo que se contradice, el antes y el después. Con «por curiosidad», además: lo que casi nadie sabe, el porqué humano y el hoy.
+    const curioso = P.nivel === 'curiosidad';
+    const cercana = q => { const r = raices(q); return T.ideas.map(i => ({ i, s: [...raices(i.n + ' ' + i.d)].filter(w => r.has(w)).length })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).map(x => x.i)[0] || null; };
+    const politicoTema = /amnist|\bproces\b|partido|elecci|parlament|congreso|senado|\bvox\b|\bpsoe\b|\bpp\b|\bsumar\b|podemos|\bjunts\b|\berc\b|bildu|\bpnv\b/.test(txt);
+    T.refl.escapa.concat(T.refl.nosabe.map(x => Object.assign({ nosabe: true }, x))).forEach((x, k) => {
+      const q = preguntaLimpia(x && x.q); if (!q) return;
+      const i = cercana(q), de = i && palabras(i.n) <= 8 && !/[«»]/.test(i.n) ? `de «${i.n}»` : '';
+      const porque = x.nosabe ? (curioso ? `Te falta lo que nadie ha cerrado todavía${de ? ' ' + de : ''}: ni las fuentes de tu esquema lo saben.` : `Te falta lo que no se sabe${de ? ' ' + de : ''}: tu esquema lo deja abierto y sus fuentes no lo cierran.`)
+        : (curioso ? `Te falta lo que casi nadie se pregunta${de ? ' ' + de : ''}: tu esquema pasa por delante sin pararse.` : `Te falta lo que se escapa${de ? ' ' + de : ''}: tu esquema lo roza y no lo cuenta.`);
+      pon('escapa', 'esquema', (x.nosabe ? 1.75 : 1.85) - k * .01 + (curioso ? .4 : 0), { pregunta: q, porque, anade: { lado: x.nosabe ? L('falta', 'abierto') : (i ? i.lado : L('explica', 'sostienen')), rama: corto(q.replace(/^¿|\?.*$/g, ''), 5), cuelga: i ? [i.id] : [] } });
+    });
+    // lo que se contradice: dos piezas de tu esquema que tiran en direcciones contrarias (nunca dos partidos frente a frente)
+    const pares = T.refl.contradice.map(x => lista(x && x.entre)).filter(e => e.length >= 2).concat(T.rels.filter(r => /contradice/.test(r.tipo)).map(r => [r.de, r.a]));
+    const corta = i => i && !esPregunta(i.n) && palabras(i.n) <= 7 && !/[«»]/.test(i.n);
+    const par = pares.map(([a, b]) => [T.ideas.find(i => i.id === a), T.ideas.find(i => i.id === b)]).find(([a, b]) => corta(a) && corta(b) && a.id !== b.id && !(politicoTema && /\b(vox|psoe|pp|sumar|podemos|junts|erc|gobierno|partido)\b/i.test(sinAcentos([a.n, b.n, a.quien, b.quien].join(' ')))));
+    if (par) pon('postura', 'esquema', 1.95, { pregunta: `¿Qué pesa más: «${par[0].n}» o «${par[1].n}»?`, porque: curioso ? `Te falta el choque: las dos no pueden tener razón del todo a la vez, y tu esquema no elige.` : `Te falta decidir: en tu esquema, una contradice a la otra y no dice cuál gana.`, anade: { lado: L('voces', 'posturas'), rama: 'Cuál pesa más', cuelga: [par[0].id, par[1].id] } });
+    // el antes y el después: de dónde venía y qué vino luego, si tu esquema no lo cuenta
+    const anios = T.ideas.map(i => ({ i, a: anioDe(i.a || i.fecha) })).filter(x => x.a != null);
+    const hoy = new Date().getFullYear(), cuandoT = T.anio == null ? '' : T.anio < 0 ? -T.anio + ' a. C.' : String(T.anio), suyo = asuntoOK(T);
+    if (T.tipo === 'hecho' && T.anio != null && T.anio < hoy - 1 && anios.length) {
+      if (!anios.some(x => x.a < T.anio)) pon('escapa', 'esquema', 1.7, { pregunta: suyo && T.tipo === 'hecho' ? conSignos(`Cómo se llegó a ${suyo}`) : `¿Qué pasaba antes de ${cuandoT} para llegar hasta aquí?`, porque: `Te falta el antes: tu esquema empieza en ${cuandoT} y no cuenta de dónde venía.`, anade: { lado: L('explica', 'sostienen'), rama: `Antes de ${cuandoT}`, cuelga: [centro.id], vista: 'tiempo' } });
+      if (!anios.some(x => x.a > T.anio) && !T.ideas.some(i => i.lado === 'viene')) pon('despues', 'esquema', 1.7, { pregunta: `¿Qué pasó después de ${cuandoT}?`, porque: `Te falta el después: tu esquema se queda en ${cuandoT} y no dice qué vino luego.`, anade: { lado: L('viene', 'abierto'), rama: `Después de ${cuandoT}`, cuelga: [centro.id], vista: 'tiempo' } });
+      const ultimo = Math.max(T.anio, ...anios.map(x => x.a));
+      if (suyo && T.anio < hoy - 40 && ultimo < hoy - 40) pon('despues', 'esquema', curioso ? 2.4 : 1.5, { pregunta: conSignos(`Dónde se nota hoy ${suyo}`), porque: `Te falta la conexión con hoy: tu esquema se queda en ${ultimo < 0 ? -ultimo + ' a. C.' : ultimo} y nunca llega a ${hoy}.`, anade: { lado: L('viene', 'abierto'), rama: 'Lo que queda hoy', cuelga: [centro.id], vista: 'tiempo' } });
+    }
+    if (curioso) {
+      // lo que casi nadie sabe: lo que todo el mundo cree y tu esquema dice que no es así
+      const mito = T.ideas.find(i => i.mito && corta(i));
+      if (mito) pon('escapa', 'esquema', 2.6, { pregunta: `¿Por qué se sigue creyendo «${mito.n}»?`, porque: `Te falta lo que casi nadie sabe: «${corto(mito.n, 6)}» es lo que repite todo el mundo, y tu esquema dice que no es así.`, anade: { lado: mito.lado, rama: 'Por qué se sigue creyendo', cuelga: [mito.id] } });
+      // el porqué humano: quien más sale en tu esquema, y qué le movía (no en temas de partidos ni con instituciones)
+      const quienes = {}; T.ideas.forEach(i => String(i.quien || '').split(/[;,(]| y /).map(limpia).forEach(q => { if (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: (?:de |del |)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+| [IVX]+){0,3}$/.test(q) && !/^(Tribunal|Gobierno|Historiadores|Wikipedia|Universidad|Museo|Real|Instituto|Banco|Comisi|Consejo|Grupo|Ministerio|Agencia|Estado|Fondo)/.test(q) && !/^(Reyes|Hermanos|Padres|Monjes|Hermanas)\b/.test(q) && !/s$/.test(q.split(' ')[0]) && sinAcentos(T.texto.replace(/\s+/g, ' ')).split(sinAcentos(q)).length > 2) quienes[q] = sinAcentos(T.texto).split(sinAcentos(q)).length - 1; }));
+      const prota = Object.entries(quienes).sort((a, b) => b[1] - a[1])[0];
+      if (prota && !politicoTema) { const i = T.ideas.find(x => (x.quien || '').includes(prota[0])); pon('escapa', 'esquema', 2.5, { pregunta: `¿Qué movía a ${prota[0]}?`, porque: `Te falta el porqué humano: tu esquema cuenta lo que hizo ${prota[0]}, no qué le movía.`, anade: { lado: L('voces', 'posturas'), rama: `Qué movía a ${corto(prota[0], 3)}`, cuelga: i ? [i.id] : [] } }); }
+    }
     // 7. lo que ya has preguntado: el ángulo que nunca has tocado
     const hist = H.map(h => limpia(typeof h === 'string' ? h : h && h.q)).filter(Boolean);
     if (hist.length >= 2) {
@@ -734,6 +810,7 @@
   function elige(cands, T, P, H, o) {
     const max = Math.min(5, Math.max(3, (o && o.max) || 4));
     const buenas = [];
+    if (P.nivel === 'curiosidad' && cands.filter(c => c.tipo !== 'prueba' && !revisa(c, T, P, H).length).length >= 3) cands = cands.filter(c => c.tipo !== 'prueba'); // por curiosidad: menos examen
     cands.slice().sort((a, b) => b.peso - a.peso).forEach(c => {
       if (revisa(c, T, P, H).length) return;
       if (buenas.some(b => b.pregunta === c.pregunta || parecido(b.pregunta, c.pregunta) >= .6 || (b.anade.rama && b.anade.rama === c.anade.rama))) return;

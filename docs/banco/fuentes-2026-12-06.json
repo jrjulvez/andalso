@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T01:17:18.334Z",
+ "fecha": "2026-12-06T01:20:52.740Z",
  "datos": [
   "docs/banco/articular-2026-12-06-haiku.json",
   "docs/banco/articular-2026-12-06-haiku-v2.json",
@@ -16,6 +16,8 @@
   "cifras": 46,
   "cifras_buena": 15,
   "cifras_blog": 31,
+  "cifras_comprobado_blog": 29,
+  "cifras_comprobado_buena": 9,
   "comprobado": 134,
   "sin_confirmar": 10,
   "cifras_en_fuente": 0,
@@ -36,6 +38,8 @@
   "cifras": 46,
   "cifras_buena": 15,
   "cifras_blog": 31,
+  "cifras_comprobado_blog": 0,
+  "cifras_comprobado_buena": 9,
   "comprobado": 105,
   "sin_confirmar": 39,
   "cifras_en_fuente": 0,
@@ -48,19 +52,21 @@
  "wikipedia": {
   "piezas": 176,
   "con_fuente": 166,
-  "enciclopedia": 33,
+  "enciclopedia": 24,
   "oficial": 11,
   "prensa": 24,
-  "otros": 98,
-  "debiles": 98,
+  "otros": 107,
+  "debiles": 107,
   "cifras": 46,
   "cifras_buena": 16,
   "cifras_blog": 30,
+  "cifras_comprobado_blog": 0,
+  "cifras_comprobado_buena": 10,
   "comprobado": 106,
   "sin_confirmar": 38,
   "cifras_en_fuente": 1,
-  "urls_unicas": 122,
-  "urls_enciclopedia": 20,
+  "urls_unicas": 117,
+  "urls_enciclopedia": 15,
   "urls_oficial": 8,
   "urls_prensa": 15,
   "urls_otros": 79
@@ -77,6 +83,8 @@
    "cifras": 19,
    "cifras_buena": 10,
    "cifras_blog": 9,
+   "cifras_comprobado_blog": 6,
+   "cifras_comprobado_buena": 8,
    "comprobado": 55,
    "sin_confirmar": 19,
    "cifras_en_fuente": 0,
@@ -88,8 +96,8 @@
   },
   "wikipedia": {
    "piezas": 92,
-   "con_fuente": 77,
-   "enciclopedia": 25,
+   "con_fuente": 76,
+   "enciclopedia": 24,
    "oficial": 8,
    "prensa": 14,
    "otros": 30,
@@ -97,11 +105,13 @@
    "cifras": 19,
    "cifras_buena": 10,
    "cifras_blog": 9,
+   "cifras_comprobado_blog": 6,
+   "cifras_comprobado_buena": 8,
    "comprobado": 55,
    "sin_confirmar": 19,
    "cifras_en_fuente": 0,
-   "urls_unicas": 54,
-   "urls_enciclopedia": 14,
+   "urls_unicas": 53,
+   "urls_enciclopedia": 13,
    "urls_oficial": 6,
    "urls_prensa": 7,
    "urls_otros": 27
@@ -132,6 +142,8 @@
     "cifras": 9,
     "cifras_buena": 5,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 2,
+    "cifras_comprobado_buena": 3,
     "comprobado": 5,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -152,6 +164,8 @@
     "cifras": 9,
     "cifras_buena": 5,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 3,
     "comprobado": 3,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -172,6 +186,8 @@
     "cifras": 9,
     "cifras_buena": 5,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 3,
     "comprobado": 3,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -186,7 +202,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -204,6 +221,8 @@
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 2,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -224,6 +243,8 @@
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -236,19 +257,21 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 4,
+    "enciclopedia": 3,
     "oficial": 0,
     "prensa": 1,
-    "otros": 7,
-    "debiles": 7,
+    "otros": 8,
+    "debiles": 8,
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 8,
+    "urls_enciclopedia": 1,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
@@ -256,16 +279,17 @@
    "refuerzo": {
     "consultas": 9,
     "fallos": 0,
-    "reforzadas": 1,
+    "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 1
    },
    "reforzadas": [
     {
      "id": "constantino",
      "n": "Constantino XI murió en la brecha de la puerta de San Romano",
      "d": "Último emperador romano. Se arrojó espada en mano contra las tropas enemigas para evitar captura. Su cabeza fue cercenada y colgada de una columna desde la que ",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://www.despertaferro-ediciones.com/revistas/numero/desperta-ferro-antigua-y-medieval-caida-de-constantinopla-1453-bizancio-otomano",
      "ahora": "https://es.wikipedia.org/wiki/Constantino_XI_Pale%C3%B3logo"
     }
@@ -285,6 +309,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 0,
     "comprobado": 3,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -305,6 +331,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 2,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -325,6 +353,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 2,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -339,7 +369,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -357,6 +388,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 0,
     "comprobado": 5,
     "sin_confirmar": 3,
     "cifras_en_fuente": 0,
@@ -377,6 +410,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 4,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -389,14 +424,16 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 7,
-    "enciclopedia": 2,
+    "enciclopedia": 1,
     "oficial": 0,
     "prensa": 2,
-    "otros": 3,
-    "debiles": 3,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 1,
     "comprobado": 5,
     "sin_confirmar": 3,
     "cifras_en_fuente": 1,
@@ -409,16 +446,17 @@
    "refuerzo": {
     "consultas": 7,
     "fallos": 0,
-    "reforzadas": 2,
+    "reforzadas": 1,
     "cifras": 1,
-    "devueltas": 1
+    "devueltas": 1,
+    "lecturas": 1
    },
    "reforzadas": [
     {
      "id": "posicion",
      "n": "Taiwán controla el Estrecho estratégico entre Asia y el Pacífico",
      "d": "La isla se sitúa en la primera cadena defensiva contra el expansionismo naval de China. Su control alteraría las rutas comerciales globales y la proyección mili",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235?amp=1",
      "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
     },
@@ -446,6 +484,8 @@
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 1,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -466,6 +506,8 @@
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 1,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -486,6 +528,8 @@
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 1,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -500,7 +544,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -518,6 +563,8 @@
     "cifras": 11,
     "cifras_buena": 5,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 6,
+    "cifras_comprobado_buena": 3,
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -538,6 +585,8 @@
     "cifras": 11,
     "cifras_buena": 5,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 3,
     "comprobado": 3,
     "sin_confirmar": 7,
     "cifras_en_fuente": 0,
@@ -558,6 +607,8 @@
     "cifras": 11,
     "cifras_buena": 5,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 3,
     "comprobado": 3,
     "sin_confirmar": 7,
     "cifras_en_fuente": 0,
@@ -572,7 +623,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -590,6 +642,8 @@
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 2,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -610,6 +664,8 @@
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 2,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -622,14 +678,16 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 10,
-    "enciclopedia": 3,
+    "enciclopedia": 1,
     "oficial": 3,
     "prensa": 0,
-    "otros": 4,
-    "debiles": 4,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 2,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -642,16 +700,17 @@
    "refuerzo": {
     "consultas": 2,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 1,
     "cifras": 1,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 2
    },
    "reforzadas": [
     {
      "id": "centro_",
      "n": "La infanta Margarita en el centro, damas de honor, Velázquez al easel",
      "d": "En el centro, la infanta Margarita Teresa de Austria. Velázquez la pinta de frente, con la luz de la ventana cayendo sobre ella. A su alrededor, sus damas de ho",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://sunclubnetwork.com/es/revista/las-meninas-de-velazquez-personajes-y-significado",
      "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
@@ -659,7 +718,7 @@
      "id": "espejo",
      "n": "El espejo del fondo refleja al rey Felipe IV y la reina",
      "d": "En la pared del fondo cuelga un espejo pequeño. En su reflejo aparecen solo dos rostros: el rey Felipe IV y su esposa Mariana de Austria. El resto de la escena ",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://educadua.com/el-significado-y-la-importancia-de-las-meninas-de-velazquez",
      "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
@@ -687,6 +746,8 @@
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 2,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -707,6 +768,8 @@
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -727,6 +790,8 @@
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -741,7 +806,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -759,6 +825,8 @@
     "cifras": 4,
     "cifras_buena": 0,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 4,
+    "cifras_comprobado_buena": 0,
     "comprobado": 12,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -779,6 +847,8 @@
     "cifras": 4,
     "cifras_buena": 0,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -799,6 +869,8 @@
     "cifras": 4,
     "cifras_buena": 0,
     "cifras_blog": 4,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -813,7 +885,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -831,6 +904,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -851,6 +926,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -871,6 +948,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -885,7 +964,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -903,6 +983,8 @@
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 0,
     "comprobado": 6,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -923,6 +1005,8 @@
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 5,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -943,6 +1027,8 @@
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 5,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -957,7 +1043,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -975,6 +1062,8 @@
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 6,
+    "cifras_comprobado_buena": 0,
     "comprobado": 17,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -995,6 +1084,8 @@
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 11,
     "sin_confirmar": 6,
     "cifras_en_fuente": 0,
@@ -1015,6 +1106,8 @@
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 11,
     "sin_confirmar": 6,
     "cifras_en_fuente": 0,
@@ -1029,7 +1122,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    },
    "reforzadas": []
   },
@@ -1047,6 +1141,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -1067,6 +1163,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -1079,19 +1177,21 @@
    "wikipedia": {
     "piezas": 15,
     "con_fuente": 11,
-    "enciclopedia": 4,
+    "enciclopedia": 3,
     "oficial": 2,
     "prensa": 0,
-    "otros": 5,
-    "debiles": 5,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 11,
-    "urls_enciclopedia": 4,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 6
@@ -1099,9 +1199,10 @@
    "refuerzo": {
     "consultas": 9,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 2,
     "cifras": 2,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 1
    },
    "reforzadas": [
     {
@@ -1116,7 +1217,7 @@
      "id": "falso9",
      "n": "Messi falso nueve: creatividad del delantero",
      "d": "Guardiola reposiciona a Messi como falso 9: se retira hacia el mediocampo, desorganiza defensas, crea espacios para extremos. Redefinió el rol del delantero par",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marco-una-era",
      "ahora": "https://es.wikipedia.org/wiki/Delantero"
     },
@@ -1144,6 +1245,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 0,
     "comprobado": 10,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
@@ -1164,6 +1267,8 @@
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1176,19 +1281,21 @@
    "wikipedia": {
     "piezas": 13,
     "con_fuente": 13,
-    "enciclopedia": 7,
+    "enciclopedia": 4,
     "oficial": 0,
     "prensa": 0,
-    "otros": 6,
-    "debiles": 6,
+    "otros": 9,
+    "debiles": 9,
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
-    "urls_unicas": 11,
-    "urls_enciclopedia": 4,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
@@ -1196,16 +1303,17 @@
    "refuerzo": {
     "consultas": 9,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 3
    },
    "reforzadas": [
     {
      "id": "union_iglesias",
      "n": "Cisma cristiano: Ortodoxos contra Roma",
      "d": "La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencie",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://timelessmyths.com/stories/why-did-constantinople-fall",
      "ahora": "https://es.wikipedia.org/wiki/Iglesia_ortodoxa"
     },
@@ -1213,7 +1321,7 @@
      "id": "rutas_comerciales",
      "n": "El bloqueo de las rutas orientales impulsa los descubrimientos",
      "d": "El control otomano de las rutas hacia Asia encareció el comercio de especias y seda. Portugal y Castilla buscaron vías alternativas por mar, lo que desembocó en",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-inicio-y-el-comienzo-de-otro",
      "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
     },
@@ -1221,7 +1329,7 @@
      "id": "despues_edad_moderna",
      "n": "1453 como frontera entre Edad Media y Moderna",
      "d": "La historiografía tradicional usa 1453 como una de las fechas de inicio de la Edad Moderna, junto con 1492. El debate sigue abierto sobre si esta periodización ",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://www.scribd.com/presentation/660410206/Causas-y-consecuencias-de-la-caida-de-Constantinopla",
      "ahora": "https://es.wikipedia.org/wiki/Edad_Moderna"
     }
@@ -1241,6 +1349,8 @@
     "cifras": 4,
     "cifras_buena": 1,
     "cifras_blog": 3,
+    "cifras_comprobado_blog": 3,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1261,6 +1371,8 @@
     "cifras": 4,
     "cifras_buena": 1,
     "cifras_blog": 3,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -1273,19 +1385,21 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 5,
+    "enciclopedia": 4,
     "oficial": 0,
     "prensa": 1,
-    "otros": 6,
-    "debiles": 6,
+    "otros": 7,
+    "debiles": 7,
     "cifras": 4,
     "cifras_buena": 1,
     "cifras_blog": 3,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
@@ -1293,16 +1407,17 @@
    "refuerzo": {
     "consultas": 7,
     "fallos": 0,
-    "reforzadas": 1,
+    "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 1
    },
    "reforzadas": [
     {
      "id": "estrecho",
      "n": "El estrecho de Taiwán: corredor marítimo global",
      "d": "El estrecho conecta el Pacífico con el mar de China Meridional y el índico. Una crisis allí interrumpiría cadenas de suministro, transporte marítimo, energía y ",
-     "por": "anclas",
+     "por": "lectura",
      "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
      "ahora": "https://es.wikipedia.org/wiki/Relaciones_internacionales_de_la_Rep%C3%BAblica_Popular_China"
     }
@@ -1323,6 +1438,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 13,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
@@ -1343,6 +1460,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 13,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
@@ -1357,7 +1476,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   },
   {
@@ -1373,6 +1493,8 @@
     "cifras": 3,
     "cifras_buena": 2,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 2,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -1393,6 +1515,8 @@
     "cifras": 3,
     "cifras_buena": 2,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 2,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
@@ -1407,7 +1531,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   },
   {
@@ -1423,6 +1548,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
@@ -1434,8 +1561,8 @@
    },
    "wikipedia": {
     "piezas": 18,
-    "con_fuente": 16,
-    "enciclopedia": 6,
+    "con_fuente": 15,
+    "enciclopedia": 5,
     "oficial": 1,
     "prensa": 0,
     "otros": 9,
@@ -1443,11 +1570,13 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 8,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
-    "urls_unicas": 15,
-    "urls_enciclopedia": 6,
+    "urls_unicas": 14,
+    "urls_enciclopedia": 5,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 8
@@ -1455,9 +1584,10 @@
    "refuerzo": {
     "consultas": 4,
     "fallos": 0,
-    "reforzadas": 1,
+    "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 1
    }
   },
   {
@@ -1473,6 +1603,8 @@
     "cifras": 7,
     "cifras_buena": 1,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 3,
+    "cifras_comprobado_buena": 1,
     "comprobado": 6,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1493,6 +1625,8 @@
     "cifras": 7,
     "cifras_buena": 1,
     "cifras_blog": 6,
+    "cifras_comprobado_blog": 3,
+    "cifras_comprobado_buena": 1,
     "comprobado": 6,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1507,7 +1641,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   },
   {
@@ -1523,6 +1658,8 @@
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 1,
     "comprobado": 10,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1543,6 +1680,8 @@
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 1,
     "comprobado": 10,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1557,7 +1696,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   },
   {
@@ -1573,6 +1713,8 @@
     "cifras": 7,
     "cifras_buena": 6,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 4,
     "comprobado": 7,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1593,6 +1735,8 @@
     "cifras": 7,
     "cifras_buena": 6,
     "cifras_blog": 1,
+    "cifras_comprobado_blog": 1,
+    "cifras_comprobado_buena": 4,
     "comprobado": 7,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
@@ -1607,7 +1751,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   },
   {
@@ -1623,6 +1768,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 6,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -1643,6 +1790,8 @@
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
+    "cifras_comprobado_blog": 0,
+    "cifras_comprobado_buena": 0,
     "comprobado": 6,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
@@ -1657,7 +1806,8 @@
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
-    "devueltas": 0
+    "devueltas": 0,
+    "lecturas": 0
    }
   }
  ]

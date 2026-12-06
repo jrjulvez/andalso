@@ -124,7 +124,7 @@ ${escTxt()}
 REGLAS DE VERDAD (se comprueban después; lo que no las cumple se quita)
 - Busca en la web lo que dependa de la actualidad o de una cifra. Solo lo que confirmes o sea conocimiento asentado.
 - Cada cifra, con su "fuente" (url real que hayas visto). Sin fuente, no pongas la cifra.
-- FUENTES (quien lo usa estudia con esto): primero enciclopedias y universidades (es.wikipedia.org, Britannica, revistas académicas, centros de estudio), organismos, tribunales y museos (BOE, el tribunal, INE, UNESCO, la web del museo) y prensa de referencia; en una sentencia, el boletín o el tribunal antes que nada; en una noticia, el organismo y la prensa. Un blog, una web de viajes o de posicionamiento, solo si no hay otra cosa, y entonces "sin confirmar". Al buscar, pide la referencia (añade «Wikipedia», el organismo o el tribunal a la consulta). Si tienes más de una fuente buena para una idea, ponlas en "fuentes" (máx. 3, la mejor primero).
+- FUENTES (quien lo usa estudia con esto): primero enciclopedias y universidades (es.wikipedia.org, Britannica, revistas académicas), organismos, tribunales y museos (en una sentencia, el boletín o el tribunal) y prensa de referencia. Un blog o una web de viajes o SEO, solo si no hay otra cosa, y "sin confirmar". Al buscar, añade «Wikipedia», el organismo o el tribunal a la consulta. Varias fuentes buenas: "fuentes" (máx. 3, la mejor primero).
 - Citas: solo literales, en "cita":{"texto","autor","fuente"}; si no la tienes literal y con fuente, no la pongas (resúmela sin comillas).
 - Toda voz, postura, actor o especulación lleva "quien" (con nombre). Nunca personas privadas.
 - Nada de pronósticos tuyos: lo futuro, solo si alguien con nombre lo plantea ("especulativo") o tiene fecha confirmada ("previsto").
@@ -443,9 +443,10 @@ Devuelve SOLO esto dentro de <json></json>:
 
   // ---------- reforzar con una obra de referencia (opcional, sin IA: o.referencia(q) → [{ url, titulo, texto }], p. ej. A.wikipedia()) ----------
   // Para cada pieza débil (solo blogs), sin fuente o con una cifra que no está en su fuente, busca en la referencia y solo la añade
-  // si la página la sostiene de verdad: todas sus cifras y, junto a la primera, algo más de la idea (un nombre o un año); sin
-  // cifras, varios de sus nombres y años juntos en el mismo párrafo. Entonces pasa a ser su fuente (si es mejor) y la cifra queda
-  // hallada; si el motor la había rebajado, vuelve a «comprobado». Lo que no se sostiene se queda como estaba.
+  // si la página la sostiene de verdad: el artículo es el del tema o nombra algo de la idea, y trae todas sus cifras (con su %) y,
+  // junto a la primera, otras dos cosas de la idea. Entonces pasa a ser su fuente (si es mejor), la cifra queda hallada y, si el
+  // motor la había rebajado, vuelve a «comprobado». Sin cifras, si sus nombres, años y palabras están juntos en un párrafo, el
+  // artículo queda como «lectura» (para seguir leyendo), no como prueba, salvo con o.anclas = 'fuente'. Lo demás, como estaba.
   const VACIAS = new Set('el la los las un una unos unas uno de del al en y e o u por para con sin tras desde hasta sobre entre ante bajo segun su sus se que lo este esta estos estas ese esa como mas pero si no ya hay fue era es son tambien cuando donde porque aunque durante antes despues hoy'.split(' '));
   const VENTANA = 400;
   const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -473,7 +474,7 @@ Devuelve SOLO esto dentro de <json></json>:
   const palabrasDe = t => sinAcentos(t).split(/[^a-z0-9ñ]+/).filter(w => (w.length >= 4 || /^\d{3,}$/.test(w)) && !VACIAS.has(w));
   function aTema(titulo, idea, tema) {
     const delTema = new Set(palabrasDe(tema || '')), propias = palabrasDe(titulo).filter(w => !delTema.has(w));
-    if (!propias.length) return true; // el artículo del tema
+    if (propias.length * 2 <= palabrasDe(titulo).length) return true; // el artículo del tema (la mitad de su título está en el tema)
     const t = ' ' + palabrasDe(idea).join(' ') + ' ';
     return propias.some(w => t.includes(' ' + w.slice(0, Math.max(4, w.length - 2))));
   }
@@ -508,7 +509,7 @@ Devuelve SOLO esto dentro de <json></json>:
   }
   async function refuerzaFuentes(es, o) {
     o = o || {}; const max = o.max == null ? 8 : o.max, cache = o.cache || new Map();
-    const res = { consultas: 0, fallos: 0, reforzadas: 0, cifras: 0, devueltas: 0 };
+    const res = { consultas: 0, fallos: 0, reforzadas: 0, cifras: 0, devueltas: 0, lecturas: 0 };
     if (typeof o.referencia !== 'function') return Object.assign(es.verificacion, { refuerzo: res }) && es;
     const busca = async q => {
       q = limpia(q).slice(0, 200); if (!q) return [];
@@ -527,6 +528,8 @@ Devuelve SOLO esto dentro de <json></json>:
       for (const q of [tema, i.n]) { for (const r of await busca(q)) { if (aTema(r.titulo, texto, temaTxt) && sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
       if (!hallada) continue;
       const u = urlOK(hallada.url), antes = i.fuente;
+      // sin cifra, el parecido no basta para probar la idea (en la medición, 5 de 9 eran buenas): queda como lectura para seguir, no como fuente
+      if (!a.nums.length && o.anclas !== 'fuente') { i.lectura = { url: u, titulo: limpia(hallada.titulo) }; res.lecturas++; continue; }
       ponFuentes(i, fuentesDe({ fuentes: [u].concat(i.fuentes || (i.fuente ? [i.fuente] : [])) }, es.tipo));
       i.refuerzo = { url: u, por: a.nums.length ? 'cifra' : 'anclas', antes: antes || '' };
       res.reforzadas++;
@@ -569,7 +572,7 @@ Devuelve SOLO esto dentro de <json></json>:
       if (i.lugar) Object.assign(o, { lat: i.lugar.lat, lon: i.lugar.lon, lugar: i.lugar.n });
       if (i.dia) o.paso = i.dia; if (i.orden != null) o.orden = i.orden; if (i.sala) o.sala = i.sala; if (i.cita) o.cita = i.cita;
       if (i.campo) { o.px = i.campo.x; o.py = i.campo.y; } if (!campo && y != null) o.y = y;
-      if (i.fuentes) o.fuentes = i.fuentes; if (i.clase_fuente) o.clase_fuente = i.clase_fuente; if (i.debil) o.debil = true;
+      if (i.fuentes) o.fuentes = i.fuentes; if (i.clase_fuente) o.clase_fuente = i.clase_fuente; if (i.debil) o.debil = true; if (i.lectura) o.lectura = i.lectura;
       if (i.estado === 'leyenda') o.leyenda = true; if (i.estado === 'especulativo') o.especulativo = true; return o; };
     const centro = Object.assign(el(Object.assign({ id: 'centro', papel: 'centro' }, es.centro)), { nosabe: es.centro.nosabe, sabe: es.centro.sabe });
     return { q: q || es.entrada || '', titulo: es.titulo, resumen: es.subtitulo, escenario: es.escenario.principal, tiempo: es.escenario.viable && es.escenario.viable.tiempo ? 'anos' : 'ninguno',

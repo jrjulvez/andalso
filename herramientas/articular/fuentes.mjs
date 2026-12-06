@@ -2,6 +2,7 @@
 // Uso:
 //   node herramientas/articular/fuentes.mjs                 → antes (esquemas grabados) y después (el texto grabado, leído con el motor de hoy)
 //   NODE_USE_ENV_PROXY=1 node herramientas/articular/fuentes.mjs --wikipedia → además (detrás de un proxy, con NODE_USE_ENV_PROXY=1), refuerza con Wikipedia directa (gratis, sin clave; unas 300-500 peticiones)
+//   … --anclas                                              → el parecido sin cifras también cuenta como fuente (para medir el techo)
 //   … --guarda docs/banco/fuentes-2026-12-06.json           → deja el detalle en un archivo
 // Datos: docs/banco/articular-2026-12-06-{haiku,haiku-v2,sonnet}.json (15 articulaciones) y docs/bucle/escenario/*.json (la app de escenarios).
 import { createRequire } from 'module';
@@ -20,7 +21,7 @@ const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
 // una pieza: { n, d, fuente, fuentes, estado } (centro e ideas de un esquema, o elementos de una capa del escenario)
 function mide(piezas) {
-  const r = { piezas: piezas.length, con_fuente: 0, enciclopedia: 0, oficial: 0, prensa: 0, otros: 0, debiles: 0, urls: new Map(), cifras: 0, cifras_buena: 0, cifras_blog: 0, comprobado: 0, sin_confirmar: 0, cifras_en_fuente: 0 };
+  const r = { piezas: piezas.length, con_fuente: 0, enciclopedia: 0, oficial: 0, prensa: 0, otros: 0, debiles: 0, urls: new Map(), cifras: 0, cifras_buena: 0, cifras_blog: 0, cifras_comprobado_blog: 0, cifras_comprobado_buena: 0, comprobado: 0, sin_confirmar: 0, cifras_en_fuente: 0 };
   for (const i of piezas) {
     const fsx = A.fuentesDe(i, i._tipo);
     fsx.forEach(u => r.urls.set(u, A.claseFuente(u)));
@@ -29,7 +30,10 @@ function mide(piezas) {
     if (!fsx.length) continue;
     r.con_fuente++;
     const c = A.claseFuente(fsx[0]); r[c]++; if (c === 'otros') r.debiles++;
-    if (A.tieneCifra(i.n + ' ' + (i.d || i.sabe || ''))) { r.cifras++; c === 'otros' ? r.cifras_blog++ : r.cifras_buena++; if (i.cifra_en_fuente) r.cifras_en_fuente++; }
+    if (A.tieneCifra(i.n + ' ' + (i.d || i.sabe || ''))) {
+      r.cifras++; c === 'otros' ? r.cifras_blog++ : r.cifras_buena++; if (i.cifra_en_fuente) r.cifras_en_fuente++;
+      if (i.estado === 'comprobado' || i.marca === 'comprobado') c === 'otros' ? r.cifras_comprobado_blog++ : r.cifras_comprobado_buena++;
+    }
   }
   const u = [...r.urls.values()];
   r.urls_unicas = u.length; CLASES.forEach(c => { r['urls_' + c] = u.filter(x => x === c).length; });
@@ -84,20 +88,20 @@ if (arg('wikipedia')) {
   wiki = []; todas = { cifras: 0, halladas: 0 };
   for (const fl of filas) {
     const es = JSON.parse(JSON.stringify(fl.es));
-    await A.refuerzaFuentes(es, { referencia: ref, cache, max: 10 });
+    await A.refuerzaFuentes(es, { referencia: ref, cache, max: 10, anclas: arg('anclas') ? 'fuente' : undefined });
     fl.wiki = mide(piezasDe(es)); fl.refuerzo = es.verificacion.refuerzo; wiki.push(fl.wiki);
-    fl.reforzadas = [es.centro].concat(es.ideas).filter(i => i.refuerzo).map(i => ({ id: i.id || 'centro', n: i.n, d: (i.d || i.sabe || '').slice(0, 160), por: i.refuerzo.por, antes: i.refuerzo.antes, ahora: i.refuerzo.url }));
+    fl.reforzadas = [es.centro].concat(es.ideas).filter(i => i.refuerzo || i.lectura).map(i => ({ id: i.id || 'centro', n: i.n, d: (i.d || i.sabe || '').slice(0, 160), por: i.refuerzo ? i.refuerzo.por : 'lectura', antes: i.refuerzo ? i.refuerzo.antes : i.fuente, ahora: i.refuerzo ? i.refuerzo.url : i.lectura.url }));
     // todas las cifras con fuente: ¿están también en Wikipedia? (para comparar con las 35 leídas en su fuente)
-    const es2 = JSON.parse(JSON.stringify(fl.es)); es2.ideas = es2.ideas.filter(i => i.fuente && A.tieneCifra(i.n + ' ' + i.d)); es2.centro = Object.assign({}, es2.centro, A.tieneCifra(es2.centro.n + ' ' + es2.centro.sabe) && es2.centro.fuente ? {} : { n: '', sabe: '' });
-    await A.refuerzaFuentes(es2, { referencia: ref, cache, max: 10, todas: true });
-    const cs = [es2.centro].concat(es2.ideas).filter(i => i.n && A.tieneCifra(i.n + ' ' + (i.d || i.sabe || '')));
+    const es2 = JSON.parse(JSON.stringify(fl.es)); es2.ideas = es2.ideas.filter(i => i.fuente && A.tieneCifra(i.n + ' ' + i.d));
+    await A.refuerzaFuentes(es2, { referencia: ref, cache: new Map(), max: 12, todas: true });
+    const cs = [es2.centro].concat(es2.ideas).filter(i => i.fuente && A.tieneCifra(i.n + ' ' + (i.d || i.sabe || '')));
     todas.cifras += cs.length; todas.halladas += cs.filter(i => i.refuerzo && i.refuerzo.por === 'cifra').length;
     process.stderr.write(`${fl.id} (${fl.archivo}): ${fl.refuerzo.reforzadas} reforzadas, ${fl.refuerzo.cifras} cifras · ${fl.refuerzo.consultas} consultas\n`);
   }
   escWiki = [];
   for (const x of temas) {
     const es = esquemaDeTema(x.t);
-    await A.refuerzaFuentes(es, { referencia: ref, cache, max: 10 });
+    await A.refuerzaFuentes(es, { referencia: ref, cache, max: 10, anclas: arg('anclas') ? 'fuente' : undefined });
     x.refuerzo = es.verificacion.refuerzo; escWiki.push(mide(piezasDe(es)));
     process.stderr.write(`escenario ${x.id}: ${x.refuerzo.reforzadas} reforzadas\n`);
   }
@@ -114,10 +118,11 @@ if (wiki) console.log(linea('Articular, después + Wikipedia', suma(wiki)));
 console.log(linea('Escenario (app), antes', E0));
 if (escWiki) console.log(linea('Escenario (app) + Wikipedia', suma(escWiki)));
 console.log(`\nCifras leídas en su fuente (grabado): ${cifrasLeidas.halladas} halladas de ${cifrasLeidas.halladas + cifrasLeidas.no_halladas} (${pc(cifrasLeidas.halladas, cifrasLeidas.halladas + cifrasLeidas.no_halladas)} %); ${cifrasLeidas.ilegibles} fuentes ilegibles.`);
+console.log(`Cifras dadas por «comprobadas» con solo un blog: antes ${A0.cifras_comprobado_blog}, después ${D0.cifras_comprobado_blog}${wiki ? `, con Wikipedia ${suma(wiki).cifras_comprobado_blog}` : ''}; «comprobadas» con fuente buena: antes ${A0.cifras_comprobado_buena}, después ${D0.cifras_comprobado_buena}${wiki ? `, con Wikipedia ${suma(wiki).cifras_comprobado_buena}` : ''}.`);
 console.log(`Estado «comprobado»: antes ${A0.comprobado} de ${A0.piezas} piezas; después ${D0.comprobado} (${filas.reduce((t, f) => t + f.rebajadas, 0)} cifras con solo un blog pasan a «sin confirmar»)${wiki ? `; con Wikipedia ${suma(wiki).comprobado}` : ''}.`);
 if (wiki) {
   const W = suma(wiki), R = filas.reduce((t, f) => { Object.keys(f.refuerzo).forEach(k => { t[k] = (t[k] || 0) + f.refuerzo[k]; }); return t; }, {});
-  console.log(`Wikipedia: ${R.consultas} consultas (${R.fallos} fallos), ${R.reforzadas} piezas reforzadas, ${R.cifras} cifras halladas, ${R.devueltas} devueltas a «comprobado». Débiles: ${D0.debiles} → ${W.debiles}.`);
+  console.log(`Wikipedia${arg('anclas') ? ' (con --anclas: el parecido también cuenta como fuente)' : ''}: ${R.consultas} consultas (${R.fallos} fallos), ${R.reforzadas} piezas reforzadas, ${R.cifras} cifras halladas, ${R.lecturas || 0} lecturas para seguir, ${R.devueltas} devueltas a «comprobado». Débiles: ${D0.debiles} → ${W.debiles}.`);
   console.log(`(reintentos por 429 de Wikimedia: ${reintentos})`);
   console.log(`Todas las cifras con fuente, buscadas en Wikipedia: ${todas.halladas} de ${todas.cifras} (${pc(todas.halladas, todas.cifras)} %).`);
 }

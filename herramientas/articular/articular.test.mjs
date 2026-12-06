@@ -177,7 +177,10 @@ const WIKI = { url: 'https://es.wikipedia.org/wiki/Guerra_de_Granada', titulo: '
 const consultas = [];
 await A.refuerzaFuentes(fz, { referencia: async q => { consultas.push(q); return /Granada|soldados|Boabdil/i.test(q) ? [WIKI] : [{ url: 'https://es.wikipedia.org/wiki/Otra', titulo: 'Otra', texto: 'Nada que ver. '.repeat(40) }]; } });
 ok(iz('blogcifra').fuente === WIKI.url && iz('blogcifra').cifra_en_fuente === true && iz('blogcifra').estado === 'comprobado' && !iz('blogcifra').debil && iz('blogcifra').fuentes.length === 2 && iz('blogcifra').refuerzo.por === 'cifra', 'refuerzaFuentes: la cifra del blog, hallada en la enciclopedia: pasa a ser su fuente y vuelve a «comprobado»');
-ok(iz('blogsin').fuente === WIKI.url && iz('blogsin').refuerzo.por === 'anclas' && fz.verificacion.refuerzo.reforzadas >= 2 && fz.verificacion.clases.debiles === 0 && consultas.length <= 8, `refuerzaFuentes: sin cifra, cuando sus nombres y años están juntos en la página (${consultas.length} consultas)`);
+ok(iz('blogsin').lectura.url === WIKI.url && iz('blogsin').debil && !iz('blogsin').refuerzo && fz.verificacion.refuerzo.lecturas >= 1 && fz.verificacion.clases.debiles === 1 && consultas.length <= 8, `refuerzaFuentes: sin cifra, el artículo que se le parece queda como lectura, no como prueba (${consultas.length} consultas)`);
+const fz2 = A.normaliza({ tipo: 'hecho', centro: { n: 'La toma de Granada' }, ideas: [{ id: 'b', papel: 'contexto', n: 'Boabdil, el último emir', d: 'Entregó las llaves a los Reyes Católicos.', fuente: 'https://legadonazari.blogspot.com/y' }] }, { hoy: HOY });
+await A.refuerzaFuentes(fz2, { anclas: 'fuente', referencia: async () => [WIKI] });
+ok(fz2.ideas[0].fuente === WIKI.url && fz2.ideas[0].refuerzo.por === 'anclas' && !fz2.ideas[0].debil, 'refuerzaFuentes: con o.anclas = «fuente», el parecido sí pasa a ser su fuente');
 const falsa = A.normaliza({ tipo: 'hecho', centro: { n: 'x' }, ideas: [{ id: 'f', papel: 'explica', n: 'Unos 90.000 soldados castellanos', d: 'En Santa Fe con Fernando.', fuente: 'https://legadonazari.blogspot.com/x', estado: 'comprobado' }] }, { hoy: HOY });
 await A.refuerzaFuentes(falsa, { referencia: async () => [WIKI] });
 ok(falsa.ideas[0].debil && falsa.ideas[0].estado === 'sin confirmar' && !falsa.ideas[0].refuerzo, 'refuerzaFuentes: si la referencia no trae la misma cifra, no se añade nada');

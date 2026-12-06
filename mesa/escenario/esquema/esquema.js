@@ -756,7 +756,7 @@
       const Rx = movil ? 112 : lim((W - M.l - M.r) / 2 - 190, 240, 500), Ry = movil ? 250 : lim((H - M.t - M.b) / 2 - 70, 160, 300);
       const xs = visibles().filter(i => !i.centro), co = { [c.id]: [0, 0] };
       xs.forEach(i => { if (i.eje) co[i.id] = [lim(i.eje[0], -1, 1), lim(i.eje[1], -1, 1)]; });
-      const libres = xs.filter(i => !co[i.id] && rol(i) === 'postura');
+      const libres = xs.filter(i => !co[i.id] && rol(i) === 'postura'); let polos = null;
       if (libres.length) {
         const contra = (a, b) => E.relaciones.some(r => r.tipo === 'contradice' && ((r.a === a.id && r.b === b.id) || (r.a === b.id && r.b === a.id)));
         let par = null; libres.forEach(a => libres.forEach(b => { if (!par && a !== b && contra(a, b)) par = [a, b]; }));
@@ -764,6 +764,7 @@
         // sin coordenadas: la pareja que choca, en esquinas opuestas; las demás, en las otras dos (la distancia dice el desacuerdo)
         const sitios = orden.length <= 4 ? [[-.82, .64], [.82, -.64], [.82, .64], [-.82, -.64]] : orden.map((_, k) => [Math.cos(Math.PI * .8 + k * 2 * Math.PI / orden.length) * .86, Math.sin(Math.PI * .8 + k * 2 * Math.PI / orden.length) * .8]);
         orden.forEach((i, k) => { co[i.id] = sitios[k]; });
+        if (orden.length <= 4) polos = [[orden[0], orden[1]], [orden[2], orden[3]]].filter(x => x[0] && x[1]);
       }
       const resto = xs.filter(i => !co[i.id]), enResto = new Set(resto.map(i => i.id));
       const unida = i => E.relaciones.some(r => (r.a === i.id || r.b === i.id) && r.a !== c.id && r.b !== c.id);
@@ -779,8 +780,12 @@
       const ns = [c].concat(xs).map(i => { const N = S.nodos.get(i.id), b = cajaTodo(Object.assign({}, N, { desp: 0, r: i.centro ? 9 : rol(i) === 'postura' ? 9 : 6 }), 'aba'); return { id: i.id, x: co[i.id][0] * Rx, y: -co[i.id][1] * Ry, caja: [b[0] - 12, b[1] - 8, b[2] + 12, b[3] + 10], fijo: i.centro }; });
       separa(ns, 220);
       ns.forEach(n => { pos[n.id] = { x: n.x, y: n.y, lado: 'aba' }; });
-      // los ejes y sus polos
+      // los ejes y sus polos; sin ejes dados, los ejes son las líneas entre posturas opuestas (cada idea cae entre las que se le parecen)
       const ex = Rx + (movil ? 24 : 60), ey = Ry + 40;
+      if (!E.ejes && polos && polos.length) {
+        polos.forEach(([a, b]) => { const A = pos[a.id], B = pos[b.id], d = Math.hypot(B.x - A.x, B.y - A.y) || 1, ux = (B.x - A.x) / d, uy = (B.y - A.y) / d; svg.push(`<path class="ejec" d="M${A.x + ux * 16},${A.y + uy * 16}L${B.x - ux * 16},${B.y - uy * 16}"/>`); });
+        return { pos, lazos: lazosEjes(c), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .85, kmax: 1.05, fijos: false, ejes: true };
+      }
       svg.push(`<path class="ejec" d="M${-ex},0H${ex}M0,${-ey}V${ey}"/>`, `<path class="ejec punta" d="M${-ex + 7},-5L${-ex},0L${-ex + 7},5M${ex - 7},-5L${ex},0L${ex - 7},5M-5,${-ey + 7}L0,${-ey}L5,${-ey + 7}M-5,${ey - 7}L0,${ey}L5,${ey - 7}"/>`);
       if (E.ejes) {
         const [xi, xd] = E.ejes.x, [ya, yr] = E.ejes.y;
@@ -788,8 +793,8 @@
         else rot.push({ x: -ex, y: 0, dx: -12, html: esc(xi), cl: 'polo izq' }, { x: ex, y: 0, dx: 12, html: esc(xd), cl: 'polo' });
         rot.push({ x: 0, y: -ey, dy: -10, html: esc(yr), cl: 'polo arr' }, { x: 0, y: ey, dy: 10, html: esc(ya), cl: 'polo aba' });
       }
-      const lazos = E.relaciones.filter(r => pos[r.a] && pos[r.b]).map(r => ({ clave: r.a + '>' + r.b, a: r.a, b: r.b, forma: 'recta', cl: (r.mia ? 'mia' : r.tipo === 'trae' ? 'hilo' : (r.a === c.id || r.b === c.id) ? 'tenue' : '') + (r.tipo === 'contradice' ? ' contradice' : ''), c: r.tipo === 'contradice' ? PALETA[1] : r.tipo === 'trae' ? LUZ : (COLOR[(porId(r.a) || {}).papel] || HUESO), rel: r }));
-      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .85, kmax: 1.05, fijos: false, ejes: true };
+      return { pos, lazos: lazosEjes(c, pos), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .85, kmax: 1.05, fijos: false, ejes: true };
+      function lazosEjes() { return E.relaciones.filter(r => pos[r.a] && pos[r.b]).map(r => ({ clave: r.a + '>' + r.b, a: r.a, b: r.b, forma: 'recta', cl: (r.mia ? 'mia' : r.tipo === 'trae' ? 'hilo' : (r.a === c.id || r.b === c.id) ? 'tenue' : '') + (r.tipo === 'contradice' ? ' contradice' : ''), c: r.tipo === 'contradice' ? PALETA[1] : r.tipo === 'trae' ? LUZ : (COLOR[(porId(r.a) || {}).papel] || HUESO), rel: r })); }
     }
     // 6. ACTORES E INTERESES: los actores en corro; lo que se juega cada uno, entre ellos
     L.actores = () => celeste('actores');
@@ -1030,7 +1035,7 @@
         ${rels.length ? `<h3>Se une con</h3><ul>${rels.map((r, k) => { const otro = porId(r.a === id ? r.b : r.a), t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo, r.tipoTxt || r.tipo]; return `<li><button data-ir="${esc(otro.id)}" data-k="${k}" style="--c:${COLOR[otro.papel] || HUESO}"><i>${r.a === id ? '→ ' + esc(t[0]) : '← ' + esc(t[1])}</i>${esc(otro.titulo)}${r.porque ? `<small>${esc(r.porque)}</small>` : ''}</button></li>`; }).join('')}</ul>` : ''}
         <h3>${i.mia ? 'Tu idea' : 'Tu nota'}</h3><textarea rows="2" placeholder="${i.mia ? 'Cuéntate algo más de esta idea' : 'Lo que tú piensas, o lo que te quieres llevar'}">${esc(i.nota || '')}</textarea>
         <div class="acc"><button data-unir>Unir con otra idea</button>${i.mia ? '<button class="gris" data-quita>Quitar tu idea</button>' : ''}</div>`;
-      ficha.classList.add('on');
+      ficha.classList.add('on'); if (!cont.classList.contains('con-ficha')) { cont.classList.add('con-ficha'); emite('ficha', true); }
       ficha.querySelector('.cierra').onclick = cierra;
       ficha.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { vuelaA(b.dataset.ir); abre(b.dataset.ir); });
       const ta = ficha.querySelector('textarea'); let tN = 0;
@@ -1042,7 +1047,7 @@
       if (op.onIdea) try { op.onIdea(i); } catch (e) { }
       emite('tocar', i);
     }
-    function cierra() { ficha.classList.remove('on'); S.foco = null; S.uniendo = null; resalta(); }
+    function cierra() { ficha.classList.remove('on'); if (cont.classList.contains('con-ficha')) { cont.classList.remove('con-ficha'); emite('ficha', false); } S.foco = null; S.uniendo = null; resalta(); }
     function vuelaA(id) {
       const N = S.nodos.get(id); if (!N || !N.vis) return;
       const { W, H } = tam(), m = margenes(), k = Math.max(S.cam.k, .9), movil = esMovil();
@@ -1056,7 +1061,7 @@
         <h3>¿Qué relación es?</h3><div class="tipos">${['explica', 'provoca', 'contradice', 'amplia', 'ejemplo', 'tuya'].map(t => `<button data-t="${t}" class="${r.tipo === t ? 'on' : ''}">${t === 'tuya' ? 'otra' : TIPOS[t][0]}</button>`).join('')}</div>
         <h3>¿Por qué?</h3><input maxlength="90" placeholder="En pocas palabras" value="${esc(r.porque)}">
         <div class="acc"><button data-ok>Hecho</button><button class="gris" data-quita>Deshacer</button></div>`;
-      ficha.classList.add('on');
+      ficha.classList.add('on'); if (!cont.classList.contains('con-ficha')) { cont.classList.add('con-ficha'); emite('ficha', true); }
       const guarda = () => { const x = S.est.lazos.find(z => z.a === r.a && z.b === r.b); if (x) { x.tipo = r.tipo; x.porque = r.porque; } emite('relacion', { a: r.a, b: r.b, tipo: r.tipo, porque: r.porque }); cambio(); };
       ficha.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { r.tipo = b.dataset.t; ficha.querySelectorAll('[data-t]').forEach(z => z.classList.toggle('on', z === b)); guarda(); aplica(S.forma, { sinCamara: true }); });
       const inp = ficha.querySelector('input'); inp.oninput = () => { r.porque = inp.value.trim(); guarda(); };
