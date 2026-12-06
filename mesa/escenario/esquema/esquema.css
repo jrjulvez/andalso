@@ -66,7 +66,7 @@
 .esq-lazos path.apaga{opacity:.05!important}
 .esq-lazos path.dibuja{transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.2,1)}
 .esq-lazos .trazo{stroke:var(--luz);stroke-width:2px;stroke-dasharray:3 5;opacity:1;fill:none}
-.esq-porque{position:absolute;left:0;top:0;pointer-events:none;font:400 12px/1.35 var(--dato);color:var(--hueso);white-space:normal;width:max-content;max-width:240px;text-align:center;padding:3px 7px 4px;background:rgba(11,13,18,.8);border-radius:2px;text-shadow:0 0 3px var(--fondo),0 0 8px var(--fondo),0 0 14px var(--fondo);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
+.esq-porque{position:absolute;left:0;top:0;pointer-events:none;font:400 12px/1.35 var(--dato);color:var(--hueso);white-space:normal;width:max-content;max-width:280px;text-align:center;padding:3px 7px 4px;background:rgba(11,13,18,.8);border-radius:2px;text-shadow:0 0 3px var(--fondo),0 0 8px var(--fondo),0 0 14px var(--fondo);transform:translate(-50%,calc(-50% - 14px));opacity:0;transition:opacity .25s}
 .esq-porque b{font-weight:500;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-right:.5em}
 .esq-porque.on{opacity:1}
 .esq.prueba .esq-porque{display:none}
@@ -76,9 +76,9 @@
 .esq-idea .p{position:absolute;left:calc(var(--r) * -1);top:calc(var(--r) * -1);width:calc(var(--r) * 2);height:calc(var(--r) * 2);border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(11,13,18,.92),0 0 14px 2px var(--c);cursor:pointer;transition:transform .25s}
 .esq-idea .p::before{content:"";position:absolute;inset:-12px;border-radius:50%}
 .esq-idea .p::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--c);opacity:0}
-.esq-idea .et{position:absolute;left:calc(var(--r) + 7px);top:-9px;width:max-content;max-width:var(--ancho,196px);cursor:pointer;text-shadow:0 0 2px var(--fondo),0 0 6px var(--fondo),0 0 12px var(--fondo);transition:opacity .3s,transform .9s cubic-bezier(.65,0,.35,1)}
-.esq-idea .et b{display:block;font:600 15.5px/1.22 var(--ui);letter-spacing:-.006em;color:var(--hueso)}
-.esq-idea .et small{display:block;font:400 12px/1.4 var(--dato);color:var(--gris);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esq-idea .et{position:absolute;left:calc(var(--r) + 7px);top:-9px;width:max-content;max-width:var(--ancho,212px);cursor:pointer;text-shadow:0 0 2px var(--fondo),0 0 6px var(--fondo),0 0 12px var(--fondo);transition:opacity .3s,transform .9s cubic-bezier(.65,0,.35,1)}
+.esq-idea .et b{display:block;font:600 15.5px/1.22 var(--ui);letter-spacing:-.006em;color:var(--hueso);text-wrap:balance}
+.esq-idea .et small{display:block;font:400 12px/1.4 var(--dato);color:var(--gris);margin-top:2px;white-space:normal}
 .esq-idea .et em{display:block;font:italic 450 15px/1.3 var(--leer);color:var(--luz);margin-top:4px;max-width:220px}
 .esq-idea .et em:empty{display:none}
 .esq-idea.izq .et{left:auto;right:calc(var(--r) + 7px);text-align:right}
@@ -170,30 +170,30 @@
 .esq-idea.hueco.arr .et b::after,.esq-idea.hueco.aba .et b::after{text-align:center}
 .esq-idea.hueco .et{width:auto;min-width:150px}
 .esq-idea.hueco .et em{display:none}
-.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:''}
 .esq-idea.hueco .p{background:transparent;box-shadow:inset 0 0 0 1.6px var(--luz),0 0 10px 1px rgba(143,209,160,.5)}
 .esq-idea.hueco.listo .p{animation:esq-respira 1.3s ease-in-out infinite}
 .esq-idea.falla .et{animation:esq-tiembla .45s}
 @keyframes esq-respira{50%{transform:scale(1.45)}}
 
 /* ---------- interfaz: escenarios, zoom, leyenda ---------- */
-.esq-formas{position:absolute;top:var(--arriba);right:16px;z-index:20;display:flex;align-items:flex-end;gap:2px;padding:0 0 0 0}
-.esq-formas .k{font:500 12px var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--gris2);margin-right:10px;padding-bottom:9px}
-.esq-formas button{position:relative;padding:8px 9px 9px;font:500 15px/1 var(--ui);color:var(--gris);letter-spacing:-.005em;transition:color .2s;white-space:nowrap}
+.esq-formas{position:absolute;bottom:var(--abajo);left:16px;z-index:20;display:flex;align-items:center;height:40px;max-width:calc(100% - 250px)}
+.esq-formas .fs{display:flex;align-items:center;min-width:0}
+.esq-formas .k{font:500 13px var(--ui);color:var(--gris2);margin-right:6px;white-space:nowrap}
+.esq-formas button{position:relative;min-height:40px;padding:0 9px;font:500 15px/1 var(--ui);color:var(--gris);letter-spacing:-.005em;transition:color .2s;white-space:nowrap}
 .esq-formas button:hover{color:var(--hueso)}
-.esq-formas button::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2px;background:var(--hueso);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.esq-formas button::after{content:"";position:absolute;left:9px;right:9px;bottom:6px;height:2px;background:var(--hueso);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1)}
 .esq-formas button.on{color:var(--hueso)}
 .esq-formas button.on::after{transform:none}
 .esq-formas button sup{font:500 8.5px var(--dato);color:var(--luz);letter-spacing:.06em;margin-left:3px;vertical-align:5px;text-transform:uppercase}
-.esq-formas .sep{width:1px;height:18px;background:var(--borde);margin:0 8px 8px}
+.esq-formas .sep{width:1px;height:18px;background:var(--borde);margin:0 8px;flex:none}
 .esq-formas button.prueba{color:var(--luz)}
 .esq-formas button.prueba::after{background:var(--luz)}
-.esq-zoom{position:absolute;right:16px;bottom:var(--abajo);z-index:20;display:flex;align-items:center;border:1px solid var(--borde);background:var(--vidrio);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:3px}
-.esq-zoom button{width:34px;height:32px;font:400 16px var(--dato);color:var(--gris)}
+.esq-zoom{position:absolute;right:16px;bottom:var(--abajo);z-index:20;display:flex;align-items:center;height:40px}
+.esq-zoom button{width:34px;height:40px;font:400 16px var(--dato);color:var(--gris)}
 .esq-zoom button:hover{color:var(--hueso)}
 .esq-zoom span{font:400 12px var(--dato);color:var(--gris);min-width:38px;text-align:center}
 .esq-zoom .enc{width:auto;padding:0 11px;font:500 12px var(--ui);border-left:1px solid var(--borde)}
-.esq-leyenda{position:absolute;left:16px;bottom:var(--abajo);z-index:20;display:flex;flex-wrap:wrap;gap:4px 16px;max-width:calc(100% - 300px)}
+.esq-leyenda{position:absolute;left:16px;bottom:calc(var(--abajo) + 44px);z-index:20;display:flex;flex-wrap:wrap;gap:4px 16px;max-width:calc(100% - 300px)}
 .esq-leyenda button{display:flex;align-items:center;gap:7px;font:500 12px var(--dato);letter-spacing:.07em;text-transform:uppercase;color:var(--gris);padding:4px 0}
 .esq-leyenda button i{width:14px;height:2px;background:var(--c);box-shadow:0 0 6px var(--c)}
 .esq-leyenda button:hover{color:var(--hueso)}
@@ -201,7 +201,7 @@
 .esq-leyenda button.off i{opacity:.25}
 
 /* ---------- ficha: tarjeta de cristal ---------- */
-.esq-ficha{position:absolute;right:16px;top:calc(var(--arriba) + 46px);width:min(370px,calc(100% - 32px));max-height:calc(100% - var(--arriba) - 46px - var(--abajo) - 50px);overflow:auto;z-index:30;border-radius:4px;background:rgba(16,18,24,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--borde);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 2px 0 var(--c,#F2EEE6);padding:18px 20px 16px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s,transform .22s;user-select:text;-webkit-user-select:text;scrollbar-width:thin}
+.esq-ficha{position:absolute;right:16px;top:calc(var(--arriba) + 8px);width:min(370px,calc(100% - 32px));max-height:calc(100% - var(--arriba) - 8px - var(--abajo) - 52px);overflow:auto;z-index:30;border-radius:4px;background:rgba(16,18,24,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--borde);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 2px 0 var(--c,#F2EEE6);padding:18px 20px 16px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s,transform .22s;user-select:text;-webkit-user-select:text;scrollbar-width:thin}
 .esq-ficha.on{opacity:1;transform:none;pointer-events:auto}
 .esq-ficha .k{font:500 12px var(--dato);color:var(--c);text-transform:uppercase;letter-spacing:.08em}
 .esq-ficha h2{font:650 23px/1.12 var(--ui);letter-spacing:-.02em;margin:8px 26px 6px 0}
@@ -290,7 +290,8 @@
   .esq *,.esq *::before,.esq *::after{animation:none!important;transition-duration:.01s!important}
 }
 .esq-ficha p.matiz{font:400 14px/1.5 var(--ui);color:var(--gris);margin:-6px 0 14px;padding-left:10px;border-left:1px solid rgba(255,255,255,.14)}
-.esq-ficha .estado span a+a,.esq-ficha .estado span a{white-space:nowrap}
+.esq-ficha .estado{flex-wrap:wrap}
+.esq-ficha .estado span a{overflow-wrap:anywhere}
 .esq-ficha blockquote{margin:0 0 14px;padding:0 0 0 12px;border-left:2px solid var(--c);font:italic 400 16px/1.5 var(--leer);color:#DCD7CE}
 .esq-ficha blockquote cite{display:block;font:normal 400 12px var(--dato);color:var(--gris);margin-top:4px}
 .esq-escala{position:absolute;right:16px;bottom:calc(var(--abajo) + 46px);z-index:19;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
@@ -315,14 +316,70 @@
 .esq-rotulos .anillo{font:500 12px/1 var(--dato);letter-spacing:.14em;text-transform:uppercase;color:var(--c);opacity:.9;white-space:nowrap;transform:translate(0,-50%)}
 .esq-rotulos .anillo.izq{transform:translate(-100%,-50%)}
 .esq-rotulos .anillo.med{transform:translate(-50%,-50%)}
-.esq-lazos path.radio{stroke-width:1.1px;opacity:.55}
-.esq-lazos path.radio.punteo{stroke-dasharray:3 4;opacity:.4}
+.esq-lazos path.radio{stroke-width:1.2px;opacity:1}
+.esq-lazos path.radio.punteo{stroke-dasharray:3 4}
+.esq-lazos path.radio.luce{stroke:var(--c)!important;opacity:.85!important;stroke-width:1.4px}
+.esq-lazos path.radio.apaga{opacity:.12!important}
 .esq-lazos path.cruza:not(.luce){opacity:0}
 @media (max-width:760px){
   .esq-idea .bloque{width:calc(100vw - 32px);max-width:520px}
-  .esq-idea .bloque h2{font-size:27px}
+  .esq-idea .bloque h2{font-size:25px}
   .esq-idea .bloque p{font-size:15px}
 }
 .esq-idea .bloque .sello{position:static}
 .esq[data-forma=ideas] .esq-leyenda{display:none}
 .esq[data-forma=ideas] .esq-idea.breve .et small{display:none}
+
+/* ---------- segunda pasada (06-12-2026) ---------- */
+.esq[data-forma=ideas] .esq-idea.breve .et{--ancho:180px}
+.esq-idea.breve1 .et small{display:none}
+/* las relaciones entre ideas del mapa: por dentro del anillo o rodeando el bloque, tenues */
+.esq-lazos path.idrel{opacity:.32}
+.esq-lazos path.hilo{stroke:var(--luz);stroke-width:1.3px;opacity:.6;stroke-dasharray:1 4}
+/* el móvil: la espina del esquema */
+.esq-fondo .espina{fill:none;stroke:rgba(242,238,230,.2);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.esq-fondo .rama-e{fill:none;stroke-width:1.2px;opacity:.55;vector-effect:non-scaling-stroke}
+.esq-rotulos .anillo.placa{background:var(--fondo);padding:3px 8px;opacity:1}
+/* tu pregunta, hecha nodo */
+.esq-idea.preg .p{background:var(--fondo);box-shadow:inset 0 0 0 1.6px var(--luz),0 0 12px 2px rgba(143,209,160,.55)}
+.esq-idea.preg .et b{font:italic 500 17px/1.25 var(--leer);color:var(--luz);letter-spacing:0}
+.esq-idea.preg .et small{color:rgba(143,209,160,.7)}
+/* lo nuevo: un halo verde unos segundos */
+.esq-idea.nuevo .p::after{opacity:.85;inset:-7px;border-color:var(--luz);border-width:1.2px;animation:esq-halo 2.2s ease-in-out infinite}
+.esq-idea.nuevo .et::before{content:"nuevo";position:absolute;top:-17px;left:0;font:500 12px var(--ui);color:var(--luz);letter-spacing:.01em}
+.esq-idea.nuevo.izq .et::before{left:auto;right:0}
+.esq-idea.nuevo.arr .et::before,.esq-idea.nuevo.aba .et::before{left:50%;transform:translateX(-50%)}
+.esq-idea.nuevo.aba .et::before{top:auto;bottom:-17px}
+@keyframes esq-halo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.35);opacity:.35}}
+/* el plano de posturas: dos ejes y sus polos */
+.esq-fondo .ejec{fill:none;stroke:rgba(242,238,230,.2);stroke-width:1.1px;vector-effect:non-scaling-stroke}
+.esq-rotulos .polo{font:italic 400 15px/1.25 var(--leer);color:rgba(242,238,230,.62);white-space:normal;width:max-content;max-width:200px;transform:translate(0,-50%)}
+.esq-rotulos .polo.izq{transform:translate(-100%,-50%);text-align:right}
+.esq-rotulos .polo.arr{transform:translate(-50%,-100%);text-align:center}
+.esq-rotulos .polo.aba{transform:translate(-50%,0);text-align:center}
+.esq-rotulos .polo.arr.ini{transform:translate(0,-100%);text-align:left;max-width:150px}
+.esq-rotulos .polo.arr.fin{transform:translate(-100%,-100%);text-align:right;max-width:150px}
+/* las cabeceras de las columnas de causa y efecto, con su raya */
+.esq-rotulos .cabeza.izq{padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);min-width:150px}
+@media (max-width:760px){
+  .esq[data-forma=ideas] .esq-idea .et{--ancho:146px}
+  .esq[data-forma=ideas] .esq-idea .et b{font-size:15px}
+  /* las vistas arriba, deslizables; «Ponte a prueba» siempre a la vista */
+  .esq-formas{top:var(--arriba);bottom:auto;left:0;right:0;max-width:none;height:46px;padding:0 0 0 4px;background:var(--fondo);overflow:visible}
+  .esq-formas .fs{flex:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  .esq-formas .fs::-webkit-scrollbar{display:none}
+  .esq-formas button{min-height:44px}
+  .esq-formas .sep{margin:0 2px}
+  .esq-formas button.prueba{flex:none;padding:0 12px}
+  /* la ficha, a pantalla completa */
+  .esq-ficha{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;max-height:none;border-radius:0;border:0;padding:max(20px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));transform:translateY(16px);z-index:60;background:rgba(11,13,18,.97)}
+  .esq-ficha .cierra{right:8px;top:max(8px,env(safe-area-inset-top));width:44px;height:44px;font-size:28px}
+  .esq-ficha h2{margin-right:44px}
+  /* ponte a prueba: las piezas en una tira que se desliza, sin tapar los huecos */
+  .esq-banco{left:8px;right:8px;width:auto;transform:none;padding:8px 10px 10px}
+  .esq-banco .bcab{margin-bottom:6px}
+  .esq-banco .bcab b{font-size:13px}
+  .esq-banco .fichas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .esq-banco .fichas::-webkit-scrollbar{display:none}
+  .esq-banco .fichas button{flex:none;min-height:44px}
+}

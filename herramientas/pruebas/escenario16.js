@@ -77,7 +77,7 @@ const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? 
     ok(await p.locator('#puertas .puerta').count() === 3, `${nom}: tres hilos para seguir (${await p.locator('#puertas .puerta').count()})`);
     ok(await p.evaluate(() => { const t = window.andalsoApp.tema(); return t && !t.demo && t.escenario === 'hecho' && t.forma === 'historia'; }) && llamadas === 0, `${nom}: lo grabado se abre como tema tuyo, hecho histórico, sin llamar a la IA`);
     // 4 · con cuenta, algo nuevo: UNA llamada (motor/articular.js) deja el esquema entero; la comprobación, si queda cupo
-    await p.evaluate(() => localStorage.setItem('aa_codigo', 'prueba-123456'));
+    await p.evaluate(() => { localStorage.setItem('aa_codigo', 'prueba-123456'); localStorage.setItem('aa_perfil', JSON.stringify({ donde: 'España' })); }); // el perfil ya no supone país: el hilo de prueba «Porque vives en España» lo necesita
     for (const [id, txt, n] of [['filosofica', '¿Somos libres si todo tiene una causa?', '10-filosofica'], ['noticia', 'Me llega por WhatsApp: «El euríbor se dispara, cierra noviembre en el 3,3 %. Las hipotecas van a subir 95 euros al mes»', '11-whatsapp']]) {
       esquema = Object.assign({}, caso(id).r, id === 'filosofica' ? { hilos: [
         { tipo: 'acercar', pregunta: '¿Qué dice el Código Penal español de la culpa?', porque: 'Porque vives en España: el Código Penal da por hecho que eliges cuando juzga la culpa de alguien.', anade: { lado: 'depende', rama: 'La culpa en el Derecho', cuelga: [] } },

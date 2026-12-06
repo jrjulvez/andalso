@@ -7,6 +7,7 @@
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 const require = createRequire(import.meta.url);
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const A = require(path.join(raiz, 'motor/articular.js'));
@@ -63,8 +64,20 @@ for (const fl of filas) { fl.despues = mide(piezasDe(fl.es)); fl.rebajadas = fl.
 const UA = { 'User-Agent': 'andalso-banco-fuentes/1.0 (medicion sin animo de lucro)' };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // la salida de esta máquina es compartida y Wikimedia limita por IP: con 429 se espera y se reintenta (hasta 8 veces)
+// lo ya pedido se guarda en una caché local (fuera del repo) para repetir la medición sin volver a pedirlo
 let reintentos = 0;
-const lentoFetch = async (u, o) => { for (let k = 0; ; k++) { await espera(k ? Math.min(30000, 1500 * 2 ** k) : 250); const r = await fetch(u, o); if (r.status !== 429 || k >= 7) return r; reintentos++; } };
+const CACHE = val('cache') || path.join(os.tmpdir(), 'andalso-wikipedia-cache.json');
+const enDisco = (() => { try { return JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch (e) { return {}; } })();
+const comoRespuesta = t => ({ ok: true, status: 200, json: async () => JSON.parse(t) });
+const lentoFetch = async (u, o) => {
+  if (enDisco[u]) return comoRespuesta(enDisco[u]);
+  for (let k = 0; ; k++) {
+    await espera(k ? Math.min(30000, 1500 * 2 ** k) : 250);
+    const r = await fetch(u, o);
+    if (r.ok) { const t = await r.text(); enDisco[u] = t; fs.writeFileSync(CACHE, JSON.stringify(enDisco)); return comoRespuesta(t); }
+    if (r.status !== 429 || k >= 7) return r; reintentos++;
+  }
+};
 let wiki = null, escWiki = null, todas = null;
 if (arg('wikipedia')) {
   const ref = A.wikipedia({ fetch: lentoFetch, cabeceras: UA }), cache = new Map();

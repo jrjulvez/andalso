@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T00:28:26.008Z",
+ "fecha": "2026-12-06T00:48:01.707Z",
  "datos": [
   "docs/banco/articular-2026-12-06-haiku.json",
   "docs/banco/articular-2026-12-06-haiku-v2.json",
@@ -48,19 +48,19 @@
  "wikipedia": {
   "piezas": 176,
   "con_fuente": 166,
-  "enciclopedia": 20,
+  "enciclopedia": 49,
   "oficial": 11,
   "prensa": 24,
-  "otros": 111,
-  "debiles": 111,
+  "otros": 82,
+  "debiles": 82,
   "cifras": 46,
-  "cifras_buena": 15,
-  "cifras_blog": 31,
-  "comprobado": 105,
-  "sin_confirmar": 39,
-  "cifras_en_fuente": 0,
-  "urls_unicas": 113,
-  "urls_enciclopedia": 11,
+  "cifras_buena": 16,
+  "cifras_blog": 30,
+  "comprobado": 106,
+  "sin_confirmar": 38,
+  "cifras_en_fuente": 1,
+  "urls_unicas": 136,
+  "urls_enciclopedia": 34,
   "urls_oficial": 8,
   "urls_prensa": 15,
   "urls_otros": 79
@@ -88,8 +88,8 @@
   },
   "wikipedia": {
    "piezas": 85,
-   "con_fuente": 70,
-   "enciclopedia": 19,
+   "con_fuente": 72,
+   "enciclopedia": 21,
    "oficial": 7,
    "prensa": 14,
    "otros": 30,
@@ -100,8 +100,8 @@
    "comprobado": 49,
    "sin_confirmar": 17,
    "cifras_en_fuente": 0,
-   "urls_unicas": 48,
-   "urls_enciclopedia": 12,
+   "urls_unicas": 50,
+   "urls_enciclopedia": 14,
    "urls_oficial": 5,
    "urls_prensa": 7,
    "urls_otros": 24
@@ -115,7 +115,7 @@
  },
  "cifras_en_wikipedia": {
   "cifras": 46,
-  "halladas": 0
+  "halladas": 2
  },
  "casos": [
   {
@@ -183,7 +183,7 @@
    },
    "refuerzo": {
     "consultas": 4,
-    "fallos": 1,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -236,31 +236,56 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 3,
+    "enciclopedia": 6,
     "oficial": 0,
     "prensa": 1,
-    "otros": 8,
-    "debiles": 8,
+    "otros": 5,
+    "debiles": 5,
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
-    "urls_unicas": 8,
-    "urls_enciclopedia": 1,
+    "urls_unicas": 11,
+    "urls_enciclopedia": 4,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
    },
    "refuerzo": {
     "consultas": 9,
-    "fallos": 9,
-    "reforzadas": 0,
+    "fallos": 0,
+    "reforzadas": 3,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "constantino",
+     "n": "Constantino XI murió en la brecha de la puerta de San Romano",
+     "d": "Último emperador romano. Se arrojó espada en mano contra las tropas enemigas para evitar captura. Su cabeza fue cercenada y colgada de una columna desde la que ",
+     "por": "anclas",
+     "antes": "https://www.despertaferro-ediciones.com/revistas/numero/desperta-ferro-antigua-y-medieval-caida-de-constantinopla-1453-bizancio-otomano",
+     "ahora": "https://es.wikipedia.org/wiki/Constantino_XI_Pale%C3%B3logo"
+    },
+    {
+     "id": "renacimiento",
+     "n": "Fuga de eruditos griegos hacia Italia",
+     "d": "Miles de eruditos bizantinos huyeron a Italia con sus manuscritos y conocimiento. Esto aceleró el Renacimiento italiano al llevar el conocimiento clásico greco-",
+     "por": "anclas",
+     "antes": "https://civilizaciones-antiguas.com/bizantinos/caida-constantinopla-1453-fin-imperio-romano",
+     "ahora": "https://es.wikipedia.org/wiki/Guerras_turco-bizantinas"
+    },
+    {
+     "id": "limite",
+     "n": "Jeremy Brotton: comercio no colapsó",
+     "d": "Historiador subraya que para potencias europeas la conquista no fue catástrofe. Meses después Venecia y Génova reanudaron relaciones con Imperio Otomano mucho m",
+     "por": "anclas",
+     "antes": "https://revistadehistoria.es/la-caida-de-constantinopla-y-sus-grandes-consecuencias",
+     "ahora": "https://es.wikipedia.org/wiki/Grecia_otomana"
+    }
+   ]
   },
   {
    "id": "filosofica",
@@ -327,7 +352,7 @@
    },
    "refuerzo": {
     "consultas": 3,
-    "fallos": 3,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -380,31 +405,56 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 7,
-    "enciclopedia": 0,
+    "enciclopedia": 3,
     "oficial": 0,
     "prensa": 2,
-    "otros": 5,
-    "debiles": 5,
+    "otros": 2,
+    "debiles": 2,
     "cifras": 1,
-    "cifras_buena": 0,
-    "cifras_blog": 1,
-    "comprobado": 4,
-    "sin_confirmar": 4,
-    "cifras_en_fuente": 0,
-    "urls_unicas": 5,
-    "urls_enciclopedia": 0,
+    "cifras_buena": 1,
+    "cifras_blog": 0,
+    "comprobado": 5,
+    "sin_confirmar": 3,
+    "cifras_en_fuente": 1,
+    "urls_unicas": 8,
+    "urls_enciclopedia": 3,
     "urls_oficial": 0,
     "urls_prensa": 2,
     "urls_otros": 3
    },
    "refuerzo": {
     "consultas": 9,
-    "fallos": 9,
-    "reforzadas": 0,
-    "cifras": 0,
-    "devueltas": 0
+    "fallos": 0,
+    "reforzadas": 3,
+    "cifras": 1,
+    "devueltas": 1
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "posicion",
+     "n": "Taiwán controla el Estrecho estratégico entre Asia y el Pacífico",
+     "d": "La isla se sitúa en la primera cadena defensiva contra el expansionismo naval de China. Su control alteraría las rutas comerciales globales y la proyección mili",
+     "por": "anclas",
+     "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235?amp=1",
+     "ahora": "https://es.wikipedia.org/wiki/Isla_de_Taiw%C3%A1n"
+    },
+    {
+     "id": "tsmc",
+     "n": "TSMC produce el 90% de los chips más avanzados del mundo",
+     "d": "Taiwan Semiconductor Manufacturing Company es el cuello de botella de la inteligencia artificial, smartphones, armas y toda la tecnología avanzada. Una ruptura ",
+     "por": "cifra",
+     "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
+     "ahora": "https://es.wikipedia.org/wiki/ASML"
+    },
+    {
+     "id": "escudo",
+     "n": "El «escudo de silicio»: disuasión por dependencia mutua",
+     "d": "La teoría estratégica sugiere que China no puede atacar Taiwán sin dañar su propia economía (depende de chips taiwanese) y la mundial. Sin embargo, expertos adv",
+     "por": "anclas",
+     "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
+     "ahora": "https://es.wikipedia.org/wiki/Banco_de_Taiw%C3%A1n"
+    }
+   ]
   },
   {
    "id": "sentencia",
@@ -543,7 +593,7 @@
    },
    "refuerzo": {
     "consultas": 8,
-    "fallos": 8,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -596,31 +646,64 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 10,
-    "enciclopedia": 0,
+    "enciclopedia": 4,
     "oficial": 3,
     "prensa": 0,
-    "otros": 7,
-    "debiles": 7,
+    "otros": 3,
+    "debiles": 3,
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
-    "urls_unicas": 6,
-    "urls_enciclopedia": 0,
+    "urls_unicas": 8,
+    "urls_enciclopedia": 2,
     "urls_oficial": 2,
     "urls_prensa": 0,
     "urls_otros": 4
    },
    "refuerzo": {
     "consultas": 5,
-    "fallos": 5,
-    "reforzadas": 0,
-    "cifras": 0,
+    "fallos": 0,
+    "reforzadas": 4,
+    "cifras": 1,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "centro_",
+     "n": "La infanta Margarita en el centro, damas de honor, Velázquez al easel",
+     "d": "En el centro, la infanta Margarita Teresa de Austria. Velázquez la pinta de frente, con la luz de la ventana cayendo sobre ella. A su alrededor, sus damas de ho",
+     "por": "anclas",
+     "antes": "https://sunclubnetwork.com/es/revista/las-meninas-de-velazquez-personajes-y-significado",
+     "ahora": "https://es.wikipedia.org/wiki/Diego_Vel%C3%A1zquez"
+    },
+    {
+     "id": "espejo",
+     "n": "El espejo del fondo refleja al rey Felipe IV y la reina",
+     "d": "En la pared del fondo cuelga un espejo pequeño. En su reflejo aparecen solo dos rostros: el rey Felipe IV y su esposa Mariana de Austria. El resto de la escena ",
+     "por": "anclas",
+     "antes": "https://educadua.com/el-significado-y-la-importancia-de-las-meninas-de-velazquez",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    },
+    {
+     "id": "jer_social",
+     "n": "La jerarquía social de la corte española en cada posición",
+     "d": "La ubicación de cada figura muestra su estatus: la infanta al centro, las damas nobles cerca de ella, los enanos (Maribárbola y Nicolasito) en segundo plano. El",
+     "por": "anclas",
+     "antes": "https://histomex.org/meninas-significado",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    },
+    {
+     "id": "influencia_poster",
+     "n": "Pintores posteriores reinterpretan y actualizan Las Meninas constantemente",
+     "d": "Desde Goya hasta Picasso (1957, 58 cuadros en su serie) y artistas contemporáneos, Las Meninas sigue siendo referencia ineludible. Cada reinterpretación añade n",
+     "por": "cifra",
+     "antes": "https://histomex.org/meninas-significado",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    }
+   ]
   },
   {
    "id": "cielo",
@@ -687,7 +770,7 @@
    },
    "refuerzo": {
     "consultas": 4,
-    "fallos": 4,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -740,31 +823,48 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 0,
+    "enciclopedia": 2,
     "oficial": 0,
     "prensa": 0,
-    "otros": 12,
-    "debiles": 12,
+    "otros": 10,
+    "debiles": 10,
     "cifras": 4,
     "cifras_buena": 0,
     "cifras_blog": 4,
     "comprobado": 8,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 0,
+    "urls_unicas": 12,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 10
    },
    "refuerzo": {
     "consultas": 10,
-    "fallos": 10,
-    "reforzadas": 0,
+    "fallos": 0,
+    "reforzadas": 2,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "dia3",
+     "n": "Día 3: Belém (patrimonio y pastéis de nata)",
+     "d": "Monumento a los Descubrimientos, Torre de Belém, Monasterio de los Jerónimos, MAAT (museo). Parar en Pastéis de Belém. El metro no llega; mejor tranvía o autobú",
+     "por": "anclas",
+     "antes": "https://queverdeviajes.com/lisboa-en-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
+    },
+    {
+     "id": "dia4",
+     "n": "Día 4: Excursión a Sintra o Cascais",
+     "d": "Desde Lisboa, tren a Sintra (Palacio de la Pena, Quinta da Regaleira) o autobús a Cascais (playas, Costa da Caparica). Vuelta a Lisboa al atardecer.",
+     "por": "anclas",
+     "antes": "https://alasdeaventura.com/2025/02/28/que-ver-en-lisboa-en-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Sintra"
+    }
+   ]
   },
   {
    "id": "barca",
@@ -812,31 +912,64 @@
    "wikipedia": {
     "piezas": 11,
     "con_fuente": 11,
-    "enciclopedia": 0,
+    "enciclopedia": 4,
     "oficial": 4,
     "prensa": 0,
-    "otros": 7,
-    "debiles": 7,
+    "otros": 3,
+    "debiles": 3,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 0,
+    "urls_unicas": 11,
+    "urls_enciclopedia": 2,
     "urls_oficial": 4,
     "urls_prensa": 0,
     "urls_otros": 5
    },
    "refuerzo": {
     "consultas": 5,
-    "fallos": 5,
-    "reforzadas": 0,
-    "cifras": 0,
+    "fallos": 0,
+    "reforzadas": 4,
+    "cifras": 1,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "sistema_43",
+     "n": "Sistema 4-3-3 con triángulos de pase cerrados",
+     "d": "Guardiola heredó y adaptó el 4-3-3 que conocía como jugador del Barcelona de Cruyff. Los jugadores formaban triángulos posicionales estrechos (rondos) desde don",
+     "por": "anclas",
+     "antes": "https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html",
+     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
+    },
+    {
+     "id": "herencia_cruyff",
+     "n": "Conexión con la filosofía de Cruyff de los 80",
+     "d": "Guardiola como jugador absorbió la idea de posesión controlada y sacrificio colectivo del Barcelona de Cruyff (1988-1996). Cuando entrenador, llevó esa filosofí",
+     "por": "cifra",
+     "antes": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-futbol.1",
+     "ahora": "https://es.wikipedia.org/wiki/El_Cl%C3%A1sico"
+    },
+    {
+     "id": "replicacion",
+     "n": "Replicación global: otros equipos copiaron el modelo",
+     "d": "Tras el éxito, muchos equipos internacionales intentaron reproducir el tiki-taka. Bayern, Manchester City y luego la selección española ganadora copiaron el sis",
+     "por": "anclas",
+     "antes": "https://sportyaura.com/football/barcelonas-tiki-taka-revolution-that-changed-football",
+     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
+    },
+    {
+     "id": "posesion_critica",
+     "n": "Crítica: posesión excesiva sin resultado ofensivo",
+     "d": "Algunos rivales se quejaban de que el Barcelona circulaba mucho el balón pero no creaba peligro constante. En la final de Champions 2012 contra Chelsea, Guardio",
+     "por": "anclas",
+     "antes": "http://fcbarcelona-funs.blogspot.com/2012/10/fcb-under-pep-guardiolas-2008-2012.html",
+     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
+    }
+   ]
   },
   {
    "id": "geopolitica",
@@ -903,7 +1036,7 @@
    },
    "refuerzo": {
     "consultas": 5,
-    "fallos": 5,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -956,31 +1089,56 @@
    "wikipedia": {
     "piezas": 17,
     "con_fuente": 17,
-    "enciclopedia": 0,
+    "enciclopedia": 3,
     "oficial": 0,
     "prensa": 0,
-    "otros": 17,
-    "debiles": 17,
+    "otros": 14,
+    "debiles": 14,
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
     "comprobado": 11,
     "sin_confirmar": 6,
     "cifras_en_fuente": 0,
-    "urls_unicas": 7,
-    "urls_enciclopedia": 0,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
    },
    "refuerzo": {
     "consultas": 10,
-    "fallos": 10,
-    "reforzadas": 0,
-    "cifras": 0,
+    "fallos": 0,
+    "reforzadas": 3,
+    "cifras": 1,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "siete",
+     "n": "Las siete colinas",
+     "d": "Lisboa está construida sobre siete colinas que caen al Tajo. Los barrios antiguos (Alfama, Chiado) están en las laderas; los mercados y plazas principales en la",
+     "por": "anclas",
+     "antes": "https://cometeelmundo.net/lisboa-en-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
+    },
+    {
+     "id": "b1",
+     "n": "Baixa: Praça do Comércio, Rua Augusta",
+     "d": "Centro administrativo y comercial. Recta larga desde la plaza de Rossio hasta la plaza de Figueira. Tiendas, cafés, punto de partida natural del viaje.",
+     "por": "anclas",
+     "antes": "https://cometeelmundo.net/lisboa-en-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Rua_Augusta_(Lisboa)"
+    },
+    {
+     "id": "b4",
+     "n": "Alfama: Castelo, miradores, Convento do Carmo",
+     "d": "Barrio medieval en la ladera este, el más antiguo de Lisboa. Castillo de São Jorge (vistas al Tajo y ciudad), callejuelas empedradas, fado en las noches, Conven",
+     "por": "cifra",
+     "antes": "https://queverdeviajes.com/lisboa-en-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
+    }
+   ]
   },
   {
    "id": "barca",
@@ -1028,31 +1186,48 @@
    "wikipedia": {
     "piezas": 15,
     "con_fuente": 11,
-    "enciclopedia": 1,
+    "enciclopedia": 3,
     "oficial": 2,
     "prensa": 0,
-    "otros": 8,
-    "debiles": 8,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 8,
-    "urls_enciclopedia": 1,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 6
    },
    "refuerzo": {
     "consultas": 7,
-    "fallos": 7,
-    "reforzadas": 0,
-    "cifras": 0,
+    "fallos": 0,
+    "reforzadas": 2,
+    "cifras": 2,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "cruyff",
+     "n": "Dream Team de Cruyff (años 90)",
+     "d": "Johan Cruyff implantó un juego de posesión y flexibilidad táctica en el Barcelona de los noventa. Guardiola, como mediocampista de ese equipo, absorbió esos con",
+     "por": "cifra",
+     "antes": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-juego.1",
+     "ahora": "https://es.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+     "id": "triplete",
+     "n": "Temporada 2008-09: triplete histórico",
+     "d": "Barcelona gana Liga, Copa y Champions en su primer año. Establece reputación de Guardiola como capaz de implementar sistema ganador en múltiples torneos con jóv",
+     "por": "cifra",
+     "antes": "https://josep-guardiola.com/es/achievements-es/",
+     "ahora": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2008-09"
+    }
+   ]
   },
   {
    "id": "hecho",
@@ -1100,31 +1275,72 @@
    "wikipedia": {
     "piezas": 13,
     "con_fuente": 13,
-    "enciclopedia": 4,
+    "enciclopedia": 9,
     "oficial": 0,
     "prensa": 0,
-    "otros": 9,
-    "debiles": 9,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 1,
     "cifras_buena": 0,
     "cifras_blog": 1,
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 13,
+    "urls_enciclopedia": 6,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
    },
    "refuerzo": {
     "consultas": 10,
-    "fallos": 10,
-    "reforzadas": 0,
+    "fallos": 0,
+    "reforzadas": 5,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "bizancio_debil",
+     "n": "Imperio Bizantino reducido a su propia capital",
+     "d": "En 1453 Bizancio controlaba apenas Constantinopla y unos pocos enclaves. Dos siglos de pérdidas territoriales, conflictos internos y declive demográfico lo habí",
+     "por": "anclas",
+     "antes": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
+     "ahora": "https://es.wikipedia.org/wiki/Imperio_bizantino"
+    },
+    {
+     "id": "union_iglesias",
+     "n": "Cisma cristiano: Ortodoxos contra Roma",
+     "d": "La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencie",
+     "por": "anclas",
+     "antes": "https://timelessmyths.com/stories/why-did-constantinople-fall",
+     "ahora": "https://es.wikipedia.org/wiki/Cisma_de_Oriente"
+    },
+    {
+     "id": "rutas_comerciales",
+     "n": "El bloqueo de las rutas orientales impulsa los descubrimientos",
+     "d": "El control otomano de las rutas hacia Asia encareció el comercio de especias y seda. Portugal y Castilla buscaron vías alternativas por mar, lo que desembocó en",
+     "por": "anclas",
+     "antes": "https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-inicio-y-el-comienzo-de-otro",
+     "ahora": "https://es.wikipedia.org/wiki/Ruta_de_la_Seda"
+    },
+    {
+     "id": "sabios_griegos",
+     "n": "Los sabios griegos huyen a Italia y nutren el Renacimiento",
+     "d": "Intelectuales y manuscritos griegos llegaron a Florencia, Venecia y Roma, reforzando el movimiento humanista que ya despuntaba en Italia y acelerando el Renacim",
+     "por": "anclas",
+     "antes": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
+     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
+    },
+    {
+     "id": "despues_edad_moderna",
+     "n": "1453 como frontera entre Edad Media y Moderna",
+     "d": "La historiografía tradicional usa 1453 como una de las fechas de inicio de la Edad Moderna, junto con 1492. El debate sigue abierto sobre si esta periodización ",
+     "por": "anclas",
+     "antes": "https://www.scribd.com/presentation/660410206/Causas-y-consecuencias-de-la-caida-de-Constantinopla",
+     "ahora": "https://es.wikipedia.org/wiki/Edad_Moderna"
+    }
+   ]
   },
   {
    "id": "geopolitica",
@@ -1172,31 +1388,56 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 4,
+    "enciclopedia": 7,
     "oficial": 0,
     "prensa": 1,
-    "otros": 7,
-    "debiles": 7,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 4,
     "cifras_buena": 1,
     "cifras_blog": 3,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 12,
+    "urls_enciclopedia": 5,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
    },
    "refuerzo": {
     "consultas": 7,
-    "fallos": 7,
-    "reforzadas": 0,
+    "fallos": 0,
+    "reforzadas": 3,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "estrecho",
+     "n": "El estrecho de Taiwán: corredor marítimo global",
+     "d": "El estrecho conecta el Pacífico con el mar de China Meridional y el índico. Una crisis allí interrumpiría cadenas de suministro, transporte marítimo, energía y ",
+     "por": "anclas",
+     "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
+    },
+    {
+     "id": "escenario_bloqueo",
+     "n": "Bloqueo naval: la isla no sobreviviría más que meses",
+     "d": "Según analistas citados en Diario Red, si China impone un bloqueo aéreo y naval y EE. UU. no interviene, Taiwán no podría sostenerse más de unos meses. Este esc",
+     "por": "anclas",
+     "antes": "https://www.diario-red.com/articulo/internacional/tres-claves-geopolitica-2026/20260101100000061045.html",
+     "ahora": "https://es.wikipedia.org/wiki/Banco_de_Taiw%C3%A1n"
+    },
+    {
+     "id": "nosabe_ambig",
+     "n": "¿Hasta dónde llega el compromiso real de EE. UU.?",
+     "d": "La ambigüedad estratégica hace imposible saber si Washington intervendría militarmente. En marzo de 2026, el Congreso taiwanés bloqueó tres paquetes de armament",
+     "por": "anclas",
+     "antes": "https://elcapitan.com.ar/tension-geopolitica-taiwan-se-consolida-como-el-eje-del-conflicto-estrategico-entre-china-y-estados-unidos",
+     "ahora": "https://es.wikipedia.org/wiki/Amerika_(miniserie)"
+    }
+   ]
   }
  ],
  "escenario_temas": [
@@ -1324,8 +1565,8 @@
    },
    "wikipedia": {
     "piezas": 18,
-    "con_fuente": 15,
-    "enciclopedia": 5,
+    "con_fuente": 17,
+    "enciclopedia": 7,
     "oficial": 1,
     "prensa": 0,
     "otros": 9,
@@ -1336,16 +1577,16 @@
     "comprobado": 8,
     "sin_confirmar": 5,
     "cifras_en_fuente": 0,
-    "urls_unicas": 14,
-    "urls_enciclopedia": 5,
+    "urls_unicas": 16,
+    "urls_enciclopedia": 7,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 8
    },
    "refuerzo": {
     "consultas": 4,
-    "fallos": 4,
-    "reforzadas": 0,
+    "fallos": 0,
+    "reforzadas": 2,
     "cifras": 0,
     "devueltas": 0
    }
@@ -1394,7 +1635,7 @@
    },
    "refuerzo": {
     "consultas": 2,
-    "fallos": 2,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -1444,7 +1685,7 @@
    },
    "refuerzo": {
     "consultas": 2,
-    "fallos": 2,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -1494,7 +1735,7 @@
    },
    "refuerzo": {
     "consultas": 2,
-    "fallos": 2,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
@@ -1544,7 +1785,7 @@
    },
    "refuerzo": {
     "consultas": 2,
-    "fallos": 2,
+    "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0

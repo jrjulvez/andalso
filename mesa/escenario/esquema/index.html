@@ -21,7 +21,7 @@ h1{font:650 clamp(22px,2.3vw,30px)/1.08 'Instrument Sans',sans-serif;letter-spac
 .hilo:hover{border-color:rgba(143,209,160,.7)}
 .hilo.on{display:block}
 #visor.prueba~.cab .hilo,#visor:has(.esq-ficha.on)~.cab .hilo{display:none}
-@media (min-width:761px){.hilo{position:fixed;left:20px;bottom:58px;margin:0;max-width:420px}}
+@media (min-width:761px){.hilo{position:fixed;left:20px;bottom:96px;margin:0;max-width:420px}}
 .hilo i{display:block;font:500 12px 'Spline Sans Mono',monospace;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#8FD1A0;margin-bottom:4px}
 select.temas-m{display:block;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#8A8F99;font:500 12px 'Spline Sans Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:0;max-width:260px;cursor:pointer}
 select.temas-m option{background:#0B0D12;color:#F2EEE6;text-transform:none}
@@ -52,7 +52,7 @@ const EJ = [
   ['c-guernica', 'El Guernica en París', C + 'guernica-1937.json', 'Contenido verificado'],
   ['c-alejandria', 'La Biblioteca de Alejandría', C + 'biblioteca-alejandria.json', 'Contenido verificado'],
   ['c-roma', 'Roma y Constantinopla', C + 'roma-constantinopla.json', 'Contenido verificado'],
-  ['c-albedrio', '¿Tenemos libre albedrío?', C + 'libre-albedrio.json', 'Contenido verificado'],
+  ['c-albedrio', '¿Tenemos libre albedrío?', C + 'libre-albedrio.json', 'Contenido verificado', 'ejemplos/ejes-albedrio.json'],
   ['c-ia', '¿Puede una IA entender?', C + 'ia-entender.json', 'Contenido verificado'],
   ['constantinopla', 'Constantinopla por épocas', 'ejemplo.json', 'Pruebas de escenarios'],
   ['taiwan', 'Taiwán (actores)', 'ejemplos/taiwan.json', 'Pruebas de escenarios'],
@@ -68,6 +68,7 @@ async function carga(clave) {
   const ej = EJ.find(e => e[0] === clave) || EJ[0];
   const url = qs.get('d') && clave === '_d' ? qs.get('d') : ej[2];
   const datos = await (await fetch(url)).json();
+  if (ej[4] && !qs.has('sinejes')) { const x = await (await fetch(ej[4])).json(); datos.ejes = x.ejes; (datos.piezas || datos.ideas || []).forEach(p => { if (x.eje[p.id]) p.eje = x.eje[p.id]; }); } // ejes de prueba para el plano de posturas
   if (visor) visor.destruye();
   actual = clave;
   const id = 'aa_esquema_' + (datos.id || clave);
@@ -80,7 +81,8 @@ async function carga(clave) {
   if (innerWidth <= 760) cab.bottom = document.querySelector('.cab').getBoundingClientRect().bottom;
   const movil = innerWidth <= 760;
   document.getElementById('visor').style.setProperty('--arriba', movil ? (cab.bottom + 2) + 'px' : '16px');
-  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || undefined, onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40, b: h0 ? 150 : 70 } });
+  // se abre como esquema y se transforma en la forma del tema (?f= fuerza una forma; ?nace=1 hace nacer las ideas una a una)
+  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || 'suya', desde: qs.get('f') ? null : 'ideas', nace: qs.has('nace'), onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40, b: h0 ? 150 : 70 } });
   pintaTemas(); pintaHilo();
 }
 function pintaHilo() {

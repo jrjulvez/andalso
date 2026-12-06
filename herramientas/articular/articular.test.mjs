@@ -181,6 +181,9 @@ ok(iz('blogsin').fuente === WIKI.url && iz('blogsin').refuerzo.por === 'anclas' 
 const falsa = A.normaliza({ tipo: 'hecho', centro: { n: 'x' }, ideas: [{ id: 'f', papel: 'explica', n: 'Unos 90.000 soldados castellanos', d: 'En Santa Fe con Fernando.', fuente: 'https://legadonazari.blogspot.com/x', estado: 'comprobado' }] }, { hoy: HOY });
 await A.refuerzaFuentes(falsa, { referencia: async () => [WIKI] });
 ok(falsa.ideas[0].debil && falsa.ideas[0].estado === 'sin confirmar' && !falsa.ideas[0].refuerzo, 'refuerzaFuentes: si la referencia no trae la misma cifra, no se añade nada');
+const lejos = A.normaliza({ tipo: 'geopolitica', titulo: 'Por qué importa Taiwán', centro: { n: 'Taiwán' }, ideas: [{ id: 'bloqueo', papel: 'explica', n: 'Bloqueo naval: la isla no aguantaría meses', d: 'Si China impone un bloqueo aéreo y naval sobre Taiwán, la isla agotaría su energía.', fuente: 'https://www.diario-red.com/x' }] }, { hoy: HOY });
+await A.refuerzaFuentes(lejos, { referencia: async () => [{ url: 'https://es.wikipedia.org/wiki/Banco_de_Taiw%C3%A1n', titulo: 'Banco de Taiwán', texto: 'El Banco de Taiwán es un banco estatal fundado en 1946. China y Taiwán mantienen relaciones comerciales. '.repeat(5) }, { url: 'https://es.wikipedia.org/wiki/Amerika', titulo: 'Amerika (miniserie)', texto: 'Una miniserie sobre un bloqueo naval de China a Taiwán que agotaría su energía en meses. '.repeat(6) }] });
+ok(lejos.ideas[0].debil && !lejos.ideas[0].refuerzo && !A.aTema('Amerika (miniserie)', 'Bloqueo naval Taiwán China') && A.aTema('Las meninas', 'Picasso reinterpreta Las Meninas'), 'refuerzaFuentes: ni un artículo que solo comparte el país ni uno cuyo título no tiene que ver sostienen la idea');
 const sinRef = await A.refuerzaFuentes(A.normaliza({ tipo: 'hecho', centro: { n: 'x' }, ideas: [] }, { hoy: HOY }), {});
 ok(sinRef.verificacion.refuerzo.consultas === 0, 'refuerzaFuentes: sin o.referencia no hace nada');
 const pedidas = [];

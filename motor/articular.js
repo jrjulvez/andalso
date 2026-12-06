@@ -453,33 +453,44 @@ Devuelve SOLO esto dentro de <json></json>:
     t = limpia(t);
     const nums = [...new Set(numerosDe(t).filter(x => x.replace(/\D/g, '').length >= 2))];
     const anyos = [...new Set(t.match(/\b(1[0-9]\d\d|20\d\d)\b/g) || [])];
-    const nombres = new Set();
-    t.split(/[.!?:;¿¡]\s+/).forEach(fr => fr.split(/[\s,()«»"“”]+/).forEach((w, k) => {
-      const p = w.replace(/[^\wÁÉÍÓÚÑÜáéíóúñü-]/g, '');
-      if (k > 0 && /^[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{3,}$/.test(p) && !VACIAS.has(sinAcentos(p))) nombres.add(sinAcentos(p));
+    const nombres = new Set(), claves = new Set();
+    t.split(/[.!?:;¿¡]\s+/).forEach(fr => fr.split(/[\s,()«»"“”/]+/).forEach((w, k) => {
+      const p = w.replace(/[^\wÁÉÍÓÚÑÜáéíóúñü-]/g, ''), q = sinAcentos(p);
+      if (k > 0 && /^[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{3,}$/.test(p) && !VACIAS.has(q)) nombres.add(q);
+      else if (/^[a-z-]{6,}$/.test(q) && !VACIAS.has(q)) claves.add(q.slice(0, 6)); // palabras con contenido, por su raíz (eruditos ≈ erudito)
     }));
-    return { nums, anyos, nombres: [...nombres] };
+    const n = [...nombres];
+    return { nums, anyos, nombres: n, claves: [...claves].filter(c => !n.some(x => x.startsWith(c))).slice(0, 14) };
   }
+  // ¿el título del artículo tiene que ver con la idea o con el tema? (sin esto, «Amerika (miniserie)» sostenía una idea sobre EE. UU.)
+  const palabrasDe = t => sinAcentos(t).split(/[^a-z0-9ñ]+/).filter(w => (w.length >= 4 || /^\d{3,}$/.test(w)) && !VACIAS.has(w));
+  const aTema = (titulo, texto) => { const t = ' ' + palabrasDe(texto).join(' ') + ' '; return palabrasDe(titulo).some(w => t.includes(' ' + w.slice(0, Math.max(4, w.length - 2)))); };
   const plana = t => sinAcentos(String(t || '')).replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/\s+/g, ' ');
   function posiciones(pag, re) { const out = []; let m; re.lastIndex = 0; while ((m = re.exec(pag)) && out.length < 60) { out.push(m.index + (m[1] || '').length); if (re.lastIndex === m.index) re.lastIndex++; } return out; }
   const posNum = (pag, x) => posiciones(pag, new RegExp('(^|[^\\d.,])(?:' + variantes(x).map(escRe).join('|') + ')(?![\\d]|[.,]\\d)', 'g'));
   const posPal = (pag, w) => posiciones(pag, new RegExp('(^|[^a-z0-9ñ])' + escRe(w), 'g'));
   function sostiene(texto, a) {
     const pag = plana(texto); if (pag.length < 200) return false;
-    const otras = a.anyos.map(y => ['a' + y, posNum(pag, y)]).concat(a.nombres.map(w => ['p' + w, posPal(pag, w)]));
+    const claves = (a.claves || []).map(w => ['c' + w, posPal(pag, w)]);
+    const fuertes = a.anyos.map(y => ['a' + y, posNum(pag, y)]).concat(a.nombres.map(w => ['p' + w, posPal(pag, w)]));
+    const otras = fuertes.concat(claves);
+    // con cifras: todas en la página y, junto a la primera, otras dos cosas de la idea (o una, si no tiene más)
     if (a.nums.length) {
-      const pn = a.nums.map(x => posNum(pag, x)); if (pn.some(l => !l.length)) return false;
+      const pn = a.nums.map(x => posNum(pag, x)); if (pn.some(l => !l.length) || !otras.length) return false;
       const cerca = otras.filter(([, l]) => l.some(p => pn[0].some(q => Math.abs(p - q) <= VENTANA)));
-      return cerca.length >= 1;
+      return cerca.length >= Math.min(2, otras.length) && cerca.some(([k]) => k[0] !== 'c' || otras.length === claves.length);
     }
-    if (!a.nombres.length || a.anyos.length + a.nombres.length < 2) return false;
-    const pide = Math.max(2, Math.ceil(0.6 * (a.anyos.length + a.nombres.length)));
+    // sin cifras: en un mismo párrafo, la mitad de sus nombres y años (al menos uno) y dos de sus palabras con contenido
+    // (las palabras dan lo concreto: un artículo que solo comparte «China» y «Taiwán» no sostiene una idea sobre un bloqueo naval)
+    if (!fuertes.length || otras.length < 3) return false;
+    const pideF = Math.max(1, Math.ceil(0.5 * fuertes.length)), pideC = Math.min(2, claves.length);
     const ev = []; otras.forEach(([k, l]) => l.forEach(p => ev.push([p, k]))); ev.sort((x, y) => x[0] - y[0]);
     const cuenta = new Map(); let ini = 0;
     for (let fin = 0; fin < ev.length; fin++) {
       cuenta.set(ev[fin][1], (cuenta.get(ev[fin][1]) || 0) + 1);
       while (ev[fin][0] - ev[ini][0] > VENTANA) { const k = ev[ini][1]; cuenta.set(k, cuenta.get(k) - 1); if (!cuenta.get(k)) cuenta.delete(k); ini++; }
-      if (cuenta.size >= pide) return true;
+      const ks = [...cuenta.keys()], c = ks.filter(k => k[0] === 'c').length;
+      if (ks.length >= 3 && ks.length - c >= pideF && c >= pideC) return true;
     }
     return false;
   }
@@ -494,14 +505,14 @@ Devuelve SOLO esto dentro de <json></json>:
       res.consultas++; let r = []; try { r = (await o.referencia(q)) || []; } catch (e) { res.fallos++; r = []; }
       r = r.filter(x => x && urlOK(x.url) && x.texto); cache.set(q, r); return r;
     };
-    const tema = limpia(es.titulo || (es.centro && es.centro.n) || es.entrada);
+    const tema = limpia(es.titulo || (es.centro && es.centro.n) || es.entrada), temaTxt = [es.titulo, es.entrada, es.centro && es.centro.n].filter(Boolean).join(' ');
     // o.todas (para medir): también las que ya tienen una fuente buena
     const piezas = [es.centro].concat(es.ideas || []).filter(i => i && (o.todas || i.debil || !i.fuente || i.cifra_en_fuente === false));
     for (const i of piezas) {
       const texto = i.n + '. ' + (i.d || i.sabe || ''), a = anclasDe(texto);
-      if (!a.nums.length && (!a.nombres.length || a.anyos.length + a.nombres.length < 2)) continue; // sin nada que se pueda comprobar
+      if (!a.nums.length && (!(a.nombres.length + a.anyos.length) || a.nombres.length + a.anyos.length + a.claves.length < 3)) continue; // sin nada que se pueda comprobar
       let hallada = null;
-      for (const q of [i.n, tema]) { for (const r of await busca(q)) { if (sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
+      for (const q of [tema, i.n]) { for (const r of await busca(q)) { if (aTema(r.titulo, texto + ' ' + temaTxt) && sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
       if (!hallada) continue;
       const u = urlOK(hallada.url), antes = i.fuente;
       ponFuentes(i, fuentesDe({ fuentes: [u].concat(i.fuentes || (i.fuente ? [i.fuente] : [])) }, es.tipo));
@@ -582,6 +593,6 @@ Devuelve SOLO esto dentro de <json></json>:
     return es;
   }
 
-  const api = { aCapa, compruebaFuentes, refuerzaFuentes, wikipedia, anclasDe, sostiene, FUENTES, CLASES_FUENTE, PREFIERE, claseFuente, fuentesDe, recuentoFuentes, dominiosFiables, numerosDe, MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
+  const api = { aCapa, compruebaFuentes, refuerzaFuentes, wikipedia, anclasDe, sostiene, aTema, FUENTES, CLASES_FUENTE, PREFIERE, claseFuente, fuentesDe, recuentoFuentes, dominiosFiables, numerosDe, MODELO, SISTEMA, TIPOS, PAPELES, ESTADOS, RELACIONES, ESCENARIOS, reconoce, prompt, cuerpo, jsonTolerante, lee, normaliza, viables, neutralidad, articula, coste, textoRespuesta, tieneCifra, urlOK, perfilTxt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).articular = api;
 })(typeof window !== 'undefined' ? window : globalThis);

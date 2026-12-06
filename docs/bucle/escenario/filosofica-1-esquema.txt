@@ -2,278 +2,271 @@
 {
   "tipo": "filosofica",
   "titulo": "Pienso, luego existo",
-  "subtitulo": "Cómo Descartes convirtió la duda en la primera certeza del conocimiento",
+  "subtitulo": "La certeza del pensamiento como único punto de partida para la verdad en Descartes",
   "centro": {
-    "n": "Si pienso, necesariamente existo; es la primera verdad indubitable",
-    "sabe": "Descartes lo formuló en el Discurso del método (1637) y lo desarrolló en Meditaciones metafísicas (1641). Es la base de su sistema filosófico tras aplicar la duda metódica: dudamos de todo, pero no podemos dudar de que estamos dudando.",
-    "nosabe": "Si el cogito es una intuición inmediata o si requiere alguna premisa oculta que lo sustente, como debatieron sus contemporáneos.",
+    "n": "El acto de pensar demuestra la existencia de quien piensa, como primera verdad indudable",
+    "sabe": "Descartes lo formuló en las Meditaciones metafísicas (1641) tras aplicar la duda metódica: incluso si todo es falso, el hecho de dudar prueba que se existe. No es una conclusión lógica de premisas anteriores, sino una percepción inmediata e indubitable.",
+    "nosabe": "Si el cogito establece solo que el yo pensante existe, sin especificar qué es ese yo o si permanece idéntico entre pensamientos.",
     "estado": "comprobado",
     "quien": "René Descartes",
-    "fecha": "1637-1641"
+    "fecha": "1641",
+    "fuente": "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas"
   },
   "papeles": {
-    "punto_partida": "El fundamento",
-    "metodo": "Cómo lo demuestra",
-    "objecion": "Lo que se le cuestiona",
-    "consecuencia": "Qué construyó sobre él",
-    "rival": "Quién lo rechaza"
+    "postura": "La postura cartesiana",
+    "argumento": "El fundamento del cogito",
+    "contraargumento": "Críticas filosóficas",
+    "depende": "Lo que sostiene la certeza",
+    "escape": "Lo que se escapa o queda sin respuesta"
   },
   "ideas": [
     {
-      "id": "duda_metodica",
-      "papel": "metodo",
-      "n": "Descartes duda de todo: sentidos, matemáticas, mundo externo",
-      "d": "Para encontrar algo indudable, somete cada creencia a la prueba máxima. Supone incluso un Genio Maligno que lo engaña en todo. Es un procedimiento de purificación, no una postura definitiva.",
+      "id": "duda",
+      "papel": "argumento",
+      "n": "La duda metódica como método para hallar la verdad",
+      "d": "Descartes duda de todo —los sentidos, el mundo exterior, incluso Dios— de manera sistemática para eliminar creencias inseguras. Pero descubre que el acto mismo de dudar es un pensamiento que no puede negarse.",
       "quien": "René Descartes",
-      "fecha": "1637",
-      "fuente": "https://www.clarin.com/informacion-general/significado-celebre-frase-descartes-pienso-luego-existo_0_EpHiBVyw8F.html",
-      "estado": "comprobado"
+      "fecha": "1641",
+      "fuente": "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas",
+      "estado": "comprobado",
+      "cita": {
+        "texto": "Dudo de todo, pero esta duda es un pensamiento; y el pensamiento prueba que existo.",
+        "autor": "René Descartes",
+        "fuente": "https://www.elviejotopo.com/topoexpress/la-filosofia-de-descartes-y-el-discurso-del-metodo"
+      }
     },
     {
-      "id": "cogito_intuicion",
-      "papel": "punto_partida",
-      "n": "No es un silogismo: es una intuición que se percibe al instante",
-      "d": "El cogito no parte de premisas anteriores. Descartes lo explicó: quien duda, piensa; y quien piensa, existe. No es una conclusión lógica derivada, sino la primera verdad que se manifiesta en el acto mismo de pensar.",
+      "id": "cogito",
+      "papel": "postura",
+      "n": "La fórmula: pienso, luego existo",
+      "d": "No es un silogismo donde pensar es premisa y existir conclusión; es una verdad primera que se percibe de manera inmediata. La percepción es: si pienso, necesariamente existo; no puedo pensar sin ser.",
       "quien": "René Descartes",
       "fecha": "1641",
       "fuente": "https://humanidades.com/pienso-luego-existo",
       "estado": "comprobado"
     },
     {
-      "id": "consciencia_implica_ser",
-      "papel": "consecuencia",
-      "n": "La conciencia de pensar prueba la existencia del que piensa",
-      "d": "Es absurdo pensar que se ve y se siente sin saber que se ve y se siente. El acto de pensar, dudar o negar la existencia ya contiene en sí la prueba de que algo existe: el que piensa.",
+      "id": "razon",
+      "papel": "depende",
+      "n": "La razón como único fundamento seguro",
+      "d": "Descartes sitúa la razón humana como punto de partida indudable. Los sentidos pueden engañarnos, pero el pensamiento (entendido como acto consciente del espíritu, no solo raciocinio) es incanjeable. Esto marca el nacimiento del racionalismo moderno.",
+      "quien": "René Descartes",
+      "fecha": "1641",
+      "fuente": "https://www.elconfidencial.com/alma-corazon-vida/2025-11-11/significado-cogito-ergo-sum-descarges-libertad-pensamiento-1qrt_4245231",
+      "estado": "comprobado"
+    },
+    {
+      "id": "gassendi",
+      "papel": "contraargumento",
+      "n": "Gassendi: «Me paseo, luego existo» (ambulo ergo sum)",
+      "d": "Objeción: si el paseo prueba existencia, el conocimiento no viene del intelecto sino de la experiencia sensorial en contacto con el mundo. ¿Por qué privilegiar el pensamiento sobre otros actos?",
+      "quien": "Pierre Gassendi",
+      "fecha": "1641",
+      "fuente": "https://es.wikipedia.org/wiki/Cogito_ergo_sum",
+      "estado": "comprobado"
+    },
+    {
+      "id": "respuesta_gassendi",
+      "papel": "argumento",
+      "n": "Descartes responde: el paseo como pensamiento",
+      "d": "Descartes contesta que Gassendi solo demuestra el conocimiento interior del paseo como pensamiento, no la existencia o movimiento real del cuerpo, que podría ser falso o ilusorio. El cuerpo es dudable; el pensar, no.",
+      "quien": "René Descartes",
+      "fecha": "1641",
+      "fuente": "https://es.wikipedia.org/wiki/Cogito_ergo_sum",
+      "estado": "comprobado"
+    },
+    {
+      "id": "silogismo",
+      "papel": "contraargumento",
+      "n": "La acusación de círculo vicioso: ¿es un silogismo?",
+      "d": "Si el cogito es un razonamiento abreviado (todo lo que piensa existe / yo pienso / luego existo), depende de una premisa anterior y no puede ser la primera verdad. Pero Descartes lo rechaza: es percepción inmediata, no silogismo.",
+      "quien": "Críticos posteriores",
+      "fecha": "posterior a 1641",
+      "fuente": "https://humanidades.com/pienso-luego-existo",
+      "estado": "discutido"
+    },
+    {
+      "id": "dios",
+      "papel": "depende",
+      "n": "El círculo cartesiano: claridad y Dios",
+      "d": "Para validar el cogito, Descartes luego necesita probar a Dios para garantizar que sus ideas claras y distintas son verdaderas. Pero usa el cogito (una idea clara) para probar a Dios. ¿Hay circularidad?",
+      "quien": "Crítica posterior",
+      "fecha": "posterior a 1641",
+      "fuente": "https://www.wikifilosofia.net?p=17324",
+      "estado": "discutido"
+    },
+    {
+      "id": "cuerpo",
+      "papel": "escape",
+      "n": "¿Qué es el yo que piensa? La cuestión del cuerpo",
+      "d": "El cogito prueba que existe un yo pensante, pero ¿qué es ese yo? ¿Es idéntico en cada pensamiento? ¿Qué relación tiene con el cuerpo? Descartes abre un abismo entre mente y extensión que no cierra del todo.",
+      "quien": "Descartes",
+      "fecha": "1641",
+      "fuente": "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas",
+      "estado": "sin confirmar"
+    },
+    {
+      "id": "primera_verdad",
+      "papel": "postura",
+      "n": "El cogito como fundamento de todo conocimiento futuro",
+      "d": "Una vez establecida la existencia propia, Descartes construye su sistema: Dios existe (prueba ontológica), las cosas materiales existen (distintas del alma), y el mundo físico obedece leyes matemáticas.",
       "quien": "René Descartes",
       "fecha": "1641",
       "fuente": "https://es.wikipedia.org/wiki/Meditaciones_metaf%C3%ADsicas",
       "estado": "comprobado"
     },
     {
-      "id": "ego_cartesiano",
-      "papel": "punto_partida",
-      "n": "Surge el 'yo pienso': fundamento de todo conocimiento futuro",
-      "d": "Del cogito emerge el ego: un sujeto pensante cuya existencia es cierta. Este 'yo' es la única certeza en el naufragio de la duda, y sobre él Descartes levantará toda su filosofía.",
+      "id": "contexto",
+      "papel": "depende",
+      "n": "Contexto: el escepticismo del Renacimiento tardío",
+      "d": "En el siglo XVII la crisis de autoridades (religión, Aristóteles) había cuestionado toda certeza. Descartes responde buscando un fundamento matemático, indubitable e individual para el conocimiento.",
       "quien": "René Descartes",
       "fecha": "1641",
-      "fuente": "https://humanidades.com/pienso-luego-existo",
-      "estado": "comprobado"
-    },
-    {
-      "id": "silogismo_oculto",
-      "papel": "objecion",
-      "n": "¿Esconde el cogito una premisa que lo sustenta?",
-      "d": "Crítica contemporánea: si 'pienso luego existo' fuera un silogismo, necesitaría la premisa 'todo lo que piensa existe'. ¿De dónde viene esa verdad? Descartes respondió que el cogito es una noción primaria, no derivada.",
-      "quien": "Críticos contemporáneos",
-      "fecha": "1641",
-      "fuente": "https://humanidades.com/pienso-luego-existo",
-      "estado": "discutido"
-    },
-    {
-      "id": "recupera_sensibilidad",
-      "papel": "consecuencia",
-      "n": "Tras probar a Dios, Descartes recupera lo dudado como verdadero",
-      "d": "Del cogito infiere la existencia de un ser pensante perfecto que lo creó: Dios. Como Dios es perfecto, no engaña. Esto permite recuperar como verdaderas la sensibilidad y la matemática que había puesto en duda.",
-      "quien": "René Descartes",
-      "fecha": "1641",
-      "fuente": "https://www.unprofesor.com/ciencias-sociales/las-meditaciones-metafisicas-de-descartes-810.html",
-      "estado": "comprobado"
-    },
-    {
-      "id": "nietzsche_responde",
-      "papel": "rival",
-      "n": "Nietzsche: ¿Y si es el pensar quien existe, no el 'yo'?",
-      "d": "Cuestiona que del acto de pensar se derive un 'yo' propietario. Quizá lo que existe es el pensar mismo, pero atribuirlo a un sujeto singular es ya una interpretación que Descartes no prueba.",
-      "quien": "Friedrich Nietzsche",
-      "fecha": "siglo XIX",
-      "estado": "opinión"
-    },
-    {
-      "id": "heidegger_suelo",
-      "papel": "rival",
-      "n": "Heidegger: el cogito presupone la cuestión del ser",
-      "d": "No basta afirmar 'existo' si antes no se ha preguntado qué significa existir, qué es el ser. Descartes saltó sobre la pregunta fundamental de la filosofía.",
-      "quien": "Martin Heidegger",
-      "fecha": "siglo XX",
-      "estado": "opinión"
-    },
-    {
-      "id": "cuerpo_sentimientos",
-      "papel": "objecion",
-      "n": "¿Qué pasa con el cuerpo? ¿Y con la emoción de dudar?",
-      "d": "Descartes privilegia el pensar como pura razón. Pero cuando dudo, mi cuerpo tiembla; cuando pienso, siento ansiedad. ¿No es esto también existencia? ¿No es el cuerpo tan indudable como el pensamiento?",
-      "quien": "Crítica contemporánea",
-      "estado": "opinión"
-    },
-    {
-      "id": "condicion_circularidad",
-      "papel": "objecion",
-      "n": "Círculo potencial: uso la razón para probar la razón",
-      "d": "Para aplicar la duda metódica, Descartes ya presupone que puede dudar, que puede razonar. ¿No es circular usar la razón como instrumento de prueba de que existe la razón?",
-      "quien": "Crítica posterior",
-      "estado": "discutido"
-    },
-    {
-      "id": "racionalismo_moderno",
-      "papel": "consecuencia",
-      "n": "Funda el racionalismo: la razón como único punto de partida seguro",
-      "d": "Tras Descartes, la filosofía moderna pone la razón humana como fundamento indudable del conocimiento, desplazando los sentidos y la tradición. Influye en todo el pensamiento ilustrado.",
-      "quien": "Consecuencia histórica",
-      "fecha": "siglo XVII en adelante",
       "fuente": "https://www.elconfidencial.com/alma-corazon-vida/2025-11-11/significado-cogito-ergo-sum-descarges-libertad-pensamiento-1qrt_4245231",
       "estado": "comprobado"
     }
   ],
   "relaciones": [
     {
-      "de": "duda_metodica",
-      "a": "cogito_intuicion",
-      "tipo": "precede",
-      "porque": "La duda es el camino que lo conduce a la intuición"
-    },
-    {
-      "de": "cogito_intuicion",
-      "a": "consciencia_implica_ser",
+      "de": "centro",
+      "a": "duda",
       "tipo": "explica",
-      "porque": "La intuición se sostiene en que pensar es necesariamente existir"
+      "porque": "La duda es el camino que lo descubre"
     },
     {
-      "de": "consciencia_implica_ser",
-      "a": "ego_cartesiano",
+      "de": "duda",
+      "a": "cogito",
       "tipo": "consecuencia",
-      "porque": "Del acto de pensar surge la certeza del yo pensante"
+      "porque": "Del acto de dudar emerge la verdad indudable"
     },
     {
-      "de": "cogito_intuicion",
-      "a": "silogismo_oculto",
+      "de": "cogito",
+      "a": "razon",
+      "tipo": "sostiene",
+      "porque": "El cogito funda la prioridad de la razón"
+    },
+    {
+      "de": "cogito",
+      "a": "silogismo",
       "tipo": "contradice",
-      "porque": "Descartes niega que sea silogismo; sus críticos lo cuestionan"
+      "porque": "Descartes niega que sea un razonamiento lógico"
     },
     {
-      "de": "ego_cartesiano",
-      "a": "recupera_sensibilidad",
-      "tipo": "precede",
-      "porque": "Del yo pensante infiere a Dios, y de Dios la validez sensorial"
+      "de": "silogismo",
+      "a": "primera_verdad",
+      "tipo": "depende",
+      "porque": "Si fuera silogismo, no sería la primera verdad"
     },
     {
-      "de": "nietzsche_responde",
-      "a": "ego_cartesiano",
+      "de": "gassendi",
+      "a": "cogito",
       "tipo": "contradice",
-      "porque": "Nietzsche rechaza que del pensar se deduzca un yo único"
+      "porque": "Propone otra fuente de certeza: los sentidos"
     },
     {
-      "de": "heidegger_suelo",
-      "a": "cogito_intuicion",
-      "tipo": "contradice",
-      "porque": "Heidegger dice que Descartes presupone la pregunta del ser"
+      "de": "gassendi",
+      "a": "respuesta_gassendi",
+      "tipo": "responde",
+      "porque": "Descartes rebate con la distinción pensamiento-realidad"
     },
     {
-      "de": "cuerpo_sentimientos",
-      "a": "cogito_intuicion",
-      "tipo": "contradice",
-      "porque": "Cuerpo y emoción son igual de indudables que el pensamiento puro"
+      "de": "dios",
+      "a": "primera_verdad",
+      "tipo": "depende",
+      "porque": "La certeza del cogito se cierra con la garantía divina"
     },
     {
-      "de": "condicion_circularidad",
-      "a": "duda_metodica",
-      "tipo": "contradice",
-      "porque": "La duda usa la razón para probar la razón: círculo potencial"
+      "de": "cogito",
+      "a": "cuerpo",
+      "tipo": "amplia",
+      "porque": "Deja abierta la cuestión de qué es el yo"
     },
     {
-      "de": "ego_cartesiano",
-      "a": "racionalismo_moderno",
-      "tipo": "consecuencia",
-      "porque": "Del cogito nace el privilegio cartesiano de la razón"
+      "de": "contexto",
+      "a": "duda",
+      "tipo": "explica",
+      "porque": "El escepticismo renacentista exigía un fundamento seguro"
     }
   ],
   "reflexiona": {
     "escapa": [
       {
-        "q": "¿Por qué Descartes está tan seguro de que pensar no es ilusión?",
-        "porque": "Incluso si el Genio Maligno lo engaña en todo, el acto de engañarse requiere que algo piense. Pero esta lógica asume que 'engaño' implica existencia; no lo demuestra."
+        "q": "Si el yo pensante existe, ¿quién o qué es exactamente? ¿Dura entre pensamientos?",
+        "porque": "Descartes salva la existencia pero suspende la identidad personal"
       },
       {
-        "q": "¿Qué ocurre en el instante anterior a tomar conciencia del pensamiento?",
-        "porque": "Descartes toma el pensar como dato inmediato. ¿Existen antes de saber que pensamos? ¿Es la existencia independiente de la conciencia?"
+        "q": "¿Basta pensar para existir, o hay otros modos de existencia sin pensamiento?",
+        "porque": "El cogito privilegia la mente; lo material, animal o inconsciente queda fuera"
       },
       {
-        "q": "¿Es el 'yo' de Descartes un individuo aislado o está ya conectado con otros?",
-        "porque": "El cogito cartesiano es solitario. Pero pensar incluye lenguaje, tradición, diálogo: todas cosas que suponen otros. ¿Cómo surge un yo puro en la soledad?"
+        "q": "¿Es la duda metódica realmente incondicionada, o depende ya de supuestos (que el pensar es confiable)?",
+        "porque": "Podría haber una circularidad antes del cogito, en el método mismo"
       }
     ],
     "contradice": [
       {
-        "entre": ["cogito_intuicion", "silogismo_oculto"],
-        "porque": "Descartes afirma que el cogito no es derivado de premisas, pero sus críticos ven oculta la premisa 'todo lo que piensa existe'. Ambos no pueden tener razón."
+        "entre": ["cogito", "silogismo"],
+        "porque": "Descartes dice que no es una deducción lógica, pero suena a argumento"
       },
       {
-        "entre": ["ego_cartesiano", "nietzsche_responde"],
-        "porque": "Para Descartes, el yo es la certeza fundamental. Para Nietzsche, atribuir el pensar a un yo es ya una interpretación no probada."
-      },
-      {
-        "entre": ["cogito_intuicion", "cuerpo_sentimientos"],
-        "porque": "Si el cogito es indudable, ¿por qué no lo es también el cuerpo que siente cuando piensa? ¿Se privilegia ilegítimamente la mente sobre la materia?"
+        "entre": ["dios", "primera_verdad"],
+        "porque": "Necesita a Dios para validar sus ideas claras, pero usa esas ideas para probarle"
       }
     ],
     "nosabe": [
       {
-        "q": "¿Pensamos en cada instante o solo en momentos de reflexión?",
-        "porque": "Descartes no aclara: ¿existe el 'yo' dormido? ¿Sin pensamiento consciente? La fórmula sugiere que solo mientras pienso existo, pero eso suena demasiado riguroso."
+        "q": "¿Qué ocurre cuando no pienso? ¿Dejo de existir?",
+        "porque": "El cogito liga existencia a acto consciente, no a sustancia"
       },
       {
-        "q": "¿Cómo demuestra Descartes que el pensar que percibe es realmente suyo?",
-        "porque": "Podría decirse: 'hay un pensamiento' sin que sea necesario un 'yo' que lo posea. Descartes lo asume, pero no lo argumenta del todo."
-      },
-      {
-        "q": "¿Por qué la certeza del yo pensante es más fundamental que otras certezas?",
-        "porque": "¿No podrían ser igualmente evidentes: 'hay sensación', 'hay color', 'hay recuerdo'? ¿Por qué el pensar es la puerta maestra del ser?"
+        "q": "¿Cómo puedo estar seguro de que el pensamiento que tengo es mío y no de otro?",
+        "porque": "La perspectiva de Descartes es solipsista: solo prueba su propia existencia"
       }
     ]
   },
   "escenario": {
     "principal": "constelacion",
-    "porque": "Descartes propone una idea central (el cogito) rodeada de puntos de apoyo, objeciones y ramificaciones filosóficas; la forma de constelación muestra cómo toda la filosofía posterior tuvo que tomar posición respecto a él.",
-    "otras": []
+    "porque": "El cogito es una postura que genera argumentos, contraargumentos y una red de dependencias conceptuales, no un hecho histórico ni un cálculo físico"
   },
   "hilos": [
     {
       "tipo": "acercar",
-      "pregunta": "¿Usó Descartes este método en la España del XVII?",
-      "porque": "Porque vives en España y estudias Historia: Descartes buscaba tranquilidad para sus estudios fuera de Francia; ¿cómo circuló su pensamiento en la Península ibérica?",
+      "pregunta": "¿Cómo encaja el cogito en la crisis de autoridades del Siglo de Oro español?",
+      "porque": "Porque estudias Historia y Filosofía: Descartes escribe en el mismo momento en que España pierde su hegemonía y la escolástica entra en crisis.",
       "anade": {
-        "lado": "consecuencia",
-        "rama": "Recepción en España",
-        "cuelga": ["racionalismo_moderno"]
+        "lado": "contexto",
+        "rama": "Crisis de certezas en Europa",
+        "cuelga": ["contexto"]
       }
     },
     {
-      "tipo": "escapa",
-      "pregunta": "¿Qué pasa con el cuerpo en la duda cartesiana?",
-      "porque": "Te falta explorar la brecha entre mente y cuerpo: Descartes duda de todo, pero su cuerpo sigue latiendo. ¿Es el cuerpo más indudable que la razón?",
+      "tipo": "escape",
+      "pregunta": "¿Descartes resuelve realmente el problema del cuerpo y la mente?",
+      "porque": "Te falta la consecuencia de esta división: si el yo es pensamiento puro, ¿cómo actúa sobre el cuerpo?",
       "anade": {
-        "lado": "objecion",
-        "rama": "Dualismo mente-cuerpo",
-        "cuelga": ["cuerpo_sentimientos"]
+        "lado": "escape",
+        "rama": "El problema mente-cuerpo",
+        "cuelga": ["cuerpo"]
       }
     },
     {
       "tipo": "postura",
-      "pregunta": "¿Tiene razón Heidegger al decir que Descartes saltó sobre lo importante?",
-      "porque": "Se cruza con tu tema: Heidegger dice que antes de preguntar 'existo' hay que preguntar 'qué significa existir'. ¿Qué postura tomas tú en este debate?",
+      "pregunta": "¿Tiene más sentido pensar con Gassendi que con Descartes sobre la certeza?",
+      "porque": "Porque preguntaste qué quiso decir Descartes: la otra orilla es que la experiencia sensorial, no el pensamiento puro, nos da realidad.",
       "anade": {
-        "lado": "rival",
-        "rama": "La pregunta por el ser",
-        "cuelga": ["heidegger_suelo", "ego_cartesiano"]
+        "lado": "contraargumento",
+        "rama": "Empirismo contra racionalismo",
+        "cuelga": ["gassendi", "respuesta_gassendi"]
       }
     },
     {
       "tipo": "prueba",
-      "pregunta": "¿Aguanta el cogito si alguien sueña que piensa?",
-      "porque": "Porque preguntaste por Descartes: en tus Meditaciones hay un capítulo sobre los sueños. Si sueño que pienso, ¿prueba también mi existencia? Decide.",
+      "pregunta": "¿Puedes refutar el cogito usando el método de Descartes mismo?",
+      "porque": "Porque estudias Filosofía: si aplicas la duda metódica, ¿hay algo que escape más allá del pensar?",
       "anade": {
-        "lado": "metodo",
-        "rama": "El problema del sueño",
-        "cuelga": ["duda_metodica", "cogito_intuicion"]
+        "lado": "argumento",
+        "rama": "Límites del método cartesiano",
+        "cuelga": ["duda", "silogismo", "dios"]
       }
     }
   ]
