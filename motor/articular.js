@@ -58,12 +58,12 @@
   // ---------- los escenarios: la forma sigue al tema (CONCEPTO.md, «La app se adapta al tema») ----------
   // pinta: qué función de motor/vistas.js lo dibuja hoy, mientras el escenario no tenga la suya.
   const ESCENARIOS = {
-    mapa: { nombre: 'Mapa', pinta: 'mapa', para: 'un viaje, un lugar, una ruta o algo que pasa por el mundo', pide: 'cada idea con sitio lleva "lugar":{"n","lat","lon"} exactos (4 decimales); en un viaje, "dia" (1, 2, 3…) y "orden" dentro del día, y relaciones "ruta" entre paradas seguidas' },
+    mapa: { nombre: 'Mapa', pinta: 'mapa', para: 'un viaje, un lugar, una ruta o algo que pasa por el mundo', pide: 'CADA SITIO es una idea propia (nunca «día 1» con varios sitios dentro) con "lugar":{"n","lat","lon"} exactos (4 decimales), al menos 5; en un viaje, cada sitio con "dia" (1, 2, 3…) y "orden" dentro del día, y relaciones "ruta" entre sitios seguidos del mismo día' },
     tiempo: { nombre: 'Línea del tiempo', pinta: 'tiempo', para: 'la historia de algo, una sucesión de hechos', pide: 'cada idea con "fecha" (AAAA, AAAA-MM o AAAA-MM-DD; antes de Cristo, con signo: "-0399")' },
     museo: { nombre: 'Museo por épocas', pinta: 'tiempo', para: 'una época, un imperio, una obra o una figura contada por salas', pide: 'en "escenario.salas" de 3 a 5 salas {"id","n","desde","hasta"} y cada idea con "sala" (id de su sala)' },
     constelacion: { nombre: 'Constelación de posturas', pinta: 'red', para: 'ideas, filosofía, debates, arte y su significado', pide: 'posturas y argumentos con "quien"; muchas relaciones "sostiene", "responde" y "contradice"' },
-    campo: { nombre: 'El campo', pinta: 'red', para: 'el fútbol u otro deporte de equipo: tácticas, ideas de juego, partidos', pide: 'las ideas que ocurren en el campo llevan "campo":{"x","y"} (0-100; x de banda izquierda a derecha, y de la portería propia al ataque); nunca alineaciones ni plantillas actuales sin comprobar' },
-    actores: { nombre: 'Mapa de actores', pinta: 'red', para: 'geopolítica, conflictos, negociaciones: quién está en juego y qué quiere', pide: 'cada actor con "quien" y su interés; si tiene sede, "lugar"; relaciones entre actores' },
+    campo: { nombre: 'El campo', pinta: 'red', para: 'el fútbol u otro deporte de equipo: tácticas, ideas de juego, partidos', pide: 'al menos 4 ideas que ocurren en el césped (un puesto, un movimiento, una zona: el pivote, el falso nueve, la presión arriba, los extremos abiertos) con "campo":{"x","y"} (0-100; x de banda izquierda a derecha, y de la portería propia al ataque); nunca alineaciones ni plantillas actuales sin comprobar' },
+    actores: { nombre: 'Mapa de actores', pinta: 'red', para: 'geopolítica, conflictos, negociaciones: quién está en juego y qué quiere', pide: 'cada actor es una idea propia con "papel":"actor", "quien" = el actor (país, bloque, empresa, organismo) y su interés en "d"; si tiene sede, "lugar"; al menos 3 actores y relaciones entre ellos' },
     causa: { nombre: 'Causa y efecto', pinta: 'causa', para: 'por qué pasa algo: ciencia, economía, decisiones y sus efectos', pide: 'cadenas de relaciones "explica" y "consecuencia" (de la causa al efecto)' },
     ideas: { nombre: 'Mapa de ideas', pinta: 'red', para: 'lo que no encaja en los demás', pide: 'relaciones variadas entre ideas' }
   };
@@ -116,7 +116,7 @@ QUÉ HACES: ARTICULAS esto en un ESQUEMA QUE RELACIONA IDEAS, como el que se hac
 1. Reconoce qué es. Una pista automática dice «${p.tipo}»${p.pista ? ` (por «${p.pista}»)` : ''}: puede fallar, decide tú. "tipo" es uno de ${Object.keys(TIPOS).join(', ')}; si es "otro", di en "tipo_libre" qué es en 1-3 palabras (un cuadro, un fenómeno físico, un viaje, una canción…).
 2. Elige su FORMA: los papeles de sus ideas. EJEMPLOS GUÍA (no son un catálogo cerrado: si a esta entrada le va mejor otra forma, crea tus papeles):
 ${guias()}
-3. Elige el ESCENARIO en que se pinta, el que mejor deja VER esto (la persona podrá cambiarlo), y da los datos que necesita:
+3. Elige el ESCENARIO en que se pinta, el que mejor deja VER esto (la persona podrá cambiarlo). La forma sigue al tema: un viaje o un lugar → mapa; la historia → tiempo o museo; la filosofía, las ideas o el arte → constelacion; el fútbol o un deporte → campo; la geopolítica → actores; la ciencia o un porqué → causa. Si eliges un escenario, sus DATOS SON OBLIGATORIOS (sin ellos no se puede pintar y se pierde):
 ${escTxt()}
 4. Reflexiona: qué se le escapa a quien solo mire lo evidente, qué se contradice entre las ideas o las fuentes, y qué no se sabe.
 5. Opciones para seguir, PERSONALES y nunca genéricas («saber más», «contexto histórico», «profundiza» no valen). QUIÉN ES: ${perfilTxt(o.perfil)} Una la lleva a donde vive (p. ej. «¿Cómo afectó esto a ${(o.perfil && o.perfil.donde) || 'España'}…?»); si tiene otros temas, una cruza este con uno de ellos por algo concreto; una va a lo que no se sabe o a lo que se le escapa; una le invita a decidir o a poner algo suyo.
@@ -134,12 +134,13 @@ REGLAS DE VERDAD (se comprueban después; lo que no las cumple se quita)
 Devuelve SOLO esto dentro de <json></json>:
 {"tipo":"","tipo_libre":"","titulo":"1-4 palabras","subtitulo":"una frase que enganche, sin opinar",
  "centro":{"n":"el centro en limpio (máx. 14 palabras)","sabe":"lo que se sabe (1-2 frases)","nosabe":"lo que no (1 frase)","estado":"","quien":"","fuente":"","fecha":""},
- "papeles":[{"id":"una_palabra","nombre":"cómo se ve (2-4 palabras)","que":"qué va ahí"}],
+ "papeles":{"id_de_papel":"su etiqueta visible (2-4 palabras)"},
  "ideas":[{"id":"corto","papel":"id de papel","n":"máx. 8 palabras","d":"1-2 frases (máx. 40 palabras)","quien":"","fecha":"","fuente":"url","estado":"", …y solo si tocan: "lugar":{"n","lat","lon"}, "dia", "orden", "sala", "campo":{"x","y"}, "cita":{"texto","autor","fuente"}}],
  "relaciones":[{"de":"id","a":"id","tipo":"${RELACIONES.join('|')}","porque":"3-8 palabras"}],
  "reflexiona":{"escapa":[{"q":"","porque":""}],"contradice":[{"entre":["id","id"],"porque":""}],"nosabe":[{"q":"","porque":""}]},
  "escenario":{"principal":"${Object.keys(ESCENARIOS).join('|')}","porque":"una frase","otras":["…"],"salas":[]},
  "sigue":[{"q":"pregunta concreta (máx. 12 palabras)","tipo":"donde|cruza|nosabe|decide"}]}
+- "papeles" son solo las ETIQUETAS de los grupos (p. ej. {"contexto":"El contexto","explica":"Por qué cayó"}): ningún dato va ahí. TODO el contenido va en "ideas": cada idea es una pieza con su "papel" (uno de esos ids) y su "fuente". Las relaciones unen IDEAS (o el "centro"), nunca papeles.
 - ${previo ? 'Entre 4 y 8 ideas NUEVAS, y cada una unida con alguna de las que ya había.' : 'Entre 8 y 12 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 14 relaciones; "de" y "a" son ids (el centro es "centro"). 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
 - OMITE los campos que no uses (nada de null ni ""): "lugar" solo si hay sitio, "campo" solo en el campo, "dia" y "orden" solo en un viaje, "sala" solo en el museo, "cita" solo si es literal.
 - Breve en todo: la respuesta tiene que caber entera.`;
@@ -187,7 +188,7 @@ Devuelve SOLO esto dentro de <json></json>:
   const RE_CIFRA = new RegExp(`(\\d+[.,]\\d+)|(\\d+\\s*(?:${UNIDADES}))|(\\b(?:[3-9]\\d{3}|\\d{5,})\\b)`, 'i');
   const tieneCifra = s => RE_CIFRA.test(sinAcentos(s).replace(/\b(1[0-9]|20)\d\d-\d\d(-\d\d)?\b/g, ''));
   const CITA_LARGA = /[«"“]([^»"”]{25,})[»"”]/;
-  const CARGADAS = ['régimen', 'dictadorzuelo', 'facha', 'fachas', 'rojos', 'golpista', 'golpistas', 'ultras', 'progre', 'progres', 'casta', 'vergonzoso', 'vergonzosa', 'escandaloso', 'escandalosa', 'nefasto', 'nefasta', 'lamentable', 'heroico', 'heroica', 'genocida', 'criminal', 'invasor', 'liberticida', 'traidor', 'traidores', 'chiringuito', 'paguitas', 'okupas'];
+  const CARGADAS = ['régimen', 'dictadorzuelo', 'facha', 'fachas', 'golpista', 'golpistas', 'ultras', 'progre', 'progres', 'casta', 'vergonzoso', 'vergonzosa', 'escandaloso', 'escandalosa', 'nefasto', 'nefasta', 'lamentable', 'heroico', 'heroica', 'genocida', 'criminal', 'invasor', 'liberticida', 'traidor', 'traidores', 'chiringuito', 'paguitas', 'okupas'];
   const RE_CARGADA = new RegExp(`(^|[^a-záéíóúñ])(${CARGADAS.join('|')})(?=$|[^a-záéíóúñ])`, 'i');
   const GENERICAS = /^(¿)?\s*(saber m[aá]s|m[aá]s informaci[oó]n|contexto hist[oó]rico|profundiza|investiga m[aá]s|ampl[ií]a|sigue leyendo|qu[eé] m[aá]s)\b/i;
 
@@ -199,7 +200,20 @@ Devuelve SOLO esto dentro de <json></json>:
     const tipo = TIPOS[j.tipo] ? j.tipo : 'otro';
     // papeles: los que declara + los conocidos que use
     const papeles = []; const vistos = new Set();
-    (Array.isArray(j.papeles) ? j.papeles : []).forEach(p => { const id = idOK(p && p.id); if (id && !vistos.has(id)) { vistos.add(id); papeles.push({ id, nombre: limpia(p.nombre) || PAPELES[id] || id, que: limpia(p.que) }); } });
+    const listaPapeles = Array.isArray(j.papeles) ? j.papeles : (j.papeles && typeof j.papeles === 'object' ? Object.entries(j.papeles).map(([id, v]) => typeof v === 'string' ? { id, nombre: v } : Object.assign({ id }, v)) : []);
+    // a veces la IA mete el contenido en los papeles y no da ideas: se rescatan como ideas (sin fuente, así que la verificación manda)
+    if (!(Array.isArray(j.ideas) && j.ideas.length) && listaPapeles.some(p => p && limpia(p.que).length > 40)) {
+      j = Object.assign({}, j, { ideas: listaPapeles.filter(p => p && limpia(p.que)).map(p => ({ id: p.id, papel: p.id, n: limpia(p.nombre), d: limpia(p.que), fuente: p.fuente || '', quien: p.quien || '' })) });
+      avisos.push('la IA metió las ideas dentro de los papeles: rescatadas');
+    }
+    // listas sueltas de nivel superior con piezas («campo», «lugares», «actores»…): se suman a las ideas
+    const CONOCIDAS = new Set(['tipo', 'tipo_libre', 'titulo', 'subtitulo', 'centro', 'papeles', 'ideas', 'relaciones', 'reflexiona', 'escenario', 'sigue']);
+    Object.keys(j).filter(k => !CONOCIDAS.has(k) && Array.isArray(j[k]) && j[k].some(x => x && typeof x === 'object' && limpia(x.n))).forEach(k => {
+      const ya = new Set((Array.isArray(j.ideas) ? j.ideas : []).map(x => x && idOK(x.id)));
+      const mas = j[k].filter(x => x && limpia(x.n) && !ya.has(idOK(x.id))).map(x => Object.assign({ papel: k }, x));
+      if (mas.length) { j = Object.assign({}, j, { ideas: (Array.isArray(j.ideas) ? j.ideas : []).concat(mas) }); avisos.push(`${mas.length} piezas sueltas en «${k}», sumadas a las ideas`); }
+    });
+    listaPapeles.forEach(p => { const id = idOK(p && p.id); if (id && !vistos.has(id)) { vistos.add(id); papeles.push({ id, nombre: limpia(p.nombre) || PAPELES[id] || id, que: limpia(p.que) }); } });
     const c0 = j.centro || {};
     const centro = { n: limpia(c0.n) || limpia(j.titulo), sabe: limpia(c0.sabe), nosabe: limpia(c0.nosabe), estado: ESTADOS.includes(c0.estado) ? c0.estado : '', quien: limpia(c0.quien), fuente: urlOK(c0.fuente), fecha: fechaOK(c0.fecha) };
     if (tieneCifra(centro.n + ' ' + centro.sabe) && !centro.fuente) { if (centro.estado === 'comprobado' || !centro.estado) centro.estado = 'sin confirmar'; avisos.push('el centro da una cifra sin fuente: queda «sin confirmar»'); }
@@ -214,12 +228,13 @@ Devuelve SOLO esto dentro de <json></json>:
       const i = { id, papel, n: limpia(x.n), d: limpia(x.d), quien: limpia(x.quien), fecha: fechaOK(x.fecha), fuente: urlOK(x.fuente), estado: ESTADOS.includes(x.estado) ? x.estado : '' };
       const texto = i.n + ' ' + i.d;
       // escenario: datos que necesita
-      const L = x.lugar;
+      const L = x.lugar || x.coordenadas || x.coords || (num(x.lat) && num(x.lon) ? { n: x.n, lat: x.lat, lon: x.lon } : null);
+      if (!x.campo) x = Object.assign({}, x, { campo: x.field || x.posicion || x.pos || null });
       if (L && num(L.lat) && num(L.lon) && Math.abs(+L.lat) <= 90 && Math.abs(+L.lon) <= 180 && !(+L.lat === 0 && +L.lon === 0)) i.lugar = { n: limpia(L.n) || i.n, lat: +(+L.lat).toFixed(5), lon: +(+L.lon).toFixed(5) };
       if (num(x.dia) && +x.dia >= 1 && +x.dia <= 60) i.dia = Math.round(+x.dia);
       if (num(x.orden)) i.orden = +x.orden;
       if (limpia(x.sala)) i.sala = idOK(x.sala);
-      if (x.campo && num(x.campo.x) && num(x.campo.y)) i.campo = { x: Math.max(0, Math.min(100, +x.campo.x)), y: Math.max(0, Math.min(100, +x.campo.y)) };
+      if (x.campo && typeof x.campo === 'object' && num(x.campo.x) && num(x.campo.y)) i.campo = { x: Math.max(0, Math.min(100, +x.campo.x)), y: Math.max(0, Math.min(100, +x.campo.y)) };
       // citas: literales, con autor y fuente; si no, fuera la cita (la idea se queda si se sostiene sin ella)
       if (x.cita && typeof x.cita === 'object' && limpia(x.cita.texto)) {
         const cf = urlOK(x.cita.fuente) || i.fuente;
@@ -277,7 +292,7 @@ Devuelve SOLO esto dentro de <json></json>:
     const esquema = { tipo, tipo_libre: limpia(j.tipo_libre), titulo: limpia(j.titulo) || centro.n.split(' ').slice(0, 4).join(' '), subtitulo: limpia(j.subtitulo), centro, papeles: papeles.filter(p => ideas.some(i => i.papel === p.id)), ideas, relaciones, reflexiona, escenario: null, sigue: sigue.slice(0, 4) };
     const viable = viables(esquema, salas, previo);
     const pedido = ESCENARIOS[e0.principal] ? e0.principal : '';
-    const otras = lista(e0.otras).filter(x => ESCENARIOS[x] && x !== pedido);
+    const otras = lista(e0.otras).map(x => limpia(x).split(/[\s:(,]/)[0].toLowerCase()).filter(x => ESCENARIOS[x] && x !== pedido);
     const principal = [pedido].concat(otras, TIPOS[tipo].escenario, 'ideas').find(x => x && viable[x]);
     if (pedido && principal !== pedido) avisos.push(`escenario «${pedido}» sin datos suficientes: se pinta como «${principal}»`);
     esquema.escenario = { principal, nombre: ESCENARIOS[principal].nombre, pinta: ESCENARIOS[principal].pinta, porque: limpia(e0.porque), otras: Object.keys(ESCENARIOS).filter(x => x !== principal && viable[x] && (otras.includes(x) || x !== 'ideas')).slice(0, 3), salas, pedido, viable };
@@ -295,7 +310,7 @@ Devuelve SOLO esto dentro de <json></json>:
       museo: salasOK >= 2,
       constelacion: conQuien.size >= 2 && rel.filter(r => ['sostiene', 'responde', 'contradice'].includes(r.tipo)).length >= 2,
       campo: todas.filter(i => i.campo).length >= 3,
-      actores: todas.filter(i => i.papel === 'actor' && i.quien).length >= 2,
+      actores: todas.filter(i => /^actor/.test(i.papel) && i.quien).length >= 2 || conQuien.size >= 3, // los actores son los «quien»
       causa: rel.filter(r => CAUSALES.has(r.tipo)).length >= 2,
       ideas: true
     };

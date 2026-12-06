@@ -1,0 +1,281 @@
+Busco información actual sobre el impacto de la IA en el empleo para distinguir lo medido de lo especulado.
+<json>
+{
+  "tipo": "ia",
+  "titulo": "¿Nos quitará el trabajo la IA?",
+  "subtitulo": "Entre recortes ya ocurridos y pronósticos en disputa, lo que se mide y lo que especulan los expertos",
+  "centro": {
+    "n": "La IA afecta al empleo, pero divide expertos entre destrucción, transformación o creación neta",
+    "sabe": "Las empresas han anunciado casi 192.000 recortes en EE UU desde 2023 atribuidos a IA, con aceleración en 2026. Estudios del FMI, OIT y universidades señalan que el 40% del empleo mundial está expuesto a la IA, pero sólo la mitad se ve perjudicada.",
+    "nosabe": "Si los recortes anunciados se ejecutarán realmente o si habrá compensación con nuevos empleos; qué ocurrirá con perfiles específicos en cada país; si la reentrenamiento es viable a escala masiva.",
+    "estado": "discutido",
+    "quien": "Kristalina Georgieva (FMI), Organización Internacional del Trabajo, World Economic Forum, Federal Reserve",
+    "fecha": "2024-2026"
+  },
+  "papeles": {
+    "medido": "Lo comprobado (cifras, estudios)",
+    "postura": "Qué dicen los expertos",
+    "especula": "Lo que predicen sin datos",
+    "depende": "Factores que pueden cambiar el resultado"
+  },
+  "ideas": [
+    {
+      "id": "recortes_anunciados",
+      "papel": "medido",
+      "n": "191.961 recortes en EE UU desde 2023 atribuidos a IA",
+      "d": "En 2023 fueron 4.247, en 2024 crecieron a 12.742, en 2025 a 54.836, y entre enero y septiembre de 2026 llegaron a 120.136. El pico fue mayo de 2026 con 38.579 supresiones. Suponen el 21% de todos los recortes laborales anunciados en EE UU en 2026, aunque son anuncios, no ejecuciones confirmadas.",
+      "quien": "Tracking employment data",
+      "fecha": "2023-2026-09",
+      "fuente": "https://www.elboletin.com/la-ia-dispara-los-recortes-de-empleo-en-el-mundo-con-casi-192-000-en-eeuu",
+      "estado": "comprobado"
+    },
+    {
+      "id": "exposicion_global",
+      "papel": "medido",
+      "n": "40% del empleo mundial está expuesto a IA generativa",
+      "d": "Estudio de OIT (mayo 2025) analizó 30.000 tareas. En países desarrollados sube al 60%, en mercados emergentes cae al 40%, en países pobres al 26%. FMI (2024) concluye que aproximadamente la mitad de los empleos expuestos se beneficiará por aumento de productividad.",
+      "quien": "Organización Internacional del Trabajo, Fondo Monetario Internacional",
+      "fecha": "2024-05-2025",
+      "fuente": "https://cursoiabarcelona.com/blog/ia-quitar-trabajo",
+      "estado": "comprobado"
+    },
+    {
+      "id": "transformacion_no_sustitucion",
+      "papel": "medido",
+      "n": "La transformación de tareas es más probable que la desaparición de empleos",
+      "d": "OIT concluye que lo más probable es la transformación de lo que hace cada persona, no la eliminación del puesto. La automatización completa de un puesto es rara. En Yale, análisis de 2025 no encontró impacto material de modelos de lenguaje en tasas de pérdida de empleo.",
+      "quien": "Organización Internacional del Trabajo, Yale Budget Lab",
+      "fecha": "2025",
+      "fuente": "https://cursoiabarcelona.com/blog/ia-quitar-trabajo",
+      "estado": "comprobado"
+    },
+    {
+      "id": "saldo_positivo_fem",
+      "papel": "medido",
+      "n": "Foro Económico Mundial proyecta ganancia neta de 89 millones de empleos hasta 2032",
+      "d": "Se crearán 217 millones de puestos y desaparecerán 128 millones. IA será responsable de 19 millones de creaciones y 18 millones de pérdidas. Mayor aumento en agricultura, construcción y enfermería; mayor caída en cajas y gestión de inventario.",
+      "quien": "World Economic Forum",
+      "fecha": "hasta-2032",
+      "fuente": "https://www.bloomberglinea.com/tecnologia/la-ia-creara-19-millones-de-empleos-y-eliminara-otros-18-millones-de-aqui-a-2032-segun-el-fem",
+      "estado": "especulativo"
+    },
+    {
+      "id": "dispersidad_predicciones",
+      "papel": "especula",
+      "n": "Las predicciones sobre empleo varían de -8% a -55% según el experto",
+      "d": "FMI (2020) predijo 47% de pérdida para 2025; FEM (2023) predijo 55% para 2027. Dario Amodei (Anthropic) predice 50% de pérdida para 2030; Kai-Fu Lee predice 50% para 2027. Un estudio de 2026 sobre efectos económicos de IA predice sólo 2% para 2030.",
+      "quien": "Dario Amodei, Kai-Fu Lee, World Economic Forum, Anthropic",
+      "fecha": "predicciones-2027-2030",
+      "fuente": "https://aimultiple.com/es/ai-job-loss",
+      "estado": "especulativo"
+    },
+    {
+      "id": "vulnerabilidad_diferenciada",
+      "papel": "medido",
+      "n": "La exposición a IA es desigual por geografía y edad",
+      "d": "FMI señala que trabajadores mayores son probablemente más vulnerables. Profesiones informáticas registran mayores aumentos de desempleo (2022-2025); oficios manuales varían poco. Brecha entre países ricos y pobres podría crecer.",
+      "quien": "Fondo Monetario Internacional, Federal Reserve Bank",
+      "fecha": "2024-2025",
+      "fuente": "https://www.nuevarevista.net/asi-afecta-la-ia-al-mercado-laboral",
+      "estado": "comprobado"
+    },
+    {
+      "id": "nuevas_profesiones",
+      "papel": "medido",
+      "n": "Han surgido profesiones que no existían: prompt engineer, especialista en experiencia de IA",
+      "d": "Se crean empleos en análisis de datos, ciberseguridad, desarrollo de IA, enfermería con IA, gestión de chatbots. En España, Randstad estima que un 15,9% de empleos podrían beneficiarse (3,24 millones), frente a 9,8% en riesgo de automatización (2 millones).",
+      "quien": "Randstad Research, World Economic Forum",
+      "fecha": "2023-2026",
+      "fuente": "https://altopalancia.portalemp.com/la-inteligencia-artificial-transforma-empleo-espana-mas-3-millones-puestos-nuevos-60-tareas-automatizadas.html",
+      "estado": "comprobado"
+    },
+    {
+      "id": "desempleo_bajo_ahora",
+      "papel": "medido",
+      "n": "EE UU creó 1 millón de empleos y destruyó 200.000 en el último año",
+      "d": "Según estadísticas oficiales de EE UU hasta octubre de 2026, el saldo es positivo. Estudio de Stanford con cientos de miles de ofertas en 41 países: empresas con más uso de IA aumentaron empleo 3,3%. Harvard Business Review (2026) especula que despidos se basan en potencial, no rendimiento actual.",
+      "quien": "Estadísticas oficiales EE UU, Stanford Digital Economy Lab, Harvard Business Review",
+      "fecha": "2026-10",
+      "fuente": "https://elpais.com/economia/2026-10-04/el-apocalipsis-laboral-de-la-ia-se-pospone-por-ahora.html",
+      "estado": "comprobado"
+    },
+    {
+      "id": "efecto_freno",
+      "papel": "postura",
+      "n": "No es destrucción masiva, sino freno sobre creación de empleo",
+      "d": "Economist Andreas Schmidt argumenta que el problema no es que la IA elimine empleos en masa, sino que ralentiza su creación en sectores donde sí se esperaba crecimiento. La confusión viene de leer cifras de desempleo agregadas.",
+      "quien": "Andreas Schmidt",
+      "fecha": "2026",
+      "fuente": "https://www.nuevarevista.net/asi-afecta-la-ia-al-mercado-laboral",
+      "estado": "opinión"
+    },
+    {
+      "id": "riesgo_politicas",
+      "papel": "depende",
+      "n": "El resultado depende de decisiones sobre recapacitación y regulación",
+      "d": "Organismos internacionales subrayan que la reentrenamiento continuo (modelo nórdico) puede convertir una amenaza en oportunidad. Riesgo: dependencia de pocas empresas estadounidenses y ausencia de regulación sobre el modelo económico de la IA, no sólo sobre su técnica.",
+      "quien": "FMI, OIT, Stanford",
+      "fecha": "2024-2026",
+      "fuente": "https://elpais.com/economia/2026-10-04/el-apocalipsis-laboral-de-la-ia-se-pospone-por-ahora.html",
+      "estado": "comprobado"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "centro",
+      "a": "recortes_anunciados",
+      "tipo": "explica",
+      "porque": "Muestra dónde se ve ya el impacto"
+    },
+    {
+      "de": "centro",
+      "a": "exposicion_global",
+      "tipo": "explica",
+      "porque": "Define qué significa estar afectado por IA"
+    },
+    {
+      "de": "exposicion_global",
+      "a": "transformacion_no_sustitucion",
+      "tipo": "amplia",
+      "porque": "Aclaraciones sobre qué es esa exposición"
+    },
+    {
+      "de": "transformacion_no_sustitucion",
+      "a": "nuevas_profesiones",
+      "tipo": "consecuencia",
+      "porque": "Si hay transformación, surgen nuevas tareas"
+    },
+    {
+      "de": "medido",
+      "a": "desempleo_bajo_ahora",
+      "tipo": "contradice",
+      "porque": "Hoy el balance es positivo, no negativo"
+    },
+    {
+      "de": "especula",
+      "a": "dispersidad_predicciones",
+      "tipo": "ejemplo",
+      "porque": "Rango extremo de lo que dicen los expertos"
+    },
+    {
+      "de": "dispersidad_predicciones",
+      "a": "desempleo_bajo_ahora",
+      "tipo": "contradice",
+      "porque": "Las predicciones del 50% chocan con datos actuales"
+    },
+    {
+      "de": "vulnerabilidad_diferenciada",
+      "a": "depende",
+      "tipo": "amplia",
+      "porque": "La geografía y la edad definirán ganadores y perdedores"
+    },
+    {
+      "de": "efecto_freno",
+      "a": "transformacion_no_sustitucion",
+      "tipo": "sostiene",
+      "porque": "Ambas ideas hablan de cambio, no catástrofe"
+    },
+    {
+      "de": "riesgo_politicas",
+      "a": "vulnerabilidad_diferenciada",
+      "tipo": "depende",
+      "porque": "Las políticas decidirán si se amortigua o se amplía la brecha"
+    },
+    {
+      "de": "desempleo_bajo_ahora",
+      "a": "riesgo_politicas",
+      "tipo": "precede",
+      "porque": "Hoy va bien, pero la tendencia a largo plazo aún depende"
+    },
+    {
+      "de": "recortes_anunciados",
+      "a": "saldo_positivo_fem",
+      "tipo": "contradice",
+      "porque": "Recortes reales hoy vs. promesa de creación neta en 2032"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "Quién pagará la reentrenamiento si es masivo",
+        "porque": "Los expertos hablan de recapacitación pero no dicen quién la financia ni cómo llega a países pobres"
+      },
+      {
+        "q": "Qué pasa con los que no se readapten a los 50 o 60 años",
+        "porque": "Los datos muestran vulnerabilidad de mayores, pero las soluciones son genéricas"
+      },
+      {
+        "q": "Por qué los pronósticos varían tan brutalmente",
+        "porque": "De -2% a -55% de empleo: depende de qué asuman como automatizable, qué como creación, y qué velocidad"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["dispersidad_predicciones", "desempleo_bajo_ahora"],
+        "porque": "Expertos predicen desde 2025 que caerá empleo, pero hasta octubre 2026 crece; o bien los pronósticos fallan, o no se han ejecutado aún"
+      },
+      {
+        "entre": ["saldo_positivo_fem", "recortes_anunciados"],
+        "porque": "Foro dice 19M empleos creados en IA vs 18M perdidos; pero ahora se pierden ya sin ver creación equivalente"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "Si España seguirá el patrón de EE UU o divergirá",
+        "porque": "Hay cifras globales, pero no hay datos actuales sobre recortes por IA en España específicamente"
+      },
+      {
+        "q": "Cuántos de esos 192.000 recortes anunciados se han ejecutado realmente",
+        "porque": "Son anuncios, no despidos confirmados; la brecha entre anuncio y ejecución puede ser grande"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "constelacion",
+    "porque": "No es un hecho histórico ni una noticia: es un debate entre posturas sobre lo que medimos y lo que especulamos, donde las pruebas desmienten algunos pronósticos pero otros siguen abiertos",
+    "otras": ["tiempo", "causa"]
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Qué empleos en España corren más riesgo según estos datos?",
+      "porque": "Porque vives en España. Tienes cifras globales, pero necesitas saber qué sectores españoles están en riesgo real ahora",
+      "anade": {
+        "lado": "medido",
+        "rama": "Vulnerabilidad en España",
+        "cuelga": ["vulnerabilidad_diferenciada", "nuevas_profesiones"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Cómo se enseña hoy a reentrenarse para empleos que aún no existen?",
+      "porque": "Te falta cómo cierra la brecha entre la desaparición de tareas viejas y la creación de nuevas en tiempo real",
+      "anade": {
+        "lado": "depende",
+        "rama": "Educación y tránsito",
+        "cuelga": ["transformacion_no_sustitucion", "nuevas_profesiones", "riesgo_politicas"]
+      }
+    },
+    {
+      "tipo": "postura",
+      "pregunta": "¿Creemos a Schmidt (efecto freno) o al FEM (ganancia neta de 89M)?",
+      "porque": "Porque estudias Filosofía. Aquí hay dos lecturas distintas de los mismos datos:¿cálculo optimista o ilusión?",
+      "anade": {
+        "lado": "postura",
+        "rama": "Dos interpretaciones del balance",
+        "cuelga": ["efecto_freno", "saldo_positivo_fem", "desempleo_bajo_ahora"]
+      }
+    },
+    {
+      "tipo": "prueba",
+      "pregunta": "¿Qué hay que comprobar en 2027 para saber si falla el pronóstico del FEM?",
+      "porque": "Porque preguntaste sobre empleo. Tienes predicciones: distingue qué data observable desmientiría cada una en los próximos meses",
+      "anade": {
+        "lado": "medido",
+        "rama": "Contrastación de pronósticos",
+        "cuelga": ["dispersidad_predicciones", "recortes_anunciados", "desempleo_bajo_ahora"]
+      }
+    }
+  ]
+}
+</json>

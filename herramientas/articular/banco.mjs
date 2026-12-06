@@ -2,7 +2,8 @@
 // Uso:
 //   node herramientas/articular/banco.mjs --seco                       → comprueba el banco con las respuestas simuladas (sin red)
 //   BUCLE_CODIGO=… node herramientas/articular/banco.mjs [--modelo haiku|sonnet] [--solo id1,id2] [--tope 12] [--nombre archivo]
-// Llama a https://api.andalso.news/ con la cabecera x-andalso-codigo y Origin https://andalso.news. Sin reintentos; si una llamada
+// Llama a https://api.andalso.news/ por el carril de evaluación del intermediario (sin Origin, «Authorization: Bearer», solo para
+// invitaciones «bucle…», como herramientas/bucle/escenario.mjs); con --web, como el navegador (x-andalso-codigo y Origin). Sin reintentos; si una llamada
 // falla por cupo (429) para. Nunca pasa de --tope llamadas. El código nunca se escribe en archivos ni en la salida.
 // Guarda todo (texto de la IA, esquema leído, uso y medida) en docs/banco/<nombre>.json.
 import { createRequire } from 'module';
@@ -52,7 +53,7 @@ export function mide(caso, es) {
 
 function leeReal(codigo) {
   return url => new Promise((ok, mal) => {
-    execFile('curl', ['-sS', '--max-time', '40', '-X', 'POST', 'https://api.andalso.news/lee', '-H', 'content-type: application/json', '-H', 'Origin: https://andalso.news', '-H', 'x-andalso-codigo: ' + codigo, '--data-binary', JSON.stringify({ url })], { encoding: 'utf8', maxBuffer: 10e6 }, (e, out) => {
+    execFile('curl', ['-sS', '--max-time', '40', '-X', 'POST', 'https://api.andalso.news/lee', '-H', 'content-type: application/json', ...cabeceras(codigo), '--data-binary', JSON.stringify({ url })], { encoding: 'utf8', maxBuffer: 10e6 }, (e, out) => {
       if (e) return mal(new Error('lee'));
       try { const j = JSON.parse(out); if (j.error) return mal(new Error('lee')); ok(j); } catch (x) { mal(new Error('lee')); }
     });
@@ -62,7 +63,7 @@ function llamaReal(codigo) {
   return cuerpo => new Promise((ok, mal) => {
     const tmp = path.join(os.tmpdir(), 'articular-' + process.pid + '-' + Date.now() + '.json');
     fs.writeFileSync(tmp, JSON.stringify(cuerpo));
-    execFile('curl', ['-sS', '--max-time', '280', '-X', 'POST', 'https://api.andalso.news/', '-H', 'content-type: application/json', '-H', 'Origin: https://andalso.news', '-H', 'x-andalso-codigo: ' + codigo, '--data-binary', '@' + tmp, '-w', '\n%{http_code}'], { encoding: 'utf8', maxBuffer: 30e6 }, (e, out) => {
+    execFile('curl', ['-sS', '--max-time', '280', '-X', 'POST', 'https://api.andalso.news/', '-H', 'content-type: application/json', ...cabeceras(codigo), '--data-binary', '@' + tmp, '-w', '\n%{http_code}'], { encoding: 'utf8', maxBuffer: 30e6 }, (e, out) => {
       fs.rmSync(tmp, { force: true });
       if (e) return mal(new Error('curl: ' + String(e.message).replace(codigo, '***').slice(0, 200)));
       const k = out.lastIndexOf('\n'), st = +out.slice(k + 1); let j;
@@ -83,6 +84,8 @@ const modelo = arg('modelo', 'haiku') === 'sonnet' ? 'claude-sonnet-5-5' : 'clau
 const solo = arg('solo', '') ? String(arg('solo')).split(',') : null;
 const tope = Math.min(+arg('tope', 12) || 12, 20);
 const casos = BANCO.filter(c => !solo || solo.includes(c.id));
+const web = !!arg('web', false);
+const cabeceras = cod => web ? ['-H', 'Origin: https://andalso.news', '-H', 'x-andalso-codigo: ' + cod] : ['-H', 'Authorization: Bearer ' + cod];
 const conLee = !!arg('lee', false), maxLecturas = +arg('lecturas', 40) || 40; let lecturas = 0, lee = null;
 let llama;
 if (seco) llama = async cu => { const c = SIMULADAS.find(s => cu.messages[0].content.includes('«' + s.entrada + '»')) || SIMULADAS[0]; return Object.assign(respuesta(c.r), { _status: 200 }); };

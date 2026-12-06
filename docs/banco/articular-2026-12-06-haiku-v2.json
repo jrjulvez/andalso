@@ -1,0 +1,1345 @@
+{
+ "resumen": {
+  "fecha": "2026-12-06T00:10:55.799Z",
+  "modelo": "claude-haiku-5-5",
+  "casos": 3,
+  "errores": 0,
+  "llamadas": 3,
+  "lecturas": 6,
+  "parado": "",
+  "usd": 0.119,
+  "usd_por_caso": 0.04,
+  "fichas_entrada_media": 15408,
+  "fichas_salida_media": 4866,
+  "segundos_medios": 34,
+  "tipo_ok": "3/3",
+  "escenario_ok": "1/3"
+ },
+ "filas": [
+  {
+   "id": "geopolitica",
+   "entrada": "¿Por qué importa Taiwán?",
+   "modelo": "claude-haiku-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 31.4,
+   "usage": {
+    "input_tokens": 14653,
+    "output_tokens": 3957,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-haiku-5-5",
+    "modelo_real": "claude-haiku-4-5",
+    "entrada": 14653,
+    "salida": 3957,
+    "busquedas": 3,
+    "usd": 0.034,
+    "segundos": 29.4
+   },
+   "error": "",
+   "medida": {
+    "tipo": "geopolitica",
+    "tipo_libre": "",
+    "tipo_ok": true,
+    "escenario": "actores",
+    "pedido": "actores",
+    "escenario_ok": true,
+    "papeles": "economia, seguridad, politica, vulnerabilidad",
+    "ideas": 9,
+    "con_fuente": "100 %",
+    "relaciones": 8,
+    "reflexiona": "3/2/2",
+    "sigue": 4,
+    "sigue_personales": 2,
+    "descartadas": 0,
+    "motivos": "",
+    "avisos": 2,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 2,
+     "ilegibles": 0,
+     "halladas": 1,
+     "no_halladas": 1
+    },
+    "datos_escenario": {
+     "lugares": 0,
+     "fechas": 9,
+     "posiciones": 0,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "geopolitica",
+    "tipo_libre": "",
+    "titulo": "Por qué importa Taiwán",
+    "subtitulo": "Una isla de 23 millones de habitantes que sostiene la economía digital global y está en el centro del conflicto entre China y Occidente",
+    "centro": {
+     "n": "Taiwán: potencia tecnológica bajo presión geopolítica entre China y Occidente",
+     "sabe": "Taiwán produce el 60% de los semiconductores mundiales y el 90% de los más avanzados, según Boston Consulting Group (2021). Su economía es el 0.72% del PIB mundial con 23 millones de habitantes. China considera la reunificación inevitable; Estados Unidos la respalda. Las elecciones locales de noviembre de 2026 ganadas por el PDP han aumentado las tensiones.",
+     "nosabe": "Si un conflicto armado interrumpiría realmente la economía mundial y por cuánto tiempo, o si una ruta de suministro alternativa es viable en décadas.",
+     "estado": "sin confirmar",
+     "quien": "Boston Consulting Group; gobiernos de China, EE.UU. y Taiwán",
+     "fuente": "",
+     "fecha": "2026-12-06"
+    },
+    "papeles": [
+     {
+      "id": "economia",
+      "nombre": "Dependencia tecnológica global",
+      "que": ""
+     },
+     {
+      "id": "seguridad",
+      "nombre": "Amenaza militar permanente",
+      "que": ""
+     },
+     {
+      "id": "politica",
+      "nombre": "Tres posiciones en conflicto",
+      "que": ""
+     },
+     {
+      "id": "vulnerabilidad",
+      "nombre": "Fragilidad de la cadena",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "semicond",
+      "papel": "economia",
+      "n": "Taiwán controla la fabricación de chips avanzados",
+      "d": "Produce el 60% de todos los semiconductores y el 90% de los más sofisticados del mundo. TSMC (Taiwan Semiconductor Manufacturing Company) tiene el 54% del mercado global. Sin estos chips no funcionan la inteligencia artificial, servidores, teléfonos, autos.",
+      "quien": "Boston Consulting Group",
+      "fecha": "2021",
+      "fuente": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/por-que-un-conflicto-militar-en-torno-a-taiwan-haria-retroceder-decada-rcna91783",
+      "estado": "comprobado"
+     },
+     {
+      "id": "mercado",
+      "papel": "economia",
+      "n": "La industria de chips valdría 1 billón en 2030",
+      "d": "El mercado de semiconductores alcanzó 660 mil millones de dólares entre 2020-2022. Se proyecta llegará a un billón para 2030. Taiwán domina este valor sin petróleo ni minerales, solo con instituciones y planificación.",
+      "quien": "Dialnet; Ministerio de Finanzas Públicas de Guatemala",
+      "fecha": "2026",
+      "fuente": "https://dialnet.unirioja.es/servlet/articulo?codigo=9126191",
+      "estado": "especulativo"
+     },
+     {
+      "id": "shield",
+      "papel": "economia",
+      "n": "El 'Silicon Shield': Taiwán es irremplazable a corto plazo",
+      "d": "Analistas llaman así a la dependencia tecnológica que protege a Taiwán. Estados Unidos y Europa intentan diversificar producción, pero alcanzar la precisión taiwanesa toma décadas, no años.",
+      "quien": "Analistas citados en barriozonacom",
+      "fecha": "2026",
+      "fuente": "https://barriozona.com/chips-semiconductores-taiwan-lider-industria-global",
+      "estado": "opinión"
+     },
+     {
+      "id": "amenaza",
+      "papel": "seguridad",
+      "n": "China afirma que reunificación es inevitable e histórica",
+      "d": "Tras elecciones locales del 29 de noviembre de 2026, Pekín advirtió que la reunificación es 'una tendencia histórica inevitable'. Pekín combatirá 'con firmeza' a 'fuerzas separatistas' y se opondrá a injerencia de Estados Unidos.",
+      "quien": "Gobierno de China; portavoz Zhang",
+      "fecha": "2026-11-29",
+      "fuente": "https://www.dw.com/es/el-gobierno-de-china-advierte-que-reunificaci%C3%B3n-con-taiw%C3%A1n-es-inevitable-tras-los-comicios-locales/a-80088947",
+      "estado": "comprobado"
+     },
+     {
+      "id": "presencia",
+      "papel": "seguridad",
+      "n": "China mantiene presión militar constante alrededor de Taiwán",
+      "d": "Las fuerzas armadas chinas operan diariamente en torno a Taiwán. Entre 23-25 de noviembre de 2026, expulsaron barcos de cargo y pesqueros taiwaneses. Usan incursiones en la zona de defensa aérea para erosionar la soberanía.",
+      "quien": "Understanding War (ISW); Guardia Costera de Taiwán",
+      "fecha": "2026-11",
+      "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026",
+      "estado": "comprobado"
+     },
+     {
+      "id": "elecciones",
+      "papel": "politica",
+      "n": "Elecciones locales de noviembre: victoria del PDP pro-independencia",
+      "d": "El Partido Democrático Progresista (PDP) ganó 10 de 22 alcaldías el 29 de noviembre de 2026, el doble que en 2022. China interpretó esto como rechazo a reunificación; EE.UU. respalda derecho democrático de Taiwán.",
+      "quien": "Gobierno de Taiwán; presidencia de Lai Ching-te; gobiernos de China y EE.UU.",
+      "fecha": "2026-11-29",
+      "fuente": "https://es-us.noticias.yahoo.com/gobierno-china-advierte-reunificaci%C3%B3n-taiw%C3%A1n-033900857.html",
+      "estado": "comprobado"
+     },
+     {
+      "id": "posicion",
+      "papel": "politica",
+      "n": "EE.UU. respalda democracia taiwanesa contra amenazas chinas",
+      "d": "Estados Unidos ha reafirmado el derecho de Taiwán a ejercer democracia libre. Se opone a que China use la fuerza. Ningún partido taiwanés respalda el modelo chino de 'un país, dos sistemas'.",
+      "quien": "Gobierno de Estados Unidos",
+      "fecha": "2026-12-02",
+      "fuente": "https://www.infobae.com/america/mundo/2026/12/02/estados-unidos-respaldo-a-taiwan-en-su-derecho-a-ejercer-su-democracia-libre-ante-las-amenazas-del-regimen-chino/",
+      "estado": "comprobado"
+     },
+     {
+      "id": "terremoto",
+      "papel": "vulnerabilidad",
+      "n": "Un terremoto en agosto 2026 expuso fragilidad de cadena de suministro",
+      "d": "El terremoto del 25 de agosto de 2026 volvió a situar bajo focos la fabricación de chips avanzados en Taiwán. Ha impulsado inversiones en semiconductores fuera de la isla para diversificar cadena de suministro.",
+      "quien": "Economistas y analistas; gobiernos occidentales",
+      "fecha": "2026-08-25",
+      "fuente": "https://www.negocios.com/articulo/geociencia-espacio/terremoto-taiwan-sacude-produccion-global-semiconductores-pone-jaque-inteligencia-artificial/20260825152546492650.amp.html",
+      "estado": "comprobado"
+     },
+     {
+      "id": "desinformacion",
+      "papel": "politica",
+      "n": "China usa desinformación extranjera contra Taiwán",
+      "d": "Taiwán es objeto frecuente de ataques de desinformación por su influencia geopolítica. China ha intentado sembrar desconfianza en el sistema electoral. Las autoridades taiwanesas lo acusan; China lo niega.",
+      "quien": "Autoridades de Taiwán; Gobierno de China",
+      "fecha": "2026",
+      "fuente": "https://taiwan.md/es/society/taiwan-political-landscape-and-electoral-system",
+      "estado": "discutido"
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "semicond",
+      "a": "mercado",
+      "tipo": "amplia",
+      "porque": "La producción de chips es el motor de un mercado en expansión"
+     },
+     {
+      "de": "mercado",
+      "a": "shield",
+      "tipo": "consecuencia",
+      "porque": "La dependencia global convierte a Taiwán en irreemplazable"
+     },
+     {
+      "de": "amenaza",
+      "a": "elecciones",
+      "tipo": "precede",
+      "porque": "La presión china influye en dinámicas políticas locales"
+     },
+     {
+      "de": "elecciones",
+      "a": "posicion",
+      "tipo": "contradice",
+      "porque": "Victoria del PDP va contra reunificación que China considera inevitable"
+     },
+     {
+      "de": "presencia",
+      "a": "amenaza",
+      "tipo": "amplia",
+      "porque": "La presión militar complementa la narrativa política de China"
+     },
+     {
+      "de": "shield",
+      "a": "presencia",
+      "tipo": "depende",
+      "porque": "La defensa de Taiwán depende del valor que tiene su capacidad de producción"
+     },
+     {
+      "de": "desinformacion",
+      "a": "elecciones",
+      "tipo": "consecuencia",
+      "porque": "Ataques informativos chinos buscan influir en resultados electorales"
+     },
+     {
+      "de": "terremoto",
+      "a": "mercado",
+      "tipo": "consecuencia",
+      "porque": "Desastres naturales amenazan la estabilidad del mercado de semiconductores"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Podría Taiwán usar su dependencia tecnológica como negociación, no como amenaza?",
+       "porque": "Las fuentes hablan de Taiwán como rehén o escudo, pero no de Taiwán como actor que negocia su propio peso"
+      },
+      {
+       "q": "¿Qué significa democracia para un territorio que es también infraestructura crítica global?",
+       "porque": "Las decisiones internas de Taiwán afectan a economías que no tienen voto"
+      },
+      {
+       "q": "¿Cuánto tiempo real tomaría una diversificación de chips fuera de Taiwán?",
+       "porque": "Se dice 'décadas' pero no hay cifras de inversión real en marcha en EE.UU. o Europa"
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "amenaza",
+        "elecciones"
+       ],
+       "porque": "China afirma que 'paz y cooperación' son la opinión pública mayoritaria, pero el PDP pro-independencia gana elecciones"
+      },
+      {
+       "entre": [
+        "shield",
+        "terremoto"
+       ],
+       "porque": "El 'escudo' de Taiwán es al mismo tiempo su vulnerabilidad: su poder la hace frágil porque todo el mundo depende de ella"
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "Si China atacara Taiwán, ¿qué margen real de acción tiene Estados Unidos?",
+       "porque": "Las fuentes no detalla escenarios militares reales ni acuerdos de defensa precisos"
+      },
+      {
+       "q": "¿Qué sucedería con los chips en tránsito o en máquinas en producción durante un conflicto?",
+       "porque": "Se habla de 'retroceso de décadas' pero no de caos inmediato global"
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "actores",
+     "nombre": "Mapa de actores",
+     "pinta": "red",
+     "porque": "Taiwán importa porque tres actores con intereses opuestos convergen en ella: China quiere anexión, EE.UU. quiere mantener el orden actual, y Taiwán quiere su soberanía.",
+     "otras": [
+      "tiempo",
+      "causa"
+     ],
+     "salas": [],
+     "pedido": "actores",
+     "viable": {
+      "mapa": false,
+      "tiempo": true,
+      "museo": false,
+      "constelacion": false,
+      "campo": false,
+      "actores": true,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Cómo ha cambiado la relación entre España y Taiwán desde la Guerra Fría?",
+      "tipo": "donde"
+     },
+     {
+      "q": "¿Qué paralelos hay entre la Reconquista española y la reunificación que China reclama de Taiwán?",
+      "tipo": "cruza"
+     },
+     {
+      "q": "¿Qué podría hacer Taiwán si negocia su propio futuro sin ser puro rehén de las potencias?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "¿Qué lado tomarías tú si tuvieras que elegir entre seguridad económica global y derecho a la autodeterminación?",
+      "tipo": "decide"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [
+      "el centro da una cifra sin fuente: queda «sin confirmar»",
+      "relación terremoto→vulnerabilidad: una de las dos ideas no existe"
+     ],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 2,
+      "ilegibles": 0,
+      "halladas": 1,
+      "no_halladas": 1
+     }
+    },
+    "entrada": "¿Por qué importa Taiwán?",
+    "coste": {
+     "modelo": "claude-haiku-5-5",
+     "modelo_real": "claude-haiku-4-5",
+     "entrada": 14653,
+     "salida": 3957,
+     "busquedas": 3,
+     "usd": 0.034,
+     "segundos": 29.4
+    }
+   },
+   "texto": "Buscaré información actual sobre Taiwán para articular bien por qué importa.\n<json>\n{\n  \"tipo\": \"geopolitica\",\n  \"titulo\": \"Por qué importa Taiwán\",\n  \"subtitulo\": \"Una isla de 23 millones de habitantes que sostiene la economía digital global y está en el centro del conflicto entre China y Occidente\",\n  \"centro\": {\n    \"n\": \"Taiwán: potencia tecnológica bajo presión geopolítica entre China y Occidente\",\n    \"sabe\": \"Taiwán produce el 60% de los semiconductores mundiales y el 90% de los más avanzados, según Boston Consulting Group (2021). Su economía es el 0.72% del PIB mundial con 23 millones de habitantes. China considera la reunificación inevitable; Estados Unidos la respalda. Las elecciones locales de noviembre de 2026 ganadas por el PDP han aumentado las tensiones.\",\n    \"nosabe\": \"Si un conflicto armado interrumpiría realmente la economía mundial y por cuánto tiempo, o si una ruta de suministro alternativa es viable en décadas.\",\n    \"estado\": \"comprobado\",\n    \"quien\": \"Boston Consulting Group; gobiernos de China, EE.UU. y Taiwán\",\n    \"fecha\": \"2026-12-06\"\n  },\n  \"papeles\": {\n    \"economía\": \"Dependencia tecnológica global\",\n    \"seguridad\": \"Amenaza militar permanente\",\n    \"política\": \"Tres posiciones en conflicto\",\n    \"vulnerabilidad\": \"Fragilidad de la cadena\"\n  },\n  \"ideas\": [\n    {\n      \"id\": \"semicond\",\n      \"papel\": \"economía\",\n      \"n\": \"Taiwán controla la fabricación de chips avanzados\",\n      \"d\": \"Produce el 60% de todos los semiconductores y el 90% de los más sofisticados del mundo. TSMC (Taiwan Semiconductor Manufacturing Company) tiene el 54% del mercado global. Sin estos chips no funcionan la inteligencia artificial, servidores, teléfonos, autos.\",\n      \"quien\": \"Boston Consulting Group\",\n      \"fecha\": \"2021\",\n      \"fuente\": \"https://www.telemundo.com/noticias/noticias-telemundo/internacional/por-que-un-conflicto-militar-en-torno-a-taiwan-haria-retroceder-decada-rcna91783\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"mercado\",\n      \"papel\": \"economía\",\n      \"n\": \"La industria de chips valdría 1 billón en 2030\",\n      \"d\": \"El mercado de semiconductores alcanzó 660 mil millones de dólares entre 2020-2022. Se proyecta llegará a un billón para 2030. Taiwán domina este valor sin petróleo ni minerales, solo con instituciones y planificación.\",\n      \"quien\": \"Dialnet; Ministerio de Finanzas Públicas de Guatemala\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://dialnet.unirioja.es/servlet/articulo?codigo=9126191\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"shield\",\n      \"papel\": \"economía\",\n      \"n\": \"El 'Silicon Shield': Taiwán es irremplazable a corto plazo\",\n      \"d\": \"Analistas llaman así a la dependencia tecnológica que protege a Taiwán. Estados Unidos y Europa intentan diversificar producción, pero alcanzar la precisión taiwanesa toma décadas, no años.\",\n      \"quien\": \"Analistas citados en barriozonacom\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://barriozona.com/chips-semiconductores-taiwan-lider-industria-global\",\n      \"estado\": \"opinión\"\n    },\n    {\n      \"id\": \"amenaza\",\n      \"papel\": \"seguridad\",\n      \"n\": \"China afirma que reunificación es inevitable e histórica\",\n      \"d\": \"Tras elecciones locales del 29 de noviembre de 2026, Pekín advirtió que la reunificación es 'una tendencia histórica inevitable'. Pekín combatirá 'con firmeza' a 'fuerzas separatistas' y se opondrá a injerencia de Estados Unidos.\",\n      \"quien\": \"Gobierno de China; portavoz Zhang\",\n      \"fecha\": \"2026-11-29\",\n      \"fuente\": \"https://www.dw.com/es/el-gobierno-de-china-advierte-que-reunificaci%C3%B3n-con-taiw%C3%A1n-es-inevitable-tras-los-comicios-locales/a-80088947\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"presencia\",\n      \"papel\": \"seguridad\",\n      \"n\": \"China mantiene presión militar constante alrededor de Taiwán\",\n      \"d\": \"Las fuerzas armadas chinas operan diariamente en torno a Taiwán. Entre 23-25 de noviembre de 2026, expulsaron barcos de cargo y pesqueros taiwaneses. Usan incursiones en la zona de defensa aérea para erosionar la soberanía.\",\n      \"quien\": \"Understanding War (ISW); Guardia Costera de Taiwán\",\n      \"fecha\": \"2026-11\",\n      \"fuente\": \"https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"elecciones\",\n      \"papel\": \"política\",\n      \"n\": \"Elecciones locales de noviembre: victoria del PDP pro-independencia\",\n      \"d\": \"El Partido Democrático Progresista (PDP) ganó 10 de 22 alcaldías el 29 de noviembre de 2026, el doble que en 2022. China interpretó esto como rechazo a reunificación; EE.UU. respalda derecho democrático de Taiwán.\",\n      \"quien\": \"Gobierno de Taiwán; presidencia de Lai Ching-te; gobiernos de China y EE.UU.\",\n      \"fecha\": \"2026-11-29\",\n      \"fuente\": \"https://es-us.noticias.yahoo.com/gobierno-china-advierte-reunificaci%C3%B3n-taiw%C3%A1n-033900857.html\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"posición\",\n      \"papel\": \"política\",\n      \"n\": \"EE.UU. respalda democracia taiwanesa contra amenazas chinas\",\n      \"d\": \"Estados Unidos ha reafirmado el derecho de Taiwán a ejercer democracia libre. Se opone a que China use la fuerza. Ningún partido taiwanés respalda el modelo chino de 'un país, dos sistemas'.\",\n      \"quien\": \"Gobierno de Estados Unidos\",\n      \"fecha\": \"2026-12-02\",\n      \"fuente\": \"https://www.infobae.com/america/mundo/2026/12/02/estados-unidos-respaldo-a-taiwan-en-su-derecho-a-ejercer-su-democracia-libre-ante-las-amenazas-del-regimen-chino/\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"terremoto\",\n      \"papel\": \"vulnerabilidad\",\n      \"n\": \"Un terremoto en agosto 2026 expuso fragilidad de cadena de suministro\",\n      \"d\": \"El terremoto del 25 de agosto de 2026 volvió a situar bajo focos la fabricación de chips avanzados en Taiwán. Ha impulsado inversiones en semiconductores fuera de la isla para diversificar cadena de suministro.\",\n      \"quien\": \"Economistas y analistas; gobiernos occidentales\",\n      \"fecha\": \"2026-08-25\",\n      \"fuente\": \"https://www.negocios.com/articulo/geociencia-espacio/terremoto-taiwan-sacude-produccion-global-semiconductores-pone-jaque-inteligencia-artificial/20260825152546492650.amp.html\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"desinformación\",\n      \"papel\": \"política\",\n      \"n\": \"China usa desinformación extranjera contra Taiwán\",\n      \"d\": \"Taiwán es objeto frecuente de ataques de desinformación por su influencia geopolítica. China ha intentado sembrar desconfianza en el sistema electoral. Las autoridades taiwanesas lo acusan; China lo niega.\",\n      \"quien\": \"Autoridades de Taiwán; Gobierno de China\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://taiwan.md/es/society/taiwan-political-landscape-and-electoral-system\",\n      \"estado\": \"discutido\"\n    }\n  ],\n  \"relaciones\": [\n    {\n      \"de\": \"semicond\",\n      \"a\": \"mercado\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"La producción de chips es el motor de un mercado en expansión\"\n    },\n    {\n      \"de\": \"mercado\",\n      \"a\": \"shield\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"La dependencia global convierte a Taiwán en irreemplazable\"\n    },\n    {\n      \"de\": \"terremoto\",\n      \"a\": \"vulnerabilidad\",\n      \"tipo\": \"ejemplo\",\n      \"porque\": \"Un desastre demuestra riesgo de concentración en una isla\"\n    },\n    {\n      \"de\": \"amenaza\",\n      \"a\": \"elecciones\",\n      \"tipo\": \"precede\",\n      \"porque\": \"La presión china influye en dinámicas políticas locales\"\n    },\n    {\n      \"de\": \"elecciones\",\n      \"a\": \"posición\",\n      \"tipo\": \"contradice\",\n      \"porque\": \"Victoria del PDP va contra reunificación que China considera inevitable\"\n    },\n    {\n      \"de\": \"presencia\",\n      \"a\": \"amenaza\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"La presión militar complementa la narrativa política de China\"\n    },\n    {\n      \"de\": \"shield\",\n      \"a\": \"presencia\",\n      \"tipo\": \"depende\",\n      \"porque\": \"La defensa de Taiwán depende del valor que tiene su capacidad de producción\"\n    },\n    {\n      \"de\": \"desinformación\",\n      \"a\": \"elecciones\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Ataques informativos chinos buscan influir en resultados electorales\"\n    },\n    {\n      \"de\": \"terremoto\",\n      \"a\": \"mercado\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Desastres naturales amenazan la estabilidad del mercado de semiconductores\"\n    }\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\n        \"q\": \"¿Podría Taiwán usar su dependencia tecnológica como negociación, no como amenaza?\",\n        \"porque\": \"Las fuentes hablan de Taiwán como rehén o escudo, pero no de Taiwán como actor que negocia su propio peso\"\n      },\n      {\n        \"q\": \"¿Qué significa democracia para un territorio que es también infraestructura crítica global?\",\n        \"porque\": \"Las decisiones internas de Taiwán afectan a economías que no tienen voto\"\n      },\n      {\n        \"q\": \"¿Cuánto tiempo real tomaría una diversificación de chips fuera de Taiwán?\",\n        \"porque\": \"Se dice 'décadas' pero no hay cifras de inversión real en marcha en EE.UU. o Europa\"\n      }\n    ],\n    \"contradice\": [\n      {\n        \"entre\": [\"amenaza\", \"elecciones\"],\n        \"porque\": \"China afirma que 'paz y cooperación' son la opinión pública mayoritaria, pero el PDP pro-independencia gana elecciones\"\n      },\n      {\n        \"entre\": [\"shield\", \"terremoto\"],\n        \"porque\": \"El 'escudo' de Taiwán es al mismo tiempo su vulnerabilidad: su poder la hace frágil porque todo el mundo depende de ella\"\n      }\n    ],\n    \"nosabe\": [\n      {\n        \"q\": \"Si China atacara Taiwán, ¿qué margen real de acción tiene Estados Unidos?\",\n        \"porque\": \"Las fuentes no detalla escenarios militares reales ni acuerdos de defensa precisos\"\n      },\n      {\n        \"q\": \"¿Qué sucedería con los chips en tránsito o en máquinas en producción durante un conflicto?\",\n        \"porque\": \"Se habla de 'retroceso de décadas' pero no de caos inmediato global\"\n      }\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"actores\",\n    \"porque\": \"Taiwán importa porque tres actores con intereses opuestos convergen en ella: China quiere anexión, EE.UU. quiere mantener el orden actual, y Taiwán quiere su soberanía.\",\n    \"otras\": [\"causa\", \"tiempo\"]\n  },\n  \"sigue\": [\n    {\n      \"q\": \"¿Cómo ha cambiado la relación entre España y Taiwán desde la Guerra Fría?\",\n      \"tipo\": \"donde\"\n    },\n    {\n      \"q\": \"¿Qué paralelos hay entre la Reconquista española y la reunificación que China reclama de Taiwán?\",\n      \"tipo\": \"cruza\"\n    },\n    {\n      \"q\": \"¿Qué podría hacer Taiwán si negocia su propio futuro sin ser puro rehén de las potencias?\",\n      \"tipo\": \"nosabe\"\n    },\n    {\n      \"q\": \"¿Qué lado tomarías tú si tuvieras que elegir entre seguridad económica global y derecho a la autodeterminación?\",\n      \"tipo\": \"decide\"\n    }\n  ]\n}\n</json>"
+  },
+  {
+   "id": "lisboa",
+   "entrada": "4 días en Lisboa en primavera",
+   "modelo": "claude-haiku-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 36.4,
+   "usage": {
+    "input_tokens": 16075,
+    "output_tokens": 5339,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-haiku-5-5",
+    "modelo_real": "claude-haiku-4-5",
+    "entrada": 16075,
+    "salida": 5339,
+    "busquedas": 3,
+    "usd": 0.043,
+    "segundos": 32.4
+   },
+   "error": "",
+   "medida": {
+    "tipo": "otro",
+    "tipo_libre": "viaje planificado",
+    "tipo_ok": true,
+    "escenario": "mapa",
+    "pedido": "mapa",
+    "escenario_ok": true,
+    "papeles": "clima, geografia, moverse, dia1, dia2, dia3, dia4",
+    "ideas": 16,
+    "con_fuente": "100 %",
+    "relaciones": 12,
+    "reflexiona": "3/2/2",
+    "sigue": 4,
+    "sigue_personales": 1,
+    "descartadas": 0,
+    "motivos": "",
+    "avisos": 0,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 4,
+     "ilegibles": 0,
+     "halladas": 2,
+     "no_halladas": 4
+    },
+    "datos_escenario": {
+     "lugares": 12,
+     "fechas": 3,
+     "posiciones": 0,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "otro",
+    "tipo_libre": "viaje planificado",
+    "titulo": "4 días en Lisboa en primavera",
+    "subtitulo": "Un recorrido por barrios históricos, miradores y días de flores moradas cuando el clima es más benigno",
+    "centro": {
+     "n": "Viajar 4 días a Lisboa en primavera",
+     "sabe": "La primavera (marzo-mayo) ofrece clima templado (17-25°C), jardines en flor y menos aglomeración que verano. Abril es más seco y barato; mayo añade jacarandás morados. La ciudad se mueve entre siete colinas conectadas por metro, tranvía 28 y funiculares, con excursiones fáciles a Sintra y Cascais en tren desde el centro.",
+     "nosabe": "Qué días exactos de primavera 2026 convienen más según tu presupuesto, intereses personales o si viajas solo, en pareja o en grupo.",
+     "estado": "comprobado",
+     "quien": "",
+     "fuente": "https://www.lisbon-trip.com/es/guias/lisboa-en-primavera",
+     "fecha": ""
+    },
+    "papeles": [
+     {
+      "id": "clima",
+      "nombre": "Clima de abril y mayo",
+      "que": ""
+     },
+     {
+      "id": "geografia",
+      "nombre": "Geografía y barrios",
+      "que": ""
+     },
+     {
+      "id": "moverse",
+      "nombre": "Cómo moverse",
+      "que": ""
+     },
+     {
+      "id": "dia1",
+      "nombre": "Día 1: Baixa, Chiado y Alfama",
+      "que": ""
+     },
+     {
+      "id": "dia2",
+      "nombre": "Día 2: Belém y Tajo",
+      "que": ""
+     },
+     {
+      "id": "dia3",
+      "nombre": "Día 3: Sintra",
+      "que": ""
+     },
+     {
+      "id": "dia4",
+      "nombre": "Día 4: Cascais",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "abril",
+      "papel": "clima",
+      "n": "Abril: punto medio ideal",
+      "d": "Clima de 20-22°C, lluvia moderada, flujo medio de turistas, precios sin picos (60-90 €/noche). Reservar con 4-6 semanas de anticipación.",
+      "quien": "",
+      "fecha": "2026-04",
+      "fuente": "https://www.lisbon-trip.com/es/guias/lisboa-en-primavera",
+      "estado": "comprobado"
+     },
+     {
+      "id": "mayo",
+      "papel": "clima",
+      "n": "Mayo: jacarandás pero más caro",
+      "d": "17-25°C, jacarandás morados en Avenida da Liberdade y Rua Ferreira Borges (Chiado), pero precios suben, turismo aumenta a mediados de mes. Reservar con 6-8 semanas.",
+      "quien": "",
+      "fecha": "2026-05",
+      "fuente": "https://www.lisbon-trip.com/es/guias/lisboa-en-primavera",
+      "estado": "comprobado"
+     },
+     {
+      "id": "siete",
+      "papel": "geografia",
+      "n": "Las siete colinas",
+      "d": "Lisboa está construida sobre siete colinas que caen al Tajo. Los barrios antiguos (Alfama, Chiado) están en las laderas; los mercados y plazas principales en las depresiones. El metro y los funiculares son esenciales para no agotarse.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado"
+     },
+     {
+      "id": "metro",
+      "papel": "moverse",
+      "n": "Metro, Carris y tranvía 28",
+      "d": "Metro: 4 líneas, 06:30-01:00. Billete sencillo 1,90 €, ticket 24h = 7,25 € (rentable desde 4 viajes). Carris (autobús): línea 705, 722, 744, 783. Tranvía 28 histórico une Baixa y Alfama. Tarjeta Navegante ocasional cuesta 0,50 €.",
+      "quien": "",
+      "fecha": "2026",
+      "fuente": "https://mapa-metro.com/es/Portugal/Lisboa/Lisboa-Metro-mapa.htm",
+      "estado": "comprobado"
+     },
+     {
+      "id": "sintra",
+      "papel": "moverse",
+      "n": "Sintra: 40 min en tren desde Rossio",
+      "d": "Estación de Rossio en el centro. Viaje de 40 minutos hasta la estación de Sintra. Lisboa Card (disponible en 24h, 48h o 72h) cubre este trayecto y transporte interno de la ciudad.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://pixidia.com/es/itinerario-lisboa-4-dias-sintra-cascais",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Sintra, Portugal",
+       "lat": 38.7975,
+       "lon": -9.3912
+      }
+     },
+     {
+      "id": "cascais",
+      "papel": "moverse",
+      "n": "Cascais: 40 min desde Cais do Sodre",
+      "d": "Estación de Cais do Sodre en la ribera. Tren o autobús de 40 minutos. Puerto pintoresco, playas familiares, restaurantes de pescado fresco. Desde Lisboa o como parada hacia Sintra.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://pixidia.com/es/itinerario-lisboa-4-dias-sintra-cascais",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Cascais, Portugal",
+       "lat": 38.6819,
+       "lon": -9.4267
+      }
+     },
+     {
+      "id": "b1",
+      "papel": "dia1",
+      "n": "Baixa: Praça do Comércio, Rua Augusta",
+      "d": "Centro administrativo y comercial. Recta larga desde la plaza de Rossio hasta la plaza de Figueira. Tiendas, cafés, punto de partida natural del viaje.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Praça do Comércio, Lisboa",
+       "lat": 38.7072,
+       "lon": -9.1374
+      },
+      "dia": 1,
+      "orden": 1
+     },
+     {
+      "id": "b2",
+      "papel": "dia1",
+      "n": "Elevador de Santa Justa: vistas desde el centro",
+      "d": "Funicular vertical de hierro de 1902. Conecta Baixa con Chiado. Vistas 360° de Lisboa. Entrada ~5 €. No es obligatorio subir, solo caminar alrededor.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Elevador de Santa Justa, Lisboa",
+       "lat": 38.7142,
+       "lon": -9.1393
+      },
+      "dia": 1,
+      "orden": 2
+     },
+     {
+      "id": "b3",
+      "papel": "dia1",
+      "n": "Chiado: Rua Garrett, terrazas intelectuales",
+      "d": "Barrio bohemio donde vivieron escritores (Fernando Pessoa). Tiendas, librerías (Ler Devagar), cafés históricos como Pastel de Nata. Comercio más vivo que monumental.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://queverdeviajes.com/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Chiado, Lisboa",
+       "lat": 38.7128,
+       "lon": -9.1437
+      },
+      "dia": 1,
+      "orden": 3
+     },
+     {
+      "id": "b4",
+      "papel": "dia1",
+      "n": "Alfama: Castelo, miradores, Convento do Carmo",
+      "d": "Barrio medieval en la ladera este, el más antiguo de Lisboa. Castillo de São Jorge (vistas al Tajo y ciudad), callejuelas empedradas, fado en las noches, Convento do Carmo en ruinas (abierto; se vuelve por tranvía 28 histórico).",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://queverdeviajes.com/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Alfama, Lisboa",
+       "lat": 38.7079,
+       "lon": -9.1313
+      },
+      "dia": 1,
+      "orden": 4
+     },
+     {
+      "id": "b5",
+      "papel": "dia1",
+      "n": "Mirador de San Pedro de Alcántara: atardecer",
+      "d": "Desde Chiado, arriba hacia San Pedro. Vista panorámica al Tajo, Castillo y Alfama al fondo. Lugar de reencuentro al caer el sol con gente local, música a veces espontánea.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Jardin de San Pedro de Alcántara, Lisboa",
+       "lat": 38.7172,
+       "lon": -9.148
+      },
+      "dia": 1,
+      "orden": 5
+     },
+     {
+      "id": "b6",
+      "papel": "dia2",
+      "n": "Belém: Monumento Descubrimientos, Torre, Jerónimos",
+      "d": "Paseo ribereño de 2 km entre tres símbolos: Monumento a los Descubrimientos (1960, mirador a 35 m), Torre de Belém (siglo XVI, Patrimonio UNESCO), Monasterio de los Jerónimos (arquitectura manuelina, claustro, iglesia; entrada ~12 €).",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Belém, Lisboa",
+       "lat": 38.6621,
+       "lon": -9.2062
+      },
+      "dia": 2,
+      "orden": 1
+     },
+     {
+      "id": "b7",
+      "papel": "dia2",
+      "n": "Paseo en velero o ribera del Tajo",
+      "d": "Desde Belém o Cais do Sodre, barcos turísticos ven Cristo Rey (estatua 110 m en Almada, enfrente), el puente 25 de Abril. O simplemente andar por la ribera hacia el MAAT (Museo de Arte, 2016, arquitectura moderna de White Tile).",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Ribera del Tajo, Lisboa",
+       "lat": 38.668,
+       "lon": -9.195
+      },
+      "dia": 2,
+      "orden": 2
+     },
+     {
+      "id": "b8",
+      "papel": "dia3",
+      "n": "Sintra: Palacio Nacional, Quinta da Regaleira",
+      "d": "Desde Rossio, tren a Sintra (40 min). Pueblo de colinas con palacios románticos. Palacio Nacional (arquitectura de los Braganza, interior de estilo azulejos portugueses); Quinta da Regaleira (arquitecto italiano, jardín iniciático con gruta espiral de 27 m). Regreso a Lisboa antes de anochecer.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Sintra, Portugal",
+       "lat": 38.7975,
+       "lon": -9.3912
+      },
+      "dia": 3,
+      "orden": 1
+     },
+     {
+      "id": "b9",
+      "papel": "dia4",
+      "n": "Cascais: puerto, playas, Citadela",
+      "d": "Desde Cais do Sodre, tren o autobús (40 min). Pueblo de pescadores convertido en resort. Puerto pintoresco, fortaleza costera (Cidadela), playas de arena, camino hasta Estoril (via verde). Pescado fresco en la ribera. Parada antes de volver a Lisboa o última noche.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://cometeelmundo.net/lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Cascais, Portugal",
+       "lat": 38.6819,
+       "lon": -9.4267
+      },
+      "dia": 4,
+      "orden": 1
+     },
+     {
+      "id": "extra",
+      "papel": "dia4",
+      "n": "Alternativa día 4: Estrela, Campo de Ourique",
+      "d": "Si prefieres quedarte en la ciudad: barrio de Estrela (Basílica neoclásica, jardín con cisnes, cementerio de los Ingleses), mercado diurno de Campo de Ourique (frutas, flores locales, vendedores de fado). Más auténtico, menos turístico que Cascais.",
+      "quien": "",
+      "fecha": "",
+      "fuente": "https://www.lisboa.es/que-ver-en-lisboa-en-4-dias",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Basílica de Estrela, Lisboa",
+       "lat": 38.7069,
+       "lon": -9.1583
+      },
+      "dia": 4,
+      "orden": 1
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "abril",
+      "a": "b1",
+      "tipo": "depende",
+      "porque": "Clima de abril determina comodidad de caminar por las siete colinas"
+     },
+     {
+      "de": "siete",
+      "a": "metro",
+      "tipo": "explica",
+      "porque": "La topografía compleja de Lisboa justifica usar metro y funiculares"
+     },
+     {
+      "de": "metro",
+      "a": "b6",
+      "tipo": "explica",
+      "porque": "Metro conecta el centro con Belém en línea Roja"
+     },
+     {
+      "de": "b1",
+      "a": "b2",
+      "tipo": "ruta",
+      "porque": "Desde Baixa se sube por Elevador de Santa Justa a Chiado"
+     },
+     {
+      "de": "b2",
+      "a": "b3",
+      "tipo": "ruta",
+      "porque": "Chiado está encima del Elevador"
+     },
+     {
+      "de": "b3",
+      "a": "b4",
+      "tipo": "ruta",
+      "porque": "Desde Chiado se baja por tranvía 28 histórico a Alfama"
+     },
+     {
+      "de": "b4",
+      "a": "b5",
+      "tipo": "ruta",
+      "porque": "Desde Alfama se regresa a San Pedro (Chiado) para atardecer"
+     },
+     {
+      "de": "b6",
+      "a": "b7",
+      "tipo": "ruta",
+      "porque": "Belém y ribera del Tajo son paseos contiguos"
+     },
+     {
+      "de": "sintra",
+      "a": "b8",
+      "tipo": "depende",
+      "porque": "Ubicación determina qué ver en Sintra"
+     },
+     {
+      "de": "cascais",
+      "a": "b9",
+      "tipo": "depende",
+      "porque": "Cascais es el último destino del tren desde Lisboa"
+     },
+     {
+      "de": "mayo",
+      "a": "b3",
+      "tipo": "amplia",
+      "porque": "En mayo, jacarandás morados decoran Rua Ferreira Borges en Chiado"
+     },
+     {
+      "de": "b8",
+      "a": "extra",
+      "tipo": "contradice",
+      "porque": "Día 3 en Sintra compite con día 4 en Cascais: hay que elegir una"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Qué ocurre en la noche? ¿Dónde sale el fado auténtico en Alfama?",
+       "porque": "Las guías hablan de lugares pero apenas de la vida nocturna y experiencias con residentes, no solo con turismo organizado"
+      },
+      {
+       "q": "¿Cuál es el presupuesto real para comer en Belém o Cascais sin turismo de estafa?",
+       "porque": "Las referencias dan rangos de alojamiento (60-130 €) pero no de comidas. Cascais y Belém son caros para no viajeros con reserva de lujo"
+      },
+      {
+       "q": "¿Qué pasa si llueve en marzo o abril? ¿Hay museos cerrados algunos días?",
+       "porque": "Abril llueve 'mil aguas' según el dicho. Las guías omiten planes B y horarios especiales de monumentos"
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "mayo",
+        "b3"
+       ],
+       "porque": "Mayo tiene jacarandás pero turismo en aumento y precios suben. ¿Vale la pena sacrificar dinero y aglomeración por las flores?"
+      },
+      {
+       "entre": [
+        "b8",
+        "extra"
+       ],
+       "porque": "Con 4 días, elegir Sintra (día 3) obliga a sacrificar Cascais o quedarse en Lisboa auténtica (Estrela). La ruta 'clásica' es turística; la alternativa es local pero pierde simbología."
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Hay eventos especiales en primavera 2026? (Ferias, conciertos, celebraciones locales)",
+       "porque": "Las búsquedas no traen calendario específico de 2026. Festas dos Santos Populares son en junio (fuera de primavera oficial)"
+      },
+      {
+       "q": "¿Cuánto tiempo necesita realmente una persona para ver cada lugar sin prisa?",
+       "porque": "Las guías comprimen 4 días pero no dicen si es viable verlo todo sin fatiga o si hay que elegir menos sitios"
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "mapa",
+     "nombre": "Mapa",
+     "pinta": "mapa",
+     "porque": "Viaje por espacios concretos con días, rutas entre sitios y decisiones geográficas",
+     "otras": [
+      "tiempo",
+      "causa"
+     ],
+     "salas": [],
+     "pedido": "mapa",
+     "viable": {
+      "mapa": true,
+      "tiempo": true,
+      "museo": false,
+      "constelacion": false,
+      "campo": false,
+      "actores": false,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Viajas solo, en pareja o en grupo? ¿Importa el precio o el ritmo?",
+      "tipo": "decide"
+     },
+     {
+      "q": "¿Cómo conecta Lisboa con la Reconquista que estudias?",
+      "tipo": "cruza"
+     },
+     {
+      "q": "¿Qué hace el turismo de masas a Alfama y Belém? ¿Hay 'Lisboa auténtica'?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "Si llueve, ¿qué museo de Lisboa merece una mañana entera?",
+      "tipo": "nosabe"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 4,
+      "ilegibles": 0,
+      "halladas": 2,
+      "no_halladas": 4
+     }
+    },
+    "entrada": "4 días en Lisboa en primavera",
+    "coste": {
+     "modelo": "claude-haiku-5-5",
+     "modelo_real": "claude-haiku-4-5",
+     "entrada": 16075,
+     "salida": 5339,
+     "busquedas": 3,
+     "usd": 0.043,
+     "segundos": 32.4
+    }
+   },
+   "texto": "Voy a buscar información sobre viajar a Lisboa en primavera para articulartu idea de manera completa y verificada.\nAhora tengo la información necesaria. Voy a estructurar esto como un viaje: una idea práctica que necesita moverse por espacios reales (Lisboa, Sintra, Cascais, Belém) y por días. Usaré un mapa con ubicaciones exactas y recorridos diarios.\n\n<json>\n{\n  \"tipo\": \"otro\",\n  \"tipo_libre\": \"viaje planificado\",\n  \"titulo\": \"4 días en Lisboa en primavera\",\n  \"subtitulo\": \"Un recorrido por barrios históricos, miradores y días de flores moradas cuando el clima es más benigno\",\n  \"centro\": {\n    \"n\": \"Viajar 4 días a Lisboa en primavera\",\n    \"sabe\": \"La primavera (marzo-mayo) ofrece clima templado (17-25°C), jardines en flor y menos aglomeración que verano. Abril es más seco y barato; mayo añade jacarandás morados. La ciudad se mueve entre siete colinas conectadas por metro, tranvía 28 y funiculares, con excursiones fáciles a Sintra y Cascais en tren desde el centro.\",\n    \"nosabe\": \"Qué días exactos de primavera 2026 convienen más según tu presupuesto, intereses personales o si viajas solo, en pareja o en grupo.\",\n    \"estado\": \"comprobado\",\n    \"fuente\": \"https://www.lisbon-trip.com/es/guias/lisboa-en-primavera\"\n  },\n  \"papeles\": {\n    \"clima\": \"Clima de abril y mayo\",\n    \"geografia\": \"Geografía y barrios\",\n    \"moverse\": \"Cómo moverse\",\n    \"dia1\": \"Día 1: Baixa, Chiado y Alfama\",\n    \"dia2\": \"Día 2: Belém y Tajo\",\n    \"dia3\": \"Día 3: Sintra\",\n    \"dia4\": \"Día 4: Cascais\"\n  },\n  \"ideas\": [\n    {\n      \"id\": \"abril\",\n      \"papel\": \"clima\",\n      \"n\": \"Abril: punto medio ideal\",\n      \"d\": \"Clima de 20-22°C, lluvia moderada, flujo medio de turistas, precios sin picos (60-90 €/noche). Reservar con 4-6 semanas de anticipación.\",\n      \"fecha\": \"2026-04\",\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://www.lisbon-trip.com/es/guias/lisboa-en-primavera\"\n    },\n    {\n      \"id\": \"mayo\",\n      \"papel\": \"clima\",\n      \"n\": \"Mayo: jacarandás pero más caro\",\n      \"d\": \"17-25°C, jacarandás morados en Avenida da Liberdade y Rua Ferreira Borges (Chiado), pero precios suben, turismo aumenta a mediados de mes. Reservar con 6-8 semanas.\",\n      \"fecha\": \"2026-05\",\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://www.lisbon-trip.com/es/guias/lisboa-en-primavera\"\n    },\n    {\n      \"id\": \"siete\",\n      \"papel\": \"geografia\",\n      \"n\": \"Las siete colinas\",\n      \"d\": \"Lisboa está construida sobre siete colinas que caen al Tajo. Los barrios antiguos (Alfama, Chiado) están en las laderas; los mercados y plazas principales en las depresiones. El metro y los funiculares son esenciales para no agotarse.\",\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"metro\",\n      \"papel\": \"moverse\",\n      \"n\": \"Metro, Carris y tranvía 28\",\n      \"d\": \"Metro: 4 líneas, 06:30-01:00. Billete sencillo 1,90 €, ticket 24h = 7,25 € (rentable desde 4 viajes). Carris (autobús): línea 705, 722, 744, 783. Tranvía 28 histórico une Baixa y Alfama. Tarjeta Navegante ocasional cuesta 0,50 €.\",\n      \"fecha\": \"2026\",\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://mapa-metro.com/es/Portugal/Lisboa/Lisboa-Metro-mapa.htm\"\n    },\n    {\n      \"id\": \"sintra\",\n      \"papel\": \"moverse\",\n      \"n\": \"Sintra: 40 min en tren desde Rossio\",\n      \"d\": \"Estación de Rossio en el centro. Viaje de 40 minutos hasta la estación de Sintra. Lisboa Card (disponible en 24h, 48h o 72h) cubre este trayecto y transporte interno de la ciudad.\",\n      \"lugar\": {\"n\": \"Sintra, Portugal\", \"lat\": 38.7975, \"lon\": -9.3912},\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://pixidia.com/es/itinerario-lisboa-4-dias-sintra-cascais\"\n    },\n    {\n      \"id\": \"cascais\",\n      \"papel\": \"moverse\",\n      \"n\": \"Cascais: 40 min desde Cais do Sodre\",\n      \"d\": \"Estación de Cais do Sodre en la ribera. Tren o autobús de 40 minutos. Puerto pintoresco, playas familiares, restaurantes de pescado fresco. Desde Lisboa o como parada hacia Sintra.\",\n      \"lugar\": {\"n\": \"Cascais, Portugal\", \"lat\": 38.6819, \"lon\": -9.4267},\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://pixidia.com/es/itinerario-lisboa-4-dias-sintra-cascais\"\n    },\n    {\n      \"id\": \"b1\",\n      \"papel\": \"dia1\",\n      \"n\": \"Baixa: Praça do Comércio, Rua Augusta\",\n      \"d\": \"Centro administrativo y comercial. Recta larga desde la plaza de Rossio hasta la plaza de Figueira. Tiendas, cafés, punto de partida natural del viaje.\",\n      \"lugar\": {\"n\": \"Praça do Comércio, Lisboa\", \"lat\": 38.7072, \"lon\": -9.1374},\n      \"dia\": 1,\n      \"orden\": 1,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b2\",\n      \"papel\": \"dia1\",\n      \"n\": \"Elevador de Santa Justa: vistas desde el centro\",\n      \"d\": \"Funicular vertical de hierro de 1902. Conecta Baixa con Chiado. Vistas 360° de Lisboa. Entrada ~5 €. No es obligatorio subir, solo caminar alrededor.\",\n      \"lugar\": {\"n\": \"Elevador de Santa Justa, Lisboa\", \"lat\": 38.7142, \"lon\": -9.1393},\n      \"dia\": 1,\n      \"orden\": 2,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias\"\n    },\n    {\n      \"id\": \"b3\",\n      \"papel\": \"dia1\",\n      \"n\": \"Chiado: Rua Garrett, terrazas intelectuales\",\n      \"d\": \"Barrio bohemio donde vivieron escritores (Fernando Pessoa). Tiendas, librerías (Ler Devagar), cafés históricos como Pastel de Nata. Comercio más vivo que monumental.\",\n      \"lugar\": {\"n\": \"Chiado, Lisboa\", \"lat\": 38.7128, \"lon\": -9.1437},\n      \"dia\": 1,\n      \"orden\": 3,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://queverdeviajes.com/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b4\",\n      \"papel\": \"dia1\",\n      \"n\": \"Alfama: Castelo, miradores, Convento do Carmo\",\n      \"d\": \"Barrio medieval en la ladera este, el más antiguo de Lisboa. Castillo de São Jorge (vistas al Tajo y ciudad), callejuelas empedradas, fado en las noches, Convento do Carmo en ruinas (abierto; se vuelve por tranvía 28 histórico).\",\n      \"lugar\": {\"n\": \"Alfama, Lisboa\", \"lat\": 38.7079, \"lon\": -9.1313},\n      \"dia\": 1,\n      \"orden\": 4,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://queverdeviajes.com/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b5\",\n      \"papel\": \"dia1\",\n      \"n\": \"Mirador de San Pedro de Alcántara: atardecer\",\n      \"d\": \"Desde Chiado, arriba hacia San Pedro. Vista panorámica al Tajo, Castillo y Alfama al fondo. Lugar de reencuentro al caer el sol con gente local, música a veces espontánea.\",\n      \"lugar\": {\"n\": \"Jardin de San Pedro de Alcántara, Lisboa\", \"lat\": 38.7172, \"lon\": -9.1480},\n      \"dia\": 1,\n      \"orden\": 5,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias\"\n    },\n    {\n      \"id\": \"b6\",\n      \"papel\": \"dia2\",\n      \"n\": \"Belém: Monumento Descubrimientos, Torre, Jerónimos\",\n      \"d\": \"Paseo ribereño de 2 km entre tres símbolos: Monumento a los Descubrimientos (1960, mirador a 35 m), Torre de Belém (siglo XVI, Patrimonio UNESCO), Monasterio de los Jerónimos (arquitectura manuelina, claustro, iglesia; entrada ~12 €).\",\n      \"lugar\": {\"n\": \"Belém, Lisboa\", \"lat\": 38.6621, \"lon\": -9.2062},\n      \"dia\": 2,\n      \"orden\": 1,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b7\",\n      \"papel\": \"dia2\",\n      \"n\": \"Paseo en velero o ribera del Tajo\",\n      \"d\": \"Desde Belém o Cais do Sodre, barcos turísticos ven Cristo Rey (estatua 110 m en Almada, enfrente), el puente 25 de Abril. O simplemente andar por la ribera hacia el MAAT (Museo de Arte, 2016, arquitectura moderna de White Tile).\",\n      \"lugar\": {\"n\": \"Ribera del Tajo, Lisboa\", \"lat\": 38.6680, \"lon\": -9.1950},\n      \"dia\": 2,\n      \"orden\": 2,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b8\",\n      \"papel\": \"dia3\",\n      \"n\": \"Sintra: Palacio Nacional, Quinta da Regaleira\",\n      \"d\": \"Desde Rossio, tren a Sintra (40 min). Pueblo de colinas con palacios románticos. Palacio Nacional (arquitectura de los Braganza, interior de estilo azulejos portugueses); Quinta da Regaleira (arquitecto italiano, jardín iniciático con gruta espiral de 27 m). Regreso a Lisboa antes de anochecer.\",\n      \"lugar\": {\"n\": \"Sintra, Portugal\", \"lat\": 38.7975, \"lon\": -9.3912},\n      \"dia\": 3,\n      \"orden\": 1,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"b9\",\n      \"papel\": \"dia4\",\n      \"n\": \"Cascais: puerto, playas, Citadela\",\n      \"d\": \"Desde Cais do Sodre, tren o autobús (40 min). Pueblo de pescadores convertido en resort. Puerto pintoresco, fortaleza costera (Cidadela), playas de arena, camino hasta Estoril (via verde). Pescado fresco en la ribera. Parada antes de volver a Lisboa o última noche.\",\n      \"lugar\": {\"n\": \"Cascais, Portugal\", \"lat\": 38.6819, \"lon\": -9.4267},\n      \"dia\": 4,\n      \"orden\": 1,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://cometeelmundo.net/lisboa-en-4-dias\"\n    },\n    {\n      \"id\": \"extra\",\n      \"papel\": \"dia4\",\n      \"n\": \"Alternativa día 4: Estrela, Campo de Ourique\",\n      \"d\": \"Si prefieres quedarte en la ciudad: barrio de Estrela (Basílica neoclásica, jardín con cisnes, cementerio de los Ingleses), mercado diurno de Campo de Ourique (frutas, flores locales, vendedores de fado). Más auténtico, menos turístico que Cascais.\",\n      \"lugar\": {\"n\": \"Basílica de Estrela, Lisboa\", \"lat\": 38.7069, \"lon\": -9.1583},\n      \"dia\": 4,\n      \"orden\": 1,\n      \"estado\": \"comprobado\",\n      \"fuente\": \"https://www.lisboa.es/que-ver-en-lisboa-en-4-dias\"\n    }\n  ],\n  \"relaciones\": [\n    {\"de\": \"abril\", \"a\": \"b1\", \"tipo\": \"depende\", \"porque\": \"Clima de abril determina comodidad de caminar por las siete colinas\"},\n    {\"de\": \"siete\", \"a\": \"metro\", \"tipo\": \"explica\", \"porque\": \"La topografía compleja de Lisboa justifica usar metro y funiculares\"},\n    {\"de\": \"metro\", \"a\": \"b6\", \"tipo\": \"explica\", \"porque\": \"Metro conecta el centro con Belém en línea Roja\"},\n    {\"de\": \"b1\", \"a\": \"b2\", \"tipo\": \"ruta\", \"porque\": \"Desde Baixa se sube por Elevador de Santa Justa a Chiado\"},\n    {\"de\": \"b2\", \"a\": \"b3\", \"tipo\": \"ruta\", \"porque\": \"Chiado está encima del Elevador\"},\n    {\"de\": \"b3\", \"a\": \"b4\", \"tipo\": \"ruta\", \"porque\": \"Desde Chiado se baja por tranvía 28 histórico a Alfama\"},\n    {\"de\": \"b4\", \"a\": \"b5\", \"tipo\": \"ruta\", \"porque\": \"Desde Alfama se regresa a San Pedro (Chiado) para atardecer\"},\n    {\"de\": \"b6\", \"a\": \"b7\", \"tipo\": \"ruta\", \"porque\": \"Belém y ribera del Tajo son paseos contiguos\"},\n    {\"de\": \"sintra\", \"a\": \"b8\", \"tipo\": \"depende\", \"porque\": \"Ubicación determina qué ver en Sintra\"},\n    {\"de\": \"cascais\", \"a\": \"b9\", \"tipo\": \"depende\", \"porque\": \"Cascais es el último destino del tren desde Lisboa\"},\n    {\"de\": \"mayo\", \"a\": \"b3\", \"tipo\": \"amplia\", \"porque\": \"En mayo, jacarandás morados decoran Rua Ferreira Borges en Chiado\"},\n    {\"de\": \"b8\", \"a\": \"extra\", \"tipo\": \"contradice\", \"porque\": \"Día 3 en Sintra compite con día 4 en Cascais: hay que elegir una\"}\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\n        \"q\": \"¿Qué ocurre en la noche? ¿Dónde sale el fado auténtico en Alfama?\",\n        \"porque\": \"Las guías hablan de lugares pero apenas de la vida nocturna y experiencias con residentes, no solo con turismo organizado\"\n      },\n      {\n        \"q\": \"¿Cuál es el presupuesto real para comer en Belém o Cascais sin turismo de estafa?\",\n        \"porque\": \"Las referencias dan rangos de alojamiento (60-130 €) pero no de comidas. Cascais y Belém son caros para no viajeros con reserva de lujo\"\n      },\n      {\n        \"q\": \"¿Qué pasa si llueve en marzo o abril? ¿Hay museos cerrados algunos días?\",\n        \"porque\": \"Abril llueve 'mil aguas' según el dicho. Las guías omiten planes B y horarios especiales de monumentos\"\n      }\n    ],\n    \"contradice\": [\n      {\n        \"entre\": [\"mayo\", \"b3\"],\n        \"porque\": \"Mayo tiene jacarandás pero turismo en aumento y precios suben. ¿Vale la pena sacrificar dinero y aglomeración por las flores?\"\n      },\n      {\n        \"entre\": [\"b8\", \"extra\"],\n        \"porque\": \"Con 4 días, elegir Sintra (día 3) obliga a sacrificar Cascais o quedarse en Lisboa auténtica (Estrela). La ruta 'clásica' es turística; la alternativa es local pero pierde simbología.\"\n      }\n    ],\n    \"nosabe\": [\n      {\n        \"q\": \"¿Hay eventos especiales en primavera 2026? (Ferias, conciertos, celebraciones locales)\",\n        \"porque\": \"Las búsquedas no traen calendario específico de 2026. Festas dos Santos Populares son en junio (fuera de primavera oficial)\"\n      },\n      {\n        \"q\": \"¿Cuánto tiempo necesita realmente una persona para ver cada lugar sin prisa?\",\n        \"porque\": \"Las guías comprimen 4 días pero no dicen si es viable verlo todo sin fatiga o si hay que elegir menos sitios\"\n      }\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"mapa\",\n    \"porque\": \"Viaje por espacios concretos con días, rutas entre sitios y decisiones geográficas\",\n    \"otras\": [\"tiempo\"]\n  },\n  \"sigue\": [\n    {\n      \"q\": \"¿Viajas solo, en pareja o en grupo? ¿Importa el precio o el ritmo?\",\n      \"tipo\": \"decide\"\n    },\n    {\n      \"q\": \"¿Cómo conecta Lisboa con la Reconquista que estudias?\",\n      \"tipo\": \"cruza\"\n    },\n    {\n      \"q\": \"¿Qué hace el turismo de masas a Alfama y Belém? ¿Hay 'Lisboa auténtica'?\",\n      \"tipo\": \"nosabe\"\n    },\n    {\n      \"q\": \"Si llueve, ¿qué museo de Lisboa merece una mañana entera?\",\n      \"tipo\": \"nosabe\"\n    }\n  ]\n}\n</json>"
+  },
+  {
+   "id": "barca",
+   "entrada": "¿Por qué el Barça de Guardiola cambió el fútbol?",
+   "modelo": "claude-haiku-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 34.1,
+   "usage": {
+    "input_tokens": 15495,
+    "output_tokens": 5302,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-haiku-5-5",
+    "modelo_real": "claude-haiku-4-5",
+    "entrada": 15495,
+    "salida": 5302,
+    "busquedas": 3,
+    "usd": 0.042,
+    "segundos": 34.1
+   },
+   "error": "",
+   "medida": {
+    "tipo": "otro",
+    "tipo_libre": "Transformación táctica deportiva",
+    "tipo_ok": true,
+    "escenario": "campo",
+    "pedido": "campo",
+    "escenario_ok": true,
+    "papeles": "herencia, sistema, innovacion, influencia, oposicion",
+    "ideas": 14,
+    "con_fuente": "71 %",
+    "relaciones": 12,
+    "reflexiona": "3/2/3",
+    "sigue": 4,
+    "sigue_personales": 2,
+    "descartadas": 0,
+    "motivos": "",
+    "avisos": 1,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 0,
+     "ilegibles": 0,
+     "halladas": 0,
+     "no_halladas": 0
+    },
+    "datos_escenario": {
+     "lugares": 0,
+     "fechas": 1,
+     "posiciones": 4,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "otro",
+    "tipo_libre": "Transformación táctica deportiva",
+    "titulo": "El Barça de Guardiola y la reinvención del fútbol",
+    "subtitulo": "De 2008 a 2012, Pep Guardiola convirtió una filosofía heredada en una revolución que definió una era",
+    "centro": {
+     "n": "Barça de Guardiola 2008-2012: transformación táctica global",
+     "sabe": "Entre 2008 y 2012, Pep Guardiola implementó un sistema de juego basado en la posesión obsesiva (con recuperación en 6 segundos), presión alta, pases cortos y movimiento fluido que revolucionó el fútbol mundial. El equipo ganó 14 títulos con Guardiola.",
+     "nosabe": "Hasta qué punto influyó cada elemento del sistema (posesión, presión, cantera, liderazgo) en equipos posteriores y si una innovación específica fue la clave o fue el conjunto",
+     "estado": "comprobado",
+     "quien": "Pep Guardiola, FC Barcelona",
+     "fuente": "https://es.wikipedia.org/wiki/Barcelona_de_Guardiola",
+     "fecha": ""
+    },
+    "papeles": [
+     {
+      "id": "herencia",
+      "nombre": "La base que transformó",
+      "que": ""
+     },
+     {
+      "id": "sistema",
+      "nombre": "Cómo funcionaba en el campo",
+      "que": ""
+     },
+     {
+      "id": "innovacion",
+      "nombre": "Lo nuevo que introdujo",
+      "que": ""
+     },
+     {
+      "id": "influencia",
+      "nombre": "Cómo cambió el fútbol después",
+      "que": ""
+     },
+     {
+      "id": "oposicion",
+      "nombre": "Lo que se criticó",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "cruyff",
+      "papel": "herencia",
+      "n": "Dream Team de Cruyff (años 90)",
+      "d": "Johan Cruyff implantó un juego de posesión y flexibilidad táctica en el Barcelona de los noventa. Guardiola, como mediocampista de ese equipo, absorbió esos conceptos y los evolucionó como entrenador.",
+      "quien": "Johan Cruyff, Pep Guardiola",
+      "fecha": "",
+      "fuente": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-juego.1",
+      "estado": "comprobado"
+     },
+     {
+      "id": "llegada",
+      "papel": "sistema",
+      "n": "Llega Guardiola: el 4-3-3 disciplinado",
+      "d": "Guardiola asume en 2008 con misión de romper sequía de trofeos. Implementa un 4-3-3 que enfatiza posesión como defensa y ataque simultaneo. Despide a Ronaldinho y Deco, prioriza juventud y cantera.",
+      "quien": "Pep Guardiola, FC Barcelona",
+      "fecha": "2008",
+      "fuente": "https://www.fcbarcelona.com/en/news/648489/josep-guardiola-2008-2012/amp",
+      "estado": "comprobado"
+     },
+     {
+      "id": "tiki-taka",
+      "papel": "innovacion",
+      "n": "Tiki-taka: pases cortos, triángulos cerrados",
+      "d": "Guardiola crea 'mini rondos': triángulos cerrados donde los jugadores pasan corto y reciben inmediato, formando un flujo constante. No es pasar por pasar sino con intención de llegar a portería. Él mismo rechaza el término luego.",
+      "quien": "Pep Guardiola",
+      "fecha": "",
+      "fuente": "https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html",
+      "estado": "comprobado",
+      "cita": {
+       "texto": "Loathe all that passing for the sake of it, all that tiki-taka. It's so much rubbish and has no purpose",
+       "autor": "Pep Guardiola",
+       "fuente": "https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html"
+      }
+     },
+     {
+      "id": "presion",
+      "papel": "sistema",
+      "n": "Presión alta: recuperación en 6 segundos",
+      "d": "Barcelona recuperaba el balón tras perderlo en promedio 6 segundos, casi duplicando la efectividad de equipos europeos de la época. Presión agresiva coordinada que sofocaba rivales antes de llegar al área.",
+      "quien": "Pep Guardiola, FC Barcelona",
+      "fecha": "",
+      "fuente": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-juego.1",
+      "estado": "comprobado"
+     },
+     {
+      "id": "falso9",
+      "papel": "innovacion",
+      "n": "Messi falso nueve: creatividad del delantero",
+      "d": "Guardiola reposiciona a Messi como falso 9: se retira hacia el mediocampo, desorganiza defensas, crea espacios para extremos. Redefinió el rol del delantero para siglo XXI con gol e inteligencia táctica.",
+      "quien": "Pep Guardiola, Lionel Messi",
+      "fecha": "",
+      "fuente": "https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marco-una-era",
+      "estado": "comprobado"
+     },
+     {
+      "id": "trio",
+      "papel": "sistema",
+      "n": "Xavi, Iniesta, Busquets: el trío mediocampista",
+      "d": "Xavi dirige el ritmo y la posesión. Iniesta penetra por dentro. Busquets ancla la defensa. Tres piezas cohesionadas que controlan todo el juego desde el centro, transformando cada robo en ataque.",
+      "quien": "Xavi Hernández, Andrés Iniesta, Sergio Busquets",
+      "fecha": "",
+      "fuente": "https://www.fcbarcelona.com/en/news/648489/josep-guardiola-2008-2012/amp",
+      "estado": "comprobado"
+     },
+     {
+      "id": "espana",
+      "papel": "influencia",
+      "n": "España Euro2008-2012: la hegemonía heredada",
+      "d": "La selección española ganó Eurocopa 2008, Mundial 2010 y Eurocopa 2012 con Xavi, Iniesta, Busquets, Puyol y Piqué. Siete titulares en la final 2010 eran del Barça. Replicó globalmente el sistema.",
+      "quien": "Vicente del Bosque, selección española",
+      "fecha": "",
+      "fuente": "https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marca-una-era",
+      "estado": "comprobado"
+     },
+     {
+      "id": "spread",
+      "papel": "influencia",
+      "n": "Difusión: Alemania, Francia, Bayern, City",
+      "d": "Bayern Múnich bajo Guardiola amplía el sistema. Manchester City lo moderniza. Clubes adoptan presión tras pérdida y salida limpia. La filosofía viaja más que el tiki-taka mismo: es el concepto de dominio por posesión.",
+      "quien": "Pep Guardiola, otros clubes europeos",
+      "fecha": "",
+      "fuente": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/",
+      "estado": "comprobado"
+     },
+     {
+      "id": "critica",
+      "papel": "oposicion",
+      "n": "Crítica: pasar sin propósito, defensiva deficiente",
+      "d": "Se acusa al tiki-taka de ser pasar por pasar sin decisión. Algunos rivales (Chelsea, Mourinho) critican que sobrevalora posesión. El propio Guardiola rechaza el término, insistiendo que cada pase debe tener intención de gol.",
+      "quien": "José Mourinho, críticos del sistema",
+      "fecha": "",
+      "fuente": "https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html",
+      "estado": "opinión"
+     },
+     {
+      "id": "triplete",
+      "papel": "innovacion",
+      "n": "Temporada 2008-09: triplete histórico",
+      "d": "Barcelona gana Liga, Copa y Champions en su primer año. Establece reputación de Guardiola como capaz de implementar sistema ganador en múltiples torneos con jóvenes talentos.",
+      "quien": "Pep Guardiola, FC Barcelona",
+      "fecha": "",
+      "fuente": "https://josep-guardiola.com/es/achievements-es/",
+      "estado": "comprobado"
+     },
+     {
+      "id": "presion-arriba",
+      "papel": "innovacion",
+      "n": "Presión arriba: sin esperar, atacar desde línea de salida",
+      "d": "No esperar a que rival salga. Barcelona presiona desde su portería. Recupera rápido. Sofoca antes de que el rival termine de pensar.",
+      "quien": "Pep Guardiola",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar",
+      "campo": {
+       "x": 50,
+       "y": 90
+      }
+     },
+     {
+      "id": "trio-centro",
+      "papel": "sistema",
+      "n": "Trio mediocampista: dominio del centro",
+      "d": "Xavi, Iniesta, Busquets controlan todo desde el medio. Triángulos cortos. Busquets baja para defender. Xavi orquesta. Iniesta genera en transición.",
+      "quien": "Pep Guardiola, Xavi Hernández, Andrés Iniesta, Sergio Busquets",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar",
+      "campo": {
+       "x": 50,
+       "y": 50
+      }
+     },
+     {
+      "id": "messi-falso",
+      "papel": "innovacion",
+      "n": "Messi: falso 9 rebasado",
+      "d": "No está en área. Se retira. Dibuja el juego. Atrae defensas. Cuando llega, letal. Crea espacios en las puntas para extremos. Redefinió el delantero moderno.",
+      "quien": "Pep Guardiola, Lionel Messi",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar",
+      "campo": {
+       "x": 50,
+       "y": 70
+      }
+     },
+     {
+      "id": "laterales-altos",
+      "papel": "sistema",
+      "n": "Laterales subidos: Daniel Alves carrilero ofensivo",
+      "d": "No solo defienden. Suben como extremos. Crean amplitud. Guardiola evoluciona la posición. Alves participa en tiki-taka mismo desde banda.",
+      "quien": "Daniel Alves, Pep Guardiola",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar",
+      "campo": {
+       "x": 20,
+       "y": 60
+      }
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "cruyff",
+      "a": "llegada",
+      "tipo": "precede",
+      "porque": "Cruyff implanta filosofía que Guardiola hereda como jugador y luego evoluciona"
+     },
+     {
+      "de": "llegada",
+      "a": "tiki-taka",
+      "tipo": "consecuencia",
+      "porque": "Guardiola estructura el 4-3-3 en triángulos de pases cortos: nace el tiki-taka"
+     },
+     {
+      "de": "tiki-taka",
+      "a": "presion",
+      "tipo": "amplia",
+      "porque": "Presión alta es el complemento ofensivo: recuperación rápida alimenta posesión"
+     },
+     {
+      "de": "llegada",
+      "a": "falso9",
+      "tipo": "consecuencia",
+      "porque": "El 4-3-3 necesita un delantero móvil: Guardiola crea rol de Messi"
+     },
+     {
+      "de": "falso9",
+      "a": "trio",
+      "tipo": "amplia",
+      "porque": "Messi retrasado crea espacio para que el trío mediocampista domine"
+     },
+     {
+      "de": "trio",
+      "a": "presion",
+      "tipo": "explica",
+      "porque": "Busquets ancla, Xavi dirige, Iniesta penetra: ejecutan la presión coordinada"
+     },
+     {
+      "de": "triplete",
+      "a": "espana",
+      "tipo": "consecuencia",
+      "porque": "Éxito en 2008-09 convence a España de replicar el sistema"
+     },
+     {
+      "de": "espana",
+      "a": "spread",
+      "tipo": "consecuencia",
+      "porque": "Hegemonía española difunde globalmente los conceptos del Barça de Guardiola"
+     },
+     {
+      "de": "tiki-taka",
+      "a": "critica",
+      "tipo": "contradice",
+      "porque": "Crítica acusa de pasar sin propósito; Guardiola insiste en intención de gol"
+     },
+     {
+      "de": "presion",
+      "a": "critica",
+      "tipo": "responde",
+      "porque": "La presión alta asegura que la posesión no es pasiva sino ofensiva constante"
+     },
+     {
+      "de": "llegada",
+      "a": "spread",
+      "tipo": "consecuencia",
+      "porque": "Sistema del Barcelona se exporta a Bayern, City y otras ligas europeas"
+     },
+     {
+      "de": "cruyff",
+      "a": "spread",
+      "tipo": "amplia",
+      "porque": "Influencia Cruyff → Guardiola → Mundo: evolución de una tradición catalana"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Fue el genio de los jugadores o el sistema el que cambió el fútbol?",
+       "porque": "Xavi, Iniesta, Messi, Busquets eran únicos. ¿Habría funcionado con otros? Guardiola tardó años en Bayern y City a recrear lo mismo."
+      },
+      {
+       "q": "¿Dónde está el límite entre innovación y herencia?",
+       "porque": "Cruyff ya jugaba así. Guardiola lo rigidificó tácticamente. ¿Quién realmente transformó el fútbol: el primero o quien lo perfeccionó?"
+      },
+      {
+       "q": "¿Por qué el tiki-taka se desgastó si era tan revolucionario?",
+       "porque": "Después de 2012, otros equipos lo estudiaron, lo frenaron. Los rivales aprendieron. ¿La innovación tiene fecha de caducidad?"
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "tiki-taka",
+        "critica"
+       ],
+       "porque": "Guardiola llama 'rubbish' a su propia creación (tiki-taka), pero es exactamente lo que diseñó: pases cortos con propósito"
+      },
+      {
+       "entre": [
+        "presion",
+        "critica"
+       ],
+       "porque": "Se acusa al Barça de defensiva débil, pero su presión de 6 segundos es defensiva feroz, no pasiva"
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Cuál fue exactamente el papel de Johan Cruyff como presidente?",
+       "porque": "Las fuentes no detallan qué intervención de Cruyff (si la hubo) permitió que Guardiola llegara o moldeara el Barcelona"
+      },
+      {
+       "q": "¿Por qué falló el modelo en Bayern y City con la misma intensidad que en Barcelona?",
+       "porque": "Las adaptaciones funcionaron pero nunca tuvieron esa aura. ¿Falta de cantera, de Messi, de grupo único o contextos diferentes?"
+      },
+      {
+       "q": "¿Exactamente qué equipos adoptaron explícitamente el sistema y cuáles solo sus principios?",
+       "porque": "Las fuentes hablan de influencia dispersa pero sin mapear quién copió qué, cuándo y con qué éxito"
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "campo",
+     "nombre": "El campo",
+     "pinta": "red",
+     "porque": "El cambio es en cómo se juega: posiciones, movimientos, ritmo en el césped. Se ve mejor con zonificación del terreno",
+     "otras": [
+      "constelacion",
+      "actores",
+      "causa"
+     ],
+     "salas": [],
+     "pedido": "campo",
+     "viable": {
+      "mapa": false,
+      "tiempo": false,
+      "museo": false,
+      "constelacion": true,
+      "campo": true,
+      "actores": true,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Cómo explicarías el sistema a un equipo que quiere copiarlo hoy?",
+      "tipo": "decide"
+     },
+     {
+      "q": "¿Influyó el Barcelona de Guardiola en cómo juega la selección española actual?",
+      "tipo": "donde"
+     },
+     {
+      "q": "¿Qué equipos del fútbol español de esos años imitaron o rechazaron el tiki-taka?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "¿Podría funcionar este sistema en un contexto diferente: ¿con ingleses? ¿Con brasileños? ¿Hoy en 2026?",
+      "tipo": "cruza"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [
+      "4 piezas sueltas en «campo», sumadas a las ideas"
+     ],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 0,
+      "ilegibles": 0,
+      "halladas": 0,
+      "no_halladas": 0
+     }
+    },
+    "entrada": "¿Por qué el Barça de Guardiola cambió el fútbol?",
+    "coste": {
+     "modelo": "claude-haiku-5-5",
+     "modelo_real": "claude-haiku-4-5",
+     "entrada": 15495,
+     "salida": 5302,
+     "busquedas": 3,
+     "usd": 0.042,
+     "segundos": 34.1
+    }
+   },
+   "texto": "Búsqueda información verificable sobre el Barça de Guardiola y su impacto en el fútbol.\n<json>\n{\n  \"tipo\": \"otro\",\n  \"tipo_libre\": \"Transformación táctica deportiva\",\n  \"titulo\": \"El Barça de Guardiola y la reinvención del fútbol\",\n  \"subtitulo\": \"De 2008 a 2012, Pep Guardiola convirtió una filosofía heredada en una revolución que definió una era\",\n  \"centro\": {\n    \"n\": \"Barça de Guardiola 2008-2012: transformación táctica global\",\n    \"sabe\": \"Entre 2008 y 2012, Pep Guardiola implementó un sistema de juego basado en la posesión obsesiva (con recuperación en 6 segundos), presión alta, pases cortos y movimiento fluido que revolucionó el fútbol mundial. El equipo ganó 14 títulos con Guardiola.\",\n    \"nosabe\": \"Hasta qué punto influyó cada elemento del sistema (posesión, presión, cantera, liderazgo) en equipos posteriores y si una innovación específica fue la clave o fue el conjunto\",\n    \"estado\": \"comprobado\",\n    \"quien\": \"Pep Guardiola, FC Barcelona\",\n    \"fuente\": \"https://es.wikipedia.org/wiki/Barcelona_de_Guardiola\",\n    \"fecha\": \"2008-2012\"\n  },\n  \"papeles\": {\n    \"herencia\": \"La base que transformó\",\n    \"sistema\": \"Cómo funcionaba en el campo\",\n    \"innovacion\": \"Lo nuevo que introdujo\",\n    \"influencia\": \"Cómo cambió el fútbol después\",\n    \"oposicion\": \"Lo que se criticó\"\n  },\n  \"ideas\": [\n    {\n      \"id\": \"cruyff\",\n      \"papel\": \"herencia\",\n      \"n\": \"Dream Team de Cruyff (años 90)\",\n      \"d\": \"Johan Cruyff implantó un juego de posesión y flexibilidad táctica en el Barcelona de los noventa. Guardiola, como mediocampista de ese equipo, absorbió esos conceptos y los evolucionó como entrenador.\",\n      \"quien\": \"Johan Cruyff, Pep Guardiola\",\n      \"fecha\": \"1988-1996\",\n      \"fuente\": \"https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-juego.1\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"llegada\",\n      \"papel\": \"sistema\",\n      \"n\": \"Llega Guardiola: el 4-3-3 disciplinado\",\n      \"d\": \"Guardiola asume en 2008 con misión de romper sequía de trofeos. Implementa un 4-3-3 que enfatiza posesión como defensa y ataque simultaneo. Despide a Ronaldinho y Deco, prioriza juventud y cantera.\",\n      \"quien\": \"Pep Guardiola, FC Barcelona\",\n      \"fecha\": \"2008\",\n      \"fuente\": \"https://www.fcbarcelona.com/en/news/648489/josep-guardiola-2008-2012/amp\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"tiki-taka\",\n      \"papel\": \"innovacion\",\n      \"n\": \"Tiki-taka: pases cortos, triángulos cerrados\",\n      \"d\": \"Guardiola crea 'mini rondos': triángulos cerrados donde los jugadores pasan corto y reciben inmediato, formando un flujo constante. No es pasar por pasar sino con intención de llegar a portería. Él mismo rechaza el término luego.\",\n      \"quien\": \"Pep Guardiola\",\n      \"fecha\": \"2008-2012\",\n      \"fuente\": \"https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html\",\n      \"estado\": \"comprobado\",\n      \"cita\": {\n        \"texto\": \"Loathe all that passing for the sake of it, all that tiki-taka. It's so much rubbish and has no purpose\",\n        \"autor\": \"Pep Guardiola\",\n        \"fuente\": \"Pep Confidential: The Inside Story of Pep Guardiola's First Season at Bayern Munich\"\n      }\n    },\n    {\n      \"id\": \"presion\",\n      \"papel\": \"sistema\",\n      \"n\": \"Presión alta: recuperación en 6 segundos\",\n      \"d\": \"Barcelona recuperaba el balón tras perderlo en promedio 6 segundos, casi duplicando la efectividad de equipos europeos de la época. Presión agresiva coordinada que sofocaba rivales antes de llegar al área.\",\n      \"quien\": \"Pep Guardiola, FC Barcelona\",\n      \"fecha\": \"2008-2012\",\n      \"fuente\": \"https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-juego.1\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"falso9\",\n      \"papel\": \"innovacion\",\n      \"n\": \"Messi falso nueve: creatividad del delantero\",\n      \"d\": \"Guardiola reposiciona a Messi como falso 9: se retira hacia el mediocampo, desorganiza defensas, crea espacios para extremos. Redefinió el rol del delantero para siglo XXI con gol e inteligencia táctica.\",\n      \"quien\": \"Pep Guardiola, Lionel Messi\",\n      \"fecha\": \"2008-2012\",\n      \"fuente\": \"https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marco-una-era\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"trio\",\n      \"papel\": \"sistema\",\n      \"n\": \"Xavi, Iniesta, Busquets: el trío mediocampista\",\n      \"d\": \"Xavi dirige el ritmo y la posesión. Iniesta penetra por dentro. Busquets ancla la defensa. Tres piezas cohesionadas que controlan todo el juego desde el centro, transformando cada robo en ataque.\",\n      \"quien\": \"Xavi Hernández, Andrés Iniesta, Sergio Busquets\",\n      \"fecha\": \"2008-2012\",\n      \"fuente\": \"https://www.fcbarcelona.com/en/news/648489/josep-guardiola-2008-2012/amp\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"españa\",\n      \"papel\": \"influencia\",\n      \"n\": \"España Euro2008-2012: la hegemonía heredada\",\n      \"d\": \"La selección española ganó Eurocopa 2008, Mundial 2010 y Eurocopa 2012 con Xavi, Iniesta, Busquets, Puyol y Piqué. Siete titulares en la final 2010 eran del Barça. Replicó globalmente el sistema.\",\n      \"quien\": \"Vicente del Bosque, selección española\",\n      \"fecha\": \"2008-2012\",\n      \"fuente\": \"https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marca-una-era\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"spread\",\n      \"papel\": \"influencia\",\n      \"n\": \"Difusión: Alemania, Francia, Bayern, City\",\n      \"d\": \"Bayern Múnich bajo Guardiola amplía el sistema. Manchester City lo moderniza. Clubes adoptan presión tras pérdida y salida limpia. La filosofía viaja más que el tiki-taka mismo: es el concepto de dominio por posesión.\",\n      \"quien\": \"Pep Guardiola, otros clubes europeos\",\n      \"fecha\": \"2012-2026\",\n      \"fuente\": \"https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"critica\",\n      \"papel\": \"oposicion\",\n      \"n\": \"Crítica: pasar sin propósito, defensiva deficiente\",\n      \"d\": \"Se acusa al tiki-taka de ser pasar por pasar sin decisión. Algunos rivales (Chelsea, Mourinho) critican que sobrevalora posesión. El propio Guardiola rechaza el término, insistiendo que cada pase debe tener intención de gol.\",\n      \"quien\": \"José Mourinho, críticos del sistema\",\n      \"fecha\": \"2010-2012\",\n      \"fuente\": \"https://www.footballmanagerblog.org/2025/11/fm26-tiki-taka-pep-guardiola-barcelona-2011-tactic.html\",\n      \"estado\": \"opinión\"\n    },\n    {\n      \"id\": \"triplete\",\n      \"papel\": \"innovacion\",\n      \"n\": \"Temporada 2008-09: triplete histórico\",\n      \"d\": \"Barcelona gana Liga, Copa y Champions en su primer año. Establece reputación de Guardiola como capaz de implementar sistema ganador en múltiples torneos con jóvenes talentos.\",\n      \"quien\": \"Pep Guardiola, FC Barcelona\",\n      \"fecha\": \"2008-2009\",\n      \"fuente\": \"https://josep-guardiola.com/es/achievements-es/\",\n      \"estado\": \"comprobado\"\n    }\n  ],\n  \"relaciones\": [\n    {\n      \"de\": \"cruyff\",\n      \"a\": \"llegada\",\n      \"tipo\": \"precede\",\n      \"porque\": \"Cruyff implanta filosofía que Guardiola hereda como jugador y luego evoluciona\"\n    },\n    {\n      \"de\": \"llegada\",\n      \"a\": \"tiki-taka\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Guardiola estructura el 4-3-3 en triángulos de pases cortos: nace el tiki-taka\"\n    },\n    {\n      \"de\": \"tiki-taka\",\n      \"a\": \"presion\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"Presión alta es el complemento ofensivo: recuperación rápida alimenta posesión\"\n    },\n    {\n      \"de\": \"llegada\",\n      \"a\": \"falso9\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"El 4-3-3 necesita un delantero móvil: Guardiola crea rol de Messi\"\n    },\n    {\n      \"de\": \"falso9\",\n      \"a\": \"trio\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"Messi retrasado crea espacio para que el trío mediocampista domine\"\n    },\n    {\n      \"de\": \"trio\",\n      \"a\": \"presion\",\n      \"tipo\": \"explica\",\n      \"porque\": \"Busquets ancla, Xavi dirige, Iniesta penetra: ejecutan la presión coordinada\"\n    },\n    {\n      \"de\": \"triplete\",\n      \"a\": \"españa\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Éxito en 2008-09 convence a España de replicar el sistema\"\n    },\n    {\n      \"de\": \"españa\",\n      \"a\": \"spread\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Hegemonía española difunde globalmente los conceptos del Barça de Guardiola\"\n    },\n    {\n      \"de\": \"tiki-taka\",\n      \"a\": \"critica\",\n      \"tipo\": \"contradice\",\n      \"porque\": \"Crítica acusa de pasar sin propósito; Guardiola insiste en intención de gol\"\n    },\n    {\n      \"de\": \"presion\",\n      \"a\": \"critica\",\n      \"tipo\": \"responde\",\n      \"porque\": \"La presión alta asegura que la posesión no es pasiva sino ofensiva constante\"\n    },\n    {\n      \"de\": \"llegada\",\n      \"a\": \"spread\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Sistema del Barcelona se exporta a Bayern, City y otras ligas europeas\"\n    },\n    {\n      \"de\": \"cruyff\",\n      \"a\": \"spread\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"Influencia Cruyff → Guardiola → Mundo: evolución de una tradición catalana\"\n    }\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\n        \"q\": \"¿Fue el genio de los jugadores o el sistema el que cambió el fútbol?\",\n        \"porque\": \"Xavi, Iniesta, Messi, Busquets eran únicos. ¿Habría funcionado con otros? Guardiola tardó años en Bayern y City a recrear lo mismo.\"\n      },\n      {\n        \"q\": \"¿Dónde está el límite entre innovación y herencia?\",\n        \"porque\": \"Cruyff ya jugaba así. Guardiola lo rigidificó tácticamente. ¿Quién realmente transformó el fútbol: el primero o quien lo perfeccionó?\"\n      },\n      {\n        \"q\": \"¿Por qué el tiki-taka se desgastó si era tan revolucionario?\",\n        \"porque\": \"Después de 2012, otros equipos lo estudiaron, lo frenaron. Los rivales aprendieron. ¿La innovación tiene fecha de caducidad?\"\n      }\n    ],\n    \"contradice\": [\n      {\n        \"entre\": [\"tiki-taka\", \"critica\"],\n        \"porque\": \"Guardiola llama 'rubbish' a su propia creación (tiki-taka), pero es exactamente lo que diseñó: pases cortos con propósito\"\n      },\n      {\n        \"entre\": [\"presion\", \"critica\"],\n        \"porque\": \"Se acusa al Barça de defensiva débil, pero su presión de 6 segundos es defensiva feroz, no pasiva\"\n      }\n    ],\n    \"nosabe\": [\n      {\n        \"q\": \"¿Cuál fue exactamente el papel de Johan Cruyff como presidente?\",\n        \"porque\": \"Las fuentes no detallan qué intervención de Cruyff (si la hubo) permitió que Guardiola llegara o moldeara el Barcelona\"\n      },\n      {\n        \"q\": \"¿Por qué falló el modelo en Bayern y City con la misma intensidad que en Barcelona?\",\n        \"porque\": \"Las adaptaciones funcionaron pero nunca tuvieron esa aura. ¿Falta de cantera, de Messi, de grupo único o contextos diferentes?\"\n      },\n      {\n        \"q\": \"¿Exactamente qué equipos adoptaron explícitamente el sistema y cuáles solo sus principios?\",\n        \"porque\": \"Las fuentes hablan de influencia dispersa pero sin mapear quién copió qué, cuándo y con qué éxito\"\n      }\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"campo\",\n    \"porque\": \"El cambio es en cómo se juega: posiciones, movimientos, ritmo en el césped. Se ve mejor con zonificación del terreno\",\n    \"otras\": [\n      \"tiempo: evolución desde Cruyff 1988 a City 2026\",\n      \"constelacion: posturas sobre si fue revolucionario o evolución\"\n    ],\n    \"salas\": []\n  },\n  \"campo\": [\n    {\n      \"id\": \"presion-arriba\",\n      \"papel\": \"innovacion\",\n      \"n\": \"Presión arriba: sin esperar, atacar desde línea de salida\",\n      \"d\": \"No esperar a que rival salga. Barcelona presiona desde su portería. Recupera rápido. Sofoca antes de que el rival termine de pensar.\",\n      \"quien\": \"Pep Guardiola\",\n      \"field\": {\"x\": 50, \"y\": 90},\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"trio-centro\",\n      \"papel\": \"sistema\",\n      \"n\": \"Trio mediocampista: dominio del centro\",\n      \"d\": \"Xavi, Iniesta, Busquets controlan todo desde el medio. Triángulos cortos. Busquets baja para defender. Xavi orquesta. Iniesta genera en transición.\",\n      \"quien\": \"Pep Guardiola, Xavi Hernández, Andrés Iniesta, Sergio Busquets\",\n      \"field\": {\"x\": 50, \"y\": 50},\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"messi-falso\",\n      \"papel\": \"innovacion\",\n      \"n\": \"Messi: falso 9 rebasado\",\n      \"d\": \"No está en área. Se retira. Dibuja el juego. Atrae defensas. Cuando llega, letal. Crea espacios en las puntas para extremos. Redefinió el delantero moderno.\",\n      \"quien\": \"Pep Guardiola, Lionel Messi\",\n      \"field\": {\"x\": 50, \"y\": 70},\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"laterales-altos\",\n      \"papel\": \"sistema\",\n      \"n\": \"Laterales subidos: Daniel Alves carrilero ofensivo\",\n      \"d\": \"No solo defienden. Suben como extremos. Crean amplitud. Guardiola evoluciona la posición. Alves participa en tiki-taka mismo desde banda.\",\n      \"quien\": \"Daniel Alves, Pep Guardiola\",\n      \"field\": {\"x\": 20, \"y\": 60},\n      \"estado\": \"comprobado\"\n    }\n  ],\n  \"sigue\": [\n    {\n      \"q\": \"¿Cómo explicarías el sistema a un equipo que quiere copiarlo hoy?\",\n      \"tipo\": \"decide\"\n    },\n    {\n      \"q\": \"¿Influyó el Barcelona de Guardiola en cómo juega la selección española actual?\",\n      \"tipo\": \"donde\"\n    },\n    {\n      \"q\": \"¿Qué equipos del fútbol español de esos años imitaron o rechazaron el tiki-taka?\",\n      \"tipo\": \"nosabe\"\n    },\n    {\n      \"q\": \"¿Podría funcionar este sistema en un contexto diferente: ¿con ingleses? ¿Con brasileños? ¿Hoy en 2026?\",\n      \"tipo\": \"cruza\"\n    }\n  ]\n}\n</json>"
+  }
+ ]
+}

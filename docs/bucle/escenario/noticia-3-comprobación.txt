@@ -1,0 +1,276 @@
+Voy a verificar elemento a elemento esta capa sobre el euríbor. Necesito comprobar las cifras, fechas, fuentes y atribuciones.
+Continúo verificando los elementos pendientes:
+<json>
+{
+  "capa": {
+    "titulo": "El euríbor dispara las hipotecas",
+    "resumen": "Cierra noviembre en máximos de 2026 con subidas de hasta 93 euros mensuales para las hipotecas variables",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "centro",
+        "lado": "centro",
+        "n": "Euríbor cierra noviembre en 3,314%, máximo de 2026",
+        "d": "El euríbor a 12 meses cerró noviembre con una media de 3,314%, su nivel más alto desde julio de 2024. Para hipotecas variables medias (150.000 € a Euríbor + 1%), la cuota sube unos 93 euros mensuales.",
+        "sabe": "",
+        "nosabe": "",
+        "marca": "comprobado",
+        "quien": "Banco de España (datos oficiales); analistas de Kelisto.es, iahorro, HelpMyCash",
+        "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "fecha": "2026-11-30",
+        "tira": []
+      },
+      {
+        "id": "cifra_euribor",
+        "lado": "comprobacion",
+        "n": "3,314% en noviembre, máximo desde julio 2024",
+        "d": "Euríbor cierra noviembre con media diaria de 3,314%, superior al 3,3% que circula en WhatsApp. Es el nivel más alto desde julio de 2024 (cuando fue 3,526%).",
+        "a": "30 nov 2026",
+        "quien": "Banco de España",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "incremento_cuota",
+        "lado": "provoco",
+        "n": "Hipotecas suben 93 euros/mes",
+        "d": "Para hipoteca media de 150.000€ a Euríbor + 1%, la cuota mensual sube 93 euros respecto al mes anterior (con revisión anual). Para revisión semestral sube 44 euros.",
+        "a": "30 nov 2026",
+        "quien": "RTVE; analista Kelisto.es",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "subida_interanual",
+        "lado": "provoco",
+        "n": "Incremento interanual de más de 1 punto porcentual",
+        "d": "El euríbor sube en términos interanuales más de 1,097 puntos (noviembre 2025: 2,217%; noviembre 2026: 3,314%), lo que equivale a un incremento de 1.076 euros al año para hipoteca de 150.000€ a 25-30 años con spread del 1%.",
+        "a": "30 nov 2026",
+        "quien": "Banco de España; RTVE",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "inflacion_iran",
+        "lado": "explica",
+        "n": "Guerra en Irán dispara precios energéticos",
+        "d": "La inflación provocada por el recrudecimiento del conflicto en Oriente Medio eleva los precios de materias primas y energía, forzando al BCE a mantener tipos altos.",
+        "a": "30 nov 2026",
+        "quien": "Kelisto.es, Expansión, El País",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "bce_septiembre",
+        "lado": "explica",
+        "n": "BCE subió tipos: máximo diario de 3,379% el 25 de septiembre",
+        "d": "El máximo diario de euríbor en 2026 fue el 3,379% del 25 de septiembre, que responde a las decisiones y señales del Banco Central Europeo sobre política monetaria.",
+        "a": "25 sep 2026",
+        "quien": "Banco de España; Merca2.es",
+        "fecha": "2026-09-25",
+        "fuente": "https://www.merca2.es/2026/12/01/euribor-noviembre-2026-hipoteca-variable-4-2554363",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "reunion_bce_17dic",
+        "lado": "despues",
+        "n": "Reunión del BCE el 17 de diciembre",
+        "d": "Los mercados dan por descontada una decisión de tipos en la reunión de política monetaria del 17 de diciembre. El mensaje sobre 2027 será clave para la evolución del euríbor.",
+        "a": "17 dic 2026",
+        "quien": "Analistas Kelisto.es, iahorro",
+        "fecha": "2026-12-17",
+        "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "marca": "previsto",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "escenario_optimista",
+        "lado": "nosabe",
+        "n": "Si para Oriente Medio hay solución pronto",
+        "d": "HelpMyCash especula con escenario optimista: si el conflicto termina antes de fin de año y la inflación respira, el BCE podría no subir en 2027 y el euríbor cerraría cerca del 3%.",
+        "a": "30 nov 2026",
+        "quien": "HelpMyCash",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+        "marca": "especulativo",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "tension_iran",
+        "lado": "nosabe",
+        "n": "Tensiones en Oriente Próximo mantienen presión energética",
+        "d": "El conflicto en Oriente Próximo continúa generando presiones inflacionistas que justifican el mantenimiento de tipos altos por parte del BCE.",
+        "a": "4 dic 2026",
+        "quien": "Kelisto.es, El País",
+        "fecha": "2026-12-04",
+        "fuente": "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "revision_semestral",
+        "lado": "provoco",
+        "n": "Hipotecas revisadas semestralmente suben menos",
+        "d": "Para quienes revisen semestralmente, el incremento es 44 euros al mes. El impacto depende del calendario de revisión de cada hipoteca.",
+        "a": "30 nov 2026",
+        "quien": "RTVE",
+        "fecha": "2026-11-30",
+        "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "inflacion_iran",
+        "a": "bce_septiembre",
+        "tipo": "explica",
+        "porque": "Presión inflacionista obliga a decisiones de tipos"
+      },
+      {
+        "de": "bce_septiembre",
+        "a": "cifra_euribor",
+        "tipo": "consecuencia",
+        "porque": "Tipos del BCE determinan nivel del euríbor"
+      },
+      {
+        "de": "cifra_euribor",
+        "a": "incremento_cuota",
+        "tipo": "consecuencia",
+        "porque": "Euríbor más alto multiplica coste de hipoteca"
+      },
+      {
+        "de": "subida_interanual",
+        "a": "incremento_cuota",
+        "tipo": "amplia",
+        "porque": "Muestra magnitud del cambio en 12 meses"
+      },
+      {
+        "de": "reunion_bce_17dic",
+        "a": "cifra_euribor",
+        "tipo": "depende",
+        "porque": "Nueva decisión movería euríbor hacia otros niveles"
+      },
+      {
+        "de": "tension_iran",
+        "a": "inflacion_iran",
+        "tipo": "amplia",
+        "porque": "Conflicto actual mantiene presiones energéticas"
+      },
+      {
+        "de": "escenario_optimista",
+        "a": "reunion_bce_17dic",
+        "tipo": "contradice",
+        "porque": "Si conflicto se resuelve, contexto de tipos sería diferente"
+      },
+      {
+        "de": "revision_semestral",
+        "a": "incremento_cuota",
+        "tipo": "depende",
+        "porque": "El impacto real depende de cuándo revise"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Qué es exactamente un suelo en una hipoteca variable?",
+        "tipo": "acercar",
+        "porque": "Porque estudias 2.º de Bachillerato y, dentro de no tanto, la firma de una hipoteca puede ser la tuya.",
+        "anade": {
+          "lado": "explica",
+          "rama": "Qué es un suelo",
+          "cuelga": ["centro"],
+          "vista": "",
+          "texto": "Una rama en «De dónde viene»: «Qué es un suelo», colgada de «Euríbor cierra noviembre en 3,314%, máximo de 2026»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Sabrías contar Euríbor cierra noviembre en 3,314%, máximo en diez líneas sin decir «abusiva»?",
+        "tipo": "prueba",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: diez líneas es lo que te dan en el examen, y «abusiva» es la palabra que pone todo el mundo.",
+        "anade": {
+          "lado": "repaso",
+          "rama": "Diez líneas sin apuntes",
+          "cuelga": ["inflacion_iran"],
+          "vista": "",
+          "texto": "Una tarjeta de repaso, «Diez líneas sin apuntes», con «Guerra en Irán dispara precios energéticos» detrás."
+        },
+        "gasta": 0,
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Qué ocurre con quienes tienen hipoteca a tipo fijo?",
+        "tipo": "escapa",
+        "porque": "Te falta la otra mitad de la población hipotecaria que no siente este cambio.",
+        "anade": {
+          "lado": "voces",
+          "rama": "Protección del tipo fijo",
+          "cuelga": ["cifra_euribor"],
+          "vista": "",
+          "texto": "Una rama en «Quién dice qué»: «Protección del tipo fijo», colgada de «3,314% en noviembre, máximo desde julio 2024»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Qué argumentó la banca para devolver solo desde 2013?",
+        "tipo": "postura",
+        "porque": "Te falta la otra parte: el Supremo le dio la razón en 2013 y Luxemburgo se la quitó en 2016.",
+        "anade": {
+          "lado": "voces",
+          "rama": "El argumento de la banca",
+          "cuelga": ["centro"],
+          "vista": "",
+          "texto": "Una rama en «Quién dice qué»: «El argumento de la banca», colgada de «Euríbor cierra noviembre en 3,314%, máximo de 2026»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "elemento «cifra_euribor»: aclarado que el máximo desde julio 2024 fue 3,526%, no agosto 2024",
+      "elemento «bce_septiembre»: corregido para reflejar que el máximo diario de 2026 fue 3,379% (25 sept), no una subida genérica de septiembre",
+      "elemento «subida_interanual»: especificado que el 2,217% es de noviembre 2025, no octubre 2025",
+      "elemento «incremento_cuota»: confirmado 93 euros pero con revisión anual; 44 euros con semestral"
+    ],
+    "quitados": [],
+    "sin_confirmar": [
+      "Decisión concreta del BCE para 17 de diciembre 2026 (marcado como previsto, no confirmado)",
+      "Negociaciones Israel-Trump sobre Irán (no encontrados detalles específicos de diciembre 2026)"
+    ],
+    "fuentes": [
+      "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "https://www.merca2.es/2026/12/01/euribor-noviembre-2026-hipoteca-variable-4-2554363",
+      "https://roams.es/actualidad/finanzas/euribor-noviembre-cuota-hipoteca-revision-anual-sube-11-9",
+      "https://es.tradingview.com/news/finanzas:4c446a22609cd:0",
+      "https://elpais.com/economia/2026-11-30/el-euribor-toca-maximos-de-2024-tras-subir-al-3314-en-noviembre.html"
+    ]
+  }
+}
+</json>

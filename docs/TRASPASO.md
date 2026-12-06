@@ -594,3 +594,4 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Ponte a prueba.
 
   En el móvil, el mapa de ideas pasa a lectura por anillos, que se lee muy bien. Visto por la principal: legible y limpio. Queda alguna línea que cruza. Pendiente: que el constructor lo enchufe con la franja de hilos personales.
+- 00:15 UTC · Laboratorio terminado: `motor/articular.js` con IA real, 10/10 en tipo, escenario 7/10 a la primera y 3/3 con el prompt reforzado; Haiku recomendado (0,038 USD frente a 0,142 de Sonnet). Falla la calidad de fuentes (70 % blogs; 19 de 35 cifras sin confirmar). Informe en 16e.

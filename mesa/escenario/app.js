@@ -460,16 +460,18 @@ const VVisor = (() => {
   const VER = { historia: 'tiempo', noticia: 'causa', decision: 'causa', filosofia: 'constelacion', geopolitica: 'actores', ia: 'constelacion', pregunta: 'constelacion' };
   const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.escenario === 'pregunta' ? 'pregunta' : 'hecho', visualizacion: (t.formaLibre && t.formaLibre.ver) || VER[t.forma] || '', papeles: rotulos(t), para_estudiar: t.estudiar || null, capas: t.capas.map(c => ({ id: c.id, titulo: c.titulo, elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
   function caja() { let c = document.getElementById('visorE'); if (!c) { c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c); } return c; }
-  function margen() { const cab = $('#cab').getBoundingClientRect(), hl = $('#hilo').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
+  // muchas ideas: el visor deja solo los títulos y se acerca; sus rótulos de anillo quedan fuera de su encuadre, así que se deja más aire arriba y abajo
+  const nIdeas = t => t.capas.reduce((s, c) => s + c.elementos.filter(e => e.lado !== 'centro').length, 0) + t.mios.length;
+  function margen(t) { const cab = $('#cab').getBoundingClientRect(), hl = $('#hilo').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
     // primera visita: la cabecera va arriba en dos filas y el esquema ocupa todo el ancho debajo
-    if (document.body.classList.contains('primera')) return { t: cab.bottom + 4, l: 36, r: 36, b: 30 };
+    if (document.body.classList.contains('primera')) return t && nIdeas(t) > 16 ? { t: cab.bottom + 30, l: 36, r: 36, b: 58 } : { t: cab.bottom + 4, l: 36, r: 36, b: 46 };
     if (cab.bottom > 230) return { t: 86, l: cab.right + 40, b: 64, r: 40 };
     return { t: cab.bottom + ($('#herr').children.length ? 34 : 80), l: Math.max(36, hl.width ? hl.right + 24 : 36), b: 64 }; }
   function quita() { if (V) { try { V.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on'); }
   function crea(t) {
-    quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on');
-    const api = Esquema.crea(c, datos(t), { estado: t.esq || null, forma: t.verComo || (t.ejemplo ? 'ideas' : undefined), margen: margen(), onCambio: e => { t.esq = e; guarda(t); }, onForma: f => { t.verComo = f; guarda(t); } });
-    V = { id: t.id, api, firma: firma(t), n: t.capas.length };
+    quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
+    const api = (Esquema.montar || Esquema.crea)(c, datos(t), { estado: t.esq || null, forma: t.verComo || (t.ejemplo ? 'ideas' : undefined), margen: M, onCambio: e => { t.esq = e; guarda(t); }, onForma: f => { t.verComo = f; guarda(t); } });
+    V = { id: t.id, api, firma: firma(t), n: t.capas.length, M };
   }
   return {
     pinta(t, nueva) {
@@ -477,7 +479,8 @@ const VVisor = (() => {
         const f = firma(t); if (f === V.firma) return true;
         const c = t.capas[t.capas.length - 1];
         if (t.capas.length === V.n + 1 && nueva === c.id && f.startsWith(V.firma.split('#')[0])) { // un hilo nuevo: sus ideas nacen y se unen a las que había
-          V.api.anade({ q: c.q, ideas: c.elementos.filter(e => e.lado !== 'centro').map(e => Object.assign({}, e)), relaciones: c.rutas || [] }); V.firma = f; V.n = t.capas.length; return true;
+          Object.assign(V.M, margen(t)); // el visor lee el margen cada vez que encuadra
+          V.api[V.api.poner ? 'poner' : 'anade']({ q: c.q, ideas: c.elementos.filter(e => e.lado !== 'centro').map(e => Object.assign({}, e)), relaciones: c.rutas || [] }); V.firma = f; V.n = t.capas.length; return true;
         }
       }
       crea(t); return true;
@@ -819,7 +822,7 @@ function pintaPuertas() {
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
   const hs = vista.herramientas(t).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
-  const franja = E.LADOS[t.escenario] && ps.length, corto = p => String(p.porque || '').split(/[:;,(—]/)[0].replace(/^Porque /i, '').trim().slice(0, 46);
+  const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = x.charAt(0).toUpperCase() + x.slice(1); return y.length > 60 ? y.slice(0, 60).replace(/\s+\S*$/, '') + '…' : y; };
   z.classList.toggle('franja', !!franja);
   z.innerHTML = (franja ? '<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>' : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(corto(p)) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título

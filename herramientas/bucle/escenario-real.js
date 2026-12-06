@@ -33,7 +33,9 @@ let total = 0;
       if (cuesta && total >= MAX) return r.fulfill({ status: 429, json: { error: { message: 'tope de la prueba' } }, headers: { 'access-control-allow-origin': '*' } });
       if (cuesta) total++;
       const t0 = Date.now(), cuerpo = cuesta ? JSON.parse(r.request().postData() || '{}') : null;
-      const res = await r.fetch({ headers: Object.assign({}, r.request().headers(), { origin: 'https://andalso.news' }), timeout: 240000 });
+      // la invitación de evaluación («bucle…») va sin origen y con «Authorization: Bearer» (docs/METODOLOGIA.md §8): así no la para la pausa de invitaciones
+      const hs = Object.assign({}, r.request().headers()); const cod = hs['x-andalso-codigo'] || CODIGO; delete hs['x-andalso-codigo']; delete hs.origin; delete hs.referer; hs.authorization = 'Bearer ' + cod;
+      const res = await r.fetch({ headers: hs, timeout: 240000 });
       const txt = await res.text();
       if (cuesta) {
         let fin = null; for (const l of txt.split('\n')) { try { const o = JSON.parse(l); if (o.fin) fin = o.fin; else if (!fin && (o.usage || o.content || o.proyecto)) fin = o; } catch (e) {} }
@@ -42,6 +44,7 @@ let total = 0;
         llamadas.push({ tipo, modelo: mod, estado: res.status(), segundos: Math.round((Date.now() - t0) / 100) / 10, entrada: us.input_tokens || 0, salida: us.output_tokens || 0, busquedas: (us.server_tool_use && us.server_tool_use.web_search_requests) || 0, usd: Math.round(((us.input_tokens || 0) * pr[0] + (us.output_tokens || 0) * pr[1]) / 1e3) / 1e3 });
         if (tipo !== 'motor' && fin) fs.writeFileSync(path.join(dir, `${caso}-${llamadas.length}-${tipo}.txt`), ((fin.content || []).filter(x => x.type === 'text').map(x => x.text).join('')));
         if (tipo === 'motor') fs.writeFileSync(path.join(dir, `${caso}-motor.json`), txt);
+        if (res.status() >= 400) console.log('  respuesta:', txt.slice(0, 400).replace(/\s+/g, ' '), '· tamaño del cuerpo:', JSON.stringify(cuerpo).length, '· max_tokens:', cuerpo.max_tokens, '· modelo:', cuerpo.model);
         console.log(`  ${caso} · ${tipo} · ${res.status()} · ${llamadas[llamadas.length - 1].segundos} s · ${llamadas[llamadas.length - 1].usd} USD`);
       }
       const h = Object.assign({}, res.headers(), { 'access-control-allow-origin': '*' });

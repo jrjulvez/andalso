@@ -1,0 +1,38 @@
+{
+ "entrada": "Me ha llegado esto por WhatsApp: «El euríbor se dispara y cierra noviembre en el 3,3 %. Las hipotecas van a subir 95 euros al mes»",
+ "segundos": 67,
+ "usd": 0.088,
+ "llamadas": [
+  {
+   "tipo": "esquema",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 26.8,
+   "entrada": 14047,
+   "salida": 3955,
+   "busquedas": 2,
+   "usd": 0.034
+  },
+  {
+   "tipo": "motor",
+   "modelo": "motor",
+   "estado": 200,
+   "segundos": 29.6,
+   "entrada": 0,
+   "salida": 0,
+   "busquedas": 0,
+   "usd": 0
+  },
+  {
+   "tipo": "comprobación",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 36.7,
+   "entrada": 27854,
+   "salida": 5173,
+   "busquedas": 3,
+   "usd": 0.054
+  }
+ ],
+ "errores": []
+}

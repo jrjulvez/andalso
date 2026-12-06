@@ -1,0 +1,864 @@
+{
+ "resumen": {
+  "fecha": "2026-12-06T00:09:06.105Z",
+  "modelo": "claude-sonnet-5-5",
+  "casos": 2,
+  "errores": 0,
+  "llamadas": 2,
+  "lecturas": 5,
+  "parado": "",
+  "usd": 0.283,
+  "usd_por_caso": 0.142,
+  "fichas_entrada_media": 25250,
+  "fichas_salida_media": 4410,
+  "segundos_medios": 46,
+  "tipo_ok": "2/2",
+  "escenario_ok": "2/2"
+ },
+ "filas": [
+  {
+   "id": "hecho",
+   "entrada": "Constantinopla cayó el 29 de mayo de 1453",
+   "modelo": "claude-sonnet-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 43.5,
+   "usage": {
+    "input_tokens": 23653,
+    "output_tokens": 4224,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-sonnet-5-5",
+    "modelo_real": "claude-sonnet-4-6",
+    "entrada": 23653,
+    "salida": 4224,
+    "busquedas": 3,
+    "usd": 0.134,
+    "segundos": 42
+   },
+   "error": "",
+   "medida": {
+    "tipo": "hecho",
+    "tipo_libre": "",
+    "tipo_ok": true,
+    "escenario": "tiempo",
+    "pedido": "tiempo",
+    "escenario_ok": true,
+    "papeles": "comprobacion, contexto, explica, provoco, voces, despues",
+    "ideas": 12,
+    "con_fuente": "100 %",
+    "relaciones": 14,
+    "reflexiona": "2/2/2",
+    "sigue": 4,
+    "sigue_personales": 1,
+    "descartadas": 0,
+    "motivos": "",
+    "avisos": 0,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 0,
+     "ilegibles": 1,
+     "halladas": 0,
+     "no_halladas": 0
+    },
+    "datos_escenario": {
+     "lugares": 1,
+     "fechas": 12,
+     "posiciones": 0,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "hecho",
+    "tipo_libre": "",
+    "titulo": "Caída de Constantinopla",
+    "subtitulo": "El 29 de mayo de 1453 el mundo medieval cerró sus puertas",
+    "centro": {
+     "n": "Constantinopla cae ante Mehmed II el 29 de mayo de 1453",
+     "sabe": "Las fuerzas otomanas del sultán Mehmed II tomaron Constantinopla tras un asedio de casi dos meses (7 de abril – 29 de mayo de 1453), poniendo fin al Imperio Romano de Oriente. El emperador Constantino XI Paleólogo murió durante la batalla.",
+     "nosabe": "Las circunstancias exactas de la muerte de Constantino XI y si el portillo de la Kerkoporta fue realmente el punto de entrada decisivo siguen siendo discutidas por los historiadores.",
+     "estado": "comprobado",
+     "quien": "",
+     "fuente": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla",
+     "fecha": "1453-05-29"
+    },
+    "papeles": [
+     {
+      "id": "comprobacion",
+      "nombre": "Lo que se sabe con certeza",
+      "que": ""
+     },
+     {
+      "id": "contexto",
+      "nombre": "El mundo en que ocurrió",
+      "que": ""
+     },
+     {
+      "id": "explica",
+      "nombre": "Por qué cayó",
+      "que": ""
+     },
+     {
+      "id": "provoco",
+      "nombre": "Lo que desencadenó",
+      "que": ""
+     },
+     {
+      "id": "voces",
+      "nombre": "Qué dicen los historiadores",
+      "que": ""
+     },
+     {
+      "id": "despues",
+      "nombre": "Lo que vino después",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "asedio",
+      "papel": "comprobacion",
+      "n": "Asedio del 7 de abril al 29 de mayo de 1453",
+      "d": "El asedio duró cincuenta y tres días. El asalto final comenzó antes del amanecer del 29 de mayo. Los defensores reconstruían de noche los daños causados por los cañones durante el día.",
+      "quien": "",
+      "fecha": "1453-04-07",
+      "fuente": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Constantinopla (Estambul)",
+       "lat": 41.03,
+       "lon": 28.935
+      }
+     },
+     {
+      "id": "mehmed",
+      "papel": "comprobacion",
+      "n": "Mehmed II, el sultán conquistador",
+      "d": "Mehmed II tenía 21 años cuando tomó la ciudad. Encargó la construcción de grandes cañones —diseñados por el fundidor húngaro Urbano— específicamente para derribar las murallas teodosias.",
+      "quien": "Mehmed II",
+      "fecha": "1453",
+      "fuente": "https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-imperio-y-el-comienzo-de-otro",
+      "estado": "comprobado"
+     },
+     {
+      "id": "bizancio_debil",
+      "papel": "contexto",
+      "n": "Imperio Bizantino reducido a su propia capital",
+      "d": "En 1453 Bizancio controlaba apenas Constantinopla y unos pocos enclaves. Dos siglos de pérdidas territoriales, conflictos internos y declive demográfico lo habían dejado sin ejército ni aliados sólidos.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
+      "estado": "comprobado"
+     },
+     {
+      "id": "union_iglesias",
+      "papel": "contexto",
+      "n": "Cisma cristiano: Ortodoxos contra Roma",
+      "d": "La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencieron a la población bizantina.",
+      "quien": "",
+      "fecha": "1439",
+      "fuente": "https://timelessmyths.com/stories/why-did-constantinople-fall",
+      "estado": "comprobado"
+     },
+     {
+      "id": "canones",
+      "papel": "explica",
+      "n": "Los cañones de Urbano rompieron las murallas",
+      "d": "El fundidor húngaro Urbano construyó para Mehmed II cañones capaces de derribar las murallas teodosias. Supusieron una ventaja técnica decisiva, aunque los historiadores advierten que no fueron el único factor.",
+      "quien": "Urbano (fundidor húngaro)",
+      "fecha": "1453",
+      "fuente": "https://historytimelineatlas.com/events/fall-of-constantinople-1453",
+      "estado": "comprobado"
+     },
+     {
+      "id": "falta_ayuda",
+      "papel": "explica",
+      "n": "Occidente no acudió en socorro",
+      "d": "Solo llegaron voluntarios genoveses al mando de Giovanni Giustiniani y una pequeña flota veneciana. Los reinos occidentales no enviaron el ejército prometido, dejando a unos 7.000 defensores frente a un ejército otomano muy superior.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-comienzo-de-otro",
+      "estado": "comprobado"
+     },
+     {
+      "id": "rutas_comerciales",
+      "papel": "provoco",
+      "n": "El bloqueo de las rutas orientales impulsa los descubrimientos",
+      "d": "El control otomano de las rutas hacia Asia encareció el comercio de especias y seda. Portugal y Castilla buscaron vías alternativas por mar, lo que desembocó en los viajes de Vasco da Gama y Colón.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-inicio-y-el-comienzo-de-otro",
+      "estado": "comprobado"
+     },
+     {
+      "id": "sabios_griegos",
+      "papel": "provoco",
+      "n": "Los sabios griegos huyen a Italia y nutren el Renacimiento",
+      "d": "Intelectuales y manuscritos griegos llegaron a Florencia, Venecia y Roma, reforzando el movimiento humanista que ya despuntaba en Italia y acelerando el Renacimiento europeo.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
+      "estado": "comprobado"
+     },
+     {
+      "id": "voz_runciman",
+      "papel": "voces",
+      "n": "Steven Runciman: catástrofe civilizatoria",
+      "d": "El historiador británico Steven Runciman (The Fall of Constantinople, 1453, 1965) describió la caída como una tragedia para la civilización cristiana oriental y subrayó que supuso el fin de un universo cultural milenario.",
+      "quien": "Steven Runciman",
+      "fecha": "1965",
+      "fuente": "https://bmcr.brynmawr.edu/2012/2012.03.27",
+      "estado": "opinión"
+     },
+     {
+      "id": "voz_debate",
+      "papel": "voces",
+      "n": "Debate: ¿fue inevitable o pudo evitarse?",
+      "d": "Los historiadores discuten si la caída fue inevitable dada la debilidad estructural de Bizancio, o si decisiones contingentes —la herida de Giustiniani, el portillo abierto de la Kerkoporta— cambiaron el resultado en el último momento.",
+      "quien": "Historiadores varios (Nicolo Barbaro, Tersun Beg)",
+      "fecha": "1453",
+      "fuente": "https://historytimelineatlas.com/events/fall-of-constantinople-1453",
+      "estado": "discutido"
+     },
+     {
+      "id": "despues_otomano",
+      "papel": "despues",
+      "n": "Estambul, capital del Imperio Otomano en expansión",
+      "d": "Mehmed II convirtió Constantinopla en Estambul y en capital de su imperio. Santa Sofía fue transformada en mezquita. El Imperio Otomano siguió avanzando por los Balcanes, llegando a asediar Viena en 1529.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla",
+      "estado": "comprobado"
+     },
+     {
+      "id": "despues_edad_moderna",
+      "papel": "despues",
+      "n": "1453 como frontera entre Edad Media y Moderna",
+      "d": "La historiografía tradicional usa 1453 como una de las fechas de inicio de la Edad Moderna, junto con 1492. El debate sigue abierto sobre si esta periodización es convencional o responde a un cambio real.",
+      "quien": "",
+      "fecha": "1453",
+      "fuente": "https://www.scribd.com/presentation/660410206/Causas-y-consecuencias-de-la-caida-de-Constantinopla",
+      "estado": "discutido"
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "bizancio_debil",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "Imperio exhausto facilitó la conquista"
+     },
+     {
+      "de": "union_iglesias",
+      "a": "falta_ayuda",
+      "tipo": "explica",
+      "porque": "Cisma impidió socorro occidental efectivo"
+     },
+     {
+      "de": "canones",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "Murallas derribadas abrieron el paso"
+     },
+     {
+      "de": "falta_ayuda",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "Defensores superados en número sin refuerzos"
+     },
+     {
+      "de": "mehmed",
+      "a": "asedio",
+      "tipo": "precede",
+      "porque": "Mehmed planificó y dirigió el asedio"
+     },
+     {
+      "de": "asedio",
+      "a": "centro",
+      "tipo": "precede",
+      "porque": "El asedio culminó en la toma final"
+     },
+     {
+      "de": "centro",
+      "a": "rutas_comerciales",
+      "tipo": "consecuencia",
+      "porque": "Control otomano encareció comercio oriental"
+     },
+     {
+      "de": "centro",
+      "a": "sabios_griegos",
+      "tipo": "consecuencia",
+      "porque": "Éxodo intelectual griego hacia Italia"
+     },
+     {
+      "de": "centro",
+      "a": "despues_otomano",
+      "tipo": "consecuencia",
+      "porque": "Ciudad se convierte en capital imperial otomana"
+     },
+     {
+      "de": "rutas_comerciales",
+      "a": "despues_edad_moderna",
+      "tipo": "sostiene",
+      "porque": "Búsqueda de rutas abre Era de Descubrimientos"
+     },
+     {
+      "de": "sabios_griegos",
+      "a": "despues_edad_moderna",
+      "tipo": "sostiene",
+      "porque": "Humanismo griego acelera el Renacimiento"
+     },
+     {
+      "de": "voz_runciman",
+      "a": "centro",
+      "tipo": "amplia",
+      "porque": "Subraya la dimensión cultural de la pérdida"
+     },
+     {
+      "de": "voz_debate",
+      "a": "canones",
+      "tipo": "responde",
+      "porque": "Cuestiona si la tecnología fue el factor único"
+     },
+     {
+      "de": "voz_debate",
+      "a": "falta_ayuda",
+      "tipo": "responde",
+      "porque": "Pondera causas estructurales frente a contingentes"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Por qué Occidente no envió ayuda real?",
+       "porque": "La falta de socorro no fue solo religiosa: intereses comerciales de Venecia y Génova con el Imperio Otomano complicaban tomar partido."
+      },
+      {
+       "q": "¿Qué ocurrió con la población que no huyó?",
+       "porque": "Miles de habitantes fueron esclavizados o asesinados en el saqueo; esta dimensión humana queda eclipsada por el relato geopolítico."
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "canones",
+        "voz_debate"
+       ],
+       "porque": "El relato popular convierte los cañones en causa única; los historiadores insisten en que fueron parte de un sistema: sin coordinación logística y sin aislamiento naval, no habrían bastado."
+      },
+      {
+       "entre": [
+        "despues_edad_moderna",
+        "bizancio_debil"
+       ],
+       "porque": "Se presenta 1453 como corte brusco, pero Bizancio llevaba siglos en declive: la Edad Media no terminó en un día."
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Cómo murió exactamente Constantino XI?",
+       "porque": "Ninguna fuente contemporánea confirmó la identificación de su cuerpo; los relatos dramáticos de su muerte son en parte leyenda."
+      },
+      {
+       "q": "¿Cuántos defensores había realmente?",
+       "porque": "Las fuentes bizantinas, latinas y otomanas dan cifras muy distintas; la historiografía moderna no ha cerrado el debate."
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "tiempo",
+     "nombre": "Línea del tiempo",
+     "pinta": "tiempo",
+     "porque": "Una sucesión de causas acumuladas durante siglos culmina en un día concreto y abre una cadena de consecuencias: la línea del tiempo lo hace visible.",
+     "otras": [
+      "constelacion",
+      "actores",
+      "causa"
+     ],
+     "salas": [],
+     "pedido": "tiempo",
+     "viable": {
+      "mapa": false,
+      "tiempo": true,
+      "museo": false,
+      "constelacion": true,
+      "campo": false,
+      "actores": true,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Cómo afectó la caída de Constantinopla a los reinos de Castilla y Aragón en 1453?",
+      "tipo": "donde"
+     },
+     {
+      "q": "¿Qué paralelos hay entre la caída de Constantinopla y el fin de la Reconquista en 1492?",
+      "tipo": "cruza"
+     },
+     {
+      "q": "¿Se sabe algo más sobre la Kerkoporta y si cambió el resultado del asedio?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "Si hubieras sido Constantino XI, ¿habrías aceptado la unión con Roma para obtener ayuda occidental?",
+      "tipo": "decide"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 0,
+      "ilegibles": 1,
+      "halladas": 0,
+      "no_halladas": 0
+     }
+    },
+    "entrada": "Constantinopla cayó el 29 de mayo de 1453",
+    "coste": {
+     "modelo": "claude-sonnet-5-5",
+     "modelo_real": "claude-sonnet-4-6",
+     "entrada": 23653,
+     "salida": 4224,
+     "busquedas": 3,
+     "usd": 0.134,
+     "segundos": 42
+    }
+   },
+   "texto": "I'll search for verified information about the fall of Constantinople before building the schema.\n<json>\n{\n  \"tipo\": \"hecho\",\n  \"titulo\": \"Caída de Constantinopla\",\n  \"subtitulo\": \"El 29 de mayo de 1453 el mundo medieval cerró sus puertas\",\n  \"centro\": {\n    \"n\": \"Constantinopla cae ante Mehmed II el 29 de mayo de 1453\",\n    \"sabe\": \"Las fuerzas otomanas del sultán Mehmed II tomaron Constantinopla tras un asedio de casi dos meses (7 de abril – 29 de mayo de 1453), poniendo fin al Imperio Romano de Oriente. El emperador Constantino XI Paleólogo murió durante la batalla.\",\n    \"nosabe\": \"Las circunstancias exactas de la muerte de Constantino XI y si el portillo de la Kerkoporta fue realmente el punto de entrada decisivo siguen siendo discutidas por los historiadores.\",\n    \"estado\": \"comprobado\",\n    \"fuente\": \"https://es.wikipedia.org/wiki/Caída_de_Constantinopla\",\n    \"fecha\": \"1453-05-29\"\n  },\n  \"papeles\": {\n    \"comprobacion\": \"Lo que se sabe con certeza\",\n    \"contexto\": \"El mundo en que ocurrió\",\n    \"explica\": \"Por qué cayó\",\n    \"provoco\": \"Lo que desencadenó\",\n    \"voces\": \"Qué dicen los historiadores\",\n    \"despues\": \"Lo que vino después\"\n  },\n  \"ideas\": [\n    {\n      \"id\": \"asedio\",\n      \"papel\": \"comprobacion\",\n      \"n\": \"Asedio del 7 de abril al 29 de mayo de 1453\",\n      \"d\": \"El asedio duró cincuenta y tres días. El asalto final comenzó antes del amanecer del 29 de mayo. Los defensores reconstruían de noche los daños causados por los cañones durante el día.\",\n      \"fecha\": \"1453-04-07\",\n      \"fuente\": \"https://es.wikipedia.org/wiki/Caída_de_Constantinopla\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Constantinopla (Estambul)\", \"lat\": 41.03, \"lon\": 28.935}\n    },\n    {\n      \"id\": \"mehmed\",\n      \"papel\": \"comprobacion\",\n      \"n\": \"Mehmed II, el sultán conquistador\",\n      \"d\": \"Mehmed II tenía 21 años cuando tomó la ciudad. Encargó la construcción de grandes cañones —diseñados por el fundidor húngaro Urbano— específicamente para derribar las murallas teodosias.\",\n      \"quien\": \"Mehmed II\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-imperio-y-el-comienzo-de-otro\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"bizancio_debil\",\n      \"papel\": \"contexto\",\n      \"n\": \"Imperio Bizantino reducido a su propia capital\",\n      \"d\": \"En 1453 Bizancio controlaba apenas Constantinopla y unos pocos enclaves. Dos siglos de pérdidas territoriales, conflictos internos y declive demográfico lo habían dejado sin ejército ni aliados sólidos.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"union_iglesias\",\n      \"papel\": \"contexto\",\n      \"n\": \"Cisma cristiano: Ortodoxos contra Roma\",\n      \"d\": \"La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencieron a la población bizantina.\",\n      \"fecha\": \"1439\",\n      \"fuente\": \"https://timelessmyths.com/stories/why-did-constantinople-fall\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"cañones\",\n      \"papel\": \"explica\",\n      \"n\": \"Los cañones de Urbano rompieron las murallas\",\n      \"d\": \"El fundidor húngaro Urbano construyó para Mehmed II cañones capaces de derribar las murallas teodosias. Supusieron una ventaja técnica decisiva, aunque los historiadores advierten que no fueron el único factor.\",\n      \"quien\": \"Urbano (fundidor húngaro)\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://historytimelineatlas.com/events/fall-of-constantinople-1453\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"falta_ayuda\",\n      \"papel\": \"explica\",\n      \"n\": \"Occidente no acudió en socorro\",\n      \"d\": \"Solo llegaron voluntarios genoveses al mando de Giovanni Giustiniani y una pequeña flota veneciana. Los reinos occidentales no enviaron el ejército prometido, dejando a unos 7.000 defensores frente a un ejército otomano muy superior.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-comienzo-de-otro\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"rutas_comerciales\",\n      \"papel\": \"provoco\",\n      \"n\": \"El bloqueo de las rutas orientales impulsa los descubrimientos\",\n      \"d\": \"El control otomano de las rutas hacia Asia encareció el comercio de especias y seda. Portugal y Castilla buscaron vías alternativas por mar, lo que desembocó en los viajes de Vasco da Gama y Colón.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-inicio-y-el-comienzo-de-otro\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"sabios_griegos\",\n      \"papel\": \"provoco\",\n      \"n\": \"Los sabios griegos huyen a Italia y nutren el Renacimiento\",\n      \"d\": \"Intelectuales y manuscritos griegos llegaron a Florencia, Venecia y Roma, reforzando el movimiento humanista que ya despuntaba en Italia y acelerando el Renacimiento europeo.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"voz_runciman\",\n      \"papel\": \"voces\",\n      \"n\": \"Steven Runciman: catástrofe civilizatoria\",\n      \"d\": \"El historiador británico Steven Runciman (The Fall of Constantinople, 1453, 1965) describió la caída como una tragedia para la civilización cristiana oriental y subrayó que supuso el fin de un universo cultural milenario.\",\n      \"quien\": \"Steven Runciman\",\n      \"fecha\": \"1965\",\n      \"fuente\": \"https://bmcr.brynmawr.edu/2012/2012.03.27\",\n      \"estado\": \"opinión\"\n    },\n    {\n      \"id\": \"voz_debate\",\n      \"papel\": \"voces\",\n      \"n\": \"Debate: ¿fue inevitable o pudo evitarse?\",\n      \"d\": \"Los historiadores discuten si la caída fue inevitable dada la debilidad estructural de Bizancio, o si decisiones contingentes —la herida de Giustiniani, el portillo abierto de la Kerkoporta— cambiaron el resultado en el último momento.\",\n      \"quien\": \"Historiadores varios (Nicolo Barbaro, Tersun Beg)\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://historytimelineatlas.com/events/fall-of-constantinople-1453\",\n      \"estado\": \"discutido\"\n    },\n    {\n      \"id\": \"despues_otomano\",\n      \"papel\": \"despues\",\n      \"n\": \"Estambul, capital del Imperio Otomano en expansión\",\n      \"d\": \"Mehmed II convirtió Constantinopla en Estambul y en capital de su imperio. Santa Sofía fue transformada en mezquita. El Imperio Otomano siguió avanzando por los Balcanes, llegando a asediar Viena en 1529.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://es.wikipedia.org/wiki/Caída_de_Constantinopla\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"despues_edad_moderna\",\n      \"papel\": \"despues\",\n      \"n\": \"1453 como frontera entre Edad Media y Moderna\",\n      \"d\": \"La historiografía tradicional usa 1453 como una de las fechas de inicio de la Edad Moderna, junto con 1492. El debate sigue abierto sobre si esta periodización es convencional o responde a un cambio real.\",\n      \"fecha\": \"1453\",\n      \"fuente\": \"https://www.scribd.com/presentation/660410206/Causas-y-consecuencias-de-la-caida-de-Constantinopla\",\n      \"estado\": \"discutido\"\n    }\n  ],\n  \"relaciones\": [\n    {\"de\": \"bizancio_debil\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"Imperio exhausto facilitó la conquista\"},\n    {\"de\": \"union_iglesias\", \"a\": \"falta_ayuda\", \"tipo\": \"explica\", \"porque\": \"Cisma impidió socorro occidental efectivo\"},\n    {\"de\": \"cañones\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"Murallas derribadas abrieron el paso\"},\n    {\"de\": \"falta_ayuda\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"Defensores superados en número sin refuerzos\"},\n    {\"de\": \"mehmed\", \"a\": \"asedio\", \"tipo\": \"precede\", \"porque\": \"Mehmed planificó y dirigió el asedio\"},\n    {\"de\": \"asedio\", \"a\": \"centro\", \"tipo\": \"precede\", \"porque\": \"El asedio culminó en la toma final\"},\n    {\"de\": \"centro\", \"a\": \"rutas_comerciales\", \"tipo\": \"consecuencia\", \"porque\": \"Control otomano encareció comercio oriental\"},\n    {\"de\": \"centro\", \"a\": \"sabios_griegos\", \"tipo\": \"consecuencia\", \"porque\": \"Éxodo intelectual griego hacia Italia\"},\n    {\"de\": \"centro\", \"a\": \"despues_otomano\", \"tipo\": \"consecuencia\", \"porque\": \"Ciudad se convierte en capital imperial otomana\"},\n    {\"de\": \"rutas_comerciales\", \"a\": \"despues_edad_moderna\", \"tipo\": \"sostiene\", \"porque\": \"Búsqueda de rutas abre Era de Descubrimientos\"},\n    {\"de\": \"sabios_griegos\", \"a\": \"despues_edad_moderna\", \"tipo\": \"sostiene\", \"porque\": \"Humanismo griego acelera el Renacimiento\"},\n    {\"de\": \"voz_runciman\", \"a\": \"centro\", \"tipo\": \"amplia\", \"porque\": \"Subraya la dimensión cultural de la pérdida\"},\n    {\"de\": \"voz_debate\", \"a\": \"cañones\", \"tipo\": \"responde\", \"porque\": \"Cuestiona si la tecnología fue el factor único\"},\n    {\"de\": \"voz_debate\", \"a\": \"falta_ayuda\", \"tipo\": \"responde\", \"porque\": \"Pondera causas estructurales frente a contingentes\"}\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\"q\": \"¿Por qué Occidente no envió ayuda real?\", \"porque\": \"La falta de socorro no fue solo religiosa: intereses comerciales de Venecia y Génova con el Imperio Otomano complicaban tomar partido.\"},\n      {\"q\": \"¿Qué ocurrió con la población que no huyó?\", \"porque\": \"Miles de habitantes fueron esclavizados o asesinados en el saqueo; esta dimensión humana queda eclipsada por el relato geopolítico.\"}\n    ],\n    \"contradice\": [\n      {\"entre\": [\"cañones\", \"voz_debate\"], \"porque\": \"El relato popular convierte los cañones en causa única; los historiadores insisten en que fueron parte de un sistema: sin coordinación logística y sin aislamiento naval, no habrían bastado.\"},\n      {\"entre\": [\"despues_edad_moderna\", \"bizancio_debil\"], \"porque\": \"Se presenta 1453 como corte brusco, pero Bizancio llevaba siglos en declive: la Edad Media no terminó en un día.\"}\n    ],\n    \"nosabe\": [\n      {\"q\": \"¿Cómo murió exactamente Constantino XI?\", \"porque\": \"Ninguna fuente contemporánea confirmó la identificación de su cuerpo; los relatos dramáticos de su muerte son en parte leyenda.\"},\n      {\"q\": \"¿Cuántos defensores había realmente?\", \"porque\": \"Las fuentes bizantinas, latinas y otomanas dan cifras muy distintas; la historiografía moderna no ha cerrado el debate.\"}\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"tiempo\",\n    \"porque\": \"Una sucesión de causas acumuladas durante siglos culmina en un día concreto y abre una cadena de consecuencias: la línea del tiempo lo hace visible.\",\n    \"otras\": [\"causa\", \"museo\"],\n    \"salas\": []\n  },\n  \"sigue\": [\n    {\"q\": \"¿Cómo afectó la caída de Constantinopla a los reinos de Castilla y Aragón en 1453?\", \"tipo\": \"donde\"},\n    {\"q\": \"¿Qué paralelos hay entre la caída de Constantinopla y el fin de la Reconquista en 1492?\", \"tipo\": \"cruza\"},\n    {\"q\": \"¿Se sabe algo más sobre la Kerkoporta y si cambió el resultado del asedio?\", \"tipo\": \"nosabe\"},\n    {\"q\": \"Si hubieras sido Constantino XI, ¿habrías aceptado la unión con Roma para obtener ayuda occidental?\", \"tipo\": \"decide\"}\n  ]\n}\n</json>"
+  },
+  {
+   "id": "geopolitica",
+   "entrada": "¿Por qué importa Taiwán?",
+   "modelo": "claude-sonnet-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 48.5,
+   "usage": {
+    "input_tokens": 26846,
+    "output_tokens": 4595,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-sonnet-5-5",
+    "modelo_real": "claude-sonnet-4-6",
+    "entrada": 26846,
+    "salida": 4595,
+    "busquedas": 3,
+    "usd": 0.149,
+    "segundos": 46.7
+   },
+   "error": "",
+   "medida": {
+    "tipo": "geopolitica",
+    "tipo_libre": "",
+    "tipo_ok": true,
+    "escenario": "actores",
+    "pedido": "actores",
+    "escenario_ok": true,
+    "papeles": "actor, historia, interes, voces, escenario, nosabe",
+    "ideas": 11,
+    "con_fuente": "100 %",
+    "relaciones": 13,
+    "reflexiona": "2/2/2",
+    "sigue": 4,
+    "sigue_personales": 2,
+    "descartadas": 0,
+    "motivos": "",
+    "avisos": 0,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 1,
+     "ilegibles": 3,
+     "halladas": 0,
+     "no_halladas": 1
+    },
+    "datos_escenario": {
+     "lugares": 5,
+     "fechas": 11,
+     "posiciones": 0,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "geopolitica",
+    "tipo_libre": "",
+    "titulo": "Por qué importa Taiwán",
+    "subtitulo": "Una isla de 36.000 km² que concentra chips, rutas y la mayor tensión entre potencias",
+    "centro": {
+     "n": "Taiwán: soberanía disputada con peso global desproporcionado",
+     "sabe": "Taiwán se gobierna como democracia de facto desde 1949, pero China la reclama como parte de su territorio. Su industria de semiconductores y su posición en el estrecho la convierten en el nudo más tenso de la geopolítica actual.",
+     "nosabe": "Si EE. UU. intervendría militarmente de forma directa en caso de invasión china, dada su política de «ambigüedad estratégica».",
+     "estado": "comprobado",
+     "quien": "Council on Foreign Relations",
+     "fuente": "https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump",
+     "fecha": "2026-03-13"
+    },
+    "papeles": [
+     {
+      "id": "actor",
+      "nombre": "Los actores y sus intereses",
+      "que": ""
+     },
+     {
+      "id": "historia",
+      "nombre": "La historia que lo explica",
+      "que": ""
+     },
+     {
+      "id": "interes",
+      "nombre": "El peso económico real",
+      "que": ""
+     },
+     {
+      "id": "voces",
+      "nombre": "Qué dice cada parte",
+      "que": ""
+     },
+     {
+      "id": "escenario",
+      "nombre": "Escenarios posibles",
+      "que": ""
+     },
+     {
+      "id": "nosabe",
+      "nombre": "Lo que no se sabe",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "china",
+      "papel": "actor",
+      "n": "China: reunificación como línea roja",
+      "d": "Pekín sostiene la política de «una sola China» y no descarta el uso de la fuerza. En 2026 subió su presupuesto militar un 7%, hasta 278.000 millones de dólares, y realizó ejercicios de bloqueo total.",
+      "quien": "Ministerio de Relaciones Exteriores de China",
+      "fecha": "2026",
+      "fuente": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Pekín",
+       "lat": 39.9042,
+       "lon": 116.4074
+      }
+     },
+     {
+      "id": "eeuu",
+      "papel": "actor",
+      "n": "EE. UU.: seguridad regional con ambigüedad deliberada",
+      "d": "Washington vende armas a Taiwán y mantiene presencia naval en la zona, pero no garantiza intervención directa. La ambigüedad estratégica es política oficial y sirve para disuadir tanto a China como a Taiwán.",
+      "quien": "Council on Foreign Relations",
+      "fecha": "2026-03-13",
+      "fuente": "https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Washington D.C.",
+       "lat": 38.8951,
+       "lon": -77.0364
+      }
+     },
+     {
+      "id": "taiwan_gov",
+      "papel": "actor",
+      "n": "Taiwán: identidad democrática que se consolida",
+      "d": "El presidente Lai Ching-te, del Partido Progresista Democrático, es el mandatario más abiertamente proindependencia en la historia de la isla. La identidad taiwanesa crece cuanto más presiona Pekín.",
+      "quien": "El Espectador / César Niño",
+      "fecha": "2026",
+      "fuente": "https://www.elespectador.com/opinion/columnistas/cesar-nino/el-mundo-taiwan-y-el-2026",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Taipéi",
+       "lat": 25.033,
+       "lon": 121.5654
+      }
+     },
+     {
+      "id": "historia_1949",
+      "papel": "historia",
+      "n": "1949: la República de China se refugia en la isla",
+      "d": "Tras la derrota del Kuomintang frente a los comunistas de Mao, el gobierno de Chiang Kai-shek se retiró a Taiwán con dos millones de personas. Desde entonces, dos gobiernos reclaman ser «China».",
+      "quien": "Council on Foreign Relations",
+      "fecha": "1949",
+      "fuente": "https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump",
+      "estado": "comprobado"
+     },
+     {
+      "id": "tsmc_chips",
+      "papel": "interes",
+      "n": "TSMC: el 60 % del mercado mundial de fundición de chips",
+      "d": "TSMC, fundada en Hsinchu en 1987, fabrica los chips más avanzados del planeta para Apple, NVIDIA, AMD y Google. En el primer trimestre de 2026, el 61 % de sus ingresos procedió de computación de alto rendimiento e IA.",
+      "quien": "BSCapital Markets / TrendForce",
+      "fecha": "2026",
+      "fuente": "https://www.bscapitalmarkets.com/from-industrial-policy-to-global-dominance-taiwanrsquos-semiconductor-industry-and-the-central-role-of-tsmc.html",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Hsinchu, Taiwán",
+       "lat": 24.8138,
+       "lon": 120.9675
+      }
+     },
+     {
+      "id": "estrecho",
+      "papel": "interes",
+      "n": "El estrecho de Taiwán: corredor marítimo global",
+      "d": "El estrecho conecta el Pacífico con el mar de China Meridional y el índico. Una crisis allí interrumpiría cadenas de suministro, transporte marítimo, energía y comercio internacional a escala planetaria.",
+      "quien": "Noticias SIN / análisis geopolítico",
+      "fecha": "2026-09",
+      "fuente": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
+      "estado": "comprobado",
+      "lugar": {
+       "n": "Estrecho de Taiwán",
+       "lat": 24.5,
+       "lon": 119.5
+      }
+     },
+     {
+      "id": "voz_pekin",
+      "papel": "voces",
+      "n": "Pekín: el KMT como canal alternativo a Taipéi",
+      "d": "En abril de 2026, líderes del Kuomintang visitaron a Xi Jinping en Pekín, el primer contacto de alto nivel en diez años. China amplía su interlocución más allá del gobierno de Lai, creando una presión política asimétrica.",
+      "quien": "Naciones en Ruinas / análisis",
+      "fecha": "2026-04-10",
+      "fuente": "https://www.nacionesenruinas.com/post/taiw%C3%A1n-en-la-nueva-geopol%C3%ADtica-global-coerci%C3%B3n-estrat%C3%A9gica-fragmentaci%C3%B3n-pol%C3%ADtica-interna-y-reconf",
+      "estado": "opinión"
+     },
+     {
+      "id": "voz_washington",
+      "papel": "voces",
+      "n": "Washington: 250.000 millones en chips como palanca diplomática",
+      "d": "En enero de 2026 se firmó un acuerdo por el que Taiwán invertirá 250.000 millones de dólares en fabricación de semiconductores en EE. UU., reduciendo aranceles del 20 % al 15 %. Es el mayor acuerdo de inversión extranjera en manufactura americana de la historia.",
+      "quien": "Programming-Helper / análisis del acuerdo",
+      "fecha": "2026-01",
+      "fuente": "https://www.programming-helper.com/tech/taiwan-us-250-billion-chipmaking-deal-2026-tsmc-arizona-semiconductor-manufacturing",
+      "estado": "comprobado"
+     },
+     {
+      "id": "escenario_bloqueo",
+      "papel": "escenario",
+      "n": "Bloqueo naval: la isla no sobreviviría más que meses",
+      "d": "Según analistas citados en Diario Red, si China impone un bloqueo aéreo y naval y EE. UU. no interviene, Taiwán no podría sostenerse más de unos meses. Este escenario es el más temido por los planificadores occidentales.",
+      "quien": "Diario Red / análisis geopolítico",
+      "fecha": "2026-01-01",
+      "fuente": "https://www.diario-red.com/articulo/internacional/tres-claves-geopolitica-2026/20260101100000061045.html",
+      "estado": "especulativo"
+     },
+     {
+      "id": "escenario_drones",
+      "papel": "escenario",
+      "n": "Disuasión asimétrica: drones navales como contrapeso",
+      "d": "El ISW señala que Taiwán planea adquirir 1.320 vehículos de superficie no tripulados (USV) para contrarrestar la superioridad numérica del Ejército Popular de Liberación en un posible cruce del estrecho.",
+      "quien": "Institute for the Study of War (ISW)",
+      "fecha": "2026-07-24",
+      "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-july-24-2026",
+      "estado": "especulativo"
+     },
+     {
+      "id": "nosabe_ambig",
+      "papel": "nosabe",
+      "n": "¿Hasta dónde llega el compromiso real de EE. UU.?",
+      "d": "La ambigüedad estratégica hace imposible saber si Washington intervendría militarmente. En marzo de 2026, el Congreso taiwanés bloqueó tres paquetes de armamento con EE. UU., la primera vez en la historia, complicando aún más el cálculo.",
+      "quien": "El Capitán / análisis",
+      "fecha": "2026-03",
+      "fuente": "https://elcapitan.com.ar/tension-geopolitica-taiwan-se-consolida-como-el-eje-del-conflicto-estrategico-entre-china-y-estados-unidos",
+      "estado": "sin confirmar"
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "historia_1949",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "el origen del conflicto de soberanía"
+     },
+     {
+      "de": "china",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "reclama Taiwán como territorio propio"
+     },
+     {
+      "de": "eeuu",
+      "a": "centro",
+      "tipo": "explica",
+      "porque": "garantía de seguridad implícita pero ambigua"
+     },
+     {
+      "de": "tsmc_chips",
+      "a": "centro",
+      "tipo": "sostiene",
+      "porque": "convierte la isla en interés global"
+     },
+     {
+      "de": "estrecho",
+      "a": "tsmc_chips",
+      "tipo": "amplia",
+      "porque": "doble dependencia: chips y rutas"
+     },
+     {
+      "de": "china",
+      "a": "voz_pekin",
+      "tipo": "ejemplo",
+      "porque": "estrategia de división política interna"
+     },
+     {
+      "de": "eeuu",
+      "a": "voz_washington",
+      "tipo": "ejemplo",
+      "porque": "chips como palanca diplomática"
+     },
+     {
+      "de": "voz_pekin",
+      "a": "taiwan_gov",
+      "tipo": "responde",
+      "porque": "Lai rechaza la reunificación; Pekín busca alternativas"
+     },
+     {
+      "de": "tsmc_chips",
+      "a": "escenario_bloqueo",
+      "tipo": "consecuencia",
+      "porque": "un bloqueo paralizaría la producción global de chips"
+     },
+     {
+      "de": "escenario_bloqueo",
+      "a": "escenario_drones",
+      "tipo": "responde",
+      "porque": "Taiwán busca disuasión asimétrica ante superioridad china"
+     },
+     {
+      "de": "nosabe_ambig",
+      "a": "eeuu",
+      "tipo": "depende",
+      "porque": "el peso disuasorio de EE. UU. depende de su credibilidad"
+     },
+     {
+      "de": "historia_1949",
+      "a": "china",
+      "tipo": "precede",
+      "porque": "la guerra civil funda la reclamación de Pekín"
+     },
+     {
+      "de": "voz_washington",
+      "a": "eeuu",
+      "tipo": "sostiene",
+      "porque": "inversión en chips ancla el interés estratégico de EE. UU."
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Por qué la opinión pública global trata Taiwán como un problema «lejano»?",
+       "porque": "Su peso económico es invisible hasta que falla: nadie piensa en Taiwán cuando enciende el móvil, pero todos dependen de sus chips."
+      },
+      {
+       "q": "La política interior taiwanesa importa tanto como la exterior",
+       "porque": "El parlamento bloqueó en 2026 compras de armas a EE. UU.: la fragmentación interna es tan peligrosa como la presión externa."
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "escenario_bloqueo",
+        "voz_washington"
+       ],
+       "porque": "Si Taiwán es tan vulnerable a un bloqueo, el acuerdo de 250.000 millones trasladando chips a EE. UU. podría debilitar la disuasión: sin chips propios, Taiwán pierde poder de negociación."
+      },
+      {
+       "entre": [
+        "china",
+        "voz_pekin"
+       ],
+       "porque": "Pekín sube el presupuesto militar y hace ejercicios de bloqueo, pero simultáneamente dialoga con el KMT: coerción y seducción se contradicen como estrategia coherente."
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Tiene Xi Jinping una fecha real para actuar, o es el «2027» una señal de presión política?",
+       "porque": "Ningún analista tiene acceso a las deliberaciones internas del Partido Comunista Chino."
+      },
+      {
+       "q": "¿Puede China fabricar chips avanzados por sí sola antes de que la tensión escale?",
+       "porque": "SMIC sigue atascado en 7nm en 2026; si avanza, el valor estratégico de Taiwán y la urgencia china cambiarían radicalmente."
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "actores",
+     "nombre": "Mapa de actores",
+     "pinta": "red",
+     "porque": "El peso de Taiwán solo se entiende viendo qué quiere cada actor y cómo se relacionan entre sí",
+     "otras": [
+      "mapa",
+      "tiempo",
+      "constelacion"
+     ],
+     "salas": [],
+     "pedido": "actores",
+     "viable": {
+      "mapa": true,
+      "tiempo": true,
+      "museo": false,
+      "constelacion": true,
+      "campo": false,
+      "actores": true,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Cómo afectaría una crisis en el estrecho a la economía española?",
+      "tipo": "donde"
+     },
+     {
+      "q": "¿Qué tiene en común la tensión en Taiwán con la lógica de la Guerra Fría entre bloques?",
+      "tipo": "cruza"
+     },
+     {
+      "q": "¿Por qué EE. UU. no aclara si defendería Taiwán, siendo tan importante?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "Si fueras Lai Ching-te, ¿declararías la independencia formal sabiendo los riesgos?",
+      "tipo": "decide"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 1,
+      "ilegibles": 3,
+      "halladas": 0,
+      "no_halladas": 1
+     }
+    },
+    "entrada": "¿Por qué importa Taiwán?",
+    "coste": {
+     "modelo": "claude-sonnet-5-5",
+     "modelo_real": "claude-sonnet-4-6",
+     "entrada": 26846,
+     "salida": 4595,
+     "busquedas": 3,
+     "usd": 0.149,
+     "segundos": 46.7
+    }
+   },
+   "texto": "I'll search for current information about Taiwan's geopolitical importance before building the schema.\n<json>\n{\n  \"tipo\": \"geopolitica\",\n  \"titulo\": \"Por qué importa Taiwán\",\n  \"subtitulo\": \"Una isla de 36.000 km² que concentra chips, rutas y la mayor tensión entre potencias\",\n  \"centro\": {\n    \"n\": \"Taiwán: soberanía disputada con peso global desproporcionado\",\n    \"sabe\": \"Taiwán se gobierna como democracia de facto desde 1949, pero China la reclama como parte de su territorio. Su industria de semiconductores y su posición en el estrecho la convierten en el nudo más tenso de la geopolítica actual.\",\n    \"nosabe\": \"Si EE. UU. intervendría militarmente de forma directa en caso de invasión china, dada su política de «ambigüedad estratégica».\",\n    \"estado\": \"comprobado\",\n    \"quien\": \"Council on Foreign Relations\",\n    \"fuente\": \"https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump\",\n    \"fecha\": \"2026-03-13\"\n  },\n  \"papeles\": {\n    \"actor\": \"Los actores y sus intereses\",\n    \"historia\": \"La historia que lo explica\",\n    \"interes\": \"El peso económico real\",\n    \"voces\": \"Qué dice cada parte\",\n    \"escenario\": \"Escenarios posibles\",\n    \"nosabe\": \"Lo que no se sabe\"\n  },\n  \"ideas\": [\n    {\n      \"id\": \"china\",\n      \"papel\": \"actor\",\n      \"n\": \"China: reunificación como línea roja\",\n      \"d\": \"Pekín sostiene la política de «una sola China» y no descarta el uso de la fuerza. En 2026 subió su presupuesto militar un 7%, hasta 278.000 millones de dólares, y realizó ejercicios de bloqueo total.\",\n      \"quien\": \"Ministerio de Relaciones Exteriores de China\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Pekín\", \"lat\": 39.9042, \"lon\": 116.4074}\n    },\n    {\n      \"id\": \"eeuu\",\n      \"papel\": \"actor\",\n      \"n\": \"EE. UU.: seguridad regional con ambigüedad deliberada\",\n      \"d\": \"Washington vende armas a Taiwán y mantiene presencia naval en la zona, pero no garantiza intervención directa. La ambigüedad estratégica es política oficial y sirve para disuadir tanto a China como a Taiwán.\",\n      \"quien\": \"Council on Foreign Relations\",\n      \"fecha\": \"2026-03-13\",\n      \"fuente\": \"https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Washington D.C.\", \"lat\": 38.8951, \"lon\": -77.0364}\n    },\n    {\n      \"id\": \"taiwan_gov\",\n      \"papel\": \"actor\",\n      \"n\": \"Taiwán: identidad democrática que se consolida\",\n      \"d\": \"El presidente Lai Ching-te, del Partido Progresista Democrático, es el mandatario más abiertamente proindependencia en la historia de la isla. La identidad taiwanesa crece cuanto más presiona Pekín.\",\n      \"quien\": \"El Espectador / César Niño\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://www.elespectador.com/opinion/columnistas/cesar-nino/el-mundo-taiwan-y-el-2026\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Taipéi\", \"lat\": 25.0330, \"lon\": 121.5654}\n    },\n    {\n      \"id\": \"historia_1949\",\n      \"papel\": \"historia\",\n      \"n\": \"1949: la República de China se refugia en la isla\",\n      \"d\": \"Tras la derrota del Kuomintang frente a los comunistas de Mao, el gobierno de Chiang Kai-shek se retiró a Taiwán con dos millones de personas. Desde entonces, dos gobiernos reclaman ser «China».\",\n      \"quien\": \"Council on Foreign Relations\",\n      \"fecha\": \"1949\",\n      \"fuente\": \"https://www.cfr.org/backgrounders/china-taiwan-relations-tension-us-policy-trump\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"tsmc_chips\",\n      \"papel\": \"interes\",\n      \"n\": \"TSMC: el 60 % del mercado mundial de fundición de chips\",\n      \"d\": \"TSMC, fundada en Hsinchu en 1987, fabrica los chips más avanzados del planeta para Apple, NVIDIA, AMD y Google. En el primer trimestre de 2026, el 61 % de sus ingresos procedió de computación de alto rendimiento e IA.\",\n      \"quien\": \"BSCapital Markets / TrendForce\",\n      \"fecha\": \"2026\",\n      \"fuente\": \"https://www.bscapitalmarkets.com/from-industrial-policy-to-global-dominance-taiwanrsquos-semiconductor-industry-and-the-central-role-of-tsmc.html\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Hsinchu, Taiwán\", \"lat\": 24.8138, \"lon\": 120.9675}\n    },\n    {\n      \"id\": \"estrecho\",\n      \"papel\": \"interes\",\n      \"n\": \"El estrecho de Taiwán: corredor marítimo global\",\n      \"d\": \"El estrecho conecta el Pacífico con el mar de China Meridional y el índico. Una crisis allí interrumpiría cadenas de suministro, transporte marítimo, energía y comercio internacional a escala planetaria.\",\n      \"quien\": \"Noticias SIN / análisis geopolítico\",\n      \"fecha\": \"2026-09\",\n      \"fuente\": \"https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235\",\n      \"estado\": \"comprobado\",\n      \"lugar\": {\"n\": \"Estrecho de Taiwán\", \"lat\": 24.5, \"lon\": 119.5}\n    },\n    {\n      \"id\": \"voz_pekin\",\n      \"papel\": \"voces\",\n      \"n\": \"Pekín: el KMT como canal alternativo a Taipéi\",\n      \"d\": \"En abril de 2026, líderes del Kuomintang visitaron a Xi Jinping en Pekín, el primer contacto de alto nivel en diez años. China amplía su interlocución más allá del gobierno de Lai, creando una presión política asimétrica.\",\n      \"quien\": \"Naciones en Ruinas / análisis\",\n      \"fecha\": \"2026-04-10\",\n      \"fuente\": \"https://www.nacionesenruinas.com/post/taiw%C3%A1n-en-la-nueva-geopol%C3%ADtica-global-coerci%C3%B3n-estrat%C3%A9gica-fragmentaci%C3%B3n-pol%C3%ADtica-interna-y-reconf\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"voz_washington\",\n      \"papel\": \"voces\",\n      \"n\": \"Washington: 250.000 millones en chips como palanca diplomática\",\n      \"d\": \"En enero de 2026 se firmó un acuerdo por el que Taiwán invertirá 250.000 millones de dólares en fabricación de semiconductores en EE. UU., reduciendo aranceles del 20 % al 15 %. Es el mayor acuerdo de inversión extranjera en manufactura americana de la historia.\",\n      \"quien\": \"Programming-Helper / análisis del acuerdo\",\n      \"fecha\": \"2026-01\",\n      \"fuente\": \"https://www.programming-helper.com/tech/taiwan-us-250-billion-chipmaking-deal-2026-tsmc-arizona-semiconductor-manufacturing\",\n      \"estado\": \"comprobado\"\n    },\n    {\n      \"id\": \"escenario_bloqueo\",\n      \"papel\": \"escenario\",\n      \"n\": \"Bloqueo naval: la isla no sobreviviría más que meses\",\n      \"d\": \"Según analistas citados en Diario Red, si China impone un bloqueo aéreo y naval y EE. UU. no interviene, Taiwán no podría sostenerse más de unos meses. Este escenario es el más temido por los planificadores occidentales.\",\n      \"quien\": \"Diario Red / análisis geopolítico\",\n      \"fecha\": \"2026-01-01\",\n      \"fuente\": \"https://www.diario-red.com/articulo/internacional/tres-claves-geopolitica-2026/20260101100000061045.html\",\n      \"estado\": \"especulativo\"\n    },\n    {\n      \"id\": \"escenario_drones\",\n      \"papel\": \"escenario\",\n      \"n\": \"Disuasión asimétrica: drones navales como contrapeso\",\n      \"d\": \"El ISW señala que Taiwán planea adquirir 1.320 vehículos de superficie no tripulados (USV) para contrarrestar la superioridad numérica del Ejército Popular de Liberación en un posible cruce del estrecho.\",\n      \"quien\": \"Institute for the Study of War (ISW)\",\n      \"fecha\": \"2026-07-24\",\n      \"fuente\": \"https://understandingwar.org/research/china-taiwan/china-taiwan-update-july-24-2026\",\n      \"estado\": \"especulativo\"\n    },\n    {\n      \"id\": \"nosabe_ambig\",\n      \"papel\": \"nosabe\",\n      \"n\": \"¿Hasta dónde llega el compromiso real de EE. UU.?\",\n      \"d\": \"La ambigüedad estratégica hace imposible saber si Washington intervendría militarmente. En marzo de 2026, el Congreso taiwanés bloqueó tres paquetes de armamento con EE. UU., la primera vez en la historia, complicando aún más el cálculo.\",\n      \"quien\": \"El Capitán / análisis\",\n      \"fecha\": \"2026-03\",\n      \"fuente\": \"https://elcapitan.com.ar/tension-geopolitica-taiwan-se-consolida-como-el-eje-del-conflicto-estrategico-entre-china-y-estados-unidos\",\n      \"estado\": \"sin confirmar\"\n    }\n  ],\n  \"relaciones\": [\n    {\"de\": \"historia_1949\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"el origen del conflicto de soberanía\"},\n    {\"de\": \"china\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"reclama Taiwán como territorio propio\"},\n    {\"de\": \"eeuu\", \"a\": \"centro\", \"tipo\": \"explica\", \"porque\": \"garantía de seguridad implícita pero ambigua\"},\n    {\"de\": \"tsmc_chips\", \"a\": \"centro\", \"tipo\": \"sostiene\", \"porque\": \"convierte la isla en interés global\"},\n    {\"de\": \"estrecho\", \"a\": \"tsmc_chips\", \"tipo\": \"amplia\", \"porque\": \"doble dependencia: chips y rutas\"},\n    {\"de\": \"china\", \"a\": \"voz_pekin\", \"tipo\": \"ejemplo\", \"porque\": \"estrategia de división política interna\"},\n    {\"de\": \"eeuu\", \"a\": \"voz_washington\", \"tipo\": \"ejemplo\", \"porque\": \"chips como palanca diplomática\"},\n    {\"de\": \"voz_pekin\", \"a\": \"taiwan_gov\", \"tipo\": \"responde\", \"porque\": \"Lai rechaza la reunificación; Pekín busca alternativas\"},\n    {\"de\": \"tsmc_chips\", \"a\": \"escenario_bloqueo\", \"tipo\": \"consecuencia\", \"porque\": \"un bloqueo paralizaría la producción global de chips\"},\n    {\"de\": \"escenario_bloqueo\", \"a\": \"escenario_drones\", \"tipo\": \"responde\", \"porque\": \"Taiwán busca disuasión asimétrica ante superioridad china\"},\n    {\"de\": \"nosabe_ambig\", \"a\": \"eeuu\", \"tipo\": \"depende\", \"porque\": \"el peso disuasorio de EE. UU. depende de su credibilidad\"},\n    {\"de\": \"historia_1949\", \"a\": \"china\", \"tipo\": \"precede\", \"porque\": \"la guerra civil funda la reclamación de Pekín\"},\n    {\"de\": \"voz_washington\", \"a\": \"eeuu\", \"tipo\": \"sostiene\", \"porque\": \"inversión en chips ancla el interés estratégico de EE. UU.\"}\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\"q\": \"¿Por qué la opinión pública global trata Taiwán como un problema «lejano»?\", \"porque\": \"Su peso económico es invisible hasta que falla: nadie piensa en Taiwán cuando enciende el móvil, pero todos dependen de sus chips.\"},\n      {\"q\": \"La política interior taiwanesa importa tanto como la exterior\", \"porque\": \"El parlamento bloqueó en 2026 compras de armas a EE. UU.: la fragmentación interna es tan peligrosa como la presión externa.\"}\n    ],\n    \"contradice\": [\n      {\"entre\": [\"escenario_bloqueo\", \"voz_washington\"], \"porque\": \"Si Taiwán es tan vulnerable a un bloqueo, el acuerdo de 250.000 millones trasladando chips a EE. UU. podría debilitar la disuasión: sin chips propios, Taiwán pierde poder de negociación.\"},\n      {\"entre\": [\"china\", \"voz_pekin\"], \"porque\": \"Pekín sube el presupuesto militar y hace ejercicios de bloqueo, pero simultáneamente dialoga con el KMT: coerción y seducción se contradicen como estrategia coherente.\"}\n    ],\n    \"nosabe\": [\n      {\"q\": \"¿Tiene Xi Jinping una fecha real para actuar, o es el «2027» una señal de presión política?\", \"porque\": \"Ningún analista tiene acceso a las deliberaciones internas del Partido Comunista Chino.\"},\n      {\"q\": \"¿Puede China fabricar chips avanzados por sí sola antes de que la tensión escale?\", \"porque\": \"SMIC sigue atascado en 7nm en 2026; si avanza, el valor estratégico de Taiwán y la urgencia china cambiarían radicalmente.\"}\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"actores\",\n    \"porque\": \"El peso de Taiwán solo se entiende viendo qué quiere cada actor y cómo se relacionan entre sí\",\n    \"otras\": [\"causa\", \"tiempo\"]\n  },\n  \"sigue\": [\n    {\"q\": \"¿Cómo afectaría una crisis en el estrecho a la economía española?\", \"tipo\": \"donde\"},\n    {\"q\": \"¿Qué tiene en común la tensión en Taiwán con la lógica de la Guerra Fría entre bloques?\", \"tipo\": \"cruza\"},\n    {\"q\": \"¿Por qué EE. UU. no aclara si defendería Taiwán, siendo tan importante?\", \"tipo\": \"nosabe\"},\n    {\"q\": \"Si fueras Lai Ching-te, ¿declararías la independencia formal sabiendo los riesgos?\", \"tipo\": \"decide\"}\n  ]\n}\n</json>"
+  }
+ ]
+}

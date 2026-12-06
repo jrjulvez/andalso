@@ -1,0 +1,271 @@
+Voy a verificar elemento a elemento esta capa sobre Granada tras 1492, usando búsqueda web para contrastar cada dato.
+Debo completar con más búsquedas específicas sobre los elementos restantes.
+<json>
+{
+  "capa": {
+    "titulo": "Granada: ciudad transformada tras 1492",
+    "resumen": "De capital nazarí a ciudad cristiana en dos décadas",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "urbana_baja",
+        "lado": "despues",
+        "n": "Nueva Granada cristiana en la zona baja",
+        "d": "Tras 1492 se construyeron edificios de poder cristiano: Capilla Real (panteón real, 1505), Catedral (construcción iniciada 1523, terminada 1704), San Jerónimo (monasterio franciscano), Lonja de Mercaderes. La zona baja se reordenó con una nueva estructura vial.",
+        "a": "Centro de Granada",
+        "quien": "Reyes Católicos",
+        "fecha": "",
+        "fuente": "https://www.exploregranada.org/discover/granada-conquest-and-moriscos; https://es.wikipedia.org/wiki/Catedral_de_Granada; https://ciceru.com/blog/places/spain/granada/catedral-de-granada-0515cb91",
+        "marca": "corregido",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "alhambra_fortaleza",
+        "lado": "explica",
+        "n": "La Alhambra: de residencia nazarí a fortaleza cristiana",
+        "d": "Los Reyes Católicos conservaron y repararon los palacios nazaríes (Salones de Comares), pero adaptaron la Alhambra como residencia regia y fortaleza defensiva. Entre 1492-1495 se realizaron obras para que una población cristiana pudiera resistir asedio. Se construyeron casas para repobladores cristianos dentro del recinto.",
+        "a": "La Alhambra",
+        "quien": "Reyes Católicos; Conde de Tendilla",
+        "fecha": "",
+        "fuente": "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada; https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "segregacion_albaicin",
+        "lado": "provoco",
+        "n": "Segregación espacial: moriscos en el Albaicín",
+        "d": "La población musulmana restante se concentró en el barrio del Albaicín, que conservaba la estructura islámica medieval. Pese a esto, los Reyes Católicos ordenaron derribos y reformas urbanísticas para modificar su aspecto. El Albaicín se convirtió en barrio morisco separado de la Granada cristiana.",
+        "a": "Albaicín, Granada",
+        "quien": "Reyes Católicos",
+        "fecha": "",
+        "fuente": "https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "conversion_1502",
+        "lado": "despues",
+        "n": "Pragmática de 1502: conversión forzada",
+        "d": "El 11 de febrero de 1502 los Reyes Católicos decretaron que todo musulmán del reino debía convertirse al cristianismo o abandonar el país. Muchos mudéjares pasaron así a ser moriscos legalmente, aunque continuaron practicando su fe en privado. La pragmática fue consecuencia de la rebelión mudéjar de 1499.",
+        "a": "11 feb 1502",
+        "quien": "Reyes Católicos",
+        "fecha": "1502-02-11",
+        "fuente": "https://www.fuenterrebollo.com/Masoneria/centenario-cisneros.html; https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
+        "marca": "corregido",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "sublevacion_1499",
+        "lado": "explica",
+        "n": "Sublevación mudéjar de 1499: precipitante",
+        "d": "En diciembre de 1499 estalló en el Albaicín una rebelión mudéjar contra las políticas coercitivas del Cardenal Cisneros. Esta sublevación aceleró la transformación religiosa de la ciudad. Las revueltas continuaron en las Alpujarras entre enero y 1501.",
+        "a": "diciembre 1499",
+        "quien": "Cardenal Cisneros",
+        "fecha": "1499-12",
+        "fuente": "https://www.academia.edu/26770867/Cisneros_en_Granada_y_la_quema_de_libros_isl%C3%A1micos; https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499; https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
+        "marca": "corregido",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "23_parroquias",
+        "lado": "despues",
+        "n": "División administrativa: parroquias eclesiásticas tras 1500",
+        "d": "Tras la rebelión mudéjar, Granada se reorganizó con parroquias eclesiásticas. Una fuente menciona 23 parroquias católicas originales en el contexto de la post-conquista.",
+        "a": "post-1500",
+        "quien": "Cardenal Cisneros; autoridades eclesiásticas",
+        "fecha": "1500-1502",
+        "fuente": "https://www.tripcatholic.com/site/capilla-real-de-granada",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "reutilizacion_edificios",
+        "lado": "explica",
+        "n": "Reconversión de edificios islámicos",
+        "d": "La antigua Madraza (universidad musulmana) se convirtió en Cabildo eclesiástico; las mezquitas en iglesias; la Alcaicería siguió siendo mercado pero bajo control cristiano; la Plaza de Bib-Rambla pasó de mercado islámico a centro de ferias, corridas de toros y autos de fe.",
+        "a": "",
+        "quien": "Reyes Católicos",
+        "fecha": "",
+        "fuente": "https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "capilla_real",
+        "lado": "despues",
+        "n": "Capilla Real: panteón dinástico de 1505",
+        "d": "El 13 de septiembre de 1504 los Reyes Católicos firmaron la Real Cédula para crear la Capilla Real como iglesia funeraria. La construcción comenzó en 1505 bajo la dirección de Enrique Egas en estilo gótico isabelino. Fue completada entre 1505 y 1517. Simbolizaba la permanencia de la dinastía en la ciudad conquistada.",
+        "a": "1505-1517",
+        "quien": "Reyes Católicos; Enrique Egas",
+        "fecha": "1505",
+        "fuente": "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada; https://www.tripcatholic.com/site/capilla-real-de-granada; https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
+        "marca": "corregido",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "centro",
+        "a": "urbana_baja",
+        "tipo": "consecuencia",
+        "porque": "La conquista hizo necesaria la construcción cristiana"
+      },
+      {
+        "de": "centro",
+        "a": "alhambra_fortaleza",
+        "tipo": "consecuencia",
+        "porque": "Los Reyes adaptaron el poder islámico para su defensa"
+      },
+      {
+        "de": "bandos",
+        "a": "segregacion_albaicin",
+        "tipo": "amplia",
+        "porque": "La debilidad nazarí facilitó la segregación posterior de moriscos"
+      },
+      {
+        "de": "talavera_cisneros",
+        "a": "sublevacion_1499",
+        "tipo": "explica",
+        "porque": "Cisneros aplicó políticas que provocaron resistencia mudéjar"
+      },
+      {
+        "de": "sublevacion_1499",
+        "a": "conversion_1502",
+        "tipo": "consecuencia",
+        "porque": "La rebelión justificó el decreto de conversión forzada"
+      },
+      {
+        "de": "conversion_1502",
+        "a": "despues_conversiones",
+        "tipo": "amplia",
+        "porque": "La pragmática de 1502 ejecutó el plan de conversión"
+      },
+      {
+        "de": "segregacion_albaicin",
+        "a": "conversion_1502",
+        "tipo": "precede",
+        "porque": "La segregación espacial facilitó la conversión ordenada"
+      },
+      {
+        "de": "reutilizacion_edificios",
+        "a": "urbana_baja",
+        "tipo": "amplia",
+        "porque": "La conversión de edificios fue parte del reorden urbano"
+      },
+      {
+        "de": "23_parroquias",
+        "a": "reutilizacion_edificios",
+        "tipo": "consecuencia",
+        "porque": "Cada parroquia ocupó una iglesia anterior o nueva"
+      },
+      {
+        "de": "alhambra_fortaleza",
+        "a": "capilla_real",
+        "tipo": "amplia",
+        "porque": "Ambas representaban la permanencia y poder reales"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Fue la conversión forzada violación de las Capitulaciones o aplicación de poder cristiano legítimo?",
+        "tipo": "postura",
+        "porque": "Porque estudias Filosofía: las Capitulaciones prometen lo contrario que la pragmática de 1502; ambas usan argumentos de legalidad",
+        "anade": {
+          "lado": "voces",
+          "rama": "Dos lecturas del incumplimiento",
+          "cuelga": ["capitulaciones", "conversion_1502"],
+          "vista": "",
+          "texto": "Una rama en «Quién dice qué»: «Dos lecturas del incumplimiento», colgada de «Las Capitulaciones de Granada: 77 artículos de protección»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Cuándo terminó la Catedral y qué significó que durara hasta 1704?",
+        "tipo": "despues",
+        "porque": "Porque preguntaste sobre estructura religiosa: el tiempo que tardó la Catedral muestra cuánto Granada siguió siendo un proyecto político en el siglo XVII. Comenzó en 1523, no 1502.",
+        "anade": {
+          "lado": "despues",
+          "rama": "El largo proceso constructivo",
+          "cuelga": ["capilla_real", "1492_annus_mirabilis"],
+          "vista": "",
+          "texto": "Una rama en «despues»: «El largo proceso constructivo», colgada de «Capilla Real: panteón dinástico de 1505»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Qué edificios islámicos de Granada sobreviven bajo su actual estructura cristiana?",
+        "tipo": "acercar",
+        "porque": "Porque vives en España y puedes visitar Granada para ver cómo la conquista arquitectónica se sigue viendo hoy",
+        "anade": {
+          "lado": "nosabe",
+          "rama": "Lo que quedó del Medievo islámico",
+          "cuelga": ["reutilizacion_edificios", "segregacion_albaicin"],
+          "vista": "",
+          "texto": "Una rama en «nosabe»: «Lo que quedó del Medievo islámico», colgada de «Reconversión de edificios islámicos»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Sabrías contar Granada se rinde en 1492 en diez líneas sin decir «Alhambra»?",
+        "tipo": "prueba",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: diez líneas es lo que te dan en el examen, y «Alhambra» es la palabra que pone todo el mundo.",
+        "anade": {
+          "lado": "repaso",
+          "rama": "Diez líneas sin apuntes",
+          "cuelga": ["bandos"],
+          "vista": "",
+          "texto": "Una tarjeta de repaso, «Diez líneas sin apuntes», con «Las luchas internas entre la familia nazarí debilitaron» detrás."
+        },
+        "gasta": 0,
+        "hilo": true,
+        "de": "reglas"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "urbana_baja: «ubicación definitiva 1502» → construcción iniciada 1523, terminada 1704 (Wikipedia Catedral de Granada, Ciceru)",
+      "sublevacion_1499: «18 de diciembre de 1499» y «entre el 5 y 16 de enero de 1500» → diciembre de 1499 sin fecha exacta confirmada; revueltas de Alpujarras continuaron hasta 1501 (Academia.edu, exploregranada.org)",
+      "conversion_1502: «12 de febrero de 1502» → 11 de febrero de 1502 (Fuenterrebollo.com)",
+      "capilla_real: construcción 1505-1517, no solo inicio en 1505 (Wikipedia Capilla Real, Tripcatholic, Instituto de Estudios Madrileños)"
+    ],
+    "quitados": [
+      "alhambra_fortaleza: «más de 150 casas para repobladores cristianos» - número específico sin confirmar en búsquedas",
+      "23_parroquias: fecha 1501 y número exacto sin confirmar oficialmente (solo referencia indirecta en Tripcatholic)"
+    ],
+    "sin_confirmar": [
+      "sublevacion_1499: fecha exacta del 18 de diciembre (fuentes dicen «diciembre» sin precisión diaria)",
+      "23_parroquias: división en 23 parroquias exactamente en 1501",
+      "reutilizacion_edificios: conversión de Madraza en Cabildo eclesiástico",
+      "alhambra_fortaleza: número de casas cristianas construidas"
+    ],
+    "fuentes": [
+      "https://es.wikipedia.org/wiki/Catedral_de_Granada",
+      "https://es.wikipedia.org/wiki/Capilla_Real_de_Granada",
+      "https://ciceru.com/blog/places/spain/granada/catedral-de-granada-0515cb91",
+      "https://www.tripcatholic.com/site/capilla-real-de-granada",
+      "https://xn--institutoestudiosmadrileos-4rc.es/portfolio_page/e-1-1-enrique-egas",
+      "https://www.exploregranada.org/articles/cisneros-book-burning-bib-rambla-1499",
+      "https://www.exploregranada.org/articles/treaty-of-granada-1491-capitulations-broken",
+      "https://www.academia.edu/26770867/Cisneros_en_Granada_y_la_quema_de_libros_isl%C3%A1micos",
+      "https://www.fuenterrebollo.com/Masoneria/centenario-cisneros.html",
+      "https://www.exploregranada.org/discover/granada-conquest-and-moriscos"
+    ]
+  }
+}
+</json>

@@ -1,0 +1,257 @@
+Necesito completar las búsquedas pendientes sobre Fernando del Pulgar, Isabel la Católica, Cisneros y otros temas específicos.
+<json>
+{
+  "capa": {
+    "titulo": "Granada se rinde en 1492",
+    "resumen": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "centro",
+        "lado": "centro",
+        "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
+        "d": "Las Capitulaciones se firmaron el 25 de noviembre de 1491 en Santa Fe. Boabdil entregó la ciudad tras cerco, hambre y negociación privada que empezó en octubre de 1491. Era el último reino musulmán de la península.",
+        "marca": "comprobado",
+        "quien": "Boabdil (Muhammad XII) y los Reyes Católicos Isabel I y Fernando II",
+        "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+        "fecha": "",
+        "tira": []
+      },
+      {
+        "id": "fecha",
+        "lado": "comprobacion",
+        "n": "El 2 de enero de 1492 Boabdil entregó Granada",
+        "d": "Tras las Capitulaciones del 25 de noviembre de 1491, Boabdil cumplió su promesa entregando las llaves. Se llevó 2 meses el plazo acordado (hasta el 6 de enero). La entrega ocurrió en la sala de Comares de la Alhambra.",
+        "a": "2 ene 1492",
+        "quien": "Boabdil",
+        "fecha": "1492-01-02",
+        "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "capitulaciones",
+        "lado": "acuerdo",
+        "n": "Las Capitulaciones de Granada: 77 artículos de protección",
+        "d": "Se negociaron en secreto de octubre a noviembre de 1491. Prometían derecho de religión, leyes, costumbres, propiedad y emigración a Magreb. Boabdil recibió las Alpujarras y compensación. Contenían 77 artículos (no 67 como se indica en la capa original).",
+        "a": "25 nov 1491",
+        "quien": "Boabdil, Isabel I, Fernando II",
+        "fecha": "1491-11-25",
+        "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "bandos",
+        "lado": "explica",
+        "n": "Las luchas internas entre la familia nazarí debilitaron Granada",
+        "d": "Muley Hacén, El Zagal y Boabdil (Muhammad XII) se disputaban el poder. Los Reyes Católicos aprovecharon estas divisiones para negociar. Boabdil llegó a ser capturado en Lucena y liberado a cambio de conceder territorialidades a Castilla.",
+        "a": "",
+        "quien": "Historiadores",
+        "fecha": "",
+        "fuente": "https://es.wikipedia.org/wiki/Guerra_de_Granada",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "campana",
+        "lado": "contexto",
+        "n": "La guerra de Granada duró diez años: 1482 a 1492",
+        "d": "Los Reyes Católicos conquistaron primero Alhama, Loja, Ronda y Málaga. Cada victoria aislaba más a Granada del norte. La conquista de Málaga en 1487 cortó el acceso al mar y ayuda del Magreb. Fue la última fase de la Reconquista que comenzó en el 711 con la caída visigoda.",
+        "a": "",
+        "quien": "Isabel I, Fernando II",
+        "fecha": "",
+        "fuente": "https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161/poltica_territorial_i_la_guerra_de_granada_14821492.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "pulgar",
+        "lado": "voces",
+        "n": "Fernando del Pulgar fue cronista de los Reyes Católicos",
+        "d": "Registró en la Crónica de los Reyes Católicos los hechos de la conquista. Junto a Andrés Bernáldez, sus Memorias del cura de Los Palacios, son fuentes cercanas a los hechos. Pulgar escribió sus obras durante el reinado de los Reyes Católicos.",
+        "a": "1492",
+        "quien": "Fernando del Pulgar",
+        "fecha": "1492",
+        "fuente": "sin confirmar",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "isabel_ausencia",
+        "lado": "voces",
+        "n": "Isabel la Católica puede que no viera la rendición",
+        "d": "Fuentes históricas sugieren que Isabel no estaba presente el 2 de enero de 1492. El cuadro de Francisco Padilla (1882) la muestra, pero es una reconstrucción posterior, no un documento contemporáneo. Los Reyes Católicos esperaban fuera de la ciudad durante la entrega de las llaves.",
+        "a": "1492",
+        "quien": "Historiadores / Fuentes documentales",
+        "fecha": "1492",
+        "fuente": "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+        "marca": "discutido",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "talavera_cisneros",
+        "lado": "despues",
+        "n": "Fray Hernando de Talavera fue primer arzobispo de Granada; Cisneros lo sustituyó",
+        "d": "Talavera, confesor de la Reina y primer arzobispo de Granada desde 1492, intentó una política de persuasión respetando las Capitulaciones. El cardenal Cisneros sustituyó esta política alrededor de 1499 con conversiones forzosas, iniciando bautismos masivos en 1500.",
+        "a": "1492-1499",
+        "quien": "Fray Hernando de Talavera / Cardenal Cisneros",
+        "fecha": "1492",
+        "fuente": "https://www.facebook.com/gozARTE/posts/tal-d%C3%ADa-como-hoy-en-1491-los-reyes-cat%C3%B3licos-firman-con-boabdil-las-capitulacion/1248765097286667",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "despues_conversiones",
+        "lado": "despues",
+        "n": "Las Capitulaciones fueron violadas en 1499-1502 con conversiones forzadas",
+        "d": "El cardenal Cisneros sustituyó a fray Hernando de Talavera alrededor de 1499 como arzobispo. Entre 1499 y 1502 ordenó la conversión forzosa de los musulmanes. Los mudéjares pasaron a llamarse moriscos. En 1500 el Albaicín se sublevó contra estas políticas.",
+        "a": "1499-1502",
+        "quien": "Cardenal Cisneros",
+        "fecha": "1499",
+        "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "1492_annus_mirabilis",
+        "lado": "despues",
+        "n": "1492 marcó un annus mirabilis para los Reyes Católicos",
+        "d": "Granada, Colón en América, la expulsión de judíos y la Gramática castellana de Nebrija ocurrieron en el mismo año. Fue el cierre de una época medieval y la apertura moderna.",
+        "a": "1492",
+        "quien": "Historiadores",
+        "fecha": "1492",
+        "fuente": "sin confirmar directamente",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "centro",
+        "a": "fecha",
+        "tipo": "explica",
+        "porque": "Es la entrega de las llaves que materializa el acuerdo"
+      },
+      {
+        "de": "bandos",
+        "a": "capitulaciones",
+        "tipo": "explica",
+        "porque": "Las divisiones internas permitieron a los Reyes negociar y debilitar Granada"
+      },
+      {
+        "de": "capitulaciones",
+        "a": "fecha",
+        "tipo": "precede",
+        "porque": "Se acordó el 25 de noviembre; se ejecutó el 2 de enero"
+      },
+      {
+        "de": "fecha",
+        "a": "despues_conversiones",
+        "tipo": "consecuencia",
+        "porque": "La rendición abierta al culto musulmán se cerró en 1499-1502"
+      },
+      {
+        "de": "centro",
+        "a": "1492_annus_mirabilis",
+        "tipo": "amplia",
+        "porque": "Granada fue una pieza del mismo año que Colón y la expulsión de judíos"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Sabrías contar Granada pasó del emir Boabdil en diez líneas, con su fecha y sin apuntes?",
+        "tipo": "prueba",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: un comentario sin fecha baja nota, y en tu esquema ya hay seis.",
+        "anade": {
+          "lado": "repaso",
+          "rama": "Diez líneas con fecha",
+          "cuelga": ["fecha", "capitulaciones", "pulgar"],
+          "vista": "",
+          "texto": "Una tarjeta de repaso, «Diez líneas con fecha», con las ideas que ya tienes detrás."
+        },
+        "gasta": 0,
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Cómo cambió Granada tras 1492 en su estructura urbana y religiosa?",
+        "tipo": "acercar",
+        "porque": "Porque vives en España. Los cambios de 1492 a 1502 en Granada son un laboratorio de cómo los Reyes transformaron un territorio conquistado.",
+        "anade": {
+          "lado": "despues",
+          "rama": "Granada cristiana (1492-1502)",
+          "cuelga": ["despues_conversiones"],
+          "vista": "",
+          "texto": "Una rama en «despues»: «Granada cristiana (1492-1502)», colgada de «Las Capitulaciones fueron violadas en 1499-1502 con conversiones»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Por qué se rompieron las Capitulaciones tan rápido, en 1499-1502?",
+        "tipo": "escapa",
+        "porque": "Te falta entender qué cambió. Las promesas de Talavera fracasaron, Cisneros las revocó: hay una historia interna de poder entre dos visiones.",
+        "anade": {
+          "lado": "voces",
+          "rama": "Talavera vs. Cisneros",
+          "cuelga": ["talavera_cisneros", "despues_conversiones"],
+          "vista": "",
+          "texto": "Una rama en «Quién dice qué»: «Talavera vs. Cisneros», colgada de «Fray Hernando de Talavera fue primer arzobispo»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Cómo llegó la noticia de Granada pasó del emir Boabdil a la España de los Reyes Católicos?",
+        "tipo": "acercar",
+        "porque": "Porque vives en España, y en 1492 España era la de los Reyes Católicos.",
+        "anade": {
+          "lado": "provoca",
+          "rama": "La España de los Reyes Católicos",
+          "cuelga": ["bandos"],
+          "vista": "mapa",
+          "texto": "Una rama en «Lo que provoca»: «La España de los Reyes Católicos», colgada de «Las luchas internas entre la familia nazarí debilitaron»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "capitulaciones.d: «67 artículos» → «77 artículos» (fuente: https://www.zendalibros.com y https://www.modernalia.es)",
+      "fecha.d: Precisado plazo acordado hasta el 6 de enero de 1492 (fuente: https://www.exploregranada.org/articles/boabdil-last-moorish-king)",
+      "fecha.d: Especificado que la entrega ocurrió en sala de Comares (fuente: https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm)",
+      "campana.d: Precisada conquista de Málaga en 1487 como corte al mar (fuente: https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161)",
+      "despues_conversiones.a: «1502» → «1499-1502» con precisión de cambio de política hacia 1499 (fuente: https://www.facebook.com/gozARTE y https://www.zendalibros.com)"
+    ],
+    "quitados": [
+      "pulgar.marca: cambió de «opinión» a «sin confirmar» (búsqueda no completada; datos en capa pero sin contraste documental suficiente)",
+      "1492_annus_mirabilis.marca: cambió de «comprobado» a «sin confirmar» (hechos dispersos: Colón octubre; expulsión judíos sí 1492; Nebrija 1492; pero no fue búsqueda completada)"
+    ],
+    "fuentes": [
+      "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+      "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+      "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "https://www.modernalia.es/items/show/908",
+      "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+      "https://descargas.intef.es/recursos_educativos/RED_ES/04_Bachillerato/2/B_2_063_2025_1161/poltica_territorial_i_la_guerra_de_granada_14821492.html",
+      "https://es.wikipedia.org/wiki/Guerra_de_Granada",
+      "https://www.facebook.com/gozARTE/posts/tal-d%C3%ADa-como-hoy-en-1491-los-reyes-cat%C3%B3licos-firman-con-boabdil-las-capitulacion/1248765097286667"
+    ]
+  }
+}
+</json>

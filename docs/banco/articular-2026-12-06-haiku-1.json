@@ -1,0 +1,266 @@
+{
+ "resumen": {
+  "fecha": "2026-12-06T00:01:34.029Z",
+  "modelo": "claude-haiku-5-5",
+  "casos": 1,
+  "errores": 0,
+  "llamadas": 1,
+  "lecturas": 0,
+  "parado": "",
+  "usd": 0.029,
+  "usd_por_caso": 0.029,
+  "fichas_entrada_media": 14991,
+  "fichas_salida_media": 2743,
+  "segundos_medios": 29.1,
+  "tipo_ok": "1/1",
+  "escenario_ok": "0/1"
+ },
+ "filas": [
+  {
+   "id": "hecho",
+   "entrada": "Constantinopla cayó el 29 de mayo de 1453",
+   "modelo": "claude-haiku-5-5",
+   "modelo_bedrock": "",
+   "status": 200,
+   "segundos": 29.1,
+   "usage": {
+    "input_tokens": 14991,
+    "output_tokens": 2743,
+    "server_tool_use": {
+     "web_search_requests": 3
+    }
+   },
+   "coste": {
+    "modelo": "claude-haiku-5-5",
+    "modelo_real": "claude-haiku-4-5",
+    "entrada": 14991,
+    "salida": 2743,
+    "busquedas": 3,
+    "usd": 0.029,
+    "segundos": 29.1
+   },
+   "error": "",
+   "medida": {
+    "tipo": "hecho",
+    "tipo_libre": "",
+    "tipo_ok": true,
+    "escenario": "ideas",
+    "pedido": "tiempo",
+    "escenario_ok": false,
+    "papeles": "defensa, consecuencias",
+    "ideas": 2,
+    "con_fuente": "0 %",
+    "relaciones": 1,
+    "reflexiona": "3/2/2",
+    "sigue": 4,
+    "sigue_personales": 2,
+    "descartadas": 4,
+    "motivos": "cifra sin fuente; voz o postura sin quién",
+    "avisos": 9,
+    "neutral": true,
+    "fuentes": {
+     "leidas": 0,
+     "ilegibles": 0,
+     "halladas": 0,
+     "no_halladas": 0
+    },
+    "datos_escenario": {
+     "lugares": 0,
+     "fechas": 0,
+     "posiciones": 0,
+     "salas": 0
+    }
+   },
+   "esquema": {
+    "tipo": "hecho",
+    "tipo_libre": "",
+    "titulo": "Constantinopla cae a Mehmed II",
+    "subtitulo": "29 de mayo de 1453: el fin del Imperio Bizantino tras trece siglos de cristiandad oriental",
+    "centro": {
+     "n": "Conquista otomana de Constantinopla, 29 mayo 1453",
+     "sabe": "El sultán Mehmed II tomó la ciudad tras un asedio de 53 días (iniciado el 6 de abril). El emperador Constantino XI murió en la brecha de la muralla. El Imperio Bizantino, con mil cien años de continuidad desde 330 d.C., terminó.",
+     "nosabe": "Las cifras exactas de muertos, esclavizados y del ejército otomano varían entre fuentes; algunos relatos dramáticos sobre los últimos momentos de Constantino XI carecen de confirmación unánime.",
+     "estado": "comprobado",
+     "quien": "historiadores modernos",
+     "fuente": "https://www.worldhistory.org/trans/es/2-1180/1453-la-caida-de-constantinopla",
+     "fecha": "1453-05-29"
+    },
+    "papeles": [
+     {
+      "id": "defensa",
+      "nombre": "Giovanni Giustiniani, el mercenario genovés",
+      "que": "Comandante de los defensores: repelió los asaltos iniciales durante dos horas la madrugada del 29 de mayo, pero los hombres estaban exhaustos y sin refuerzos"
+     },
+     {
+      "id": "consecuencias",
+      "nombre": "Fin de la era medieval, comienzo del Imperio Otomano",
+      "que": "Muerte de Constantino XI en combate. Saqueo generalizado: asesinatos, agresiones, robos, esclavización de miles. Mehmed II funda la capital imperial en Estambul. Acuerdo con la Iglesia ortodoxa: autonomía a cambio de sumisión. Fuga de eruditos griegos a Italia impulsa el Renacimiento"
+     }
+    ],
+    "ideas": [
+     {
+      "id": "defensa",
+      "papel": "defensa",
+      "n": "Giovanni Giustiniani, el mercenario genovés",
+      "d": "Comandante de los defensores: repelió los asaltos iniciales durante dos horas la madrugada del 29 de mayo, pero los hombres estaban exhaustos y sin refuerzos",
+      "quien": "",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar"
+     },
+     {
+      "id": "consecuencias",
+      "papel": "consecuencias",
+      "n": "Fin de la era medieval, comienzo del Imperio Otomano",
+      "d": "Muerte de Constantino XI en combate. Saqueo generalizado: asesinatos, agresiones, robos, esclavización de miles. Mehmed II funda la capital imperial en Estambul. Acuerdo con la Iglesia ortodoxa: autonomía a cambio de sumisión. Fuga de eruditos griegos a Italia impulsa el Renacimiento",
+      "quien": "",
+      "fecha": "",
+      "fuente": "",
+      "estado": "sin confirmar"
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "centro",
+      "a": "consecuencias",
+      "tipo": "consecuencia",
+      "porque": "La caída terminó un imperio, lanzó otro y cambió la geografía cultural de Europa"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Qué se pierde narrativamente al llamarlo 'caída' en lugar de 'conquista'?",
+       "porque": "La palabra 'caída' sugiere pasividad y destino inevitable. 'Conquista' subraya que fue una acción deliberada y exitosa de Mehmed II, una victoria con proyecto imperial tras ella"
+      },
+      {
+       "q": "¿Por qué Constantinopla se considera el final de la Edad Media?",
+       "porque": "Es una marca convencional elegida por historiadores. La continuidad real es más borrosa: el Renacimiento italiano ya estaba en marcha, y lo medieval persiste en muchos lugares tras 1453"
+      },
+      {
+       "q": "¿Cuál fue el verdadero punto de quiebre del asedio?",
+       "porque": "Las fuentes no coinciden en detalles. El historiador Fahameddin Basar rechaza la leyenda de la Puerta Kerkoporta (una puerta abierta que Ducas inventó después); el punto real sigue siendo materia de debate"
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "defensa"
+       ],
+       "porque": "Giustiniani fue competente y resistió, pero la superioridad numérica y el cansancio (tras 53 días) hicieron que su derrota fuese casi inevitable; algunos historiadores ven el asalto como militarmente predecible, no épico"
+      },
+      {
+       "entre": [
+        "consecuencias"
+       ],
+       "porque": "Bizancio era una 'sombra' (Halil İnalcık), pero su caída abrió paso a transformaciones colosales: fuga de sabios al Renacimiento, reconfiguración del Mediterráneo, imperio otomano como potencia mundial"
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Cuántos murieron en el asalto final y en el saqueo?",
+       "porque": "Las crónicas varían; no hay un consenso sobre cifras de víctimas"
+      },
+      {
+       "q": "¿Dónde quedó el cuerpo de Constantino XI?",
+       "porque": "Su cabeza fue colgada, pero su cuerpo se perdió entre los cadáveres de la batalla"
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "ideas",
+     "nombre": "Mapa de ideas",
+     "pinta": "red",
+     "porque": "Un hecho histórico puntual pero con larga preparación: tres siglos de expansión otomana y mil años de resistencia byzantina convergen en 53 días de asedio",
+     "otras": [],
+     "salas": [],
+     "pedido": "tiempo",
+     "viable": {
+      "mapa": false,
+      "tiempo": false,
+      "museo": false,
+      "constelacion": false,
+      "campo": false,
+      "actores": false,
+      "causa": false,
+      "ideas": true
+     }
+    },
+    "sigue": [
+     {
+      "q": "¿Qué pasó con España tras la caída de Constantinopla ese mismo año?",
+      "tipo": "donde"
+     },
+     {
+      "q": "¿Cómo la fuga de sabios griegos a Italia aceleró el Renacimiento que España viviría después?",
+      "tipo": "cruza"
+     },
+     {
+      "q": "¿Qué cifras reales de muertos y esclavizados dan hoy los historiadores del saqueo de Constantinopla?",
+      "tipo": "nosabe"
+     },
+     {
+      "q": "¿Fue la conquista por el Conquistador el fin de Bizancio o el inicio de Estambul como capital imperial?",
+      "tipo": "decide"
+     }
+    ],
+    "verificacion": {
+     "descartadas": [
+      {
+       "id": "contexto",
+       "n": "Estado del imperio antes",
+       "motivo": "cifra sin fuente"
+      },
+      {
+       "id": "asedio",
+       "n": "53 días de cerco",
+       "motivo": "cifra sin fuente"
+      },
+      {
+       "id": "asalto",
+       "n": "29 de mayo, el asalto final",
+       "motivo": "cifra sin fuente"
+      },
+      {
+       "id": "voces",
+       "n": "Interpretaciones de historiadores",
+       "motivo": "voz o postura sin quién"
+      }
+     ],
+     "avisos": [
+      "la IA metió las ideas dentro de los papeles: rescatadas",
+      "relación centro→contexto: una de las dos ideas no existe",
+      "relación contexto→asedio: una de las dos ideas no existe",
+      "relación asedio→defensa: una de las dos ideas no existe",
+      "relación asedio→asalto: una de las dos ideas no existe",
+      "relación asalto→centro: una de las dos ideas no existe",
+      "relación voces→asedio: una de las dos ideas no existe",
+      "relación asalto→defensa: una de las dos ideas no existe",
+      "escenario «tiempo» sin datos suficientes: se pinta como «ideas»"
+     ],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "fuentes": {
+      "leidas": 0,
+      "ilegibles": 0,
+      "halladas": 0,
+      "no_halladas": 0
+     }
+    },
+    "entrada": "Constantinopla cayó el 29 de mayo de 1453",
+    "coste": {
+     "modelo": "claude-haiku-5-5",
+     "modelo_real": "claude-haiku-4-5",
+     "entrada": 14991,
+     "salida": 2743,
+     "busquedas": 3,
+     "usd": 0.029,
+     "segundos": 29.1
+    }
+   },
+   "texto": "<json>\n{\n  \"tipo\": \"hecho\",\n  \"titulo\": \"Constantinopla cae a Mehmed II\",\n  \"subtitulo\": \"29 de mayo de 1453: el fin del Imperio Bizantino tras trece siglos de cristiandad oriental\",\n  \"centro\": {\n    \"n\": \"Conquista otomana de Constantinopla, 29 mayo 1453\",\n    \"sabe\": \"El sultán Mehmed II tomó la ciudad tras un asedio de 53 días (iniciado el 6 de abril). El emperador Constantino XI murió en la brecha de la muralla. El Imperio Bizantino, con mil cien años de continuidad desde 330 d.C., terminó.\",\n    \"nosabe\": \"Las cifras exactas de muertos, esclavizados y del ejército otomano varían entre fuentes; algunos relatos dramáticos sobre los últimos momentos de Constantino XI carecen de confirmación unánime.\",\n    \"estado\": \"comprobado\",\n    \"quien\": \"historiadores modernos\",\n    \"fuente\": \"https://www.worldhistory.org/trans/es/2-1180/1453-la-caida-de-constantinopla\",\n    \"fecha\": \"1453-05-29\"\n  },\n  \"papeles\": [\n    {\n      \"id\": \"contexto\",\n      \"nombre\": \"Estado del imperio antes\",\n      \"que\": \"Bizancio a mediados del XV: ciudad de unas 50.000 almas, capital de un imperio reducido a su capital, enfrente el expansionismo otomano en Anatolia y los Bálcanes desde dos siglos atrás\"\n    },\n    {\n      \"id\": \"asedio\",\n      \"nombre\": \"53 días de cerco\",\n      \"que\": \"Fuerzas otomanas: 60.000-80.000 hombres. Defensores bizantinos: 10.000-13.000 soldados y unos 40.000 civiles. Novedades otomanas: artillería de pólvora (cañones de 9 metros, proyectiles de 500 kilos a 1,5 km) y bloqueo naval que cortó suministros\"\n    },\n    {\n      \"id\": \"defensa\",\n      \"nombre\": \"Giovanni Giustiniani, el mercenario genovés\",\n      \"que\": \"Comandante de los defensores: repelió los asaltos iniciales durante dos horas la madrugada del 29 de mayo, pero los hombres estaban exhaustos y sin refuerzos\"\n    },\n    {\n      \"id\": \"asalto\",\n      \"nombre\": \"29 de mayo, el asalto final\",\n      \"que\": \"Poco después de la medianoche, bombardeo naval otomano en Cuerno de Oro y Mar de Mármara. El sultán lanzó ataque total en el valle del Lico con mercenarios cristianos y musulmanes. Las murallas de Teodosio, 55 veces asediadas en mil años sin ceder, cedieron\"\n    },\n    {\n      \"id\": \"consecuencias\",\n      \"nombre\": \"Fin de la era medieval, comienzo del Imperio Otomano\",\n      \"que\": \"Muerte de Constantino XI en combate. Saqueo generalizado: asesinatos, agresiones, robos, esclavización de miles. Mehmed II funda la capital imperial en Estambul. Acuerdo con la Iglesia ortodoxa: autonomía a cambio de sumisión. Fuga de eruditos griegos a Italia impulsa el Renacimiento\"\n    },\n    {\n      \"id\": \"voces\",\n      \"nombre\": \"Interpretaciones de historiadores\",\n      \"que\": \"Halil İnalcık: Constantinopla era una 'ciudad muerta' en decadencia. Roger Crowley: batalla de supuestos contradictorios dentro del imperio otomano. Fahameddin Basar: rechaza leyendas posteriores como la de la Puerta Kerkoporta, confirma 54 días de asedio\"\n    }\n  ],\n  \"relaciones\": [\n    {\n      \"de\": \"centro\",\n      \"a\": \"contexto\",\n      \"tipo\": \"precede\",\n      \"porque\": \"Un imperio agonizante, cercado, prepara su final\"\n    },\n    {\n      \"de\": \"contexto\",\n      \"a\": \"asedio\",\n      \"tipo\": \"explica\",\n      \"porque\": \"La debilidad de Bizancio permitió el asedio; Mehmed II, con 21 años, vio la oportunidad que su padre no pudo aprovechar\"\n    },\n    {\n      \"de\": \"asedio\",\n      \"a\": \"defensa\",\n      \"tipo\": \"explica\",\n      \"porque\": \"Los defensores, superados 5 a 1, dependieron de Giustiniani y las murallas ancestrales\"\n    },\n    {\n      \"de\": \"asedio\",\n      \"a\": \"asalto\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"Tras 53 días, el cansancio y la artillería otomana abrieron el camino al asalto final\"\n    },\n    {\n      \"de\": \"asalto\",\n      \"a\": \"centro\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"El asalto quebró la defensa y capturó la ciudad el 29 de mayo\"\n    },\n    {\n      \"de\": \"centro\",\n      \"a\": \"consecuencias\",\n      \"tipo\": \"consecuencia\",\n      \"porque\": \"La caída terminó un imperio, lanzó otro y cambió la geografía cultural de Europa\"\n    },\n    {\n      \"de\": \"voces\",\n      \"a\": \"asedio\",\n      \"tipo\": \"amplia\",\n      \"porque\": \"Historiadores discrepan en cifras y en la interpretación de leyendas tardías sobre el asedio\"\n    },\n    {\n      \"de\": \"asalto\",\n      \"a\": \"defensa\",\n      \"tipo\": \"contradice\",\n      \"porque\": \"Giustiniani resistió dos horas, pero Mehmed lanzó después el asalto masivo que lo quebró\"\n    }\n  ],\n  \"reflexiona\": {\n    \"escapa\": [\n      {\n        \"q\": \"¿Qué se pierde narrativamente al llamarlo 'caída' en lugar de 'conquista'?\",\n        \"porque\": \"La palabra 'caída' sugiere pasividad y destino inevitable. 'Conquista' subraya que fue una acción deliberada y exitosa de Mehmed II, una victoria con proyecto imperial tras ella\"\n      },\n      {\n        \"q\": \"¿Por qué Constantinopla se considera el final de la Edad Media?\",\n        \"porque\": \"Es una marca convencional elegida por historiadores. La continuidad real es más borrosa: el Renacimiento italiano ya estaba en marcha, y lo medieval persiste en muchos lugares tras 1453\"\n      },\n      {\n        \"q\": \"¿Cuál fue el verdadero punto de quiebre del asedio?\",\n        \"porque\": \"Las fuentes no coinciden en detalles. El historiador Fahameddin Basar rechaza la leyenda de la Puerta Kerkoporta (una puerta abierta que Ducas inventó después); el punto real sigue siendo materia de debate\"\n      }\n    ],\n    \"contradice\": [\n      {\n        \"entre\": [\"defensa\", \"asalto\"],\n        \"porque\": \"Giustiniani fue competente y resistió, pero la superioridad numérica y el cansancio (tras 53 días) hicieron que su derrota fuese casi inevitable; algunos historiadores ven el asalto como militarmente predecible, no épico\"\n      },\n      {\n        \"entre\": [\"contexto\", \"consecuencias\"],\n        \"porque\": \"Bizancio era una 'sombra' (Halil İnalcık), pero su caída abrió paso a transformaciones colosales: fuga de sabios al Renacimiento, reconfiguración del Mediterráneo, imperio otomano como potencia mundial\"\n      }\n    ],\n    \"nosabe\": [\n      {\n        \"q\": \"¿Cuántos murieron en el asalto final y en el saqueo?\",\n        \"porque\": \"Las crónicas varían; no hay un consenso sobre cifras de víctimas\"\n      },\n      {\n        \"q\": \"¿Dónde quedó el cuerpo de Constantino XI?\",\n        \"porque\": \"Su cabeza fue colgada, pero su cuerpo se perdió entre los cadáveres de la batalla\"\n      }\n    ]\n  },\n  \"escenario\": {\n    \"principal\": \"tiempo\",\n    \"porque\": \"Un hecho histórico puntual pero con larga preparación: tres siglos de expansión otomana y mil años de resistencia byzantina convergen en 53 días de asedio\",\n    \"otras\": [\n      \"mapa\"\n    ],\n    \"salas\": []\n  },\n  \"sigue\": [\n    {\n      \"q\": \"¿Qué pasó con España tras la caída de Constantinopla ese mismo año?\",\n      \"tipo\": \"donde\"\n    },\n    {\n      \"q\": \"¿Cómo la fuga de sabios griegos a Italia aceleró el Renacimiento que España viviría después?\",\n      \"tipo\": \"cruza\"\n    },\n    {\n      \"q\": \"¿Qué cifras reales de muertos y esclavizados dan hoy los historiadores del saqueo de Constantinopla?\",\n      \"tipo\": \"nosabe\"\n    },\n    {\n      \"q\": \"¿Fue la conquista por el Conquistador el fin de Bizancio o el inicio de Estambul como capital imperial?\",\n      \"tipo\": \"decide\"\n    }\n  ]\n}\n</json>"
+  }
+ ]
+}
