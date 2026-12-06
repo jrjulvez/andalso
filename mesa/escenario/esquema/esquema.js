@@ -205,7 +205,9 @@
     if ((E.relaciones.filter(r => CAUSAL.has(r.tipo)).length >= 2 || (roles.has('antes') && (roles.has('despues') || roles.has('luego')))) && enCadena * 3 >= I.length) f.push('causa');
     // el mapa, solo con tres sitios distintos o más (los que caen en el mismo punto, a menos de 300 m, cuentan como uno)
     const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sitios.push(l); });
-    if (sitios.length >= 3) f.push('mapa');
+    // y si al menos un tercio de las ideas tiene sitio: con menos, el mapa sería una lista «Sin lugar» encima del mar
+    const conLugar = I.filter(i => i.lugar && isFinite(i.lugar.lat)).length;
+    if (sitios.length >= 3 && conLugar * 3 >= I.length) f.push('mapa');
     f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
     if (roles.has('jugador') || I.some(i => i.px != null) || /campo|futbol/.test(sinAc(E.visualizacion + ' ' + E.forma))) f.push('campo');
