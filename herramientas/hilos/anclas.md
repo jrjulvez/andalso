@@ -11,11 +11,11 @@ Incluye los hechos de: Xàtiva.
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
 | [ ] | 1936–1937 | de noviembre de 1936 a octubre de 1937 la ciudad fue la capital de la República, con el Gobierno instalado allí | ¿Qué pasaba en Valencia mientras fue la capital de la República? | `guerra civil · segunda republica · frente popular · gernika · guernica · 1936 · 1937` |
-| [ ] | 1238 | Jaime I la conquistó en 1238 y creó el Reino de Valencia, dentro de la Corona de Aragón | ¿Qué cambió en Valencia cuando la conquistó Jaime I? | `reconquista · corona de aragon · jaime i\b · al-andalus · almohad` |
+| [ ] | 1238 | Jaime I la conquistó en 1238 y creó el Reino de Valencia, dentro de la Corona de Aragón | ¿Qué cambió en Valencia cuando la conquistó Jaime I? | `reconquista · corona de aragon · jaime i · al-andalus · almohad` |
 | [ ] | 1493 | allí nació en 1493 Juan Luis Vives, amigo de Erasmo cuando este defendió el libre albedrío frente a Lutero, en 1524 | ¿Qué pensaba de la libertad Juan Luis Vives, el valenciano amigo de Erasmo? | `libre albedrio · erasmo · lutero · humanis` |
 | [ ] | 1609 | en 1609 salieron de allí decenas de miles de moriscos, cerca de un tercio de la población del reino | ¿Por qué la expulsión de los moriscos golpeó tanto al Reino de Valencia? | `moriscos · expulsion · felipe iii` |
-| [ ] | 1707 | tras la batalla de Almansa, en 1707, Felipe V abolió los fueros del Reino de Valencia | ¿Qué perdió Valencia con los Decretos de Nueva Planta de 1707? | `guerra de sucesion · nueva planta · felipe v\b · 1714 · borbon` |
-| [ ] | 1957 | tras la riada del 14 de octubre de 1957 se desvió el Turia por el sur, y el viejo cauce es hoy un jardín | ¿Qué tiene que ver la riada de 1957 con el cauce del Turia de hoy? | `riada · inundacion · \bdana\b · gota fria · cauce` |
+| [ ] | 1707 | tras la batalla de Almansa, en 1707, Felipe V abolió los fueros del Reino de Valencia | ¿Qué perdió Valencia con los Decretos de Nueva Planta de 1707? | `guerra de sucesion · nueva planta · felipe v · 1714 · borbon` |
+| [ ] | 1957 | tras la riada del 14 de octubre de 1957 se desvió el Turia por el sur, y el viejo cauce es hoy un jardín | ¿Qué tiene que ver la riada de 1957 con el cauce del Turia de hoy? | `riada · inundacion · dana · gota fria · cauce` |
 
 ## Xàtiva
 
@@ -28,9 +28,9 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1714 | el 11 de septiembre de 1714 capituló ante las tropas de Felipe V, al final de la Guerra de Sucesión | ¿Qué cambió en Barcelona tras el 11 de septiembre de 1714? | `guerra de sucesion · nueva planta · felipe v\b · borbon · utrecht` |
+| [ ] | 1714 | el 11 de septiembre de 1714 capituló ante las tropas de Felipe V, al final de la Guerra de Sucesión | ¿Qué cambió en Barcelona tras el 11 de septiembre de 1714? | `guerra de sucesion · nueva planta · felipe v · borbon · utrecht` |
 | [ ] | 1937–1939 | de octubre de 1937 a enero de 1939 fue la sede del Gobierno de la República | ¿Cómo vivió Barcelona sus meses como sede del Gobierno de la República? | `guerra civil · segunda republica · gernika · guernica` |
-| [ ] | 1909 | en julio de 1909 la llamada de reservistas para Marruecos desató la Semana Trágica | ¿Qué tuvo que ver la guerra de Marruecos con la Semana Trágica de Barcelona? | `marruecos · restauracion · rif\b · anarquis` |
+| [ ] | 1909 | en julio de 1909 la llamada de reservistas para Marruecos desató la Semana Trágica | ¿Qué tuvo que ver la guerra de Marruecos con la Semana Trágica de Barcelona? | `marruecos · restauracion · rif · anarquis` |
 | [ ] | 1888 | en 1888 celebró la primera Exposición Universal de España | ¿Qué enseñó Barcelona al mundo en la Exposición Universal de 1888? | `exposicion universal · modernismo · industrializacion` |
 | [ ] | 1992 | en 1992 organizó los Juegos Olímpicos, que abrieron la ciudad al mar | ¿Cómo cambiaron a Barcelona los Juegos Olímpicos de 1992? | `olimpi · juegos de 1992` |
 
@@ -38,23 +38,23 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 27 a. C. | Tarraco fue la capital de la provincia Tarraconense, la más grande de Hispania | ¿Por qué Tarraco fue una de las capitales de la Hispania romana? | `roma\b · romanos?\b · romaniz · hispania · augusto · imperio romano` |
+| [ ] | 27 a. C. | Tarraco fue la capital de la provincia Tarraconense, la más grande de Hispania | ¿Por qué Tarraco fue una de las capitales de la Hispania romana? | `roma · romanos? · romaniz · hispania · augusto · imperio romano` |
 
 ## Madrid
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1561 | en 1561 Felipe II llevó allí la corte, y desde entonces es la capital | ¿Por qué Felipe II llevó la corte a Madrid en 1561? | `felipe ii\b · austrias · capitalidad` |
+| [ ] | 1561 | en 1561 Felipe II llevó allí la corte, y desde entonces es la capital | ¿Por qué Felipe II llevó la corte a Madrid en 1561? | `felipe ii · austrias · capitalidad` |
 | [ ] | 1808 | el 2 de mayo de 1808 se levantó contra las tropas francesas, y Goya lo pintó | ¿Qué pasó en Madrid el 2 de mayo de 1808? | `napoleon · guerra de la independencia · 1808 · goya · josé bonaparte · jose bonaparte` |
 | [ ] | 1656 | Velázquez pintó «Las Meninas» en 1656 en el Alcázar de Madrid, y hoy está en el Prado | ¿Dónde se pintó «Las Meninas», y dónde cuelga hoy? | `meninas · velazquez · felipe iv` |
-| [ ] | 1819 | el Prado abrió en 1819 con las colecciones reales | ¿Cómo nació el Museo del Prado en 1819? | `prado · velazquez · goya · museo` |
+| [ ] | 1819 | el Prado abrió en 1819 con las colecciones reales | ¿Cómo nació el Museo del Prado en 1819? | `prado · velazquez · goya · meninas · colecciones reales` |
 | [ ] | 1936–1939 | estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939 | ¿Cómo aguantó Madrid casi tres años de asedio? | `guerra civil · gernika · guernica` |
 
 ## Alcalá de Henares
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1547 | Cervantes nació allí en 1547 | ¿Qué tiene que ver Alcalá con Cervantes y el Quijote? | `cervantes · quijote · lepanto · siglo de oro` |
+| [ ] | 1547 | Cervantes nació allí en 1547 | ¿Qué tiene que ver Alcalá con Cervantes y el Quijote? | `cervantes · quijote · lepanto` |
 
 ## Sevilla
 
@@ -79,7 +79,7 @@ Incluye los hechos de: Xàtiva.
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
 | [ ] | 1492 | el 2 de enero de 1492 Boabdil entregó la ciudad a los Reyes Católicos, y acabó el reino nazarí | ¿Cómo fue la entrega de Granada el 2 de enero de 1492? | `reconquista · nazari · al-andalus · reyes catolicos · 1492 · boabdil` |
-| [ ] | 1568–1571 | de 1568 a 1571 los moriscos se rebelaron en las Alpujarras | ¿Por qué se rebelaron los moriscos de las Alpujarras? | `moriscos · felipe ii\b` |
+| [ ] | 1568–1571 | de 1568 a 1571 los moriscos se rebelaron en las Alpujarras | ¿Por qué se rebelaron los moriscos de las Alpujarras? | `moriscos · felipe ii` |
 | [ ] | 1936 | Federico García Lorca, granadino, fue asesinado allí en agosto de 1936, al empezar la guerra | ¿Qué le pasó a Lorca en Granada en agosto de 1936? | `lorca · generacion del 27 · guerra civil` |
 
 ## Córdoba
@@ -132,7 +132,7 @@ Incluye los hechos de: Xàtiva.
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
 | [ ] | 1512 | en 1512 se dieron allí las Leyes de Burgos, las primeras para los indígenas de América | ¿Qué decían las Leyes de Burgos de 1512 sobre los indios? | `indios · indigenas · encomienda · leyes de indias` |
-| [ ] | 850.000 a. C. | en Atapuerca aparecieron los restos del Homo antecessor, de hace unos 850.000 años | ¿Qué cuentan de nosotros los huesos de Atapuerca? | `evolucion · prehistoria · homo · darwin · neandertal` |
+| [ ] | 850.000 a. C. | en Atapuerca aparecieron los restos del Homo antecessor, de hace unos 850.000 años | ¿Qué cuentan de nosotros los huesos de Atapuerca? | `atapuerca · evolucion humana · prehistoria · homo (sapiens · erectus · antecessor) · darwin · neandertal` |
 
 ## León
 
@@ -144,7 +144,7 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 25 a. C. | Augusto la fundó en el 25 a. C. como Emerita Augusta, capital de Lusitania | ¿Por qué Augusto fundó Emerita Augusta en el 25 a. C.? | `roma\b · romanos?\b · romaniz · hispania · augusto · imperio romano` |
+| [ ] | 25 a. C. | Augusto la fundó en el 25 a. C. como Emerita Augusta, capital de Lusitania | ¿Por qué Augusto fundó Emerita Augusta en el 25 a. C.? | `roma · romanos? · romaniz · hispania · augusto · imperio romano` |
 
 ## Zaragoza
 
@@ -189,14 +189,14 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 778 | en 778 la retaguardia de Carlomagno fue destruida en Roncesvalles | ¿Qué pasó en Roncesvalles en 778, el del Cantar de Roldán? | `carlomagno · roldan · francos` |
+| [ ] | 778 | en 778 la retaguardia de Carlomagno fue destruida en Roncesvalles | ¿Qué pasó en Roncesvalles en 778, el del Cantar de Roldán? | `carlomagno · roldan · roncesvalles · carolingi` |
 | [ ] | 1512 | en 1512 Fernando el Católico conquistó el reino de Navarra | ¿Cómo conquistó Fernando el Católico Navarra en 1512? | `reyes catolicos · fernando el catolico · navarra` |
 
 ## Oviedo
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 722 | según la tradición, en Covadonga empezó hacia 722 el reino de Asturias, con Pelayo | ¿Qué pasó de verdad en Covadonga, según la tradición en 722? | `reconquista · al-andalus · \b711\b · visigod · pelayo` |
+| [ ] | 722 | según la tradición, en Covadonga empezó hacia 722 el reino de Asturias, con Pelayo | ¿Qué pasó de verdad en Covadonga, según la tradición en 722? | `reconquista · al-andalus · 711 · visigod · pelayo` |
 | [ ] | 1934 | en octubre de 1934 los mineros se alzaron allí en una huelga revolucionaria que el Ejército sofocó | ¿Qué fue la revolución de Asturias de octubre de 1934? | `segunda republica · guerra civil · bienio · minero` |
 | [ ] | 1744 | Jovellanos, ilustrado, nació en Gijón en 1744 | ¿Qué reformas quería Jovellanos, gijonés e ilustrado? | `ilustracion · ilustrado · carlos iii · despotismo` |
 
@@ -205,7 +205,7 @@ Incluye los hechos de: Xàtiva.
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
 | [ ] | 1879 | en 1879 se descubrieron las pinturas de Altamira, y durante años nadie creyó que fueran prehistóricas | ¿Por qué tardaron tanto en creerse las pinturas de Altamira? | `prehistoria · paleolitico · rupestre` |
-| [ ] | 29 a. C.–19 a. C. | de 29 a 19 a. C. Augusto luchó allí las guerras cántabras, las últimas de la conquista de Hispania | ¿Por qué a Roma le costó tanto vencer a los cántabros? | `roma\b · romanos?\b · augusto · hispania · romaniz` |
+| [ ] | 29 a. C.–19 a. C. | de 29 a 19 a. C. Augusto luchó allí las guerras cántabras, las últimas de la conquista de Hispania | ¿Por qué a Roma le costó tanto vencer a los cántabros? | `roma · romanos? · augusto · hispania · romaniz` |
 
 ## Santiago de Compostela
 
@@ -217,13 +217,13 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1589 | en 1589 la ciudad resistió el ataque de Drake, y María Pita es su heroína | ¿Qué hizo María Pita cuando Drake atacó A Coruña en 1589? | `armada invencible · drake · isabel i\b · inglaterra · felipe ii\b` |
+| [ ] | 1589 | en 1589 la ciudad resistió el ataque de Drake, y María Pita es su heroína | ¿Qué hizo María Pita cuando Drake atacó A Coruña en 1589? | `armada invencible · drake · isabel i · inglaterra · felipe ii` |
 
 ## Lugo
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 270 | conserva entera su muralla romana del siglo III | ¿Cómo ha llegado entera hasta hoy la muralla romana de Lugo? | `muralla · murallas · roma\b · romanos?\b` |
+| [ ] | 270 | conserva entera su muralla romana del siglo III | ¿Cómo ha llegado entera hasta hoy la muralla romana de Lugo? | `muralla · murallas · roma · romanos?` |
 
 ## Huelva
 
@@ -241,7 +241,7 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 227 a. C. | los cartagineses la fundaron como Qart Hadasht hacia el 227 a. C., y Roma la tomó en 209 | ¿Por qué los cartagineses fundaron Qart Hadasht en el 227 a. C.? | `cartag · anibal · punic · roma\b` |
+| [ ] | 227 a. C. | los cartagineses la fundaron como Qart Hadasht hacia el 227 a. C., y Roma la tomó en 209 | ¿Por qué los cartagineses fundaron Qart Hadasht en el 227 a. C.? | `cartag · anibal · punic · roma` |
 | [ ] | 552–624 | de mediados del siglo VI a 624 fue la capital de la provincia bizantina de Spania | ¿Qué quedó en Cartagena de los bizantinos? | `bizanc · justiniano · spania` |
 | [ ] | 1873 | en 1873, en la Primera República, se proclamó allí el Cantón de Cartagena | ¿Qué fue el Cantón de Cartagena de 1873? | `primera republica · canton · federal` |
 
@@ -249,8 +249,8 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1275 | allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación | ¿Qué tiene que ver la máquina de pensar de Llull con esto? | `inteligencia artificial · \bia\b · computa · logica · maquinas? que piens` |
-| [ ] | 1229 | Jaime I la conquistó en 1229 | ¿Cómo conquistó Jaime I Mallorca en 1229? | `reconquista · corona de aragon · jaime i\b` |
+| [ ] | 1275 | allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación | ¿Qué tiene que ver la máquina de pensar de Llull con esto? | `inteligencia artificial · ia · computa · maquinas? que piens · ars magna` |
+| [ ] | 1229 | Jaime I la conquistó en 1229 | ¿Cómo conquistó Jaime I Mallorca en 1229? | `reconquista · corona de aragon · jaime i` |
 
 ## Canarias
 
@@ -270,7 +270,7 @@ Incluye los hechos de: Xàtiva.
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
 | [ ] | 1941 | allí publicó Borges en 1941 «El jardín de senderos que se bifurcan», un laberinto de futuros según lo que se elige | ¿Qué tiene que ver «El jardín de senderos que se bifurcan» de Borges con elegir? | `libre albedrio · determinismo · bifurca · futuros posibles` |
-| [ ] | 1942 | en 1942 unos exiliados vascos fundaron allí la editorial Ekin | ¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra? | `gernika · guernica · guerra civil · exilio · vasco` |
+| [ ] | 1942 | en 1942 unos exiliados vascos fundaron allí la editorial Ekin | ¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra? | `gernika · guernica · guerra civil · exilio (vasco · republicano) · exiliados` |
 | [ ] | 1810 | el 25 de mayo de 1810, con España ocupada por Napoleón, se formó allí la Primera Junta | ¿Qué tuvo que ver la Revolución de Mayo de 1810 con Napoleón? | `napoleon · 1808 · independencia · cortes de cadiz · emancipacion` |
 | [ ] | 1776 | en 1776 fue la capital del nuevo Virreinato del Río de la Plata | ¿Por qué Buenos Aires pasó a ser capital de un virreinato en 1776? | `virreinato · carlos iii · borbon · ilustracion` |
 | [ ] | 1580 | Pedro de Mendoza la fundó en 1536 y Juan de Garay tuvo que refundarla en 1580 | ¿Por qué hubo que fundar Buenos Aires dos veces? | `rio de la plata · fundacion de buenos aires` |
@@ -281,7 +281,7 @@ Incluye los hechos de: Xàtiva.
 |---|---|---|---|---|
 | [ ] | 1453 | en 1453 Tenochtitlan, la ciudad sobre la que se levanta, la gobernaba Moctezuma I | ¿Quién gobernaba Tenochtitlan mientras caía Constantinopla? | `constantinopla · otoman · bizanc · 1453` |
 | [ ] | 1521 | el 13 de agosto de 1521 Tenochtitlan cayó ante Cortés y sus aliados indígenas | ¿Cómo cayó Tenochtitlan en agosto de 1521? | `conquista de mexico · tenochtitlan · azteca · mexica · hernan cortes` |
-| [ ] | 1939 | tras la guerra, México acogió a unos veinte mil exiliados republicanos españoles | ¿Cómo llegaron a México los exiliados españoles de la guerra? | `guerra civil · gernika · guernica · exilio` |
+| [ ] | 1939 | tras la guerra, México acogió a unos veinte mil exiliados republicanos españoles | ¿Cómo llegaron a México los exiliados españoles de la guerra? | `guerra civil · gernika · guernica · exilio republicano · exiliados` |
 | [ ] | 1539 | en 1539 se instaló allí la primera imprenta de América | ¿Qué se imprimió en la primera imprenta de América, en México? | `imprenta · gutenberg` |
 
 ## Bogotá
@@ -296,16 +296,16 @@ Incluye los hechos de: Xàtiva.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1535 | Pizarro la fundó en 1535 como Ciudad de los Reyes, y fue la capital del Virreinato del Perú | ¿Por qué Pizarro fundó Lima junto al mar en 1535? | `\binca · pizarro · virreinato del peru · conquista del peru` |
+| [ ] | 1535 | Pizarro la fundó en 1535 como Ciudad de los Reyes, y fue la capital del Virreinato del Perú | ¿Por qué Pizarro fundó Lima junto al mar en 1535? | `incas? · pizarro · virreinato del peru · conquista del peru` |
 | [ ] | 1551 | su Universidad de San Marcos se fundó en 1551, de las primeras de América | ¿Qué se enseñaba en la Universidad de San Marcos en 1551? | `universidades de america · universidad de san marcos` |
-| [ ] | 1746 | el terremoto y el maremoto de 1746 arrasaron Lima y el Callao | ¿Qué destruyó el terremoto de Lima de 1746? | `terremoto · maremoto · lisboa 1755 · ilustracion` |
+| [ ] | 1746 | el terremoto y el maremoto de 1746 arrasaron Lima y el Callao | ¿Qué destruyó el terremoto de Lima de 1746? | `terremoto de lisboa · lisboa,? 1755 · maremoto · tsunami` |
 | [ ] | 1821 | el 28 de julio de 1821 San Martín proclamó allí la independencia del Perú | ¿Cómo proclamó San Martín la independencia en Lima en 1821? | `independencia · emancipacion · napoleon` |
 
 ## Santiago de Chile
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1939 | en 1939 Neruda organizó el Winnipeg, que llevó a Chile a unos 2.200 refugiados españoles | ¿Qué fue el Winnipeg, el barco que Neruda llenó de exiliados? | `guerra civil · gernika · guernica · exilio` |
+| [ ] | 1939 | en 1939 Neruda organizó el Winnipeg, que llevó a Chile a unos 2.200 refugiados españoles | ¿Qué fue el Winnipeg, el barco que Neruda llenó de exiliados? | `guerra civil · gernika · guernica · exilio republicano · exiliados` |
 | [ ] | 1541 | Pedro de Valdivia la fundó en 1541 | ¿Cómo fundó Pedro de Valdivia Santiago en 1541? | `mapuche · valdivia · conquista de chile` |
 | [ ] | 1810 | el 18 de septiembre de 1810 se formó allí la Primera Junta de Gobierno | ¿Qué pasó en Santiago el 18 de septiembre de 1810? | `napoleon · 1808 · independencia · emancipacion` |
 
@@ -339,8 +339,8 @@ Incluye los hechos de: Mérida.
 
 | Comprobado | Año | Hecho (lo que dice el porqué) | Pregunta | Casa con |
 |---|---|---|---|---|
-| [ ] | 1485 | de allí salieron Cortés, de Medellín, y Pizarro, de Trujillo | ¿Por qué tantos conquistadores de América salieron de Extremadura? | `hernan cortes · pizarro · azteca · \binca · conquistadores · conquista de america` |
-| [ ] | 1557–1558 | Carlos V se retiró al monasterio de Yuste en 1557 y murió allí en 1558 | ¿Por qué Carlos V se retiró a morir a Yuste? | `carlos v\b · carlos i\b · imperio · lutero · reforma` |
+| [ ] | 1485 | de allí salieron Cortés, de Medellín, y Pizarro, de Trujillo | ¿Por qué tantos conquistadores de América salieron de Extremadura? | `hernan cortes · pizarro · azteca · incas? · conquistadores · conquista de america` |
+| [ ] | 1557–1558 | Carlos V se retiró al monasterio de Yuste en 1557 y murió allí en 1558 | ¿Por qué Carlos V se retiró a morir a Yuste? | `carlos v · carlos i de espana · yuste · emperador carlos` |
 
 ## Galicia (comunidad)
 
