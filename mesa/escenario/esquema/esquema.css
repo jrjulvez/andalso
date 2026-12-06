@@ -55,7 +55,7 @@
 .esq-lazos path.tronco{stroke-width:2.6px;opacity:.75}
 .esq-lazos path.tenue{opacity:.14}
 .esq-lazos path.solo-foco{opacity:0}
-.esq-lazos path.flujo{stroke-width:1.7px;opacity:.7}
+.esq-lazos path.flujo{stroke-width:1.2px;opacity:.75}
 .esq-lazos path.ruta{stroke-width:2.6px;opacity:.9;filter:drop-shadow(0 0 4px var(--c))}
 .esq-lazos path.contradice{stroke-dasharray:6 5}
 .esq-lazos path.mia{stroke:var(--luz);stroke-dasharray:2 6;stroke-width:2px;opacity:.9}
@@ -386,12 +386,13 @@
 /* en la espina del móvil el nombre del anillo ya está encima: el hueco pregunta */
 @media (max-width:760px){.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:'¿Cuál va aquí?';text-transform:none;letter-spacing:.02em;font-size:12.5px}}
 .esq-fondo .eje.sinfecha{stroke-dasharray:3 5;stroke:rgba(242,238,230,.26)}
-/* causa y efecto: implícitas, llaves y matices que cuelgan */
+/* causa y efecto: implícitas, saltos por el carril de arriba y matices que cuelgan */
 .esq-lazos path.flujo.implicito{stroke-width:1.2px;opacity:.42}
 .esq-lazos path.flujo.implicito.abre{stroke-dasharray:3 4}
-.esq-fondo .llave{fill:none;stroke-width:1.3px;opacity:.55;vector-effect:non-scaling-stroke}
-.esq-fondo .flujo-llave{fill:none;stroke-width:1.4px;opacity:.5;vector-effect:non-scaling-stroke}
-.esq-fondo .flujo-llave.punta{stroke:none;opacity:.6}
+.esq-lazos path.flujo.salto{opacity:.35;stroke-width:1.2px}
+.esq-lazos path.flujo.implicito.salto{opacity:.22}
+.esq[data-forma=causa] .esq-idea.breve .et small{display:none}
+.esq[data-forma=causa] .esq-idea.breve .et{--ancho:176px}
 .esq-fondo .cuelga{fill:none;stroke-width:1px;opacity:.45;vector-effect:non-scaling-stroke}
 .esq-idea.colgada .et b{font-size:14px;font-weight:550;color:#DCD7CE}
 /* posturas en el móvil: rótulos más estrechos para que quepan dos por fila */

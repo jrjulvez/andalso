@@ -6,7 +6,7 @@ Estado: pasada 3 lista para que la mire el coordinador (06-12). Encima de la pas
 - tres ejemplos de Historia de España;
 - traer sin cuenta ya no borra el tema anterior, «Tus temas» lleva títulos, más esquema en el móvil, etiquetas de hilos sin repetir y la nota de la pregunta abierta se queda;
 - `sw.js` en v59;
-- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (34 y NNN comprobaciones, 0 errores).
+- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (34 y 245 comprobaciones, 0 errores).
 
 Pasada 2 (06-12, 01:30 UTC). Hecho:
 - cada tema abre en su forma y nace con la transformación;
@@ -108,7 +108,7 @@ Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pas
   - el titular va en una línea;
   - el subtítulo, en dos, con un texto más corto;
   - el perfil y la vuelta van en filas finas que se deslizan.
-  - Resultado: el esquema empieza a 183 px (antes, 249) y se ven unos 460 px hasta los hilos (antes, 392).
+  - Resultado: el esquema empieza a 183 px (antes, 249) y se ven entre 458 y 477 px hasta los hilos según el ejemplo (antes, 392). Hay una comprobación para cada ejemplo.
   - Plegada, la cabecera deja el esquema en 122 px y se ven unos 520.
   - La franja de vistas (46 px, botones de 44 px para el dedo) es del visor y no se ha tocado.
 - **Las etiquetas de los hilos no se repiten.** Si los porqués empiezan igual («Te falta…» en los tres), la etiqueta dice el tipo de hilo:

@@ -447,12 +447,22 @@
     }
 
     // ---------- pintar un fotograma ----------
-    const camino = (f, a, b, ra, rb) => {
+    // un trazo en codos: tramos rectos con giros de 90° redondeados (radio 8), como un esquema dibujado, no curvas de editor
+    const codo = (pts, r = 8) => {
+      const f = v => (+v).toFixed(1); let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+      for (let k = 1; k < pts.length - 1; k++) {
+        const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], [x2, y2] = pts[k + 1], l1 = Math.hypot(x1 - x0, y1 - y0), l2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, l1 / 2, l2 / 2);
+        if (rr < .5) { d += `L${f(x1)},${f(y1)}`; continue; }
+        d += `L${f(x1 - (x1 - x0) / l1 * rr)},${f(y1 - (y1 - y0) / l1 * rr)}Q${f(x1)},${f(y1)} ${f(x1 + (x2 - x1) / l2 * rr)},${f(y1 + (y2 - y1) / l2 * rr)}`;
+      }
+      const z = pts[pts.length - 1]; return d + `L${f(z[0])},${f(z[1])}`;
+    };
+    const camino = (f, a, b, ra, rb, mx_) => {
       const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
       if (f === 'rama') { const mx = (a[0] + b[0]) / 2; return `M${a[0]},${a[1]}C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`; }
-      if (f === 'flujo') { const sg = dx >= 0 ? 1 : -1, sx = a[0] + (ra + 3) * sg, ex = b[0] - (rb + 6) * sg, mx = (sx + ex) / 2; return `M${sx},${a[1]}C${mx},${a[1]} ${mx},${b[1]} ${ex},${b[1]}`; }
+      if (f === 'flujo') { const sg = dx >= 0 ? 1 : -1, sx = a[0] + (ra + 3) * sg, ex = b[0] - (rb + 6) * sg, mx = mx_ != null && (mx_ - sx) * sg > 6 && (ex - mx_) * sg > 10 ? mx_ : (sx + ex) / 2; return Math.abs(dy) < 1 ? `M${sx},${a[1]}L${ex},${b[1]}` : codo([[sx, a[1]], [mx, a[1]], [mx, b[1]], [ex, b[1]]]); }
       if (f === 'flujoV') { const sg = dy >= 0 ? 1 : -1, sy = a[1] + (ra + 3) * sg, ey = b[1] - (rb + 6) * sg, my = (sy + ey) / 2; return `M${a[0]},${sy}C${a[0]},${my} ${b[0]},${my} ${b[0]},${ey}`; }
-      if (f === 'flujoL') { const sg = dy >= 0 ? 1 : -1, sx = a[0] - ra - 3, ex = b[0] - rb - 5, bx = Math.min(sx, ex) - 22 - Math.min(60, Math.abs(dy) * .12); return `M${sx},${a[1]}C${bx},${a[1] + 4 * sg} ${bx},${b[1] - 4 * sg} ${ex},${b[1]}`; }
+      if (f === 'flujoL') { const sx = a[0] - ra - 3, ex = b[0] - rb - 5, bx = Math.min(sx, ex) - 12 - Math.min(10, Math.abs(dy) * .02); return codo([[sx, a[1]], [bx, a[1]], [bx, b[1]], [ex, b[1]]]); }
       if (f === 'arco') { const k = .22, cx = (a[0] + b[0]) / 2 - dy * k, cy = (a[1] + b[1]) / 2 + dx * k; return `M${a[0]},${a[1]}Q${cx},${cy} ${b[0]},${b[1]}`; }
       const ux = dx / d, uy = dy / d; return `M${a[0] + ux * ra},${a[1] + uy * ra}L${b[0] - ux * rb},${b[1] - uy * rb}`;
     };
@@ -486,13 +496,14 @@
         } else {
           if (l.trasEt) { const NA = S.nodos.get(l.a); if (NA && !NA.el.classList.contains('sin') && B.p[0] > A.p[0] + NA.r + NA.w + 40) A = { p: [A.p[0] + NA.r + 7 + NA.w + 6, A.p[1]], r: 0 }; }
           if (enBloque && l.a === NC.id) A = { p: sale(A.p, B.p, rTexto()), r: 0 }; else if (enBloque && l.b === NC.id) B = { p: sale(B.p, A.p, rTexto()), r: 0 };
-          if (l.rodea != null && l.forma === 'flujo') { const Y = l.rodea * S.cam.k + S.cam.y, a = A.p, b = [B.p[0] - (B.r + 6), B.p[1]], r = 26; d = `M${a[0] + A.r + 3},${a[1]}C${a[0] + r * 2},${a[1]} ${a[0] + r},${Y} ${a[0] + r * 2.6},${Y}H${b[0] - r * 2.6}C${b[0] - r},${Y} ${b[0] - r * 2},${b[1]} ${b[0]},${b[1]}`; }
-          else d = camino(l.forma, A.p, B.p, A.r, B.r);
+          // un salto de varias columnas va por el carril de arriba (sobre las cabeceras), en codos
+          if (l.rodea != null && l.forma === 'flujo') { const Y = l.rodea * S.cam.k + S.cam.y, a = [A.p[0] + A.r + 3, A.p[1]], b = [B.p[0] - (B.r + 6), B.p[1]], xa = l.cxA != null ? l.cxA * S.cam.k + S.cam.x : a[0] + 18, xb = l.cxB != null ? l.cxB * S.cam.k + S.cam.x : b[0] - 18; d = codo([a, [Math.max(xa, a[0] + 6), a[1]], [Math.max(xa, a[0] + 6), Y], [Math.min(xb, b[0] - 10), Y], [Math.min(xb, b[0] - 10), b[1]], b]); }
+          else d = camino(l.forma, A.p, B.p, A.r, B.r, l.cx != null ? l.cx * S.cam.k + S.cam.x : null);
         }
         l.el.setAttribute('d', d);
       });
       const { W, H } = tam(), M = S.M || { t: 0, b: 0 }, pegaCab = S.forma === 'causa' && !esMovil();
-      capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); let top = y + (+r.dataset.py || 0); if (pegaCab && r.classList.contains('cabeza')) top = Math.max(top, M.t - 4); r.style.left = (x + (+r.dataset.px || 0)) + 'px'; r.style.top = top + 'px'; });
+      capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); let top = y + (+r.dataset.py || 0); if (pegaCab && r.classList.contains('cabeza')) top = Math.max(top, M.t); r.style.left = (x + (+r.dataset.px || 0)) + 'px'; r.style.top = top + 'px'; });
       porques.forEach(q => { try { const L = q.l.el.getTotalLength(), p = q.l.el.getPointAtLength(L / 2), w = q.el.offsetWidth || 200; q.el.style.left = lim(p.x, 8 + w / 2, W - 8 - w / 2) + 'px'; q.el.style.top = lim(p.y, 30, H - 30) + 'px'; } catch (e) { } });
       const z = $('.esq-zoom span'); if (z) z.textContent = Math.round(k * 100) + '%';
       const es = $('.esq-escala'); if (es) { const mU = S.L && S.L.escala; es.hidden = !mU; if (mU) { const obj = 110 * mU / k, pot = Math.pow(10, Math.floor(Math.log10(obj))), largo = [1, 2, 5, 10].map(f => f * pot).filter(v => v <= obj).pop() || pot; es.firstChild.style.width = (largo * k / mU).toFixed(1) + 'px'; es.lastChild.textContent = largo >= 1000 ? fmtNum(largo / 1000) + ' km' : Math.round(largo) + ' m'; } }
@@ -683,7 +694,7 @@
         if (cSin) pos[E.centro.id] = { x: 0, y: -60 - hDe(E.centro.id), lado: 'der' };
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0 };
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0, arriba: movil };
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después
@@ -751,40 +762,52 @@
       const yi = {}; cols.forEach(cs => { cs.sort((a, b) => (tiempoDe(a.fecha) ?? 1e12) - (tiempoDe(b.fecha) ?? 1e12)); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
       for (let pase = 0; pase < 4; pase++) cols.forEach(cs => { cs.forEach(i => { const v = vecinos.filter(r => (r.a === i.id || r.b === i.id) && r.a !== c.id && r.b !== c.id).map(r => yi[r.a === i.id ? r.b : r.a]).filter(x => x != null); i._b = v.length ? v.reduce((a, b) => a + b, 0) / v.length : yi[i.id]; }); cs.sort((a, b) => a._b - b._b); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
       const pregunta = /\?\s*$/.test(c.titulo);
-      // cabeceras: el papel que más pesa en la columna, sin repetir la de al lado (se elige del centro hacia fuera)
-      const cands = (cs, v) => { if (v === 0) return [pregunta ? 'La pregunta' : 'El hecho']; if (pregunta && rol(porId(cs[0].id)) === 'postura') return ['Las explicaciones']; const hay = cols.some(x => rol(porId(x[0].id)) === 'postura'), m = {}; cs.forEach(i => { m[i.papel] = (m[i.papel] || 0) + 1; }); return (pregunta && hay && v < 0 && cs.every(i => rol(i) === 'antes') ? ['Lo que pasó'] : []).concat(Object.entries(m).sort((a, b) => b[1] - a[1]).map(x => rotulo(x[0]))); };
-      const cabezas = cols.map(() => '');
-      const orden_ = cols.map((_, n) => n).sort((a, b) => Math.abs(niveles[a]) - Math.abs(niveles[b]));
-      orden_.forEach(n => { const v = niveles[n], vecino = v < 0 ? cabezas[n + 1] : v > 0 ? cabezas[n - 1] : ''; const cs_ = cands(cols[n], v); cabezas[n] = cs_.find(h => h !== vecino) || (v < 0 ? 'Antes' : 'Y luego'); });
+      // cabeceras por nivel, nunca repetidas (se eligen del centro hacia fuera): el nombre dice a qué distancia del hecho está la columna
+      const ANTES_N = ['De dónde viene', 'Antes aún', 'Más atrás', 'El origen', 'Lo más lejano'], DESP_N = ['Lo que provocó', 'Lo que vino después', 'Y más tarde', 'A la larga', 'Lo último'];
+      const todas = (cs, r_) => cs.every(i => rol(i) === r_), hayPost = cols.some(cs => todas(cs, 'postura'));
+      const cabezas = cols.map(() => ''), usadas = new Set();
+      cols.map((_, n) => n).sort((x, y) => Math.abs(x - n0) - Math.abs(y - n0) || x - y).forEach(n => {
+        const d = n - n0, cs = cols[n], lista = d < 0 ? ANTES_N : DESP_N;
+        const cand = !d ? [pregunta ? 'La pregunta' : 'El hecho'] : todas(cs, 'postura') ? ['Las explicaciones'] : d > 0 && todas(cs, 'abierto') ? ['Lo que sigue abierto'] : d === -1 && pregunta && hayPost && todas(cs, 'antes') ? ['Lo que pasó'] : [];
+        cabezas[n] = cand.concat(lista.slice(Math.min(Math.abs(d) - 1, lista.length - 1)), lista).find(h => h && !usadas.has(h)) || (d < 0 ? 'Antes' : 'Después') + ' (' + Math.abs(d) + ')';
+        usadas.add(cabezas[n]);
+      });
+      const colDe = {}; cols.forEach((cs, n) => cs.forEach(i => { colDe[i.id] = n; }));
+      const salto = (a_, b_) => colDe[a_] != null && colDe[b_] != null && Math.abs(colDe[b_] - colDe[a_]) >= 2;
+      const hayLargos = aristas.concat(implicitas).some(e => salto(e.a, e.b));
+      // con muchas ideas, modo breve: sin fechas bajo el nombre y rótulos más estrechos (todo cabe en la pantalla)
+      const breve = !movil && vis.length >= 16;
+      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.toggle('breve', breve); if (breve) mide(N); });
       const altoI = i => hDe(i.id) + (colgados[i.id] || []).reduce((t, s) => t + hDe(s.id) + 12, 0);
       const ponColgados = (i, x, y) => { let yy = y + hDe(i.id) + 12; (colgados[i.id] || []).forEach(s => { pos[s.id] = { x: x + 22, y: yy, lado: 'der', cuelga: true }; svg.push(`<path class="cuelga" d="M${x},${y + 8}V${yy}H${x + 16}" style="stroke:${COLOR[s.papel] || HUESO}"/>`); yy += hDe(s.id) + 12; }); };
-      let fondoY = 0;
+      let carril = null, caja = null, xCol = () => 0, codoX = () => null;
       if (!movil) {
-        // cada rótulo a la derecha de su punto; la flecha sale de donde acaba el texto y entra por el punto siguiente
-        const wMax = cs => Math.max(120, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22)))), X = [0];
-        for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + Math.max(236, 13 + wMax(cols[n - 1]) + 104));
-        const xCol = n => X[n] - X[n0], altoC = cs => cs.reduce((t, i) => t + altoI(i) + 30, 0) - 30;
-        cols.forEach((cs, n) => {
-          const x = xCol(n), alto = altoC(cs); let y = -alto / 2 + 9;
-          cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; ponColgados(i, x, y); y += altoI(i) + 30; });
-          fondoY = Math.max(fondoY, alto / 2);
-        });
-        const top = -Math.max(...cols.map(cs => altoC(cs) / 2), 60) - 24;
-        cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: top - 26, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = x - 30; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${fondoY + 10}"/>`); } });
-        // una columna lejos del centro cuyas ideas no llevan a ninguna concreta: una llave que las recoge y una flecha a la columna siguiente
-        cols.forEach((cs, n) => {
-          if (n >= n0 - 1 || niveles[n] >= 0) return;
-          const sueltas = cs.filter(i => !orden.some(e => e.a === i.id && capa[e.b] != null && capa[e.b] > capa[i.id])); if (sueltas.length < 2) return;
-          const ys = sueltas.map(i => pos[i.id].y), y0 = Math.min(...ys) - 10, y1 = Math.max(...ys.map((y, k) => y + altoI(sueltas[k]) - 9)) + 4, ym = (y0 + y1) / 2;
-          const xb = xCol(n) + 13 + wMax(cs) + 14, xe = xCol(n + 1) - 20, col_ = COLOR[cs[0].papel] || HUESO;
-          svg.push(`<path class="llave" style="stroke:${col_}" d="M${xb},${y0}Q${xb + 9},${y0} ${xb + 9},${y0 + 12}V${ym - 10}Q${xb + 9},${ym} ${xb + 17},${ym}Q${xb + 9},${ym} ${xb + 9},${ym + 10}V${y1 - 12}Q${xb + 9},${y1} ${xb},${y1}"/>`,
-            `<path class="flujo-llave" style="stroke:${col_}" d="M${xb + 20},${ym}H${xe}"/><path class="flujo-llave punta" style="fill:${col_}" d="M${xe},${ym}l-8,-4.5v9z"/>`);
-          sueltas.forEach(i => { i._llave = true; });
-        });
+        // área útil estricta: las columnas se reparten el ancho (y nunca menos de lo que mide su rótulo más ancho y un hueco para la flecha);
+        // el hueco entre ideas se estrecha hasta que cabeceras, cadena y lo que queda al margen caben de alto
+        const { W, H } = tam(), M = margenes(), aw = W - M.l - M.r - 12, ah = H - M.t - M.b - 8;
+        const wMax = cs => Math.max(90, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22))));
+        const anchos = cols.map(cs => 13 + wMax(cs)), suma = anchos.reduce((t, w) => t + w, 0);
+        const gapX = cols.length > 1 ? lim((aw - suma) / (cols.length - 1), 56, 120) : 0, X = [0];
+        for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + anchos[n - 1] + gapX);
+        xCol = n => X[n] - X[n0]; codoX = n => (n < cols.length - 1 ? xCol(n) + anchos[n] + gapX / 2 : null);
+        const filasM = []; { let x = 0, fila = []; margen.forEach(i => { const w = wDe(i.id) + 48; if (x + w > aw && fila.length) { filasM.push(fila); fila = []; x = 0; } fila.push([i, x, w]); x += w; }); if (fila.length) filasM.push(fila); }
+        const altoFila = f => Math.max(...f.map(([i]) => hDe(i.id))) + 6 + 5 + 22;
+        const altoM = margen.length ? 56 + filasM.reduce((t, f) => t + altoFila(f), 0) - 16 : 0;
+        const altoC = (cs, g) => cs.reduce((t, i) => t + altoI(i) + g, 0) - g;
+        const cabeH = 40 + (hayLargos ? 24 : 0);
+        let g = 30; for (const g_ of [30, 24, 18, 14, 10, 6]) { g = g_; if (cabeH + Math.max(...cols.map(cs => altoC(cs, g_))) + altoM <= ah) break; }
+        const maxA = Math.max(...cols.map(cs => altoC(cs, g)), 40);
+        cols.forEach((cs, n) => { const x = xCol(n); let y = -altoC(cs, g) / 2 + 9; cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; ponColgados(i, x, y); y += altoI(i) + g; }); });
+        const top = -maxA / 2 - 12, yCab = top - 26;
+        cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: yCab, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = xCol(n) - gapX / 2; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${maxA / 2 + 10}"/>`); } });
+        if (hayLargos) carril = yCab - 24;
+        const fin = xCol(cols.length - 1) + anchos[cols.length - 1];
+        caja = [xCol(0) - 12, carril != null ? carril - 6 : yCab, fin, maxA / 2];
+        // lo que queda al margen, en filas bajo el pie real de la cadena (el rótulo más bajo), nunca encima de ella
         if (margen.length) {
-          const xa = xCol(0) - 20, ancho = Math.max(xCol(cols.length - 1) + wMax(cols[cols.length - 1]) - xa, 900), y0 = fondoY + 110; let x = xa, y = y0, fila = 0;
-          rot.push({ x, y: y0 - 34, html: 'Al margen · ' + esc([...new Set(margen.map(i => rotulo(i.papel)))].join(' · ')), cl: 'balda' });
-          margen.forEach(i => { const w = wDe(i.id) + 40; if (x + w > xa + ancho && fila) { x = xa; y += 80; fila = 0; } pos[i.id] = { x: x + w / 2 - 20, y, lado: 'aba', balda: true }; x += w; fila++; });
+          const pie = Math.max(...cadena.map(i => pos[i.id].y - 9 + altoI(i))), xa = xCol(0) - 6; let y = pie + 56;
+          rot.push({ x: xa, y: y - 34, html: 'Al margen · ' + esc([...new Set(margen.map(i => rotulo(i.papel)))].join(' · ')), cl: 'balda' });
+          filasM.forEach(f => { f.forEach(([i, x, w]) => { pos[i.id] = { x: xa + x + (w - 48) / 2, y, lado: 'aba', balda: true }; }); y += altoFila(f); });
         }
       } else {
         // en el móvil, de arriba abajo: cada columna es un tramo; las flechas van por la izquierda, los rótulos a la derecha
@@ -796,22 +819,19 @@
         });
         if (margen.length) { y += 20; rot.push({ x: 0, dx: -6, y, html: 'Al margen', cl: 'balda' }); y += 34; margen.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der', balda: true }; y += hDe(i.id) + 24; }); }
       }
-      // en el escritorio, una flecha que se salta columnas las rodea por debajo (o por encima) en vez de cruzar sus rótulos
-      const colDe = {}; cols.forEach((cs, n) => cs.forEach(i => { colDe[i.id] = n; }));
-      const bordes = cols.map(cs => { const ys = cs.map(i => pos[i.id] && pos[i.id].y).filter(y => y != null); return ys.length ? [Math.min(...ys) - 22, Math.max(...cs.map(i => pos[i.id].y + altoI(i)))] : [0, 0]; });
-      const rodeo = (a, b) => { if (movil || colDe[a] == null || colDe[b] == null || Math.abs(colDe[b] - colDe[a]) < 2) return null; const n1 = Math.min(colDe[a], colDe[b]) + 1, n2 = Math.max(colDe[a], colDe[b]); const ym = (pos[a].y + pos[b].y) / 2; let arriba_ = 1e9, abajo_ = -1e9; for (let n = n1; n < n2; n++) { arriba_ = Math.min(arriba_, bordes[n][0]); abajo_ = Math.max(abajo_, bordes[n][1]); } return ym < (arriba_ + abajo_) / 2 && ym < 0 ? arriba_ - 18 : abajo_ + 22; };
-      const flujo = (a, b, cl, rel, col_) => lazos.push({ clave: a + '>' + b, a, b, forma: movil ? 'flujoL' : 'flujo', cl, c: col_, flecha: true, rel, trasEt: !movil, rodea: rodeo(a, b) });
+      // un salto de más de una columna: en el escritorio, por un carril sobre las cabeceras, tenue y encendido con el foco; en el móvil, solo con el foco
+      const flujo = (a, b, cl, rel, col_) => { const sl = salto(a, b); lazos.push({ clave: a + '>' + b, a, b, forma: movil ? 'flujoL' : 'flujo', cl: cl + (sl ? (movil ? ' solo-foco' : ' salto') : ''), c: col_, flecha: true, rel, trasEt: !movil, rodea: sl && !movil ? carril : null, cx: movil ? null : codoX(colDe[a]), cxA: movil || !sl ? null : codoX(colDe[a]), cxB: movil || !sl || colDe[b] == null ? null : codoX(colDe[b] - 1) }); };
       causales.forEach(r => { if (pos[r.a] && pos[r.b] && !pos[r.a].balda && !pos[r.b].balda && !pos[r.a].cuelga && !pos[r.b].cuelga) flujo(r.a, r.b, 'flujo' + (r.mia ? ' mia' : ''), r, COLOR[(porId(r.a) || {}).papel] || HUESO); });
       // las implícitas: más tenues; en el escritorio, las de una columna lejana las recoge la llave
       implicitas.forEach(e => {
-        if (!pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const A = porId(e.a); if (A._llave && !movil) return;
+        if (!pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const A = porId(e.a);
         const col_ = e.a === c.id ? (COLOR[(porId(e.b) || {}).papel] || HUESO) : (COLOR[A.papel] || HUESO);
         flujo(e.a, e.b, 'flujo implicito' + (e.abierto ? ' abre' : ''), { a: e.a, b: e.b, tipo: e.a === c.id ? (e.abierto ? 'despues' : 'provoca') : 'explica', tipoTxt: '', porque: '' }, col_);
       });
       // los hechos ordenados por fecha que no se unen por una causa: un trazo fino de lo anterior a lo posterior
       orden.forEach(e => { if (causales.some(r => r.a === e.a && r.b === e.b) || !pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const r = E.relaciones.find(r => (r.a === e.a && r.b === e.b) || (r.a === e.b && r.b === e.a)); flujo(e.a, e.b, 'flujo implicito', r, COLOR[(porId(e.a) || {}).papel] || HUESO); });
-      vis.forEach(i => { delete i._llave; delete i._b; });
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !lazos.some(l => (l.a === r.a && l.b === r.b) || (l.a === r.b && l.b === r.a)) && !(cuelga[r.a] === r.b || cuelga[r.b] === r.a))), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .78, kmax: 1, fijos: true, arriba: movil, medioY: movil ? null : 0 };
+      vis.forEach(i => { delete i._b; });
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !lazos.some(l => (l.a === r.a && l.b === r.b) || (l.a === r.b && l.b === r.a)) && !(cuelga[r.a] === r.b || cuelga[r.b] === r.a))), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .62, kmax: 1, fijos: true, arriba: movil, caja };
     };
     function N_R(i) { return i.centro ? 9 : 6; }
 
@@ -909,15 +929,13 @@
       });
       resto.forEach(i => { if (!unida(i)) return; const v = vuelta(i); co[i.id] = [lim(co[i.id][0] + v[0] * .2, -.95, .95), lim(co[i.id][1] + v[1] * .2, -.95, .95)]; }); // las que caen en el mismo sitio se abren un poco
       // sin pisarse: se separan las cajas de punto y rótulo, con holgura
-      const ns = [c].concat(xs).map(i => { const N = S.nodos.get(i.id), b = cajaTodo(Object.assign({}, N, { desp: 0, r: i.centro ? 9 : rol(i) === 'postura' ? 9 : 6 }), 'aba'); const px = movil ? 6 : 12, py = movil ? 4 : 8; return { id: i.id, x: co[i.id][0] * Rx, y: -co[i.id][1] * Ry, caja: [b[0] - px, b[1] - py, b[2] + px, b[3] + py + 2], fijo: i.centro || (movil && rol(i) === 'postura') }; });
+      const ns = [c].concat(xs).map(i => { const N = S.nodos.get(i.id), b = cajaTodo(Object.assign({}, N, { desp: 0, r: i.centro ? 9 : rol(i) === 'postura' ? 9 : 6 }), 'aba'); const px = movil ? 6 : 12, py = movil ? 4 : 8; return { id: i.id, x: co[i.id][0] * Rx, y: -co[i.id][1] * Ry, caja: [b[0] - px, b[1] - py, b[2] + px, b[3] + py + 2], fijo: !!i.centro }; }); // el área útil ya impide que nada se salga
       // área útil estricta: el plano entero (ideas, polos y flechas) cabe en ella a zoom 1; en el móvil, de ancho (de alto se recorre)
       const aw = W - M.l - M.r, ah = H - M.t - M.b, hx = aw / 2 - 4, hy = movil ? 1e6 : ah / 2 - 4;
       const anchoPolo = t => { const b = cajaRot({ x: 0, y: 0, html: esc(t), cl: 'polo' }, 1); return b[2] - b[0]; }, altoPolo = t => { const b = cajaRot({ x: 0, y: 0, html: esc(t), cl: 'polo arr' }, 1); return b[3] - b[1]; };
       const ex = movil ? Math.min(Rx + 24, hx) : Math.min(Rx + 60, hx - (E.ejes ? Math.max(...E.ejes.x.map(anchoPolo)) + 14 : 8));
       const eyMaxA = hy - (E.ejes ? altoPolo(E.ejes.y[1]) + 12 : 4), eyMaxB = hy - (E.ejes ? altoPolo(E.ejes.y[0]) + 12 : 4);
       const area = [-hx, hx, -eyMaxA, eyMaxB];
-      // en el móvil, las posturas se quedan donde caen (dentro de la pantalla) y lo demás se aparta: ninguna postura se sale de la vista
-      if (movil) ns.forEach(n => { if (!n.fijo || n.id === c.id) return; n.x = lim(n.x, -hx - n.caja[0], hx - n.caja[2]); });
       // los rótulos de los polos horizontales (si los hay) son obstáculos fijos: ninguna idea se pone encima;
       // los verticales se ponen después, más allá de la idea más alta y de la más baja
       if (E.ejes) {
