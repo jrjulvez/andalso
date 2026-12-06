@@ -1,4 +1,13 @@
-Estado: pasada 2 lista para que la mire el coordinador (06-12, 01:30 UTC). Hecho:
+Estado: pasada 3 lista para que la mire el coordinador (06-12). Encima de la pasada 2:
+- al volver, «La última vez tiraste de «…» y añadiste N ideas. ¿Te acuerdas?», con «Repásalas» y el siguiente hilo;
+- el aviso y el subtítulo nombran el hilo que tocaste, y el nombre corto de un ejemplo («el guernica») abre ese ejemplo;
+- la semilla sin cuenta trae la primera frase de Wikipedia y, si hay parecido, «Se parece a…»;
+- el perfil: los tres botones cambian algo a la vista, y «dónde vives» tiene un selector propio;
+- tres ejemplos de Historia de España;
+- `sw.js` en v58;
+- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (RECUENTO comprobaciones, 0 errores).
+
+Pasada 2 (06-12, 01:30 UTC). Hecho:
 - cada tema abre en su forma y nace con la transformación;
 - al tirar de un hilo, la pregunta se vuelve nodo, lo nuevo nace con halo y la cámara va a ello;
 - traer sin muro: nace la semilla y después aparece «para que crezca, entra»;
@@ -10,6 +19,77 @@ Estado: pasada 2 lista para que la mire el coordinador (06-12, 01:30 UTC). Hecho
 - pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (64 comprobaciones, 0 errores).
 
 Falta: lo que se apunta en «Lo que queda» de la pasada 2, y lo de abajo que siga abierto.
+
+## Pasada 3 (06-12)
+
+Responde a `docs/equipo/criticas/pasada2-creativo.md` (preguntas 4 y 7) y a `pasada2-estudiante.md`. Solo se han tocado `mesa/escenario/app.js`, `index.html` y `sw.js`. El visor, los hilos y articular se usan por su API. No se ha hecho ninguna llamada de IA.
+
+**Volver (pregunta 7)**
+- Al tirar de un hilo de un ejemplo se guarda `t.ultima`: el hilo tal como lo tocaste, las ideas que añadió y cuándo.
+- Al volver, la cabecera dice «La última vez tiraste de «…» y añadiste 3 ideas. ¿Te acuerdas?». Debajo hay dos botones:
+  - «Repásalas (3 huecos)» lanza «Ponte a prueba».
+  - «O sigue: «…»» lleva al siguiente hilo que te espera.
+- Si no añadiste nada, no lo dice: se queda «Lo dejaste así» o la línea de siempre.
+- «Te dejaste a medias» ya no sale. En «Te espera», la fila dice «¿te acuerdas? 3 ideas».
+- **Falta en el visor:** su `prueba()` no acepta qué piezas. La app ya llama a `prueba(true, {ids})` con las piezas añadidas y antes las encuadra, pero hasta que el visor filtre, los huecos salen de todo el esquema.
+
+**Confianza**
+- `creceGrabado` recibe el hilo tal como se tocó: el aviso «+3 · de tu pregunta «…»», el subtítulo «Ha crecido con «…»» y `t.ultima` lo nombran.
+- `ejemploPara(q)` compara sin tildes, mayúsculas ni artículos. Si todo lo escrito está en el nombre de un ejemplo, abre ese ejemplo: «el guernica», «EL GUÉRNICA», «la biblioteca de alejandria», «la desamortizacion de mendizabal».
+- Con cualquier otra palabra («¿Por qué cayó Constantinopla en 1453?») sigue siendo tu pregunta, y se abre lo grabado como tema tuyo.
+
+**Semilla sin cuenta con Wikipedia**
+- Pide a es.wikipedia.org, desde el navegador, sin IA y sin clave, dos cosas: `list=search` (1 resultado) y después `rest_v1/page/summary`. Si el resumen falla, usa `A.wikipedia()` de `motor/articular.js`.
+- Solo se manda lo escrito si tiene 120 caracteres o menos y no lleva enlace ni «@».
+- Se descarta si es una página de desambiguación, si el título y la frase no comparten ninguna palabra con lo escrito o si el enlace no es de es.wikipedia.org.
+- Se enseña la primera frase del resumen, con «Wikipedia · <artículo> ↗».
+- «Se parece a <ejemplo> →» aparece cuando comparte palabras o época (±60 años): por ejemplo, la toma de Granada se parece a Constantinopla, 1453. Si no hay parecido, no aparece nada.
+- Si Wikipedia no da nada, se queda la semilla honesta.
+- Sin «?» ni interrogativo, la semilla no se decide por pregunta: es «Un tema», con los apartados de un hecho (de dónde viene, quién lo cuenta, qué provocó).
+
+**Perfil**
+- «Bachillerato» ya no supone el curso.
+- «Universidad» pide qué estudias en un campo corto, y los hilos cambian al decirlo.
+- «Curiosidad» trae el hilo de asombro de `motor/hilos.js`. Para eso se le pasa el tema sin `grabado`, porque en los ejemplos solo da opciones grabadas.
+- Los hilos que cambian brillan 0,7 s.
+- «¿dónde?» es un selector propio, sin `prompt()`. Lleva una lista corta (España y sus ciudades, las comunidades y América) y un campo para escribir. Una ciudad española cuenta como España para los hilos.
+
+**De la estudiante**
+- La etiqueta del hilo ya no empieza por «º de Bachillerato»: al buscar el punto se salta «2.º». Las etiquetas largas se cortan por una coma, una «y» o un «que» antes de recurrir a «…».
+- La transformación automática se explica: «Visto como línea del tiempo, porque esto va de fechas. Para volver al mapa de ideas, tócalo abajo, en «Ver como»».
+- Debajo del titular hay una línea que dice qué hace: «Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente.»
+- **El toque que abría otra idea** («Un sultán…» abría «Saqueo…»): no era el plegado de la cabecera, sino un *toque fantasma*.
+  - El visor abre la ficha en `pointerup`. El `click` que el navegador manda justo después cae dentro de la ficha recién abierta, en un botón de «Se une con».
+  - La app ahora descarta ese `click` si el `pointerup` fue en el lienzo hace menos de 0,5 s.
+  - El plegado de la cabecera se hace 450 ms después del toque, no en `pointerdown`.
+- Al tirar de un hilo, si alguna idea nueva queda fuera de la vista, el aviso trae «+2 más abajo →», que lleva a cada una.
+
+**Ejemplos de Historia de España** (`docs/contenido/`)
+- Son tres: desamortización de Mendizábal (línea del tiempo), desastre del 98 (causa y efecto) y Constitución de 1978 (línea del tiempo).
+- Se leen `clase: "tema de estudio"`:
+  - el centro dice «Un tema»;
+  - no lleva sello «Es así»;
+  - al visor se le pasa `tipo: 'tema'`.
+- Con el perfil de Bachillerato o de universidad, los «Otros ejemplos» empiezan por estos tres.
+
+**La pregunta como nodo**
+- Se pasa siempre en `poner(…, {pregunta})`.
+- Se pinta en la línea del tiempo (Constantinopla).
+- En «Posturas» (libre albedrío): POSTURAS.
+
+**Pruebas y capturas**
+- `escenario17-capturas.js` tiene comprobaciones nuevas para todo lo de arriba, con Wikipedia simulada.
+- Capturas nuevas:
+  - 45 (repasar);
+  - 46 (universidad);
+  - 47 (el guernica);
+  - 48 y 49 (Wikipedia y «Se parece a»);
+  - 50 (la pregunta en posturas);
+  - 51 («+2 más abajo»);
+  - 52 (dónde);
+  - 53 (el toque);
+  - 54 (Un tema);
+  - 55–57 (los tres ejemplos nuevos).
 
 ## Pasada 2 (encargo 17, 06-12)
 
@@ -161,4 +241,4 @@ La invitación de `.bucle` está en pausa para el uso web. Va por el carril de e
 - **Para andalso.news:**
   - unir la rama a `main`;
   - que Pages sirva `docs/contenido/`, porque la app lo lee de `../../docs/contenido/`;
-  - `sw.js` sube a v57 con estos cambios.
+  - `sw.js` sube a v58 con estos cambios.

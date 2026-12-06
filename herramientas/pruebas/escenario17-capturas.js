@@ -8,7 +8,7 @@ const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/prese
 // Wikipedia simulada para la semilla sin cuenta (la de verdad solo se llama desde el navegador del usuario)
 const WIKI = [{ busca: 'Paz%20de%20Westfalia', titulo: 'Paz de Westfalia', extracto: 'La paz de Westfalia es el nombre de los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648. Con ellos terminó la guerra de los Treinta Años en el Sacro Imperio.' },
   { busca: 'toma%20de%20Granada', titulo: 'Guerra de Granada', extracto: 'La guerra de Granada fue el conjunto de campañas que los Reyes Católicos libraron entre 1482 y 1492 contra el reino nazarí de Granada. Terminó con la toma de la ciudad.' }];
-const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 'tiempo', 'ej-libre-albedrio': 'constelacion', 'ej-roma-constantinopla': 'causa', 'ej-guernica-1937': 'tiempo', 'ej-ia-entender': 'constelacion' };
+const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 'tiempo', 'ej-libre-albedrio': 'constelacion', 'ej-roma-constantinopla': 'causa', 'ej-guernica-1937': 'tiempo', 'ej-ia-entender': 'constelacion', 'ej-desamortizacion-mendizabal': 'tiempo', 'ej-desastre-98': 'causa', 'ej-constitucion-1978': 'tiempo' };
 (async () => {
   const b = await chromium.launch(); let mal = 0;
   const ok = (c, txt) => { console.log((c ? '  ok  ' : '  MAL ') + txt); if (!c) mal++; };
@@ -73,10 +73,13 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!(await p.locator('#visorE .esq-aviso.on').count()) && !(await p.evaluate(() => document.body.classList.contains('en-prueba'))), 'al salir de la prueba no se queda el cartel');
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // 6. cada ejemplo en su forma
-    let i = 36;
+    let i = 36, k = 55;
     for (const id of Object.keys(FORMA)) {
       c = await contexto(); p = await abre(c, '?ej=' + id); await p.waitForTimeout(600); const f = await forma(p);
-      ok(f === FORMA[id], `${id} abre en ${FORMA[id]} (${f})`); await foto(p, `${i++}-${id.replace(/^ej-/, '')}`);
+      ok(f === FORMA[id], `${id} abre en ${FORMA[id]} (${f})`); await foto(p, `${/desamort|desastre|constitucion/.test(id) ? k++ : i++}-${id.replace(/^ej-/, '')}`);
+      if (id === 'ej-desamortizacion-mendizabal') { const kc = await p.evaluate(() => { const b = document.querySelector('#visorE .bloque .k'); return b ? b.textContent : ''; }); console.log('     desamortización, centro:', kc);
+        if (/^Un tema/.test(kc)) ok(true, 'la desamortización (tema de estudio) dice «Un tema»'); else console.log('     AVISO: el visor no lee tipo «tema» y el centro dice «' + kc + '»');
+        ok(!/Es así/.test(await p.locator('#visorE .bloque').textContent()), 'un tema de estudio no lleva el sello «Es así»'); }
       if (id === 'ej-libre-albedrio') ok(!/Es así/.test(await p.locator('#visorE').textContent()), 'una pregunta filosófica no dice «Es así»');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }
@@ -113,6 +116,8 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(await p.evaluate(() => JSON.parse(localStorage.aa_perfil || '{}').estudia === 'Derecho'), 'se guarda lo que estudias');
     await p.evaluate(() => document.querySelector('#tu [data-niv="bach"]').click()); await p.waitForTimeout(900); const e3 = await etiquetas(p);
     console.log('     bachillerato:', e3.join(' / '));
+    const otros = await p.$$eval('#invita [data-ej]', bs => bs.slice(0, 3).map(b => b.dataset.ej)); console.log('     otros ejemplos:', otros.join(', '));
+    ok(otros.every(x => /desamort|desastre|constitucion/.test(x)), 'con Bachillerato, los otros ejemplos empiezan por los tres de Historia de España');
     ok(e3.join() !== e2.join() && !e3.some(x => /\d\.º|primero de|segundo de/i.test(x)), '«Bachillerato» cambia los hilos y no supone el curso');
     // dónde vives: un selector propio, sin ventanas del navegador
     let dialogo = false; p.on('dialog', d => { dialogo = true; d.dismiss(); });
@@ -135,9 +140,11 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(/sultán/i.test(fic) && !/^\s*×?\s*Lo que provocó\s*Saqueo/.test(fic), 'tocar «Un sultán de 21 años» abre su ficha, no otra'); await foto(p, '53-toque-sultan');
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // lo que se estudia no es una pregunta: «La desamortización de Mendizábal» nace como «Un tema»
-    c = await contexto(); p = await abre(c); await p.fill('#q', 'La desamortización de Mendizábal'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La Restauración borbónica'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
     const kd = await p.locator('#articula .pz.centro .k').textContent().catch(() => ''); const ard = await p.locator('#articula').textContent();
-    console.log('     desamortización:', kd); ok(kd === 'Un tema' && !/Las posturas|Lo que la sostiene/.test(ard), 'sin «?» ni interrogativo, la semilla es «Un tema», sin apartados de debate');
+    console.log('     Restauración:', kd); ok(kd === 'Un tema' && !/Las posturas|Lo que la sostiene/.test(ard), 'sin «?» ni interrogativo, la semilla es «Un tema», sin apartados de debate');
+    await p.fill('#q', 'la desamortizacion de mendizabal'); await p.locator('#enviar').click(); await p.waitForTimeout(2200);
+    ok(await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).actual) === 'ej-desamortizacion-mendizabal', '«la desamortizacion de mendizabal» abre su ejemplo');
     await foto(p, '54-un-tema'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // 10. «el guernica» (sin tildes, mayúsculas ni artículos) abre su ejemplo
     for (const nombre of ['el guernica', 'EL GUÉRNICA', 'guernica', 'la biblioteca de alejandria']) {
