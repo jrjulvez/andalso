@@ -486,5 +486,88 @@ ok(!Hm.DOMINIOS.find(d => d.id === 'independencia1808').re.test('guerra de indep
 ok(Hm.puertas(semilla('la guerra de independencia de Estados Unidos'), { donde: 'Madrid' }, []).every(x => !/Bailén|Bayona|2 de mayo/.test(x.q)), 'semilla de la independencia de Estados Unidos: ni Bailén ni el Dos de Mayo');
 Hm.ponEjemplos(HILOS_JSON);
 
+// ---------- pasada 7 (críticas pasada5-creativo.md y pasada5-estudiante.md): lo que se trae y no está en la base también tiene hilos ----------
+// Los 11 temas que salían con 0 hilos, más Westfalia (que sacaba «Las Meninas» por caer cerca) y la Gloriosa. Con Madrid y 2.º de
+// Bachillerato, con el perfil vacío y con otros perfiles; sin Wikipedia (429) y con su primera frase.
+const WIKI7 = {
+  'La toma de Granada en 1492': { titulo: 'Guerra de Granada', frase: 'La guerra de Granada fue el conjunto de campañas militares que tuvieron lugar entre 1482 y 1492, emprendidas por la reina Isabel I de Castilla y su esposo, el rey Fernando II de Aragón.' },
+  'Chernóbil': { titulo: 'Accidente de Chernóbil', frase: 'El accidente nuclear de Chernóbil ocurrió el 26 de abril de 1986 durante una prueba de seguridad de turbina, tras explotar el reactor 4 de la central nuclear de Chernóbil.' },
+  'el muro de Berlín': { titulo: 'Muro de Berlín', frase: 'El Muro de Berlín fue un muro de seguridad que formaba parte de la frontera interalemana desde el 13 de agosto de 1961 hasta el 9 de noviembre de 1989.' },
+  'el Quijote': { titulo: 'Don Quijote de la Mancha', frase: 'Don Quijote de la Mancha es una novela escrita por el español Miguel de Cervantes Saavedra.' },
+  'Lepanto': { titulo: 'Batalla de Lepanto', frase: 'La batalla de Lepanto fue un combate naval que tuvo lugar el 7 de octubre de 1571 en el golfo de Patras, cerca de la ciudad griega de Naupacto.' },
+  'la peste negra': { titulo: 'Peste negra', frase: 'La peste negra fue la pandemia de peste bubónica más devastadora de la historia de la humanidad, que afectó a Eurasia y el norte de África en el siglo XIV y que alcanzó un punto máximo entre 1347 y 1353.' },
+  '¿existe Dios?': { titulo: 'Existencia de Dios', frase: 'La existencia de Dios es un tema que plantea cuestiones filosóficas fundamentales en relación con la ontología.' },
+  'la Segunda República': { titulo: 'Segunda República española', frase: 'La Segunda República española fue el régimen democrático que existió en España entre el 14 de abril de 1931 y el 1 de abril de 1939.' },
+  'Primo de Rivera': { titulo: 'Dictadura de Primo de Rivera', frase: 'La dictadura de Primo de Rivera fue el régimen político que hubo en España desde el golpe de Estado del 13 de septiembre de 1923 hasta la dimisión de este el 28 de enero de 1930.' },
+  'el Sexenio': { titulo: 'Sexenio Democrático', frase: 'Se conoce como Sexenio Democrático al periodo de la historia contemporánea de España transcurrido desde el triunfo de la Revolución de septiembre de 1868 hasta el pronunciamiento de diciembre de 1874.' },
+  'la fotosíntesis': { titulo: 'Fotosíntesis', frase: 'La fotosíntesis o función clorofílica es un proceso bioquímico que consiste en la conversión de materia inorgánica a materia orgánica gracias a la energía que aporta la luz solar.' },
+  'La Paz de Westfalia de 1648': { titulo: 'Paz de Westfalia', frase: 'El término de Paz de Westfalia se refiere a los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648, con los cuales finalizó la guerra de los Treinta Años y la guerra de los Ochenta Años entre España y los Países Bajos.' },
+  'la Revolución Gloriosa de 1868': { titulo: 'Revolución de 1868', frase: 'La Revolución de 1868, llamada la Gloriosa, fue una sublevación militar con elementos civiles que tuvo lugar en España en septiembre de 1868.' }
+};
+const ANIO7 = { 'La toma de Granada en 1492': 1492, 'Chernóbil': 1986, 'el muro de Berlín': 1961, 'el Quijote': 1605, 'Lepanto': 1571, 'la peste negra': 1347, '¿existe Dios?': null, 'la Segunda República': 1931, 'Primo de Rivera': 1923, 'el Sexenio': 1868, 'la fotosíntesis': null, 'La Paz de Westfalia de 1648': 1648, 'la Revolución Gloriosa de 1868': 1868 };
+const DE_ES7 = new Set(['La toma de Granada en 1492', 'el Quijote', 'Lepanto', 'la Segunda República', 'Primo de Rivera', 'el Sexenio', 'la Revolución Gloriosa de 1868']);
+const PERF7 = { madridBach: { donde: 'Madrid', estudia: '2.º de Bachillerato' }, vacio: {}, bachillerato: { estudia: 'Bachillerato' }, curiosidad: { estudia: 'por curiosidad' }, barcelona: { donde: 'Barcelona' }, ba: { donde: 'Buenos Aires' }, primero: { donde: 'Madrid', estudia: '1.º de Bachillerato' } };
+const salida7 = {};
+for (const q of Object.keys(WIKI7)) for (const conWiki of [false, true]) {
+  const t = semilla(q, conWiki ? WIKI7[q] : null), T = Hm.normaliza(t), cual = `semilla «${q}»${conWiki ? ' + Wikipedia' : ''}`;
+  ok(T.semilla && T.anio === ANIO7[q], `${cual}: se lee como semilla, con su año (${T.anio})`);
+  for (const [pk, p] of Object.entries(PERF7)) {
+    const r = Hm.puertas(t, p, []), h = Hm.hilos(t, p, []);
+    salida7[q + (conWiki ? '+w' : '') + ' · ' + pk] = r;
+    ok(r.length >= 2, `${cual} · ${pk}: dos hilos o más (${r.length}: ${r.map(x => x.q).join(' · ')})`);
+    ok(new Set(r.map(x => x.tipo)).size === r.length && new Set(r.map(x => x.q)).size === r.length, `${cual} · ${pk}: sin dos del mismo tipo ni repetidos`);
+    h.forEach(x => {
+      const mal = Hm.revisa(x, t, p, []);
+      ok(!mal.length, `${cual} · ${pk}: «${x.pregunta}» pasa las reglas${mal.length ? ' → ' + mal.join(' · ') : ''}`);
+      ok(!RARO.test(x.pregunta) && !RARO.test(x.porque) && !PLANTILLA.test(x.pregunta + ' ' + x.porque) && !PLANTILLA4.test(x.pregunta), `${cual} · ${pk}: sin plantillas ni huecos mal rellenos («${x.pregunta}»)`);
+      // nada de «en la España de…», ni la plantilla que quitó el coordinador, ni España en un año en que no la había
+      ok(!/(en|a) la España de|Qué significaba|Cómo llegó( la noticia de)? /.test(x.pregunta + ' ' + x.porque), `${cual} · ${pk}: sin «la España de…» («${x.pregunta}»)`);
+      if (ANIO7[q] != null && ANIO7[q] < 1479) ok(!/\bEspaña\b/.test(x.pregunta + ' ' + x.porque), `${cual} · ${pk}: en ${ANIO7[q]} no había España («${x.pregunta}» / «${x.porque}»)`);
+      // un tema de España no pregunta cómo le afectó a España
+      if (DE_ES7.has(q)) ok(!/a España\b/.test(x.pregunta), `${cual} · ${pk}: un tema de España no pregunta cómo afectó a España`);
+      // gramática: nada de «leíal», «de el», «a el»
+      ok(!/\p{L}al Quijote|(^|\s)(de|a) el\s|\s{2}|\?\?/u.test(x.pregunta), `${cual} · ${pk}: la gramática («${x.pregunta}»)`);
+      ok(x.anade && x.anade.rama && x.anade.cuelga.length, `${cual} · ${pk}: dice qué añade al esquema`);
+      // la época: ningún año a más de 60 años del del tema (salvo las fechas de la etapa del temario: «los Austrias del siglo XVII (1598-1700)»)
+      const a = ANIO7[q]; if (a != null) ok(!(x.pregunta + ' ' + x.porque.replace(/\(\d{4}-\d{4}\)|de \d{4} a \d{4}/g, '')).match(/\b1\d{3}\b/g)?.some(y => Math.abs(+y - a) > 60), `${cual} · ${pk}: respeta la época («${x.pregunta}» / «${x.porque.slice(0, 60)}…»)`);
+    });
+    if (!p.donde) ok(!r.some(x => /^Porque vives en/.test(x.porque)), `${cual} · ${pk}: sin «Vives en» a quien no ha dicho dónde vive`);
+    if (!p.estudia || /curiosidad/.test(p.estudia)) ok(!r.some(x => /^Porque estudias|para el examen/i.test(x.porque + ' ' + x.q)), `${cual} · ${pk}: sin «Porque estudias» ni examen a quien no estudia`);
+    if (pk === 'primero') ok(!r.some(x => /temario/.test(x.q)), `${cual} · 1.º de Bachillerato: sin el temario de Historia de España, que es de 2.º`);
+    if (pk === 'ba') ok(!r.some(x => /España|península/.test(x.q + ' ' + x.porque) && /^Porque vives/.test(x.porque)), `${cual} · Buenos Aires: nada de España`);
+    // un ancla de ciudad, en una semilla, solo si casa por el tema
+    const T7 = Hm.normaliza(t), P7 = Hm.perfilDe(p);
+    ok(Hm.lugarDe(T7, P7).every(l => l.porTema), `${cual} · ${pk}: ningún hecho de tu ciudad casado solo por el año`);
+  }
+}
+const S7 = k => salida7[k] || [];
+const tiene7 = (k, re, por) => S7(k).some(x => re.test(x.q) && (!por || por.test(x.porque)));
+// 1. con año y tu sitio: lo que vino de fuera, «¿Cómo afectó…?», con el siglo antes de 1900 y la península antes de 1479
+ok(tiene7('la peste negra · madridBach', /^¿Cómo afectó la peste negra a la península Ibérica en el siglo XIV\?$/, /^Porque vives en Madrid: en 1347 la península/), 'peste negra · Madrid: «¿Cómo afectó la peste negra a la península Ibérica en el siglo XIV?»');
+ok(tiene7('Chernóbil · madridBach', /^¿Cómo afectó el accidente de Chernóbil a España\?$/, /^Porque vives en Madrid: en 1986 España era/), 'Chernóbil · Madrid: «¿Cómo afectó el accidente de Chernóbil a España?»');
+ok(tiene7('La Paz de Westfalia de 1648 · madridBach', /^¿Cómo afectó la Paz de Westfalia a España en el siglo XVII\?$/), 'Westfalia · Madrid: «¿Cómo afectó la Paz de Westfalia a España en el siglo XVII?»');
+ok(tiene7('el muro de Berlín · barcelona', /a España\?$/, /^Porque vives en Barcelona/), 'el muro de Berlín · Barcelona: también, con Barcelona');
+// 4. Westfalia ya no saca «Las Meninas» (caía a 8 años); con Madrid, nada de Velázquez
+ok(!Object.entries(salida7).some(([k, r]) => /Westfalia/.test(k) && r.some(x => /Meninas|Velázquez/.test(x.q + x.porque))), 'Westfalia: nada de «Las Meninas» por caer cerca');
+// los temas de España, con Madrid: solo anclas de verdad de ese tema (el Quijote en la calle de Atocha, Prim, la Puerta del Sol)
+ok(tiene7('el Quijote · madridBach', /calle de Atocha/, /^Porque vives en Madrid/), 'el Quijote · Madrid: la imprenta de la calle de Atocha');
+ok(tiene7('el Sexenio · madridBach', /calle del Turco/, /^Porque vives en Madrid/) && tiene7('la Revolución Gloriosa de 1868 · madridBach', /calle del Turco/), 'el Sexenio y la Gloriosa · Madrid: Prim en la calle del Turco');
+ok(tiene7('la Segunda República · madridBach', /Puerta del Sol/, /^Porque vives en Madrid/), 'la Segunda República · Madrid: la Puerta del Sol el 14 de abril');
+ok(!['La toma de Granada en 1492', 'Lepanto', 'Primo de Rivera'].some(q => S7(q + ' · madridBach').some(x => /^Porque vives en/.test(x.porque))), 'Granada, Lepanto y Primo de Rivera · Madrid: sin ancla de Madrid, no hay hilo de lugar');
+// 2. 2.º de Bachillerato: dónde entra en el temario, dicho con verdad (la etapa y sus fechas)
+ok(tiene7('La toma de Granada en 1492 · madridBach', /^Para el examen, ¿dónde entra la toma de Granada en el temario\?$/, /el reinado de los Reyes Católicos \(1474-1516\)/), 'Granada · 2.º de Bachillerato: el temario, en los Reyes Católicos');
+ok(tiene7('la Segunda República · madridBach', /temario/, /es una etapa entera de la Historia de España, de 1931 a 1936/), 'la Segunda República · 2.º de Bachillerato: una etapa entera');
+ok(tiene7('Lepanto · bachillerato', /la batalla de Lepanto en el temario/, /^Porque estudias bachillerato: .*Austrias del siglo XVI/), 'Lepanto · Bachillerato: los Austrias del siglo XVI');
+ok(!['Chernóbil', 'el muro de Berlín', 'la peste negra', '¿existe Dios?', 'la fotosíntesis'].some(q => S7(q + ' · madridBach').some(x => /temario/.test(x.q))), 'Chernóbil, el muro, la peste, Dios y la fotosíntesis: sin temario de Historia de España');
+// 3. sin año: la estructura de su tipo, con la gramática bien
+ok(tiene7('¿existe Dios? · vacio', /^¿Quién dice que existe Dios, y quién que no\?$/) && tiene7('¿existe Dios? · vacio', /^¿Qué entiende cada uno por Dios\?$/), '¿existe Dios?: quién dice que sí y quién que no, y qué entiende cada uno por Dios');
+ok(tiene7('la fotosíntesis · vacio', /^¿Qué pasaría si no existiera la fotosíntesis\?$/) && tiene7('la fotosíntesis · vacio', /^¿Quién explicó por primera vez cómo funciona la fotosíntesis\?$/), 'la fotosíntesis: qué pasaría sin ella y quién la explicó');
+ok(tiene7('el Quijote · vacio', /^¿Quién leía el Quijote cuando salió, en 1605\?$/), 'el Quijote: quién lo leía (y «leía el», no «leíal»)');
+ok(tiene7('Primo de Rivera · vacio', /^¿Por qué dimitió Primo de Rivera en 1930\?$/) && tiene7('el muro de Berlín · vacio', /^¿Cómo cayó el muro de Berlín\?$/), 'un periodo: cómo acabó (Primo de Rivera dimite en 1930, el muro cae)');
+// lo que no se puede decir bien, no sale
+const nada7 = q => Hm.puertas(semilla(q), {}, []).filter(x => /^Te falta (el antes|el después|el final|el origen)/.test(x.porque)).length;
+ok(nada7('Granada') === 0 && nada7('Miguel de Cervantes') === 0, 'sin año ni asunto conocido (una ciudad, una persona): nada de antes y después');
+ok(Hm.puertas(semilla('la guerra de independencia de Estados Unidos'), { donde: 'Madrid' }, []).every(x => !/a España\?/.test(x.q)), 'sin año ni Wikipedia: no se adivina si vino de fuera');
+
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);

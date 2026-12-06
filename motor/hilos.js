@@ -981,14 +981,14 @@
         const pen = a < 1479, era = (ERA.find(([d, h]) => a >= d && a < h) || [])[2];
         if (pen || era) pon('acercar', 'pais', 4, { pregunta: contrae(`¿Cómo afectó ${nom} a ${pen ? 'la península Ibérica' : 'España'}${a < 1900 ? ' en ' + siglo(a) : ''}?`), porque: `Porque vives en ${P.ciudad || P.pais}: en ${cuando} ${pen ? 'la península eran Castilla, Aragón, Navarra, Portugal y la Granada nazarí' : 'España era ' + era}, y tu semilla aún no dice qué le tocó.`, anade: { lado: 'provoca', rama: pen ? 'En la península' : 'En España', vista: 'mapa' } });
       }
-      // (2) la etapa del temario, por su fecha (Historia de España es de 2.º; con «1.º de Bachillerato», no)
+      // (2) la etapa del temario, por su fecha (Historia de España es de 2.º; con «1.º de Bachillerato», no). Es un cruce: tu semilla con tu temario
       if ((es || (A && A.bach)) && P.nivel === 'bach' && P.dicho && !/\b(1|primero)\b/.test(sinAcentos(P.estudia)) && (P.espana || !P.pais) && a >= 1474) {
         const k = TEMARIO.findIndex(([d, h]) => a >= d && (h == null || a < h)), [d, h, n, re] = TEMARIO[k], ant = k ? TEMARIO[k - 1][2] : 'la Edad Media', sig = TEMARIO[k + 1] && TEMARIO[k + 1][2];
         const misma = re.test(sn) && (PERIODO.test(sn) || /^la (democracia|transicion)$/.test(sn));
         const entre = sig ? `, entre ${ant} y ${sig}` : `, después de ${ant}`;
         const porque = misma ? `Porque estudias ${P.dicho}: es una etapa entera de la Historia de España, ${h ? `de ${d} a ${h}` : `desde ${d}`}${entre}.`
           : `Porque estudias ${P.dicho}: por su fecha, ${cuando}, cae ${a === d ? 'justo al empezar' : 'en'} ${n} (${h ? d + '-' + h : 'desde ' + d})${entre}.`;
-        pon('acercar', 'estudia', 4.4, { pregunta: contrae(`Para el examen, ¿dónde entra ${nom} en el temario?`), porque, anade: { lado: 'explica', rama: n.charAt(0).toUpperCase() + n.slice(1), vista: 'tiempo' } });
+        pon('cruzar', 'estudia', 4.4, { pregunta: contrae(`Para el examen, ¿dónde entra ${nom} en el temario?`), porque, anade: { lado: 'explica', rama: n.charAt(0).toUpperCase() + n.slice(1), vista: 'tiempo' } });
       }
       // (3) la estructura de un asunto con fecha
       const novela = (A && A.obra === 'novela') || (T.clase === 'obra' && /\bnovela\b/.test(sinAcentos(frase)));
