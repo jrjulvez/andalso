@@ -1,0 +1,28 @@
+{
+ "entrada": "¿Por qué el cielo es azul?",
+ "segundos": 61,
+ "usd": 0.091,
+ "llamadas": [
+  {
+   "tipo": "esquema",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 25.2,
+   "entrada": 14687,
+   "salida": 4316,
+   "busquedas": 2,
+   "usd": 0.036
+  },
+  {
+   "tipo": "comprobación",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 31.4,
+   "entrada": 28613,
+   "salida": 5195,
+   "busquedas": 3,
+   "usd": 0.055
+  }
+ ],
+ "errores": []
+}

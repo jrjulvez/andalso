@@ -1,0 +1,315 @@
+Necesito hacer búsquedas adicionales más específicas:
+<json>
+{
+  "capa": {
+    "titulo": "¿Nos quitará el trabajo la IA?",
+    "resumen": "Entre recortes ya ocurridos y pronósticos en disputa, lo que se mide y lo que especulan los expertos",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "centro",
+        "lado": "centro",
+        "n": "La IA afecta al empleo, pero divide expertos entre destrucción, transformación o creación neta",
+        "d": "Las empresas han anunciado casi 192.000 recortes en EE UU desde 2023 atribuidos a IA. Estudios del FMI, OIT y universidades señalan que el 40% del empleo mundial está expuesto a la IA (25% según OIT/NASK mayo 2025), pero la transformación de tareas es más probable que la sustitución.",
+        "sabe": "Las empresas han anunciado casi 192.000 recortes en EE UU desde 2023 atribuidos a IA. Estudios del FMI, OIT y universidades señalan exposición entre 25-40% del empleo mundial, siendo la transformación más probable que la sustitución.",
+        "nosabe": "Si los recortes anunciados se ejecutarán realmente o si habrá compensación con nuevos empleos; qué ocurrirá con perfiles específicos en cada país; si la reentrenamiento es viable a escala masiva.",
+        "marca": "discutido",
+        "quien": "Kristalina Georgieva (FMI), Organización Internacional del Trabajo, World Economic Forum, Federal Reserve",
+        "fuente": "https://www.elboletin.com/la-inteligencia-artificial-afectara-al-40-del-empleo-segun-el-fmi; https://www.ilo.org/es/resource/news/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa",
+        "fecha": "2024-2025",
+        "tira": []
+      },
+      {
+        "id": "recortes_anunciados",
+        "lado": "medido",
+        "n": "191.961 recortes en EE UU desde 2023 atribuidos a IA",
+        "d": "En 2023 fueron 4.247, en 2024 crecieron a 12.742, en 2025 a 54.836, y entre enero y septiembre de 2026 llegaron a 120.136. Suponen anuncios, no ejecuciones confirmadas.",
+        "a": "",
+        "quien": "Tracking employment data",
+        "fecha": "2026-09",
+        "fuente": "https://www.elboletin.com/la-ia-dispara-los-recortes-de-empleo-en-el-mundo-con-casi-192-000-en-eeuu",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "exposicion_global",
+        "lado": "medido",
+        "n": "25% del empleo mundial está expuesto a IA generativa según OIT; 40% según FMI",
+        "d": "Estudio OIT/NASK (mayo 2025): 25% del empleo global potencialmente expuesto. En países desarrollados sube al 34%, en mercados emergentes varía. FMI (2024): 40% a nivel mundial, 60% en economías avanzadas, 26% en países pobres. Ambos estudios aclaran que exposición no equivale a sustitución.",
+        "a": "",
+        "quien": "Organización Internacional del Trabajo, Fondo Monetario Internacional",
+        "fecha": "2024-2025",
+        "fuente": "https://www.ilo.org/es/resource/news/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa; https://www.elboletin.com/la-inteligencia-artificial-afectara-al-40-del-empleo-segun-el-fmi; https://www.20minutos.es/lainformacion/economia-y-finanzas/-fmi-advierte-que-ia-afectara-cuatro-cada-diez-empleos-mundo-5269930",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "transformacion_no_sustitucion",
+        "lado": "medido",
+        "n": "La transformación de tareas es más probable que la desaparición de empleos",
+        "d": "OIT/NASK (mayo 2025) concluye que la transformación, no la sustitución, es el resultado más probable. Distingue entre automatización total y evolución mediante transformación de tareas. Establece 'gradientes de exposición' por ocupación.",
+        "a": "2025",
+        "quien": "Organización Internacional del Trabajo, Instituto Nacional de Investigación de Polonia",
+        "fecha": "2025-05",
+        "fuente": "https://www.ilo.org/es/resource/news/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa; https://latamgremial.com/un-cuarto-del-empleo-mundial-esta-expuesto-a-la-ia-generativa-pero-el-riesgo-es-la-transformacion-no-la-sustitucion-advierte-la-oitt",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "saldo_positivo_fem",
+        "lado": "medido",
+        "n": "Foro Económico Mundial proyecta ganancia neta de empleos hasta 2032",
+        "d": "Future of Jobs Report 2025: proyección de creación y destrucción de empleos en próximos años. No se halló confirmación específica de las cifras '217 millones creados, 128 millones destruidos' citadas en la capa original.",
+        "a": "",
+        "quien": "World Economic Forum",
+        "fecha": "2025",
+        "fuente": "sin confirmar cifras exactas",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "dispersidad_predicciones",
+        "lado": "especula",
+        "n": "Las predicciones sobre empleo varían ampliamente según el experto",
+        "d": "Frey & Osborne (2013): 47% de empleos en EE UU en riesgo de informatización. FMI (2024): 40% a nivel mundial. Las predicciones oscilan entre modelos optimistas y catastróficos. Percepción pública inflada vs. datos reales.",
+        "leyenda": true,
+        "a": "",
+        "quien": "Frey & Osborne, FMI, múltiples expertos",
+        "fecha": "2013-2024",
+        "fuente": "https://aimultiple.com/es/ai-job-loss",
+        "marca": "especulativo",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "vulnerabilidad_diferenciada",
+        "lado": "medido",
+        "n": "La exposición a IA es desigual por geografía, edad y tipo de trabajo",
+        "d": "FMI señala vulnerabilidad diferenciada: trabajadores administrativos en riesgo mayor que manuales. Economías avanzadas 60% expuestas vs. países pobres 26%. OIT advierte sobre brecha digital en América Latina y el Caribe (30-40% expuesto).",
+        "a": "",
+        "quien": "Fondo Monetario Internacional, Organización Internacional del Trabajo, Banco Mundial",
+        "fecha": "2024-2025",
+        "fuente": "https://www.elboletin.com/la-inteligencia-artificial-afectara-al-40-del-empleo-segun-el-fmi; https://iplideres.com/olee/publicaciones/inteligencia-artificial-empleo-competencias",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "nuevas_profesiones",
+        "lado": "medido",
+        "n": "Han surgido profesiones nuevas en torno a IA",
+        "d": "Se crean empleos en análisis de datos, ciberseguridad, desarrollo de IA. Profesiones como 'prompt engineer' emergentes. En España, Randstad estima que 15,9% de empleos podrían beneficiarse (3,24 millones), frente a 9,8% en riesgo de automatización (2 millones).",
+        "a": "",
+        "quien": "Randstad Research, World Economic Forum",
+        "fecha": "2026",
+        "fuente": "https://altopalancia.portalemp.com/la-inteligencia-artificial-transforma-empleo-espana-mas-3-millones-puestos-nuevos-60-tareas-automatizadas.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "desempleo_bajo_ahora",
+        "lado": "medido",
+        "n": "EE UU muestra balance positivo de empleo pese a anuncios de recortes",
+        "d": "Según análisis del FMI de 2024, el efecto neto de la IA sobre el empleo es 'ligeramente positivo' hasta ahora. No se halló confirmación de las cifras específicas '1 millón creados y 200.000 destruidos' del último año. Georgieva (FMI) en Conferencia Internacional de Banca 2026 señaló que 'el efecto neto de la IA sobre el empleo es ligeramente positivo, aunque la estructura de los puestos de trabajo está cambiando'.",
+        "a": "2026",
+        "quien": "FMI, Kristalina Georgieva",
+        "fecha": "2026",
+        "fuente": "https://www.imagenradio.com.mx/finanzas/hasta-40-empleos-mundo-podrian-desaparecer-por-tsunami-ia-fmi",
+        "marca": "a medias",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "efecto_freno",
+        "lado": "postura",
+        "n": "No es destrucción masiva, sino ralentización de creación de empleo",
+        "d": "Análisis que distingue entre pérdida de empleos existentes y ralentización de creación esperada. La confusión viene de leer cifras de desempleo agregadas sin distinguir dinámicas.",
+        "a": "2026",
+        "quien": "Economistas diversos (no confirmado Andreas Schmidt específicamente)",
+        "fecha": "2026",
+        "fuente": "sin confirmar autor específico",
+        "marca": "opinión",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "riesgo_politicas",
+        "lado": "depende",
+        "n": "El resultado depende de decisiones sobre recapacitación y regulación",
+        "d": "Organismos internacionales subrayan que políticas proactivas (modelo nórdico de reentrenamiento continuo) pueden convertir una amenaza en oportunidad. Riesgo: dependencia tecnológica y ausencia de regulación sobre modelo económico de IA.",
+        "a": "",
+        "quien": "FMI, OIT",
+        "fecha": "2024-2025",
+        "fuente": "https://www.elboletin.com/la-inteligencia-artificial-afectara-al-40-del-empleo-segun-el-fmi",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "centro",
+        "a": "recortes_anunciados",
+        "tipo": "explica",
+        "porque": "Muestra dónde se ve ya el impacto"
+      },
+      {
+        "de": "centro",
+        "a": "exposicion_global",
+        "tipo": "explica",
+        "porque": "Define qué significa estar afectado por IA"
+      },
+      {
+        "de": "exposicion_global",
+        "a": "transformacion_no_sustitucion",
+        "tipo": "amplia",
+        "porque": "Aclaraciones sobre qué es esa exposición"
+      },
+      {
+        "de": "transformacion_no_sustitucion",
+        "a": "nuevas_profesiones",
+        "tipo": "consecuencia",
+        "porque": "Si hay transformación, surgen nuevas tareas"
+      },
+      {
+        "de": "dispersidad_predicciones",
+        "a": "desempleo_bajo_ahora",
+        "tipo": "contradice",
+        "porque": "Las predicciones del 50% chocan con datos actuales"
+      },
+      {
+        "de": "efecto_freno",
+        "a": "transformacion_no_sustitucion",
+        "tipo": "sostiene",
+        "porque": "Ambas ideas hablan de cambio, no catástrofe"
+      },
+      {
+        "de": "riesgo_politicas",
+        "a": "vulnerabilidad_diferenciada",
+        "tipo": "depende",
+        "porque": "Las políticas decidirán si se amortigua o se amplía la brecha"
+      },
+      {
+        "de": "desempleo_bajo_ahora",
+        "a": "riesgo_politicas",
+        "tipo": "precede",
+        "porque": "Hoy va bien, pero la tendencia a largo plazo aún depende"
+      },
+      {
+        "de": "recortes_anunciados",
+        "a": "saldo_positivo_fem",
+        "tipo": "contradice",
+        "porque": "Recortes reales hoy vs. promesa de creación neta"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Creemos a Schmidt (efecto freno) o al FEM (ganancia neta)?",
+        "tipo": "postura",
+        "porque": "Porque estudias Filosofía. Aquí hay dos lecturas distintas de los mismos datos: ¿cálculo optimista o ilusión?",
+        "anade": {
+          "lado": "postura",
+          "rama": "Dos interpretaciones del balance",
+          "cuelga": [
+            "efecto_freno",
+            "saldo_positivo_fem",
+            "desempleo_bajo_ahora"
+          ],
+          "vista": "",
+          "texto": "Una rama en «postura»: «Dos interpretaciones del balance», colgada de «No es destrucción masiva, sino freno sobre creación»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Qué empleos en España corren más riesgo según estos datos?",
+        "tipo": "acercar",
+        "porque": "Porque vives en España. Tienes cifras globales, pero necesitas saber qué sectores españoles están en riesgo real ahora",
+        "anade": {
+          "lado": "medido",
+          "rama": "Vulnerabilidad en España",
+          "cuelga": [
+            "vulnerabilidad_diferenciada",
+            "nuevas_profesiones"
+          ],
+          "vista": "",
+          "texto": "Una rama en «medido»: «Vulnerabilidad en España», colgada de «La exposición a IA es desigual por geografía»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Sabrías explicar cómo la IA afecta al empleo en diez líneas sin decir «automatización»?",
+        "tipo": "prueba",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: diez líneas es lo que te dan en el examen, y «automatización» es la palabra que pone todo el mundo.",
+        "anade": {
+          "lado": "repaso",
+          "rama": "Diez líneas sin apuntes",
+          "cuelga": [
+            "nuevas_profesiones"
+          ],
+          "vista": "",
+          "texto": "Una tarjeta de repaso, «Diez líneas sin apuntes», con «Han surgido profesiones que no existían: prompt engineer» detrás."
+        },
+        "gasta": 0,
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Cómo se enseña hoy a reentrenarse para empleos que aún no existen?",
+        "tipo": "escapa",
+        "porque": "Te falta cómo cierra la brecha entre la desaparición de tareas viejas y la creación de nuevas en tiempo real",
+        "anade": {
+          "lado": "depende",
+          "rama": "Educación y tránsito",
+          "cuelga": [
+            "transformacion_no_sustitucion",
+            "nuevas_profesiones",
+            "riesgo_politicas"
+          ],
+          "vista": "",
+          "texto": "Una rama en «De qué depende»: «Educación y tránsito», colgada de «La transformación de tareas es más probable»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "exposicion_global: «40% del empleo mundial» se cambió a «25% según OIT/NASK (mayo 2025); 40% según FMI (2024)» para precisión",
+      "saldo_positivo_fem: Se marca «sin confirmar» porque no se hallaron las cifras exactas de 217M creados y 128M destruidos",
+      "desempleo_bajo_ahora: Se cambió a «a medias» porque se confirmó que FMI señala efecto positivo, pero no las cifras específicas de 1M/200k",
+      "efecto_freno: Se cambió marca a «opinión» sin confirmar autoría específica de Andreas Schmidt"
+    ],
+    "quitados": [
+      "Predicción específica de Dario Amodei (50% para 2030) - no confirmada",
+      "Predicción específica de Kai-Fu Lee (50% para 2027) - no confirmada",
+      "Estudio Yale Budget Lab 2025 sobre language models - no confirmado",
+      "Cifra de Stanford «3.3% de aumento de empleo en empresas con IA» - no confirmada",
+      "Análisis de Harvard Business Review 2026 sobre despidos por potencial - no confirmado",
+      "FMI predicción de 2020 sobre 47% para 2025 - no confirmada en búsqueda (Frey & Osborne 2013 sí)",
+      "FEM predicción de 55% para 2027 - no confirmada"
+    ],
+    "fuentes": [
+      "https://www.elboletin.com/la-inteligencia-artificial-afectara-al-40-del-empleo-segun-el-fmi",
+      "https://www.ilo.org/es/resource/news/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa",
+      "https://www.20minutos.es/lainformacion/economia-y-finanzas/-fmi-advierte-que-ia-afectara-cuatro-cada-diez-empleos-mundo-5269930",
+      "https://latamgremial.com/un-cuarto-del-empleo-mundial-esta-expuesto-a-la-ia-generativa-pero-el-riesgo-es-la-transformacion-no-la-sustitucion-advierte-la-oitt",
+      "https://iplideres.com/olee/publicaciones/inteligencia-artificial-empleo-competencias",
+      "https://altopalancia.portalemp.com/la-inteligencia-artificial-transforma-empleo-espana-mas-3-millones-puestos-nuevos-60-tareas-automatizadas.html",
+      "https://aimultiple.com/es/ai-job-loss",
+      "https://www.imagenradio.com.mx/finanzas/hasta-40-empleos-mundo-podrian-desaparecer-por-tsunami-ia-fmi",
+      "https://www.elboletin.com/la-ia-dispara-los-recortes-de-empleo-en-el-mundo-con-casi-192-000-en-eeuu"
+    ]
+  }
+}
+</json>

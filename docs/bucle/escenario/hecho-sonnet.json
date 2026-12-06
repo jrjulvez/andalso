@@ -1,0 +1,26 @@
+{
+ "modelo": "claude-sonnet-5-5",
+ "estado": 200,
+ "coste": {
+  "modelo": "claude-sonnet-5-5",
+  "modelo_real": "claude-sonnet-4-6",
+  "entrada": 25935,
+  "salida": 4380,
+  "busquedas": 3,
+  "usd": 0.144,
+  "segundos": 44.1
+ },
+ "ideas": 10,
+ "relaciones": 11,
+ "descartadas": 1,
+ "papeles": [
+  "Qué ocurrió exactamente",
+  "La época y sus actores",
+  "Por qué cayó Granada",
+  "Lo que desencadenó",
+  "Qué dicen los historiadores",
+  "Lo que vino después"
+ ],
+ "escenario": "tiempo",
+ "titulo": "Rendición de Granada, 1492"
+}
