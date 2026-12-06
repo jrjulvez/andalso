@@ -465,7 +465,7 @@ const VVisor = (() => {
   const VER_AR = { tiempo: 'tiempo', museo: 'tiempo', mapa: 'mapa', constelacion: 'constelacion', actores: 'actores', causa: 'causa', campo: 'campo', ideas: 'ideas' };
   const suya = t => (t.grabado && VER_EJ[t.grabado]) || VER_AR[(t.formaLibre && t.formaLibre.ver) || ''] || VER[t.forma] || 'ideas';
   const abierta = t => ['filosofia', 'ia'].includes(t.forma) || ['filosofica', 'ia'].includes((t.formaLibre || {}).tipo); // una pregunta filosófica no «es así»: se discute
-  const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.escenario === 'pregunta' ? 'pregunta' : 'hecho', visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
+  const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.escenario === 'pregunta' ? 'pregunta' : 'hecho', visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, ejes: t.ejes || undefined, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
   function caja() {
     let c = document.getElementById('visorE'); if (c) return c;
     c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c);
@@ -480,29 +480,30 @@ const VVisor = (() => {
   function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
     // escritorio: la cabecera arriba, el esquema a todo el ancho debajo y la fila de vistas al pie (pasada 1 de diseño, punto 1)
     return { t: cab.bottom + 28, l: 36, r: 36, b: 56 }; }
-  function quita() { if (V) { clearTimeout(V.auto); const v = V; if (v.hoja) v.hoja.remove(); setTimeout(() => { try { v.api.destruye(); } catch (e) {} }, 600); V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
+  function quita() { document.body.classList.remove('con-ficha'); if (V) { clearTimeout(V.auto); const v = V; if (v.hoja) v.hoja.remove(); setTimeout(() => { try { v.api.destruye(); } catch (e) {} }, 600); V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
-    // la primera vez, el tema nace como mapa de ideas y a los 1,6 s se transforma en su forma; después abre en la que dejaste
-    let destino = suya(t); const tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const inicio = t.verComo || (destino !== 'ideas' && !tranquilo ? 'ideas' : destino);
-    const op = { estado: t.esq || null, forma: inicio, margen: M, onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
-      onForma: f => { const auto = V && V.destino === f && !V.hecho; if (V && auto) V.hecho = true; t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
+    // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
+    const destino = suya(t), tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), primera = !t.verComo;
+    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
+      onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) V.hecho = true; t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
+    if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
     const hoja = document.createElement('div'); hoja.className = 'hoja'; c.appendChild(hoja); caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
     const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
-    V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino: '', hecho: false };
-    if (!t.verComo) {
-      try { const fs = api.formas ? api.formas() : null; if (fs && !fs.includes(destino)) destino = 'ideas'; } catch (e) {}
-      if (destino !== inicio) { const v = V; v.destino = destino; v.auto = setTimeout(() => { if (V !== v) return; try { (api.verComo || api.forma)(destino); } catch (e) {} if (t.verComo !== destino) { v.hecho = true; t.verComo = destino; guarda(t); } }, 1600); }
-      else { t.verComo = destino; }
+    V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino, hecho: !op.desde };
+    if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
+    // «Ponte a prueba» y la ficha: la franja de hilos, los ejemplos y (en el móvil) la cabecera se apartan mientras duran
+    if (api.on) {
+      api.on('prueba', on => { document.body.classList.toggle('en-prueba', !!on); if (on) cierraFicha(); midePie(); });
+      api.on('ficha', on => document.body.classList.toggle('con-ficha', !!on));
     }
   }
   // lo que acaba de crecer: el visor lo enfoca y le pone halo (si sabe), y un rótulo dice de qué pregunta viene
   function creceVisto(ids, q) {
     const api = V && V.api; if (!api) return;
     if (ids && ids.length && !V.v2) { try { if (api.enfoca) api.enfoca(ids); } catch (e) {} try { if (api.halo) api.halo(ids); } catch (e) {} } // el visor v2 ya lo hace al poner
-    const n = ids && ids.length; if (n && q) aviso(`<b>+${n}</b> · de tu pregunta «${esc(q)}»`);
+    const n = ids && ids.filter(x => !/^q-/.test(x)).length; if (n && q) aviso(`<b>+${n}</b> · de tu pregunta «${esc(q)}»`, false, 'abajo');
   }
   return {
     pinta(t, nueva) {
@@ -512,7 +513,7 @@ const VVisor = (() => {
         if (t.capas.length === V.n + 1 && nueva === c.id && f.startsWith(V.firma.split('#')[0])) { // un hilo nuevo: la pregunta y sus ideas nacen y se unen a las que había
           Object.assign(V.M, margen(t)); // el visor lee el margen cada vez que encuadra
           const ideas = c.elementos.filter(e => e.lado !== 'centro').map(e => Object.assign({}, e));
-          let ids = null; try { ids = V.api[V.api.poner ? 'poner' : 'anade']({ q: c.q, ideas, relaciones: c.rutas || [] }); V.v2 = !!V.api.enfoca; } catch (e) { console.warn('visor', e); }
+          let ids = null; try { ids = V.api.poner ? V.api.poner({ q: c.q, ideas, relaciones: c.rutas || [] }, { pregunta: c.q, enfoca: true, halo: true }) : V.api.anade({ q: c.q, ideas, relaciones: c.rutas || [] }); V.v2 = !!V.api.enfoca; } catch (e) { console.warn('visor', e); }
           if (!Array.isArray(ids)) ids = ideas.map(e => e.id);
           V.firma = f; V.n = t.capas.length; setTimeout(() => creceVisto(ids, c.q), 350); return true;
         }
@@ -1231,13 +1232,16 @@ const CONT_LADO = {
 };
 const CONT_MARCA = { confirmado: 'comprobado', matizado: 'a medias', 'en disputa': 'discutido', 'no se sabe': '' };
 const contenidos = new Map();
+const EJES_EXTRA = { 'libre-albedrio': 'esquema/ejemplos/ejes-albedrio.json' };
 async function cargaContenido(id) {
   if (contenidos.has(id)) return contenidos.get(id);
   let j = null; try { const r = await fetch('../../docs/contenido/' + id + '.json'); if (r.ok) j = await r.json(); } catch (e) {}
+  // los ejes de la constelación de posturas: si el contenido no los trae, los de la propuesta del visor (si tampoco, el visor los calcula)
+  if (j && !j.ejes && EJES_EXTRA[id]) { try { const r = await fetch(EJES_EXTRA[id]); if (r.ok) { const x = await r.json(); j.ejes = x.ejes; (j.piezas || []).forEach(p => { if (!p.eje && x.eje && x.eje[p.id]) p.eje = x.eje[p.id]; }); } } catch (e) {} }
   contenidos.set(id, j); return j;
 }
 const pieza = (p, esc) => { const f = (p.fuentes || [])[0] || {}, lado = (CONT_LADO[esc] || {})[p.papel] || (esc === 'pregunta' ? 'sostienen' : 'explica');
-  return { id: p.id, lado, n: p.titulo, a: p.fecha && /^-?\d{1,4}/.test(p.fecha) ? fechaCorta(p.fecha) : (p.lugar || ''), d: p.texto, nota: p.nota || '', fuente: urlSegura(f.url || '') ? f.url : '', quien: f.medio || '', fuentes: (p.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: p.fecha || '', lugar: p.lugar || '', marca: p.leyenda ? 'leyenda' : (CONT_MARCA[p.estado] ?? ''), tira: [] }; };
+  return { id: p.id, lado, n: p.titulo, a: p.fecha && /^-?\d{1,4}/.test(p.fecha) ? fechaCorta(p.fecha) : (p.lugar || ''), d: p.texto, nota: p.nota || '', fuente: urlSegura(f.url || '') ? f.url : '', quien: f.medio || '', fuentes: (p.fuentes || []).filter(x => urlSegura(x.url || '')).slice(0, 3), fecha: p.fecha || '', lugar: p.lugar || '', marca: p.leyenda ? 'leyenda' : (CONT_MARCA[p.estado] ?? ''), eje: Array.isArray(p.eje) ? p.eje : undefined, tira: [] }; };
 const porqueGrabado = q => { const t = tipoOpcion(q); return t === 'relaciona' ? 'España · también pasó aquí' : t === 'estudia' ? 'Tu examen · 2.º de Bachillerato y PAU' : 'Lo que aún no has abierto'; };
 const tipoOpcion = q => /examen|libro|estudias|selectividad|pau\b/i.test(q) ? 'estudia' : /espa[nñ]a|hispan|arag[oó]n|catal|castilla|toledo|c[oó]rdoba|segovia|sevilla|madrid|gernika|reina sof[ií]a|lepanto|1492/i.test(q) ? 'relaciona' : 'amplia';
 function deContenido(j) { // docs/contenido → un tema de este escenario (forma «historia» para un hecho, «pregunta» para una pregunta)
@@ -1249,7 +1253,7 @@ function deContenido(j) { // docs/contenido → un tema de este escenario (forma
   const puertas = (j.opciones || []).map((o, i) => ({ q: o.texto, tipo: tipoOpcion(o.texto), grabada: i, porque: porqueGrabado(o.texto) }));
   const capa = { id: j.id + '-1', q: j.entrada, escenario: esc, titulo: j.entrada, resumen: '', tiempo: 'ninguno', verificacion: { grabada: true }, elementos: [centro].concat((j.piezas || []).map(p => pieza(p, esc))), rutas: (j.relaciones || []).map(r => ({ de: r.de, a: r.a, tipo: r.tipo || '', porque: r.porque || '' })), puertas };
   const tit = { 'constantinopla-1453': ['La caída de Constantinopla', 'El martes en que cayó Bizancio y por qué tu libro lo usa de frontera.'], 'biblioteca-alejandria': ['La Biblioteca de Alejandría', 'No hubo un gran incendio: se fue perdiendo durante siglos.'], 'roma-constantinopla': ['Roma y Constantinopla', 'Por qué una mitad del imperio cayó y la otra aguantó casi mil años más.'], 'guernica-1937': ['El Guernica en París', 'El cuadro que la República llevó a la Exposición de 1937.'], 'libre-albedrio': ['El libre albedrío', 'Si todo tiene una causa, ¿qué queda de lo que eliges?'], 'ia-entender': ['¿Entiende una IA?', 'Lo que se ha medido y lo que se discute.'] }[j.id] || [j.entrada.slice(0, 48), ''];
-  return temaNuevo({ id: 'ej-' + j.id, demo: true, ejemplo: true, grabado: j.id, escenario: esc, forma, ambiente: (E.FORMAS[forma] || {}).amb || 'galeria', titulo: tit[0], sub: tit[1], semilla: { texto: j.entrada, tipo: esc === 'pregunta' ? 'pregunta' : 'hecho' }, capas: [capa], estudiar: j.para_estudiar || null });
+  return temaNuevo({ id: 'ej-' + j.id, demo: true, ejemplo: true, grabado: j.id, ejes: j.ejes || null, escenario: esc, forma, ambiente: (E.FORMAS[forma] || {}).amb || 'galeria', titulo: tit[0], sub: tit[1], semilla: { texto: j.entrada, tipo: esc === 'pregunta' ? 'pregunta' : 'hecho' }, capas: [capa], estudiar: j.para_estudiar || null });
 }
 // tocar una opción grabada: crece el tema con lo que ya estaba comprobado (la misma coreografía, sin IA)
 async function creceGrabado(t, i) {
@@ -1289,7 +1293,8 @@ function formaDeEsquema(es, t) {
 function capaDeEsquema(es, t, q) {
   const c = es.centro || {}, els = [], FL = t.formaLibre;
   if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] });
-  (es.ideas || []).forEach(i => els.push({ id: i.id, lado: i.papel, n: i.n, d: i.d, a: i.fecha ? fechaCorta(i.fecha) : (i.lugar && i.lugar.n) || '', quien: i.quien || '', fecha: i.fecha || '', fuente: i.fuente || '', marca: AR_MARCA[i.estado] || '', cita: i.cita || null, tira: [] }));
+  (es.ideas || []).forEach(i => els.push({ id: i.id, lado: i.papel, n: i.n, d: i.d, a: i.fecha ? fechaCorta(i.fecha) : (i.lugar && i.lugar.n) || '', quien: i.quien || '', fecha: i.fecha || '', fuente: i.fuente || '', marca: AR_MARCA[i.estado] || '', cita: i.cita || null, eje: Array.isArray(i.eje) ? i.eje : undefined, tira: [] }));
+  const ej_ = es.ejes || (es.escenario && es.escenario.ejes); if (ej_ && !t.ejes) t.ejes = ej_; // la constelación de posturas: dos ejes con sus polos, si el motor los trae
   const r = es.reflexiona || {}, sigue = (es.sigue || []).slice(0, 4).map(s => ({ q: s.q, tipo: ['amplia', 'profundiza', 'relaciona', 'decide'].includes(s.tipo) ? s.tipo : 'amplia' }));
   const escapa = (r.escapa || [])[0]; if (escapa && escapa.q && sigue.length < 5) sigue.push({ q: escapa.q, tipo: 'escapa' });
   return { id: Math.random().toString(36).slice(2, 8), q, escenario: FL.esc, titulo: es.titulo || q, resumen: es.subtitulo || '', tiempo: 'ninguno', elementos: els, rutas: (es.relaciones || []).map(x => ({ de: x.de, a: x.a, tipo: x.tipo || '', porque: x.porque || '' })), puertas: sigue, titulo_tema: es.titulo || '', subtitulo: es.subtitulo || '', esquema: es };
@@ -1434,7 +1439,7 @@ function perfilDe(t) {
   const p = perfil(), otros = est.temas.filter(x => x.id !== t.id && !x.demo && x.titulo).slice(0, 8).map(x => x.titulo), antes = t.capas.map(c => c.q).filter(Boolean).slice(-6);
   return { donde: p.donde, estudia: p.estudia, otros, antes };
 }
-function aviso(html, largo) { const a = $('#aviso'); a.innerHTML = html; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
+function aviso(html, largo, donde) { const a = $('#aviso'); a.innerHTML = html; a.classList.toggle('abajo', donde === 'abajo'); a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
 
 // ---------- arranque ----------
 const qs = new URLSearchParams(location.search);

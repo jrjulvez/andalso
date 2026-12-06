@@ -493,7 +493,7 @@
   }
 
   // verbos que delatan una oración donde tendría que ir un sintagma («El BCE mantiene los tipos», «Constantinopla cayó…»)
-  const VERBOS = /\b(es|son|fue|fueron|era|eran|cayó|cae|caen|cierra|cierran|sube|suben|baja|bajan|afecta|afectan|divide|dice|dicen|va|van|tiene|tienen|mantiene|mantienen|gana|ganan|pierde|pierden|crece|crecen|llega|llegan|aprueba|anuncia|decide|declara|vuelve|abre|existo|pienso)(?![\wáéíóúñ])/;
+  const VERBOS = /\b(es|son|fue|fueron|era|eran|cayó|cae|caen|cierra|cierran|sube|suben|baja|bajan|afecta|afectan|divide|dice|dicen|va|van|tiene|tienen|mantiene|mantienen|gana|ganan|pierde|pierden|crece|crecen|llega|llegan|aprueba|anuncia|decide|declara|vuelve|abre|existo|pienso|existe|existen|coexiste|coexisten|depende|dependen|explica|explican|demuestra|niega|defiende|defienden|sostiene|sostienen|afirma|afirman|implica|requiere|permite|impide|actúa|actua|determina|elige|decide|puede|pueden|hay)(?![\wáéíóúñ])/;
   const ARTICULOS = /^(el|la|los|las|un|una|unos|unas)\s/i;
   const FINAL_VACIO = /\s+(de|del|el|la|los|las|y|o|en|a|al|con|por|que|su|sus|un|una|se|tras|sin|para)$/i;
   // «La caída de Constantinopla» → «la caída de Constantinopla»; un título de obra corto («Las Meninas») se queda como está

@@ -530,12 +530,29 @@ body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none
   /* el esquema: «Ponte a prueba» siempre a la vista en la fila de vistas */
   #visorE .esq-formas button.prueba{position:sticky;right:0;background:linear-gradient(90deg,rgba(11,13,18,0),var(--fondo) 18px);padding-left:22px}
   /* la ficha de una idea, a pantalla completa */
-  #visorE:has(.esq-ficha.on){z-index:650}
-  #visorE .esq-ficha{position:fixed;inset:0;width:auto;max-height:none;border-radius:0;border:0;padding:max(22px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:rgba(11,13,18,.98)}
+  #visorE:has(.esq-ficha.on),#visorE:has(.con-ficha){z-index:650}
+  body.con-ficha .cab,body.con-ficha .abajo{visibility:hidden} /* la ficha del visor ocupa la pantalla (evento «ficha») */
   /* las ideas clave: una hoja baja, para ver el esquema encendido encima */
   .ficha.estudio{max-height:44vh;bottom:max(10px,env(safe-area-inset-bottom));z-index:640}
   .ficha.estudio .idea{padding:8px 0;font-size:14.5px}.ficha.estudio h2{font-size:20px;margin-bottom:4px}
 }
+
+/* pasada 2 · visor v2: el aviso de lo nuevo va abajo, junto a los hilos, nunca sobre la cabecera */
+.aviso.abajo{top:auto;bottom:calc(var(--pie,160px) + 72px);transform:translate(-50%,8px)}
+.aviso.abajo.on{transform:translate(-50%,0)}
+/* los rótulos de los hilos: Instrument Sans, en minúscula y con color (diseño pide menos mayúsculas monoespaciadas) */
+@media (min-width:761px){
+  .puertas.franja .sigue{font:400 13px/1.35 var(--ui);letter-spacing:0;text-transform:none;color:var(--gris2)}
+  .puertas.franja .sigue b{font-weight:500}
+  .puertas.franja .puerta i{font:500 13px/1.35 var(--ui);letter-spacing:0;text-transform:none}
+}
+.puerta.conporque i{font-style:normal;font-family:var(--ui);letter-spacing:0;text-transform:none}
+.puertas.franja .puerta i{color:var(--gris)}
+.puertas.franja .puerta.relaciona i,.puertas.franja .puerta.acercar i{color:#F2B544}
+.puertas.franja .puerta.estudia i,.puertas.franja .puerta.prueba i{color:var(--luz)}
+.puertas.franja .puerta.escapa i,.puertas.franja .puerta.amplia i,.puertas.franja .puerta.despues i{color:#6FC3E8}
+.puertas.franja .puerta.postura i,.puertas.franja .puerta.cruzar i{color:#B79CF2}
+@media (max-width:760px){.puerta.conporque i{font-size:12.5px}}
 </style>
 <link rel="stylesheet" href="esquema/esquema.css">
 </head>
