@@ -1019,7 +1019,7 @@ function pintaPuertas() {
   const conVisor = vista === VArticula && !!window.Esquema && t.capas.length > 0; // con el visor, poner lo tuyo y unir se hacen en el propio esquema
   const hs = t.sinCuenta ? [] : vista.herramientas(t).filter(h => !conVisor || !['mio', 'conecta'].includes(h.id)).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
-  const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); if (y.length <= 64) return y; const c = y.slice(0, 64), k = Math.max(c.lastIndexOf(', '), c.lastIndexOf(' y '), c.lastIndexOf(' que ')); return k > 24 ? c.slice(0, k) : c.replace(/\s+\S*$/, '').replace(/\s+(y|e|o|de|del|la|el|en|que|con|a|al|los|las)$/i, '') + '…'; };
+  const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\bbachillerato\b/g, 'Bachillerato').replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); if (y.length <= 64) return y; const c = y.slice(0, 64), k = Math.max(c.lastIndexOf(', '), c.lastIndexOf(' y '), c.lastIndexOf(' que ')); return k > 24 ? c.slice(0, k) : c.replace(/\s+\S*$/, '').replace(/\s+(y|e|o|de|del|la|el|en|que|con|a|al|los|las)$/i, '') + '…'; };
   const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^(?:[^:,;.]|\.(?!\s|$))*(?:[:,;]|\.(?=\s|$))\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
   if (franja) { // si los porqués empiezan igual («Te falta…» en los tres), la etiqueta dice el tipo de hilo: «Para entenderlo», «Desde Valencia»…
     const pre = r => norm(r).trim().split(/\s+/).slice(0, 2).join(' '), cuenta = {}; rot.forEach(r => { const k = pre(r); cuenta[k] = (cuenta[k] || 0) + 1; });
@@ -1511,7 +1511,7 @@ async function creceGrabado(t, i, dicho) { // dicho: el hilo tal como lo tocaste
   setTimeout(() => { delete capa.comprobando; ocupado = false; estado(null); VArticula.sella(capa.id); pinta(); guarda(t); }, 1300);
 }
 // ¿lo que traes ya está grabado? Entonces se abre eso, comprobado y sin gastar nada
-const palabrasDe = s => new Set(norm(s).split(/\s+/).filter(w => w.length > 3 && !VACIAS.has(w) && !['porque', 'cuando', 'quien', 'cual', 'cayo', 'paso', 'fue', 'que'].includes(w)).map(w => w.replace(/(es|s)$/, '')));
+const palabrasDe = s => new Set(norm(s).split(/\s+/).filter(w => w.length > 3 && !VACIAS.has(w) && !['porque', 'cuando', 'quien', 'cual', 'cayo', 'paso', 'fue', 'que', 'espana', 'espanol', 'espanola', 'siglo', 'historia'].includes(w)).map(w => w.replace(/(es|s)$/, '')));
 // el nombre corto de un ejemplo («el guernica», «GUERNICA», «la biblioteca de alejandria»): sin tildes, mayúsculas ni artículos → abre su ejemplo
 function ejemploPara(q) {
   if (q.length > 80 || /^https?:\/\//i.test(q.trim())) return null;
