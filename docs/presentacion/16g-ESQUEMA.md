@@ -169,6 +169,11 @@ Medido en la app (`mesa/escenario/`) con los nueve ejemplos, en cada forma y en 
 - **Ficha y bocadillos**: en escritorio, la ficha empieza donde empieza el área útil y no tapa la cabecera. Con la ficha abierta no hay bocadillos de porqué. Al pasar por encima salen solo los de esa idea, en Instrument Sans 13 px, y nunca dos encima uno de otro.
 - **Fuera lo que huele a plantilla**: sin estrellas ni órbitas de fondo.
 - **La comparación de la pregunta abierta, sin veredicto**: sin IA no se puede juzgar si una respuesta es correcta. Ahora solo dice «Piezas que nombras» y «Piezas que no», con el texto entero de cada pieza, y una línea honesta: «Esto mira qué piezas usas, no si tu respuesta es correcta».
+- **Lo que salió de la prueba con IA real** (`docs/bucle/escenario/`):
+  - Si más de la mitad de las ideas comparten año (Descartes: casi todo «1641»), la fecha no se repite en cada una, salvo en la línea del tiempo; queda en la ficha.
+  - Causa y efecto solo se ofrece si al menos un tercio de las ideas entra en la cadena, y solo abre en ella si entra la mitad. El cielo azul (una causa y diez ideas al margen) abre en otra vista.
+  - Por la misma lógica, la línea del tiempo no abre si más de la mitad de las ideas no tiene fecha.
+- **Mapa y lugares**: dos lugares a menos de 300 m cuentan como uno; así un paseo por Oporto sigue teniendo mapa. En el móvil, el mapa se ajusta al ancho y de alto se recorre. Con lugares muy separados (Nueva York y París), uno o dos puntos pueden quedarse sin nombre de lejos; salen al acercar con los dedos, y la prueba lo admite solo ahí.
 - **API**: `area()` devuelve el área útil `{t, b, l, r, W, H}` en píxeles del contenedor, y el contenedor guarda la API en `el.esquema` (la app la monta dentro de una función y no queda global).
 - **Prueba**: `herramientas/pruebas/esquema.js` abre la app con los nueve ejemplos, recorre todas sus formas en escritorio y móvil y comprueba:
   - la hoja mide más de 400 px;

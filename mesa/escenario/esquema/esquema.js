@@ -201,10 +201,10 @@
     if (E.ideas.filter(i => tiempoDe(i.fecha) != null).length >= 3) f.push('tiempo');
     const roles = new Set(I.map(i => (PAPELES[i.papel] || [])[2]));
     // causa y efecto, solo si al menos un tercio de las ideas entra en la cadena (si casi todo quedaría «al margen», no es su forma)
-    const enCadena = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2]) || E.relaciones.some(r => CAUSAL.has(r.tipo) && (r.a === i.id || r.b === i.id))).length;
+    const enCadena = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2])).length;
     if ((E.relaciones.filter(r => CAUSAL.has(r.tipo)).length >= 2 || (roles.has('antes') && (roles.has('despues') || roles.has('luego')))) && enCadena * 3 >= I.length) f.push('causa');
-    // el mapa, solo con tres sitios distintos o más (los de una misma ciudad cuentan como uno)
-    const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .08 && Math.abs(s.lon - l.lon) < .08)) sitios.push(l); });
+    // el mapa, solo con tres sitios distintos o más (los que caen en el mismo punto, a menos de 300 m, cuentan como uno)
+    const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sitios.push(l); });
     if (sitios.length >= 3) f.push('mapa');
     f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
@@ -213,11 +213,11 @@
   }
   function formaDe(E) {
     const ok = formasDe(E);
-    // la línea del tiempo no es la de entrada si más de un tercio de las ideas no tiene fecha: lo sin fecha le robaría la línea
+    // la línea del tiempo no es la de entrada si más de la mitad de las ideas no tiene fecha: lo sin fecha le robaría la línea
     const I = E.ideas.filter(i => !i.centro), sinF = I.filter(i => tiempoDe(i.fecha) == null).length;
-    if (sinF * 3 > I.length) { const j = ok.indexOf('tiempo'); if (j >= 0) ok.splice(j, 1); }
+    if (sinF * 2 > I.length) { const j = ok.indexOf('tiempo'); if (j >= 0) ok.splice(j, 1); }
     // ni causa y efecto si menos de la mitad de las ideas entran en la cadena: al abrir, mejor otra vista
-    const enCad = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2]) || E.relaciones.some(r => CAUSAL.has(r.tipo) && (r.a === i.id || r.b === i.id))).length;
+    const enCad = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2])).length;
     if (enCad * 2 < I.length) { const j = ok.indexOf('causa'); if (j >= 0) ok.splice(j, 1); }
     for (const k of [E.visualizacion, E.forma]) { const f = FORMA_DE[sinAc(k).replace(/[^a-z]/g, '')]; if (f && ok.includes(f)) return f; }
     // texto libre («Línea del tiempo con un mapa del viaje…»): la primera forma que nombra y que estos datos pueden pintar
@@ -1166,7 +1166,7 @@
           return false;
         };
         let ok = intenta();
-        for (let n = 1; !ok && n <= 3 && dentro && N.lado !== 'medio' && !N.i.centro; n++) { const f = HACIA[N.lado] || [16, 0], d = [f[0] * n, f[1] * n], B = caja(N, N.lado, d); if (!choca(B, N)) { N.dox = d[0]; N.doy = d[1]; ocup.push([...B, N]); ok = true; } }
+        for (let n = 1; !ok && n <= 3 && dentro && N.lado !== 'medio' && !N.i.centro; n++) { const f = HACIA[N.lado] || [16, 0], d = [f[0] * n, f[1] * n], B = caja(N, N.lado, d); if (!choca(B, N) && !fueraV(B)) { N.dox = d[0]; N.doy = d[1]; ocup.push([...B, N]); ok = true; } }
         if (!ok && dentro && N.el.querySelector('small').style.display !== 'none' && !N.el.classList.contains('breve')) { N.el.classList.add('breve1'); mide(N); ok = intenta(); }
         // si aun así choca, se lee igual (encima de lo menos importante): solo se queda sin nombre muy de lejos
         if (!ok && (S.cam.k >= .6 || N.i.centro || N.i.nota || N.i.mia || N.id === S.foco || hueco(N))) { ocup.push([...caja(N, N.lado, [0, 0]), N]); ok = true; }

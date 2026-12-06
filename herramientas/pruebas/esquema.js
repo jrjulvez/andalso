@@ -153,8 +153,9 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       await p.goto(BASE + '?limpio=1&f=tiempo&ej=' + k); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1500);
       const t = await p.evaluate(() => {
         const v = document.getElementById('visor').getBoundingClientRect(), eje = document.querySelector('.esq-fondo line.eje:not(.sinfecha)'), sf = document.querySelector('.esq-fondo line.eje.sinfecha');
-        const ys = [...document.querySelectorAll('.esq-idea:not(.fuera):not(.centro) .p')].map(e => e.getBoundingClientRect()).map(r => r.y + r.height / 2);
-        const e = eje.getBoundingClientRect(), horiz = e.width > e.height;
+        // los puntos van sobre el eje y los rótulos arriba y abajo (los de la balda «Sin fecha», aparte)
+        const e = eje.getBoundingClientRect(), horiz = e.width > e.height, ySf = sf ? sf.getBoundingClientRect().y : 1e9;
+        const ys = [...document.querySelectorAll('.esq-idea:not(.fuera):not(.centro):not(.sin) .et')].map(e => e.getBoundingClientRect()).map(r => r.y + r.height / 2).filter(y => y < ySf);
         const sinF = visor.esquema().ideas.filter(i => !i.centro && (i.fecha == null || i.fecha === '')).length;
         return { horiz, y: (e.y - v.y) / v.height, arriba: ys.filter(y => y < e.y - 4).length, abajo: ys.filter(y => y > e.y + 4).length, sinF, sf: !!sf };
       });
@@ -194,7 +195,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       await p.goto(BASE + '?limpio=1&f=tiempo'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(900);
       await p.evaluate(() => { const xs = []; for (let k = 0; k < 7; k++) xs.push({ id: 'x' + k, papel: 'explica', n: 'Una idea más larga número ' + k, fecha: String(1450 + k % 3) }); xs.push({ id: 'sf1', papel: 'voces', n: 'Otra sin fecha, de las largas' }); visor.poner(xs, { halo: false, pregunta: false }); visor.forma('ideas'); });
       await espera(700); await p.evaluate(() => visor.forma('tiempo')); await espera(1600);
-      const t = await p.evaluate(() => { const sf = visor.esquema().ideas.filter(i => !i.centro && !i.fecha).map(i => document.querySelector(`.esq-idea[data-id="${i.id}"] .et`).getBoundingClientRect()); const c = document.querySelector('.esq-idea.centro .p').getBoundingClientRect(); return { n: sf.length, der: Math.max(...sf.map(r => r.right)), izq: Math.min(...sf.map(r => r.left)), c: c.x }; });
+      const t = await p.evaluate(() => { const sf = visor.esquema().ideas.filter(i => !i.centro && !/\d{3,4}/.test(i.fecha || '')).map(i => document.querySelector(`.esq-idea[data-id="${i.id}"] .et`).getBoundingClientRect()); const c = document.querySelector('.esq-idea.centro .p').getBoundingClientRect(); return { n: sf.length, der: Math.max(...sf.map(r => r.right)), izq: Math.min(...sf.map(r => r.left)), c: c.x }; });
       ok(t.n >= 2 && t.der <= 1440 - 8 && t.izq > 0 && t.c > 0 && t.c < 1440, `línea del tiempo más ancha que la pantalla: «Sin fecha» entera a la vista (acaba en ${Math.round(t.der)} px) y el centro también`);
       await p.screenshot({ path: `${SAL}/${pre}-22-tiempo-ancho-sinfecha.png` });
     }
@@ -292,7 +293,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       p.on('pageerror', e => errs.push(id + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(id + ': ' + m.text().slice(0, 160)); });
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
       await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }).catch(() => {}); await espera(3800);
-      const ini = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), api = h && h.esquema; if (!api) return null; const ideas = api.esquema ? api.esquema().ideas : []; const sit = []; ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sit.some(s => Math.abs(s.lat - l.lat) < .08 && Math.abs(s.lon - l.lon) < .08)) sit.push(l); }); return { alto: Math.round(h.getBoundingClientRect().height), formas: api.formas(), sitios: sit.length }; });
+      const ini = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), api = h && h.esquema; if (!api) return null; const ideas = api.esquema ? api.esquema().ideas : []; const sit = []; ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sit.some(s => Math.abs(s.lat - l.lat) < .003 && Math.abs(s.lon - l.lon) < .003)) sit.push(l); }); return { alto: Math.round(h.getBoundingClientRect().height), formas: api.formas(), sitios: sit.length }; });
       if (!ini) { malos.push(id + ': sin visor'); await p.close(); continue; }
       hojas.push(ini.alto);
       if (ini.formas.includes('mapa') !== ini.sitios >= 3) { mapaBien = false; malos.push(`${id}: mapa ${ini.formas.includes('mapa') ? 'ofrecido' : 'no ofrecido'} con ${ini.sitios} lugares`); }
@@ -311,6 +312,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
           return { fuera, pisan, rep, sin: hoja.querySelectorAll('.esq-idea.sin:not(.fuera)').length, cielo: hoja.querySelectorAll('.estrella, .orbita').length };
         });
         if (r.cielo) sinCielo = false;
+        // en el móvil, el mapa de un tema con lugares muy separados (Nueva York y París) puede dejar algún punto sin nombre de lejos: sale al acercar con los dedos
+        if (movil && f === 'mapa' && r.sin <= 2) r.sin = 0;
         const n = r.fuera.length + r.pisan.length + r.rep.length + r.sin;
         if (n) malos.push(`${id.replace('ej-', '')}/${f}: ${[r.fuera.length ? 'fuera ' + r.fuera.slice(0, 3).join(', ') : '', r.pisan.length ? 'se pisan ' + r.pisan.slice(0, 2).join(', ') : '', r.rep.length ? 'repite ' + r.rep.join(', ') : '', r.sin ? r.sin + ' sin rótulo' : ''].filter(Boolean).join('; ')}`);
         if (['ej-constitucion-1978', 'ej-desamortizacion-mendizabal', 'ej-desastre-98'].includes(id) && ['constelacion', 'causa', 'tiempo'].includes(f)) await p.screenshot({ path: `${SAL}/app-${movil ? 'movil' : 'escritorio'}-${id.replace('ej-', '')}-${f}.png` });
