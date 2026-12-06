@@ -347,8 +347,6 @@ body.en-inicio #articula{visibility:hidden}
 #visorE{position:fixed;left:0;right:0;top:0;bottom:calc(var(--pie,160px) + 18px);--arriba:16px;--abajo:4px;z-index:1}
 #visorE[hidden]{display:none}
 #visorE>.hoja{position:absolute;inset:0}
-/* la hoja del visor lleva .esq-barra en vez de .barra (que en andalso.css es la barra superior): su banco de prueba, encima de la fila de mando */
-@media (min-width:761px){#visorE .esq.esq-barra .esq-banco{bottom:calc(var(--abajo) + 48px);max-height:calc(100% - var(--arriba) - var(--abajo) - 140px)}}
 #visorE .esq{background:transparent}
 body.primera .hilo{display:none}
 #articula.con-visor .plano,#articula.con-visor svg{display:none}
@@ -597,6 +595,17 @@ body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none
 @media (max-width:760px){#articula .pz.centro.centro,#articula .pz.centro.semilla.semilla{width:calc(100vw - 32px);max-width:none;box-sizing:border-box}
   /* la etiqueta del centro, como la del visor: Instrument Sans 14 px, sin mayúsculas */
   .pz.centro .k{font:500 14px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--gris)}}
+@media (max-width:760px){
+  /* cabecera compacta al entrar en un tema (unos 80 px más de esquema): titular en una línea, subtítulo en dos, perfil y vuelta en filas finas */
+  body.visor-on:not(.plegada) .cab h1{font-size:20px;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body.visor-on:not(.plegada) .cab p{font-size:13px;line-height:1.3;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.visor-on:not(.plegada) .cab p:has(.vuelta){display:block;-webkit-line-clamp:unset;overflow:visible}
+  body.visor-on .cab p .vuelta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:6px -16px 0;padding:0 16px}
+  body.visor-on .cab p .vuelta::-webkit-scrollbar{display:none}
+  body.visor-on .cab p .vuelta button{flex:none;padding:5px 10px;font-size:12.5px;white-space:nowrap}
+  body.visor-on:not(.plegada) .cab .tu{margin-top:4px}
+  body.visor-on .tu button{padding:4px 8px}
+}
 </style>
 <link rel="stylesheet" href="esquema/esquema.css">
 </head>

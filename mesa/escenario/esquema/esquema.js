@@ -1541,7 +1541,7 @@
     else aplica(f0, { rapido: true, nacen: nacen0 });
     if (formasDe(E).includes('mapa')) cargaMundo(op.mundo);
 
-    return {
+    const api = {
       forma: (f, o) => (f ? forma(f, o) : S.forma),
       formas: () => formasDe(E),
       suya: () => formaDe(E),
@@ -1549,13 +1549,16 @@
       anade, poner, enfoca, verComo: (f, o) => (f ? forma(f, o) : S.forma), on: (n, fn) => { (oyentes[n] = oyentes[n] || []).push(fn); return () => { oyentes[n] = oyentes[n].filter(g => g !== fn); }; },
       abre: id => abre(id, { vuela: true }), cierra, encuadra,
       estado, esquema: () => E, hilos: () => E.hilos.slice(),
+      area: () => { const m = margenes(), { W, H } = tam(); return { t: m.t, b: H - m.b, l: m.l, r: W - m.r, W, H }; }, // el área útil, en px del contenedor
       destruye: () => {
         S.muerto = true; // lo que llegue tarde (el contorno del mundo, un temporizador) ya no pinta
         [tDesde, tRs, tDespeja, tAviso, tLargo].forEach(clearTimeout); S.nodos.forEach(N => clearTimeout(N.tHalo));
         if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf);
-        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha', 'con-barra');
+        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha', 'con-barra'); delete cont.esquema;
       }
     };
+    cont.esquema = api; // para las pruebas y para quien solo tenga el elemento
+    return api;
   }
 
   raiz.Esquema = { LUGARES, crea, montar: (el, esquema, op) => crea(el, esquema, op), normaliza, formasDe: d => formasDe(d.ideas && d.centro ? d : normaliza(d)), formaDe: d => formaDe(d.ideas && d.centro ? d : normaliza(d)), FORMAS };

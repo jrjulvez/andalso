@@ -350,5 +350,42 @@ ok(!Hm.revisa({ tipo: 'acercar', pregunta: '¿Qué tiene que ver «El jardín de
 const todasQ = []; for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) for (const p of Object.values(PERF4)) Hm.hilos(t, p, [], { max: 5 }).forEach(x => { const m = Hm.revisa(x, t, p, []).filter(y => /título de una pieza/.test(y)); if (m.length) todasQ.push(n + ': ' + x.pregunta); });
 ok(!todasQ.length, `ningún hilo que sale mete entre comillas el título de una pieza${todasQ.length ? ' — ' + todasQ.slice(0, 5).join(' · ') : ''}`);
 
+// ---------- pasada 5: los hilos de lugar, en su época; ninguna regla con títulos entre comillas ----------
+// (la estudiante, docs/equipo/criticas/pasada3-estudiante.md: «la capital de la República» salía en la Constitución de 1978)
+const CIUDADES5 = ['Valencia', 'Madrid', 'Barcelona', 'Cádiz', 'Buenos Aires'];
+const tolDe = a => a >= 1800 ? 3 : a >= 1400 ? 10 : 40;
+for (const id of IDS9) for (const d of CIUDADES5) {
+  const t = CONTENIDO[id], T = Hm.normaliza(t), P = Hm.perfilDe({ donde: d });
+  const fp = T.ideas.map(i => { const m = /(?:^|\D)(\d{3,4})(?!\d)/.exec(String(i.fecha || i.a || '')); return m ? +m[1] : null; }).filter(x => x != null).sort((x, y) => x - y);
+  const eje = T.anio != null ? T.anio : fp[Math.floor(fp.length / 2)], cerca = fp.filter(x => Math.abs(x - eje) <= 60);
+  if (eje != null && eje <= 1990 && (T.anio != null && T.tipo === 'hecho' || cerca.length >= 4 && cerca[cerca.length - 1] - cerca[0] <= 120)) { // los temas con época: los hechos con fecha y el 98, aunque sea pregunta
+    const f = (T.anio != null ? [T.anio] : []).concat(cerca), lo = Math.min(...f), hi = Math.max(...f);
+    const fuera = Hm.lugarDe(T, P).filter(l => l.porTema && !l.h.persona && !((l.h.hasta != null ? l.h.hasta : l.h.a) >= lo - tolDe(l.h.a) && l.h.a <= hi + tolDe(l.h.a)));
+    ok(!fuera.length, `${id} · ${d}: los hechos de lugar caen en la época del tema (${lo}–${hi})${fuera.length ? ' — fuera: ' + fuera.map(l => l.h.a + ' ' + l.pregunta).join(' · ') : ''}`);
+  }
+  const r = Hm.hilos(t, { donde: d }, [], { max: 5 }), lug = Hm.lugarDe(T, P);
+  const sueltos = r.filter(x => x.grabada == null && new RegExp('^Porque vives en ' + d).test(x.porque) && !lug.some(l => l.pregunta === x.pregunta));
+  ok(!sueltos.length, `${id} · ${d}: todo «Porque vives en ${d}» de las reglas sale de un hecho que casa${sueltos.length ? ' — ' + sueltos.map(x => x.pregunta).join(' · ') : ''}`);
+}
+const C78v = Hm.hilos(CONTENIDO['constitucion-1978'], { donde: 'Valencia' }, [], { max: 5 });
+ok(!C78v.some(x => /capital de la República/.test(x.pregunta + x.porque)) && C78v.some(x => /^Porque vives en Valencia: la noche del 23 de febrero de 1981/.test(x.porque)), 'Constitución de 1978 · Valencia: nada de la capital de la República (1936); sí el 23-F en Valencia (1981)');
+ok(C78v.filter(x => /23-F/.test(x.pregunta)).length === 1, 'Constitución de 1978 · Valencia: el 23-F una sola vez (la opción escrita a mano se dice «Porque vives en Valencia», sin repetirla con la de las reglas)');
+ok(!Hm.hilos(CONTENIDO['constitucion-1978'], { donde: 'Cádiz' }, [], { max: 5 }).some(x => /1812/.test(x.porque)), 'Constitución de 1978 · Cádiz: la de 1812 no entra (otra época)');
+ok(Hm.hilos(CONTENIDO['guernica-1937'], { donde: 'Valencia' }, [], { max: 5 }).some(x => /capital de la República/.test(x.pregunta)), 'Guernica · Valencia: la capital de la República sí (1937 es su época)');
+ok(Hm.hilos(CONTENIDO['guernica-1937'], { donde: 'Málaga' }, [], { max: 5 }).some(x => /Picasso/.test(x.pregunta)), 'Guernica · Málaga: Picasso, aunque naciera en 1881 (los hechos de una persona casan por su obra)');
+ok(!Hm.hilos(CONTENIDO['desastre-98'], { donde: 'Cádiz' }, [], { max: 5 }).some(x => /1812/.test(x.porque)) && !Hm.hilos(CONTENIDO['desastre-98'], { donde: 'Buenos Aires' }, [], { max: 5 }).some(x => /1810/.test(x.porque)), 'el 98 (un tema-pregunta con fechas juntas) también tiene época: ni Cádiz 1812 ni Buenos Aires 1810');
+ok(Hm.hilos(CONTENIDO['libre-albedrio'], { donde: 'Valencia' }, [], { max: 5 }).some(x => /Vives/.test(x.pregunta)), 'libre albedrío · Valencia: una pregunta no tiene época; Vives sigue saliendo');
+// las reglas no meten títulos entre comillas; las únicas comillas: el título del tema (una obra), lo que te ha llegado, o lo que el tema ya pregunta
+const comillas5 = [], A_MANO5 = JSON.stringify(Hm.DOMINIOS);
+for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) { const T = Hm.normaliza(t);
+  for (const p of Object.values(PERF4).concat([PERFILES.bach, PERFILES.derecho])) Hm.hilos(t, p, [], { max: 5 }).filter(x => x.grabada == null).forEach(x => (x.pregunta.match(/«[^«»]+»/g) || []).forEach(c => {
+    const deTema = T.titulo.includes(c) || T.ideas.some(i => i.n === c) || T.tira.some(y => (y.q || '').includes(c)) || A_MANO5.includes(x.pregunta); // lo escrito a mano en la base cita frases («yo soy yo y mi circunstancia»), no títulos
+    if (!deTema) comillas5.push(n + ': ' + x.pregunta);
+  })); }
+ok(!comillas5.length, `ninguna regla mete comillas por su cuenta${comillas5.length ? ' — ' + [...new Set(comillas5)].slice(0, 6).join(' · ') : ''}`);
+const rotas5 = [];
+for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) for (const p of Object.values(PERF4)) Hm.hilos(t, p, [], { max: 5 }).forEach(x => { if (/^¿(Qué diferencia|Cómo llevan?|Qué fue antes|Qué pesa más|Quién defiende)\b/.test(x.pregunta) && /«|\s(de|a) el\s|[a-záéíóúñ]{3,}(ó|aron|ieron) (ahí|allí|sin|con|de)|al cuadro sale/.test(x.pregunta)) rotas5.push(n + ': ' + x.pregunta); });
+ok(!rotas5.length, `las preguntas de dos piezas (qué diferencia, cómo lleva, qué fue antes…) sin comillas ni oraciones dentro${rotas5.length ? ' — ' + rotas5.join(' · ') : ''}`);
+
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);

@@ -518,8 +518,6 @@ const VVisor = (() => {
     if (quieto) op.quieto = true;
     const hoja = caja.hoja; hoja.innerHTML = ''; caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
     const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
-    // el visor marca su hoja con «barra», que en andalso.css es la barra superior de la web (56 px, papel, su nav): aquí se llama «esq-barra»
-    if (hoja.classList.contains('barra')) { hoja.classList.remove('barra'); hoja.classList.add('esq-barra'); }
     V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino, hecho: !op.desde };
     if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
     // «Ponte a prueba» y la ficha: la franja de hilos, los ejemplos y (en el móvil) la cabecera se apartan mientras duran
@@ -876,7 +874,7 @@ function pintaCab() { const t = tema(); pintaInvita(); pintaTu();
     $('#sub').innerHTML = u && ahoraMismo ? (innerWidth > 760 ? `Ha crecido con <b>«${esc(u.q)}»</b>. Sigue tirando aquí abajo, o trae lo tuyo.` : `Ha crecido con <b>«${esc(u.q)}»</b>`)
       : u ? `La última vez tiraste de <b>«${esc(u.q)}»</b> y añadiste ${u.ids.length === 1 ? 'una idea' : u.ids.length + ' ideas'}. ¿Te acuerdas? <span class="vuelta"><button id="repasa">Repásalas (${u.ids.length} ${u.ids.length === 1 ? 'hueco' : 'huecos'})</button>${sig ? `<button id="osigue">O sigue: «${esc(sig.q)}»</button>` : ''}</span>`
       : t.tocado ? 'Lo dejaste así, como lo ordenaste. Sigue donde estabas, o trae lo tuyo abajo.'
-      : innerWidth > 760 ? 'Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente. Esto de aquí es <b>un ejemplo</b>: toca una idea o tira de un hilo.' : 'Pega un hecho, una pregunta o lo que estudias: lo convertimos en un esquema de ideas, cada una con su fuente. Esto es <b>un ejemplo</b>.';
+      : innerWidth > 760 ? 'Pega un hecho, una pregunta o lo que estés estudiando, y lo convertimos en un esquema de ideas relacionadas, cada una con su fuente. Esto de aquí es <b>un ejemplo</b>: toca una idea o tira de un hilo.' : 'Pega lo que estudias o te interesa y lo convertimos en un esquema de ideas con sus fuentes. Esto es <b>un ejemplo</b>.';
     if (u && !ahoraMismo) { $('#repasa').onclick = () => repasa(t, u.ids); if (sig) $('#osigue').onclick = () => { if (sig.grabada != null && t.grabado) creceGrabado(t, sig.grabada, sig.q); else pregunta(sig.pregunta || sig.q, sig.q); }; }
     document.body.classList.add('primera'); document.title = 'and also · trae algo y míralo crecer'; return midePie();
   }
@@ -939,6 +937,8 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
   z.querySelectorAll('[data-niv]').forEach(b => b.onclick = () => { const k = b.dataset.niv, ya = n === k; cambiaPerfil({ nivel: ya ? '' : k, estudia: ya ? '' : NIVEL[k][1] }); if (!ya && k === 'uni') setTimeout(() => { const i = $('#tuestudia'); if (i) i.focus(); }, 30); });
   $('#tudonde').onclick = ev => { ev.stopPropagation(); abreDonde($('#tudonde')); };
 }
+// el nombre de un tema en las listas: su título o, en una semilla sin título, lo que trajiste (corto)
+const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); return x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : 'Tu tema'; };
 const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /bachiller|eso\b|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
 function cambiaPerfil(c) { // se guarda en este dispositivo y los hilos cambian delante de ti
   ls.set('aa_perfil', JSON.stringify(Object.assign(perfil(), c))); pintaTu(); try { pintaInvita(); } catch (e) {}
@@ -961,6 +961,11 @@ function pintaPuertas() {
   if (t.sinCuenta) { // traer sin muro: la semilla ya está; para que crezca, entra (lo escrito no se pierde)
     { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); }
     z.classList.remove('franja'); $('#herr').innerHTML = '';
+    if (codigo() && !t._recien) { // otra semilla de antes de entrar: ya con cuenta, crece al pedirlo
+      z.innerHTML = `<div class="entra luego"><button class="si" id="ecrece">Que crezca</button></div>`;
+      $('#ecrece').onclick = () => { delete t.sinCuenta; delete t._entra; guarda(t); pintaPuertas(); pregunta(t.semilla.texto); };
+      return midePie();
+    }
     const ent = t._recien ? null : (t._entra || true);
     const pz = ent ? parecido(t) : null;
     z.innerHTML = ent === 'luego' ? `<div class="entra luego"><button class="si" id="eentra">Entrar para que crezca</button></div>` : ent ? `<div class="entra"><p><b>Para que crezca, entra.</b> Buscamos de dónde viene, lo comprobamos y lo vemos crecer aquí mismo. 5 preguntas al día, gratis.</p>${pz ? `<p class="separece">Se parece a <button id="epar" data-ej="${esc(pz.id)}">${esc(pz.txt)} →</button>, que ya está compuesto: míralo mientras.</p>` : ''}<button class="si" id="eentra">Entrar y que crezca</button><button id="ealta">Crear cuenta</button><button class="no" id="eno">Ahora no</button></div>` : '';
@@ -978,6 +983,11 @@ function pintaPuertas() {
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
   const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); if (y.length <= 64) return y; const c = y.slice(0, 64), k = Math.max(c.lastIndexOf(', '), c.lastIndexOf(' y '), c.lastIndexOf(' que ')); return k > 24 ? c.slice(0, k) : c.replace(/\s+\S*$/, '').replace(/\s+(y|e|o|de|del|la|el|en|que|con|a|al|los|las)$/i, '') + '…'; };
   const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^(?:[^:,;.]|\.(?!\s|$))*(?:[:,;]|\.(?=\s|$))\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
+  if (franja) { // si los porqués empiezan igual («Te falta…» en los tres), la etiqueta dice el tipo de hilo: «Para entenderlo», «Desde Valencia»…
+    const pre = r => norm(r).trim().split(/\s+/).slice(0, 2).join(' '), cuenta = {}; rot.forEach(r => { const k = pre(r); cuenta[k] = (cuenta[k] || 0) + 1; });
+    const usadas = new Set(rot.filter(r => cuenta[pre(r)] < 2));
+    ps.forEach((p, i) => { if (!p.porque || cuenta[pre(rot[i])] < 2) return; let e = etiquetaHilo(p); if (!e || usadas.has(e)) { const r = rot[i].replace(/^\S+\s+\S+\s+/, ''); e = r.charAt(0).toUpperCase() + r.slice(1); } if (usadas.has(e)) e = rot[i]; usadas.add(e); rot[i] = e; });
+  }
   z.classList.toggle('franja', !!franja);
   const t1 = ps.findIndex(p => p.tuyo); // «con tu cuenta» una sola vez: en la cabecera de la franja (y en el móvil, en el primero que la pide)
   z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b>${t1 >= 0 ? '<i class="cuenta">con tu cuenta</i>' : ''}</div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}${p.tuyo ? ' tuyo' : ''}${i === t1 ? ' tuyo1' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(rot[i]) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
@@ -992,6 +1002,14 @@ function pintaPuertas() {
 }
 // los hilos de un ejemplo según quién eres: las opciones grabadas (crecen sin gastar) con su porqué honrado, ordenadas por tu perfil,
 // y, si motor/hilos.js propone uno tuyo que no estaba grabado, ese también (ese sí necesita tu cuenta)
+function etiquetaHilo(p) { // la etiqueta de un hilo por su tipo, para cuando todos los porqués empiezan igual
+  const d = perfil().donde, para = String(p.para || ''), lado = p.anade && p.anade.lado;
+  if (p.tipo === 'acercar' || para === 'pais') return d ? 'Desde ' + d : 'Más cerca de ti';
+  if (p.tipo === 'cruzar' || para.startsWith('tema:')) return 'Se cruza con tus temas';
+  if (para === 'estudia' && p.tipo !== 'prueba') return 'Para estudiarlo';
+  if (lado === 'abierto' && p.tipo !== 'despues') return 'Lo que no se sabe';
+  return { escapa: 'Para entenderlo', amplia: 'Para entenderlo', profundiza: 'Lo que no se sabe', postura: 'La otra postura', despues: 'Lo que vino después', prueba: 'Para comprobarlo', estudia: 'Para estudiarlo', relaciona: 'Lo que se relaciona', decide: 'Tú decides' }[p.tipo] || '';
+}
 function puertasEjemplo(t, ps) {
   const H = HI(); // motor/hilos.js (pasada 2): las opciones grabadas dichas para tu perfil, con su índice «grabada» para crecer sin IA
   if (H && typeof H.puertas === 'function') { try {
@@ -1025,7 +1043,7 @@ function ponDemo(k) { const t = tema(); if (t.capas.some(c => c.id === DEMO[k].i
 // ---------- temas ----------
 function pintaMenu() {
   const m = $('#menu');
-  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(t.titulo || 'Tu tema')} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(NOMBRE_ESC[t.escenario] || '')}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(tema().titulo || 'este tema')}»</button>` : '') + `<button class="borra" id="mperfil">Tu perfil${perfil().donde ? ': ' + esc(perfil().donde) : ''}${perfil().estudia ? ' · ' + esc(perfil().estudia) : ''}</button><button class="borra" id="mvieja">Tu mesa de antes</button>`;
+  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(nombreTema(t))} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(t.sinCuenta ? 'tu semilla' : t.ejemplo ? 'ejemplo' : (NOMBRE_ESC[t.escenario] || ''))}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(nombreTema(tema()))}»</button>` : '') + `<button class="borra" id="mperfil">Tu perfil${perfil().donde ? ': ' + esc(perfil().donde) : ''}${perfil().estudia ? ' · ' + esc(perfil().estudia) : ''}</button><button class="borra" id="mvieja">Tu mesa de antes</button>`;
   $('#mperfil').onclick = () => { m.classList.remove('on'); fichaPerfil(); };
   m.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { m.classList.remove('on'); abre(b.dataset.abre); });
   $('#mnuevo').onclick = $('#mmundo').onclick = () => { m.classList.remove('on'); muestraInicio(true); };
@@ -1177,7 +1195,7 @@ async function empieza(q) {
     // sin IA no se decide que es una pregunta si no lo parece («La desamortización de Mendizábal» es un tema): sin saberlo, «Un tema»
     if ((r.escenario || 'pregunta') === 'pregunta' && !esPregunta(q)) { const f = E.reconoceForma ? E.reconoceForma(q, 'hecho') : ''; r = { escenario: 'hecho', forma: f && E.FORMAS[f] && E.FORMAS[f].esc === 'hecho' ? f : '', tipo: 'tema' }; rotulo = 'Un tema'; }
     const t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario || 'pregunta', forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo, rotulo }, sinCuenta: true, _recien: true });
-    est.temas = est.temas.filter(x => !(x.demo && x.ejemplo && !x.tocado) && !(x.sinCuenta && !x.capas.length)); est.temas.unshift(t); pendiente = q; abre(t.id); guarda(t);
+    est.temas = est.temas.filter(x => !(x.demo && x.ejemplo && !x.tocado) && !(x.sinCuenta && !x.capas.length && x.semilla && norm(x.semilla.texto) === norm(q))); est.temas.unshift(t); pendiente = q; abre(t.id); guarda(t); // cada cosa que traes es un tema propio: solo se sustituye si es lo mismo
     semillaWiki(t, q);
     setTimeout(() => { if (tema() !== t || !t.sinCuenta) return; delete t._recien; t._entra = true; pinta(); pintaPuertas(); }, 1400);
     return;
@@ -1209,7 +1227,7 @@ function pintaMundo() {
   const svg = d3.select(z).append('svg').attr('viewBox', `${-W / 2} ${-H / 2} ${W} ${H}`);
   const li = svg.selectAll('line').data(ls_).join('line'), lt = svg.selectAll('text.lt').data(ls_).join('text').attr('class', 'lt').text(d => d.c);
   const g = svg.selectAll('g.tm').data(ns).join('g').attr('class', 'tm').style('--c', d => COLOR_ESC[d.t.escenario] || '#F2B544').style('cursor', 'pointer').on('click', (ev, d) => abre(d.id));
-  g.append('circle').attr('r', d => d.r); g.append('text').attr('y', d => d.r + 18).text(d => d.t.titulo || 'Tu tema'); g.append('text').attr('class', 's').attr('y', d => d.r + 31).text(d => `${NOMBRE_ESC[d.t.escenario] || 'mapa'} · ${d.t.capas.length} capa${d.t.capas.length === 1 ? '' : 's'}`);
+  g.append('circle').attr('r', d => d.r); g.append('text').attr('y', d => d.r + 18).text(d => nombreTema(d.t)); g.append('text').attr('class', 's').attr('y', d => d.r + 31).text(d => `${NOMBRE_ESC[d.t.escenario] || 'mapa'} · ${d.t.capas.length} capa${d.t.capas.length === 1 ? '' : 's'}`);
   d3.forceSimulation(ns).force('l', d3.forceLink(ls_).id(d => d.id).distance(170)).force('c', d3.forceManyBody().strength(-500)).force('x', d3.forceX(0).strength(.06)).force('y', d3.forceY(0).strength(.12)).force('k', d3.forceCollide(d => d.r + 60))
     .on('tick', () => { ns.forEach(d => { d.x = Math.max(-W / 2 + 70, Math.min(W / 2 - 70, d.x)); d.y = Math.max(-H / 2 + 30, Math.min(H / 2 - 50, d.y)); }); li.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y); lt.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2 - 5); g.attr('transform', d => `translate(${d.x},${d.y})`); });
 }
@@ -1588,7 +1606,7 @@ function pintaEspera(ts) {
     if (prox) { const d = Math.round((new Date(prox.fecha) - new Date(hoy)) / 864e5); filas.push({ t, txt: `${prox.n}: ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'en ' + d + ' días'}`, k: 'se acerca' }); }
     if (t.ejemplo && t.ultima && t.ultima.ids) filas.push({ t, txt: t.ultima.q, k: '¿te acuerdas? ' + t.ultima.ids.length + (t.ultima.ids.length === 1 ? ' idea' : ' ideas') }); else if (hilos.length) filas.push({ t, txt: hilos[0].q, k: hilos.length + (hilos.length === 1 ? ' hilo por tirar' : ' hilos por tirar'), q: hilos[0].q });
   });
-  z.innerHTML = filas.length ? '<span class="k">Te espera</span>' + filas.slice(0, 4).map((f, i) => `<button data-esp="${i}"><b>${esc(f.t.titulo || 'Tu tema')}</b><i>${esc(f.k)}</i>${esc(f.txt)}</button>`).join('') : '';
+  z.innerHTML = filas.length ? '<span class="k">Te espera</span>' + filas.slice(0, 4).map((f, i) => `<button data-esp="${i}"><b>${esc(nombreTema(f.t))}</b><i>${esc(f.k)}</i>${esc(f.txt)}</button>`).join('') : '';
   z.querySelectorAll('[data-esp]').forEach(b => b.onclick = () => { const f = filas[+b.dataset.esp]; $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); if (f.t.ejemplo) return ejemplo(f.t.id); abre(f.t.id); if (f.q) setTimeout(() => pregunta(f.q), 400); });
 }
 // traer algo con un gesto: pegarlo en cualquier sitio de la página o soltarlo encima

@@ -199,6 +199,7 @@
   const ANCLAS = [
     { nombre: 'Valencia', re: /\bvalencia\b/, cerca: ['Xàtiva'], hechos: [
       { a: 1936, hasta: 1937, q: '¿Qué pasaba en Valencia mientras fue la capital de la República?', f: 'de noviembre de 1936 a octubre de 1937 la ciudad fue la capital de la República, con el Gobierno instalado allí', temas: /guerra civil|segunda republica|frente popular|gernika|guernica|1936|1937/, verificar: false },
+      { a: 1981, q: '¿Qué pasó en Valencia la noche del 23-F?', f: 'la noche del 23 de febrero de 1981 Milans del Bosch sacó los carros de combate a sus calles y declaró el estado de excepción', temas: /23-f|golpe de estado de 1981|tejero|milans|transicion|constitucion de 1978/, verificar: false },
       { a: 1238, q: '¿Qué cambió en Valencia cuando la conquistó Jaime I?', f: 'Jaime I la conquistó en 1238 y creó el Reino de Valencia, dentro de la Corona de Aragón', temas: /reconquista|corona de aragon|jaime i\b|al-andalus|almohad/, verificar: false },
       { a: 1524, q: '¿Qué pensaba de la libertad Juan Luis Vives, el valenciano amigo de Erasmo?', f: 'allí nació Juan Luis Vives, amigo de Erasmo cuando este defendió el libre albedrío frente a Lutero, en 1524', temas: /libre albedrio|erasmo|lutero|humanis/, verificar: false },
       { a: 1609, q: '¿Por qué la expulsión de los moriscos golpeó tanto al Reino de Valencia?', f: 'en 1609 y 1610 salieron del reino unos 120.000 moriscos, y perdió cerca de un tercio de su población', temas: /moriscos|expulsion|felipe iii/, verificar: false },
@@ -222,7 +223,7 @@
       { a: 1819, q: '¿Cómo nació el Museo del Prado en 1819?', f: 'el Prado abrió en 1819 con las colecciones reales', temas: /\bprado\b|velazquez|goya|meninas|colecciones reales/, verificar: false },
       { a: 1936, hasta: 1939, q: '¿Cómo aguantó Madrid casi tres años de asedio?', f: 'estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939', temas: /guerra civil|gernika|guernica/, verificar: false }] },
     { nombre: 'Alcalá de Henares', re: /\balcala de henares\b/, hechos: [
-      { a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto/, verificar: false }] },
+      { persona: true, a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto/, verificar: false }] },
     { nombre: 'Sevilla', re: /\bsevilla\b/, hechos: [
       { a: 1503, q: '¿Por qué todo lo que venía de América pasaba por Sevilla?', f: 'desde 1503 la Casa de Contratación controlaba allí todo el comercio con las Indias', temas: /indias|carrera de indias|casa de contratacion|plata americana|galeones/, verificar: false },
       { a: 1519, q: '¿Qué se llevó de Sevilla la expedición de Magallanes en 1519?', f: 'de allí salió en 1519 la expedición de Magallanes, que Elcano cerró dando la vuelta al mundo en 1522', temas: /magallanes|elcano|vuelta al mundo|especias/, verificar: false },
@@ -240,10 +241,10 @@
     { nombre: 'Córdoba', re: /\bcordoba\b/, hechos: [
       { a: 929, q: '¿Qué significó que Abderramán III se proclamara califa en Córdoba?', f: 'en 929 Abderramán III se proclamó califa allí, y Córdoba fue una de las mayores ciudades de Europa', temas: /califato|al-andalus|omeya/, verificar: false },
       { a: 976, q: '¿Qué pasó con la gran biblioteca de Alhakén II en Córdoba?', f: 'en el siglo X el califa Alhakén II reunió allí una biblioteca enorme, que Almanzor purgó tras su muerte, en 976', temas: /biblioteca|alejandria/, verificar: false },
-      { a: -4, q: '¿Qué decía Séneca, cordobés, del destino y la voluntad?', f: 'allí nació Séneca, que escribió, citando a Cleantes, que el destino guía al que quiere y arrastra al que no quiere', temas: /libre albedrio|determinismo|estoic/, verificar: false },
-      { a: 1126, hasta: 1198, q: '¿Cómo leyó Averroes, cordobés, a Aristóteles?', f: 'allí nació Averroes en 1126, el comentarista de Aristóteles que leyó media Europa', temas: /aristoteles|averroes|filosofia medieval|razon y fe|traduc/, verificar: false }] },
+      { persona: true, a: -4, q: '¿Qué decía Séneca, cordobés, del destino y la voluntad?', f: 'allí nació Séneca, que escribió, citando a Cleantes, que el destino guía al que quiere y arrastra al que no quiere', temas: /libre albedrio|determinismo|estoic/, verificar: false },
+      { persona: true, a: 1126, hasta: 1198, q: '¿Cómo leyó Averroes, cordobés, a Aristóteles?', f: 'allí nació Averroes en 1126, el comentarista de Aristóteles que leyó media Europa', temas: /aristoteles|averroes|filosofia medieval|razon y fe|traduc/, verificar: false }] },
     { nombre: 'Málaga', re: /\bmalaga\b/, hechos: [
-      { a: 1881, q: '¿Qué le quedó a Picasso de su infancia en Málaga?', f: 'Picasso nació allí en 1881', temas: /picasso|guernica|gernika|cubismo/, verificar: false }] },
+      { persona: true, a: 1881, q: '¿Qué le quedó a Picasso de su infancia en Málaga?', f: 'Picasso nació allí en 1881', temas: /picasso|guernica|gernika|cubismo/, verificar: false }] },
     { nombre: 'Toledo', re: /\btoledo\b/, hechos: [
       { a: 1085, q: '¿Qué cambió cuando Alfonso VI tomó Toledo en 1085?', f: 'Alfonso VI la conquistó en 1085, y la capital de la taifa de Toledo pasó al reino de León', temas: /reconquista|al-andalus|taifa/, verificar: false },
       { a: 1150, hasta: 1284, q: '¿Qué tradujeron en Toledo del árabe al latín?', f: 'en los siglos XII y XIII sus traductores pasaron del árabe al latín a Aristóteles y a Ptolomeo', temas: /traduc|aristoteles|ptolomeo|alejandria|biblioteca|ciencia arabe/, verificar: false },
@@ -267,7 +268,7 @@
       { a: -25, q: '¿Por qué Augusto fundó Emerita Augusta en el 25 a. C.?', f: 'se fundó en el 25 a. C., por orden de Augusto, como Emerita Augusta, para sus veteranos, y luego fue la capital de Lusitania', temas: /roma\b|romanos?\b|romaniz|hispania|augusto|imperio romano/, verificar: false }] },
     { nombre: 'Zaragoza', re: /\bzaragoza\b/, hechos: [
       { a: 1808, hasta: 1809, q: '¿Cómo vivió Zaragoza los dos sitios de los franceses?', f: 'sufrió dos sitios de los franceses, en 1808 y 1809: resistió el primero y se rindió en el segundo', temas: /napoleon|guerra de la independencia|1808|goya/, verificar: false },
-      { a: 1746, q: '¿Qué tiene Goya, aragonés, que ver con esto?', f: 'Goya nació en la provincia, en Fuendetodos, en 1746, y sus «Desastres de la guerra» se ven como precursores del reportaje de guerra', temas: /guernica|gernika|goya|desastres|pintura de guerra/, verificar: false },
+      { persona: true, a: 1746, q: '¿Qué tiene Goya, aragonés, que ver con esto?', f: 'Goya nació en la provincia, en Fuendetodos, en 1746, y sus «Desastres de la guerra» se ven como precursores del reportaje de guerra', temas: /guernica|gernika|goya|desastres|pintura de guerra/, verificar: false },
       { a: 1118, q: '¿Qué cambió cuando Alfonso I tomó Zaragoza en 1118?', f: 'Alfonso I el Batallador la conquistó en 1118', temas: /reconquista|al-andalus|taifa/, verificar: false }] },
     { nombre: 'Teruel', re: /\bteruel\b/, hechos: [
       { a: 1937, hasta: 1938, q: '¿Por qué la batalla de Teruel se recuerda por el frío?', f: 'de diciembre de 1937 a febrero de 1938 se libró allí la batalla de Teruel, en el peor invierno en veinte años, con 18 bajo cero', temas: /guerra civil|gernika|guernica/, verificar: false }] },
@@ -305,7 +306,7 @@
       { a: 552, hasta: 620, q: '¿Qué quedó en Cartagena de los bizantinos?', f: 'los bizantinos desembarcaron allí en 552, y según la opinión más extendida fue la capital de su provincia de Spania hasta que los visigodos la destruyeron', temas: /bizanc|justiniano|spania/, verificar: false },
       { a: 1873, q: '¿Qué fue el Cantón de Cartagena de 1873?', f: 'en 1873, en la Primera República, se proclamó allí el Cantón de Cartagena', temas: /primera republica|canton|federal/, verificar: false }] },
     { nombre: 'Palma', re: /^palma( de mallorca)?$|\bmallorca\b/, hechos: [
-      { a: 1275, q: '¿Qué tiene que ver la máquina de pensar de Llull con esto?', f: 'allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación', temas: /inteligencia artificial|\bia\b|computa|maquinas? que piens|ars magna/, verificar: false },
+      { persona: true, a: 1275, q: '¿Qué tiene que ver la máquina de pensar de Llull con esto?', f: 'allí nació Ramon Llull, cuyo «Ars» combinaba conceptos con ruedas, y se cita como abuelo de la computación', temas: /inteligencia artificial|\bia\b|computa|maquinas? que piens|ars magna/, verificar: false },
       { a: 1229, q: '¿Cómo conquistó Jaime I Mallorca en 1229?', f: 'Jaime I la conquistó en 1229', temas: /reconquista|corona de aragon|jaime i\b/, verificar: false }] },
     { nombre: 'Canarias', re: /\bcanarias|tenerife|las palmas|gran canaria|la gomera|lanzarote|fuerteventura|la palma\b/, hechos: [
       { a: 1492, q: '¿Por qué Colón paró en La Gomera antes de cruzar el Atlántico?', f: 'en 1492 Colón hizo su última escala en La Gomera antes de cruzar el Atlántico', temas: /colon|1492|descubrimiento de america/, verificar: false },
@@ -316,7 +317,7 @@
     { nombre: 'Buenos Aires', re: /\bbuenos aires|caba\b/, hechos: [
       { a: 1941, q: '¿Qué tiene que ver «El jardín de senderos que se bifurcan» de Borges con elegir?', f: 'Borges, nacido allí, publicó en 1941 «El jardín de senderos que se bifurcan», un laberinto de futuros según lo que se elige', temas: /libre albedrio|determinismo|bifurca|futuros posibles/, verificar: false },
       { a: 1942, q: '¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra?', f: 'en 1942 unos exiliados vascos fundaron allí la editorial Ekin', temas: /gernika|guernica|guerra civil|exilio (vasco|republicano)|exiliados/, verificar: false },
-      { a: 1810, q: '¿Qué tuvo que ver la Revolución de Mayo de 1810 con Napoleón?', f: 'el 25 de mayo de 1810, con España ocupada por Napoleón, se formó allí la Primera Junta', temas: /napoleon|1808|independencia|cortes de cadiz|emancipacion/, verificar: false },
+      { a: 1810, q: '¿Qué tuvo que ver la Revolución de Mayo de 1810 con Napoleón?', f: 'el 25 de mayo de 1810, con España ocupada por Napoleón, se formó allí la Primera Junta', temas: /napoleon|1808|independencia|emancipacion/, verificar: false },
       { a: 1776, q: '¿Por qué Buenos Aires pasó a ser capital de un virreinato en 1776?', f: 'en 1776 fue la capital del nuevo Virreinato del Río de la Plata', temas: /virreinato|carlos iii|reformas borbonicas|ilustracion/, verificar: false },
       { a: 1580, q: '¿Por qué hubo que fundar Buenos Aires dos veces?', f: 'Pedro de Mendoza levantó allí un asentamiento en 1536, abandonado en 1541, y Juan de Garay fundó la ciudad en 1580', temas: /rio de la plata|fundacion de buenos aires/, verificar: false }] },
     { nombre: 'Ciudad de México', re: /\bciudad de mexico|cdmx|mexico df\b/, hechos: [
@@ -372,11 +373,24 @@
   function lugarDe(T, P) {
     const txt = sinAcentos([T.titulo, T.texto].join(' ')), anio = T.anio, hoy = new Date().getFullYear();
     const ventana = anio == null || anio > 1990 ? -1 : anio >= 1800 ? 3 : anio >= 1400 ? 10 : 40;
+    // en un tema de historia (un hecho con fecha), casar por palabras no basta: el hecho tiene que caer en la época que cubre el
+    // tema, de su fecha a la de sus piezas fechadas (con la misma holgura). La capital de la República (1936) no entra en la
+    // Constitución de 1978; el 23-F (1981), sí. Las preguntas (el libre albedrío) y lo de hoy no tienen época: ahí basta el tema.
+    // La época: la fecha del tema y las de sus piezas a menos de 60 años de ella (la historiografía de 1971 no estira la desamortización).
+    // Un tema sin fecha propia (el 98, dicho como pregunta) también tiene época si al menos cuatro piezas caen juntas, en menos de 120 años.
+    const fp = T.ideas.map(i => anioDe(String(i.fecha || i.a || ''))).filter(x => x != null && Math.abs(x) < 3000).sort((x, y) => x - y);
+    const eje = anio != null ? anio : fp.length ? fp[Math.floor(fp.length / 2)] : null;
+    const cerca = eje == null ? [] : fp.filter(x => Math.abs(x - eje) <= 60);
+    const historico = eje != null && eje <= 1990 && (anio != null && T.tipo === 'hecho' || cerca.length >= 4 && cerca[cerca.length - 1] - cerca[0] <= 120);
+    const fechas = historico ? (anio != null ? [anio] : []).concat(cerca) : [];
+    const desde = historico ? Math.min(...fechas) : null, hasta = historico ? Math.max(...fechas) : null;
+    // (salvo los hechos de una persona, `persona: true`: Picasso nació en Málaga en 1881 y casa con el Guernica por su obra, no por la fecha)
+    const enEpoca = (a1, a2) => { if (!historico) return true; const tol = a1 >= 1800 ? 3 : a1 >= 1400 ? 10 : 40; return a2 >= desde - tol && a1 <= hasta + tol; };
     const out = [];
     lugaresDe(P).forEach(l => l.hechos.forEach(({ h, en, como }, k) => {
       const a1 = h.a, a2 = h.hasta != null ? h.hasta : h.a;
       const d = anio == null ? null : anio < a1 ? a1 - anio : anio > a2 ? anio - a2 : 0;
-      const porTema = !!(h.temas && h.temas.test(txt)), porEpoca = d != null && d <= ventana && a2 < hoy;
+      const porTema = !!(h.temas && h.temas.test(txt)) && (h.persona || enEpoca(a1, a2)), porEpoca = d != null && d <= ventana && a2 < hoy;
       if (!porTema && !porEpoca) return;
       const cola = porTema ? '' : d === 0 ? ', justo en los años de tu tema' : `, a ${num(d)} año${d > 1 ? 's' : ''} de tu tema`;
       const porque = !en ? `Porque vives en ${l.nombre}: ${h.f}${cola}.` : como === 'cerca' ? `Porque vives en ${l.nombre}, cerca de ${en}: ${h.f}${cola}.` : `Porque vives en ${l.nombre}, la de ${en}: ${h.f}${cola}.`;
@@ -723,6 +737,10 @@
   // verbos que delatan una oración donde tendría que ir un sintagma («El BCE mantiene los tipos», «Constantinopla cayó…»)
   const VERBOS = /\b(es|son|fue|fueron|era|eran|cayó|cae|caen|cierra|cierran|sube|suben|baja|bajan|afecta|afectan|divide|dice|dicen|va|van|tiene|tienen|mantiene|mantienen|gana|ganan|pierde|pierden|crece|crecen|llega|llegan|aprueba|anuncia|decide|declara|vuelve|abre|existo|pienso|existe|existen|coexiste|coexisten|depende|dependen|explica|explican|demuestra|niega|defiende|defienden|sostiene|sostienen|afirma|afirman|implica|requiere|permite|impide|actúa|actua|determina|elige|decide|puede|pueden|hay)(?![\wáéíóúñ])/;
   const ARTICULOS = /^(el|la|los|las|un|una|unos|unas)\s/i;
+  // un pretérito dentro de un nombre delata una oración («La deuda siguió ahí», «Se apagó sin dinero»): no se mete en una frase
+  // y «artículo + nombre + palabra + preposición» suele ser un presente («El cuadro sale de viaje»), salvo con un adjetivo delante («El segundo principio de…»)
+  const PRESENTE = s => { const w = limpia(s).replace(/[¿?¡!.]/g, '').split(' '); return ARTICULOS.test(limpia(s)) && w.length >= 4 && !/^(primer[oa]?s?|segund[oa]s?|tercer[oa]?s?|gran|grandes|nuev[oa]s?|últim[oa]s?|viej[oa]s?|mism[oa]s?|otr[oa]s?|buen[oa]?s?|mal[oa]?s?)$/i.test(w[1]) && /^[a-záéíóúñ]+$/.test(w[2]) && !/^(de|del|y|e|o|u|en|con|como|sin|para|por|a|al|contra|entre|tras|sobre|frente|ante|que)$/.test(w[2]) && /^(de|del|a|al|en|con|por|para|sin|hacia|desde|hasta)$/.test(w[3]); };
+  const ORACION = s => VERBOS.test(s) || PRESENTE(s) || /\s(se\s)?[a-záéíóúñ]{3,}(ó|aron|ieron|aba|aban)(?![\wáéíóúñ])/.test(' ' + limpia(s).split(' ').slice(1).join(' '));
   const FINAL_VACIO = /\s+(de|del|el|la|los|las|y|o|en|a|al|con|por|que|su|sus|un|una|se|tras|sin|para)$/i;
   // «La caída de Constantinopla» → «la caída de Constantinopla»; un título de obra corto («Las Meninas») se queda como está
   const enMinuscula = (s, obra) => { s = limpia(s).replace(/^[¿¡]|[?.!]$/g, ''); const w = s.split(' '); return ARTICULOS.test(s) && !(obra && w.length <= 3) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
@@ -884,13 +902,13 @@
     const suelta = sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7 && !/[,;:]/.test(i.n)).find(i => ['explica', 'sostienen'].includes(i.lado)) || sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7 && !/[,;:]/.test(i.n))[0];
     if (suelta) {
       // («¿A quién le tocó X?»: fuera; con según qué pieza salía «¿A quién le tocó los hospitales tiran de generadores?»)
-      const q = (['explica', 'sostienen'].includes(suelta.lado) || !suelta.lado) && !VERBOS.test(suelta.n) ? (hecho ? `¿Qué habría pasado sin ${enMinuscula(suelta.n)}?` : `¿Qué postura se queda coja sin ${enMinuscula(suelta.n)}?`) : '';
+      const q = (['explica', 'sostienen'].includes(suelta.lado) || !suelta.lado) && !ORACION(suelta.n) ? (hecho ? `¿Qué habría pasado sin ${enMinuscula(suelta.n)}?` : `¿Qué postura se queda coja sin ${enMinuscula(suelta.n)}?`) : '';
       if (q && palabras(q) <= 16) pon('escapa', 'esquema', 2, { pregunta: q, porque: `Te falta unir «${corto(suelta.n, 6)}»: está suelta en tu esquema, sin una sola flecha.`, anade: { lado: suelta.lado || L('explica', 'sostienen'), rama: `Sin ${corto(enMinuscula(suelta.n), 5)}`, cuelga: [suelta.id], vista: 'causa' } });
     }
     // («¿Qué cuenta X que no cuenten los demás?»: fuera, sonaba a plantilla y rompía la gramática con según qué pieza)
     // la postura que tu esquema deja coja: quién la defiende (solo posturas que se dicen en la frase: «la entropía como información»)
     const posts = T.ideas.filter(i => i.lado === 'posturas').sort((a, b) => T.grado(a.id) - T.grado(b.id)), pfloja = posts[0], pfuerte = posts[posts.length - 1];
-    if (posts.length >= 2 && ARTICULOS.test(pfloja.n) && !VERBOS.test(pfloja.n) && !/[«»,;:]/.test(pfloja.n) && palabras(pfloja.n) <= 6 && T.grado(pfuerte.id) > T.grado(pfloja.id))
+    if (posts.length >= 2 && ARTICULOS.test(pfloja.n) && !ORACION(pfloja.n) && !/[«»,;:]/.test(pfloja.n) && palabras(pfloja.n) <= 6 && T.grado(pfuerte.id) > T.grado(pfloja.id))
       pon('postura', 'esquema', 2, { pregunta: `¿Quién defiende ${enMinuscula(pfloja.n)}, y por qué?`, porque: `Te falta equilibrar: «${corto(pfuerte.n, 8)}» tiene ${num(T.grado(pfuerte.id))} flecha${T.grado(pfuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(pfloja.n, 8)}», ${T.grado(pfloja.id) ? num(T.grado(pfloja.id)) : 'ninguna'}.`, anade: { lado: 'posturas', rama: 'Quién la defiende', cuelga: [pfloja.id] } });
     // el tramo sin nada: de la fecha del centro a lo primero que viene
     const viene = T.ideas.filter(i => i.lado === 'viene').map(i => ({ i, a: anioDe(i.a || i.n) })).filter(x => x.a != null && T.anio != null && x.a > T.anio).sort((a, b) => a.a - b.a)[0];
@@ -911,7 +929,7 @@
     // lo que se contradice: dos piezas de tu esquema que tiran en direcciones contrarias (nunca dos partidos frente a frente)
     const pares = T.refl.contradice.map(x => lista(x && x.entre)).filter(e => e.length >= 2).concat(T.rels.filter(r => /contradice/.test(r.tipo)).map(r => [r.de, r.a]));
     const corta = i => i && !esPregunta(i.n) && !/^si\s/i.test(i.n) && palabras(i.n) <= 7 && !/[«»]/.test(i.n);
-    const enFrase = i => corta(i) && ARTICULOS.test(i.n) && !VERBOS.test(i.n); // sin comillas: las dos se dicen dentro de la frase
+    const enFrase = i => corta(i) && ARTICULOS.test(i.n) && !ORACION(i.n); // sin comillas: las dos se dicen dentro de la frase
     const par = pares.map(([a, b]) => [T.ideas.find(i => i.id === a), T.ideas.find(i => i.id === b)]).find(([a, b]) => enFrase(a) && enFrase(b) && a.id !== b.id && !(politicoTema && /\b(vox|psoe|pp|sumar|podemos|junts|erc|gobierno|partido)\b/i.test(sinAcentos([a.n, b.n, a.quien, b.quien].join(' ')))));
     if (par && !politicoTema) pon('postura', 'esquema', 1.95, { pregunta: `¿Qué pesa más: ${enMinuscula(par[0].n)} o ${enMinuscula(par[1].n)}?`, porque: curioso ? `Te falta el choque: las dos no pueden tener razón del todo a la vez, y tu esquema no elige.` : `Te falta decidir: en tu esquema, una contradice a la otra y no dice cuál gana.`, anade: { lado: L('voces', 'posturas'), rama: 'Cuál pesa más', cuelga: [par[0].id, par[1].id] } });
     // lo que te ha llegado, tal cual: ¿se sostiene? (nunca la frase de un partido)
@@ -927,7 +945,7 @@
     }
     if (curioso) {
       // lo que casi nadie sabe: lo que todo el mundo cree y tu esquema dice que no es así
-      const mito = T.ideas.find(i => i.mito && corta(i) && ARTICULOS.test(i.n) && !VERBOS.test(i.n) && palabras(i.n) <= 6); // dicho en la frase, sin comillas
+      const mito = T.ideas.find(i => i.mito && corta(i) && ARTICULOS.test(i.n) && !ORACION(i.n) && palabras(i.n) <= 6); // dicho en la frase, sin comillas
       if (mito) pon('escapa', 'esquema', 2.6, { curioso: true, pregunta: `¿Por qué se sigue creyendo lo de ${enMinuscula(mito.n)}?`, porque: `Te falta lo que casi nadie sabe: «${corto(mito.n, 6)}» es lo que repite todo el mundo, y tu esquema dice que no es así.`, anade: { lado: mito.lado, rama: 'Por qué se sigue creyendo', cuelga: [mito.id] } });
       // el porqué humano: quien más sale en tu esquema, y qué le movía (no en temas de partidos ni con instituciones)
       const clave = q => sinAcentos(/ [IVX]+$/.test(q) || q.split(' ').length === 1 ? q : q.split(' ').slice(-1)[0]); // «Mehmed II» entero; «Diego Velázquez», por el apellido
@@ -954,7 +972,7 @@
     // u ordenar dos fechas. Nada de «explícalo en diez líneas», «sin decir X» ni «ordena las N fechas»: suenan a plantilla.
     // Sin material para una pregunta así, no hay prueba.
     const prueba = (() => {
-      const vale = i => i && i.id !== centro.id && !esPregunta(i.n) && !INTERROGA.test(i.n) && !/^(si|porque|que|cuando)\s/i.test(i.n) && !/[«»"\d,;:]/.test(i.n) && palabras(i.n) >= 1 && palabras(i.n) <= 6 && !VERBOS.test(i.n);
+      const vale = i => i && i.id !== centro.id && !esPregunta(i.n) && !INTERROGA.test(i.n) && !/^(si|porque|que|cuando)\s/i.test(i.n) && !/[«»"\d,;:]/.test(i.n) && palabras(i.n) >= 1 && palabras(i.n) <= 6 && !ORACION(i.n);
       const nombra = i => enMinuscula(i.n); // dentro de la frase, sin comillas: un título de pieza entre comillas suena a plantilla
       const contrae = t => t.replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al');
       const ok = T.ideas.filter(i => vale(i) && ARTICULOS.test(i.n)); // solo lo que se dice bien dentro de una frase («la desamortización de Madoz»)
@@ -969,8 +987,8 @@
       const choque = T.rels.map(x => ({ x, a: T.ideas.find(i => i.id === x.de), b: T.ideas.find(i => i.id === x.a) })).find(y => /contradice|responde|objeta/.test(y.x.tipo || '') && autor(y.a) && autor(y.b) && autor(y.a) !== autor(y.b));
       if (choque) return { q: `¿En qué no están de acuerdo ${autor(choque.a)} y ${autor(choque.b)}?`, por: `en tu esquema ${autor(choque.a)} y ${autor(choque.b)} chocan, y saber decir en qué es saberte a los dos`, rama: `${autor(choque.a)} frente a ${autor(choque.b)}`, cuelga: [choque.a.id, choque.b.id] };
       // una flecha de tu esquema: de una causa a lo que provoca
-      const r = T.rels.map(x => ({ x, a: ok.find(i => i.id === x.de), b: ok.find(i => i.id === x.a) })).find(y => y.a && y.b && /explica|consecuencia|provoca|causa/.test(y.x.tipo || ''));
-      if (r) return { q: contrae(`¿Cómo lleva ${nombra(r.a, r.b)} a ${nombra(r.b, r.a)}?`), por: 'en tu esquema hay una flecha de una a otra, y contarla tú es la prueba de que lo sabes', rama: `De ${corto(r.a.n, 3)} a ${corto(r.b.n, 3)}`, cuelga: [r.a.id, r.b.id] };
+      const r = T.rels.map(x => ({ x, a: ok.find(i => i.id === x.de), b: ok.find(i => i.id === x.a) })).find(y => y.a && y.b && /consecuencia|provoca|causa/.test(y.x.tipo || '')); // «explica» no: «¿Cómo lleva la definición de Tomás y Valiente a una deuda enorme?» no se lee como causa
+      if (r) return { q: contrae(`¿Cómo ${/^(los|las|unos|unas)\s/i.test(r.a.n) ? 'llevan' : 'lleva'} ${nombra(r.a, r.b)} a ${nombra(r.b, r.a)}?`), por: 'en tu esquema hay una flecha de una a otra, y contarla tú es la prueba de que lo sabes', rama: `De ${corto(r.a.n, 3)} a ${corto(r.b.n, 3)}`, cuelga: [r.a.id, r.b.id] };
       // dos fechas cercanas, sin que el nombre las delate
       const fe = ok.map(i => ({ i, a: anioDe(i.a || i.fecha) })).filter(x => x.a != null).sort((x, y) => x.a - y.a);
       const dos = fe.slice(1).map((y, k) => [fe[k], y]).filter(([x, y]) => y.a > x.a).sort(([x1, y1], [x2, y2]) => (y1.a - x1.a) - (y2.a - x2.a))[0];
@@ -1094,9 +1112,17 @@
     let cands = reglas;
     if (T.ej) { // un ejemplo grabado: mandan sus opciones, dichas para ti; de las reglas, solo «ponte a prueba» (tampoco gasta), salvo que queden menos de tres
       const gr = deEjemplo(T, P, H).map(c => Object.assign(cierra(c, T, P), { peso: c.peso }));
+      // si una opción escrita a mano ya cuenta el hecho de tu sitio (el 23-F en Valencia), no se repite: esa opción pasa a decirse
+      // «Porque vives en…», con el hecho del ancla, y el hilo de lugar de las reglas no sale
+      const fundidos = new Set();
+      lugarDe(T, P).forEach(l => {
+        const g = gr.find(c => c.para === 'esquema' && sinAcentos(c.pregunta + ' ' + c.porque).includes(sinAcentos(l.lugar)) && [...raices(l.h.f)].filter(w => raices(c.pregunta + ' ' + c.porque).has(w)).length >= 2);
+        if (!g || fundidos.has(l.pregunta)) return;
+        g.porque = l.porque; g.para = 'pais'; g.peso = Math.max(g.peso, 5.5); fundidos.add(l.pregunta);
+      });
       const suyo = gr.some(c => c.para === 'estudia' && !revisa(c, T, P, H).length); // si ninguna opción grabada sale de lo que estudias, entra la de las reglas
       const deCiudad = gr.some(c => c.para === 'pais' && !/^Porque vives en (España|América)\b/.test(c.porque) && !revisa(c, T, P, H).length); // la Corona de Aragón, el Reina Sofía: ya comprobadas, ganan
-      cands = gr.concat(reglas.filter(c => c.tipo === 'prueba' || (!suyo && c.para === 'estudia') || (!deCiudad && c.para === 'pais' && lugarDe(T, P).some(x => x.pregunta === c.pregunta))).map(c => c.para === 'pais' ? Object.assign(c, { peso: 5.6 }) : c));
+      cands = gr.concat(reglas.filter(c => c.tipo === 'prueba' || (!suyo && c.para === 'estudia') || (!deCiudad && c.para === 'pais' && !fundidos.has(c.pregunta) && lugarDe(T, P).some(x => x.pregunta === c.pregunta))).map(c => c.para === 'pais' ? Object.assign(c, { peso: 5.6 }) : c));
       if (gr.filter(c => !revisa(c, T, P, H).length).length < 3) cands = cands.concat(reglas.filter(c => c.tipo !== 'prueba').map(c => Object.assign(c, { peso: c.peso - 3 })));
     }
     if (!T.ej && P.nivel === 'curiosidad') o = Object.assign({}, o, { evita: hilos(tema, Object.assign({}, perfil, { estudia: '' }), historial, Object.assign({}, o, { max: 3 })).map(h => h.pregunta) }); // que se note: «por curiosidad» no es el perfil vacío con otras palabras
