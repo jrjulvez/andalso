@@ -68,6 +68,19 @@
     m = s.match(/(-?\d{3,4})/); if (m) return +m[1];
     return null;
   }
+  // el tramo que cubre una fecha, [desde, hasta): «1836» es todo el año, «07-1837» todo julio, «1855-1895» los cuarenta años,
+  // «siglo XIX» de 1800 a 1900. Sirve para decir si una idea es de verdad anterior o posterior al centro (sin solaparse)
+  function intervalo(f) {
+    const t = tiempoDe(f); if (t == null) return null;
+    if (typeof f === 'number') return [t, t + 1];
+    const s = String(f).trim();
+    let m = s.match(/^(-?\d{3,4})\s*[-–]\s*(\d{3,4})$/); if (m && +m[2] > +m[1]) return [+m[1], +m[2] + 1];
+    if (/^\d{1,2}-\d{1,2}-\d{1,4}$/.test(s) || /^-?\d{1,6}-\d{1,2}-\d{1,2}$/.test(s)) return [t, t + 1 / 365];
+    if (/^\d{1,2}-\d{3,4}$/.test(s) || /^-?\d{1,6}-\d{1,2}$/.test(s)) return [t, t + 1 / 12];
+    m = s.match(/s(?:iglo|\.)\s*([IVXLC]+)$/i); if (m && !/a\.?\s*c/i.test(s)) { const n = romano(m[1].toUpperCase()); return [(n - 1) * 100, n * 100]; }
+    return [t, t + 1];
+  }
+  const antesDe = (a, b) => !!(a && b && a[1] <= b[0] + 1e-9); // a acaba antes de que empiece b
   const anoTxt = y => (y <= -1e6 ? 'hace ' + fmtNum(-y / 1e6) + ' millones de años' : y <= -1e4 ? 'hace ' + fmtNum(-y / 1e3) + ' mil años' : y < 0 ? Math.round(-y) + ' a. C.' : String(Math.floor(y)));
   function fechaTxt(i) {
     if (i.fechaTxt) return i.fechaTxt;
@@ -192,7 +205,20 @@
     E.centro = c;
     const ids = new Set(E.ideas.map(i => i.id));
     E.relaciones = E.relaciones.filter(r => ids.has(r.a) && ids.has(r.b) && r.a !== r.b);
+    ladoPorFecha(E, E.ideas);
     return E;
+  }
+  // la regla de las fechas: lo que es posterior al centro no es «de dónde viene», y lo anterior no es «lo que provocó».
+  // Cambia de lado (y de rótulo, en todas las vistas, la ficha y la pista del hueco): lo posterior pasa a «Lo que vino después»
+  // y lo anterior a «De dónde viene». El papel de los datos queda en papelDato. Si solapa con el centro, no se toca.
+  const GIRA_ANTES = new Set(['explica', 'historia', 'causas', 'contexto']), GIRA_DESP = new Set(['provoca', 'afecta', 'cambia', 'efectos', 'viene']);
+  function ladoPorFecha(E, ideas) {
+    const c = E.centro, cI = c && intervalo(c.fecha); if (!cI) return;
+    ideas.forEach(i => {
+      if (i.centro || i.mia || i.pregunta) return; const iv = intervalo(i.fecha); if (!iv) return;
+      if (GIRA_ANTES.has(i.papel) && antesDe(cI, iv)) { i.papelDato = i.papelDato || i.papel; i.papel = 'viene'; i.giro = 'despues'; }
+      else if (GIRA_DESP.has(i.papel) && antesDe(iv, cI)) { i.papelDato = i.papelDato || i.papel; i.papel = 'explica'; i.giro = 'antes'; }
+    });
   }
 
   // escenarios posibles con los datos que hay, y el que pide el tema
@@ -373,7 +399,8 @@
       ['nosesabe', 'discutido'].forEach(k => el.classList.toggle(k, i.estado === k));
       el.classList.toggle('jugador', !!(rol(i) === 'jugador' || (S.forma === 'campo' && N.jug)));
       el.classList.toggle('postura', rol(i) === 'postura'); el.classList.toggle('actor', rol(i) === 'actor');
-      N.meta = i.pregunta ? 'Tu pregunta' : i.centro ? [fechaTxt(i), i.lugar && i.lugar.n, i.estado === 'comprobado' ? 'comprobado' : ''].filter(Boolean).join(' · ') : (i.sub || [fechaTxt(i), i.lugar && i.lugar.n].filter(Boolean).join(' · '));
+      const fT = i.centro && anoDe(i) && String(i.titulo).includes(anoDe(i)) ? '' : fechaTxt(i); // «Mendizábal (1836)» no lleva otra vez «1836» debajo
+      N.meta = i.pregunta ? 'Tu pregunta' : i.centro ? [fT, i.lugar && i.lugar.n, i.estado === 'comprobado' ? 'comprobado' : ''].filter(Boolean).join(' · ') : (i.sub || [fechaTxt(i), i.lugar && i.lugar.n].filter(Boolean).join(' · '));
       N.metaIdeas = i.pregunta ? 'Tu pregunta' : i.centro ? N.meta : fechaTxt(i) || (i.sub && i.sub.length < 40 ? i.sub : '');
       el.classList.toggle('preg', !!i.pregunta);
       el.querySelector('b').textContent = i.titulo; el.querySelector('b').dataset.pista = rotulo(i.papel);
@@ -429,7 +456,8 @@
     function cajaRot(z, k) {
       const cl = ' ' + (z.cl || '') + ' ', t = String(z.html || '').replace(/<[^>]+>/g, ''), tipo = Object.keys(ANCHO_C).find(c => cl.includes(' ' + c + ' ')); if (!tipo) return null;
       const tiene = c => cl.includes(' ' + c + ' '), mx = tipo === 'polo' ? (tiene('ini') || tiene('fin') ? 130 : 200) : 400;
-      const w = Math.min(mx, t.length * ANCHO_C[tipo] + 4), h = tipo === 'polo' ? Math.ceil(t.length * 7.6 / mx) * 19 : 14, X = z.x * k + (z.dx || 0), Y = z.y * k + (z.dy || 0);
+      const dos = tipo === 'cabeza' && /<small>/.test(z.html || ''), t1 = dos ? String(z.html).split('<small>')[0].replace(/<[^>]+>/g, '') : t, t2 = dos ? String(z.html).split('<small>')[1].replace(/<[^>]+>/g, '') : '';
+      const w = Math.min(mx, Math.max(t1.length * ANCHO_C[tipo], t2.length * 7) + 4), h = tipo === 'polo' ? Math.ceil(t.length * 7.6 / mx) * 19 : dos ? 29 : 14, X = z.x * k + (z.dx || 0), Y = z.y * k + (z.dy || 0);
       const x0 = tipo === 'cabeza' ? (tiene('izq') ? X : X - w / 2) : tipo === 'balda' ? X : tiene('ini') ? X : tiene('fin') ? X - w : tiene('izq') ? X - w : (tiene('med') || tiene('arr') || tiene('aba')) ? X - w / 2 : X;
       const y0 = tipo === 'anillo' ? Y - h / 2 : tipo === 'polo' ? (tiene('arr') ? Y - h : tiene('aba') ? Y : Y - h / 2) : Y;
       return [x0, y0, x0 + w, y0 + h];
@@ -454,6 +482,12 @@
         const f = enfoque || pos[E.centro.id] || { x: 0, y: 0 };
         if (b[2] - b[0] > aw) x = lim(m.l + aw / 2 - f.x * kk, m.l + aw - b[2], m.l - b[0]);
         if (b[3] - b[1] > ah) y = arriba ? m.t + 26 - b[1] : lim(m.t + ah / 2 - f.y * kk, m.t + ah - b[3], m.t - b[1]);
+      }
+      // en el móvil, el centro siempre a la vista al entrar: si empezar arriba lo deja fuera, la cámara baja hasta él
+      // (queda algo por encima de la mitad, con lo que lleva a él encima y lo que provocó debajo; lo de antes se recorre hacia arriba)
+      if (esMovil() && !soloAncho) {
+        const cp = pos[E.centro.id];
+        if (cp && !cp.fuera) { const cy = cp.y * kk + (cp.oy || 0) + y; if (cy < m.t + 24 || cy > m.t + ah - 90) y = lim(m.t + ah * .5 - cp.y * kk - (cp.oy || 0), Math.min(m.t + ah - b[3], m.t + 26 - b[1]), m.t + 26 - b[1]); }
       }
       return { x, y, k: kk };
     }
@@ -714,7 +748,7 @@
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después
-    L.causa = () => {
+    L.causa = tope => {
       const movil = esMovil(), c = E.centro, pos = {}, rot = [], svg = [], lazos = [];
       // Se lee como una cadena: lo que lo explica → lo que pasó → el centro → lo que provocó → lo que sigue abierto.
       const capa = {}, base = { antes: -1, postura: -1, despues: 1, luego: 2 };
@@ -729,7 +763,9 @@
         const r = E.relaciones.find(r => (r.a === i.id || r.b === i.id) && enVis.has(r.a === i.id ? r.b : r.a)), o = r && porId(r.a === i.id ? r.b : r.a);
         if (o && !o.centro && !matiz(o) && base[rol(o)] != null) { cuelga[i.id] = o.id; (colgados[o.id] = colgados[o.id] || []).push(i); }
       });
-      const cadenaIds = new Set(vis.filter(i => !cuelga[i.id] && (i.centro || base[rol(i)] != null)).map(i => i.id));
+      // lo que cambió de lado por su fecha y no se une con nada, al margen (no se inventa una flecha)
+      const suelta = i => i.giro && !E.relaciones.some(r => (r.a === i.id && enVis.has(r.b)) || (r.b === i.id && enVis.has(r.a)));
+      const cadenaIds = new Set(vis.filter(i => !cuelga[i.id] && !suelta(i) && (i.centro || base[rol(i)] != null)).map(i => i.id));
       // aristas para ordenar: las causales y, entre dos hechos con fecha unidos de otro modo, de lo anterior a lo posterior
       const orden = causales.map(r => ({ a: r.a, b: r.b }));
       E.relaciones.forEach(r => {
@@ -752,6 +788,26 @@
         if (a != null && a >= 0 && r.b !== c.id && (b == null || b < a + 1) && !(base[rb] < 0)) capa[r.b] = Math.min(5, a + 1);
       });
       vis.forEach(i => { if (!cadenaIds.has(i.id) || i.centro) return; const d = base[rol(i)]; if (capa[i.id] == null) capa[i.id] = d; else if (d > 0) capa[i.id] = Math.max(capa[i.id], d); });
+      // mandan las fechas: nada posterior al centro en el lado de «de dónde viene» ni anterior en «lo que provocó»; y dentro de un lado,
+      // una columna más alejada del centro nunca tiene algo más cercano en el tiempo que la siguiente (si la cadena y las fechas chocan, mandan las fechas)
+      const cI = intervalo(c.fecha), ivDe = {}; vis.forEach(i => { ivDe[i.id] = rol(i) !== 'postura' && rol(i) !== 'abierto' ? intervalo(i.fecha) : null; });
+      if (cI) vis.forEach(i => { if (i.centro || capa[i.id] == null || !ivDe[i.id]) return; if (capa[i.id] < 0 && antesDe(cI, ivDe[i.id])) capa[i.id] = 1; else if (capa[i.id] > 0 && antesDe(ivDe[i.id], cI)) capa[i.id] = -1; });
+      [-1, 1].forEach(s => {
+        const lado = vis.filter(i => !i.centro && capa[i.id] != null && Math.sign(capa[i.id]) === s && rol(i) !== 'postura' && rol(i) !== 'abierto'), fe = lado.filter(i => ivDe[i.id]);
+        const pares = []; fe.forEach(a => fe.forEach(b => { if (a !== b && antesDe(ivDe[a.id], ivDe[b.id])) pares.push([a.id, b.id]); })); // a acaba antes de que empiece b
+        const D = {}; lado.forEach(i => { D[i.id] = Math.abs(capa[i.id]); });
+        if (pares.some(([a, b]) => capa[a] > capa[b])) {
+        const enLado = new Set(lado.map(i => i.id)); lado.forEach(i => { D[i.id] = s > 0 ? Math.max(1, base[rol(i)] || 1) : 1; });
+        const ar = aristas.filter(e => enLado.has(e.a) && enLado.has(e.b) && !antesDe(ivDe[e.b], ivDe[e.a])); // las causales que no van contra las fechas
+        const sube = (id, v) => { v = Math.min(v, 12); if (D[id] < v) { D[id] = v; return true; } return false; };
+        for (let it = 0; it < lado.length * 2 + 4; it++) { let mueve = false; ar.forEach(e => { mueve = (s < 0 ? sube(e.a, D[e.b] + 1) : sube(e.b, D[e.a] + 1)) || mueve; }); pares.forEach(([a, b]) => { mueve = (s < 0 ? sube(a, D[b]) : sube(b, D[a])) || mueve; }); if (!mueve) break; }
+        for (let it = 0; it < 80; it++) { let mueve = false; pares.forEach(([a, b]) => { mueve = (s < 0 ? sube(a, D[b]) : sube(b, D[a])) || mueve; }); if (!mueve) break; } // al final, solo las fechas
+        }
+        // si no caben de ancho, se juntan columnas vecinas (sin romper el orden): en el escritorio se prueba con menos hasta que caben
+        const vs = [...new Set(Object.values(D))].sort((a, b) => a - b), K = (tope && tope[s]) || (movil ? 5 : 4);
+        if (vs.length > K) lado.forEach(i => { capa[i.id] = s * Math.ceil((vs.indexOf(D[i.id]) + 1) * K / vs.length); });
+        else lado.forEach(i => { capa[i.id] = s * (vs.indexOf(D[i.id]) + 1); });
+      });
       // las posturas (las explicaciones) van delante de lo que pasó: explican los hechos que llevan al centro
       const hechosAntes = vis.filter(i => cadenaIds.has(i.id) && !i.centro && rol(i) === 'antes').map(i => capa[i.id]);
       const minH = hechosAntes.length ? Math.min(...hechosAntes) : 0;
@@ -768,7 +824,13 @@
         const g = {}; cs.forEach(i => { (g[i.papel] = g[i.papel] || []).push(i); });
         const ks = Object.keys(g); if (ks.length < 2) continue;
         const k = ks.find(x => rol(porId(g[x][0].id)) === 'postura') || ks.sort((a, b) => g[b].length - g[a].length)[0];
-        const cerca = g[k], lejos = cs.filter(i => !cerca.includes(i));
+        let cerca = g[k], lejos = cs.filter(i => !cerca.includes(i));
+        // si partir por papel deja fuera algo más cercano en el tiempo que lo de dentro, se parte por fechas
+        if (lejos.some(a => cerca.some(b => (v < 0 ? antesDe(ivDe[b.id], ivDe[a.id]) : antesDe(ivDe[a.id], ivDe[b.id]))))) {
+          const fe = cs.filter(i => ivDe[i.id]).sort((a, b) => ivDe[a.id][0] - ivDe[b.id][0]), sin = cs.filter(i => !ivDe[i.id]), m = Math.ceil(fe.length / 2);
+          if (v < 0) { lejos = fe.slice(0, m); cerca = fe.slice(m).concat(sin); } else { cerca = fe.slice(0, m).concat(sin); lejos = fe.slice(m); }
+          if (!lejos.length || !cerca.length) continue;
+        }
         if (v < 0) { cols.splice(n, 1, lejos, cerca); niveles.splice(n, 1, v - .5, v); } else { cols.splice(n, 1, cerca, lejos); niveles.splice(n, 1, v, v + .5); }
         n++;
       }
@@ -777,17 +839,26 @@
       const vecinos = aristas.concat(implicitas);
       const yi = {}; cols.forEach(cs => { cs.sort((a, b) => (tiempoDe(a.fecha) ?? 1e12) - (tiempoDe(b.fecha) ?? 1e12)); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
       for (let pase = 0; pase < 4; pase++) cols.forEach(cs => { cs.forEach(i => { const v = vecinos.filter(r => (r.a === i.id || r.b === i.id) && r.a !== c.id && r.b !== c.id).map(r => yi[r.a === i.id ? r.b : r.a]).filter(x => x != null); i._b = v.length ? v.reduce((a, b) => a + b, 0) / v.length : yi[i.id]; }); cs.sort((a, b) => a._b - b._b); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
+      // y lo que tiene fecha, de arriba abajo en orden (los huecos que deja el baricentro se rellenan por fecha; lo que no tiene fecha se queda donde cae)
+      cols.forEach(cs => { const k = cs.map((i, n) => (ivDe[i.id] ? n : -1)).filter(n => n >= 0), cl = i => { const [x, y] = ivDe[i.id]; return y - x > 30 ? (x + y) / 2 : x; }, fe = k.map(n => cs[n]).sort((a, b) => cl(a) - cl(b) || ivDe[a.id][1] - ivDe[b.id][1]); k.forEach((n, j) => { cs[n] = fe[j]; }); });
       const pregunta = /\?\s*$/.test(c.titulo);
       // cabeceras por nivel, nunca repetidas (se eligen del centro hacia fuera): el nombre dice a qué distancia del hecho está la columna
-      const ANTES_N = ['De dónde viene', 'Antes aún', 'Más atrás', 'El origen', 'Lo más lejano'], DESP_N = ['Lo que provocó', 'Lo que vino después', 'Y más tarde', 'A la larga', 'Lo último'];
+      // las de antes dicen el orden sin dudas (causa directa, causa de la causa… y el origen, lo más lejano) y llevan los años que cubren
+      const DESP_N = ['Lo que provocó', 'Lo que vino después', 'Y más tarde', 'A la larga', 'Lo último'];
+      const antesN = (k, G) => (G === 1 ? 'De dónde viene' : k === 0 ? 'Causa directa' : k === 1 ? 'Causa de la causa' : k === G - 1 ? 'El origen' : 'Antes de eso');
       const todas = (cs, r_) => cs.every(i => rol(i) === r_), hayPost = cols.some(cs => todas(cs, 'postura'));
-      const cabezas = cols.map(() => ''), usadas = new Set();
+      const cabezas = cols.map(() => ''), usadas = new Set(), especial = {};
+      cols.forEach((cs, n) => { const d = n - n0; especial[n] = !d ? (pregunta ? 'La pregunta' : 'El hecho') : todas(cs, 'postura') ? 'Las explicaciones' : d > 0 && todas(cs, 'abierto') ? 'Lo que sigue abierto' : d === -1 && pregunta && hayPost && todas(cs, 'antes') ? 'Lo que pasó' : ''; });
+      const genericas = s => cols.map((_, n) => n).filter(n => Math.sign(n - n0) === s && !especial[n]), gA = genericas(-1).reverse(), gD = genericas(1);
       cols.map((_, n) => n).sort((x, y) => Math.abs(x - n0) - Math.abs(y - n0) || x - y).forEach(n => {
-        const d = n - n0, cs = cols[n], lista = d < 0 ? ANTES_N : DESP_N;
-        const cand = !d ? [pregunta ? 'La pregunta' : 'El hecho'] : todas(cs, 'postura') ? ['Las explicaciones'] : d > 0 && todas(cs, 'abierto') ? ['Lo que sigue abierto'] : d === -1 && pregunta && hayPost && todas(cs, 'antes') ? ['Lo que pasó'] : [];
-        cabezas[n] = cand.concat(lista.slice(Math.min(Math.abs(d) - 1, lista.length - 1)), lista).find(h => h && !usadas.has(h)) || (d < 0 ? 'Antes' : 'Después') + ' (' + Math.abs(d) + ')';
+        const d = n - n0, k = d < 0 ? gA.indexOf(n) : gD.indexOf(n);
+        const cand = especial[n] ? [especial[n]] : d < 0 ? [antesN(k, gA.length), 'Antes de eso', 'Lo más lejano'] : (todas(cols[n], 'luego') ? ['Lo que vino después'] : []).concat(DESP_N.slice(Math.min(k, DESP_N.length - 1)), DESP_N);
+        cabezas[n] = cand.find(h => h && !usadas.has(h)) || (d < 0 ? 'Antes' : 'Después') + ' (' + Math.abs(d) + ')';
         usadas.add(cabezas[n]);
       });
+      // los años que cubre cada columna de la cadena (sin las explicaciones ni lo abierto): el orden se lee aunque las ideas no lleven fecha
+      const anosCol = cols.map((cs, n) => { if (n === n0 || especial[n] === 'Las explicaciones' || especial[n] === 'Lo que sigue abierto') return ''; let xs = cs.map(i => ivDe[i.id]).filter(Boolean); if (!xs.length) return ''; if (xs.some(x => x[1] - x[0] <= 30)) xs = xs.filter(x => x[1] - x[0] <= 30); const a = Math.min(...xs.map(x => x[0])), b = Math.max(...xs.map(x => x[1])) - 1e-6; const A = anoTxt(a), B = anoTxt(b); return A === B ? A : A + '–' + B; });
+      const cabezaHtml = n => esc(cabezas[n]) + (anosCol[n] ? `<small>${esc(anosCol[n])}</small>` : '');
       const colDe = {}; cols.forEach((cs, n) => cs.forEach(i => { colDe[i.id] = n; }));
       const salto = (a_, b_) => colDe[a_] != null && colDe[b_] != null && Math.abs(colDe[b_] - colDe[a_]) >= 2;
       const hayLargos = aristas.concat(implicitas).some(e => salto(e.a, e.b));
@@ -802,7 +873,12 @@
         // el hueco entre ideas se estrecha hasta que cabeceras, cadena y lo que queda al margen caben de alto
         const { W, H } = tam(), M = margenes(), aw = W - M.l - M.r - 12, ah = H - M.t - M.b - 8;
         const wMax = cs => Math.max(90, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22))));
-        const anchos = cols.map((cs, n) => Math.max(13 + wMax(cs), cajaRot({ x: 0, y: 0, dx: -8, html: esc(cabezas[n]), cl: 'cabeza izq' }, 1)[2] + 4)), suma = anchos.reduce((t, w) => t + w, 0);
+        const anchos = cols.map((cs, n) => Math.max(13 + wMax(cs), cajaRot({ x: 0, y: 0, dx: -8, html: cabezaHtml(n), cl: 'cabeza izq' }, 1)[2] + 4)), suma = anchos.reduce((t, w) => t + w, 0);
+        if (suma + 56 * (cols.length - 1) > aw) { // no cabe: una columna menos en el lado que más tiene (las fechas siguen en orden)
+          const nA = new Set(cadena.filter(i => capa[i.id] < 0 && rol(i) !== 'postura').map(i => capa[i.id])).size, nD = new Set(cadena.filter(i => capa[i.id] > 0 && rol(i) !== 'abierto').map(i => capa[i.id])).size;
+          const t = { '-1': (tope && tope[-1]) || nA, 1: (tope && tope[1]) || nD };
+          if (nA > 1 && nA >= nD) { t[-1] = nA - 1; return L.causa(t); } if (nD > 1) { t[1] = nD - 1; return L.causa(t); }
+        }
         const gapX = cols.length > 1 ? lim((aw - suma) / (cols.length - 1), 56, 120) : 0, X = [0];
         for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + anchos[n - 1] + gapX);
         xCol = n => X[n] - X[n0]; codoX = n => (n != null && n >= 0 && n < cols.length - 1 ? xCol(n) + anchos[n] + gapX / 2 : null);
@@ -810,12 +886,12 @@
         const altoFila = f => Math.max(...f.map(([i]) => hDe(i.id))) + 6 + 5 + 22;
         const altoM = margen.length ? 56 + filasM.reduce((t, f) => t + altoFila(f), 0) - 16 : 0;
         const altoC = (cs, g) => cs.reduce((t, i) => t + altoI(i) + g, 0) - g;
-        const cabeH = 40 + (hayLargos ? 24 : 0);
+        const conAnos = anosCol.some(Boolean), cabeH = 40 + (conAnos ? 15 : 0) + (hayLargos ? 24 : 0);
         let g = 30; for (const g_ of [30, 24, 18, 14, 10, 6]) { g = g_; if (cabeH + Math.max(...cols.map(cs => altoC(cs, g_))) + altoM <= ah) break; }
         const maxA = Math.max(...cols.map(cs => altoC(cs, g)), 40);
         cols.forEach((cs, n) => { const x = xCol(n); let y = -altoC(cs, g) / 2 + 9; cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; ponColgados(i, x, y); y += altoI(i) + g; }); });
-        const top = -maxA / 2 - 12, yCab = top - 26;
-        cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: yCab, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = xCol(n) - gapX / 2; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${maxA / 2 + 10}"/>`); } });
+        const top = -maxA / 2 - 12, yCab = top - 26 - (conAnos ? 15 : 0);
+        cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: yCab, html: cabezaHtml(n), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = xCol(n) - gapX / 2; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${maxA / 2 + 10}"/>`); } });
         if (hayLargos) carril = yCab - 24;
         const fin = xCol(cols.length - 1) + anchos[cols.length - 1];
         caja = [xCol(0) - 12, carril != null ? carril - 6 : yCab, fin, maxA / 2];
@@ -829,7 +905,7 @@
         // en el móvil, de arriba abajo: cada columna es un tramo; las flechas van por la izquierda, los rótulos a la derecha
         let y = 0;
         cols.forEach((cs, n) => {
-          const v = niveles[n]; rot.push({ x: 0, dx: -6, y, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); y += 34;
+          const v = niveles[n]; rot.push({ x: 0, dx: -6, y, html: cabezaHtml(n), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); y += 34 + (anosCol[n] ? 15 : 0);
           cs.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der' }; ponColgados(i, 0, y + 9); y += altoI(i) + 24; });
           y += 22;
         });
@@ -1558,6 +1634,7 @@
       E.ideas.push(...nuevas); if (P && !yaEstaba) E.ideas.push(P);
       const ids = new Set(E.ideas.map(i => i.id));
       rels.forEach(r => { if (ids.has(r.a) && ids.has(r.b)) E.relaciones.push(r); });
+      ladoPorFecha(E, nuevas);
       if (P) {
         nuevas.forEach(i => E.relaciones.push({ a: P.id, b: i.id, tipo: 'trae', tipoTxt: 'trae', porque: '', mia: false }));
         if (!yaEstaba) { // la pregunta sale de la idea que más toca lo nuevo (o del centro)

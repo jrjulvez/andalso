@@ -44,6 +44,7 @@
 .esq-rotulos .epoca small{display:block;font:400 12px var(--dato);color:var(--gris2);letter-spacing:.04em;margin-top:3px}
 .esq-rotulos .cabeza{font:500 12px var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--gris));transform:translate(-50%,0);text-align:center}
 .esq-rotulos .cabeza.izq{transform:none}
+.esq-rotulos .cabeza small{display:block;font:400 11px var(--dato);letter-spacing:.02em;text-transform:none;color:var(--gris);margin-top:3px;white-space:nowrap}
 .esq-rotulos .balda{font:500 12px var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--gris2)}
 .esq-rotulos .dia{font:600 12px var(--dato);letter-spacing:.08em;color:var(--c);text-transform:uppercase;transform:translate(10px,-50%)}
 .esq-rotulos .lugar{font:italic 400 13px var(--leer);color:rgba(242,238,230,.26);transform:translate(-50%,-50%)}
