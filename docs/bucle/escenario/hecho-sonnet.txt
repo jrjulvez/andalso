@@ -1,0 +1,178 @@
+I'll search for verified information about the surrender of Granada to the Catholic Monarchs.
+<json>
+{
+  "tipo": "hecho",
+  "titulo": "Rendición de Granada, 1492",
+  "subtitulo": "El fin del último reino nazarí abrió el año más denso de la historia moderna",
+  "centro": {
+    "n": "Granada se entrega a los Reyes Católicos el 2 de enero de 1492",
+    "sabe": "El 2 de enero de 1492, Boabdil entregó las llaves de la Alhambra a Fernando e Isabel en el Salón de Comares; las Capitulaciones se habían firmado en Santa Fe el 25 de noviembre de 1491. La entrada triunfal de los Reyes fue el 6 de enero.",
+    "nosabe": "No hay acta contemporánea que describa con exactitud el protocolo del acto de entrega; los detalles provienen de crónicas posteriores.",
+    "estado": "comprobado",
+    "quien": "Boabdil (Muhammad XII), Isabel I, Fernando II",
+    "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+    "fecha": "1492-01-02"
+  },
+  "papeles": {
+    "comprobacion": "Qué ocurrió exactamente",
+    "contexto": "La época y sus actores",
+    "explica": "Por qué cayó Granada",
+    "provoco": "Lo que desencadenó",
+    "voces": "Qué dicen los historiadores",
+    "despues": "Lo que vino después"
+  },
+  "ideas": [
+    {
+      "id": "capitulaciones",
+      "papel": "comprobacion",
+      "n": "Capitulaciones de Granada, 25 noviembre 1491",
+      "d": "77 artículos firmados en Santa Fe: tolerancia religiosa, mantenimiento de leyes y bienes, prohibición de bautismo forzoso. La rendición más generosa de su época, según los especialistas.",
+      "quien": "Boabdil / Reyes Católicos",
+      "fecha": "1491-11-25",
+      "fuente": "https://www.modernalia.es/items/show/908",
+      "estado": "comprobado"
+    },
+    {
+      "id": "adelanto",
+      "papel": "comprobacion",
+      "n": "Boabdil adelantó la entrega al 2 de enero",
+      "d": "La capitulación estaba prevista para el 6 de enero; Boabdil la adelantó cuatro días por temor a una sublevación de los musulmanes contrarios a la entrega.",
+      "quien": "Boabdil",
+      "fecha": "1492-01-02",
+      "fuente": "https://espanaenlahistoria.org/episodios/la-toma-de-granada-por-los-reyes-catolicos",
+      "estado": "comprobado"
+    },
+    {
+      "id": "reino_nazari",
+      "papel": "contexto",
+      "n": "El Reino Nazarí: 1238-1492",
+      "d": "Fundado por Muhammad I ibn Nasr en 1238, abarcaba las actuales provincias de Granada, Almería, Málaga y sur de Cádiz. Sobrevivió más de dos siglos como vasallo tributario de Castilla.",
+      "quien": "Dinastía nazarí",
+      "fecha": "1238",
+      "fuente": "https://historiaeweb.com/2022/01/02/toma-de-granada",
+      "estado": "comprobado",
+      "lugar": {"n": "Granada", "lat": 37.1773, "lon": -3.5986}
+    },
+    {
+      "id": "guerra_granada",
+      "papel": "explica",
+      "n": "Diez años de campaña militar, 1482-1492",
+      "d": "En diciembre de 1481 Abu-l-Hasan tomó Zahara, rompiendo la tregua. Los Reyes Católicos respondieron con una campaña sistemática que culminó en abril de 1491 con el cerco total y la fundación de Santa Fe como base logística.",
+      "quien": "Reyes Católicos / Abu-l-Hasan",
+      "fecha": "1482",
+      "fuente": "https://www.acami.es/efemerides/2-de-enero-de-1492rendicion-de-granada-a-los-reyes-catolicos",
+      "estado": "comprobado"
+    },
+    {
+      "id": "boabdil_vasallo",
+      "papel": "explica",
+      "n": "Boabdil, capturado en 1483 y convertido en vasallo",
+      "d": "Fernando el Católico liberó a Boabdil tras su captura en Lucena (1483) y lo devolvió a Granada para alimentar la guerra civil nazarí entre él y su padre. Fue una pieza de la estrategia castellana.",
+      "quien": "Fernando II de Aragón / Boabdil",
+      "fecha": "1483",
+      "fuente": "https://hispaniahistorica.com/al-andalus/personajes-al-andalus/boabdil-ultimo-rey-granada-suspiro-moro",
+      "estado": "comprobado"
+    },
+    {
+      "id": "suspension_moro",
+      "papel": "voces",
+      "n": "«El suspiro del moro»: leyenda historiográfica",
+      "d": "La imagen de Boabdil llorando al abandonar Granada y su madre reprochándole que llora como mujer lo que no supo defender como hombre es una leyenda sin fuente coetánea fiable.",
+      "quien": "Tradición crónicas posteriores",
+      "fecha": "1492",
+      "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+      "estado": "leyenda"
+    },
+    {
+      "id": "debate_reconquista",
+      "papel": "voces",
+      "n": "Debate académico sobre el término «Reconquista»",
+      "d": "Desde los años 80, historiadores como Abilio Barbero y Alejandro García Sanjuán (Univ. de Huelva) cuestionan el término por su carga ideológica del XIX; Francisco García-Fitz (Univ. de Extremadura) lo defiende como operativo.",
+      "quien": "García-Fitz / García Sanjuán / Barbero",
+      "fecha": "1980",
+      "fuente": "https://www.academia.edu/117882424/La_Reconquista_en_el_debate_p%C3%BAblico_y_acad%C3%A9mico_actual",
+      "estado": "discutido"
+    },
+    {
+      "id": "mudejares_talavera",
+      "papel": "provoco",
+      "n": "Tolerancia de Talavera: evangelización progresiva",
+      "d": "Fray Hernando de Talavera, confesor de Isabel y primer arzobispo de Granada, impulsó una integración respetuosa y gradual de los musulmanes convertidos (mudéjares) entre 1492 y 1499.",
+      "quien": "Fray Hernando de Talavera",
+      "fecha": "1492",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
+      "estado": "comprobado"
+    },
+    {
+      "id": "cisneros_ruptura",
+      "papel": "provoco",
+      "n": "Cisneros rompe las Capitulaciones desde 1499",
+      "d": "El cardenal Cisneros sustituyó a Talavera en 1499 e impuso bautismos masivos y conversión de mezquitas. Las revueltas de 1500-1501 y la Pragmática de 1502 obligaron a los mudéjares a convertirse o exiliarse.",
+      "quien": "Cardenal Cisneros",
+      "fecha": "1499",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
+      "estado": "comprobado"
+    },
+    {
+      "id": "1492_annus",
+      "papel": "despues",
+      "n": "1492: el año que cambió el mundo",
+      "d": "En el mismo año: expulsión de los judíos (31 de marzo), primer viaje de Colón (3 de agosto) y publicación de la Gramática castellana de Nebrija. La caída de Granada fue la bisagra de ese encadenamiento.",
+      "quien": "Reyes Católicos / Colón / Nebrija",
+      "fecha": "1492",
+      "fuente": "https://historiaeweb.com/2022/01/02/toma-de-granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "expulsion_moriscos",
+      "papel": "despues",
+      "n": "Expulsión de los moriscos, 1609",
+      "d": "El incumplimiento de las Capitulaciones, la sublevación de las Alpujarras (1568-1571) y la presión inquisitorial culminaron en la expulsión de unos 300.000 moriscos decretada por Felipe III en 1609.",
+      "quien": "Felipe III",
+      "fecha": "1609",
+      "fuente": "https://www.facebook.com/gozARTE/posts/tal-d%C3%ADa-como-hoy-en-1491-los-reyes-cat%C3%B3blicos-firman-con-boabdil-las-capitulacion/1248765097286667",
+      "estado": "comprobado"
+    }
+  ],
+  "relaciones": [
+    {"de": "guerra_granada", "a": "centro", "tipo": "precede", "porque": "diez años de campaña forzaron la rendición"},
+    {"de": "boabdil_vasallo", "a": "guerra_granada", "tipo": "explica", "porque": "la guerra civil nazarí debilitó la resistencia"},
+    {"de": "capitulaciones", "a": "centro", "tipo": "precede", "porque": "fijaron las condiciones antes de la entrega"},
+    {"de": "adelanto", "a": "centro", "tipo": "explica", "porque": "adelanto por miedo a sublevación interna"},
+    {"de": "reino_nazari", "a": "guerra_granada", "tipo": "explica", "porque": "su debilidad estructural lo hacía indefendible"},
+    {"de": "centro", "a": "mudejares_talavera", "tipo": "consecuencia", "porque": "la rendición creó la cuestión morisca"},
+    {"de": "mudejares_talavera", "a": "cisneros_ruptura", "tipo": "precede", "porque": "el fracaso de la integración abrió la vía dura"},
+    {"de": "cisneros_ruptura", "a": "expulsion_moriscos", "tipo": "consecuencia", "porque": "la ruptura de las capitulaciones desembocó en expulsión"},
+    {"de": "centro", "a": "1492_annus", "tipo": "consecuencia", "porque": "liberó recursos y legitimidad para los proyectos siguientes"},
+    {"de": "capitulaciones", "a": "cisneros_ruptura", "tipo": "contradice", "porque": "Cisneros anuló lo pactado en las capitulaciones"},
+    {"de": "debate_reconquista", "a": "guerra_granada", "tipo": "responde", "porque": "cuestiona si «Reconquista» describe bien ese proceso"},
+    {"de": "suspension_moro", "a": "centro", "tipo": "amplia", "porque": "rodea el hecho de una narrativa legendaria"},
+    {"de": "capitulaciones", "a": "expulsion_moriscos", "tipo": "contradice", "porque": "lo prometido y lo ejecutado son opuestos"}
+  ],
+  "reflexiona": {
+    "escapa": [
+      {"q": "¿Fue una derrota o una negociación?", "porque": "Las Capitulaciones son un tratado bilateral, no una conquista militar total; la fecha fue incluso adelantada por el propio Boabdil, lo que cuestiona la imagen de victoria fulminante."},
+      {"q": "¿Qué perdió Castilla con la expulsión posterior?", "porque": "Los moriscos eran artesanos, agricultores y comerciantes clave; su expulsión en 1609 dejó despobladas zonas enteras de Valencia y Aragón, un coste económico raramente ligado al 2 de enero de 1492."}
+    ],
+    "contradice": [
+      {"entre": ["capitulaciones", "cisneros_ruptura"], "porque": "Los Reyes prometieron tolerancia religiosa explícita en 77 artículos y la revocaron en menos de diez años; la rendición fue «generosa» solo en papel."},
+      {"entre": ["suspension_moro", "adelanto"], "porque": "La imagen romántica de un Boabdil lloroso choca con un actor político que adelantó la entrega como maniobra táctica para evitar ser depuesto por los suyos."}
+    ],
+    "nosabe": [
+      {"q": "¿Cuántos granadinos musulmanes permanecieron y cuántos emigraron al Magreb tras 1492?", "porque": "Las crónicas dan cifras muy dispares y no hay censo contemporáneo fiable."},
+      {"q": "¿Dónde murió exactamente Boabdil y en qué fecha?", "porque": "Las fuentes oscilan entre Fez (Marruecos) hacia 1527 y una batalla en el Magreb; ninguna fuente coetánea lo certifica con exactitud."}
+    ]
+  },
+  "escenario": {
+    "principal": "tiempo",
+    "porque": "El hecho es el nudo de una cadena causal que va de la ruptura de la tregua en 1481 a la expulsión morisca de 1609; la línea del tiempo revela la distancia entre lo prometido y lo ejecutado.",
+    "otras": ["causa", "museo"]
+  },
+  "sigue": [
+    {"q": "¿Qué quedó de Granada nazarí en Andalucía hoy?", "tipo": "donde"},
+    {"q": "¿Tiene el debate sobre «Reconquista» conexión con la filosofía del lenguaje?", "tipo": "cruza"},
+    {"q": "¿Cuántos granadinos emigraron al Magreb y qué dejaron allí?", "tipo": "nosabe"},
+    {"q": "¿Crees que las Capitulaciones debieron cumplirse o eran inviables en 1499?", "tipo": "decide"}
+  ]
+}
+</json>

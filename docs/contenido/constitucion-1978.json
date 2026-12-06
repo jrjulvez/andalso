@@ -1,0 +1,905 @@
+{
+  "id": "constitucion-1978",
+  "tipo": "hecho",
+  "entrada": "La Constitución de 1978 y la Transición",
+  "centro": {
+    "texto": "Entre la muerte de Franco (20-11-1975) y la Constitución, en vigor desde el 29 de diciembre de 1978, España pasó de una dictadura a una monarquía parlamentaria democrática, reformando desde dentro las leyes franquistas. Los ciudadanos la ratificaron en referéndum el 6 de diciembre de 1978.",
+    "estado": "confirmado",
+    "nota": "Los hechos y las fechas están claros. Lo que se discute (si fue pacífica, si hubo olvido, quién la impulsó, cuándo acabó) va en las piezas de debate, con cada postura atribuida.",
+    "fuentes": [
+      {
+        "medio": "Wikipedia (español): Transición española",
+        "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+        "fecha": "06-12-2026"
+      },
+      {
+        "medio": "Wikipedia (español): Constitución española de 1978",
+        "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+        "fecha": "06-12-2026"
+      }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "franco-muere",
+      "papel": "explica",
+      "titulo": "Muere Franco",
+      "texto": "El 20 de noviembre de 1975 murió el dictador Francisco Franco y asumió el poder de forma interina un Consejo de Regencia. Dos días después Juan Carlos de Borbón, designado sucesor por Franco en julio de 1969, fue proclamado rey ante las Cortes franquistas.",
+      "fecha": "20-11-1975",
+      "lugar": "Madrid",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "arias-suarez",
+      "papel": "explica",
+      "titulo": "De Arias a Suárez",
+      "texto": "El rey mantuvo como presidente del Gobierno a Carlos Arias Navarro, con quien las reformas avanzaron poco, y el 1 de julio de 1976 le pidió la dimisión. El 3 de julio nombró a Adolfo Suárez para conducir la reforma política.",
+      "fecha": "07-1976",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Elecciones generales de España de 1977",
+          "url": "https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_1977",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "ley-reforma",
+      "papel": "explica",
+      "titulo": "La Ley para la Reforma Política",
+      "texto": "Redactada por Torcuato Fernández-Miranda, presidente de las Cortes, derogaba de forma tácita el sistema franquista en solo cinco artículos y convocaba elecciones democráticas. Las propias Cortes franquistas la aprobaron el 18 de noviembre de 1976 con 435 votos de 531 procuradores.",
+      "fecha": "18-11-1976",
+      "estado": "matizado",
+      "nota": "«Transición española» da 435 votos a favor (con 59 en contra, 13 abstenciones y 24 ausentes, que suman 531); «Ley para la Reforma Política» dice 425. Se deja 435 porque es la cifra que cuadra con el total.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Ley para la Reforma Política",
+          "url": "https://es.wikipedia.org/wiki/Ley_para_la_Reforma_Pol%C3%ADtica",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "referendum-1976",
+      "papel": "explica",
+      "titulo": "El referéndum de 1976",
+      "texto": "El 15 de diciembre de 1976 se abstuvo el 22,3 % del censo y el sí ganó con el 94,2 % de los votos; Coordinación Democrática, que agrupaba a la oposición, había pedido la abstención porque no se votaba la forma de Estado. El historiador Xosé Manoel Núñez Seixas lo llama «un rotundo éxito para el Gobierno de Suárez».",
+      "fecha": "15-12-1976",
+      "estado": "matizado",
+      "nota": "«Referéndum sobre el Proyecto de Ley para la Reforma Política» da un 97,36 % de sí y un 77,8 % de participación: el 97 % sale de contar solo los votos sí y no (94,2 de 96,8), sin los blancos.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Ley para la Reforma Política",
+          "url": "https://es.wikipedia.org/wiki/Ley_para_la_Reforma_Pol%C3%ADtica",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Referéndum sobre el Proyecto de Ley para la Reforma Política",
+          "url": "https://es.wikipedia.org/wiki/Refer%C3%A9ndum_sobre_el_Proyecto_de_Ley_para_la_Reforma_Pol%C3%ADtica",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "atocha",
+      "papel": "explica",
+      "titulo": "La matanza de Atocha",
+      "texto": "La noche del 24 de enero de 1977 un comando ultraderechista mató a cinco personas en un despacho de abogados laboralistas del PCE y de Comisiones Obreras en Madrid. El orden con que el PCE acompañó el entierro pesó, según la Wikipedia, en la decisión de legalizarlo.",
+      "fecha": "24-01-1977",
+      "lugar": "Madrid",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Matanza de Atocha de 1977",
+          "url": "https://es.wikipedia.org/wiki/Matanza_de_Atocha_de_1977",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "pce",
+      "papel": "explica",
+      "titulo": "El «Sábado Santo Rojo»",
+      "texto": "El 9 de abril de 1977, Sábado Santo, el Gobierno legalizó el Partido Comunista; el ministro de Marina dimitió y la cúpula del Ejército expresó su repulsa. Suárez escribió años después: «La clave de la credibilidad interna y externa del proceso político [de la transición] era el reconocimiento del PCE», y Manuel Fraga la llamó entonces «un verdadero golpe de Estado».",
+      "fecha": "09-04-1977",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "elecciones-1977",
+      "papel": "explica",
+      "titulo": "Las primeras elecciones",
+      "texto": "El 15 de junio de 1977 se votó por primera vez desde febrero de 1936, con una participación cercana al 80 %: ganó UCD (34 %, 165 escaños) sin mayoría absoluta, seguida del PSOE (29,3 %, 118). El PCE logró el 9,4 % y 20 diputados, y Alianza Popular el 8,3 % y 16.",
+      "fecha": "15-06-1977",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Elecciones generales de España de 1977",
+          "url": "https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_1977",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "amnistia",
+      "papel": "explica",
+      "titulo": "La Ley de Amnistía",
+      "texto": "El 15 de octubre de 1977 el Congreso aprobó, con 296 votos a favor, la amnistía para los actos de intencionalidad política cometidos hasta el 15 de junio de 1977. Incluía también a autoridades, funcionarios y agentes que hubieran cometido delitos al perseguirlos.",
+      "fecha": "15-10-1977",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Ley de amnistía de España de 1977",
+          "url": "https://es.wikipedia.org/wiki/Ley_de_amnist%C3%ADa_de_Espa%C3%B1a_de_1977",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "moncloa",
+      "papel": "explica",
+      "titulo": "Los Pactos de la Moncloa",
+      "texto": "El 25 de octubre de 1977 el Gobierno y los principales partidos firmaron dos acuerdos, uno económico y otro político, con una inflación que había superado el 26 % a mediados de año. Alianza Popular firmó el económico, pero no el político.",
+      "fecha": "25-10-1977",
+      "lugar": "Palacio de la Moncloa",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Pactos de la Moncloa",
+          "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "ponencia",
+      "papel": "explica",
+      "titulo": "Siete ponentes",
+      "texto": "La Comisión de Asuntos Constitucionales del Congreso encargó el anteproyecto a siete diputados: tres de UCD (Herrero de Miñón, Pérez-Llorca y Cisneros), uno del PSOE (Peces-Barba), uno del PCE-PSUC (Solé Tura), uno de AP (Fraga) y uno de la minoría catalana (Roca). El PSOE cedió un puesto a Roca; el PNV se quedó sin ponente.",
+      "fecha": "1977-1978",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Padres de la Constitución",
+          "url": "https://es.wikipedia.org/wiki/Padres_de_la_Constituci%C3%B3n",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "consenso",
+      "papel": "explica",
+      "titulo": "El consenso",
+      "texto": "Cuando UCD y AP empezaron a imponerse en la comisión por 19 votos contra 17, Suárez frenó esa dinámica porque comprendió que la Constitución «podría “nacer muerta” si solo reflejaba la España de la derecha». UCD aceptó una amplia tabla de derechos, el PSOE y el PCE aceptaron la monarquía sin un plebiscito aparte, y se incluyó la palabra «nacionalidades».",
+      "fecha": "1978",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "aprobacion",
+      "papel": "explica",
+      "titulo": "Las Cortes la aprueban",
+      "texto": "El 31 de octubre de 1978 el Congreso la aprobó con 325 votos a favor, 6 en contra y 14 abstenciones (las del PNV entre ellas), y el Senado con 226 a favor y 5 en contra.",
+      "fecha": "31-10-1978",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Constitución española de 1978",
+          "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "referendum-1978",
+      "papel": "explica",
+      "titulo": "El referéndum del 6 de diciembre",
+      "texto": "El 6 de diciembre de 1978 la Constitución se ratificó con el 87,78 % de los votos, que eran el 58,97 % del censo, y una participación del 67,11 %. En el País Vasco, donde el PNV hizo campaña por la abstención, la aprobó solo el 43,6 % del censo.",
+      "fecha": "06-12-1978",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Constitución española de 1978",
+          "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "en-vigor",
+      "papel": "despues",
+      "titulo": "En vigor el 29 de diciembre",
+      "texto": "El rey la sancionó el 27 de diciembre y entró en vigor el 29, al publicarse en el BOE; derogó las Leyes Fundamentales franquistas. Define a España como un «Estado social y democrático de derecho» y fija la «Monarquía parlamentaria» como forma de gobierno.",
+      "fecha": "29-12-1978",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Constitución española de 1978",
+          "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "golpe-23f",
+      "papel": "despues",
+      "titulo": "El 23-F",
+      "texto": "El 23 de febrero de 1981, durante la votación de investidura de Leopoldo Calvo-Sotelo, guardias civiles al mando del teniente coronel Antonio Tejero asaltaron el Congreso; el golpe fracasó. El Tribunal Supremo condenó a 30 años a Milans del Bosch, Tejero y Armada como principales responsables.",
+      "fecha": "23-02-1981",
+      "lugar": "Madrid",
+      "estado": "confirmado",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
+          "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "cuando-acaba",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuándo acabó la Transición?",
+      "texto": "Hay consenso en que empezó el 20 de noviembre de 1975, pero no en su final: unos lo ponen en las elecciones de 1977, otros en la Constitución de 1978, en las elecciones de 1979 o en el 23-F. Muchos historiadores lo sitúan en la victoria del PSOE en octubre de 1982, y otros lo alargan hasta la entrada en la Comunidad Europea en 1986.",
+      "fecha": "1977-1986",
+      "estado": "en disputa",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "violencia",
+      "papel": "no-se-sabe",
+      "titulo": "¿Fue pacífica?",
+      "texto": "La interpretación dominante la ha visto como «esencialmente pacífica», pero la historiadora Sophie Baby llama a eso un mito y cuenta 714 víctimas mortales entre 1975 y 1982, la mayoría por terrorismo (más de 400 de ETA). Carme Molinero y Pere Ysàs mantienen que, en conjunto, el carácter pacífico fue el rasgo dominante, sin restar importancia a esa violencia.",
+      "fecha": "1975-1982",
+      "estado": "en disputa",
+      "nota": "El resumen de la misma Wikipedia da otra horquilla: entre 500 y 700 muertos desde 1975 hasta comienzos de los ochenta.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "reforma-ruptura",
+      "papel": "voces",
+      "titulo": "¿Reforma o ruptura?",
+      "texto": "Unos ven un acierto que el cambio se hiciera reformando las leyes franquistas, sin traumas; otros creen que habría sido mejor una ruptura y hablan de una «ocasión perdida». Va unido a otro debate: si lo decidieron las élites o si fue clave la presión de la calle.",
+      "fecha": "2025",
+      "estado": "en disputa",
+      "nota": "Fecha: la del ensayo de Fishman y Sánchez-Cuenca, «Las huellas de la Transición» (2025), que resume el debate según la Wikipedia.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "olvido",
+      "papel": "voces",
+      "titulo": "¿Hubo un «pacto del olvido»?",
+      "texto": "Para Molinero e Ysàs la amnistía fue «absolutamente coherente» con la reconciliación que defendía el antifranquismo desde los años cuarenta; Robert Fishman e Ignacio Sánchez-Cuenca explican que entonces se asumió el olvido como condición de esa reconciliación. Décadas después, Human Rights Watch, Amnistía Internacional y en 2012 la Oficina del Alto Comisionado de la ONU para los Derechos Humanos pidieron derogar la ley.",
+      "fecha": "2018-2025",
+      "estado": "en disputa",
+      "nota": "Fecha: la de las obras que cita la Wikipedia, de Molinero e Ysàs (2018) y de Fishman y Sánchez-Cuenca (2025).",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        },
+        {
+          "medio": "Wikipedia (español): Ley de amnistía de España de 1977",
+          "url": "https://es.wikipedia.org/wiki/Ley_de_amnist%C3%ADa_de_Espa%C3%B1a_de_1977",
+          "fecha": "06-12-2026"
+        }
+      ]
+    },
+    {
+      "id": "dos-relatos",
+      "papel": "voces",
+      "titulo": "Dos relatos opuestos",
+      "texto": "Molinero e Ysàs describen dos relatos: el de una «transición exitosa» dirigida desde arriba y el de una transición «claudicante» que dejó una democracia de baja calidad. Para ellos los dos son falsos: el primero olvida los conflictos y a muchos actores sociales, y el segundo, los condicionamientos reales de aquel momento.",
+      "fecha": "2018",
+      "estado": "en disputa",
+      "nota": "Fecha: la de la obra de Molinero e Ysàs, «La Transición. Historia y relatos» (2018), que cita la Wikipedia.",
+      "fuentes": [
+        {
+          "medio": "Wikipedia (español): Transición española",
+          "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+          "fecha": "06-12-2026"
+        }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "franco-muere",
+      "a": "arias-suarez",
+      "tipo": "consecuencia",
+      "porque": "Con el rey en el trono empezó la pugna entre continuar y reformar."
+    },
+    {
+      "de": "arias-suarez",
+      "a": "ley-reforma",
+      "tipo": "consecuencia",
+      "porque": "Suárez sacó adelante la reforma que Arias no había logrado."
+    },
+    {
+      "de": "ley-reforma",
+      "a": "referendum-1976",
+      "tipo": "consecuencia",
+      "porque": "La ley se sometió a votación popular."
+    },
+    {
+      "de": "referendum-1976",
+      "a": "elecciones-1977",
+      "tipo": "consecuencia",
+      "porque": "La ley aprobada convocaba elecciones."
+    },
+    {
+      "de": "atocha",
+      "a": "pce",
+      "tipo": "explica",
+      "porque": "La reacción del PCE tras la matanza pesó en su legalización."
+    },
+    {
+      "de": "pce",
+      "a": "elecciones-1977",
+      "tipo": "explica",
+      "porque": "Sin el PCE, las elecciones no habrían sido creíbles, según Suárez."
+    },
+    {
+      "de": "elecciones-1977",
+      "a": "ponencia",
+      "tipo": "consecuencia",
+      "porque": "Las Cortes elegidas se pusieron a redactar una Constitución."
+    },
+    {
+      "de": "elecciones-1977",
+      "a": "amnistia",
+      "tipo": "consecuencia",
+      "porque": "La amnistía fue la primera gran ley de las nuevas Cortes."
+    },
+    {
+      "de": "moncloa",
+      "a": "consenso",
+      "tipo": "ejemplo",
+      "porque": "El acuerdo económico y político anticipó el método del consenso."
+    },
+    {
+      "de": "ponencia",
+      "a": "consenso",
+      "tipo": "amplia",
+      "porque": "El texto salió de negociar entre partidos muy distintos."
+    },
+    {
+      "de": "consenso",
+      "a": "aprobacion",
+      "tipo": "consecuencia",
+      "porque": "El acuerdo explica el gran apoyo en las Cortes."
+    },
+    {
+      "de": "aprobacion",
+      "a": "referendum-1978",
+      "tipo": "consecuencia",
+      "porque": "Tras las Cortes, votó la ciudadanía."
+    },
+    {
+      "de": "referendum-1978",
+      "a": "en-vigor",
+      "tipo": "consecuencia",
+      "porque": "Ratificada, se sancionó y publicó."
+    },
+    {
+      "de": "en-vigor",
+      "a": "golpe-23f",
+      "tipo": "contradice",
+      "porque": "Un sector del Ejército intentó tumbar el orden recién estrenado."
+    },
+    {
+      "de": "amnistia",
+      "a": "olvido",
+      "tipo": "amplia",
+      "porque": "La ley está en el centro del debate sobre el olvido."
+    },
+    {
+      "de": "violencia",
+      "a": "dos-relatos",
+      "tipo": "amplia",
+      "porque": "Olvidar la violencia es una de las críticas al relato «exitoso»."
+    },
+    {
+      "de": "reforma-ruptura",
+      "a": "ley-reforma",
+      "tipo": "explica",
+      "porque": "La reforma desde las leyes franquistas es lo que se discute."
+    },
+    {
+      "de": "cuando-acaba",
+      "a": "golpe-23f",
+      "tipo": "amplia",
+      "porque": "Para algunos el 23-F marca el final del peligro golpista."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Qué pasó fuera del Congreso la noche del 23-F?",
+      "anade": [
+        {
+          "id": "valencia-tanques",
+          "papel": "explica",
+          "titulo": "Tanques en Valencia",
+          "texto": "El capitán general de la III Región Militar, Jaime Milans del Bosch, proclamó el estado de excepción y ocupó la ciudad de Valencia. Dos mil hombres y cincuenta carros de combate salieron a sus calles.",
+          "fecha": "23-02-1981",
+          "lugar": "Valencia",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
+              "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "mensaje-rey",
+          "papel": "voces",
+          "titulo": "El mensaje de la madrugada",
+          "texto": "A la 1:14 del 24 de febrero TVE emitió un mensaje del rey, grabado una hora antes, contra el golpe. Decía que «la Corona, símbolo de la permanencia y unidad de la patria, no puede tolerar en forma alguna acciones o actitudes de personas que pretendan interrumpir por la fuerza el proceso democrático».",
+          "fecha": "24-02-1981",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
+              "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "condenados",
+          "papel": "despues",
+          "titulo": "Los condenados",
+          "texto": "Fueron condenados doce militares, diecisiete guardias civiles y un civil. Salvo Tejero, todos salieron de prisión antes de 1990.",
+          "fecha": "1982-1983",
+          "estado": "confirmado",
+          "nota": "Sentencias del Consejo Supremo de Justicia Militar (3 de junio de 1982) y del Tribunal Supremo (28 de abril de 1983).",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
+              "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "teorias",
+          "papel": "no-se-sabe",
+          "titulo": "Teorías y documentos",
+          "texto": "Sobre quién más estaba detrás han circulado muchas teorías, que el historiador Juan Francisco Fuentes analiza como teorías conspirativas. Sin confirmar: según la Wikipedia en español, en febrero de 2026 se desclasificaron documentos que desmienten que el rey estuviera implicado y recogen que seis agentes del CESID participaron.",
+          "fecha": "1981-2026",
+          "estado": "matizado",
+          "nota": "Sin confirmar: lo de 2026 solo se apoya en la Wikipedia en español; no se han leído los documentos desclasificados.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Golpe de Estado en España de 1981",
+              "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "valencia-tanques",
+          "a": "golpe-23f",
+          "tipo": "amplia",
+          "porque": "El golpe tuvo dos escenarios: el Congreso y Valencia."
+        },
+        {
+          "de": "mensaje-rey",
+          "a": "golpe-23f",
+          "tipo": "consecuencia",
+          "porque": "Tras el mensaje, el golpe quedó aislado."
+        },
+        {
+          "de": "teorias",
+          "a": "cuando-acaba",
+          "tipo": "amplia",
+          "porque": "El 23-F sigue generando debate."
+        }
+      ]
+    },
+    {
+      "texto": "¿Qué dice la Constitución en sus dos primeros artículos?",
+      "anade": [
+        {
+          "id": "articulo-1",
+          "papel": "explica",
+          "titulo": "El artículo 1",
+          "texto": "Proclama un «Estado social y democrático de derecho» con cuatro valores superiores: «la libertad, la justicia, la igualdad y el pluralismo político». La soberanía nacional «reside en el pueblo español» y la forma de gobierno es la «Monarquía parlamentaria».",
+          "fecha": "1978",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Constitución española de 1978",
+              "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "articulo-2",
+          "papel": "explica",
+          "titulo": "El artículo 2",
+          "texto": "Se fundamenta en «la indisoluble unidad de la Nación española» y reconoce el derecho a la autonomía de las nacionalidades y regiones que la integran. De ahí sale el Estado de las Autonomías.",
+          "fecha": "1978",
+          "estado": "confirmado",
+          "nota": "No se ha podido abrir el BOE desde aquí: para citar el artículo entero de forma literal en un examen, usa el texto oficial.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Constitución española de 1978",
+              "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "estructura",
+          "papel": "explica",
+          "titulo": "Cómo está hecha",
+          "texto": "Tiene un preámbulo, 169 artículos en un título preliminar y diez títulos, y disposiciones adicionales, transitorias, una derogatoria y una final. Es la segunda más extensa de la historia constitucional española, tras la de 1876.",
+          "fecha": "1978",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Constitución española de 1978",
+              "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "refrendada",
+          "papel": "despues",
+          "titulo": "La única votada por el pueblo",
+          "texto": "Según la Wikipedia en español, es la única constitución de la historia de España aprobada por el pueblo en referéndum.",
+          "fecha": "06-12-1978",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Constitución española de 1978",
+              "url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "articulo-1",
+          "a": "en-vigor",
+          "tipo": "amplia",
+          "porque": "Lo que entró en vigor el 29 de diciembre."
+        },
+        {
+          "de": "articulo-2",
+          "a": "consenso",
+          "tipo": "explica",
+          "porque": "La palabra «nacionalidades» fue una de las piezas del consenso."
+        },
+        {
+          "de": "refrendada",
+          "a": "referendum-1978",
+          "tipo": "amplia",
+          "porque": "El referéndum la distingue de las anteriores."
+        }
+      ]
+    },
+    {
+      "texto": "¿Por qué no se votó por separado monarquía o república?",
+      "anade": [
+        {
+          "id": "enmienda-psoe",
+          "papel": "explica",
+          "titulo": "La enmienda republicana",
+          "texto": "El PSOE mantuvo una enmienda a favor de la república, pero se abstuvo al votarla. El historiador David Ruiz lo describe como «una rebuscada fórmula que le permitía aceptar la monarquía… sin pronunciarse a favor de la misma».",
+          "fecha": "1978",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Transición española",
+              "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "sin-mayoria",
+          "papel": "voces",
+          "titulo": "No había mayoría",
+          "texto": "Molinero e Ysàs recuerdan que «en las Cortes elegidas en junio de 1977 no había una mayoría republicana, ni una mayoría favorable a someter la forma de gobierno a una consulta separada». Lo que se negoció, dicen, fueron las características de la monarquía parlamentaria.",
+          "fecha": "2018",
+          "estado": "en disputa",
+          "nota": "Fecha: la de la obra de Molinero e Ysàs, «La Transición. Historia y relatos» (2018), que cita la Wikipedia.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Transición española",
+              "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "renuncia",
+          "papel": "voces",
+          "titulo": "La «gran renuncia»",
+          "texto": "Los críticos de la reforma sostienen que la gran renuncia de la oposición antifranquista fue no exigir un referéndum sobre la forma de gobierno. La sitúan junto a la Ley de Amnistía de 1977.",
+          "estado": "en disputa",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Transición española",
+              "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "prego",
+          "papel": "no-se-sabe",
+          "titulo": "Lo que dijo Suárez",
+          "texto": "Según la Wikipedia en español, Adolfo Suárez admitió en una entrevista con la periodista Victoria Prego que no se hizo ese referéndum porque las encuestas del Gobierno daban como posible ganadora a la república.",
+          "fecha": "1995",
+          "estado": "matizado",
+          "nota": "Es una declaración de Suárez recogida en una entrevista; la Wikipedia no muestra esas encuestas.",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Transición española",
+              "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_espa%C3%B1ola",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "enmienda-psoe",
+          "a": "consenso",
+          "tipo": "ejemplo",
+          "porque": "Aceptar la monarquía fue una de las concesiones de la izquierda."
+        },
+        {
+          "de": "sin-mayoria",
+          "a": "renuncia",
+          "tipo": "contradice",
+          "porque": "Son dos lecturas opuestas de la misma decisión."
+        },
+        {
+          "de": "renuncia",
+          "a": "reforma-ruptura",
+          "tipo": "amplia",
+          "porque": "Forma parte del debate entre reforma y ruptura."
+        },
+        {
+          "de": "prego",
+          "a": "referendum-1976",
+          "tipo": "amplia",
+          "porque": "Ya en 1976 la oposición reclamaba votar la forma de Estado."
+        }
+      ]
+    },
+    {
+      "texto": "¿Qué firmaron en la Moncloa Suárez, González, Carrillo y Fraga?",
+      "anade": [
+        {
+          "id": "crisis-economica",
+          "papel": "explica",
+          "titulo": "Una crisis seria",
+          "texto": "La crisis del petróleo de 1973 había alcanzado de lleno a España y crecía el paro. La inflación había superado el 26 % a mediados de 1977 y se temía una hiperinflación.",
+          "fecha": "1973-1977",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Pactos de la Moncloa",
+              "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "medidas",
+          "papel": "explica",
+          "titulo": "Qué se acordó",
+          "texto": "Se fijó un límite del 22 % a la subida de los salarios (la inflación prevista para 1978), se devaluó la peseta y se reformó la administración tributaria. También se acordó despenalizar el adulterio y la venta de anticonceptivos.",
+          "fecha": "1977",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Pactos de la Moncloa",
+              "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+              "fecha": "06-12-2026"
+            }
+          ]
+        },
+        {
+          "id": "firmantes",
+          "papel": "voces",
+          "titulo": "Quién firmó",
+          "texto": "Firmaron Suárez por el Gobierno y Calvo-Sotelo, Felipe González, Santiago Carrillo, Tierno Galván, Ajuriaguerra y Roca, entre otros, por sus partidos. Fraga, por Alianza Popular, suscribió el acuerdo económico pero no el político.",
+          "fecha": "25-10-1977",
+          "estado": "confirmado",
+          "fuentes": [
+            {
+              "medio": "Wikipedia (español): Pactos de la Moncloa",
+              "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+              "fecha": "06-12-2026"
+            }
+          ]
+        }
+      ],
+      "relaciones": [
+        {
+          "de": "crisis-economica",
+          "a": "moncloa",
+          "tipo": "explica",
+          "porque": "La urgencia económica empujó a pactar."
+        },
+        {
+          "de": "medidas",
+          "a": "moncloa",
+          "tipo": "amplia",
+          "porque": "El contenido concreto del pacto."
+        },
+        {
+          "de": "firmantes",
+          "a": "consenso",
+          "tipo": "ejemplo",
+          "porque": "Rivales políticos firmaron el mismo papel un año antes de la Constitución."
+        }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      {
+        "id": "i-reforma",
+        "idea": "Fue una reforma «de la ley a la ley»: las Cortes franquistas aprobaron la ley que abrió paso a la democracia y el pueblo la refrendó.",
+        "piezas": [
+          "franco-muere",
+          "arias-suarez",
+          "ley-reforma",
+          "referendum-1976"
+        ]
+      },
+      {
+        "id": "i-1977",
+        "idea": "1977 fue el año clave: legalización del PCE, primeras elecciones, amnistía y Pactos de la Moncloa.",
+        "piezas": [
+          "atocha",
+          "pce",
+          "elecciones-1977",
+          "amnistia",
+          "moncloa"
+        ]
+      },
+      {
+        "id": "i-constitucion",
+        "idea": "La Constitución salió del consenso entre partidos muy distintos y la ratificó el pueblo.",
+        "piezas": [
+          "ponencia",
+          "consenso",
+          "aprobacion",
+          "referendum-1978",
+          "en-vigor"
+        ]
+      },
+      {
+        "id": "i-debate",
+        "idea": "Los historiadores discuten si fue pacífica, si hubo olvido, si la hicieron las élites y cuándo terminó.",
+        "piezas": [
+          "violencia",
+          "olvido",
+          "reforma-ruptura",
+          "dos-relatos",
+          "cuando-acaba"
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "de": "i-reforma",
+        "a": "i-1977",
+        "tipo": "consecuencia",
+        "porque": "La ley de 1976 convocó las elecciones de 1977."
+      },
+      {
+        "de": "i-1977",
+        "a": "i-constitucion",
+        "tipo": "consecuencia",
+        "porque": "Las Cortes elegidas en 1977 redactaron la Constitución."
+      },
+      {
+        "de": "i-reforma",
+        "a": "i-debate",
+        "tipo": "explica",
+        "porque": "Reformar en vez de romper es la raíz de casi todos los debates."
+      }
+    ]
+  },
+  "visualizacion": "Línea del tiempo de noviembre de 1975 a octubre de 1982, con 1977 desplegado mes a mes y el 6 de diciembre de 1978 como hito central; los debates cuelgan aparte, sin fecha."
+}

@@ -515,3 +515,111 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Queda para después de las 00:00 UTC:** el banco con `--verdad`, el 13 y la fase 5. Se sigue esperando la opinión del fundador sobre la versión 1.
 - 2026-12-05 21:57 · cuenta principal · **Consola de AWS con el fundador (capturas).** Los créditos SÍ cubren Claude en Bedrock (Marketplace con su crédito, 0,00 USD a pagar): el riesgo 1 del 14 queda cerrado. Crédito usado: 0,14 USD en noviembre y 19,06 USD estimados en diciembre, casi todo Sonnet 4.6 (17,48 frente a 0,51 de Haiku); quedan 80,94 USD. Es unas tres veces lo que suponía el 14: la síntesis tiene que decir que el motor va con Haiku y proponer pasar la app de escenarios (`mesa/escenario/motor.js`, Sonnet con búsqueda) a Haiku o cerrarla al publicar el núcleo 2. El caso de cuota lo está abriendo el fundador ahora.
 - 2026-12-05 22:06 · cuenta principal · **Caso de cuota abierto por el fundador:** AWS Support, caso 179650832900511 (05-12, 22:05 UTC; tipo Cuenta, categoría Service Quotas). Pide Haiku 4.5 a 60 y Sonnet 4.6 a 20 peticiones por minuto en eu-west-1. La respuesta llegará a hola@andalso.news. Cuando la suban: comprobar en `/salud` que los 429 bajan a 0 y subir `ops_a_la_vez` a 4 en `/cfg` (12 § 3.3, paso 7). Sale de la lista de tareas del fundador.
+- 2026-12-05 22:11 · cuenta principal · **Publicado en la web, a petición del fundador** («publica en la web lo que tienes ahora para probarlo»): https://github.com/jrjulvez/andalso/pull/19, juntado en `main`. Pages y el intermediario se publicaron bien (los dos workflows en verde; `/salud` responde). La portada no cambia: la app nueva está en `andalso.news/app/`, las láminas en `/app/laminas/` y la Sala en `/app/maqueta/ideas/sala.html`. Antes, todas las pruebas sin red en verde. **Ojo, otra cuenta:** desde ahora `main` lleva el intermediario nuevo; lo que se cambie en `proxy/` o `motor/` y se junte se publica solo. La presentación final irá en otro PR.
+- 2026-12-05 22:17 · cuenta principal · **ALTO. El fundador ha visto la app publicada en `/app/` y la rechaza:** «esto que me pasas es una auténtica mierda». No se sigue con el plan de esta noche (banco con `--verdad`, el 13, la fase 5) ni con el pulido del corrector hasta replantear con él. Lectura de la principal: lo construido es un verificador en texto, que se parece a lo que ya existe, mientras que el producto que pidió parte de cualquier cosa y crece, da opciones, relaciona y lo representa (criterios 1, 5, 6 y 7). Ninguna cuenta toca `app/`, `motor/` ni la presentación hasta que haya un plan nuevo apuntado aquí.
+- 2026-12-05 22:19 · cuenta principal · **Plan nuevo tras el rechazo («todo junto, es lo peor que hemos tenido»):** se vuelve a los escenarios (`mesa/escenario/`, look «Noche»), que es lo mejor que ha tenido el fundador, y el motor del núcleo 2 queda debajo, nunca como primera pantalla. Encargo `docs/equipo/encargos/16-escenario-primero.md`, lanzado en la principal. `app/` queda congelada. El banco con `--verdad` y el 13 se aplazan: solo se gasta IA real en el 16.
+- 2026-12-05 22:27 · cuenta principal · **El fundador pide un equipo en bucle con todos los tokens** («esta cuenta es para sacar esto adelante… llévalo hasta el final»). Lo hecho:
+  - **`docs/equipo/CONCEPTO.md`:** la página única del concepto, con sus palabras. La leen todos los agentes antes de nada.
+  - **La tarea programada pasa a ser cada hora** (minuto 17), con el bucle del 16:
+    1. construir;
+    2. mirar;
+    3. críticas en paralelo;
+    4. volver a construir.
+  - **Lo que está en marcha:** el 16 (constructor, en `mesa/escenario/`) y, en paralelo, dos exploradores:
+    - `creativo`, con maquetas de cómo se articula un hecho y una pregunta, en `mesa/escenario/ideas/`;
+    - contenido verificado de historia y cultura para la primera visita, en `docs/contenido/`.
+- 2026-12-05 22:32 · cuenta principal · **Equipo ampliado («eres el jefe, crea un ejército»).** Siete agentes en paralelo, cada uno en su carril y con CONCEPTO.md como vara:
+  1. **Experiencia e integración** (`mesa/escenario/`).
+  2. **Maquetas de cómo se articula** (`mesa/escenario/ideas/`).
+  3. **Contenido verificado** (`docs/contenido/`).
+  4. **Laboratorio de articulación** (`motor/articular.js`): cualquier entrada, sin plantillas cerradas.
+  5. **Hilos personalizados** (`motor/hilos.js`).
+  6. **El esquema espectacular** (`mesa/escenario/esquema/`).
+  7. **Mercado** (`16d-MERCADO.md`).
+
+  IA real después de las 00:00 UTC, 45 de las 60 llamadas del día: 25 para la integración y 20 para el laboratorio. Los seis tipos son ejemplos: «vale para todo».
+- 2026-12-05 22:36 · cuenta principal · **El fundador: «Me parece bien la primera versión, adelante».** Se toma como visto bueno al alcance de la versión 1 con el concepto de esta noche (CONCEPTO.md):
+  - traer cualquier cosa con un gesto;
+  - el tema se adapta a su escenario;
+  - hilos personales;
+  - el esquema que relaciona ideas y se ve de forma espectacular;
+  - «ponte a prueba» para estudiar;
+  - volver y encontrar algo;
+  - verificado por debajo;
+  - compartir, solo con el cartel que ya existe.
+
+  Sigue fuera lo que se dejó para después: la Sala de verdad, el pago y el correo del domingo.
+- 2026-12-05 22:38 · cuenta principal · **Mercado (16d) entregado.** El hueco existe en la combinación, no pieza a pieza: opciones según quién eres, un esquema que crece y se cruza con tus temas, y varias vistas, en castellano. El competidor más cercano es NotebookLM (Gemini Notebook), gratis y con un año regalado a los universitarios en España; detrás van Recall y Heptabase. Para ganar, recomienda:
+  - entrar por Historia y Filosofía de 2.º de Bachillerato y la PAU;
+  - una prueba ciega contra NotebookLM y ChatGPT;
+  - **regalar el primer tema entero** (el cupo no puede cortar antes de llegar al esquema);
+  - cobrar por temporada.
+
+  Los precios salen del buscador y van marcados como tales.
+- 2026-12-05 22:46 · cuenta principal · **Contenido (docs/contenido/) entregado, con 6 temas.** Se escribió solo con extractos del buscador, porque la red bloqueaba Wikipedia. El fundador aprobó añadir al entorno es/en.wikipedia.org, www.britannica.com y andalso.news. Se ha lanzado un verificador que abre cada fuente, corrige o quita lo que no se sostenga, y resuelve las dudas apuntadas en el LEEME (las cifras de 1453 y de Gernika, las citas, Renau o Aub, Teodosio). Nada de este contenido se publica sin esa verificación.
+- 2026-12-05 23:18 · cuenta principal · **Vuelta de las 23:17.** Las capturas del 16 van bien encaminadas: el esquema alrededor del centro y los hilos con su «porque» (el libre albedrío es lo mejor hasta ahora). Pero no se enseñan todavía. La crítica, mandada al constructor:
+  1. el esquema es pequeño e ilegible;
+  2. hay ocho pastillas mezcladas (los ejemplos y los hilos);
+  3. la primera visita no pasa la pregunta 1;
+  4. hay que integrar el visor del esquema (`esquema/`) como vista central;
+  5. las fichas son todas iguales.
+
+  Al visor se le pide una API estable. Entregados ya: el mercado (16d), el contenido (en verificación) y los hilos (16f). En curso: la integración, las maquetas, el laboratorio (espera a las 00:00 UTC), el visor y el verificador.
+- 2026-12-05 23:19 · cuenta principal · **Contenido verificado** abriendo las fuentes. Se han comprobado 156 piezas y 6 centros:
+  - **116 piezas corregidas** en el texto, la fecha o el estado, y otras 12 solo en la fuente. Es la prueba de que sin abrir las fuentes no vale.
+  - 2 piezas quitadas y 4 sustituidas. La cita de Ng, fuera.
+  - Los ejércitos de 1453 quedan «en disputa». Gernika, con un rango de 126 a unos 2.000.
+  - Todas las fuentes son ahora artículos de Wikipedia leídos: Britannica siguió bloqueada.
+
+  Detalle en `docs/contenido/LEEME.md`.
+- 2026-12-05 23:23 · cuenta principal · **Maquetas de articular entregadas (16b). Decisión: la A, «Constelación», es el lenguaje visual de la app.** Tiene:
+  - nodos tipográficos sin cajas, con anillos por papel («lo explica», «lo que provocó», «quién dice qué», «lo que no se sabe», «lo que vino después»);
+  - el perfil arriba («Tú · 2.º de Bachillerato · Madrid»);
+  - «Tu esquema, visto como» (mapa de ideas, tiempo, causa, mapa, y vistas propias como el «abanico de futuros» de la IA);
+  - abajo, «Sigue por aquí, pensado para ti», con hilos personales y su porqué.
+
+  Aguanta el hecho, la pregunta, la filosofía, la IA y un cuadro. Se manda integrar:
+  - el constructor sustituye sus fichas en caja por este lenguaje;
+  - el visor del esquema le da las vistas y las transiciones.
+
+  Queda por arreglar en la A: líneas que cruzan etiquetas y el contenido, que tiene que salir del verificado (`docs/contenido/`).
+- 2026-12-05 23:49 · cuenta principal · **Visor del esquema terminado (16g)** en `mesa/escenario/esquema/`. API: `Esquema.montar(el, esquema, opciones)`, `poner`, `verComo`, `on`, `prueba`. Formas:
+  - Mapa de ideas, con el lenguaje de la A;
+  - Línea del tiempo;
+  - Causa y efecto;
+  - Mapa;
+  - Constelación;
+  - Actores;
+  - Campo;
+  - Ponte a prueba.
+
+  En el móvil, el mapa de ideas pasa a lectura por anillos, que se lee muy bien. Visto por la principal: legible y limpio. Queda alguna línea que cruza. Pendiente: que el constructor lo enchufe con la franja de hilos personales.
+- 00:15 UTC · Laboratorio terminado: `motor/articular.js` con IA real, 10/10 en tipo, escenario 7/10 a la primera y 3/3 con el prompt reforzado; Haiku recomendado (0,038 USD frente a 0,142 de Sonnet). Falla la calidad de fuentes (70 % blogs; 19 de 35 cifras sin confirmar). Informe en 16e.
+- 00:18 UTC · Despertador horario: el constructor sigue (integra visor, hilos y articular). Lanzado agente de fuentes (tecnologia): subir la calidad de fuentes en motor/articular.js con datos grabados, sin llamadas; propuesta para el intermediario en 16h-FUENTES.md.
+- 00:29 UTC · Constructor terminado (encargo 16, pasada 1): el visor del esquema es el centro del tema, con la franja «Sigue por aquí» (3 hilos con su porqué), campo para traer y cinco ejemplos verificados; articular con IA real en 7 casos (6 de prueba + cielo azul), 19 llamadas; Haiku por defecto; sw v56. Revisado por mí: gran salto; quedan rótulos de anillo lejos o pisando la franja, ideas sin rótulo, hilos que suponen el perfil, textos cortados. Lanzo críticas en paralelo.
+- 00:43 UTC · Críticas de la pasada 1 recibidas (creativo 2/7, diseño con medidas, estudiante simulada). Juntadas en docs/equipo/encargos/17-pasada2.md y repartidas: visor, app e hilos en paralelo; articular cuando acabe fuentes.
+- 01:15 UTC · App, pasada 2 terminada (sw v57): cada tema abre en su forma, ver crecer con halo «nuevo», traer sin muro, perfil a la vista que rehace hilos, móvil con cabecera plegable, «Te dejaste a medias». escenario16 y escenario17 (64) en verde; 4 llamadas reales (0,178 USD). Visto por mí: faltan rótulos de ejes en posturas, el aviso «+3» tapa el título, vacío bajo la línea del tiempo. Espero el visor v2.
+- 01:17 UTC · Despertador horario: visor v2 y fuentes trabajando; hilos reabierto para perfil vacío fuera de dominio (P6) y «por curiosidad» que se note.
+- 01:22 UTC · Fuentes terminado (16h-FUENTES.md): ninguna cifra sostenida solo por un blog sale «comprobada» (29 → 0); clases de fuente, la mejor manda, ideas débiles, Wikipedia directa sin coste (refuerzaFuentes). Blogs 67 % → 64 % con lo grabado; la palanca grande (búsqueda primero en fiables, P3) necesita medir con ~20 llamadas. Pendiente decidir.
+- 01:29 UTC · Visor v2 terminado (API v2 en 16g): abre en la forma del tema con transformación, pregunta como nodo y halo «nuevo» con la cámara en lo nuevo, constelación con ejes y polos, móvil como espina (661 px), ficha a pantalla completa, prueba con huecos a la vista, 0 sin rótulo y 0 «…». Siguiente: la app enchufa la API v2 y articular pide ejes y centro por tipo.
+- 01:31 UTC · Hilos, pasada 2b: con perfil vacío, 3 hilos del propio tema en los 18 casos grabados; «por curiosidad» sin examen y con asombro (cambian 2-3 de 3 en 13 de 18). 2141 pruebas. Flojos: «¿Qué pesa más: «A» o «B»?» suena a máquina con títulos largos, «¿Qué movía a X?» se repite, algunas preguntas largas.
+- 01:36 UTC · Articular: centro según el tipo garantizado en código (hecho con sello; posturas «discutido»; «lo que se sabe» sin sello), ejes de posturas pedidos y validados, prompt de 10 107 a 8 076 caracteres. 123 pruebas.
+- 01:40 UTC · App con visor v2 y centro.forma enchufados; escenario16 y escenario17 (64) en verde. Visto por mí: causa y efecto de Roma son columnas sin cadena, la línea del tiempo deja vacía la mitad inferior, en móvil los rótulos de ejes chocan con ideas y la cabecera sigue alta. Lanzo críticas de la pasada 2 y arreglos del visor en paralelo.
+- 01:45 UTC · Crítica creativo pasada 2: de 2/7 a 5/7 (fallan 4 «espectacular» y 7 «volver»). Lanzo pasada 3 de la app con sus cambios 1, 2, 4 y 5 y fallos de confianza.
+- 01:55 UTC · Crítica estudiante pasada 2 recibida. Pasada 3 repartida: app (volver, confianza, semilla con Wikipedia, perfil, selector de lugar, toque que abre otra idea), visor (tiempo con el alto, cadena causal, ejes en móvil, prueba sin pistas y con pregunta tipo PAU), hilos (anclas de lugar con contenido, fuera plantillas), contenido (desamortización, 98, Constitución de 1978).
+- 02:13 UTC · Visor, pasada 3: destruye limpio, línea del tiempo centrada con «sin fecha» al final, causa y efecto como cadena de 5 columnas, polos que no pisan, prueba sin pistas con recuento bien y pregunta abierta tipo PAU sin IA, clic fantasma del móvil arreglado (107 comprobaciones).
+- 02:18 UTC · Despertador horario: app (pasada 3) y verificador de anclas trabajando. Plan de publicación: cuando pase, copiar mesa/escenario a mesa/v2/ en una rama de publicación y PR a main (misma profundidad, rutas relativas intactas; docs/contenido también); la portada sigue en mesa/escenario/ hasta que el fundador decida. El worker solo empaqueta empezar/investigar/relacionar/componer: articular e hilos no le afectan.
+- 02:29 UTC · App, pasada 3 terminada (sw v58; escenario16 34 y escenario17 173 en verde). Visto por mí: «al volver» con repaso y siguiente hilo, semilla con Wikipedia. Pendientes al visor (pasada 4): prueba por ids, «Un tema», aviso que tapa hueco, «sin fecha» cortado, semilla estrecha en el móvil. Críticas de la pasada 3 lanzadas (creativo, diseño, estudiante).
+- 02:34 UTC · Anclas de lugar verificadas contra Wikipedia: 101 hechos, 71 correctos, 30 corregidos (cifras del exilio y del Winnipeg, sitios de Zaragoza, Calixto III, etc.), 0 quitados; fuentes en herramientas/hilos/anclas.md.
+- 02:37 UTC · Crítica creativo pasada 3: 7 de 7 («por primera vez lo enseñaría»), con pulidos: «Repásalas» intermitente, hilos de plantilla en ejemplos nuevos, semilla estrecha, rótulos cortados, comprobar con 2-3 llamadas reales.
+- 02:44 UTC · Visor, pasada 4: prueba por ids («Repásalas»), «Un tema», ningún cartel tapa huecos (y el banco ya no tapa la fila de mando), «sin fecha» siempre entera, centro a todo el ancho en el móvil; 114 comprobaciones. La semilla estrecha es de app.js (tarjetaCentro, #articula).
+- 02:56 UTC · Arreglado por mí: la clase «barra» del visor chocaba con .barra de andalso.css y dejaba el esquema vacío (renombrada a con-barra; esquema.js «Todo bien»). Críticas de la pasada 3: diseño (P4 aún no en los temas de temario de 21 ideas; posturas en la cabecera, causa cortada, olor a plantilla: órbitas, bocadillos mono, «Te falta…» repetido) y estudiante (la abriría mañana; fallos: comparar respuesta da por buena una falsa, traer uno nuevo borra el anterior, menú sin título, Valencia 1936 en 1978).
+- 03:18 UTC · Despertador horario: visor (pasada 5) y app (pulido) trabajando; hilos, contenido y anclas terminados. Siguiente: prueba con IA real (2-3 temas nuevos) con herramientas/bucle/escenario-real.js y última ronda corta de críticas antes de publicar en mesa/v2/.
+- 06-12-2026 03:45 UTC · IA real (Granada, Descartes, cielo): 6 llamadas, 0 errores, cada tema en su forma. Arreglado el aviso que tapaba el título. Pedido al visor: fechas repetidas y causa casi vacía. Siguiente: cierre del visor, críticas finales y publicar en mesa/v2/.
+- 06-12-2026 04:31 UTC · Pasada 5 del visor cerrada (esquema.js «Todo bien»; escenario16 «todo bien»; escenario17 257 ok). Críticas finales: creativo 7/7; Lucía aún no (traer sin cuenta vacío, causa con fechas al revés, hilo de Valencia a quien vive en Madrid, al volver se pierde lo suyo). Lanzada la pasada 6 (encargo 18) con visor, app e hilos; diseño pendiente.
+- 06-12-2026 05:17 UTC · Despertador. Pasada 6: hilos cerrado (4528/4528) y prueba de articular con grabaciones fijas (123/123). Visor y app siguen trabajando; diseño añadió 3 bloqueos al visor (centro a la vista en móvil, huecos indistinguibles, rótulos de orden).
+- 06-12-2026 06:07 UTC · Pasada 6 cerrada: visor «Todo bien», escenario16 «todo bien», escenario17 291 ok, hilos 4528/4528, articular 123 ok. Lanzada la ronda de críticas 5 (Lucía, diseño, creativo). Si pasa, publicar en mesa/v2/.
+- 06-12-2026 06:39 UTC · Críticas 5: Lucía «ya se puede enseñar» salvo hilos de plantilla (arreglado por el jefe); creativo 7/7 con ejemplos, pide hilos para temas desconocidos; diseño: B1-B3 resueltos, nuevos N1 (semilla tapada en móvil) y N2 (causa de 1978 como lista). Pasada 7 lanzada: hilos (respaldo personal para temas desconocidos), visor (N2, orden de columnas, cabeceras, huecos), app (N1, aviso en móvil).
+- 06-12-2026 07:31 UTC · Pasada 7 cerrada, todo en verde (visor 194, app 34+316, hilos 8186, articular). IA real tras la pasada 7: Descartes y cielo azul, 4 llamadas, 0 errores, fechas repetidas fuera y avisos sin tapar. Críticas 6 en marcha (Lucía, diseño, creativo).
+- 06-12-2026 07:45 UTC · Críticas 6: creativo 7/7 sin bloqueos; Lucía 7/7 «ya se puede enseñar». Retoques del jefe: «se parece» con palabra común (sin españa/siglo/historia), mayúscula tras «¿», «Bachillerato». Pedidos los dos últimos retoques (solape en Ponte a prueba de 1978, tarjeta entra plegada con «Se parece»). Después: mover a mesa/v2/ y publicar.
+- 06-12-2026 09:06 UTC · Críticas 6: creativo 7/7, Lucía 7/7, diseño sin bloqueos; retoques finales hechos. App nueva movida a mesa/v2/ (mesa/escenario y portada intactas). Pruebas en mesa/v2: visor 202, app 34+323, hilos y articular en verde. Siguiente: PR a main y comprobar andalso.news/mesa/v2/.

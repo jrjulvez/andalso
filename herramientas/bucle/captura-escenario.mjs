@@ -1,9 +1,9 @@
-// Abre en mesa/escenario/ los temas guardados por escenario.mjs y saca capturas (escritorio y móvil).
+// Abre en mesa/v2/ los temas guardados por escenario.mjs y saca capturas (escritorio y móvil).
 // Uso: node herramientas/bucle/captura-escenario.mjs cafe navidad lisboa   (servidor en PUERTO, 8767 por defecto)
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), dir = path.join(raiz, 'docs/bucle/escenarios');
-const url = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+const url = `http://localhost:${process.env.PUERTO || 8767}/mesa/v2/`;
 const b = await chromium.launch(); let errores = 0;
 for (const n of process.argv.slice(2)) {
   const t = JSON.parse(fs.readFileSync(path.join(dir, n + '.json'), 'utf8'));

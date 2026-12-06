@@ -1,0 +1,39 @@
+{
+  "id": "esq-taiwan", "titulo": "¿Por qué importa Taiwán?", "sub": "Quién está en juego, qué se juega cada uno y de dónde viene.",
+  "forma": "geopolitica", "visualizacion": "actores",
+  "centro": { "id": "q", "titulo": "¿Por qué importa Taiwán?", "texto": "Una isla de unos 23 millones de habitantes, con gobierno propio desde 1949, que Pekín considera parte de China. Se cruzan soberanía, seguridad y los chips de los que depende medio mundo." },
+  "ideas": [
+    { "id": "china", "papel": "actores", "titulo": "China", "sub": "República Popular", "texto": "Considera Taiwán parte de su territorio y su unificación, un objetivo nacional. Su Ley Antisecesión de 2005 no descarta medios no pacíficos.", "estado": "comprobado" },
+    { "id": "taiwan", "papel": "actores", "titulo": "Taiwán", "sub": "República de China", "texto": "Gobierno propio desde 1949 y una democracia con elecciones. Mantiene relaciones oficiales con pocos países, pero comercia con todo el mundo.", "estado": "comprobado" },
+    { "id": "eeuu", "papel": "actores", "titulo": "Estados Unidos", "texto": "Reconoce a Pekín desde 1979, pero la Ley de Relaciones con Taiwán de ese año le permite vender armas defensivas a la isla. No dice si la defendería: es la llamada ambigüedad estratégica.", "estado": "comprobado" },
+    { "id": "japon", "papel": "actores", "titulo": "Japón", "texto": "Sus islas más occidentales están a poco más de 100 kilómetros de Taiwán. Lo que pase en el estrecho le toca de cerca.", "estado": "comprobado" },
+    { "id": "chips", "papel": "intereses", "titulo": "Los chips más avanzados", "texto": "TSMC, una empresa taiwanesa, fabrica la mayor parte de los chips más avanzados del mundo, los de teléfonos, coches e inteligencia artificial.", "estado": "comprobado" },
+    { "id": "estrecho", "papel": "intereses", "titulo": "El estrecho, una ruta comercial", "texto": "Unos 130 kilómetros de mar separan la isla del continente en su punto más estrecho. Por ahí pasa una parte grande del comercio marítimo de Asia.", "estado": "comprobado" },
+    { "id": "soberania", "papel": "intereses", "titulo": "Soberanía", "texto": "Para Pekín es una cuestión de integridad territorial; para buena parte de los taiwaneses, de mantener su sistema político." },
+    { "id": "seguridad", "papel": "intereses", "titulo": "La seguridad del Pacífico", "texto": "La isla está en la primera cadena de islas frente a la costa china, clave para quién controla el mar." },
+    { "id": "h1949", "papel": "historia", "titulo": "1949: dos gobiernos", "fecha": 1949, "texto": "Al perder la guerra civil, el Gobierno de la República de China se retiró a Taiwán. En el continente se proclamó la República Popular.", "estado": "comprobado" },
+    { "id": "h1971", "papel": "historia", "titulo": "1971: el asiento en la ONU", "fecha": 1971, "texto": "La Resolución 2758 de la Asamblea General dio a la República Popular el asiento de China en la ONU.", "estado": "comprobado" },
+    { "id": "aliados", "papel": "sostienen", "titulo": "12 países la reconocen", "fecha": 2025, "texto": "En 2025, doce países mantenían relaciones diplomáticas oficiales con Taiwán, casi todos pequeños estados del Pacífico y del Caribe.", "fuente": { "n": "Atlantic Council", "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/maintaining-taiwans-international-space-to-enhance-deterrence-against-china/" }, "estado": "comprobado" },
+    { "id": "statuquo", "papel": "abierto", "titulo": "¿Qué quieren los taiwaneses?", "texto": "En las encuestas de la Universidad Nacional Chengchi, la mayoría prefiere mantener la situación actual de una forma u otra." },
+    { "id": "crisis", "papel": "abierto", "titulo": "¿Habrá una crisis en el estrecho?", "texto": "Nadie lo sabe. Depende de la política en Pekín, Taipéi y Washington, y de cuánto cueste a cada uno." }
+  ],
+  "relaciones": [
+    { "a": "china", "b": "taiwan", "tipo": "contradice", "porque": "dos visiones de la misma isla" },
+    { "a": "eeuu", "b": "taiwan", "tipo": "amplia", "porque": "armas defensivas desde 1979" },
+    { "a": "eeuu", "b": "china", "tipo": "contradice", "porque": "rivalidad en el Pacífico" },
+    { "a": "japon", "b": "eeuu", "tipo": "amplia", "porque": "aliados" },
+    { "a": "taiwan", "b": "chips", "tipo": "amplia", "porque": "su industria" },
+    { "a": "eeuu", "b": "chips", "tipo": "amplia", "porque": "dependen de ellos" },
+    { "a": "china", "b": "soberania", "tipo": "amplia", "porque": "integridad territorial" },
+    { "a": "taiwan", "b": "soberania", "tipo": "amplia", "porque": "su sistema político" },
+    { "a": "japon", "b": "estrecho", "tipo": "amplia", "porque": "su comercio pasa por ahí" },
+    { "a": "china", "b": "estrecho", "tipo": "amplia", "porque": "su costa" },
+    { "a": "eeuu", "b": "seguridad", "tipo": "amplia", "porque": "sus bases en Asia" },
+    { "a": "japon", "b": "seguridad", "tipo": "amplia", "porque": "sus islas del sur" },
+    { "a": "h1949", "b": "taiwan", "tipo": "explica", "porque": "de ahí viene el gobierno de la isla" },
+    { "a": "h1971", "b": "china", "tipo": "explica", "porque": "el reconocimiento internacional" },
+    { "a": "aliados", "b": "taiwan", "tipo": "amplia", "porque": "su espacio diplomático" },
+    { "a": "statuquo", "b": "taiwan", "tipo": "amplia", "porque": "lo que se vota" },
+    { "a": "crisis", "b": "estrecho", "tipo": "amplia", "porque": "donde se decidiría" }
+  ]
+}

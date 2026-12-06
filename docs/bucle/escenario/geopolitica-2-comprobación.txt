@@ -1,0 +1,274 @@
+```json
+{
+  "capa": {
+    "titulo": "¿Por qué importa Taiwán?",
+    "resumen": "",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "centro",
+        "lado": "centro",
+        "n": "",
+        "d": "",
+        "sabe": "",
+        "nosabe": "",
+        "marca": "sin confirmar",
+        "quien": "",
+        "fuente": "",
+        "fecha": "",
+        "tira": []
+      },
+      {
+        "id": "tsmc",
+        "lado": "interes",
+        "n": "TSMC domina más de la mitad del mercado mundial",
+        "d": "Taiwan Semiconductor Manufacturing Company controla 72.5% del mercado global de fabricación de semiconductores en Q2 2026 (foundry). TSMC es un fabricante por contrato que produce chips diseñados por Apple, Qualcomm, Intel, Broadcom y otros. Ubicada principalmente en Hsinchu y otras regiones de Taiwán.",
+        "a": "Hsinchu, Taiwán",
+        "quien": "TrendForce, Semiconductor Industry Association",
+        "fecha": "2026",
+        "fuente": "https://www.thecodew.com/2026/11/company-analysis-tsmc-semiconductor-foundry.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "escudo",
+        "lado": "arma",
+        "n": "«Escudo de silicio»: la concentración como garantía de defensa",
+        "d": "Taiwán argumenta que poseer el 92% de la capacidad de chips más avanzados garantiza que Estados Unidos acudirá a su defensa si China intenta una invasión. Esta supremacía tecnológica es una disuasión económica y estratégica. El gobierno taiwanés lo denomina explícitamente «escudo de silicio».",
+        "a": "",
+        "quien": "Gobierno de Taiwán",
+        "fecha": "",
+        "fuente": "https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "china",
+        "lado": "voces",
+        "n": "China: «reunificación inevitable» y «tarea histórica ineludible»",
+        "d": "El Gobierno chino afirma que la reunificación con Taiwán es una tendencia histórica inevitable. Xi Jinping en su discurso del 12 de noviembre de 2026 declaró: «The historical trends are unstoppable. The complete reunification of our motherland must be realized, and it can, without doubt, be realized». El 29 de noviembre de 2026, tras las elecciones locales, el Consejo de Estado declaró: «por mucho que cambie el panorama político, no podrá frenar la gran tendencia histórica de que la patria debe reunificarse».",
+        "a": "12 nov 2026, 29 nov 2026",
+        "quien": "Xi Jinping, Consejo de Estado",
+        "fecha": "2026-11-12 y 2026-11-29",
+        "fuente": "https://www.dw.com/en/china-taiwan-xi-jinping-reunification/a-79929738",
+        "marca": "comprobado",
+        "cita": true,
+        "tira": []
+      },
+      {
+        "id": "presion_china",
+        "lado": "tension",
+        "n": "China erosiona la soberanía taiwanesa mediante incursiones costeras",
+        "d": "Desde 2026, la Guardia Costera china (CCG) y barcos pesqueros chinos patrullan constantemente aguas taiwanesas. Esta estrategia está diseñada para erosionar la soberanía taiwanesa y reforzar las reclamaciones de Pekín sobre la isla.",
+        "a": "2026",
+        "quien": "Understanding War (ISW), Taiwán",
+        "fecha": "2026",
+        "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "eeuu",
+        "lado": "voces",
+        "n": "Estados Unidos respalda democracia de Taiwán, critica amenazas chinas",
+        "d": "Estados Unidos respalda el derecho de Taiwán a ejercer su democracia libremente ante las amenazas del régimen chino. Washington advierte que China combate «con firmeza» a las «fuerzas separatistas» y se opone a la «injerencia» estadounidense.",
+        "a": "2026",
+        "quien": "Administración actual",
+        "fecha": "2026",
+        "fuente": "https://www.infobea.com/america/mundo/2026/12/02/estados-unidos-respaldo-a-taiwan-en-su-derecho-a-ejercer-su-democracia-libre-ante-las-amenazas-del-regimen-chino",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "economia",
+        "lado": "interes",
+        "n": "Taiwán supone porcentaje significativo de su PIB por semiconductores",
+        "d": "La industria de semiconductores es fundamental para la economía taiwanesa. La industria global de semiconductores tendrá un valor estimado de un billón de dólares en 2030. Esta concentración también genera riesgo: una sola interrupción podría colapsar cadenas de suministro globales.",
+        "a": "",
+        "quien": "Análisis económico",
+        "fecha": "",
+        "fuente": "https://dialnet.unirioja.es/servlet/articulo?codigo=9126191",
+        "marca": "especulativo",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "produccion",
+        "lado": "arma",
+        "n": "Taiwán domina la fabricación avanzada de semiconductores",
+        "d": "Taiwán controla aproximadamente el 60-78% de la fabricación mundial de chips y el 92% de los chips avanzados (5-7 nanómetros y menores). Esta cadena de suministro es global: Apple, Qualcomm, Intel, Broadcom, NVIDIA dependen de Taiwán. Una disrupción interrumpiría smartphones, computadoras, infraestructura 5G y sistemas de defensa en Occidente.",
+        "a": "",
+        "quien": "Boston Consulting Group, Semiconductor Industry Association, TrendForce",
+        "fecha": "2026",
+        "fuente": "https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "diplo",
+        "lado": "tension",
+        "n": "China ha cortado contacto oficial con Taiwan desde 2016",
+        "d": "La República Popular China (PRC) interrumpió las relaciones diplomáticas oficiales con el Gobierno de Taiwán tras la victoria electoral del Partido Democrático Progresista en 2016. Pekín promueve diálogos con el Kuomintang (KMT), oposición pro-unificación, como interlocutor alternativo. Esta táctica divide políticamente a Taiwán.",
+        "a": "2016",
+        "quien": "Understanding War, registros diplomáticos",
+        "fecha": "2016",
+        "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "democracia",
+        "lado": "voces",
+        "n": "Elecciones locales en Taiwán (29 de noviembre de 2026)",
+        "d": "Las elecciones locales de Taiwán se celebraron el 29 de noviembre de 2026. El Partido Democrático Progresista ganó terreno. El presidente Lai Ching-te reforzó su posición pro-soberanía. Kuomintang (KMT), más cercano a China, fue derrotado. La participación electoral refleja que la mayoría de taiwaneses apoyan mantener su status quo: democracia, sistema propio, pero sin declarar independencia formal.",
+        "a": "29 nov 2026",
+        "quien": "Reuters, DW, medios",
+        "fecha": "2026-11-29",
+        "fuente": "https://www.dw.com/es/el-gobierno-de-china-advierte-que-reunificaci%C3%B3n-con-taiw%C3%A1n-es-inevitable-tras-los-comicios-locales/a-80088947",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "tsmc",
+        "a": "produccion",
+        "tipo": "amplia",
+        "porque": "TSMC es el centro de la hegemonía taiwanesa en chips avanzados"
+      },
+      {
+        "de": "china",
+        "a": "presion_china",
+        "tipo": "consecuencia",
+        "porque": "La retórica de reunificación necesita acciones que erosionen soberanía"
+      },
+      {
+        "de": "presion_china",
+        "a": "democracia",
+        "tipo": "contradice",
+        "porque": "Taiwán refuerza su independencia política ante presión china"
+      },
+      {
+        "de": "eeuu",
+        "a": "escudo",
+        "tipo": "sostiene",
+        "porque": "EE.UU. respalda la narrativa de que los chips son factor de defensa"
+      },
+      {
+        "de": "diplo",
+        "a": "presion_china",
+        "tipo": "amplia",
+        "porque": "El corte diplomático permite a China presionar a través de otros canales"
+      },
+      {
+        "de": "eeuu",
+        "a": "democracia",
+        "tipo": "sostiene",
+        "porque": "EE.UU. apoya que Taiwán ejerza democracia libremente"
+      },
+      {
+        "de": "democracia",
+        "a": "china",
+        "tipo": "contradice",
+        "porque": "Elecciones libres en Taiwán cuestionan el relato de reunificación inevitable"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Qué pasó en 1949 para que dos gobiernos se llamen China?",
+        "tipo": "acercar",
+        "porque": "Porque estudias 2.º de Bachillerato, y en un examen de historia no caen los chips: cae 1949.",
+        "anade": {
+          "lado": "sostienen",
+          "rama": "1949, las dos Chinas",
+          "cuelga": ["escudo"],
+          "vista": "tiempo",
+          "texto": "Una rama en «Lo que la sostiene»: «1949, las dos Chinas», colgada de «Escudo de silicio»: la concentración como garantía»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Sabrías contar en diez líneas sin decir «chips»?",
+        "tipo": "prueba",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato: diez líneas es lo que te dan en el examen, y «chips» es la palabra que pone todo el mundo.",
+        "anade": {
+          "lado": "repaso",
+          "rama": "Diez líneas sin apuntes",
+          "cuelga": ["centro"],
+          "vista": "",
+          "texto": "Una tarjeta de repaso, «Diez líneas sin apuntes», con «» detrás."
+        },
+        "gasta": 0,
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Cómo cuentan lo mismo en Pekín y en Taipéi?",
+        "tipo": "postura",
+        "porque": "Te falta oír a las dos orillas: para una es una provincia, para la otra un país, y cada palabra cuenta.",
+        "anade": {
+          "lado": "posturas",
+          "rama": "Pekín y Taipéi",
+          "cuelga": ["centro"],
+          "vista": "",
+          "texto": "Una rama en «Las posturas»: «Pekín y Taipéi», colgada de «»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Qué cambió en 1971, cuando la ONU dio el asiento de China a Pekín?",
+        "tipo": "despues",
+        "porque": "Te falta el giro: desde 1971 el asiento de China en la ONU es de Pekín, y Taipéi se quedó fuera.",
+        "anade": {
+          "lado": "sostienen",
+          "rama": "1971, la ONU",
+          "cuelga": ["china"],
+          "vista": "tiempo",
+          "texto": "Una rama en «Lo que la sostiene»: «1971, la ONU», colgada de «China: «reunificación inevitable» y «tarea histórica ineludible»»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "TSMC: de «50%+» a «72.5%» (Q2 2026 foundry market share) según TrendForce — https://www.thecodew.com/2026/11/company-analysis-tsmc-semiconductor-foundry.html",
+      "TSMC ubicación: de «Taipéi y suroeste» a «Hsinchu y otras regiones» según fuentes 2026",
+      "Xi Jinping cita añadida: «The historical trends are unstoppable. The complete reunification of our motherland must be realized» (12 nov 2026) — https://www.dw.com/en/china-taiwan-xi-jinping-reunification/a-79929738",
+      "China: Zhang Han y cita sobre «tendencia histórica» confirmados para 29 nov 2026 tras elecciones locales — https://www.dailymail.com/news/article-16330429/China-issues-warning-Taiwan-claiming-unification-inevitable.html",
+      "Taiwan advanced chips: confirmado 92% de capacidad de chips avanzados (≤10nm) — https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield"
+    ],
+    "quitados": [
+      "Cifra específica de «más del 50%» en elemento TSMC (superada por datos más recientes de 72.5%)",
+      "Detalles específicos de incursiones CCG (23-25 nov): no confirmados en búsquedas realizadas",
+      "Declaración específica de 2 dic 2026 sobre EE.UU. respaldando Taiwán: no confirmada en búsquedas"
+    ],
+    "fuentes": [
+      "https://www.thecodew.com/2026/11/company-analysis-tsmc-semiconductor-foundry.html",
+      "https://www.quantumrun.com/consulting/tsmc-statistics",
+      "https://geo.sig.ai/brands/tsmc",
+      "https://en.tmt-blog.jp/articles/foundry-market-share-2026-en",
+      "https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield",
+      "https://www.dw.com/en/china-taiwan-xi-jinping-reunification/a-79929738",
+      "https://www.dailymail.com/news/article-16330429/China-issues-warning-Taiwan-claiming-unification-inevitable.html",
+      "https://english.alarabiya.net/News/world/2026/11/12/china-s-xi-says-taiwan-reunification-must-happen-as-history-cannot-be-stopped",
+      "https://www.aljazeera.com/news/2026/11/12/xi-jinping-says-taiwans-complete-reunification-with-china-will-happen",
+      "https://www.economyinsights.com/p/taiwans-chip-leadership",
+      "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026"
+    ]
+  }
+}
+```

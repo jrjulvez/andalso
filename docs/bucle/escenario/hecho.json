@@ -1,0 +1,741 @@
+{
+ "id": "e6ry0cny",
+ "esc": 1,
+ "titulo": "Granada se rindió a los Reyes Católicos ",
+ "sub": "",
+ "escenario": "pregunta",
+ "capas": [
+  {
+   "id": "1k9r4f",
+   "q": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
+   "escenario": "pregunta",
+   "titulo": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
+   "resumen": "",
+   "tiempo": "ninguno",
+   "elementos": [
+    {
+     "id": "centro",
+     "lado": "centro",
+     "n": "",
+     "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "sabe": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "nosabe": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+     "marca": "",
+     "quien": "",
+     "fuente": "",
+     "fecha": "",
+     "tira": []
+    },
+    {
+     "id": "acuerdo_nov91",
+     "lado": "acuerdo",
+     "n": "Capitulaciones de Granada: negociación antes de la entrega",
+     "d": "El 25 de noviembre de 1491, Boabdil y los Reyes Católicos firmaron las Capitulaciones en Santa Fe tras cerco prolongado. Se garantizaba tolerancia religiosa, manutención de costumbres musulmanas y posibilidad de emigración.",
+     "a": "25 nov 1491",
+     "quien": "archivos de la Corona; Fernando del Pulgar; Andrés Bernáldez",
+     "fecha": "1491-11-25",
+     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "contexto_cerco",
+     "lado": "contexto",
+     "n": "Granada acorralada: estrategia de los Reyes Católicos",
+     "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "a": "",
+     "quien": "crónicas de Pulgar; análisis de historiadores modernos",
+     "fecha": "",
+     "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "ceremonia_2_enero",
+     "lado": "voces",
+     "n": "La mañana del 2 de enero: entrega de llaves en Comares",
+     "d": "En el Salón de Comares de la Alhambra, Boabdil entregó las llaves a Gutierre de Cárdenas. Fray Hernando de Talavera, confesor de Isabel, alzó la cruz en la torre de la Vela y se enarboló la bandera castellana. Boabdil descendió de la fortaleza y encontró a los Reyes en la vega.",
+     "a": "2 ene 1492",
+     "quien": "crónicas castellanas; Hernando de Talavera; Fernando del Pulgar",
+     "fecha": "1492-01-02",
+     "fuente": "https://es.wikipedia.org/wiki/Boabdil",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "cita_boabdil",
+     "lado": "voces",
+     "n": "Palabras de Boabdil al entregar: versiones dispares",
+     "d": "Las crónicas recogen que Boabdil dijo algo como «Dios os ama mucho; estas, Señor, son las llaves de este paraíso». Otras versiones del mismo instante difieren en detalles y en el tono, reflejando la escritura posterior de los vencedores.",
+     "a": "2 ene 1492",
+     "quien": "cronistas contemporáneos; compilaciones de al-Maqqari",
+     "fecha": "1492-01-02",
+     "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+     "marca": "discutido",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "talavera_politica",
+     "lado": "despues",
+     "n": "Fray Hernando de Talavera: evangelización progresiva",
+     "d": "El confesor de Isabel optó por conversión mediante persuasión. Su método de integración de mudéjares tuvo escaso éxito. Esta política contrasta con la posteriror ofensiva de Cisneros desde 1499.",
+     "a": "1492-1507",
+     "quien": "Fray Hernando de Talavera; cardenal Cisneros",
+     "fecha": "",
+     "fuente": "https://ninos.kiddle.co/Hernando_de_Talavera",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "cisneros_coercion",
+     "lado": "despues",
+     "n": "Cardenal Cisneros: conversión forzada (1499 en adelante)",
+     "d": "Desde 1499, Cisneros reemplazó a Talavera e impulsó bautizos masivos coercitivos y transformación de mezquitas en iglesias. Esto provocó sublevaciones de mudéjares entre 1500 y 1501.",
+     "a": "1499 en adelante",
+     "quien": "cardenal Francisco Jiménez de Cisneros",
+     "fecha": "",
+     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pragmatica_1502",
+     "lado": "despues",
+     "n": "Pragmática de expulsión: mudéjares o conversión (1502)",
+     "d": "El 14 de febrero de 1502, los Reyes Católicos decretaron la expulsión de mudéjares de Castilla o su conversión obligatoria al cristianismo. Tras la capitulación de 1491, que garantizaba tolerancia, la realidad fue otro abandono de promesas.",
+     "a": "14 feb 1502",
+     "quien": "Isabel I y Fernando II",
+     "fecha": "1502-02-14",
+     "fuente": "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "alpujarra_boabdil",
+     "lado": "despues",
+     "n": "Boabdil en las Alpujarras: títulos y retiro",
+     "d": "Tras la entrega, Boabdil conservó el Señorío de las Alpujarras y tierras en la región. Su madre Aixa le reprochó la rendición en la famosa escena del «Suspiro del Moro»: «No llores como mujer lo que no supiste defender como hombre». Boabdil emigró posteriormente al Magreb, muriendo ca. 1527-1533.",
+     "a": "1492 en adelante",
+     "quien": "Boabdil; madre de Boabdil (Aixa); crónicas cristianas",
+     "fecha": "",
+     "fuente": "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "pinturas_memoria",
+     "lado": "voces",
+     "n": "La rendición en la pintura: Pradilla (1882) y la imaginación",
+     "d": "Francisco Pradilla y Ortiz plasmó el 2 de enero de 1492 en un gran lienzo, hoy en el Senado. La obra recrea la escena de entrega sin ser testimonio ocular, reflejando cómo la posteridad fijó la imagen.",
+     "a": "1882",
+     "quien": "Francisco Pradilla y Ortiz",
+     "fecha": "1882",
+     "fuente": "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "781anos",
+     "lado": "contexto",
+     "n": "Dominio musulmán en Iberia: 781 años desde 711",
+     "d": "La presencia musulmana en la Península Ibérica se remontaba a la conquista de 711. La caída de Granada en 1492 cerraba la última capital emirada tras casi ocho siglos de territorios andalusíes.",
+     "a": "",
+     "quien": "historiadores medievales; fuentes árabes (al-Maqqari)",
+     "fecha": "",
+     "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+     "marca": "comprobado",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    },
+    {
+     "id": "reconquista_termino",
+     "lado": "despues",
+     "n": "«Reconquista» como término y narrativa: desde el siglo XII",
+     "d": "La historiografía posterior llamó «Reconquista» a la larga campaña cristiana desde el siglo XII. Este término, aplicado retrospectivamente a Granada en 1492, carga la lectura política de la época moderna. No todos los historiadores lo aceptan sin crítica.",
+     "a": "",
+     "quien": "historiadores modernos; cronistas de la época",
+     "fecha": "",
+     "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "marca": "discutido",
+     "cita": null,
+     "tira": [],
+     "y": null,
+     "paso": null,
+     "orden": null
+    }
+   ],
+   "rutas": [
+    {
+     "de": "contexto_cerco",
+     "a": "acuerdo_nov91",
+     "tipo": "explica",
+     "porque": "El cerco prolongado y el aislamiento forzaron la negociación"
+    },
+    {
+     "de": "acuerdo_nov91",
+     "a": "ceremonia_2_enero",
+     "tipo": "precede",
+     "porque": "Las capitulaciones del 25 de noviembre precedieron formalmente la entrega"
+    },
+    {
+     "de": "ceremonia_2_enero",
+     "a": "cita_boabdil",
+     "tipo": "amplia",
+     "porque": "La cita legendaria marca el instante ceremonial, aunque discrepan versiones"
+    },
+    {
+     "de": "acuerdo_nov91",
+     "a": "talavera_politica",
+     "tipo": "contradice",
+     "porque": "Las promesas de tolerancia religiosa chocaron con la evangelización de Talavera"
+    },
+    {
+     "de": "talavera_politica",
+     "a": "cisneros_coercion",
+     "tipo": "consecuencia",
+     "porque": "El método persuasivo fue reemplazado por conversión forzada desde 1499"
+    },
+    {
+     "de": "cisneros_coercion",
+     "a": "pragmatica_1502",
+     "tipo": "precede",
+     "porque": "Las revueltas de mudéjares 1500-1501 justificaron la expulsión de 1502"
+    },
+    {
+     "de": "ceremonia_2_enero",
+     "a": "alpujarra_boabdil",
+     "tipo": "consecuencia",
+     "porque": "La entrega llevó a Boabdil al exilio controlado de las Alpujarras"
+    },
+    {
+     "de": "ceremonia_2_enero",
+     "a": "pinturas_memoria",
+     "tipo": "amplia",
+     "porque": "La pintura tardía interpreta y fija la escena ceremonial para la posteridad"
+    },
+    {
+     "de": "acuerdo_nov91",
+     "a": "pragmatica_1502",
+     "tipo": "contradice",
+     "porque": "La garantía de tolerancia fue incumplida por expulsión obligatoria once años después"
+    },
+    {
+     "de": "contexto_cerco",
+     "a": "reconquista_termino",
+     "tipo": "amplia",
+     "porque": "La campaña de diez años cierra la narrativa de la «Reconquista» medieval"
+    }
+   ],
+   "puertas": [
+    {
+     "q": "¿Cambió la población de Granada tras 1492 o siguieron viviendo allí los mismos?",
+     "tipo": "acercar",
+     "porque": "Porque vives en España y la presencia morisca marcó la geografía del sur durante 110 años hasta la expulsión final de 1609.",
+     "anade": {
+      "lado": "después",
+      "rama": "mudéjares, migraciones, moriscos",
+      "cuelga": [
+       "pragmatica_1502",
+       "alpujarra_boabdil"
+      ],
+      "vista": "",
+      "texto": "Una rama en «después»: «mudéjares, migraciones, moriscos», colgada de «Pragmática de expulsión: mudéjares o conversión (1502)»."
+     },
+     "gasta": "hilo",
+     "hilo": true,
+     "de": "ia"
+    },
+    {
+     "q": "¿Qué pasó con las mezquitas, la Alhambra y los libros árabes tras la entrega?",
+     "tipo": "escapa",
+     "porque": "Te falta qué ocurrió con el patrimonio cultural musulmán una vez convertida Granada en territorio cristiano.",
+     "anade": {
+      "lado": "después",
+      "rama": "destrucción, transformación, reuso cristiano",
+      "cuelga": [
+       "ceremonia_2_enero",
+       "talavera_politica"
+      ],
+      "vista": "",
+      "texto": "Una rama en «después»: «destrucción, transformación, reuso cristiano», colgada de «La mañana del 2 de enero: entrega»."
+     },
+     "gasta": "hilo",
+     "hilo": true,
+     "de": "ia"
+    },
+    {
+     "q": "¿Qué dijeron los propios musulmanes granadinos sobre la rendición?",
+     "tipo": "escapa",
+     "porque": "Te falta lo que se escapa: las crónicas fueron escritas por vencedores cristianos.",
+     "anade": {
+      "lado": "sostienen",
+      "rama": "Qué dijeron los propios musulmanes",
+      "cuelga": [
+       "acuerdo_nov91"
+      ],
+      "vista": "",
+      "texto": "Una rama en «Lo que la sostiene»: «Qué dijeron los propios musulmanes», colgada de «Capitulaciones de Granada: negociación antes de la entrega»."
+     },
+     "gasta": "hilo",
+     "hilo": true,
+     "de": "reglas"
+    }
+   ],
+   "titulo_tema": "",
+   "subtitulo": "",
+   "verificacion": {
+    "corregidos": [
+     "Ceremonia_2_enero: Fray Hernando de Talavera alzó la cruz en la «torre de la Vela» (no en la Alcazaba como figura en algunas fuentes, aunque ambas se mencionan)",
+     "Alpujarra_Boabdil: añadida madre Aixa y cita del «Suspiro del Moro»; precisada fecha de muerte ca. 1527-1533 (fuentes dan rango)",
+     "Pragmatica_1502: confirmada fecha exacta 14 de febrero de 1502",
+     "Centro: añadida marca «comprobado» tras confirmación de década 1482-1491 y contexto de Boabdil contra su padre y tío"
+    ],
+    "quitados": [],
+    "fuentes": [
+     "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+     "https://es.wikipedia.org/wiki/Boabdil",
+     "https://hispaniahistorica.com/reyes-catolicos/conquista-de-granada",
+     "https://www.zendalibros.com/los-reyes-catolicos-y-boabdil-firman-las-capitulaciones-de-granada-25-de-noviembre-de-149",
+     "https://www.acami.es/efemerides/25-de-noviembre-de-1491boabdil-y-los-reyes-catolicos-firman-las-capitulaciones-de-granada",
+     "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+     "https://ninos.kiddle.co/Hernando_de_Talavera",
+     "https://www.adurcal.com/enlaces/mancomunidad/guia/lecrin/mondujar/historia/tumbas/boabdil.htm",
+     "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+     "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada"
+    ]
+   },
+   "esquema": {
+    "tipo": "otro",
+    "tipo_libre": "",
+    "titulo": "",
+    "subtitulo": "",
+    "centro": {
+     "n": "",
+     "sabe": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+     "nosabe": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+     "estado": "",
+     "quien": "",
+     "fuente": "",
+     "fecha": "",
+     "forma": "sabe"
+    },
+    "papeles": [
+     {
+      "id": "acuerdo",
+      "nombre": "Negociación y capitulación",
+      "que": ""
+     },
+     {
+      "id": "contexto",
+      "nombre": "Situación política del emirato",
+      "que": ""
+     },
+     {
+      "id": "voces",
+      "nombre": "Versiones y relatos de contemporáneos",
+      "que": ""
+     },
+     {
+      "id": "despues",
+      "nombre": "Transformación de Granada en territorio cristiano",
+      "que": ""
+     }
+    ],
+    "ideas": [
+     {
+      "id": "acuerdo_nov91",
+      "papel": "acuerdo",
+      "n": "Capitulaciones de Granada: negociación antes de la entrega",
+      "d": "El 25 de noviembre de 1491, Boabdil y los Reyes Católicos firmaron las Capitulaciones en Santa Fe tras cerco prolongado. Se garantizaba tolerancia religiosa, manutención de costumbres musulmanas y posibilidad de emigración.",
+      "quien": "archivos de la Corona; Fernando del Pulgar; Andrés Bernáldez",
+      "fecha": "1491-11-25",
+      "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+      "estado": "comprobado",
+      "clase_fuente": "enciclopedia"
+     },
+     {
+      "id": "contexto_cerco",
+      "papel": "contexto",
+      "n": "Granada acorralada: estrategia de los Reyes Católicos",
+      "d": "Durante la década 1482-1491, los Reyes aislaron el Reino granadino conquista a conquista, reduciendo posesiones, cortando abastecimiento y comunicaciones. Boabdil, enfrentado a su padre Abu-l-Hasan y su tío «El Zagal», negoció rendirse a cambio de tierras en las Alpujarras.",
+      "quien": "crónicas de Pulgar; análisis de J.A. González Alcantud",
+      "fecha": "",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "ceremonia_2_enero",
+      "papel": "voces",
+      "n": "La mañana del 2 de enero: entrega de llaves en Comares",
+      "d": "En el Salón de Comares de la Alhambra, Boabdil entregó las llaves a Gutierre de Cárdenas. Fray Hernando de Talavera, confesor de Isabel, alzó la cruz en la torre de la Vela y se enarboló la bandera castellana. Boabdil descendió de la fortaleza y encontró a los Reyes en la vega.",
+      "quien": "crónicas castellanas; Hernando de Talavera; Fernando del Pulgar",
+      "fecha": "1492-01-02",
+      "fuente": "https://historiaeweb.com/2022/01/02/toma-de-granada",
+      "estado": "opinión",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "cita_boabdil",
+      "papel": "voces",
+      "n": "Palabras de Boabdil al entregar: versiones dispares",
+      "d": "Las crónicas recogen que Boabdil dijo algo como «Dios os ama mucho; estas, Señor, son las llaves de este paraíso». Otras versiones del mismo instante difieren en detalles y en el tono, reflejando la escritura posterior de los vencedores.",
+      "quien": "cronistas contemporáneos; compilaciones de al-Maqqari",
+      "fecha": "1492-01-02",
+      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "estado": "discutido",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "talavera_politica",
+      "papel": "despues",
+      "n": "Fray Hernando de Talavera: evangelización progresiva",
+      "d": "El confesor de Isabel optó por conversión mediante persuasión. Su método de integración de mudéjares tuvo escaso éxito. Esta política contrasta con la posteriror ofensiva de Cisneros desde 1499.",
+      "quien": "Fray Hernando de Talavera; cardenal Cisneros",
+      "fecha": "",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "cisneros_coercion",
+      "papel": "despues",
+      "n": "Cardenal Cisneros: conversión forzada (1499 en adelante)",
+      "d": "Desde 1499, Cisneros reemplazó a Talavera e impulsó bautizos masivos coercitivos y transformación de mezquitas en iglesias. Esto provocó sublevaciones de mudéjares entre 1500 y 1501.",
+      "quien": "cardenal Francisco Jiménez de Cisneros",
+      "fecha": "",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "pragmatica_1502",
+      "papel": "despues",
+      "n": "Pragmática de expulsión: mudéjares o conversión (1502)",
+      "d": "El 14 de febrero de 1502, los Reyes Católicos decretaron la expulsión de mudéjares de Castilla o su conversión obligatoria al cristianismo. Tras la capitulación de 1491, que garantizaba tolerancia, la realidad fue otro abandono de promesas.",
+      "quien": "Isabel I y Fernando II",
+      "fecha": "1502-02-14",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/",
+      "estado": "comprobado",
+      "clase_fuente": "prensa"
+     },
+     {
+      "id": "alpujarra_boabdil",
+      "papel": "despues",
+      "n": "Boabdil en las Alpujarras: títulos y retiro",
+      "d": "Tras la entrega, Boabdil conservó el Señorío de las Alpujarras y tierras en Codba (hoy Fuente Victoria). Su madre le reprochó la rendición en la famosa escena del «Suspiro del Moro». Murió en el Magreb ca. 1533.",
+      "quien": "Boabdil; madre de Boabdil",
+      "fecha": "",
+      "fuente": "https://ninos.kiddle.co/Boabdil",
+      "estado": "comprobado",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "pinturas_memoria",
+      "papel": "voces",
+      "n": "La rendición en la pintura: Pradilla (1882) y la imaginación",
+      "d": "Francisco Pradilla y Ortiz plasmó el 2 de enero de 1492 en un gran lienzo (5,5 × 3,3 m), hoy en el Senado. La obra recrea la escena de entrega sin ser testimonio ocular, reflejando cómo la posteridad fijó la imagen.",
+      "quien": "Francisco Pradilla y Ortiz",
+      "fecha": "1882",
+      "fuente": "https://es.wikipedia.org/wiki/La_rendici%C3%B3n_de_Granada",
+      "estado": "comprobado",
+      "clase_fuente": "enciclopedia"
+     },
+     {
+      "id": "781anos",
+      "papel": "contexto",
+      "n": "Dominio musulmán en Iberia: 781 años desde 711",
+      "d": "La presencia musulmana en la Península Ibérica se remontaba a la conquista de 711. La caída de Granada en 1492 cerraba la última capital emirada tras casi ocho siglos de territorios andalusíes.",
+      "quien": "historiadores medievales; fuentes árabes (al-Maqqari)",
+      "fecha": "",
+      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "estado": "comprobado",
+      "clase_fuente": "otros",
+      "debil": true
+     },
+     {
+      "id": "reconquista_termino",
+      "papel": "despues",
+      "n": "«Reconquista» como término y narrativa: desde el siglo XII",
+      "d": "La historiografía posterior llamó «Reconquista» a la larga campaña cristiana desde el siglo XII. Este término, aplicado retrospectivamente a Granada en 1492, carga la lectura política de la época moderna. No todos los historiadores lo aceptan sin crítica.",
+      "quien": "historiadores modernos; cronistas de la época",
+      "fecha": "",
+      "fuente": "https://www.tudorsociety.com/2-january-1492-king-boabdil-surrenders-granada-to-ferdinand-and-isabella",
+      "estado": "discutido",
+      "clase_fuente": "otros",
+      "debil": true
+     }
+    ],
+    "relaciones": [
+     {
+      "de": "contexto_cerco",
+      "a": "acuerdo_nov91",
+      "tipo": "explica",
+      "porque": "El cerco prolongado y el aislamiento forzaron la negociación"
+     },
+     {
+      "de": "acuerdo_nov91",
+      "a": "ceremonia_2_enero",
+      "tipo": "precede",
+      "porque": "Las capitulaciones del 25 de noviembre precedieron formalmente la entrega"
+     },
+     {
+      "de": "ceremonia_2_enero",
+      "a": "cita_boabdil",
+      "tipo": "amplia",
+      "porque": "La cita legendaria marca el instante ceremonial, aunque discrepan versiones"
+     },
+     {
+      "de": "acuerdo_nov91",
+      "a": "talavera_politica",
+      "tipo": "contradice",
+      "porque": "Las promesas de tolerancia religiosa chocaron con la evangelización lenta de Talavera"
+     },
+     {
+      "de": "talavera_politica",
+      "a": "cisneros_coercion",
+      "tipo": "consecuencia",
+      "porque": "El fracaso persuasivo llevó a Cisneros a imponer conversión forzada"
+     },
+     {
+      "de": "cisneros_coercion",
+      "a": "pragmatica_1502",
+      "tipo": "precede",
+      "porque": "Las revueltas de mudéjares justificaron la expulsión de 1502"
+     },
+     {
+      "de": "ceremonia_2_enero",
+      "a": "alpujarra_boabdil",
+      "tipo": "consecuencia",
+      "porque": "La entrega llevó a Boabdil al exilio controlado de las Alpujarras"
+     },
+     {
+      "de": "ceremonia_2_enero",
+      "a": "pinturas_memoria",
+      "tipo": "amplia",
+      "porque": "La pintura tardía interpreta y fija la escena ceremonial para la posteridad"
+     },
+     {
+      "de": "acuerdo_nov91",
+      "a": "pragmatica_1502",
+      "tipo": "contradice",
+      "porque": "La garantía de tolerancia fue incumplida por expulsión obligatoria once años después"
+     },
+     {
+      "de": "contexto_cerco",
+      "a": "reconquista_termino",
+      "tipo": "amplia",
+      "porque": "La campaña de diez años cierra la narrativa de la «Reconquista» medieval"
+     }
+    ],
+    "reflexiona": {
+     "escapa": [
+      {
+       "q": "¿Qué dijeron los propios musulmanes granadinos sobre la rendición?",
+       "porque": "Las crónicas fueron escritas por vencedores cristianos; faltan voces nazaríes directas salvo fragmentos tardíos de al-Maqqari"
+      },
+      {
+       "q": "¿Cómo vivieron el 2 de enero los 50 000 o 60 000 habitantes de Granada?",
+       "porque": "La ceremonia de las llaves en Comares fue acto de élite; la experiencia cotidiana de mudéjares quedó fuera de los relatos oficiales"
+      },
+      {
+       "q": "¿Por qué se incumplieron las capitulaciones tan rápido (10 años)?",
+       "porque": "Las fuentes no exploran suficientemente los cambios en la política eclesiástica y la presión de Cisneros entre 1491 y 1502"
+      }
+     ],
+     "contradice": [
+      {
+       "entre": [
+        "acuerdo_nov91",
+        "pragmatica_1502"
+       ],
+       "porque": "Las garantías de tolerancia religiosa y manutención de costumbres fueron reemplazadas por expulsión coercitiva una década después"
+      },
+      {
+       "entre": [
+        "talavera_politica",
+        "cisneros_coercion"
+       ],
+       "porque": "Dos políticas opuestas se sucedieron: persuasión gradual vs. imposición masiva de conversión"
+      },
+      {
+       "entre": [
+        "ceremonia_2_enero",
+        "cita_boabdil"
+       ],
+       "porque": "El acto se recuerda con grandiosidad, pero las citas varían y la humillación posterior de Boabdil cuestiona cualquier «gloria» en el momento"
+      }
+     ],
+     "nosabe": [
+      {
+       "q": "¿Fue verdaderamente voluntaria la rendición de Boabdil o resultó de coerción política?",
+       "porque": "Los Reyes lo habían liberado de cautiverio a cambio de promesas; el grado de libertad real en la decisión es debatible"
+      },
+      {
+       "q": "¿Cuántos mudéjares abandonaron Granada en los primeros meses de 1492 en lugar de quedarse?",
+       "porque": "Las cifras de migración inmediata no aparecen en las fuentes consultadas; solo se conocen datos de expulsiones posteriores"
+      }
+     ]
+    },
+    "escenario": {
+     "principal": "tiempo",
+     "nombre": "Línea del tiempo",
+     "pinta": "tiempo",
+     "porque": "La rendición de Granada es un hito que sella una década de guerra y abre una transformación de diez años más: su sentido está en la secuencia, no en el lugar.",
+     "otras": [
+      "constelacion",
+      "actores",
+      "causa"
+     ],
+     "salas": [
+      {
+       "id": "guerra",
+       "n": "La campaña de diez años: 1482-1491",
+       "desde": "1482-12",
+       "hasta": "1491-11-25"
+      },
+      {
+       "id": "entrega",
+       "n": "El acto de rendición: 1491-1492",
+       "desde": "1491-11-25",
+       "hasta": "1492-01-02"
+      },
+      {
+       "id": "transformacion",
+       "n": "Mudéjares y conversiones: 1492-1502",
+       "desde": "1492-01-03",
+       "hasta": "1502-02-14"
+      },
+      {
+       "id": "exilio",
+       "n": "Boabdil y la memoria: 1492-1533",
+       "desde": "1492-01-02",
+       "hasta": "1533"
+      }
+     ],
+     "pedido": "tiempo",
+     "viable": {
+      "mapa": false,
+      "tiempo": true,
+      "museo": false,
+      "constelacion": true,
+      "campo": false,
+      "actores": true,
+      "causa": true,
+      "ideas": true
+     }
+    },
+    "sigue": [],
+    "verificacion": {
+     "descartadas": [],
+     "avisos": [
+      "relación 781anos→ceremonia_2_enero: tipo «contexto» desconocido"
+     ],
+     "neutralidad": {
+      "ok": true,
+      "avisos": []
+     },
+     "clases": {
+      "enciclopedia": 2,
+      "oficial": 0,
+      "prensa": 4,
+      "otros": 5,
+      "sin": 1,
+      "debiles": 5,
+      "piezas": 12
+     }
+    }
+   }
+  }
+ ],
+ "mios": [],
+ "off": {},
+ "pos": {},
+ "lazos": [],
+ "ajustes": {},
+ "creado": 1796528375728,
+ "mod": 1796528468742,
+ "ambiente": "galeria",
+ "forma": "historia",
+ "semilla": {
+  "texto": "Granada se rindió a los Reyes Católicos el 2 de enero de 1492",
+  "tipo": "tema"
+ },
+ "formaLibre": {
+  "nombre": "Un hecho histórico",
+  "esc": "pregunta",
+  "amb": "galeria",
+  "lados": [
+   [
+    "acuerdo",
+    "Negociación y capitulación",
+    "izq",
+    ""
+   ],
+   [
+    "contexto",
+    "Situación política del emirato",
+    "izq",
+    ""
+   ],
+   [
+    "voces",
+    "Versiones y relatos de contemporáneos",
+    "arr",
+    ""
+   ],
+   [
+    "despues",
+    "Transformación de Granada en territorio cristiano",
+    "aba",
+    ""
+   ]
+  ],
+  "ver": "tiempo",
+  "tipo": "otro",
+  "centro": "sabe"
+ },
+ "verComo": "tiempo"
+}

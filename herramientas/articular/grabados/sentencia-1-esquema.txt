@@ -1,0 +1,235 @@
+Busco información sobre la anulación del estado de alarma por el Constitucional en 2020.
+Busco más detalles sobre qué exactamente declaró inconstitucional el Tribunal Constitucional.
+<json>
+{
+  "tipo": "sentencia",
+  "titulo": "El Tribunal Constitucional anula el confinamiento de 2020",
+  "subtitulo": "La STC 148/2021 declara inconstitucionales partes del estado de alarma por considerar que fue una suspensión de derechos, no una limitación",
+  "centro": {
+    "n": "El TC anuló disposiciones del estado de alarma por infringir límites constitucionales",
+    "sabe": "El Tribunal Constitucional español, en sentencia 148/2021 del 14 de julio de 2021, declaró inconstitucionales los artículos 7, 9, 10 y 11 del Real Decreto 463/2020 que implantó el confinamiento domiciliario en marzo de 2020. La razón: consideró que esas restricciones constituían una 'suspensión' de la libertad de circulación (art. 19 CE), no una mera limitación, y solo la suspensión requiere estados de excepción o sitio, no de alarma.",
+    "nosabe": "Si la anulación tuvo efectos retroactivos en derechos ya vulnerados (como qué pasó con multas o antecedentes penales) y cómo aplicó esto la Administración después.",
+    "quien": "Tribunal Constitucional español, ponente magistrado Pedro José González-Trevijano Sánchez",
+    "fecha": "2021-07-14",
+    "fuente": "https://www.iberley.es/jurisprudencia/sentencia-constitucional-n-148-2021-tc-pleno-rec-inconstitucionalidad-2054-2020-14-07-2021-48366972",
+    "estado": "comprobado"
+  },
+  "papeles": {
+    "dice": "Qué declara exactamente",
+    "explica": "El argumento constitucional del Tribunal",
+    "impugna": "Quién lo cuestionó",
+    "consecuencia": "Qué cambia después",
+    "discute": "Las posturas en desacuerdo",
+    "nosabe": "Qué falta por resolver"
+  },
+  "ideas": [
+    {
+      "id": "sentencia",
+      "papel": "dice",
+      "n": "Artículos del RD 463/2020 declarados inconstitucionales",
+      "d": "La STC 148/2021 anuló los artículos 7 (confinamiento domiciliario general), 9, 10 y 11 del Real Decreto 463/2020 de 14 de marzo. También afectó a sucesivos decretos de prórroga y la Orden SND sobre ceremonias fúnebres.",
+      "quien": "Tribunal Constitucional",
+      "fecha": "2021-07-14",
+      "fuente": "https://www.iberley.es/jurisprudencia/sentencia-constitucional-n-148-2021-tc-pleno-rec-inconstitucionalidad-2054-2020-14-07-2021-48366972",
+      "estado": "comprobado"
+    },
+    {
+      "id": "razon",
+      "papel": "explica",
+      "n": "Por qué fue inconstitucional: suspensión vs. limitación",
+      "d": "El Tribunal consideró que el confinamiento estricto era tan intenso y general que constituía una 'suspensión' de la libertad de circulación (art. 19 CE), no una simple limitación. La Constitución permite suspender derechos solo en estados de excepción o sitio (art. 55 CE), no en alarma.",
+      "quien": "Tribunal Constitucional",
+      "fuente": "https://www.researchgate.net/publication/357244402_El_control_de_constitucionalidad_del_estado_de_alarma_Comentario_a_la_STC_1482021_de_14_de_julio",
+      "estado": "comprobado"
+    },
+    {
+      "id": "instrumentojuridico",
+      "papel": "explica",
+      "n": "El instrumento jurídico fue el erróneo",
+      "d": "El TC no cuestiona que hubiera crisis sanitaria ni que las restricciones fueran necesarias o proporcionales, sino solo que el Gobierno usó el instrumento equivocado: estado de alarma en lugar de excepción o sitio.",
+      "quien": "Tribunal Constitucional",
+      "fuente": "https://postc.umh.es/minipapers/juzgar-sin-mirar-las-consecuencias-a-proposito-de-la-sentencia-del-tribunal-constitucional-sobre-el-primer-estado-de-alarma-decretado-con-ocasion-de-la-covid-19",
+      "estado": "comprobado"
+    },
+    {
+      "id": "recurso",
+      "papel": "impugna",
+      "n": "Quién presentó el recurso",
+      "d": "Más de cincuenta diputados del Grupo Parlamentario Vox presentaron recurso de inconstitucionalidad el 28 de abril de 2020 contra las disposiciones del estado de alarma.",
+      "quien": "Grupo Parlamentario Vox",
+      "fecha": "2020-04-28",
+      "fuente": "https://www.iberley.es/jurisprudencia/sentencia-constitucional-n-148-2021-tc-pleno-rec-inconstitucionalidad-2054-2020-14-07-2021-48366972",
+      "estado": "comprobado"
+    },
+    {
+      "id": "analisis",
+      "papel": "discute",
+      "n": "La tesis gradualista del Tribunal",
+      "d": "El TC adoptó una interpretación 'gradualista': una restricción es suspensión cuando cumple dos características simultáneamente: ser general en destinatarios y de 'altísima intensidad' en contenido. El confinamiento reunía ambas.",
+      "quien": "Tribunal Constitucional",
+      "fuente": "https://postc.umh.es/minipapers/juzgar-sin-mirar-las-consecuencias-a-proposito-de-la-sentencia-del-tribunal-constitucional-sobre-el-primer-estado-de-alarma-decretado-con-ocasion-de-la-covid-19",
+      "estado": "comprobado"
+    },
+    {
+      "id": "critica",
+      "papel": "discute",
+      "n": "Críticas a la sentencia: cambio de doctrina",
+      "d": "Juristas critican que el TC prescindió de su propia doctrina sobre limitaciones legítimas de derechos fundamentales y cambió el criterio interpretativo del término 'suspensión' sin base legal clara en la LOEAES de 1981.",
+      "quien": "Académicos del derecho constitucional",
+      "fuente": "https://www.cepc.gob.es/sites/default/files/2022-10/a-1038-primeras-pp-actas-xxvii2022-2.pdf",
+      "estado": "opinión"
+    },
+    {
+      "id": "derogacion",
+      "papel": "dice",
+      "n": "Otra anulación posterior: STC 183/2021",
+      "d": "El Tribunal también declaró inconstitucional la prórroga de seis meses del segundo estado de alarma (STC 183/2021) y el nombramiento de autoridades delegadas en el Real Decreto 926/2020.",
+      "quien": "Tribunal Constitucional",
+      "fecha": "2021",
+      "fuente": "https://repositorio.comillas.edu/rest/bitstreams/484286/retrieve",
+      "estado": "comprobado"
+    },
+    {
+      "id": "consecuencias",
+      "papel": "consecuencia",
+      "n": "Anulación de condenas por desobediencia",
+      "d": "El Tribunal Supremo anuló posteriormente condenas por desobediencia grave impuestas a ciudadanos basándose en la STC 148/2021: si el confinamiento era inconstitucional, no podía haber delito por incumplirlo.",
+      "quien": "Tribunal Supremo español",
+      "fuente": "https://seguridadpublicasite.wordpress.com/2022/03/30/el-tribunal-supremo-anula-la-condena-por-desobediencia-grave-impuesta-a-un-ciudadano-con-base-en-la-stc-que-declaro-inconstitucional-el-estado-de-alarma",
+      "estado": "comprobado"
+    },
+    {
+      "id": "debate",
+      "papel": "nosabe",
+      "n": "El debate sigue abierto",
+      "d": "La sentencia no cierra el debate sobre si una crisis sanitaria requiere suspensión de derechos mediante un estado de excepción o si pueden limitarse sin suspender. Señala un vacío en el derecho de excepción español.",
+      "quien": "Académicos y juristas",
+      "estado": "discutido"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "centro",
+      "a": "razon",
+      "tipo": "explica",
+      "porque": "Por qué el TC decidió anular esos artículos"
+    },
+    {
+      "de": "razon",
+      "a": "instrumentojuridico",
+      "tipo": "amplia",
+      "porque": "Desarrolla el error en qué consistió"
+    },
+    {
+      "de": "centro",
+      "a": "recurso",
+      "tipo": "precede",
+      "porque": "El recurso de Vox dio lugar a esta sentencia"
+    },
+    {
+      "de": "razon",
+      "a": "analisis",
+      "tipo": "amplia",
+      "porque": "Explica la teoría del TC sobre restricción vs. suspensión"
+    },
+    {
+      "de": "analisis",
+      "a": "critica",
+      "tipo": "contradice",
+      "porque": "Juristas cuestionan esa teoría gradualista"
+    },
+    {
+      "de": "sentencia",
+      "a": "derogacion",
+      "tipo": "amplia",
+      "porque": "Una segunda sentencia del TC amplía la anulación"
+    },
+    {
+      "de": "centro",
+      "a": "consecuencias",
+      "tipo": "consecuencia",
+      "porque": "La anulación tuvo efecto en sentencias posteriores"
+    },
+    {
+      "de": "critica",
+      "a": "debate",
+      "tipo": "amplia",
+      "porque": "Las críticas muestran que el debate jurídico continúa"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "¿Qué pasó con las multas y antecedentes penales de quienes violaron el confinamiento antes de la sentencia?",
+        "porque": "La anulación fue en 2021, pero el confinamiento fue en 2020. No está claro si tuvo efecto retroactivo completo."
+      },
+      {
+        "q": "¿Por qué el Gobierno no usó desde el inicio un estado de excepción si podía?",
+        "porque": "El TC no explora las razones políticas o constitucionales para elegir alarma en lugar de excepción."
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["instrumentojuridico", "critica"],
+        "porque": "El TC dice que solo fue error de instrumento jurídico, pero los críticos sostienen que cambió la doctrina misma sobre qué es una restricción legítima."
+      },
+      {
+        "entre": ["razon", "debate"],
+        "porque": "El TC da por sentado que suspensión requiere excepción o sitio, pero la doctrina no cierra si una pandemia es verdaderamente de esa gravedad."
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "¿Cómo se aplicó la sentencia en municipios y comunidades autónomas que tuvieron responsabilidades en la ejecución?",
+        "porque": "El TC anuló disposiciones nacionales, pero la aplicación en territorios fue variada."
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "causa",
+    "porque": "Muestra la cadena: una decisión del Gobierno (declarar alarma) → unas restricciones → un recurso → una sentencia → consecuencias legales (anulación de condenas)."
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Cómo afectó esto a quién había sido condenado en España?",
+      "porque": "Porque vives en España y esto tocó directamente a ciudadanos españoles que fueron sancionados.",
+      "anade": {
+        "lado": "consecuencia",
+        "rama": "Aplicación real en España",
+        "cuelga": ["consecuencias"]
+      }
+    },
+    {
+      "tipo": "cruza",
+      "pregunta": "¿Qué debate constitucional abrió sobre cuándo se pueden suspender derechos?",
+      "porque": "Se cruza con tu estudio: esto toca directamente la separación entre limitación y suspensión en derecho constitucional.",
+      "anade": {
+        "lado": "discute",
+        "rama": "Teoría constitucional de los derechos",
+        "cuelga": ["razon", "analisis", "critica"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Por qué el Gobierno de 2020 eligió alarma y no excepción desde el inicio?",
+      "porque": "Te falta la decisión previa: por qué se tomó el camino que el TC luego anuló.",
+      "anade": {
+        "lado": "explica",
+        "rama": "Contexto de la decisión",
+        "cuelga": ["recurso", "instrumentojuridico"]
+      }
+    },
+    {
+      "tipo": "postura",
+      "pregunta": "¿Fue error técnico del Gobierno o cambio de doctrina del Tribunal?",
+      "porque": "Se cruza con tu formación: el TC dice que fue solo error de instrumento, pero los juristas ven un cambio de interpretación.",
+      "anade": {
+        "lado": "discute",
+        "rama": "Dos lecturas del problema",
+        "cuelga": ["instrumentojuridico", "critica"]
+      }
+    }
+  ]
+}
+</json>

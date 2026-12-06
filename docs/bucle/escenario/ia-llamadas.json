@@ -1,0 +1,28 @@
+{
+ "entrada": "¿Nos quitará el trabajo la inteligencia artificial?",
+ "segundos": 79,
+ "usd": 0.105,
+ "llamadas": [
+  {
+   "tipo": "esquema",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 33,
+   "entrada": 17694,
+   "salida": 4960,
+   "busquedas": 3,
+   "usd": 0.042
+  },
+  {
+   "tipo": "comprobación",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 42.7,
+   "entrada": 28951,
+   "salida": 6718,
+   "busquedas": 3,
+   "usd": 0.063
+  }
+ ],
+ "errores": []
+}

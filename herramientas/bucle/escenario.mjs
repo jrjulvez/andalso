@@ -1,4 +1,4 @@
-// Bucle de ESCENARIOS (docs/REPLANTEAMIENTO.md, fase 1): hace las mismas llamadas que mesa/escenario/
+// Bucle de ESCENARIOS (docs/REPLANTEAMIENTO.md, fase 1): hace las mismas llamadas que mesa/v2/
 // (capa + verificación) con la IA real y guarda el tema listo para abrirlo en la página.
 // Uso: BUCLE_CODIGO=… node herramientas/bucle/escenario.mjs --nombre navidad "pregunta 1" ["pregunta 2" …]
 // El código nunca se escribe en archivos ni en la salida.
@@ -8,7 +8,7 @@ import fs from 'fs';
 import path from 'path';
 const require = createRequire(import.meta.url);
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const M = require(path.join(raiz, 'mesa/escenario/motor.js'));
+const M = require(path.join(raiz, 'mesa/v2/motor.js'));
 const args = process.argv.slice(2), i = args.indexOf('--nombre'), nombre = i >= 0 ? args.splice(i, 2)[1] : 'tema';
 const dir = path.join(raiz, 'docs/bucle/escenarios'); fs.mkdirSync(dir, { recursive: true });
 function llama(cuerpo) {

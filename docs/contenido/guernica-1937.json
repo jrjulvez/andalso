@@ -1,0 +1,424 @@
+{
+  "id": "guernica-1937",
+  "tipo": "hecho",
+  "entrada": "El Guernica se expuso por primera vez en la Exposición Internacional de París de 1937",
+  "centro": {
+    "texto": "Es así: el Guernica se presentó al público en el pabellón de la República Española de la Exposición Internacional de París, que abrió el 12 de julio de 1937.",
+    "estado": "confirmado",
+    "nota": "La Exposición (oficialmente, de las Artes y las Técnicas en la Vida Moderna) duró del 25 de mayo al 25 de noviembre de 1937 (un pasaje de la misma fuente dice que se inauguró el 24); el pabellón español abrió casi dos meses tarde, el 12 de julio.",
+    "fuentes": [
+      { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Pavelló de la República CRAI Library", "url": "https://en.wikipedia.org/wiki/Pavell%C3%B3_de_la_Rep%C3%BAblica_CRAI_Library", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "bombardeo",
+      "papel": "explica",
+      "titulo": "Lo que pasó en Gernika",
+      "texto": "El 26 de abril de 1937 la Legión Cóndor alemana y la Aviación Legionaria italiana bombardearon Gernika a petición del bando sublevado, en la llamada Operación Rügen.",
+      "fecha": "26-04-1937",
+      "lugar": "Gernika (Bizkaia)",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Bombing of Guernica", "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Bombardeo de Guernica", "url": "https://es.wikipedia.org/wiki/Bombardeo_de_Guernica", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "encargo",
+      "papel": "explica",
+      "titulo": "Un encargo de la República",
+      "texto": "A principios de enero de 1937 visitó a Picasso en París una delegación de la República (el director general de Bellas Artes, Josep Renau, el arquitecto Luis Lacasa y los escritores Juan Larrea, Max Aub y José Bergamín), y el Gobierno republicano le encargó una gran obra para su pabellón de la Exposición. La Wikipedia en español atribuye el encargo a Max Aub y lo llama director general de Bellas Artes, aunque en otro pasaje da ese cargo a Renau.",
+      "fecha": "01-1937",
+      "lugar": "París",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "taller",
+      "papel": "explica",
+      "titulo": "Grands-Augustins, 7",
+      "texto": "Picasso hizo los primeros bocetos el 1 de mayo de 1937, empezó a pintar sobre el lienzo el 11 de mayo y dio el cuadro por terminado el 4 de junio. Lo pintó en el ático del número 7 de la rue des Grands-Augustins, en París, un taller que le encontró Dora Maar.",
+      "fecha": "01-05-1937",
+      "lugar": "París",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "maar",
+      "papel": "voces",
+      "titulo": "Dora Maar lo fotografía",
+      "texto": "La fotógrafa Dora Maar acompañó a Picasso en el taller durante los 36 días de trabajo. A petición del pintor hizo siete fotografías, cada una con el lienzo en un estado distinto; gracias a ellas los críticos distinguen seis fases en la obra.",
+      "fecha": "11-05-1937",
+      "lugar": "París",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Dora Maar", "url": "https://en.wikipedia.org/wiki/Dora_Maar", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "lienzo",
+      "papel": "explica",
+      "titulo": "Casi ocho metros en grises",
+      "texto": "El lienzo mide 349,3 por 776,6 centímetros, sin más tonos que blancos, negros y grises. Según el historiador del arte John Richardson, las fotos de Dora Maar ayudaron a Picasso a renunciar al color y a dar a la obra la inmediatez en blanco y negro de una fotografía.",
+      "fecha": "1937",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "pabellon",
+      "papel": "explica",
+      "titulo": "El pabellón de Sert y Lacasa",
+      "texto": "Los arquitectos Josep Lluís Sert y Luis Lacasa diseñaron el pabellón de la República: tres plantas y pocos materiales, muchos de ellos prefabricados. Pasada la entrada había un pórtico con la Fuente de Mercurio de Calder en el centro, y el Guernica en una pared lateral.",
+      "fecha": "12-07-1937",
+      "lugar": "París, avenida del Trocadero",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "victimas",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuántos murieron?",
+      "texto": "No hay recuento definitivo: las estimaciones van de 126 a unos 2.000 muertos, con 1.654 muertos y 889 heridos según el Gobierno vasco, 153 provisionales según la asociación Gernikazarra en mayo de 2012, unos 300 para Corum y Beevor, de 250 a 300 para Solé i Sabaté y Villarroya, quizá un millar para Hugh Thomas y unos 2.000 para Xabier Irujo (2017), que parte de los 1.654. Según la Wikipedia en inglés, los historiadores sitúan hoy la cifra entre 170 y 300.",
+      "fecha": "26-04-1937",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Bombardeo de Guernica", "url": "https://es.wikipedia.org/wiki/Bombardeo_de_Guernica", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Bombing of Guernica", "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "versiones",
+      "papel": "voces",
+      "titulo": "Dos relatos enfrentados",
+      "texto": "El periodista George Steer publicó el 28 de abril en The Times y The New York Times que había visto casquillos de bomba con el águila imperial alemana. El bando sublevado negó el bombardeo y culpó a los «rojos» de incendiar la villa.",
+      "fecha": "28-04-1937",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Bombing of Guernica", "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Bombardeo de Guernica", "url": "https://es.wikipedia.org/wiki/Bombardeo_de_Guernica", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "pago",
+      "papel": "no-se-sabe",
+      "titulo": "¿Lo cobró Picasso?",
+      "texto": "Picasso recibió de la República un primer pago de 50.000 francos y un segundo de 150.000 en concepto de gastos, y el recibo sirvió después para que el Estado reclamara la propiedad. Una nota de Max Aub del 28 de mayo de 1937 al embajador Luis Araquistáin lo presenta como un pago simbólico, porque el pintor no quería cobrar; Joaquín de la Puente discute que la suma fuera simbólica.",
+      "fecha": "1937",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "simbolos",
+      "papel": "no-se-sabe",
+      "titulo": "Picasso no lo explicó",
+      "texto": "Preguntado por las figuras, Picasso respondió, según la Wikipedia en inglés: «...this bull is a bull and this horse is a horse...». La Wikipedia en español recuerda que su interpretación es objeto de controversia.",
+      "estado": "matizado",
+      "nota": "La cita está literal en la Wikipedia en inglés; no se ha consultado la entrevista original.",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "gira",
+      "papel": "provoco",
+      "titulo": "El cuadro sale de viaje",
+      "texto": "De enero a abril de 1938 recorrió Oslo, Copenhague, Estocolmo y Gotemburgo; desde finales de septiembre se expuso en la Whitechapel de Londres, y en mayo de 1939 se mostró en Nueva York, en la Valentine Gallery.",
+      "fecha": "1938-1939",
+      "lugar": "Escandinavia, Reino Unido, Estados Unidos",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "condicion",
+      "papel": "despues",
+      "titulo": "Hasta que hubiera democracia",
+      "texto": "Con la dictadura de Franco, Picasso dejó el cuadro bajo custodia del Museo de Arte Moderno de Nueva York y quiso que volviera a España cuando se restaurara la república. Su abogado, Roland Dumas, lo puso por escrito el 14 de noviembre de 1970, con otra condición: el restablecimiento de las libertades públicas en España.",
+      "fecha": "14-11-1970",
+      "lugar": "Nueva York",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "anecdota",
+      "papel": "voces",
+      "titulo": "Leyenda: «No, ustedes»",
+      "leyenda": true,
+      "texto": "Se repite que un oficial alemán, ante una foto del cuadro, preguntó a Picasso si lo había hecho él y que este contestó que no, que habían sido ellos. La Wikipedia en inglés la da como una historia muy repetida, sin fuente original.",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "bombardeo", "a": "taller", "tipo": "consecuencia", "porque": "Picasso empezó los bocetos cinco días después del bombardeo." },
+    { "de": "encargo", "a": "pabellon", "tipo": "explica", "porque": "La obra se pidió precisamente para ese pabellón." },
+    { "de": "maar", "a": "taller", "tipo": "amplia", "porque": "Gracias a sus fotos sabemos cómo cambió el cuadro en el taller." },
+    { "de": "lienzo", "a": "simbolos", "tipo": "amplia", "porque": "La grisalla es parte de por qué se lee tan distinto: no hay color que guíe." },
+    { "de": "victimas", "a": "versiones", "tipo": "explica", "porque": "Las cifras empezaron a divergir desde el primer día, con relatos opuestos." },
+    { "de": "versiones", "a": "bombardeo", "tipo": "contradice", "porque": "El bando sublevado negó lo que la prensa extranjera contaba." },
+    { "de": "pago", "a": "encargo", "tipo": "amplia", "porque": "Cuánto cobró Picasso es parte de cómo se cerró el encargo." },
+    { "de": "pabellon", "a": "gira", "tipo": "consecuencia", "porque": "Tras París, el cuadro empezó a viajar por Europa y América." },
+    { "de": "gira", "a": "condicion", "tipo": "consecuencia", "porque": "El viaje acabó en Nueva York, donde se quedó décadas." },
+    { "de": "anecdota", "a": "simbolos", "tipo": "ejemplo", "porque": "Muestra cómo el cuadro se convirtió en símbolo, aunque la historia no esté probada." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Por qué está en Madrid y no en Gernika ni en Nueva York?",
+      "anade": [
+        {
+          "id": "monarquia",
+          "papel": "voces",
+          "titulo": "¿Monarquía o república?",
+          "texto": "Según la Wikipedia en inglés, el MoMA se resistía a devolverlo y argumentó que una monarquía no era la república que Picasso había puesto como condición.",
+          "fecha": "1978-1981",
+          "estado": "matizado",
+          "nota": "Viene de Wikipedia; no se ha visto el documento original del MoMA.",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "viaje-1981",
+          "papel": "despues",
+          "titulo": "Septiembre de 1981",
+          "texto": "Tras nuevas negociaciones, el cuadro llegó a Madrid el 10 de septiembre de 1981 en un vuelo de Iberia. Se expuso tras cristales a prueba de bombas y balas en el Casón del Buen Retiro, a tiempo para el centenario del nacimiento de Picasso, el 25 de octubre.",
+          "fecha": "10-09-1981",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "prado",
+          "papel": "no-se-sabe",
+          "titulo": "Del Prado, en el Casón",
+          "texto": "Se expuso primero en el Casón del Buen Retiro, que gestionaba el Museo del Prado: por eso unas fuentes dicen que fue al Prado y otras al Casón.",
+          "fecha": "1981",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "reina-sofia",
+          "papel": "despues",
+          "titulo": "Al Reina Sofía, en 1992",
+          "texto": "En 1992 el cuadro pasó al Museo Reina Sofía, donde está en exposición permanente.",
+          "fecha": "1992",
+          "lugar": "Madrid",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "condicion", "a": "monarquia", "tipo": "explica", "porque": "La condición de Picasso es lo que se discutía." },
+        { "de": "monarquia", "a": "viaje-1981", "tipo": "amplia", "porque": "La discusión terminó con el traslado de 1981." },
+        { "de": "viaje-1981", "a": "reina-sofia", "tipo": "consecuencia", "porque": "Del Casón pasó a su sede definitiva." }
+      ]
+    },
+    {
+      "texto": "¿Qué más se veía en el pabellón: Miró, Calder, González?",
+      "anade": [
+        {
+          "id": "calder",
+          "papel": "explica",
+          "titulo": "La fuente de mercurio",
+          "texto": "Alexander Calder hizo una Fuente de Mercurio con el mercurio de Almadén. Ocupaba el centro del pórtico de la entrada, el mismo espacio en cuya pared lateral colgaba el Guernica.",
+          "fecha": "1937",
+          "lugar": "París",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Mercury Fountain", "url": "https://en.wikipedia.org/wiki/Mercury_Fountain", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "miro",
+          "papel": "explica",
+          "titulo": "El segador de Miró",
+          "texto": "En la segunda planta estaba el gran mural de Joan Miró El campesino catalán en rebeldía, también llamado El segador, hoy desaparecido. La primera planta se dedicaba a la propaganda, con fotomontajes y documentos; la terminó una comisión de la que formaba parte Josep Renau.",
+          "fecha": "1937",
+          "lugar": "París",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "montserrat",
+          "papel": "explica",
+          "titulo": "La Montserrat de González",
+          "texto": "A la entrada estaban la gran escultura de doce metros de Alberto Sánchez, La Montserrat de Julio González y la Cabeza de mujer de Picasso, que puso otra escultura, la Dama oferente, en el jardín lateral.",
+          "fecha": "1937",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "enfrente",
+          "papel": "explica",
+          "titulo": "Alemania frente a la URSS",
+          "texto": "El día de la inauguración solo estaban terminados los pabellones alemán y soviético, colocados uno enfrente del otro; la Exposición se volvió una competencia entre dos rivales ideológicos. El español estaba en la avenida del Trocadero, cerca de ambos.",
+          "fecha": "25-05-1937",
+          "lugar": "París",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Exposition Internationale des Arts et Techniques dans la Vie Moderne (1937)", "url": "https://en.wikipedia.org/wiki/Exposition_Internationale_des_Arts_et_Techniques_dans_la_Vie_Moderne_(1937)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Pabellón de la República Española", "url": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_la_Rep%C3%BAblica_Espa%C3%B1ola", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "calder", "a": "pabellon", "tipo": "amplia", "porque": "La fuente y el cuadro compartían el pórtico de la entrada." },
+        { "de": "enfrente", "a": "pabellon", "tipo": "explica", "porque": "El pabellón de la República habló en medio de esa pugna." }
+      ]
+    },
+    {
+      "texto": "¿Qué significan el toro, el caballo y la bombilla?",
+      "anade": [
+        {
+          "id": "caballo",
+          "papel": "postura",
+          "titulo": "El caballo, la gente indefensa",
+          "texto": "El caballo agonizante ocupa con la mujer del quinqué el centro del cuadro. La Wikipedia en español lo lee como símbolo de las víctimas inocentes de la guerra.",
+          "estado": "matizado",
+          "nota": "Es una interpretación, no algo que dijera Picasso.",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "toro",
+          "papel": "postura",
+          "titulo": "El toro: varias lecturas",
+          "texto": "Preguntado por el toro, Picasso dijo que simbolizaba «brutalidad y oscuridad». Otros lo leen como un autorretrato, como en la Minotauromaquia de 1935; para José Arturo Visedo, en algunos bocetos está coronado de laureles, como un artista.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "bombilla",
+          "papel": "postura",
+          "titulo": "Bombilla, ojo o sol",
+          "texto": "Sobre el caballo brilla una bombilla con forma de ojo. Se ha leído como una bomba, como el ojo de la providencia o, según la historiadora Beverly Ray, como el sol.",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Guernica (Picasso)", "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "quinque",
+          "papel": "postura",
+          "titulo": "La mujer del quinqué",
+          "texto": "Una mujer se asoma con una lámpara encendida; se interpreta como una alegoría de la República. Abajo, la flor junto a la espada rota se ha leído como un rayo de esperanza.",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Guernica (cuadro)", "url": "https://es.wikipedia.org/wiki/Guernica_(cuadro)", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "simbolos", "a": "toro", "tipo": "explica", "porque": "Como Picasso no fijó significados, cada figura tiene varias lecturas." },
+        { "de": "bombilla", "a": "quinque", "tipo": "amplia", "porque": "Dos luces en el cuadro, y cada una con varias lecturas." },
+        { "de": "caballo", "a": "bombardeo", "tipo": "ejemplo", "porque": "La gente indefensa del cuadro es la de Gernika." }
+      ]
+    },
+    {
+      "texto": "¿Qué pasaba en la guerra mientras Picasso pintaba?",
+      "anade": [
+        {
+          "id": "durango",
+          "papel": "explica",
+          "titulo": "Antes, Durango",
+          "texto": "La ofensiva sobre Vizcaya empezó el 31 de marzo de 1937 y ese día la aviación italiana bombardeó Durango. Las víctimas civiles rondan las 250, con cifras que varían según el autor (248 según Thomas, 250 según Beevor, 258 según Preston).",
+          "fecha": "31-03-1937",
+          "lugar": "Durango (Bizkaia)",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Bombardeo de Durango", "url": "https://es.wikipedia.org/wiki/Bombardeo_de_Durango", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Bombing of Durango", "url": "https://en.wikipedia.org/wiki/Bombing_of_Durango", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "cinturon",
+          "papel": "explica",
+          "titulo": "El Cinturón de Hierro",
+          "texto": "Para defender Bilbao, el Gobierno vasco levantó el Cinturón de Hierro, una línea de fortines y reductos de cemento con puntos débiles. Un desertor, Alejandro Goicoechea, entregó sus planos a los sublevados, que llegaron a la línea el 11 de junio de 1937 y la asaltaron el 12.",
+          "fecha": "12-06-1937",
+          "lugar": "Bilbao",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Campaña de Vizcaya", "url": "https://es.wikipedia.org/wiki/Campa%C3%B1a_de_Vizcaya", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Biscay Campaign", "url": "https://en.wikipedia.org/wiki/Biscay_Campaign", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "bilbao",
+          "papel": "despues",
+          "titulo": "Cae Bilbao",
+          "texto": "Las tropas sublevadas ocuparon Bilbao el 19 de junio de 1937, y el 1 de julio toda Vizcaya estaba en sus manos. La pérdida dejó más expuestas Santander y Asturias.",
+          "fecha": "19-06-1937",
+          "lugar": "Bilbao",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Campaña de Vizcaya", "url": "https://es.wikipedia.org/wiki/Campa%C3%B1a_de_Vizcaya", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Battle of Bilbao", "url": "https://en.wikipedia.org/wiki/Battle_of_Bilbao", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "durango", "a": "bombardeo", "tipo": "amplia", "porque": "Gernika no fue el primer bombardeo de la campaña: un mes antes fue Durango." },
+        { "de": "bombardeo", "a": "bilbao", "tipo": "amplia", "porque": "Los dos forman parte de la misma ofensiva sobre Vizcaya." },
+        { "de": "bilbao", "a": "taller", "tipo": "amplia", "porque": "Mientras caía Bilbao, el cuadro ya estaba terminado en París." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-encargo", "idea": "La República encargó el cuadro para su pabellón en París: era arte y era propaganda en plena guerra.", "piezas": ["encargo", "pabellon", "enfrente"] },
+      { "id": "i-respuesta", "idea": "Picasso respondió a un bombardeo de civiles en cinco semanas, en grises y sin explicar sus símbolos.", "piezas": ["bombardeo", "taller", "maar", "lienzo", "simbolos"] },
+      { "id": "i-exilio", "idea": "El cuadro vivió su propio exilio: viajó, se quedó en Nueva York y volvió con la democracia.", "piezas": ["gira", "condicion", "viaje-1981", "reina-sofia"] },
+      { "id": "i-dudas", "idea": "Aún hoy se discute cuántos murieron en Gernika y qué significa cada figura.", "piezas": ["victimas", "versiones", "toro", "bombilla"] }
+    ],
+    "relaciones": [
+      { "de": "i-encargo", "a": "i-respuesta", "tipo": "explica", "porque": "Sin el encargo no habría habido cuadro; sin el bombardeo, no habría sido este." },
+      { "de": "i-respuesta", "a": "i-exilio", "tipo": "consecuencia", "porque": "La condición de Picasso ataba el regreso del cuadro a que hubiera libertad y democracia en España." },
+      { "de": "i-dudas", "a": "i-respuesta", "tipo": "amplia", "porque": "Las cifras y los símbolos abiertos son parte de por qué el cuadro sigue vivo." }
+    ]
+  },
+  "visualizacion": "Línea del tiempo con un mapa del viaje del cuadro (Gernika, París, Escandinavia, Londres, Nueva York, Madrid), porque la historia es un recorrido de 1937 a 1992."
+}

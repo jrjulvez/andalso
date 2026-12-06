@@ -1,0 +1,28 @@
+{
+ "entrada": "¿Por qué importa Taiwán?",
+ "segundos": 121,
+ "usd": 0.099,
+ "llamadas": [
+  {
+   "tipo": "esquema",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 61,
+   "entrada": 14955,
+   "salida": 5333,
+   "busquedas": 3,
+   "usd": 0.042
+  },
+  {
+   "tipo": "comprobación",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 56,
+   "entrada": 29671,
+   "salida": 5501,
+   "busquedas": 3,
+   "usd": 0.057
+  }
+ ],
+ "errores": []
+}

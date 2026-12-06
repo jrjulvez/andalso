@@ -1,0 +1,272 @@
+Voy a verificar esta capa elemento a elemento mediante búsqueda web.
+Basándome en la búsqueda web realizada, genero la verificación:
+
+<json>
+{
+  "capa": {
+    "titulo": "Por qué el cielo es azul",
+    "resumen": "La dispersión de la luz solar en la atmósfera explica un color que se ve desde cualquier ángulo y cambia con el tiempo del día.",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "centro",
+        "lado": "centro",
+        "n": "La dispersión selectiva de ondas cortas de luz en la atmósfera terrestre produce el color azul celeste",
+        "d": "La luz del sol entra en la atmósfera y choca con moléculas de nitrógeno y oxígeno. Las ondas azules, más cortas, se dispersan mucho más que las ondas largas (rojo). Por eso el azul se irradia en todas direcciones y vemos el cielo azul desde cualquier punto.",
+        "sabe": "La luz del sol entra en la atmósfera y choca con moléculas de nitrógeno y oxígeno. Las ondas azules, más cortas, se dispersan mucho más que las ondas largas (rojo). Por eso el azul se irradia en todas direcciones y vemos el cielo azul desde cualquier punto.",
+        "nosabe": "Por qué exactamente la percepción humana del azul predomina sobre el violeta, que se dispersa aún más.",
+        "marca": "comprobado",
+        "quien": "Lord Rayleigh, John Tyndall",
+        "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+        "fecha": "",
+        "tira": []
+      },
+      {
+        "id": "ondas",
+        "lado": "mecanismo",
+        "n": "Las ondas azul y violeta viajan más cortas que el rojo",
+        "d": "La luz es ondas que vibran con distintas frecuencias. El azul mide ≈450 nm y el rojo ≈650 nm. Las ondas cortas interactúan más con moléculas pequeñas de aire.",
+        "a": "",
+        "quien": "",
+        "fecha": "",
+        "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "rayleigh",
+        "lado": "mecanismo",
+        "n": "Dispersión de Rayleigh: luz desviada sin ser absorbida",
+        "d": "Cuando fotones chocan con moléculas mucho más pequeñas que su longitud de onda, se desvían en todas direcciones. Las ondas cortas (azul, violeta) se desvían más que las largas (rojo).",
+        "a": "1871",
+        "quien": "Lord Rayleigh",
+        "fecha": "1871",
+        "fuente": "https://es.wikipedia.org/wiki/Dispersión_de_Rayleigh",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "tyndall",
+        "lado": "descubrimiento",
+        "n": "Tyndall demostró con un tubo de vidrio y humo la dispersión",
+        "d": "En 1869, proyectó luz blanca a través de un tubo con partículas suspendidas. Vio azul desde un lado y rojo desde el otro. El experimento reveló que la dispersión produce colores distintos según el ángulo.",
+        "a": "1869",
+        "quien": "John Tyndall",
+        "fecha": "1869",
+        "fuente": "https://invdes.com.mx/ciencia-ms/john-tyndall-el-hombre-que-explico-por-que-el-cielo-es-de-color-azul",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "efecto_tyndall",
+        "lado": "descubrimiento",
+        "n": "El efecto Tyndall: nombre del fenómeno en la época",
+        "d": "El descubrimiento fue tan notable en su momento que la dispersión selectiva se llamó efecto Tyndall. Tyndall usó aparatos simples: tubos de vidrio, humo, leche, polvo.",
+        "a": "1869",
+        "quien": "John Tyndall",
+        "fecha": "1869",
+        "fuente": "https://invdes.com.mx/ciencia-ms/john-tyndall-el-hombre-que-explico-por-que-el-cielo-es-de-color-azul",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "sensibilidad_ojo",
+        "lado": "percepcion",
+        "n": "El ojo humano es más sensible al azul que al violeta",
+        "d": "Aunque la luz violeta se dispersa más que la azul, la combinación de la sensibilidad ocular, la absorción atmosférica del violeta y la distribución espectral del sol hace que veamos el cielo azul.",
+        "a": "",
+        "quien": "",
+        "fecha": "",
+        "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "amanecer_atardecer",
+        "lado": "variaciones",
+        "n": "Al amanecer y atardecer, luz atraviesa más atmósfera, se ve roja",
+        "d": "Cuando el sol está bajo, su luz recorre una capa mucho más gruesa de aire. Las ondas cortas (azul, verde) se dispersan antes de llegar al observador. Solo llegan las largas (rojo, naranja).",
+        "a": "",
+        "quien": "",
+        "fecha": "",
+        "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "altura",
+        "lado": "variaciones",
+        "n": "Desde más altura, el cielo se ve más oscuro y más azul",
+        "d": "En un avión, el aire es más limpio y hay menos moléculas. La dispersión es menor, así que menos luz se dispersa en todas direcciones, y el azul se ve más concentrado y profundo.",
+        "a": "",
+        "quien": "",
+        "fecha": "",
+        "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "contaminacion",
+        "lado": "variaciones",
+        "n": "Con polvo y contaminación, el cielo se ve blanco o gris",
+        "d": "Cuando hay demasiadas partículas grandes en el aire (polvo, gotas de agua, contaminación), la luz se dispersa en todas direcciones sin distinguir colores. El azul se diluye en un velo opaco.",
+        "a": "",
+        "quien": "",
+        "fecha": "",
+        "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "newton_young",
+        "lado": "descubrimiento",
+        "n": "Newton y Young sentaron bases teóricas antes de Tyndall",
+        "d": "Isaac Newton y Thomas Young trabajaron sobre la naturaleza de la luz. Tyndall construyó sobre sus teorías previas pero fue el primero en demostrar experimentalmente por qué el cielo es azul.",
+        "a": "",
+        "quien": "Isaac Newton, Thomas Young",
+        "fecha": "",
+        "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "ondas",
+        "a": "rayleigh",
+        "tipo": "explica",
+        "porque": "Las ondas cortas interactúan selectivamente"
+      },
+      {
+        "de": "tyndall",
+        "a": "rayleigh",
+        "tipo": "amplia",
+        "porque": "Demostró experimentalmente el mecanismo de Rayleigh"
+      },
+      {
+        "de": "efecto_tyndall",
+        "a": "tyndall",
+        "tipo": "consecuencia",
+        "porque": "Su experimento fue tan notable que el fenómeno llevó su nombre"
+      },
+      {
+        "de": "amanecer_atardecer",
+        "a": "rayleigh",
+        "tipo": "ejemplo",
+        "porque": "Muestra cómo cambia la dispersión según el camino de la luz"
+      },
+      {
+        "de": "altura",
+        "a": "rayleigh",
+        "tipo": "ejemplo",
+        "porque": "Menos moléculas = menos dispersión = azul más puro"
+      },
+      {
+        "de": "contaminacion",
+        "a": "rayleigh",
+        "tipo": "contradice",
+        "porque": "Las partículas grandes interfieren la dispersión selectiva"
+      },
+      {
+        "de": "newton_young",
+        "a": "tyndall",
+        "tipo": "precede",
+        "porque": "Sus teorías fueron la base para el experimento de Tyndall"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Por qué el cielo es azul y no violeta, si el violeta se dispersa más?",
+        "tipo": "acercar",
+        "porque": "Porque estudias Historia y Filosofía en 2.º de Bachillerato y, si das Física, esta es la pregunta que separa el siete del diez.",
+        "anade": {
+          "lado": "depende",
+          "rama": "Azul, no violeta",
+          "cuelga": ["sensibilidad_ojo"],
+          "vista": "",
+          "texto": "Una rama en «De qué depende»: «Azul, no violeta», colgada de «El ojo humano es más sensible al azul»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Cómo saben los científicos que las moléculas de aire son tan pequeñas si no se ven?",
+        "tipo": "escapa",
+        "porque": "Te falta cómo la física cuantifica lo invisible. Tyndall midió efectos, no vio las moléculas. Es el método inverso: del fenómeno visible a la causa microscópica.",
+        "anade": {
+          "lado": "descubrimiento",
+          "rama": "del observable a lo imposible de ver",
+          "cuelga": ["tyndall", "rayleigh"],
+          "vista": "",
+          "texto": "Una rama en «descubrimiento»: «del observable a lo imposible de ver», colgada de «Tyndall demostró con un tubo de vidrio»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Cómo lo resolvieron Tyndall y Rayleigh en el siglo XIX?",
+        "tipo": "despues",
+        "porque": "Te falta la historia: Tyndall lo vio en un tubo de cristal en 1869 y Rayleigh le puso fórmula en 1871.",
+        "anade": {
+          "lado": "sostienen",
+          "rama": "Tyndall y Rayleigh",
+          "cuelga": ["centro"],
+          "vista": "tiempo",
+          "texto": "Una rama en «Lo que la sostiene»: «Tyndall y Rayleigh», colgada de «La dispersión selectiva de ondas cortas de luz»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "reglas"
+      },
+      {
+        "q": "¿Por qué el cielo de España cambia de color según dónde estés, costa o interior?",
+        "tipo": "acercar",
+        "porque": "Porque vives en España. La contaminación marina (sal) y la continental (polvo) dispersan la luz de forma distinta, así que el azul varía entre la costa y el centro del país.",
+        "anade": {
+          "lado": "variaciones",
+          "rama": "geografía local del color",
+          "cuelga": ["contaminacion", "altura"],
+          "vista": "",
+          "texto": "Una rama en «variaciones»: «geografía local del color», colgada de «Con polvo y contaminación, el cielo se ve»."
+        },
+        "gasta": "hilo",
+        "hilo": true,
+        "de": "ia"
+      },
+      {
+        "q": "¿Por qué la luz violeta no domina el cielo si se dispersa aún más que la azul?",
+        "tipo": "escapa"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "elemento 'centro': marca cambió de vacío a 'comprobado'",
+      "elemento 'ondas': marca confirmada como 'comprobado' (longitudes de onda azul ≈450 nm y rojo ≈650 nm verificadas)",
+      "elemento 'sensibilidad_ojo': descripción ampliada para incluir 'distribución espectral del sol' y 'absorción atmosférica del violeta' (fuente hobbite.net)",
+      "elemento 'newton_young': marca cambiada de vacío a 'sin confirmar' (no se encontró confirmación específica de que Newton y Young sentaran bases directas para explicar el color azul del cielo)"
+    ],
+    "quitados": [],
+    "fuentes": [
+      "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html",
+      "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+      "https://es.wikipedia.org/wiki/Dispersión_de_Rayleigh",
+      "https://invdes.com.mx/ciencia-ms/john-tyndall-el-hombre-que-explico-por-que-el-cielo-es-de-color-azul",
+      "https://elrincondemaxwell.wordpress.com/2016/04/06/dispersion-de-rayleigh-por-que-el-cielo-es-azul",
+      "https://www.prored.es/la-dispersion-de-rayleigh",
+      "https://snowy.es/wikimeteo/dispersion-de-rayleigh"
+    ]
+  }
+}
+</json>

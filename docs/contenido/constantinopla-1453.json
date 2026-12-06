@@ -1,0 +1,399 @@
+{
+  "id": "constantinopla-1453",
+  "tipo": "hecho",
+  "entrada": "Constantinopla cayó el 29 de mayo de 1453",
+  "centro": {
+    "texto": "Es así: el ejército otomano de Mehmed II tomó Constantinopla el 29 de mayo de 1453 y con ella acabó el Imperio bizantino.",
+    "estado": "confirmado",
+    "nota": "La fecha de la caída coincide en todas las fuentes. Lo que varía es el inicio del asedio, entre el 2 y el 7 de abril según qué se cuente (el campamento, la llegada del sultán o el primer disparo), y por tanto su duración: 53 días en la mayoría de las fuentes, 57 en otra.",
+    "fuentes": [
+      { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (español): Caída de Constantinopla", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Mehmed II", "url": "https://en.wikipedia.org/wiki/Mehmed_II", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "sultan",
+      "papel": "explica",
+      "titulo": "Un sultán de 21 años",
+      "texto": "Mehmed II nació el 30 de marzo de 1432 en Edirne, entonces capital otomana, y tomó Constantinopla con unos 21 años. De esa victoria le viene el sobrenombre de Fatih, «el Conquistador».",
+      "fecha": "1453",
+      "lugar": "Edirne",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Mehmed II", "url": "https://en.wikipedia.org/wiki/Mehmed_II", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "murallas",
+      "papel": "explica",
+      "titulo": "Murallas de mil años",
+      "texto": "Las murallas de tierra se levantaron en el siglo V: su primera fase se terminó en 413 (una inscripción apunta a que se empezó hacia 404-405) y el muro exterior suele fecharse tras el terremoto de 447. Duraron más de mil años, y antes de 1453 la ciudad solo había caído una vez, en 1204, y por la muralla del Cuerno de Oro.",
+      "fecha": "413",
+      "lugar": "Constantinopla",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Walls of Constantinople", "url": "https://en.wikipedia.org/wiki/Walls_of_Constantinople", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "canones",
+      "papel": "explica",
+      "titulo": "Los cañones de Urbano",
+      "texto": "Urbano (Orbán), un fundidor húngaro, ofreció primero su cañón a Constantino XI, que no pudo pagarlo, y acabó trabajando para Mehmed; su pieza más famosa es el llamado Basílico. Las fuentes no dan la misma cuenta de la artillería: «unos 70» cañones en una, entre 12 y 62 (y 70 según archivos) en otra.",
+      "fecha": "1453",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Basilic (cannon)", "url": "https://en.wikipedia.org/wiki/Basilic_(cannon)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "barcos",
+      "papel": "explica",
+      "titulo": "Barcos por encima de Pera",
+      "texto": "Una gran cadena cerraba el Cuerno de Oro. Mehmed hizo arrastrar parte de su flota por tierra, sobre troncos engrasados a través de Gálata, al norte de Pera, y el 22 de abril ya tenía barcos dentro.",
+      "fecha": "22-04-1453",
+      "lugar": "Cuerno de Oro",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Mehmed II", "url": "https://en.wikipedia.org/wiki/Mehmed_II", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "cifras",
+      "papel": "no-se-sabe",
+      "titulo": "¿Cuántos eran?",
+      "texto": "Los testigos occidentales dieron cifras enormes para el ejército otomano, 160.000 (Barbaro), 200.000 (Sfrantzés y Tedaldi) y 300.000 (Isidoro de Kiev y Leonardo de Quíos), y estudios recientes y archivos otomanos lo dejan en 50.000-80.000. Los defensores no llegaban a 8.000: Sfrantzés contó 4.773 griegos y 200 extranjeros, a los que se sumaron unos 3.000 genoveses, venecianos y voluntarios de Gálata.",
+      "fecha": "1453",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "eclipse",
+      "papel": "voces",
+      "titulo": "La luna del 22 de mayo",
+      "texto": "El 22 de mayo de 1453 hubo un eclipse parcial de luna, y se leyó como el cumplimiento de una profecía sobre la caída de la ciudad.",
+      "fecha": "22-05-1453",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): May 1453 lunar eclipse", "url": "https://en.wikipedia.org/wiki/May_1453_lunar_eclipse", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "giustiniani",
+      "papel": "provoco",
+      "titulo": "Cae herido Giustiniani",
+      "texto": "El genovés Giovanni Giustiniani, uno de los jefes de la defensa, dejó su puesto en el asalto final y murió el 1 de junio. El veneciano Barbaro escribió que fingió la herida y huyó; Leonardo de Quíos, Ducas y Calcocondilas cuentan que estaba herido de verdad.",
+      "fecha": "29-05-1453",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Giovanni Giustiniani", "url": "https://en.wikipedia.org/wiki/Giovanni_Giustiniani", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Nicolò Barbaro", "url": "https://en.wikipedia.org/wiki/Nicol%C3%B2_Barbaro", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "kerkoporta",
+      "papel": "no-se-sabe",
+      "titulo": "¿Una puerta abierta?",
+      "texto": "Según Ducas, unos cincuenta otomanos entraron por la Kerkoporta, un portillo que alguien dejó abierto por descuido. Runciman lo aceptó, pero las excavaciones no han encontrado esa puerta en la muralla interior, y el relato puede ser invención o una leyenda más antigua.",
+      "fecha": "29-05-1453",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Walls of Constantinople", "url": "https://en.wikipedia.org/wiki/Walls_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "emperador",
+      "papel": "no-se-sabe",
+      "titulo": "Cómo murió Constantino XI",
+      "texto": "No se sabe: Barbaro escribió que nadie sabía si estaba vivo o muerto, y que unos decían haber visto su cuerpo entre los caídos y otros que se ahorcó. Las fuentes otomanas hablan de decapitación, tres relatos lo hacen escapar y la mayoría dice que cayó luchando.",
+      "fecha": "29-05-1453",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Constantine XI Palaiologos", "url": "https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "dormido",
+      "papel": "voces",
+      "titulo": "Leyenda: el emperador dormido",
+      "leyenda": true,
+      "texto": "Es una leyenda. A finales del siglo XV nació entre los griegos la creencia de que Constantino no había muerto, sino que dormía a la espera de una llamada del cielo; con ella se explicó después que la Puerta Dorada estuviera tapiada.",
+      "fecha": "siglo XV",
+      "estado": "confirmado",
+      "nota": "Lo confirmado es que la leyenda existió, no lo que cuenta.",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Constantine XI Palaiologos", "url": "https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "barbaro",
+      "papel": "voces",
+      "titulo": "Un diario, día a día",
+      "texto": "Nicolò Barbaro, veneciano embarcado en las galeras mercantes (él se presenta como su médico; estudios recientes dicen que era ballestero), escribió un diario del asedio día a día, con un sesgo claro contra los genoveses. El historiador Steven Runciman lo consideró la fuente occidental más útil.",
+      "fecha": "1453",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Nicolò Barbaro", "url": "https://en.wikipedia.org/wiki/Nicol%C3%B2_Barbaro", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "cronistas",
+      "papel": "voces",
+      "titulo": "Dos griegos, dos miradas",
+      "texto": "Sfrantzés estuvo dentro, fue esclavizado y rescatado, y era hombre de confianza de Constantino; Critóbulo, notable de Imbros que entregó las islas al sultán, sirvió después a Mehmed, le dedicó su Historia y lo admira. Con Ducas y Calcocondilas son los historiadores griegos de la caída.",
+      "fecha": "siglo XV",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): George Sphrantzes", "url": "https://en.wikipedia.org/wiki/George_Sphrantzes", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Michael Critobulus", "url": "https://en.wikipedia.org/wiki/Michael_Critobulus", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Constantine XI Palaiologos", "url": "https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "capital",
+      "papel": "provoco",
+      "titulo": "Saqueo, mezquita y capital",
+      "texto": "Mehmed había prometido a sus tropas tres días de saqueo; fuentes posteriores dicen que lo detuvo el primer día. Trasladó su capital de Edirne a la ciudad tomada, y Santa Sofía pasó a ser mezquita, con su primera oración del viernes el 1 de junio de 1453.",
+      "fecha": "01-06-1453",
+      "lugar": "Constantinopla",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Mehmed II", "url": "https://en.wikipedia.org/wiki/Mehmed_II", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Santa Sofía", "url": "https://es.wikipedia.org/wiki/Santa_Sof%C3%ADa", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "ultimos",
+      "papel": "despues",
+      "titulo": "Caen los últimos bizantinos",
+      "texto": "Mistrá, capital del despotado de Morea, se rindió a finales de mayo de 1460 (el 29, el 30 o el 31, según la fuente), y Trebisonda el 15 de agosto de 1461. Solo el principado de Teodoro, en Crimea, aguantó hasta 1475.",
+      "fecha": "1460-1461",
+      "lugar": "Morea y Trebisonda",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Despotate of the Morea", "url": "https://en.wikipedia.org/wiki/Despotate_of_the_Morea", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Mystras", "url": "https://en.wikipedia.org/wiki/Mystras", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Empire of Trebizond", "url": "https://en.wikipedia.org/wiki/Empire_of_Trebizond", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Principality of Theodoro", "url": "https://en.wikipedia.org/wiki/Principality_of_Theodoro", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "sultan", "a": "canones", "tipo": "explica", "porque": "Urbano ofreció primero su cañón al emperador, que no pudo pagarlo; Mehmed sí." },
+    { "de": "canones", "a": "murallas", "tipo": "contradice", "porque": "Unas murallas que en mil años solo habían cedido una vez, por el lado del mar, se enfrentaron a artillería pesada." },
+    { "de": "barcos", "a": "cifras", "tipo": "amplia", "porque": "Con la flota dentro del Cuerno de Oro, unos defensores ya muy inferiores en número tenían al enemigo también dentro del puerto." },
+    { "de": "giustiniani", "a": "kerkoporta", "tipo": "contradice", "porque": "Son dos maneras de contar cómo se rompió la defensa el último día." },
+    { "de": "barbaro", "a": "giustiniani", "tipo": "contradice", "porque": "Barbaro dice que Giustiniani fingió la herida y huyó; otros cronistas dicen que estaba herido." },
+    { "de": "barbaro", "a": "emperador", "tipo": "amplia", "porque": "Barbaro recoge que nadie sabía qué fue del emperador y que algunos decían que se ahorcó." },
+    { "de": "emperador", "a": "dormido", "tipo": "consecuencia", "porque": "Como no hubo testigos fiables de su muerte, la leyenda pudo decir que no había muerto." },
+    { "de": "eclipse", "a": "dormido", "tipo": "amplia", "porque": "Los dos son maneras de leer la caída como profecía." },
+    { "de": "cronistas", "a": "barbaro", "tipo": "amplia", "porque": "Cada cronista mira desde un lado: un veneciano, un griego leal al emperador y un griego al servicio del sultán." },
+    { "de": "sultan", "a": "capital", "tipo": "consecuencia", "porque": "El conquistador trasladó su capital de Edirne a la ciudad tomada." },
+    { "de": "capital", "a": "ultimos", "tipo": "consecuencia", "porque": "Con la capital en sus manos, en ocho años cayeron Morea y Trebisonda." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Quién defendía las murallas, si la ayuda de Europa no llegó?",
+      "anade": [
+        {
+          "id": "pere-julia",
+          "papel": "voces",
+          "titulo": "Los catalanes, los últimos",
+          "texto": "Tropas catalanas defendieron con las genovesas la zona del Gran Palacio, mantuvieron hasta el final el tramo de muralla que les asignó el emperador y fueron las últimas en caer. El sultán mandó decapitar a Pere Julià, a sus hijos y al cónsul Joan de la Via, entre otros.",
+          "fecha": "1453",
+          "lugar": "Constantinopla",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "galeras",
+          "papel": "explica",
+          "titulo": "Una ayuda que no llegó",
+          "texto": "Constantino XI pidió refuerzos a Alfonso V de Aragón y Nápoles y le prometió la isla de Lemnos si acudía. La ayuda práctica fue escasa.",
+          "fecha": "1452",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Constantine XI Palaiologos", "url": "https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "cruzada",
+          "papel": "despues",
+          "titulo": "La cruzada que no fue",
+          "texto": "La caída conmocionó a Europa y se habló de una cruzada para recuperar la ciudad, pero ninguna nación pudo ceder tropas. El papa Pío II volvió a pedirla en el concilio de Mantua, en 1459.",
+          "fecha": "1459",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Caída de Constantinopla", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "galeras", "a": "cifras", "tipo": "explica", "porque": "La ayuda prometida no llegó y la ciudad se defendió con unos pocos miles." },
+        { "de": "pere-julia", "a": "cifras", "tipo": "ejemplo", "porque": "Los catalanes eran parte de los pocos extranjeros que defendían la ciudad." }
+      ]
+    },
+    {
+      "texto": "¿Empujó la caída a buscar otro camino hacia Asia?",
+      "anade": [
+        {
+          "id": "rutas",
+          "papel": "despues",
+          "titulo": "Buscar otras rutas",
+          "texto": "Según la Wikipedia en español, tras la caída los reinos europeos buscaron rutas comerciales alternativas, lo que preparó la navegación portuguesa y castellana hacia Asia.",
+          "estado": "matizado",
+          "nota": "Es una interpretación clásica, no un hecho demostrado: Portugal ya navegaba hacia el sur antes de 1453 (ver la pieza siguiente).",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Caída de Constantinopla", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "antes",
+          "papel": "voces",
+          "titulo": "Portugal ya navegaba antes",
+          "texto": "Portugal tomó Ceuta en 1415 para controlar la navegación de la costa africana, y en 1434 Gil Eanes dobló el cabo Bojador. Las exploraciones portuguesas habían empezado antes de la caída de Constantinopla.",
+          "fecha": "1415-1434",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Age of Discovery", "url": "https://en.wikipedia.org/wiki/Age_of_Discovery", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "sefardies",
+          "papel": "despues",
+          "titulo": "Los sefardíes, a Estambul",
+          "texto": "Tras la expulsión de 1492, el sultán Bayezid II envió a Kemal Reis a rescatar a judíos sefardíes y les permitió asentarse en su imperio, en ciudades como Estambul, Salónica y Edirne.",
+          "fecha": "1492",
+          "lugar": "Estambul y Salónica",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Historia de los judíos en el Imperio otomano", "url": "https://es.wikipedia.org/wiki/Historia_de_los_jud%C3%ADos_en_el_Imperio_otomano", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): History of the Jews in the Ottoman Empire", "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_the_Ottoman_Empire", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "capital", "a": "rutas", "tipo": "consecuencia", "porque": "Con los Estrechos en manos otomanas, Europa buscó otros caminos hacia Asia (según la lectura clásica)." },
+        { "de": "antes", "a": "rutas", "tipo": "contradice", "porque": "Si la navegación portuguesa empezó antes de 1453, la caída no pudo ser su único origen." },
+        { "de": "capital", "a": "sefardies", "tipo": "amplia", "porque": "La ciudad conquistada en 1453 fue uno de los destinos de los expulsados de 1492." }
+      ]
+    },
+    {
+      "texto": "¿La Edad Media acaba en 1453 o en 1492?",
+      "anade": [
+        {
+          "id": "fin-1453",
+          "papel": "explica",
+          "titulo": "1453, la frontera clásica",
+          "texto": "Se suele situar el final de la Edad Media en la caída de Constantinopla en 1453, fecha cercana a la imprenta y al fin de la guerra de los Cien Años.",
+          "fecha": "1453",
+          "estado": "matizado",
+          "nota": "Es una convención, no un hecho: ninguna fecha es universal.",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Edad Media", "url": "https://es.wikipedia.org/wiki/Edad_Media", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "fin-1492",
+          "papel": "explica",
+          "titulo": "1492, la otra frontera",
+          "texto": "Otra fecha habitual para cerrar la Edad Media es 1492: el primer viaje de Colón y, ese mismo año, el decreto de la Alhambra que expulsó a los judíos.",
+          "fecha": "1492",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Edad Moderna", "url": "https://es.wikipedia.org/wiki/Edad_Moderna", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Edad Media", "url": "https://es.wikipedia.org/wiki/Edad_Media", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Historia de los judíos en el Imperio otomano", "url": "https://es.wikipedia.org/wiki/Historia_de_los_jud%C3%ADos_en_el_Imperio_otomano", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "sabios",
+          "papel": "despues",
+          "titulo": "Sabios griegos hacia Italia",
+          "texto": "Tras la caída, estudiosos griegos como Juan Argirópulo y Constantino Láscaris huyeron a Italia con sus textos, y eso se cuenta entre los impulsos del Renacimiento. Pero el intercambio venía de antes: en 1396 el canciller florentino Coluccio Salutati llevó a Manuel Crisoloras a enseñar en Florencia.",
+          "fecha": "después de 1453",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Caída de Constantinopla", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "fin-1492", "a": "fin-1453", "tipo": "contradice", "porque": "Dos convenciones para la misma frontera." },
+        { "de": "sabios", "a": "fin-1453", "tipo": "explica", "porque": "La salida de sabios hacia Italia es uno de los argumentos para cerrar la Edad Media en 1453." }
+      ]
+    },
+    {
+      "texto": "¿Qué fue de los vencedores cuando chocaron con la Liga Santa?",
+      "anade": [
+        {
+          "id": "lepanto",
+          "papel": "despues",
+          "titulo": "Lepanto, 7 de octubre de 1571",
+          "texto": "La Liga Santa, organizada por el papa Pío V con la Monarquía Hispánica, Venecia, los Estados Pontificios, Génova, Saboya y la Orden de Malta, derrotó a la armada otomana.",
+          "fecha": "07-10-1571",
+          "lugar": "Golfo de Lepanto",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Batalla de Lepanto", "url": "https://es.wikipedia.org/wiki/Batalla_de_Lepanto", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "cervantes",
+          "papel": "voces",
+          "titulo": "Cervantes, en la Marquesa",
+          "texto": "Miguel de Cervantes luchó en la galera Marquesa aunque estaba enfermo. Recibió tres heridas, dos en el pecho y una que le inutilizó la mano izquierda: de ahí lo de «manco de Lepanto».",
+          "fecha": "07-10-1571",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Miguel de Cervantes", "url": "https://es.wikipedia.org/wiki/Miguel_de_Cervantes", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Miguel de Cervantes", "url": "https://en.wikipedia.org/wiki/Miguel_de_Cervantes", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "messina",
+          "papel": "despues",
+          "titulo": "Seis meses en Mesina",
+          "texto": "Cervantes pasó seis meses en un hospital de Mesina y en 1572 volvió a la vida militar.",
+          "fecha": "1572",
+          "lugar": "Mesina",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Miguel de Cervantes", "url": "https://es.wikipedia.org/wiki/Miguel_de_Cervantes", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "capital", "a": "lepanto", "tipo": "consecuencia", "porque": "El imperio que se asentó en Constantinopla en 1453 es el que la Liga Santa combatió en el Mediterráneo un siglo después." },
+        { "de": "lepanto", "a": "cervantes", "tipo": "ejemplo", "porque": "La batalla vista desde un soldado al que hoy todos estudiamos." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-polvora", "idea": "La pólvora golpeó unas murallas que habían resistido mil años.", "piezas": ["murallas", "canones", "sultan"] },
+      { "id": "i-aislada", "idea": "La ciudad cayó sola: pocos defensores y una ayuda europea que no llegó.", "piezas": ["cifras", "barcos", "giustiniani", "galeras"] },
+      { "id": "i-frontera", "idea": "1453 y 1492 son las dos fronteras habituales entre la Edad Media y la Moderna; ninguna es universal.", "piezas": ["fin-1453", "fin-1492", "sabios"] },
+      { "id": "i-fuentes", "idea": "Lo que sabemos depende de quién lo contó: hay huecos que nadie puede cerrar.", "piezas": ["barbaro", "cronistas", "emperador", "kerkoporta"] }
+    ],
+    "relaciones": [
+      { "de": "i-polvora", "a": "i-aislada", "tipo": "amplia", "porque": "La artillería abrió la muralla; la falta de hombres impidió cerrarla." },
+      { "de": "i-aislada", "a": "i-frontera", "tipo": "consecuencia", "porque": "El fin del último imperio romano es lo que convierte 1453 en fecha frontera." },
+      { "de": "i-fuentes", "a": "i-aislada", "tipo": "explica", "porque": "Las cifras y el último día los conocemos por cronistas con su propio sesgo." }
+    ]
+  },
+  "visualizacion": "Mapa de la ciudad (murallas, Cuerno de Oro, el paso de los barcos por Pera) con la línea del tiempo del asedio debajo, porque casi todo lo que pasó tiene un sitio y un día."
+}

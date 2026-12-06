@@ -1,0 +1,280 @@
+Voy a buscar información sobre cómo cambió Granada tras 1492 en su estructura urbana y religiosa, para articular esto con lo que ya tienes.
+Perfecto. Tengo información suficiente. Voy a articular esto en un esquema que conecte la nueva información sobre estructura urbana y religiosa con lo que ya tienes.
+
+<json>
+{
+  "tipo": "hecho",
+  "titulo": "Granada: ciudad transformada tras 1492",
+  "subtitulo": "De capital nazarí a ciudad cristiana en dos décadas",
+  "centro": {
+    "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
+    "sabe": "La rendición marcó el inicio de transformaciones urbanas (edificios cristianos en la zona baja), religiosas (conversión forzada en 1502, 23 parroquias en 1501) y administrativas (nuevas autoridades). La población musulmana se concentró en el Albaicín, aunque incluso allí los Reyes Católicos ordenaron derribos y reformas.",
+    "nosabe": "Qué aspecto exacto tenía la Granada medieval previa y cuántos edificios se conservaron íntegros bajo la corona cristiana.",
+    "estado": "comprobado",
+    "quien": "Reyes Católicos; Cardenal Cisneros",
+    "fuente": "https://granadaporelmundo.com/reyes-catolicos-en-granada; https://www.academia.edu/39768422/Transformaciones_en_Granada_tras_su_conquista_por_los_Reyes_Cat%C3%B3licos",
+    "fecha": "1492-1502"
+  },
+  "papeles": {
+    "comprobacion": "Fechas y hechos verificados",
+    "contexto": "La Granada medieval y su orden",
+    "explica": "Por qué la estructura cambió",
+    "provoco": "Efectos en la población y la ciudad",
+    "voces": "Qué dijeron las autoridades",
+    "despues": "Lo que vino después: 1500-1704"
+  },
+  "ideas": [
+    {
+      "id": "urbana_baja",
+      "papel": "despues",
+      "n": "Nueva Granada cristiana en la zona baja",
+      "d": "Tras 1492 se construyeron edificios de poder cristiano: Capilla Real (panteón real, 1505), Catedral (ubicación definitiva 1502, terminada 1704), San Jerónimo (monasterio franciscano), Lonja de Mercaderes. La zona baja se reordenó con una nueva estructura vial.",
+      "quien": "Reyes Católicos",
+      "fecha": "1492-1704",
+      "fuente": "https://www.exploregranada.org/discover/granada-conquest-and-moriscos; https://es.wikipedia.org/wiki/Catedral_de_Granada",
+      "estado": "comprobado",
+      "lugar": {
+        "n": "Centro de Granada",
+        "lat": 37.1762,
+        "lon": -3.5979
+      }
+    },
+    {
+      "id": "alhambra_fortaleza",
+      "papel": "explica",
+      "n": "La Alhambra: de residencia nazarí a fortaleza cristiana",
+      "d": "Los Reyes Católicos conservaron y repararon los palacios nazaríes (Salones de Comares), pero adaptaron la Alhambra como residencia regia y fortaleza defensiva. Entre 1492-1495 se realizaron obras para que una población cristiana pudiera resistir asedio. Se construyeron más de 150 casas para repobladores cristianos dentro del recinto.",
+      "quien": "Reyes Católicos; Conde de Tendilla",
+      "fecha": "1492-1495",
+      "fuente": "http://legadonazari.blogspot.com/2037/05/la-alhambra-de-los-reyes-catolicos.html; https://granadaporelmundo.com/reyes-catolicos-en-granada",
+      "estado": "comprobado",
+      "lugar": {
+        "n": "La Alhambra",
+        "lat": 37.1759,
+        "lon": -3.5884
+      }
+    },
+    {
+      "id": "segregacion_albaicin",
+      "papel": "provoco",
+      "n": "Segregación espacial: moriscos en el Albaicín",
+      "d": "La población musulmana restante se concentró en el barrio del Albaicín, que conservaba la estructura islámica medieval. Pese a esto, los Reyes Católicos ordenaron derribos y reformas urbanísticas para modificar su aspecto. El Albaicín se convirtió en barrio morisco separado de la Granada cristiana.",
+      "quien": "Reyes Católicos",
+      "fecha": "1492-1500s",
+      "fuente": "http://legadonazari.blogspot.com/2026/06/granada-nazari-despues-de-1492-cuando.html",
+      "estado": "comprobado",
+      "lugar": {
+        "n": "Albaicín, Granada",
+        "lat": 37.1844,
+        "lon": -3.5868
+      }
+    },
+    {
+      "id": "conversion_1502",
+      "papel": "despues",
+      "n": "Pragmática de 1502: conversión forzada",
+      "d": "El 12 de febrero de 1502 los Reyes Católicos decretaron que todo musulmán del reino debía convertirse al cristianismo o abandonar el país. Muchos mudéjares pasaron así a ser moriscos legalmente, aunque continuaron practicando su fe en privado. Las autoridades intentaron imponer normas nuevas en 1511-1512 sin éxito.",
+      "quien": "Reyes Católicos",
+      "fecha": "1502-02-12",
+      "fuente": "http://legadonazari.blogspot.com/2026/06/granada-nazari-despues-de-1492-cuando.html; https://dehesa.unex.es/bitstreams/17d09461-6849-4ac5-83be-07f666b745f5/download",
+      "estado": "comprobado"
+    },
+    {
+      "id": "sublevacion_1499",
+      "papel": "explica",
+      "n": "Sublevación mudéjar de 1499: precipitante",
+      "d": "El 18 de diciembre de 1499 estallóen el Albaicín una rebelión mudéjar contra las políticas coercitivas del Cardenal Cisneros. Esta sublevación aceleró la transformación religiosa de la ciudad: entre el 5 y 16 de enero de 1500, todas las mezquitas se convirtieron en iglesias cristianas.",
+      "quien": "Cardenal Cisneros",
+      "fecha": "1499-12-18",
+      "fuente": "https://www.historicalsoundscapes.com/evento/758/granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "23_parroquias",
+      "papel": "despues",
+      "n": "División administrativa: 23 parroquias en 1501",
+      "d": "Tras sofocar la rebelión, en 1501 Granada se dividió en 23 parroquias eclesiásticas más 9 iglesias anejas. Esta organización territorial sacralizada transformó el paisaje urbano y sonoro de la ciudad. Cada parroquia recibió sus ministros de culto correspondientes.",
+      "quien": "Cardenal Cisneros; autoridades eclesiásticas",
+      "fecha": "1501",
+      "fuente": "https://www.historicalsoundscapes.com/evento/758/granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "reutilizacion_edificios",
+      "papel": "explica",
+      "n": "Reconversión de edificios islámicos",
+      "d": "La antigua Madraza (universidad musulmana) se convirtió en Cabildo eclesiástico; las mezquitas en iglesias; la Alcaicería siguió siendo mercado pero bajo control cristiano; la Plaza de Bib-Rambla pasó de mercado islámico a centro de ferias, corridas de toros y autos de fe.",
+      "quien": "Reyes Católicos",
+      "fecha": "1492-1500",
+      "fuente": "https://www.lugaresquevisitar.es/un-paseo-historico-por-la-granada-de-los-reyes-catolicos; https://granadaporelmundo.com/reyes-catolicos-en-granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "capilla_real",
+      "papel": "despues",
+      "n": "Capilla Real: panteón dinástico de 1505",
+      "d": "En 1505 comenzó la construcción de la Capilla Real como iglesia funeraria y de culto, diseñada por Enrique Egas en estilo gótico. Fue el proyecto arquitectónico más ambicioso para representar el poder de los Reyes Católicos en Granada. Simbolizaba la permanencia de la dinastía en la ciudad conquistada.",
+      "quien": "Reyes Católicos; Enrique Egas",
+      "fecha": "1505",
+      "fuente": "https://es.wikipedia.org/wiki/Catedral_de_Granada; https://www.exploregranada.org/discover/granada-conquest-and-moriscos",
+      "estado": "comprobado",
+      "lugar": {
+        "n": "Centro de Granada",
+        "lat": 37.1762,
+        "lon": -3.5979
+      }
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "centro",
+      "a": "urbana_baja",
+      "tipo": "consecuencia",
+      "porque": "La conquista hizo necesaria la construcción cristiana"
+    },
+    {
+      "de": "centro",
+      "a": "alhambra_fortaleza",
+      "tipo": "consecuencia",
+      "porque": "Los Reyes adaptaron el poder islámico para su defensa"
+    },
+    {
+      "de": "bandos",
+      "a": "segregacion_albaicin",
+      "tipo": "amplia",
+      "porque": "La debilidad nazarí facilitó la segregación posterior de moriscos"
+    },
+    {
+      "de": "talavera_cisneros",
+      "a": "sublevacion_1499",
+      "tipo": "explica",
+      "porque": "Cisneros aplicó políticas que provocaron resistencia mudéjar"
+    },
+    {
+      "de": "sublevacion_1499",
+      "a": "23_parroquias",
+      "tipo": "consecuencia",
+      "porque": "La rebelión aceleró la territorialización religiosa de la ciudad"
+    },
+    {
+      "de": "conversion_1502",
+      "a": "despues_conversiones",
+      "tipo": "amplia",
+      "porque": "La pragmática de 1502 ejecutó el plan violado en 1499"
+    },
+    {
+      "de": "segregacion_albaicin",
+      "a": "conversion_1502",
+      "tipo": "precede",
+      "porque": "La segregación espacial facilitó la conversión ordenada"
+    },
+    {
+      "de": "reutilizacion_edificios",
+      "a": "urbana_baja",
+      "tipo": "amplia",
+      "porque": "La conversión de edificios fue parte del reorden urbano"
+    },
+    {
+      "de": "23_parroquias",
+      "a": "reutilizacion_edificios",
+      "tipo": "consecuencia",
+      "porque": "Cada parroquia ocupó una iglesia anterior o nueva"
+    },
+    {
+      "de": "alhambra_fortaleza",
+      "a": "capilla_real",
+      "tipo": "amplia",
+      "porque": "Ambas representaban la permanencia y poder reales"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "¿Cuántos edificios islámicos se conservan hoy bajo transformación cristiana?",
+        "porque": "La búsqueda no devuelve un inventario de lo que fue demolido versus adaptado"
+      },
+      {
+        "q": "¿Qué pasó con la población judía de Granada tras 1492?",
+        "porque": "Las fuentes hablan de mudéjares y moriscos pero omiten el drama de los judíos expulsados ese mismo año"
+      },
+      {
+        "q": "¿Cómo vivían realmente los moriscos en el Albaicín si continuaban practicando su fe?",
+        "porque": "Las fuentes históricas registran normas oficiales, no la vida cotidiana clandestina"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["capitulaciones", "conversion_1502"],
+        "porque": "Las Capitulaciones prometían tolerancia pero la pragmática de 1502 las anuló completamente"
+      },
+      {
+        "entre": ["urbana_baja", "segregacion_albaicin"],
+        "porque": "Mientras crecía la Granada cristiana de clase alta, el Albaicín quedaba confinado y reformado contra su voluntad"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "¿Cuándo exactamente se remataron las obras en la Catedral?",
+        "porque": "Las fuentes dan 1704 pero la construcción fue muy larga y hubo interrupciones (muerte de Alonso Cano, 1667)"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "tiempo",
+    "porque": "Las transformaciones urbanas y religiosas ocurren en fases sucesivas que marcan la desaparición de la Granada islámica",
+    "otras": ["mapa"]
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Qué edificios islámicos de Granada sobreviven bajo su actual estructura cristiana?",
+      "porque": "Porque vives en España y puedes visitar Granada para ver cómo la conquista arquitectónica se sigue viendo hoy",
+      "anade": {
+        "lado": "nosabe",
+        "rama": "Lo que quedó del Medievo islámico",
+        "cuelga": ["reutilizacion_edificios", "segregacion_albaicin"]
+      }
+    },
+    {
+      "tipo": "cruza",
+      "pregunta": "¿Cómo se parece la segregación del Albaicín en 1492 a otros momentos de segregación espacial estudiados?",
+      "porque": "Se cruza con tu estudio de Historia: podrías preguntarte si esta división por religión es un caso de lo que hace toda conquista militar",
+      "anade": {
+        "lado": "voces",
+        "rama": "Interpretaciones del orden espacial",
+        "cuelga": ["segregacion_albaicin", "23_parroquias"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Qué hacían los judíos granadinos en 1492 cuando llegaron los Reyes Católicos?",
+      "porque": "Te falta saber qué pasó simultáneamente con la población judía, expulsada ese mismo año de España",
+      "anade": {
+        "lado": "despues",
+        "rama": "Otros actores en la Granada de 1492",
+        "cuelga": ["centro"]
+      }
+    },
+    {
+      "tipo": "postura",
+      "pregunta": "¿Fue la conversión forzada violación de las Capitulaciones o aplicación de poder cristiano legítimo?",
+      "porque": "Porque estudias Filosofía: las Capitulaciones prometen lo contrario que la pragmática de 1502; ambas usan argumentos de legalidad",
+      "anade": {
+        "lado": "voces",
+        "rama": "Dos lecturas del incumplimiento",
+        "cuelga": ["capitulaciones", "conversion_1502"]
+      }
+    },
+    {
+      "tipo": "despues",
+      "pregunta": "¿Cuándo terminó la Catedral y qué significó que durara hasta 1704?",
+      "porque": "Porque preguntaste sobre estructura religiosa: el tiempo que tardó la Catedral muestra cuánto Granada siguió siendo un proyecto político en el siglo XVII",
+      "anade": {
+        "lado": "despues",
+        "rama": "El largo proceso constructivo",
+        "cuelga": ["capilla_real", "1492_annus_mirabilis"]
+      }
+    }
+  ]
+}
+</json>

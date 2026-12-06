@@ -1,0 +1,20 @@
+{
+  "_nota": "Datos de prueba del visor (06-12-2026): los dos ejes y dónde cae cada pieza de docs/contenido/libre-albedrio.json. Es una propuesta para que el contenido (o articular) traiga «ejes» y «eje»; mientras no lo traiga, el visor calcula el plano a partir de las relaciones.",
+  "ejes": { "x": ["Todo está determinado", "Hay algo libre"], "y": ["Libertad y causas no casan", "Libertad y causas casan"] },
+  "eje": {
+    "compatibilismo": [0.35, 0.82],
+    "libertarismo": [0.84, -0.66],
+    "determinismo-duro": [-0.84, -0.66],
+    "incompatibilismo-duro": [-0.4, -0.9],
+    "consecuencia": [0.12, -0.6],
+    "frankfurt": [0.1, 0.55],
+    "strawson": [0.6, 0.5],
+    "encuesta": [0.3, 0.3],
+    "libet": [-0.55, 0.12],
+    "soon": [-0.72, -0.05],
+    "schurger": [0.45, -0.08],
+    "dudas-experimentos": [-0.2, -0.3],
+    "agnosticos": [-0.12, 0.08],
+    "depende-libre": [0.05, 0.3]
+  }
+}

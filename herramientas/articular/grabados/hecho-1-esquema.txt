@@ -1,0 +1,262 @@
+<json>
+{
+  "tipo": "hecho",
+  "titulo": "Granada se rinde en 1492",
+  "subtitulo": "El 2 de enero, Boabdil entrega la última ciudad musulmana a los Reyes Católicos tras una década de guerra",
+  "centro": {
+    "n": "Granada pasó del emir Boabdil a los Reyes Católicos el 2 de enero de 1492",
+    "sabe": "Las Capitulaciones se firmaron el 25 de noviembre de 1491 en Santa Fe. Boabdil entregó la ciudad tras cerco, hambre y negociación privada que empezó en octubre de 1491. Era el último reino musulmán de la península.",
+    "nosabe": "Si la escena de la despedida de Boabdil junto a su madre (la frase del Suspiro del Moro) es real o legendaria, y si la reina Isabel estuvo presente en la ceremonia del 2 de enero.",
+    "estado": "comprobado",
+    "quien": "Boabdil (Muhammad XII) y los Reyes Católicos Isabel I y Fernando II",
+    "fecha": "1491-11-25 (Capitulaciones) / 1492-01-02 (entrega)",
+    "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada"
+  },
+  "papeles": {
+    "comprobacion": "Lo que se sabe fijo",
+    "contexto": "Por qué llegó hasta ahí",
+    "explica": "Las causas internas",
+    "acuerdo": "Términos de la rendición",
+    "voces": "Qué contaron los cronistas",
+    "despues": "Lo que vino en 1492 y después"
+  },
+  "ideas": [
+    {
+      "id": "fecha",
+      "papel": "comprobacion",
+      "n": "El 2 de enero de 1492 Boabdil entregó Granada",
+      "d": "Tras las Capitulaciones del 25 de noviembre de 1491, Boabdil cumplió su promesa entregando las llaves. Se llevó 2 meses el plazo acordado (hasta el 6 de enero).",
+      "quien": "Boabdil",
+      "fecha": "1492-01-02",
+      "fuente": "https://es.wikipedia.org/wiki/Capitulaciones_de_Granada",
+      "estado": "comprobado",
+      "lugar": {
+        "n": "Granada",
+        "lat": "37.1769",
+        "lon": "-3.5979"
+      }
+    },
+    {
+      "id": "capitulaciones",
+      "papel": "acuerdo",
+      "n": "Las Capitulaciones de Granada: 67 artículos de protección",
+      "d": "Se negociaron en secreto de octubre a noviembre de 1491. Prometían derecho de religión, leyes, costumbres, propiedad y emigración a Magreb. Boabdil recibió las Alpujarras y compensación.",
+      "quien": "Boabdil, Isabel I, Fernando II",
+      "fecha": "1491-11-25",
+      "fuente": "https://www.exploregranada.org/articles/boabdil-last-moorish-king",
+      "estado": "comprobado"
+    },
+    {
+      "id": "asedio",
+      "papel": "explica",
+      "n": "Granada fue cercada por hambre, no por asalto directo",
+      "d": "Fernando dispuso campamentos alrededor, bloqueó caminos y cortó suministros. Santa Fe, ciudad de campaña de 50.000 personas, fue la declaración de intenciones. Granada tenía 200.000 habitantes que alimentar.",
+      "quien": "Fernando II",
+      "fecha": "1482-1492",
+      "fuente": "https://www.youtube.com/watch?v=HRN20wxe06c",
+      "estado": "comprobado"
+    },
+    {
+      "id": "bandos",
+      "papel": "explica",
+      "n": "Las luchas internas entre la familia nazarí debilitaron Granada",
+      "d": "Muley Hacén, El Zagal y Boabdil (Muhammad XII) se disputaban el poder. Los Reyes Católicos aprovecharon estas divisiones para negociar. Boabdil llegó a ser capturado en Lucena y liberado.",
+      "quien": "Historiadores",
+      "fecha": "1480-1491",
+      "fuente": "https://monumentalnet.org/articulo.php?c=batallas&r=toma_de_granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "campaña",
+      "papel": "contexto",
+      "n": "La guerra de Granada duró diez años: 1482 a 1492",
+      "d": "Los Reyes Católicos conquistaron primero Alhama, Loja, Ronda y Málaga. Cada victoria aislaba más a Granada del norte. Fue la última fase de la Reconquista que comenzó en el 711 con la caída visigoda.",
+      "quien": "Isabel I, Fernando II",
+      "fecha": "1482-1492",
+      "fuente": "https://www.libertaddigital.com/cultura/historia/almanaque-de-la-historia-de-espana/1492-rendicion-de-boabdil-y-fin-de-la-reconquista-8801",
+      "estado": "comprobado"
+    },
+    {
+      "id": "pulgar",
+      "papel": "voces",
+      "n": "Fernando del Pulgar fue cronista de los Reyes Católicos",
+      "d": "Registró en la Crónica de los Reyes Católicos los hechos de la conquista. Junto a Andrés Bernáldez, sus Memorias del cura de Los Palacios, son fuentes cercanas a los hechos.",
+      "quien": "Fernando del Pulgar",
+      "fecha": "1492",
+      "fuente": "https://monumentalnet.org/articulo.php?c=batallas&r=toma_de_granada",
+      "estado": "comprobado"
+    },
+    {
+      "id": "leyenda",
+      "papel": "voces",
+      "n": "La frase del Suspiro del Moro: ¿real o inventada?",
+      "d": "Dice la leyenda que al salir Boabdil de Granada se giró, y su madre Aixa le recriminó: «No llores como mujer lo que no supiste defender como hombre». Una crónica de 1893 sugiere que Isabel la Católica ni siquiera estuvo presente.",
+      "quien": "Leyenda popular",
+      "fecha": "1492",
+      "fuente": "https://www.youtube.com/watch?v=egPMAAkCsmU",
+      "estado": "leyenda"
+    },
+    {
+      "id": "isabel_ausencia",
+      "papel": "voces",
+      "n": "Isabel la Católica puede que no viera la rendición",
+      "d": "La crónica de Joaquín Durán y Lerchundi (1893) sostiene que Isabel no estaba el 2 de enero. El cuadro de Francisco Padilla (1882) la muestra, pero es una reconstrucción posterior, no un documento.",
+      "quien": "Joaquín Durán y Lerchundi",
+      "fecha": "1492",
+      "fuente": "https://www.costadelsolfm.org/2024/01/04/lo-que-unieron-los-reyes-catolicos-en-1492-con-la-toma-de-granada-y-ahora-lo-separan-los-politicos",
+      "estado": "discutido"
+    },
+    {
+      "id": "despues_conversiones",
+      "papel": "despues",
+      "n": "Las Capitulaciones fueron violadas en 1502 con conversiones forzadas",
+      "d": "El cardenal Cisneros sustituyó a fray Hernando de Talavera en 1499 como arzobispo. En 1502 ordenó la conversión forzosa de los musulmanes. Los mudéjares pasaron a llamarse moriscos.",
+      "quien": "Cardenal Cisneros",
+      "fecha": "1502",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
+      "estado": "comprobado"
+    },
+    {
+      "id": "1492_annus_mirabilis",
+      "papel": "despues",
+      "n": "1492 marcó un annus mirabilis para los Reyes Católicos",
+      "d": "Granada, Colón en América, la expulsión de judíos y la Gramática castellana de Nebrija ocurrieron en el mismo año. Fue el cierre de una época medieval y la apertura moderna.",
+      "quien": "Historiadores",
+      "fecha": "1492",
+      "fuente": "https://elordenmundial.com/hoy-en-la-historia/2-enero/2-de-enero-de-1492-el-reino-de-granada-se-rinde-ante-los-reyes-catolicos-que-ponen-fin-a-la-reconquista",
+      "estado": "comprobado"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "centro",
+      "a": "fecha",
+      "tipo": "explica",
+      "porque": "Es la entrega de las llaves que materializa el acuerdo"
+    },
+    {
+      "de": "bandos",
+      "a": "capitulaciones",
+      "tipo": "explica",
+      "porque": "Las divisiones internas permitieron a los Reyes negociar y debilitar Granada"
+    },
+    {
+      "de": "asedio",
+      "a": "capitulaciones",
+      "tipo": "explica",
+      "porque": "La presión militar y el hambre forzaron la negociación secreta"
+    },
+    {
+      "de": "campaña",
+      "a": "asedio",
+      "tipo": "precede",
+      "porque": "Diez años de victorias graduales llevaron al asedio final de Granada"
+    },
+    {
+      "de": "capitulaciones",
+      "a": "fecha",
+      "tipo": "precede",
+      "porque": "Se acordó el 25 de noviembre; se ejecutó el 2 de enero"
+    },
+    {
+      "de": "pulgar",
+      "a": "voces",
+      "tipo": "amplia",
+      "porque": "Es la voz más cercana al poder que registró los hechos"
+    },
+    {
+      "de": "leyenda",
+      "a": "isabel_ausencia",
+      "tipo": "contradice",
+      "porque": "Una cuenta la frase de Aixa; otra cuestiona si Isabel estuvo"
+    },
+    {
+      "de": "fecha",
+      "a": "despues_conversiones",
+      "tipo": "consecuencia",
+      "porque": "La rendición abierta al culto musulmán se cerró en 1502"
+    },
+    {
+      "de": "centro",
+      "a": "1492_annus_mirabilis",
+      "tipo": "amplia",
+      "porque": "Granada fue una pieza del mismo año que Colón y la expulsión de judíos"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "¿Qué se mira cuando se celebra el 2 de enero: una victoria militar o el fin de 781 años de presencia musulmana en la península?",
+        "porque": "Depende de qué se ve: cierre de Reconquista o expulsión de una civilización"
+      },
+      {
+        "q": "¿Fue una negociación desigual o una salida honorable para Boabdil?",
+        "porque": "Recibió tierras y dinero, pero perdió un reino; los términos parecen generosos para 1491, pero se rompieron en 1502"
+      },
+      {
+        "q": "¿Cuál fue el verdadero punto de quiebre: la captura de Boabdil en Lucena o las luchas internas entre su padre y su tío?",
+        "porque": "Sin los bandos, los Reyes no habrían tenido a quién tratar; sin la captura, Boabdil no habría estado tan dispuesto"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["leyenda", "isabel_ausencia"],
+        "porque": "La pintura romántica de la Alhambra no se sostiene en las crónicas; Isabel puede que no estuviera ahí"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "Si Boabdil negoció genuinamente desde Granada o si fue presionado por los Reyes bajo amenaza de asalto",
+        "porque": "Las crónicas hablan de cerco, pero no descalibran la presión psicológica de las negociaciones secretas de octubre a noviembre"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "tiempo",
+    "porque": "1492 es un punto clave en 781 años de presencia musulmana; necesita línea desde 711 (invasión visigoda) hasta 1502 (conversiones forzadas)",
+    "otras": ["mapa"]
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Cómo cambió Granada tras 1492 en su estructura urbana y religiosa?",
+      "porque": "Porque vives en España. Los cambios de 1492 a 1502 en Granada son un laboratorio de cómo los Reyes transformaron un territorio conquistado.",
+      "anade": {
+        "lado": "despues",
+        "rama": "Granada cristiana (1492-1502)",
+        "cuelga": ["despues_conversiones"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Por qué se rompieron las Capitulaciones tan rápido, en 1502?",
+      "porque": "Te falta entender qué cambió. Las promesas de Talavera fracasaron, Cisneros las revocó: hay una historia interna de poder entre dos visiones.",
+      "anade": {
+        "lado": "voces",
+        "rama": "Talavera vs. Cisneros",
+        "cuelga": ["despues_conversiones"]
+      }
+    },
+    {
+      "tipo": "cruza",
+      "pregunta": "¿El fin de Granada es el fin de Al-Ándalus o solo de un reino?",
+      "porque": "Se cruza con tu tema de Filosofía. Historia y memoria: qué significa perder un lugar tras 781 años. No es solo política.",
+      "anade": {
+        "lado": "contexto",
+        "rama": "Al-Ándalus como idea",
+        "cuelga": ["campaña"]
+      }
+    },
+    {
+      "tipo": "prueba",
+      "pregunta": "Compara: ¿asedio por hambre o negociación privada? ¿Cuál fuerza a Boabdil?",
+      "porque": "Porque preguntaste sobre Granada. Lee el asedio de Fernando y los términos secretos; decide qué peso tuvo cada uno en la rendición.",
+      "anade": {
+        "lado": "explica",
+        "rama": "Estrategia de conquista",
+        "cuelga": ["asedio", "capitulaciones"]
+      }
+    }
+  ]
+}
+</json>

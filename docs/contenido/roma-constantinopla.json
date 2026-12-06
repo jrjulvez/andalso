@@ -1,0 +1,390 @@
+{
+  "id": "roma-constantinopla",
+  "tipo": "pregunta",
+  "entrada": "¿Por qué Roma cayó y Constantinopla aguantó mil años más?",
+  "centro": {
+    "texto": "Lo que se sabe: la mitad oriental era más rica y más poblada, tenía una capital amurallada, una geografía menos expuesta y dinero para pagar a los invasores. Lo que se discute: cuánto pesó cada cosa, y si Occidente «cayó» o se transformó.",
+    "estado": "en disputa",
+    "nota": "Los «mil años» son una cuenta redonda: de 476 a 1453 van 977, y entre 1204 y 1261 Constantinopla estuvo en manos de los cruzados.",
+    "fuentes": [
+      { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (español): Caída del Imperio romano de Occidente", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_del_Imperio_romano_de_Occidente", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "division",
+      "papel": "explica",
+      "titulo": "Dos mitades desde 395",
+      "texto": "A la muerte de Teodosio I, el 17 de enero de 395, el imperio quedó repartido para siempre entre Oriente y Occidente, cada uno con su emperador.",
+      "fecha": "17-01-395",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Caída del Imperio romano de Occidente", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_del_Imperio_romano_de_Occidente", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Teodosio I el Grande", "url": "https://es.wikipedia.org/wiki/Teodosio_I_el_Grande", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "saqueo-410",
+      "papel": "sostiene",
+      "titulo": "Roma saqueada en 410",
+      "texto": "Los visigodos de Alarico saquearon Roma en 410. Es una de las fechas que se proponen para marcar la caída de Occidente, junto a 406, 476 y 480.",
+      "fecha": "410",
+      "lugar": "Roma",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Sack of Rome (410)", "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "fin-476",
+      "papel": "sostiene",
+      "titulo": "476: sin emperador",
+      "texto": "El 4 de septiembre de 476 Odoacro, elegido por los federados germánicos, obligó a abdicar al joven Rómulo Augústulo y envió las insignias imperiales a Constantinopla. La fecha es una convención llena de matices.",
+      "fecha": "04-09-476",
+      "estado": "matizado",
+      "nota": "El Anónimo Valesiano dice que Rómulo Augústulo tenía 16 años al abdicar; otra fuente apunta a que pudo tener solo diez cuando lo proclamaron, el 31 de octubre de 475.",
+      "fuentes": [
+        { "medio": "Wikipedia (español): Caída del Imperio romano de Occidente", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_del_Imperio_romano_de_Occidente", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Romulus Augustulus", "url": "https://en.wikipedia.org/wiki/Romulus_Augustulus", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "riqueza",
+      "papel": "postura",
+      "titulo": "Oriente tenía el dinero",
+      "texto": "Oriente era la mitad más rica, de lengua griega, y sus provincias ricas (el sur de Anatolia, el Levante y Egipto) no sufrieron invasiones bárbaras importantes por mar y siguieron pagando impuestos. El historiador William McNeill añade que sobrevivió por tener más población.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "pagar",
+      "papel": "postura",
+      "titulo": "Comprar la paz",
+      "texto": "Con esa riqueza, Oriente podía pagar a los invasores: Atila lo atacó hasta 450 y le sacó enormes sumas y concesiones, pero sus ingresos siguieron bastando para lo esencial.",
+      "fecha": "hasta 450",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "murallas",
+      "papel": "postura",
+      "titulo": "Una capital inexpugnable",
+      "texto": "Las murallas de Teodosio II detuvieron, entre otros, a Atila. La ciudad no cayó hasta 1204, y entonces por la muralla del Cuerno de Oro.",
+      "fecha": "siglo V",
+      "lugar": "Constantinopla",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Walls of Constantinople", "url": "https://en.wikipedia.org/wiki/Walls_of_Constantinople", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Fall of Constantinople", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "geografia",
+      "papel": "postura",
+      "titulo": "La ventaja del mapa",
+      "texto": "Para el historiador A. H. M. Jones, la única ventaja aparente de Oriente era la geografía: el paso de mar más corto hacia su núcleo lo protegía Constantinopla, mientras que la frontera europea del Rin al Danubio medía unos 2.000 kilómetros y era mucho más fácil de cruzar.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "caudillos",
+      "papel": "postura",
+      "titulo": "Generales que mandaban más",
+      "texto": "Occidente llegó a depender de caudillos y federados germánicos, y en 476 fue uno de ellos, Odoacro, quien depuso al último emperador. Peter Heather sostiene que el contacto con Roma había hecho a esos pueblos más ricos y numerosos.",
+      "fecha": "siglo V",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "persia",
+      "papel": "postura",
+      "titulo": "Heather: la culpa, Persia",
+      "texto": "En su libro de 2005, Heather sostiene que la primera señal real de problemas fue el ascenso del imperio persa sasánida en el siglo III: hacerle frente obligó a quitar ingresos a las ciudades de Occidente.",
+      "fecha": "siglo III",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "gibbon",
+      "papel": "postura",
+      "titulo": "Gibbon: bárbaros y cristianos",
+      "texto": "Edward Gibbon, en el siglo XVIII, señaló entre sus causas principales los ataques de bárbaros y de cristianos. La historiografía actual se aparta de él, aunque sus ideas siguen siendo la base del debate.",
+      "fecha": "siglo XVIII",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "jones",
+      "papel": "depende",
+      "titulo": "Mismos males, distinta suerte",
+      "texto": "El historiador A. H. M. Jones observó que casi todas las debilidades que se citan eran «common to both halves of the empire», comunes a las dos mitades. Depende, entonces, de qué tenía Oriente para resistirlas.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "transformacion",
+      "papel": "depende",
+      "titulo": "¿Caída o transformación?",
+      "texto": "Depende de lo que entiendas por caer: Peter Brown (1971) trató la Antigüedad tardía como una época con valor propio, y una escuela posterior prefiere hablar de transformación más que de caída. Bryan Ward-Perkins (2005) le contestó con la arqueología: en muchos sitios el derrumbe fue un desastre real.",
+      "fecha": "1971-2005",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): The World of Late Antiquity", "url": "https://en.wikipedia.org/wiki/The_World_of_Late_Antiquity", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Bryan Ward-Perkins", "url": "https://en.wikipedia.org/wiki/Bryan_Ward-Perkins", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "demandt",
+      "papel": "no-se-sabe",
+      "titulo": "210 teorías",
+      "texto": "En 1984 el historiador Alexander Demandt reunió 210 teorías distintas sobre la caída de Roma, y desde entonces han salido más. Que haya tantas dice mucho de lo poco cerrada que está la pregunta.",
+      "fecha": "1984",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "parentesis",
+      "papel": "depende",
+      "titulo": "Mil años con paréntesis",
+      "texto": "Depende de cómo cuentes: en 1204 la Cuarta Cruzada tomó y saqueó Constantinopla, y el imperio no la recuperó hasta 1261; el imperio restaurado no logró hacer frente a los desafíos que tuvo después.",
+      "fecha": "1204-1261",
+      "lugar": "Constantinopla",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Fourth Crusade", "url": "https://en.wikipedia.org/wiki/Fourth_Crusade", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (español): Historia del Imperio bizantino", "url": "https://es.wikipedia.org/wiki/Historia_del_Imperio_bizantino", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "division", "a": "fin-476", "tipo": "consecuencia", "porque": "Con dos mitades separadas, la caída de una no arrastró a la otra." },
+    { "de": "saqueo-410", "a": "fin-476", "tipo": "amplia", "porque": "Entre el saqueo y la deposición del último emperador pasan dos generaciones de declive." },
+    { "de": "riqueza", "a": "pagar", "tipo": "explica", "porque": "Sin dinero no hay tributos ni mercenarios." },
+    { "de": "murallas", "a": "geografia", "tipo": "amplia", "porque": "La capital sumaba muralla y estrecho: era muy difícil de tomar." },
+    { "de": "caudillos", "a": "fin-476", "tipo": "explica", "porque": "Quien depuso al último emperador fue un jefe elegido por los federados." },
+    { "de": "jones", "a": "riqueza", "tipo": "amplia", "porque": "Si los males eran comunes, la diferencia está en los recursos de cada mitad." },
+    { "de": "persia", "a": "caudillos", "tipo": "contradice", "porque": "Heather mira fuera del imperio; otros ponen el foco en el poder interno de los generales." },
+    { "de": "transformacion", "a": "gibbon", "tipo": "contradice", "porque": "La escuela de la transformación discute la idea de decadencia que viene de Gibbon." },
+    { "de": "demandt", "a": "transformacion", "tipo": "amplia", "porque": "El debate sigue abierto: hasta se discute si hubo caída." },
+    { "de": "parentesis", "a": "murallas", "tipo": "contradice", "porque": "Las murallas aguantaron ocho siglos, pero en 1204 la ciudad cayó." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Quién partió el imperio en dos, y de dónde había salido?",
+      "anade": [
+        {
+          "id": "teodosio-coca",
+          "papel": "postura",
+          "titulo": "Nacido en Coca",
+          "texto": "La Wikipedia en español da como lugar de nacimiento de Teodosio I «Cauca (actual Coca) o Itálica o sus alrededores», el 11 de enero de 347. La inglesa solo dice que nació en Hispania.",
+          "fecha": "11-01-347",
+          "lugar": "Coca (Segovia)",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Teodosio I el Grande", "url": "https://es.wikipedia.org/wiki/Teodosio_I_el_Grande", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Theodosius I", "url": "https://en.wikipedia.org/wiki/Theodosius_I", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "teodosio-italica",
+          "papel": "postura",
+          "titulo": "¿O en Itálica?",
+          "texto": "La historiadora Alicia M. Canto defendió en 2006, en la revista Latomus, un origen bético y un improbable nacimiento en Cauca, en un artículo titulado «Sobre el origen bético de Teodosio I el Grande, y su improbable nacimiento en Cauca de Gallaecia».",
+          "fecha": "2006",
+          "lugar": "Itálica (Sevilla)",
+          "estado": "en disputa",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Teodosio I el Grande", "url": "https://es.wikipedia.org/wiki/Teodosio_I_el_Grande", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "teodosio-unico",
+          "papel": "explica",
+          "titulo": "El último de los dos",
+          "texto": "Teodosio fue emperador desde 379 y, tras la muerte de Valentiniano II en 392 y una guerra civil, el último que gobernó todo el imperio. Murió en Milán el 17 de enero de 395.",
+          "fecha": "379-395",
+          "lugar": "Milán",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Teodosio I el Grande", "url": "https://es.wikipedia.org/wiki/Teodosio_I_el_Grande", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Theodosius I", "url": "https://en.wikipedia.org/wiki/Theodosius_I", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "teodosio-italica", "a": "teodosio-coca", "tipo": "contradice", "porque": "Dos lugares de nacimiento posibles para el mismo emperador." },
+        { "de": "teodosio-unico", "a": "division", "tipo": "explica", "porque": "Con su muerte se repartió el imperio entre sus hijos." }
+      ]
+    },
+    {
+      "texto": "¿Llegó Constantinopla a recuperar algo de Occidente?",
+      "anade": [
+        {
+          "id": "spania",
+          "papel": "sostiene",
+          "titulo": "Spania, provincia bizantina",
+          "texto": "Hacia 552, durante una guerra civil visigoda, Atanagildo pidió ayuda a Justiniano I (según Isidoro de Sevilla), y los bizantinos se hicieron con una franja del sur de la península. Sus ciudades principales fueron Málaga y Cartagena, rebautizada Carthago Spartaria; no se sabe cuál de las dos era la capital.",
+          "fecha": "552",
+          "lugar": "Cartagena",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Spania", "url": "https://en.wikipedia.org/wiki/Spania", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "suintila",
+          "papel": "despues",
+          "titulo": "Suintila los expulsa",
+          "texto": "Sisebuto empezó a recuperar ciudades y Suintila completó la tarea: hacia 624 toda la provincia peninsular era visigoda.",
+          "fecha": "624",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Suintila", "url": "https://en.wikipedia.org/wiki/Suintila", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Spania", "url": "https://en.wikipedia.org/wiki/Spania", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "baleares",
+          "papel": "no-se-sabe",
+          "titulo": "Las Baleares, más tiempo",
+          "texto": "Las Baleares siguieron siendo bizantinas después de 624, aunque solo de nombre; se separaron del imperio con las incursiones sarracenas de los siglos VIII a X.",
+          "fecha": "después de 624",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Spania", "url": "https://en.wikipedia.org/wiki/Spania", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "riqueza", "a": "spania", "tipo": "explica", "porque": "Un siglo después de 476, Oriente aún tenía recursos para intentar recuperar Occidente." },
+        { "de": "spania", "a": "suintila", "tipo": "consecuencia", "porque": "La presencia bizantina en el sur duró unos setenta años." }
+      ]
+    },
+    {
+      "texto": "¿Por qué 476 abre la Edad Media si la gente seguía sintiéndose romana?",
+      "anade": [
+        {
+          "id": "convencion",
+          "papel": "explica",
+          "titulo": "476, una convención",
+          "texto": "La fecha de 476 es una convención sujeta a muchos matices: marca el final del emperador en Occidente, no un cambio de un día para otro.",
+          "fecha": "476",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): Caída del Imperio romano de Occidente", "url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_del_Imperio_romano_de_Occidente", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "seguian-romanos",
+          "papel": "postura",
+          "titulo": "Roma no se apagó en 476",
+          "texto": "Julio Nepote siguió reclamando el título de emperador de Occidente hasta su muerte en 480, el Senado de Roma duró al menos otro siglo y los reyes ostrogodos de Italia se veían como continuadores de la tradición romana.",
+          "fecha": "después de 476",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Historiography of the fall of the Western Roman Empire", "url": "https://en.wikipedia.org/wiki/Historiography_of_the_fall_of_the_Western_Roman_Empire", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "cesar-romanos",
+          "papel": "despues",
+          "titulo": "El sultán, césar de Roma",
+          "texto": "Hasta el conquistador de 1453 quiso heredar Roma: Mehmed II reclamó el título de césar del Imperio romano (Qayser-i Rûm), porque quien tuviera la capital imperial era su soberano.",
+          "fecha": "1453",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Mehmed II", "url": "https://en.wikipedia.org/wiki/Mehmed_II", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "seguian-romanos", "a": "transformacion", "tipo": "ejemplo", "porque": "Es un argumento a favor de ver más continuidad que corte." },
+        { "de": "convencion", "a": "fin-476", "tipo": "amplia", "porque": "El hecho es seguro; lo que se discute es cuánto significa." }
+      ]
+    },
+    {
+      "texto": "¿Qué pasó en 1204, cuando unos cruzados saquearon Constantinopla?",
+      "anade": [
+        {
+          "id": "cruzada-1204",
+          "papel": "sostiene",
+          "titulo": "Una cruzada desviada",
+          "texto": "La Cuarta Cruzada iba hacia Egipto y Jerusalén, pero acabó tomando Constantinopla el 12 de abril de 1204 y saqueándola durante tres días.",
+          "fecha": "12-04-1204",
+          "lugar": "Constantinopla",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Fourth Crusade", "url": "https://en.wikipedia.org/wiki/Fourth_Crusade", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "reparto",
+          "papel": "explica",
+          "titulo": "El reparto del imperio",
+          "texto": "Balduino de Flandes fue coronado emperador latino el 16 de mayo de 1204 en Santa Sofía. En el reparto firmado el 1 de octubre, tres octavos del imperio, con Creta y otras islas, fueron para Venecia.",
+          "fecha": "16-05-1204",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Latin Empire", "url": "https://en.wikipedia.org/wiki/Latin_Empire", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "vuelta-1261",
+          "papel": "despues",
+          "titulo": "Vuelta en 1261",
+          "texto": "En marzo de 1261 Miguel VIII Paleólogo, desde Nicea, se alió con Génova (tratado de Ninfeo), y en julio sus tropas, con el general Alejo Estrategópulo, recuperaron la ciudad. Los Paleólogos no lograron hacer frente a los desafíos que vinieron después.",
+          "fecha": "07-1261",
+          "lugar": "Constantinopla",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Latin Empire", "url": "https://en.wikipedia.org/wiki/Latin_Empire", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Historia del Imperio bizantino", "url": "https://es.wikipedia.org/wiki/Historia_del_Imperio_bizantino", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "cruzada-1204", "a": "parentesis", "tipo": "amplia", "porque": "Es el paréntesis de los mil años." },
+        { "de": "vuelta-1261", "a": "riqueza", "tipo": "contradice", "porque": "El imperio que volvió ya no tenía los recursos que le habían salvado en el siglo V." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-mitades", "idea": "Desde 395 hubo dos mitades, y la caída de una en 476 no arrastró a la otra.", "piezas": ["division", "fin-476", "saqueo-410"] },
+      { "id": "i-recursos", "idea": "Oriente resistió porque conservó dinero, gente, una capital amurallada y una geografía mejor.", "piezas": ["riqueza", "pagar", "murallas", "geografia"] },
+      { "id": "i-ejercito", "idea": "Occidente perdió el control de su propio ejército, que acabó en manos de caudillos germánicos.", "piezas": ["caudillos", "fin-476"] },
+      { "id": "i-debate", "idea": "Los historiadores no se ponen de acuerdo: hay 210 teorías y hasta se discute si hubo caída.", "piezas": ["demandt", "transformacion", "gibbon", "persia", "jones"] }
+    ],
+    "relaciones": [
+      { "de": "i-recursos", "a": "i-mitades", "tipo": "explica", "porque": "Los recursos explican por qué una mitad aguantó y la otra no." },
+      { "de": "i-ejercito", "a": "i-recursos", "tipo": "contradice", "porque": "Es la otra cara: lo que a Occidente le faltó y a Oriente no." },
+      { "de": "i-debate", "a": "i-recursos", "tipo": "amplia", "porque": "Cuánto pesó cada factor es justo lo que se discute." }
+    ]
+  },
+  "visualizacion": "Causa y efecto en dos columnas, Occidente frente a Oriente con los mismos factores cara a cara, y una línea del tiempo de 395 a 1453 debajo, porque la pregunta es una comparación."
+}

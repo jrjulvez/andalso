@@ -1,0 +1,377 @@
+{
+  "id": "libre-albedrio",
+  "tipo": "pregunta",
+  "entrada": "¿Tenemos libre albedrío?",
+  "centro": {
+    "texto": "No se sabe: es una pregunta abierta. Lo que sí se sabe es de qué depende (de qué llamas «libre» y de si todo lo que pasa está determinado) y qué piensan los filósofos: en una encuesta de 2020, el 59,2 % se inclinaba por que libertad y determinismo son compatibles.",
+    "estado": "en disputa",
+    "nota": "La neurociencia ha aportado experimentos, pero ninguno ha cerrado la cuestión: su lectura también se discute.",
+    "fuentes": [
+      { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" },
+      { "medio": "Wikipedia (inglés): Compatibilism", "url": "https://en.wikipedia.org/wiki/Compatibilism", "fecha": "05-12-2026" }
+    ]
+  },
+  "piezas": [
+    {
+      "id": "depende-libre",
+      "papel": "depende",
+      "titulo": "Depende de qué es «libre»",
+      "texto": "Para los compatibilistas clásicos, ser libre era poder hacer lo que quieres sin impedimentos (si hubieras querido otra cosa, la habrías hecho), y muchos compatibilistas actuales hablan más bien de elegir por razones. Los incompatibilistas exigen más: haber podido hacer otra cosa de verdad.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Compatibilism", "url": "https://en.wikipedia.org/wiki/Compatibilism", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Frankfurt cases", "url": "https://en.wikipedia.org/wiki/Frankfurt_cases", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "compatibilismo",
+      "papel": "postura",
+      "titulo": "La postura compatibilista",
+      "texto": "Libertad y determinismo pueden convivir: aunque todo esté causado, podemos ser libres, porque la libertad depende de cosas que no tienen que ver con la metafísica. En la encuesta de 2020 era la postura mayoritaria entre los filósofos.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Compatibilism", "url": "https://en.wikipedia.org/wiki/Compatibilism", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "libertarismo",
+      "papel": "postura",
+      "titulo": "Libertarismo filosófico",
+      "texto": "Existe el libre albedrío, es incompatible con el determinismo y, por tanto, el determinismo es falso. Algunos lo explican con la causalidad del agente, que es causa de sus actos sin que nada lo cause a él (Reid, Chisholm); hoy lo defienden, entre otros, Robert Kane y Peter van Inwagen. (Nada que ver con el libertarismo político.)",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Libertarianism (metaphysics)", "url": "https://en.wikipedia.org/wiki/Libertarianism_(metaphysics)", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "determinismo-duro",
+      "papel": "postura",
+      "titulo": "Determinismo duro",
+      "texto": "El determinismo es verdadero y nadie tiene libre albedrío. Ha perdido popularidad, porque la ciencia sugiere que el determinismo es falso.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Hard determinism", "url": "https://en.wikipedia.org/wiki/Hard_determinism", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "incompatibilismo-duro",
+      "papel": "postura",
+      "titulo": "Ni así ni asá",
+      "texto": "El incompatibilismo duro, que defiende Derk Pereboom, sostiene que el libre albedrío no es compatible con el determinismo, pero tampoco con el indeterminismo: el azar no da a nadie el control de sus actos.",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Moral responsibility", "url": "https://en.wikipedia.org/wiki/Moral_responsibility", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Hard incompatibilism", "url": "https://en.wikipedia.org/wiki/Hard_incompatibilism", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "consecuencia",
+      "papel": "sostiene",
+      "titulo": "El argumento de la consecuencia",
+      "texto": "Carl Ginet lo planteó en 1966, en el ensayo «Might We Have No Choice?», y Peter van Inwagen le dio nombre y forma en un artículo de 1975: si el determinismo es cierto, nuestros actos son consecuencia de las leyes de la naturaleza y del pasado remoto, y como no controlamos ni unas ni otro, tampoco controlamos nuestros actos.",
+      "fecha": "1966",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Consequence argument", "url": "https://en.wikipedia.org/wiki/Consequence_argument", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "frankfurt",
+      "papel": "sostiene",
+      "titulo": "El caso de Frankfurt",
+      "texto": "En 1969 Harry Frankfurt imaginó a alguien, Black, que quiere que Jones haga algo y solo intervendría, incluso manipulando su cerebro, si Jones fuera a decidir otra cosa; como Jones decide por sí mismo, parece responsable aunque no pudiera hacer otra cosa. Sus críticos lo acusan de dar por supuesto lo que quiere probar.",
+      "fecha": "1969",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Frankfurt cases", "url": "https://en.wikipedia.org/wiki/Frankfurt_cases", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "strawson",
+      "papel": "sostiene",
+      "titulo": "Strawson: el resentimiento",
+      "texto": "En «Freedom and Resentment», leído en la British Academy el 9 de mayo de 1962, P. F. Strawson apoyó la responsabilidad moral en las actitudes reactivas, como el resentimiento o la gratitud, que tienen raíces comunes en la naturaleza humana. La verdad del determinismo no tiene por qué afectarla.",
+      "fecha": "1962",
+      "estado": "confirmado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): P. F. Strawson", "url": "https://en.wikipedia.org/wiki/P._F._Strawson", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Moral responsibility", "url": "https://en.wikipedia.org/wiki/Moral_responsibility", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "encuesta",
+      "papel": "sostiene",
+      "titulo": "Qué piensan los filósofos",
+      "texto": "En una encuesta de 2020 entre especialistas en filosofía, el 59,2 % se inclinaba por el compatibilismo, el 18,8 % por el libertarismo y el 11,2 % por que no hay libre albedrío.",
+      "fecha": "2020",
+      "estado": "confirmado",
+      "nota": "Una encuesta mide opiniones de especialistas, no la verdad de la cuestión.",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "libet",
+      "papel": "sostiene",
+      "titulo": "El experimento de Libet",
+      "texto": "En 1983 Benjamin Libet midió que la actividad cerebral que lleva a mover la muñeca empezaba aproximadamente medio segundo antes de que los voluntarios dijeran haber decidido moverse. Se leyó como prueba de que el cerebro «decide» antes que nosotros, aunque Libet pensaba que la conciencia conservaba un derecho de veto.",
+      "fecha": "1983",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Neuroscience of free will", "url": "https://en.wikipedia.org/wiki/Neuroscience_of_free_will", "fecha": "05-12-2026" },
+        { "medio": "Wikipedia (inglés): Benjamin Libet", "url": "https://en.wikipedia.org/wiki/Benjamin_Libet", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "soon",
+      "papel": "sostiene",
+      "titulo": "Hasta 7 segundos antes",
+      "texto": "En 2008, el equipo del neurocientífico John-Dylan Haynes predijo con resonancia magnética, con un 60 % de acierto, qué botón elegiría una persona, a partir de la actividad de la corteza frontopolar y la parietal medial, hasta 7 segundos antes de que fuera consciente de su decisión (otro pasaje de la fuente dice 10).",
+      "fecha": "2008",
+      "estado": "matizado",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Neuroscience of free will", "url": "https://en.wikipedia.org/wiki/Neuroscience_of_free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "schurger",
+      "papel": "sostiene",
+      "titulo": "¿O era ruido?",
+      "texto": "En 2012 Aaron Schurger y su equipo propusieron en la revista PNAS otra lectura: el potencial de preparación saldría de fluctuaciones espontáneas de la actividad neuronal, no de una decisión inconsciente ya tomada.",
+      "fecha": "2012",
+      "estado": "en disputa",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Neuroscience of free will", "url": "https://en.wikipedia.org/wiki/Neuroscience_of_free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "dudas-experimentos",
+      "papel": "no-se-sabe",
+      "titulo": "Lo que los datos no dicen",
+      "texto": "Un metaanálisis de 2021 vio el patrón, pero lo calificó de incierto y basado en pocos estudios, y Daniel Dennett critica que el momento de la decisión dependa de lo que cada voluntario dice al mirar un reloj. En 2016 un estudio de Berlín halló que aún se podía frenar el movimiento si se intentaba al menos unos 200 milisegundos antes.",
+      "fecha": "2016-2021",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Neuroscience of free will", "url": "https://en.wikipedia.org/wiki/Neuroscience_of_free_will", "fecha": "05-12-2026" }
+      ]
+    },
+    {
+      "id": "agnosticos",
+      "papel": "no-se-sabe",
+      "titulo": "¿Está todo determinado?",
+      "texto": "Tampoco se sabe si el determinismo es verdadero: las teorías físicas actuales no pueden resolverlo y admiten muchas interpretaciones.",
+      "estado": "no se sabe",
+      "fuentes": [
+        { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+      ]
+    }
+  ],
+  "relaciones": [
+    { "de": "depende-libre", "a": "compatibilismo", "tipo": "explica", "porque": "Según cómo definas «libre», el compatibilismo funciona o no." },
+    { "de": "consecuencia", "a": "compatibilismo", "tipo": "contradice", "porque": "Es el argumento más conocido contra la compatibilidad." },
+    { "de": "frankfurt", "a": "depende-libre", "tipo": "contradice", "porque": "Ataca la idea de que ser responsable exige haber podido hacer otra cosa." },
+    { "de": "libertarismo", "a": "determinismo-duro", "tipo": "contradice", "porque": "Los dos son incompatibilistas, pero sacan conclusiones opuestas." },
+    { "de": "incompatibilismo-duro", "a": "libertarismo", "tipo": "contradice", "porque": "Niega que el indeterminismo baste para ser libre." },
+    { "de": "encuesta", "a": "compatibilismo", "tipo": "ejemplo", "porque": "Muestra que es la postura mayoritaria entre especialistas." },
+    { "de": "libet", "a": "determinismo-duro", "tipo": "amplia", "porque": "Se usó como apoyo científico a que no decidimos conscientemente." },
+    { "de": "schurger", "a": "libet", "tipo": "contradice", "porque": "Ofrece otra explicación de la misma señal." },
+    { "de": "soon", "a": "libet", "tipo": "amplia", "porque": "Lleva la predicción de milisegundos a segundos." },
+    { "de": "dudas-experimentos", "a": "soon", "tipo": "contradice", "porque": "Recuerda los límites de estos experimentos." },
+    { "de": "strawson", "a": "agnosticos", "tipo": "contradice", "porque": "Aunque no sepamos si el mundo está determinado, seguimos considerándonos responsables." }
+  ],
+  "opciones": [
+    {
+      "texto": "¿Cómo lo resolvieron Hume y Kant?",
+      "anade": [
+        {
+          "id": "hume",
+          "papel": "postura",
+          "titulo": "Hume: libertad hipotética",
+          "texto": "En la Investigación sobre el entendimiento humano (1748), en la sección «De la libertad y la necesidad», Hume entiende la libertad como poder actuar según tu voluntad, y la llama libertad hipotética: la tiene cualquiera que no esté preso y encadenado. Para él la disputa es sobre todo de palabras, porque nadie se ha puesto de acuerdo en las definiciones.",
+          "fecha": "1748",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): An Enquiry Concerning Human Understanding", "url": "https://en.wikipedia.org/wiki/An_Enquiry_Concerning_Human_Understanding", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Free will", "url": "https://en.wikipedia.org/wiki/Free_will", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "kant",
+          "papel": "postura",
+          "titulo": "Kant: dos mundos",
+          "texto": "Kant distingue dos mundos: en el de los fenómenos, el que se puede experimentar, estamos sujetos a sus leyes; en el mundo inteligible, nuestros actos son libres. La autonomía consiste en que el agente racional se obliga a la ley moral por su propia voluntad, no por nada externo.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Kantian ethics", "url": "https://en.wikipedia.org/wiki/Kantian_ethics", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "hume-kant",
+          "papel": "depende",
+          "titulo": "Libertad de hacer o de querer",
+          "texto": "La diferencia de fondo: Hume habla de la libertad de actuar, y Kant, de la libertad de la voluntad, antes de cualquier acción.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): An Enquiry Concerning Human Understanding", "url": "https://en.wikipedia.org/wiki/An_Enquiry_Concerning_Human_Understanding", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Kantian ethics", "url": "https://en.wikipedia.org/wiki/Kantian_ethics", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "hume", "a": "compatibilismo", "tipo": "ejemplo", "porque": "Hume es un compatibilista clásico." },
+        { "de": "hume-kant", "a": "depende-libre", "tipo": "ejemplo", "porque": "Dos maneras de entender «libre» llevan a dos respuestas." },
+        { "de": "kant", "a": "hume", "tipo": "contradice", "porque": "Kant pone la libertad en la voluntad, no en la acción." }
+      ]
+    },
+    {
+      "texto": "¿Se peleó alguien por esto hace cuatro siglos?",
+      "anade": [
+        {
+          "id": "molina",
+          "papel": "postura",
+          "titulo": "Molina y la Concordia",
+          "texto": "El jesuita Luis de Molina publicó en Lisboa en 1588 la Concordia, donde intentaba conciliar la gracia divina con la libertad humana mediante la ciencia media de Dios (scientia media). Los dominicos Tomás de Lemos y Domingo Báñez la atacaron, y Báñez llegó a denunciarlo a la Inquisición.",
+          "fecha": "1588",
+          "lugar": "Lisboa",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Luis de Molina", "url": "https://en.wikipedia.org/wiki/Luis_de_Molina", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Congregatio de Auxiliis", "url": "https://en.wikipedia.org/wiki/Congregatio_de_Auxiliis", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "auxiliis",
+          "papel": "explica",
+          "titulo": "Una disputa de nueve años",
+          "texto": "En 1594 la disputa estalló en público en Valladolid. Clemente VIII mandó callar a ambas partes y creó una comisión que empezó a trabajar el 2 de enero de 1598; siguieron 68 sesiones entre 1602 y 1605, y otras 17 con Paulo V.",
+          "fecha": "1598-1607",
+          "lugar": "Roma",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Congregatio de Auxiliis", "url": "https://en.wikipedia.org/wiki/Congregatio_de_Auxiliis", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "empate",
+          "papel": "no-se-sabe",
+          "titulo": "Un empate obligatorio",
+          "texto": "El decreto del papa del 5 de septiembre de 1607 permitió a cada parte defender su doctrina y prohibió que se censuraran o condenaran entre sí; en 1611 se prohibieron los libros sobre la gracia eficaz. La cuestión se suspendió, no se resolvió.",
+          "fecha": "1607",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Congregatio de Auxiliis", "url": "https://en.wikipedia.org/wiki/Congregatio_de_Auxiliis", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "molina", "a": "libertarismo", "tipo": "amplia", "porque": "Molina defendió una libertad de tipo libertario frente al tomismo de Báñez, más cercano al compatibilismo." },
+        { "de": "empate", "a": "agnosticos", "tipo": "ejemplo", "porque": "Hace cuatro siglos ya se acabó sin respuesta." }
+      ]
+    },
+    {
+      "texto": "Si lo que te rodea te condiciona, ¿sigues siendo libre?",
+      "anade": [
+        {
+          "id": "ortega",
+          "papel": "postura",
+          "titulo": "Yo y mi circunstancia",
+          "texto": "En Meditaciones del Quijote (1914), su primer libro, Ortega escribió: «Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo». Allí la idea solo está apuntada; la desarrolló después.",
+          "fecha": "1914",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): José Ortega y Gasset", "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Ortega_y_Gasset", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (español): Meditaciones del Quijote", "url": "https://es.wikipedia.org/wiki/Meditaciones_del_Quijote", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "ortega-lecturas",
+          "papel": "depende",
+          "titulo": "Sin naturaleza, con historia",
+          "texto": "Otra tesis de Ortega: el hombre no tiene naturaleza, sino historia. Al animal lo fija la naturaleza invariable de su especie y le basta el instinto; la persona vive más allá de ella, la hace habitable y así humaniza, o salva, su circunstancia.",
+          "estado": "matizado",
+          "nota": "Es una interpretación de Ortega, no una respuesta cerrada sobre la libertad.",
+          "fuentes": [
+            { "medio": "Wikipedia (español): José Ortega y Gasset", "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Ortega_y_Gasset", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "sartre",
+          "papel": "postura",
+          "titulo": "Sartre: condenados a ser libres",
+          "texto": "En la conferencia «El existencialismo es un humanismo» (París, lunes 29 de octubre de 1945; publicada en 1946), Sartre sostuvo que el hombre está «condenado a ser libre» y rechazó las excusas deterministas.",
+          "fecha": "29-10-1945",
+          "lugar": "París",
+          "estado": "confirmado",
+          "fuentes": [
+            { "medio": "Wikipedia (español): El existencialismo es un humanismo", "url": "https://es.wikipedia.org/wiki/El_existencialismo_es_un_humanismo", "fecha": "05-12-2026" },
+            { "medio": "Wikipedia (inglés): Existentialism Is a Humanism", "url": "https://en.wikipedia.org/wiki/Existentialism_Is_a_Humanism", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "ortega", "a": "sartre", "tipo": "contradice", "porque": "Ortega pone la circunstancia en el centro; Sartre, una libertad de la que no se puede escapar." },
+        { "de": "ortega", "a": "compatibilismo", "tipo": "amplia", "porque": "Ser libre dentro de lo que te condiciona es una intuición cercana, aunque Ortega no usara ese término." }
+      ]
+    },
+    {
+      "texto": "Si no fuéramos libres, ¿tendría sentido castigar?",
+      "anade": [
+        {
+          "id": "cuarentena",
+          "papel": "postura",
+          "titulo": "El modelo de la cuarentena",
+          "texto": "Derk Pereboom, escéptico del libre albedrío, propone tratar al delincuente peligroso como a quien porta una enfermedad contagiosa: se le aparta para proteger a otros, aunque no merezca castigo.",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Moral responsibility", "url": "https://en.wikipedia.org/wiki/Moral_responsibility", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "defensa",
+          "papel": "sostiene",
+          "titulo": "Defensa, no venganza",
+          "texto": "Lo justifica por el derecho a defenderse de una amenaza, sin hablar de merecimiento, y con límites: cuanto menor sea la amenaza, más leve la medida, y para algunos delitos bastaría con vigilar. Además habría que intentar rehabilitar y reintegrar a quien se aparta.",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Moral responsibility", "url": "https://en.wikipedia.org/wiki/Moral_responsibility", "fecha": "05-12-2026" }
+          ]
+        },
+        {
+          "id": "eagleman",
+          "papel": "postura",
+          "titulo": "Eagleman: mirar hacia delante",
+          "texto": "El neurocientífico David Eagleman sostiene que la justicia debería mirar más hacia delante: preguntarse qué tiene que cambiar en la conducta y el cerebro del delincuente, en vez de centrarse en una culpa estrecha. No dice que nadie sea responsable de sus delitos.",
+          "estado": "matizado",
+          "fuentes": [
+            { "medio": "Wikipedia (inglés): Moral responsibility", "url": "https://en.wikipedia.org/wiki/Moral_responsibility", "fecha": "05-12-2026" }
+          ]
+        }
+      ],
+      "relaciones": [
+        { "de": "cuarentena", "a": "incompatibilismo-duro", "tipo": "consecuencia", "porque": "Es lo que propone quien cree que no somos libres." },
+        { "de": "strawson", "a": "cuarentena", "tipo": "contradice", "porque": "Strawson apoya la responsabilidad en el resentimiento y la gratitud; los escépticos proponen prescindir del castigo merecido." },
+        { "de": "eagleman", "a": "cuarentena", "tipo": "amplia", "porque": "Otra propuesta para tratar el delito sin basarse en el castigo merecido." }
+      ]
+    }
+  ],
+  "para_estudiar": {
+    "ideas": [
+      { "id": "i-problema", "idea": "El problema: si todo está causado, ¿pudiste haber hecho otra cosa?", "piezas": ["consecuencia", "determinismo-duro", "agnosticos"] },
+      { "id": "i-posturas", "idea": "Compatibilistas e incompatibilistas: la respuesta depende de qué entiendas por ser libre.", "piezas": ["compatibilismo", "libertarismo", "incompatibilismo-duro", "depende-libre", "frankfurt", "hume", "kant"] },
+      { "id": "i-ciencia", "idea": "La neurociencia ha medido cosas interesantes, pero su lectura se discute y no ha cerrado la pregunta.", "piezas": ["libet", "soon", "schurger", "dudas-experimentos"] },
+      { "id": "i-responsabilidad", "idea": "Lo que está en juego es la responsabilidad: reprochar, premiar y castigar.", "piezas": ["strawson", "cuarentena", "defensa"] }
+    ],
+    "relaciones": [
+      { "de": "i-problema", "a": "i-posturas", "tipo": "explica", "porque": "Cada postura es una respuesta distinta al mismo problema." },
+      { "de": "i-ciencia", "a": "i-problema", "tipo": "amplia", "porque": "Los experimentos intentan llevar el problema al laboratorio." },
+      { "de": "i-posturas", "a": "i-responsabilidad", "tipo": "consecuencia", "porque": "Según la postura, castigar tiene un sentido u otro." }
+    ]
+  },
+  "visualizacion": "Constelación de posturas sobre dos ejes (¿está todo determinado?, ¿somos libres?), con autores, argumentos y experimentos colocados donde caen, porque la pregunta es un mapa de desacuerdos, no una historia."
+}

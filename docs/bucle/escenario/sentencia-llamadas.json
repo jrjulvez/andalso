@@ -1,0 +1,28 @@
+{
+ "entrada": "¿Qué significa que el Constitucional anulara el estado de alarma de 2020?",
+ "segundos": 63,
+ "usd": 0.105,
+ "llamadas": [
+  {
+   "tipo": "esquema",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 30.2,
+   "entrada": 26863,
+   "salida": 4224,
+   "busquedas": 3,
+   "usd": 0.048
+  },
+  {
+   "tipo": "comprobación",
+   "modelo": "claude-haiku-5-5",
+   "estado": 200,
+   "segundos": 28.1,
+   "entrada": 33253,
+   "salida": 4708,
+   "busquedas": 3,
+   "usd": 0.057
+  }
+ ],
+ "errores": []
+}

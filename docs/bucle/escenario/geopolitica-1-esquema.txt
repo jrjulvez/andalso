@@ -1,0 +1,289 @@
+```json
+{
+  "analisis": {
+    "titulo": "",
+    "descripcion": "i China lograra la reunificación o si un conflicto armado interrumpiera la producción.",
+    "estado": "comprobado",
+    "fuente": "https://www.casaasia.es/actualidad/taiwan-una-potencia-tecnologica-a-nivel-mundial",
+    "fecha": "2026-11-29"
+  },
+  "papeles": {
+    "interes": "Interés estratégico de cada actor",
+    "arma": "El «escudo de silicio»: semiconductores como factor de seguridad",
+    "tension": "Estrategias de presión e invasión soft",
+    "voces": "Qué dice cada lado",
+    "futuro": "Escenarios posibles"
+  },
+  "ideas": [
+    {
+      "id": "tsmc",
+      "papel": "interes",
+      "n": "TSMC domina más de la mitad del mercado mundial",
+      "d": "Taiwan Semiconductor Manufacturing Company controla más del 50% del mercado global de fabricación de semiconductores. TSMC es un fabricante por contrato que produce chips diseñados por Apple, Qualcomm, Intel, Broadcom y otros. Ubicada principalmente en Taipéi y el suroeste de la isla.",
+      "quien": "Semiconductor Industry Association, Boston Consulting Group",
+      "estado": "comprobado",
+      "fuente": "https://www.z2data.com/es/insights/where-are-semiconductor-fabs-currently-being-built-around-the-world",
+      "lugar": {
+        "n": "Taipéi, Taiwán",
+        "lat": 25.0330,
+        "lon": 121.5654
+      }
+    },
+    {
+      "id": "escudo",
+      "papel": "arma",
+      "n": "«Escudo de silicio»: la concentración como garantía de defensa",
+      "d": "Taiwán argumenta que poseer el 92% de la capacidad de chips más avanzados garantiza que Estados Unidos acudirá a su defensa si China intenta una invasión. Esta supremacía tecnológica es una disuasión económica y estratégica. El gobierno taiwanés lo denomina explícitamente «escudo de silicio».",
+      "quien": "Gobierno de Taiwán",
+      "estado": "opinión",
+      "fuente": "https://www.expansion.com/economia/financial-times/2022/11/04/636527a6e5fdeafd3e8b45f8.html"
+    },
+    {
+      "id": "china",
+      "papel": "voces",
+      "n": "China: «reunificación inevitable» y «tarea histórica ineludible»",
+      "d": "El Gobierno chino afirma que la reunificación con Taiwán es una tendencia histórica inevitable. Tras las elecciones locales de noviembre de 2026, el portavoz Zhang Han del Consejo de Estado dijo que «por mucho que cambie el panorama político, no podrá frenar la gran tendencia histórica de que la patria debe reunificarse». Xi Jinping etiquetó la reunificación como «tarea ineludible» para el Partido Comunista.",
+      "quien": "Xi Jinping, Zhang Han (portavoz Consejo de Estado)",
+      "estado": "comprobado",
+      "fecha": "2026-11-29",
+      "fuente": "https://www.dw.com/es/el-gobierno-de-china-advierte-que-reunificaci%C3%B3n-con-taiw%C3%A1n-es-inevitable-tras-los-comicios-locales/a-80088947"
+    },
+    {
+      "id": "presion_china",
+      "papel": "tension",
+      "n": "China erosiona la soberanía taiwanesa mediante incursiones costeras",
+      "d": "Desde 2026, la Guardia Costera china (CCG) y barcos pesqueros chinos patrullan constantemente aguas taiwanesas. Entre el 23 y 25 de noviembre de 2026, Taiwán expulsó 1 carguero, 3 naves y 4 barcos pesqueros chinos. Esta estrategia está diseñada para erosionar la soberanía taiwanesa y reforzar las reclamaciones de Pekín sobre la isla.",
+      "quien": "Understanding War (ISW), Taiwán",
+      "estado": "comprobado",
+      "fecha": "2026-11-23",
+      "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026"
+    },
+    {
+      "id": "eeuu",
+      "papel": "voces",
+      "n": "Estados Unidos respalda democracia de Taiwán, critica amenazas chinas",
+      "d": "El 2 de diciembre de 2026, EE.UU. resaldó el derecho de Taiwán a ejercer su democracia libremente ante las amenazas del régimen chino. Washington advierte que China combate «con firmeza» a las «fuerzas separatistas» y se opone a la «injerencia» estadounidense. Xi Jinping pidió a EE.UU. hacer el «cosa correcta» sobre Taiwán para evitar graves daños en relaciones bilaterales.",
+      "quien": "Administración Biden/actual, Xi Jinping",
+      "estado": "comprobado",
+      "fecha": "2026-12-02",
+      "fuente": "https://www.infobea.com/america/mundo/2026/12/02/estados-unidos-respaldo-a-taiwan-en-su-derecho-a-ejercer-su-democracia-libre-ante-las-amenazas-del-regimen-chino"
+    },
+    {
+      "id": "economia",
+      "papel": "interes",
+      "n": "Taiwán supone el 15% de su propio PIB por semiconductores",
+      "d": "La industria de chips integrados (IC) alcanzó 145.700 millones de dólares en 2021, representando aproximadamente el 15% del PIB de Taiwán. La industria global de semiconductores tendrá un valor estimado de un billón de dólares en 2030. Esta concentración también genera riesgo: una sola interrupción podría colapsar cadenas de suministro globales.",
+      "quien": "Dialnet, análisis económico",
+      "estado": "comprobado",
+      "fuente": "https://dialnet.unirioja.es/servlet/articulo?codigo=9126191",
+      "fecha": "2021"
+    },
+    {
+      "id": "produccion",
+      "papel": "arma",
+      "n": "Asia fabrica el 80% de semicondutores; Taiwán domina la avanzada",
+      "d": "Taiwán controla el 60% de la fabricación mundial de chips y el 92% de los chips avanzados (5-7 nanómetros). Esta cadena de suministro es global: Apple, Qualcomm, Intel, Broadcom dependen de Taiwán. Una disrución interrumpiría smartphones, computadoras, infraestructura 5G y sistemas de defensa en Occidente.",
+      "quien": "Boston Consulting Group, Semiconductor Industry Association",
+      "estado": "comprobado",
+      "fuente": "https://www.z2data.com/es/insights/where-are-semiconductor-fabs-currently-being-built-around-the-world"
+    },
+    {
+      "id": "diplo",
+      "papel": "tension",
+      "n": "China ha cortado contacto oficial con Taiwan desde 2016",
+      "d": "La República Popular China (PRC) interrumpió las relaciones diplomáticas oficiales con el Gobierno de Taiwán tras la victoria electoral del Partido Democrático Progresista en 2016. Pekín promueve diálogos con el Kuomintang (KMT), oposición pro-unificación, como interlocutor alternativo. Esta táctica divide políticamente a Taiwán.",
+      "quien": "Understanding War, registros diplomáticos",
+      "estado": "comprobado",
+      "fuente": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026",
+      "fecha": "2016"
+    },
+    {
+      "id": "democracia",
+      "papel": "voces",
+      "n": "Elecciones locales en Taiwán (29 de noviembre de 2026)",
+      "d": "El Partido Democrático Progresista ganó 10 de 22 alcaldías, el doble que en 2022. El presidente Lai Ching-te reforzó su posición pro-soberanía. Kuomintang (KMT), más cercano a China, perdió terreno. La participación electoral refleja que la mayoría de taiwaneses apoyan mantener su status quo: democracia, sistema propio, pero sin declarar independencia formal (evitar escalada).",
+      "quien": "Reuters, DW",
+      "estado": "comprobado",
+      "fecha": "2026-11-29",
+      "fuente": "https://www.dw.com/es/el-gobierno-de-china-advierte-que-reunificaci%C3%B3n-con-taiw%C3%A1n-es-inevitable-tras-los-comicios-locales/a-80088947"
+    },
+    {
+      "id": "escenario_1",
+      "papel": "futuro",
+      "n": "Escenario 1: Status quo indefinido",
+      "d": "Taiwán mantiene autonomía democrática, sigue siendo fabricante global de chips. China ejerce presión soft: incursiones costeras, coerción económica, diálogos con oposición. Estados Unidos mantiene apoyo implícito a través de ventas de armas y cooperación tecnológica. Riesgo: erosión lenta de soberanía.",
+      "estado": "especulativo"
+    },
+    {
+      "id": "escenario_2",
+      "papel": "futuro",
+      "n": "Escenario 2: Conflicto armado",
+      "d": "China intenta invasión o bloqueo militar. Taiwán se defiende con apoyo estadounidense. Interrupción catastrófica de producción de semiconductores. Consecuencias globales: crisis en IA, telecomunicaciones, defensa, automoción. Economía mundial se paralizaría durante meses.",
+      "estado": "especulativo"
+    },
+    {
+      "id": "escenario_3",
+      "papel": "futuro",
+      "n": "Escenario 3: Deslocalización de producción",
+      "d": "EE.UU. e Intel buscan producir chips en territorio americano para reducir dependencia de Taiwán. Taiwán diversifica capacidad a aliados (Corea del Sur, Japón, Vietnam). TSMC abre fábricas fuera de la isla. Taiwán pierde ventaja estratégica gradualmente.",
+      "estado": "especulativo"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "tsmc",
+      "a": "escudo",
+      "tipo": "explicaCausa",
+      "porque": "La concentración de TSMC justifica que EE.UU. defienda Taiwán"
+    },
+    {
+      "de": "tsmc",
+      "a": "produccion",
+      "tipo": "amplia",
+      "porque": "TSMC es el centro de la hegemonía taiwanesa en chips avanzados"
+    },
+    {
+      "de": "china",
+      "a": "presion_china",
+      "tipo": "consecuencia",
+      "porque": "La retórica de reunificación necesita acciones que erosionen soberanía"
+    },
+    {
+      "de": "presion_china",
+      "a": "democracia",
+      "tipo": "contradice",
+      "porque": "Taiwán refuerza su independencia política ante presión china"
+    },
+    {
+      "de": "eeuu",
+      "a": "escudo",
+      "tipo": "sostiene",
+      "porque": "EE.UU. respalda la narrativa de que los chips son factor de defensa"
+    },
+    {
+      "de": "economia",
+      "a": "interes",
+      "tipo": "explicaCausa",
+      "porque": "El valor económico de Taiwán motiva su importancia geopolítica"
+    },
+    {
+      "de": "diplo",
+      "a": "presion_china",
+      "tipo": "amplia",
+      "porque": "El corte diplomático permite a China presionar a través de otros canales"
+    },
+    {
+      "de": "produccion",
+      "a": "escenario_2",
+      "tipo": "consecuencia",
+      "porque": "Interrumpir Taiwán paraliza cadenas de suministro globales"
+    },
+    {
+      "de": "china",
+      "a": "diplo",
+      "tipo": "explicaCausa",
+      "porque": "Estrategia china de dividir a Taiwán mediante aislamiento diplomático"
+    },
+    {
+      "de": "eeuu",
+      "a": "democracia",
+      "tipo": "sostiene",
+      "porque": "EE.UU. apoya que Taiwán ejerza democracia libremente"
+    },
+    {
+      "de": "tsmc",
+      "a": "escenario_3",
+      "tipo": "precede",
+      "porque": "La dependencia de TSMC impulsa planes de deslocalización en Occidente"
+    },
+    {
+      "de": "presion_china",
+      "a": "escenario_1",
+      "tipo": "amplia",
+      "porque": "Coerción constante mantiene Taiwán en tensión creciente"
+    },
+    {
+      "de": "democracia",
+      "a": "china",
+      "tipo": "contradice",
+      "porque": "Elecciones libres en Taiwán cuestionan el relato de reunificación inevitable"
+    },
+    {
+      "de": "economia",
+      "a": "escenario_2",
+      "tipo": "consecuencia",
+      "porque": "Pérdida de producción de chips causaría colapso económico global"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "¿Qué ocurriría con 2.300 millones de personas que dependen de chips taiwaneses?",
+        "porque": "Rara vez se habla de las consecuencias humanitarias reales de un corte de suministro: hospitales sin equipos, infraestructura de agua sin control, automoción paralizada"
+      },
+      {
+        "q": "¿Pueden EE.UU. y Occidente realmente abandonar Taiwán sin colapso tecnológico?",
+        "porque": "Aunque se promete deslocalización de chips, TSMC tardará años; entretanto, la dependencia es total"
+      },
+      {
+        "q": "¿Qué pasa con los 23 millones de taiwaneses en un conflicto armado?",
+        "porque": "La ecuación geopolítica trata a Taiwán como pieza, no como isla con población y futuro propio"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["china", "democracia"],
+        "porque": "China afirma reunificación inevitable; Taiwán vota libremente para mantener status quo, mostrando que la isla se resiste activamente"
+      },
+      {
+        "entre": ["escudo", "escenario_2"],
+        "porque": "El «escudo de silicio» asume que EE.UU. actuará; pero un conflicto nuclear entre potencias es impredecible"
+      },
+      {
+        "entre": ["economia", "escenario_3"],
+        "porque": "Mientras TSMC es vital, Occidente invierte en deslocalizar; Taiwán pierde poder gradualmente"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "¿Cuál es la intención real de las incursiones costeras chinas: erosión lenta o preparación para invasión?",
+        "porque": "Se desconoce si la presión china tiene cronograma fijo o es indefinida"
+      },
+      {
+        "q": "¿Garantizaría EE.UU. militarmente a Taiwán si China invade, pese a riesgos nucleares?",
+        "porque": "La doctrina estadounidense es ambigua: apoyo oficial pero sin compromiso explícito"
+      },
+      {
+        "q": "¿Pueden completarse fábricas de chips en EE.UU. antes de un conflicto potencial?",
+        "porque": "La carrera temporal entre deslocalización y escalada es desconocida"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "actores",
+    "porque": "Taiwán es el eje de un triángulo entre China, EE.UU. y la economía global; los actores y sus intereses definen qué puede pasar"
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Cómo afectaría un corte de chips taiwaneses a la economía española ahora?",
+      "porque": "Porque vives en España y una industria, finanzas o infraestructura digital depende de tecnología chips; entender la vulnerabilidad real",
+      "anade": {
+        "lado": "interes",
+        "rama": "Dependencia europea de Taiwán",
+        "cuelga": ["tsmc", "produccion"]
+      }
+    },
+    {
+      "tipo": "cruzar",
+      "pregunta": "¿Es la soberanía de Taiwán un derecho democrático o una pieza de ajedrez estratégico?",
+      "porque": "Se cruza con tu tema de Filosofía: el derecho a la autodeterminación choca con geopolítica donde los pueblos pequeños son canjeables",
+      "anade": {
+        "lado": "voces",
+        "rama": "Tensión entre valores universales y poder",
+        "cuelga": ["democracia"]
+      }
+    }
+  ]
+}
+```

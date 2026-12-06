@@ -1,0 +1,31 @@
+{
+  "id": "esq-dinosaurios", "titulo": "¿Por qué se extinguieron los dinosaurios?", "sub": "La cadena que va de una roca del espacio a un mundo de mamíferos, y lo que aún se discute.",
+  "forma": "ciencia", "visualizacion": "causa",
+  "centro": { "id": "q", "titulo": "La extinción de hace 66 millones de años", "texto": "Hace unos 66 millones de años desapareció en poco tiempo la mayor parte de la vida en la Tierra, incluidos todos los dinosaurios salvo las aves. Hoy casi todos los científicos lo atribuyen al impacto de un asteroide.", "fecha": -66000000, "lugar": { "n": "Chicxulub", "lat": 21.40, "lon": -89.52 }, "fuente": { "n": "Nature Reviews Earth & Environment (2022)", "url": "https://www.nature.com/articles/s43017-022-00283-y" }, "estado": "comprobado" },
+  "ideas": [
+    { "id": "asteroide", "papel": "causas", "titulo": "Un asteroide de unos 10 km", "fecha": -66000010, "fechaTxt": "hace 66 millones de años", "lugar": { "n": "Yucatán", "lat": 21.40, "lon": -89.52 }, "texto": "Una roca de unos diez kilómetros chocó contra lo que hoy es la península de Yucatán.", "fuente": { "n": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chicxulub_crater" }, "estado": "comprobado" },
+    { "id": "polvo", "papel": "efectos", "titulo": "Polvo y azufre en el cielo", "texto": "El impacto lanzó a la atmósfera roca pulverizada, hollín y azufre que taparon el sol.", "estado": "comprobado" },
+    { "id": "invierno", "papel": "efectos", "titulo": "Un invierno de impacto", "texto": "Meses o años de oscuridad y frío en todo el planeta.", "estado": "comprobado" },
+    { "id": "fotosintesis", "papel": "efectos", "titulo": "Se apaga la fotosíntesis", "texto": "Sin luz, las plantas y el plancton dejaron de producir alimento.", "estado": "comprobado" },
+    { "id": "cadena", "papel": "efectos", "titulo": "Se rompe la cadena alimentaria", "texto": "Primero cayeron los herbívoros grandes y, tras ellos, los carnívoros.", "estado": "comprobado" },
+    { "id": "tres", "papel": "viene", "titulo": "Desaparecen tres de cada cuatro especies", "texto": "El impacto causó la extinción de los dinosaurios y de alrededor de tres cuartas partes de las especies.", "fuente": { "n": "Nature Reviews Earth & Environment (2022)", "url": "https://www.nature.com/articles/s43017-022-00283-y" }, "estado": "comprobado" },
+    { "id": "mamiferos", "papel": "viene", "titulo": "Los mamíferos ocupan el sitio", "texto": "Con los grandes reptiles fuera, los mamíferos se diversificaron y ocuparon sus nichos." , "estado": "comprobado" },
+    { "id": "aves", "papel": "viene", "titulo": "Las aves, dinosaurios que sobrevivieron", "texto": "Las aves descienden de dinosaurios terópodos: una rama sobrevivió.", "estado": "comprobado" },
+    { "id": "alvarez", "papel": "voces", "titulo": "Los Alvarez y el iridio", "fecha": 1980, "lugar": { "n": "Gubbio", "lat": 43.3517, "lon": 12.5774 }, "texto": "En 1980, Luis y Walter Alvarez, con Frank Asaro y Helen Michel, hallaron en una capa de arcilla de Gubbio, en Italia, un exceso de iridio, un metal raro en la Tierra y común en los asteroides.", "fuente": { "n": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Alvarez_hypothesis" }, "estado": "comprobado" },
+    { "id": "keller", "papel": "voces", "titulo": "Keller: fueron los volcanes", "lugar": { "n": "Trampas del Decán", "lat": 18.5, "lon": 73.8 }, "texto": "La paleontóloga Gerta Keller sostiene que las enormes erupciones del Decán, en la India, causaron una extinción más gradual.", "estado": "discutido", "quien": "Gerta Keller" },
+    { "id": "decan", "papel": "abierto", "titulo": "¿Cuánto pesaron los volcanes?", "texto": "Las erupciones del Decán coincidieron en el tiempo. Una revisión de 2016 concluyó que el impacto desencadenó la extinción; el papel de los volcanes sigue en debate." }
+  ],
+  "relaciones": [
+    { "a": "asteroide", "b": "q", "tipo": "provoca", "porque": "el choque" },
+    { "a": "q", "b": "polvo", "tipo": "provoca", "porque": "la nube" },
+    { "a": "polvo", "b": "invierno", "tipo": "provoca", "porque": "sin sol" },
+    { "a": "invierno", "b": "fotosintesis", "tipo": "provoca", "porque": "sin luz" },
+    { "a": "fotosintesis", "b": "cadena", "tipo": "provoca", "porque": "sin alimento" },
+    { "a": "cadena", "b": "tres", "tipo": "provoca", "porque": "la gran extinción" },
+    { "a": "tres", "b": "mamiferos", "tipo": "despues", "porque": "huecos que llenar" },
+    { "a": "tres", "b": "aves", "tipo": "despues", "porque": "una rama que sobrevive" },
+    { "a": "alvarez", "b": "asteroide", "tipo": "explica", "porque": "la pista del iridio" },
+    { "a": "keller", "b": "asteroide", "tipo": "contradice", "porque": "otra causa principal" },
+    { "a": "decan", "b": "keller", "tipo": "amplia", "porque": "lo que queda por medir" }
+  ]
+}
