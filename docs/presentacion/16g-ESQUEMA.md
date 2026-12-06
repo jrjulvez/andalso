@@ -156,6 +156,30 @@ Capturas nuevas: `*-11-prueba-jugando.png`, `*-12-prueba-fin.png` (la pregunta a
 
 Capturas nuevas: `*-20-tema-desamortizacion.png`, `*-21-repasalas.png`, `escritorio-22-tiempo-ancho-sinfecha.png`.
 
+## Quinta pasada (06-12-2026)
+
+Medido en la app (`mesa/escenario/`) con los nueve ejemplos, en cada forma y en escritorio y móvil, contra el área útil que devuelve `area()`. Lo que pedía la crítica de diseño de la tercera pasada:
+
+- **Área útil estricta en posturas y constelación**: `separa` y `coloca` aceptan ahora un límite de alto además del de ancho, y el plano entero (ideas, polos y flechas) cabe a zoom 1. En el móvil, empieza arriba y de alto se recorre; nada se sale por los lados. Los ejes solo se dibujan si tienen nombre (unos ejes sin nombre no dicen nada).
+- **Tiempo**: «Sin fecha» es una balda bajo el eje, en columnas, y no una columna más; el encuadre siempre dentro. El reparto prueba alturas de carril y huecos más estrechos hasta que cabe. En el móvil la línea empieza arriba.
+- **Causa con 21 ideas**: las columnas se reparten el ancho de la pantalla (cada una mide lo que su rótulo más ancho, más el hueco de la flecha). El hueco entre ideas se estrecha hasta que cabeceras, cadena y «Al margen» caben de alto. Desde 16 ideas va en modo breve (sin fecha bajo el nombre, rótulos más estrechos). Cada cabecera tiene un nombre por nivel y nunca se repite: «De dónde viene», «Antes aún», «Más atrás»… y «Lo que provocó», «Lo que vino después»…; se mantienen «Las explicaciones», «Lo que pasó» y «Lo que sigue abierto» cuando la columna es eso. «Al margen» va 56 px bajo el rótulo más bajo de la cadena.
+- **Flechas en codos**: tramos rectos con giros de 90° y radio 8, de 1,2 px, sin llaves. Los saltos de más de una columna van por un carril sobre las cabeceras, tenues (0,35), y se encienden con el foco. En el móvil solo se dibujan los saltos entre tramos seguidos; los demás, con el foco.
+- **Mapa**: solo se ofrece con tres lugares distintos o más (la Constitución ya no lo ofrece). «Sin lugar» va en columnas que no pasan de la fila de mando. Las ideas de un mismo sitio forman un corro sin nadie arriba del todo, y cada rótulo mira hacia fuera.
+- **Mapa de ideas con 21 ideas**: si un lado va en dos columnas y aún no cabe, los rótulos se estrechan (148 px) antes que salir del margen.
+- **Ficha y bocadillos**: en escritorio, la ficha empieza donde empieza el área útil y no tapa la cabecera. Con la ficha abierta no hay bocadillos de porqué. Al pasar por encima salen solo los de esa idea, en Instrument Sans 13 px, y nunca dos encima uno de otro.
+- **Fuera lo que huele a plantilla**: sin estrellas ni órbitas de fondo.
+- **La comparación de la pregunta abierta, sin veredicto**: sin IA no se puede juzgar si una respuesta es correcta. Ahora solo dice «Piezas que nombras» y «Piezas que no», con el texto entero de cada pieza, y una línea honesta: «Esto mira qué piezas usas, no si tu respuesta es correcta».
+- **API**: `area()` devuelve el área útil `{t, b, l, r, W, H}` en píxeles del contenedor, y el contenedor guarda la API en `el.esquema` (la app la monta dentro de una función y no queda global).
+- **Prueba**: `herramientas/pruebas/esquema.js` abre la app con los nueve ejemplos, recorre todas sus formas en escritorio y móvil y comprueba:
+  - la hoja mide más de 400 px;
+  - nada sale del área útil, ningún rótulo pisa a otro y ninguna cabecera se repite;
+  - el mapa solo aparece con tres lugares o más;
+  - no hay estrellas ni órbitas;
+  - la ficha y los bocadillos cumplen lo de arriba;
+  - no hay ningún error de consola.
+
+Capturas nuevas: `app-escritorio-*.png` y `app-movil-*.png` (Constitución, desamortización y 98 en constelación, causa y tiempo) y `app-escritorio-ficha.png`.
+
 ## Cómo lo enchufa `mesa/escenario/`
 
 ```js

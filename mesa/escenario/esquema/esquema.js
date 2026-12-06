@@ -200,7 +200,9 @@
     const I = E.ideas.filter(i => !i.centro), f = ['ideas'];
     if (E.ideas.filter(i => tiempoDe(i.fecha) != null).length >= 3) f.push('tiempo');
     const roles = new Set(I.map(i => (PAPELES[i.papel] || [])[2]));
-    if (E.relaciones.filter(r => CAUSAL.has(r.tipo)).length >= 2 || (roles.has('antes') && (roles.has('despues') || roles.has('luego')))) f.push('causa');
+    // causa y efecto, solo si al menos un tercio de las ideas entra en la cadena (si casi todo quedaría «al margen», no es su forma)
+    const enCadena = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2]) || E.relaciones.some(r => CAUSAL.has(r.tipo) && (r.a === i.id || r.b === i.id))).length;
+    if ((E.relaciones.filter(r => CAUSAL.has(r.tipo)).length >= 2 || (roles.has('antes') && (roles.has('despues') || roles.has('luego')))) && enCadena * 3 >= I.length) f.push('causa');
     // el mapa, solo con tres sitios distintos o más (los de una misma ciudad cuentan como uno)
     const sitios = []; E.ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sitios.some(s => Math.abs(s.lat - l.lat) < .08 && Math.abs(s.lon - l.lon) < .08)) sitios.push(l); });
     if (sitios.length >= 3) f.push('mapa');
@@ -214,6 +216,9 @@
     // la línea del tiempo no es la de entrada si más de un tercio de las ideas no tiene fecha: lo sin fecha le robaría la línea
     const I = E.ideas.filter(i => !i.centro), sinF = I.filter(i => tiempoDe(i.fecha) == null).length;
     if (sinF * 3 > I.length) { const j = ok.indexOf('tiempo'); if (j >= 0) ok.splice(j, 1); }
+    // ni causa y efecto si menos de la mitad de las ideas entran en la cadena: al abrir, mejor otra vista
+    const enCad = I.filter(i => ['antes', 'postura', 'despues', 'luego'].includes((PAPELES[i.papel] || [])[2]) || E.relaciones.some(r => CAUSAL.has(r.tipo) && (r.a === i.id || r.b === i.id))).length;
+    if (enCad * 2 < I.length) { const j = ok.indexOf('causa'); if (j >= 0) ok.splice(j, 1); }
     for (const k of [E.visualizacion, E.forma]) { const f = FORMA_DE[sinAc(k).replace(/[^a-z]/g, '')]; if (f && ok.includes(f)) return f; }
     // texto libre («Línea del tiempo con un mapa del viaje…»): la primera forma que nombra y que estos datos pueden pintar
     const t = sinAc(E.visualizacion + ' ' + E.forma), PAL = [['mapa', 'mapa'], ['viaje', 'mapa'], ['ruta', 'mapa'], ['linea del tiempo', 'tiempo'], ['cronolog', 'tiempo'], ['epoca', 'tiempo'], ['museo', 'tiempo'], ['causa', 'causa'], ['constelacion', 'constelacion'], ['posturas', 'constelacion'], ['actores', 'actores'], ['campo', 'campo'], ['alineacion', 'campo']];
@@ -384,7 +389,10 @@
       }
       N.r = i.centro ? 9 : 6;
     }
-    function ponMeta(N) { const m = S.forma === 'ideas' ? N.metaIdeas : N.meta, sm = N.el.querySelector('small'); if (sm.textContent !== m) sm.textContent = m || ''; sm.style.display = m ? '' : 'none'; }
+    // si más de la mitad de las ideas llevan el mismo año (Descartes: casi todo «1641»), no se repite en cada una: queda en la ficha
+    const anoDe = i => (String(i.fecha || '').match(/-?\d{3,4}/) || [])[0];
+    function anoRepetido() { const I = E.ideas.filter(i => !i.centro), n = {}; I.forEach(i => { const a = anoDe(i); if (a) n[a] = (n[a] || 0) + 1; }); const [a, c] = Object.entries(n).sort((x, y) => y[1] - x[1])[0] || []; return c * 2 > I.length ? a : null; }
+    function ponMeta(N) { const i = N.i, rep = S.forma !== 'tiempo' && !i.centro && !i.pregunta && anoDe(i) && anoDe(i) === anoRepetido(); const m = rep ? (S.forma === 'ideas' ? (i.sub && i.sub.length < 40 && !i.sub.includes(anoDe(i)) ? i.sub : '') : (i.lugar && i.lugar.n) || '') : S.forma === 'ideas' ? N.metaIdeas : N.meta, sm = N.el.querySelector('small'); if (sm.textContent !== m) sm.textContent = m || ''; sm.style.display = m ? '' : 'none'; }
     function mide(N) { N.w = N.et.offsetWidth || 120; N.h = N.et.offsetHeight || 34; const bq = N.el.querySelector('.bloque'); if (bq) { N.bw = bq.offsetWidth || 520; N.bh = bq.offsetHeight || 220; } }
     // en el mapa de ideas la ficha del centro crece y mengua con el zoom (como el anillo que la rodea)
     const escBloque = k => lim(k != null ? k : S.kPrueba != null ? S.kPrueba : S.cam.k, .74, 1.1);
@@ -406,11 +414,12 @@
     function cajaEt(N, lado) { // solo el rótulo, respecto al punto
       const r = N.r, w = N.w, h = N.h, d = N.desp || 0;
       if (lado === 'medio') { const s = escBloque(), bw = (N.bw || 520) * s / 2, bh = (N.bh || 220) * s / 2; return [-bw, -bh, bw, bh]; }
-      if (lado === 'izq') return [-r - 7 - w, -9, -r - 7, -9 + h];
+      const t0 = N.i && N.i.centro ? -13 : -9; // el titular del centro sube un poco más (esquema.css)
+      if (lado === 'izq') return [-r - 7 - w, t0, -r - 7, t0 + h];
       const e = N.edx || 0;
       if (lado === 'arr') return [e - w / 2, -r - 6 - d - h, e + w / 2, -r - 6 - d];
       if (lado === 'aba') return [e - w / 2, r + 5 + d, e + w / 2, r + 5 + d + h];
-      return [r + 7, -9, r + 7 + w, -9 + h];
+      return [r + 7, t0, r + 7 + w, t0 + h];
     }
     const cajaTodo = (N, lado) => { const c = cajaEt(N, lado), r = N.r; return [Math.min(c[0], -r), Math.min(c[1], -r), Math.max(c[2], r), Math.max(c[3], r)]; };
     // caja aproximada de un rótulo del fondo (nombres de anillo, cabeceras de columna, baldas, polos), en pantalla
@@ -423,7 +432,7 @@
       const y0 = tipo === 'anillo' ? Y - h / 2 : tipo === 'polo' ? (tiene('arr') ? Y - h : tiene('aba') ? Y : Y - h / 2) : Y;
       return [x0, y0, x0 + w, y0 + h];
     }
-    function encuadre(pos, kmin, kmax, enfoque, rot, arriba, medioY, extra) {
+    function encuadre(pos, kmin, kmax, enfoque, rot, arriba, medioY, extra, soloAncho) {
       const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b;
       const ns = [...S.nodos.values()].filter(N => pos[N.id] && !pos[N.id].fuera);
       if (!ns.length) return { x: W / 2, y: H / 2, k: 1 };
@@ -431,13 +440,14 @@
         ns.forEach(N => { const p = pos[N.id], c = cajaTodo(Object.assign({}, N, { desp: p.desp || 0 }), p.lado), X = p.x * k + (p.ox || 0), Y = p.y * k + (p.oy || 0); suma([X + c[0], Y + c[1], X + c[2], Y + c[3]]); });
         (rot || []).forEach(z => { const b = cajaRot(z, k); if (b) suma(b); }); if (extra) suma(extra.map(v => v * k)); return [x0, y0, x1, y1]; };
       let lo = .05, hi = kmax || 1.25;
-      const cabe = k => { const b = caja(k); return b[2] - b[0] <= aw && b[3] - b[1] <= ah; };
+      const cabe = k => { const b = caja(k); return b[2] - b[0] <= aw && (soloAncho || b[3] - b[1] <= ah); }; // soloAncho: de alto se recorre (el mapa en el móvil)
       let k;
       if (cabe(hi)) k = hi; else { for (let n = 0; n < 32; n++) { const mid = (lo + hi) / 2; if (cabe(mid)) lo = mid; else hi = mid; } k = lo; }
       const kk = Math.max(k, kmin || .3), b = caja(kk);
       let x = m.l + (aw - (b[2] - b[0])) / 2 - b[0], y = m.t + (ah - (b[3] - b[1])) / 2 - b[1];
       // un eje (la línea del tiempo) va en el medio de la banda útil, siempre que todo siga cabiendo
       if (medioY != null && b[3] - b[1] <= ah) y = lim(m.t + ah / 2 - medioY * kk, m.t - b[1], m.t + ah - b[3]);
+      if (soloAncho && b[3] - b[1] > ah) y = m.t + 12 - b[1]; // más alto que la pantalla: empieza arriba y se recorre
       if (kk > k + 1e-6) { // no cabe entero: se centra en lo importante y se recorre arrastrando
         const f = enfoque || pos[E.centro.id] || { x: 0, y: 0 };
         if (b[2] - b[0] > aw) x = lim(m.l + aw / 2 - f.x * kk, m.l + aw - b[2], m.l - b[0]);
@@ -449,6 +459,7 @@
     // ---------- pintar un fotograma ----------
     // un trazo en codos: tramos rectos con giros de 90° redondeados (radio 8), como un esquema dibujado, no curvas de editor
     const codo = (pts, r = 8) => {
+      pts = pts.filter(p => isFinite(p[0]) && isFinite(p[1])); if (pts.length < 2) return '';
       const f = v => (+v).toFixed(1); let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
       for (let k = 1; k < pts.length - 1; k++) {
         const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], [x2, y2] = pts[k + 1], l1 = Math.hypot(x1 - x0, y1 - y0), l2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, l1 / 2, l2 / 2);
@@ -504,7 +515,8 @@
       });
       const { W, H } = tam(), M = S.M || { t: 0, b: 0 }, pegaCab = S.forma === 'causa' && !esMovil();
       capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); let top = y + (+r.dataset.py || 0); if (pegaCab && r.classList.contains('cabeza')) top = Math.max(top, M.t); r.style.left = (x + (+r.dataset.px || 0)) + 'px'; r.style.top = top + 'px'; });
-      porques.forEach(q => { try { const L = q.l.el.getTotalLength(), p = q.l.el.getPointAtLength(L / 2), w = q.el.offsetWidth || 200; q.el.style.left = lim(p.x, 8 + w / 2, W - 8 - w / 2) + 'px'; q.el.style.top = lim(p.y, 30, H - 30) + 'px'; } catch (e) { } });
+      const puestosPq = []; // dos porqués no se pisan: el que chocaría con uno ya puesto no se enseña
+      porques.forEach(q => { try { const L = q.l.el.getTotalLength(), p = q.l.el.getPointAtLength(L / 2), w = q.el.offsetWidth || 200, h = q.el.offsetHeight || 24, x = lim(p.x, 8 + w / 2, W - 8 - w / 2), y = lim(p.y, 30, H - 30); q.el.style.left = x + 'px'; q.el.style.top = y + 'px'; const R = [x - w / 2, y - h / 2 - 14, x + w / 2, y + h / 2 - 14], pisa = puestosPq.some(B => R[0] < B[2] + 4 && R[2] > B[0] - 4 && R[1] < B[3] + 4 && R[3] > B[1] - 4); q.el.classList.toggle('on', !pisa); if (!pisa) puestosPq.push(R); } catch (e) { } });
       const z = $('.esq-zoom span'); if (z) z.textContent = Math.round(k * 100) + '%';
       const es = $('.esq-escala'); if (es) { const mU = S.L && S.L.escala; es.hidden = !mU; if (mU) { const obj = 110 * mU / k, pot = Math.pow(10, Math.floor(Math.log10(obj))), largo = [1, 2, 5, 10].map(f => f * pot).filter(v => v <= obj).pop() || pot; es.firstChild.style.width = (largo * k / mU).toFixed(1) + 'px'; es.lastChild.textContent = largo >= 1000 ? fmtNum(largo / 1000) + ' km' : Math.round(largo) + ' m'; } }
     }
@@ -551,13 +563,15 @@
       const movil = esMovil(), base = visibles().filter(i => !i.centro && !i.mia && !i.tirado && !i.pregunta);
       // muchas ideas: solo el título, hasta dos líneas (la fecha sigue en la ficha y en las otras vistas)
       const breve = !movil && base.length >= 12;
-      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.toggle('breve', breve); mide(N); });
+      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.toggle('breve', breve); N.el.classList.remove('breve2'); mide(N); });
       const { W } = tam(), M = margenes(), aw = W - M.l - M.r, N0 = S.nodos.get(E.centro.id), bw = (N0 && N0.bw) || 520, wl = breve ? 180 : 212;
       // el zoom del mapa de ideas es fijo (los rótulos miden lo mismo a cualquier zoom); solo el bloque central se encoge si no cabe
       const kA = movil ? 1 : lim((aw / 2 - 120 - 13 - wl) * 2 / bw, .88, 1);
       let k = kA, R;
       // si no cabe (un lado en dos columnas), se encoge el bloque central antes que dejar ideas fuera
       for (;;) { S.kPrueba = k; R = ideasCon(k, wl); delete S.kPrueba; if (movil || S.excesoIdeas <= 0 || k <= .74) break; k = Math.max(.74, k - .04); }
+      // aún no cabe (muchas ideas, un lado en dos columnas): rótulos más estrechos antes que dejar nada fuera del área útil
+      if (!movil && breve && S.excesoIdeas > 0) { S.nodos.forEach(N => { if (!N.i.centro) { N.el.classList.add('breve2'); mide(N); } }); S.kPrueba = k; R = ideasCon(k, 148); delete S.kPrueba; }
       return R;
     };
     function ideasCon(kA, wl) {
@@ -786,10 +800,10 @@
         // el hueco entre ideas se estrecha hasta que cabeceras, cadena y lo que queda al margen caben de alto
         const { W, H } = tam(), M = margenes(), aw = W - M.l - M.r - 12, ah = H - M.t - M.b - 8;
         const wMax = cs => Math.max(90, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22))));
-        const anchos = cols.map(cs => 13 + wMax(cs)), suma = anchos.reduce((t, w) => t + w, 0);
+        const anchos = cols.map((cs, n) => Math.max(13 + wMax(cs), cajaRot({ x: 0, y: 0, dx: -8, html: esc(cabezas[n]), cl: 'cabeza izq' }, 1)[2] + 4)), suma = anchos.reduce((t, w) => t + w, 0);
         const gapX = cols.length > 1 ? lim((aw - suma) / (cols.length - 1), 56, 120) : 0, X = [0];
         for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + anchos[n - 1] + gapX);
-        xCol = n => X[n] - X[n0]; codoX = n => (n < cols.length - 1 ? xCol(n) + anchos[n] + gapX / 2 : null);
+        xCol = n => X[n] - X[n0]; codoX = n => (n != null && n >= 0 && n < cols.length - 1 ? xCol(n) + anchos[n] + gapX / 2 : null);
         const filasM = []; { let x = 0, fila = []; margen.forEach(i => { const w = wDe(i.id) + 48; if (x + w > aw && fila.length) { filasM.push(fila); fila = []; x = 0; } fila.push([i, x, w]); x += w; }); if (fila.length) filasM.push(fila); }
         const altoFila = f => Math.max(...f.map(([i]) => hDe(i.id))) + 6 + 5 + 22;
         const altoM = margen.length ? 56 + filasM.reduce((t, f) => t + altoFila(f), 0) - 16 : 0;
@@ -854,8 +868,9 @@
       if (movil) sitios.forEach(s => { if (s.xs.length < 3) return; s.xs.sort((a, b) => (b.centro ? 1 : 0) - (a.centro ? 1 : 0) || grado(b.id) - grado(a.id)); racimos.push({ n: (s.n || 'Aquí').split(',')[0], xs: s.xs.splice(1) }); });
       sitios.forEach(s => {
         const n = s.xs.length; s.xs.sort((a, b) => (b.centro ? 1 : 0) - (a.centro ? 1 : 0));
-        s.xs.forEach((i, k) => { const p = { x: s.x, y: s.y, lado: 'der' }; if (n > 1) { const rr = 15 + n * 3.2, a = -Math.PI / 2 + k * 2 * Math.PI / n; p.ox = Math.cos(a) * rr; p.oy = Math.sin(a) * rr; } pos[i.id] = p; });
-        if (n > 2 && s.n && !s.xs.some(i => i.centro)) rot.push({ x: s.x, y: s.y, dy: -(15 + n * 3.2) - 22, html: esc(s.n.split(',')[0]), cl: 'lugar' });
+        // en corro: ninguna idea arriba del todo y cada rótulo hacia fuera (el sitio ya va en la línea de datos de cada idea) (a la izquierda las de la izquierda)
+        const rr = movil ? 15 + n * 3.2 : n <= 2 ? 22 : 12 * n;
+        s.xs.forEach((i, k) => { const p = { x: s.x, y: s.y, lado: 'der' }; if (n > 1) { const a = -Math.PI / 2 + (k + (movil ? 0 : .5)) * 2 * Math.PI / n; p.ox = Math.cos(a) * rr; p.oy = Math.sin(a) * rr; if (!movil && Math.cos(a) < -.1) p.lado = 'izq'; } pos[i.id] = p; });
       });
       // el contorno: solo lo que cae cerca
       const vx0 = (x0 - cx - span * 1.5) * R, vx1 = (x1 - cx + span * 1.5) * R, vy0 = (y0 - cy - span * 1.5) * R, vy1 = (y1 - cy + span * 1.5) * R;
@@ -890,10 +905,12 @@
         racimos.forEach(r => { rot.push({ x: ax, y: ay, dx: ox, dy: oy - 30, html: 'En ' + esc(r.n), cl: 'balda' }); r.xs.forEach(i => { pos[i.id] = { x: ax, y: ay, ox, oy, lado: 'der', balda: true, c: pos[i.id] && pos[i.id].c }; oy += hDe(i.id) + 16; }); oy += 44; });
         const c = sin.find(i => i.centro); if (c) { pos[c.id] = { x: ax, y: ay, ox, oy, lado: 'der' }; oy += hDe(c.id) + 60; } // la pregunta no tiene lugar: encabeza la balda
         if (sin.length > (c ? 1 : 0)) rot.push({ x: ax, y: ay, dx: ox, dy: oy - 30, html: 'Sin lugar', cl: 'balda' });
-        sin.forEach(i => { if (i === c) return; pos[i.id] = { x: ax, y: ay, ox, oy, lado: 'der', balda: true }; oy += hDe(i.id) + 16; });
+        // en el escritorio, en columnas que no pasan del alto útil (nunca por debajo de la fila de mando)
+        const { H } = tam(), M = margenes(), tope = H - M.t - M.b - 40, oy0 = oy; let wCol = 0;
+        sin.forEach(i => { if (i === c) return; if (!movil && oy > oy0 && oy + hDe(i.id) > tope) { ox += wCol + 40; oy = oy0; wCol = 0; } pos[i.id] = { x: ax, y: ay, ox, oy, lado: 'der', balda: true }; oy += hDe(i.id) + 16; wCol = Math.max(wCol, wDe(i.id) + 20); });
       }
       E.ideas.forEach(i => { if (i.centro && i.sintetico) pos[i.id] = { fuera: true, x: 0, y: 0 }; });
-      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: movil ? .5 : .3, kmax: 1.6, fijos: false, escala: mU, arriba: movil };
+      return { pos, lazos, fondo: { svg: svg.join(''), rot }, kmin: movil ? .5 : .3, kmax: 1.6, fijos: false, escala: mU, arriba: movil, soloAncho: movil };
     };
 
     // 5. CONSTELACIÓN: con posturas, un plano con dos ejes y sus polos: cada postura, argumento o experimento donde cae.
@@ -1037,7 +1054,7 @@
       o = o || {};
       if (!L[forma]) forma = 'ideas';
       const cambia = forma !== S.forma; S.forma = forma; cont.dataset.forma = forma;
-      S.nodos.forEach(N => { N.el.classList.remove('izq', 'arr', 'aba', 'der', 'sin', 'medio', 'breve1'); N.el.classList.add('der'); N.el.style.setProperty('--desp', '0px'); N.dox = N.doy = 0; if (forma !== 'ideas') N.el.classList.remove('breve'); ponMeta(N); });
+      S.nodos.forEach(N => { N.el.classList.remove('izq', 'arr', 'aba', 'der', 'sin', 'medio', 'breve1'); N.el.classList.add('der'); N.el.style.setProperty('--desp', '0px'); N.dox = N.doy = 0; if (forma !== 'ideas') N.el.classList.remove('breve', 'breve2'); ponMeta(N); });
       S.nodos.forEach(mide);
       const R = L[forma](); S.L = R;
       // lo que tú has movido manda
@@ -1081,7 +1098,7 @@
         if (nacen.has(l.a) || nacen.has(l.b)) { x.el.classList.add('fuera'); x.nuevo = true; }
       });
       // cámara y viaje
-      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY, R.caja);
+      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY, R.caja, R.soloAncho);
       if (o.enfoca && o.enfoca.length) destino = camaraA(o.enfoca, destino, R.pos);
       viaja(destino, (quieto() || o.rapido) ? 0 : (cambia ? 1050 : 800), () => {
         S.lazos.forEach(l => { if (l.nuevo) { l.nuevo = false; dibuja(l); } });
@@ -1177,7 +1194,9 @@
       const muchos = [...S.nodos.values()].filter(N => N.vis).length > 7;
       S.nodos.forEach(N => N.el.classList.toggle('apaga', (!!id && muchos && !ves.has(N.id) && !N.i.centro) || S.apagados.has(N.i.papel)));
       S.lazos.forEach(l => l.el.classList.toggle('apaga', !!id && muchos && !(l.a === id || l.b === id)));
-      if (id) S.lazos.forEach(l => { if ((l.a === id || l.b === id) && l.rel && !l.el.classList.contains('fuera')) { const r = l.rel, t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo]; const el = document.createElement('div'); el.className = 'esq-porque on'; el.style.setProperty('--c', l.c); el.innerHTML = `<b>${esc(t[0])}</b>${esc(corta(r.porque, 150))}`; capaPq.appendChild(el); porques.push({ el, l }); } });
+      // los porqués, solo al pasar por encima (con la ficha abierta, la ficha ya los cuenta y no se tapa el esquema)
+      const pq = S.foco ? null : S.hover;
+      if (pq) S.lazos.forEach(l => { if ((l.a === pq || l.b === pq) && l.rel && l.rel.porque && !l.el.classList.contains('fuera')) { const r = l.rel, t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo]; const el = document.createElement('div'); el.className = 'esq-porque on'; el.style.setProperty('--c', l.c); el.innerHTML = `<b>${esc(t[0])}</b>${esc(corta(r.porque, 150))}`; capaPq.appendChild(el); porques.push({ el, l }); } });
       S.nodos.forEach(N => N.el.classList.toggle('foco', N.id === S.foco));
       pinta();
     }
@@ -1191,6 +1210,8 @@
       if (estado && i.estado === 'discutido' && /medias|opini|sin confirmar/i.test(i.estadoTxt)) estado[1] = sinAc(i.estadoTxt) === 'opinion' ? 'opinión' : i.estadoTxt;
       const fs = (i.fuentes && i.fuentes.length ? i.fuentes : i.fuente ? [i.fuente] : []).slice(0, 4), fl = f => f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || 'enlace')}</a>` : `<b>${esc(f.n)}</b>`;
       ficha.style.setProperty('--c', c); if (!ficha.classList.contains('on')) tFicha = performance.now();
+      // en el escritorio, la ficha empieza donde empieza el área útil (no tapa la cabecera de la página) y acaba sobre la fila de mando
+      if (!esMovil()) { const M = margenes(), { H } = tam(); ficha.style.top = M.t + 'px'; ficha.style.maxHeight = Math.max(240, H - M.t - M.b + 30) + 'px'; } else { ficha.style.top = ''; ficha.style.maxHeight = ''; }
       ficha.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button>
         <div class="k">${esc(i.centro ? (/\?\s*$/.test(i.titulo) ? 'La pregunta' : E.tipo === 'tema' ? 'Un tema' : 'El centro') : rotulo(i.papel))}</div><h2>${esc(i.titulo)}</h2>
         ${[fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).length ? `<p class="dato">${esc([fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).join(' · '))}</p>` : ''}
@@ -1292,7 +1313,7 @@
       if (suave && !quieto()) viaja(cam, 300, despeja); else { Object.assign(S.cam, cam); pinta(); despejaLuego(); }
     }
     function encuadra(aviso_) {
-      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja);
+      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho);
       viaja(cam, quieto() ? 0 : 700, despeja);
       if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
     }
@@ -1332,7 +1353,7 @@
       S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null, pista: true, repaso: !!pedidas.length }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
       if (S.L && !pedidas.length) {
-        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja), { W, H } = tam(), m = margenes();
+        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho), { W, H } = tam(), m = margenes();
         const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
         if (ve.length >= 3) pool = ve;
       }
@@ -1355,7 +1376,7 @@
         const A = P.abierta || (P.abierta = preguntaAbierta()), C = P.comparada;
         banco.innerHTML = `<div class="bcab"><b>Esquema completo</b><span>${P.vistas && !primera ? '' : `<b>${primera} de ${total}</b> a la primera`}</span></div>` +
           (A ? `<div class="abierta"><div class="k">Ahora con tus palabras</div><p class="q">${esc(A.q)}</p><textarea rows="3" placeholder="Escribe aquí, sin mirar">${esc(P.texto || '')}</textarea>` +
-            (C ? `<ul class="compara">${C.map(x => `<li class="${x.usada ? 'si' : 'no'}" data-ir="${esc(x.id)}"><i>${x.usada ? 'La usas' : 'Te falta'}</i><b>${esc(x.titulo)}</b>${x.lema ? `<small>${esc(x.lema)}</small>` : ''}</li>`).join('')}</ul><p class="veredicto">${esc(veredicto(C, A))}</p>` : '') +
+            (C ? listaPiezas(C) : '') +
             `<p class="acc"><button data-compara class="${C ? '' : 'pri'}">${C ? 'Compara otra vez' : 'Compara con el esquema'}</button>${C && P.texto ? `<button data-nota>${P.guardada ? 'Guardado en tu nota' : 'Guárdalo en tu nota'}</button>` : ''}</p></div>` : '') +
           `<p class="fin">${txt}<button data-otra>Otra ronda</button><button data-sal>Volver al esquema</button></p>`;
         banco.querySelector('[data-otra]').onclick = () => prueba(); banco.querySelector('[data-sal]').onclick = salPrueba;
@@ -1404,14 +1425,13 @@
       return A.piezas.map(i => {
         const propios = (i.texto || '').match(/(?:^|[^.!?]\s)([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,})/g) || [];
         const ks = new Set(raices(i.titulo).concat(raices(propios.join(' ')), raices(anoCorto(i)), raices(i.lema || '').slice(0, 3)));
-        return { id: i.id, titulo: i.titulo, lema: corta(i.lema || i.texto || '', 110), usada: [...ks].some(k => mias.has(k)) };
+        return { id: i.id, titulo: i.titulo, lema: (i.lema || i.texto || '').trim(), usada: [...ks].some(k => mias.has(k)) };
       });
     }
-    function veredicto(C, A) {
-      const n = C.filter(x => x.usada).length;
-      if (!n) return 'No nombras ninguna pieza del esquema. Vuelve a escribirlo apoyándote en las que te marco.';
-      if (n >= A.min) return `Usas ${n} de las ${C.length} piezas: así se responde. Mira si las has unido con un «porque».`;
-      return `Usas ${n} de las ${C.length}. Te falta ${A.min - n === 1 ? 'una' : A.min - n} para que se sostenga.`;
+    // sin IA no se puede juzgar una respuesta: solo se dice qué piezas del esquema nombras y cuáles no, con su texto entero
+    function listaPiezas(C) {
+      const li = x => `<li class="${x.usada ? 'si' : 'no'}" data-ir="${esc(x.id)}"><b>${esc(x.titulo)}</b>${x.lema ? `<small>${esc(x.lema)}</small>` : ''}</li>`, si = C.filter(x => x.usada), no = C.filter(x => !x.usada);
+      return `<div class="compara">${si.length ? `<p class="k">Piezas que nombras</p><ul>${si.map(li).join('')}</ul>` : ''}${no.length ? `<p class="k">Piezas que no</p><ul>${no.map(li).join('')}</ul>` : ''}<p class="honesto">Esto mira qué piezas usas, no si tu respuesta es correcta.</p></div>`;
     }
     // las piezas que debería haber usado se encienden en el esquema; lo demás se apaga
     function muestraPiezas(xs) {

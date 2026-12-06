@@ -127,8 +127,9 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     // ahora una respuesta que nombra dos de las piezas
     await p.fill('.esq-banco .abierta textarea', `Por ${c0.tit[0]}, y además ${c0.tit[1]}; por eso cambió todo.`);
     await p.click('.esq-banco [data-compara]'); await espera(700);
-    const cmp = await p.evaluate(() => ({ n: document.querySelectorAll('.esq-banco .compara li').length, si: document.querySelectorAll('.esq-banco .compara li.si').length, ver: (document.querySelector('.esq-banco .veredicto') || {}).textContent || '', piezas: document.querySelectorAll('.esq-idea.pieza').length }));
-    ok(c0.si === 0 && cmp.n >= 2 && cmp.si >= 2 && cmp.piezas === cmp.n && cmp.ver, `«Compara con el esquema»: sin nombrar nada, 0; nombrando dos, ${cmp.si} de ${cmp.n} piezas usadas, encendidas en el esquema; «${cmp.ver}»`);
+    const cmp = await p.evaluate(() => { const b = document.querySelector('.esq-banco'); return { n: b.querySelectorAll('.compara li').length, si: b.querySelectorAll('.compara li.si').length, veredicto: !!b.querySelector('.veredicto') || /así se responde/.test(b.textContent), honesto: (b.querySelector('.compara .honesto') || {}).textContent || '', titulos: [...b.querySelectorAll('.compara .k')].map(e => e.textContent), cortado: [...b.querySelectorAll('.compara li small')].some(e => /…$/.test(e.textContent.trim())), piezas: document.querySelectorAll('.esq-idea.pieza').length }; });
+    ok(c0.si === 0 && cmp.n >= 2 && cmp.si >= 2 && cmp.piezas === cmp.n, `«Compara con el esquema»: sin nombrar nada, 0; nombrando dos, ${cmp.si} de ${cmp.n} piezas nombradas, encendidas en el esquema`);
+    ok(!cmp.veredicto && cmp.honesto === 'Esto mira qué piezas usas, no si tu respuesta es correcta.' && cmp.titulos.includes('Piezas que nombras') && !cmp.cortado, `sin veredicto: «${cmp.titulos.join('» / «')}», cada pieza con su texto entero, y «${cmp.honesto}»`);
     await p.screenshot({ path: `${SAL}/${pre}-12-prueba-fin.png` });
     await p.click('.esq-banco [data-nota]'); await espera(400);
     ok(await p.evaluate(() => { const c = visor.esquema().ideas.find(i => i.centro); return /cambió todo/.test(c.nota || '') && /cambió todo/.test(JSON.stringify(visor.estado().notas || {})); }), 'tu respuesta se guarda en tu nota (en el centro)');
@@ -163,7 +164,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     await p.goto(BASE + '?limpio=1&f=causa&ej=c-roma'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1600);
     { const c = await p.evaluate(() => { const E = visor.esquema(), cid = E.ideas.find(i => i.centro).id, fl = [...document.querySelectorAll('.esq-lazos path.flujo')]; const t210 = E.ideas.find(i => /210/.test(i.titulo));
         return { llegan: fl.filter(e => e.dataset.b === cid).length, salen: fl.filter(e => e.dataset.a === cid).length, t210: t210 ? fl.some(e => e.dataset.a === cid && e.dataset.b === t210.id) : null, colg: document.querySelectorAll('.esq-idea.colgada').length, llave: !!document.querySelector('.esq-fondo .flujo-llave'), cols: document.querySelectorAll('.esq-rotulos .r.cabeza, .esq-rotulos .r.col').length, sin: document.querySelectorAll('.esq-idea.sin:not(.fuera)').length }; });
-      ok(c.llegan >= 1 && c.salen >= 1 && (movil || c.llave) && c.cols >= 4 && c.t210 !== false && c.sin === 0, `causa «Roma y Bizancio» es una cadena de ${c.cols} columnas: ${movil ? "" : "las explicaciones entran con una llave, "}${c.llegan} flecha llega al centro y ${c.salen} sale` + (c.t210 ? ', «210 teorías» cuelga del centro' : '') + `, ${c.colg} matices colgados, ${c.sin} sin rótulo`); }
+      ok(c.llegan >= 1 && c.salen >= 1 && !c.llave && c.cols >= 4 && c.t210 !== false && c.sin === 0, `causa «Roma y Bizancio» es una cadena de ${c.cols} columnas: sin llaves, ${c.llegan} flecha llega al centro y ${c.salen} sale` + (c.t210 ? ', «210 teorías» cuelga del centro' : '') + `, ${c.colg} matices colgados, ${c.sin} sin rótulo`); }
     await p.screenshot({ path: `${SAL}/${pre}-18-causa-roma.png` });
     await p.goto(BASE + '?limpio=1&f=constelacion&ej=c-albedrio'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1800);
     { const c = await p.evaluate(() => {
@@ -276,6 +277,67 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     }
     await ctx.close();
     ok(errores.length === 0, 'cero errores de consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));
+  }
+  // 9. dentro de la app (mesa/escenario/): los nueve ejemplos, en cada forma, en escritorio y móvil.
+  // La hoja mide de verdad (un choque de clases con andalso.css la dejó vacía); nada sale del área útil
+  // (en el móvil, ni por arriba ni por los lados: de alto se recorre); sin cabeceras repetidas ni rótulos que se pisan;
+  // el mapa solo con tres lugares o más; sin estrellas ni órbitas; cero errores de consola.
+  const EJS = ['ej-constantinopla-1453', 'ej-biblioteca-alejandria', 'ej-libre-albedrio', 'ej-roma-constantinopla', 'ej-guernica-1937', 'ej-ia-entender', 'ej-desamortizacion-mendizabal', 'ej-desastre-98', 'ej-constitucion-1978'];
+  for (const movil of [false, true]) {
+    const ctx = await b.newContext(movil ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } });
+    const malos = [], errs = [], hojas = [];
+    let mapaBien = true, sinCielo = true, fichaBien = null, porqueBien = null;
+    for (const id of EJS) {
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errs.push(id + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(id + ': ' + m.text().slice(0, 160)); });
+      await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/?ej=${id}`); await p.waitForSelector('#visorE .hoja .esq-idea', { state: 'attached', timeout: 15000 }).catch(() => {}); await espera(3800);
+      const ini = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), api = h && h.esquema; if (!api) return null; const ideas = api.esquema ? api.esquema().ideas : []; const sit = []; ideas.forEach(i => { const l = i.lugar; if (l && isFinite(l.lat) && !sit.some(s => Math.abs(s.lat - l.lat) < .08 && Math.abs(s.lon - l.lon) < .08)) sit.push(l); }); return { alto: Math.round(h.getBoundingClientRect().height), formas: api.formas(), sitios: sit.length }; });
+      if (!ini) { malos.push(id + ': sin visor'); await p.close(); continue; }
+      hojas.push(ini.alto);
+      if (ini.formas.includes('mapa') !== ini.sitios >= 3) { mapaBien = false; malos.push(`${id}: mapa ${ini.formas.includes('mapa') ? 'ofrecido' : 'no ofrecido'} con ${ini.sitios} lugares`); }
+      for (const f of ini.formas) {
+        await p.evaluate(f => document.querySelector('#visorE .hoja').esquema.verComo(f), f); await espera(1500);
+        const r = await p.evaluate(() => {
+          const hoja = document.querySelector('#visorE .hoja'), A = hoja.esquema.area(), hr = hoja.getBoundingClientRect(), T = hr.top + A.t, B = hr.top + A.b, L = hr.left + A.l, R = hr.left + A.r, movil = innerWidth <= 760;
+          const vis = e => { const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > .05; };
+          const cajas = [];
+          hoja.querySelectorAll('.esq-idea:not(.fuera)').forEach(e => { const et = e.querySelector('.et'), n = e.querySelector('.et b').textContent; if (!e.classList.contains('sin') && vis(et)) { const r = et.getBoundingClientRect(); if (r.width) cajas.push({ n, r, t: 'et' }); } const bq = e.querySelector('.bloque'); cajas.push(e.classList.contains('centro') && bq && vis(bq) ? { n: 'bloque', r: bq.getBoundingClientRect(), t: 'bloque' } : { n: '·' + n, r: e.querySelector('.p').getBoundingClientRect(), t: 'p' }); });
+          [...hoja.querySelectorAll('.esq-rotulos-f:not(.off) .r')].filter(vis).forEach(e => { const r = e.getBoundingClientRect(); if (r.width && e.textContent.trim()) cajas.push({ n: '[' + e.textContent.trim().slice(0, 24) + ']', r, t: 'rot' }); });
+          const fuera = cajas.filter(c => c.r.top < T - 2 || (!movil && c.r.bottom > B + 2) || c.r.left < L - 2 || c.r.right > R + 2).map(c => c.n.slice(0, 26));
+          const cr = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2, ts = cajas.filter(c => c.t !== 'p'), pisan = [];
+          for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) if (cr(ts[i].r, ts[j].r)) pisan.push(ts[i].n.slice(0, 18) + '×' + ts[j].n.slice(0, 18));
+          const cab = [...hoja.querySelectorAll('.esq-rotulos-f:not(.off) .r.cabeza')].map(e => e.textContent.trim()), rep = cab.filter((x, i) => cab.indexOf(x) !== i);
+          return { fuera, pisan, rep, sin: hoja.querySelectorAll('.esq-idea.sin:not(.fuera)').length, cielo: hoja.querySelectorAll('.estrella, .orbita').length };
+        });
+        if (r.cielo) sinCielo = false;
+        const n = r.fuera.length + r.pisan.length + r.rep.length + r.sin;
+        if (n) malos.push(`${id.replace('ej-', '')}/${f}: ${[r.fuera.length ? 'fuera ' + r.fuera.slice(0, 3).join(', ') : '', r.pisan.length ? 'se pisan ' + r.pisan.slice(0, 2).join(', ') : '', r.rep.length ? 'repite ' + r.rep.join(', ') : '', r.sin ? r.sin + ' sin rótulo' : ''].filter(Boolean).join('; ')}`);
+        if (['ej-constitucion-1978', 'ej-desamortizacion-mendizabal', 'ej-desastre-98'].includes(id) && ['constelacion', 'causa', 'tiempo'].includes(f)) await p.screenshot({ path: `${SAL}/app-${movil ? 'movil' : 'escritorio'}-${id.replace('ej-', '')}-${f}.png` });
+      }
+      // la ficha (escritorio) empieza dentro del área útil, y con ella abierta no hay bocadillos de porqué; al pasar por encima, en Instrument Sans
+      if (!movil && id === 'ej-constitucion-1978') {
+        await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('ideas')); await espera(1400);
+        const idea = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), xs = h.esquema.esquema().relaciones.filter(r => r.porque); const c = h.esquema.esquema().ideas.find(i => i.centro); const r = xs.find(r => r.a !== c.id && r.b !== c.id) || xs[0]; return r ? r.a : null; });
+        if (idea) {
+          const el = await p.$(`#visorE .hoja .esq-idea[data-id="${idea}"] .p`); if (el) { await el.hover({ force: true, timeout: 3000 }).catch(() => {}); await espera(400); }
+          porqueBien = await p.evaluate(() => { const q = document.querySelector('#visorE .esq-porque.on'); return q ? !/mono/i.test(getComputedStyle(q).fontFamily) : null; });
+          await p.mouse.move(5, 5); await espera(200);
+          await p.evaluate(id => document.querySelector('#visorE .hoja').esquema.abre(id), idea); await espera(500);
+          fichaBien = await p.evaluate(() => { const h = document.querySelector('#visorE .hoja'), f = h.querySelector('.esq-ficha'), A = h.esquema.area(); return f.getBoundingClientRect().top >= h.getBoundingClientRect().top + A.t - 1 && !h.querySelector('.esq-porque.on'); });
+          await p.screenshot({ path: `${SAL}/app-escritorio-ficha.png` });
+        }
+      }
+      await p.close();
+    }
+    await ctx.close();
+    const pre = movil ? 'app móvil' : 'app escritorio';
+    ok(hojas.length === EJS.length && hojas.every(h => h > 400), `${pre}: la hoja del esquema mide más de 400 px en los nueve (${hojas.join(', ')})`);
+    ok(mapaBien, `${pre}: el mapa solo se ofrece con tres lugares o más`);
+    ok(sinCielo, `${pre}: sin estrellas ni órbitas de fondo`);
+    ok(malos.length === 0, `${pre}: en los nueve ejemplos y todas sus formas, nada fuera del área útil, sin rótulos que se pisen ni cabeceras repetidas` + (malos.length ? ': ' + malos.slice(0, 6).join(' | ') : ''));
+    if (!movil) { ok(fichaBien === true, `${pre}: la ficha empieza dentro del área útil y, abierta, no hay bocadillos de porqué`); ok(porqueBien === true, `${pre}: el bocadillo de porqué va en Instrument Sans, no en mono`); }
+    ok(errs.length === 0, `${pre}: cero errores de consola en los nueve y todas sus formas` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   }
   // movimiento reducido
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
