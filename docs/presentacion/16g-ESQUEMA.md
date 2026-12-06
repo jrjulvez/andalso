@@ -1,4 +1,4 @@
-Estado: listo para enchufar (05-12-2026, noche). Hecho: el visor en `mesa/escenario/esquema/` con siete formas y «Ponte a prueba», alineado con el lenguaje de `mesa/escenario/ideas/articula-a.html` (el mapa de ideas es esa constelación con el centro grande y «Es así»); lee el contenido verificado de `docs/contenido/`, la salida de `motor/articular.js` y los temas de escenario; API estable (`montar`, `poner`, `verComo`, eventos); prueba de Playwright en verde en escritorio y móvil, sin errores de consola. Falta: que el agente de integración lo enchufe en `mesa/escenario/` y probar los gestos en un iPhone de verdad.
+Estado: segunda pasada hecha (06-12-2026). Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -16,7 +16,7 @@ Un tema es un esquema: un centro (el hecho o la pregunta), ideas con su papel, s
 | **Línea del tiempo** (`tiempo`; «Épocas» si trae salas) | El eje comprimido donde no pasa nada (con cortes «//» y los años que se salta), carriles arriba y abajo con tallos, las épocas como salas de museo, «Sin fecha» aparte. Una pregunta sin fecha se pone a la entrada de la línea. En el móvil, el tiempo baja. | historia, museo, la vida de una obra |
 | **Causa y efecto** (`causa`) | Columnas por el camino causal más largo hasta el centro y desde él, flechas de causa a efecto, la columna demasiado llena se parte por papel (las posturas, junto a la pregunta), «al margen» lo que no es cadena. | ciencia, economía, decisiones, «¿por qué…?» |
 | **Mapa** (`mapa`) | Contorno propio, retícula, escala que sigue al zoom, varias ideas en el mismo sitio en corro, rutas por días en un viaje, «Sin lugar» aparte a distancia fija. Si los lugares vienen solo con nombre, un nomenclátor pequeño (`Esquema.LUGARES`) les pone coordenadas. | viajes, lugares, rutas |
-| **Constelación** (`constelacion`) | Las posturas brillan lejos unas de otras y los argumentos orbitan la que sostienen; las contradicciones, a trazos. | filosofía, debates, la IA |
+| **Constelación** (`constelacion`; «Posturas» si hay posturas o ejes) | Con posturas, un plano con dos ejes y sus polos: cada postura, argumento o experimento cae donde le toca (coordenadas dadas con `eje`, o calculadas). Sin posturas, las ideas brillan alrededor del centro; las contradicciones, a trazos. | filosofía, debates, la IA |
 | **Actores** (`actores`) | Quién está en juego y qué quiere, en dos órbitas. | geopolítica |
 | **Campo** (`campo`) | El once sobre el césped (medidas y 4-3-3 de `app.js`), banquillo y «fuera del campo». | fútbol |
 | **Ponte a prueba** | Deja huecos en la forma que estés viendo; tocas una pieza y su sitio (o la arrastras). Lo que fallas vuelve antes en la siguiente ronda. | en todas |
@@ -88,30 +88,80 @@ Teclado: 1-7 cambia de forma, `p` ponte a prueba, `Esc` cierra, `0` encuadra, `+
 
 **Cambios de API desde la primera entrega**: `Esquema.montar` (alias de `crea`), `visor.poner` (antes solo `anade`, que sigue), `visor.verComo` (antes `forma`, que sigue), `visor.on` y los eventos `tocar, mover, unir, relacion, nota, nueva, forma` (antes solo `onIdea`, `onForma` y `onCambio`; `onIdea` sigue). La pestaña «Ideas» se llama ahora «Mapa de ideas» y «Tiempo», «Línea del tiempo».
 
+## API v2 (segunda pasada, 06-12-2026)
+
+Todo lo anterior sigue funcionando igual; esto se añade.
+
+**Abrir en la forma del tema, desde el esquema.** El tema se ve primero como mapa de ideas y, al momento, las mismas ideas viajan a la forma que le va (el mapa, la línea del tiempo…):
+
+```js
+const v = Esquema.montar(el, esquema, { forma: 'suya', desde: 'ideas' });   // 'suya' = la forma del tema
+// opciones: espera (ms antes de transformarse; 1500 por defecto, 2200 con nace), nace: true (las ideas nacen una a una)
+v.verComo('tiempo', { desde: 'ideas', espera: 800 });                        // lo mismo después de montar
+```
+
+**Ver crecer: `poner(x, opciones)`.** El segundo argumento puede ser la lista de relaciones (forma antigua) o unas opciones:
+
+| Opción | Qué hace |
+|---|---|
+| `pregunta` | `false` para no poner la pregunta del hilo como nodo (por defecto, si el hilo trae `q`, la pregunta entra en el esquema en verde, Newsreader cursiva, y de ella cuelga lo que trajo) |
+| `enfoca` | `false` para no mover la cámara; por defecto va a lo nuevo sin bajar de un zoom legible (en el mapa de ideas el zoom no cambia: si un lado necesita dos columnas, el bloque central se encoge hasta 0,74) |
+| `halo` | `false` para no marcar lo nuevo; por defecto, halo verde y la etiqueta «nuevo» |
+| `dura` | ms que dura el halo (9000 por defecto; se quita al tocar la idea) |
+| `forma` | forma en la que enseñarlo (`'ideas'`, `'tiempo'`…); si no, la actual |
+| `aviso` | `false` para no sacar el aviso «Hilo nuevo» (solo sale si no hay nodo de pregunta) |
+
+La pregunta es una idea más: `id` = `'q-' + base36(hash(q))`, `papel:'pregunta'`, `pregunta:true`. Relaciones que crea: pregunta → idea nueva, tipo `trae` («trajo»), y idea de la que sale → pregunta, tipo `pregunta` («te llevó a preguntar»; sale de la idea más unida a lo nuevo o, si no, del centro). Si la misma pregunta vuelve, se reutiliza el nodo.
+
+**`enfoca(ids, {halo, dura})`**: lleva la cámara a esas ideas (lo justo para que entren) y, con `halo:true`, las marca. Devuelve `false` si ninguna está a la vista en esta forma.
+
+**`encuadra()`**: vuelve a encuadrar. El encuadre cuenta los rótulos de fondo (nombres de anillo, cabeceras, baldas, polos) y, si el contenido es más alto que la pantalla (móvil), lo alinea arriba.
+
+**Evento `prueba`** (`true` al entrar en «Ponte a prueba», `false` al salir) y **evento `ficha`** (`true`/`false` al abrir y cerrar la ficha; en el móvil la ficha ocupa la pantalla con `position:fixed` y `z-index:60` dentro del visor: si la app tiene una cabecera fija por encima, que la esconda con este evento o con `.esq.con-ficha`). La app debería esconder su franja de «Sigue por aquí» mientras dura la prueba.
+
+**Constelación de posturas con ejes** (para preguntas de ideas; la pestaña se llama «Posturas»). Con coordenadas dadas:
+
+```js
+{ ejes: { x: ['Todo está determinado', 'Hay algo libre'], y: ['Libertad y causas no casan', 'Libertad y causas casan'] },
+  ideas: [{ id: 'compatibilismo', papel: 'posturas', titulo: 'La postura compatibilista', eje: [0.35, 0.82] }, …] }
+```
+
+`eje` = `[x, y]` entre −1 y 1, con `y` hacia arriba (en `docs/contenido`, el mismo campo `eje` en cada pieza y `ejes` en la raíz). Los polos se rotulan en Newsreader cursiva al final de cada eje. Sin coordenadas, se calculan: las dos posturas que se contradicen van a esquinas opuestas y las otras dos a las otras esquinas; los ejes son entonces las líneas entre posturas opuestas (sin polos con nombre, porque los extremos son las propias posturas), y cada argumento cae entre las posturas con las que se une (`contradice` aleja). Ejemplo con coordenadas: `mesa/escenario/esquema/ejemplos/ejes-albedrio.json` (propuesta para que `motor/articular.js` las pida; `?sinejes` lo quita para ver el cálculo).
+
+**Interfaz.** En escritorio, la fila de abajo: formas a la izquierda, zoom a la derecha y la leyenda encima. El margen de abajo respeta esa fila (`margen.b` como mínimo la altura de la fila + 56, y 30 más con leyenda); con `barra:false` la app pone la suya. En el móvil, las pestañas van arriba con «Ponte a prueba» fijo a la derecha, el mapa de ideas es una espina (los anillos en orden, ideas a izquierda y derecha) y el banco de la prueba es una tira que se desliza: los huecos se eligen entre lo que se ve sin desplazarse.
+
+**Lo que la app debería hacer con esto**: montar con `{forma:'suya', desde:'ideas'}`; pedir al motor `ejes` y `eje` en las preguntas de ideas; pasar la pregunta del hilo en `q` al hacer `poner`; esconder su franja con el evento `prueba` y su cabecera fija con `ficha` en el móvil.
+
 ## Cómo lo enchufa `mesa/escenario/`
 
 ```js
 const v = Esquema.montar(document.getElementById('lienzo'), temaOesquema, {
+  forma: 'suya', desde: 'ideas',          // se ve el esquema y se transforma en la forma del tema
   barra: false, margen: { t: 120, b: 160 }, estado: guardado,
   onCambio: e => guarda(e), onTocar: i => abreFicha(i)
 });
 v.verComo('tiempo');                    // desde la barra de vistas de la app
-const ids = v.poner(respuestaDelMotor); // un hilo: sus ideas nacen y se unen
+const ids = v.poner({ q: pregunta, ...respuestaDelMotor }); // nacen, la pregunta queda como nodo y la cámara va a lo nuevo
+v.on('prueba', on => franja.hidden = on);
 ```
 
 ## Las capturas
 
-En `docs/presentacion/capturas/esquema/` (escritorio 1440 × 900 y móvil 390 × 844 táctil):
+En `docs/presentacion/capturas/esquema/` (escritorio 1440 × 900 y móvil 390 × 844 táctil), todas de `herramientas/pruebas/esquema.js`:
 
-- `escritorio-2-constantinopla-ideas.png`: el mapa de ideas de 1453 con «Es así».
-- `escritorio-13-constantinopla-tiempo.png`: Constantinopla por épocas en la línea del tiempo.
-- `escritorio-3-viaje.png`: a media transición, las ideas viajando de una forma a otra.
-- `escritorio-13-c-roma-causa.png`, `escritorio-13-c-albedrio-constelacion.png`, `escritorio-13-oporto-mapa.png`, `escritorio-13-final-campo.png`: cada tema en su forma.
-- `escritorio-10-prueba.png` a `-12-prueba-fin.png`: «Ponte a prueba».
-- `movil-*.png`: lo mismo en el móvil (ficha abajo, pellizco por CDP, unir con toque largo).
+- `*-1a-abre-ideas.png`, `*-1b-abre-transforma.png`, `*-1c-abre-mapa.png`: primera visita; el esquema sale como mapa de ideas y se transforma en el mapa (Constantinopla).
+- `*-2-constantinopla-{ideas,tiempo,causa,mapa,constelacion}.png`: el mismo esquema en cada forma, sin un punto sin rótulo.
+- `*-5-hilo-nace.png` y `*-6-hilo-unido.png`: tirar de un hilo; la pregunta como nodo verde, lo nuevo con halo «nuevo» y la cámara encima.
+- `*-4-ficha-nota.png`: la ficha (en el móvil, a pantalla completa) con tu nota.
+- `*-10-prueba.png` a `*-12-prueba-fin.png`: «Ponte a prueba» con los huecos a la vista y el banco debajo.
+- `*-13-*.png`: cada tema en su forma (Guernica y Alejandría en el tiempo, Roma en causa, albedrío e IA en posturas…).
+- `*-15-albedrio-ejes.png` y `*-15-albedrio-ejes-calculados.png`: la constelación de posturas con ejes y polos dados, y calculada.
+- `*-16-mezcla-28.png`: 28 ideas en el mapa de ideas.
+- `*-3-viaje.png`: a media transición, las ideas viajando de una forma a otra.
 
 ## Lo que queda abierto
 
-- Con más de unas 24 ideas, el mapa de ideas deja solo los títulos y, si aun así no cabe, se recorre arrastrando (no se encoge hasta lo ilegible).
+- Con 12 ideas o más, el mapa de ideas deja solo el título (la fecha sigue en la ficha); con más de las que caben en un lado, ese lado va en dos columnas y el bloque central se encoge (hasta 0,74). Probado con 28; con muchas más, se recorre arrastrando.
+- En el móvil, el mapa geográfico con lugares muy separados (Nueva York y París) puede dejar uno o dos puntos sin nombre al alejarse; las ideas de un mismo sitio van a una lista «En París» bajo el mapa, y al acercar con los dedos salen todos.
 - El nomenclátor de lugares es pequeño: el motor debería mandar siempre `lugar:{n, lat, lon}`.
 - Los datos de prueba de otros escenarios (`ejemplos/taiwan.json`, `dinosaurios.json`, `final-2010.json`, `ejemplo.json` por épocas) los escribí con datos comprobados con el buscador, pero no son contenido del producto: lo que se enseña sale de `docs/contenido/`.

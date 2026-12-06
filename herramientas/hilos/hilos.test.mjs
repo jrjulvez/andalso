@@ -222,5 +222,45 @@ ok(pu.length >= 3 && pu.every(x => x.q && x.porque && x.hilo) && pu.some(x => x.
 ok(Hm.hilos(comoApp(CONTENIDO['libre-albedrio'], []), NUEVOS.ba, []).some(x => /^Porque estudias Derecho/.test(x.porque) && /castigar/.test(x.pregunta)), 'libre albedrío · Derecho: el castigo, porque estudias Derecho');
 ok(Hm.hilos(CONTENIDO['libre-albedrio'], PERFILES.bach, []).some(x => /^Se cruza con tu tema «Kant»/.test(x.porque)), 'libre albedrío · con «Kant» entre tus temas: se cruza con él');
 
+// ---------- pasada 2 (b): «funciona con cualquier cosa» y «por curiosidad» se nota ----------
+// Los temas grabados de verdad (docs/bucle/escenario y el banco de articular del 06-12-2026): noticia, hecho, filosófica,
+// geopolítica, sentencia, IA, imprevisto, Las Meninas, el cielo azul, Lisboa, el Barça. Con el perfil vacío, siempre tres
+// hilos buenos sacados del propio tema; con «por curiosidad», menos examen y más asombro, y que se note.
+const fs = require('fs'), path = require('path'), RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const GRABADOS = [];
+const dirB = path.join(RAIZ, 'docs/bucle/escenario');
+if (fs.existsSync(dirB)) for (const f of fs.readdirSync(dirB).filter(f => /\.json$/.test(f) && !/llamadas/.test(f))) { const j = JSON.parse(fs.readFileSync(path.join(dirB, f), 'utf8')); if (j.capas || j.proyecto || Array.isArray(j.ideas)) GRABADOS.push(['bucle/' + f.replace('.json', ''), j]); }
+const vistosB = new Set();
+for (const f of ['haiku', 'haiku-v2', 'sonnet', 'haiku-1']) { const fi = path.join(RAIZ, `docs/banco/articular-2026-12-06-${f}.json`); if (!fs.existsSync(fi)) continue; for (const r of JSON.parse(fs.readFileSync(fi, 'utf8')).filas || []) { if (!r.esquema || vistosB.has(r.id)) continue; vistosB.add(r.id); GRABADOS.push(['banco/' + r.id, Object.assign({ entrada: r.entrada }, r.esquema)]); } }
+ok(GRABADOS.length >= 15, `casos grabados cargados (${GRABADOS.length})`);
+const RARO = /«[^»]*«|(^|\s)(de|a) el\s|(^|\s)(the|of|vs\.?)\s|\?\?|\s[,.;:]|(^|[\s¿«])(\p{L}+) \6(?=[\s,.?»])/iu;
+let distintos = 0;
+for (const [n, t] of GRABADOS) {
+  const rv = Hm.hilos(t, NUEVOS.vacio, []), rc = Hm.hilos(t, NUEVOS.curiosidad, []);
+  for (const [pk, r, P] of [['vacío', rv, NUEVOS.vacio], ['curiosidad', rc, NUEVOS.curiosidad]]) {
+    ok(r.length >= 3, `${n} · ${pk}: tres hilos como mínimo (${r.length})`);
+    ok(r.filter(x => x.tipo !== 'prueba').length >= 2, `${n} · ${pk}: no se queda en «ponte a prueba»`);
+    r.forEach(x => {
+      const mal = Hm.revisa(x, t, P, []);
+      ok(!mal.length, `${n} · ${pk}: «${x.pregunta}» pasa las reglas${mal.length ? ' → ' + mal.join(' · ') : ''}`);
+      ok(!/^Porque (vives|estudias)/.test(x.porque) && !SUPONE.test(x.pregunta + ' ' + x.porque), `${n} · ${pk}: no supone nada de ti («${x.porque.slice(0, 40)}…»)`);
+      ok(!RARO.test(x.pregunta) && !RARO.test(x.porque), `${n} · ${pk}: bien escrito («${x.pregunta}» / «${x.porque}») ${((x.pregunta + ' | ' + x.porque).match(RARO) || [''])[0]}`);
+      ok(!/movía a [^?]*(Organizaci|Foro|Tribunal|Research|Banco|Gobierno)/.test(x.pregunta), `${n} · ${pk}: el porqué humano es de una persona («${x.pregunta}»)`);
+    });
+  }
+  ok(!rc.slice(0, 3).some(x => x.tipo === 'prueba'), `${n} · curiosidad: sin examen entre los tres primeros`);
+  const dif = rc.slice(0, 3).filter(x => !rv.slice(0, 3).some(y => y.pregunta === x.pregunta)).length;
+  ok(dif >= 1, `${n} · curiosidad: se nota frente al perfil vacío (${dif} de 3 distintos)`);
+  if (dif >= 2) distintos++;
+  ok(/casi nadie|nadie ha cerrado|porqué humano|el choque|conexión con hoy|casi nadie comprueba/.test(rc.slice(0, 3).map(x => x.porque).join(' ')), `${n} · curiosidad: habla de asombro (lo que casi nadie sabe, el porqué humano, lo que nadie ha cerrado)`);
+}
+ok(distintos >= Math.ceil(GRABADOS.length * .7), `«por curiosidad» cambia al menos dos de los tres primeros en la mayoría de los casos (en el resto, uno, y todos los porqués) (${distintos} de ${GRABADOS.length})`);
+// el porqué humano, con persona; las instituciones y las fuentes, fuera
+const conProta = { titulo: 'La caída de Granada', tipo: 'hecho', centro: { n: 'Boabdil entrega Granada', a: '1492' }, ideas: [
+  { id: 'a', lado: 'explica', n: 'Boabdil negocia la rendición en secreto', quien: 'Boabdil' }, { id: 'b', lado: 'voces', n: 'Las capitulaciones que firmó Boabdil', quien: 'Organización Internacional del Trabajo' },
+  { id: 'c', lado: 'provoca', n: 'Los moriscos se quedan en el Albaicín', quien: 'Randstad Research' }] };
+ok(Hm.hilos(conProta, NUEVOS.curiosidad, []).some(x => x.pregunta === '¿Qué movía a Boabdil?'), 'curiosidad: «¿Qué movía a Boabdil?», el que más sale en lo que cuenta tu esquema');
+ok(!Hm.hilos(conProta, NUEVOS.vacio, []).some(x => /movía/.test(x.pregunta)), 'perfil vacío: el porqué humano es cosa de curiosos');
+
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);

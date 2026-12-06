@@ -383,3 +383,5 @@
   .esq-banco .fichas::-webkit-scrollbar{display:none}
   .esq-banco .fichas button{flex:none;min-height:44px}
 }
+/* en la espina del móvil el nombre del anillo ya está encima: el hueco pregunta */
+@media (max-width:760px){.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:'¿Cuál va aquí?';text-transform:none;letter-spacing:.02em;font-size:12.5px}}
