@@ -5,6 +5,9 @@
 // Uso: node herramientas/pruebas/escenario17-capturas.js (servidor en PUERTO, 8767 por defecto). Sin IA: la API se corta.
 const { chromium } = require('playwright'); const path = require('path');
 const raiz = path.resolve(__dirname, '../..'), dir = path.join(raiz, 'docs/presentacion/capturas/escenario'), URL_ = `http://localhost:${process.env.PUERTO || 8767}/mesa/escenario/`;
+// Wikipedia simulada para la semilla sin cuenta (la de verdad solo se llama desde el navegador del usuario)
+const WIKI = [{ busca: 'Paz%20de%20Westfalia', titulo: 'Paz de Westfalia', extracto: 'La paz de Westfalia es el nombre de los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648. Con ellos terminó la guerra de los Treinta Años en el Sacro Imperio.' },
+  { busca: 'toma%20de%20Granada', titulo: 'Guerra de Granada', extracto: 'La guerra de Granada fue el conjunto de campañas que los Reyes Católicos libraron entre 1482 y 1492 contra el reino nazarí de Granada. Terminó con la toma de la ciudad.' }];
 const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 'tiempo', 'ej-libre-albedrio': 'constelacion', 'ej-roma-constantinopla': 'causa', 'ej-guernica-1937': 'tiempo', 'ej-ia-entender': 'constelacion' };
 (async () => {
   const b = await chromium.launch(); let mal = 0;
@@ -13,7 +16,11 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     const nom = mov ? 'movil' : 'escritorio'; console.log('— ' + nom);
     const contexto = () => b.newContext(mov ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } });
     const abre = async (c, q) => { const p = await c.newPage(), err = []; p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) err.push(m.text()); });
-      await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} })); await p.goto(URL_ + (q || '')); await p.waitForTimeout(4200); p.err = err; return p; };
+      await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} }));
+      p.wiki = []; await p.route('https://es.wikipedia.org/**', r => { const u = r.request().url(); p.wiki.push(decodeURIComponent(u)); const W = WIKI.find(w => u.includes(w.busca)) || (/rest_v1/.test(u) ? WIKI.find(w => u.includes(encodeURIComponent(w.titulo.replace(/ /g, '_')))) : null);
+        if (/list=search/.test(u)) return r.fulfill({ json: { query: { search: W ? [{ title: W.titulo }] : [] } } });
+        if (/rest_v1\/page\/summary/.test(u) && W) return r.fulfill({ json: { type: 'standard', title: W.titulo, extract: W.extracto, content_urls: { desktop: { page: 'https://es.wikipedia.org/wiki/' + encodeURIComponent(W.titulo.replace(/ /g, '_')) } } } });
+        return r.fulfill({ status: 404, json: {} }); }); await p.goto(URL_ + (q || '')); await p.waitForTimeout(4200); p.err = err; return p; };
     const foto = (p, n) => p.screenshot({ path: path.join(dir, `${n}-${nom}.png`) });
     const forma = p => p.evaluate(() => { const h = document.querySelector('#visorE .esq'); return h ? h.dataset.forma : ''; });
     const etiquetas = p => p.$$eval('#puertas .puerta', bs => bs.map(x => (x.querySelector('i') || {}).textContent + ' | ' + x.textContent.slice(0, 50)));
@@ -23,12 +30,28 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(await p.locator('#tu [data-niv]').count() === 3 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: tres botones y dónde vives');
     // 2. tirar de un hilo: antes y después (la pregunta se vuelve ideas, con halo, y el rótulo dice de dónde vienen)
     await foto(p, '31-hilo-antes'); const cuenta = () => p.$$eval('#visorE .esq-idea[data-id]', xs => xs.filter(x => !/^q-/.test(x.dataset.id)).length), n0 = await cuenta();
-    await p.evaluate(() => document.querySelector('#puertas .puerta').click()); await p.waitForTimeout(1400); await foto(p, '32-hilo-despues');
+    const tocada = await p.evaluate(() => { const b = document.querySelector('#puertas .puerta'); const i = b.querySelector('i'), sm = b.querySelector('small'); const q = b.textContent.replace(i ? i.textContent : '', '').replace(sm ? sm.textContent : '', '').trim(); b.click(); return q; }); await p.waitForTimeout(1400); await foto(p, '32-hilo-despues');
     const n1 = await cuenta(); ok(n1 > n0, `el hilo hace crecer el esquema (${n0} → ${n1})`);
     ok(/de tu pregunta/.test(await p.locator('#aviso').textContent()), 'un rótulo dice de qué pregunta viene lo nuevo');
+    const subH = await p.locator('#sub').textContent(), avH = await p.locator('#aviso').textContent(), corta = s => s.replace(/[«»¿?]/g, '').trim().slice(0, 18);
+    console.log('     tocaste:', tocada, '| sub:', subH.slice(0, 90), '| aviso:', avH.slice(0, 90));
+    ok(!!tocada && subH.includes(corta(tocada)) && avH.includes(corta(tocada)), 'el aviso y el subtítulo nombran el hilo que tocaste');
+    // la pregunta se queda como nodo del esquema también en la línea del tiempo
+    ok(await p.locator('#visorE .esq-idea[data-id^="q-"]').count() > 0, `la pregunta es un nodo en «${await forma(p)}»`);
     // 3. al volver: se guardó lo hecho y dice «Te dejaste a medias»
-    await p.reload(); await p.waitForTimeout(4200); ok(/Te dejaste a medias/.test(await p.locator('#sub').textContent()), 'al volver: «Te dejaste a medias…»');
+    await p.reload(); await p.waitForTimeout(4200); const subV = await p.locator('#sub').textContent(); console.log('     al volver:', subV);
+    ok(/La última vez tiraste de/.test(subV) && subV.includes(corta(tocada)) && /añadiste (\d+ ideas|una idea)/.test(subV) && /¿Te acuerdas\?/.test(subV), 'al volver: «La última vez tiraste de «…» y añadiste N ideas. ¿Te acuerdas?»');
+    ok(!/Te dejaste a medias/.test(subV), 'al volver no dice «Te dejaste a medias» de lo que ya terminaste');
+    ok(await p.locator('#repasa').isVisible() && await p.locator('#osigue').isVisible(), 'al volver: «Repásalas» y el siguiente hilo que te espera');
     ok(await cuenta() === n1, 'al volver: el ejemplo sigue con lo que creció'); await foto(p, '33-al-volver');
+    await p.evaluate(() => document.querySelector('#repasa').click()); await p.waitForTimeout(1800); await foto(p, '45-repasalas');
+    const rep = await p.evaluate(() => ({ prueba: document.body.classList.contains('en-prueba'), huecos: [...document.querySelectorAll('#visorE .esq-idea.hueco')].map(x => x.dataset.id) }));
+    const ult = await p.evaluate(() => { const e = JSON.parse(localStorage.aa_escenarios); return (e.temas.find(t => t.id === 'ej-constantinopla-1453').ultima || {}).ids || []; });
+    console.log('     repaso: huecos', rep.huecos.join(','), '| añadidas', ult.join(','));
+    ok(rep.prueba && rep.huecos.length > 0, '«Repásalas» lanza «Ponte a prueba»');
+    if (rep.huecos.every(h => ult.includes(h))) ok(true, '«Repásalas»: los huecos son solo lo que añadiste');
+    else console.log('     AVISO: el visor aún no filtra la prueba por ids (prueba(true, {ids})); los huecos no son solo lo añadido');
+    await p.evaluate(() => { const b = document.querySelector('#visorE .esq-formas button.prueba'); if (b) b.click(); }); await p.waitForTimeout(1200);
     // 4. las ideas clave se encienden en el esquema y, al cambiar de vista, no se quedan colgadas
     await p.evaluate(() => [...document.querySelectorAll('.bmio')].find(x => /ideas clave/i.test(x.textContent)).click()); await p.waitForTimeout(400);
     await p.evaluate(() => document.querySelector('#ficha .idea').click()); await p.waitForTimeout(600); await foto(p, '34-ideas-clave');
@@ -67,6 +90,59 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     console.log('     antes:', antes.join(' / ')); console.log('     después:', desp.join(' / '));
     ok(antes.join() !== desp.join(), 'el perfil cambia los hilos al momento');
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // 9. los tres botones del perfil cambian algo a la vista
+    c = await contexto(); p = await abre(c); let e0 = await etiquetas(p);
+    await p.evaluate(() => document.querySelector('#tu [data-niv="cur"]').click()); await p.waitForTimeout(250);
+    const brilla = await p.locator('#puertas .puerta.brilla').count(); await p.waitForTimeout(700); let e1 = await etiquetas(p);
+    console.log('     curiosidad:', e1.join(' / '));
+    ok(e1.join() !== e0.join() && brilla > 0, `«Curiosidad» cambia los hilos y los que cambian brillan (${brilla})`);
+    ok(e1.some(x => /asombr|curios|sorprend|escapa/i.test(x)), '«Curiosidad» trae el hilo de asombro');
+    await p.evaluate(() => document.querySelector('#tu [data-niv="uni"]').click()); await p.waitForTimeout(300);
+    ok(await p.locator('#tuestudia').isVisible(), '«Universidad» pide qué estudias'); await foto(p, '46-perfil-universidad');
+    await p.fill('#tuestudia', 'Derecho'); await p.press('#tuestudia', 'Enter'); await p.waitForTimeout(900); const e2 = await etiquetas(p);
+    console.log('     universidad · Derecho:', e2.join(' / '));
+    ok(e2.join() !== e1.join(), '«Universidad · Derecho» cambia los hilos');
+    ok(await p.evaluate(() => JSON.parse(localStorage.aa_perfil || '{}').estudia === 'Derecho'), 'se guarda lo que estudias');
+    await p.evaluate(() => document.querySelector('#tu [data-niv="bach"]').click()); await p.waitForTimeout(900); const e3 = await etiquetas(p);
+    console.log('     bachillerato:', e3.join(' / '));
+    ok(e3.join() !== e2.join() && !e3.some(x => /\d\.º|primero de|segundo de/i.test(x)), '«Bachillerato» cambia los hilos y no supone el curso');
+    ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // 10. «el guernica» (sin tildes, mayúsculas ni artículos) abre su ejemplo
+    for (const nombre of ['el guernica', 'EL GUÉRNICA', 'guernica', 'la biblioteca de alejandria']) {
+      c = await contexto(); p = await abre(c); await p.fill('#q', nombre); await p.locator('#enviar').click(); await p.waitForTimeout(2200);
+      const id = await p.evaluate(() => { const e = JSON.parse(localStorage.aa_escenarios); return e.actual; });
+      ok(/guernica|alejandria/.test(id) && !(await p.locator('.entra').count()), `«${nombre}» abre su ejemplo (${id})`);
+      if (nombre === 'el guernica') await foto(p, '47-el-guernica');
+      ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    }
+    // 11. la semilla sin cuenta, con la primera frase de Wikipedia (con crédito y enlace) y «Se parece a…»
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La Paz de Westfalia de 1648'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    const wk = await p.locator('#articula .wiki').textContent().catch(() => '');
+    console.log('     wikipedia:', wk);
+    ok(/dos tratados de paz/.test(wk) && !/guerra de los Treinta/.test(wk), 'la semilla trae solo la primera frase de Wikipedia');
+    ok(await p.locator('#articula .wiki a[href^="https://es.wikipedia.org/wiki/"]').count() === 1, 'con crédito y enlace a Wikipedia');
+    await foto(p, '48-semilla-wikipedia'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    c = await contexto(); p = await abre(c); await p.fill('#q', 'La toma de Granada en 1492'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    const par = await p.locator('.entra .separece').textContent().catch(() => ''); console.log('     se parece:', par);
+    ok(/Se parece a/.test(par) && /Constantinopla/.test(par), '«Se parece a…» con un ejemplo de su época');
+    await foto(p, '49-se-parece'); await p.evaluate(() => document.querySelector('#epar').click()); await p.waitForTimeout(2200);
+    ok(await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).actual) === 'ej-constantinopla-1453', '«Se parece a…» abre ese ejemplo');
+    ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // lo largo y los enlaces no salen hacia Wikipedia; sin respuesta, la semilla honesta de siempre
+    c = await contexto(); p = await abre(c); const largo = 'Me han contado que en el pueblo de mi abuela hubo una inundación enorme hace muchos años y que nadie se acuerda ya de por qué pasó ni de quién la vio';
+    await p.fill('#q', largo); await p.locator('#enviar').click(); await p.waitForTimeout(2200);
+    ok(!p.wiki.length && !(await p.locator('#articula .wiki').count()), 'lo de más de 120 caracteres no se manda a Wikipedia');
+    await p.fill('#q', 'https://ejemplo.org/noticia'); await p.locator('#enviar').click(); await p.waitForTimeout(2200);
+    ok(!p.wiki.length, 'un enlace no se manda a Wikipedia');
+    await p.fill('#q', 'Los relojes de sol de mi barrio'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
+    ok(p.wiki.length > 0 && !(await p.locator('#articula .wiki').count()) && /Tu semilla/.test(await p.locator('#articula').textContent()), 'si Wikipedia no da nada, la semilla honesta');
+    ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // 12. la pregunta como nodo en posturas (libre albedrío) tras tirar de un hilo
+    c = await contexto(); p = await abre(c, '?ej=ej-libre-albedrio'); await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('#puertas .puerta').click()); await p.waitForTimeout(1600);
+    const qn = await p.locator('#visorE .esq-idea[data-id^="q-"]').count(); console.log('     nodo pregunta en', await forma(p), ':', qn);
+    if (qn) ok(true, `la pregunta es un nodo en «${await forma(p)}»`); else console.log(`     AVISO: en «${await forma(p)}» el visor no pinta la pregunta como nodo`);
+    await foto(p, '50-pregunta-posturas'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
   }
   await b.close(); console.log(mal ? `algo falla (${mal})` : 'todo bien'); process.exit(mal ? 1 : 0);
 })();

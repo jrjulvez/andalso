@@ -357,8 +357,10 @@
 .esq-rotulos .polo.izq{transform:translate(-100%,-50%);text-align:right}
 .esq-rotulos .polo.arr{transform:translate(-50%,-100%);text-align:center}
 .esq-rotulos .polo.aba{transform:translate(-50%,0);text-align:center}
-.esq-rotulos .polo.arr.ini{transform:translate(0,-100%);text-align:left;max-width:150px}
-.esq-rotulos .polo.arr.fin{transform:translate(-100%,-100%);text-align:right;max-width:150px}
+.esq-rotulos .polo.arr.ini{transform:translate(0,-100%);text-align:left;max-width:130px}
+.esq-rotulos .polo.arr.fin{transform:translate(-100%,-100%);text-align:right;max-width:130px}
+.esq-rotulos .polo.aba.ini{transform:none;text-align:left;max-width:130px}
+.esq-rotulos .polo.aba.fin{transform:translate(-100%,0);text-align:right;max-width:130px}
 /* las cabeceras de las columnas de causa y efecto, con su raya */
 .esq-rotulos .cabeza.izq{padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);min-width:150px}
 @media (max-width:760px){
@@ -394,3 +396,5 @@
 .esq-fondo .flujo-llave.punta{stroke:none;opacity:.6}
 .esq-fondo .cuelga{fill:none;stroke-width:1px;opacity:.45;vector-effect:non-scaling-stroke}
 .esq-idea.colgada .et b{font-size:14px;font-weight:550;color:#DCD7CE}
+/* posturas en el móvil: rótulos más estrechos para que quepan dos por fila */
+@media (max-width:760px){.esq[data-forma=constelacion] .esq-idea:not(.centro) .et{--ancho:128px}.esq[data-forma=constelacion] .esq-idea:not(.centro) .et b{font-size:14px;line-height:1.18}.esq[data-forma=constelacion] .esq-idea:not(.centro):not(.foco) .et small{display:none}}
