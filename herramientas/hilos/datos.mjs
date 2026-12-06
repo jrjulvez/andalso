@@ -3,7 +3,11 @@
 // en la base de reglas («Mediterráneo», de Serrat), para ver que la estructura del tema basta. Sin red y sin IA.
 import fs from 'fs';
 
-const constantinopla = JSON.parse(fs.readFileSync(new URL('../../mesa/escenario/ejemplos/constantinopla.json', import.meta.url)));
+// Constantinopla, tal cual está en docs/contenido (comprobado a mano). Aquí, sin sus opciones grabadas y con otro id, para probar las reglas solas;
+// los ejemplos grabados se prueban aparte, con CONTENIDO.
+const lee = id => JSON.parse(fs.readFileSync(new URL(`../../docs/contenido/${id}.json`, import.meta.url)));
+export const CONTENIDO = Object.fromEntries(['constantinopla-1453', 'libre-albedrio', 'ia-entender', 'roma-constantinopla', 'guernica-1937', 'biblioteca-alejandria'].map(id => [id, lee(id)]));
+const constantinopla = Object.assign({}, CONTENIDO['constantinopla-1453'], { id: 'constantinopla', titulo: 'La caída de Constantinopla', opciones: [] });
 
 export const TEMAS = {
   noticia: {

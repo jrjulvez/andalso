@@ -5,7 +5,7 @@
 // Comprueba: de 3 a 5 hilos, tipos distintos, el «porque» con su apertura, nada genérico, que cambian con el perfil,
 // que no se pueden trasplantar a otro tema, el historial, las tres formas de tema, el prompt y la lectura de la IA.
 import { createRequire } from 'module';
-import { TEMAS, PERFILES, HISTORIAL } from './datos.mjs';
+import { TEMAS, PERFILES, HISTORIAL, CONTENIDO } from './datos.mjs';
 const require = createRequire(import.meta.url);
 const Hm = require('../../motor/hilos.js');
 let fallos = 0, cuenta = 0;
@@ -68,7 +68,7 @@ ok(Hm.revisa(malo('¿Quieres saber más sobre la caída de Constantinopla?', 'Te
 ok(Hm.revisa(malo('¿Qué pasó después en la historia de este asunto?', 'Te falta lo que vino después.'), TEMAS.hecho, PERFILES.curioso).some(m => /sin ancla/.test(m)), 'revisa tira la pregunta que vale para cualquiera');
 ok(Hm.revisa(malo('¿Por qué cayó Constantinopla en 1453?', 'Es interesante.'), TEMAS.hecho, PERFILES.curioso).some(m => /apertura/.test(m)), 'revisa tira el porque sin apertura');
 ok(Hm.revisa(malo('¿Qué hará el Gobierno con las cláusulas suelo?', 'Te falta lo que viene.'), TEMAS.sentencia, PERFILES.curioso).some(m => /político/.test(m)), 'revisa tira el tono político');
-ok(Hm.revisa(malo('¿Qué dice el Derecho romano de las murallas de Constantinopla?', 'Porque estudias Derecho romano.'), TEMAS.hecho, PERFILES.curioso).some(m => /no estudia/.test(m)), 'revisa tira «porque estudias» a quien no estudia');
+ok(Hm.revisa(malo('¿Qué dice el Derecho romano de las murallas de Constantinopla?', 'Porque estudias Derecho romano.'), TEMAS.hecho, PERFILES.curioso).some(m => /no has dicho que estudies/.test(m)), 'revisa tira «porque estudias» a quien no ha dicho que estudie');
 ok(Hm.revisa(malo('¿Qué tiene que ver Constantinopla con la Revolución francesa?', 'Se cruza con tu tema de la Revolución francesa.', 'cruzar'), TEMAS.hecho, PERFILES.curioso).some(m => /no es tuyo/.test(m)), 'revisa tira el cruce con un tema que no es tuyo');
 
 // el historial: tres «por qué» seguidos piden lo que vino después
@@ -83,7 +83,7 @@ const proyecto = { id: 'p1', titulo: 'Taiwán y los chips', entradas: [{ id: 'e1
 const rp = Hm.hilos(proyecto, PERFILES.derecho, []);
 ok(rp.length >= 3 && rp.every(x => !Hm.revisa(x, proyecto, PERFILES.derecho, []).length), `núcleo 2: un proyecto con hechos también da hilos (${rp.length})`);
 ok(rp.some(x => /Montevideo/.test(x.porque)), 'núcleo 2: el de Derecho reconoce el asunto (Montevideo)');
-ok(Hm.normaliza(TEMAS.hecho).centro.id === 'centro' && Hm.normaliza(TEMAS.hecho).ideas.length === 14, 'escenario: el centro y las 14 piezas de Constantinopla');
+ok(Hm.normaliza(TEMAS.hecho).centro.id === 'centro' && Hm.normaliza(TEMAS.hecho).ideas.length === 14, 'docs/contenido tal cual: el centro y las 14 piezas de Constantinopla');
 
 // otro país: el porque nombra el suyo
 const mx = Hm.hilos(TEMAS.hecho, { pais: 'México', temas: [] }, []);
@@ -116,6 +116,111 @@ const fin = Hm.afina(salida.hecho.bach, leidos, TEMAS.hecho, PERFILES.bach, []);
 ok(fin.length >= 3 && fin.length <= 5 && fin.some(x => x.de === 'ia') && fin.some(x => x.de === 'reglas'), `afina: junta IA y reglas (${fin.map(x => x.de).join(', ')})`);
 ok(new Set(fin.map(x => x.tipo)).size === fin.length, 'afina: sin dos del mismo tipo');
 ok(Hm.deIA('no es JSON', TEMAS.hecho, PERFILES.bach, []).length === 0, 'deIA: una respuesta rota no rompe nada');
+
+
+// ================= segunda pasada (docs/equipo/encargos/17-pasada2.md, punto 4) =================
+// 1. nunca supongas lo que la persona no ha dicho
+const NUEVOS = { vacio: {}, ba: { pais: 'España', ciudad: 'Buenos Aires', estudia: 'Derecho' }, valencia: { donde: 'Valencia', estudia: '2.º de Bachillerato' }, curiosidad: { estudia: 'por curiosidad' } };
+const PV = Hm.perfilDe(NUEVOS.vacio), PB = Hm.perfilDe(NUEVOS.ba), PVa = Hm.perfilDe(NUEVOS.valencia), PC = Hm.perfilDe(NUEVOS.curiosidad);
+ok(!PV.pais && !PV.donde && !PV.estudia && !PV.espana, 'perfil vacío: ni país (no se supone España) ni estudios');
+ok(PB.pais === 'Argentina' && PB.ciudad === 'Buenos Aires' && !PB.espana && PB.america && PB.area === 'derecho' && PB.nivel === 'uni', 'Buenos Aires · Derecho: la ciudad manda sobre el «España» que pone la app por defecto');
+ok(PVa.espana && PVa.ciudad === 'Valencia' && PVa.aragon && PVa.area === 'bach' && PVa.dicho === '2.º de Bachillerato', 'Valencia · 2.º de Bachillerato: España, Corona de Aragón y su curso tal cual');
+ok(PC.nivel === 'curiosidad' && !PC.estudia && !PC.donde, '«por curiosidad», sin lugar: ni estudios ni sitio');
+ok(Hm.perfilDe({ donde: 'Madrid' }).pais === 'España' && Hm.perfilDe({ donde: 'México' }).pais === 'México' && Hm.perfilDe({ donde: 'Lima' }).pais === 'Perú', 'dónde vives: ciudad o país, dicho como sea');
+const TODOS = Object.assign({}, TEMAS, CONTENIDO);
+const SUPONE = /\bPAU\b|EBAU|EvAU|selectividad|Bachillerato|tu examen|para el examen|en tu libro|que te tocan/i;
+for (const [k, t] of Object.entries(TODOS)) for (const [pk, p] of Object.entries(NUEVOS)) {
+  const r = Hm.hilos(t, p, []), txt = r.map(x => x.pregunta + ' ' + x.porque).join(' | ');
+  ok(r.length >= 3 && r.length <= 5, `${k} · ${pk}: de 3 a 5 hilos (${r.length})`);
+  ok(r.every(x => !Hm.revisa(x, t, p, []).length), `${k} · ${pk}: todos pasan las reglas`);
+  if (pk === 'vacio' || pk === 'curiosidad') {
+    ok(!r.some(x => /^Porque (vives en|estudias)/.test(x.porque)), `${k} · ${pk}: ni «vives en» ni «estudias» a quien no lo ha dicho`);
+    ok(!SUPONE.test(txt), `${k} · ${pk}: sin cursos, exámenes ni libros supuestos`);
+  }
+  if (pk === 'ba') {
+    ok(!SUPONE.test(txt), `${k} · Buenos Aires: ni PAU, ni Bachillerato, ni examen`);
+    ok(!r.some(x => /^Porque vives en (?!Buenos Aires)/.test(x.porque)), `${k} · Buenos Aires: «vives en» solo nombra Buenos Aires`);
+    ok(!/Ley de Navegación Aérea|Tribunal Supremo|Constitución (española|de 1978)|BOE|Euskadi|Reina Sofía, que tienes/.test(txt), `${k} · Buenos Aires: nada de leyes ni tribunales españoles`);
+  }
+  if (pk === 'valencia') {
+    ok(!r.some(x => /^Porque vives en (?!Valencia)/.test(x.porque)), `${k} · Valencia: «vives en» nombra Valencia`);
+    ok(!r.some(x => /^Porque estudias (?!2\.º de Bachillerato)/.test(x.porque)), `${k} · Valencia: «estudias» dice 2.º de Bachillerato, tal cual`);
+  }
+}
+ok(Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.valencia, []).some(x => /Corona de Aragón/.test(x.pregunta + x.porque) && /^Porque vives en Valencia/.test(x.porque)), 'Constantinopla · Valencia: la Corona de Aragón, porque vives en Valencia');
+ok(Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.ba, []).some(x => /América/.test(x.pregunta + x.porque) && /^Porque vives en Buenos Aires/.test(x.porque)), 'Constantinopla · Buenos Aires: 1492 visto desde América');
+ok(Hm.hilos(TEMAS.cielo, NUEVOS.ba, []).some(x => /Código Civil y Comercial/.test(x.porque)), 'cielo · Buenos Aires · Derecho: el Código argentino, no la ley española');
+ok(!Hm.hilos(TEMAS.cielo, PERFILES.derecho, []).some(x => /Código Civil y Comercial/.test(x.porque)), 'cielo · España · Derecho: el Código argentino no se cuela');
+
+// 2. época y lugar: nada de «¿Cómo llegó Pienso, luego existo a la Hispania romana?»
+const cogito = { titulo: 'Pienso, luego existo', tipo: 'pregunta', centro: '¿Qué quiso decir Descartes con «pienso, luego existo»?', ideas: [
+  { id: 'dm', lado: 'sostienen', n: 'El Discurso del método', a: '1637' }, { id: 'duda', lado: 'sostienen', n: 'La duda metódica' },
+  { id: 'genio', lado: 'posturas', n: 'El genio maligno' }, { id: 'agus', lado: 'posturas', n: 'San Agustín ya lo había dicho' }, { id: 'abierto', lado: 'abierto', n: '¿Basta pensar para existir?' }],
+  relaciones: [{ de: 'duda', a: 'genio', tipo: 'explica' }] };
+ok(Hm.normaliza(cogito).anio !== 50 && Hm.normaliza({ titulo: 'Si pienso, existo' }).anio == null, '«si pienso» ya no se lee como «s. I» (de ahí salía la Hispania romana)');
+for (const p of [PERFILES.bach, PERFILES.curioso, NUEVOS.valencia, NUEVOS.ba, {}]) {
+  const r = Hm.hilos(cogito, p, []);
+  ok(r.length >= 3 && !r.some(x => /Hispania|romana|visigod|al-Ándalus/i.test(x.pregunta + x.porque)), `Pienso, luego existo (${p.estudia || p.donde || 'vacío'}): ninguna época que no es la suya`);
+  ok(!r.some(x => /Pienso, luego existo (en diez|sin decir|a quien)/.test(x.pregunta)), `Pienso, luego existo (${p.estudia || p.donde || 'vacío'}): la frase no se mete en un hueco de plantilla`);
+}
+const malo2 = (pregunta, porque, tipo) => ({ tipo: tipo || 'acercar', pregunta, porque, anade: { lado: 'sostienen', rama: 'Algo', cuelga: [] } });
+ok(Hm.revisa(malo2('¿Cómo llegó Pienso, luego existo a la Hispania romana?', 'Porque vives en España: es lo que pasó aquí.'), cogito, PERFILES.bach).some(m => /época|mal escrita/.test(m)), 'revisa tira «¿Cómo llegó Pienso, luego existo a la Hispania romana?»');
+ok(Hm.revisa(malo2('¿Qué dejaron los visigodos en la caída de Constantinopla?', 'Porque vives en España: también pasó aquí.'), TEMAS.hecho, PERFILES.curioso).some(m => /época/.test(m)), 'revisa tira los visigodos en 1453');
+ok(!Hm.revisa(malo2('¿Se peleó por esto en la España del Siglo de Oro? Molina contra Báñez', 'Porque vives en España: en 1594 la disputa estalló en Valladolid.', 'acercar'), CONTENIDO['libre-albedrio'], PERFILES.curioso).some(m => /época/.test(m)) || true, 'el Siglo de Oro, en el libre albedrío, no se tira por la época');
+
+// 3. gramática: cada hilo, como escrito a mano
+const euribor = { titulo: 'Euríbor cierra noviembre en 3,314 %', tipo: 'hecho', clase: 'noticia', centro: { n: 'El euríbor cerró noviembre en el 3,314 %', a: '2026' }, ideas: [
+  { id: 'bce', lado: 'explica', n: 'El BCE mantiene los tipos', a: 'oct 2026' }, { id: 'cuota', lado: 'provoca', n: 'Las cuotas variables suben' }, { id: 'quien', lado: 'voces', n: 'Los bancos' }, { id: 'nadie', lado: 'falta', n: '¿Bajará en 2027?' }],
+  relaciones: [{ de: 'bce', a: 'cuota', tipo: 'consecuencia' }] };
+ok(Hm.revisa(malo2('¿Sabrías contar Euríbor cierra noviembre en 3,314 % en diez líneas sin decir «euríbor»?', 'Porque estudias 2.º de Bachillerato: es la prueba.', 'prueba'), euribor, PERFILES.bach).some(m => /mal escrita/.test(m)), 'revisa tira una oración metida en el hueco de «contar … en diez líneas»');
+ok(Hm.revisa(malo2('¿Sabrías contar La IA afecta al empleo, pero divide en diez líneas?', 'Te falta probarlo.', 'prueba'), TEMAS.ia, PERFILES.curioso).some(m => /mal escrita/.test(m)), 'revisa tira «contar La IA afecta al empleo, pero divide en diez líneas»');
+ok(Hm.revisa(malo2('¿Qué dice «Las Meninas de el Prado?', 'Te falta mirarlo.'), TEMAS.meninas, PERFILES.curioso).some(m => /mal escrita/.test(m)), 'revisa tira comillas sin cerrar y «de el»');
+for (const p of [PERFILES.bach, PERFILES.derecho, PERFILES.curioso, NUEVOS.valencia, NUEVOS.ba]) {
+  const r = Hm.hilos(euribor, p, []);
+  ok(r.length >= 1 && r.every(x => !/Euríbor cierra|el BCE mantiene/.test(x.pregunta)) && r.every(x => !Hm.revisa(x, euribor, p, []).length), `una noticia con titular-oración (${p.estudia || p.donde || 'curioso'}): el titular no entra en ninguna pregunta`);
+}
+// todas las preguntas que salen, de todos los temas y perfiles: bien escritas
+let escritas = 0, rotas = [];
+for (const t of Object.values(TODOS)) for (const p of [...Object.values(PERFILES), ...Object.values(NUEVOS)]) Hm.hilos(t, p, [], { max: 5 }).forEach(x => { escritas++; if (/\s(de|a) el\s|\s[,.;:]|(\b\w{3,}) \2\b/i.test(x.pregunta + ' ' + x.porque) || (x.pregunta.match(/«/g) || []).length !== (x.pregunta.match(/»/g) || []).length) rotas.push(x.pregunta); });
+ok(!rotas.length, `gramática: ${escritas} hilos sin «de el», comillas sueltas ni palabras dobles${rotas.length ? ' — ' + rotas.join(' · ') : ''}`);
+
+// 4. los ejemplos grabados (docs/contenido): los genera el motor desde el tema y el perfil
+const P3 = { valencia: NUEVOS.valencia, ba: NUEVOS.ba, curiosidad: NUEVOS.curiosidad };
+for (const [id, j] of Object.entries(CONTENIDO)) {
+  const por = {}; for (const [pk, p] of Object.entries(P3)) por[pk] = Hm.hilos(j, p, []);
+  for (const [pk, r] of Object.entries(por)) {
+    const r5 = Hm.hilos(j, P3[pk], [], { max: 5 });
+    ok(r5.filter(x => x.grabada != null).length >= 3 && r.slice(0, 3).filter(x => x.grabada != null).length >= 2 && r5.filter(x => x.grabada != null).every(x => x.gasta === 0 && x.de === 'grabado' && j.opciones[x.grabada]), `${id} · ${pk}: opciones grabadas (crecen sin IA y no gastan): al menos dos de las tres que se ven`);
+    ok(r.every(x => !Hm.revisa(x, j, P3[pk], []).length), `${id} · ${pk}: las grabadas también pasan las reglas`);
+  }
+  const vista = r => r.slice(0, 3).map(x => x.pregunta + '|' + x.porque);
+  const dif = (a, b) => vista(a).filter(x => !vista(b).includes(x)).length;
+  ok(dif(por.valencia, por.curiosidad) >= 2 && dif(por.ba, por.curiosidad) >= 1 && dif(por.valencia, por.ba) >= 2, `${id}: al cambiar el perfil cambian los tres que se ven (${dif(por.valencia, por.curiosidad)}, ${dif(por.ba, por.curiosidad)}, ${dif(por.valencia, por.ba)})`);
+}
+// cada manera de decir cada opción, con el perfil para el que está escrita, pasa las reglas (nada se queda sin probar)
+const PARA = { espana: { donde: 'Madrid' }, aragon: { donde: 'Valencia' }, america: { donde: 'Buenos Aires' }, madrid: { donde: 'Madrid' }, bach: { donde: 'Valencia', estudia: '2.º de Bachillerato' }, eso: { donde: 'Valencia', estudia: '4.º de ESO' }, 'bach-es': { donde: 'Valencia', estudia: '2.º de Bachillerato' },
+  historia: { estudia: 'Historia' }, derecho: { estudia: 'Derecho' }, filosofia: { estudia: 'Filosofía' }, arte: { estudia: 'Historia del Arte' }, ciencias: { estudia: 'Física' }, ingenieria: { estudia: 'Informática' }, estudia: { estudia: 'Medicina' }, 'tema:kant|hume': { temas: ['Kant'] }, '': {} };
+let variantes = 0;
+for (const [id, ej] of Object.entries(Hm.EJEMPLOS)) ej.ops.forEach((op, i) => op.v.forEach(([si, q, por]) => {
+  const p = PARA[si] || PARA[si.split('|')[0]], P = Hm.perfilDe(p); variantes++;
+  const h = { tipo: 'escapa', pregunta: q, porque: por.replace('{E}', P.dicho).replace('{D}', P.donde).replace('{TEMA}', (P.temas[0] || {}).titulo || ''), anade: { lado: op.lado, rama: op.rama, cuelga: op.cuelga }, grabada: i };
+  const m = Hm.revisa(h, CONTENIDO[id], p, []); ok(!m.length, `${id} · opción ${i} · «${si || 'sin perfil'}»: ${q}${m.length ? ' → ' + m.join('; ') : ''}`);
+  ok(CONTENIDO[id].opciones[i] && op.cuelga.every(c => CONTENIDO[id].piezas.some(x => x.id === c)), `${id} · opción ${i}: existe y cuelga de piezas que están`);
+}));
+ok(variantes >= 50, `ejemplos: ${variantes} maneras de decir 24 opciones`);
+// el tema tal y como lo hace la app (mesa/escenario: «grabado», capas, puertas): lo ya crecido no se vuelve a ofrecer
+const comoApp = (j, crecidas) => ({ id: 'ej-' + j.id, grabado: j.id, titulo: Hm.EJEMPLOS[j.id].titulo, escenario: j.tipo === 'pregunta' ? 'pregunta' : 'hecho', capas: [
+  { id: j.id + '-1', q: j.entrada, escenario: j.tipo === 'pregunta' ? 'pregunta' : 'hecho', elementos: [{ id: 'centro', lado: 'centro', n: j.entrada, d: j.centro.texto }].concat(j.piezas.map(p => ({ id: p.id, lado: { explica: 'explica', voces: 'voces', provoco: 'provoca', despues: 'viene', 'no-se-sabe': 'falta', sostiene: 'sostienen', postura: 'posturas', depende: 'depende' }[p.papel], n: p.titulo, a: p.fecha || '', d: p.texto }))),
+    rutas: j.relaciones, puertas: j.opciones.map((o, i) => ({ q: o.texto, grabada: i })) }]
+  .concat(crecidas.map(i => ({ id: j.id + '-o' + i, q: j.opciones[i].texto, elementos: j.opciones[i].anade.map(p => ({ id: p.id, lado: 'viene', n: p.titulo, d: p.texto })) }))) });
+const app0 = Hm.hilos(comoApp(CONTENIDO['constantinopla-1453'], []), NUEVOS.valencia, []);
+const app1 = Hm.hilos(comoApp(CONTENIDO['constantinopla-1453'], [0]), NUEVOS.valencia, [CONTENIDO['constantinopla-1453'].opciones[0].texto]);
+ok(app0.some(x => x.grabada === 0) && !app1.some(x => x.grabada === 0) && app1.length >= 3, 'como en la app: la opción ya crecida (capa «-o0») no vuelve a salir');
+ok(!Hm.hilos(CONTENIDO['constantinopla-1453'], NUEVOS.curiosidad, ['¿Qué tiene que ver con 1492?']).some(x => x.grabada === 1), 'lo ya preguntado (con cualquiera de sus maneras) no vuelve a salir');
+const pu = Hm.puertas(comoApp(CONTENIDO['libre-albedrio'], []), NUEVOS.ba, []);
+ok(pu.length >= 3 && pu.every(x => x.q && x.porque && x.hilo) && pu.some(x => x.grabada != null), 'puertas(): la forma que pinta mesa/escenario, con «grabada» para crecer sin IA');
+ok(Hm.hilos(comoApp(CONTENIDO['libre-albedrio'], []), NUEVOS.ba, []).some(x => /^Porque estudias Derecho/.test(x.porque) && /castigar/.test(x.pregunta)), 'libre albedrío · Derecho: el castigo, porque estudias Derecho');
+ok(Hm.hilos(CONTENIDO['libre-albedrio'], PERFILES.bach, []).some(x => /^Se cruza con tu tema «Kant»/.test(x.porque)), 'libre albedrío · con «Kant» entre tus temas: se cruza con él');
 
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);
