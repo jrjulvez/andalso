@@ -931,7 +931,9 @@
       }
       // un salto de más de una columna: en el escritorio, por un carril sobre las cabeceras, tenue y encendido con el foco; en el móvil, solo con el foco
       const flujo = (a, b, cl, rel, col_) => { const sl = salto(a, b); lazos.push({ clave: a + '>' + b, a, b, forma: movil ? 'flujoL' : 'flujo', cl: cl + (sl ? (movil ? ' solo-foco' : ' salto') : ''), c: col_, flecha: true, rel, trasEt: !movil, rodea: sl && !movil ? carril : null, cx: movil ? null : codoX(colDe[a]), cxA: movil || !sl ? null : codoX(colDe[a]), cxB: movil || !sl || colDe[b] == null ? null : codoX(colDe[b] - 1) }); };
-      causales.forEach(r => { if (pos[r.a] && pos[r.b] && !pos[r.a].balda && !pos[r.b].balda && !pos[r.a].cuelga && !pos[r.b].cuelga) flujo(r.a, r.b, 'flujo' + (r.mia ? ' mia' : ''), r, COLOR[(porId(r.a) || {}).papel] || HUESO); });
+      // una causa que va hacia atrás (de una columna a otra más lejana del centro) no se dibuja como flecha de la cadena: cruzaría su propio rótulo
+      // («Hasta la última peseta» → «Perder antes que caer» tachaba la explicación); sale al tocar la idea, como las demás relaciones
+      causales.forEach(r => { if (pos[r.a] && pos[r.b] && !pos[r.a].balda && !pos[r.b].balda && !pos[r.a].cuelga && !pos[r.b].cuelga && (movil || !(colDe[r.a] > colDe[r.b]))) flujo(r.a, r.b, 'flujo' + (r.mia ? ' mia' : ''), r, COLOR[(porId(r.a) || {}).papel] || HUESO); });
       // las implícitas: más tenues; en el escritorio, las de una columna lejana las recoge la llave
       implicitas.forEach(e => {
         if (!pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const A = porId(e.a);
@@ -1196,7 +1198,7 @@
       });
       // cámara y viaje
       let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY, R.caja, R.soloAncho);
-      if (o.enfoca && o.enfoca.length) destino = camaraA(o.enfoca, destino, R.pos);
+      if (o.enfoca && o.enfoca.length) destino = S.prueba ? camaraPrueba(o.enfoca, destino, R.pos) : camaraA(o.enfoca, destino, R.pos);
       viaja(destino, (quieto() || o.rapido) ? 0 : (cambia ? 1050 : 800), () => {
         S.lazos.forEach(l => { if (l.nuevo) { l.nuevo = false; dibuja(l); } });
         despeja(); resalta();
@@ -1437,8 +1439,9 @@
       if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
     }
     // la cámara hacia unas ideas (lo nuevo), sin alejarse por debajo de un zoom legible
-    function camaraA(ids, cam, pos) {
-      const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b, k = Math.max(cam.k, S.forma === 'ideas' ? cam.k : Math.min(.85, (S.L && S.L.kmax) || 1));
+    // kf: con ese zoom, sin acercar (en «Ponte a prueba» la cámara no se acerca: se correría y dejaría fuera el centro)
+    function camaraA(ids, cam, pos, kf) {
+      const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b, k = kf != null ? kf : Math.max(cam.k, S.forma === 'ideas' ? cam.k : Math.min(.85, (S.L && S.L.kmax) || 1));
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       ids.forEach(id => { const N = S.nodos.get(id), p = (pos || {})[id] || (N && { x: N.tx, y: N.ty, ox: N.tox, oy: N.toy, lado: N.lado }); if (!N || !p || p.fuera) return; const c = cajaTodo(N, p.lado || N.lado), X = p.x * k + (p.ox || 0), Y = p.y * k + (p.oy || 0); x0 = Math.min(x0, X + c[0]); x1 = Math.max(x1, X + c[2]); y0 = Math.min(y0, Y + c[1]); y1 = Math.max(y1, Y + c[3]); });
       if (x0 > x1) return cam;
@@ -1446,7 +1449,17 @@
       // si ya se ve todo, no se mueve; si no, lo justo para que entre (y si no cabe, desde su principio)
       if (x + x0 < m.l) x = m.l - x0; if (x + x1 > W - m.r) x = x1 - x0 > aw ? m.l - x0 : W - m.r - x1;
       if (y + y0 < m.t) y = m.t - y0; if (y + y1 > H - m.b) y = y1 - y0 > ah ? m.t - y0 : H - m.b - y1;
-      return { x, y, k };
+      return { x, y, k, cabe: x1 - x0 <= aw + 1 && y1 - y0 <= ah + 1 };
+    }
+    // «Ponte a prueba»: los huecos y el centro, todos dentro del área útil (sobre el banco y bajo la cabecera). Si no caben con el zoom que hay,
+    // se aleja (hasta el mínimo de la forma; en las formas de columnas, como mucho a 0,8, porque los rótulos no encogen)
+    function camaraPrueba(ids, base, pos) {
+      const C = E.centro && S.nodos.get(E.centro.id), P = pos || (S.L && S.L.pos) || {};
+      if (C && P[C.id] && !P[C.id].fuera && !ids.includes(C.id)) ids = ids.concat(C.id);
+      const fijos = S.L && S.L.fijos && S.forma !== 'mapa', kmin = Math.min(base.k, Math.max((S.L && S.L.kmin) || .5, fijos ? .8 : .45));
+      let cam = camaraA(ids, base, pos, base.k);
+      for (let k = base.k * .92; !cam.cabe && k >= kmin - 1e-6; k *= .92) cam = camaraA(ids, base, pos, Math.max(k, kmin));
+      return cam;
     }
     function enfoca(ids, o) {
       o = o || {}; ids = [].concat(ids || []).filter(id => S.nodos.get(id) && S.nodos.get(id).vis); if (!ids.length) return false;
@@ -1474,8 +1487,9 @@
       S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null, pista: true, repaso: !!pedidas.length }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
       if (S.L && !pedidas.length) {
-        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho), { W, H } = tam(), m = margenes();
-        const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
+        // la cámara de la prueba enseña el centro: los huecos se eligen entre lo que se ve con él
+        const cam0 = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho), cam = camaraPrueba([], cam0), { W, H } = tam(), m = margenes();
+        const ve = cand.filter(i => { const p = S.L.pos[i.id], N = S.nodos.get(i.id); if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0), c = N ? cajaEt(N, p.lado || N.lado) : [0, -10, 0, 10]; return x > m.l && x < W - m.r && y + Math.min(-8, c[1]) > m.t && y + Math.max(8, c[3]) < H - m.b; });
         if (ve.length >= 3) pool = ve;
       }
       // huecos que se distingan: como mucho uno por rótulo (cinco «Las posturas» iguales eran una lotería); en la línea del tiempo,
