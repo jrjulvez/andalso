@@ -204,6 +204,31 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     ok(!p.wiki.length, 'un enlace no se manda a Wikipedia');
     await p.fill('#q', 'Los relojes de sol de mi barrio'); await p.locator('#enviar').click(); await p.waitForTimeout(2600);
     ok(p.wiki.length > 0 && !(await p.locator('#articula .wiki').count()) && /Tu semilla/.test(await p.locator('#articula').textContent()), 'si Wikipedia no da nada, la semilla honesta');
+    { // traer otra cosa sin cuenta no borra la anterior: cada semilla es un tema propio y sale en «Tus temas» con su título
+      const ts = await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).temas.filter(t => t.sinCuenta).map(t => t.semilla.texto)); console.log('     semillas guardadas:', ts.length);
+      ok(ts.some(x => /relojes de sol/.test(x)) && ts.some(x => /inundación enorme/.test(x)), `traer otra cosa sin cuenta no borra la anterior (${ts.length} semillas)`);
+      await p.fill('#q', 'Los relojes de sol de mi barrio'); await p.locator('#enviar').click(); await p.waitForTimeout(1800);
+      ok(await p.evaluate(() => JSON.parse(localStorage.aa_escenarios).temas.filter(t => t.sinCuenta && /relojes de sol/.test(t.semilla.texto)).length) === 1, 'traer lo mismo otra vez no lo duplica');
+      await p.locator('#btemas').click(); await p.waitForTimeout(400); const menu = await p.locator('#menu').textContent();
+      ok(/Los relojes de sol de mi barrio/.test(menu) && /Me han contado que en el pueblo/.test(menu) && !/Tu tema/.test(menu), '«Tus temas» lleva el título de cada semilla');
+      await foto(p, '58-tus-temas'); await p.locator('#btemas').click(); }
+    ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
+    // 13. lo que escribes en la pregunta abierta y guardas en la nota se queda en el tema (al recargar y al volver desde otro ejemplo)
+    c = await contexto(); p = await abre(c, '?ej=ej-constitucion-1978'); await p.waitForTimeout(1500);
+    await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200);
+    await p.evaluate(() => { const b = document.querySelector('#visorE [data-ver]'); if (b) b.click(); }); await p.waitForTimeout(1500);
+    if (await p.locator('#visorE .esq-banco textarea').count()) {
+      const mia = 'Mi respuesta: Suárez, el consenso y el referéndum de diciembre.';
+      await p.fill('#visorE .esq-banco textarea', mia); await p.evaluate(() => document.querySelector('#visorE [data-compara]').click()); await p.waitForTimeout(600);
+      await p.evaluate(() => document.querySelector('#visorE [data-nota]').click()); await p.waitForTimeout(500);
+      const enLs = () => p.evaluate(m => { const t = JSON.parse(localStorage.aa_escenarios).temas.find(x => x.id === 'ej-constitucion-1978'); return !!(t && t.esq && Object.values(t.esq.notas || {}).some(v => String(v).includes(m))); }, mia);
+      ok(await enLs(), 'la nota de la pregunta abierta se guarda en el tema al momento');
+      await p.reload(); await p.waitForTimeout(2500);
+      ok(await p.evaluate(m => Object.values((window.andalsoApp.tema().esq || {}).notas || {}).some(v => String(v).includes(m)), mia), 'y sigue ahí al recargar');
+      await p.evaluate(() => { const b = [...document.querySelectorAll('.invita button, .invita a')].find(x => /Alejandr/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(2500);
+      await p.evaluate(() => { const b = [...document.querySelectorAll('.invita button, .invita a')].find(x => /Constituci/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(2500);
+      ok(await p.evaluate(() => window.andalsoApp.tema().id) === 'ej-constitucion-1978' && await enLs(), 'y al volver desde otro ejemplo');
+    } else console.log('     AVISO: el visor no mostró la pregunta abierta');
     ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     // 12. la pregunta como nodo en posturas (libre albedrío) tras tirar de un hilo
     c = await contexto(); p = await abre(c, '?ej=ej-libre-albedrio'); await p.waitForTimeout(600);

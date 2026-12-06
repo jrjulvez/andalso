@@ -741,7 +741,9 @@
   // un pretérito dentro de un nombre delata una oración («La deuda siguió ahí», «Se apagó sin dinero»): no se mete en una frase
   // y «artículo + nombre + palabra + preposición» suele ser un presente («El cuadro sale de viaje»), salvo con un adjetivo delante («El segundo principio de…»)
   const PRESENTE = s => { const w = limpia(s).replace(/[¿?¡!.]/g, '').split(' '); return ARTICULOS.test(limpia(s)) && w.length >= 4 && !/^(primer[oa]?s?|segund[oa]s?|tercer[oa]?s?|gran|grandes|nuev[oa]s?|últim[oa]s?|viej[oa]s?|mism[oa]s?|otr[oa]s?|buen[oa]?s?|mal[oa]?s?)$/i.test(w[1]) && /^[a-záéíóúñ]+$/.test(w[2]) && !/^(de|del|y|e|o|u|en|con|como|sin|para|por|a|al|contra|entre|tras|sobre|frente|ante|que)$/.test(w[2]) && /^(de|del|a|al|en|con|por|para|sin|hacia|desde|hasta)$/.test(w[3]); };
-  const ORACION = s => VERBOS.test(s) || PRESENTE(s) || /\s(se\s)?[a-záéíóúñ]{3,}(ó|aron|ieron|aba|aban)(?![\wáéíóúñ])/.test(' ' + limpia(s).split(' ').slice(1).join(' '));
+  // «Las Cortes la aprueban»: un pronombre átono tras un nombre y un verbo al final
+  const CLITICO = s => { const w = limpia(s).toLowerCase().replace(/[¿?¡!.]/g, '').split(' '); const k = w.length - 2; return k >= 1 && /^(la|lo|le|les|las|los|se|nos)$/.test(w[k]) && !/^(de|del|a|al|en|con|por|para|sin|y|e|o|que|el|la|los|las|un|una)$/.test(w[k - 1]) && /(an|en|ó|aron|ieron|a|e)$/.test(w[k + 1]); };
+  const ORACION = s => VERBOS.test(s) || PRESENTE(s) || CLITICO(s) || /\s(se\s)?[a-záéíóúñ]{3,}(ó|aron|ieron|aba|aban)(?![\wáéíóúñ])/.test(' ' + limpia(s).split(' ').slice(1).join(' '));
   const FINAL_VACIO = /\s+(de|del|el|la|los|las|y|o|en|a|al|con|por|que|su|sus|un|una|se|tras|sin|para)$/i;
   // «La caída de Constantinopla» → «la caída de Constantinopla»; un título de obra corto («Las Meninas») se queda como está
   const enMinuscula = (s, obra) => { s = limpia(s).replace(/^[¿¡]|[?.!]$/g, ''); const w = s.split(' '); return ARTICULOS.test(s) && !(obra && w.length <= 3) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
@@ -987,13 +989,33 @@
       const autor = i => { const m = /^([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?):\s/.exec(i && i.n || ''); return m && !/^(Contexto|Cr[ií]tica|Neurociencia|Clave|Nota|Dato|Hoy|Antes|Despu[eé]s|Resumen|Origen|Fuente|Tesis)$/.test(m[1]) ? m[1] : ''; };
       const choque = T.rels.map(x => ({ x, a: T.ideas.find(i => i.id === x.de), b: T.ideas.find(i => i.id === x.a) })).find(y => /contradice|responde|objeta/.test(y.x.tipo || '') && autor(y.a) && autor(y.b) && autor(y.a) !== autor(y.b));
       if (choque) return { q: `¿En qué no están de acuerdo ${autor(choque.a)} y ${autor(choque.b)}?`, por: `en tu esquema ${autor(choque.a)} y ${autor(choque.b)} chocan, y saber decir en qué es saberte a los dos`, rama: `${autor(choque.a)} frente a ${autor(choque.b)}`, cuelga: [choque.a.id, choque.b.id] };
+      // ¿qué fue antes?: solo entre dos sucesos (piezas que son hechos con su fecha: no definiciones, posturas, obras ni personas),
+      // del núcleo de la época del tema (a menos de 60 años de su fecha), unidos por una flecha o del mismo lado, y con un orden
+      // que no sea obvio (de 1 a 15 años de distancia). «¿La definición de Tomás y Valiente (1971) o un financiero gaditano?» no.
+      // Sin pareja así, no hay pregunta.
+      const NO_SUCESO = /^(el|la|los|las) (definici[oó]n|concepto|idea|teor[ií]a|tesis|postura|argumento|caso|mito|leyenda|obra|libro|cuadro|novela|pel[ií]cula|relato|versi[oó]n|lectura|debate|historiograf[ií]a|f[oó]rmula|principio)\b/i;
+      // la fecha, con su precisión: «15-10-1977» (día), «07-1976» (mes), «1937» (año); un tramo largo («1977-1986») no es un suceso
+      const fechaDe = i => { const f = limpia(String(i.fecha || i.a || '')); let m;
+        if ((m = /^(\d{1,2})-(\d{1,2})-(\d{3,4})$/.exec(f))) return { a: +m[3], v: +m[3] + (+m[2] - 1) / 12 + (+m[1] - 1) / 372, fina: true };
+        if ((m = /^(\d{1,2})-(\d{3,4})$/.exec(f))) return { a: +m[2], v: +m[2] + (+m[1] - 1) / 12, fina: true };
+        if ((m = /^(\d{3,4})(?:\s*[-–]\s*(\d{3,4}))?$/.exec(f)) && (!m[2] || +m[2] - +m[1] <= 3)) return { a: +m[1], v: +m[1], fina: false };
+        return null; };
+      // en un tema-pregunta, lo que sostiene también puede ser un suceso, si trae fecha de día o de mes («El Tratado de París», 10-12-1898)
+      const suceso = i => { const f = fechaDe(i); return f && (['explica', 'provoca', 'viene'].includes(i.lado) || (i.lado === 'sostienen' && f.fina)) && /^(el|la|los|las)\s/i.test(i.n) && !NO_SUCESO.test(i.n) && !i.quien; };
+      const fe = ok.filter(suceso).map(i => Object.assign({ i }, fechaDe(i)));
+      const eje = T.anio != null ? T.anio : fe.length ? fe.map(x => x.a).sort((x, y) => x - y)[Math.floor(fe.length / 2)] : null;
+      const nucleo = fe.filter(x => eje != null && Math.abs(x.a - eje) <= 60);
+      const unidas = (x, y) => x.i.lado === y.i.lado || T.rels.some(r => (r.de === x.i.id && r.a === y.i.id) || (r.de === y.i.id && r.a === x.i.id));
+      // distintas de verdad: con fecha de día o de mes basta otro mes; si una solo tiene el año, años distintos
+      const distintas = (x, y) => x.fina && y.fina ? x.v !== y.v : x.a !== y.a;
+      const parejas = []; nucleo.forEach((x, k) => nucleo.slice(k + 1).forEach(y => { const d = Math.abs(x.v - y.v); if (distintas(x, y) && d <= 15 && unidas(x, y)) parejas.push([x, y, d]); }));
+      const dos = parejas.sort((p1, p2) => p1[2] - p2[2])[0];
+      const antes = dos && (() => { const [x, y] = (dos[0].i.n < dos[1].i.n ? dos : [dos[1], dos[0]]); return { q: `¿Qué fue antes: ${nombra(x.i, y.i)} o ${nombra(y.i, x.i)}?`, por: 'las dos tienen fecha en tu esquema, y el orden es media explicación', rama: 'Qué fue antes', cuelga: [x.i.id, y.i.id], vista: 'tiempo' }; })();
+      if (antes && dos[2] <= 1) return antes; // dos sucesos del mismo año (la Amnistía y la Moncloa, a diez días): mejor que cualquier flecha
       // una flecha de tu esquema: de una causa a lo que provoca
       const r = T.rels.map(x => ({ x, a: ok.find(i => i.id === x.de), b: ok.find(i => i.id === x.a) })).find(y => y.a && y.b && /consecuencia|provoca|causa/.test(y.x.tipo || '')); // «explica» no: «¿Cómo lleva la definición de Tomás y Valiente a una deuda enorme?» no se lee como causa
       if (r) return { q: contrae(`¿Cómo ${/^(los|las|unos|unas)\s/i.test(r.a.n) ? 'llevan' : 'lleva'} ${nombra(r.a, r.b)} a ${nombra(r.b, r.a)}?`), por: 'en tu esquema hay una flecha de una a otra, y contarla tú es la prueba de que lo sabes', rama: `De ${corto(r.a.n, 3)} a ${corto(r.b.n, 3)}`, cuelga: [r.a.id, r.b.id] };
-      // dos fechas cercanas, sin que el nombre las delate
-      const fe = ok.map(i => ({ i, a: anioDe(i.a || i.fecha) })).filter(x => x.a != null).sort((x, y) => x.a - y.a);
-      const dos = fe.slice(1).map((y, k) => [fe[k], y]).filter(([x, y]) => y.a > x.a).sort(([x1, y1], [x2, y2]) => (y1.a - x1.a) - (y2.a - x2.a))[0];
-      if (dos) { const [x, y] = (dos[0].i.n < dos[1].i.n ? dos : [dos[1], dos[0]]); return { q: `¿Qué fue antes: ${nombra(x.i, y.i)} o ${nombra(y.i, x.i)}?`, por: 'las dos tienen fecha en tu esquema, y el orden es media explicación', rama: 'Qué fue antes', cuelga: [x.i.id, y.i.id], vista: 'tiempo' }; }
+      if (antes) return antes;
       return null;
     })();
     const anadeP = prueba && { lado: 'repaso', rama: prueba.rama, cuelga: prueba.cuelga, vista: prueba.vista || '' };

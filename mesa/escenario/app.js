@@ -524,6 +524,7 @@ const VVisor = (() => {
     if (api.on) {
       api.on('prueba', on => { document.body.classList.toggle('en-prueba', !!on); if (on) cierraFicha(); midePie(); });
       api.on('ficha', on => document.body.classList.toggle('con-ficha', !!on));
+      api.on('nota', n => { if (!n || !n.texto) return; t.tocado = t.tocado || Date.now(); t.esq = Object.assign({}, t.esq || {}); t.esq.notas = Object.assign({}, t.esq.notas || {}, { [n.id]: n.texto }); guarda(t); }); // lo que escribes en la pregunta abierta y guardas en la nota se queda en el tema, al momento
     }
   }
   // lo que acaba de crecer: el visor lo enfoca y le pone halo (si sabe), y un rótulo dice de qué pregunta viene
@@ -1005,7 +1006,8 @@ function pintaPuertas() {
 function etiquetaHilo(p) { // la etiqueta de un hilo por su tipo, para cuando todos los porqués empiezan igual
   const d = perfil().donde, para = String(p.para || ''), lado = p.anade && p.anade.lado;
   if (p.tipo === 'acercar' || para === 'pais') return d ? 'Desde ' + d : 'Más cerca de ti';
-  if (p.tipo === 'cruzar' || para.startsWith('tema:')) return 'Se cruza con tus temas';
+  if (para.startsWith('tema:')) return 'Se cruza con tus temas';
+  if (p.tipo === 'cruzar') return 'Para compararlo';
   if (para === 'estudia' && p.tipo !== 'prueba') return 'Para estudiarlo';
   if (lado === 'abierto' && p.tipo !== 'despues') return 'Lo que no se sabe';
   return { escapa: 'Para entenderlo', amplia: 'Para entenderlo', profundiza: 'Lo que no se sabe', postura: 'La otra postura', despues: 'Lo que vino después', prueba: 'Para comprobarlo', estudia: 'Para estudiarlo', relaciona: 'Lo que se relaciona', decide: 'Tú decides' }[p.tipo] || '';

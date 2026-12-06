@@ -614,52 +614,57 @@
       const sin = visibles().filter(i => tiempoDe(i.fecha) == null && !i.centro), cSin = E.centro && !E.centro.sintetico && tiempoDe(E.centro.fecha) == null;
       const hueco = d => (d <= 0 ? 0 : 28 + 42 * Math.log10(1 + 12 * d));
       const ep = (E.epocas || []).map(e => ({ n: e.n || e.nombre, t0: tiempoDe(e.desde), t1: tiempoDe(e.hasta), txt: e.txt || '' })).filter(e => e.n && e.t0 != null && e.t1 != null);
-      let s = 0, enfT = null;
+      let s = 0;
       if (!movil) {
         // los niveles de rótulos usan el alto que hay: más aire entre niveles cuanto más alta es la banda útil
         const { W: Wt, H: Ht } = tam(), Mt = margenes(), ahT = Ht - Mt.t - Mt.b, awT = Wt - Mt.l - Mt.r;
-        // reparte los rótulos en carriles (MAXL niveles arriba y abajo, LH de alto cada uno) y devuelve dónde acaba el eje
-        const empaqueta = (MAXL, LH) => {
-          let s = 0; const carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
+        // reparte los rótulos en carriles (La niveles arriba y Lb abajo, LH de alto cada uno) y devuelve dónde acaba el eje
+        let ocupa0 = { arr: [], aba: [] };
+        const empaqueta = (La, Lb, LH, fh = 1) => {
+          let s = 0; ocupa0 = { arr: [], aba: [] }; const tope = { arr: La, aba: Lb }, carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
           con.forEach((o, n) => {
-            if (n) s += Math.max(hueco(o.t - con[n - 1].t), 30);
-            const w = wDe(o.i.id) + 18, alto = lim(Math.ceil((hDe(o.i.id) + 8) / LH), 1, MAXL);
+            if (n) s += Math.max(hueco(o.t - con[n - 1].t) * fh, 30);
+            const w = wDe(o.i.id) + 18, alto0 = Math.ceil((hDe(o.i.id) + 8) / LH);
             let mejor = null;
             // un tallo no atraviesa rótulos: los carriles de debajo deben quedar libres en su x, y nadie se pone encima de un tallo anterior
-            ['arr', 'aba'].forEach(lado => { for (let l = 0; l + alto <= MAXL; l++) { let req = s; for (let q = l; q < l + alto; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + w / 2, (tallos[lado][q] ?? -1e9) + w / 2 + 8); for (let q = 0; q < l; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + 8); const coste = (req - s) * 10 + l * 30 + (lado === 'aba' ? 4 : 0) + (o.i.centro && lado === 'aba' ? 500 : 0); if (!mejor || coste < mejor.coste) mejor = { lado, l, req, coste }; } });
-            s = mejor.req; for (let q = mejor.l; q < mejor.l + alto; q++) carriles[mejor.lado][q] = s + w / 2; for (let q = 0; q < mejor.l; q++) tallos[mejor.lado][q] = s;
+            ['arr', 'aba'].forEach(lado => { const MAXL = tope[lado], alto = lim(alto0, 1, MAXL); for (let l = 0; l + alto <= MAXL; l++) { let req = s; for (let q = l; q < l + alto; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + w / 2, (tallos[lado][q] ?? -1e9) + w / 2 + 8); for (let q = 0; q < l; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + 8); const coste = (req - s) * 10 + l * 30 + (lado === 'aba' ? 4 : 0) + (o.i.centro && lado === 'aba' ? 500 : 0); if (!mejor || coste < mejor.coste) mejor = { lado, l, req, coste, alto }; } });
+            s = mejor.req; for (let q = mejor.l; q < mejor.l + mejor.alto; q++) carriles[mejor.lado][q] = s + w / 2; for (let q = 0; q < mejor.l; q++) tallos[mejor.lado][q] = s;
+            if (mejor.l === 0) ocupa0[mejor.lado].push([s - w / 2, s + w / 2]);
             pos[o.i.id] = { x: s, y: 0, lado: mejor.lado, desp: 18 + mejor.l * LH, tallo: true };
             o.x = s;
           });
           return s;
         };
-        // lo que ocupa a lo ancho, con la columna «Sin fecha» al final; si no cabe, un nivel más de rótulos (si hay alto)
-        const anchoSin = () => (sin.length ? 70 + Math.max(...sin.map(i => wDe(i.id))) + 60 : 0);
-        const ancho = s_ => s_ + 60 + anchoSin() + 60 + (con[0] ? 120 : 0) + (cSin ? wDe(E.centro.id) + 40 : 0);
-        let MAXL = ahT > 560 ? 4 : 3, LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 50, 80));
-        s = empaqueta(MAXL, LH);
-        while (ancho(s) > awT && MAXL < 5 && (ahT / 2 - 18 - 56) / (MAXL + 1) >= 44) { MAXL++; LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 44, 80)); s = empaqueta(MAXL, LH); }
-        const x0 = (con[0] ? con[0].x : 0) - 60, x1 = s + 60, alto = 18 + MAXL * LH + 30;
+        // «Sin fecha»: una balda bajo el eje, en filas de hasta 5 (no una columna que le robe el ancho a la línea)
+        const bal = sin.length ? (() => { const colW = Math.max(...sin.map(i => wDe(i.id))) + 44, cols = lim(Math.floor((awT - 40) / colW), 1, 5), rows = Math.ceil(sin.length / cols), rowH = Math.max(...sin.map(i => hDe(i.id))) + 14; return { colW, cols, rows, rowH, h: 30 + rows * rowH }; })() : null;
+        // lo que ocupan de verdad los rótulos de la línea (cada uno centrado en su punto), más el centro sin fecha a la entrada
+        const ancho = () => { let a = 1e9, b = -1e9; con.forEach(o => { const w = wDe(o.i.id) / 2 + 6; a = Math.min(a, o.x - w); b = Math.max(b, o.x + w); }); if (!con.length) a = b = 0; return Math.max(b - a + 24 + (cSin ? wDe(E.centro.id) + 70 : 0), bal ? bal.cols * bal.colW : 0); };
+        const alto = (La, Lb, LH) => (18 + La * LH + 10) + (18 + Lb * LH + 10) + (bal ? 26 + bal.h : 0);
+        // de lo más holgado a lo más apretado: el primero que cabe a lo ancho y a lo alto
+        const cands = [];
+        [80, 66, 56, 48, 44].forEach(LH => [[3, 3], [3, 2], [4, 3], [4, 4], [3, 1], [4, 2], [5, 3], [5, 4], [2, 2], [2, 1], [5, 5]].forEach(([La, Lb]) => { if (bal && Lb > 3) return; cands.push({ La, Lb, LH, h: alto(La, Lb, LH) }); }));
+        // si ni así cabe, el tiempo vacío entre fechas se encoge (las fechas siguen en orden y el corte «//» avisa del salto)
+        let elegido = null, mejorW = null;
+        for (const fh of [1, .75, .55, .4, .28, .18, .1]) {
+          for (const c of cands) { if (c.h > ahT) continue; empaqueta(c.La, c.Lb, c.LH, fh); const w_ = ancho(); if (w_ <= awT) { elegido = Object.assign({ fh }, c); break; } if (!mejorW || w_ < mejorW.w) mejorW = Object.assign({ w: w_, fh }, c); }
+          if (elegido) break;
+        }
+        if (!elegido) elegido = mejorW || Object.assign({ fh: .1 }, cands.reduce((a, c) => (c.h < a.h ? c : a), cands[0]));
+        const { La, Lb, LH } = elegido; s = empaqueta(La, Lb, LH, elegido.fh);
+        const MAXL = Math.max(La, Lb);
+        const x0 = (con[0] ? con[0].x : 0) - 60, x1 = s + 60, altoE = 18 + MAXL * LH + 30;
         // salas por épocas
         const xDe = t => { if (!con.length) return 0; if (t <= con[0].t) return con[0].x - 40; for (let n = 1; n < con.length; n++) if (t <= con[n].t) { const a = con[n - 1], b = con[n]; return b.t === a.t ? a.x : a.x + (b.x - a.x) * (t - a.t) / (b.t - a.t); } return con[con.length - 1].x + 40; };
-        ep.forEach((e, n) => { const a = xDe(e.t0), b = xDe(e.t1); if (n % 2 === 0) svg.push(`<rect class="sala" x="${a}" y="-3000" width="${Math.max(0, b - a)}" height="6000"/>`); svg.push(`<line class="muro" x1="${a}" y1="-3000" x2="${a}" y2="3000"/>`); rot.push({ x: a, y: 0, dy: -alto - 26, html: `${esc(e.n)}<small>${esc(e.txt || (anoTxt(e.t0) + '–' + anoTxt(e.t1)))}</small>`, cl: 'epoca' }); });
+        ep.forEach((e, n) => { const a = xDe(e.t0), b = xDe(e.t1); if (n % 2 === 0) svg.push(`<rect class="sala" x="${a}" y="-3000" width="${Math.max(0, b - a)}" height="6000"/>`); svg.push(`<line class="muro" x1="${a}" y1="-3000" x2="${a}" y2="3000"/>`); rot.push({ x: a, y: 0, dy: -altoE - 26, html: `${esc(e.n)}<small>${esc(e.txt || (anoTxt(e.t0) + '–' + anoTxt(e.t1)))}</small>`, cl: 'epoca' }); });
         svg.push(`<line class="eje" x1="${x0}" y1="0" x2="${x1}" y2="0"/>`);
         // cortes donde se salta mucho tiempo
-        con.forEach((o, n) => { if (!n) return; const d = o.t - con[n - 1].t; if (d >= 60) { const mx = (o.x + con[n - 1].x) / 2; svg.push(`<line class="corte" x1="${mx - 7}" y1="7" x2="${mx - 1}" y2="-7"/><line class="corte" x1="${mx + 1}" y1="7" x2="${mx + 7}" y2="-7"/><rect x="${mx - 4}" y="-1.5" width="4" height="3" fill="#0B0D12"/>`); rot.push({ x: mx, y: 8, html: d >= 1e6 ? fmtNum(d / 1e6) + ' Ma' : Math.round(d) + ' años', cl: 'ano' }); } });
+        con.forEach((o, n) => { if (!n) return; const d = o.t - con[n - 1].t; if (d >= 60) { const mx = (o.x + con[n - 1].x) / 2; svg.push(`<line class="corte" x1="${mx - 7}" y1="7" x2="${mx - 1}" y2="-7"/><line class="corte" x1="${mx + 1}" y1="7" x2="${mx + 7}" y2="-7"/><rect x="${mx - 4}" y="-1.5" width="4" height="3" fill="#0B0D12"/>`); const libre = l => !ocupa0[l].some(([a, b]) => mx > a - 36 && mx < b + 36); const html = d >= 1e6 ? fmtNum(d / 1e6) + ' Ma' : Math.round(d) + ' años'; if (libre('aba')) rot.push({ x: mx, y: 8, html, cl: 'ano' }); else if (libre('arr')) rot.push({ x: mx, y: -30, html, cl: 'ano' }); } });
         if (cSin) pos[E.centro.id] = { x: x0 - 30, y: 0, lado: 'izq' }; // la pregunta, a la entrada de la línea
-        if (sin.length) { // lo que no tiene fecha, al final del eje: la línea sigue a trazos hasta una columna «Sin fecha»
-          const xs0 = x1 + 70, hs = sin.map(i => hDe(i.id) + 16), dos = hs.reduce((a, b) => a + b, 0) > 2 * (18 + MAXL * LH), col = dos ? Math.ceil(sin.length / 2) : sin.length;
-          const wCol = Math.max(...sin.slice(0, col).map(i => wDe(i.id))) + 50;
-          svg.push(`<line class="eje sinfecha" x1="${x1}" y1="0" x2="${xs0 - 14}" y2="0"/>`);
-          [sin.slice(0, col), sin.slice(col)].forEach((g, c) => {
-            const T = g.reduce((a, i) => a + hDe(i.id) + 16, 0) - 16; let yy = -T / 2 + 9;
-            g.forEach(i => { pos[i.id] = { x: xs0 + c * wCol, y: yy, lado: 'der', balda: true }; yy += hDe(i.id) + 16; });
-          });
-          const T0 = sin.slice(0, col).reduce((a, i) => a + hDe(i.id) + 16, 0) - 16;
-          rot.push({ x: xs0 - 8, y: -T0 / 2 - 8, dy: -22, html: 'Sin fecha', cl: 'balda' });
-          // si no cabe todo, el encuadre se va a la derecha para que «Sin fecha» se vea entera, sin perder el centro de vista
-          const xR = xs0 + (dos ? 2 : 1) * wCol, c0 = pos[E.centro.id];
-          if (c0 && ancho(s) > awT) { const izq = c0.x - Math.max(wDe(E.centro.id) / 2, 120) - 20; enfT = { x: Math.min(xR - awT / 2 + 10, izq + awT / 2), y: 0 }; }
+        if (bal) {
+          const anchoB = Math.min(bal.cols, sin.length) * bal.colW, medio = (x0 + x1) / 2, bx0 = Math.max(x0 + 20, Math.min(medio - anchoB / 2, x1 - anchoB)), yb = 18 + Lb * LH + 10 + 26 + 18;
+          sin.forEach((i, k) => { const c = k % bal.cols, r = Math.floor(k / bal.cols); pos[i.id] = { x: bx0 + c * bal.colW, y: yb + r * bal.rowH, lado: 'der', balda: true }; });
+          svg.push(`<line class="eje sinfecha" x1="${bx0 - 10}" y1="${yb - 20}" x2="${bx0 + anchoB - 30}" y2="${yb - 20}"/>`);
+          rot.push({ x: bx0 - 10, y: yb - 20, dy: -18, html: 'Sin fecha', cl: 'balda' });
         }
       } else { // vertical: el tiempo baja
         let y = 0, prevT = null, prevH = 0, epA = -1;
@@ -674,7 +679,7 @@
         if (cSin) pos[E.centro.id] = { x: 0, y: -60 - hDe(E.centro.id), lado: 'der' };
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: enfT || pos[E.centro.id], medioY: movil ? null : 0 };
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0 };
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después

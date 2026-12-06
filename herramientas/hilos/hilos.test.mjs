@@ -387,5 +387,21 @@ const rotas5 = [];
 for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) for (const p of Object.values(PERF4)) Hm.hilos(t, p, [], { max: 5 }).forEach(x => { if (/^¿(Qué diferencia|Cómo llevan?|Qué fue antes|Qué pesa más|Quién defiende)\b/.test(x.pregunta) && /«|\s(de|a) el\s|[a-záéíóúñ]{3,}(ó|aron|ieron) (ahí|allí|sin|con|de)|al cuadro sale/.test(x.pregunta)) rotas5.push(n + ': ' + x.pregunta); });
 ok(!rotas5.length, `las preguntas de dos piezas (qué diferencia, cómo lleva, qué fue antes…) sin comillas ni oraciones dentro${rotas5.length ? ' — ' + rotas5.join(' · ') : ''}`);
 
+// «¿Qué fue antes?»: solo entre dos sucesos con fecha, del núcleo de la época, unidos y a menos de 15 años
+// («¿la definición de Tomás y Valiente o un financiero gaditano?» no tenía sentido: una definición de 1971 contra una persona)
+const antesMal = [], antesVistos = new Set();
+for (const carga of [null, HILOS_JSON]) { Hm.ponEjemplos(carga); for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) { const T = Hm.normaliza(t);
+  for (const p of Object.values(PERF4).concat([{ estudia: 'Historia' }])) Hm.hilos(t, p, [], { max: 5 }).filter(x => /^¿Qué fue antes/.test(x.pregunta)).forEach(x => {
+    antesVistos.add(n + ': ' + x.pregunta);
+    const [a, b] = x.anade.cuelga.map(id => T.ideas.find(i => i.id === id)), ya = i => +((/(\d{3,4})/.exec(String(i && (i.fecha || i.a) || '')) || [])[1]);
+    if (!a || !b || /definici|postura|argumento|teor[ií]a|^un |^una /i.test(a.n + ' | ' + b.n) || !(Math.abs(ya(a) - ya(b)) <= 15) || ['voces', 'posturas', 'falta', 'abierto'].includes(a.lado) || ['voces', 'posturas', 'falta', 'abierto'].includes(b.lado)) antesMal.push(n + ': ' + x.pregunta);
+  }); } }
+Hm.ponEjemplos(HILOS_JSON);
+ok(!antesMal.length, `«¿Qué fue antes?» solo entre dos sucesos con fecha y cercanos (${antesVistos.size} vistos: ${[...antesVistos].join(' · ') || 'ninguno'})${antesMal.length ? ' — mal: ' + antesMal.join(' · ') : ''}`);
+ok(![...antesVistos].some(q => /Tomás y Valiente|financiero gaditano/.test(q)), 'la desamortización ya no pregunta qué fue antes, una definición o un financiero');
+Hm.ponEjemplos(null);
+ok(Hm.hilos(CONTENIDO['constitucion-1978'], { estudia: 'Bachillerato' }, [], { max: 5 }).some(x => x.pregunta === '¿Qué fue antes: la Ley de Amnistía o los Pactos de la Moncloa?'), 'Constitución, solo con reglas: «¿Qué fue antes: la Ley de Amnistía o los Pactos de la Moncloa?» (diez días de diferencia: el orden no es obvio)');
+Hm.ponEjemplos(HILOS_JSON);
+
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);
 process.exit(fallos ? 1 : 0);
