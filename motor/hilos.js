@@ -202,13 +202,13 @@
       { a: 1238, q: '¿Qué cambió en Valencia cuando la conquistó Jaime I?', f: 'Jaime I la conquistó en 1238 y creó el Reino de Valencia, dentro de la Corona de Aragón', temas: /reconquista|corona de aragon|jaime i\b|al-andalus|almohad/, verificar: false },
       { a: 1524, q: '¿Qué pensaba de la libertad Juan Luis Vives, el valenciano amigo de Erasmo?', f: 'allí nació Juan Luis Vives, amigo de Erasmo cuando este defendió el libre albedrío frente a Lutero, en 1524', temas: /libre albedrio|erasmo|lutero|humanis/, verificar: false },
       { a: 1609, q: '¿Por qué la expulsión de los moriscos golpeó tanto al Reino de Valencia?', f: 'en 1609 y 1610 salieron del reino unos 120.000 moriscos, y perdió cerca de un tercio de su población', temas: /moriscos|expulsion|felipe iii/, verificar: false },
-      { a: 1707, q: '¿Qué perdió Valencia con los Decretos de Nueva Planta de 1707?', f: 'tras la batalla de Almansa, en 1707, Felipe V abolió los fueros del Reino de Valencia', temas: /guerra de sucesion|nueva planta|felipe v\b|1714|borbon/, verificar: false },
+      { a: 1707, q: '¿Qué perdió Valencia con los Decretos de Nueva Planta de 1707?', f: 'tras la batalla de Almansa, en 1707, Felipe V abolió los fueros del Reino de Valencia', temas: /guerra de sucesion|nueva planta|felipe v\b|1714|reformas borbonicas|primeros borbones/, verificar: false },
       { a: 1957, q: '¿Qué tiene que ver la riada de 1957 con el cauce del Turia de hoy?', f: 'tras la riada del 14 de octubre de 1957 se desvió el Turia por el sur, y el viejo cauce es hoy un jardín', temas: /riada|inundacion|\bdana\b|gota fria|cauce/, verificar: false }] },
     { nombre: 'Xàtiva', re: /\bxativa|jativa\b/, hechos: [
       { a: 1455, q: '¿Por qué un papa de familia de Xàtiva convocó una cruzada contra los otomanos?', f: 'de allí era la familia Borja, y Alfonso de Borja, papa Calixto III desde 1455, convocó una cruzada contra los otomanos, que acababan de tomar Constantinopla', temas: /constantinopla|otoman|mehmed|1453/, verificar: false },
       { a: 1492, q: '¿Qué hizo el papa Alejandro VI, de Xàtiva, con las tierras de Colón?', f: 'de allí era Rodrigo de Borja, Alejandro VI, que en 1493 firmó las bulas que repartían lo descubierto por Colón', temas: /colon|1492|tordesillas|bulas/, verificar: false }] },
     { nombre: 'Barcelona', re: /\bbarcelona\b/, hechos: [
-      { a: 1714, q: '¿Qué cambió en Barcelona tras el 11 de septiembre de 1714?', f: 'el 11 de septiembre de 1714 las tropas de Felipe V la tomaron al asalto, y se rindió al día siguiente, al final de la Guerra de Sucesión', temas: /guerra de sucesion|nueva planta|felipe v\b|borbon|utrecht/, verificar: false },
+      { a: 1714, q: '¿Qué cambió en Barcelona tras el 11 de septiembre de 1714?', f: 'el 11 de septiembre de 1714 las tropas de Felipe V la tomaron al asalto, y se rindió al día siguiente, al final de la Guerra de Sucesión', temas: /guerra de sucesion|nueva planta|felipe v\b|primeros borbones|utrecht/, verificar: false },
       { a: 1937, hasta: 1939, q: '¿Cómo vivió Barcelona sus meses como sede del Gobierno de la República?', f: 'de octubre de 1937 a enero de 1939 fue la sede del Gobierno de la República', temas: /guerra civil|segunda republica|gernika|guernica/, verificar: false },
       { a: 1909, q: '¿Qué tuvo que ver la guerra de Marruecos con la Semana Trágica de Barcelona?', f: 'en julio de 1909 la llamada de reservistas para Marruecos desató la Semana Trágica', temas: /marruecos|restauracion|rif\b|anarquis/, verificar: false },
       { a: 1888, q: '¿Qué enseñó Barcelona al mundo en la Exposición Universal de 1888?', f: 'en 1888 celebró la primera Exposición Universal de España', temas: /exposicion universal|modernismo|industrializacion/, verificar: false },
@@ -317,7 +317,7 @@
       { a: 1941, q: '¿Qué tiene que ver «El jardín de senderos que se bifurcan» de Borges con elegir?', f: 'Borges, nacido allí, publicó en 1941 «El jardín de senderos que se bifurcan», un laberinto de futuros según lo que se elige', temas: /libre albedrio|determinismo|bifurca|futuros posibles/, verificar: false },
       { a: 1942, q: '¿Qué publicaron en Buenos Aires los exiliados vascos de la guerra?', f: 'en 1942 unos exiliados vascos fundaron allí la editorial Ekin', temas: /gernika|guernica|guerra civil|exilio (vasco|republicano)|exiliados/, verificar: false },
       { a: 1810, q: '¿Qué tuvo que ver la Revolución de Mayo de 1810 con Napoleón?', f: 'el 25 de mayo de 1810, con España ocupada por Napoleón, se formó allí la Primera Junta', temas: /napoleon|1808|independencia|cortes de cadiz|emancipacion/, verificar: false },
-      { a: 1776, q: '¿Por qué Buenos Aires pasó a ser capital de un virreinato en 1776?', f: 'en 1776 fue la capital del nuevo Virreinato del Río de la Plata', temas: /virreinato|carlos iii|borbon|ilustracion/, verificar: false },
+      { a: 1776, q: '¿Por qué Buenos Aires pasó a ser capital de un virreinato en 1776?', f: 'en 1776 fue la capital del nuevo Virreinato del Río de la Plata', temas: /virreinato|carlos iii|reformas borbonicas|ilustracion/, verificar: false },
       { a: 1580, q: '¿Por qué hubo que fundar Buenos Aires dos veces?', f: 'Pedro de Mendoza levantó allí un asentamiento en 1536, abandonado en 1541, y Juan de Garay fundó la ciudad en 1580', temas: /rio de la plata|fundacion de buenos aires/, verificar: false }] },
     { nombre: 'Ciudad de México', re: /\bciudad de mexico|cdmx|mexico df\b/, hechos: [
       { a: 1453, q: '¿Quién gobernaba Tenochtitlan mientras caía Constantinopla?', f: 'en 1453 Tenochtitlan, la ciudad sobre la que se levanta, la gobernaba Moctezuma I', temas: /constantinopla|otoman|bizanc|1453/, verificar: false },
@@ -568,7 +568,9 @@
   // ---------- los ejemplos grabados (docs/contenido/): lo que añade cada opción ya está comprobado; cómo se pregunta y por qué es para ti, lo decide el perfil ----------
   // Cada opción: el índice que tiene en el JSON (grabada), su tipo, dónde cae y, en orden, sus maneras de decirse. Gana la primera cuyo «si» casa con el perfil;
   // la última no pide nada. {E} es lo que estudias tal y como lo dijiste, {D} dónde vives, {TEMA} el tema tuyo que se cruza. «ancla» y «anio» son lo que trae la opción grabada.
-  const EJEMPLOS = {
+  // Los buenos están en docs/contenido/hilos.json, escritos a mano por el agente de contenido para los nueve ejemplos: se cargan con
+  // ponEjemplos() y mandan. Estos de aquí son solo el respaldo, para cuando esa carga falla (sin red, primera visita): seis de los nueve.
+  const RESPALDO = {
     'constantinopla-1453': { titulo: 'La caída de Constantinopla', anio: 1453, obvia: 'cañones', ops: [
       { tipo: 'acercar', lado: 'voces', rama: 'Los catalanes en la muralla', cuelga: ['cifras'], ancla: 'catalanes aragoneses Corona de Aragón Pere Julià Alfonso V murallas defensores ayuda Europa', anio: 1453, v: [
         ['aragon', '¿Había catalanes y aragoneses en las murallas? ¿Qué hizo la Corona de Aragón?', 'Porque vives en {D}, que en 1453 era Corona de Aragón, y los catalanes de la muralla fueron de los últimos en caer.'],
@@ -667,6 +669,32 @@
         ['', '¿Entender es lo mismo que ser consciente?', 'Te falta separar dos preguntas: Chalmers ve improbable que los modelos actuales sean conscientes, y eso no zanja si entienden.']] }
     ] }
   };
+  const EJEMPLOS = Object.assign({}, RESPALDO); // los que valen ahora: el respaldo o, tras ponEjemplos, los de hilos.json
+  // ponEjemplos(obj): carga los hilos escritos a mano (el objeto de docs/contenido/hilos.json, o su texto) por encima del respaldo.
+  // Cada ejemplo que no tenga la forma buena se descarta y se queda el del respaldo, si lo hay. ponEjemplos(null) vuelve al respaldo.
+  // Devuelve { cargados: [ids], descartados: [{ id, motivo }] }.
+  function ejemploMal(e) {
+    if (!e || typeof e !== 'object' || !Array.isArray(e.ops) || !e.ops.length) return 'sin opciones';
+    if (typeof e.titulo !== 'string' || !e.titulo) return 'sin título';
+    for (const [i, op] of e.ops.entries()) {
+      if (!op || !TIPOS[op.tipo]) return `opción ${i}: tipo desconocido`;
+      if (!op.lado || !op.rama || !Array.isArray(op.cuelga)) return `opción ${i}: sin lado, rama o cuelga`;
+      if (!Array.isArray(op.v) || !op.v.length || !op.v.every(v => Array.isArray(v) && typeof v[0] === 'string' && typeof v[1] === 'string' && v[1] && typeof v[2] === 'string' && v[2])) return `opción ${i}: maneras de decirla mal formadas`;
+      if (op.v[op.v.length - 1][0] !== '') return `opción ${i}: la última manera tiene que valer para todos (sin «si»)`;
+    }
+    return '';
+  }
+  function ponEjemplos(obj) {
+    if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (e) { obj = null; } }
+    Object.keys(EJEMPLOS).forEach(k => delete EJEMPLOS[k]); Object.assign(EJEMPLOS, RESPALDO);
+    const cargados = [], descartados = [];
+    if (obj && typeof obj === 'object') Object.entries(obj).forEach(([id, e]) => {
+      if (/^_/.test(id)) return; // notas del archivo, no ejemplos
+      const m = ejemploMal(e); if (m) { descartados.push({ id, motivo: m }); return; }
+      EJEMPLOS[id] = Object.assign({}, e, { origen: 'hilos.json' }); cargados.push(id);
+    });
+    return { cargados, descartados };
+  }
   const CONT_LADO = { hecho: { explica: 'explica', contexto: 'explica', voces: 'voces', provoco: 'provoca', despues: 'viene', 'no-se-sabe': 'falta' }, pregunta: { sostiene: 'sostienen', explica: 'sostienen', postura: 'posturas', depende: 'depende', 'no-se-sabe': 'abierto' } };
   // ¿casa el perfil con el «si» de una manera de decirlo? Devuelve el tema que se cruza, true o false
   function casa(si, P) {
@@ -853,17 +881,17 @@
       if (q) pon('escapa', 'esquema', 1.8, { pregunta: q, porque: T.grado(i.id) ? `Te falta cerrar este hueco: está en tu esquema desde el principio y solo le cuelga ${num(T.grado(i.id))} flecha${T.grado(i.id) > 1 ? 's' : ''}.` : `Te falta cerrar este hueco: está en tu esquema y no le cuelga nada.`, anade: { lado: i.lado, rama: corto(q.replace(/^¿|\?$/g, ''), 5), cuelga: [i.id] } });
     });
     const sueltas = T.ideas.filter(i => !['falta', 'abierto', 'voces', 'posturas'].includes(i.lado) && !T.grado(i.id) && !esPregunta(i.n));
-    const suelta = sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7).find(i => ['explica', 'sostienen'].includes(i.lado)) || sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7)[0];
+    const suelta = sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7 && !/[,;:]/.test(i.n)).find(i => ['explica', 'sostienen'].includes(i.lado)) || sueltas.filter(i => ARTICULOS.test(i.n) && palabras(i.n) <= 7 && !/[,;:]/.test(i.n))[0];
     if (suelta) {
-      const q = ['explica', 'sostienen'].includes(suelta.lado) || !suelta.lado ? (hecho ? `¿Qué habría pasado sin ${enMinuscula(suelta.n)}?` : `¿Qué postura se queda coja sin ${enMinuscula(suelta.n)}?`) : `¿A quién le tocó ${enMinuscula(suelta.n)}?`;
-      if (palabras(q) <= 16) pon('escapa', 'esquema', 2, { pregunta: q, porque: `Te falta unir «${corto(suelta.n, 6)}»: está suelta en tu esquema, sin una sola flecha.`, anade: { lado: suelta.lado || L('explica', 'sostienen'), rama: `Sin ${corto(enMinuscula(suelta.n), 5)}`, cuelga: [suelta.id], vista: 'causa' } });
+      // («¿A quién le tocó X?»: fuera; con según qué pieza salía «¿A quién le tocó los hospitales tiran de generadores?»)
+      const q = (['explica', 'sostienen'].includes(suelta.lado) || !suelta.lado) && !VERBOS.test(suelta.n) ? (hecho ? `¿Qué habría pasado sin ${enMinuscula(suelta.n)}?` : `¿Qué postura se queda coja sin ${enMinuscula(suelta.n)}?`) : '';
+      if (q && palabras(q) <= 16) pon('escapa', 'esquema', 2, { pregunta: q, porque: `Te falta unir «${corto(suelta.n, 6)}»: está suelta en tu esquema, sin una sola flecha.`, anade: { lado: suelta.lado || L('explica', 'sostienen'), rama: `Sin ${corto(enMinuscula(suelta.n), 5)}`, cuelga: [suelta.id], vista: 'causa' } });
     }
-    const posturas = T.ideas.filter(i => ['voces', 'posturas'].includes(i.lado));
-    if (posturas.length >= 2) {
-      const orden = posturas.slice().sort((a, b) => T.grado(a.id) - T.grado(b.id)), floja = orden[0], fuerte = orden[orden.length - 1];
-      const q = esPregunta(floja.n) ? floja.n : INTERROGA.test(floja.n) ? '' : ARTICULOS.test(floja.n) && !VERBOS.test(floja.n) && palabras(floja.n) <= 6 ? conSignos(`Qué cuenta ${enMinuscula(floja.n)} que no cuenten los demás`) : palabras(floja.n) <= 6 ? `¿Qué cuenta ${cita(floja.n)} que no cuenten los demás?` : '';
-      if (q && palabras(q) <= 16 && !/[«»]/.test(floja.n + fuerte.n) && T.grado(fuerte.id) > T.grado(floja.id)) pon('postura', 'esquema', 2, { pregunta: q, porque: `Te falta equilibrar: «${corto(fuerte.n, 8)}» tiene ${num(T.grado(fuerte.id))} flecha${T.grado(fuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(floja.n, 8)}», ${T.grado(floja.id) ? num(T.grado(floja.id)) : 'ninguna'}.`, anade: { lado: floja.lado, rama: corto(floja.n, 5), cuelga: [floja.id] } });
-    }
+    // («¿Qué cuenta X que no cuenten los demás?»: fuera, sonaba a plantilla y rompía la gramática con según qué pieza)
+    // la postura que tu esquema deja coja: quién la defiende (solo posturas que se dicen en la frase: «la entropía como información»)
+    const posts = T.ideas.filter(i => i.lado === 'posturas').sort((a, b) => T.grado(a.id) - T.grado(b.id)), pfloja = posts[0], pfuerte = posts[posts.length - 1];
+    if (posts.length >= 2 && ARTICULOS.test(pfloja.n) && !VERBOS.test(pfloja.n) && !/[«»,;:]/.test(pfloja.n) && palabras(pfloja.n) <= 6 && T.grado(pfuerte.id) > T.grado(pfloja.id))
+      pon('postura', 'esquema', 2, { pregunta: `¿Quién defiende ${enMinuscula(pfloja.n)}, y por qué?`, porque: `Te falta equilibrar: «${corto(pfuerte.n, 8)}» tiene ${num(T.grado(pfuerte.id))} flecha${T.grado(pfuerte.id) > 1 ? 's' : ''} en tu esquema y «${corto(pfloja.n, 8)}», ${T.grado(pfloja.id) ? num(T.grado(pfloja.id)) : 'ninguna'}.`, anade: { lado: 'posturas', rama: 'Quién la defiende', cuelga: [pfloja.id] } });
     // el tramo sin nada: de la fecha del centro a lo primero que viene
     const viene = T.ideas.filter(i => i.lado === 'viene').map(i => ({ i, a: anioDe(i.a || i.n) })).filter(x => x.a != null && T.anio != null && x.a > T.anio).sort((a, b) => a.a - b.a)[0];
     if (viene && viene.a - T.anio >= 10) pon('despues', 'esquema', 1.9, { pregunta: `¿Qué pasó en los ${viene.a - T.anio} años que van de ${T.anio} a ${viene.a}?`, porque: `Te falta el tramo de en medio: tu esquema salta de ${T.anio} a «${corto(viene.i.n, 5)}» sin nada entre los dos.`, anade: { lado: 'viene', rama: `De ${T.anio} a ${viene.a}`, cuelga: [centro.id, viene.i.id], vista: 'tiempo' }, angulo: 'despues' });
@@ -883,8 +911,9 @@
     // lo que se contradice: dos piezas de tu esquema que tiran en direcciones contrarias (nunca dos partidos frente a frente)
     const pares = T.refl.contradice.map(x => lista(x && x.entre)).filter(e => e.length >= 2).concat(T.rels.filter(r => /contradice/.test(r.tipo)).map(r => [r.de, r.a]));
     const corta = i => i && !esPregunta(i.n) && !/^si\s/i.test(i.n) && palabras(i.n) <= 7 && !/[«»]/.test(i.n);
-    const par = pares.map(([a, b]) => [T.ideas.find(i => i.id === a), T.ideas.find(i => i.id === b)]).find(([a, b]) => corta(a) && corta(b) && a.id !== b.id && !(politicoTema && /\b(vox|psoe|pp|sumar|podemos|junts|erc|gobierno|partido)\b/i.test(sinAcentos([a.n, b.n, a.quien, b.quien].join(' ')))));
-    if (par && !politicoTema) pon('postura', 'esquema', 1.95, { pregunta: `¿Qué pesa más: «${par[0].n}» o «${par[1].n}»?`, porque: curioso ? `Te falta el choque: las dos no pueden tener razón del todo a la vez, y tu esquema no elige.` : `Te falta decidir: en tu esquema, una contradice a la otra y no dice cuál gana.`, anade: { lado: L('voces', 'posturas'), rama: 'Cuál pesa más', cuelga: [par[0].id, par[1].id] } });
+    const enFrase = i => corta(i) && ARTICULOS.test(i.n) && !VERBOS.test(i.n); // sin comillas: las dos se dicen dentro de la frase
+    const par = pares.map(([a, b]) => [T.ideas.find(i => i.id === a), T.ideas.find(i => i.id === b)]).find(([a, b]) => enFrase(a) && enFrase(b) && a.id !== b.id && !(politicoTema && /\b(vox|psoe|pp|sumar|podemos|junts|erc|gobierno|partido)\b/i.test(sinAcentos([a.n, b.n, a.quien, b.quien].join(' ')))));
+    if (par && !politicoTema) pon('postura', 'esquema', 1.95, { pregunta: `¿Qué pesa más: ${enMinuscula(par[0].n)} o ${enMinuscula(par[1].n)}?`, porque: curioso ? `Te falta el choque: las dos no pueden tener razón del todo a la vez, y tu esquema no elige.` : `Te falta decidir: en tu esquema, una contradice a la otra y no dice cuál gana.`, anade: { lado: L('voces', 'posturas'), rama: 'Cuál pesa más', cuelga: [par[0].id, par[1].id] } });
     // lo que te ha llegado, tal cual: ¿se sostiene? (nunca la frase de un partido)
     const llega = T.ideas.find(i => /^«[^«»]+»$/.test(i.n) && /te ha llegado|te lleg/i.test(i.quien || '') && palabras(i.n) <= 10 && !/\b(vox|psoe|pp|sumar|podemos|junts|erc|gobierno|partido|ministr)/i.test(sinAcentos(i.n)));
     if (llega && !politicoTema) { const f = llega.n.replace(/^«|»$/g, ''); pon('escapa', 'esquema', curioso ? 2.3 : 1.6, { curioso, pregunta: `¿Cuánto hay de verdad en «${f}»?`, porque: curioso ? `Te falta lo que casi nadie comprueba: la frase te llegó así, y tu esquema aún no dice si se sostiene.` : `Te falta comprobar lo que te ha llegado: tu esquema lo recoge tal cual y aún no dice si se sostiene.`, anade: { lado: L('voces', 'posturas'), rama: 'Si se sostiene', cuelga: [llega.id] } }); }
@@ -894,13 +923,12 @@
     if (T.tipo === 'hecho' && T.anio != null && T.anio < hoy - 1 && anios.length) {
       if (!anios.some(x => x.a < T.anio)) pon('escapa', 'esquema', 1.7, { pregunta: suyo && T.tipo === 'hecho' ? conSignos(`Cómo se llegó a ${suyo}`) : `¿Qué pasaba antes de ${cuandoT} para llegar hasta aquí?`, porque: `Te falta el antes: tu esquema empieza en ${cuandoT} y no cuenta de dónde venía.`, anade: { lado: L('explica', 'sostienen'), rama: `Antes de ${cuandoT}`, cuelga: [centro.id], vista: 'tiempo' } });
       if (!anios.some(x => x.a > T.anio) && !T.ideas.some(i => i.lado === 'viene')) pon('despues', 'esquema', 1.7, { pregunta: `¿Qué pasó después de ${cuandoT}?`, porque: `Te falta el después: tu esquema se queda en ${cuandoT} y no dice qué vino luego.`, anade: { lado: L('viene', 'abierto'), rama: `Después de ${cuandoT}`, cuelga: [centro.id], vista: 'tiempo' } });
-      const ultimo = Math.max(T.anio, ...anios.map(x => x.a));
-      if (suyo && T.anio < hoy - 40 && ultimo < hoy - 40) pon('despues', 'esquema', curioso ? 2.4 : 1.5, { curioso, pregunta: conSignos(`Dónde se nota hoy ${suyo}`), porque: `Te falta la conexión con hoy: tu esquema se queda en ${ultimo < 0 ? -ultimo + ' a. C.' : ultimo} y nunca llega a ${hoy}.`, anade: { lado: L('viene', 'abierto'), rama: 'Lo que queda hoy', cuelga: [centro.id], vista: 'tiempo' } });
+      // («¿Dónde se nota hoy X?»: fuera, plantilla)
     }
     if (curioso) {
       // lo que casi nadie sabe: lo que todo el mundo cree y tu esquema dice que no es así
-      const mito = T.ideas.find(i => i.mito && corta(i));
-      if (mito) pon('escapa', 'esquema', 2.6, { curioso: true, pregunta: `¿Por qué se sigue creyendo «${mito.n}»?`, porque: `Te falta lo que casi nadie sabe: «${corto(mito.n, 6)}» es lo que repite todo el mundo, y tu esquema dice que no es así.`, anade: { lado: mito.lado, rama: 'Por qué se sigue creyendo', cuelga: [mito.id] } });
+      const mito = T.ideas.find(i => i.mito && corta(i) && ARTICULOS.test(i.n) && !VERBOS.test(i.n) && palabras(i.n) <= 6); // dicho en la frase, sin comillas
+      if (mito) pon('escapa', 'esquema', 2.6, { curioso: true, pregunta: `¿Por qué se sigue creyendo lo de ${enMinuscula(mito.n)}?`, porque: `Te falta lo que casi nadie sabe: «${corto(mito.n, 6)}» es lo que repite todo el mundo, y tu esquema dice que no es así.`, anade: { lado: mito.lado, rama: 'Por qué se sigue creyendo', cuelga: [mito.id] } });
       // el porqué humano: quien más sale en tu esquema, y qué le movía (no en temas de partidos ni con instituciones)
       const clave = q => sinAcentos(/ [IVX]+$/.test(q) || q.split(' ').length === 1 ? q : q.split(' ').slice(-1)[0]); // «Mehmed II» entero; «Diego Velázquez», por el apellido
       const cuerpo = sinAcentos([centro.n, centro.d, T.titulo].concat(T.ideas.map(i => i.n + ' ' + (i.d || ''))).join(' ')), veces = q => cuerpo.split(clave(q)).length - 1; // sale en lo que cuenta tu esquema, no solo como fuente
@@ -927,12 +955,13 @@
     // Sin material para una pregunta así, no hay prueba.
     const prueba = (() => {
       const vale = i => i && i.id !== centro.id && !esPregunta(i.n) && !INTERROGA.test(i.n) && !/^(si|porque|que|cuando)\s/i.test(i.n) && !/[«»"\d,;:]/.test(i.n) && palabras(i.n) >= 1 && palabras(i.n) <= 6 && !VERBOS.test(i.n);
-      const nombra = (i, j) => ARTICULOS.test(i.n) && (!j || ARTICULOS.test(j.n)) ? enMinuscula(i.n) : `«${i.n}»`; // los dos con artículo, en la frase; si no, los dos entre comillas
+      const nombra = i => enMinuscula(i.n); // dentro de la frase, sin comillas: un título de pieza entre comillas suena a plantilla
       const contrae = t => t.replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al');
-      const ok = T.ideas.filter(vale);
+      const ok = T.ideas.filter(i => vale(i) && ARTICULOS.test(i.n)); // solo lo que se dice bien dentro de una frase («la desamortización de Madoz»)
       // dos que se parecen: del mismo lado y con una palabra en común (o dos posturas, que se confunden solas)
+      // (las dos posturas, con nombre y artículo determinado: «el determinismo duro», no «una capital inexpugnable»)
       const pares = [];
-      ok.forEach((a, k) => ok.slice(k + 1).forEach(b => { if (a.lado !== b.lado) return; const comun = [...raices(a.n)].filter(w => raices(b.n).has(w)).length, pos = a.lado === 'posturas'; if (comun || pos) pares.push({ a, b, s: comun * 2 + (pos ? 1 : 0) }); }));
+      ok.forEach((a, k) => ok.slice(k + 1).forEach(b => { if (a.lado !== b.lado) return; const comun = [...raices(a.n)].filter(w => raices(b.n).has(w)).length, pos = a.lado === 'posturas' && /^(el|la|los|las)\s/i.test(a.n) && /^(el|la|los|las)\s/i.test(b.n); if (comun || pos) pares.push({ a, b, s: comun * 2 + (pos ? 1 : 0) }); }));
       const par = pares.sort((x, y) => y.s - x.s)[0];
       if (par) return { q: contrae(`¿Qué diferencia ${nombra(par.a, par.b)} de ${nombra(par.b, par.a)}?`), por: 'las dos están en tu esquema y se parecen lo bastante como para confundirlas', rama: `${corto(par.a.n, 3)} frente a ${corto(par.b.n, 3)}`, cuelga: [par.a.id, par.b.id] };
       // dos autores que no están de acuerdo («Locke: la memoria…» contra «Hume: no hay yo…»)
@@ -949,15 +978,8 @@
       return null;
     })();
     const anadeP = prueba && { lado: 'repaso', rama: prueba.rama, cuelga: prueba.cuelga, vista: prueba.vista || '' };
-    if (P.area === 'derecho') { // Derecho se pone a prueba con lo suyo: defender la parte que no eliges o tumbar la pieza más floja
-      const juzgable = !['ciencia', 'obra', 'filosofia', 'arte'].includes(T.clase);
-      const afirma = juzgable ? T.ideas.filter(i => ['explica', 'provoca', 'sostienen'].includes(i.lado) && palabras(i.n) <= 10 && !esPregunta(i.n)) : [];
-      const cuantifica = i => /\b(mayor[ií]a|cientos|miles|millones|todos|todas|nunca|siempre|casi|m[aá]s|menos|\d)/i.test(i.n);
-      const floja = afirma.find(i => /sin confirmar|a medias/.test(i.marca)) || afirma.filter(i => !i.fuente).sort((a, b) => (cuantifica(b) - cuantifica(a)) || (T.grado(a.id) - T.grado(b.id)))[0];
-      const posts = T.ideas.filter(i => i.lado === 'posturas' && palabras(i.n) <= 6 && /^(el|la|los|las)\s/i.test(i.n)).sort((a, b) => T.grado(a.id) - T.grado(b.id));
-      if (!hecho && posts.length >= 2) pon('prueba', 'estudia', 3.5, { pregunta: `¿Podrías defender «${posts[0].n}» cinco minutos sin creértelo?`, porque: 'Porque estudias Derecho, y te tocará defender la parte que no elegiste: esta es la que menos flechas tiene en tu esquema.', anade: { lado: 'repaso', rama: 'Defiende la otra', cuelga: [posts[0].id] }, gasta: 0 });
-      else if (floja) pon('prueba', 'estudia', 3.5, { pregunta: `¿Aguanta «${floja.n}» un contrainterrogatorio?`, porque: /sin confirmar|a medias/.test(floja.marca) ? 'Porque estudias Derecho, y esto está sin confirmar: la otra parte empezaría por ahí.' : 'Porque estudias Derecho: si esto fuera un juicio, la otra parte empezaría por aquí, que no tiene fuente.', anade: { lado: 'repaso', rama: 'La prueba más débil', cuelga: [floja.id] }, gasta: 0 });
-    } else if (prueba && P.area && P.dicho) pon('prueba', 'estudia', P.area === 'bach' || P.area === 'eso' ? 3.5 : 3.2, { pregunta: prueba.q, porque: `Porque estudias ${P.dicho}: ${prueba.por}.`, anade: anadeP, gasta: 0 });
+    // Derecho ya no tiene prueba propia: «¿Podrías defender «X»…?» y «¿Aguanta «X» un contrainterrogatorio?» sonaban a plantilla
+    if (prueba && P.area && P.dicho) pon('prueba', 'estudia', P.area === 'bach' || P.area === 'eso' ? 3.5 : 3.2, { pregunta: prueba.q, porque: `Porque estudias ${P.dicho}: ${prueba.por}.`, anade: anadeP, gasta: 0 });
     if (prueba && !P.area && !out.some(c => c.tipo === 'prueba')) pon('prueba', hist.length >= 2 ? 'historial' : 'esquema', 1.6, { pregunta: prueba.q, porque: hist.length >= 2 ? `Porque preguntaste ${num(hist.length)} cosas, y ahora te toca contestar a ti: ${prueba.por}.` : `Te falta comprobar que se te ha quedado: ${prueba.por}.`, anade: anadeP, gasta: 0 });
     // 9. Derecho ante una obra: de quién son hoy sus derechos (es materia, no plantilla: solo para obras con autor)
     if (P.area === 'derecho' && T.clase === 'obra' && asuntoOK(T) && !out.some(c => c.para === 'estudia' && c.tipo === 'acercar') && ![...puentesUsados].some(k => k.endsWith(':derecho')))
@@ -980,6 +1002,10 @@
     const op = h && h.grabada != null && T.ej ? T.ej.ops[h.grabada] : null; // una opción grabada trae su propia época y su propio ancla
     const TX = op ? Object.assign({}, T, { texto: T.texto + ' ' + op.ancla, anio: op.anio != null ? op.anio : T.anio }) : T;
     const fe = fueraDeEpoca(q, TX); if (fe) mal.push('fuera de época: ' + fe);
+    // el título de una pieza entre comillas en la pregunta suena a plantilla («¿Aguanta «La Ley para la Reforma Política»…?»). No cuenta
+    // la pieza que ya es una cita (lo que te ha llegado, «…»), ni el título del tema mismo (una obra: «Las Meninas»)
+    const piezaCitada = (q.match(/«[^«»]+»/g) || []).map(x => sinAcentos(x.slice(1, -1)).trim()).find(c => T.ideas.some(i => { const n = limpia(i.n); if (!n || /^«.*»$/.test(n)) return false; const s = sinAcentos(n).replace(/[.?!]$/, '').trim(); return s === c || (palabras(c) >= 3 && (s.startsWith(c) || c.startsWith(s))); }) && c !== sinAcentos(limpia(T.titulo)).replace(/^«|»$/g, ''));
+    if (piezaCitada) mal.push('cita entre comillas el título de una pieza: «' + piezaCitada + '»');
     const n = palabras(q); if (n < 4 || n > 17) mal.push(`la pregunta tiene ${n} palabras`);
     const g = generica(q) || generica(por); if (g) mal.push('genérica: ' + g);
     if (!ABRE.some(a => por.startsWith(a))) mal.push('el porque no empieza por una de las cinco aperturas');
@@ -1087,7 +1113,10 @@
     // un solo hilo de lugar entre los primeros: tres «Porque vives en España» seguidos cansan (los otros van al final)
     const unLugar = c => !(c.para === 'pais' && [...mias].some(m => m.para === 'pais' && m !== c));
     const orden = [...mias, ...vale.filter(c => c.grabada == null && tuyo(c) && c.tipo !== 'prueba' && unLugar(c)), ...gr.filter(c => !tuyo(c)), ...vale.filter(c => c.tipo === 'prueba'), ...vale];
-    return orden.filter((c, i) => orden.indexOf(c) === i).slice(0, max);
+    const unico = orden.filter((c, i) => orden.indexOf(c) === i);
+    // los dos primeros, siempre de lo escrito a mano (hilos.json): es el escaparate; lo de las reglas, después
+    const dos = unico.filter(c => c.grabada != null).slice(0, 2);
+    return [...dos, ...unico.filter(c => !dos.includes(c))].slice(0, max);
   }
 
   // ---------- la IA afina: el prompt y la lectura ----------
@@ -1146,6 +1175,6 @@
   // lo mismo, con la forma de las puertas de mesa/escenario (q, tipo, porque, grabada…)
   const puertas = (tema, perfil, historial, o) => hilos(tema, perfil, historial, o).map(h => Object.assign({ q: h.pregunta, tipo: h.tipo, porque: h.porque, anade: h.anade, gasta: h.gasta, hilo: true, de: h.de }, h.grabada != null ? { grabada: h.grabada } : {}));
 
-  const api = { hilos, puertas, prompt, deIA, afina, revisa, generica, normaliza, perfilDe, espanaEn, lugarDe, TIPOS, ABRE, LADOS, DOMINIOS, CONOCIDOS, EJEMPLOS, ANCLAS };
+  const api = { hilos, puertas, prompt, deIA, afina, revisa, generica, normaliza, perfilDe, espanaEn, lugarDe, ponEjemplos, TIPOS, ABRE, LADOS, DOMINIOS, CONOCIDOS, EJEMPLOS, RESPALDO, ANCLAS };
   if (nodo) module.exports = api; else (raiz.andalsoMotor = raiz.andalsoMotor || {}).hilos = api;
 })(typeof window !== 'undefined' ? window : globalThis);
