@@ -1,0 +1,271 @@
+<json>
+{
+  "tipo": "otro",
+  "tipo_libre": "Fenómeno físico",
+  "titulo": "¿Por qué el cielo es azul?",
+  "subtitulo": "La dispersión de Rayleigh explica cómo la luz solar se dispersa en la atmósfera",
+  "centro": {
+    "n": "La luz azul se dispersa más que otros colores al atravesar la atmósfera",
+    "sabe": "La luz solar contiene todos los colores del espectro. Las moléculas de nitrógeno y oxígeno dispersan más eficazmente las ondas cortas (azul ≈450 nm) que las largas (rojo ≈650 nm), llenando el cielo de azul.",
+    "nosabe": "La percepción exacta del color en cada observador y cómo las variaciones atmosféricas locales afectan a pequeña escala.",
+    "estado": "comprobado",
+    "quien": "Lord Rayleigh (formuló en años 1870)",
+    "fecha": "1870",
+    "fuente": "https://wroken.com/por-que-el-cielo-es-azul-y-no-de-otro-color-la-explicacion-simple?amp=1"
+  },
+  "papeles": {
+    "fenomeno": "El fenómeno físico",
+    "mecanismo": "Cómo funciona",
+    "medida": "Datos y longitudes",
+    "percepcion": "Por qué lo vemos así",
+    "malentendido": "Lo que no es",
+    "historia": "El cielo en el tiempo"
+  },
+  "ideas": [
+    {
+      "id": "dispersión",
+      "papel": "fenomeno",
+      "n": "Dispersión de Rayleigh: la luz se desvía al chocar con moléculas",
+      "d": "Cuando la luz solar atraviesa la atmósfera, los fotones chocan con moléculas pequeñas (principalmente nitrógeno y oxígeno) y se desvían en múltiples direcciones. Este desvío selectivo, más intenso para ondas cortas, es el mecanismo core.",
+      "quien": "Lord Rayleigh",
+      "fecha": "1870",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering",
+      "estado": "comprobado"
+    },
+    {
+      "id": "ondas_cortas",
+      "papel": "mecanismo",
+      "n": "Ondas cortas (azul y violeta) se dispersan mucho más",
+      "d": "La luz azul (≈450 nm) viaja en ondas más cortas que la roja (≈650 nm). Esta diferencia en longitud de onda determina cómo interactúa con las moléculas de aire: cuanto más corta, más intensa la dispersión.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
+    },
+    {
+      "id": "luz_blanca",
+      "papel": "mecanismo",
+      "n": "La luz solar es blanca: contiene todos los colores del espectro",
+      "d": "El sol no emite luz azul pura, sino la suma de todos los colores del arcoíris. La atmósfera actúa como un filtro selectivo que dispersa unas frecuencias y deja llegar otras.",
+      "quien": "Finn Burridge (Real Observatorio de Greenwich)",
+      "estado": "comprobado",
+      "fuente": "https://acento.com.do/bbc-news-mundo/por-que-el-cielo-que-vemos-desde-la-tierra-no-siempre-ha-sido-azul-9627470.html"
+    },
+    {
+      "id": "sensibilidad_ojo",
+      "papel": "percepcion",
+      "n": "El ojo humano es más sensible al azul que al violeta",
+      "d": "Aunque la luz violeta se dispersa aún más que la azul, el ojo humano detecta mejor el azul. Además, parte de la radiación violeta es absorbida por la atmósfera superior, por eso vemos azul y no púrpura.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://www.hobbite.net/es/news/why-is-the-sky-blue-the-science-of-rayleigh-scattering"
+    },
+    {
+      "id": "amanecer",
+      "papel": "mecanismo",
+      "n": "Al amanecer y atardecer, la luz cruza más atmósfera",
+      "d": "Cuando el sol está bajo en el horizonte, su luz recorre una capa mucho más gruesa de atmósfera. La luz azul y verde se dispersan antes de llegar al observador, dejando rojo y naranja.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://acento.com.do/bbc-news-mundo/por-que-el-cielo-que-vemos-desde-la-tierra-no-siempre-ha-sido-azul-9627470.html"
+    },
+    {
+      "id": "mito_oceano",
+      "papel": "malentendido",
+      "n": "El cielo no refleja el color del océano",
+      "d": "Es un error común creer que el cielo es azul porque refleja los mares. La realidad es que el color surge de procesos físicos en la atmósfera, no de reflexión especular.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://www.muyinteresante.com/ciencia/22714.html"
+    },
+    {
+      "id": "mito_oxigeno",
+      "papel": "malentendido",
+      "n": "El oxígeno no es azul y no tiñe el cielo",
+      "d": "Otro mito: que el oxígeno es un gas azul que colorea el cielo. En realidad, el oxígeno es incoloro en condiciones normales. Su presencia en la atmósfera no afecta al color del cielo.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://www.muyinteresante.com/ciencia/22714.html"
+    },
+    {
+      "id": "tyndall",
+      "papel": "mecanismo",
+      "n": "El experimento de Tyndall demostró el mecanismo en laboratorio",
+      "d": "John Tyndall proyectó luz blanca a través de fluido con partículas suspendidas y observó que adquiría color azul. Este experimento reveló que ondas cortas se dispersan más: fue clave para entender el cielo.",
+      "quien": "John Tyndall",
+      "estado": "comprobado",
+      "fuente": "https://www.muyinteresante.com/ciencia/22714.html"
+    },
+    {
+      "id": "pasado",
+      "papel": "historia",
+      "n": "El cielo no siempre fue azul en la historia terrestre",
+      "d": "Hace unos 2.400 millones de años, antes del Gran Evento de Oxidación, la atmósfera contenía neblinas ricas en metano y el cielo era amarillento, naranja o verdoso. La composición atmosférica determina el color.",
+      "quien": "",
+      "fecha": "-2400000000",
+      "estado": "comprobado",
+      "fuente": "https://www.eldebate.com/ciencia/20260301/nuestro-cielo-no-siempre-sido-azul-ciencia-revela-como-podria-cambiar-color-futuro_390553.html"
+    },
+    {
+      "id": "futuro",
+      "papel": "historia",
+      "n": "Cambios atmosféricos podrían alterar el color del cielo futuro",
+      "d": "Contaminación, cambios en la composición atmosférica o alteraciones en la claridad del aire podrían modificar cómo se dispersa la luz. El cielo azul no es una garantía eterna.",
+      "quien": "Finn Burridge (Real Observatorio de Greenwich)",
+      "estado": "especulativo",
+      "fuente": "https://www.tiempo.com/noticias/actualidad/el-cielo-no-siempre-ha-sido-azul-un-experto-explica-como-ha-cambiado-con-el-tiempo-y-si-podria-volver-a-hacerlo.html"
+    },
+    {
+      "id": "contaminacion",
+      "papel": "mecanismo",
+      "n": "Polvo y contaminación dispersan luz sin distinguir colores",
+      "d": "Cuando el aire está cargado de partículas (polvo, gotas, contaminación), la luz se dispersa en todas direcciones sin selectividad. El azul se diluye en un velo opaco gris o blanco.",
+      "quien": "",
+      "estado": "comprobado",
+      "fuente": "https://www.meteored.com.uy/noticias/ciencia/por-que-el-cielo-es-azul-la-dispersion-de-rayleigh-explicada.html"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "centro",
+      "a": "dispersión",
+      "tipo": "explica",
+      "porque": "Es el mecanismo que produce el fenómeno"
+    },
+    {
+      "de": "luz_blanca",
+      "a": "ondas_cortas",
+      "tipo": "precede",
+      "porque": "La luz blanca contiene todas las ondas"
+    },
+    {
+      "de": "ondas_cortas",
+      "a": "dispersión",
+      "tipo": "explica",
+      "porque": "Su longitud determina la dispersión selectiva"
+    },
+    {
+      "de": "dispersión",
+      "a": "sensibilidad_ojo",
+      "tipo": "amplia",
+      "porque": "La física explica por qué el ojo percibe azul"
+    },
+    {
+      "de": "amanecer",
+      "a": "ondas_cortas",
+      "tipo": "ejemplo",
+      "porque": "Muestra cómo funciona la dispersión con distancias"
+    },
+    {
+      "de": "mito_oceano",
+      "a": "dispersión",
+      "tipo": "contradice",
+      "porque": "Una es reflexión especular, otra es física de ondas"
+    },
+    {
+      "de": "mito_oxigeno",
+      "a": "luz_blanca",
+      "tipo": "contradice",
+      "porque": "Confunde la composición con el mecanismo óptico"
+    },
+    {
+      "de": "tyndall",
+      "a": "ondas_cortas",
+      "tipo": "ejemplo",
+      "porque": "Reprodujo en laboratorio el comportamiento de las ondas"
+    },
+    {
+      "de": "pasado",
+      "a": "dispersión",
+      "tipo": "depende",
+      "porque": "La composición atmosférica cambia cómo se dispersa"
+    },
+    {
+      "de": "contaminacion",
+      "a": "sensibilidad_ojo",
+      "tipo": "consecuencia",
+      "porque": "Altera la condición en que percibimos los colores"
+    },
+    {
+      "de": "contaminacion",
+      "a": "futuro",
+      "tipo": "amplia",
+      "porque": "Es un ejemplo de qué podría cambiar el cielo"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "Por qué los antiguos no descubrieron esto si sale del sol cada día",
+        "porque": "Porque la explicación depende de la física de ondas y la óptica, que necesitaban instrumentos para medir longitudes de onda que no existieron hasta el siglo XIX"
+      },
+      {
+        "q": "Si la dispersión Rayleigh explica el azul, ¿por qué no vemos el cielo violeta?",
+        "porque": "Combinan tres factores: el ojo es más sensible al azul que al violeta, la radiación violeta se absorbe en capas altas, y el espectro solar emite más azul que violeta"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["mito_oceano", "dispersión"],
+        "porque": "La intuición (reflejo del mar) choca con la física real (interacción de ondas con moléculas)"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "Cómo era exactamente el color del cielo hace miles de millones de años",
+        "porque": "Los científicos reconstruyen la composición atmosférica pero no hay observadores que lo corroboren"
+      },
+      {
+        "q": "Si hay un mínimo o máximo de contaminación para que el cielo cambie visiblemente de color",
+        "porque": "La relación entre densidad de partículas y percepción del color no tiene un modelo simple"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "causa",
+    "porque": "Una cadena clara: luz solar (causa) → ondas cortas (mecanismo) → dispersión Rayleigh (proceso) → ojo humano (percepción) → cielo azul (efecto)",
+    "otras": ["constelacion"]
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Por qué en las montañas españolas el cielo es más azul que en ciudades con polución?",
+      "porque": "Porque vives en España. La contaminación dispersa luz sin selectividad, diluyendo el azul",
+      "anade": {
+        "lado": "fenomeno",
+        "rama": "El azul en la geografía local",
+        "cuelga": ["contaminacion", "sensibilidad_ojo"]
+      }
+    },
+    {
+      "tipo": "cruzar",
+      "pregunta": "¿Cómo explicarían filósofos antiguos este fenómeno sin conocer la física de ondas?",
+      "porque": "Se cruza con tu tema de Filosofía. Estudian cómo las creencias se basaban en observación sin mecanismo",
+      "anade": {
+        "lado": "malentendido",
+        "rama": "Límites del conocimiento sin método científico",
+        "cuelga": ["mito_oceano", "mito_oxigeno"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Qué vería un observador en otro planeta con atmósfera distinta al cielo?",
+      "porque": "Te falta cómo el mecanismo depende de la composición específica. Marte tiene cielo rojo",
+      "anade": {
+        "lado": "mecanismo",
+        "rama": "La dispersión en otras atmósferas",
+        "cuelga": ["ondas_cortas", "luz_blanca"]
+      }
+    },
+    {
+      "tipo": "prueba",
+      "pregunta": "Reconstruye qué color vería alguien en la Tierra hace 2.400 millones de años",
+      "porque": "Repasa la conexión entre composición atmosférica, dispersión y percepción. Debes aplicar toda la cadena",
+      "anade": {
+        "lado": "historia",
+        "rama": "El mecanismo en el tiempo",
+        "cuelga": ["pasado", "dispersión", "ondas_cortas"]
+      }
+    }
+  ]
+}
+</json>

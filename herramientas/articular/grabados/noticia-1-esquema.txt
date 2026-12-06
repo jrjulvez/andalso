@@ -1,0 +1,248 @@
+Voy a buscar datos actuales sobre el euríbor en diciembre de 2026 para verificar esta afirmación.
+Perfecto. Tengo datos verificados. El mensaje de WhatsApp contiene información real pero con una cifra ligeramente inexacta (93 euros vs. 95). Voy a estructurar esto como una noticia sobre un hecho económico actual.
+
+<json>
+{
+  "tipo": "noticia",
+  "titulo": "El euríbor dispara las hipotecas",
+  "subtitulo": "Cierra noviembre en máximos de 2026 con subidas de hasta 93 euros mensuales para las hipotecas variables",
+  "centro": {
+    "n": "Euríbor cierra noviembre en 3,314%, máximo de 2026",
+    "sabe": "El euríbor a 12 meses cerró noviembre con una media de 3,314%, su nivel más alto desde julio de 2024. Para hipotecas variables medias (150.000 € a Euríbor + 1%), la cuota sube unos 93 euros mensuales.",
+    "nosabe": "Si el BCE subirá tipos en diciembre como esperan los mercados, y cómo evolucionará el conflicto en Oriente Medio que afecta a precios energéticos.",
+    "estado": "comprobado",
+    "quien": "Banco de España (datos oficiales); analistas de Kelisto.es, iahorro, HelpMyCash",
+    "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+    "fecha": "2026-11-30"
+  },
+  "papeles": {
+    "comprobacion": "Cifra y fuente",
+    "explica": "Por qué sube",
+    "provoco": "A quién le afecta",
+    "voces": "Qué dicen los expertos",
+    "nosabe": "Lo incierto",
+    "despues": "Qué viene"
+  },
+  "ideas": [
+    {
+      "id": "cifra_euribor",
+      "papel": "comprobacion",
+      "n": "3,314% en noviembre, máximo desde julio 2024",
+      "d": "Euríbor cierra noviembre con media diaria de 3,314%, superior al 3,3% que circula en WhatsApp. Es el nivel más alto desde agosto de 2024.",
+      "quien": "Banco de España",
+      "fecha": "2026-11-30",
+      "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "estado": "comprobado"
+    },
+    {
+      "id": "incremento_cuota",
+      "papel": "provoco",
+      "n": "Hipotecas suben 93 euros/mes (no 95)",
+      "d": "Para hipoteca media de 150.000€ a Euríbor + 1%, la cuota mensual sube 93 euros respecto al mes anterior. El mensaje de WhatsApp redondea a 95.",
+      "quien": "RTVE; analista Kelisto.es",
+      "fecha": "2026-11-30",
+      "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "estado": "comprobado"
+    },
+    {
+      "id": "subida_interanual",
+      "papel": "provoco",
+      "n": "Incremento interanual de más de 1 punto porcentual",
+      "d": "El euríbor sube en términos interanuales más de 1,1 puntos (octubre 2025: 2,187%; octubre 2026: 3,239%), lo que equivale a un incremento del 49,4% en las cuotas.",
+      "quien": "RTVE",
+      "fecha": "2026-11-30",
+      "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "estado": "comprobado"
+    },
+    {
+      "id": "inflacion_iran",
+      "papel": "explica",
+      "n": "Guerra en Irán dispara precios energéticos",
+      "d": "La inflación provocada por el recrudecimiento del conflicto en Oriente Medio eleva los precios de materias primas y energía, forzando al BCE a mantener tipos altos.",
+      "quien": "Kelisto.es, La Vanguardia",
+      "fecha": "2026-12-01",
+      "fuente": "https://www.lavanguardia.com/comprar/finanzas/20250508/10659512/grafico-prevision-euribor-2026-mkt-klt.html",
+      "estado": "comprobado"
+    },
+    {
+      "id": "bce_septiembre",
+      "papel": "explica",
+      "n": "BCE subió tipos el 12 de septiembre",
+      "d": "El Banco Central Europeo subió tipos en 25 pb el 12 de septiembre, lo que provocó el salto inicial del euríbor que se consolidó en noviembre.",
+      "quien": "Kelisto.es, analista Ruiz",
+      "fecha": "2026-09-12",
+      "fuente": "https://www.lavanguardia.com/comprar/finanzas/20250508/10659512/grafico-prevision-euribor-2026-mkt-klt.html",
+      "estado": "comprobado"
+    },
+    {
+      "id": "reunion_bce_17dic",
+      "papel": "despues",
+      "n": "Reunión del BCE el 17 de diciembre",
+      "d": "Los mercados dan por descontada otra subida de 25 puntos básicos en la reunión de política monetaria del 17 de diciembre. El mensaje sobre 2027 será clave.",
+      "quien": "Analistas Kelisto.es, iahorro, TradingView",
+      "fecha": "2026-12-17",
+      "fuente": "https://es.tradingview.com/news/finanzas:4c446a22609cd:0",
+      "estado": "previsto"
+    },
+    {
+      "id": "escenario_optimista",
+      "papel": "nosabe",
+      "n": "Si para Oriente Medio hay solución pronto",
+      "d": "HelpMyCash especula con escenario optimista: si el conflicto termina antes de fin de año y la inflación respira, el BCE podría no subir en 2027 y el euríbor cerraría cerca del 3%.",
+      "quien": "HelpMyCash",
+      "fecha": "2026-11-30",
+      "fuente": "https://www.expansion.com/mercados/euribor/2026/11/30/euribor-cierra-noviembre-3-314-nivel-alto-julio-2024.html",
+      "estado": "especulativo"
+    },
+    {
+      "id": "tension_iran",
+      "papel": "nosabe",
+      "n": "Israel trata de convencer a Trump de atacar Irán",
+      "d": "Israel negocia con Trump la reactivación de ataques a Irán mientras Teherán amenaza con contraatacar si eso sucede. La escalada energética mantendría presión inflacionista.",
+      "quien": "TradingView",
+      "fecha": "2026-12-04",
+      "fuente": "https://es.tradingview.com/news/finanzas:4c446a22609cd:0",
+      "estado": "comprobado"
+    },
+    {
+      "id": "revision_semestral",
+      "papel": "provoco",
+      "n": "Hipotecas revisadas semestralmente suben menos",
+      "d": "Para quienes revisen semestralmente, el incremento es 44 euros al mes (mitad). El impacto depende del calendario de revisión de cada hipoteca.",
+      "quien": "RTVE",
+      "fecha": "2026-11-30",
+      "fuente": "https://www.rtve.es/noticias/20261130/euribor-noviembre-33-93-euros-mes-media/17337045.shtml",
+      "estado": "comprobado"
+    }
+  ],
+  "relaciones": [
+    {
+      "de": "inflacion_iran",
+      "a": "bce_septiembre",
+      "tipo": "explica",
+      "porque": "Presión inflacionista obliga a subida de tipos"
+    },
+    {
+      "de": "bce_septiembre",
+      "a": "cifra_euribor",
+      "tipo": "consecuencia",
+      "porque": "Tipos del BCE determinan nivel del euríbor"
+    },
+    {
+      "de": "cifra_euribor",
+      "a": "incremento_cuota",
+      "tipo": "consecuencia",
+      "porque": "Euríbor más alto multiplica coste de hipoteca"
+    },
+    {
+      "de": "subida_interanual",
+      "a": "incremento_cuota",
+      "tipo": "amplia",
+      "porque": "Muestra magnitud del cambio en 12 meses"
+    },
+    {
+      "de": "reunion_bce_17dic",
+      "a": "cifra_euribor",
+      "tipo": "depende",
+      "porque": "Nueva subida movería euríbor hacia 3,4%"
+    },
+    {
+      "de": "tension_iran",
+      "a": "inflacion_iran",
+      "tipo": "amplia",
+      "porque": "Conflicto actual amenaza con más tensión"
+    },
+    {
+      "de": "escenario_optimista",
+      "a": "reunion_bce_17dic",
+      "tipo": "contradice",
+      "porque": "Si conflicto se resuelve, BCE no subiría"
+    },
+    {
+      "de": "revision_semestral",
+      "a": "incremento_cuota",
+      "tipo": "depende",
+      "porque": "El impacto real depende de cuándo revise"
+    }
+  ],
+  "reflexiona": {
+    "escapa": [
+      {
+        "q": "El mensaje no diferencia entre revisión anual y semestral",
+        "porque": "93 euros es para revisión anual; quien revisa cada 6 meses verá solo 44 euros ahora"
+      },
+      {
+        "q": "No explica de dónde viene el dinero para pagar más",
+        "porque": "El aumento de cuota es real pero el mensaje no contextualiza el presupuesto de quién lo pagará"
+      },
+      {
+        "q": "La cifra se redondea: dice 95 cuando son 93",
+        "porque": "Pequeña pero sintomática de cómo los datos se deforman en circulación viral"
+      }
+    ],
+    "contradice": [
+      {
+        "entre": ["reunion_bce_17dic", "escenario_optimista"],
+        "porque": "Mercado espera subida en diciembre pero escenario optimista asume lo contrario"
+      }
+    ],
+    "nosabe": [
+      {
+        "q": "¿Subirá el BCE en diciembre como espera el mercado?",
+        "porque": "Dependerá del mensaje que traslade sobre 2027 y la evolución de la inflación"
+      },
+      {
+        "q": "¿Cuánto más puede subir el euríbor en 2027?",
+        "porque": "Kelisto.es contempla posibilidad de superar 3,5% si BCE sigue subiendo"
+      }
+    ]
+  },
+  "escenario": {
+    "principal": "causa",
+    "porque": "El euríbor sube por causas identificables (inflación, decisiones del BCE) y tiene consecuencias claras (cuotas más altas).",
+    "otras": ["tiempo"]
+  },
+  "hilos": [
+    {
+      "tipo": "acercar",
+      "pregunta": "¿Cómo afecta esto a familias españolas con hipoteca variable?",
+      "porque": "Vives en España y 93 euros mensuales es dinero que sale de presupuestos reales.",
+      "anade": {
+        "lado": "provoco",
+        "rama": "Impacto en bolsillo español",
+        "cuelga": ["incremento_cuota", "revision_semestral"]
+      }
+    },
+    {
+      "tipo": "escapa",
+      "pregunta": "¿Qué ocurre con quienes tienen hipoteca a tipo fijo?",
+      "porque": "Te falta la otra mitad de la población hipotecaria que no siente este cambio.",
+      "anade": {
+        "lado": "voces",
+        "rama": "Protección del tipo fijo",
+        "cuelga": ["cifra_euribor"]
+      }
+    },
+    {
+      "tipo": "cruzar",
+      "pregunta": "¿Por qué las guerras en Oriente Medio suben el precio de la gasolina y la hipoteca?",
+      "porque": "Se cruza economía con geopolítica: Historia reciente (conflicto) → Filosofía (cómo conectan sistemas).",
+      "anade": {
+        "lado": "explica",
+        "rama": "Cadena geopolítica de precios",
+        "cuelga": ["inflacion_iran", "tension_iran"]
+      }
+    },
+    {
+      "tipo": "postura",
+      "pregunta": "¿Es mejor hipoteca fija o variable hoy, según el riesgo?",
+      "porque": "Dos posturas: fija asegura tranquilidad; variable apuesta a que caiga. Dados estos números, ¿cuál elegirías?",
+      "anade": {
+        "lado": "despues",
+        "rama": "Decisión en contexto actual",
+        "cuelga": ["reunion_bce_17dic", "escenario_optimista"]
+      }
+    }
+  ]
+}
+</json>

@@ -125,6 +125,11 @@
     "anio": 395,
     "v": [
      [
+      "sevilla",
+      "¿El emperador que partió el imperio nació junto a Sevilla, en Itálica?",
+      "Porque vives en {D}: Teodosio I nació en Hispania, en Itálica o en Coca (Segovia), y todavía se discute en cuál."
+     ],
+     [
       "espana",
       "¿El emperador que partió el imperio era de Segovia?",
       "Porque vives en {D}: Teodosio I nació en Hispania, en Coca (Segovia) o en Itálica (Sevilla), y todavía se discute en cuál."
@@ -147,6 +152,11 @@
     "ancla": "Hispania bizantinos Cartagena Málaga Spania Justiniano Suintila recuperar Occidente",
     "anio": 552,
     "v": [
+     [
+      "cartagena",
+      "¿Llegó a haber bizantinos en Cartagena?",
+      "Porque vives en {D}: hacia 552 Justiniano se quedó con una franja del sur, con Málaga y Cartagena, y la tuvo unos setenta años."
+     ],
      [
       "espana",
       "¿Y en Hispania? ¿Llegó a haber bizantinos en Cartagena?",
@@ -354,6 +364,11 @@
     "anio": 976,
     "v": [
      [
+      "cordoba",
+      "¿Hubo algo parecido en Córdoba, con Alhakén II?",
+      "Porque vives en {D}: en el siglo X el califa reunió allí una biblioteca que, según las crónicas, pasaba de 400.000 volúmenes."
+     ],
+     [
       "espana",
       "¿Hubo algo parecido en Córdoba, con Alhakén II?",
       "Porque vives en {D}: en el siglo X el califa reunió en Córdoba una biblioteca que, según las crónicas, pasaba de 400.000 volúmenes."
@@ -382,6 +397,11 @@
     "ancla": "Toledo traducciones árabe latín Almagesto Ptolomeo Gerardo Cremona Alfonso X castellano salvó Europa",
     "anio": 1150,
     "v": [
+     [
+      "toledo",
+      "¿Cómo llegó a Europa lo que sí se salvó? Pasa por Toledo",
+      "Porque vives en {D}: en el Toledo del siglo XII se tradujo del árabe el Almagesto de Ptolomeo, astrónomo de Alejandría."
+     ],
      [
       "espana",
       "¿Cómo llegó a Europa lo que sí se salvó? Pasa por Toledo",
@@ -840,17 +860,22 @@
    {
     "tipo": "acercar",
     "lado": "viene",
-    "rama": "El 23-F en Valencia",
+    "rama": "El 23-F fuera del Congreso",
     "cuelga": [
      "golpe-23f"
     ],
-    "ancla": "Valencia Milans del Bosch tanques carros estado de excepción 23-F golpe condenas penas noche Congreso",
+    "ancla": "Madrid Valencia Milans del Bosch Tejero tanques carros estado de excepción 23-F golpe condenas penas noche Congreso diputados",
     "anio": 1981,
     "v": [
      [
-      "espana",
+      "valencia",
       "¿Qué pasó en Valencia la noche del 23-F?",
-      "Porque vives en {D}: mientras Tejero tomaba el Congreso, Milans del Bosch sacó a las calles de Valencia dos mil hombres y cincuenta carros de combate."
+      "Porque vives en {D}: la noche del 23 de febrero de 1981, mientras Tejero tenía el Congreso, Milans del Bosch sacó a sus calles dos mil hombres y cincuenta carros de combate."
+     ],
+     [
+      "madrid",
+      "¿Qué pasó fuera del Congreso la noche del 23-F?",
+      "Porque vives en {D}: a las 18:23 Tejero asaltó el Congreso y retuvo a los diputados hasta el mediodía siguiente; fuera, en Valencia, Milans del Bosch sacó los tanques a la calle."
      ],
      [
       "derecho",

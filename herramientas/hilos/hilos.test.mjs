@@ -212,11 +212,12 @@ for (const [id, j] of Object.entries(CONTENIDO)) {
   ok(dif(por.valencia, por.curiosidad) >= 2 && dif(por.ba, por.curiosidad) >= 1 && dif(por.valencia, por.ba) >= 2, `${id}: al cambiar el perfil cambian los tres que se ven (${dif(por.valencia, por.curiosidad)}, ${dif(por.ba, por.curiosidad)}, ${dif(por.valencia, por.ba)})`);
 }
 // cada manera de decir cada opción, con el perfil para el que está escrita, pasa las reglas (nada se queda sin probar)
-const PARA = { espana: { donde: 'Madrid' }, aragon: { donde: 'Valencia' }, america: { donde: 'Buenos Aires' }, madrid: { donde: 'Madrid' }, bach: { donde: 'Valencia', estudia: '2.º de Bachillerato' }, eso: { donde: 'Valencia', estudia: '4.º de ESO' }, 'bach-es': { donde: 'Valencia', estudia: '2.º de Bachillerato' },
+const PARA = { espana: { donde: 'Madrid' }, aragon: { donde: 'Valencia' }, valencia: { donde: 'Valencia' }, sevilla: { donde: 'Sevilla' }, barcelona: { donde: 'Barcelona' }, america: { donde: 'Buenos Aires' }, madrid: { donde: 'Madrid' }, bach: { donde: 'Valencia', estudia: '2.º de Bachillerato' }, eso: { donde: 'Valencia', estudia: '4.º de ESO' }, 'bach-es': { donde: 'Valencia', estudia: '2.º de Bachillerato' },
   historia: { estudia: 'Historia' }, derecho: { estudia: 'Derecho' }, filosofia: { estudia: 'Filosofía' }, arte: { estudia: 'Historia del Arte' }, ciencias: { estudia: 'Física' }, ingenieria: { estudia: 'Informática' }, estudia: { estudia: 'Medicina' }, economia: { estudia: 'Economía' }, politicas: { estudia: 'Ciencias Políticas' }, 'tema:kant|hume': { temas: ['Kant'] }, '': {} };
 let variantes = 0;
 for (const [id, ej] of Object.entries(Hm.EJEMPLOS)) ej.ops.forEach((op, i) => op.v.forEach(([si, q, por]) => {
-  const p = PARA[si] || PARA[si.split('|')[0]], P = Hm.perfilDe(p); variantes++;
+  const ciudad = Hm.ANCLAS.find(l => !l.region && l.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === si.split('|')[0]); // un «si» que es una ciudad: quien vive en ella
+  const p = PARA[si] || PARA[si.split('|')[0]] || (ciudad && { donde: ciudad.nombre }), P = Hm.perfilDe(p); variantes++;
   const h = { tipo: 'escapa', pregunta: q, porque: por.replace('{E}', P.dicho).replace('{D}', P.donde).replace('{TEMA}', (P.temas[0] || {}).titulo || ''), anade: { lado: op.lado, rama: op.rama, cuelga: op.cuelga }, grabada: i };
   const m = Hm.revisa(h, CONTENIDO[id], p, []); ok(!m.length, `${id} · opción ${i} · «${si || 'sin perfil'}»: ${q}${m.length ? ' → ' + m.join('; ') : ''}`);
   ok(CONTENIDO[id].opciones[i] && op.cuelga.every(c => CONTENIDO[id].piezas.some(x => x.id === c)), `${id} · opción ${i}: existe y cuelga de piezas que están`);
@@ -379,7 +380,8 @@ ok(Hm.hilos(CONTENIDO['libre-albedrio'], { donde: 'Valencia' }, [], { max: 5 }).
 const comillas5 = [], A_MANO5 = JSON.stringify(Hm.DOMINIOS);
 for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) { const T = Hm.normaliza(t);
   for (const p of Object.values(PERF4).concat([PERFILES.bach, PERFILES.derecho])) Hm.hilos(t, p, [], { max: 5 }).filter(x => x.grabada == null).forEach(x => (x.pregunta.match(/«[^«»]+»/g) || []).forEach(c => {
-    const deTema = T.titulo.includes(c) || T.ideas.some(i => i.n === c) || T.tira.some(y => (y.q || '').includes(c)) || A_MANO5.includes(x.pregunta); // lo escrito a mano en la base cita frases («yo soy yo y mi circunstancia»), no títulos
+    const reflQ = T.refl.escapa.concat(T.refl.nosabe).map(y => String(y && y.q || '').replace(/'([^']{2,40})'/g, '«$1»').replace(/"([^"]{2,40})"/g, '«$1»')); // lo que el tema ya pregunta, con sus comillas rectas pasadas a «»
+    const deTema = T.titulo.includes(c) || T.ideas.some(i => i.n === c) || T.tira.some(y => (y.q || '').includes(c)) || reflQ.some(y => y.includes(c)) || A_MANO5.includes(x.pregunta); // lo escrito a mano en la base cita frases («yo soy yo y mi circunstancia»), no títulos
     if (!deTema) comillas5.push(n + ': ' + x.pregunta);
   })); }
 ok(!comillas5.length, `ninguna regla mete comillas por su cuenta${comillas5.length ? ' — ' + [...new Set(comillas5)].slice(0, 6).join(' · ') : ''}`);
@@ -401,6 +403,87 @@ ok(!antesMal.length, `«¿Qué fue antes?» solo entre dos sucesos con fecha y c
 ok(![...antesVistos].some(q => /Tomás y Valiente|financiero gaditano/.test(q)), 'la desamortización ya no pregunta qué fue antes, una definición o un financiero');
 Hm.ponEjemplos(null);
 ok(Hm.hilos(CONTENIDO['constitucion-1978'], { estudia: 'Bachillerato' }, [], { max: 5 }).some(x => x.pregunta === '¿Qué fue antes: la Ley de Amnistía o los Pactos de la Moncloa?'), 'Constitución, solo con reglas: «¿Qué fue antes: la Ley de Amnistía o los Pactos de la Moncloa?» (diez días de diferencia: el orden no es obvio)');
+Hm.ponEjemplos(HILOS_JSON);
+
+// ---------- pasada 6 (docs/equipo/encargos/18-pasada6.md): el hilo de lugar es el de tu ciudad; la semilla sin IA trae hilos ----------
+// 1. (la estudiante, pasada4-estudiante.md) en 1978, a quien vive en Madrid le salía «Vives en España · ¿Qué pasó en Valencia la noche del 23-F?»
+Hm.ponEjemplos(HILOS_JSON);
+const sin = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+for (const est of ['', '2.º de Bachillerato']) {
+  const m = Hm.puertas(C78, { donde: 'Madrid', estudia: est }, []), etq = m.map(x => x.porque.split(':')[0] + ' · ' + x.q).join(' | ');
+  ok(m.some(x => /^Porque vives en Madrid: .*Congreso/.test(x.porque) && /Congreso/.test(x.q)), `Constitución de 1978 · Madrid${est ? ' · ' + est : ''}: «Vives en Madrid» con el Congreso del 23-F (${etq})`);
+  ok(!m.some(x => /Valencia/.test(x.q) || /^Porque vives en España/.test(x.porque)), `Constitución de 1978 · Madrid${est ? ' · ' + est : ''}: ni la pregunta de Valencia ni «Vives en España»`);
+  ok(m.filter(x => /23-F/.test(x.q)).length === 1, `Constitución de 1978 · Madrid${est ? ' · ' + est : ''}: el 23-F una sola vez`);
+}
+const C78va = Hm.puertas(C78, { donde: 'Valencia' }, []);
+ok(C78va.some(x => x.q === '¿Qué pasó en Valencia la noche del 23-F?' && /^Porque vives en Valencia/.test(x.porque) && x.grabada === 0), 'Constitución de 1978 · Valencia: «¿Qué pasó en Valencia la noche del 23-F?», grabada y con «Vives en Valencia»');
+for (const d of ['España', 'Barcelona', 'Sevilla', 'Buenos Aires', 'Bilbao']) {
+  const r = Hm.puertas(C78, { donde: d }, []), g = r.find(x => x.grabada === 0);
+  ok(g && !/^Porque vives en/.test(g.porque) && !/Valencia/.test(g.q), `Constitución de 1978 · ${d}: el 23-F de otra ciudad sale sin «Vives en…» («${g ? g.porque.split(':')[0] : 'no sale'} · ${g ? g.q : ''}»)`);
+}
+// en los nueve ejemplos y con cualquier ciudad: «Vives en» nombra solo tu sitio, y si tu ciudad tiene un hecho que casa por el tema, nada de «Vives en España»
+const CIUDADES6 = ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Córdoba', 'Toledo', 'Cartagena', 'Cádiz', 'Zaragoza', 'Málaga', 'Alicante', 'Buenos Aires', 'Ciudad de México', 'España'];
+for (const id of IDS9) for (const d of CIUDADES6) {
+  const P = Hm.perfilDe({ donde: d }), T = Hm.normaliza(CONTENIDO[id]), r = Hm.puertas(CONTENIDO[id], { donde: d }, [], { max: 5 });
+  const sitios = [P.ciudad, P.pais, P.america ? 'América' : '', ...(Hm.lugarDe(T, P).map(l => l.lugar))].filter(Boolean).map(sin);
+  const ajenos = r.filter(x => /^Porque vives en/.test(x.porque) && !sitios.some(s => sin(x.porque).startsWith('porque vives en ' + s)));
+  ok(!ajenos.length, `${id} · ${d}: «Vives en» solo nombra dónde vives${ajenos.length ? ' — ' + ajenos.map(x => x.porque.slice(0, 50)).join(' · ') : ''}`);
+  const propio = Hm.lugarDe(T, P).some(l => l.porTema && !l.en);
+  if (propio) ok(!r.some(x => /^Porque vives en España/.test(x.porque) && x.grabada == null), `${id} · ${d}: con un hecho de tu ciudad, las reglas no añaden uno «de España»`);
+}
+// los «si» de ciudad de hilos.json: Sevilla (Itálica), Cartagena (los bizantinos), Córdoba (Alhakén II), Toledo (las traducciones)
+const viveG = (id, d, re) => Hm.puertas(CONTENIDO[id], { donde: d }, []).some(x => x.grabada != null && new RegExp('^Porque vives en ' + d).test(x.porque) && re.test(x.q));
+ok(viveG('roma-constantinopla', 'Sevilla', /Itálica/) && viveG('roma-constantinopla', 'Cartagena', /Cartagena/) && viveG('biblioteca-alejandria', 'Córdoba', /Córdoba/) && viveG('biblioteca-alejandria', 'Toledo', /Toledo/), 'hilos.json: las maneras de ciudad (Sevilla, Cartagena, Córdoba, Toledo) salen con «Vives en» y su ciudad');
+ok(!Hm.puertas(CONTENIDO['roma-constantinopla'], { donde: 'Madrid' }, []).some(x => /Itálica/.test(x.q)), 'hilos.json: la manera de Sevilla no le sale a quien vive en Madrid');
+
+// 2. la semilla recién traída, tal y como la crea mesa/escenario sin cuenta (solo el título; a veces, la primera frase de Wikipedia)
+const semilla = (q, wiki) => Object.assign({ id: 'e1', esc: 1, titulo: '', sub: '', escenario: 'pregunta', capas: [], mios: [], semilla: { texto: q, tipo: 'tema' }, sinCuenta: true }, wiki ? { wiki } : {});
+const WIKI6 = {
+  'la Guerra de Independencia de 1808': { titulo: 'Guerra de la Independencia española', frase: 'La guerra de la Independencia española fue un conflicto bélico desarrollado entre 1808 y 1814 dentro del contexto de las guerras napoleónicas.' },
+  'la Constitución de Cádiz de 1812': { titulo: 'Constitución española de 1812', frase: 'La Constitución Política de la Monarquía Española, conocida como Constitución de Cádiz, fue promulgada por las Cortes Generales españolas el 19 de marzo de 1812.' },
+  'Por qué el cielo es azul': { titulo: 'Dispersión de Rayleigh', frase: 'La dispersión de Rayleigh es la dispersión de la luz visible por partículas cuyo tamaño es mucho menor que la longitud de onda de los fotones dispersados.' },
+  'la Revolución francesa': { titulo: 'Revolución francesa', frase: 'La Revolución francesa fue un conflicto social y político que convulsionó Francia y a otras naciones de Europa entre 1789 y 1799.' }
+};
+const ANIO6 = { 'la Guerra de Independencia de 1808': 1808, 'la Constitución de Cádiz de 1812': 1812, 'Por qué el cielo es azul': null, 'la Revolución francesa': 1789 };
+const PERF6 = { vacio: {}, madridBach: { donde: 'Madrid', estudia: '2.º de Bachillerato' }, curiosidad: { estudia: 'por curiosidad' }, bachillerato: { estudia: 'Bachillerato' }, derecho: { estudia: 'Derecho' }, cadiz: { donde: 'Cádiz' }, ba: { donde: 'Buenos Aires' }, valencia: { donde: 'Valencia' } };
+const salida6 = {};
+for (const q of Object.keys(WIKI6)) for (const conWiki of [false, true]) {
+  const t = semilla(q, conWiki ? WIKI6[q] : null), T = Hm.normaliza(t), cual = `semilla «${q}»${conWiki ? ' + Wikipedia' : ''}`;
+  ok(T.semilla && T.centro.n === q && T.anio === ANIO6[q] && T.tipo === (/^Por qué/.test(q) ? 'pregunta' : 'hecho'), `${cual}: se lee como tema (año ${T.anio}, ${T.tipo})`);
+  for (const [pk, p] of Object.entries(PERF6)) {
+    const r = Hm.puertas(t, p, []), h = Hm.hilos(t, p, []);
+    salida6[q + (conWiki ? '+w' : '') + ' · ' + pk] = r;
+    ok(r.length >= 3, `${cual} · ${pk}: tres hilos o más (${r.length}: ${r.map(x => x.q).join(' · ')})`);
+    ok(new Set(r.map(x => x.tipo)).size === r.length, `${cual} · ${pk}: sin dos del mismo tipo`);
+    h.forEach(x => {
+      const mal = Hm.revisa(x, t, p, []);
+      ok(!mal.length, `${cual} · ${pk}: «${x.pregunta}» pasa las reglas${mal.length ? ' → ' + mal.join(' · ') : ''}`);
+      ok(!RARO.test(x.pregunta) && !RARO.test(x.porque) && !PLANTILLA.test(x.pregunta + ' ' + x.porque) && !PLANTILLA4.test(x.pregunta), `${cual} · ${pk}: sin plantillas ni huecos mal rellenos («${x.pregunta}»)`);
+      ok(!/^¿(Qué significaba|Cómo llegó( la noticia de)?) .* (a|en) la España de|^¿Cómo se llegó a |^¿Qué pasó después de \d/.test(x.pregunta), `${cual} · ${pk}: lo que escribiste no se mete en el hueco de una plantilla («${x.pregunta}»)`);
+      ok(x.anade && x.anade.rama && x.anade.cuelga.length, `${cual} · ${pk}: dice qué añade al esquema`);
+      // la época: ningún año a más de 60 años del del tema (salvo el cruce con un tema tuyo)
+      const a = ANIO6[q]; if (a != null && !/^tema:/.test(x.para)) ok(!(x.pregunta + ' ' + x.porque).match(/\b1\d{3}\b/g)?.some(y => Math.abs(+y - a) > 60), `${cual} · ${pk}: respeta la época («${x.pregunta}» / «${x.porque.slice(0, 60)}…»)`);
+    });
+    if (!p.donde) ok(!r.some(x => /^Porque vives en/.test(x.porque)), `${cual} · ${pk}: sin «Vives en» a quien no ha dicho dónde vive`);
+    if (!p.estudia || /curiosidad/.test(p.estudia)) ok(!r.some(x => /^Porque estudias/.test(x.porque)), `${cual} · ${pk}: sin «Porque estudias» a quien no estudia`);
+    // (el cielo y Derecho: de quién es el aire depende del país, y este perfil no lo ha dicho)
+    if (p.estudia && !/curiosidad/.test(p.estudia) && !(pk === 'derecho' && /cielo/.test(q))) ok(r.some(x => /^Porque estudias/.test(x.porque)), `${cual} · ${pk}: uno sale de lo que estudias`);
+  }
+}
+const S6 = k => salida6[k] || [];
+ok(S6('la Guerra de Independencia de 1808 · madridBach').some(x => x.q === '¿Qué pasó en Madrid el 2 de mayo de 1808?' && /^Porque vives en Madrid/.test(x.porque)), '1808 · Madrid: el Dos de Mayo, porque vives en Madrid');
+ok(S6('la Guerra de Independencia de 1808 · madridBach').some(x => /^Porque estudias 2\.º de Bachillerato/.test(x.porque) && /Napoleón/.test(x.q)), '1808 · 2.º de Bachillerato: Bayona (la corona a Napoleón)');
+ok(Hm.puertas(semilla('la Guerra de la Independencia'), { donde: 'Madrid' }, []).some(x => /2 de mayo de 1808/.test(x.q)), '«la Guerra de la Independencia», sin año: el Dos de Mayo igual (el año lo pone el asunto)');
+ok(Hm.puertas(semilla('la Guerra de Independencia de 1808'), { donde: 'Zaragoza' }, []).some(x => /^Porque vives en Zaragoza/.test(x.porque) && /sitios/.test(x.q)), '1808 · Zaragoza: los sitios');
+ok(S6('la Constitución de Cádiz de 1812 · cadiz').some(x => /^Porque vives en Cádiz/.test(x.porque)), '1812 · Cádiz: las Cortes, refugiadas allí');
+ok(S6('la Constitución de Cádiz de 1812 · madridBach').some(x => /^Porque vives en Madrid/.test(x.porque) && /Plaza Mayor/.test(x.q)), '1812 · Madrid: la Plaza Mayor, plaza de la Constitución');
+ok(!Object.entries(salida6).some(([k, r]) => /Cádiz/.test(k) && r.some(x => /1978/.test(x.q + x.porque))), '1812: nada de 1978 (salvo que la Constitución de 1978 sea tema tuyo)');
+ok(Hm.puertas(semilla('la Constitución de Cádiz de 1812'), { temas: ['La Constitución de 1978'] }, []).some(x => /^Se cruza con tu tema de la Constitución de 1978/.test(x.porque)), '1812 · con la Constitución de 1978 entre tus temas: se cruza con ella');
+ok(Object.entries(salida6).filter(([k]) => /^Por qué el cielo/.test(k)).every(([k, r]) => !r.some(x => /la España de|Hispania|España era|^Porque vives en España, y en/.test(x.q + ' ' + x.porque))), 'el cielo: nada de España forzada ni épocas');
+ok(S6('la Revolución francesa · madridBach').some(x => /^Porque vives en Madrid/.test(x.porque) && /Floridablanca/.test(x.q)), 'Revolución francesa · Madrid: Floridablanca cierra las Cortes de 1789');
+ok(!S6('la Revolución francesa · ba').some(x => /España/.test(x.porque)), 'Revolución francesa · Buenos Aires: nada de España');
+ok(!Hm.DOMINIOS.find(d => d.id === 'independencia1808').re.test('guerra de independencia de los estados unidos') && !Hm.DOMINIOS.find(d => d.id === 'independencia1808').re.test('la guerra de independencia de mexico'), 'la Guerra de la Independencia no se confunde con las de Estados Unidos o México');
+ok(Hm.puertas(semilla('la guerra de independencia de Estados Unidos'), { donde: 'Madrid' }, []).every(x => !/Bailén|Bayona|2 de mayo/.test(x.q)), 'semilla de la independencia de Estados Unidos: ni Bailén ni el Dos de Mayo');
 Hm.ponEjemplos(HILOS_JSON);
 
 console.log(`\n${cuenta - fallos} de ${cuenta} comprobaciones bien${fallos ? `, ${fallos} FALLOS` : ''}.`);

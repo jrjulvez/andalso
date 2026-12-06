@@ -200,7 +200,7 @@ ok(capaF.elementos.find(e => e.id === 'varias').clase_fuente === 'enciclopedia' 
 
 // ---------- 06-12: el centro según el tipo, los ejes de las posturas y el tamaño del prompt ----------
 const RAIZ = new URL('../../', import.meta.url).pathname;
-const grabado = f => fs.readFileSync(RAIZ + 'docs/bucle/escenario/' + f, 'utf8');
+const grabado = f => fs.readFileSync(RAIZ + 'herramientas/articular/grabados/' + f, 'utf8');
 // el tamaño: la app solo añade los hilos (unos 2 500 caracteres) si el prompt y el anexo caben en 15 500
 ok(p.length < 9000, `prompt: menos de 9 000 caracteres (${p.length})`);
 const pMax = A.prompt({ texto: 'x'.repeat(1500), url: 'https://www.elpais.com/x', leido: { sitio: 'El País', titulo: 't'.repeat(200), desc: 'd'.repeat(300), texto: 'c'.repeat(2500) } }, { perfil, hoy: HOY });

@@ -11,6 +11,7 @@
 //   - un escenario (aa_escenarios): { titulo, semilla, capas:[{ elementos:[{ id, lado, n, a, d, fuente, marca, tira }], rutas, puertas }], lazos }
 //   - un proyecto del núcleo 2: { titulo, entradas, hechos:[{ id, enunciado, corto, fecha, lugar }], relaciones:[{ de, a, tipo }] }
 //   - la forma corta: { titulo, tipo:'hecho'|'pregunta', centro:'texto'|{ n, a }, ideas:[{ id, n, lado, a, tira }], relaciones }
+//   - una semilla recién traída, sin capas: { titulo:'', capas:[], semilla:{ texto, tipo }, wiki?:{ titulo, frase } } (lo que escribiste es el centro)
 //   Lados de un hecho: explica, provoca, voces, falta, viene. Lados de una pregunta: sostienen, posturas, depende, abierto.
 // perfil: { pais:'España' (por defecto), ciudad?, estudia?: '2.º de Bachillerato' | 'Derecho' | 'oposiciones a judicatura'…,
 //           temas?: [ 'La Reconquista' | { id, titulo, anios:[desde, hasta], claves:[…] } ] }
@@ -129,7 +130,9 @@
       lista(tema.voces).filter(v => v && v.dice).forEach(v => T.ideas.push({ id: v.id, n: limpia(v.dice), lado: 'voces', a: '', d: '', quien: limpia(v.quien), fuente: v.fuente ? 'si' : '', marca: '', fecha: '', tira: [] }));
       T.tipo = ['pregunta', 'duda', 'idea'].includes(e.tipo) ? 'pregunta' : 'hecho';
     } else {
-      const c = tema.centro;
+      // una semilla recién traída (mesa/escenario, sin cuenta): solo lo que escribiste y, si Wikipedia contestó, su primera frase
+      const c = tema.centro || (tema.semilla && limpia(tema.semilla.texto) ? { n: limpia(tema.semilla.texto).replace(/[.!]$/, ''), d: limpia(tema.wiki && tema.wiki.frase) } : null);
+      if (!tema.centro && c) { T.semilla = true; if (!T.titulo) T.titulo = c.n; if (tema.semilla.tipo === 'pregunta' || /\?\s*$/.test(c.n) || INTERROGA.test(c.n) || /^por qu[eé]\s/i.test(c.n)) T.tipo = 'pregunta'; }
       T.centro = typeof c === 'string' ? { id: 'centro', n: limpia(c), lado: 'centro', a: '', d: '' } : Object.assign({ id: 'centro', lado: 'centro', a: '', d: '' }, c || {}, { n: limpia((c && (c.n || c.texto)) || tema.titulo) });
       if (c && typeof c === 'object' && c.nosabe) { T.centro.nosabe = limpia(c.nosabe); T.centro.d = T.centro.d || limpia(c.sabe); }
       lista(tema.papeles).forEach(x => x && x.id && (papeles[x.id] = limpia(x.nombre)));
@@ -155,6 +158,9 @@
     T.crecidas = new Set(lista(tema.capas).map(c => (new RegExp('^' + gid + '-o(\\d+)$').exec(c && c.id) || [])[1]).filter(x => x != null).map(Number));
     T.anio = tema.anio != null ? +tema.anio : T.ej && T.ej.anio != null ? T.ej.anio : anioDe([T.centro.a, T.centro.fecha, T.centro.n].join(' ')) ?? anioDe(T.titulo);
     T.texto = [T.titulo, T.centro.n, T.centro.d, tema.sub, ...T.ideas.map(i => [i.n, i.t, i.d, i.a].join(' ')), ...T.tira.map(x => x.q)].filter(Boolean).join(' ');
+    // una semilla sin año en lo que escribiste: el de la frase de Wikipedia («entre 1789 y 1799») o el del asunto que reconoce la base
+    if (T.semilla && T.anio == null && T.tipo === 'hecho') T.anio = anioDe(T.centro.d);
+    if (T.semilla && T.anio == null) { const d = domsDe(T).find(x => x.anio != null); if (d) T.anio = d.anio; }
     T.grado = id => T.rels.filter(r => r.de === id || r.a === id).length;
     return T;
   }
@@ -221,7 +227,11 @@
       { a: 1808, q: '¿Qué pasó en Madrid el 2 de mayo de 1808?', f: 'el 2 de mayo de 1808 se levantó contra las tropas francesas, y Goya lo pintó', temas: /napoleon|guerra de la independencia|1808|goya|josé bonaparte|jose bonaparte/, verificar: false },
       { a: 1656, q: '¿Qué pasa en la sala del Alcázar que Velázquez pintó en «Las Meninas»?', f: 'Velázquez acabó «Las Meninas» en 1656, una escena de su taller en el Alcázar de Madrid, y hoy está en el Prado', temas: /meninas|velazquez|felipe iv/, verificar: false },
       { a: 1819, q: '¿Cómo nació el Museo del Prado en 1819?', f: 'el Prado abrió en 1819 con las colecciones reales', temas: /\bprado\b|velazquez|goya|meninas|colecciones reales/, verificar: false },
-      { a: 1936, hasta: 1939, q: '¿Cómo aguantó Madrid casi tres años de asedio?', f: 'estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939', temas: /guerra civil|gernika|guernica/, verificar: false }] },
+      { a: 1936, hasta: 1939, q: '¿Cómo aguantó Madrid casi tres años de asedio?', f: 'estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939', temas: /guerra civil|gernika|guernica/, verificar: false },
+      // encargo 18 (06-12-2026): el 23-F del Congreso, la plaza de la Constitución y las Cortes de 1789, comprobados en es.wikipedia.org (anclas.md)
+      { a: 1981, q: '¿Qué pasó en el Congreso la tarde del 23-F?', f: 'a las 18:23 del 23 de febrero de 1981 Tejero asaltó allí el Congreso y retuvo a los diputados hasta el mediodía siguiente', temas: /23-f|golpe de estado de 1981|tejero|transicion|constitucion de 1978/, verificar: false },
+      { a: 1812, hasta: 1814, q: '¿Por qué la Plaza Mayor de Madrid se llamó plaza de la Constitución?', f: 'en 1812 un decreto mandó llamar plaza de la Constitución a todas las plazas mayores de España, y la suya lo fue hasta 1814', temas: /constitucion (de cadiz|de 1812|espanola de 1812|politica de la monarquia)|cortes de cadiz|\bla pepa\b/, verificar: false },
+      { a: 1789, q: '¿Por qué Floridablanca cerró a toda prisa las Cortes de Madrid en 1789?', f: 'en 1789, por miedo al contagio de Francia, Floridablanca cerró a toda prisa las Cortes reunidas allí para jurar al heredero', temas: /revolucion francesa|toma de la bastilla|floridablanca|estados generales de 1789/, verificar: false }] },
     { nombre: 'Alcalá de Henares', re: /\balcala de henares\b/, hechos: [
       { persona: true, a: 1547, q: '¿Qué tiene que ver Alcalá con Cervantes y el Quijote?', f: 'Cervantes nació allí en 1547', temas: /cervantes|quijote|lepanto/, verificar: false }] },
     { nombre: 'Sevilla', re: /\bsevilla\b/, hechos: [
@@ -576,6 +586,46 @@
       espana: { q: '¿Qué tradujeron en Toledo de lo que los árabes salvaron de los griegos?', por: 'Porque vives en España: parte de lo que se leía en Alejandría volvió a Europa por Toledo, del árabe al latín.', rama: 'La vuelta por Toledo', lado: 'sostienen', vista: 'mapa' },
       bach: { es: true, q: '¿Qué se sabe de Hipatia que no salga en «Ágora»?', por: 'Porque estudias 2.º de Bachillerato, y la Alejandría que casi todo el mundo tiene en la cabeza es la de Amenábar.', rama: 'Hipatia, sin película', lado: 'sostienen' },
       postura: { q: '¿Por qué la versión del califa Omar se escribió seis siglos después?', por: 'Te falta mirar las fechas de las fuentes: la acusación más famosa es también la más tardía.', rama: 'La fuente tardía', lado: 'posturas' }
+    },
+    // tres asuntos de manual que llegan como semilla, con solo el título (encargo 18, punto 1). Cada dato, comprobado en
+    // es.wikipedia.org el 06-12-2026 (las fuentes, en herramientas/hilos/anclas.md). `anio`: la fecha que toma una semilla sin año.
+    {
+      id: 'independencia1808', anio: 1808, obvia: 'Dos de Mayo', re: /guerra de (la )?independencia(?! (de |del )?(los |la )?(estados unidos|ee\.? ?uu|norteameric|american|argentin|mexic|chil|cuba|colombia|venezuel|peru|bolivia|ecuador|urugua|paragua|grecia|griega|irland|india|brasil|haiti|turca|israel|argel|vietnam|eritrea|banglad|croacia|ucrania|kenia|mozambique|angola|portugal|holanda|flandes|escocia))|guerra del frances|batalla de bailen|jose (i )?bonaparte|abdicaciones de bayona|(dos|2) de mayo de 1808/,
+      anclas: 'Napoleón franceses 1808 1814 Bayona Bailén José Bonaparte guerrilla afrancesados Fernando VII',
+      espana: { q: '¿Por qué Bailén, en julio de 1808, sorprendió a toda Europa?', por: 'Porque vives en España: el 19 de julio de 1808, junto a Bailén (Jaén), el ejército de Castaños venció al de Dupont, la primera derrota en campo abierto del ejército napoleónico.', rama: 'Bailén, 1808', lado: 'provoca', vista: 'mapa' },
+      bach: { tipo: 'escapa', q: '¿Por qué Carlos IV y Fernando VII le dieron la corona a Napoleón?', por: 'Porque estudias 2.º de Bachillerato: el 5 y el 6 de mayo Carlos IV y Fernando VII renunciaron al trono en favor de Napoleón, que se lo dio a su hermano José.', rama: 'Las abdicaciones de Bayona', lado: 'explica', vista: 'tiempo' },
+      historia: { tipo: 'postura', q: '¿Fue solo una guerra contra Napoleón, o también una lucha entre españoles?', por: 'Porque estudias Historia: además de la invasión, enfrentó a afrancesados y patriotas, y cada nombre que se le da a la guerra subraya una cosa.', rama: 'También entre españoles', lado: 'voces' },
+      derecho: { q: '¿Qué valía el Estatuto de Bayona frente a la Constitución de Cádiz?', por: 'Porque estudias Derecho: José I otorgó el Estatuto el 6 de julio de 1808, sin que lo votara nadie; la de Cádiz la aprobaron las Cortes en 1812.', rama: 'Bayona frente a Cádiz', lado: 'provoca' },
+      postura: { q: '¿Por qué hubo españoles que apoyaron a José I?', por: 'Te falta la otra parte: ilustrados como Moratín esperaban de él reformas «sobre los sólidos cimientos de la razón», y Meléndez Valdés entró en su Consejo de Estado.', rama: 'Los afrancesados', lado: 'voces' },
+      despues: { q: '¿Qué hizo Fernando VII al volver a España en 1814?', por: 'Te falta el final: el 4 de mayo de 1814, en Valencia, firmó el manifiesto que declaraba nulos la Constitución de Cádiz y los decretos de las Cortes.', rama: 'La vuelta de Fernando VII', lado: 'viene', vista: 'tiempo' },
+      escapa: { q: '¿Por qué en inglés también se dice «guerrilla»?', por: 'Te falta lo que casi nadie sabe: la palabra se hizo popular en esta guerra, por las partidas que acosaban a los franceses, y de aquí pasó a otras lenguas.', rama: 'La palabra guerrilla', lado: 'provoca' }
+    },
+    {
+      id: 'cadiz1812', anio: 1812, obvia: 'soberanía nacional', re: /constitucion (de cadiz|de 1812|espanola de 1812|politica de la monarquia)|cortes de cadiz|\bla pepa\b/,
+      anclas: 'Constitución 1812 Cádiz Cortes soberanía nación liberales Pepa Fernando VII diputados',
+      espana: { q: '¿Por qué en 1812 las plazas mayores pasaron a llamarse de la Constitución?', por: 'Porque vives en España: un decreto de 1812 mandó que todas las plazas mayores de España pasaran a llamarse «plaza de la Constitución».', rama: 'Las plazas de la Constitución', lado: 'provoca', vista: 'mapa' },
+      bach: { tipo: 'escapa', q: '¿Qué cambió al pasar la soberanía del rey a la nación?', por: 'Porque estudias 2.º de Bachillerato: la soberanía nacional, con la separación de poderes, es lo que separa 1812 del Antiguo Régimen.', rama: 'La soberanía nacional', lado: 'explica' },
+      derecho: { q: '¿Por qué se dice que fue una constitución para dos hemisferios?', por: 'Porque estudias Derecho: su artículo 1 dice que «la Nación española es la reunión de los españoles de ambos hemisferios», y cerca de sesenta diputados eran americanos.', rama: 'Ambos hemisferios', lado: 'explica', vista: 'mapa' },
+      historia: { q: '¿Cómo salió de las Cortes de Cádiz la palabra «liberal»?', por: 'Porque estudias Historia: los liberales de Cádiz fueron los primeros en usar ese nombre como etiqueta política.', rama: 'Los primeros liberales', lado: 'voces' },
+      postura: { q: '¿Qué pedían los diputados del Manifiesto de los Persas?', por: 'Te falta la otra parte: el 12 de abril de 1814, 69 diputados absolutistas defendieron ante Fernando VII la soberanía plena del rey.', rama: 'El Manifiesto de los Persas', lado: 'voces' },
+      despues: { q: '¿Cuántas veces se anuló y volvió la Constitución de 1812?', por: 'Te falta lo que vino después: Fernando VII la anuló en 1814, tuvo que jurarla en 1820, tras el pronunciamiento de Riego, y volvió a regir en 1836 y 1837.', rama: 'Anulada y vuelta', lado: 'viene', vista: 'tiempo' },
+      escapa: { q: '¿Por qué a la Constitución de 1812 la llamaron «la Pepa»?', por: 'Te falta lo que casi nadie sabe: las Cortes la sancionaron el 19 de marzo de 1812, día de San José.', rama: 'La Pepa', lado: 'explica' },
+      puentes: {
+        constitucion: { q: '¿Qué queda de 1812 en la Constitución de 1978?', por: 'Se cruza con tu tema de la Constitución de 1978: la de 1812 ponía la soberanía en la Nación; la de 1978 dice que reside en el pueblo español.', rama: 'De 1812 a 1978' }
+      }
+    },
+    {
+      id: 'revfrancesa', anio: 1789, obvia: 'Bastilla', re: /revolucion francesa|toma de la bastilla|robespierre|jacobinos|estados generales de 1789|derechos del hombre y del ciudadano/,
+      anclas: 'Revolución Francia 1789 Bastilla Luis XVI Asamblea Estados Generales Robespierre Napoleón derechos',
+      espana: { q: '¿Por qué España acabó en guerra con la Francia revolucionaria en 1793?', por: 'Porque vives en España: tras la ejecución de Luis XVI, primo de Carlos IV, estalló la guerra del Rosellón, que acabó con la Paz de Basilea en 1795.', rama: 'La guerra del Rosellón', lado: 'provoca', vista: 'mapa' },
+      bach: { tipo: 'despues', q: '¿Qué tiene que ver la Revolución francesa con la crisis de 1808?', por: 'Porque estudias 2.º de Bachillerato: de la Revolución salió Napoleón, y de Napoleón, Bayona y el Dos de Mayo.', rama: 'De 1789 a 1808', lado: 'provoca', vista: 'tiempo' },
+      historia: { q: '¿Cuánto pesó la deuda de la monarquía en el estallido de 1789?', por: 'Porque estudias Historia: en 1788 más de la mitad del gasto se iba en pagar la deuda, engordada por la guerra de América.', rama: 'La quiebra de la Hacienda', lado: 'explica', vista: 'causa' },
+      derecho: { q: '¿Qué dice la Declaración de los Derechos del Hombre de 1789?', por: 'Porque estudias Derecho: la aprobó la Asamblea el 26 de agosto de 1789, y su artículo 6 dice que la ley es la expresión de la voluntad general.', rama: 'La Declaración de 1789', lado: 'provoca' },
+      filosofia: { q: '¿Cuánto de Rousseau había en la Declaración de 1789?', por: 'Porque estudias Filosofía: la voluntad general de «El contrato social», de 1762, aparece en su artículo 6 como fuente de la ley.', rama: 'Rousseau en 1789', lado: 'explica' },
+      politicas: { q: '¿Qué le criticaba Edmund Burke a la Revolución en 1790?', por: 'Porque estudias Ciencias Políticas: sus «Reflexiones sobre la Revolución francesa», de 1790, son uno de los ataques más conocidos, y el conservadurismo aún bebe de ellas.', rama: 'La crítica de Burke', lado: 'voces' },
+      postura: { q: '¿Qué reclamó Olympe de Gouges para las mujeres en 1791?', por: 'Te falta la otra voz: la Declaración de 1789 no hablaba de las mujeres, y en septiembre de 1791 Olympe de Gouges escribió la de los Derechos de la Mujer y de la Ciudadana.', rama: 'Los derechos de la mujer', lado: 'voces' },
+      despues: { q: '¿Cómo acabó la Revolución con Napoleón en el poder?', por: 'Te falta el final: el golpe del 18 de brumario, el 9 de noviembre de 1799, acabó con el Directorio y dio todo el poder a Napoleón Bonaparte.', rama: 'El 18 de brumario', lado: 'viene', vista: 'tiempo' },
+      escapa: { q: '¿Por qué en política se habla de izquierda y derecha?', por: 'Te falta lo que casi nadie sabe: el 28 de agosto de 1789, los diputados partidarios del veto absoluto del rey se sentaron a la derecha del presidente; sus rivales, a la izquierda.', rama: 'Izquierda y derecha', lado: 'viene' }
     }
   ];
 
@@ -711,24 +761,26 @@
     return { cargados, descartados };
   }
   const CONT_LADO = { hecho: { explica: 'explica', contexto: 'explica', voces: 'voces', provoco: 'provoca', despues: 'viene', 'no-se-sabe': 'falta' }, pregunta: { sostiene: 'sostienen', explica: 'sostienen', postura: 'posturas', depende: 'depende', 'no-se-sabe': 'abierto' } };
+  // un «si» que es una ciudad con ficha en ANCLAS («madrid», «valencia», «sevilla»…): casa solo con quien vive en ella
+  const ciudadSi = k => ANCLAS.find(l => !l.region && sinAcentos(l.nombre) === k) || null;
   // ¿casa el perfil con el «si» de una manera de decirlo? Devuelve el tema que se cruza, true o false
   function casa(si, P) {
     if (!si) return true;
     return si.split('|').reduce((r, k) => r || (k.startsWith('tema:') ? (P.temas.find(t => new RegExp(k.slice(5)).test(sinAcentos(t.titulo))) || false)
-      : k === 'espana' ? P.espana : k === 'aragon' ? P.aragon : k === 'america' ? P.america : k === 'madrid' ? P.espana && /madrid/i.test(sinAcentos(P.ciudad))
+      : k === 'espana' ? P.espana : k === 'aragon' ? P.aragon : k === 'america' ? P.america : ciudadSi(k) ? ciudadSi(k).re.test(sinAcentos(P.ciudad))
       : k === 'bach-es' ? P.espana && (P.area === 'bach' || P.area === 'eso') : k === 'estudia' ? !!P.estudia : P.area === k), false);
   }
   // los hilos de un ejemplo grabado: las opciones que quedan, dichas para este perfil
   function deEjemplo(T, P, H) {
     const ej = T.ej; if (!ej) return [];
-    const LUGAR = /^(espana|aragon|america|madrid)$/, CEDE = /^(espana|america)$/, conLugar = lugarDe(T, P).length > 0; // con un hecho de tu ciudad que casa, las maneras «de España» ceden
+    const LUGAR = { test: k => /^(espana|aragon|america)$/.test(k) || !!ciudadSi(k) }, CEDE = /^(espana|america)$/, conLugar = lugarDe(T, P).length > 0; // con un hecho de tu ciudad que casa, las maneras «de España» ceden
     const hechas = new Set(H.map(x => sinAcentos(limpia(typeof x === 'string' ? x : x && x.q))));
     return ej.ops.map((op, i) => {
       if (T.crecidas.has(i) || op.v.some(v => hechas.has(sinAcentos(v[1])))) return null;
       let tema = null;
       const v = op.v.find(x => { if (conLugar && x[0] && x[0].split('|').every(k => CEDE.test(k))) return false; const c = casa(x[0], P); if (c && typeof c === 'object') tema = c; return !!c; });
       const k0 = (v[0] || '').split('|').find(k => LUGAR.test(k)) || '';
-      const D = k0 === 'aragon' || k0 === 'madrid' ? (P.ciudad || P.pais) : k0 === 'america' ? 'América' : P.pais; // el sitio del que es el hecho: tu ciudad, España o América
+      const D = k0 === 'aragon' || ciudadSi(k0) ? (P.ciudad || P.pais) : k0 === 'america' ? 'América' : P.pais; // el sitio del que es el hecho: tu ciudad, España o América
       const porque = v[2].replace('{E}', P.dicho).replace('{D}', D).replace('{TEMA}', tema ? tema.titulo : '');
       const para = /^Porque estudias/.test(porque) ? 'estudia' : /^Porque vives/.test(porque) ? 'pais' : /^Se cruza/.test(porque) ? 'tema:' + (tema ? tema.id : '') : 'esquema';
       return { tipo: v[3] || (para === 'esquema' && op.tipo === 'acercar' ? 'escapa' : op.tipo), pregunta: v[1], porque, para, peso: para === 'esquema' ? 3.6 : 5.5, gasta: 0, grabada: i, anade: { lado: op.lado, rama: op.rama, cuelga: op.cuelga } };
@@ -811,15 +863,18 @@
 
   // el «porque» que trae la reflexión, si se puede decir tal cual: una frase, corta, en castellano, sin comillas rectas
   function porqueDe(t) {
-    let x = limpia(t).replace(/^porque\s+/i, ''); if (!x) return '';
+    let x = rectas(t).replace(/^porque\s+/i, ''); if (!x) return '';
     const f = x.split(/(?<=[.;])\s+/)[0].replace(/[.;]$/, '');
     if (palabras(f) < 5 || palabras(f) > 28 || /\b(the|were|was|among|and|with|which|prime|of|vs)\b/i.test(f) || /\b\w+itari[oó]\b/i.test(f) || /['"¿?]/.test(f) || malEscrita(f) || /\bgobierno|partido|ministr/i.test(f)) return ''; // inglés colado o un verbo inventado («hereditarió»)
-    return (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(f) ? f.charAt(0).toLowerCase() + f.slice(1) : f) + '.';
+    // en minúscula solo si empieza por una palabra corriente: «Descartes no resuelve…» sigue con su mayúscula
+    const w0 = sinAcentos(f.split(' ')[0]);
+    const comun = VACIAS.has(w0) || /^(el|la|los|las|lo|un|una|unos|unas|es|son|era|fue|no|ni|si|se|hay|su|sus|nadie|nada|todo|toda|todos|todas|cada|ya|aun|tambien|tampoco|solo|muchos|muchas|pocos|algunos|algunas|nunca|siempre|ademas|incluso|quizas|tal|ese|esa|este|esta|esto|eso)$/.test(w0);
+    return (comun && /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(f) ? f.charAt(0).toLowerCase() + f.slice(1) : f) + '.';
   }
   // una pregunta que trae la reflexión de articular, tal y como se puede ofrecer: entre ¿ y ?, corta, en castellano; si no, nada
   const INTERROGA = /^(qu[eé]|por qu[eé]|c[oó]mo|cu[aá]nt[oa]s?|cu[aá]l(es)?|qui[eé]n(es)?|d[oó]nde|cu[aá]ndo|hay|existe|existi[oó]|es|fue|era|tiene|puede)\s/i;
   function preguntaLimpia(q) {
-    let t = limpia(q).replace(/\.$/, '').replace(/\s+vs\.?\s+/g, ' frente a ');
+    let t = rectas(q).replace(/\.$/, '').replace(/\s+vs\.?\s+/g, ' frente a ');
     if (!t) return '';
     if (/^¿/.test(t)) { const k = t.indexOf('?'); if (k < 0) return ''; t = t.slice(0, k + 1); }
     else if (/^[A-ZÁÉÍÓÚÑ][^¿?]{3,80},\s¿[^¿?]+\?$/.test(t)) { /* «Si la dispersión explica el azul, ¿por qué…?»: tal cual */ }
@@ -848,7 +903,7 @@
     const doms = domsDe(T);
     const L = (pref, alt) => (hecho ? pref : alt);
     const pon = (tipo, para, peso, h) => out.push(Object.assign({ tipo, para, peso, de: 'reglas' }, h));
-    const deKB = (d, h, tipo, para, peso, ladoPorDefecto) => { const v = h.paises && h.paises[P.pais]; if (h.es && !P.espana && !v) return null; const x = v ? Object.assign({}, h, v) : h; pon(tipo, para, peso, { pregunta: x.q, porque: x.por, anade: { lado: x.lado || ladoPorDefecto, rama: x.rama, vista: x.vista || '' }, dominio: d.id }); return out[out.length - 1]; };
+    const deKB = (d, h, tipo, para, peso, ladoPorDefecto) => { const v = h.paises && h.paises[P.pais]; if (h.es && !P.espana && !v) return null; const x = v ? Object.assign({}, h, v) : h; pon(x.tipo || tipo, para, peso, { pregunta: x.q, porque: x.por, anade: { lado: x.lado || ladoPorDefecto, rama: x.rama, vista: x.vista || '' }, dominio: d.id }); return out[out.length - 1]; };
     const puentesUsados = new Set();
     // 1. tus temas: los puentes escritos a mano y, si no hay, lo que comparten (palabras o años)
     P.temas.forEach(t => {
@@ -873,7 +928,9 @@
     const enEspana = P.espana;
     const lug = lugarDe(T, P)[0];
     if (lug) pon('acercar', 'pais', 4.6, { pregunta: lug.pregunta, porque: lug.porque, anade: { lado: L('provoca', 'depende'), rama: `${lug.en || lug.lugar}, ${lug.h.a < 0 ? -lug.h.a + ' a. C.' : lug.h.a}`, vista: 'mapa' } });
-    doms.forEach(d => { if (enEspana && d.espana && !(d.espana.no || []).includes(P.area)) deKB(d, d.espana, 'acercar', 'pais', 4, L('provoca', 'depende')); });
+    // con un hecho de tu propia ciudad que casa por el tema, lo de España en general sobra: va el de tu ciudad (encargo 18, punto 3)
+    const deTuCiudad = !!(lug && lug.porTema && !lug.en && P.ciudad);
+    doms.forEach(d => { if (enEspana && d.espana && !deTuCiudad && !(d.espana.no || []).includes(P.area)) deKB(d, d.espana, 'acercar', 'pais', 4, L('provoca', 'depende')); });
     if (!out.some(c => c.para === 'pais')) {
       const e = enEspana ? espanaEn(T.anio) : null, cuando = T.anio == null ? '' : T.anio < 0 ? -T.anio + ' a. C.' : String(T.anio);
       const deAqui = /\bespan|madrid|barcelon|cataluñ|catalun|andaluc|castilla|valencia|galicia|prado|sevilla|bilbao|calella|toledo|zaragoza/.test(txt);
@@ -1139,7 +1196,7 @@
       // «Porque vives en…», con el hecho del ancla, y el hilo de lugar de las reglas no sale
       const fundidos = new Set();
       lugarDe(T, P).forEach(l => {
-        const g = gr.find(c => c.para === 'esquema' && sinAcentos(c.pregunta + ' ' + c.porque).includes(sinAcentos(l.lugar)) && [...raices(l.h.f)].filter(w => raices(c.pregunta + ' ' + c.porque).has(w)).length >= 2);
+        const g = gr.find(c => c.para === 'esquema' && [l.lugar, l.en].some(x => x && sinAcentos(c.pregunta + ' ' + c.porque).includes(sinAcentos(x))) && [...raices(l.h.f)].filter(w => raices(c.pregunta + ' ' + c.porque).has(w)).length >= 2);
         if (!g || fundidos.has(l.pregunta)) return;
         g.porque = l.porque; g.para = 'pais'; g.peso = Math.max(g.peso, 5.5); fundidos.add(l.pregunta);
       });

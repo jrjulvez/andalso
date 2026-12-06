@@ -89,6 +89,9 @@ Incluye los hechos de: Xàtiva.
 | [x] | 1656 | Velázquez acabó «Las Meninas» en 1656, una escena de su taller en el Alcázar de Madrid, y hoy está en el Prado | ¿Qué pasa en la sala del Alcázar que Velázquez pintó en «Las Meninas»? | `meninas · velazquez · felipe iv` | [es: Las meninas](https://es.wikipedia.org/wiki/Las_meninas) · [en: Las Meninas](https://en.wikipedia.org/wiki/Las_Meninas) · **corregido:** las fuentes dicen que se acabó en 1656 y que representa el taller del pintor en el Alcázar, no dónde se pintó: frase y pregunta corregidas |
 | [x] | 1819 | el Prado abrió en 1819 con las colecciones reales | ¿Cómo nació el Museo del Prado en 1819? | `prado · velazquez · goya · meninas · colecciones reales` | [es: Museo del Prado](https://es.wikipedia.org/wiki/Museo_del_Prado) |
 | [x] | 1936–1939 | estuvo sitiada desde noviembre de 1936 hasta el final de la guerra, en marzo de 1939 | ¿Cómo aguantó Madrid casi tres años de asedio? | `guerra civil · gernika · guernica` | [es: Batalla de Madrid](https://es.wikipedia.org/wiki/Batalla_de_Madrid) |
+| [x] | 1981 | a las 18:23 del 23 de febrero de 1981 Tejero asaltó allí el Congreso y retuvo a los diputados hasta el mediodía siguiente | ¿Qué pasó en el Congreso la tarde del 23-F? | `23-f · golpe de estado de 1981 · tejero · transicion · constitucion de 1978` | [es: Golpe de Estado en España de 1981](https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981) («a las 18:23 horas… asaltó el Palacio de las Cortes»; «El secuestro del Congreso terminó al mediodía del día 24») · añadido el 06-12-2026 (encargo 18) |
+| [x] | 1812–1814 | en 1812 un decreto mandó llamar plaza de la Constitución a todas las plazas mayores de España, y la suya lo fue hasta 1814 | ¿Por qué la Plaza Mayor de Madrid se llamó plaza de la Constitución? | `constitucion de cadiz · de 1812 · cortes de cadiz · la pepa` | [es: Plaza Mayor de Madrid](https://es.wikipedia.org/wiki/Plaza_Mayor_de_Madrid) («En 1812, cumpliendo el decreto que disponía que todas la plazas mayores de España pasasen a llamarse «plaza de la Constitución», cambió de nombre, pero solo duraría hasta 1814») · añadido el 06-12-2026 |
+| [x] | 1789 | en 1789, por miedo al contagio de Francia, Floridablanca cerró a toda prisa las Cortes reunidas allí para jurar al heredero | ¿Por qué Floridablanca cerró a toda prisa las Cortes de Madrid en 1789? | `revolucion francesa · toma de la bastilla · floridablanca · estados generales de 1789` | [es: Pánico de Floridablanca](https://es.wikipedia.org/wiki/P%C3%A1nico_de_Floridablanca) («cerró precipitadamente las Cortes de Madrid de 1789, que desde el 19 de septiembre estaban reunidas para jurar al heredero al trono, debido a los últimos acontecimientos de Francia») · añadido el 06-12-2026 |
 
 ## Alcalá de Henares
 
@@ -415,3 +418,33 @@ Incluye los hechos de: Palma.
 ## la Comunidad de Madrid (comunidad)
 
 Incluye los hechos de: Madrid, Alcalá de Henares.
+
+
+## Encargo 18 (06-12-2026): el hilo de lugar de la ciudad y las semillas sin IA
+
+**El hilo de lugar.** En «La Constitución de 1978» la opción grabada del 23-F (`docs/contenido/hilos.json`, opción 0) ya no tiene una manera «de España» que habla de Valencia: tiene una para quien vive en Valencia («¿Qué pasó en Valencia la noche del 23-F?», `si: valencia`), otra para quien vive en Madrid («¿Qué pasó fuera del Congreso la noche del 23-F?», `si: madrid`, con el asalto de las 18:23 en el porqué) y la de siempre, sin «Vives en», para los demás. Un `si` puede ser ya cualquier ciudad con ficha en esta tabla (`madrid`, `valencia`, `sevilla`…). Además, si tu ciudad tiene un hecho que casa por el tema, lo «de España» de la base de reglas no sale: va el de tu ciudad.
+
+**Las semillas.** Un tema recién traído con solo el título (o con la primera frase de Wikipedia) se lee ahora como tema (`normaliza` mira `semilla.texto` y `wiki.frase`) y, si es un asunto que la base conoce, toma su año. Tres asuntos nuevos en `DOMINIOS`, con cada dato comprobado en es.wikipedia.org (o en.wikipedia.org) el 06-12-2026:
+
+| Asunto | Dato del hilo | Fuente |
+|---|---|---|
+| Guerra de la Independencia | Bailén, 19 de julio de 1808: Castaños contra Dupont, «la primera derrota en campo abierto de la historia del ejército napoleónico» | [es: Batalla de Bailén](https://es.wikipedia.org/wiki/Batalla_de_Bail%C3%A9n) |
+| Guerra de la Independencia | Abdicaciones de Bayona, 5 y 6 de mayo de 1808, en favor de Napoleón | [es: Abdicaciones de Bayona](https://es.wikipedia.org/wiki/Abdicaciones_de_Bayona) |
+| Guerra de la Independencia | «un importante componente de guerra civil… entre afrancesados y patriotas» | [es: Guerra de la Independencia española](https://es.wikipedia.org/wiki/Guerra_de_la_Independencia_espa%C3%B1ola) |
+| Guerra de la Independencia | Estatuto de Bayona, carta otorgada por José I el 6 de julio de 1808 | [es: Estatuto de Bayona](https://es.wikipedia.org/wiki/Estatuto_de_Bayona) |
+| Guerra de la Independencia | Moratín esperaba de José I reformas «sobre los sólidos cimientos de la razón»; Meléndez Valdés, en su Consejo de Estado | [es: Afrancesado](https://es.wikipedia.org/wiki/Afrancesado) |
+| Guerra de la Independencia | Manifiesto del 4 de mayo de 1814, en Valencia: la Constitución y los decretos de las Cortes, «nulos y de ningún valor» | [es: Golpe de Estado de mayo de 1814](https://es.wikipedia.org/wiki/Golpe_de_Estado_de_mayo_de_1814) |
+| Guerra de la Independencia | «guerrilla» se hizo popular en esta guerra y pasó al inglés | [es: Guerra de guerrillas](https://es.wikipedia.org/wiki/Guerra_de_guerrillas) · [en: Guerrilla warfare](https://en.wikipedia.org/wiki/Guerrilla_warfare) |
+| Constitución de 1812 | Sancionada el 19 de marzo de 1812, día de San José: «la Pepa»; artículo 1, «ambos hemisferios»; cerca de sesenta diputados americanos; soberanía nacional y separación de poderes; vuelve en 1820 (Riego) y en 1836-1837 | [es: Constitución española de 1812](https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1812) |
+| Constitución de 1812 | El decreto de 1812 de las plazas de la Constitución | [es: Plaza Mayor de Madrid](https://es.wikipedia.org/wiki/Plaza_Mayor_de_Madrid) |
+| Constitución de 1812 | Manifiesto de los Persas: 12 de abril de 1814, 69 diputados absolutistas, soberanía plena del rey | [es: Manifiesto de los Persas](https://es.wikipedia.org/wiki/Manifiesto_de_los_Persas) |
+| Constitución de 1812 | Los liberales españoles, primeros en usar «liberal» como etiqueta política | [en: Liberalism](https://en.wikipedia.org/wiki/Liberalism) |
+| Constitución de 1812 | La de 1978: «la soberanía nacional reside en el pueblo español» (art. 1.2) | [es: Constitución española de 1978](https://es.wikipedia.org/wiki/Constituci%C3%B3n_espa%C3%B1ola_de_1978) |
+| Revolución francesa | Guerra de la Convención (del Rosellón), 1793-1795, tras la ejecución de Luis XVI, primo de Carlos IV; Paz de Basilea, 22 de julio de 1795 | [es: Guerra de la Convención](https://es.wikipedia.org/wiki/Guerra_de_la_Convenci%C3%B3n) |
+| Revolución francesa | En 1788 más de la mitad del gasto iba a la deuda; la guerra de América | [es: Revolución francesa](https://es.wikipedia.org/wiki/Revoluci%C3%B3n_francesa) |
+| Revolución francesa | Declaración del 26 de agosto de 1789; artículo 6, la ley como expresión de la voluntad general; «El contrato social», 1762 | [es: Declaración de los Derechos del Hombre y del Ciudadano](https://es.wikipedia.org/wiki/Declaraci%C3%B3n_de_los_Derechos_del_Hombre_y_del_Ciudadano) · [es: El contrato social](https://es.wikipedia.org/wiki/El_contrato_social) |
+| Revolución francesa | Burke, «Reflexiones sobre la Revolución francesa», 1 de noviembre de 1790 | [es: Reflexiones sobre la Revolución francesa](https://es.wikipedia.org/wiki/Reflexiones_sobre_la_Revoluci%C3%B3n_francesa) |
+| Revolución francesa | Olympe de Gouges, Declaración de los Derechos de la Mujer y de la Ciudadana, 5 de septiembre de 1791 | [es: Declaración de los Derechos de la Mujer y de la Ciudadana](https://es.wikipedia.org/wiki/Declaraci%C3%B3n_de_los_Derechos_de_la_Mujer_y_de_la_Ciudadana) |
+| Revolución francesa | 18 de brumario: 9 de noviembre de 1799, fin del Directorio | [es: Golpe de Estado del 18 de brumario](https://es.wikipedia.org/wiki/Golpe_de_Estado_del_18_de_brumario) |
+| Revolución francesa | Izquierda y derecha: la votación del veto real, 28 de agosto de 1789 | [es: Izquierda política](https://es.wikipedia.org/wiki/Izquierda_pol%C3%ADtica) |
+| Constitución de 1978 (23-F) | Asalto a las 18:23; fin del secuestro al mediodía del 24; en Valencia, dos mil hombres y cincuenta carros | [es: Golpe de Estado en España de 1981](https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Espa%C3%B1a_de_1981) |
