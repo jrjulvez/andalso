@@ -176,6 +176,27 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       });
       ok(c.polos >= 2 && c.choques === 0 && c.post >= 3 && c.vistas === c.post, `posturas: ${c.polos} polos sin pisar ideas, ${c.vistas} de ${c.post} posturas a lo ancho de la pantalla`); }
     await p.screenshot({ path: `${SAL}/${pre}-19-posturas.png` });
+    // 6c. pasada 4: un tema de estudio, «Repásalas» con ids, sin cartel sobre los huecos y «Sin fecha» siempre a la vista
+    await p.goto(BASE + '?limpio=1&f=ideas&ej=c-desamortizacion'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1200);
+    { const t = await p.evaluate(() => ({ k: document.querySelector('.esq-idea.centro .bloque .k').textContent, sello: !!document.querySelector('.esq-idea.centro .bloque .sello'), w: document.querySelector('.esq-idea.centro .bloque').getBoundingClientRect().width, ff: getComputedStyle(document.querySelector('.esq-idea.centro .bloque .k')).fontFamily }));
+      ok(/^Un tema/.test(t.k) && !t.sello && (!movil || (t.w >= 390 - 34 && /Instrument/.test(t.ff))), `un tema de estudio: «${t.k}», sin sello de «Es así»` + (movil ? `, el centro a lo ancho (${Math.round(t.w)} px) con la etiqueta de la marca` : '')); }
+    await p.screenshot({ path: `${SAL}/${pre}-20-tema-desamortizacion.png` });
+    await p.click('.esq-formas [data-prueba]'); await espera(300);
+    ok(!(await p.$eval('.esq-aviso', e => e.classList.contains('on'))) && /Toca una pieza/.test(await p.$eval('.esq-banco .bcab', e => e.textContent)), 'ponte a prueba: ningún cartel tapa los huecos; cómo se juega va en el banco');
+    await p.click('.esq-formas [data-prueba]'); await espera(300);
+    { const ids = await p.evaluate(() => visor.esquema().ideas.filter(i => !i.centro && i.fecha).slice(-3).map(i => i.id));
+      await p.evaluate(ids => visor.prueba(true, { ids, solo: ids }), ids); await espera(900);
+      const r = await p.evaluate(() => ({ h: [...document.querySelectorAll('.esq-idea.hueco')].map(e => e.dataset.id), cab: document.querySelector('.esq-banco .bcab').textContent, vistos: [...document.querySelectorAll('.esq-idea.hueco .p')].filter(e => { const b = e.getBoundingClientRect(), bt = document.querySelector('.esq-banco').getBoundingClientRect().top; return b.top > 0 && b.bottom < bt && b.left >= 0 && b.right <= innerWidth; }).length }));
+      ok(r.h.length === ids.length && r.h.every(id => ids.includes(id)) && /^Repasa/.test(r.cab), `prueba(true, {ids}): huecos solo en esas ${ids.length} piezas (${r.vistos} a la vista)`);
+      await p.screenshot({ path: `${SAL}/${pre}-21-repasalas.png` }); await p.evaluate(() => visor.prueba(false)); await espera(300); }
+    if (!movil) {
+      await p.goto(BASE + '?limpio=1&f=tiempo'); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(900);
+      await p.evaluate(() => { const xs = []; for (let k = 0; k < 7; k++) xs.push({ id: 'x' + k, papel: 'explica', n: 'Una idea más larga número ' + k, fecha: String(1450 + k % 3) }); xs.push({ id: 'sf1', papel: 'voces', n: 'Otra sin fecha, de las largas' }); visor.poner(xs, { halo: false, pregunta: false }); visor.forma('ideas'); });
+      await espera(700); await p.evaluate(() => visor.forma('tiempo')); await espera(1600);
+      const t = await p.evaluate(() => { const sf = visor.esquema().ideas.filter(i => !i.centro && !i.fecha).map(i => document.querySelector(`.esq-idea[data-id="${i.id}"] .et`).getBoundingClientRect()); const c = document.querySelector('.esq-idea.centro .p').getBoundingClientRect(); return { n: sf.length, der: Math.max(...sf.map(r => r.right)), izq: Math.min(...sf.map(r => r.left)), c: c.x }; });
+      ok(t.n >= 2 && t.der <= 1440 - 8 && t.izq > 0 && t.c > 0 && t.c < 1440, `línea del tiempo más ancha que la pantalla: «Sin fecha» entera a la vista (acaba en ${Math.round(t.der)} px) y el centro también`);
+      await p.screenshot({ path: `${SAL}/${pre}-22-tiempo-ancho-sinfecha.png` });
+    }
     if (!movil) {
       const d = await p.evaluate(async () => {
         const errs = []; const oe = window.onerror; window.onerror = m => { errs.push(String(m)); };

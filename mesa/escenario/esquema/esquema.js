@@ -152,7 +152,8 @@
   function normaliza(d) {
     if (!d || typeof d !== 'object') throw new Error('Esquema vacío');
     d = JSON.parse(JSON.stringify(d));
-    const E = { id: d.id || 'esquema', tipo: d.tipo || '', titulo: d.titulo || d.titulo_tema || d.entrada || '', sub: d.sub || d.subtitulo || '', estudiar: d.para_estudiar || null, forma: d.forma || '', visualizacion: d.visualizacion || d.escenario || '', ideas: [], relaciones: [], epocas: d.epocas || [], hilos: [], rotulos: d.papeles || {}, centro: null };
+    const esTema = sinAc(d.tipo) === 'tema' || /^tema( de estudio)?$/.test(sinAc(d.clase || ''));
+    const E = { id: d.id || 'esquema', tipo: esTema ? 'tema' : d.tipo || '', titulo: d.titulo || d.titulo_tema || d.entrada || '', sub: d.sub || d.subtitulo || '', estudiar: d.para_estudiar || null, forma: d.forma || '', visualizacion: d.visualizacion || d.escenario || '', ideas: [], relaciones: [], epocas: d.epocas || [], hilos: [], rotulos: d.papeles || {}, centro: null };
     if (Array.isArray(d.papeles)) { E.rotulos = {}; d.papeles.forEach(p => { if (p && p.id && p.nombre) E.rotulos[ALIAS[sinAc(p.id)] || sinAc(p.id)] = p.nombre; }); }
     if (d.escenario && typeof d.escenario === 'object') { E.visualizacion = d.escenario.principal || ''; E.otras = d.escenario.otras || []; if (Array.isArray(d.escenario.salas) && !E.epocas.length) E.epocas = d.escenario.salas; }
     if (Array.isArray(d.salas) && !E.epocas.length) E.epocas = d.salas;
@@ -180,7 +181,7 @@
       (d.ideas || d.piezas || d.elementos || d.nodos || []).forEach(e => E.ideas.push(normIdea(e)));
       (d.relaciones || d.rutas || d.rel || d.lazos || []).forEach(r => E.relaciones.push(normRel(r)));
       (d.hilos || d.opciones || []).forEach(h => E.hilos.push({ q: h.q || h.pregunta || h.texto || '', ideas: h.ideas || h.anade || h.elementos || [], relaciones: h.relaciones || h.rutas || [] }));
-      if (!E.sub && d.entrada && d.centro) { const c = E.ideas.find(i => i.centro); const n = E.ideas.length - 1, est = c && c.estado; E.sub = (d.tipo === 'pregunta' ? (est === 'nosesabe' || est === 'discutido' ? 'Una pregunta abierta' : 'Una pregunta con respuesta') : (est === 'comprobado' ? 'Un hecho comprobado' : 'Un hecho, con matices')) + ` · ${n} ideas con su fuente`; }
+      if (!E.sub && d.entrada && d.centro) { const c = E.ideas.find(i => i.centro); const n = E.ideas.length - 1, est = c && c.estado; E.sub = (esTema ? 'Un tema' : d.tipo === 'pregunta' ? (est === 'nosesabe' || est === 'discutido' ? 'Una pregunta abierta' : 'Una pregunta con respuesta') : (est === 'comprobado' ? 'Un hecho comprobado' : 'Un hecho, con matices')) + ` · ${n} ideas con su fuente`; }
     }
     // ids únicos y un solo centro
     const vistos = new Set(); E.ideas = E.ideas.filter(i => i.id && i.titulo && !vistos.has(i.id) && vistos.add(i.id));
@@ -366,11 +367,11 @@
       el.querySelector('.ano').textContent = anoCorto(i);
       const bq = el.querySelector('.bloque');
       if (bq) { // el centro, grande: qué es, la frase y su comprobación
-        const pre = /\?\s*$/.test(i.titulo) ? (E.tipo === 'pregunta' || !E.tipo ? 'Una pregunta' : 'La pregunta') : E.tipo === 'noticia' ? 'Una noticia' : 'Un hecho';
-        const V = { comprobado: ['ok', 'Es así'], discutido: ['duda', /disputa/i.test(i.estadoTxt) ? 'En disputa' : 'Se discute'], matizado: ['duda', 'Con matices'], nosesabe: ['no', 'No se sabe'], falso: ['no', 'No es así'], previsto: ['duda', 'Previsto'] }[i.estado];
+        const pre = /\?\s*$/.test(i.titulo) ? (E.tipo === 'pregunta' || !E.tipo ? 'Una pregunta' : 'La pregunta') : E.tipo === 'noticia' ? 'Una noticia' : E.tipo === 'tema' ? 'Un tema' : 'Un hecho';
+        const V = E.tipo === 'tema' ? null : { comprobado: ['ok', 'Es así'], discutido: ['duda', /disputa/i.test(i.estadoTxt) ? 'En disputa' : 'Se discute'], matizado: ['duda', 'Con matices'], nosesabe: ['no', 'No se sabe'], falso: ['no', 'No es así'], previsto: ['duda', 'Previsto'] }[i.estado];
         const f = (i.fuentes && i.fuentes[0]) || i.fuente, frase = (i.texto || '').replace(/^(Es así|No se sabe|Lo que se sabe)\s*[:.,]\s*/i, '');
         let corta_ = corta(frase, 220); corta_ = corta_.charAt(0).toUpperCase() + corta_.slice(1);
-        bq.innerHTML = `<div class="k">${esc(pre)}${fechaTxt(i) ? ' · ' + esc(fechaTxt(i)) : ''}${i.lugar && i.lugar.n ? ' · ' + esc(i.lugar.n) : ''}</div><h2>${esc(i.titulo)}</h2>${V || corta_ ? `<div class="ver ${V ? V[0] : ''}">${V ? `<svg class="sello" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/><circle class="in" cx="19" cy="19" r="13"/>${V[0] === 'ok' ? '<path d="M12.5 19.5l4.4 4.3 8.6-9"/>' : V[0] === 'no' ? '<path d="M14 19h10"/>' : '<path d="M19 12.5v8M19 24.6v.4"/>'}</svg>` : ''}<div><div class="v">${V ? esc(V[1]) : ''}</div>${corta_ ? `<p>${esc(corta_)}</p>` : ''}${f ? `<span class="fu">${esc(f.n || 'fuente')}</span>` : ''}</div></div>` : ''}`;
+        bq.innerHTML = `<div class="k">${esc(pre)}${fechaTxt(i) || (i.lugar && i.lugar.n) ? `<span class="d">${fechaTxt(i) ? ' · ' + esc(fechaTxt(i)) : ''}${i.lugar && i.lugar.n ? ' · ' + esc(i.lugar.n) : ''}</span>` : ''}</div><h2>${esc(i.titulo)}</h2>${V || corta_ ? `<div class="ver ${V ? V[0] : ''}">${V ? `<svg class="sello" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/><circle class="in" cx="19" cy="19" r="13"/>${V[0] === 'ok' ? '<path d="M12.5 19.5l4.4 4.3 8.6-9"/>' : V[0] === 'no' ? '<path d="M14 19h10"/>' : '<path d="M19 12.5v8M19 24.6v.4"/>'}</svg>` : ''}<div><div class="v">${V ? esc(V[1]) : ''}</div>${corta_ ? `<p>${esc(corta_)}</p>` : ''}${f ? `<span class="fu">${esc(f.n || 'fuente')}</span>` : ''}</div></div>` : ''}`;
       }
       N.r = i.centro ? 9 : 6;
     }
@@ -608,20 +609,31 @@
       const sin = visibles().filter(i => tiempoDe(i.fecha) == null && !i.centro), cSin = E.centro && !E.centro.sintetico && tiempoDe(E.centro.fecha) == null;
       const hueco = d => (d <= 0 ? 0 : 28 + 42 * Math.log10(1 + 12 * d));
       const ep = (E.epocas || []).map(e => ({ n: e.n || e.nombre, t0: tiempoDe(e.desde), t1: tiempoDe(e.hasta), txt: e.txt || '' })).filter(e => e.n && e.t0 != null && e.t1 != null);
-      let s = 0;
+      let s = 0, enfT = null;
       if (!movil) {
         // los niveles de rótulos usan el alto que hay: más aire entre niveles cuanto más alta es la banda útil
-        const { H: Ht } = tam(), Mt = margenes(), ahT = Ht - Mt.t - Mt.b, MAXL = ahT > 560 ? 4 : 3, LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 50, 80)), carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
-        con.forEach((o, n) => {
-          if (n) s += Math.max(hueco(o.t - con[n - 1].t), 30);
-          const w = wDe(o.i.id) + 18, alto = lim(Math.ceil((hDe(o.i.id) + 8) / LH), 1, MAXL);
-          let mejor = null;
-          // un tallo no atraviesa rótulos: los carriles de debajo deben quedar libres en su x, y nadie se pone encima de un tallo anterior
-          ['arr', 'aba'].forEach(lado => { for (let l = 0; l + alto <= MAXL; l++) { let req = s; for (let q = l; q < l + alto; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + w / 2, (tallos[lado][q] ?? -1e9) + w / 2 + 8); for (let q = 0; q < l; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + 8); const coste = (req - s) * 10 + l * 30 + (lado === 'aba' ? 4 : 0) + (o.i.centro && lado === 'aba' ? 500 : 0); if (!mejor || coste < mejor.coste) mejor = { lado, l, req, coste }; } });
-          s = mejor.req; for (let q = mejor.l; q < mejor.l + alto; q++) carriles[mejor.lado][q] = s + w / 2; for (let q = 0; q < mejor.l; q++) tallos[mejor.lado][q] = s;
-          pos[o.i.id] = { x: s, y: 0, lado: mejor.lado, desp: 18 + mejor.l * LH, tallo: true };
-          o.x = s;
-        });
+        const { W: Wt, H: Ht } = tam(), Mt = margenes(), ahT = Ht - Mt.t - Mt.b, awT = Wt - Mt.l - Mt.r;
+        // reparte los rótulos en carriles (MAXL niveles arriba y abajo, LH de alto cada uno) y devuelve dónde acaba el eje
+        const empaqueta = (MAXL, LH) => {
+          let s = 0; const carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
+          con.forEach((o, n) => {
+            if (n) s += Math.max(hueco(o.t - con[n - 1].t), 30);
+            const w = wDe(o.i.id) + 18, alto = lim(Math.ceil((hDe(o.i.id) + 8) / LH), 1, MAXL);
+            let mejor = null;
+            // un tallo no atraviesa rótulos: los carriles de debajo deben quedar libres en su x, y nadie se pone encima de un tallo anterior
+            ['arr', 'aba'].forEach(lado => { for (let l = 0; l + alto <= MAXL; l++) { let req = s; for (let q = l; q < l + alto; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + w / 2, (tallos[lado][q] ?? -1e9) + w / 2 + 8); for (let q = 0; q < l; q++) req = Math.max(req, (carriles[lado][q] ?? -1e9) + 8); const coste = (req - s) * 10 + l * 30 + (lado === 'aba' ? 4 : 0) + (o.i.centro && lado === 'aba' ? 500 : 0); if (!mejor || coste < mejor.coste) mejor = { lado, l, req, coste }; } });
+            s = mejor.req; for (let q = mejor.l; q < mejor.l + alto; q++) carriles[mejor.lado][q] = s + w / 2; for (let q = 0; q < mejor.l; q++) tallos[mejor.lado][q] = s;
+            pos[o.i.id] = { x: s, y: 0, lado: mejor.lado, desp: 18 + mejor.l * LH, tallo: true };
+            o.x = s;
+          });
+          return s;
+        };
+        // lo que ocupa a lo ancho, con la columna «Sin fecha» al final; si no cabe, un nivel más de rótulos (si hay alto)
+        const anchoSin = () => (sin.length ? 70 + Math.max(...sin.map(i => wDe(i.id))) + 60 : 0);
+        const ancho = s_ => s_ + 60 + anchoSin() + 60 + (con[0] ? 120 : 0) + (cSin ? wDe(E.centro.id) + 40 : 0);
+        let MAXL = ahT > 560 ? 4 : 3, LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 50, 80));
+        s = empaqueta(MAXL, LH);
+        while (ancho(s) > awT && MAXL < 5 && (ahT / 2 - 18 - 56) / (MAXL + 1) >= 44) { MAXL++; LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 44, 80)); s = empaqueta(MAXL, LH); }
         const x0 = (con[0] ? con[0].x : 0) - 60, x1 = s + 60, alto = 18 + MAXL * LH + 30;
         // salas por épocas
         const xDe = t => { if (!con.length) return 0; if (t <= con[0].t) return con[0].x - 40; for (let n = 1; n < con.length; n++) if (t <= con[n].t) { const a = con[n - 1], b = con[n]; return b.t === a.t ? a.x : a.x + (b.x - a.x) * (t - a.t) / (b.t - a.t); } return con[con.length - 1].x + 40; };
@@ -640,6 +652,9 @@
           });
           const T0 = sin.slice(0, col).reduce((a, i) => a + hDe(i.id) + 16, 0) - 16;
           rot.push({ x: xs0 - 8, y: -T0 / 2 - 8, dy: -22, html: 'Sin fecha', cl: 'balda' });
+          // si no cabe todo, el encuadre se va a la derecha para que «Sin fecha» se vea entera, sin perder el centro de vista
+          const xR = xs0 + (dos ? 2 : 1) * wCol, c0 = pos[E.centro.id];
+          if (c0 && ancho(s) > awT) { const izq = c0.x - Math.max(wDe(E.centro.id) / 2, 120) - 20; enfT = { x: Math.min(xR - awT / 2 + 10, izq + awT / 2), y: 0 }; }
         }
       } else { // vertical: el tiempo baja
         let y = 0, prevT = null, prevH = 0, epA = -1;
@@ -654,7 +669,7 @@
         if (cSin) pos[E.centro.id] = { x: 0, y: -60 - hDe(E.centro.id), lado: 'der' };
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0 };
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: enfT || pos[E.centro.id], medioY: movil ? null : 0 };
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después
@@ -1137,7 +1152,7 @@
       const fs = (i.fuentes && i.fuentes.length ? i.fuentes : i.fuente ? [i.fuente] : []).slice(0, 4), fl = f => f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || 'enlace')}</a>` : `<b>${esc(f.n)}</b>`;
       ficha.style.setProperty('--c', c); if (!ficha.classList.contains('on')) tFicha = performance.now();
       ficha.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button>
-        <div class="k">${esc(i.centro ? (/\?\s*$/.test(i.titulo) ? 'La pregunta' : 'El centro') : rotulo(i.papel))}</div><h2>${esc(i.titulo)}</h2>
+        <div class="k">${esc(i.centro ? (/\?\s*$/.test(i.titulo) ? 'La pregunta' : E.tipo === 'tema' ? 'Un tema' : 'El centro') : rotulo(i.papel))}</div><h2>${esc(i.titulo)}</h2>
         ${[fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).length ? `<p class="dato">${esc([fechaTxt(i), i.lugar && i.lugar.n, i.sub && i.sub !== fechaTxt(i) ? i.sub : ''].filter(Boolean).join(' · '))}</p>` : ''}
         ${i.lema ? `<p class="t"><b>${esc(i.lema)}.</b> ${esc(i.texto)}</p>` : i.texto ? `<p class="t">${esc(i.texto)}</p>` : ''}
         ${i.cita ? `<blockquote>«${esc(i.cita.texto)}»${i.cita.autor ? `<cite>${esc(i.cita.autor)}</cite>` : ''}</blockquote>` : ''}
@@ -1263,25 +1278,30 @@
     function halo(ids, dura) { ids.forEach(id => { const N = S.nodos.get(id); if (!N) return; N.el.classList.add('nuevo'); clearTimeout(N.tHalo); N.tHalo = setTimeout(() => N.el.classList.remove('nuevo'), dura || 9000); }); }
 
     // ---------- ponte a prueba ----------
-    function prueba() {
-      cierra(); S.nodos.forEach(N => N.el.classList.remove('pieza'));
-      const cand = E.ideas.filter(i => !i.centro && !i.mia && !i.pregunta && S.nodos.get(i.id).vis && !S.nodos.get(i.id).el.classList.contains('baldas'));
-      if (cand.length < 3) return avisa('Ponte a prueba', 'Aún hay pocas ideas para ponerte a prueba', 'Tira de algún hilo y vuelve');
+    // o.ids (o o.solo): solo esas piezas se vuelven huecos (la app lo usa para «Repásalas»)
+    function prueba(o) {
+      o = o || {}; cierra(); S.nodos.forEach(N => N.el.classList.remove('pieza'));
+      const vale = i => i && !i.centro && !i.pregunta && S.nodos.get(i.id) && S.nodos.get(i.id).vis;
+      const pedidas = [].concat(o.ids || o.solo || []).map(String).filter((id, k, xs) => xs.indexOf(id) === k).map(porId).filter(vale);
+      const cand = pedidas.length ? pedidas : E.ideas.filter(i => vale(i) && !i.mia && !S.nodos.get(i.id).el.classList.contains('baldas'));
+      if (!pedidas.length && cand.length < 3) return avisa('Ponte a prueba', 'Aún hay pocas ideas para ponerte a prueba', 'Tira de algún hilo y vuelve');
       S.rondas++;
       const pesa = i => (S.repaso[i.id] || 0) * 100 + grado(i.id) * 3 + hash(i.id + S.rondas) * 8 - (S.acertadas && S.acertadas.has(i.id) ? 40 : 0);
-      const n = lim(Math.round(cand.length * .35), 3, 6);
+      const n = pedidas.length ? Math.min(pedidas.length, 8) : lim(Math.round(cand.length * .35), 3, 6);
       // primero se monta el banco (vacío) para saber cuánto alto queda; los huecos se eligen entre lo que se ve sin desplazarse
       S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
-      if (S.L) {
+      if (S.L && !pedidas.length) {
         const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY), { W, H } = tam(), m = margenes();
         const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
         if (ve.length >= 3) pool = ve;
       }
       const huecos = pool.slice().sort((a, b) => pesa(b) - pesa(a)).slice(0, Math.min(n, pool.length)).map(i => i.id);
-      S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos) };
-      cont.classList.add('prueba'); marcaHuecos(); pintaBanco(); pintaFormas(); encuadra(); emite('prueba', true);
-      avisa('Ponte a prueba', 'Rellena los huecos de tu esquema', 'Toca una pieza y luego su sitio, o arrástrala', 2400);
+      // sin cartel flotante (tapaba el primer hueco): cómo se juega va en la cabecera del banco hasta la primera pieza
+      S.prueba = { huecos, hechos: new Set(), fallos: 0, sel: null, aLaPrimera: new Set(huecos), pista: true, repaso: !!pedidas.length };
+      aviso.classList.remove('on'); cont.classList.add('prueba'); marcaHuecos(); pintaBanco(); pintaFormas();
+      if (pedidas.length) { viaja(camaraA(huecos, Object.assign({}, S.cam)), quieto() ? 0 : 600, despeja); } else encuadra();
+      emite('prueba', true);
     }
     function marcaHuecos() { S.nodos.forEach(N => { const h = !!S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id); N.el.classList.toggle('hueco', h); N.el.classList.toggle('listo', h && !!S.prueba.sel); }); }
     function salPrueba() { S.prueba = null; S.nodos.forEach(N => N.el.classList.remove('pieza')); resalta(); cont.classList.remove('prueba'); aviso.classList.remove('on'); marcaHuecos(); banco.innerHTML = ''; pintaFormas(); encuadra(); emite('prueba', false); }
@@ -1298,7 +1318,7 @@
             (C ? `<ul class="compara">${C.map(x => `<li class="${x.usada ? 'si' : 'no'}" data-ir="${esc(x.id)}"><i>${x.usada ? 'La usas' : 'Te falta'}</i><b>${esc(x.titulo)}</b>${x.lema ? `<small>${esc(x.lema)}</small>` : ''}</li>`).join('')}</ul><p class="veredicto">${esc(veredicto(C, A))}</p>` : '') +
             `<p class="acc"><button data-compara class="${C ? '' : 'pri'}">${C ? 'Compara otra vez' : 'Compara con el esquema'}</button>${C && P.texto ? `<button data-nota>${P.guardada ? 'Guardado en tu nota' : 'Guárdalo en tu nota'}</button>` : ''}</p></div>` : '') +
           `<p class="fin">${txt}<button data-otra>Otra ronda</button><button data-sal>Volver al esquema</button></p>`;
-        banco.querySelector('[data-otra]').onclick = prueba; banco.querySelector('[data-sal]').onclick = salPrueba;
+        banco.querySelector('[data-otra]').onclick = () => prueba(); banco.querySelector('[data-sal]').onclick = salPrueba;
         if (A) {
           const ta = banco.querySelector('textarea'); ta.oninput = () => { P.texto = ta.value; P.guardada = false; };
           banco.querySelector('[data-compara]').onclick = () => { P.texto = ta.value; P.comparada = compara(P.texto, A); muestraPiezas(A.piezas); pintaBanco(); }; // la cámara no se mueve: el esquema sigue donde lo dejaste
@@ -1308,7 +1328,7 @@
         return;
       }
       const orden = P.huecos.slice().sort((a, b) => hash(a + S.rondas) - hash(b + S.rondas));
-      banco.innerHTML = `<div class="bcab"><b>¿Qué va en cada hueco?</b><span><b>${hechos} de ${total}</b>${P.fallos ? ` · ${P.fallos} ${P.fallos === 1 ? 'fallo' : 'fallos'}` : ''} · <button data-ver style="color:var(--gris);font:inherit;border-bottom:1px solid var(--borde)">Enséñamelas</button></span></div><div class="fichas">${orden.map(id => `<button data-o="${esc(id)}" class="${P.hechos.has(id) ? 'usada' : ''}${P.sel === id ? ' sel' : ''}">${esc(porId(id).titulo)}</button>`).join('')}</div>`;
+      banco.innerHTML = `<div class="bcab"><b>${P.repaso ? 'Repasa: ¿qué va en cada hueco?' : '¿Qué va en cada hueco?'}${P.pista && !P.hechos.size && !P.fallos ? '<small class="pista">Toca una pieza y luego su hueco, o arrástrala</small>' : ''}</b><span><b>${hechos} de ${total}</b>${P.fallos ? ` · ${P.fallos} ${P.fallos === 1 ? 'fallo' : 'fallos'}` : ''} · <button data-ver style="color:var(--gris);font:inherit;border-bottom:1px solid var(--borde)">Enséñamelas</button></span></div><div class="fichas">${orden.map(id => `<button data-o="${esc(id)}" class="${P.hechos.has(id) ? 'usada' : ''}${P.sel === id ? ' sel' : ''}">${esc(porId(id).titulo)}</button>`).join('')}</div>`;
       banco.querySelector('[data-ver]').onclick = () => { P.huecos.forEach(id => { if (!P.hechos.has(id)) { P.hechos.add(id); P.aLaPrimera.delete(id); P.vistas = true; } }); marcaHuecos(); pintaBanco(); };
       banco.querySelectorAll('[data-o]').forEach(b => {
         b.onpointerdown = e => {
@@ -1331,6 +1351,7 @@
       const de = (f, n) => E.ideas.filter(i => vale(i) && f(rol(i))).sort((a, b) => peso(b) - peso(a)).slice(0, n);
       const post = de(r => r === 'postura', 3), antes = de(r => r === 'antes', 2), desp = de(r => r === 'despues' || r === 'luego', 1), voz = de(r => r === 'voz', 2);
       if (post.length >= 2) return { q: `Explica en tres líneas qué responden dos posturas a ${T} y en qué se separan.`, piezas: post, min: 2 };
+      if (E.tipo === 'tema' && antes.length && desp.length) return { q: `Desarrolla en tres líneas ${T}: sus causas y sus consecuencias.`, piezas: antes.concat(desp), min: Math.min(3, antes.length + desp.length) };
       if (antes.length >= 2 && desp.length) return { q: esPreg ? `Responde en tres líneas a ${T}: dos razones y lo que se sigue de ellas.` : `Explica en tres líneas por qué pasó ${T}: dos causas y una consecuencia.`, piezas: antes.concat(desp), min: 3 };
       if (antes.length + desp.length >= 2) return { q: esPreg ? `Responde en tres líneas a ${T}, apoyándote en lo que pasó antes y después.` : `Explica en tres líneas cómo se llegó a ${T} y qué vino después.`, piezas: antes.concat(desp), min: 2 };
       if (voz.length >= 2) return { q: `Explica en tres líneas qué dicen sobre ${T} dos fuentes distintas y en qué no coinciden.`, piezas: voz, min: 2 };
@@ -1524,7 +1545,7 @@
       forma: (f, o) => (f ? forma(f, o) : S.forma),
       formas: () => formasDe(E),
       suya: () => formaDe(E),
-      prueba: on => (on === false ? salPrueba() : prueba()),
+      prueba: (on, o) => (on === false ? salPrueba() : prueba(o)),
       anade, poner, enfoca, verComo: (f, o) => (f ? forma(f, o) : S.forma), on: (n, fn) => { (oyentes[n] = oyentes[n] || []).push(fn); return () => { oyentes[n] = oyentes[n].filter(g => g !== fn); }; },
       abre: id => abre(id, { vuela: true }), cierra, encuadra,
       estado, esquema: () => E, hilos: () => E.hilos.slice(),

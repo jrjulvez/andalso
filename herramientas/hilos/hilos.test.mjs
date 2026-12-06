@@ -280,12 +280,12 @@ for (const [n, t] of Object.entries(TODOS).concat(GRABADOS)) for (const [pk, p] 
   r.filter(x => /^Porque vives en/.test(x.porque)).forEach(x => ok(/\d{3,4}|Corona de Aragón|Reina Sofía|Prado|España,|España:|América:/.test(x.porque), `${n} · ${pk}: el «vives en» trae un hecho, no solo el nombre del sitio («${x.porque.slice(0, 60)}…»)`));
 }
 ok(Hm.perfilDe({ estudia: 'Bachillerato' }).dicho === 'bachillerato' && Hm.perfilDe({ estudia: '2.º de Bachillerato' }).dicho === '2.º de Bachillerato', '«Bachillerato» se dice «bachillerato»; «2.º de Bachillerato», solo si lo dijo');
-// la tabla de hechos: completa, corta y marcada para el verificador, y la misma lista en anclas.md
+// la tabla de hechos: completa, corta y comprobada (contra Wikipedia, 06-12-2026), y la misma lista en anclas.md
 const anclasMd = fs.readFileSync(path.join(RAIZ, 'herramientas/hilos/anclas.md'), 'utf8');
 let nh = 0;
 Hm.ANCLAS.forEach(l => (l.hechos || []).forEach(h => {
   nh++;
-  ok(typeof h.a === 'number' && /^¿[^?]+\?$/.test(h.q) && h.q.split(/\s+/).length >= 4 && h.q.split(/\s+/).length <= 17 && h.f && h.temas instanceof RegExp && h.verificar === true, `anclas · ${l.nombre} ${h.a}: año, pregunta corta, frase, temas y marca de verificar`);
+  ok(typeof h.a === 'number' && /^¿[^?]+\?$/.test(h.q) && h.q.split(/\s+/).length >= 4 && h.q.split(/\s+/).length <= 17 && h.f && h.temas instanceof RegExp && h.verificar === false, `anclas · ${l.nombre} ${h.a}: año, pregunta corta, frase, temas y comprobado (verificar: false)`);
   ok(('Porque vives en ' + l.nombre + ', la de Comunitat Valenciana: ' + h.f + ', a diez años de tu tema.').split(/\s+/).length <= 42, `anclas · ${l.nombre} ${h.a}: el porque cabe en 42 palabras`);
   ok(anclasMd.includes(h.q), `anclas.md recoge «${h.q}»`);
 }));
