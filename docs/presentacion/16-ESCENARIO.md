@@ -1,13 +1,77 @@
-Estado: listo para que lo mire el coordinador (06-12, 00:50 UTC). Hecho:
-- el visor del esquema (`mesa/escenario/esquema/`) es la representación central de cada hecho o pregunta, con el lenguaje de articula-a;
-- la primera visita: cabecera grande arriba y el campo de traer a la vista;
-- seis ejemplos que salen solo de `docs/contenido/` y crecen sin gastar;
-- `motor/articular.js`, con los hilos de `motor/hilos.js` en la misma llamada;
-- la franja «Sigue por aquí · pensado para ti»;
-- las pruebas simuladas en verde (34 comprobaciones, 0 errores de consola en escritorio y móvil);
-- la IA real con los seis casos de prueba y uno imprevisto, y el coste de Haiku frente a Sonnet.
+Estado: pasada 2 lista para que la mire el coordinador (06-12, 01:30 UTC). Hecho:
+- cada tema abre en su forma y nace con la transformación;
+- al tirar de un hilo, la pregunta se vuelve nodo, lo nuevo nace con halo y la cámara va a ello;
+- traer sin muro: nace la semilla y después aparece «para que crezca, entra»;
+- el perfil a la vista, en una línea, y los hilos de `motor/hilos.js` cambian al momento;
+- el móvil: cabecera que se pliega, esquema de más de 420 px, ficha a pantalla completa;
+- lo hecho en los ejemplos se guarda («Te dejaste a medias…»);
+- nada se queda colgado al cambiar de vista;
+- `sw.js` en v57;
+- pruebas en verde: `escenario16.js` y `escenario17-capturas.js` (64 comprobaciones, 0 errores).
 
-Falta: lo que se apunta al final, en «Lo que queda».
+Falta: lo que se apunta en «Lo que queda» de la pasada 2, y lo de abajo que siga abierto.
+
+## Pasada 2 (encargo 17, 06-12)
+
+Responde a las tres críticas de la pasada 1 (`docs/equipo/criticas/pasada1-*.md`). Solo `mesa/escenario/index.html`, `app.js` y `sw.js`; el visor y los hilos se usan por su API.
+
+1. **Cada tema en su forma.** Los ejemplos abren en la `visualizacion` de `docs/contenido/`: Constantinopla, Alejandría y el Guernica en «Línea del tiempo», Roma y Bizancio en «Causa y efecto», el libre albedrío y la IA en «Posturas». Lo tuyo abre en la forma que eligió articular (`escenario.principal`). La primera vez nace como mapa de ideas y a los 1,6 s se transforma; después abre en la forma en que lo dejaste. Una pregunta filosófica o sobre la IA nunca dice «Es así» en el centro: se trata como pregunta y, si viniera comprobada, como «se discute».
+2. **Ver crecer.** Al tirar de un hilo, la ficha nueva se pone con `poner({q, ideas, relaciones})`: la pregunta se vuelve nodo, lo nuevo nace con halo y la cámara va a ello (lo hace el visor v2; si no estuviera, la app llama a `enfoca` y `halo` cuando existan). Un rótulo dice «+3 · de tu pregunta «…»». Al pasar a la API v2, cada visor se monta en su propia hoja: si se rehace, la vieja se destruye después, porque los temporizadores del visor anterior daban tres errores de consola.
+3. **Traer sin muro.** Si lo que traes coincide con algo grabado, se abre eso. Si no, nace la semilla con tu texto («Tu semilla · aún sin crecer») y después aparece «Para que crezca, entra», con Entrar, Crear cuenta y Ahora no. Lo escrito no se borra nunca:
+   - el campo solo se vacía si lo que escribiste ha pasado a la semilla;
+   - la semilla se guarda y sigue ahí al volver;
+   - al entrar, crece esa misma semilla.
+   Un hilo de ejemplo que no estaba grabado dice «· con tu cuenta» y, al entrar, se pregunta en ese mismo tema.
+4. **Perfil a la vista.** Una línea: «¿Tú? Estudio Bachillerato · Estudio en la universidad · Por curiosidad · Vivo en [España ▾]». En el escritorio va arriba a la derecha; en el móvil, en la cabecera, con rótulos cortos. Cambiarlo rehace los hilos delante de ti, con una animación. Sin decir dónde vives, el país va vacío (`perfilH`), y la app no escribe «Porque vives en». Las puertas de lo grabado salen de `H.puertas(t, perfilH(t), historialDe(t))` en cada `pintaPuertas`, con su índice `grabada`, para que crezcan sin IA. Hay respaldo si falta el motor, y dos rótulos iguales no se repiten.
+5. **Móvil.** Título de 22 px y subtítulo corto. Al tocar el esquema, la cabecera se pliega a la fila del logotipo y a una línea de título, que se despliega al tocarla. El esquema mide unos 480 px a 390×844. La ficha de una idea va a pantalla completa. «Ponte a prueba» queda fijo a la derecha de la fila de vistas. «Las ideas clave» va el primero del carrusel, y los hilos llevan un degradado de 24 px.
+6. **Se guarda lo hecho en los ejemplos.** Lo que tocas se guarda en el navegador: la forma, lo que mueves y lo que crece. Al volver se abre donde lo dejaste, con «Te dejaste a medias: «…»», y aparece también en «Te espera». En la misma visita, el subtítulo dice «Ha crecido con «…»».
+7. **Nada colgado.** Al entrar en «Ponte a prueba» se cierran las fichas y se apartan los hilos, los ejemplos y las herramientas. En el móvil se apartan también el título y el perfil. Al salir, se quita el cartel de la prueba. Al cambiar de vista se cierra el panel de ideas clave. Las ideas clave se encienden en el propio esquema: la cámara va a ellas, sin el halo de «nuevo», y lo demás se apaga.
+
+**Diseño (crítica de diseño, punto 1).**
+- Las vistas, «Ponte a prueba» y el zoom van en una sola fila de 40 px al pie, y el zoom va sin borde.
+- `#visorE` llega hasta `calc(var(--pie) + 24px)`.
+- El título ocupa hasta dos líneas, con `text-wrap:balance` y `clamp(20px,1.8vw,26px)`. El subtítulo ocupa dos líneas de 70ch, sin puntos suspensivos.
+- «otros ejemplos» y «tu esquema, visto como» van en Instrument Sans y en minúscula.
+
+**Los cuatro perfiles** (Constantinopla y libre albedrío, sin API; el primero de cada fila crece sin IA):
+
+| Perfil | Constantinopla | Libre albedrío |
+|---|---|---|
+| vacío | Te falta quién estaba dentro · Te falta lo que vino después · Te falta por qué esta fecha es una frontera | Te falta la diferencia de fondo · Te falta que no es nuevo · Te falta la versión de Ortega |
+| Buenos Aires · Derecho | Vives en Buenos Aires (1492 y Colón) · Estudias Derecho (con tu cuenta) · Te falta quién estaba dentro | Estudias Derecho (castigar) · Te falta la diferencia de fondo · Te falta que no es nuevo |
+| Valencia · 2.º de Bachillerato | Vives en Valencia (Corona de Aragón) · Estudias 2.º de Bachillerato (1453 o 1492) · 1492 | Estudias 2.º de Bachillerato (Hume y Kant) · Vives en Valencia (Molina contra Báñez) · Ortega |
+| por curiosidad, sin lugar | igual que vacío | igual que vacío |
+
+**IA real.** Se hicieron 4 llamadas de 5, por el carril de evaluación (`escenario-real.js filosofica --crece`):
+- Descartes abre en «Posturas», con 19 piezas y un hilo crecido;
+- son 4 llamadas, unos 30 s cada una, y 0,178 USD en total.
+
+La IA se inventó un perfil («Porque estudias Historia y Filosofía») y `hilos.js` lo tiró con razón, así que solo quedaba un hilo. Ahora:
+- si el perfil está vacío, el anexo del prompt prohíbe «Porque estudias» y «Porque vives en»;
+- se normalizan tipos mal escritos («escape»);
+- si las reglas dejan menos de tres hilos, se completan con las opciones del motor.
+
+**Capturas** 30–44 en `docs/presentacion/capturas/escenario/` (escritorio y móvil):
+- 30, primera visita;
+- 31 y 32, tirar de un hilo, antes y después;
+- 33, al volver;
+- 34, ideas clave;
+- 35, prueba;
+- 36 a 41, cada ejemplo en su forma;
+- 42 y 43, traer sin cuenta;
+- 44, el perfil cambiando los hilos.
+
+Se generan con `node herramientas/pruebas/escenario17-capturas.js`, que comprueba además cada punto.
+
+**Lo que queda (pasada 2).**
+- **Visor:**
+  - `destruye()` no limpia el temporizador del `ResizeObserver` (`tRs`); la app lo esquiva con la hoja propia;
+  - la pregunta-nodo de un hilo no se rehace al volver, porque `normaliza` no lee `capas[k].q`; la app ya se lo pasa;
+  - con muchas ideas de la IA, «Posturas» se sale por arriba y por la fila de vistas (Descartes, captura `docs/bucle/escenario/filosofica-crece-escritorio.png`).
+- **Hilos:**
+  - «por curiosidad» da lo mismo que el perfil vacío;
+  - en un tema que no es de los dominios, con el perfil vacío, las reglas solo dan «Ponte a prueba».
+- La línea del perfil solo distingue tres niveles. Lo que estudias exactamente (Derecho…) sigue en «Tu perfil», en el menú.
 
 # 16 · El escenario primero: traes algo y crece
 
@@ -82,4 +146,4 @@ La invitación de `.bucle` está en pausa para el uso web. Va por el carril de e
 - **Para andalso.news:**
   - unir la rama a `main`;
   - que Pages sirva `docs/contenido/`, porque la app lo lee de `../../docs/contenido/`;
-  - `sw.js` sube a v56 con estos cambios.
+  - `sw.js` sube a v57 con estos cambios.

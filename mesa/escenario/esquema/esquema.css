@@ -82,7 +82,7 @@
 .esq-idea .et em{display:block;font:italic 450 15px/1.3 var(--leer);color:var(--luz);margin-top:4px;max-width:220px}
 .esq-idea .et em:empty{display:none}
 .esq-idea.izq .et{left:auto;right:calc(var(--r) + 7px);text-align:right}
-.esq-idea.arr .et,.esq-idea.aba .et{left:0;text-align:center;transform:translateX(-50%)}
+.esq-idea.arr .et,.esq-idea.aba .et{left:0;text-align:center;transform:translateX(calc(-50% + var(--edx,0px)))}
 .esq-idea.arr .et{top:auto;bottom:calc(var(--r) + 6px + var(--desp))}
 .esq-idea.aba .et{top:calc(var(--r) + 5px + var(--desp))}
 .esq-idea .tallo{position:absolute;left:-.5px;width:1px;background:var(--c);opacity:0;pointer-events:none;transition:opacity .4s,height .9s}

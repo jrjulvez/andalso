@@ -82,7 +82,7 @@ async function carga(clave) {
   const movil = innerWidth <= 760;
   document.getElementById('visor').style.setProperty('--arriba', movil ? (cab.bottom + 2) + 'px' : '16px');
   // se abre como esquema y se transforma en la forma del tema (?f= fuerza una forma; ?nace=1 hace nacer las ideas una a una)
-  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || 'suya', desde: qs.get('f') ? null : 'ideas', nace: qs.has('nace'), onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40, b: h0 ? 150 : 70 } });
+  visor = Esquema.crea(document.getElementById('visor'), datos, { estado, forma: qs.get('f') || 'suya', desde: qs.get('f') ? null : 'ideas', nace: qs.has('nace'), onCambio: e => ls.set(id, JSON.stringify(e)), margen: movil ? { t: cab.bottom + 60, b: h0 ? 90 : 24 } : { t: cab.bottom + 14, l: 40, b: h0 ? 182 : 70 } });
   pintaTemas(); pintaHilo();
 }
 function pintaHilo() {

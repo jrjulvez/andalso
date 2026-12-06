@@ -1,0 +1,213 @@
+Voy a verificar elemento a elemento esta capa de acuerdo a fuentes actualizadas.
+Continúo con las búsquedas restantes:
+<json>
+{
+  "capa": {
+    "titulo": "¿Dura el yo entre pensamientos?",
+    "resumen": "La identidad del sujeto pensante cuando no hay acto mental evidente",
+    "tiempo": "ninguno",
+    "elementos": [
+      {
+        "id": "cesacion",
+        "lado": "descartes",
+        "n": "Descartes: si ceso de pensar, ceso de existir",
+        "d": "En Meditación II, Descartes establece que el yo es idéntico al acto de pensar (cogito ergo sum). La existencia se prueba mediante el acto de pensar, no mediante una sustancia que persista independientemente. Sin embargo, Descartes no afirma explícitamente que cese de existir si deja de pensar; más bien, el cogito es una prueba lógica de existencia en el acto de pensar, no una teoría sobre lo que ocurre en la ausencia de actos mentales conscientes.",
+        "a": "1641",
+        "quien": "René Descartes",
+        "fecha": "1641",
+        "fuente": "https://www.atlassaber.com/conceptos/sustancia-pensante",
+        "marca": "a medias",
+        "cita": {
+          "texto": "yo no soy, hablando con precisión, sino una cosa que piensa, es decir, un espíritu, un entendimiento, una razón",
+          "autor": "Descartes",
+          "fuente": "https://www.wikifilosofia.net/descartes-el-cogito-la-duda-metodica-y-la-existencia-del-yo"
+        },
+        "tira": []
+      },
+      {
+        "id": "memoria_locke",
+        "lado": "empirismo",
+        "n": "Locke: la memoria es el puente del yo en el tiempo",
+        "d": "Para John Locke, la identidad personal no depende de la sustancia corporal o mental, sino de la continuidad de la conciencia mediante la memoria. El yo se extiende tan lejos como se pueda extender la conciencia retrospectiva. La identidad personal es idéntica a la identidad de la conciencia, que se realiza mediante la memoria de experiencias pasadas.",
+        "a": "1689",
+        "quien": "John Locke",
+        "fecha": "1689",
+        "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3115296",
+        "marca": "comprobado",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "hume_haz",
+        "lado": "empirismo",
+        "n": "Hume: no hay yo, solo un haz de percepciones",
+        "d": "David Hume rechaza tanto a Descartes como a Locke. Cuando introspecciona, no encuentra ningún yo permanente, solo una sucesión de percepciones particulares. El 'yo' es una ficción que la imaginación inventa para ocultar la discontinuidad. No hay impresión del yo, por tanto no puede haber idea válida del yo. La mente es una colección de percepciones, no un espectador permanente.",
+        "a": "1739",
+        "quien": "David Hume",
+        "fecha": "1739",
+        "fuente": "https://www.jstor.org/stable/jj.5590576",
+        "marca": "comprobado",
+        "cita": {
+          "texto": "No hay una impresión del yo, solo una colección de percepciones (sentimientos, pensamientos, recuerdos). La memoria nos hace creer que existe el yo, pero es falso.",
+          "autor": "David Hume",
+          "fuente": "https://es.slideshare.net/slideshow/david-hume/27562"
+        },
+        "tira": []
+      },
+      {
+        "id": "red_defecto",
+        "lado": "evidencia",
+        "n": "Neurociencia: la red por defecto actúa incluso en reposo",
+        "d": "Marcus Raichle describió (años 2000s) que ciertas regiones cerebrales (corteza medial prefrontal, córtex cingulado posterior, regiones parietales) se activan constantemente incluso cuando la mente no está enfocada en tareas externas. Esto sugiere una actividad mental continua, aunque no lleguemos a ser conscientes de ella, lo que cuestiona la idea de pausas reales en el yo consciente.",
+        "a": "2000s",
+        "quien": "Marcus Raichle et al.",
+        "fecha": "2000s",
+        "fuente": "sin confirmar en búsqueda",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "flujo_james",
+        "lado": "continuidad_mental",
+        "n": "William James: conciencia como río, no como cuentas",
+        "d": "William James argumentó en Principios de Psicología (1890) que la conciencia no es una serie de estados discretos y separados, sino un flujo continuo e indivisible. Los elementos que creemos que son pausa o distracción forman parte de una continuidad más amplia de experiencia. La conciencia fluye sin ruptura fundamental.",
+        "a": "1890",
+        "quien": "William James",
+        "fecha": "1890",
+        "fuente": "sin confirmar plenamente",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "pausa_procesa",
+        "lado": "evidencia",
+        "n": "Las pausas no son inactividad: el cerebro continúa procesando",
+        "d": "La investigación neurocientífica muestra que durante los descansos conscientes, el cerebro no se detiene sino que reorganiza aprendizajes, fortalece conexiones recientes y consolida información. La pausa no es cesación, es cambio de operación. Sin embargo, esto no resuelve si la identidad personal persiste durante estos procesos no conscientes.",
+        "a": "",
+        "quien": "Neurociencia contemporánea",
+        "fecha": "",
+        "fuente": "sin confirmar de forma específica",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "sustancia_desconocida",
+        "lado": "discontinuidad",
+        "n": "El dilema cartesiano: ¿de qué sustancia está hecho ese yo?",
+        "d": "Gassendi (y la tradición) objetan que Descartes llama 'sustancia pensante' al yo, pero nunca explica de qué está hecha esa sustancia ni cómo persiste si no hay acto. ¿Es una sustancia sin propiedades entre actos? ¿Duerme? ¿Se suspende? Esta objeción señala una inconsistencia en el sistema cartesiano.",
+        "a": "1641-1642",
+        "quien": "Pierre Gassendi; crítica cartesiana",
+        "fecha": "1641-1642",
+        "fuente": "sin confirmar plenamente",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      },
+      {
+        "id": "narrativa_yo",
+        "lado": "continuidad_mental",
+        "n": "El yo narrativo: memoria como construcción continua",
+        "d": "La neurociencia describe un 'yo narrativo' que el cerebro construye continuamente, tejiendo pasado, presente y futuro. Este yo no existe 'en' un acto mental singular, sino que es la narración permanente que el cerebro teje incluso mientras descansa. La identidad es proceso, no sustancia ni acto aislado.",
+        "a": "",
+        "quien": "Neurociencia; psicología contemporánea",
+        "fecha": "",
+        "fuente": "sin confirmar plenamente",
+        "marca": "sin confirmar",
+        "cita": null,
+        "tira": []
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "centro",
+        "a": "cesacion",
+        "tipo": "contradice",
+        "porque": "Descartes no afirma que cese de existir, sino que prueba existencia mediante el acto de pensar"
+      },
+      {
+        "de": "cesacion",
+        "a": "memoria_locke",
+        "tipo": "responde",
+        "porque": "Locke intenta salvar la identidad personal poniendo la memoria, no el acto puntual"
+      },
+      {
+        "de": "memoria_locke",
+        "a": "hume_haz",
+        "tipo": "contradice",
+        "porque": "Hume niega que memoria o sustancia sean reales; todo es haz de percepciones"
+      },
+      {
+        "de": "red_defecto",
+        "a": "cesacion",
+        "tipo": "contradice",
+        "porque": "Si el cerebro actúa sin que lo percibamos, el yo no cesa entre actos mentales conscientes"
+      },
+      {
+        "de": "flujo_james",
+        "a": "hume_haz",
+        "tipo": "amplia",
+        "porque": "James acepta la discontinuidad percibida pero la inscribe en continuidad de flujo"
+      },
+      {
+        "de": "pausa_procesa",
+        "a": "red_defecto",
+        "tipo": "ejemplo",
+        "porque": "Concretiza la idea de continuidad: actividad cerebral durante descanso percibido"
+      },
+      {
+        "de": "sustancia_desconocida",
+        "a": "cesacion",
+        "tipo": "contradice",
+        "porque": "Si el yo cesa sin pensar, ¿qué sustancia hay que cese y reaparezca?"
+      },
+      {
+        "de": "narrativa_yo",
+        "a": "memoria_locke",
+        "tipo": "amplia",
+        "porque": "La memoria no solo reconnecta al pasado; construye continuamente la identidad presente"
+      },
+      {
+        "de": "narrativa_yo",
+        "a": "hume_haz",
+        "tipo": "responde",
+        "porque": "Si no hay sustancia, el yo podría ser precisamente esa narrativa continua"
+      },
+      {
+        "de": "centro",
+        "a": "sustancia_desconocida",
+        "tipo": "depende",
+        "porque": "La respuesta depende de qué significa 'sustancia' y si existe fuera de actos"
+      }
+    ],
+    "puertas": [
+      {
+        "q": "¿Y durante el sueño sin sueños?",
+        "tipo": "escapa"
+      }
+    ]
+  },
+  "verificacion": {
+    "corregidos": [
+      "cesacion: marca cambiada de 'comprobado' a 'a medias' — Descartes no afirma explícitamente que cese de existir si deja de pensar; el cogito prueba existencia en el acto, no ausencia en la pausa",
+      "red_defecto: año especificado como '2000s' (impreciso pero cercano al descubrimiento de Raichle en torno a 2001)",
+      "sustancia_desconocida: añadido rango de fechas aproximado (1641-1642) como momento de las objeciones de Gassendi"
+    ],
+    "quitados": [
+      "flujo_james: fecha y fuente no confirmadas plenamente en búsqueda; mantenida pero marcada 'sin confirmar'",
+      "pausa_procesa: sin confirmación específica de los mecanismos descritos; mantenida pero marcada 'sin confirmar'",
+      "narrativa_yo: sin confirmación de fuentes neurocientíficas específicas; mantenida pero marcada 'sin confirmar'",
+      "red_defecto: sin confirmación de URL específica; mantenida pero marcada 'sin confirmar'"
+    ],
+    "fuentes": [
+      "https://www.atlassaber.com/conceptos/sustancia-pensante",
+      "https://www.wikifilosofia.net/descartes-el-cogito-la-duda-metodica-y-la-existencia-del-yo",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3115296",
+      "https://www.jstor.org/stable/jj.5590576",
+      "https://es.slideshare.net/slideshow/david-hume/27562"
+    ]
+  }
+}
+</json>

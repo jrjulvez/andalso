@@ -15,7 +15,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     const abre = async (c, q) => { const p = await c.newPage(), err = []; p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) err.push(m.text()); });
       await p.route('https://api.andalso.news/**', r => r.fulfill({ status: 404, json: {} })); await p.goto(URL_ + (q || '')); await p.waitForTimeout(4200); p.err = err; return p; };
     const foto = (p, n) => p.screenshot({ path: path.join(dir, `${n}-${nom}.png`) });
-    const forma = p => p.evaluate(() => (document.querySelector('#visorE') || {}).dataset ? document.querySelector('#visorE').dataset.forma : '');
+    const forma = p => p.evaluate(() => { const h = document.querySelector('#visorE .esq'); return h ? h.dataset.forma : ''; });
     const etiquetas = p => p.$$eval('#puertas .puerta', bs => bs.map(x => (x.querySelector('i') || {}).textContent + ' | ' + x.textContent.slice(0, 50)));
     // 1. primera visita
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');

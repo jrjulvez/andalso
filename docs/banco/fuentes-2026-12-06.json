@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06T00:48:01.707Z",
+ "fecha": "2026-12-06T01:10:48.304Z",
  "datos": [
   "docs/banco/articular-2026-12-06-haiku.json",
   "docs/banco/articular-2026-12-06-haiku-v2.json",
@@ -47,20 +47,20 @@
  },
  "wikipedia": {
   "piezas": 176,
-  "con_fuente": 166,
-  "enciclopedia": 49,
+  "con_fuente": 167,
+  "enciclopedia": 51,
   "oficial": 11,
   "prensa": 24,
-  "otros": 82,
-  "debiles": 82,
+  "otros": 81,
+  "debiles": 81,
   "cifras": 46,
   "cifras_buena": 16,
   "cifras_blog": 30,
   "comprobado": 106,
   "sin_confirmar": 38,
   "cifras_en_fuente": 1,
-  "urls_unicas": 136,
-  "urls_enciclopedia": 34,
+  "urls_unicas": 127,
+  "urls_enciclopedia": 25,
   "urls_oficial": 8,
   "urls_prensa": 15,
   "urls_otros": 79
@@ -182,7 +182,7 @@
     "urls_otros": 3
    },
    "refuerzo": {
-    "consultas": 4,
+    "consultas": 5,
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
@@ -236,27 +236,27 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 6,
+    "enciclopedia": 5,
     "oficial": 0,
     "prensa": 1,
-    "otros": 5,
-    "debiles": 5,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 2,
     "cifras_buena": 0,
     "cifras_blog": 2,
     "comprobado": 8,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
-    "urls_unicas": 11,
-    "urls_enciclopedia": 4,
+    "urls_unicas": 9,
+    "urls_enciclopedia": 2,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 9,
+    "consultas": 7,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 2,
     "cifras": 0,
     "devueltas": 0
    },
@@ -267,7 +267,7 @@
      "d": "Último emperador romano. Se arrojó espada en mano contra las tropas enemigas para evitar captura. Su cabeza fue cercenada y colgada de una columna desde la que ",
      "por": "anclas",
      "antes": "https://www.despertaferro-ediciones.com/revistas/numero/desperta-ferro-antigua-y-medieval-caida-de-constantinopla-1453-bizancio-otomano",
-     "ahora": "https://es.wikipedia.org/wiki/Constantino_XI_Pale%C3%B3logo"
+     "ahora": "https://es.wikipedia.org/wiki/Grecia_otomana"
     },
     {
      "id": "renacimiento",
@@ -275,14 +275,6 @@
      "d": "Miles de eruditos bizantinos huyeron a Italia con sus manuscritos y conocimiento. Esto aceleró el Renacimiento italiano al llevar el conocimiento clásico greco-",
      "por": "anclas",
      "antes": "https://civilizaciones-antiguas.com/bizantinos/caida-constantinopla-1453-fin-imperio-romano",
-     "ahora": "https://es.wikipedia.org/wiki/Guerras_turco-bizantinas"
-    },
-    {
-     "id": "limite",
-     "n": "Jeremy Brotton: comercio no colapsó",
-     "d": "Historiador subraya que para potencias europeas la conquista no fue catástrofe. Meses después Venecia y Génova reanudaron relaciones con Imperio Otomano mucho m",
-     "por": "anclas",
-     "antes": "https://revistadehistoria.es/la-caida-de-constantinopla-y-sus-grandes-consecuencias",
      "ahora": "https://es.wikipedia.org/wiki/Grecia_otomana"
     }
    ]
@@ -351,7 +343,7 @@
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 3,
+    "consultas": 5,
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,
@@ -405,27 +397,27 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 7,
-    "enciclopedia": 3,
+    "enciclopedia": 4,
     "oficial": 0,
     "prensa": 2,
-    "otros": 2,
-    "debiles": 2,
+    "otros": 1,
+    "debiles": 1,
     "cifras": 1,
     "cifras_buena": 1,
     "cifras_blog": 0,
     "comprobado": 5,
     "sin_confirmar": 3,
     "cifras_en_fuente": 1,
-    "urls_unicas": 8,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 6,
+    "urls_enciclopedia": 1,
     "urls_oficial": 0,
     "urls_prensa": 2,
     "urls_otros": 3
    },
    "refuerzo": {
-    "consultas": 9,
+    "consultas": 5,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 4,
     "cifras": 1,
     "devueltas": 1
    },
@@ -436,7 +428,7 @@
      "d": "La isla se sitúa en la primera cadena defensiva contra el expansionismo naval de China. Su control alteraría las rutas comerciales globales y la proyección mili",
      "por": "anclas",
      "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235?amp=1",
-     "ahora": "https://es.wikipedia.org/wiki/Isla_de_Taiw%C3%A1n"
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
     },
     {
      "id": "tsmc",
@@ -444,7 +436,7 @@
      "d": "Taiwan Semiconductor Manufacturing Company es el cuello de botella de la inteligencia artificial, smartphones, armas y toda la tecnología avanzada. Una ruptura ",
      "por": "cifra",
      "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
-     "ahora": "https://es.wikipedia.org/wiki/ASML"
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
     },
     {
      "id": "escudo",
@@ -452,7 +444,15 @@
      "d": "La teoría estratégica sugiere que China no puede atacar Taiwán sin dañar su propia economía (depende de chips taiwanese) y la mundial. Sin embargo, expertos adv",
      "por": "anclas",
      "antes": "https://www.descifrandolaguerra.es/industria-semiconductores-de-taiwan",
-     "ahora": "https://es.wikipedia.org/wiki/Banco_de_Taiw%C3%A1n"
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
+    },
+    {
+     "id": "washington",
+     "n": "EE.UU. presiona por trasladar fabricación para reducir dependencia",
+     "d": "Washington reconoce el riesgo de apostar la tecnología mundial a una isla frágil. Busca que aliados (especialmente Europa y Japón) expandan capacidad de chips, ",
+     "por": "anclas",
+     "antes": "https://www.malditoespejo.com/2026-09-07-taiwan-semiconductores-poder-geopolitico",
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
     }
    ]
   },
@@ -646,27 +646,27 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 10,
-    "enciclopedia": 4,
+    "enciclopedia": 7,
     "oficial": 3,
     "prensa": 0,
-    "otros": 3,
-    "debiles": 3,
+    "otros": 0,
+    "debiles": 0,
     "cifras": 2,
     "cifras_buena": 2,
     "cifras_blog": 0,
     "comprobado": 9,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
-    "urls_unicas": 8,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 7,
+    "urls_enciclopedia": 1,
     "urls_oficial": 2,
     "urls_prensa": 0,
     "urls_otros": 4
    },
    "refuerzo": {
-    "consultas": 5,
+    "consultas": 1,
     "fallos": 0,
-    "reforzadas": 4,
+    "reforzadas": 7,
     "cifras": 1,
     "devueltas": 0
    },
@@ -677,7 +677,7 @@
      "d": "En el centro, la infanta Margarita Teresa de Austria. Velázquez la pinta de frente, con la luz de la ventana cayendo sobre ella. A su alrededor, sus damas de ho",
      "por": "anclas",
      "antes": "https://sunclubnetwork.com/es/revista/las-meninas-de-velazquez-personajes-y-significado",
-     "ahora": "https://es.wikipedia.org/wiki/Diego_Vel%C3%A1zquez"
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
     {
      "id": "espejo",
@@ -688,11 +688,35 @@
      "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
     {
+     "id": "poder_visual",
+     "n": "¿Quién observa a quién?: el juego de miradas invierte el poder",
+     "d": "La composición juega con la perspectiva: el espectador entra en el taller como si fuera el modelo que Velázquez pinta. Los reyes, aunque están presentes en el e",
+     "por": "anclas",
+     "antes": "https://artisangallery.es/Blog_Cuadros/arte-y-pintura/las-meninas-de-velazquez",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    },
+    {
      "id": "jer_social",
      "n": "La jerarquía social de la corte española en cada posición",
      "d": "La ubicación de cada figura muestra su estatus: la infanta al centro, las damas nobles cerca de ella, los enanos (Maribárbola y Nicolasito) en segundo plano. El",
      "por": "anclas",
      "antes": "https://histomex.org/meninas-significado",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    },
+    {
+     "id": "arte_proceso",
+     "n": "Velázquez reclama la pintura como acto intelectual, no artesanal",
+     "d": "Al autorretratarse como pintor activo, ante su lienzo, Velázquez eleva la pintura al rango de disciplina mental. Esto era radical: los pintores estaban aún en e",
+     "por": "anclas",
+     "antes": "https://artisangallery.es/Blog_Cuadros/arte-y-pintura/las-meninas-de-velazquez",
+     "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
+    },
+    {
+     "id": "claroscuro",
+     "n": "La luz cae desigual: destaca a la infanta, oscurece personajes",
+     "d": "La luz de la ventana de la derecha ilumina el rostro y el cuerpo de Margarita. Las otras figuras quedan en diferentes grados de sombra. Esta iluminación diferen",
+     "por": "anclas",
+     "antes": "https://sunclubnetwork.com/es/revista/las-meninas-de-velazquez-personajes-y-significado",
      "ahora": "https://es.wikipedia.org/wiki/Las_meninas"
     },
     {
@@ -823,19 +847,19 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 2,
+    "enciclopedia": 0,
     "oficial": 0,
     "prensa": 0,
-    "otros": 10,
-    "debiles": 10,
+    "otros": 12,
+    "debiles": 12,
     "cifras": 4,
     "cifras_buena": 0,
     "cifras_blog": 4,
     "comprobado": 8,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 12,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 0,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 10
@@ -843,28 +867,11 @@
    "refuerzo": {
     "consultas": 10,
     "fallos": 0,
-    "reforzadas": 2,
+    "reforzadas": 0,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": [
-    {
-     "id": "dia3",
-     "n": "Día 3: Belém (patrimonio y pastéis de nata)",
-     "d": "Monumento a los Descubrimientos, Torre de Belém, Monasterio de los Jerónimos, MAAT (museo). Parar en Pastéis de Belém. El metro no llega; mejor tranvía o autobú",
-     "por": "anclas",
-     "antes": "https://queverdeviajes.com/lisboa-en-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Lisboa"
-    },
-    {
-     "id": "dia4",
-     "n": "Día 4: Excursión a Sintra o Cascais",
-     "d": "Desde Lisboa, tren a Sintra (Palacio de la Pena, Quinta da Regaleira) o autobús a Cascais (playas, Costa da Caparica). Vuelta a Lisboa al atardecer.",
-     "por": "anclas",
-     "antes": "https://alasdeaventura.com/2025/02/28/que-ver-en-lisboa-en-4-dias",
-     "ahora": "https://es.wikipedia.org/wiki/Sintra"
-    }
-   ]
+   "reforzadas": []
   },
   {
    "id": "barca",
@@ -912,28 +919,28 @@
    "wikipedia": {
     "piezas": 11,
     "con_fuente": 11,
-    "enciclopedia": 4,
+    "enciclopedia": 3,
     "oficial": 4,
     "prensa": 0,
-    "otros": 3,
-    "debiles": 3,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
     "comprobado": 11,
     "sin_confirmar": 0,
     "cifras_en_fuente": 0,
-    "urls_unicas": 11,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 1,
     "urls_oficial": 4,
     "urls_prensa": 0,
     "urls_otros": 5
    },
    "refuerzo": {
-    "consultas": 5,
+    "consultas": 4,
     "fallos": 0,
-    "reforzadas": 4,
-    "cifras": 1,
+    "reforzadas": 3,
+    "cifras": 0,
     "devueltas": 0
    },
    "reforzadas": [
@@ -946,12 +953,12 @@
      "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
     },
     {
-     "id": "herencia_cruyff",
-     "n": "Conexión con la filosofía de Cruyff de los 80",
-     "d": "Guardiola como jugador absorbió la idea de posesión controlada y sacrificio colectivo del Barcelona de Cruyff (1988-1996). Cuando entrenador, llevó esa filosofí",
-     "por": "cifra",
-     "antes": "https://www.megafutbol.net/articulos/el-fc-barcelona-de-pep-guardiola-una-era-de-dominio-y-revolucion-del-futbol.33/page/la-filosofia-tactica-el-tiki-taka-y-la-revolucion-del-futbol.1",
-     "ahora": "https://es.wikipedia.org/wiki/El_Cl%C3%A1sico"
+     "id": "tiki_taka_etiqueta",
+     "n": "El término 'tiki-taka' que Guardiola rechazaba",
+     "d": "La prensa llamó así a su estilo de pases cortos, pero él mismo lo criticaba: 'tiki-taka sin propósito es basura'. Para él el término triviializaba la complejida",
+     "por": "anclas",
+     "antes": "https://touchlinenotes.com/notes/tiki-taka",
+     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
     },
     {
      "id": "replicacion",
@@ -959,14 +966,6 @@
      "d": "Tras el éxito, muchos equipos internacionales intentaron reproducir el tiki-taka. Bayern, Manchester City y luego la selección española ganadora copiaron el sis",
      "por": "anclas",
      "antes": "https://sportyaura.com/football/barcelonas-tiki-taka-revolution-that-changed-football",
-     "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
-    },
-    {
-     "id": "posesion_critica",
-     "n": "Crítica: posesión excesiva sin resultado ofensivo",
-     "d": "Algunos rivales se quejaban de que el Barcelona circulaba mucho el balón pero no creaba peligro constante. En la final de Champions 2012 contra Chelsea, Guardio",
-     "por": "anclas",
-     "antes": "http://fcbarcelona-funs.blogspot.com/2012/10/fcb-under-pep-guardiolas-2008-2012.html",
      "ahora": "https://es.wikipedia.org/wiki/Bar%C3%A7a_de_Guardiola"
     }
    ]
@@ -1017,19 +1016,19 @@
    "wikipedia": {
     "piezas": 10,
     "con_fuente": 9,
-    "enciclopedia": 2,
+    "enciclopedia": 3,
     "oficial": 0,
     "prensa": 2,
-    "otros": 5,
-    "debiles": 5,
+    "otros": 4,
+    "debiles": 4,
     "cifras": 2,
     "cifras_buena": 1,
     "cifras_blog": 1,
     "comprobado": 5,
     "sin_confirmar": 2,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 0,
     "urls_prensa": 2,
     "urls_otros": 5
@@ -1037,11 +1036,20 @@
    "refuerzo": {
     "consultas": 5,
     "fallos": 0,
-    "reforzadas": 0,
+    "reforzadas": 1,
     "cifras": 0,
     "devueltas": 0
    },
-   "reforzadas": []
+   "reforzadas": [
+    {
+     "id": "desinformacion",
+     "n": "China usa desinformación extranjera contra Taiwán",
+     "d": "Taiwán es objeto frecuente de ataques de desinformación por su influencia geopolítica. China ha intentado sembrar desconfianza en el sistema electoral. Las auto",
+     "por": "anclas",
+     "antes": "https://taiwan.md/es/society/taiwan-political-landscape-and-electoral-system",
+     "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
+    }
+   ]
   },
   {
    "id": "lisboa",
@@ -1089,19 +1097,19 @@
    "wikipedia": {
     "piezas": 17,
     "con_fuente": 17,
-    "enciclopedia": 3,
+    "enciclopedia": 4,
     "oficial": 0,
     "prensa": 0,
-    "otros": 14,
-    "debiles": 14,
+    "otros": 13,
+    "debiles": 13,
     "cifras": 6,
     "cifras_buena": 0,
     "cifras_blog": 6,
     "comprobado": 11,
     "sin_confirmar": 6,
     "cifras_en_fuente": 0,
-    "urls_unicas": 9,
-    "urls_enciclopedia": 2,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
@@ -1109,7 +1117,7 @@
    "refuerzo": {
     "consultas": 10,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 4,
     "cifras": 1,
     "devueltas": 0
    },
@@ -1137,6 +1145,14 @@
      "por": "cifra",
      "antes": "https://queverdeviajes.com/lisboa-en-4-dias",
      "ahora": "https://es.wikipedia.org/wiki/Lisboa"
+    },
+    {
+     "id": "b5",
+     "n": "Mirador de San Pedro de Alcántara: atardecer",
+     "d": "Desde Chiado, arriba hacia San Pedro. Vista panorámica al Tajo, Castillo y Alfama al fondo. Lugar de reencuentro al caer el sol con gente local, música a veces ",
+     "por": "anclas",
+     "antes": "https://www.diariodeunmentiroso.com/ruta-lisboa-4-dias",
+     "ahora": "https://es.wikipedia.org/wiki/Jard%C3%ADn_de_S%C3%A3o_Pedro_de_Alc%C3%A2ntara"
     }
    ]
   },
@@ -1185,28 +1201,28 @@
    },
    "wikipedia": {
     "piezas": 15,
-    "con_fuente": 11,
-    "enciclopedia": 3,
+    "con_fuente": 12,
+    "enciclopedia": 5,
     "oficial": 2,
     "prensa": 0,
-    "otros": 6,
-    "debiles": 6,
+    "otros": 5,
+    "debiles": 5,
     "cifras": 0,
     "cifras_buena": 0,
     "cifras_blog": 0,
     "comprobado": 10,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 10,
-    "urls_enciclopedia": 3,
+    "urls_unicas": 12,
+    "urls_enciclopedia": 5,
     "urls_oficial": 1,
     "urls_prensa": 0,
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 7,
+    "consultas": 9,
     "fallos": 0,
-    "reforzadas": 2,
+    "reforzadas": 4,
     "cifras": 2,
     "devueltas": 0
    },
@@ -1220,12 +1236,28 @@
      "ahora": "https://es.wikipedia.org/wiki/Johan_Cruyff"
     },
     {
+     "id": "falso9",
+     "n": "Messi falso nueve: creatividad del delantero",
+     "d": "Guardiola reposiciona a Messi como falso 9: se retira hacia el mediocampo, desorganiza defensas, crea espacios para extremos. Redefinió el rol del delantero par",
+     "por": "anclas",
+     "antes": "https://latendencia.cl/el-barcelona-de-guardiola-el-equipo-que-reinvento-el-futbol-y-marco-una-era",
+     "ahora": "https://es.wikipedia.org/wiki/Delantero"
+    },
+    {
      "id": "triplete",
      "n": "Temporada 2008-09: triplete histórico",
      "d": "Barcelona gana Liga, Copa y Champions en su primer año. Establece reputación de Guardiola como capaz de implementar sistema ganador en múltiples torneos con jóv",
      "por": "cifra",
      "antes": "https://josep-guardiola.com/es/achievements-es/",
      "ahora": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2008-09"
+    },
+    {
+     "id": "laterales-altos",
+     "n": "Laterales subidos: Daniel Alves carrilero ofensivo",
+     "d": "No solo defienden. Suben como extremos. Crean amplitud. Guardiola evoluciona la posición. Alves participa en tiki-taka mismo desde banda.",
+     "por": "anclas",
+     "antes": "",
+     "ahora": "https://es.wikipedia.org/wiki/Defensa_(f%C3%BAtbol)"
     }
    ]
   },
@@ -1286,14 +1318,14 @@
     "comprobado": 9,
     "sin_confirmar": 1,
     "cifras_en_fuente": 0,
-    "urls_unicas": 13,
-    "urls_enciclopedia": 6,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 0,
     "urls_prensa": 0,
     "urls_otros": 7
    },
    "refuerzo": {
-    "consultas": 10,
+    "consultas": 6,
     "fallos": 0,
     "reforzadas": 5,
     "cifras": 0,
@@ -1306,7 +1338,7 @@
      "d": "En 1453 Bizancio controlaba apenas Constantinopla y unos pocos enclaves. Dos siglos de pérdidas territoriales, conflictos internos y declive demográfico lo habí",
      "por": "anclas",
      "antes": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
-     "ahora": "https://es.wikipedia.org/wiki/Imperio_bizantino"
+     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
     },
     {
      "id": "union_iglesias",
@@ -1314,7 +1346,15 @@
      "d": "La tensión entre la Iglesia Ortodoxa y Roma impidió la llegada de auxilio occidental. Las negociaciones de unión en el Concilio de Florencia (1439) no convencie",
      "por": "anclas",
      "antes": "https://timelessmyths.com/stories/why-did-constantinople-fall",
-     "ahora": "https://es.wikipedia.org/wiki/Cisma_de_Oriente"
+     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
+    },
+    {
+     "id": "canones",
+     "n": "Los cañones de Urbano rompieron las murallas",
+     "d": "El fundidor húngaro Urbano construyó para Mehmed II cañones capaces de derribar las murallas teodosias. Supusieron una ventaja técnica decisiva, aunque los hist",
+     "por": "anclas",
+     "antes": "https://historytimelineatlas.com/events/fall-of-constantinople-1453",
+     "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
     },
     {
      "id": "rutas_comerciales",
@@ -1322,14 +1362,6 @@
      "d": "El control otomano de las rutas hacia Asia encareció el comercio de especias y seda. Portugal y Castilla buscaron vías alternativas por mar, lo que desembocó en",
      "por": "anclas",
      "antes": "https://hispanatolia.com/1453-la-caida-de-constantinopla-el-final-de-un-inicio-y-el-comienzo-de-otro",
-     "ahora": "https://es.wikipedia.org/wiki/Ruta_de_la_Seda"
-    },
-    {
-     "id": "sabios_griegos",
-     "n": "Los sabios griegos huyen a Italia y nutren el Renacimiento",
-     "d": "Intelectuales y manuscritos griegos llegaron a Florencia, Venecia y Roma, reforzando el movimiento humanista que ya despuntaba en Italia y acelerando el Renacim",
-     "por": "anclas",
-     "antes": "https://ateneovalencia.es/blog/tertulia-historica-113/la-caida-de-constantinopla-el-fin-de-un-imperio-y-el-nacimiento-de-un-mundo-nuevo-3721",
      "ahora": "https://es.wikipedia.org/wiki/Ca%C3%ADda_de_Constantinopla"
     },
     {
@@ -1388,27 +1420,27 @@
    "wikipedia": {
     "piezas": 12,
     "con_fuente": 12,
-    "enciclopedia": 7,
+    "enciclopedia": 5,
     "oficial": 0,
     "prensa": 1,
-    "otros": 4,
-    "debiles": 4,
+    "otros": 6,
+    "debiles": 6,
     "cifras": 4,
     "cifras_buena": 1,
     "cifras_blog": 3,
     "comprobado": 5,
     "sin_confirmar": 4,
     "cifras_en_fuente": 0,
-    "urls_unicas": 12,
-    "urls_enciclopedia": 5,
+    "urls_unicas": 10,
+    "urls_enciclopedia": 3,
     "urls_oficial": 0,
     "urls_prensa": 1,
     "urls_otros": 6
    },
    "refuerzo": {
-    "consultas": 7,
+    "consultas": 6,
     "fallos": 0,
-    "reforzadas": 3,
+    "reforzadas": 1,
     "cifras": 0,
     "devueltas": 0
    },
@@ -1420,22 +1452,6 @@
      "por": "anclas",
      "antes": "https://noticiassin.com/opinion/2026/09/27/taiwan-clave-geopolitica-entre-china-y-estados-unidos-2129235",
      "ahora": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_Taiw%C3%A1n"
-    },
-    {
-     "id": "escenario_bloqueo",
-     "n": "Bloqueo naval: la isla no sobreviviría más que meses",
-     "d": "Según analistas citados en Diario Red, si China impone un bloqueo aéreo y naval y EE. UU. no interviene, Taiwán no podría sostenerse más de unos meses. Este esc",
-     "por": "anclas",
-     "antes": "https://www.diario-red.com/articulo/internacional/tres-claves-geopolitica-2026/20260101100000061045.html",
-     "ahora": "https://es.wikipedia.org/wiki/Banco_de_Taiw%C3%A1n"
-    },
-    {
-     "id": "nosabe_ambig",
-     "n": "¿Hasta dónde llega el compromiso real de EE. UU.?",
-     "d": "La ambigüedad estratégica hace imposible saber si Washington intervendría militarmente. En marzo de 2026, el Congreso taiwanés bloqueó tres paquetes de armament",
-     "por": "anclas",
-     "antes": "https://elcapitan.com.ar/tension-geopolitica-taiwan-se-consolida-como-el-eje-del-conflicto-estrategico-entre-china-y-estados-unidos",
-     "ahora": "https://es.wikipedia.org/wiki/Amerika_(miniserie)"
     }
    ]
   }
@@ -1484,7 +1500,7 @@
     "urls_otros": 3
    },
    "refuerzo": {
-    "consultas": 0,
+    "consultas": 3,
     "fallos": 0,
     "reforzadas": 0,
     "cifras": 0,

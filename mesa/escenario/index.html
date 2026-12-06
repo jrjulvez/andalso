@@ -346,7 +346,8 @@ body.en-inicio #articula{visibility:hidden}
 /* el visor de esquemas, dentro de la app */
 #visorE{position:fixed;left:0;right:0;top:0;bottom:calc(var(--pie,160px) + 18px);--arriba:16px;--abajo:4px;z-index:1}
 #visorE[hidden]{display:none}
-#visorE.esq{background:transparent}
+#visorE>.hoja{position:absolute;inset:0}
+#visorE .esq{background:transparent}
 body.primera .hilo{display:none}
 #articula.con-visor .plano,#articula.con-visor svg{display:none}
 body.visor-on #articula::after{display:none}

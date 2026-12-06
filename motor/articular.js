@@ -449,25 +449,31 @@ Devuelve SOLO esto dentro de <json></json>:
   const VACIAS = new Set('el la los las un una unos unas uno de del al en y e o u por para con sin tras desde hasta sobre entre ante bajo segun su sus se que lo este esta estos estas ese esa como mas pero si no ya hay fue era es son tambien cuando donde porque aunque durante antes despues hoy'.split(' '));
   const VENTANA = 400;
   const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  function anclasDe(t) {
+  // palabras demasiado corrientes para probar nada (por su raíz de 6 letras)
+  const GENERALES = new Set('contra global mundial primer primera segundo tercer ultimo sistema estrategia estrategico tecnologia dependencia economia economico historia historico importante general durante ademas despues aunque embargo mientras tiempo manera momento politica gobierno internacional nacional social sociedad millones ciudad centro personas cambio proceso desarrollo situacion problema ejemplo formas principal nuevos grandes crisis control fuerzas guerra region posicion periodo siglos decada temporada equipo jugadores partido juegos campeon titulos victoria derrota europeo europea mundo anterior siguiente actual actualmente famoso conocido conocida importancia influencia relacion relaciones caracter elementos diferentes distintos varios muchos algunos cualquier puede pueden podria tienen hacer haber tambien siempre todavia entonces realidad esencial especial personal publico publica obras obra'.split(' ').map(w => w.slice(0, 6)));
+  // lo que ancla una idea a una página: sus cifras (las de % llevan su %), sus años, sus nombres propios y sus palabras con contenido.
+  // o.tema: lo que ya dice el tema entero no prueba nada de esta idea (en un tema sobre Taiwán, «Taiwán» y «China» salen en todas partes)
+  function anclasDe(t, tema) {
     t = limpia(t);
+    const fuera = tema ? anclasDe(tema) : null, deTema = fuera ? new Set(fuera.nombres.concat(fuera.claves)) : new Set();
     const nums = [...new Set(numerosDe(t).filter(x => x.replace(/\D/g, '').length >= 2))];
+    const pct = [...new Set((t.match(/\d+(?:[.,]\d+)?(?=\s?(?:%|por ciento))/g) || []))];
     const anyos = [...new Set(t.match(/\b(1[0-9]\d\d|20\d\d)\b/g) || [])];
     const nombres = new Set(), claves = new Set();
     t.split(/[.!?:;¿¡]\s+/).forEach(fr => fr.split(/[\s,()«»"“”/]+/).forEach((w, k) => {
       const p = w.replace(/[^\wÁÉÍÓÚÑÜáéíóúñü-]/g, ''), q = sinAcentos(p);
-      if (k > 0 && /^[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{3,}$/.test(p) && !VACIAS.has(q)) nombres.add(q);
-      else if (/^[a-z-]{6,}$/.test(q) && !VACIAS.has(q)) claves.add(q.slice(0, 6)); // palabras con contenido, por su raíz (eruditos ≈ erudito)
+      if (k > 0 && /^[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{3,}$/.test(p) && !VACIAS.has(q)) { if (!deTema.has(q)) nombres.add(q); }
+      else if (/^[a-z-]{6,}$/.test(q) && !VACIAS.has(q) && !GENERALES.has(q.slice(0, 6)) && !deTema.has(q.slice(0, 6))) claves.add(q.slice(0, 6)); // por su raíz (eruditos ≈ erudito)
     }));
-    const n = [...nombres];
-    return { nums, anyos, nombres: n, claves: [...claves].filter(c => !n.some(x => x.startsWith(c))).slice(0, 14) };
+    const n = [...nombres].filter(x => !deTema.has(x.slice(0, 6)));
+    return { nums, pct, anyos, nombres: n, claves: [...claves].filter(c => !n.some(x => x.startsWith(c)) && !(fuera && fuera.nombres.some(x => x.startsWith(c)))).slice(0, 14) };
   }
   // ¿el título del artículo tiene que ver con la idea o con el tema? (sin esto, «Amerika (miniserie)» sostenía una idea sobre EE. UU.)
   const palabrasDe = t => sinAcentos(t).split(/[^a-z0-9ñ]+/).filter(w => (w.length >= 4 || /^\d{3,}$/.test(w)) && !VACIAS.has(w));
   const aTema = (titulo, texto) => { const t = ' ' + palabrasDe(texto).join(' ') + ' '; return palabrasDe(titulo).some(w => t.includes(' ' + w.slice(0, Math.max(4, w.length - 2)))); };
   const plana = t => sinAcentos(String(t || '')).replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/\s+/g, ' ');
   function posiciones(pag, re) { const out = []; let m; re.lastIndex = 0; while ((m = re.exec(pag)) && out.length < 60) { out.push(m.index + (m[1] || '').length); if (re.lastIndex === m.index) re.lastIndex++; } return out; }
-  const posNum = (pag, x) => posiciones(pag, new RegExp('(^|[^\\d.,])(?:' + variantes(x).map(escRe).join('|') + ')(?![\\d]|[.,]\\d)', 'g'));
+  const posNum = (pag, x, pct) => posiciones(pag, new RegExp('(^|[^\\d.,])(?:' + variantes(x).map(escRe).join('|') + ')' + (pct ? '\\s?(?:%|por ciento)' : '(?![\\d]|[.,]\\d)'), 'g'));
   const posPal = (pag, w) => posiciones(pag, new RegExp('(^|[^a-z0-9ñ])' + escRe(w), 'g'));
   function sostiene(texto, a) {
     const pag = plana(texto); if (pag.length < 200) return false;
@@ -476,14 +482,14 @@ Devuelve SOLO esto dentro de <json></json>:
     const otras = fuertes.concat(claves);
     // con cifras: todas en la página y, junto a la primera, otras dos cosas de la idea (o una, si no tiene más)
     if (a.nums.length) {
-      const pn = a.nums.map(x => posNum(pag, x)); if (pn.some(l => !l.length) || !otras.length) return false;
+      const pn = a.nums.map(x => posNum(pag, x, (a.pct || []).includes(x))); if (pn.some(l => !l.length) || !otras.length) return false;
       const cerca = otras.filter(([, l]) => l.some(p => pn[0].some(q => Math.abs(p - q) <= VENTANA)));
       return cerca.length >= Math.min(2, otras.length) && cerca.some(([k]) => k[0] !== 'c' || otras.length === claves.length);
     }
     // sin cifras: en un mismo párrafo, la mitad de sus nombres y años (al menos uno) y dos de sus palabras con contenido
     // (las palabras dan lo concreto: un artículo que solo comparte «China» y «Taiwán» no sostiene una idea sobre un bloqueo naval)
-    if (!fuertes.length || otras.length < 3) return false;
-    const pideF = Math.max(1, Math.ceil(0.5 * fuertes.length)), pideC = Math.min(2, claves.length);
+    if (!fuertes.length || claves.length < 2 || otras.length < 3) return false;
+    const pideF = Math.max(1, Math.ceil(0.5 * fuertes.length)), pideC = Math.min(claves.length, Math.max(2, Math.ceil(0.3 * claves.length)));
     const ev = []; otras.forEach(([k, l]) => l.forEach(p => ev.push([p, k]))); ev.sort((x, y) => x[0] - y[0]);
     const cuenta = new Map(); let ini = 0;
     for (let fin = 0; fin < ev.length; fin++) {
@@ -509,8 +515,8 @@ Devuelve SOLO esto dentro de <json></json>:
     // o.todas (para medir): también las que ya tienen una fuente buena
     const piezas = [es.centro].concat(es.ideas || []).filter(i => i && (o.todas || i.debil || !i.fuente || i.cifra_en_fuente === false));
     for (const i of piezas) {
-      const texto = i.n + '. ' + (i.d || i.sabe || ''), a = anclasDe(texto);
-      if (!a.nums.length && (!(a.nombres.length + a.anyos.length) || a.nombres.length + a.anyos.length + a.claves.length < 3)) continue; // sin nada que se pueda comprobar
+      const texto = i.n + '. ' + (i.d || i.sabe || ''), a = anclasDe(texto, i === es.centro ? '' : temaTxt);
+      if (!a.nums.length && (!(a.nombres.length + a.anyos.length) || a.claves.length < 2)) continue; // sin nada propio que se pueda comprobar
       let hallada = null;
       for (const q of [tema, i.n]) { for (const r of await busca(q)) { if (aTema(r.titulo, texto + ' ' + temaTxt) && sostiene(r.titulo + '. ' + r.texto, a)) { hallada = r; break; } } if (hallada) break; }
       if (!hallada) continue;

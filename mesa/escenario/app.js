@@ -470,7 +470,8 @@ const VVisor = (() => {
     let c = document.getElementById('visorE'); if (c) return c;
     c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c);
     // «Ponte a prueba»: mientras dura, la franja de hilos y los ejemplos se apartan; al salir, no se queda nada colgado
-    new MutationObserver(() => { const p = c.classList.contains('prueba'); if (p === document.body.classList.contains('en-prueba')) return; document.body.classList.toggle('en-prueba', p); if (p) cierraFicha(); else { const a = c.querySelector('.esq-aviso'); if (a) a.classList.remove('on'); } midePie(); }).observe(c, { attributes: true, attributeFilter: ['class'] });
+    // cada visor se monta en su propia hoja dentro de #visorE: al rehacerlo, la vieja se suelta y se destruye después (sus temporizadores no tocan la nueva)
+    caja.mo = new MutationObserver(() => { const h = c.querySelector(':scope > .esq'), p = !!(h && h.classList.contains('prueba')); if (p === document.body.classList.contains('en-prueba')) return; document.body.classList.toggle('en-prueba', p); if (p) cierraFicha(); else { const a = c.querySelector('.esq-aviso'); if (a) a.classList.remove('on'); } midePie(); });
     // en el móvil, al tocar el esquema la cabecera se pliega a la fila del logotipo
     c.addEventListener('pointerdown', () => { if (innerWidth <= 760 && !document.body.classList.contains('plegada')) { document.body.classList.add('plegada'); setTimeout(midePie, 30); } }, true);
     return c;
@@ -479,7 +480,7 @@ const VVisor = (() => {
   function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
     // escritorio: la cabecera arriba, el esquema a todo el ancho debajo y la fila de vistas al pie (pasada 1 de diseño, punto 1)
     return { t: cab.bottom + 28, l: 36, r: 36, b: 56 }; }
-  function quita() { if (V) { clearTimeout(V.auto); try { V.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
+  function quita() { if (V) { clearTimeout(V.auto); const v = V; if (v.hoja) v.hoja.remove(); setTimeout(() => { try { v.api.destruye(); } catch (e) {} }, 600); V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema nace como mapa de ideas y a los 1,6 s se transforma en su forma; después abre en la que dejaste
@@ -488,8 +489,9 @@ const VVisor = (() => {
     const op = { estado: t.esq || null, forma: inicio, margen: M, onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
       onForma: f => { const auto = V && V.destino === f && !V.hecho; if (V && auto) V.hecho = true; t.verComo = f; if (!auto) t.tocado = t.tocado || Date.now(); cierraFicha(); guarda(t); } };
     if (quieto) op.quieto = true;
-    const api = (Esquema.montar || Esquema.crea)(c, datos(t), op);
-    V = { id: t.id, api, firma: firma(t), n: t.capas.length, M, destino: '', hecho: false };
+    const hoja = document.createElement('div'); hoja.className = 'hoja'; c.appendChild(hoja); caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
+    const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
+    V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino: '', hecho: false };
     if (!t.verComo) {
       try { const fs = api.formas ? api.formas() : null; if (fs && !fs.includes(destino)) destino = 'ideas'; } catch (e) {}
       if (destino !== inicio) { const v = V; v.destino = destino; v.auto = setTimeout(() => { if (V !== v) return; try { (api.verComo || api.forma)(destino); } catch (e) {} if (t.verComo !== destino) { v.hecho = true; t.verComo = destino; guarda(t); } }, 1600); }
@@ -869,7 +871,7 @@ function pintaPuertas() {
   }
   let ult = t.capas[t.capas.length - 1], hechas = new Set(t.capas.map(c => c.q)), ps = ((ult && ult.puertas) || []).filter(p => (!p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)) && !hechas.has(p.q)).map(p => Object.assign({}, p));
   if (ps.length < 3 && !t.demo && E.LADOS[t.escenario] && t.capas.length) { const hs = hilosPara(t, null, null) || []; hs.filter(h => !ps.some(p => p.q === h.q)).slice(0, 3 - ps.length).forEach(h => ps.push(h)); }
-  if (t.demo && t.grabado && E.LADOS[t.escenario]) ps = puertasEjemplo(t, ps);
+  if (t.grabado && E.LADOS[t.escenario]) ps = puertasEjemplo(t, ps); // lo grabado (ejemplos y lo que ya teníamos comprobado): sus puertas, según quién eres, calculadas al momento
   if (E.LADOS[t.escenario]) ps.splice(3); // tres hilos para seguir, cada uno con su porqué
   if (vista.extraPuertas && !t.demo) ps.unshift(...vista.extraPuertas(t));
   if (t.mios.length && !t.demo && (vista === VMapa || vista === VMuseo)) ps.push({ q: t.escenario === 'plan' ? '¿Qué te parece mi plan?' : '¿Qué te parece lo mío?', tipo: 'decide', pregunta: `Esto es lo que he puesto yo: ${t.mios.map(m => m.n).join(', ')}. Dime con criterio qué te parece respecto al tema, qué me falta y qué cambiarías. Pon tu propuesta como capa.` });
@@ -877,8 +879,9 @@ function pintaPuertas() {
   const hs = vista.herramientas(t).filter(h => !conVisor || !['mio', 'conecta'].includes(h.id)).concat(!t.demo && t.capas.length ? [{ id: 'comparte', txt: t.compartida ? 'Tu noticia ↗' : 'Compartir', fn: () => comparte(t) }] : []);
   const arriba = vista === VArticula && innerWidth > 760, zh = $('#herr'); zh.innerHTML = '';
   const franja = E.LADOS[t.escenario] && ps.length, corto = p => { const x = String(p.porque || '').replace(/^Porque /i, '').split(/\.(?:\s|$)|[:;(—]|,\s/)[0].trim(); const y = (x.charAt(0).toUpperCase() + x.slice(1)).replace(/\s+(y|e|o|de|del|la|el|en|que|con)$/i, ''); return y.length > 60 ? y.slice(0, 60).replace(/\s+\S*$/, '') + '…' : y; };
+  const rot = [], vistos_ = new Set(); ps.forEach((p, i) => { let r = corto(p); if (vistos_.has(r)) { const resto = String(p.porque || '').replace(/^[^:,;.]*[:,;.]\s*(y\s+)?/, ''); const r2 = corto({ porque: resto }); if (r2) r = r2; } vistos_.add(r); rot[i] = r; }); // dos rótulos iguales no dicen nada: el segundo dice lo que sigue
   z.classList.toggle('franja', !!franja);
-  z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(corto(p)) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
+  z.innerHTML = (franja ? `<div class="sigue"><span>Sigue por aquí</span><b>Pensado para ti</b></div>` : '') + ps.map((p, i) => `<button class="puerta ${p.tipo || ''}${p.porque ? ' conporque' : ''}${p.tuyo ? ' tuyo' : ''}" data-p="${i}" title="${esc(p.porque || '')}"><i>${franja && p.porque ? esc(rot[i]) : TIPO[p.tipo] || 'tira'}</i>${esc(p.q)}${p.porque && !franja ? `<small class="porque">${esc(p.porque)}</small>` : ''}</button>`).join('') + hs.map((h, i) => `<button class="bmio${modo && modo === h.id ? ' on' : ''}" data-h="${i}">${modo && modo === h.id ? (h.id === 'conecta' ? (primero ? 'Toca el otro…' : 'Toca el primero…') : 'Toca dónde…') : esc(h.txt)}</button>`).join('');
   if (arriba) z.querySelectorAll('[data-h]').forEach(b => zh.appendChild(b)); // en el esquema, tus herramientas van arriba, bajo el título
   z.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = ps[+b.dataset.p]; if (p.demo) return ponDemo(p.demo); if (p.grabada != null && t.grabado) return creceGrabado(t, p.grabada); if (p.tipo === 'prueba') return fichaPrueba(t, p); pregunta(p.pregunta || p.q, p.q); });
   [...z.querySelectorAll('[data-h]'), ...zh.querySelectorAll('[data-h]')].forEach(b => b.onclick = ev => {
@@ -891,7 +894,9 @@ function pintaPuertas() {
 // los hilos de un ejemplo según quién eres: las opciones grabadas (crecen sin gastar) con su porqué honrado, ordenadas por tu perfil,
 // y, si motor/hilos.js propone uno tuyo que no estaba grabado, ese también (ese sí necesita tu cuenta)
 function puertasEjemplo(t, ps) {
-  const H = HI(); if (H && typeof H.deOpciones === 'function') { try { const r = H.deOpciones(t, perfilH(t), historialDe(t), ps); if (Array.isArray(r) && r.length) return r; } catch (e) {} }
+  const H = HI(); // motor/hilos.js (pasada 2): las opciones grabadas dichas para tu perfil, con su índice «grabada» para crecer sin IA
+  if (H && typeof H.puertas === 'function') { try { const r = H.puertas(t, perfilH(t), historialDe(t)); if (Array.isArray(r) && r.length) return r.slice(0, 3).map(p => p.grabada == null && t.demo ? Object.assign({}, p, { tuyo: true }) : p); } catch (e) { console.warn('hilos', e); } }
+  // sin el motor: las opciones grabadas con un porqué honrado, ordenadas por tu perfil
   const p = perfil(), n = p.nivel || nivelDe(p.estudia), esp = /^espa/i.test(p.donde || ''), lejos = p.donde && !esp;
   const et = { relaciona: esp ? 'Vives en España · también pasó aquí' : lejos ? 'Lo que pasó en la península' : 'En la península · también pasó aquí',
     estudia: n === 'bach' ? 'Para tu examen de Bachillerato' : n === 'uni' ? 'Lo que se pregunta en clase' : n === 'cur' ? 'Lo que cae en los exámenes' : 'Para quien estudia esto en Bachillerato', amplia: 'Lo que aún no has abierto' };
@@ -1304,7 +1309,8 @@ function anexoHilos(t, capaNueva) { // lo que se añade al prompt de la capa par
   try {
     const tt = capaNueva ? Object.assign({}, t, { capas: t.capas.concat([capaNueva]) }) : t, pr = H.prompt(tt, perfilH(t), historialDe(t));
     const reglas = pr.sistema.split('\n').slice(1, -1).join('\n'), us = pr.usuario.split('\n').filter(l => /^(PERFIL|YA HA PREGUNTADO)/.test(l)).join('\n');
-    return `\n\nHILOS PARA SEGUIR. Añade al mismo objeto JSON la clave "hilos" (de 3 a 5), que sustituye a "sigue":\n${reglas}\n${us}\nFormato: "hilos":[{"tipo":"acercar|cruzar|escapa|postura|despues|prueba","pregunta":"¿…?","porque":"…","anade":{"lado":"id de uno de tus papeles, o lazo o repaso","rama":"2 a 5 palabras","cuelga":["id de idea"]}}]`;
+    const P = perfilH(t), nada = !P.pais && !P.ciudad && !P.estudia ? '\nNo sabemos qué estudia ni dónde vive: no escribas «Porque estudias» ni «Porque vives en»; empieza el porqué por «Te falta».' : '';
+    return `\n\nHILOS PARA SEGUIR. Añade al mismo objeto JSON la clave "hilos" (de 3 a 5), que sustituye a "sigue":\n${reglas}\n${us}${nada}\nFormato: "hilos":[{"tipo":"acercar|cruzar|escapa|postura|despues|prueba","pregunta":"¿…?","porque":"…","anade":{"lado":"id de uno de tus papeles, o lazo o repaso","rama":"2 a 5 palabras","cuelga":["id de idea"]}}]`;
   } catch (e) { return ''; }
 }
 function hilosPara(t, capa, iaHilos) { // reglas + lo que ha dicho la IA (manda la IA si pasa las reglas) → puertas
@@ -1312,7 +1318,7 @@ function hilosPara(t, capa, iaHilos) { // reglas + lo que ha dicho la IA (manda 
   try {
     const tt = capa ? Object.assign({}, t, { capas: t.capas.filter(c => c.id !== capa.id).concat([capa]) }) : t, P = perfilH(t), hist = historialDe(t);
     const base = H.hilos(tt, P, hist), ia = iaHilos && iaHilos.length ? H.deIA({ hilos: iaHilos }, tt, P, hist) : [];
-    return H.afina(base, ia, tt, P, hist).map(h => ({ q: h.pregunta, tipo: h.tipo, porque: h.porque, anade: h.anade || null, gasta: h.gasta, hilo: true, de: h.de || 'reglas' }));
+    return H.afina(base, ia, tt, P, hist).map(h => Object.assign({ q: h.pregunta, tipo: h.tipo, porque: h.porque, anade: h.anade || null, gasta: h.gasta, hilo: true, de: h.de || 'reglas' }, h.grabada != null ? { grabada: h.grabada } : {})); // la «grabada» se conserva: es lo que deja crecer sin IA
   } catch (e) { return null; }
 }
 function fichaPrueba(t, p) { // «ponte a prueba»: con lo que ya tienes, sin gastar nada
@@ -1343,7 +1349,8 @@ async function articula(t, q, etiqueta) {
       t.formaLibre = FL; capa = capaDeEsquema(es, t, etiqueta || q);
       const SIG = { nosabe: ['escapa', 'Te falta lo que aún no se sabe'], decide: ['postura', 'Te falta decidir qué piensas tú'], cruza: ['cruzar', 'Te falta cruzarlo con lo que ya sabes'], donde: perfilH(t).pais ? ['acercar', 'Porque vives en ' + perfilH(t).pais] : null };
       const delMotor = (es.sigue || []).filter(x => SIG[x.tipo] && SIG[x.tipo] !== null).map(x => ({ tipo: SIG[x.tipo][0], pregunta: x.q, porque: SIG[x.tipo][1] })); // las opciones del motor se funden con los hilos, no se suman
-      const hs = hilosPara(t, capa, (Array.isArray(crudo.hilos) ? crudo.hilos : []).concat(delMotor)); if (hs && hs.length >= 3) capa.puertas = hs;
+      const TIPO_IA = { escape: 'escapa', escapar: 'escapa', cruza: 'cruzar', acerca: 'acercar' }, iaH = (Array.isArray(crudo.hilos) ? crudo.hilos : []).map(h => h && TIPO_IA[h.tipo] ? Object.assign({}, h, { tipo: TIPO_IA[h.tipo] }) : h);
+      const hs = hilosPara(t, capa, iaH.concat(delMotor)); if (hs && hs.length) capa.puertas = hs.concat((capa.puertas || []).filter(p => !hs.some(h => h.q === p.q))).slice(0, 5); // si las reglas dejan menos de tres, se completan con las opciones del motor
     } else capa = E.leeCapa(await llama(E.cuerpo(E.armaPrompt(t, q, { escenario: t.escenario, tipo: sem.tipo, leido, perfil: perfilDe(t) })), 'Buscando'), etiqueta || q, t.escenario);
     if (!capa.elementos.length) throw new Error('no he encontrado nada que se pueda poner aquí con seguridad.');
     if (primera) { t.titulo = capa.titulo_tema || q.slice(0, 40); t.sub = capa.subtitulo || ''; pintaCab(); }
