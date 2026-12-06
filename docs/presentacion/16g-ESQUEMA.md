@@ -1,4 +1,4 @@
-Estado: séptima pasada hecha (06-12-2026; ver «Séptima pasada» y «Sexta pasada» abajo, y antes «Tercera», «Cuarta» y «Quinta pasada»). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
+Estado: octava pasada hecha (06-12-2026; ver «Octava pasada», «Séptima pasada» y «Sexta pasada» abajo, y antes «Tercera», «Cuarta» y «Quinta pasada»). Segunda pasada: Hecho: los 10 arreglos de diseño de `docs/equipo/criticas/pasada1-diseno.md` (nombres de anillo pegados a su grupo, ningún punto sin rótulo, sin «…», encuadre que cuenta los rótulos, 28 ideas sin salirse), «ver crecer» (`enfoca`, halo «nuevo», la pregunta como nodo), abrir en la forma del tema desde el mapa de ideas, la constelación de posturas con dos ejes y polos, y en el móvil el esquema como espina, ficha a pantalla completa y huecos a la vista; API v2 abajo; `herramientas/pruebas/esquema.js` en verde en escritorio y móvil, sin errores de consola. Falta: que la app use la API v2 (abrir con `desde:'ideas'`, `ejes`/`eje` desde el motor, esconder su franja con el evento `prueba`) y probar los gestos en un iPhone de verdad.
 
 # 16g · El visor de esquemas: el mismo esquema, visto de varias formas
 
@@ -185,13 +185,21 @@ Medido en la app (`mesa/escenario/`) con los nueve ejemplos, en cada forma y en 
 
 Capturas nuevas: `app-escritorio-*.png` y `app-movil-*.png` (Constitución, desamortización y 98 en constelación, causa y tiempo) y `app-escritorio-ficha.png`.
 
+## Octava pasada (06-12-2026): un solape y unas cabeceras
+
+- **Constelación en «Ponte a prueba», sin rótulos montados.** Caso: 1978 con Bachillerato y Madrid, con el hilo «Para el examen, ¿qué dicen los artículos 1 y 2?», en la constelación y con la prueba abierta. «La matanza de Atocha» no encontraba sitio por ningún lado, el rótulo de la Amnistía había ocupado el de arriba y Atocha acababa encima (135x11 px). Ahora, en las formas libres, si ningún lado cabe, la idea entera se corre un poco (de 14 en 14 px, en ocho direcciones y hasta 56 px) hacia donde haya sitio, antes de acortar el rótulo o dejarlo encima.
+- **Cabeceras que se leen en los dos sentidos.** En el móvil las columnas se leen de arriba abajo empezando por el origen, y «Antes de eso» debajo de «El origen» parecía aún más antiguo. Del más lejano al más cercano, ahora son «El origen», «Primeros pasos», «El camino», «Causa de la causa» y «Causa directa». Ya no salen «Antes de eso», «Mucho antes» ni «Lo más lejano».
+- **Prueba.**
+  - El bloque 11 repite el caso de la crítica en escritorio: cuatro rondas de «Ponte a prueba», sin ningún solape. Captura: `app-escritorio-1978-articulos-prueba.png`.
+  - El bloque 10 rechaza las cabeceras viejas.
+
 ## Séptima pasada (06-12-2026)
 
 Críticas `docs/equipo/criticas/pasada5-diseno.md` y `pasada5-estudiante.md`. Se respeta el `formasDe` del jefe (mapa con 6 lugares o más y más de un tercio) y los papeles nuevos de `docs/contenido/constitucion-1978.json`.
 
 - **La causa de 1978 ya no es una lista** (N2). Si no cabe de ancho, primero «Lo que sigue abierto» deja de tener columna propia y va al pie de la última; solo después se juntan columnas del lado que más tiene. En 1978 el lado de antes queda en tres columnas («El origen», «Causa de la causa», «Causa directa»), con unos 49 px entre ideas.
 - **Las columnas de antes van por fecha.** Ahora cuenta como anterior lo que acaba antes de que empiece lo otro y también lo que empezó un año antes (los tramos de más de 30 años, solo lo primero). Una columna más lejana nunca tiene algo que empezó después que lo de una columna más cercana. En el 98, Weyler (1896-1898) y «Hasta la última peseta» (1891-1898) ya no van entre el Maine y la pregunta: la reconcentración va con el Maine, encima de él; «Hasta la última peseta», en «Causa de la causa», y pegado a la pregunta solo queda el Tratado de París (diciembre de 1898). Dentro de una columna, un tramo de años cuenta por su mitad («Siete ponentes», 1977-1978, ya no va antes que Atocha).
-- **Los nombres de antes, siempre de lo más lejano a lo más cercano**: «El origen», «Mucho antes», «Antes de eso», «Causa de la causa», «Causa directa» (con una sola, «De dónde viene»). Como mucho cuatro columnas de antes, también en el móvil; ya no sale «Lo más lejano».
+- **Los nombres de antes, siempre de lo más lejano a lo más cercano**: «El origen», «Mucho antes», «Antes de eso», «Causa de la causa», «Causa directa» (en la octava pasada, «Primeros pasos» y «El camino» sustituyen a los dos del medio) (con una sola, «De dónde viene»). Como mucho cuatro columnas de antes, también en el móvil; ya no sale «Lo más lejano».
 - **Huecos de «Ponte a prueba»**:
   - el año del hueco va en una segunda línea y el hueco no se ensancha: ya no pisa su punto ni la espina del mapa de ideas en el móvil, ni se sale por el borde;
   - al medir, un hueco ocupa lo que ocupe más, el hueco o la pieza, y al empezar la prueba todo se recoloca con esas medidas (antes se colocaba con la pieza y el hueco era más ancho: en 1978, en el móvil, dos huecos se pisaban);

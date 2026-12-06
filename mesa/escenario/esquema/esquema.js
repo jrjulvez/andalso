@@ -859,8 +859,9 @@
       // cabeceras por nivel, nunca repetidas (se eligen del centro hacia fuera): el nombre dice a qué distancia del hecho está la columna
       // las de antes dicen el orden sin dudas (causa directa, causa de la causa… y el origen, lo más lejano) y llevan los años que cubren
       const DESP_N = ['Lo que provocó', 'Lo que vino después', 'Y más tarde', 'A la larga', 'Lo último'];
-      // de lo más cercano a lo más lejano: causa directa, causa de la causa, antes de eso, mucho antes… y la última, el origen
-      const antesN = (k, G) => (G === 1 ? 'De dónde viene' : k === G - 1 && k >= 2 ? 'El origen' : ['Causa directa', 'Causa de la causa', 'Antes de eso', 'Mucho antes'][k] || 'Antes (' + (k + 1) + ')');
+      // de lo más cercano a lo más lejano: causa directa, causa de la causa… y la última, el origen. Entre el origen y la causa de la causa,
+      // nombres que se leen bien en los dos sentidos (en el móvil se leen de arriba abajo, desde el origen): primeros pasos, el camino
+      const antesN = (k, G) => (G === 1 ? 'De dónde viene' : k === 0 ? 'Causa directa' : k === 1 ? 'Causa de la causa' : k === G - 1 ? 'El origen' : k === G - 2 ? 'Primeros pasos' : 'El camino');
       const todas = (cs, r_) => cs.every(i => rol(i) === r_), hayPost = cols.some(cs => todas(cs, 'postura'));
       const cabezas = cols.map(() => ''), usadas = new Set(), especial = {};
       cols.forEach((cs, n) => { const d = n - n0; especial[n] = !d ? (pregunta ? 'La pregunta' : 'El hecho') : todas(cs, 'postura') ? 'Las explicaciones' : d > 0 && todas(cs, 'abierto') ? 'Lo que sigue abierto' : d === -1 && pregunta && hayPost && todas(cs, 'antes') ? 'Lo que pasó' : ''; });
@@ -1267,6 +1268,13 @@
         };
         let ok = intenta();
         for (let n = 1; !ok && n <= 3 && dentro && N.lado !== 'medio' && !N.i.centro; n++) { const f = HACIA[N.lado] || [16, 0], d = [f[0] * n, f[1] * n], B = caja(N, N.lado, d); if (!choca(B, N) && !fueraV(B)) { N.dox = d[0]; N.doy = d[1]; ocup.push([...B, N]); ok = true; } }
+        // en las formas libres (la constelación), si ningún lado cabe, la idea entera se corre un poco hacia donde haya sitio, antes de acortar el rótulo
+        if (!ok && dentro && !fijos && N.lado !== 'medio' && !N.i.centro && S.forma !== 'ideas') {
+          busca: for (let n = 1; n <= 4; n++) for (const [ux, uy] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) for (const l of lados) {
+            const d = [ux * 14 * n, uy * 14 * n], B = caja(N, l, d), P = [x + d[0] - N.r - 1, y + d[1] - N.r - 1, x + d[0] + N.r + 1, y + d[1] + N.r + 1];
+            if (!choca(B, N) && !choca(P, N) && !fueraV(B)) { N.dox = d[0]; N.doy = d[1]; N.edx = 0; N.el.style.setProperty('--edx', '0px'); ponLado(N, l); ocup.push([...B, N], [...P, N]); ok = true; break busca; }
+          }
+        }
         if (!ok && dentro && N.el.querySelector('small').style.display !== 'none' && !N.el.classList.contains('breve')) { N.el.classList.add('breve1'); mide(N); ok = intenta(); }
         // si aun así choca, se lee igual (encima de lo menos importante): solo se queda sin nombre muy de lejos
         if (!ok && (S.cam.k >= .6 || N.i.centro || N.i.nota || N.i.mia || N.id === S.foco || hueco(N))) { ocup.push([...caja(N, N.lado, [0, 0]), N]); ok = true; }

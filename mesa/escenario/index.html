@@ -537,7 +537,10 @@ body.en-prueba #puertas,body.en-prueba .invita,body.en-prueba #herr{display:none
   /* pasada 7 · N1: con hilos, «para que crezca, entra» en una línea; los huecos de la semilla, en dos columnas y enteros sobre la pila */
   .entra.conhilos{flex-wrap:nowrap;padding:6px 6px 6px 14px;gap:6px;border-radius:999px}.entra.conhilos p{flex:1 1 auto;font-size:13.5px;white-space:nowrap}
   .entra.conhilos p .pr,.entra.conhilos .alta{display:none}.entra.conhilos button{padding:7px 12px}
-  .entra.conhilos p.separece{display:none}
+  .entra.conhilos{flex-wrap:wrap;row-gap:0}.entra.conhilos:has(.separece){border-radius:18px;padding-bottom:7px}
+  .entra.conhilos p.separece{order:3;flex:1 1 100%;margin:0;padding:0 0 0 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entra.conhilos p.separece button{font-size:12.5px}
+  /* la cabecera, con fondo cuando no hay visor: lo que se desliza (la semilla) no pasa por debajo del logotipo a la vista */
+  body:not(.visor-on) .cab::before{content:"";position:absolute;z-index:-1;left:-16px;width:100vw;top:calc(-1 * max(14px,env(safe-area-inset-top)));bottom:-12px;background:linear-gradient(180deg,var(--fondo) 0,var(--fondo) calc(100% - 14px),rgba(11,13,18,0));pointer-events:none}
   .rot.conhueco small{width:calc(50vw - 30px);font-size:14px;margin-top:4px}
   .pz.centro.semilla .wiki .fr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
   .pz.centro.semilla .wiki{font-size:14.5px;margin:10px 0 8px;padding-top:8px}

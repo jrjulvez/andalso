@@ -285,18 +285,21 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       ok(/línea del tiempo/.test(antes5) && !/línea del tiempo/.test(des5) && await forma(p) === 'causa', 'al pasar a «Causa y efecto», el subtítulo ya no dice «Visto como línea del tiempo»');
       await foto(p, '62-subtitulo-causa'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
     // pasada 7 · N1: la semilla sin cuenta se ve entera: sus huecos con nombre, sobre la pila de abajo, con 0 a 3 hilos y con Wikipedia bien o en 429
-    for (const [nh, w429] of [[0, false], [1, false], [3, false], [2, true], [0, true]]) {
+    for (const [nh, w429, qq] of [[0, false], [1, false], [3, false], [2, true], [0, true], [3, true, 'Comparar la constitución de 1931 con la de 1978']]) {
       c = await contexto(); p = await abre(c);
       const EXT = 'El término de Paz de Westfalia se refiere a los dos tratados de paz de Osnabrück y Münster, firmados el 24 de octubre de 1648, este último en la Sala de la Paz del Ayuntamiento de Münster, en la región histórica de Westfalia, con los cuales finalizó la guerra de los Treinta Años en Alemania y la guerra de los Ochenta Años entre España y los Países Bajos.';
       await p.route('https://es.wikipedia.org/**', r => { const u = r.request().url(); if (w429) return r.fulfill({ status: 429, body: 'x' }); if (/list=search/.test(u)) return r.fulfill({ json: { query: { search: [{ title: 'Paz de Westfalia' }] } } });
         return r.fulfill({ json: { type: 'standard', title: 'Paz de Westfalia', extract: EXT, content_urls: { desktop: { page: 'https://es.wikipedia.org/wiki/Paz_de_Westfalia' } } } }); });
       await p.evaluate(n => { const H = window.andalsoMotor.hilos, F = [['¿Qué pasó en Madrid cuando se firmó la paz con las Provincias Unidas?', 'acercar', 'Porque vives en Madrid: la corte de Felipe IV firmó en Münster'], ['¿Por qué se dice que Westfalia inventó los Estados modernos?', 'postura', 'Te falta la otra postura: muchos historiadores lo discuten'], ['¿Qué perdió España en Münster?', 'despues', 'Te falta lo que vino después']];
         H.puertas = () => F.slice(0, n).map(([q, tipo, porque]) => ({ q, tipo, porque, gasta: 'hilo', hilo: true })); }, nh); // el motor, simulado con 0 a 3 hilos
-      await p.fill('#q', 'la Paz de Westfalia'); await p.locator('#enviar').click(); await p.waitForTimeout(3500);
+      await p.fill('#q', qq || 'la Paz de Westfalia'); await p.locator('#enviar').click(); await p.waitForTimeout(3500);
       const m = await p.evaluate(mv => { const vis = s => [...document.querySelectorAll(s)].filter(x => x.offsetParent && x.getBoundingClientRect().height);
         const pila = Math.min(...['.entra', '#puertas .puerta', '#pide'].flatMap(s => vis(s).map(x => x.getBoundingClientRect().top))), cab = document.querySelector('#cab').getBoundingClientRect().bottom, W = innerWidth;
         const hz = vis('#articula .rot').map(x => x.getBoundingClientRect()); return { n: hz.length, dentro: hz.filter(r => r.top >= cab && r.bottom <= pila && r.left >= 0 && r.right <= W).length, pila: Math.round(pila), hilos: vis('#puertas .puerta').length, entra: vis('.entra').length }; }, mov);
       ok(m.n >= 4 && m.dentro === m.n && m.entra === 1 && m.hilos === nh, `semilla con ${nh} hilos${w429 ? ', Wikipedia en 429' : ''}: los ${m.n} huecos se ven enteros sobre la pila (que empieza en y=${m.pila}) y «para que crezca, entra» sigue (${m.dentro}/${m.n}, ${m.hilos} hilos)`);
+      if (qq) { const pl = await p.evaluate(() => { const e = document.querySelector('.entra'), s_ = e && e.querySelector('.separece'); return { pleg: !!(e && e.classList.contains('conhilos')), alto: e ? Math.round(e.getBoundingClientRect().height) : 0, se: !!(s_ && s_.offsetParent), fondo: getComputedStyle(document.querySelector('#cab'), '::before').content }; });
+        ok(pl.se && (!mov || (pl.pleg && pl.alto <= 80)), `con «Se parece a…» y hilos, «para que crezca, entra» va plegada (${pl.alto} px) y el parecido sigue a la vista`);
+        if (mov) ok(pl.fondo && pl.fondo !== 'none', 'la cabecera tiene fondo: lo que se desliza no pasa por debajo del logotipo'); await foto(p, '66-semilla-se-parece'); }
       if (nh === 3 && !w429) await foto(p, '63-semilla-3hilos'); if (nh === 0 && w429) await foto(p, '64-semilla-0hilos-429');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close();
     }

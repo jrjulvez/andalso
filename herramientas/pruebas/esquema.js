@@ -4,6 +4,7 @@
 // Segunda pasada: abre en las ideas y se transforma en la forma del tema; ningún punto sin rótulo ni «…»; la pregunta del hilo
 // como nodo con halo «nuevo» y la cámara en lo nuevo; la constelación con ejes; 28 ideas; en el móvil, esquema (no lista),
 // ficha a pantalla completa y huecos que no tapa el banco.
+// Octava (bloque 11): 1978 con el hilo de los artículos, constelación y prueba, sin rótulos que se pisan; cabeceras que se leen en los dos sentidos.
 // Séptima pasada (bloque 11): la causa de 1978 sin lista, columnas de antes por fecha, nombres en orden, huecos que no pisan y la ficha que no tapa.
 // Sexta pasada: en causa y efecto mandan las fechas (el 98, Mendizábal tras Madoz y 1978); en el móvil, el centro a la vista al entrar,
 // el dedo que recorre sin arrastrar, la nota que no tapa y «Ponte a prueba» sin huecos iguales.
@@ -401,7 +402,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
         const cad = ideas.filter(o => !o.i.centro && rolDe(o.i) === 'cadena' && iv(o.i.fecha));
         cad.forEach(a => cad.forEach(b => { if (a === b || lado(a) !== lado(b) || !lado(a)) return; const da = Math.abs(pos(a) - p0), db = Math.abs(pos(b) - p0); if (da <= db) return; const A = iv(a.i.fecha), B = iv(b.i.fecha); if (lado(a) < 0 ? previo(B, A) : previo(A, B)) malos.push(`${a.i.id} (${a.i.fecha}) más lejos que ${b.i.id} (${b.i.fecha})`); }));
         // los nombres de las columnas de antes, de lo más lejano a lo más cercano, siempre en este orden
-        const ORDEN_N = ['El origen', 'Mucho antes', 'Antes de eso', 'Causa de la causa', 'Causa directa'];
+        const ORDEN_N = ['El origen', 'Primeros pasos', 'El camino', 'Causa de la causa', 'Causa directa'];
+        if (cabs.some(cb => /^(antes de eso|mucho antes|lo más lejano)$/i.test(cb.t))) malos.push('cabecera que no dice el orden en los dos sentidos: ' + cabs.map(cb => cb.t).join(' · '));
         const nAntes = orden.filter(n => cabs[n] && ORDEN_N.includes(cabs[n].t) && (movil ? cabs[n].r.top < C0.y : cabs[n].r.left < C0.x)).map(n => cabs[n].t);
         nAntes.forEach((t, k) => { if (k && ORDEN_N.indexOf(t) <= ORDEN_N.indexOf(nAntes[k - 1])) malos.push(`cabeceras fuera de orden: ${nAntes.join(' → ')}`); });
         const ladoId = id => { const o = ideas.find(x => x.i.id === id); return o ? lado(o) : null; }, dist = id => { const o = ideas.find(x => x.i.id === id); return o ? Math.abs(pos(o) - p0) : null; };
@@ -410,7 +412,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       }, movil);
       const nom = C.id.replace('ej-', '');
       ok(r.malos.length === 0, `${pre} ${nom}: en causa y efecto mandan las fechas` + (r.malos.length ? ': ' + r.malos.slice(0, 4).join(' | ') : ''));
-      ok(!r.cabs.some(t => /^(antes aún|más atrás)$/i.test(t)), `${pre} ${nom}: cabeceras que dicen el orden (${r.cabs.join(' · ')})`);
+      ok(!r.cabs.some(t => /^(antes aún|más atrás|antes de eso|mucho antes|lo más lejano)$/i.test(t)), `${pre} ${nom}: cabeceras que dicen el orden (${r.cabs.join(' · ')})`);
       C.antes.forEach(id => ok(r.ladoId[id] === -1, `${pre} ${nom}: «${id}» va en el lado de antes (${r.ladoId[id]})`));
       C.despues.forEach(id => ok(r.ladoId[id] === 1, `${pre} ${nom}: «${id}» va después del centro (${r.ladoId[id]})`));
       (C.margen || []).forEach(id => ok(r.enMargen.includes(id) || r.ladoId[id] === 1, `${pre} ${nom}: «${id}» (1855-1895, sin relación) al margen o después`));
@@ -523,6 +525,21 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     const f = await p.evaluate(() => { const c = document.querySelector('#visorE .esq-idea.centro .et').getBoundingClientRect(), fi = document.querySelector('#visorE .esq-ficha').getBoundingClientRect(), mm = document.querySelector('#visorE .esq-idea[data-id="maine"] .p').getBoundingClientRect(); return { tapa: c.right > fi.left + 4, maine: mm.left > 0 }; });
     ok(!f.tapa && f.maine, `escritorio 98, causa: la ficha no tapa la pregunta y el Maine sigue a la vista (${JSON.stringify(f)})`);
     ok(await p.$eval('#visorE .esq-formas [data-f="constelacion"]', e => e.textContent.trim()) === 'Constelación', 'el 98 sin ejes: la pestaña se llama «Constelación»');
+    // la crítica de la pasada 6: Bachillerato y Madrid, 1978, el hilo de los artículos 1 y 2, la constelación y «Ponte a prueba» (varias rondas):
+    // ningún rótulo pisa a otro (Atocha y la Amnistía se pisaban 135x11 px). Si ningún lado cabe, la idea se corre un poco hacia donde hay sitio.
+    {
+      await p.goto(`http://localhost:${PUERTO}/mesa/escenario/`); await espera(2500);
+      await p.click('[data-niv="bach"]').catch(() => {}); await espera(400); await p.click('#tudonde').catch(() => {}); await espera(300); await p.click('#dondes [data-d="Madrid"]').catch(() => {}); await espera(600);
+      const l = p.locator('[data-ej="ej-constitucion-1978"]').first(); await l.scrollIntoViewIfNeeded().catch(() => {}); await l.click(); await espera(3600);
+      const como = await p.evaluate(async () => { const b = [...document.querySelectorAll('[data-p]')].find(x => /artículos/.test(x.textContent)); if (b) { b.click(); return 'app'; } const j = await (await fetch('../../docs/contenido/constitucion-1978.json')).json(), o = j.opciones.find(x => /artículos/.test(x.texto)); document.querySelector('#visorE .hoja').esquema.poner({ q: o.texto, ideas: o.anade, relaciones: o.relaciones }, { halo: false }); return 'api'; });
+      await espera(5000);
+      const solapes = () => p.evaluate(() => { const N = [...document.querySelectorAll('#visorE .esq-idea:not(.fuera):not(.centro)')].filter(e => e.offsetParent).map(e => { const ks = [...e.querySelectorAll('*')].filter(x => x.children.length === 0 && x.textContent.trim() && getComputedStyle(x).display !== 'none').map(x => x.getBoundingClientRect()).filter(r => r.width > 2); return ks.length ? { t: e.dataset.id, L: Math.min(...ks.map(r => r.left)), T: Math.min(...ks.map(r => r.top)), R: Math.max(...ks.map(r => r.right)), B: Math.max(...ks.map(r => r.bottom)) } : null; }).filter(Boolean);
+        const o = []; for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], c = N[j], w = Math.min(a.R, c.R) - Math.max(a.L, c.L), h = Math.min(a.B, c.B) - Math.max(a.T, c.T); if (w > 4 && h > 4) o.push(`${a.t}×${c.t} (${Math.round(w)}x${Math.round(h)})`); } return o; });
+      await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.verComo('constelacion')); await espera(1800);
+      const sol = (await solapes()).map(x => 'sin prueba: ' + x);
+      for (let k = 0; k < 4; k++) { await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(false)); await espera(700); await p.evaluate(() => document.querySelector('#visorE .hoja').esquema.prueba(true)); await espera(2000); (await solapes()).forEach(x => sol.push(`ronda ${k + 1}: ${x}`)); if (!k) await p.screenshot({ path: `${SAL}/app-escritorio-1978-articulos-prueba.png` }); }
+      ok(sol.length === 0, `escritorio 1978 con el hilo de los artículos (${como}), constelación y «Ponte a prueba» en 4 rondas: ningún rótulo pisa a otro` + (sol.length ? ': ' + [...new Set(sol)].slice(0, 4).join(' | ') : ''));
+    }
     await ctx.close();
     // los huecos
     const malos = [];
