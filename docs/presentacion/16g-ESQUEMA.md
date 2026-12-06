@@ -205,6 +205,7 @@ Encargo `docs/equipo/encargos/18-pasada6.md` (puntos 2 y 6) y lo que la crítica
   - el evento `prueba` sale antes de elegir los huecos: la app esconde su franja, el visor cambia de alto y los huecos se eligen ya con el alto final (antes el centro y algún hueco caían bajo el banco en la constelación del móvil);
   - si el visor cambia de alto durante la prueba, la cámara vuelve a los huecos.
 - **Detalles**: el centro no repite el año si ya va en su título («Mendizábal (1836)»). En la línea del tiempo del móvil, el encuadre cuenta la columna de años: «250 a. C.» ya no queda pegado al borde.
+- **Rótulos que no se pisan al recorrer** (`despeja`): una idea que ya está bajo la cabecera (en el móvil, al bajar la cámara hasta el centro) no se fía de ella para elegir lado; antes, en la constelación de 1978, «Los Pactos de la Moncloa» y «Siete ponentes» se quedaban sin lado bueno y se montaban. Y un rótulo solo se da la vuelta si al otro lado se lee: en la línea del tiempo, la nota larga de Mendizábal ya no salta a la izquierda, fuera de la pantalla.
 - **API**: sin cambios de firma. En `visor.esquema().ideas`, una idea que cambió de lado lleva `papelDato` (el papel original) y `giro` (`'antes'` o `'despues'`).
 - **Prueba**: `herramientas/pruebas/esquema.js`, bloque 10, en escritorio y móvil (ahora con `deviceScaleFactor` 1):
   - en causa y efecto, ninguna idea al lado equivocado del centro ni más lejos de lo que le toca por fecha, en el 98, en Mendizábal tras tirar del hilo de Madoz en la app y en 1978;

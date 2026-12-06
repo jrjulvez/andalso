@@ -1242,6 +1242,8 @@
             N.edx = 0; let B = caja(N, l, [0, 0]);
             // arriba o abajo, pegado al borde: el rótulo se corre hacia dentro (el punto sigue bajo su texto)
             if ((l === 'arr' || l === 'aba') && dentro && fueraV(B)) { const e = B[0] < 4 ? 4 - B[0] : W - 4 - B[2]; if (Math.abs(e) < N.w / 2 - 6) { N.edx = e; B = caja(N, l, [0, 0]); } }
+            // a otro lado solo si allí se lee: un rótulo dado la vuelta que se sale de la pantalla es peor que el de siempre
+            if (l !== lados[0] && dentro && (B[0] < 4 || B[2] > W - 4)) { N.edx = 0; continue; }
             if (!choca(B, N) && !(dentro && !fijos && lados.length > 1 && fueraV(B))) { ponLado(N, l); N.el.style.setProperty('--edx', (N.edx || 0) + 'px'); ocup.push([...B, N]); return true; }
             N.edx = 0;
           }
