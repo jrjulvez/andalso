@@ -464,7 +464,7 @@ const VVisor = (() => {
   const VER_EJ = { 'constantinopla-1453': 'tiempo', 'biblioteca-alejandria': 'tiempo', 'guernica-1937': 'tiempo', 'roma-constantinopla': 'causa', 'libre-albedrio': 'constelacion', 'ia-entender': 'constelacion' };
   const VER_AR = { tiempo: 'tiempo', museo: 'tiempo', mapa: 'mapa', constelacion: 'constelacion', actores: 'actores', causa: 'causa', campo: 'campo', ideas: 'ideas' };
   const suya = t => (t.grabado && VER_EJ[t.grabado]) || VER_AR[(t.formaLibre && t.formaLibre.ver) || ''] || VER[t.forma] || 'ideas';
-  const abierta = t => ['filosofia', 'ia'].includes(t.forma) || ['filosofica', 'ia'].includes((t.formaLibre || {}).tipo); // una pregunta filosófica no «es así»: se discute
+  const abierta = t => ['filosofia', 'ia'].includes(t.forma) || ['filosofica', 'ia'].includes((t.formaLibre || {}).tipo) || (t.formaLibre || {}).centro === 'posturas'; // una pregunta filosófica no «es así»: se discute
   const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.escenario === 'pregunta' ? 'pregunta' : 'hecho', visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, ejes: t.ejes || undefined, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
   function caja() {
     let c = document.getElementById('visorE'); if (c) return c;
@@ -1284,15 +1284,16 @@ const AR_LADO = { comprobacion: 'izq', contexto: 'izq', explica: 'izq', historia
 const AR_MARCA = { 'comprobado': 'comprobado', 'a medias': 'a medias', 'no es así': 'no es así', 'discutido': 'discutido', 'opinión': 'opinión', 'sin confirmar': 'sin confirmar', 'especulativo': 'especulativo', 'previsto': 'previsto', 'leyenda': 'leyenda' };
 const AR_FORMA = { noticia: 'noticia', hecho: 'historia', filosofica: 'filosofia', geopolitica: 'geopolitica', sentencia: 'decision', ia: 'ia' };
 function formaDeEsquema(es, t) {
-  const preg = ['filosofica', 'ia'].includes(es.tipo) || !!(es.centro && (es.centro.nosabe || es.centro.sabe)) && !['noticia', 'hecho', 'sentencia'].includes(es.tipo), sitios = ['izq', 'der', 'aba', 'arr'];
+  // manda la forma del centro que da articular (hecho | sabe | posturas); sin ella, la regla de antes
+  const cf = es.centro && es.centro.forma, preg = cf ? cf !== 'hecho' : ['filosofica', 'ia'].includes(es.tipo) || !!(es.centro && (es.centro.nosabe || es.centro.sabe)) && !['noticia', 'hecho', 'sentencia'].includes(es.tipo), sitios = ['izq', 'der', 'aba', 'arr'];
   const usados = new Set((es.ideas || []).map(i => i.papel)), lados = (es.papeles || []).filter(p => usados.has(p.id)).map((p, k) => [p.id, p.nombre, AR_LADO[p.id] || sitios[k % 4], p.que || '']);
   const previa = t.formaLibre ? t.formaLibre.lados.filter(l => !lados.some(x => x[0] === l[0])) : [];
   const F = E.FORMAS[AR_FORMA[es.tipo]] || (es.tipo === 'otro' && !es.tipo_libre && E.FORMAS[t.forma]) || {}; // si la IA no dice qué es, vale lo que reconoció la app
-  return { nombre: es.tipo === 'otro' && es.tipo_libre ? es.tipo_libre[0].toUpperCase() + es.tipo_libre.slice(1) : (F.nombre || (preg ? 'Una pregunta' : 'Un hecho')), esc: preg ? 'pregunta' : 'hecho', amb: F.amb || '', sabe: F.sabe, nosabe: F.nosabe, lados: previa.concat(lados), ver: (es.escenario && es.escenario.principal) || '', tipo: es.tipo || '' };
+  return { nombre: es.tipo === 'otro' && es.tipo_libre ? es.tipo_libre[0].toUpperCase() + es.tipo_libre.slice(1) : (F.nombre || (preg ? 'Una pregunta' : 'Un hecho')), esc: preg ? 'pregunta' : 'hecho', amb: F.amb || '', sabe: F.sabe, nosabe: F.nosabe, lados: previa.concat(lados), ver: (es.escenario && es.escenario.principal) || '', tipo: es.tipo || '', centro: cf || '' };
 }
 function capaDeEsquema(es, t, q) {
   const c = es.centro || {}, els = [], FL = t.formaLibre;
-  if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] });
+  if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: c.forma === 'posturas' ? 'discutido' : c.forma === 'sabe' ? '' : AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] }); // «posturas», siempre discutido; «sabe», sin sello
   (es.ideas || []).forEach(i => els.push({ id: i.id, lado: i.papel, n: i.n, d: i.d, a: i.fecha ? fechaCorta(i.fecha) : (i.lugar && i.lugar.n) || '', quien: i.quien || '', fecha: i.fecha || '', fuente: i.fuente || '', marca: AR_MARCA[i.estado] || '', cita: i.cita || null, eje: Array.isArray(i.eje) ? i.eje : undefined, tira: [] }));
   const ej_ = es.ejes || (es.escenario && es.escenario.ejes); if (ej_ && !t.ejes) t.ejes = ej_; // la constelación de posturas: dos ejes con sus polos, si el motor los trae
   const r = es.reflexiona || {}, sigue = (es.sigue || []).slice(0, 4).map(s => ({ q: s.q, tipo: ['amplia', 'profundiza', 'relaciona', 'decide'].includes(s.tipo) ? s.tipo : 'amplia' }));

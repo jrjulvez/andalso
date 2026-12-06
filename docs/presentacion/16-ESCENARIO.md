@@ -27,6 +27,20 @@ Responde a las tres críticas de la pasada 1 (`docs/equipo/criticas/pasada1-*.md
 6. **Se guarda lo hecho en los ejemplos.** Lo que tocas se guarda en el navegador: la forma, lo que mueves y lo que crece. Al volver se abre donde lo dejaste, con «Te dejaste a medias: «…»», y aparece también en «Te espera». En la misma visita, el subtítulo dice «Ha crecido con «…»».
 7. **Nada colgado.** Al entrar en «Ponte a prueba» se cierran las fichas y se apartan los hilos, los ejemplos y las herramientas. En el móvil se apartan también el título y el perfil. Al salir, se quita el cartel de la prueba. Al cambiar de vista se cierra el panel de ideas clave. Las ideas clave se encienden en el propio esquema: la cámara va a ellas, sin el halo de «nuevo», y lo demás se apaga.
 
+**Visor v2 enchufado (06-12, después).**
+- El visor se monta con `{forma: <la del tema>, desde: 'ideas'}` y él hace la transformación; se quitó el temporizador propio de 1,6 s.
+- Los hilos entran con `poner(hilo, {pregunta: q, enfoca: true, halo: true})`.
+- El evento `prueba` aparta la franja, los ejemplos y las herramientas.
+- El evento `ficha`, en el móvil, esconde la cabecera y el pie fijos (`body.con-ficha`).
+- Posturas recibe `ejes` y `eje`. En el libre albedrío salen de `esquema/ejemplos/ejes-albedrio.json`, porque `docs/contenido` aún no los trae. En lo tuyo, de articular.
+- El aviso «+3 · de tu pregunta» va abajo, junto a los hilos, y no tapa la cabecera.
+- Los rótulos de los hilos van en Instrument Sans, en minúscula y con color por tipo:
+  - ámbar: acercar;
+  - verde: estudiar y ponte a prueba;
+  - azul: lo que se te escapa y después;
+  - violeta: la otra postura y cruzar.
+- `formaDeEsquema` mira primero `es.centro.forma` (hecho | sabe | posturas): «posturas» se pinta siempre como discutido y «sabe» va sin sello. Lo grabado conserva la regla anterior.
+
 **Diseño (crítica de diseño, punto 1).**
 - Las vistas, «Ponte a prueba» y el zoom van en una sola fila de 40 px al pie, y el zoom va sin borde.
 - `#visorE` llega hasta `calc(var(--pie) + 24px)`.
@@ -65,7 +79,8 @@ Se generan con `node herramientas/pruebas/escenario17-capturas.js`, que comprueb
 
 **Lo que queda (pasada 2).**
 - **Visor:**
-  - `destruye()` no limpia el temporizador del `ResizeObserver` (`tRs`); la app lo esquiva con la hoja propia;
+  - `destruye()` sigue sin limpiar el temporizador del `ResizeObserver` (`tRs`) en la v2; la app lo esquiva montando cada visor en su propia hoja y destruyendo la vieja después;
+  - la línea del tiempo deja vacía la parte de abajo del alto disponible (Constantinopla: el eje queda arriba y «Sin fecha» abajo a la izquierda);
   - la pregunta-nodo de un hilo no se rehace al volver, porque `normaliza` no lee `capas[k].q`; la app ya se lo pasa;
   - con muchas ideas de la IA, «Posturas» se sale por arriba y por la fila de vistas (Descartes, captura `docs/bucle/escenario/filosofica-crece-escritorio.png`).
 - **Hilos:**
