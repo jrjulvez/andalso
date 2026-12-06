@@ -321,7 +321,7 @@
     const porId = id => E.ideas.find(i => i.id === id);
 
     // ---------- DOM ----------
-    cont.classList.add('esq');
+    cont.classList.add('esq'); cont.classList.toggle('barra', op.barra !== false); // con su fila de mando al pie, el banco de la prueba va encima de ella
     cont.innerHTML = `<div class="esq-lienzo"><svg class="esq-fondo"><g class="cam"></g></svg><div class="esq-capa esq-rotulos"></div><svg class="esq-lazos"><defs></defs><g class="ls"></g><path class="trazo" d=""/></svg><div class="esq-capa esq-porques"></div><div class="esq-capa esq-ideas"></div></div>
       <nav class="esq-formas" aria-label="Ver el esquema como"></nav><div class="esq-leyenda"></div>
       <div class="esq-escala" hidden><i></i><span></span></div>
@@ -390,7 +390,7 @@
       const M = Object.assign(m ? { t: arr + 56, b: ab + 24, l: 14, r: 14 } : { t: arr + 24, b: ab + 54, l: 36, r: 36 }, op.margen || {});
       // la fila de mando (vistas y zoom) va al pie: el esquema no se mete debajo; la leyenda, encima de ella
       if (!m && op.barra !== false) M.b = Math.max(M.b, ab + 56 + (S.forma && S.forma !== 'ideas' ? 30 : 0));
-      if (S.prueba && banco.offsetHeight) M.b = Math.max(M.b, (m ? 8 : ab) + banco.offsetHeight + 16); // el banco de piezas no tapa los huecos
+      if (S.prueba && banco.offsetHeight) M.b = Math.max(M.b, (m ? 8 : ab + (op.barra !== false ? 48 : 0)) + banco.offsetHeight + 16); // el banco de piezas no tapa los huecos
       return (S.M = M);
     }
     // caja del rótulo respecto al punto, en píxeles de pantalla
@@ -1553,7 +1553,7 @@
         S.muerto = true; // lo que llegue tarde (el contorno del mundo, un temporizador) ya no pinta
         [tDesde, tRs, tDespeja, tAviso, tLargo].forEach(clearTimeout); S.nodos.forEach(N => clearTimeout(N.tHalo));
         if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf);
-        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha');
+        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha', 'barra');
       }
     };
   }
