@@ -385,3 +385,12 @@
 }
 /* en la espina del móvil el nombre del anillo ya está encima: el hueco pregunta */
 @media (max-width:760px){.esq[data-forma=ideas] .esq-idea.hueco .et b::after{content:'¿Cuál va aquí?';text-transform:none;letter-spacing:.02em;font-size:12.5px}}
+.esq-fondo .eje.sinfecha{stroke-dasharray:3 5;stroke:rgba(242,238,230,.26)}
+/* causa y efecto: implícitas, llaves y matices que cuelgan */
+.esq-lazos path.flujo.implicito{stroke-width:1.2px;opacity:.42}
+.esq-lazos path.flujo.implicito.abre{stroke-dasharray:3 4}
+.esq-fondo .llave{fill:none;stroke-width:1.3px;opacity:.55;vector-effect:non-scaling-stroke}
+.esq-fondo .flujo-llave{fill:none;stroke-width:1.4px;opacity:.5;vector-effect:non-scaling-stroke}
+.esq-fondo .flujo-llave.punta{stroke:none;opacity:.6}
+.esq-fondo .cuelga{fill:none;stroke-width:1px;opacity:.45;vector-effect:non-scaling-stroke}
+.esq-idea.colgada .et b{font-size:14px;font-weight:550;color:#DCD7CE}

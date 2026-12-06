@@ -387,7 +387,7 @@
       const y0 = tipo === 'anillo' ? Y - h / 2 : tipo === 'polo' ? (tiene('arr') ? Y - h : tiene('aba') ? Y : Y - h / 2) : Y;
       return [x0, y0, x0 + w, y0 + h];
     }
-    function encuadre(pos, kmin, kmax, enfoque, rot, arriba) {
+    function encuadre(pos, kmin, kmax, enfoque, rot, arriba, medioY) {
       const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b;
       const ns = [...S.nodos.values()].filter(N => pos[N.id] && !pos[N.id].fuera);
       if (!ns.length) return { x: W / 2, y: H / 2, k: 1 };
@@ -400,6 +400,8 @@
       if (cabe(hi)) k = hi; else { for (let n = 0; n < 32; n++) { const mid = (lo + hi) / 2; if (cabe(mid)) lo = mid; else hi = mid; } k = lo; }
       const kk = Math.max(k, kmin || .3), b = caja(kk);
       let x = m.l + (aw - (b[2] - b[0])) / 2 - b[0], y = m.t + (ah - (b[3] - b[1])) / 2 - b[1];
+      // un eje (la línea del tiempo) va en el medio de la banda útil, siempre que todo siga cabiendo
+      if (medioY != null && b[3] - b[1] <= ah) y = lim(m.t + ah / 2 - medioY * kk, m.t - b[1], m.t + ah - b[3]);
       if (kk > k + 1e-6) { // no cabe entero: se centra en lo importante y se recorre arrastrando
         const f = enfoque || pos[E.centro.id] || { x: 0, y: 0 };
         if (b[2] - b[0] > aw) x = lim(m.l + aw / 2 - f.x * kk, m.l + aw - b[2], m.l - b[0]);
@@ -425,6 +427,7 @@
     }
     let porques = [];
     function pinta() {
+      if (S.muerto) return;
       const k = S.cam.k;
       gCam.setAttribute('transform', `translate(${S.cam.x},${S.cam.y}) scale(${k})`);
       S.nodos.forEach(N => { const [x, y] = pantN(N); N.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; });
@@ -580,7 +583,8 @@
       const ep = (E.epocas || []).map(e => ({ n: e.n || e.nombre, t0: tiempoDe(e.desde), t1: tiempoDe(e.hasta), txt: e.txt || '' })).filter(e => e.n && e.t0 != null && e.t1 != null);
       let s = 0;
       if (!movil) {
-        const LH = 50, MAXL = 3, carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
+        // los niveles de rótulos usan el alto que hay: más aire entre niveles cuanto más alta es la banda útil
+        const { H: Ht } = tam(), Mt = margenes(), ahT = Ht - Mt.t - Mt.b, MAXL = ahT > 560 ? 4 : 3, LH = Math.round(lim((ahT / 2 - 18 - 56) / MAXL, 50, 80)), carriles = { arr: [], aba: [] }, tallos = { arr: [], aba: [] }; // fin ocupado de cada carril y último tallo que lo cruza
         con.forEach((o, n) => {
           if (n) s += Math.max(hueco(o.t - con[n - 1].t), 30);
           const w = wDe(o.i.id) + 18, alto = lim(Math.ceil((hDe(o.i.id) + 8) / LH), 1, MAXL);
@@ -599,9 +603,16 @@
         // cortes donde se salta mucho tiempo
         con.forEach((o, n) => { if (!n) return; const d = o.t - con[n - 1].t; if (d >= 60) { const mx = (o.x + con[n - 1].x) / 2; svg.push(`<line class="corte" x1="${mx - 7}" y1="7" x2="${mx - 1}" y2="-7"/><line class="corte" x1="${mx + 1}" y1="7" x2="${mx + 7}" y2="-7"/><rect x="${mx - 4}" y="-1.5" width="4" height="3" fill="#0B0D12"/>`); rot.push({ x: mx, y: 8, html: d >= 1e6 ? fmtNum(d / 1e6) + ' Ma' : Math.round(d) + ' años', cl: 'ano' }); } });
         if (cSin) pos[E.centro.id] = { x: x0 - 30, y: 0, lado: 'izq' }; // la pregunta, a la entrada de la línea
-        if (sin.length) { // lo que no tiene fecha, en una balda debajo de la línea
-          const yb = 18 + MAXL * LH + 110; let xx = x0 + 10, yy = yb; rot.push({ x: xx - 8, y: yb, dy: -30, html: 'Sin fecha', cl: 'balda' });
-          sin.forEach(i => { const w = wDe(i.id) + 40; if (xx + w > Math.max(x1, x0 + 900) && xx > x0 + 10) { xx = x0 + 10; yy += 64; } pos[i.id] = { x: xx, y: yy, lado: 'der', balda: true }; xx += w; });
+        if (sin.length) { // lo que no tiene fecha, al final del eje: la línea sigue a trazos hasta una columna «Sin fecha»
+          const xs0 = x1 + 70, hs = sin.map(i => hDe(i.id) + 16), dos = hs.reduce((a, b) => a + b, 0) > 2 * (18 + MAXL * LH), col = dos ? Math.ceil(sin.length / 2) : sin.length;
+          const wCol = Math.max(...sin.slice(0, col).map(i => wDe(i.id))) + 50;
+          svg.push(`<line class="eje sinfecha" x1="${x1}" y1="0" x2="${xs0 - 14}" y2="0"/>`);
+          [sin.slice(0, col), sin.slice(col)].forEach((g, c) => {
+            const T = g.reduce((a, i) => a + hDe(i.id) + 16, 0) - 16; let yy = -T / 2 + 9;
+            g.forEach(i => { pos[i.id] = { x: xs0 + c * wCol, y: yy, lado: 'der', balda: true }; yy += hDe(i.id) + 16; });
+          });
+          const T0 = sin.slice(0, col).reduce((a, i) => a + hDe(i.id) + 16, 0) - 16;
+          rot.push({ x: xs0 - 8, y: -T0 / 2 - 8, dy: -22, html: 'Sin fecha', cl: 'balda' });
         }
       } else { // vertical: el tiempo baja
         let y = 0, prevT = null, prevH = 0, epA = -1;
@@ -616,25 +627,59 @@
         if (cSin) pos[E.centro.id] = { x: 0, y: -60 - hDe(E.centro.id), lado: 'der' };
         if (sin.length) { y += 100; rot.push({ x: 0, y: y - 30, html: 'Sin fecha', cl: 'balda' }); sin.forEach(i => { pos[i.id] = { x: 0, y, lado: 'der', balda: true }; y += hDe(i.id) + 16; }); }
       }
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id] };
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', 'arco')), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : 1, kmax: 1, fijos: true, enfoque: pos[E.centro.id], medioY: movil ? null : 0 };
     };
 
     // 3. CAUSA Y EFECTO: columnas de lo que explica → el hecho → lo que provocó → lo que vino después
     L.causa = () => {
       const movil = esMovil(), c = E.centro, pos = {}, rot = [], svg = [], lazos = [];
-      // capas por el camino causal más largo hasta el centro (antes) o desde él (después)
+      // Se lee como una cadena: lo que lo explica → lo que pasó → el centro → lo que provocó → lo que sigue abierto.
       const capa = {}, base = { antes: -1, postura: -1, despues: 1, luego: 2 };
-      const causales = E.relaciones.filter(r => CAUSAL.has(r.tipo));
-      capa[c.id] = 0;
-      for (let it = 0; it < 12; it++) causales.forEach(r => {
-        const a = capa[r.a], b = capa[r.b];
-        if (b != null && b <= 0 && r.a !== c.id && (a == null || a > b - 1) && !(base[rol(porId(r.a))] > 0)) capa[r.a] = Math.max(-5, b - 1);
-        if (a != null && a >= 0 && r.b !== c.id && (b == null || b < a + 1) && !(base[rol(porId(r.b))] < 0)) capa[r.b] = Math.min(5, a + 1);
+      const vis = visibles().filter(i => !(i.centro && i.sintetico)), enVis = new Set(vis.map(i => i.id));
+      const causales = E.relaciones.filter(r => CAUSAL.has(r.tipo) && enVis.has(r.a) && enVis.has(r.b));
+      const tieneCausal = id => causales.some(r => r.a === id || r.b === id);
+      // los matices («de qué depende») y lo abierto que toca una idea de la cadena cuelgan de ella, en su columna
+      const cuelga = {}, colgados = {};
+      const matiz = i => !i.centro && !tieneCausal(i.id) && (i.papel === 'depende' || rol(i) === 'abierto');
+      vis.forEach(i => {
+        if (!matiz(i)) return;
+        const r = E.relaciones.find(r => (r.a === i.id || r.b === i.id) && enVis.has(r.a === i.id ? r.b : r.a)), o = r && porId(r.a === i.id ? r.b : r.a);
+        if (o && !o.centro && !matiz(o) && base[rol(o)] != null) { cuelga[i.id] = o.id; (colgados[o.id] = colgados[o.id] || []).push(i); }
       });
-      visibles().forEach(i => { const d = base[rol(i)]; if (d == null || i.centro) return; if (capa[i.id] == null) capa[i.id] = d; else if (d > 0) capa[i.id] = Math.max(capa[i.id], d); });
-      const cadena = visibles().filter(i => capa[i.id] != null && !(i.centro && i.sintetico && !causales.some(r => r.a === i.id || r.b === i.id))), margen = visibles().filter(i => !cadena.includes(i) && !(i.centro && i.sintetico));
+      const cadenaIds = new Set(vis.filter(i => !cuelga[i.id] && (i.centro || base[rol(i)] != null)).map(i => i.id));
+      // aristas para ordenar: las causales y, entre dos hechos con fecha unidos de otro modo, de lo anterior a lo posterior
+      const orden = causales.map(r => ({ a: r.a, b: r.b }));
+      E.relaciones.forEach(r => {
+        if (CAUSAL.has(r.tipo) || !cadenaIds.has(r.a) || !cadenaIds.has(r.b)) return; const A = porId(r.a), B = porId(r.b);
+        if (A.centro || B.centro || rol(A) !== 'antes' || rol(B) !== 'antes') return; const ta = tiempoDe(A.fecha), tb = tiempoDe(B.fecha);
+        if (ta != null && tb != null && ta !== tb) orden.push(ta < tb ? { a: r.a, b: r.b } : { a: r.b, b: r.a });
+      });
+      // lo de antes que no lleva a nada, lleva al centro; lo de después que no viene de nada, viene del centro (flechas implícitas)
+      const implicitas = [];
+      vis.forEach(i => {
+        if (!cadenaIds.has(i.id) || i.centro) return; const r_ = rol(i);
+        if (r_ === 'antes' && !orden.some(e => e.a === i.id && cadenaIds.has(e.b))) implicitas.push({ a: i.id, b: c.id });
+        if ((r_ === 'despues' || r_ === 'luego') && !orden.some(e => e.b === i.id && cadenaIds.has(e.a))) implicitas.push({ a: c.id, b: i.id });
+      });
+      const aristas = orden.concat(implicitas).filter(e => cadenaIds.has(e.a) && cadenaIds.has(e.b));
+      capa[c.id] = 0;
+      for (let it = 0; it < 14; it++) aristas.forEach(r => {
+        const a = capa[r.a], b = capa[r.b], ra = rol(porId(r.a)), rb = rol(porId(r.b));
+        if (b != null && b <= 0 && r.a !== c.id && ra !== 'postura' && (a == null || a > b - 1) && !(base[ra] > 0)) capa[r.a] = Math.max(-5, b - 1);
+        if (a != null && a >= 0 && r.b !== c.id && (b == null || b < a + 1) && !(base[rb] < 0)) capa[r.b] = Math.min(5, a + 1);
+      });
+      vis.forEach(i => { if (!cadenaIds.has(i.id) || i.centro) return; const d = base[rol(i)]; if (capa[i.id] == null) capa[i.id] = d; else if (d > 0) capa[i.id] = Math.max(capa[i.id], d); });
+      // las posturas (las explicaciones) van delante de lo que pasó: explican los hechos que llevan al centro
+      const hechosAntes = vis.filter(i => cadenaIds.has(i.id) && !i.centro && rol(i) === 'antes').map(i => capa[i.id]);
+      const minH = hechosAntes.length ? Math.min(...hechosAntes) : 0;
+      vis.forEach(i => { if (cadenaIds.has(i.id) && rol(i) === 'postura') { const sale = orden.filter(e => e.a === i.id && capa[e.b] != null).map(e => capa[e.b] - 1); capa[i.id] = Math.min(minH - 1, ...sale, -1); } });
+      // lo que sigue abierto (sin idea de la que colgar), al final: el centro lo deja abierto
+      const maxC = Math.max(0, ...vis.filter(i => capa[i.id] != null).map(i => capa[i.id]));
+      const abiertos = vis.filter(i => !cuelga[i.id] && !i.centro && capa[i.id] == null && rol(i) === 'abierto' && !tieneCausal(i.id));
+      abiertos.forEach(i => { capa[i.id] = maxC + 1; implicitas.push({ a: c.id, b: i.id, abierto: true }); });
+      const cadena = vis.filter(i => capa[i.id] != null), margen = vis.filter(i => capa[i.id] == null && !cuelga[i.id]);
       let niveles = [...new Set(cadena.map(i => capa[i.id]))].sort((a, b) => a - b), cols = niveles.map(v => cadena.filter(i => capa[i.id] === v));
-      // una columna con demasiadas ideas se parte por papel (las posturas, junto a la pregunta)
+      // una columna con demasiadas ideas se parte por papel
       for (let n = 0; n < cols.length; n++) {
         const cs = cols[n], v = niveles[n]; if (cs.length <= 7 || !v) continue;
         const g = {}; cs.forEach(i => { (g[i.papel] = g[i.papel] || []).push(i); });
@@ -645,28 +690,42 @@
         n++;
       }
       const n0 = Math.max(0, niveles.indexOf(0));
-      // orden dentro de cada columna: baricentro de sus vecinos (menos cruces)
-      const yi = {}; cols.forEach(cs => cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }));
-      for (let pase = 0; pase < 4; pase++) cols.forEach(cs => { cs.forEach(i => { const v = causales.filter(r => r.a === i.id || r.b === i.id).map(r => yi[r.a === i.id ? r.b : r.a]).filter(x => x != null); if (v.length) i._b = v.reduce((a, b) => a + b, 0) / v.length; else i._b = yi[i.id]; }); cs.sort((a, b) => a._b - b._b); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
-      const cabeza = (cs, v) => { if (v === 0) return /\?\s*$/.test(c.titulo) ? 'La pregunta' : 'El hecho'; const m = {}; cs.forEach(i => { m[i.papel] = (m[i.papel] || 0) + 1; }); const p = Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; return rotulo(p); };
+      // orden dentro de cada columna: hechos por fecha; después, baricentro de sus vecinos (menos cruces)
+      const vecinos = aristas.concat(implicitas);
+      const yi = {}; cols.forEach(cs => { cs.sort((a, b) => (tiempoDe(a.fecha) ?? 1e12) - (tiempoDe(b.fecha) ?? 1e12)); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
+      for (let pase = 0; pase < 4; pase++) cols.forEach(cs => { cs.forEach(i => { const v = vecinos.filter(r => (r.a === i.id || r.b === i.id) && r.a !== c.id && r.b !== c.id).map(r => yi[r.a === i.id ? r.b : r.a]).filter(x => x != null); i._b = v.length ? v.reduce((a, b) => a + b, 0) / v.length : yi[i.id]; }); cs.sort((a, b) => a._b - b._b); cs.forEach((i, n) => { yi[i.id] = n - cs.length / 2; }); });
+      const pregunta = /\?\s*$/.test(c.titulo);
+      const cabeza = (cs, v) => { if (v === 0) return pregunta ? 'La pregunta' : 'El hecho'; const m = {}; cs.forEach(i => { m[i.papel] = (m[i.papel] || 0) + 1; }); const p = Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; return rol(porId(cs[0].id)) === 'postura' && pregunta ? 'Las explicaciones' : rotulo(p); };
       const cabezas = cols.map((cs, n) => cabeza(cs, niveles[n]));
       cabezas.forEach((h, n) => { if (niveles[n] < 0 && h === cabezas[n + 1]) cabezas[n] = 'Antes aún'; if (niveles[n] > 0 && n && h === cabezas[n - 1]) cabezas[n] = 'Y luego'; });
+      const altoI = i => hDe(i.id) + (colgados[i.id] || []).reduce((t, s) => t + hDe(s.id) + 12, 0);
+      const ponColgados = (i, x, y) => { let yy = y + hDe(i.id) + 12; (colgados[i.id] || []).forEach(s => { pos[s.id] = { x: x + 22, y: yy, lado: 'der', cuelga: true }; svg.push(`<path class="cuelga" d="M${x},${y + 8}V${yy}H${x + 16}" style="stroke:${COLOR[s.papel] || HUESO}"/>`); yy += hDe(s.id) + 12; }); };
       let fondoY = 0;
       if (!movil) {
         // cada rótulo a la derecha de su punto; la flecha sale de donde acaba el texto y entra por el punto siguiente
-        const wMax = cs => Math.max(120, ...cs.map(i => wDe(i.id))), X = [0];
-        for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + Math.max(236, 13 + wMax(cols[n - 1]) + 96));
-        const xCol = n => X[n] - X[n0], altoC = cs => cs.reduce((t, i) => t + hDe(i.id) + 30, 0) - 30;
+        const wMax = cs => Math.max(120, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22)))), X = [0];
+        for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + Math.max(236, 13 + wMax(cols[n - 1]) + 104));
+        const xCol = n => X[n] - X[n0], altoC = cs => cs.reduce((t, i) => t + altoI(i) + 30, 0) - 30;
         cols.forEach((cs, n) => {
           const x = xCol(n), alto = altoC(cs); let y = -alto / 2 + 9;
-          cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; y += hDe(i.id) + 30; });
+          cs.forEach(i => { pos[i.id] = { x, y, lado: 'der' }; ponColgados(i, x, y); y += altoI(i) + 30; });
           fondoY = Math.max(fondoY, alto / 2);
         });
         const top = -Math.max(...cols.map(cs => altoC(cs) / 2), 60) - 24;
         cols.forEach((cs, n) => { const x = xCol(n), v = niveles[n]; rot.push({ x, dx: -8, y: top - 26, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); if (n) { const xm = x - 30; svg.push(`<line class="columna" x1="${xm}" y1="${top - 10}" x2="${xm}" y2="${fondoY + 10}"/>`); } });
+        // una columna lejos del centro cuyas ideas no llevan a ninguna concreta: una llave que las recoge y una flecha a la columna siguiente
+        cols.forEach((cs, n) => {
+          if (n >= n0 - 1 || niveles[n] >= 0) return;
+          const sueltas = cs.filter(i => !orden.some(e => e.a === i.id && capa[e.b] != null && capa[e.b] > capa[i.id])); if (sueltas.length < 2) return;
+          const ys = sueltas.map(i => pos[i.id].y), y0 = Math.min(...ys) - 10, y1 = Math.max(...ys.map((y, k) => y + altoI(sueltas[k]) - 9)) + 4, ym = (y0 + y1) / 2;
+          const xb = xCol(n) + 13 + wMax(cs) + 14, xe = xCol(n + 1) - 20, col_ = COLOR[cs[0].papel] || HUESO;
+          svg.push(`<path class="llave" style="stroke:${col_}" d="M${xb},${y0}Q${xb + 9},${y0} ${xb + 9},${y0 + 12}V${ym - 10}Q${xb + 9},${ym} ${xb + 17},${ym}Q${xb + 9},${ym} ${xb + 9},${ym + 10}V${y1 - 12}Q${xb + 9},${y1} ${xb},${y1}"/>`,
+            `<path class="flujo-llave" style="stroke:${col_}" d="M${xb + 20},${ym}H${xe}"/><path class="flujo-llave punta" style="fill:${col_}" d="M${xe},${ym}l-8,-4.5v9z"/>`);
+          sueltas.forEach(i => { i._llave = true; });
+        });
         if (margen.length) {
-          const xa = xCol(0) - wMax(cols[0]) / 2, ancho = Math.max(xCol(cols.length - 1) + wMax(cols[cols.length - 1]) / 2 - xa, 900), y0 = fondoY + 110; let x = xa, y = y0, fila = 0;
-          rot.push({ x, y: y0 - 34, html: esc([...new Set(margen.map(i => rotulo(i.papel)))].join(' · ')), cl: 'balda' });
+          const xa = xCol(0) - 20, ancho = Math.max(xCol(cols.length - 1) + wMax(cols[cols.length - 1]) - xa, 900), y0 = fondoY + 110; let x = xa, y = y0, fila = 0;
+          rot.push({ x, y: y0 - 34, html: 'Al margen · ' + esc([...new Set(margen.map(i => rotulo(i.papel)))].join(' · ')), cl: 'balda' });
           margen.forEach(i => { const w = wDe(i.id) + 40; if (x + w > xa + ancho && fila) { x = xa; y += 80; fila = 0; } pos[i.id] = { x: x + w / 2 - 20, y, lado: 'aba', balda: true }; x += w; fila++; });
         }
       } else {
@@ -674,13 +733,23 @@
         let y = 0;
         cols.forEach((cs, n) => {
           const v = niveles[n]; rot.push({ x: 0, dx: -6, y, html: esc(cabezas[n]), cl: 'cabeza izq', c: v === 0 ? HUESO : COLOR[cs[0].papel] }); y += 34;
-          cs.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der' }; y += hDe(i.id) + 24; });
+          cs.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der' }; ponColgados(i, 0, y + 9); y += altoI(i) + 24; });
           y += 22;
         });
         if (margen.length) { y += 20; rot.push({ x: 0, dx: -6, y, html: 'Al margen', cl: 'balda' }); y += 34; margen.forEach(i => { pos[i.id] = { x: 0, y: y + 9, lado: 'der', balda: true }; y += hDe(i.id) + 24; }); }
       }
-      causales.forEach(r => { if (pos[r.a] && pos[r.b] && !pos[r.a].balda && !pos[r.b].balda) { const col_ = COLOR[(porId(r.a) || {}).papel] || HUESO; lazos.push({ clave: r.a + '>' + r.b, a: r.a, b: r.b, forma: movil ? 'flujoL' : 'flujo', cl: 'flujo' + (r.mia ? ' mia' : ''), c: col_, flecha: true, rel: r, trasEt: !movil }); } });
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !CAUSAL.has(r.tipo) || (pos[r.a] || {}).balda || (pos[r.b] || {}).balda)), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .85, kmax: 1, fijos: true, arriba: movil };
+      const flujo = (a, b, cl, rel, col_) => lazos.push({ clave: a + '>' + b, a, b, forma: movil ? 'flujoL' : 'flujo', cl, c: col_, flecha: true, rel, trasEt: !movil });
+      causales.forEach(r => { if (pos[r.a] && pos[r.b] && !pos[r.a].balda && !pos[r.b].balda && !pos[r.a].cuelga && !pos[r.b].cuelga) flujo(r.a, r.b, 'flujo' + (r.mia ? ' mia' : ''), r, COLOR[(porId(r.a) || {}).papel] || HUESO); });
+      // las implícitas: más tenues; en el escritorio, las de una columna lejana las recoge la llave
+      implicitas.forEach(e => {
+        if (!pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const A = porId(e.a); if (A._llave && !movil) return;
+        const col_ = e.a === c.id ? (COLOR[(porId(e.b) || {}).papel] || HUESO) : (COLOR[A.papel] || HUESO);
+        flujo(e.a, e.b, 'flujo implicito' + (e.abierto ? ' abre' : ''), { a: e.a, b: e.b, tipo: e.a === c.id ? (e.abierto ? 'despues' : 'provoca') : 'explica', tipoTxt: '', porque: '' }, col_);
+      });
+      // los hechos ordenados por fecha que no se unen por una causa: un trazo fino de lo anterior a lo posterior
+      orden.forEach(e => { if (causales.some(r => r.a === e.a && r.b === e.b) || !pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const r = E.relaciones.find(r => (r.a === e.a && r.b === e.b) || (r.a === e.b && r.b === e.a)); flujo(e.a, e.b, 'flujo implicito', r, COLOR[(porId(e.a) || {}).papel] || HUESO); });
+      vis.forEach(i => { delete i._llave; delete i._b; });
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !lazos.some(l => (l.a === r.a && l.b === r.b) || (l.a === r.b && l.b === r.a)) && !(cuelga[r.a] === r.b || cuelga[r.b] === r.a))), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .78, kmax: 1, fijos: true, arriba: movil, medioY: movil ? null : 0 };
     };
     function N_R(i) { return i.centro ? 9 : 6; }
 
@@ -868,6 +937,7 @@
     // ---------- aplicar un escenario: las mismas ideas viajan a su sitio nuevo ----------
     const fondos = {};
     function aplica(forma, o) {
+      if (S.muerto) return;
       o = o || {};
       if (!L[forma]) forma = 'ideas';
       const cambia = forma !== S.forma; S.forma = forma; cont.dataset.forma = forma;
@@ -887,7 +957,7 @@
         N.tx = p.x; N.ty = p.y; N.tox = p.ox || 0; N.toy = p.oy || 0; N.lado = p.lado || 'der'; N.desp = p.desp || 0; N.jug = !!p.jug;
         N.el.classList.remove('der', 'izq', 'arr', 'aba', 'medio'); N.el.classList.add(N.lado);
         N.el.style.setProperty('--desp', N.desp + 'px');
-        N.el.classList.toggle('con-tallo', !!p.tallo); N.el.classList.toggle('baldas', !!p.balda);
+        N.el.classList.toggle('con-tallo', !!p.tallo); N.el.classList.toggle('baldas', !!p.balda); N.el.classList.toggle('colgada', !!p.cuelga);
         N.el.classList.toggle('jugador', !!p.jug); N.el.style.setProperty('--c', p.c || COLOR[N.i.papel] || HUESO); N.c = p.c || COLOR[N.i.papel] || HUESO;
         N.el.querySelector('b').dataset.pista = p.pista || rotulo(N.i.papel);
         N.el.style.setProperty('--ancho', N.i.centro ? '' : (forma === 'campo' && p.jug ? '120px' : ''));
@@ -915,7 +985,7 @@
         if (nacen.has(l.a) || nacen.has(l.b)) { x.el.classList.add('fuera'); x.nuevo = true; }
       });
       // cámara y viaje
-      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba);
+      let destino = o.sinCamara ? Object.assign({}, S.cam) : encuadre(R.pos, R.kmin, R.kmax, R.enfoque, R.fondo.rot, R.arriba, R.medioY);
       if (o.enfoca && o.enfoca.length) destino = camaraA(o.enfoca, destino, R.pos);
       viaja(destino, (quieto() || o.rapido) ? 0 : (cambia ? 1050 : 800), () => {
         S.lazos.forEach(l => { if (l.nuevo) { l.nuevo = false; dibuja(l); } });
@@ -959,7 +1029,7 @@
     // luego el punto se aparta 16 px hacia fuera (hasta tres veces), luego solo el título; sin nombre solo si estás muy lejos.
     const OPUESTO = { izq: 'der', der: 'izq', arr: 'aba', aba: 'arr' }, HACIA = { izq: [-16, 0], der: [16, 0], arr: [0, -16], aba: [0, 16] };
     function despeja() {
-      if (!S.L) return;
+      if (!S.L || S.muerto) return;
       const fijos = S.L.fijos, ns = [...S.nodos.values()].filter(N => N.vis);
       ns.forEach(N => { N.dox = N.doy = 0; if (N.edx) { N.edx = 0; N.el.style.setProperty('--edx', '0px'); } if (N.el.classList.contains('breve1')) { N.el.classList.remove('breve1'); mide(N); } });
       const hueco = N => S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id);
@@ -1126,7 +1196,7 @@
       if (suave && !quieto()) viaja(cam, 300, despeja); else { Object.assign(S.cam, cam); pinta(); despejaLuego(); }
     }
     function encuadra(aviso_) {
-      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba);
+      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY);
       viaja(cam, quieto() ? 0 : 700, despeja);
       if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
     }
@@ -1163,7 +1233,7 @@
       S.prueba = { huecos: cand.slice(0, n).map(i => i.id), hechos: new Set(), fallos: 0, sel: null }; cont.classList.add('prueba'); pintaBanco();
       let pool = cand;
       if (S.L) {
-        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba), { W, H } = tam(), m = margenes();
+        const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY), { W, H } = tam(), m = margenes();
         const ve = cand.filter(i => { const p = S.L.pos[i.id]; if (!p || p.fuera) return false; const x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x > m.l && x < W - m.r && y > m.t + 10 && y < H - m.b - 10; });
         if (ve.length >= 3) pool = ve;
       }
@@ -1361,7 +1431,12 @@
       anade, poner, enfoca, verComo: (f, o) => (f ? forma(f, o) : S.forma), on: (n, fn) => { (oyentes[n] = oyentes[n] || []).push(fn); return () => { oyentes[n] = oyentes[n].filter(g => g !== fn); }; },
       abre: id => abre(id, { vuela: true }), cierra, encuadra,
       estado, esquema: () => E, hilos: () => E.hilos.slice(),
-      destruye: () => { clearTimeout(tDesde); if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba'); }
+      destruye: () => {
+        S.muerto = true; // lo que llegue tarde (el contorno del mundo, un temporizador) ya no pinta
+        [tDesde, tRs, tDespeja, tAviso, tLargo].forEach(clearTimeout); S.nodos.forEach(N => clearTimeout(N.tHalo));
+        if (ro) ro.disconnect(); document.removeEventListener('keydown', teclas); if (S.anim) cancelAnimationFrame(S.anim.raf);
+        Object.keys(oyentes).forEach(k => delete oyentes[k]); cont.innerHTML = ''; cont.classList.remove('esq', 'prueba', 'con-ficha');
+      }
     };
   }
 
