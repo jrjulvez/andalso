@@ -644,3 +644,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - Solape de «Tu mundo» con el aviso y menú móvil opaco.
   - Publicación con lista cerrada (`herramientas/publicar/sitio.py` y `.github/workflows/pages.yml`). **Falta un clic del fundador**: Settings → Pages → Source → «GitHub Actions». Hasta entonces se sigue publicando la rama entera.
 
+
+- **08-12-2026 16:22 (cuenta secundaria)**: publicación con lista cerrada ACTIVA. El fundador cambió Settings → Pages → Source a «GitHub Actions»; el flujo «Publicar web» (ejecución 48083587278, 15:37) desplegó 128 archivos sin enlaces rotos y el fundador comprobó en vivo que la app carga y que `/CLAUDE.md` da error. Ya no está pendiente ese clic. Desde ahora cada fusión en `main` se publica sola con `herramientas/publicar/sitio.py`: toda página pública nueva tiene que estar en su lista.
