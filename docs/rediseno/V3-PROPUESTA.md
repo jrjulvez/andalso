@@ -60,3 +60,11 @@ El fundador pidió verlas en imágenes antes de construir: cinco propuestas con 
 - **La ciudad de «dónde vives» no se queda fijada** (error a revisar en el perfil, `pintaTu` en `mesa/v2/app.js`).
 - **Separar mejor «educación» y «curiosidad»** en and also: dos maneras de usarla con entrada propia.
 - **«Tus temas» como gestor de contenidos**: un repositorio claro (buscar, ordenar, carpetas o colecciones, estado de cada tema).
+
+## Elección del fundador (08-12-2026, 21:00): mezcla de las tres primeras → propuesta 6
+
+«Mezcla las 3 primeras. La primera a nivel gráfico, la segunda a nivel de contraste y la tercera a nivel esquemático.» Maqueta en `docs/rediseno/v3-propuestas/p6.html` (capturas `p6-1…5`):
+- **De la 1 (gráfico)**: fondo Noche con resplandor, punto luminoso de la pregunta, Gloock grande, relaciones como líneas verdes finas entre piezas, huecos punteados en verde.
+- **De la 2 (contraste)**: todo lo que se lee va en **papel con tinta** (tarjetas papel #F4F1EA sobre noche, fotos en B/N), y «Hazlo tema» es una hoja de revista a dos columnas.
+- **De la 3 (esquema)**: cinco columnas (se sabe, se discute, ya ha pasado, viene, lo tuyo), instrumentos **dentro** de la pieza tocada (sin bocadillos encima: responde a «se superponen cosas»), arrastrar una pieza sobre otra para relacionar (nace la idea que las une), bandeja «Tu montaje» y guion ordenable al hacer tema.
+Siguiente paso: que el fundador dé el visto bueno y construirla en `mesa/v2/` como vista por defecto («Mesa»), dejando Mapa y Tiempo como vistas secundarias.
