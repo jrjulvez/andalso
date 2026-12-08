@@ -412,6 +412,11 @@
     }
     const tam = () => ({ W: lienzo.clientWidth || cont.clientWidth || 800, H: lienzo.clientHeight || cont.clientHeight || 600 });
     const esMovil = () => tam().W <= 760;
+    // en el móvil, la constelación sin ejes y los actores no estructuran nada (390 px no dan para un cielo: las ideas caen en columna, sin grupos);
+    // allí no se ofrecen y ningún tema abre en ellas: entra en el mapa de ideas (08-12-2026, a petición del fundador). «Posturas» con ejes sí se queda.
+    const sinCielo = f => esMovil() && (f === 'actores' || (f === 'constelacion' && !(E.ejes || E.ideas.some(i => i.eje))));
+    const formasAqui = () => formasDe(E).filter(f => !sinCielo(f));
+    const formaAqui = () => { const f = formaDe(E); return formasAqui().includes(f) && !(esMovil() && f === 'constelacion') ? f : 'ideas'; }; // en el móvil, las «Posturas» se eligen, no se abren solas
 
     // ---------- nodos ----------
     function creaNodo(i) {
@@ -1538,7 +1543,7 @@
     // ---------- barra de escenarios, leyenda, zoom ----------
     function pintaFormas() {
       const nav = $('.esq-formas'); if (op.barra === false) { nav.style.display = 'none'; return; }
-      const fs = formasDe(E), suya = formaDe(E);
+      const fs = formasAqui(), suya = formaAqui();
       nav.innerHTML = `<span class="k">Ver como</span><div class="fs">` + fs.map(f => `<button data-f="${f}" class="${f === S.forma && !S.prueba ? 'on' : ''}" title="${f === suya ? 'La forma que le va a este tema' : ''}">${esc(f === 'tiempo' && (E.epocas || []).length ? 'Épocas' : f === 'constelacion' && (E.ejes || E.ideas.some(i => i.eje)) ? 'Posturas' : FORMAS[f])}</button>`).join('') + `</div><span class="sep"></span><button class="prueba ${S.prueba ? 'on' : ''}" data-prueba>Ponte a prueba</button>`;
       nav.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (S.prueba) salPrueba(); forma(b.dataset.f); });
       nav.querySelector('[data-prueba]').onclick = () => { if (S.prueba) return salPrueba(); if (S.forma !== 'esquema' && fs.includes('esquema')) forma('esquema'); prueba(); }; // ponerse a prueba es rehacer el esquema de estudio
@@ -1751,12 +1756,26 @@
     }
 
     // ---------- gestos: ratón, trackpad y táctil ----------
+    const dedoMovil = e => e.pointerType !== 'mouse' && esMovil();
+    const inercia = { raf: 0, v: null };
+    // el esquema no se escapa: en el móvil, lo que se ve siempre toca el esquema (al menos un 30 % de la pantalla con ideas a cada lado)
+    function limitaCam() {
+      const { W, H } = tam(); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      S.nodos.forEach(N => { if (N.vis === false || !N.el || N.el.classList.contains('fuera')) return; const [sx, sy] = pantN(N); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); });
+      if (!isFinite(x0)) return false; let dx = 0, dy = 0;
+      if (x1 - x0 > W * .9) { if (x0 > W * .3) dx = W * .3 - x0; if (x1 < W * .7) dx = W * .7 - x1; } // solo si es más ancho que la pantalla
+      if (y0 > H * .35) dy = H * .35 - y0; if (y1 < H * .65) dy = H * .65 - y1;
+      S.cam.x += dx; S.cam.y += dy; return Math.abs(dy) > .5;
+    }
+    const anchoEsq = () => { let a = Infinity, z = -Infinity; S.nodos.forEach(N => { if (N.vis === false || !N.el || N.el.classList.contains('fuera')) return; const [sx] = pantN(N); a = Math.min(a, sx); z = Math.max(z, sx); }); return isFinite(a) ? z - a : 0; };
     const punteros = new Map(); let gesto = null, ultimoToque = { t: 0, x: 0, y: 0 }, tLargo = 0;
     const local = e => { const r = lienzo.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const nodoEn = (cx, cy) => { const t = document.elementFromPoint(cx, cy); const n = t && t.closest && t.closest('.esq-idea'); return n && cont.contains(n) ? S.nodos.get(n.dataset.id) : null; };
     lienzo.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
       try { lienzo.setPointerCapture(e.pointerId); } catch (err) { } punteros.set(e.pointerId, local(e));
+      cancelAnimationFrame(inercia.raf); inercia.v = null;
+      if (punteros.size === 2 && dedoMovil(e)) { clearTimeout(tLargo); return; } // móvil (08-12-2026): sin pellizco; el tamaño se cambia con «Ver todo» y los botones
       if (punteros.size === 2) { clearTimeout(tLargo); const [a, b] = [...punteros.values()]; gesto = { tipo: 'pellizco', d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], cam0: Object.assign({}, S.cam) }; trazo.setAttribute('d', ''); return; }
       if (S.anim) { cancelAnimationFrame(S.anim.raf); S.anim = null; }
       const [x, y] = local(e), asa = e.target.closest('.asa'), nod = e.target.closest('.esq-idea');
@@ -1778,11 +1797,18 @@
         const k = lim(c0.k * d / gesto.d0, .12, 3.2), f = k / c0.k;
         S.cam.k = k; S.cam.x = m[0] - (gesto.m0[0] - c0.x) * f; S.cam.y = m[1] - (gesto.m0[1] - c0.y) * f; pinta(); return;
       }
-      if (gesto.tipo === 'pan') { if (Math.hypot(x - gesto.x0, y - gesto.y0) > 4) { gesto.movido = true; clearTimeout(tLargo); } S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); }
+      if (gesto.tipo === 'pan') { if (Math.hypot(x - gesto.x0, y - gesto.y0) > 4) { gesto.movido = true; clearTimeout(tLargo); }
+        if (dedoMovil(e)) { // móvil: el dedo recorre en un solo sentido (el que empieza), sin salirse del esquema, y al soltar sigue un poco
+          if (!gesto.eje && gesto.movido) gesto.eje = Math.abs(y - gesto.y0) >= Math.abs(x - gesto.x0) * .8 || anchoEsq() <= tam().W * .9 ? 'y' : 'x'; // de lado solo si el esquema es más ancho que la pantalla
+          const px = gesto.cam0.x + (gesto.eje === 'x' ? x - gesto.x0 : 0), py = gesto.cam0.y + (gesto.eje === 'x' ? 0 : y - gesto.y0);
+          const t = performance.now(), u = gesto.u || { t, x: S.cam.x, y: S.cam.y }; gesto.vel = { x: (px - u.x) / Math.max(8, t - u.t), y: (py - u.y) / Math.max(8, t - u.t) }; gesto.u = { t, x: px, y: py };
+          S.cam.x = px; S.cam.y = py; limitaCam(); pinta(); return;
+        }
+        S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); }
       else if (gesto.tipo === 'nodo') {
         if (!gesto.movido && Math.hypot(x - gesto.x0, y - gesto.y0) > 5) { gesto.movido = true; clearTimeout(tLargo); }
         // en el móvil, deslizar el dedo sobre una idea recorre el esquema (no la arrastra: así se montaba una idea encima de otra sin querer)
-        if (gesto.movido && gesto.dedo) { gesto = { tipo: 'pan', x0: gesto.x0, y0: gesto.y0, cam0: gesto.cam0, movido: true }; lienzo.classList.add('arrastra'); S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); return; }
+        if (gesto.movido && gesto.dedo) { const eje = Math.abs(y - gesto.y0) >= Math.abs(x - gesto.x0) * .8 || anchoEsq() <= tam().W * .9 ? 'y' : 'x'; gesto = { tipo: 'pan', x0: gesto.x0, y0: gesto.y0, cam0: gesto.cam0, movido: true, eje }; lienzo.classList.add('arrastra'); if (eje === 'x') S.cam.x = gesto.cam0.x + x - gesto.x0; else S.cam.y = gesto.cam0.y + y - gesto.y0; limitaCam(); pinta(); return; }
         if (gesto.movido) { const N = gesto.N; N.x = gesto.wx0 + (x - gesto.x0) / S.cam.k; N.y = gesto.wy0 + (y - gesto.y0) / S.cam.k; N.tx = N.x; N.ty = N.y; pinta(); }
       } else if (gesto.tipo === 'une') {
         const [sx, sy] = pantN(gesto.N); trazo.setAttribute('d', `M${sx},${sy}L${x},${y}`);
@@ -1804,6 +1830,7 @@
         if (S.foco === id) return cierra();
         return abre(id);
       }
+      if (g.tipo === 'pan' && g.movido && g.vel && dedoMovil(e)) { const v = { x: g.eje === 'x' ? g.vel.x : 0, y: g.eje === 'x' ? 0 : g.vel.y }; if (Math.hypot(v.x, v.y) > .15) { inercia.v = v; let t0 = performance.now(); const paso = t => { if (!inercia.v) return; const dt = Math.min(32, t - t0); t0 = t; S.cam.x += inercia.v.x * dt; S.cam.y += inercia.v.y * dt; const tope = limitaCam(); inercia.v.x *= Math.pow(.94, dt / 16); inercia.v.y *= Math.pow(.94, dt / 16); pinta(); if (tope || Math.hypot(inercia.v.x, inercia.v.y) < .02) { inercia.v = null; return; } inercia.raf = requestAnimationFrame(paso); }; inercia.raf = requestAnimationFrame(paso); } return; }
       if (g.tipo === 'pan' && !g.movido) {
         const ahora = performance.now();
         if (ahora - ultimoToque.t < 320 && Math.hypot(x - ultimoToque.x, y - ultimoToque.y) < 24) { ultimoToque.t = 0; const [wx, wy] = aMundo(x, y); return nuevaMia(wx, wy, x, y); }
@@ -1821,12 +1848,12 @@
     }, { passive: false });
     let gk0 = 1; // Safari: pellizco del trackpad
     lienzo.addEventListener('gesturestart', e => { e.preventDefault(); gk0 = S.cam.k; });
-    lienzo.addEventListener('gesturechange', e => { e.preventDefault(); const [x, y] = local(e); zoomEn(x, y, gk0 * e.scale / S.cam.k); });
+    lienzo.addEventListener('gesturechange', e => { e.preventDefault(); if (esMovil()) return; const [x, y] = local(e); zoomEn(x, y, gk0 * e.scale / S.cam.k); });
     lienzo.addEventListener('dblclick', e => e.preventDefault());
     const teclas = e => {
       if (/input|textarea/i.test((e.target || {}).tagName || '') || !cont.isConnected) return;
       if (!cont.contains(document.activeElement) && document.activeElement !== document.body) return;
-      const fs = formasDe(E);
+      const fs = formasAqui();
       if (/^[1-7]$/.test(e.key) && fs[+e.key - 1]) { if (S.prueba) salPrueba(); forma(fs[+e.key - 1]); }
       else if (e.key === 'p') (S.prueba ? salPrueba() : prueba());
       else if (e.key === 'Escape') { if (S.prueba) salPrueba(); else cierra(); }
@@ -1868,7 +1895,7 @@
       nacen.forEach(i => { const N = creaNodo(i), r = E.relaciones.find(z => (z.a === i.id && S.nodos.get(z.b) && !nacen.some(n => n.id === z.b)) || (z.b === i.id && S.nodos.get(z.a) && !nacen.some(n => n.id === z.a))), o_ = S.nodos.get(r ? (r.a === i.id ? r.b : r.a) : E.centro.id); N.x = o_.x; N.y = o_.y; N.ox = o_.ox; N.oy = o_.oy; });
       const nIds = nacen.map(i => i.id);
       if (q && o.aviso !== false && !P) avisa('Hilo nuevo', q, nuevas.length === 1 ? 'Una idea nueva se une a tu esquema' : nuevas.length + ' ideas nuevas se unen a tu esquema', 2400);
-      const fo = o.forma ? FORMA_DE[sinAc(o.forma).replace(/[^a-z]/g, '')] || o.forma : S.forma, f = formasDe(E).includes(fo) ? fo : formasDe(E).includes(S.forma) ? S.forma : 'ideas';
+      const fo = o.forma ? FORMA_DE[sinAc(o.forma).replace(/[^a-z]/g, '')] || o.forma : S.forma, f = formasAqui().includes(fo) ? fo : formasAqui().includes(S.forma) ? S.forma : 'ideas';
       if (f !== S.forma) emite('forma', f);
       aplica(f, { nacen: nIds, enfoca: o.enfoca === false ? null : nIds });
       if (o.halo !== false) halo(nIds, o.dura);
@@ -1876,7 +1903,7 @@
       return nuevas.map(i => i.id);
     }
     let tDesde = 0;
-    const formaValida = f => { if (!f) return null; if (f === 'suya') return formaDe(E); f = FORMA_DE[sinAc(f).replace(/[^a-z]/g, '')] || f; return formasDe(E).includes(f) ? f : null; };
+    const formaValida = f => { if (!f) return null; if (f === 'suya') return formaAqui(); f = FORMA_DE[sinAc(f).replace(/[^a-z]/g, '')] || f; return formasAqui().includes(f) ? f : null; };
     function forma(f, o) {
       o = o || {}; clearTimeout(tDesde); f = formaValida(f); if (!f) return false;
       const d = formaValida(o.desde);
@@ -1894,7 +1921,7 @@
     }
 
     // al abrir: en su forma; con «desde», nace en esa (el mapa de ideas) y se transforma a la suya; con «nace», las ideas nacen una a una
-    const f0 = formaValida(op.forma) || formaDe(E), d0 = formaValida(op.desde);
+    const f0 = formaValida(op.forma) || formaAqui(), d0 = formaValida(op.desde);
     const nacen0 = op.nace ? E.ideas.filter(i => !i.pregunta).map(i => i.id) : null;
     if (d0 && d0 !== f0) { aplica(d0, { rapido: true, nacen: nacen0 }); tDesde = setTimeout(() => forma(f0), op.espera != null ? op.espera : (op.nace ? 2200 : 1500)); }
     else aplica(f0, { rapido: true, nacen: nacen0 });
@@ -1902,8 +1929,8 @@
 
     const api = {
       forma: (f, o) => (f ? forma(f, o) : S.forma),
-      formas: () => formasDe(E),
-      suya: () => formaDe(E),
+      formas: () => formasAqui(),
+      suya: () => formaAqui(),
       prueba: (on, o) => (on === false ? salPrueba() : prueba(o)),
       anade, poner, enfoca, verComo: (f, o) => (f ? forma(f, o) : S.forma), on: (n, fn) => { (oyentes[n] = oyentes[n] || []).push(fn); return () => { oyentes[n] = oyentes[n].filter(g => g !== fn); }; },
       abre: id => abre(id, { vuela: true }), cierra, encuadra,

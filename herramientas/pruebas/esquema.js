@@ -82,7 +82,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     } else { await p.mouse.move(720, 450); for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, -100); await espera(60); } }
     await espera(500); const k1 = await p.$eval('.esq-zoom span', e => e.textContent);
-    ok(parseInt(k1) > parseInt(k0), `zoom ${k0} → ${k1}`);
+    // 08-12-2026: en el móvil el pellizco ya no cambia el tamaño (el fundador: «se mueve para todos lados y se hace grande y pequeño»); en el escritorio, la rueda sí
+    if (movil) ok(k1 === k0, `en el móvil, dos dedos no cambian el tamaño (${k0} → ${k1})`); else ok(parseInt(k1) > parseInt(k0), `zoom ${k0} → ${k1}`);
     await p.screenshot({ path: `${SAL}/${pre}-8-zoom.png` });
     // 5. mover una idea y unir dos dibujando
     await p.click('.esq-formas [data-f="ideas"]'); await espera(1500);
@@ -226,13 +227,16 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     // 7. otros temas en su escenario propio
     for (const [k, nombre] of [['c-guernica', 'tiempo'], ['c-alejandria', 'tiempo'], ['c-roma', 'causa'], ['c-albedrio', 'constelacion'], ['c-ia', 'constelacion'], ['constantinopla', 'tiempo'], ['taiwan', 'actores'], ['dinosaurios', 'causa'], ['oporto', 'mapa'], ['final', 'campo'], ['kundera', 'ideas']] ) {
       await p.goto(BASE + '?limpio=1&ej=' + k); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(k === 'oporto' ? 4600 : 4200);
-      const f = await p.$eval('.esq', e => e.dataset.forma); ok(f === nombre, `${k} se abre en su escenario (${f})`);
+      // 08-12-2026: en el móvil, la constelación y los actores no son la vista de entrada (no estructuran a 390 px): abre el mapa de ideas
+      const espera_ = movil && ['constelacion', 'actores'].includes(nombre) ? 'ideas' : nombre;
+      const f = await p.$eval('.esq', e => e.dataset.forma); ok(f === espera_, `${k} se abre en su escenario (${f})`);
       await p.screenshot({ path: `${SAL}/${pre}-13-${k}-${f}.png` });
     }
     // 7b. constelación de posturas con ejes y polos (coordenadas dadas y calculadas)
     for (const q of ['', '&sinejes']) {
       await p.goto(BASE + '?limpio=1&f=constelacion&ej=c-albedrio' + q); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(1800);
       const m = await mide(p), polos = await p.$$eval('.polo', x => x.length), ejes = await p.$$eval('path.ejec:not(.punta)', x => x.length);
+      if (movil && q) { ok(await p.$eval('.esq', e => e.dataset.forma) === 'ideas', 'en el móvil, la constelación sin ejes no se ofrece: queda el mapa de ideas'); continue; }
       ok((q ? ejes >= 2 : polos >= 4) && m.sin === 0, `constelación ${q ? 'calculada: ' + ejes + ' ejes entre posturas opuestas' : 'con coordenadas: ' + polos + ' polos'}, ${m.sin} sin rótulo`);
       await p.screenshot({ path: `${SAL}/${pre}-15-albedrio-ejes${q ? '-calculados' : ''}.png` });
     }

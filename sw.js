@@ -1,5 +1,5 @@
 // and also · caché de la app para que abra sin conexión. Nunca guarda llamadas a la API.
-const V = 'andalso-v69';
+const V = 'andalso-v70';
 // La app de ahora (mesa/v2/, desde el 06-12-2026) y lo mínimo de la anterior (sigue en la raíz para los enlaces viejos).
 const V2 = ['mesa/v2/', 'mesa/v2/app.js', 'mesa/v2/motor.js', 'mesa/v2/esquema/esquema.js', 'mesa/v2/esquema/esquema.css', 'mesa/v2/marco.css', 'andalso.css',
   'motor/articular.js', 'motor/desgranar.js', 'motor/empezar.js', 'motor/entidades.js', 'motor/hilos.js', 'motor/memoria.js', 'motor/opciones.js', 'motor/separar.js', 'motor/series.js',
