@@ -41,3 +41,22 @@ Principio: **cada cosa que ves te ofrece el siguiente paso**. El gráfico no es 
 | D | Imágenes (5) y lo nuevo que brilla (6) | Lo hace apetecible |
 
 Cada paso, con el visto bueno del fundador en su iPhone antes del siguiente. La vara es la de `docs/equipo/CONCEPTO.md`: que apetezca seguir usándolo.
+
+## Cinco propuestas gráficas (08-12-2026, 21:00)
+
+El fundador pidió verlas en imágenes antes de construir: cinco propuestas con cinco pantallas cada una, en formato web (1440 × 900). Están en `docs/rediseno/v3-propuestas/`: páginas `p1.html`…`p5.html` (abrir con `?s=1`…`?s=5`) y capturas en `capturas/`. Fotos reales de Commons en blanco y negro, con autor y licencia (`FOTOS.md`). Todas usan su tema de la IA y el trabajo y el mismo recorrido: 1 el tema, 2 tocar una idea (instrumentos), 3 relacionar dos, 4 investigar un hueco, 5 «Hazlo tema».
+
+1. **La mesa** (noche): el mapa de ideas de hoy con barra de instrumentos sobre la idea, huecos punteados y la pieza compuesta en una hoja de papel a la derecha.
+2. **El cuaderno** (papel, revista): el tema se lee como un artículo; mapa pequeño, huecos y relaciones en el margen; «Hazlo tema» sale como doble página.
+3. **El tablero** (sala oscura): tarjetas con foto en columnas (se sabe, se discute, ya pasó, viene, lo tuyo); relacionar arrastrando una carta sobre otra; bandeja «Tu montaje».
+4. **Hilo y mapa** (dividido): preguntas a la izquierda, el mapa crece a la derecha; cada respuesta deja trozos que entran en el mapa.
+5. **La lupa** (cálida): una idea en grande con sus relaciones alrededor; navegas de idea en idea y tu recorrido se convierte en el guion del tema.
+
+## Lo que añadió el fundador a las 20:55 (pendiente de incorporar)
+
+- **Fotos y vídeos**: sigue sin verlos en la app. Vídeos aparcados (Nova Reel, ≈0,48 USD por vídeo y quizá retirado). Fotos: en la 3.0, Commons en todas las vistas.
+- **Al pasar el ratón se superponen cosas** sobre los gráficos y no dejan leer (bocadillos, rótulos y la ficha encima).
+- **Es difícil escalar desde los gráficos** (acercar, alejar, ver el conjunto) y **la vista menos representativa es la que sale por defecto**.
+- **La ciudad de «dónde vives» no se queda fijada** (error a revisar en el perfil, `pintaTu` en `mesa/v2/app.js`).
+- **Separar mejor «educación» y «curiosidad»** en and also: dos maneras de usarla con entrada propia.
+- **«Tus temas» como gestor de contenidos**: un repositorio claro (buscar, ordenar, carpetas o colecciones, estado de cada tema).

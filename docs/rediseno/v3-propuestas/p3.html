@@ -1,0 +1,120 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>P3 · Tablero</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--fondo:#101216;--panel:#171A20;--carta:#1D2027;--hueso:#F2EEE6;--sec:#A3A8B2;--tenue:#6A707B;--luz:#8FD1A0;--aviso:#E8B65A;--fina:rgba(255,255,255,.08);--media:rgba(255,255,255,.16)}
+body{background:var(--fondo);color:var(--hueso)}
+.cab{height:58px;display:flex;align-items:center;gap:16px;padding:0 28px;border-bottom:1px solid var(--fina)}
+.cab .der{margin-left:auto;display:flex;gap:10px}
+.pill{height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--fina);display:inline-flex;align-items:center;font:500 14px Inst;color:var(--sec)}
+.pill.on{color:var(--hueso);border-color:var(--media)}
+.pill.lleno{background:var(--luz);color:#0E1A12;border-color:var(--luz);font-weight:600}
+.pregunta{display:flex;align-items:baseline;gap:18px;padding:20px 28px 14px}
+.pregunta h1{font:400 30px/1.1 Gloock;letter-spacing:-.005em}
+.pregunta span{font:500 12.5px Inst;color:var(--aviso);border:1px solid rgba(232,182,90,.4);border-radius:999px;padding:3px 10px;white-space:nowrap;transform:translateY(-6px)}
+.carriles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:0 28px;height:640px}
+.carril{background:var(--panel);border:1px solid var(--fina);border-radius:14px;padding:14px 12px;overflow:hidden;position:relative}
+.carril h3{font:italic 400 18px Newsreader;color:var(--sec);margin:0 4px 12px;display:flex;justify-content:space-between}
+.carril h3 small{font:500 12px Inst;color:var(--tenue);font-style:normal}
+.c{background:var(--carta);border:1px solid var(--fina);border-radius:11px;margin-bottom:10px;overflow:hidden;position:relative}
+.c img{width:100%;height:96px;object-fit:cover;filter:contrast(1.05)}
+.c .in{padding:10px 12px 11px}
+.c .t{font:500 14.5px/1.3 Inst}
+.c .m{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.c .m span{font:500 11.5px Inst;color:var(--tenue);border:1px solid var(--fina);border-radius:999px;padding:2px 8px}
+.c .m span.r{color:var(--luz);border-color:rgba(143,209,160,.3)}
+.c.sel{border-color:var(--luz);box-shadow:0 0 0 1px var(--luz),0 18px 40px rgba(0,0,0,.5)}
+.c.nueva{border-color:var(--luz);background:#18241D}
+.c.nueva .t{color:var(--hueso)}
+.c .acc{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 10px 10px}
+.c .acc b{font:500 12.5px Inst;text-align:center;padding:7px 6px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--hueso)}
+.c .acc b.on{background:var(--luz);color:#0E1A12}
+.c .acc b.v{color:var(--luz)}
+.hueco{border:1.5px dashed rgba(163,168,178,.4);border-radius:11px;padding:12px;margin-bottom:10px;color:var(--sec);font:500 14px/1.3 Inst}
+.hueco a{display:block;margin-top:6px;font:500 12.5px Inst;color:var(--luz)}
+.hueco.act{border-color:var(--luz);color:var(--hueso)}
+.hueco small{display:block;font:400 12px/1.5 Inst;color:var(--sec);margin-top:6px}
+.bar{height:3px;background:var(--fina);border-radius:2px;margin-top:8px}.bar i{display:block;height:3px;width:55%;background:var(--luz);border-radius:2px}
+.c.tuya{border-color:rgba(143,209,160,.35)}.c.tuya .t{color:var(--luz)}
+.bandeja{position:absolute;left:28px;right:28px;bottom:18px;height:74px;border:1px solid var(--media);border-radius:14px;background:#14171C;display:flex;align-items:center;gap:12px;padding:0 14px}
+.bandeja .tit{font:600 14px Inst;width:150px}.bandeja .tit small{display:block;font:400 12px Inst;color:var(--tenue)}
+.bandeja .mini{height:50px;display:flex;align-items:center;gap:8px;background:var(--carta);border:1px solid var(--fina);border-radius:9px;padding:0 10px 0 0;font:500 13px Inst;max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bandeja .mini img{width:50px;height:50px;object-fit:cover;border-radius:9px 0 0 9px}
+.bandeja .mini.sinf{padding-left:12px}
+.bandeja .campo{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--fina);border-radius:10px;padding:5px 5px 5px 12px;width:380px;color:var(--tenue);font-size:14px}
+.bandeja .campo b{margin-left:auto;background:var(--hueso);color:var(--fondo);border-radius:8px;padding:9px 14px;font:600 13px Inst}
+svg.l{position:absolute;inset:0;z-index:5;pointer-events:none}
+.etq{position:absolute;z-index:6;transform:translate(-50%,-50%);font:500 12.5px Inst;color:#0E1A12;background:var(--luz);border-radius:999px;padding:4px 11px}
+.aviso{position:absolute;z-index:7;left:50%;bottom:104px;transform:translateX(-50%);background:var(--hueso);color:#101216;border-radius:999px;padding:10px 18px;font:600 14px Inst}
+/* 5 */
+.velo{position:absolute;inset:0;background:rgba(6,7,9,.7);z-index:8}
+.modal{position:absolute;z-index:9;left:110px;right:110px;top:60px;bottom:40px;background:#F4F1EA;color:#16181D;border-radius:16px;display:grid;grid-template-columns:400px 1fr;overflow:hidden}
+.guion{background:#E9E4D8;padding:28px 26px}
+.guion h3{font:600 15px Inst;margin-bottom:4px}.guion p.s{font:400 13px Inst;color:#5C6470;margin-bottom:16px}
+.paso{display:flex;gap:10px;align-items:flex-start;background:#F4F1EA;border:1px solid #D6D0C3;border-radius:10px;padding:10px 12px;margin-bottom:8px;font:500 14px/1.3 Inst}
+.paso .a{color:#9A938A;font-size:16px;line-height:1}
+.paso small{display:block;font:400 12px Inst;color:#7A818C;margin-top:3px}
+.prev{padding:34px 44px;overflow:hidden}
+.prev .k{font:500 12.5px Inst;color:#9A6B12}
+.prev h2{font:400 40px/1.06 Gloock;letter-spacing:-.01em;margin:10px 0 12px}
+.prev .e{font:italic 400 18px/1.45 Newsreader;color:#3A3F47;margin-bottom:16px}
+.prev .fs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.prev .fs img{width:100%;height:120px;object-fit:cover}
+.prev .pie{font:400 10.5px Inst;color:#8A9099;margin-bottom:12px}
+.prev h4{font:600 12.5px Inst;color:#1E5B3A;margin:10px 0 3px}
+.prev p{font:400 15.5px/1.5 Newsreader;color:#23262C}
+.prev .bot{display:flex;gap:10px;margin-top:18px}.prev .bot b{background:#16181D;color:#F4F1EA;border-radius:9px;padding:11px 16px;font:600 14px Inst}.prev .bot span{border:1px solid #C9C4B8;border-radius:9px;padding:11px 16px;font:500 14px Inst}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><span class="pill" style="margin-left:10px">Tus temas ▾</span>
+<div class="der"><span class="pill on">Tablero</span><span class="pill">Mapa</span><span class="pill">Tiempo</span><span class="pill">Ponte a prueba</span><span class="pill lleno">Hazlo tema</span></div></div>
+<div class="pregunta"><span>Se discute</span><h1>¿La IA elimina más empleos de los que crea, o solo los transforma?</h1></div>
+<div class="carriles">
+ <div class="carril"><h3>Lo que se sabe <small>3</small></h3>
+  <div class="c" id="a"><img src="fotos/datos.jpg"><div class="in"><div class="t">40 % del empleo mundial, expuesto a la IA</div><div class="m"><span>FMI, 2024</span><span class="r">matizada por 1</span></div></div></div>
+  <div class="c"><div class="in"><div class="t">87.714 despidos atribuidos a la IA en EE. UU. en 2026</div><div class="m"><span>hasta mayo</span></div></div></div>
+  <div class="hueco" data-en="1 2 3 5">¿Y en España?<a>Investígalo</a></div>
+  <div class="hueco act" data-en="4">¿Y en España?<small>buscando «empleo e IA España 2026»<br>leyendo ine.es, bde.es, funcas.es</small><div class="bar"><i></i></div></div></div>
+ <div class="carril"><h3>Lo que se discute <small>3</small></h3>
+  <div class="c" id="b"><div class="in"><div class="t">Exposición no significa pérdida: depende de la tarea</div><div class="m"><span class="r">explicada por 1</span></div></div></div>
+  <div class="c nueva" id="r" data-en="3"><div class="in"><div class="t">El cajero automatizó una tarea, no el oficio</div><div class="m"><span class="r">Nueva · une 2 cartas</span><span>Bessen, 2015</span></div></div></div>
+  <div class="c"><div class="in"><div class="t">Los jóvenes ven menos puestos de entrada</div></div></div>
+  <div class="hueco">Falta la otra postura: quien cree que no habrá pérdida neta<a>Investígalo</a></div></div>
+ <div class="carril"><h3>Ya ha pasado antes <small>3</small></h3>
+  <div class="c" id="f"><img src="fotos/cajero.jpg"><div class="in"><div class="t">El cajero automático no acabó con los empleados de banca</div><div class="m"><span>Bessen, 2015</span></div></div>
+   <div class="acc" data-en="2"><b>Pregunta</b><b class="on">Relaciónala…</b><b>Lo contrario</b><b>Pon lo tuyo</b><b class="v" style="grid-column:span 2">Hazla tema</b></div></div>
+  <div class="c"><img src="fotos/visicalc.jpg"><div class="in"><div class="t">La hoja de cálculo cambió el oficio del contable</div></div></div>
+  <div class="c" data-en="1 3 4 5"><img src="fotos/telar.jpg"><div class="in"><div class="t">El telar de Jacquard ya se programaba con tarjetas</div></div></div></div>
+ <div class="carril"><h3>Lo que viene <small>1</small></h3>
+  <div class="c"><img src="fotos/oficina.jpg"><div class="in"><div class="t">16 millones menos de empleos de oficina para 2032</div><div class="m"><span>previsión</span></div></div></div>
+  <div class="c"><img src="fotos/hilatura.jpg"><div class="in"><div class="t">¿Qué oficios nuevos nacerán con la IA?</div><div class="m"><span>pregunta abierta</span></div></div></div></div>
+ <div class="carril"><h3>Lo tuyo <small>1</small></h3>
+  <div class="c tuya"><div class="in"><div class="t">En mi trabajo, la IA ya clasifica documentos que antes se leían a mano</div><div class="m"><span>8 dic</span></div></div></div>
+  <div class="hueco">Escribe lo que has visto, leído o vivido<a>Pon lo tuyo</a></div></div>
+</div>
+<div class="bandeja"><div class="tit">Tu montaje<small>lo que irá en tu tema</small></div>
+ <div class="mini"><img src="fotos/datos.jpg">40 % expuesto</div><div class="mini"><img src="fotos/cajero.jpg">El cajero</div><div class="mini sinf" data-en="3 4 5">Una tarea, no el oficio</div><div class="mini sinf">Lo tuyo</div>
+ <div class="campo">Pregunta algo o pega lo que has leído<b>Traer</b></div></div>
+<svg class="l" id="lin" width="1440" height="900"></svg>
+<div class="aviso" data-en="3">Arrastra una carta sobre otra y la IA te dice qué tienen que ver</div>
+<div class="etq" id="etq" data-en="3">explica</div>
+<div class="velo" data-en="5"></div>
+<div class="modal" data-en="5"><div class="guion"><h3>Hazlo tema</h3><p class="s">Ordena tu montaje; la IA solo redacta con lo que has reunido.</p>
+ <div class="paso"><span class="a">⋮⋮</span><div>Lo que se sabe<small>40 % expuesto · 87.714 despidos</small></div></div>
+ <div class="paso"><span class="a">⋮⋮</span><div>Lo que lo matiza<small>Una tarea, no el oficio · El cajero</small></div></div>
+ <div class="paso"><span class="a">⋮⋮</span><div>Lo que me toca<small>Lo tuyo</small></div></div>
+ <div class="paso"><span class="a">⋮⋮</span><div>Lo que falta<small>¿Y en España? · la otra postura</small></div></div>
+ <p class="s" style="margin-top:14px">Tono: <b style="color:#16181D">para entenderlo</b> · Largo: <b style="color:#16181D">una página</b></p></div>
+ <div class="prev"><div class="k">Tu tema · vista previa</div><h2>La IA y el trabajo: lo que se sabe y lo que me toca</h2><div class="e">Nadie sabe si la IA destruirá más empleo del que crea. Lo que sí se sabe es cuánto trabajo queda expuesto, y que otras máquinas cambiaron oficios sin vaciarlos.</div>
+ <div class="fs"><img src="fotos/datos.jpg"><img src="fotos/cajero.jpg"><img src="fotos/telar.jpg"></div><div class="pie">Fotos: Hugovanmeijeren (CC BY-SA 3.0), Per Ivar Lindekrantz (CC BY 4.0), Stephencdickson (CC BY-SA 4.0) · Wikimedia Commons</div>
+ <h4>Lo que se sabe</h4><p>Un 40 % del empleo mundial está expuesto a la IA (FMI, 2024). En EE. UU. se le atribuyen 87.714 despidos en 2026.</p>
+ <h4>Lo que lo matiza</h4><p>El cajero automatizó una tarea, no el oficio: hubo más sucursales y el empleado pasó a asesorar (Bessen, 2015).</p>
+ <h4>Lo que me toca</h4><p>En mi trabajo, la IA ya clasifica documentos que antes se leían a mano.</p><h4>Lo que falta</h4><p>Qué pasa en España y quién defiende que no habrá pérdida neta de empleo.</p><div class="bot"><b>Guardar como tema</b><span>Compartir</span><span>Seguir montando</span></div></div></div>
+<script>
+const S = new URLSearchParams(location.search).get('s') || '1';
+document.querySelectorAll('[data-en]').forEach(e => { if (!e.dataset.en.split(' ').includes(S)) e.style.display = 'none'; });
+if (S === '2') document.getElementById('f').classList.add('sel');
+if (S === '3') { const r = id => document.getElementById(id).getBoundingClientRect(), f = r('f'), b = r('b');
+  const x1 = f.left, y1 = f.top + 40, x2 = b.right, y2 = b.top + b.height/2;
+  document.getElementById('lin').innerHTML = `<path d="M${x1},${y1} C${x1-60},${y1-80} ${x2+60},${y2+40} ${x2},${y2}" fill="none" stroke="#8FD1A0" stroke-width="2.5"/><circle cx="${x2}" cy="${y2}" r="5" fill="#8FD1A0"/><circle cx="${x1}" cy="${y1}" r="5" fill="#8FD1A0"/>`;
+  const e = document.getElementById('etq'); e.style.left = (x1 + x2)/2 + 'px'; e.style.top = (y1 + y2)/2 - 30 + 'px';
+  document.getElementById('f').classList.add('sel'); document.getElementById('b').classList.add('sel'); }
+</script></body></html>
