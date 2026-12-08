@@ -379,7 +379,7 @@ async function atender(req, env) {
   }
 
   // ---- ilustrar una idea (prueba con tope): solo cuando la persona lo pide, nunca personas, siempre «Ilustración generada» ----
-  if (req.method === 'POST' && ruta === '/ilustra') return await ilustra(req, env, kv, { rol, codigo, json, err });
+  if (req.method === 'POST' && ruta === '/ilustra') return await ilustra(req, env, kv, { rol, codigo, json, err, evalua: rol === 'maestro' || !!(inv && /^bucle/i.test(inv.nombre || '')) });
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
@@ -706,7 +706,7 @@ function sumar(kv, clave) { return suma(clave, 1, DIA * 120); }
 const IL_MODELO = 'amazon.nova-canvas-v1:0', IL_PRECIO = 0.06, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['eu-west-1', 'us-east-1'];
 const IL_ESTILO = 'Editorial illustration for a cultural magazine, ink drawing with muted watercolor washes, documentary and historically plausible, calm wide composition, empty of people';
 const IL_NEG = 'people, person, human, figure, silhouette, face, portrait, crowd, soldier, hands, body, text, letters, words, caption, watermark, signature, logo, flag with text, photograph';
-async function ilustra(req, env, kv, { rol, codigo, json, err }) {
+async function ilustra(req, env, kv, { rol, codigo, json, err, evalua }) {
   if (!kv) return err('sin_almacen', 'Falta el almacén.', 501);
   let b = {}; try { b = await req.json(); } catch (e) {}
   const que = String(b.que || '').replace(/\s+/g, ' ').trim().slice(0, 300), tema = String(b.tema || '').replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -751,7 +751,10 @@ async function ilustra(req, env, kv, { rol, codigo, json, err }) {
     if (kv) await kv.put('il:ultimo_error', JSON.stringify(Object.assign({ cuando: new Date().toISOString() }, ultimo || {})), { expirationTtl: DIA * 7 });
     // motivo sin datos internos, para saber desde fuera si falta acceso al modelo o lo ha frenado el filtro
     const u = ultimo || {}, motivo = /content|filter|blocked|policy/i.test(u.texto || '') ? 'filtro' : u.estado === 403 || /access|denied|not available|authoriz/i.test(u.texto || '') ? 'acceso' : u.estado === 0 ? 'red' : u.estado === 429 ? 'cuota' : 'otro';
-    return json({ error: { type: 'ilustra', message: 'No se ha podido ilustrar esta idea.', motivo, estado: u.estado || 0 } }, 502);
+    // al maestro y a las invitaciones de evaluación («bucle…»), el detalle de AWS y qué modelos de imagen hay en cada región
+    let detalle;
+    if (evalua) { detalle = { aws: String(u.texto || '').slice(0, 300) }; for (const reg of IL_REGIONES) { try { const fm = await bedrockFetch(claveBedrock(env), `https://bedrock.${reg}.amazonaws.com/foundation-models?byOutputModality=IMAGE`); detalle[reg] = fm.estado === 200 ? (fm.d.modelSummaries || []).map(m => m.modelId + ' ' + ((m.modelLifecycle || {}).status || '')) : fm.estado; } catch (e) { detalle[reg] = 'error'; } } }
+    return json({ error: { type: 'ilustra', message: 'No se ha podido ilustrar esta idea.', motivo, estado: u.estado || 0, detalle } }, 502);
   } catch (e) { await devuelve(); salud('il:error'); return err('ilustra', 'No se ha podido ilustrar esta idea.', 502); }
 }
 
