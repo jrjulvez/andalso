@@ -91,6 +91,10 @@
   function perfilTxt(p) {
     p = p || {}; const l = [`Vive en ${p.donde || 'España'}.`];
     if (p.estudia) l.push(`Estudia: ${p.estudia}.`);
+    // la ESO (12-16 años): el mismo rigor y las mismas fuentes, dicho para quien empieza
+    if (/(^|\s)(la )?eso\b|secundaria/i.test(String(p.estudia || ''))) l.push('Es estudiante de la ESO (12-16 años): frases cortas y claras, explica cada palabra difícil la primera vez y usa ejemplos cercanos; el mismo rigor y las mismas fuentes, sin infantilizar.');
+    // ampliar: la idea de otro tema se hace tema propio, para estudiarla a fondo
+    if (p.padre && p.padre.titulo) l.push(`Amplía una idea de su tema «${String(p.padre.titulo).slice(0, 120)}»${p.padre.idea ? `: «${String(p.padre.idea).slice(0, 160)}»` : ''}. Desgránala para estudiarla: contexto, causas, lo que pasó, consecuencias, personas clave, fechas y conceptos, cada cosa en su apartado; que se entienda sola.`);
     if ((p.otros || []).length) l.push(`Sus otros temas: ${p.otros.map(x => '«' + x + '»').join(', ')}.`);
     if ((p.antes || []).length) l.push(`Ya ha preguntado: ${p.antes.map(x => '«' + x + '»').join(', ')}.`);
     return l.join(' ');
@@ -125,7 +129,7 @@ ${escTxt()}
 REGLAS DE VERDAD (se comprueban después; lo que no las cumple se quita)
 - Busca en la web lo que dependa de la actualidad o de una cifra. Solo lo que confirmes o sea conocimiento asentado.
 - Cada cifra, con su "fuente" (url real que hayas visto). Sin fuente, no pongas la cifra.
-- FUENTES (quien lo usa estudia con esto): primero enciclopedias y universidades (es.wikipedia.org, Britannica, revistas), organismos, tribunales y museos, y prensa de referencia; un blog o una web de viajes, solo si no hay otra cosa, y "sin confirmar". Al buscar, añade «Wikipedia», el organismo o el tribunal.
+- FUENTES (quien lo usa estudia con esto; la vara, la de un trabajo serio): primero estudios y ciencia: revistas académicas, universidades y centros de investigación (CSIC, Real Academia de la Historia, Dialnet, SciELO, JSTOR, PubMed), libros de autores reconocidos (su nombre en "quien"), archivos, bibliotecas y museos; después, organismos y estadísticas oficiales, tribunales y prensa de referencia. Wikipedia (es.wikipedia.org) NO es fuente de un dato: como mucho orienta; cita la fuente seria que ella cita. Blogs, webs de turismo, de apuntes o foros no valen; si no hay otra cosa, "sin confirmar". Al buscar, añade «estudio», el autor o el organismo.
 - Citas: solo literales, en "cita":{"texto","autor","fuente"}; si no, resúmela sin comillas.
 - Toda voz, postura, actor o especulación lleva "quien" (con nombre). Nunca personas privadas.
 - Nada de pronósticos tuyos: lo futuro, solo si alguien con nombre lo plantea ("especulativo") o tiene fecha confirmada ("previsto").
@@ -159,7 +163,7 @@ Devuelve SOLO esto dentro de <json></json>:
   // los dominios de las clases buenas, en el orden que prefiere el tipo (el intermediario acepta 150; Tavily, 300)
   // (por turnos entre las tres clases, para que quepan las tres)
   function dominiosFiables(tipo, max) {
-    const ls = (PREFIERE[tipo] || PREFIERE._).map(c => FUENTES[c]), out = new Set(), n = Math.max(...ls.map(l => l.length));
+    const ls = (PREFIERE[tipo] || PREFIERE._).filter(c => c !== 'divulgacion').map(c => FUENTES[c]), out = new Set(), n = Math.max(...ls.map(l => l.length));
     for (let k = 0; k < n; k++) ls.forEach(l => { if (l[k]) out.add(l[k]); });
     return [...out].slice(0, max || 150);
   }
@@ -196,8 +200,11 @@ Devuelve SOLO esto dentro de <json></json>:
   // tribunales, boletines, museos, archivos y webs propias de lo que se habla), «prensa» (prensa de referencia de todas las líneas,
   // agencias y verificadores) y «otros» (blogs, webs de turismo o de posicionamiento, foros…). Se cuenta por dominio y sus subdominios.
   // Lista curada y AMPLIABLE: A.FUENTES.prensa.push('midiario.es') se aplica al momento. Nada entra por ser útil: entra por ser de fiar.
+  // «divulgacion»: Wikipedia y las enciclopedias abiertas sin autor. Sirven para orientarse, no para sostener un dato (el fundador, 08-12-2026):
+  // una cifra que solo sostienen ellas queda «sin confirmar», como la de un blog. La vara es la de un estudio serio o un autor reconocido.
   const FUENTES = {
-    enciclopedia: ['wikipedia.org', 'britannica.com', 'worldhistory.org', 'enciclopedia.cat', 'encyclopedia.com', 'rah.es', 'rae.es', 'philosophica.info', 'treccani.it', 'larousse.fr', 'universalis.fr', 'oxfordreference.com', 'oxfordbibliographies.com', 'cervantesvirtual.com', 'cvc.cervantes.es',
+    divulgacion: ['wikipedia.org', 'wikiwand.com', 'worldhistory.org', 'encyclopedia.com', 'wikimedia.org'],
+    enciclopedia: ['britannica.com', 'enciclopedia.cat', 'rah.es', 'csic.es', 'europepmc.org', 'semanticscholar.org', 'redalyc.org', 'scholar.google.com', 'rae.es', 'philosophica.info', 'treccani.it', 'larousse.fr', 'universalis.fr', 'oxfordreference.com', 'oxfordbibliographies.com', 'cervantesvirtual.com', 'cvc.cervantes.es',
       'jstor.org', 'doi.org', 'scielo.org', 'dialnet.unirioja.es', 'persee.fr', 'cairn.info', 'openedition.org', 'philpapers.org', 'arxiv.org', 'nature.com', 'science.org', 'sciencedirect.com', 'springer.com', 'wiley.com', 'tandfonline.com', 'cambridge.org', 'oup.com', 'pnas.org', 'plos.org', 'thelancet.com', 'nejm.org', 'bmj.com', 'cell.com', 'ourworldindata.org', 'pewresearch.org', 'epoch.ai', 'epochai.org',
       'realinstitutoelcano.org', 'cidob.org', 'cfr.org', 'rand.org', 'chathamhouse.org', 'iiss.org', 'carnegieendowment.org', 'csis.org', 'sipri.org', 'stimson.org', 'understandingwar.org', 'crisisgroup.org', 'ecfr.eu', 'bruegel.org', 'piie.com', 'funcas.es', 'fedea.net', 'iustel.com',
       // universidades españolas sin .edu
@@ -214,7 +221,7 @@ Devuelve SOLO esto dentro de <json></json>:
       'reuters.com', 'apnews.com', 'afp.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'nytimes.com', 'washingtonpost.com', 'ft.com', 'economist.com', 'bloomberg.com', 'bloomberglinea.com', 'wsj.com', 'lemonde.fr', 'lefigaro.fr', 'spiegel.de', 'faz.net', 'zeit.de', 'corriere.it', 'repubblica.it', 'publico.pt', 'expresso.pt', 'observador.pt', 'rtp.pt', 'dw.com', 'france24.com', 'aljazeera.com', 'npr.org', 'pbs.org', 'cnn.com', 'politico.com', 'politico.eu', 'theatlantic.com', 'newyorker.com', 'foreignaffairs.com', 'foreignpolicy.com', 'axios.com', 'nikkei.com', 'scmp.com', 'taipeitimes.com', 'focustaiwan.tw', 'technologyreview.com', 'wired.com', 'arstechnica.com', 'smithsonianmag.com', 'scientificamerican.com', 'newscientist.com',
       'clarin.com', 'lanacion.com.ar', 'infobae.com', 'elespectador.com', 'eltiempo.com', 'eluniversal.com.mx', 'milenio.com', 'latercera.com', 'elcomercio.pe', 'fullfact.org', 'politifact.com', 'chequeado.com', 'as.com', 'marca.com', 'mundodeportivo.com', 'sport.es', 'relevo.com', 'espn.com', 'theathletic.com']
   };
-  const CLASES_FUENTE = { enciclopedia: 'enciclopedia o académica', oficial: 'institucional u oficial', prensa: 'prensa de referencia', otros: 'blog u otras webs' };
+  const CLASES_FUENTE = { enciclopedia: 'académica o científica', oficial: 'institucional u oficial', prensa: 'prensa de referencia', divulgacion: 'Wikipedia o divulgación sin autor', otros: 'blog u otras webs' };
   const PATRON_FUENTE = {
     oficial: /(^|\.)(gob|gov|gouv|gv|go|gub)\.[a-z]{2}$|\.(gov|mil|int|museum)$|(^|\.)europa\.eu$|(^|\.)gov\.[a-z]{2}$/,
     enciclopedia: /\.edu(\.[a-z]{2})?$|\.ac\.[a-z]{2}$|(^|\.)(uni|univ)-[a-z0-9-]+\.[a-z]{2,}$/
@@ -223,13 +230,14 @@ Devuelve SOLO esto dentro de <json></json>:
   const enLista = (h, l) => l.some(d => h === d || h.endsWith('.' + d));
   function claseFuente(u) {
     const h = hostDe(u); if (!h) return '';
+    if (enLista(h, FUENTES.divulgacion)) return 'divulgacion';
     if (enLista(h, FUENTES.enciclopedia) || PATRON_FUENTE.enciclopedia.test(h)) return 'enciclopedia';
     if (enLista(h, FUENTES.oficial) || PATRON_FUENTE.oficial.test(h)) return 'oficial';
     if (enLista(h, FUENTES.prensa)) return 'prensa';
     return 'otros';
   }
   // qué clase manda según lo que se ha traído: en una sentencia, el boletín o el tribunal; en una noticia, el organismo y la prensa
-  const PREFIERE = { sentencia: ['oficial', 'enciclopedia', 'prensa'], noticia: ['oficial', 'prensa', 'enciclopedia'], geopolitica: ['oficial', 'enciclopedia', 'prensa'], _: ['enciclopedia', 'oficial', 'prensa'] };
+  const PREFIERE = { sentencia: ['oficial', 'enciclopedia', 'prensa', 'divulgacion'], noticia: ['oficial', 'prensa', 'enciclopedia', 'divulgacion'], geopolitica: ['oficial', 'enciclopedia', 'prensa', 'divulgacion'], _: ['enciclopedia', 'oficial', 'prensa', 'divulgacion'] };
   const rangoFuente = (u, tipo) => { const c = claseFuente(u), l = PREFIERE[tipo] || PREFIERE._, k = l.indexOf(c); return k < 0 ? l.length : k; };
   // todas las fuentes de una pieza («fuente», «fuentes» y la de su cita), sin repetir y de la mejor a la peor (a igual clase, el orden de la IA)
   function fuentesDe(x, tipo) {
@@ -242,15 +250,17 @@ Devuelve SOLO esto dentro de <json></json>:
   function ponFuentes(i, fs) {
     i.fuente = fs[0] || '';
     if (fs.length > 1) i.fuentes = fs; else delete i.fuentes;
-    if (i.fuente) { i.clase_fuente = claseFuente(i.fuente); if (i.clase_fuente === 'otros') i.debil = true; else delete i.debil; }
+    if (i.fuente) { i.clase_fuente = claseFuente(i.fuente); if (i.clase_fuente === 'otros' || i.clase_fuente === 'divulgacion') i.debil = true; else delete i.debil; }
     else { delete i.clase_fuente; delete i.debil; }
     return i;
   }
   function recuentoFuentes(es) {
-    const r = { enciclopedia: 0, oficial: 0, prensa: 0, otros: 0, sin: 0, debiles: 0, piezas: 0 };
+    const r = { enciclopedia: 0, oficial: 0, prensa: 0, divulgacion: 0, otros: 0, sin: 0, debiles: 0, piezas: 0 };
     [es.centro].concat(es.ideas || []).forEach(i => { if (!i) return; r.piezas++; if (!i.fuente) r.sin++; else r[i.clase_fuente || claseFuente(i.fuente)]++; if (i.debil) r.debiles++; });
     return r;
   }
+  // sin título de la IA, el del centro sin su fecha y sin cortar a media frase («Boabdil entrega Granada a los Reyes Católicos», no «Boabdil entrega Granada a»)
+  const tituloDe = n => { let t = limpia(n).replace(/[.,;:]\s.*$/, '').replace(/\s+(el|en|desde|hacia|hasta)?\s*(\d{1,2}\s+de\s+\w+\s+de\s+)?\d{3,4}.*$/i, '').split(/\s+/).slice(0, 8); while (t.length > 2 && /^(a|al|de|del|el|la|los|las|en|y|e|o|u|con|por|para|que|su|sus|un|una|tras|sobre)$/i.test(t[t.length - 1])) t.pop(); return t.join(' '); };
   const idOK = s => limpia(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]/g, '').slice(0, 30);
   const num = v => v !== null && v !== '' && v !== undefined && typeof v !== 'boolean' && isFinite(+v);
   const fechaOK = f => { f = limpia(f); return /^-?\d{1,4}(-\d{2}(-\d{2})?)?$/.test(f) ? f : ''; };
@@ -287,10 +297,14 @@ Devuelve SOLO esto dentro de <json></json>:
       if (mas.length) { j = Object.assign({}, j, { ideas: (Array.isArray(j.ideas) ? j.ideas : []).concat(mas) }); avisos.push(`${mas.length} piezas sueltas en «${k}», sumadas a las ideas`); }
     });
     listaPapeles.forEach(p => { const id = idOK(p && p.id); if (id && !vistos.has(id)) { vistos.add(id); papeles.push({ id, nombre: limpia(p.nombre) || PAPELES[id] || id, que: limpia(p.que) }); } });
-    const c0 = j.centro || {};
+    // el centro a veces llega con otro nombre («evento», «analisis», «hecho»…): se rescata el primer objeto suelto que lo parezca
+    let c0 = j.centro && typeof j.centro === 'object' && !Array.isArray(j.centro) ? j.centro : null;
+    if (!c0) { const k = Object.keys(j).find(k => !CONOCIDAS.has(k) && j[k] && typeof j[k] === 'object' && !Array.isArray(j[k]) && (limpia(j[k].n) || limpia(j[k].titulo) || limpia(j[k].sabe))); if (k) { c0 = j[k]; avisos.push(`el centro venía como «${k}»: rescatado`); } }
+    c0 = c0 || {};
+    if (!limpia(c0.n) && limpia(c0.titulo)) c0 = Object.assign({}, c0, { n: c0.titulo });
     const centro = ponFuentes({ n: limpia(c0.n) || limpia(j.titulo), sabe: limpia(c0.sabe), nosabe: limpia(c0.nosabe), estado: ESTADOS.includes(c0.estado) ? c0.estado : '', quien: limpia(c0.quien), fuente: '', fecha: fechaOK(c0.fecha) }, fuentesDe(c0, tipo));
     if (tieneCifra(centro.n + ' ' + centro.sabe) && !centro.fuente) { if (centro.estado === 'comprobado' || !centro.estado) centro.estado = 'sin confirmar'; avisos.push('el centro da una cifra sin fuente: queda «sin confirmar»'); }
-    if (centro.debil && centro.estado === 'comprobado' && tieneCifra(centro.n + ' ' + centro.sabe)) { centro.estado = 'sin confirmar'; centro.rebaja = 'blog'; avisos.push('el centro da una cifra que solo sostiene un blog u otra web: queda «sin confirmar»'); }
+    if (centro.debil && centro.estado === 'comprobado' && tieneCifra(centro.n + ' ' + centro.sabe)) { centro.estado = 'sin confirmar'; centro.rebaja = 'blog'; avisos.push('el centro da una cifra que solo sostiene un blog, Wikipedia u otra web: queda «sin confirmar»'); }
     const idsPrevios = new Set(previo ? (previo.ideas || []).map(i => i.id) : []);
     const ids = new Set(['centro']); const ideas = [];
     const fuera = (x, motivo) => descartadas.push({ id: x.id || '', n: limpia(x.n), motivo });
@@ -366,7 +380,7 @@ Devuelve SOLO esto dentro de <json></json>:
     // escenario: el que pide, si se puede pintar con lo que hay; si no, el primero de sus alternativas que se pueda; si no, ideas
     const e0 = j.escenario && typeof j.escenario === 'object' ? j.escenario : { principal: j.escenario };
     const salas = lista(e0.salas).map(s => ({ id: idOK(s && s.id), n: limpia(s && s.n), desde: fechaOK(s && s.desde), hasta: fechaOK(s && s.hasta) })).filter(s => s.id && s.n);
-    const esquema = { tipo, tipo_libre: limpia(j.tipo_libre), titulo: limpia(j.titulo) || centro.n.split(' ').slice(0, 4).join(' '), subtitulo: limpia(j.subtitulo), centro, papeles: papeles.filter(p => ideas.some(i => i.papel === p.id)), ideas, relaciones, reflexiona, escenario: null, sigue: sigue.slice(0, 4) };
+    const esquema = { tipo, tipo_libre: limpia(j.tipo_libre), titulo: limpia(j.titulo) || tituloDe(centro.n), subtitulo: limpia(j.subtitulo), centro, papeles: papeles.filter(p => ideas.some(i => i.papel === p.id)), ideas, relaciones, reflexiona, escenario: null, sigue: sigue.slice(0, 4) };
     const viable = viables(esquema, salas, previo);
     const pedido = ESCENARIOS[e0.principal] ? e0.principal : '';
     const otras = lista(e0.otras).map(x => limpia(x).split(/[\s:(,]/)[0].toLowerCase()).filter(x => ESCENARIOS[x] && x !== pedido);
@@ -376,7 +390,7 @@ Devuelve SOLO esto dentro de <json></json>:
     ponEjes(esquema, j, e0, previo, avisos);
     ponCentro(esquema, formaCentro(esquema, o), avisos);
     const rf0 = recuentoFuentes(esquema), rebajadas = ideas.filter(i => i.rebaja === 'blog').length;
-    if (rebajadas) avisos.push(`${rebajadas} cifra${rebajadas > 1 ? 's' : ''} con solo un blog u otra web de fuente: «sin confirmar»`);
+    if (rebajadas) avisos.push(`${rebajadas} cifra${rebajadas > 1 ? 's' : ''} con solo un blog, Wikipedia u otra web de fuente: «sin confirmar»`);
     if (rf0.piezas - rf0.sin > 0 && rf0.debiles * 2 > rf0.piezas - rf0.sin) avisos.push(`fuentes débiles: ${rf0.debiles} de ${rf0.piezas - rf0.sin} piezas con fuente se apoyan solo en blogs u otras webs`);
     esquema.verificacion = { descartadas, avisos, neutralidad: neutralidad(esquema), clases: rf0 };
     return esquema;
@@ -590,7 +604,8 @@ Devuelve SOLO esto dentro de <json></json>:
       if (!hallada) continue;
       const u = urlOK(hallada.url), antes = i.fuente;
       // sin cifra, el parecido no basta para probar la idea (en la medición, 5 de 9 eran buenas): queda como lectura para seguir, no como fuente
-      if (!a.nums.length && o.anclas !== 'fuente') { i.lectura = { url: u, titulo: limpia(hallada.titulo) }; res.lecturas++; continue; }
+      // Wikipedia y la divulgación sin autor orientan, pero no prueban (08-12-2026): quedan siempre como lectura
+      if ((!a.nums.length && o.anclas !== 'fuente') || claseFuente(u) === 'divulgacion') { i.lectura = { url: u, titulo: limpia(hallada.titulo) }; res.lecturas++; continue; }
       ponFuentes(i, fuentesDe({ fuentes: [u].concat(i.fuentes || (i.fuente ? [i.fuente] : [])) }, es.tipo));
       i.refuerzo = { url: u, por: a.nums.length ? 'cifra' : 'anclas', antes: antes || '' };
       res.reforzadas++;

@@ -177,6 +177,7 @@ ${forma(esc)}`;
 Eres el verificador de and also. Antes de que la persona lo vea, comprueba esta capa (escenario ${capa.escenario}) elemento a elemento con búsqueda web: ${extra}; además fechas y días de la semana (usa el calendario), cifras, cargos, citas y fuentes.
 Devuelve el MISMO objeto dentro de <json></json> como {"capa":{...corregida...},"verificacion":{"corregidos":["…"],"quitados":["…"],"fuentes":["url"]}}:
 - Lo confirmado se queda; lo erróneo con dato bueno conocido, se corrige; lo que no puedas confirmar, se quita del todo.
+- Fuentes: Wikipedia, blogs y webs de turismo o de apuntes no prueban nada; sustitúyelas por la fuente académica, oficial o de un autor reconocido que lo respalde, y si no la hay, "sin confirmar".
 - Leyendas e hipótesis, marcadas ("leyenda":true / "especulativo":true).
 - No añadas elementos ni cambies el tono. Conserva "lado" de cada elemento; ajusta "marca" a lo que compruebes (comprobado, sin confirmar, no es así con "es", a medias, opinión, previsto).
 Capa:

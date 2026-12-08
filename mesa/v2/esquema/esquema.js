@@ -28,8 +28,8 @@
   const TIPO_PAPEL = { parada: 'parada', lugar: 'parada', jugador: 'jugadores', concepto: 'conceptos', obra: 'obras', idea: 'ideas', escena: 'escenas', autor: 'autores', postura: 'posturas', argumento: 'argumentos', actor: 'actores', interes: 'intereses' };
   const TIPOS = { explica: ['explica', 'lo explica'], provoca: ['provocó', 'lo provocó'], despues: ['después', 'antes'], sostiene: ['sostiene', 'lo sostiene'], responde: ['responde a', 'le responde'], depende: ['depende de', 'de ella depende'], contradice: ['contradice', 'lo contradice'], amplia: ['amplía', 'lo amplía'], ejemplo: ['ejemplo', 'es su ejemplo'], ruta: ['ruta', 'ruta'], tuya: ['tuya', 'tuya'], trae: ['trajo', 'llegó con'], pregunta: ['te llevó a preguntar', 'sale de'] };
   const CAUSAL = new Set(['explica', 'provoca', 'despues']);
-  const FORMAS = { ideas: 'Mapa de ideas', tiempo: 'Línea del tiempo', causa: 'Causa y efecto', mapa: 'Mapa', constelacion: 'Constelación', actores: 'Actores', campo: 'Campo' };
-  const FORMA_DE = { mapa: 'mapa', plan: 'mapa', viaje: 'mapa', lugar: 'mapa', ciudad: 'mapa', campo: 'campo', futbol: 'campo', deporte: 'campo', constelacion: 'constelacion', filosofia: 'constelacion', pregunta: 'constelacion', ideas_: 'constelacion', museo: 'tiempo', historia: 'tiempo', tiempo: 'tiempo', linea: 'tiempo', geopolitica: 'actores', actores: 'actores', ciencia: 'causa', ia: 'causa', causa: 'causa', hecho: 'ideas', noticia: 'ideas', decision: 'ideas', ideas: 'ideas', esquema: 'ideas' };
+  const FORMAS = { ideas: 'Mapa de ideas', esquema: 'Esquema', tiempo: 'Línea del tiempo', causa: 'Causa y efecto', mapa: 'Mapa', constelacion: 'Constelación', actores: 'Actores', campo: 'Campo' };
+  const FORMA_DE = { mapa: 'mapa', plan: 'mapa', viaje: 'mapa', lugar: 'mapa', ciudad: 'mapa', campo: 'campo', futbol: 'campo', deporte: 'campo', constelacion: 'constelacion', filosofia: 'constelacion', pregunta: 'constelacion', ideas_: 'constelacion', museo: 'tiempo', historia: 'tiempo', tiempo: 'tiempo', linea: 'tiempo', geopolitica: 'actores', actores: 'actores', ciencia: 'causa', ia: 'causa', causa: 'causa', hecho: 'ideas', noticia: 'ideas', decision: 'ideas', ideas: 'ideas', esquema: 'esquema', sinoptico: 'esquema', apuntes: 'esquema' };
   const FORMACION = [[50, 6], [85, 26], [62, 20], [38, 20], [15, 26], [50, 44], [30, 56], [70, 56], [18, 80], [50, 88], [82, 80]]; // 4-3-3, la de app.js
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const NS = 'http://www.w3.org/2000/svg';
@@ -178,7 +178,7 @@
     if (ej && Array.isArray(ej.x) && Array.isArray(ej.y)) E.ejes = { x: ej.x.slice(0, 2).map(String), y: ej.y.slice(0, 2).map(String) };
     E.sigue = (d.sigue || d.puertas || []).map(x => (typeof x === 'string' ? x : x && x.q)).filter(Boolean);
     if (Array.isArray(d.capas)) { // tema del escenario: cada capa es un hilo que ya está dentro
-      d.capas.forEach((c, k) => { (c.elementos || []).forEach(e => E.ideas.push(normIdea(e, { hilo: k }))); (c.rutas || c.relaciones || []).forEach(r => E.relaciones.push(normRel(r))); if (!E.titulo) E.titulo = c.titulo_tema || c.titulo || ''; if (!E.sub) E.sub = c.subtitulo || c.resumen || ''; });
+      d.capas.forEach((c, k) => { (c.elementos || []).forEach(e => { if (e.lado === 'centro' && !e.n && !e.t && !e.titulo) e = Object.assign({}, e, { n: d.titulo || c.titulo_tema || c.titulo || c.q || '' }); E.ideas.push(normIdea(e, { hilo: k })); }); /* un centro sin título conserva su sitio (y su texto, su fecha y su fuente) */ (c.rutas || c.relaciones || []).forEach(r => E.relaciones.push(normRel(r))); if (!E.titulo) E.titulo = c.titulo_tema || c.titulo || ''; if (!E.sub) E.sub = c.subtitulo || c.resumen || ''; });
       (d.mios || []).forEach(e => E.ideas.push(normIdea(Object.assign({}, e, { mia: true, papel: 'mia' }))));
       (d.lazos || []).forEach(r => E.relaciones.push(Object.assign(normRel(r), { mia: true })));
     } else {
@@ -225,7 +225,7 @@
 
   // escenarios posibles con los datos que hay, y el que pide el tema
   function formasDe(E) {
-    const I = E.ideas.filter(i => !i.centro), f = ['ideas'];
+    const I = E.ideas.filter(i => !i.centro), f = ['ideas', 'esquema']; // el esquema de estudio (cuadro sinóptico), siempre
     if (E.ideas.filter(i => tiempoDe(i.fecha) != null).length >= 3) f.push('tiempo');
     const roles = new Set(I.map(i => (PAPELES[i.papel] || [])[2]));
     // causa y efecto, solo si al menos un tercio de las ideas entra en la cadena (si casi todo quedaría «al margen», no es su forma)
@@ -236,7 +236,8 @@
     // y si al menos un tercio de las ideas tiene sitio: con menos, el mapa sería una lista «Sin lugar» encima del mar
     const conLugar = I.filter(i => i.lugar && isFinite(i.lugar.lat)).length;
     if (sitios.length >= 3 && conLugar * 3 >= I.length) f.push('mapa');
-    f.push('constelacion');
+    // la constelación, solo donde hay posturas que se enfrentan (en lo demás representaba sin ayudar: el fundador, 08-12-2026)
+    if (E.ejes || roles.has('postura') || I.some(i => i.eje)) f.push('constelacion');
     if (roles.has('actor')) f.push('actores');
     if (roles.has('jugador') || I.some(i => i.px != null) || /campo|futbol/.test(sinAc(E.visualizacion + ' ' + E.forma))) f.push('campo');
     return f;
@@ -369,7 +370,7 @@
     cont.innerHTML = `<div class="esq-lienzo"><svg class="esq-fondo"><g class="cam"></g></svg><div class="esq-capa esq-rotulos"></div><svg class="esq-lazos"><defs></defs><g class="ls"></g><path class="trazo" d=""/></svg><div class="esq-capa esq-porques"></div><div class="esq-capa esq-ideas"></div></div>
       <nav class="esq-formas" aria-label="Ver el esquema como"></nav><div class="esq-leyenda"></div>
       <div class="esq-escala" hidden><i></i><span></span></div>
-      <div class="esq-zoom"><button data-z="-1" aria-label="Alejar">−</button><span>100%</span><button data-z="1" aria-label="Acercar">+</button><button class="enc" data-z="0">Encuadrar</button><button class="enc" data-z="r" hidden>Reordenar</button></div>
+      <div class="esq-zoom"><button data-z="-1" aria-label="Alejar">−</button><span>100%</span><button data-z="1" aria-label="Acercar">+</button><button class="enc" data-z="0" title="Todo el esquema de un vistazo (tecla 0)">Ver todo</button><button class="enc" data-z="r" hidden>Reordenar</button></div>
       <aside class="esq-ficha" aria-live="polite"></aside><div class="esq-aviso"></div><div class="esq-banco"></div>`;
     const $ = s => cont.querySelector(s);
     const lienzo = $('.esq-lienzo'), gCam = $('.esq-fondo .cam'), capaRot = $('.esq-rotulos'), gLazos = $('.esq-lazos .ls'), defs = $('.esq-lazos defs'), trazo = $('.esq-lazos .trazo'), capaPq = $('.esq-porques'), capaIdeas = $('.esq-ideas'), ficha = $('.esq-ficha'), aviso = $('.esq-aviso'), banco = $('.esq-banco');
@@ -389,7 +390,7 @@
     // ---------- nodos ----------
     function creaNodo(i) {
       const el = document.createElement('div'); el.className = 'esq-idea'; el.dataset.id = i.id;
-      el.innerHTML = `<span class="tallo"></span><span class="p"><i></i><i></i><span></span></span><span class="asa" title="Arrastra hasta otra idea para unirlas"></span><div class="et"><b></b><small></small><em></em></div><span class="ano"></span>${i.centro ? '<div class="bloque"></div>' : ''}`;
+      el.innerHTML = `<span class="tallo"></span><span class="p"><i></i><i></i><span></span></span><span class="asa" title="Arrastra hasta otra idea para unirlas"></span><div class="et"><span class="mini"></span><b></b><small></small><span class="res"></span><em></em></div><span class="ano"></span>${i.centro ? '<div class="bloque"></div>' : ''}`;
       capaIdeas.appendChild(el);
       const N = { id: i.id, i, el, et: el.querySelector('.et'), x: 0, y: 0, tx: 0, ty: 0, ox: 0, oy: 0, vis: true, lado: 'der', desp: 0, w: 0, h: 0, r: 6 };
       S.nodos.set(i.id, N); pintaNodo(N); return N;
@@ -423,18 +424,23 @@
     // si más de la mitad de las ideas llevan el mismo año (Descartes: casi todo «1641»), no se repite en cada una: queda en la ficha
     const anoDe = i => (String(i.fecha || '').match(/-?\d{3,4}/) || [])[0];
     function anoRepetido() { const I = E.ideas.filter(i => !i.centro), n = {}; I.forEach(i => { const a = anoDe(i); if (a) n[a] = (n[a] || 0) + 1; }); const [a, c] = Object.entries(n).sort((x, y) => y[1] - x[1])[0] || []; return c * 2 > I.length ? a : null; }
-    function ponMeta(N) { const i = N.i, rep = S.forma !== 'tiempo' && !i.centro && !i.pregunta && anoDe(i) && anoDe(i) === anoRepetido(); const m = rep ? (S.forma === 'ideas' ? (i.sub && i.sub.length < 40 && !i.sub.includes(anoDe(i)) ? i.sub : '') : (i.lugar && i.lugar.n) || '') : S.forma === 'ideas' ? N.metaIdeas : N.meta, sm = N.el.querySelector('small'); if (sm.textContent !== m) sm.textContent = m || ''; sm.style.display = m ? '' : 'none'; }
+    // en el esquema de estudio cada idea lleva su frase: lo justo para repasar sin abrir la ficha
+    const resumen = i => { if (i.centro || i.pregunta || i.mia) return ''; let t = String(i.lema || i.texto || '').replace(/\s+/g, ' ').trim(); if (!t) return ''; const p = t.search(/[.;:](\s|$)/); if (p > 30) t = t.slice(0, p); if (t.length > 220) t = t.slice(0, 220).replace(/[\s,;:]+\S*$/, ''); return t; }; // sin «…» en el texto: lo largo lo corta la letra (tres líneas)
+    function ponMeta(N) { const i = N.i, rep = S.forma !== 'tiempo' && !i.centro && !i.pregunta && anoDe(i) && anoDe(i) === anoRepetido(); const m = rep ? (S.forma === 'ideas' ? (i.sub && i.sub.length < 40 && !i.sub.includes(anoDe(i)) ? i.sub : '') : (i.lugar && i.lugar.n) || '') : S.forma === 'ideas' ? N.metaIdeas : N.meta, sm = N.el.querySelector('small'), rs = N.el.querySelector('.res'), rt = S.forma === 'esquema' ? resumen(i) : ''; if (rs && rs.textContent !== rt) rs.textContent = rt; if (sm.textContent !== m) sm.textContent = m || ''; sm.style.display = m ? '' : 'none'; }
     function mide(N) {
       let w0 = 0, h0 = 0; if (N.el.classList.contains('hueco')) { N.el.classList.remove('hueco'); w0 = N.et.offsetWidth; h0 = N.et.offsetHeight; N.el.classList.add('hueco'); }
       N.w = Math.max(w0, N.et.offsetWidth || 120); N.h = Math.max(h0, N.et.offsetHeight || 34); const bq = N.el.querySelector('.bloque'); if (bq) { N.bw = bq.offsetWidth || 520; N.bh = bq.offsetHeight || 220; } }
     // en el mapa de ideas la ficha del centro crece y mengua con el zoom (como el anillo que la rodea)
-    const escBloque = k => lim(k != null ? k : S.kPrueba != null ? S.kPrueba : S.cam.k, .74, 1.1);
+    const escBloque = () => 1; // el bloque del centro escala con su idea, como todo lo demás
     E.ideas.forEach(creaNodo);
+    // la letra de leer se pide ya (la usa el esquema de estudio): si llega tarde, las ideas crecen después de colocarlas
+    try { if (document.fonts && document.fonts.load) ['400 14px Newsreader', 'italic 400 14px Newsreader'].forEach(f => document.fonts.load(f).catch(() => { })); } catch (e) { }
 
     // ---------- cámara ----------
     const aPant = (x, y) => [x * S.cam.k + S.cam.x, y * S.cam.k + S.cam.y];
     const aMundo = (sx, sy) => [(sx - S.cam.x) / S.cam.k, (sy - S.cam.y) / S.cam.k];
-    const pantN = N => [N.x * S.cam.k + S.cam.x + N.ox + (N.dox || 0), N.y * S.cam.k + S.cam.y + N.oy + (N.doy || 0)];
+    const pantN = N => [(N.x + N.ox + (N.dox || 0)) * S.cam.k + S.cam.x, (N.y + N.oy + (N.doy || 0)) * S.cam.k + S.cam.y];
+    const mundoN = N => [N.x + N.ox + (N.dox || 0), N.y + N.oy + (N.doy || 0)]; // el punto en el mundo (rótulos incluidos: todo escala con la cámara)
     function margenes() {
       const m = esMovil(), cs = getComputedStyle(cont), arr = parseFloat(cs.getPropertyValue('--arriba')) || 16, ab = parseFloat(cs.getPropertyValue('--abajo')) || 16;
       const M = Object.assign(m ? { t: arr + 56, b: ab + 24, l: 14, r: 14 } : { t: arr + 24, b: ab + 54, l: 36, r: 36 }, op.margen || {});
@@ -461,7 +467,7 @@
       const cl = ' ' + (z.cl || '') + ' ', t = String(z.html || '').replace(/<[^>]+>/g, ''), tipo = Object.keys(ANCHO_C).find(c => cl.includes(' ' + c + ' ')); if (!tipo) return null;
       const tiene = c => cl.includes(' ' + c + ' '), mx = tipo === 'polo' ? (tiene('ini') || tiene('fin') ? 130 : 200) : 400;
       const dos = tipo === 'cabeza' && /<small>/.test(z.html || ''), t1 = dos ? String(z.html).split('<small>')[0].replace(/<[^>]+>/g, '') : t, t2 = dos ? String(z.html).split('<small>')[1].replace(/<[^>]+>/g, '') : '';
-      const w = Math.min(mx, Math.max(t1.length * ANCHO_C[tipo], t2.length * 7) + 4), h = tipo === 'polo' ? Math.ceil(t.length * 7.6 / mx) * 19 : dos ? 29 : 14, X = z.x * k + (z.dx || 0), Y = z.y * k + (z.dy || 0);
+      const w = Math.min(mx, Math.max(t1.length * ANCHO_C[tipo], t2.length * 7) + 4) * k, h = (tipo === 'polo' ? Math.ceil(t.length * 7.6 / mx) * 19 : dos ? 29 : 14) * k, X = (z.x + (z.dx || 0)) * k, Y = (z.y + (z.dy || 0)) * k;
       const x0 = tipo === 'cabeza' ? (tiene('izq') ? X : X - w / 2) : tipo === 'balda' ? X : tiene('ini') ? X : tiene('fin') ? X - w : tiene('izq') ? X - w : (tiene('med') || tiene('arr') || tiene('aba')) ? X - w / 2 : X;
       const y0 = tipo === 'anillo' ? Y - h / 2 : tipo === 'polo' ? (tiene('arr') ? Y - h : tiene('aba') ? Y : Y - h / 2) : Y;
       return [x0, y0, x0 + w, y0 + h];
@@ -471,7 +477,7 @@
       const ns = [...S.nodos.values()].filter(N => pos[N.id] && !pos[N.id].fuera);
       if (!ns.length) return { x: W / 2, y: H / 2, k: 1 };
       const caja = (k) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const suma = b => { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); };
-        ns.forEach(N => { const p = pos[N.id], c = cajaTodo(Object.assign({}, N, { desp: p.desp || 0 }), p.lado), X = p.x * k + (p.ox || 0), Y = p.y * k + (p.oy || 0); suma([X + c[0], Y + c[1], X + c[2], Y + c[3]]); });
+        ns.forEach(N => { const p = pos[N.id], c = cajaTodo(Object.assign({}, N, { desp: p.desp || 0 }), p.lado), X = (p.x + (p.ox || 0)) * k, Y = (p.y + (p.oy || 0)) * k; suma([X + c[0] * k, Y + c[1] * k, X + c[2] * k, Y + c[3] * k]); });
         (rot || []).forEach(z => { const b = cajaRot(z, k); if (b) suma(b); }); if (extra) suma(extra.map(v => v * k)); return [x0, y0, x1, y1]; };
       let lo = .05, hi = kmax || 1.25;
       const cabe = k => { const b = caja(k); return b[2] - b[0] <= aw && (soloAncho || b[3] - b[1] <= ah); }; // soloAncho: de alto se recorre (el mapa en el móvil)
@@ -519,7 +525,7 @@
     };
     function extremo(l, cual) {
       const id = l[cual], N = id && S.nodos.get(id);
-      if (N) return { p: pantN(N), r: N.r };
+      if (N) return { p: pantN(N), r: N.r * S.cam.k };
       const w = l[cual === 'a' ? 'pa' : 'pb']; return { p: aPant(w.x, w.y), r: 3 };
     }
     let porques = [];
@@ -527,7 +533,7 @@
       if (S.muerto) return;
       const k = S.cam.k;
       gCam.setAttribute('transform', `translate(${S.cam.x},${S.cam.y}) scale(${k})`);
-      S.nodos.forEach(N => { const [x, y] = pantN(N); N.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; });
+      S.nodos.forEach(N => { const [x, y] = pantN(N); N.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${k.toFixed(4)})`; });
       const NC = S.nodos.get(E.centro.id), enBloque = NC && NC.lado === 'medio' && S.forma === 'ideas';
       if (NC) NC.el.style.setProperty('--s', escBloque().toFixed(3));
       // el texto del bloque central (titular y comprobación): ahí acaban las líneas enteras al centro
@@ -543,9 +549,9 @@
         } else if (l.forma === 'idea' && NC) { // entre ideas del mapa: del mismo lado, por dentro; de un lado a otro, rodeando el bloque por arriba o por abajo
           const C = pantN(NC), a = A.p, b = B.p, sa = Math.sign(a[0] - C[0]), sb = Math.sign(b[0] - C[0]);
           if (sa === sb || !enBloque) { const sg = -sa || 1, cx = (a[0] + b[0]) / 2 + sg * (26 + Math.abs(a[1] - b[1]) * .16), cy = (a[1] + b[1]) / 2; d = `M${a[0]},${a[1]}Q${cx},${cy} ${b[0]},${b[1]}`; }
-          else { const hb = (NC.bh || 220) * escBloque() / 2, sg = (a[1] + b[1]) / 2 < C[1] ? -1 : 1, Y = C[1] + sg * (hb + 86); d = `M${a[0]},${a[1]}C${a[0] * .3 + C[0] * .7},${Y} ${b[0] * .3 + C[0] * .7},${Y} ${b[0]},${b[1]}`; }
+          else { const hb = (NC.bh || 220) * S.cam.k / 2, sg = (a[1] + b[1]) / 2 < C[1] ? -1 : 1, Y = C[1] + sg * (hb + 86 * S.cam.k); d = `M${a[0]},${a[1]}C${a[0] * .3 + C[0] * .7},${Y} ${b[0] * .3 + C[0] * .7},${Y} ${b[0]},${b[1]}`; }
         } else {
-          if (l.trasEt) { const NA = S.nodos.get(l.a); if (NA && !NA.el.classList.contains('sin') && B.p[0] > A.p[0] + NA.r + NA.w + 40) A = { p: [A.p[0] + NA.r + 7 + NA.w + 6, A.p[1]], r: 0 }; }
+          if (l.trasEt) { const NA = S.nodos.get(l.a); if (NA && !NA.el.classList.contains('sin') && B.p[0] > A.p[0] + (NA.r + NA.w + 40) * S.cam.k) A = { p: [A.p[0] + (NA.r + 7 + NA.w + 6) * S.cam.k, A.p[1]], r: 0 }; }
           if (enBloque && l.a === NC.id) A = { p: sale(A.p, B.p, rTexto()), r: 0 }; else if (enBloque && l.b === NC.id) B = { p: sale(B.p, A.p, rTexto()), r: 0 };
           // un salto de varias columnas va por el carril de arriba (sobre las cabeceras), en codos
           if (l.rodea != null && l.forma === 'flujo') { const Y = l.rodea * S.cam.k + S.cam.y, a = [A.p[0] + A.r + 3, A.p[1]], b = [B.p[0] - (B.r + 6), B.p[1]], xa = l.cxA != null ? l.cxA * S.cam.k + S.cam.x : a[0] + 18, xb = l.cxB != null ? l.cxB * S.cam.k + S.cam.x : b[0] - 18; d = codo([a, [Math.max(xa, a[0] + 6), a[1]], [Math.max(xa, a[0] + 6), Y], [Math.min(xb, b[0] - 10), Y], [Math.min(xb, b[0] - 10), b[1]], b]); }
@@ -553,8 +559,8 @@
         }
         l.el.setAttribute('d', d);
       });
-      const { W, H } = tam(), M = S.M || { t: 0, b: 0 }, pegaCab = S.forma === 'causa' && !esMovil();
-      capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); let top = y + (+r.dataset.py || 0); if (pegaCab && r.classList.contains('cabeza')) top = Math.max(top, M.t); r.style.left = (x + (+r.dataset.px || 0)) + 'px'; r.style.top = top + 'px'; });
+      const { W, H } = tam(), M = S.M || { t: 0, b: 0 }, pegaCab = false; // las cabeceras viajan con el lienzo (pegadas arriba montaban el texto al acercar)
+      capaRot.querySelectorAll('.r').forEach(r => { const [x, y] = aPant(+r.dataset.x, +r.dataset.y); let top = y + (+r.dataset.py || 0) * k; if (pegaCab && r.classList.contains('cabeza')) top = Math.max(top, M.t); r.style.left = (x + (+r.dataset.px || 0) * k) + 'px'; r.style.top = top + 'px'; r.style.scale = k.toFixed(4); });
       const puestosPq = []; // dos porqués no se pisan: el que chocaría con uno ya puesto no se enseña
       porques.forEach(q => { try { const L = q.l.el.getTotalLength(), p = q.l.el.getPointAtLength(L / 2), w = q.el.offsetWidth || 200, h = q.el.offsetHeight || 24, x = lim(p.x, 8 + w / 2, W - 8 - w / 2), y = lim(p.y, 30, H - 30); q.el.style.left = x + 'px'; q.el.style.top = y + 'px'; const R = [x - w / 2, y - h / 2 - 14, x + w / 2, y + h / 2 - 14], pisa = puestosPq.some(B => R[0] < B[2] + 4 && R[2] > B[0] - 4 && R[1] < B[3] + 4 && R[3] > B[1] - 4); q.el.classList.toggle('on', !pisa); if (!pisa) puestosPq.push(R); } catch (e) { } });
       const z = $('.esq-zoom span'); if (z) z.textContent = Math.round(k * 100) + '%';
@@ -601,18 +607,9 @@
     }
     L.ideas = () => {
       const movil = esMovil(), base = visibles().filter(i => !i.centro && !i.mia && !i.tirado && !i.pregunta);
-      // muchas ideas: solo el título, hasta dos líneas (la fecha sigue en la ficha y en las otras vistas)
-      const breve = !movil && base.length >= 12;
-      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.toggle('breve', breve); N.el.classList.remove('breve2'); mide(N); });
-      const { W } = tam(), M = margenes(), aw = W - M.l - M.r, N0 = S.nodos.get(E.centro.id), bw = (N0 && N0.bw) || 520, wl = breve ? 180 : 212;
-      // el zoom del mapa de ideas es fijo (los rótulos miden lo mismo a cualquier zoom); solo el bloque central se encoge si no cabe
-      const kA = movil ? 1 : lim((aw / 2 - 120 - 13 - wl) * 2 / bw, .88, 1);
-      let k = kA, R;
-      // si no cabe (un lado en dos columnas), se encoge el bloque central antes que dejar ideas fuera
-      for (;;) { S.kPrueba = k; R = ideasCon(k, wl); delete S.kPrueba; if (movil || S.excesoIdeas <= 0 || k <= .74) break; k = Math.max(.74, k - .04); }
-      // aún no cabe (muchas ideas, un lado en dos columnas): rótulos más estrechos antes que dejar nada fuera del área útil
-      if (!movil && breve && S.excesoIdeas > 0) { S.nodos.forEach(N => { if (!N.i.centro) { N.el.classList.add('breve2'); mide(N); } }); S.kPrueba = k; R = ideasCon(k, 148); delete S.kPrueba; }
-      return R;
+      // como un lienzo de Prezi: cada idea a su tamaño, con aire; lo que no cabe en la pantalla se recorre (nada se encoge para caber)
+      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.remove('breve', 'breve2'); mide(N); });
+      return ideasCon(1, 212);
     };
     function ideasCon(kA, wl) {
       const c = E.centro, pos = {}, lazos = [], rot = [], svg = [], movil = esMovil();
@@ -633,7 +630,7 @@
         const r4 = izq.find(g => g.k === 'r4'); if (r4 && altoL(izq) > 1.4 * altoL(der)) { izq.splice(izq.indexOf(r4), 1); der.push(r4); }
         for (let n = 0; n < 4; n++) { const [A, B] = altoL(izq) >= altoL(der) ? [izq, der] : [der, izq]; if (A.length > 1 && altoL(A) - altoG(A[A.length - 1]) >= altoL(B)) B.push(A.pop()); else break; }
         gs.filter(g => g.hilo || g.mia).forEach(g => (altoL(izq) <= altoL(der) ? izq : der).push(g));
-        const hb = bw * sb / 2, lados = [[izq, -1], [der, 1]].filter(([l]) => l.length).map(([l, sg]) => { const dos = altoL(l) > ah - 40; return { l, sg, dos, ancho: hb + (dos ? 96 : 120) + (dos ? wl + 44 : 0) + 13 + wl }; });
+        const hb = bw * sb / 2, lados = [[izq, -1], [der, 1]].filter(([l]) => l.length).map(([l, sg]) => { const dos = altoL(l) > Math.max(ah - 40, 760); return { l, sg, dos, ancho: hb + (dos ? 96 : 120) + (dos ? wl + 44 : 0) + 13 + wl }; });
         // el arco se reparte lo que sobra entre los dos lados (si un lado va en dos columnas, el otro cede sitio)
         const anchoT = lados.reduce((t, x) => t + x.ancho, 0) + (lados.length < 2 ? lados.reduce((t, x) => t + x.ancho, 0) : 0);
         S.excesoIdeas = anchoT + 16 - aw;
@@ -651,7 +648,7 @@
             });
             cur = Math.max(c0, c1);
           });
-          const T = cur - 20, off = -T / 2, Ry = T / 2 + 40, arcA = lim((aw - anchoT - 16) / (lados.length < 2 ? 1 : 2), 0, 130);
+          const T = cur - 20, off = -T / 2, Ry = T / 2 + 40, arcA = 110;
           items.forEach(o => { const y = o.y + off, x = sg * (minX + arcA * Math.sqrt(Math.max(0, 1 - (y / Ry) ** 2)) + o.col * colOff); o.x = x; o.yy = y; pos[o.i.id] = { x: w(x), y: w(y), lado: sg < 0 ? 'izq' : 'der', c: colorDe(o.g, o.i), pista: pista(o.g, o.i), ang: Math.atan2(y, x) }; });
           l.forEach(g => { if (g.nombreY == null || !items[g.ini]) return; const o = items[g.ini]; rot.push({ x: w(o.x), y: w(o.yy), dx: sg * 13, dy: -36, html: esc(g.nombre), cl: 'anillo' + (sg < 0 ? ' izq' : ''), c: g.c }); });
         });
@@ -673,8 +670,49 @@
         svg.push(`<path class="espina" d="M0,${w(top - 30)}V${w(cur - 34)}"/>`, ...ticks);
       }
       const rels = relLazos(pos, movil ? 'tenue' : 'tenue idrel', movil ? 'arco' : 'idea', r => r.a !== c.id && r.b !== c.id).map(l => (l.rel.tipo === 'trae' ? Object.assign(l, { cl: 'hilo', c: LUZ }) : l));
-      return { pos, lazos: lazos.concat(rels), fondo: { svg: svg.join(''), rot }, kmin: kA, kmax: kA, fijos: true, arriba: movil };
+      return { pos, lazos: lazos.concat(rels), fondo: { svg: svg.join(''), rot }, kmin: movil ? 1 : .8, kmax: 1, fijos: true, arriba: movil };
     }
+
+    // 1b. ESQUEMA DE ESTUDIO: el cuadro sinóptico de toda la vida. El tema, una llave a sus apartados y otra a sus ideas, cada una con su fecha
+    // y su imagen (si la hay). Se lee de izquierda a derecha como unos apuntes; cada idea se amplía desde su ficha («Ampliar»: se hace tema propio)
+    L.esquema = () => {
+      const movil = esMovil(), c = E.centro, pos = {}, rot = [], svg = [], gs = gruposIdeas().filter(g => g.xs.length);
+      S.nodos.forEach(N => { if (!N.i.centro && N.el.classList.contains('breve')) { N.el.classList.remove('breve', 'breve2'); mide(N); } });
+      const hI = i => hDe(i.id), llave = (x, y0, y1, w, col, ym_) => { const ym = ym_ != null ? lim(ym_, y0 + 12, y1 - 12) : (y0 + y1) / 2, r = Math.min(10, (y1 - y0) / 4, ym - y0, y1 - ym); return `<path class="llave" style="stroke:${col}" d="M${x + w},${y0} Q${x + w / 2},${y0} ${x + w / 2},${y0 + r} V${ym - r} Q${x + w / 2},${ym} ${x},${ym} Q${x + w / 2},${ym} ${x + w / 2},${ym + r} V${y1 - r} Q${x + w / 2},${y1} ${x + w},${y1}"/>`; };
+      if (!movil) {
+        const xG = 64, wG = 232, xI = xG + wG + 52; let cur = 0; const filas = [];
+        gs.forEach(g => {
+          const P = g.hilo && g.xs[0] && g.xs[0].pregunta ? g.xs[0] : null, hojas = P ? g.xs.slice(1) : g.xs, y0 = cur;
+          hojas.forEach(i => { pos[i.id] = { x: xI, y: cur + 9, lado: 'der', c: (i.pregunta || i.mia) ? LUZ : g.c, pista: g.nombre || 'Lo que has traído' }; cur += hI(i) + 16; });
+          if (!hojas.length) cur += 34;
+          const y1 = cur - 16, ym = (y0 + y1) / 2; filas.push({ g, P, y0, y1, ym }); cur += 30;
+        });
+        const off = -(cur - 30) / 2;
+        Object.values(pos).forEach(p => { p.y += off; });
+        filas.forEach(f => { f.y0 += off; f.y1 += off; f.ym += off;
+          if (f.P) pos[f.P.id] = { x: xG + 6, y: f.ym - 8, lado: 'der', c: LUZ, pista: 'Tu pregunta' };
+          else rot.push({ x: xG + 8, y: f.ym, html: esc(f.g.nombre || 'Lo que has traído') + `<i>${f.g.xs.length}</i>`, cl: 'grupo', c: f.g.c });
+          if (f.y1 - f.y0 > 30) svg.push(llave(xI - 30, f.y0 - 9, f.y1 - 9 + 18, 16, f.g.c));
+          else svg.push(`<path class="llave" style="stroke:${f.g.c}" d="M${xI - 30},${f.ym} H${xI - 14}"/>`);
+        });
+        // el tema, a la izquierda y arriba (no en medio de una columna larga, donde quedaba fuera de la vista al entrar)
+        const yC = filas.length ? Math.min(0, filas[0].ym + 150) : 0;
+        if (filas.length) svg.push(llave(20, Math.min(filas[0].ym, yC) - 12, Math.max(filas[filas.length - 1].ym, yC) + 12, 22, HUESO, yC));
+        pos[c.id] = { x: 0, y: yC, lado: 'izq' };
+        return { pos, lazos: relLazos(pos, 'solo-foco', 'arco'), fondo: { svg: svg.join(''), rot }, kmin: .8, kmax: 1, fijos: true, arriba: true };
+      }
+      // en el móvil, de arriba abajo: el tema, y cada apartado con su llave a la izquierda
+      pos[c.id] = { x: 0, y: 0, lado: 'der' }; let cur = hDe(c.id) + 34;
+      gs.forEach(g => {
+        const P = g.hilo && g.xs[0] && g.xs[0].pregunta ? g.xs[0] : null, hojas = P ? g.xs.slice(1) : g.xs;
+        if (P) { pos[P.id] = { x: 0, y: cur + 9, lado: 'der', c: LUZ, pista: 'Tu pregunta' }; cur += hI(P) + 14; }
+        else { rot.push({ x: 0, y: cur + 6, html: esc(g.nombre || 'Lo que has traído') + `<i>${g.xs.length}</i>`, cl: 'grupo', c: g.c }); cur += 26; }
+        const y0 = cur; hojas.forEach(i => { pos[i.id] = { x: 24, y: cur + 9, lado: 'der', c: (i.pregunta || i.mia) ? LUZ : g.c, pista: g.nombre || '' }; cur += hI(i) + 14; });
+        if (hojas.length) svg.push(`<path class="llave" style="stroke:${g.c}" d="M14,${y0} H6 V${cur - 14} H14"/>`);
+        cur += 22;
+      });
+      return { pos, lazos: relLazos(pos, 'solo-foco', 'flujoL'), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: true, arriba: true };
+    };
 
     // 2. TIEMPO: lo que tiene fecha sobre un eje (comprimido donde no pasa nada); épocas como salas de un museo
     L.tiempo = () => {
@@ -734,7 +772,7 @@
         con.forEach((o, n) => { if (!n) return; const d = o.t - con[n - 1].t; if (d >= 60) { const mx = (o.x + con[n - 1].x) / 2; svg.push(`<line class="corte" x1="${mx - 7}" y1="7" x2="${mx - 1}" y2="-7"/><line class="corte" x1="${mx + 1}" y1="7" x2="${mx + 7}" y2="-7"/><rect x="${mx - 4}" y="-1.5" width="4" height="3" fill="#0B0D12"/>`); const libre = l => !ocupa0[l].some(([a, b]) => mx > a - 36 && mx < b + 36); const html = d >= 1e6 ? fmtNum(d / 1e6) + ' Ma' : Math.round(d) + ' años'; if (libre('aba')) rot.push({ x: mx, y: 8, html, cl: 'ano' }); else if (libre('arr')) rot.push({ x: mx, y: -30, html, cl: 'ano' }); } });
         if (cSin) pos[E.centro.id] = { x: x0 - 30, y: 0, lado: 'izq' }; // la pregunta, a la entrada de la línea
         if (bal) {
-          const anchoB = Math.min(bal.cols, sin.length) * bal.colW, cL = cSin ? x0 - 50 - wDe(E.centro.id) : x0 + 20, cR = Math.max(x1, cL + anchoB), bx0 = Math.max(cL, Math.min((x0 + x1) / 2 - anchoB / 2, cR - anchoB)), yb = 18 + Lb * LH + 10 + 26 + 18;
+          const anchoB = Math.min(bal.cols, sin.length) * bal.colW, cL = cSin ? x0 - 50 - wDe(E.centro.id) : x0 + 20, cR = Math.max(x1, cL + anchoB), bx0 = Math.max(cL, Math.min((x0 + x1) / 2 - anchoB / 2, cR - anchoB)), yb = Math.max(18 + Lb * LH + 10 + 26 + 18, ...con.filter(o => pos[o.i.id] && pos[o.i.id].lado === 'aba').map(o => pos[o.i.id].desp + 14 + hDe(o.i.id) + 48)); // la balda, por debajo del rótulo más bajo (el del centro es más grande que su carril)
           sin.forEach((i, k) => { const c = k % bal.cols, r = Math.floor(k / bal.cols); pos[i.id] = { x: bx0 + c * bal.colW, y: yb + r * bal.rowH, lado: 'der', balda: true }; });
           svg.push(`<line class="eje sinfecha" x1="${bx0 - 10}" y1="${yb - 20}" x2="${bx0 + anchoB - 30}" y2="${yb - 20}"/>`);
           rot.push({ x: bx0 - 10, y: yb - 20, dy: -18, html: 'Sin fecha', cl: 'balda' });
@@ -879,8 +917,7 @@
       const salto = (a_, b_) => colDe[a_] != null && colDe[b_] != null && Math.abs(colDe[b_] - colDe[a_]) >= 2;
       const hayLargos = aristas.concat(implicitas).some(e => salto(e.a, e.b));
       // con muchas ideas, modo breve: sin fechas bajo el nombre y rótulos más estrechos (todo cabe en la pantalla)
-      const breve = !movil && vis.length >= 16;
-      S.nodos.forEach(N => { if (N.i.centro) return; N.el.classList.toggle('breve', breve); if (breve) mide(N); });
+      S.nodos.forEach(N => { if (N.i.centro) return; if (N.el.classList.contains('breve')) { N.el.classList.remove('breve'); mide(N); } });
       const altoI = i => hDe(i.id) + (colgados[i.id] || []).reduce((t, s) => t + hDe(s.id) + 12, 0);
       const ponColgados = (i, x, y) => { let yy = y + hDe(i.id) + 12; (colgados[i.id] || []).forEach(s => { pos[s.id] = { x: x + 22, y: yy, lado: 'der', cuelga: true }; svg.push(`<path class="cuelga" d="M${x},${y + 8}V${yy}H${x + 16}" style="stroke:${COLOR[s.papel] || HUESO}"/>`); yy += hDe(s.id) + 12; }); };
       let carril = null, caja = null, xCol = () => 0, codoX = () => null;
@@ -890,22 +927,22 @@
         const { W, H } = tam(), M = margenes(), aw = W - M.l - M.r - 12, ah = H - M.t - M.b - 8;
         const wMax = cs => Math.max(90, ...cs.map(i => Math.max(wDe(i.id), ...(colgados[i.id] || []).map(s => wDe(s.id) + 22))));
         const anchos = cols.map((cs, n) => Math.max(13 + wMax(cs), cajaRot({ x: 0, y: 0, dx: -8, html: cabezaHtml(n), cl: 'cabeza izq' }, 1)[2] + 4)), suma = anchos.reduce((t, w) => t + w, 0);
-        if (suma + 56 * (cols.length - 1) > aw) { // no cabe: una columna menos en el lado que más tiene (las fechas siguen en orden)
+        if (false) { // ya no se juntan columnas para caber: el lienzo se recorre
           const nA = new Set(cadena.filter(i => capa[i.id] < 0 && rol(i) !== 'postura').map(i => capa[i.id])).size, nD = new Set(cadena.filter(i => capa[i.id] > 0 && rol(i) !== 'abierto').map(i => capa[i.id])).size;
           const t = { '-1': (tope && tope[-1]) || nA, 1: (tope && tope[1]) || nD, ab: !!(tope && tope.ab) };
           // primero, lo que sigue abierto deja de tener columna propia (va al pie de la última); luego, una columna menos donde haya más
           if (!t.ab && abiertos.length && maxC > 0) { t.ab = true; return L.causa(t); }
           if (nA > 1 && nA >= nD) { t[-1] = nA - 1; return L.causa(t); } if (nD > 1) { t[1] = nD - 1; return L.causa(t); }
         }
-        const gapX = cols.length > 1 ? lim((aw - suma) / (cols.length - 1), 56, 120) : 0, X = [0];
+        const gapX = cols.length > 1 ? 96 : 0, X = [0];
         for (let n = 1; n < cols.length; n++) X.push(X[n - 1] + anchos[n - 1] + gapX);
         xCol = n => X[n] - X[n0]; codoX = n => (n != null && n >= 0 && n < cols.length - 1 ? xCol(n) + anchos[n] + gapX / 2 : null);
-        const filasM = []; { let x = 0, fila = []; margen.forEach(i => { const w = wDe(i.id) + 48; if (x + w > aw && fila.length) { filasM.push(fila); fila = []; x = 0; } fila.push([i, x, w]); x += w; }); if (fila.length) filasM.push(fila); }
+        const anchoM = Math.max(aw, (X.length ? X[X.length - 1] + anchos[anchos.length - 1] - X[0] : aw)); const filasM = []; { let x = 0, fila = []; margen.forEach(i => { const w = wDe(i.id) + 48; if (x + w > anchoM && fila.length) { filasM.push(fila); fila = []; x = 0; } fila.push([i, x, w]); x += w; }); if (fila.length) filasM.push(fila); }
         const altoFila = f => Math.max(...f.map(([i]) => hDe(i.id))) + 6 + 5 + 22;
         const altoM = margen.length ? 56 + filasM.reduce((t, f) => t + altoFila(f), 0) - 16 : 0;
         const altoC = (cs, g) => cs.reduce((t, i) => t + altoI(i) + g, 0) - g;
         const conAnos = anosCol.some(Boolean), cabeH = 40 + (conAnos ? 15 : 0) + (hayLargos ? 24 : 0);
-        let g = 30; for (const g_ of [30, 24, 18, 14, 10, 6]) { g = g_; if (cabeH + Math.max(...cols.map(cs => altoC(cs, g_))) + altoM <= ah) break; }
+        const g = 30;
         const maxA = Math.max(...cols.map(cs => altoC(cs, g)), 40);
         cols.forEach((cs, n) => { const x = xCol(n); let y = -altoC(cs, g) / 2 + 9; cs.forEach(i => { pos[i.id] = { x, y, lado: 'der', pista: n === n0 ? '' : cabezas[n] }; ponColgados(i, x, y); y += altoI(i) + g; }); });
         const top = -maxA / 2 - 12, yCab = top - 26 - (conAnos ? 15 : 0);
@@ -943,7 +980,7 @@
       // los hechos ordenados por fecha que no se unen por una causa: un trazo fino de lo anterior a lo posterior
       orden.forEach(e => { if (causales.some(r => r.a === e.a && r.b === e.b) || !pos[e.a] || !pos[e.b] || lazos.some(l => l.a === e.a && l.b === e.b)) return; const r = E.relaciones.find(r => (r.a === e.a && r.b === e.b) || (r.a === e.b && r.b === e.a)); flujo(e.a, e.b, 'flujo implicito', r, COLOR[(porId(e.a) || {}).papel] || HUESO); });
       vis.forEach(i => { delete i._b; });
-      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !lazos.some(l => (l.a === r.a && l.b === r.b) || (l.a === r.b && l.b === r.a)) && !(cuelga[r.a] === r.b || cuelga[r.b] === r.a))), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .62, kmax: 1, fijos: true, arriba: movil, caja };
+      return { pos, lazos: lazos.concat(relLazos(pos, 'solo-foco', movil ? 'flujoL' : 'arco', r => !lazos.some(l => (l.a === r.a && l.b === r.b) || (l.a === r.b && l.b === r.a)) && !(cuelga[r.a] === r.b || cuelga[r.b] === r.a))), fondo: { svg: svg.join(''), rot }, kmin: movil ? .9 : .8, kmax: 1, fijos: true, arriba: movil, caja };
     };
     function N_R(i) { return i.centro ? 9 : 6; }
 
@@ -1205,6 +1242,35 @@
       });
       pintaFormas(); pintaLeyenda(); zoomBoton();
       if (S.prueba) marcaHuecos();
+      if (forma === 'esquema') { imagenes(); vigilaAltos(); }
+    }
+    // el texto de leer (Newsreader) llega después de medir: si una idea crece al cargar la letra, se recoloca (si no, se pisaban)
+    let tAltos = 0;
+    function vigilaAltos() {
+      clearTimeout(tAltos); const f = S.forma, mira = n => { tAltos = setTimeout(() => {
+        if (S.muerto || S.forma !== f || S.prueba) return; if (S.anim) return mira(n);
+        let cambia = false; S.nodos.forEach(N => { if (!N.vis) return; const h = N.et.offsetHeight, w = N.et.offsetWidth; if (Math.abs(h - N.h) > 2 || Math.abs(w - N.w) > 2) cambia = true; });
+        if (cambia) aplica(f, { sinCamara: true }); else if (n < 3) mira(n + 1);
+      }, n ? 700 : 250); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => mira(0)); else mira(0);
+    }
+    // ---------- imágenes del esquema (solo lugares y cosas: nunca personas; las da la app con su licencia y su crédito) ----------
+    const SIN_IMG = new Set(['voz', 'actor', 'jugador', 'postura', 'argumento', 'interes', 'abierto']);
+    const conImagen = i => !i.mia && !i.pregunta && !SIN_IMG.has(rol(i)) && !/^(voces|autores|actores|jugadores|opina|posturas|intereses|falta|abierto)$/.test(i.papel);
+    let tImg = 0;
+    function imagenes() {
+      if (typeof op.imagen !== 'function') return;
+      const cand = E.ideas.filter(i => { const N = S.nodos.get(i.id); return N && N.vis && !N.pideImg && (i.centro || conImagen(i)); }).slice(0, 14);
+      cand.forEach(i => {
+        const N = S.nodos.get(i.id); N.pideImg = true;
+        let pr; try { pr = op.imagen({ idea: i, q: i.centro ? (E.centro.titulo || i.titulo) : ((i.lugar && i.lugar.n) || i.titulo), tema: E.centro && E.centro.titulo, lugar: !!(i.lugar && i.lugar.n) }); } catch (e) { pr = null; }
+        Promise.resolve(pr).then(r => {
+          if (!r || !r.url || S.muerto) return; N.img = r;
+          const m = N.el.querySelector('.mini'); if (!m) return;
+          m.style.backgroundImage = `url("${String(r.url).replace(/["\\\n]/g, '')}")`; m.classList.add('on'); m.title = (r.autor ? r.autor + ' · ' : '') + (r.lic || 'Wikimedia Commons');
+          clearTimeout(tImg); const re = () => { if (S.muerto || S.forma !== 'esquema' || S.prueba) return; if (S.anim) { tImg = setTimeout(re, 300); return; } aplica('esquema', { sinCamara: true }); }; tImg = setTimeout(re, 450); // con la imagen, la idea crece: se recoloca (cuando acabe el viaje, si lo hay)
+        }, () => { });
+      });
     }
     function dibuja(l) {
       const el = l.el; el.classList.remove('fuera');
@@ -1247,14 +1313,13 @@
       const hueco = N => S.prueba && S.prueba.huecos.includes(N.id) && !S.prueba.hechos.has(N.id);
       const prio = N => (N.id === S.foco ? 1e4 : 0) + (N.i.centro ? 5000 : 0) + (N.i.mia || N.i.pregunta ? 900 : 0) + (N.i.nota ? 700 : 0) + (hueco(N) ? 3000 : 0) + (N.el.classList.contains('nuevo') ? 800 : 0) + (N.el.classList.contains('baldas') ? -200 : 0) + grado(N.id) * 10 - (N.el.classList.contains('apaga') ? 3000 : 0);
       ns.sort((a, b) => prio(b) - prio(a));
-      const ocup = ns.map(N => { const [x, y] = pantN(N); return [x - N.r - 1, y - N.r - 1, x + N.r + 1, y + N.r + 1, N]; });
-      const { W, H } = tam(), choca = (B, N) => ocup.some(q => q[4] !== N && !(B[2] < q[0] || B[0] > q[2] || B[3] < q[1] || B[1] > q[3])), fueraV = B => B[0] < 4 || B[2] > W - 4 || B[1] < (S.M ? S.M.t : 0) - 4; // a los lados, o bajo la cabecera
+      // en el mundo (todo escala con la cámara): lo que no se pisa a un zoom no se pisa a ninguno, y recorrer o acercar no lo cambia
+      const ocup = ns.map(N => { const [x, y] = mundoN(N); return [x - N.r - 1, y - N.r - 1, x + N.r + 1, y + N.r + 1, N]; });
+      const W = 1e9, choca = (B, N) => ocup.some(q => q[4] !== N && !(B[2] < q[0] || B[0] > q[2] || B[3] < q[1] || B[1] > q[3]));
       const ponLado = (N, l) => { if (l !== N.lado) { N.el.classList.remove(N.lado); N.el.classList.add(l); N.lado = l; } };
-      const caja = (N, l, d) => { const [x, y] = pantN(N), c = cajaEt(N, l); return [x + d[0] + c[0], y + d[1] + c[1], x + d[0] + c[2], y + d[1] + c[3]]; };
+      const caja = (N, l, d) => { const [x, y] = mundoN(N), c = cajaEt(N, l); return [x + d[0] + c[0], y + d[1] + c[1], x + d[0] + c[2], y + d[1] + c[3]]; };
       ns.forEach(N => {
-        const [x, y] = pantN(N), dentro = x > -40 && x < W + 40 && y > -40 && y < H + 40;
-        // una idea que ya está bajo la cabecera (en el móvil, al recorrer hacia arriba) no se fía de ella: solo cuenta no pisar a nadie
-        const fueraV = B => B[0] < 4 || B[2] > W - 4 || (y >= (S.M ? S.M.t : 0) && B[1] < (S.M ? S.M.t : 0) - 4);
+        const [x, y] = mundoN(N), dentro = true, fueraV = () => false; // el lienzo no tiene bordes: se recorre
         const lados = N.lado === 'medio' ? ['medio'] : S.forma === 'ideas' ? [N.lado] : (fijos ? [N.lado, OPUESTO[N.lado], 'arr', 'aba'] : [N.lado, 'der', 'izq', 'arr', 'aba']).filter((v, k, a) => v && a.indexOf(v) === k);
         const intenta = () => {
           for (const l of lados) {
@@ -1279,7 +1344,7 @@
         }
         if (!ok && dentro && N.el.querySelector('small').style.display !== 'none' && !N.el.classList.contains('breve')) { N.el.classList.add('breve1'); mide(N); ok = intenta(); }
         // si aun así choca, se lee igual (encima de lo menos importante): solo se queda sin nombre muy de lejos
-        if (!ok && (S.cam.k >= .6 || N.i.centro || N.i.nota || N.i.mia || N.id === S.foco || hueco(N))) { ocup.push([...caja(N, N.lado, [0, 0]), N]); ok = true; }
+        if (!ok && (true || N.i.centro || N.i.nota || N.i.mia || N.id === S.foco || hueco(N))) { ocup.push([...caja(N, N.lado, [0, 0]), N]); ok = true; }
         N.el.classList.toggle('sin', !ok);
       });
       pinta();
@@ -1289,7 +1354,7 @@
         const cls = l.el.classList;
         if (cls.contains('mia') || ['flujo', 'rama', 'tronco', 'ruta', 'radio', 'hilo'].some(c => cls.contains(c))) return cls.remove('cruza');
         let hit = false;
-        try { const Lg = l.el.getTotalLength(); for (let t = 1; t < 14 && !hit; t++) { const p = l.el.getPointAtLength(Lg * t / 14); hit = etq.some(q => q[4].id !== l.a && q[4].id !== l.b && p.x > q[0] - 3 && p.x < q[2] + 3 && p.y > q[1] - 3 && p.y < q[3] + 3); } } catch (e) { }
+        try { const Lg = l.el.getTotalLength(); for (let t = 1; t < 14 && !hit; t++) { const p0 = l.el.getPointAtLength(Lg * t / 14), p = { x: (p0.x - S.cam.x) / S.cam.k, y: (p0.y - S.cam.y) / S.cam.k }; hit = etq.some(q => q[4].id !== l.a && q[4].id !== l.b && p.x > q[0] - 3 && p.x < q[2] + 3 && p.y > q[1] - 3 && p.y < q[3] + 3); } } catch (e) { }
         cls.toggle('cruza', hit);
       });
     }
@@ -1332,6 +1397,20 @@
         ${rels.length ? `<h3>Se une con</h3><ul>${rels.map((r, k) => { const otro = porId(r.a === id ? r.b : r.a), t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo, r.tipoTxt || r.tipo]; return `<li><button data-ir="${esc(otro.id)}" data-k="${k}" style="--c:${COLOR[otro.papel] || HUESO}"><i>${r.a === id ? '→ ' + esc(t[0]) : '← ' + esc(t[1])}</i>${esc(otro.titulo)}${r.porque ? `<small>${esc(r.porque)}</small>` : ''}</button></li>`; }).join('')}</ul>` : ''}
         <h3>${i.mia ? 'Tu idea' : 'Tu nota'}</h3><textarea rows="2" placeholder="${i.mia ? 'Cuéntate algo más de esta idea' : 'Lo que tú piensas, o lo que te quieres llevar'}">${esc(i.nota || '')}</textarea>
         <div class="acc"><button data-unir>Unir con otra idea</button>${i.mia ? '<button class="gris" data-quita>Quitar tu idea</button>' : ''}</div>`;
+      // ampliar: la idea se hace tema propio (se desgrana para estudiarla); si ya lo es, se abre
+      if (typeof op.ampliar === 'function' && !i.centro && !i.mia && !i.pregunta) {
+        let ya = false; try { ya = !!(op.ampliado && op.ampliado(i)); } catch (e) { }
+        const z = document.createElement('div'); z.className = 'ampliar';
+        z.innerHTML = ya ? `<button data-ampliar>Abrir su tema →</button><small>Ya la has desgranado aparte</small>` : `<button data-ampliar>Ampliar: hazla tema</button><small>Se desgrana aparte: contexto, causas, lo que pasó, consecuencias, fechas y conceptos, con su esquema</small>`;
+        ficha.querySelector('h2').insertAdjacentElement('afterend', z);
+        z.querySelector('[data-ampliar]').onclick = () => { try { op.ampliar(i); } catch (e) { setTimeout(() => { throw e; }); } };
+      }
+      // su imagen, si la tiene (con su crédito)
+      if (N.img && N.img.url) {
+        const f = document.createElement('figure'); f.className = 'img';
+        f.innerHTML = `<div style="background-image:url(&quot;${esc(String(N.img.url).replace(/["\\\n]/g, ''))}&quot;)"></div><figcaption>${esc(N.img.autor || 'Wikimedia Commons')}${N.img.lic ? ' · ' + esc(N.img.lic) : ''}${N.img.pag ? ` · <a href="${esc(N.img.pag)}" target="_blank" rel="noopener noreferrer">Commons</a>` : ''}</figcaption>`;
+        ficha.querySelector('.k').insertAdjacentElement('afterend', f);
+      }
       ficha.classList.add('on'); if (!cont.classList.contains('con-ficha')) { cont.classList.add('con-ficha'); emite('ficha', true); }
       ficha.querySelector('.cierra').onclick = cierra;
       ficha.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { vuelaA(b.dataset.ir); abre(b.dataset.ir); });
@@ -1419,7 +1498,7 @@
       const fs = formasDe(E), suya = formaDe(E);
       nav.innerHTML = `<span class="k">Ver como</span><div class="fs">` + fs.map(f => `<button data-f="${f}" class="${f === S.forma && !S.prueba ? 'on' : ''}" title="${f === suya ? 'La forma que le va a este tema' : ''}">${esc(f === 'tiempo' && (E.epocas || []).length ? 'Épocas' : f === 'constelacion' && (E.ejes || E.ideas.some(i => i.eje)) ? 'Posturas' : FORMAS[f])}</button>`).join('') + `</div><span class="sep"></span><button class="prueba ${S.prueba ? 'on' : ''}" data-prueba>Ponte a prueba</button>`;
       nav.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (S.prueba) salPrueba(); forma(b.dataset.f); });
-      nav.querySelector('[data-prueba]').onclick = () => (S.prueba ? salPrueba() : prueba());
+      nav.querySelector('[data-prueba]').onclick = () => { if (S.prueba) return salPrueba(); if (S.forma !== 'esquema' && fs.includes('esquema')) forma('esquema'); prueba(); }; // ponerse a prueba es rehacer el esquema de estudio
       const act = nav.querySelector('.fs .on'), fsEl = nav.querySelector('.fs'); if (act && fsEl.scrollWidth > fsEl.clientWidth) fsEl.scrollLeft = Math.max(0, act.offsetLeft - fsEl.clientWidth / 2 + act.offsetWidth / 2);
     }
     function pintaLeyenda() {
@@ -1430,20 +1509,21 @@
     const zoomBoton = () => { const b = $('[data-z="r"]'); if (b) b.hidden = esMovil() || !Object.keys(S.est.pos[S.forma] || {}).length; };
     $('.esq-zoom').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === '0') return encuadra(true); if (z === 'r') { delete S.est.pos[S.forma]; cambio(); return aplica(S.forma); } const { W, H } = tam(); zoomEn(W / 2, H / 2, z === '1' ? 1.3 : 1 / 1.3, true); });
     function zoomEn(sx, sy, f, suave) {
-      const k = lim(S.cam.k * f, .2, 3.2), ff = k / S.cam.k, cam = { k, x: sx - (sx - S.cam.x) * ff, y: sy - (sy - S.cam.y) * ff };
-      if (suave && !quieto()) viaja(cam, 300, despeja); else { Object.assign(S.cam, cam); pinta(); despejaLuego(); }
+      const k = lim(S.cam.k * f, .12, 3.2), ff = k / S.cam.k, cam = { k, x: sx - (sx - S.cam.x) * ff, y: sy - (sy - S.cam.y) * ff };
+      if (suave && !quieto()) viaja(cam, 300); else { Object.assign(S.cam, cam); pinta(); }
     }
     function encuadra(aviso_) {
-      if (!S.L) return; const cam = encuadre(S.L.pos, S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, S.L.arriba, S.L.medioY, S.L.caja, S.L.soloAncho);
-      viaja(cam, quieto() ? 0 : 700, despeja);
-      if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = p.x * cam.k + cam.x + (p.ox || 0), y = p.y * cam.k + cam.y + (p.oy || 0); return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
+      // «Ver todo», como en Prezi: la cámara se aleja hasta que se ve el esquema entero (todo escala, nada se recoloca)
+      if (!S.L) return; const cam = encuadre(S.L.pos, aviso_ ? .12 : S.L.kmin, S.L.kmax, S.L.enfoque, S.L.fondo.rot, aviso_ ? false : S.L.arriba, S.L.medioY, S.L.caja, aviso_ ? false : S.L.soloAncho);
+      viaja(cam, quieto() ? 0 : 700); if (aviso_) return;
+      if (aviso_) { const { W, H } = tam(), m = margenes(), n = [...S.nodos.values()].filter(N => N.vis && S.L.pos[N.id]).filter(N => { const p = S.L.pos[N.id], x = (p.x + (p.ox || 0)) * cam.k + cam.x, y = (p.y + (p.oy || 0)) * cam.k + cam.y; return x < m.l - 4 || x > W - m.r + 4 || y < m.t - 4 || y > H - m.b + 4; }).length; if (n) avisa('Encuadrar', n === 1 ? 'Una idea queda fuera de la vista' : n + ' ideas quedan fuera de la vista', 'Arrastra para verlas', 2400); }
     }
     // la cámara hacia unas ideas (lo nuevo), sin alejarse por debajo de un zoom legible
     // kf: con ese zoom, sin acercar (en «Ponte a prueba» la cámara no se acerca: se correría y dejaría fuera el centro)
     function camaraA(ids, cam, pos, kf) {
       const { W, H } = tam(), m = margenes(), aw = W - m.l - m.r, ah = H - m.t - m.b, k = kf != null ? kf : Math.max(cam.k, S.forma === 'ideas' ? cam.k : Math.min(.85, (S.L && S.L.kmax) || 1));
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      ids.forEach(id => { const N = S.nodos.get(id), p = (pos || {})[id] || (N && { x: N.tx, y: N.ty, ox: N.tox, oy: N.toy, lado: N.lado }); if (!N || !p || p.fuera) return; const c = cajaTodo(N, p.lado || N.lado), X = p.x * k + (p.ox || 0), Y = p.y * k + (p.oy || 0); x0 = Math.min(x0, X + c[0]); x1 = Math.max(x1, X + c[2]); y0 = Math.min(y0, Y + c[1]); y1 = Math.max(y1, Y + c[3]); });
+      ids.forEach(id => { const N = S.nodos.get(id), p = (pos || {})[id] || (N && { x: N.tx, y: N.ty, ox: N.tox, oy: N.toy, lado: N.lado }); if (!N || !p || p.fuera) return; const c = cajaTodo(N, p.lado || N.lado).map(v => v * k), X = (p.x + (p.ox || 0)) * k, Y = (p.y + (p.oy || 0)) * k; x0 = Math.min(x0, X + c[0]); x1 = Math.max(x1, X + c[2]); y0 = Math.min(y0, Y + c[1]); y1 = Math.max(y1, Y + c[3]); });
       if (x0 > x1) return cam;
       let x = k === cam.k ? cam.x : m.l + aw / 2 - (x0 + x1) / 2, y = k === cam.k ? cam.y : m.t + ah / 2 - (y0 + y1) / 2;
       // si ya se ve todo, no se mueve; si no, lo justo para que entre (y si no cabe, desde su principio)
@@ -1652,14 +1732,14 @@
       const [x, y] = local(e);
       if (gesto.tipo === 'pellizco' && punteros.size >= 2) {
         const [a, b] = [...punteros.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], c0 = gesto.cam0;
-        const k = lim(c0.k * d / gesto.d0, .2, 3.2), f = k / c0.k;
-        S.cam.k = k; S.cam.x = m[0] - (gesto.m0[0] - c0.x) * f; S.cam.y = m[1] - (gesto.m0[1] - c0.y) * f; pinta(); despejaLuego(); return;
+        const k = lim(c0.k * d / gesto.d0, .12, 3.2), f = k / c0.k;
+        S.cam.k = k; S.cam.x = m[0] - (gesto.m0[0] - c0.x) * f; S.cam.y = m[1] - (gesto.m0[1] - c0.y) * f; pinta(); return;
       }
-      if (gesto.tipo === 'pan') { if (Math.hypot(x - gesto.x0, y - gesto.y0) > 4) { gesto.movido = true; clearTimeout(tLargo); } S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); despejaLuego(); }
+      if (gesto.tipo === 'pan') { if (Math.hypot(x - gesto.x0, y - gesto.y0) > 4) { gesto.movido = true; clearTimeout(tLargo); } S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); }
       else if (gesto.tipo === 'nodo') {
         if (!gesto.movido && Math.hypot(x - gesto.x0, y - gesto.y0) > 5) { gesto.movido = true; clearTimeout(tLargo); }
         // en el móvil, deslizar el dedo sobre una idea recorre el esquema (no la arrastra: así se montaba una idea encima de otra sin querer)
-        if (gesto.movido && gesto.dedo) { gesto = { tipo: 'pan', x0: gesto.x0, y0: gesto.y0, cam0: gesto.cam0, movido: true }; lienzo.classList.add('arrastra'); S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); despejaLuego(); return; }
+        if (gesto.movido && gesto.dedo) { gesto = { tipo: 'pan', x0: gesto.x0, y0: gesto.y0, cam0: gesto.cam0, movido: true }; lienzo.classList.add('arrastra'); S.cam.x = gesto.cam0.x + x - gesto.x0; S.cam.y = gesto.cam0.y + y - gesto.y0; pinta(); return; }
         if (gesto.movido) { const N = gesto.N; N.x = gesto.wx0 + (x - gesto.x0) / S.cam.k; N.y = gesto.wy0 + (y - gesto.y0) / S.cam.k; N.tx = N.x; N.ty = N.y; pinta(); }
       } else if (gesto.tipo === 'une') {
         const [sx, sy] = pantN(gesto.N); trazo.setAttribute('d', `M${sx},${sy}L${x},${y}`);
@@ -1670,11 +1750,11 @@
       if (!punteros.has(e.pointerId)) return;
       punteros.delete(e.pointerId); clearTimeout(tLargo); lienzo.classList.remove('arrastra');
       if (!gesto) return;
-      if (gesto.tipo === 'pellizco') { if (punteros.size === 0) { gesto = null; despeja(); } else { const [p] = [...punteros.values()]; gesto = { tipo: 'pan', x0: p[0], y0: p[1], cam0: Object.assign({}, S.cam), movido: true }; } return; }
+      if (gesto.tipo === 'pellizco') { if (punteros.size === 0) { gesto = null; } else { const [p] = [...punteros.values()]; gesto = { tipo: 'pan', x0: p[0], y0: p[1], cam0: Object.assign({}, S.cam), movido: true }; } return; }
       const g = gesto; gesto = null; const [x, y] = local(e);
       if (g.tipo === 'une') { trazo.setAttribute('d', ''); S.nodos.forEach(N => N.el.classList.remove('destino')); const o = nodoEn(e.clientX, e.clientY); if (o && o !== g.N) une(g.N.id, o.id); else if (!S.foco) g.N.el.classList.remove('foco'); return; }
       if (g.tipo === 'nodo') {
-        if (g.movido) { const N = g.N; (S.est.pos[S.forma] = S.est.pos[S.forma] || {})[N.id] = [Math.round(N.x + N.ox / S.cam.k), Math.round(N.y + N.oy / S.cam.k)]; N.x += N.ox / S.cam.k; N.y += N.oy / S.cam.k; N.ox = N.oy = N.tox = N.toy = 0; pinta(); despeja(); zoomBoton(); emite('mover', { id: N.id, forma: S.forma, x: Math.round(N.x), y: Math.round(N.y) }); cambio(); return; }
+        if (g.movido) { const N = g.N; (S.est.pos[S.forma] = S.est.pos[S.forma] || {})[N.id] = [Math.round(N.x + N.ox), Math.round(N.y + N.oy)]; N.x += N.ox; N.y += N.oy; N.ox = N.oy = N.tox = N.toy = 0; pinta(); despeja(); zoomBoton(); emite('mover', { id: N.id, forma: S.forma, x: Math.round(N.x), y: Math.round(N.y) }); cambio(); return; }
         const id = g.N.id;
         if (S.prueba && S.prueba.sel && S.prueba.huecos.includes(id)) return comprueba(S.prueba.sel, id);
         if (S.uniendo && S.uniendo !== id) return une(S.uniendo, id);
@@ -1686,7 +1766,7 @@
         if (ahora - ultimoToque.t < 320 && Math.hypot(x - ultimoToque.x, y - ultimoToque.y) < 24) { ultimoToque.t = 0; const [wx, wy] = aMundo(x, y); return nuevaMia(wx, wy, x, y); }
         ultimoToque = { t: ahora, x, y };
         if (S.foco || S.uniendo) cierra();
-      } else if (g.tipo === 'pan') despeja();
+      }
     };
     lienzo.addEventListener('pointerup', fin); lienzo.addEventListener('pointercancel', fin);
     lienzo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && S.hover && !gesto) { S.hover = null; if (!S.foco) resalta(); } });
@@ -1694,7 +1774,7 @@
       e.preventDefault(); const [x, y] = local(e);
       const rueda = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
       if (e.ctrlKey || e.metaKey || rueda) zoomEn(x, y, Math.exp(-e.deltaY * (e.ctrlKey ? .012 : .0022) * (e.deltaMode === 1 ? 30 : 1)));
-      else { S.cam.x -= e.deltaX; S.cam.y -= e.deltaY; pinta(); despejaLuego(); }
+      else { S.cam.x -= e.deltaX; S.cam.y -= e.deltaY; pinta(); }
     }, { passive: false });
     let gk0 = 1; // Safari: pellizco del trackpad
     lienzo.addEventListener('gesturestart', e => { e.preventDefault(); gk0 = S.cam.k; });
@@ -1707,7 +1787,7 @@
       if (/^[1-7]$/.test(e.key) && fs[+e.key - 1]) { if (S.prueba) salPrueba(); forma(fs[+e.key - 1]); }
       else if (e.key === 'p') (S.prueba ? salPrueba() : prueba());
       else if (e.key === 'Escape') { if (S.prueba) salPrueba(); else cierra(); }
-      else if (e.key === '0') encuadra();
+      else if (e.key === '0') encuadra(true);
       else if (e.key === '+' || e.key === '=') { const { W, H } = tam(); zoomEn(W / 2, H / 2, 1.3, true); }
       else if (e.key === '-') { const { W, H } = tam(); zoomEn(W / 2, H / 2, 1 / 1.3, true); }
     };
