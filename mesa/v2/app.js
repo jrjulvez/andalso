@@ -42,11 +42,13 @@ const DEMO = {
     el('etiopia', 'Etiopía hoy', 9.0300, 38.7400, null, '1.º de África', 'El origen sigue vivo', 'Etiopía es el mayor productor de África y bebe buena parte de lo que cultiva, con su ceremonia del café.', { tira: ['¿Cómo es la ceremonia del café etíope?'] })],
     rutas: [], puertas: [{ q: '¿Dónde tomar un buen café de especialidad en Madrid?', tipo: 'decide' }, { q: '¿Por qué el café es tan sensible al cambio climático?', tipo: 'profundiza' }] }
 };
-const temaNuevo = x => Object.assign({ id: 'e' + nid(), esc: 1, titulo: '', sub: '', escenario: '', capas: [], mios: [], off: {}, pos: {}, lazos: [], ajustes: {}, creado: Date.now(), mod: Date.now() }, x || {});
+let ampliando = null; // al ampliar una idea, el tema nuevo nace con su padre
+const temaNuevo = x => Object.assign(ampliando ? { padre: ampliando } : {}, { id: 'e' + nid(), esc: 1, titulo: '', sub: '', escenario: '', capas: [], mios: [], off: {}, pos: {}, lazos: [], ajustes: {}, creado: Date.now(), mod: Date.now() }, x || {});
 const temaDemo = () => temaNuevo({ id: 'demo-cafe', demo: true, escenario: 'mapa', titulo: 'El café', sub: 'Una semilla de las tierras altas de Etiopía que acabó en tu taza. Tira del hilo.', capas: [JSON.parse(JSON.stringify(DEMO.origen))] });
 
 // ---------- estado y sincronización con tu cuenta ----------
 const est = Object.assign({ temas: [], actual: null }, (() => { try { return JSON.parse(ls.get('aa_escenarios') || 'null'); } catch (e) { return null; } })() || {});
+est.temas = (est.temas || []).filter(t => t && t.id !== 'demo-cafe'); if (est.actual === 'demo-cafe') est.actual = null; // el café de demostración ya no es un ejemplo: no se cuela entre tus temas
 est.temas.forEach(t => { Object.assign(t, Object.assign({ pos: {}, lazos: [], ajustes: {}, off: {}, mios: [], esc: 1 }, t)); if (!t.escenario) t.escenario = (t.capas[0] && t.capas[0].escenario) || 'mapa'; if (t.sinCuenta) delete t._recien; });
 const borrados = (() => { try { return JSON.parse(ls.get('aa_esc_borrados') || '[]'); } catch (e) { return []; } })();
 const tema = () => est.temas.find(t => t.id === est.actual) || null;
@@ -466,7 +468,7 @@ const VVisor = (() => {
   // la forma de cada tema (CONCEPTO: «la app se adapta al tema»): la de su visualización en docs/contenido, o la que eligió articular
   const VER_EJ = { 'constantinopla-1453': 'tiempo', 'biblioteca-alejandria': 'tiempo', 'guernica-1937': 'tiempo', 'roma-constantinopla': 'causa', 'libre-albedrio': 'constelacion', 'ia-entender': 'constelacion', 'desamortizacion-mendizabal': 'tiempo', 'desastre-98': 'causa', 'constitucion-1978': 'tiempo' };
   const VER_AR = { tiempo: 'tiempo', museo: 'tiempo', mapa: 'mapa', constelacion: 'constelacion', actores: 'actores', causa: 'causa', campo: 'campo', ideas: 'ideas' };
-  const suya = t => (t.grabado && VER_EJ[t.grabado]) || VER_AR[(t.formaLibre && t.formaLibre.ver) || ''] || VER[t.forma] || 'ideas';
+  const suya = t => (t.padre && 'esquema') || (t.grabado && VER_EJ[t.grabado]) || VER_AR[(t.formaLibre && t.formaLibre.ver) || ''] || VER[t.forma] || 'ideas';
   const abierta = t => ['filosofia', 'ia'].includes(t.forma) || ['filosofica', 'ia'].includes((t.formaLibre || {}).tipo) || (t.formaLibre || {}).centro === 'posturas'; // una pregunta filosófica no «es así»: se discute
   const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.clase === 'tema de estudio' ? 'tema' : t.escenario === 'pregunta' ? 'pregunta' : 'hecho', clase: t.clase || undefined, visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, ejes: t.ejes || undefined, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
   function caja() {
@@ -489,7 +491,8 @@ const VVisor = (() => {
   const nIdeas = t => t.capas.reduce((s, c) => s + c.elementos.filter(e => e.lado !== 'centro').length, 0) + t.mios.length;
   function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
     // escritorio: la cabecera arriba, el esquema a todo el ancho debajo y la fila de vistas al pie (pasada 1 de diseño, punto 1)
-    return { t: cab.bottom + 28, l: 36, r: 36, b: 56 }; }
+    const tu = document.getElementById('tu'), tuB = tu && tu.offsetParent ? tu.getBoundingClientRect().bottom : 0; // la fila «¿Tú?» tampoco tapa el esquema
+    return { t: Math.max(cab.bottom + 28, tuB + 18), l: 36, r: 36, b: 56 }; }
   // la transformación automática se explica: qué forma, por qué, y que puedes volver al mapa de ideas
   const PORQUE_F = { tiempo: 'porque esto va de fechas', causa: 'porque esto va de qué llevó a qué', mapa: 'porque esto pasa en lugares', constelacion: 'porque aquí hay posturas enfrentadas', actores: 'porque esto va de quién hizo qué', campo: 'porque esto se juega en un campo' };
   // el subtítulo sigue a la vista: si cambias de forma, «Visto como…» se apaga (dentro de «Causa y efecto» no puede decir «línea del tiempo»)
@@ -521,7 +524,7 @@ const VVisor = (() => {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
     const destino = suya(t), tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), primera = !t.verComo;
-    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
+    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, imagen: imagenDe, ampliar: i => ampliaHito(t, i), ampliado: i => !!hijoDe(t, i), onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
       onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) { t.tocado = t.tocado || Date.now(); t.toque = Date.now(); apagaVisto(); } cierraFicha(); guarda(t); } };
     if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
@@ -874,7 +877,7 @@ function fondo(pos) {
 }
 function fichaNuevo(pos) {
   const t = tema(), f = $('#ficha'); f.style.setProperty('--c', 'var(--luz)');
-  const ej = { campo: 'Nombre del jugador', constelacion: 'Tu idea, una obra, un autor…', museo: 'Lo que quieres recordar de esta sala', plan: 'Comer en casa de mi tía' }[t.escenario] || 'Aquí compro mi café';
+  const ej = { campo: 'Nombre del jugador', constelacion: 'Tu idea, una obra, un autor…', museo: 'Lo que quieres recordar de esta sala', plan: 'Comer en casa de mi tía' }[t.escenario] || 'Algo tuyo: una idea, un recuerdo, un sitio';
   f.innerHTML = `<button class="cierra" aria-label="Cerrar">×</button><span class="k">Lo tuyo</span><h2>${t.escenario === 'campo' ? '¿Quién juega aquí?' : t.escenario === 'constelacion' ? '¿Qué pones aquí?' : '¿Qué es esto para ti?'}</h2><input id="nmio" maxlength="60" placeholder="${esc(ej)}"><div class="acc"><button class="si" id="gmio">Ponerlo</button><button id="cmio">Cancelar</button></div>`;
   f.classList.add('on'); f.querySelector('.cierra').onclick = cierraFicha; $('#cmio').onclick = cierraFicha; setTimeout(() => $('#nmio').focus(), 50);
   const pon = () => { const n = $('#nmio').value.trim(); if (!n) return; t.mios.push(vista.nuevoMio(pos, n)); guarda(); cierraFicha(); pinta('mio'); };
@@ -904,9 +907,11 @@ function pintaCab() { const t = tema(); pintaInvita(); pintaTu(); document.body.
     document.body.classList.add('primera'); document.title = 'and also · trae algo y míralo crecer'; return midePie();
   }
   document.body.classList.remove('primera');
-  $('#tit').textContent = t ? (t.titulo || (t.semilla ? '' : 'Tu tema')) : ''; $('#sub').textContent = t ? (t.sub || '') : ''; document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
+  $('#tit').textContent = t ? (t.titulo || (t.semilla ? '' : 'Tu tema')) : ''; $('#sub').textContent = t ? (t.sub || '') : '';
+  const pa = t && t.padre && est.temas.find(x => x.id === t.padre.id && !x.borrado); // el tema del que sale: un paso atrás
+  if (pa) { const b = document.createElement('button'); b.className = 'padre'; b.innerHTML = `← De «${esc(nombreTema(pa))}»`; b.onclick = () => abre(pa.id); $('#sub').prepend(b, t.sub ? ' ' : ''); } document.title = 'and also · ' + (t && t.titulo || 'escenario'); midePie(); }
 $('#tit').addEventListener('click', () => { if (document.body.classList.contains('plegada')) { document.body.classList.remove('plegada'); setTimeout(midePie, 30); } }); // el título plegado se despliega al tocarlo
-const NIVEL = { bach: ['Estudio Bachillerato', 'Bachillerato', 'Bachillerato'], uni: ['Estudio en la universidad', 'la universidad', 'Universidad'], cur: ['Por curiosidad', 'por curiosidad', 'Curiosidad'] };
+const NIVEL = { eso: ['Estudio ESO', 'la ESO', 'ESO'], bach: ['Estudio Bachillerato', 'Bachillerato', 'Bachillerato'], uni: ['Estudio en la universidad', 'la universidad', 'Universidad'], cur: ['Por curiosidad', 'por curiosidad', 'Curiosidad'] };
 const DONDE = ['España', 'México', 'Argentina', 'Colombia', 'Chile', 'Perú'];
 // dónde vives, con un selector propio (sin ventanas del navegador): una lista corta y un campo para escribir lo que no esté
 const LUGARES = [['España', ['España', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Zaragoza', 'Málaga', 'Bilbao', 'Murcia', 'Palma', 'Las Palmas', 'Valladolid', 'Vigo', 'Granada', 'Alicante']],
@@ -964,7 +969,7 @@ function pintaTu() { // quién eres, a la vista y en una línea: tres botones y 
 }
 // el nombre de un tema en las listas: su título o, en una semilla sin título, lo que trajiste (corto)
 const nombreTema = t => { if (!t) return 'Tu tema'; if (t.titulo) return t.titulo; const x = String((t.semilla && t.semilla.texto) || '').replace(/\s+/g, ' ').trim(); const y = x ? (x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '…' : x) : ''; return y ? (/^https?:/i.test(y) ? y : y.replace(/^([¿¡«"'(\s]*)(\S)/, (m, a, b) => a + b.toLocaleUpperCase('es'))) : 'Tu tema'; };
-const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /bachiller|eso\b|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
+const nivelDe = e => { const s = norm(e); return !s.trim() ? '' : /(^|\s)(la )?eso\b|secundaria/.test(s) ? 'eso' : /bachiller|selectividad|pau\b|ebau/.test(s) ? 'bach' : /curiosidad|por gusto|nada/.test(s) ? 'cur' : 'uni'; };
 function cambiaPerfil(c) { // se guarda en este dispositivo y los hilos cambian delante de ti
   ls.set('aa_perfil', JSON.stringify(Object.assign(perfil(), c))); pintaTu(); try { pintaInvita(); } catch (e) {}
   const z = $('#puertas'), antes = new Set([...z.querySelectorAll('.puerta')].map(b => b.textContent)); pintaPuertas();
@@ -1062,8 +1067,8 @@ function puertasEjemplo(t, ps) {
   // sin el motor: las opciones grabadas con un porqué honrado, ordenadas por tu perfil
   const p = perfil(), n = p.nivel || nivelDe(p.estudia), esp = /^espa/i.test(p.donde || ''), lejos = p.donde && !esp;
   const et = { relaciona: esp ? 'Vives en España · también pasó aquí' : lejos ? 'Lo que pasó en la península' : 'En la península · también pasó aquí',
-    estudia: n === 'bach' ? 'Para tu examen de Bachillerato' : n === 'uni' ? 'Lo que se pregunta en clase' : n === 'cur' ? 'Lo que cae en los exámenes' : 'Para quien estudia esto en Bachillerato', amplia: 'Lo que aún no has abierto' };
-  const peso = x => x.tipo === 'estudia' ? (n === 'bach' ? 3 : n === 'cur' ? -1 : n === 'uni' ? .5 : 1) : x.tipo === 'relaciona' ? (esp ? 2.5 : lejos ? -.5 : 1.5) : (n === 'cur' || lejos ? 2 : 1);
+    estudia: n === 'eso' ? 'Para tu examen de la ESO' : n === 'bach' ? 'Para tu examen de Bachillerato' : n === 'uni' ? 'Lo que se pregunta en clase' : n === 'cur' ? 'Lo que cae en los exámenes' : 'Para quien estudia esto en Bachillerato', amplia: 'Lo que aún no has abierto' };
+  const peso = x => x.tipo === 'estudia' ? (n === 'bach' || n === 'eso' ? 3 : n === 'cur' ? -1 : n === 'uni' ? .5 : 1) : x.tipo === 'relaciona' ? (esp ? 2.5 : lejos ? -.5 : 1.5) : (n === 'cur' || lejos ? 2 : 1);
   const out = ps.map((x, i) => Object.assign({}, x, { porque: et[x.tipo] || x.porque, _w: peso(x) - i * .01 }));
   const hs = n || p.donde ? (hilosPara(t, null, null) || []) : [];
   hs.forEach(h => { const P = palabrasDe(h.q), g = out.find(x => [...palabrasDe(x.q)].filter(w => P.has(w)).length >= 2); if (g) { g.porque = h.porque; g._w += 2; h._ya = true; } });
@@ -1125,11 +1130,11 @@ const EJEMPLOS = [ // solo de docs/contenido (verificado abriendo las fuentes, c
   { id: 'ej-desastre-98', contenido: 'desastre-98', anio: 1898, k: 'Una pregunta de examen', txt: 'El desastre del 98', temario: true },
   { id: 'ej-constitucion-1978', contenido: 'constitucion-1978', anio: 1978, k: 'Un hecho', txt: 'La Constitución de 1978', temario: true }
 ];
-const ejemplosEnOrden = () => { const n = perfil().nivel || nivelDe(perfil().estudia); return n === 'bach' || n === 'uni' ? EJEMPLOS.filter(x => x.temario).concat(EJEMPLOS.filter(x => !x.temario)) : EJEMPLOS; };
+const ejemplosEnOrden = () => { const n = perfil().nivel || nivelDe(perfil().estudia); return n === 'eso' || n === 'bach' || n === 'uni' ? EJEMPLOS.filter(x => x.temario).concat(EJEMPLOS.filter(x => !x.temario)) : EJEMPLOS; };
 const grabados = new Map(), ahora = new Set(); // ahora: los ejemplos que has tocado en esta visita (al volver, «Te dejaste a medias»)
 async function ejemplo(id, rapido) {
   const ej = EJEMPLOS.find(x => x.id === id || x.id.startsWith(id + '-') || x.contenido === id) || EJEMPLOS[0];
-  if (!ej.contenido) return abreDemo();
+  if (!ej.contenido) return;
   // lo que hiciste en un ejemplo se guarda: al volver, se abre donde lo dejaste («Te dejaste a medias…»)
   const ya = est.temas.find(x => x.id === ej.id && x.demo && x.tocado && x.capas.length);
   est.temas = est.temas.filter(x => !(x.demo && x.ejemplo && !x.tocado) || x === ya);
@@ -1138,7 +1143,7 @@ async function ejemplo(id, rapido) {
   if (!g) {
     const j = ej.contenido ? await cargaContenido(ej.contenido) : null;
     if (j) { try { g = deContenido(j); } catch (e) { g = null; } }
-    if (!g) return abreDemo();
+    if (!g) return aviso('Este ejemplo no ha cargado. Prueba otra vez en un momento.', false, 'abajo'); // nunca otro tema en su lugar (salía el café)
     grabados.set(ej.id, g);
   }
   const t = JSON.parse(JSON.stringify(g)); t.demo = true;
@@ -1549,7 +1554,7 @@ function formaDeEsquema(es, t) {
 }
 function capaDeEsquema(es, t, q) {
   const c = es.centro || {}, els = [], FL = t.formaLibre;
-  if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: c.forma === 'posturas' ? 'discutido' : c.forma === 'sabe' ? '' : AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] }); // «posturas», siempre discutido; «sabe», sin sello
+  if (!t.capas.length) els.push({ id: 'centro', lado: 'centro', n: c.n || es.titulo || q, d: c.sabe || '', sabe: FL.esc === 'pregunta' ? c.sabe : '', nosabe: FL.esc === 'pregunta' ? c.nosabe : '', marca: c.forma === 'posturas' ? 'discutido' : c.forma === 'sabe' ? '' : AR_MARCA[c.estado] || '', quien: c.quien || '', fuente: c.fuente || '', fecha: c.fecha || '', tira: [] }); // «posturas», siempre discutido; «sabe», sin sello
   (es.ideas || []).forEach(i => els.push({ id: i.id, lado: i.papel, n: i.n, d: i.d, a: i.fecha ? fechaCorta(i.fecha) : (i.lugar && i.lugar.n) || '', quien: i.quien || '', fecha: i.fecha || '', fuente: i.fuente || '', marca: AR_MARCA[i.estado] || '', cita: i.cita || null, eje: Array.isArray(i.eje) ? i.eje : undefined, tira: [] }));
   const ej_ = es.ejes || (es.escenario && es.escenario.ejes); if (ej_ && !t.ejes) t.ejes = ej_; // la constelación de posturas: dos ejes con sus polos, si el motor los trae
   const r = es.reflexiona || {}, sigue = (es.sigue || []).slice(0, 4).map(s => ({ q: s.q, tipo: ['amplia', 'profundiza', 'relaciona', 'decide'].includes(s.tipo) ? s.tipo : 'amplia' }));
@@ -1693,9 +1698,50 @@ function trae(txt) { // lo que traes empieza un tema nuevo (en Tu mundo o en un 
 }
 // quién eres (para que las opciones sean tuyas): dónde vives, qué estudias, tus otros temas y lo que ya has preguntado
 const perfil = () => { try { return Object.assign({ donde: '', estudia: '', nivel: '' }, JSON.parse(ls.get('aa_perfil') || '{}')); } catch (e) { return { donde: '', estudia: '', nivel: '' }; } };
+// ---------- ampliar: cada idea de un gráfico se hace tema propio, desgranado para estudiarla ----------
+function hijoDe(t, i) { const id = t && t.hijos && t.hijos[i.id]; return id ? est.temas.find(x => x.id === id && !x.borrado) || null : null; }
+async function ampliaHito(t, i) {
+  if (!t || !i) return; const ya = hijoDe(t, i); cierraFicha();
+  if (ya) return abre(ya.id);
+  const antes = new Set(est.temas.map(x => x.id)), q = String(i.titulo || '').replace(/\s+/g, ' ').trim().slice(0, 200); if (!q) return;
+  ampliando = { id: t.id, titulo: nombreTema(t), idea: { id: i.id, titulo: q } };
+  try { await empieza(q); } finally {
+    const h = est.temas.find(x => !antes.has(x.id)); const pa = ampliando; ampliando = null;
+    if (h) { h.padre = h.padre || pa; t.hijos = Object.assign({}, t.hijos || {}, { [i.id]: h.id }); t.mod = Date.now(); guarda(t); guarda(h); if (tema() === h) { pintaCab(); aviso(`Ampliamos «${esc(q)}» como tema propio. Vuelves a «${esc(nombreTema(t))}» desde arriba.`, true); } }
+  }
+}
+// imágenes del esquema: Wikimedia Commons, solo licencias abiertas, con crédito, y solo lugares, obras y cosas (nunca personas)
+const IMG_PERSONAS = /retrato|portrait|busto|\bbust\b|selfie|people|gente|persona|presiden|minist|rueda de prensa|comparecen|\bking\b|\bqueen\b|\brey\b|\breina\b|emperador|emperor|\bactor\b|actriz|actress|singer|cantante|futbolista|footballer|\bmen\b|\bwomen\b|hombres|mujeres|niños|children|births|deaths|nacidos|fallecidos|self-portrait|autorretrato/i;
+let imgCache = {}; try { imgCache = JSON.parse(localStorage.getItem('aa_img3') || '{}'); } catch (e) {}
+const imgUsadas = new Map(); let imgCola = Promise.resolve();
+const sinHTML = h => { let x = ''; try { x = new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent || ''; } catch (e) {} return x.replace(/\s+/g, ' ').trim(); }; // DOMParser: el HTML de fuera no ejecuta nada
+function imagenDe(o) {
+  const i = o && o.idea; if (!i) return null;
+  // solo el tema y lo que tiene lugar u obra: un concepto abstracto buscado en Commons trae cualquier cosa
+  const q = String(o.q || '').trim(); if (!q || !(i.centro || o.lugar || /^(obras|parada|lugar|lugares|escenas)$/.test(i.papel))) return null;
+  const k = norm(q).replace(/\s+/g, ' ').trim().slice(0, 80); if (!k) return null;
+  const da = r => { if (!r) return null; const otro = imgUsadas.get(r.url); if (otro && otro !== i.id) return null; imgUsadas.set(r.url, i.id); return r; }; // una imagen no se repite en dos ideas
+  if (k in imgCache) return Promise.resolve(da(imgCache[k]));
+  return imgCola = imgCola.then(() => buscaImagen(q)).then(r => { imgCache[k] = r; try { localStorage.setItem('aa_img3', JSON.stringify(imgCache)); } catch (e) {} return da(r); }, () => null);
+}
+async function buscaImagen(q) {
+  const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: 'filetype:bitmap ' + q, gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo|categories', cllimit: 'max', clshow: '!hidden', iiprop: 'url|extmetadata|size', iiurlwidth: '640' });
+  const j = await (await fetch(u)).json();
+  const pgs = Object.values((j.query || {}).pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+  for (const pg of pgs) {
+    const ii = pg.imageinfo && pg.imageinfo[0]; if (!ii) continue;
+    const m = ii.extmetadata || {}, v = x => (m[x] && m[x].value) || '', lic = sinHTML(v('LicenseShortName'));
+    if (/NC|ND/.test(lic) || !/CC|public domain|PD|dominio/i.test(lic) || (ii.width || 0) < 480) continue;
+    const cats = (pg.categories || []).map(c => c.title).join(' ');
+    if (IMG_PERSONAS.test(pg.title + ' ' + cats + ' ' + sinHTML(v('ImageDescription')).slice(0, 300) + ' ' + sinHTML(v('ObjectName')))) continue;
+    const url = ii.thumburl || ii.url; if (!/^https:\/\/upload\.wikimedia\.org\//.test(url)) continue;
+    return { url, autor: sinHTML(v('Artist')).slice(0, 48) || 'Autor en Commons', lic, pag: /^https:\/\/commons\.wikimedia\.org\//.test(ii.descriptionurl || '') ? ii.descriptionurl : '' };
+  }
+  return null;
+}
 function perfilDe(t) {
   const p = perfil(), otros = est.temas.filter(x => x.id !== t.id && !x.demo && x.titulo).slice(0, 8).map(x => x.titulo), antes = t.capas.map(c => c.q).filter(Boolean).slice(-6);
-  return { donde: p.donde, estudia: p.estudia, otros, antes };
+  return Object.assign({ donde: p.donde, estudia: p.estudia, otros, antes }, t.padre ? { padre: { titulo: t.padre.titulo, idea: t.padre.idea && t.padre.idea.titulo } } : {});
 }
 function aviso(html, largo, donde) { const a = $('#aviso'); a.innerHTML = html; a.classList.toggle('bajo', donde !== 'arriba'); /* abajo por defecto: arriba tapaba el título */ a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), largo ? 7000 : 3500); }
 

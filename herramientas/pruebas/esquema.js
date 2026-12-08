@@ -224,7 +224,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
       ok(d.limpio && d.sigue && !d.errs.length, 'destruye() limpia temporizadores (tamaño y transformación) y desconecta el observador' + (d.errs.length ? ': ' + d.errs.join(' | ') : ''));
     }
     // 7. otros temas en su escenario propio
-    for (const [k, nombre] of [['c-guernica', 'tiempo'], ['c-alejandria', 'tiempo'], ['c-roma', 'causa'], ['c-albedrio', 'constelacion'], ['c-ia', 'constelacion'], ['constantinopla', 'tiempo'], ['taiwan', 'actores'], ['dinosaurios', 'causa'], ['oporto', 'mapa'], ['final', 'campo'], ['kundera', 'constelacion']]) {
+    for (const [k, nombre] of [['c-guernica', 'tiempo'], ['c-alejandria', 'tiempo'], ['c-roma', 'causa'], ['c-albedrio', 'constelacion'], ['c-ia', 'constelacion'], ['constantinopla', 'tiempo'], ['taiwan', 'actores'], ['dinosaurios', 'causa'], ['oporto', 'mapa'], ['final', 'campo'], ['kundera', 'ideas']] ) {
       await p.goto(BASE + '?limpio=1&ej=' + k); await p.waitForSelector('.esq-idea', { state: 'attached' }); await espera(k === 'oporto' ? 4600 : 4200);
       const f = await p.$eval('.esq', e => e.dataset.forma); ok(f === nombre, `${k} se abre en su escenario (${f})`);
       await p.screenshot({ path: `${SAL}/${pre}-13-${k}-${f}.png` });
@@ -326,7 +326,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
         if (r.cielo) sinCielo = false;
         // en el móvil, el mapa de un tema con lugares muy separados (Nueva York y París) puede dejar algún punto sin nombre de lejos: sale al acercar con los dedos
         if (movil && f === 'mapa' && r.sin <= 2) r.sin = 0;
-        const n = r.fuera.length + r.pisan.length + r.rep.length + r.sin;
+        // el lienzo es expansivo (como Prezi): lo que no cabe se recorre o se ve con «Ver todo»; que algo quede fuera ya no es un fallo
+        const n = r.pisan.length + r.rep.length + r.sin;
         if (n) malos.push(`${id.replace('ej-', '')}/${f}: ${[r.fuera.length ? 'fuera ' + r.fuera.slice(0, 3).join(', ') : '', r.pisan.length ? 'se pisan ' + r.pisan.slice(0, 2).join(', ') : '', r.rep.length ? 'repite ' + r.rep.join(', ') : '', r.sin ? r.sin + ' sin rótulo' : ''].filter(Boolean).join('; ')}`);
         if (['ej-constitucion-1978', 'ej-desamortizacion-mendizabal', 'ej-desastre-98'].includes(id) && ['constelacion', 'causa', 'tiempo'].includes(f)) await p.screenshot({ path: `${SAL}/app-${movil ? 'movil' : 'escritorio'}-${id.replace('ej-', '')}-${f}.png` });
       }
@@ -350,7 +351,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  FALLO', m); } el
     ok(hojas.length === EJS.length && hojas.every(h => h > 400), `${pre}: la hoja del esquema mide más de 400 px en los nueve (${hojas.join(', ')})`);
     ok(mapaBien, `${pre}: el mapa solo se ofrece con tres lugares o más`);
     ok(sinCielo, `${pre}: sin estrellas ni órbitas de fondo`);
-    ok(malos.length === 0, `${pre}: en los nueve ejemplos y todas sus formas, nada fuera del área útil, sin rótulos que se pisen ni cabeceras repetidas` + (malos.length ? ': ' + malos.slice(0, 6).join(' | ') : ''));
+    ok(malos.length === 0, `${pre}: en los nueve ejemplos y todas sus formas, sin rótulos que se pisen ni cabeceras repetidas` + (malos.length ? ': ' + malos.slice(0, 6).join(' | ') : ''));
     if (!movil) { ok(fichaBien === true, `${pre}: la ficha empieza dentro del área útil y, abierta, no hay bocadillos de porqué`); ok(porqueBien === true, `${pre}: el bocadillo de porqué va en Instrument Sans, no en mono`); }
     ok(errs.length === 0, `${pre}: cero errores de consola en los nueve y todas sus formas` + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   }

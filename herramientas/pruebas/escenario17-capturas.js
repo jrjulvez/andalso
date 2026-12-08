@@ -33,7 +33,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     // 1. primera visita
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
-    ok(await p.locator('#tu [data-niv]').count() === 3 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: tres botones y dónde vives');
+    ok(await p.locator('#tu [data-niv]').count() === 4 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: cuatro botones (ESO, Bachillerato, universidad, curiosidad) y dónde vives');
     const vF = await p.evaluate(mov => { const x = mov ? document.querySelector('#sub') : document.querySelector('#visto.on'); if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
       const tapa = [...document.querySelectorAll('#visorE .esq-idea')].some(n => { const q = n.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
       return { txt: x.textContent, tapa, enAviso: /Visto como/.test(document.querySelector('#aviso').textContent) && document.querySelector('#aviso').classList.contains('on') }; }, mov);

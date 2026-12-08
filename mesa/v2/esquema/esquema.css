@@ -444,3 +444,26 @@
 }
 /* en escritorio, el banco de la prueba queda encima de la fila de mando: «Ponte a prueba» y las vistas siguen a mano */
 @media (min-width:761px){.esq.con-barra .esq-banco{bottom:calc(var(--abajo) + 48px);max-height:calc(100% - var(--arriba) - var(--abajo) - 140px)}}
+
+/* ---------- esquema de estudio: cuadro sinóptico con llaves ---------- */
+.esq-fondo .llave{fill:none;stroke-width:1.4px;opacity:.55;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.esq[data-forma=esquema] .esq-idea:not(.centro) .et{--ancho:330px}
+.esq-idea .et .res{display:none}
+.esq[data-forma=esquema] .esq-idea .et .res:not(:empty){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:400 14px/1.42 var(--leer);color:#BDB8AF;margin-top:3px;max-width:330px}
+.esq-idea .et .mini{display:none}
+.esq[data-forma=esquema] .esq-idea .et .mini.on{display:block;float:left;width:64px;height:46px;margin:2px 11px 4px 0;border-radius:3px;background:#1A1D24 center/cover no-repeat;box-shadow:0 0 0 1px rgba(242,238,230,.12)}
+.esq[data-forma=esquema] .esq-idea.centro .et .mini.on{width:120px;height:80px;float:none;margin:0 0 8px}
+.esq[data-forma=esquema] .esq-idea.centro.izq .et .mini.on{margin-left:auto}
+@media (max-width:760px){.esq[data-forma=esquema] .esq-idea:not(.centro) .et{--ancho:calc(100vw - 92px)}.esq[data-forma=esquema] .esq-idea .et .mini.on{width:54px;height:40px}}
+/* ficha: su imagen y «Ampliar» */
+.esq-ficha figure.img{margin:10px 0 4px}
+.esq-ficha figure.img div{aspect-ratio:16/9;border-radius:3px;background:#1A1D24 center/cover no-repeat}
+.esq-ficha figure.img figcaption{font:400 11px/1.4 var(--dato);color:var(--gris2);margin-top:5px}
+.esq-ficha figure.img a{color:var(--gris)}
+.esq-ficha .ampliar{margin:4px 0 14px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.esq-ficha .ampliar button{font:600 13.5px var(--ui);color:#0B0D12;background:var(--luz);border-radius:2px;padding:8px 13px}
+.esq-ficha .ampliar button:hover{filter:brightness(1.08)}
+.esq-ficha .ampliar small{font:400 12px/1.4 var(--dato);color:var(--gris)}
+/* la pregunta que abrió un hilo hace de rótulo de su llave: no pasa de su columna */
+.esq[data-forma=esquema] .esq-idea.preg .et{--ancho:236px}
+@media (max-width:760px){.esq[data-forma=esquema] .esq-idea.preg .et{--ancho:calc(100vw - 70px)}}
