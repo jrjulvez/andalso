@@ -137,3 +137,9 @@ El fundador sobre el hilo + pieza: «Eso es lo básico… no podemos quedarnos a
 4. **La pieza envejece y se arregla**: cada frase sabe de qué dato sale; con un dato nuevo marca lo caducado y propone el cambio; historial de lo que sabías.
 5. **Abogado del diablo**: la objeción más fuerte a tu conclusión, tu respuesta y veredicto.
 6. **Una pieza, muchas formas**: reportaje, para 12 años, hilo, audio de un minuto, «Ponte a prueba».
+
+## «Última oportunidad»: una herramienta real, no una maqueta (08-12-2026, 23:55)
+
+Tras «me da pereza… no eres capaz» y «última oportunidad», se construyó algo **que funciona de verdad**: `andalso.news/prototipos/hilo/` (fuente `prototipos/hilo/index.html`). Usa la cuenta del fundador (`aa_codigo` del mismo dominio), la IA real por `api.andalso.news` (Haiku 5.5, búsqueda web, máx. 3 búsquedas por paso, gasta una pregunta del cupo por paso) y fotos de Commons buscadas en vivo (solo licencias abiertas, filtro de personas, en B/N).
+Qué hace: escribes una pregunta o pegas algo → and also investiga a la vista (buscando…, leyendo…), devuelve lo que aporta con 2-4 datos enlazados a su fuente, avisa si algo no encaja y propone tres tiradores (hilo, hueco, contraste) + «Abogado del diablo». A la derecha se escribe tu pieza por apartados con notas al pie, titular que se reescribe, contadores, **dieta de fuentes** (qué voces faltan, con botón para traer la que falta) y «Copiar la pieza». Se guarda en el navegador (`aa_hilo_actual`, `aa_hilos`). Móvil: pestañas El hilo / Tu pieza.
+Probado con la API simulada en escritorio y móvil; **no probado con la IA real** (no tenemos el código en la nube). Si falla, lo más probable es el formato JSON de la respuesta.
