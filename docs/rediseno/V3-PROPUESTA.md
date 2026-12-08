@@ -68,3 +68,13 @@ El fundador pidió verlas en imágenes antes de construir: cinco propuestas con 
 - **De la 2 (contraste)**: todo lo que se lee va en **papel con tinta** (tarjetas papel #F4F1EA sobre noche, fotos en B/N), y «Hazlo tema» es una hoja de revista a dos columnas.
 - **De la 3 (esquema)**: cinco columnas (se sabe, se discute, ya ha pasado, viene, lo tuyo), instrumentos **dentro** de la pieza tocada (sin bocadillos encima: responde a «se superponen cosas»), arrastrar una pieza sobre otra para relacionar (nace la idea que las une), bandeja «Tu montaje» y guion ordenable al hacer tema.
 Siguiente paso: que el fundador dé el visto bueno y construirla en `mesa/v2/` como vista por defecto («Mesa»), dejando Mapa y Tiempo como vistas secundarias.
+
+## Cinco propuestas rompedoras (08-12-2026, 21:20)
+
+El fundador: «esperaba propuestas de cambio más radicales; son todas más de lo mismo. Dame 5 nuevas y diferentes, rompedoras». Las seis anteriores eran la misma idea (lienzo con tarjetas y relaciones). Estas cambian **la manera de trabajar el tema**, no el acabado. En `docs/rediseno/v3-rompedoras/` (`n1…n5.html?s=1..3`, capturas en `capturas/`), tres pantallas cada una: abrir, construir y resultado.
+
+1. **El metro**: cada hilo es una línea (se sabe, ya pasó, viene, lo tuyo); las relaciones son transbordos; lo que falta, tramos «en obras». Relacionar = elegir dos estaciones lejanas y la IA traza un transbordo nuevo. El tema es **tu recorrido** convertido en guion.
+2. **La balanza**: el tema es una hipótesis que pones a prueba. Cada pieza pesa a favor o en contra según la solidez de su fuente y mueve una aguja; las pistas sin seguir dicen cuánto podrían moverla. El resultado es **tu veredicto** con confianza y «qué me haría cambiar de opinión».
+3. **La baraja**: las ideas llegan como cartas (descarta, me la quedo, tira del hilo). Juntar dos cartas **forja** una nueva que solo existe en tu mano. El tema es tu tirada colocada en filas; lo vacío es lo que falta.
+4. **La mesa redonda**: el tema se sienta a hablar con voces que son posturas, no personas (los datos, la historia, quien teme, quien confía, la empresa) y una silla para ti. Enfrentas dos voces y salen acuerdos y choques. El tema es **el acta**.
+5. **El reportaje en dos ejes**: escenas a pantalla completa con foto; hacia abajo sigue el relato, hacia la derecha se abren ramas para profundizar. El guion es una rejilla relato × ramas; metes tu escena y la IA te propone contexto. El tema es **tu reportaje publicado**.

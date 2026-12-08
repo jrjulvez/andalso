@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>N2 · Balanza</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--papel:#EFEBE2;--tinta:#16181D;--gris:#5C6470;--suave:#8A9099;--v:#1E5B3A;--g:#8A3B3B;--l:#D6D0C3}
+body{background:var(--papel);color:var(--tinta)}
+.cab{height:64px;display:flex;align-items:center;gap:18px;padding:0 32px}
+.cab .logo b{background:var(--v)}.cab .der{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid #C9C4B8;border-radius:999px;padding:9px 15px;font:500 14px Inst}.btn.n{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.hip{text-align:center;margin-top:6px}
+.hip small{font:500 13px Inst;color:var(--gris)}
+.hip h1{font:400 44px/1.05 Gloock;letter-spacing:-.012em;margin:8px auto 0;width:900px}
+.dial{position:absolute;left:50%;top:180px;transform:translateX(-50%);width:520px;height:300px}
+.lado{position:absolute;top:200px;width:400px}
+.lado.izq{left:32px}.lado.der{right:32px}
+.lado h3{font:600 14px Inst;margin-bottom:12px;display:flex;justify-content:space-between}.lado h3 small{font:500 13px Inst;color:var(--gris)}
+.izq h3{color:var(--g)}.der h3{color:var(--v)}
+.p{background:#FAF8F3;border:1px solid var(--l);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.p img{width:64px;height:64px;object-fit:cover;filter:grayscale(1);border-radius:6px;flex:none}
+.p .t{font:400 16.5px/1.35 Newsreader}.p .m{font:500 12px Inst;color:var(--suave);margin-top:5px;display:flex;gap:10px;align-items:center}
+.peso{display:inline-flex;gap:3px}.peso i{width:7px;height:7px;border-radius:50%;background:var(--tinta)}.peso i.o{background:none;border:1.5px solid #B9B2A3}
+.p.nueva{border-color:var(--v);box-shadow:0 0 0 2px var(--v),0 12px 30px rgba(30,91,58,.18)}
+.p.debil{opacity:.55}
+.pistas{position:absolute;left:50%;transform:translateX(-50%);top:635px;width:600px;text-align:center}
+.pistas h4{font:600 13px Inst;color:var(--gris);margin-bottom:10px}
+.pista{display:inline-block;border:1.5px dashed #9A938A;border-radius:999px;padding:8px 14px;font:500 14px Inst;margin:4px}
+.pista small{color:var(--v);font-weight:600;margin-left:6px}
+.pista.act{border-color:var(--v);background:#E3ECE5}
+.campo{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;width:720px;display:flex;align-items:center;border:1px solid #C9C4B8;border-radius:14px;background:#FAF8F3;padding:6px}
+.campo span{flex:1;padding:0 14px;color:var(--suave);font-size:16px}.campo b{background:var(--tinta);color:var(--papel);border-radius:10px;padding:11px 18px;font:600 14px Inst}
+.lectura{position:absolute;left:50%;transform:translateX(-50%);top:500px;text-align:center;width:560px}
+.lectura b{font:400 30px Gloock}.lectura p{font:italic 400 17px/1.4 Newsreader;color:#3A3F47;margin-top:4px}
+.mov{display:inline-block;margin-left:8px;font:600 14px Inst;color:var(--v);background:#E3ECE5;border-radius:999px;padding:3px 10px;vertical-align:middle}
+/* 3 veredicto */
+.ver{position:absolute;inset:64px 0 0 0;background:var(--papel);display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ver .a{padding:40px 60px 0 120px;border-right:1px solid var(--l)}
+.ver .b{padding:40px 120px 0 60px}
+.ver .k{font:500 13px Inst;color:var(--gris)}
+.ver h2{font:400 52px/1.02 Gloock;letter-spacing:-.015em;margin:12px 0 16px}
+.ver .e{font:italic 400 20px/1.45 Newsreader;color:#3A3F47}
+.conf{margin:26px 0 8px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--g),#C9C4B8 50%,var(--v));position:relative}
+.conf i{position:absolute;top:-7px;left:64%;width:4px;height:26px;background:var(--tinta);border-radius:2px}
+.conf+div{display:flex;justify-content:space-between;font:500 12.5px Inst;color:var(--gris)}
+.ver h4{font:600 13px Inst;color:var(--v);margin:22px 0 6px}.ver h4.r{color:var(--g)}
+.ver p{font:400 17px/1.55 Newsreader;color:#23262C}
+.ver img{width:100%;height:220px;object-fit:cover;filter:grayscale(1);margin:10px 0 6px}.ver .pie{font:400 11px Inst;color:var(--suave)}
+.ver .bot{display:flex;gap:10px;margin-top:26px}.ver .bot b{background:var(--tinta);color:var(--papel);border-radius:10px;padding:13px 18px;font:600 14px Inst}.ver .bot span{border:1px solid #C9C4B8;border-radius:10px;padding:13px 18px;font:500 14px Inst}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><div class="der"><span class="btn">Tus temas</span><span class="btn">Cambiar la pregunta</span><span class="btn n">Dar mi veredicto</span></div></div>
+<div data-en="1 2">
+<div class="hip"><small>Tu hipótesis · la pones a prueba con cada cosa que traes</small><h1>«La IA destruirá más empleo del que crea»</h1></div>
+<svg class="dial" id="dial" viewBox="0 0 520 300"></svg>
+<div class="lectura"><b id="lec">Más bien no</b><span class="mov" data-en="2">−6 con lo de España</span><p id="lsub">Con lo que has reunido, la balanza se inclina a que la IA transforma más que elimina. Pero pesa poco: faltan datos de aquí.</p></div>
+<div class="lado izq"><h3>Pesa a favor <small>3 piezas</small></h3>
+ <div class="p"><img src="fotos/datos.jpg"><div><div class="t">El 40 % del empleo mundial está expuesto a la IA</div><div class="m"><span class="peso"><i></i><i></i><i></i><i class="o"></i></span>FMI, 2024</div></div></div>
+ <div class="p"><div><div class="t">87.714 despidos atribuidos a la IA en EE. UU. en 2026</div><div class="m"><span class="peso"><i></i><i></i><i class="o"></i><i class="o"></i></span>recuento de prensa</div></div></div>
+ <div class="p debil"><div><div class="t">«En cinco años no habrá oficinas»</div><div class="m"><span class="peso"><i></i><i class="o"></i><i class="o"></i><i class="o"></i></span>opinión, sin datos · pesa poco</div></div></div></div>
+<div class="lado der"><h3>Pesa en contra <small id="nc">3 piezas</small></h3>
+ <div class="p nueva" data-en="2"><div><div class="t">En España, el empleo en los oficios más expuestos creció un 3 % en 2025</div><div class="m"><span class="peso"><i></i><i></i><i></i><i class="o"></i></span>EPA, INE · recién traída</div></div></div>
+ <div class="p"><img src="fotos/cajero.jpg"><div><div class="t">El cajero automático no acabó con los empleados de banca</div><div class="m"><span class="peso"><i></i><i></i><i></i><i class="o"></i></span>Bessen, 2015</div></div></div>
+ <div class="p"><img src="fotos/visicalc.jpg"><div><div class="t">La hoja de cálculo cambió el oficio del contable, no lo borró</div><div class="m"><span class="peso"><i></i><i></i><i class="o"></i><i class="o"></i></span>historia económica</div></div></div>
+ <div class="p" data-en="1"><div><div class="t">Exposición no significa pérdida: depende de la tarea</div><div class="m"><span class="peso"><i></i><i></i><i></i><i class="o"></i></span>OIT, 2025</div></div></div></div>
+<div class="pistas"><h4>Pistas sin seguir · podrían mover la aguja</h4>
+ <span class="pista" data-en="1">¿Y en España? <small>mucho</small></span><span class="pista">¿Qué oficios nacen? <small>bastante</small></span><span class="pista">¿Qué dicen los sindicatos? <small>algo</small></span><span class="pista">Lo que tú has visto <small>tuyo</small></span></div>
+<div class="campo"><span>Trae algo: un enlace, una cifra, lo que has oído…</span><b>Ponlo en la balanza</b></div>
+</div>
+<div class="ver" data-en="3"><div class="a"><div class="k">Mi veredicto · 8 de diciembre · lo puedo cambiar</div><h2>Por ahora, no: la IA transforma más de lo que destruye</h2><div class="e">Lo digo con una confianza media. He pesado siete piezas; las más sólidas apuntan a que cambian las tareas antes que desaparecer los oficios.</div>
+ <div class="conf"><i></i></div><div><span>Sí, destruye</span><span>No lo sé</span><span>No, transforma</span></div>
+ <h4>Lo que más pesa</h4><p>En España, los oficios más expuestos crecieron en 2025 (INE). El cajero automático cambió el oficio del banco sin vaciarlo (Bessen, 2015).</p>
+ <h4 class="r">Lo que me haría cambiar de opinión</h4><p>Que los puestos de entrada sigan cayendo dos años seguidos, o que los despidos atribuidos a la IA lleguen a Europa.</p></div>
+ <div class="b"><img src="fotos/cajero.jpg"><div class="pie">Foto: Per Ivar Lindekrantz · Wikimedia Commons · CC BY 4.0</div><h4>Lo que pesa a favor</h4><p>Un 40 % del empleo mundial está expuesto (FMI, 2024) y en EE. UU. ya se cuentan despidos por la IA.</p><h4>Lo que no he podido comprobar</h4><p>Qué oficios nuevos nacen y cuántos. Te avisaré cuando haya datos que muevan la aguja.</p>
+ <div class="bot"><b>Guardar en Tus temas</b><span>Compartir mi veredicto</span><span>Seguir pesando</span></div></div></div>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'1';
+document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.en.split(' ').includes(S))e.style.display='none'});
+if(S==='2'){document.getElementById('nc').textContent='4 piezas'}
+const ang=v=>Math.PI*(1-v), cx=260, cy=270, R=230;
+const pt=(v,r)=>[cx+r*Math.cos(ang(v)), cy-r*Math.sin(ang(v))];
+let s=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8A3B3B"/><stop offset=".5" stop-color="#C9C4B8"/><stop offset="1" stop-color="#1E5B3A"/></linearGradient></defs>`;
+const [ax,ay]=pt(0,R),[bx,by]=pt(1,R);
+s+=`<path d="M${ax},${ay} A${R},${R} 0 0 1 ${bx},${by}" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round"/>`;
+for(let i=0;i<=20;i++){const [x1,y1]=pt(i/20,R-22),[x2,y2]=pt(i/20,R-(i%5?30:40));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9A938A" stroke-width="${i%5?1:2}"/>`}
+s+=`<text x="${ax}" y="${ay+28}" text-anchor="start" font-family="Inst" font-size="13" fill="#8A3B3B" font-weight="600">Sí, destruye</text><text x="${bx}" y="${by+28}" text-anchor="end" font-family="Inst" font-size="13" fill="#1E5B3A" font-weight="600">No, transforma</text>`;
+const aguja=(v,col,w,op)=>{const [x,y]=pt(v,R-50);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`};
+if(S==='2'){s+=aguja(.58,'#16181D',3,.25);const [x1,y1]=pt(.58,R-70),[x2,y2]=pt(.64,R-70);s+=`<path d="M${x1},${y1} A${R-70},${R-70} 0 0 1 ${x2},${y2}" fill="none" stroke="#1E5B3A" stroke-width="3" marker-end="url(#f)"/><defs><marker id="f" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1E5B3A"/></marker></defs>`}
+s+=aguja(S==='2'?.64:.58,'#16181D',5,1)+`<circle cx="${cx}" cy="${cy}" r="12" fill="#16181D"/>`;
+document.getElementById('dial').innerHTML=s;
+</script></body></html>

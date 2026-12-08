@@ -1,0 +1,14 @@
+@font-face{font-family:Gloock;src:url(../../../fonts/gloock.woff2)}
+@font-face{font-family:Newsreader;src:url(../../../fonts/newsreader.woff2)}
+@font-face{font-family:Newsreader;font-style:italic;src:url(../../../fonts/newsreader-italic.woff2)}
+@font-face{font-family:Inst;src:url(../../../fonts/instrument-sans.woff2)}
+@font-face{font-family:Mono;src:url(../../../fonts/spline-sans-mono.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Inst,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.logo{font:400 24px/1 Gloock;letter-spacing:-.01em;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.logo i{font:italic 400 24px/1 Newsreader}
+.logo b{display:inline-block;width:2px;height:20px;background:#8FD1A0;transform:translateY(3px)}
+[data-solo]{display:none!important}

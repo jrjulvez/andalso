@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>N5 · Reportaje en dos ejes</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--papel:#F4F1EA;--tinta:#16181D;--hueso:#F2EEE6;--sec:#B8B3AA;--luz:#8FD1A0;--v:#1E5B3A}
+body{background:#0A0A0A;color:var(--hueso)}
+.cab{position:absolute;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:18px;padding:0 32px;z-index:5;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))}
+.cab .der{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 15px;font:500 14px Inst;color:var(--hueso);background:rgba(0,0,0,.25)}.btn.n{background:var(--hueso);color:var(--tinta)}
+.esc{position:absolute;inset:0}
+.esc img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5) contrast(1.1)}
+.esc .txt{position:absolute;left:96px;bottom:110px;width:700px}
+.esc .k{font:500 13px Inst;color:var(--sec)}
+.esc h1{font:400 66px/1.0 Gloock;letter-spacing:-.02em;margin:12px 0 18px}
+.esc p{font:400 21px/1.5 Newsreader;color:#E6E1D8;width:620px}
+.esc .fu{font:400 12px Inst;color:var(--sec);margin-top:14px}
+.ritmo{position:absolute;left:96px;top:86px;display:flex;gap:22px;align-items:center;z-index:4}
+.ritmo span{display:flex;align-items:center;gap:10px;font:500 12.5px Inst;color:rgba(255,255,255,.4)}.ritmo i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.ritmo span.on{color:var(--hueso)}.ritmo span.on i{background:var(--hueso);width:12px;height:12px}
+.ritmo span.tu i{background:none;border:1.5px dashed var(--luz)}
+.rama{position:absolute;right:0;top:170px;width:260px;height:470px;overflow:hidden;border-radius:14px 0 0 14px;box-shadow:-20px 0 50px rgba(0,0,0,.6)}
+.rama img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55)}
+.rama div{position:absolute;left:22px;right:20px;bottom:24px}
+.rama small{font:600 12.5px Inst;color:var(--luz)}.rama b{display:block;font:400 25px/1.1 Gloock;margin-top:6px}
+.flecha{position:absolute;right:280px;top:385px;font:600 14px Inst;color:var(--hueso);text-align:right}.flecha i{display:block;font:400 40px Inst;font-style:normal}
+.abajo{position:absolute;left:96px;bottom:40px;display:flex;gap:10px}
+.abajo span{font:500 13.5px Inst;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.3)}
+.abajo span.v{color:var(--luz);border-color:rgba(143,209,160,.4)}
+/* 2 guion */
+.guion{position:absolute;inset:64px 0 0 0;background:#111214;padding:22px 40px}
+.guion .tit{display:flex;align-items:baseline;gap:18px;margin-bottom:16px}.guion h2{font:400 34px Gloock}.guion .tit p{font:italic 400 17px Newsreader;color:var(--sec)}
+.rej{display:grid;grid-template-columns:150px repeat(4,240px);gap:14px 16px}
+.rej .h{font:500 12.5px Inst;color:var(--sec);padding-bottom:2px}
+.rej .n{font:italic 400 17px/1.25 Newsreader;color:var(--sec);padding-top:24px}
+.f{position:relative;height:136px;border-radius:10px;overflow:hidden;background:#1E2024}
+.f img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5)}
+.f b{position:absolute;left:12px;right:12px;bottom:10px;font:500 14px/1.25 Inst}
+.f.sinf{background:#1E2024}
+.f.tuya{background:#173323}.f.tuya b{color:var(--luz)}
+.f.vacia{background:none;border:1.5px dashed rgba(255,255,255,.2)}.f.vacia b{color:var(--sec)}
+.f.en{outline:2px solid var(--hueso);outline-offset:3px}
+.f.arr{transform:rotate(-3deg) translate(8px,-6px);box-shadow:0 20px 40px rgba(0,0,0,.7);outline:2px solid var(--luz)}
+.lin{position:absolute;left:206px;width:3px;background:var(--hueso);border-radius:2px}
+.guion .bot{position:absolute;right:40px;bottom:24px;display:flex;gap:10px}.guion .bot b{background:var(--hueso);color:var(--tinta);border-radius:10px;padding:13px 18px;font:600 14px Inst}.guion .bot span{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:13px 18px;font:500 14px Inst}
+.nota{position:absolute;left:40px;bottom:30px;font:400 13.5px/1.5 Inst;color:var(--sec);width:520px}
+/* 3 escribir */
+.escr .txt{width:760px}
+.escr textarea{display:block;width:700px;height:150px;background:rgba(0,0,0,.35);border:1.5px dashed var(--luz);border-radius:12px;color:var(--hueso);font:400 22px/1.5 Newsreader;padding:16px 18px;resize:none}
+.escr .ia{position:absolute;right:60px;top:150px;width:360px;background:var(--papel);color:var(--tinta);border-radius:14px;padding:18px 20px}
+.escr .ia p{color:#23262C;width:auto;font-size:16px}
+.escr .ia small{font:600 12.5px Inst;color:var(--v)}.escr .ia p{font:400 16px/1.5 Newsreader;margin:6px 0 12px}
+.escr .ia .s{border-top:1px solid #DCD6C9;padding-top:10px;margin-top:10px;font:500 13.5px/1.4 Inst}.escr .ia .s span{display:block;font:400 12px Inst;color:#8A9099}
+.escr .ia .bot{display:flex;gap:8px;margin-top:14px}.escr .ia .bot b{flex:1;text-align:center;background:var(--tinta);color:var(--papel);border-radius:9px;padding:10px;font:600 13px Inst}.escr .ia .bot span{flex:1;text-align:center;border:1px solid #C9C4B8;border-radius:9px;padding:10px;font:500 13px Inst}
+</style></head><body>
+<div class="cab"><div class="logo" style="color:#F2EEE6">and<b></b><i>also</i></div><div class="der"><span class="btn">Tus temas</span><span class="btn">Ver el guion</span><span class="btn n">Publicar mi reportaje</span></div></div>
+<div class="esc" data-en="1"><img class="f" src="fotos/cajero.jpg">
+ <div class="txt"><div class="k">Escena 3 de 7 · Ya ha pasado antes</div><h1>En 1970 se dijo que el cajero acabaría con la banca</h1><p>Se quedó con la tarea de contar billetes. Abrir una sucursal salió más barato, hubo más que nunca, y el empleado pasó a asesorar.</p><div class="fu">Bessen, 2015 · Foto: Per Ivar Lindekrantz · Wikimedia Commons · CC BY 4.0</div></div>
+ <div class="ritmo"><span>El dato</span><span>La duda</span><span class="on">Ya pasó</span><span>Lo que viene</span><span class="tu">Lo tuyo</span><span>Lo que falta</span><span>Cierre</span></div>
+ <div class="flecha"><i>→</i>Desliza: 3 ramas</div>
+ <div class="rama"><img src="fotos/visicalc.jpg"><div><small>Rama · tira de aquí</small><b>La hoja de cálculo y el contable</b></div></div>
+ <div class="abajo"><span>↓ Sigue el relato</span><span>→ Profundiza</span><span class="v">+ Mete tu escena aquí</span><span>Pregunta sobre esta escena</span></div></div>
+<div class="guion" data-en="2"><div class="tit"><h2>El guion</h2><p>De arriba abajo, tu relato. A la derecha, las ramas que has abierto. Arrastra una rama al relato para contarla.</p></div>
+ <div class="rej">
+  <div></div><div class="h">El relato</div><div class="h">Rama 1</div><div class="h">Rama 2</div><div class="h">Rama 3</div>
+  <div class="n">El dato</div><div class="f en"><img src="fotos/datos.jpg"><b>40 % del empleo, expuesto</b></div><div class="f sinf"><b>87.714 despidos en EE. UU.</b></div><div class="f vacia"><b>¿Y en España?</b></div><div></div>
+  <div class="n">La duda</div><div class="f en sinf"><b>Exponer no es eliminar</b></div><div class="f sinf"><b>Menos puestos de entrada</b></div><div></div><div></div>
+  <div class="n">Ya pasó</div><div class="f en"><img src="fotos/cajero.jpg"><b>El cajero y la banca</b></div><div class="f arr"><img src="fotos/visicalc.jpg"><b>La hoja de cálculo y el contable</b></div><div class="f"><img src="fotos/telar.jpg"><b>El telar de Jacquard</b></div><div></div>
+  <div class="n">Lo tuyo</div><div class="f en tuya"><b>En mi trabajo, la IA ya clasifica documentos</b></div><div></div><div></div><div></div>
+ </div>
+ <div class="nota">Lo que está en la columna del relato es lo que se lee al publicar. Lo demás queda guardado para quien quiera profundizar.</div>
+ <div class="bot"><span>Volver a la escena</span><b>Publicar mi reportaje</b></div></div>
+<div class="esc escr" data-en="3"><img class="f" src="fotos/oficina.jpg">
+ <div class="txt"><div class="k">Escena nueva · Lo tuyo · entre «Ya pasó» y «Lo que viene»</div><h1>Lo que he visto yo</h1><textarea>En mi trabajo la IA ya clasifica los documentos que antes se leían a mano. Nadie ha perdido el puesto, pero este año no hemos contratado becarios.</textarea><div class="fu">Foto: Shyam raju · Wikimedia Commons · CC BY-SA 4.0 · elige otra</div></div>
+ <div class="ia"><small>La IA, a tu lado</small><p>Lo que cuentas encaja con un dato: las ofertas para recién titulados en tareas expuestas han caído desde 2023. ¿Lo pongo como contexto?</p>
+  <div class="s">Ofertas de primer empleo en tareas expuestas a la IA<span>Stanford Digital Economy Lab, 2025</span></div><div class="s">Encuesta de uso de IA en empresas españolas<span>INE, 2025</span></div>
+  <div class="bot"><b>Añadir el contexto</b><span>Dejarlo solo mío</span></div></div>
+ <div class="ritmo"><span>El dato</span><span>La duda</span><span>Ya pasó</span><span class="on tu">Lo tuyo</span><span>Lo que viene</span><span>Lo que falta</span><span>Cierre</span></div></div>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'1';
+document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.en.split(' ').includes(S))e.style.display='none'});
+</script></body></html>
