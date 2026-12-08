@@ -639,7 +639,7 @@ const VArticula = (() => {
     let pie = '';
     const wk = sem && t.sinCuenta && t.wiki && urlSegura(t.wiki.url) ? `<p class="wiki"><span class="fr">${esc(t.wiki.frase)}</span> <a href="${esc(urlSegura(t.wiki.url))}" target="_blank" rel="noopener">Wikipedia · ${esc(t.wiki.titulo)} ↗</a></p>`
       : sem && t.sinCuenta && t.wikiPend ? '<p class="wiki espera">Wikipedia no contesta ahora. Lo intento otra vez en unos segundos; mientras, mira sus huecos.</p>' : '';
-    if (sem) pie = t.sinCuenta ? wk + (!t._recien ? '<span class="se" style="--m:var(--luz)">Tu semilla · aún sin crecer</span>' : '') : `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>`;
+    if (sem) pie = t.sinCuenta ? wk + (!t._recien ? '<span class="se" style="--m:var(--luz)">Tu semilla · aún sin crecer</span>' : '') : (ocupado ? `<span class="se esp">${preg ? 'Buscando lo que se sabe…' : 'Comprobando…'}</span>` : '<span class="se" style="--m:var(--gris)">Aún sin crecer</span>');
     else if (preg) pie = `${e.sabe ? `<p class="sabe"><i>Se sabe</i>${esc(e.sabe)}</p>` : ''}${e.nosabe ? `<p class="nosabe"><i>No se sabe</i>${esc(e.nosabe)}</p>` : ''}${e.fecha ? `<span class="se" style="--m:#6FC3E8">Se sabrá · ${esc(fechaCorta(e.fecha))}</span>` : ''}`;
     else { const fu = urlSegura(e.fuente || ''), h = fu ? new URL(fu).hostname.replace(/^www\./, '') : ''; pie = `${m ? `<span class="se grande">${esc(m)}</span>` : t._comprobando ? '<span class="se esp">Comprobando…</span>' : ''}<small class="de">${esc([e.quien, h && h !== e.quien ? h : '', fechaCorta(e.fecha)].filter(Boolean).join(' · '))}</small>`; }
     x.innerHTML = `<span class="k">${esc(tipoV)}</span><h3>${txt}</h3>${pie}`;
@@ -1038,6 +1038,13 @@ function pintaPuertas() {
     if (ent) { $('#eentra').onclick = () => { pendiente = t.semilla.texto; abrePanel('Entra y tu semilla empieza a crecer. Lo que has traído se queda aquí.'); }; if ($('#ealta')) $('#ealta').onclick = () => { pendiente = t.semilla.texto; alta = true; abrePanel('Crea tu cuenta y tu semilla empieza a crecer: 5 preguntas al día, gratis.'); }; if ($('#epar')) $('#epar').onclick = () => ejemplo($('#epar').dataset.ej); const no = $('#eno'); if (no) no.onclick = () => { t._entra = 'luego'; pintaPuertas(); aviso('Se queda aquí, esperándote. Mientras, mira un ejemplo: no gastan nada.'); }; }
     if (!ent) return midePie(); // mientras nace la semilla, nada más
   }
+  // una semilla con cuenta que no llegó a crecer (se cortó la conexión, recargaste o saliste de la app a medias): se puede volver a pedir
+  if (!t.sinCuenta && t.semilla && !t.capas.length && !ocupado && codigo()) {
+    z.classList.remove('franja');
+    z.innerHTML = `<div class="entra luego"><button class="si" id="ecrece">Que crezca</button></div>`;
+    $('#ecrece').onclick = () => pregunta(t.semilla.texto || t.titulo);
+    return midePie();
+  }
   let ult = t.capas[t.capas.length - 1], hechas = new Set(t.capas.map(c => c.q)), ps = ((ult && ult.puertas) || []).filter(p => (!p.demo || !t.capas.some(c => c.id === DEMO[p.demo].id)) && !hechas.has(p.q)).map(p => Object.assign({}, p));
   if (ps.length < 3 && !t.demo && E.LADOS[t.escenario] && t.capas.length) { const hs = hilosPara(t, null, null) || []; hs.filter(h => !ps.some(p => p.q === h.q)).slice(0, 3 - ps.length).forEach(h => ps.push(h)); }
   if (t.sinCuenta) ps = hsS; // la semilla sin cuenta: hilos del motor, sin IA
@@ -1325,6 +1332,7 @@ async function empieza(q) {
     setTimeout(() => { if (tema() !== t || !t.sinCuenta) return; delete t._recien; t._entra = true; pinta(); pintaPuertas(); }, 1400);
     return;
   }
+  if (ocupado) { aviso('Espera un momento: todavía está creciendo lo anterior. Cuando termine, tráelo otra vez.'); $('#q').value = q; return; } // no nace un tema que no puede crecer
   const r = escenarioDe(q), t = temaNuevo({ ambiente: (E.FORMAS[r.forma] || {}).amb || adivina(q), escenario: r.escenario, forma: r.forma || '', semilla: { texto: q.slice(0, 600), tipo: r.tipo }, _recien: true, toque: Date.now() });
   est.temas.unshift(t); abre(t.id); $('#tit').textContent = r.escenario ? '' : q; pregunta(q);
 }
@@ -1464,20 +1472,31 @@ async function comparte(t) {
 
 // ---------- preguntar: la IA añade una capa, se comprueba y se enciende ----------
 function estado(txt, det) { const p = $('#pensando'); p.classList.toggle('on', !!txt); $('#pt').innerHTML = txt ? esc(txt) + (det ? ` <small>· ${esc(det)}</small>` : '') : ''; $('#enviar').disabled = !!txt; midePie(); }
+// una llamada nunca se queda colgada (08-12-2026): si en 4 minutos no ha terminado, se corta con un mensaje claro;
+// y mientras espera sitio o reintenta, lo dice (antes solo se veía «Buscando…» sin saber si pasaba algo)
+const ESPERA_IA = 240000;
 async function llama(cuerpo, etapa) {
-  const r = await fetch(API + '/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo) });
-  let fin = null, st = r.status;
-  if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
-    const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
-    for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else if (o.e === 'busca') estado(etapa, 'buscando «' + o.q + '»'); else if (o.e === 'fuentes') estado(etapa, 'leyendo ' + (o.de || []).slice(0, 3).join(', ')); } catch (x) {} } }
-  } else fin = await r.json().catch(() => null);
+  const ctl = new AbortController(), tope = setTimeout(() => ctl.abort(), ESPERA_IA);
+  let r, fin = null, st;
+  try {
+    r = await fetch(API + '/', { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo(), 'x-andalso-progreso': '1' }, body: JSON.stringify(cuerpo) });
+    st = r.status;
+    if (r.body && /ndjson/.test(r.headers.get('content-type') || '')) {
+      const lec = r.body.getReader(), dec = new TextDecoder(); let resto = '';
+      for (;;) { const { value, done } = await lec.read(); if (done) break; resto += dec.decode(value, { stream: true }); let i; while ((i = resto.indexOf('\n')) >= 0) { const l = resto.slice(0, i); resto = resto.slice(i + 1); try { const o = JSON.parse(l); if (o.fin) { fin = o.fin; st = o.status; } else if (o.e === 'busca') estado(etapa, 'buscando «' + o.q + '»'); else if (o.e === 'fuentes') estado(etapa, 'leyendo ' + (o.de || []).slice(0, 3).join(', ')); else if (o.e === 'cola') estado(etapa, 'hay mucha gente: esperando turno'); else if (o.e === 'espera') estado(etapa, 'la IA va lenta: lo intento otra vez'); } catch (x) {} } }
+    } else fin = await r.json().catch(() => null);
+  } catch (e) {
+    if (ctl.signal.aborted) throw new Error('la IA ha tardado demasiado. Prueba otra vez en un momento.');
+    throw new Error('se ha cortado la conexión. Prueba otra vez.');
+  } finally { clearTimeout(tope); }
   if (st === 401) { abrePanel('Tu sesión ha caducado: vuelve a entrar.'); throw new Error('hace falta entrar en tu cuenta.'); }
   if (st === 429) throw new Error((fin && fin.error && fin.error.message) || 'Has llegado al cupo de hoy.');
   if (st >= 400 || !fin || fin.error) throw new Error((fin && fin.error && fin.error.message) || 'La IA no ha respondido');
   return (fin.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
 }
 async function pregunta(q, etiqueta) {
-  q = String(q || '').trim(); if (!q || ocupado) return;
+  q = String(q || '').trim(); if (!q) return;
+  if (ocupado) { aviso('Espera un momento: todavía está creciendo lo anterior. Cuando termine, pregúntalo otra vez.'); return; } // antes se ignoraba en silencio y el tema se quedaba en «Buscando…»
   const t = tema(); if (!t) return empieza(q);
   if (codigo()) t.toque = Date.now();
   if (!codigo()) { pendiente = { q, aqui: true }; if (!t.demo) $('#q').value = q; return abrePanel(t.sinCuenta ? 'Para que crezca, entra: 5 preguntas al día, gratis. Lo que has traído se queda aquí.' : 'Este hilo no estaba grabado: para tirar de él, entra (5 preguntas al día, gratis). El ejemplo se queda como lo dejaste.'); }
@@ -1666,6 +1685,7 @@ async function quedan() { try { const r = await fetch(API + '/yo', { headers: { 
 async function articula(t, q, etiqueta) {
   if (!codigo()) { pendiente = { q, aqui: true }; if (!t.demo) $('#q').value = q; return abrePanel(t.demo ? 'Este hilo no estaba grabado: para tirar de él, entra (5 preguntas al día, gratis). El ejemplo se queda como lo dejaste.' : 'Para que crezca, entra: 5 preguntas al día, gratis. Lo que has escrito se queda aquí.'); }
   ocupado = true; cierraFicha(); const primera = !t.capas.length, sem = t.semilla || {};
+  if (primera && t.semilla) { try { pintaPuertas(); pinta(); } catch (e) {} } // fuera «Que crezca» y la semilla vuelve a decir «Buscando…»
   estado(primera ? (t.escenario === 'pregunta' ? 'Buscando lo que se sabe' : 'Buscando de dónde viene') : 'Buscando', etiqueta || q);
   try {
     const url = primera ? (q.match(/https?:\/\/[^\s"'<>]+/) || [])[0] : null; let leido = null;
