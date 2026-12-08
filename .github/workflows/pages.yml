@@ -1,0 +1,48 @@
+# Publica la web pública de and also con una lista cerrada (herramientas/publicar/sitio.py).
+# Solo despliega cuando en Settings → Pages → Source está elegido «GitHub Actions»;
+# mientras siga «Deploy from a branch», monta y comprueba la web pero no la publica.
+name: Publicar web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    outputs:
+      modo: ${{ steps.modo.outputs.modo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar y comprobar la web
+        run: python3 herramientas/publicar/sitio.py _site
+      - name: ¿Pages publica desde Actions?
+        id: modo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo desconocido)
+          echo "modo=$m" >> "$GITHUB_OUTPUT"
+          if [ "$m" != "workflow" ]; then
+            echo "::notice::Pages publica desde «$m». Para usar la lista cerrada, cambia Settings → Pages → Source a «GitHub Actions»."
+          fi
+      - if: steps.modo.outputs.modo == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  desplegar:
+    needs: montar
+    if: needs.montar.outputs.modo == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

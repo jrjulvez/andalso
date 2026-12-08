@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>and also · escenario</title>
-<link rel="icon" href="../../icons/icon-192.png">
+<meta name="theme-color" content="#0B0D12">
+<title>and also · otra manera de informarte</title>
+<meta name="description" content="Trae un hecho, una pregunta o un enlace y míralo crecer en un esquema con fuentes: ideas, fechas, causas y consecuencias. Para informarte y para estudiar.">
+<link rel="canonical" href="https://andalso.news/mesa/v2/" id="canon">
+<meta property="og:type" content="website"><meta property="og:site_name" content="and also"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="and also · otra manera de informarte">
+<meta property="og:description" content="Trae un hecho, una pregunta o un enlace y míralo crecer en un esquema con fuentes.">
+<meta property="og:url" content="https://andalso.news/"><meta property="og:image" content="https://andalso.news/marca/aplicaciones/og-web.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://andalso.news/marca/aplicaciones/og-web.jpg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../marca/aplicaciones/favicon-32.png?v=c2"><link rel="icon" type="image/png" sizes="16x16" href="../../marca/aplicaciones/favicon-16.png?v=c2">
+<link rel="apple-touch-icon" href="../../marca/aplicaciones/apple-touch-icon.png?v=c2">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="and also"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="../../andalso.css">
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
 <style>
@@ -57,7 +67,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cab p{font:400 14px/1.45 var(--ui);color:var(--gris);margin:0;max-width:44ch;text-shadow:0 0 10px var(--fondo)}
 .cab p .padre{font:500 13px var(--ui);color:var(--luz,#8FD1A0);background:none;border:0;border-bottom:1px solid rgba(143,209,160,.35);padding:0 0 1px;margin-right:6px;cursor:pointer;pointer-events:auto;display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 body.plegada .cab p:has(.padre){display:block!important;font-size:0!important;-webkit-line-clamp:unset;margin-top:2px;grid-column:1/-1;max-width:100%!important}body.plegada .cab p .padre{font-size:12.5px}
-.menu{position:absolute;top:40px;left:0;min-width:280px;border-radius:14px;padding:6px;display:none;pointer-events:auto;background:rgba(18,20,26,.96);border:1px solid var(--borde)}
+.menu{position:absolute;top:40px;left:0;z-index:60;min-width:280px;border-radius:14px;padding:6px;display:none;pointer-events:auto;background:rgba(18,20,26,.98);border:1px solid var(--borde);box-shadow:0 18px 50px rgba(0,0,0,.55)} /* por encima del título y el subtítulo, que se leían a través */
 .menu.on{display:block}
 .menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:9px;font:500 14.5px var(--ui)}
 .menu button:hover{background:rgba(255,255,255,.06)}
@@ -267,6 +277,8 @@ body[data-amb="estadio"] .inicio,body[data-amb="cielo"] .inicio,body[data-amb="c
 .bolsi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;max-width:760px}
 .bolsi button{border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:none;padding:8px 12px;font:500 13px var(--ui);color:var(--gris);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bolsi button:hover{color:var(--blanco);border-color:var(--luz)}
+.bolsi .btit{flex-basis:100%;margin:6px 0 2px;font:500 11px var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--luz)}
+.bolsi .bvacio{flex-basis:100%;margin:6px 0 0;font:400 13px/1.5 var(--ui);color:var(--gris);max-width:44ch}
 /* cuenta */
 .bcuenta{border:0;background:none;color:var(--gris);font:500 12.5px var(--ui);padding:6px 4px}
 .bcuenta b{color:var(--blanco);font-weight:600}
@@ -282,6 +294,14 @@ body[data-amb="estadio"] .inicio,body[data-amb="cielo"] .inicio,body[data-amb="c
 .panel .no{background:none;color:var(--gris)}
 .panel .alt{border:0;background:none;color:var(--luz);font:500 13px var(--ui);padding:0;margin-top:12px}
 .panel .er{color:#F07A5A;font:500 13px var(--ui);min-height:1em;margin:4px 0}
+.panel .legal{font:400 12px/1.5 var(--ui);color:var(--gris2);margin:16px 0 0}
+.panel .legal a{color:var(--gris)}
+.panel .si.borra{background:#E07A5F;color:var(--fondo)}
+.inicio .icuenta{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;border:1px solid var(--borde);border-radius:999px;background:rgba(18,20,26,.6);padding:7px 14px;font:500 13px var(--ui);color:var(--blanco)}
+.inicio .icuenta b{color:var(--luz);font-weight:600}
+.inicio .pie-ini{display:flex;justify-content:center;gap:18px;margin-top:30px;padding-bottom:env(safe-area-inset-bottom);font:400 12px var(--ui)}
+.inicio .pie-ini a{color:var(--gris2);text-decoration:none}
+.inicio .pie-ini a:hover,.inicio .pie-ini a:focus-visible{color:var(--blanco);text-decoration:underline}
 
 
 /* ===== articulación: un hecho o una pregunta en el centro y lo que los explica alrededor ===== */
@@ -289,7 +309,7 @@ body[data-amb="estadio"] .inicio,body[data-amb="cielo"] .inicio,body[data-amb="c
 #articula:active{cursor:grabbing}
 body[data-esc="hecho"] #articula,body[data-esc="pregunta"] #articula{display:block}
 body[data-esc="hecho"] #mapa,body[data-esc="pregunta"] #mapa{visibility:hidden}
-body.en-inicio #articula{visibility:hidden}body.en-inicio #visorE{opacity:0;pointer-events:none} /* el esquema del tema abierto se transparentaba bajo la portada */
+body.en-inicio #visto{display:none!important}body.en-inicio #articula{visibility:hidden}body.en-inicio #visorE{opacity:0;pointer-events:none} /* el esquema del tema abierto se transparentaba bajo la portada */
 #articula .plano{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #articula svg.hilos{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .hl{fill:none;stroke:var(--c);stroke-width:1.3;opacity:.55;stroke-linecap:round}
@@ -650,7 +670,8 @@ body.en-prueba #entraz{display:none!important}
 </div>
 <aside class="ficha" id="ficha" aria-live="polite"></aside>
 <section class="inicio" id="inicio">
-  <a class="logo" href="../../">and<b></b><i>also</i></a>
+  <a class="logo" href="./" id="ilogo">and<b></b><i>also</i></a>
+  <button class="icuenta" id="icuenta"></button>
   <h1>Trae algo que te interese.</h1>
   <p>Un hecho, una pregunta, un enlace o un tema. Crece delante de ti y lo compones tú.</p>
   <form id="fini"><input id="qini" autocomplete="off" placeholder="Pega o escribe: un hecho, una pregunta, un enlace…" aria-label="Lo que traes"><button>Traer</button></form>
@@ -658,9 +679,11 @@ body.en-prueba #entraz{display:none!important}
   <div class="bolsi" id="bolsi"></div>
   <div class="mundo" id="mundo"></div>
   <button class="vuelve" id="vuelve" hidden>← Volver a tu tema</button>
+  <footer class="pie-ini"><a href="../../empresa.html">Sobre and also</a><a href="../../privacidad.html">Privacidad</a><a href="mailto:hola@andalso.news">Contacto</a></footer>
 </section>
 <div class="aviso" id="aviso" role="alert"></div>
-<div class="panel" id="panel"><form id="fcuenta"><h2 id="ctit">Entra en and also</h2><p id="ctxt">Tus temas se guardan en tu cuenta y te siguen de un dispositivo a otro.</p><input id="cmail" type="email" autocomplete="email" placeholder="Tu correo" required><input id="cclave" type="password" autocomplete="current-password" placeholder="Contraseña (8 caracteres o más)" minlength="8" required><div id="ccaptcha"></div><div class="er" id="cerr"></div><div class="acc"><button class="si" id="cok">Entrar</button><button type="button" class="no" id="cno">Ahora no</button></div><button type="button" class="alt" id="calt">¿No tienes cuenta? Créala</button></form></div>
+<div class="panel" id="panel"><form id="fcuenta"><h2 id="ctit">Entra en and also</h2><p id="ctxt">Tus temas se guardan en tu cuenta y te siguen de un dispositivo a otro.</p><input id="cmail" type="email" autocomplete="email" placeholder="Tu correo" required><input id="cclave" type="password" autocomplete="current-password" placeholder="Contraseña (8 caracteres o más)" minlength="8" required><div id="ccaptcha"></div><div class="er" id="cerr"></div><div class="acc"><button class="si" id="cok">Entrar</button><button type="button" class="no" id="cno">Ahora no</button></div><button type="button" class="alt" id="calt">¿No tienes cuenta? Créala</button><p class="legal" id="clegal">Usamos tu correo solo para tu cuenta. <a href="../../privacidad.html" target="_blank" rel="noopener">Cómo tratamos tus datos</a> · ¿Olvidaste la contraseña? <a href="mailto:hola@andalso.news?subject=He%20olvidado%20mi%20contrase%C3%B1a">Escríbenos</a></p></form></div>
+<div class="panel" id="pcuenta"><form id="fcta"><h2>Tu cuenta</h2><p id="ctamail"></p><p>Tus temas y tu bolsillo se guardan en ella y te siguen de un dispositivo a otro.</p><div class="acc"><button type="button" class="si" id="ctasal">Salir en este dispositivo</button><button type="button" class="no" id="ctano">Cerrar</button></div><button type="button" class="alt" id="ctaborra">Borrar mi cuenta y todo lo que tiene…</button><div id="ctab" hidden><p>Se borran tu cuenta, tus temas y tu bolsillo. No se puede deshacer. Para confirmar, escribe tu contraseña.</p><input id="ctaclave" type="password" autocomplete="current-password" placeholder="Tu contraseña"><div class="er" id="ctaer"></div><div class="acc"><button type="button" class="si borra" id="ctaok">Borrar para siempre</button></div></div><p class="legal"><a href="../../privacidad.html" target="_blank" rel="noopener">Privacidad</a> · <a href="mailto:hola@andalso.news">hola@andalso.news</a></p></form></div>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <script src="../../vendor/d3/d3.min.js"></script>
 <script src="../../vendor/d3/topojson-client.min.js"></script>
@@ -676,5 +699,6 @@ body.en-prueba #entraz{display:none!important}
 <script src="esquema/esquema.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
+<script>/* instalar y abrir sin conexión: el service worker de la raíz (sw.js) cubre todo el sitio */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../../sw.js').catch(() => {});</script>
 </body>
 </html>

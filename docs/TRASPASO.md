@@ -633,3 +633,14 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
   - **Vídeos cortos**: Nova Reel necesita un bucket de S3 de salida, que solo puede crear el fundador en la consola de AWS. Mientras tanto, las fotos y las ilustraciones de la ficha se mueven despacio (acercarse y recorrer, solo CSS).
   - **IA real (8 llamadas, unos 0,35 USD)**: Granada y Taiwán, dos veces cada uno. La IA sin búsqueda casi nunca da cifras con fuente seria: las de Taiwán venían de un blog comercial y las de Granada eran años disfrazados de cifras con una fila de «total». Las dos quedaron fuera (nuevo filtro de fechas y totales en `motor/articular.js`). Los gráficos saldrán pocas veces mientras el esquema se haga sin búsqueda; para más, hará falta buscar en fuentes estadísticas (cuesta llamadas).
   - sw v66.
+- 08-12-2026 · Pedido del fundador: «auditoría de la estructura de la web entera» (informe en `docs/auditoria/WEB-2026-12-08.md`) y después «Hazlo todo». Hecho:
+  - Buscadores y vista previa: fuera el noindex de la app, título, descripción, canonical por ejemplo, Open Graph con `marca/aplicaciones/og-web.jpg`, `sitemap.xml` con los 9 ejemplos, `robots.txt` que cierra maquetas, docs y apps viejas.
+  - Pie legal en «Tu mundo» y en el panel de cuenta; «Tu cuenta» deja salir y borrar la cuenta.
+  - Empresa, about, privacidad y privacy reescritas para la app nueva (proveedores, plazos, derechos, ilustraciones con IA).
+  - Atrás y adelante dentro de la app (`?ej=`, `#t=`, `#mundo`, `#bolsillo`).
+  - La captura lleva al bolsillo de la app nueva; el bolsillo local se sube al tener cuenta.
+  - `404.html` de la marca que manda las rutas retiradas a la app.
+  - Service worker v67 registrado desde mesa/v2 y manifest que arranca en la app nueva.
+  - Solape de «Tu mundo» con el aviso y menú móvil opaco.
+  - Publicación con lista cerrada (`herramientas/publicar/sitio.py` y `.github/workflows/pages.yml`). **Falta un clic del fundador**: Settings → Pages → Source → «GitHub Actions». Hasta entonces se sigue publicando la rama entera.
+

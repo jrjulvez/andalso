@@ -88,10 +88,34 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // ---------- cuenta y cupo ----------
 async function pintaCuenta() {
   const b = $('#bcuenta');
-  if (!codigo()) { b.innerHTML = '<b>Entrar</b>'; b.onclick = () => abrePanel(); return; }
-  b.textContent = ls.get('aa_email') ? 'Tu cuenta' : 'Tu invitación'; b.onclick = () => { if (confirm('¿Salir de tu cuenta en este dispositivo? Tus temas siguen guardados en ella.')) { ['aa_codigo', 'aa_email'].forEach(ls.del); location.reload(); } };
-  try { const r = await fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; const y = await r.json(); if (y.cupo) b.innerHTML = `<b>${Math.max(0, y.cupo - y.usadas)}</b> preguntas hoy · salir`; else b.textContent = 'Salir'; } catch (e) {}
+  const ib = $('#icuenta'); // el mismo botón en Tu mundo (auditoría 08-12-2026: desde la portada no se podía entrar)
+  if (!codigo()) { b.innerHTML = ib.innerHTML = '<b>Entrar</b>'; b.onclick = ib.onclick = () => abrePanel(); return; }
+  b.textContent = ib.textContent = ls.get('aa_email') ? 'Tu cuenta' : 'Tu invitación'; b.onclick = ib.onclick = () => abreCuenta();
+  try { const r = await fetch(API + '/yo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; const y = await r.json(); if (y.cupo) b.innerHTML = ib.innerHTML = `<b>${Math.max(0, y.cupo - y.usadas)}</b> preguntas hoy · tu cuenta`; } catch (e) {}
 }
+// «Tu cuenta»: salir en este dispositivo o borrar la cuenta con todo (POST /cuenta/borrar pide correo y contraseña)
+function abreCuenta() {
+  const em = ls.get('aa_email');
+  $('#ctamail').textContent = em ? 'Has entrado como ' + em + '.' : 'Has entrado con una invitación.';
+  $('#ctaborra').hidden = !em; $('#ctab').hidden = true; $('#ctaer').textContent = ''; $('#ctaclave').value = '';
+  $('#pcuenta').classList.add('on');
+}
+$('#ctano').onclick = () => $('#pcuenta').classList.remove('on');
+$('#ctasal').onclick = () => { ['aa_codigo', 'aa_email'].forEach(ls.del); location.reload(); };
+$('#ctaborra').onclick = () => { $('#ctab').hidden = false; $('#ctaclave').focus(); };
+$('#fcta').onsubmit = ev => { ev.preventDefault(); $('#ctaok').click(); };
+$('#ctaok').onclick = async () => {
+  $('#ctaer').textContent = ''; const clave = $('#ctaclave').value; if (clave.length < 8) { $('#ctaer').textContent = 'Escribe tu contraseña.'; return; }
+  if (!confirm('¿Borrar tu cuenta, tus temas y tu bolsillo para siempre?')) return;
+  $('#ctaok').disabled = true;
+  try {
+    const r = await fetch(API + '/cuenta/borrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: ls.get('aa_email'), clave }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'No ha salido. Prueba otra vez.');
+    ['aa_codigo', 'aa_email'].forEach(ls.del); est.temas = est.temas.filter(t => t.demo); est.actual = null; ls.set('aa_escenarios', JSON.stringify(est));
+    alert('Tu cuenta y todo lo que tenía se han borrado.'); location.replace(location.pathname);
+  } catch (e) { $('#ctaer').textContent = e.message; }
+  $('#ctaok').disabled = false;
+};
 let alta = false, sitekey = '';
 function abrePanel(motivo) {
   $('#panel').classList.add('on'); $('#cerr').textContent = ''; if (motivo) $('#ctxt').textContent = motivo; ponAlta(alta); setTimeout(() => $('#cmail').focus(), 50);
@@ -1099,6 +1123,7 @@ function pintaMenu() {
   };
 }
 $('#alogo').onclick = ev => { ev.preventDefault(); muestraInicio(true); }; // el logotipo lleva a Tu mundo
+$('#ilogo').onclick = ev => ev.preventDefault(); // en Tu mundo ya estás
 $('#btemas').onclick = ev => { ev.stopPropagation(); pintaMenu(); $('#menu').classList.toggle('on'); };
 document.addEventListener('click', ev => { if (!ev.target.closest('#menu')) $('#menu').classList.remove('on'); });
 function abre(id) {
@@ -1106,16 +1131,44 @@ function abre(id) {
   est.actual = id; ls.set('aa_escenarios', JSON.stringify(est)); $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); cierraFicha(); momento = null; modo = null; primero = null;
   const t = tema(); ponVista(t); pintaCab(); pinta(); setTimeout(() => vista.vuela(todos(t)), 150);
   if (t && t.sinCuenta && t.wikiPend && !t.wiki) { t.wikiPend = 1; setTimeout(reintentaWiki, 800); } // Wikipedia no contestó la otra vez: se intenta de nuevo
+  marca();
 }
 const CHIPS = [{ q: 'Constantinopla cayó el 29 de mayo de 1453', ej: 'ej-constantinopla' }, { q: '¿Por qué se perdió la Biblioteca de Alejandría?', ej: 'ej-alejandria' }, { q: '¿Tenemos libre albedrío?' }, { q: '¿Por qué importa Taiwán?' }, { q: '¿Nos quitará el trabajo la inteligencia artificial?' }, { q: 'Un fin de semana en Oporto' }];
 function muestraInicio(volver) {
   $('#inicio').classList.add('on'); document.body.classList.add('en-inicio'); ponAmbiente(adivina($('#qini').value)); $('#aviso').classList.remove('on'); modo = null; primero = null; cierraFicha(); $('#vuelve').hidden = !(volver && tema());
   $('#chips').innerHTML = CHIPS.map((c, i) => `<button data-chip="${i}"><i>${c.ej ? 'ejemplo' : 'trae'}</i>${esc(c.q)}</button>`).join('');
   $('#chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const c = CHIPS[+b.dataset.chip]; if (c.ej) { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); return ejemplo(c.ej); } empieza(c.q); });
-  pintaMundo(); pintaBolsillo();
+  pintaMundo(); pintaBolsillo(); marca();
   if (innerWidth > 760) setTimeout(() => $('#qini').focus({ preventScroll: true }), 100);
 }
-$('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); };
+$('#vuelve').onclick = () => { $('#inicio').classList.remove('on'); document.body.classList.remove('en-inicio'); ponAmbiente(ambEf(tema())); marca(); };
+// ---------- direcciones (auditoría 08-12-2026): Tu mundo (#mundo), cada ejemplo (?ej=…, se puede compartir) y cada tema tuyo (#t=…)
+// tienen la suya; así funcionan atrás y adelante del navegador, los favoritos y recargar. ----------
+let marcada = false;
+function direccionDe() {
+  if (document.body.classList.contains('en-inicio')) return location.pathname + '#mundo';
+  const t = tema(); if (!t) return location.pathname + location.search + location.hash;
+  if (t.ejemplo) { const ej = EJEMPLOS.find(x => x.id === t.id); if (ej) return location.pathname + '?ej=' + ej.contenido; }
+  if (t.demo) return location.pathname;
+  return location.pathname + '#t=' + encodeURIComponent(t.id);
+}
+function marca() {
+  const enIni = document.body.classList.contains('en-inicio'), t = tema();
+  document.title = !enIni && t && t.titulo ? t.titulo + ' · and also' : 'and also · otra manera de informarte';
+  { const c = document.getElementById('canon'), ej = !enIni && t && t.ejemplo && EJEMPLOS.find(x => x.id === t.id); if (c) c.href = 'https://andalso.news/mesa/v2/' + (ej ? '?ej=' + ej.contenido : ''); } // cada ejemplo es su propia página para los buscadores
+  const u = direccionDe(); if (u === location.pathname + location.search + location.hash) { marcada = true; return; }
+  if (!marcada) history.replaceState({ aa: 1 }, '', u); else history.pushState({ aa: 1 }, '', u);
+  marcada = true;
+}
+function vaA() { // abre lo que dice la dirección; false si no dice nada
+  const h = location.hash, ej = new URLSearchParams(location.search).get('ej');
+  if (h === '#mundo') { muestraInicio(!!tema()); return true; }
+  if (h === '#bolsillo') { pintaBolsillo.destaca = Date.now(); muestraInicio(!!tema()); return true; } // desde mesa/guardar/ («Abrir mi bolsillo»)
+  if (/^#t=/.test(h)) { const id = decodeURIComponent(h.slice(3)); if (est.temas.some(t => t.id === id && !t.borrado)) abre(id); else muestraInicio(); return true; }
+  if (ej) { ejemplo(ej); return true; }
+  return false;
+}
+addEventListener('popstate', () => { marcada = true; if (!vaA()) muestraInicio(); });
 function abreDemo() { if (!est.temas.some(t => t.id === 'demo-cafe')) est.temas.unshift(temaDemo()); abre('demo-cafe'); }
 // ---------- los ejemplos de la primera visita: grabados, sin gastar IA, y nacen igual que lo tuyo ----------
 const EJEMPLOS = [ // solo de docs/contenido (verificado abriendo las fuentes, con lo que añade cada opción ya grabado)
@@ -1304,12 +1357,24 @@ function pintaMundo() {
   d3.forceSimulation(ns).force('l', d3.forceLink(ls_).id(d => d.id).distance(170)).force('c', d3.forceManyBody().strength(-500)).force('x', d3.forceX(0).strength(.06)).force('y', d3.forceY(0).strength(.12)).force('k', d3.forceCollide(d => d.r + 60))
     .on('tick', () => { ns.forEach(d => { d.x = Math.max(-W / 2 + 70, Math.min(W / 2 - 70, d.x)); d.y = Math.max(-H / 2 + 30, Math.min(H / 2 - 50, d.y)); }); li.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y); lt.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2 - 5); g.attr('transform', d => `translate(${d.x},${d.y})`); });
 }
+// Bolsillo: lo que guardas con la extensión, el botón de compartir del móvil o mesa/guardar/. Sin cuenta queda en este navegador
+// (aa_bolsillo, local:true); con cuenta se sube y se lee del servidor (auditoría 08-12-2026: antes solo lo veía la mesa antigua).
 async function pintaBolsillo() {
-  const z = $('#bolsi'); z.innerHTML = ''; if (!codigo()) return;
-  try { const r = await fetch(API + '/bolsillo', { headers: { 'x-andalso-codigo': codigo() } }); if (!r.ok) return; const l = ((await r.json()).recortes || []).slice(0, 4); if (!l.length) return;
-    z.innerHTML = l.map((x, i) => `<button data-b="${i}" title="${esc(x.titulo || x.t)}">De tu bolsillo: ${esc((x.titulo || x.t || '').slice(0, 60))}</button>`).join('');
-    z.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const x = l[+b.dataset.b]; empieza(`Esto me lo guardé${x.de ? ' de ' + x.de : ''}: «${x.titulo || ''}» ${x.t ? '— «' + x.t.slice(0, 400) + '»' : ''} ${urlSegura(x.url || '')}. Despiézamelo y enséñamelo.`); });
-  } catch (e) {}
+  const destaca = Date.now() - (pintaBolsillo.destaca || 0) < 8000; // los primeros segundos tras «Abrir mi bolsillo», aunque Tu mundo se repinte
+  const z = $('#bolsi'); z.innerHTML = ''; let locales = [];
+  try { locales = JSON.parse(ls.get('aa_bolsillo') || '[]').filter(x => x && x.local); } catch (e) {}
+  if (codigo() && locales.length && !pintaBolsillo.sube) { // lo guardado sin cuenta sube a tu bolsillo (una sola vez a la vez)
+    pintaBolsillo.sube = true; const quedan = [];
+    for (const x of locales.slice(0, 30)) { try { const r = await fetch(API + '/bolsillo', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ t: x.t || '', url: x.url || '', titulo: x.titulo || '', via: x.via || 'local' }) }); const j = await r.json().catch(() => ({})); if (!j.ok) quedan.push(x); } catch (e) { quedan.push(x); } }
+    ls.set('aa_bolsillo', JSON.stringify(quedan)); locales = quedan; pintaBolsillo.sube = false;
+  }
+  let l = locales;
+  if (codigo()) { try { const r = await fetch(API + '/bolsillo', { headers: { 'x-andalso-codigo': codigo() } }); if (r.ok) l = ((await r.json()).recortes || []).concat(locales); } catch (e) {} }
+  l = l.slice(0, destaca ? 8 : 4);
+  if (!l.length) { if (destaca) z.innerHTML = '<p class="bvacio">Tu bolsillo está vacío. Guarda cosas con la extensión de Chrome o con «Compartir» en el móvil, y aparecerán aquí.</p>'; return; }
+  z.innerHTML = (destaca ? '<p class="btit">Tu bolsillo</p>' : '') + l.map((x, i) => `<button data-b="${i}" title="${esc(x.titulo || x.t || '')}">De tu bolsillo: ${esc((x.titulo || x.t || x.url || '').slice(0, 60))}</button>`).join('');
+  z.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const x = l[+b.dataset.b]; empieza(`Esto me lo guardé${x.de ? ' de ' + x.de : ''}: «${x.titulo || ''}» ${x.t ? '— «' + x.t.slice(0, 400) + '»' : ''} ${urlSegura(x.url || '')}. Despiézamelo y enséñamelo.`); });
+  if (destaca) z.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 // ---------- Tu noticia: el escenario se convierte en pieza para compartir (sin gastar IA) ----------
@@ -1760,8 +1825,8 @@ midePie(); pintaCuenta();
 // al recargar se abre el último tema donde hiciste algo (un hilo, una nota, una prueba, una ficha leída); un ejemplo que solo abriste no cuenta
 const cuandoToque = t => t.toque || (t.ejemplo ? t.tocado || 0 : t.mod || t.creado || 0);
 const ultimoTema = () => est.temas.filter(t => !t.borrado && (!t.ejemplo || t.tocado) && (!t.demo || t.ejemplo)).sort((a, b) => cuandoToque(b) - cuandoToque(a))[0] || null;
-{ const ej_ = qs.get('ej'), ult = ultimoTema();
-  if (ej_) { ejemplo(ej_); history.replaceState(null, '', location.pathname); } // un enlace a un ejemplo manda (una vez: al recargar, lo último que tocaste)
+{ const ult = ultimoTema();
+  if (vaA()) {} // la dirección manda: un ejemplo (?ej=), un tema tuyo (#t=) o Tu mundo (#mundo)
   else if (ult && ult.ejemplo) ejemplo(ult.id);
   else if (ult) abre(ult.id);
   else if (est.temas.some(t => !t.demo && (t.capas.length || t.mios.length))) muestraInicio();

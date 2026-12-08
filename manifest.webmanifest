@@ -1,13 +1,14 @@
 {
+  "id": "./",
   "name": "and also",
   "short_name": "and also",
-  "description": "Otra manera de informarte. Tu manera de informarte.",
+  "description": "Trae un hecho, una pregunta o un enlace y míralo crecer en un esquema con fuentes.",
   "lang": "es",
-  "start_url": "./",
+  "start_url": "mesa/v2/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F0ECE3",
-  "theme_color": "#F0ECE3",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
   "icons": [
     {
       "src": "marca/aplicaciones/icono-192.png",
