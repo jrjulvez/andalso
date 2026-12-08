@@ -52,7 +52,8 @@ h1{font:400 76px/.98 Gloock;letter-spacing:-.025em}
 .union .acc{justify-content:center}
 /* 4 investigar */
 .vacio{position:absolute;inset:0;background:radial-gradient(800px 500px at 30% 45%,#141614,#070707 70%)}
-.hueco-t{position:absolute;left:96px;top:170px;font:400 120px/.95 Gloock;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(242,238,230,.55);z-index:3}
+.hueco-t{position:absolute;left:96px;top:190px;width:780px;font:400 76px/.98 Gloock;letter-spacing:-.025em;color:var(--hueso);z-index:3}
+.hueco-t::before{content:'Lo que falta · la IA lo está investigando';display:block;font:500 13px Inst;letter-spacing:0;color:var(--luz);margin-bottom:14px}
 .log{position:absolute;left:96px;top:440px;width:640px;z-index:3}
 .log div{font:400 15px/1.5 Mono;color:var(--sec);display:flex;gap:14px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .log div i{font-style:normal;color:var(--tenue);width:52px;flex:none}
@@ -154,8 +155,8 @@ canvas.bg{position:absolute;inset:0;width:1440px;height:900px}
  <div class="costura"></div>
  <div class="union" style="top:150px;width:560px"><small>Has juntado dos escenas · esto es lo que las une</small><h2>Si no hay colapso, Bell no obliga a una acción a distancia</h2><p>En muchos mundos, cada resultado ocurre en su rama y la correlación aparece cuando se comparan. Por eso sus defensores dicen que es una teoría local. Otros físicos lo discuten: te pongo las dos posturas dentro de la escena.</p><div class="acc"><span class="b">Meterla en el relato, tras la escena 3</span><span>Guardarla como rama</span><span>Ver las dos posturas</span></div></div></div>
 
-<div data-en="6"><div class="vacio"></div>
- <div class="hueco-t" style="font-size:96px">¿Se pueden<br>distinguir las<br>interpretaciones?</div>
+<div data-en="6"><canvas class="bg" id="c6"></canvas><div class="grad" style="background:rgba(0,0,0,.72)"></div>
+ <div class="hueco-t">¿Se pueden distinguir las interpretaciones?</div>
  <div class="log" style="top:520px"><div class="ok"><i>00:03</i>Buscando «pruebas experimentales colapso objetivo»</div><div class="ok"><i>00:07</i>Leyendo nature.com · Nature Physics</div><div class="ok"><i>00:11</i>Leyendo arxiv.org · revisión de modelos de colapso</div><div class="ya"><i>00:15</i>Separando lo que se puede probar de lo que no…</div><div class="barra"><i></i></div></div>
  <div class="llega"><div class="k" style="margin-bottom:10px">Llegando a tu reportaje</div>
   <div class="c"><small>Experimento · Nature Physics, 2020</small><b>Bajo el Gran Sasso se descartó la versión más sencilla del colapso de Diósi y Penrose</b><span>buscaban la radiación que ese colapso debería emitir · no apareció</span></div>
@@ -198,7 +199,7 @@ const V={franjas:(c,w,h)=>franjas(c,w,h,1800,w/2),matriz:(c,w,h)=>matriz(c,w,h),
 document.querySelectorAll('.e canvas').forEach(c=>V[c.dataset.v](c,268,168));
 const g=id=>document.getElementById(id);
 franjas(g('c1'),1440,900,60000);franjas(g('c2'),1440,900,90000);matriz(g('c3'),1440,900,true);ramas(g('c4'),1440,900,true);
-bell(g('c5a'),720,900,true);ramas(g('c5b'),720,900,true);franjas(g('c7'),1440,900,90000,1440*.42);matriz(g('c7h'),240,140);franjas(g('c7m'),280,600,9000,140);
+bell(g('c5a'),720,900,true);ramas(g('c5b'),720,900,true);franjas(g('c6'),1440,900,50000,1440*.62);franjas(g('c7'),1440,900,90000,1440*.42);matriz(g('c7h'),240,140);franjas(g('c7m'),280,600,9000,140);
 if(S==='3')g('t1').classList.add('on');if(S==='4'){g('t6').classList.remove('hueco');g('t6').classList.add('tuya');g('t6').querySelector('b').textContent='Lo que leí de Becker'}
 if(S==='5'){g('t2').classList.add('on');g('t3').classList.add('on')}
 if(S==='6'){const e=g('t4');e.classList.remove('hueco');e.classList.add('llena','on');e.querySelector('b').textContent='¿Se pueden distinguir? · llenándose'}

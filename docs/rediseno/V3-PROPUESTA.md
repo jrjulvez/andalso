@@ -99,3 +99,4 @@ Pedido del fundador: una investigación desde cero sobre el mundo cuántico de a
 5. **Relacionar**: Bell sin lagunas (Delft 2015) + muchos mundos → «Si no hay colapso, Bell no obliga a una acción a distancia», con las dos posturas.
 6. **Investigar un hueco**: «¿Se pueden distinguir las interpretaciones?» → Gran Sasso 2020 (Nature Physics) descarta la versión más sencilla de Diósi-Penrose; las interpretaciones sin colapso predicen lo mismo.
 7. **Publicado** con firma y móvil, y **nace un tema hijo**: corregir errores cuánticos.
+- **22:30 · Visto bueno parcial:** «Parece que funcionan», pero le desencajan las **letras huecas** (contorno) de la pantalla de investigar. Cambiado a Gloock maciza con antetítulo verde «Lo que falta · la IA lo está investigando» y fondo como el resto de escenas. **Norma: nada de texto en contorno.**
