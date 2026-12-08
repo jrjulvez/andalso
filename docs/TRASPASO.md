@@ -673,3 +673,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
 - **08-12-2026 23:00:** prototipo con fotos reales publicado oculto en `andalso.news/prototipos/reportaje/` (con permiso del fundador). Carpeta `prototipos/` añadida a `sitio.py` y a `robots.txt`. Fotos sin revisar visualmente (sin Chrome): revisar cuando haya acceso.
 - **08-12-2026 22:58:** **visto bueno a la dirección reportaje en dos escalas** (prototipo `andalso.news/prototipos/reportaje/`). Plan de construcción en `docs/rediseno/V3-PROPUESTA.md`. Pendiente de su «sí» para empezar.
 - **08-12-2026 23:20:** rechazado el «todo junto» por no escalar. Nueva propuesta de tres niveles (tema → capítulo → escena) probada con Roma a 31 escenas: `andalso.news/prototipos/reportaje/niveles.html`. **Pendiente: su reacción.**
+- **08-12-2026 23:15:** reportaje y tres niveles = formas de mostrar, no el core. Pendiente: definir con el fundador el momento central de and also antes de seguir diseñando.
+- **08-12-2026 23:25:** propuesta de núcleo «tirar del hilo» (hilo + pieza que se escribe sola) en `andalso.news/prototipos/reportaje/nucleo.html`. **Pendiente: su reacción.**

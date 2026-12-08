@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>and also · el núcleo: tirar del hilo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Prototipo animado del núcleo de and also: a la izquierda, el hilo de un tema donde guardas cosas e investigas tirando de preguntas, huecos y conexiones; a la derecha, tu pieza, que se escribe sola con cada paso y cita sus fuentes. Ejemplo con el precio de la vivienda en España en 2026.">
+<style>
+@font-face{font-family:Gloock;src:url(/fonts/gloock.woff2)}@font-face{font-family:Newsreader;src:url(/fonts/newsreader.woff2)}@font-face{font-family:Newsreader;font-style:italic;src:url(/fonts/newsreader-italic.woff2)}@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2)}@font-face{font-family:"Spline Sans Mono";src:url(/fonts/spline-sans-mono.woff2)}
+/* VOICE: un cuaderno de investigación que trabaja contigo
+   IDEA: el hilo (lo que haces) y la pieza (lo que entiendes) crecen a la vez
+   PICTURE: el hilo nocturno a la izquierda, la hoja de papel a la derecha que se escribe sola
+   COLOUR and TYPE: noche y papel; Gloock, Newsreader, Instrument Sans; verde de luz para lo nuevo
+   LAYOUT: escenario 1440×900; hilo 820 px, pieza 560 px */
+:root{color-scheme:dark;--hueso:#F2EEE6;--sec:#B3AEA5;--tenue:#77736C;--luz:#8FD1A0;--papel:#F4F1EA;--tinta:#16181D;--v:#1E5B3A;--aviso:#E8B65A;--g:#8A3B3B}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#070707;overflow:hidden}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--hueso);-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#esc{position:absolute;left:50%;top:50%;width:1440px;height:900px;overflow:hidden;background:radial-gradient(900px 700px at 25% 40%,#121413,#070707 75%)}
+.cab{position:absolute;left:0;right:560px;top:0;height:62px;display:flex;align-items:center;gap:20px;padding:0 36px;z-index:10}
+.logo{font:400 24px/1 Gloock;display:flex;align-items:baseline;gap:5px}.logo i{font:italic 400 24px/1 Newsreader}.logo b{width:2px;height:20px;background:var(--luz);transform:translateY(3px)}
+.cab .tema{font:500 14px "Instrument Sans";color:var(--sec)}.cab .tema b{color:var(--hueso);font-weight:500}
+.ctl{margin-left:auto;display:flex;gap:8px;align-items:center;font:500 12.5px "Instrument Sans";color:var(--tenue)}
+.ctl button{border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:var(--hueso);cursor:pointer;border-radius:999px;padding:7px 13px;font:500 13px "Instrument Sans"}
+button:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+/* el hilo */
+.hilo{position:absolute;left:36px;top:70px;width:820px;bottom:96px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 40px,#000 calc(100% - 20px),transparent)}
+#lista{position:absolute;left:0;right:0;bottom:0;padding:40px 8px 10px 0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ent{display:flex;gap:14px;margin-bottom:18px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ent.vis{opacity:1;transform:none}
+.ent .q{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px "Instrument Sans"}
+.ent.tu .q{background:var(--hueso);color:var(--tinta)}.ent.ia .q{border:1.5px solid var(--luz);color:var(--luz)}.ent.dia .q{background:var(--aviso);color:#2a1f08}
+.ent .c{flex:1}
+.ent .who{font:500 12px "Instrument Sans";color:var(--tenue);margin-bottom:5px}
+.ent p{font:400 18px/1.48 Newsreader;color:#E6E1D8}
+.ent p b{font-weight:400;color:var(--hueso);background:rgba(143,209,160,.14);padding:0 3px;border-radius:3px}
+.guardado{display:flex;gap:14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(18,18,20,.9);overflow:hidden}
+.guardado img{width:150px;height:110px;object-fit:cover;filter:grayscale(1) brightness(.75);flex:none;background:#1a1a1a}
+.guardado .gx{padding:12px 14px 12px 0}.guardado small{font:500 11.5px "Instrument Sans";color:var(--sec)}.guardado strong{display:block;font:400 21px/1.15 Gloock;margin:4px 0}.guardado span{font:400 13px "Instrument Sans";color:var(--tenue)}
+.guardado.nota{padding:12px 16px;background:#163122;border-color:rgba(143,209,160,.4)}.guardado.nota strong{color:var(--luz);font:italic 400 19px/1.35 Newsreader}
+.tir{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tir button{display:flex;gap:8px;align-items:baseline;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--hueso);border-radius:999px;padding:8px 14px;font:500 14px "Instrument Sans";cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+.tir button small{font:600 11px "Instrument Sans";color:var(--luz)}
+.tir button.h small{color:var(--aviso)}.tir button.k small{color:#9DB6E8}
+.tir button.usado{opacity:.4}.tir button.pulsa{background:var(--luz);color:var(--tinta);border-color:var(--luz);transform:scale(1.04)}.tir button.pulsa small{color:var(--v)}
+.busca{font:400 14px/1.6 "Spline Sans Mono",monospace;color:var(--sec);margin-top:8px}.busca i{font-style:normal;color:var(--luz)}
+.choque{margin-top:10px;border-left:3px solid var(--aviso);padding:8px 12px;background:rgba(232,182,90,.08);font:400 16px/1.45 Newsreader;color:#EDE3CF}.choque small{display:block;font:600 11.5px "Instrument Sans";color:var(--aviso);margin-bottom:2px}
+.barra{position:absolute;left:36px;width:820px;bottom:26px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(14,14,16,.95);padding:6px}
+.barra span{flex:1;padding:0 12px;color:var(--tenue);font-size:16px}
+.barra .typing{color:var(--hueso)}
+.barra b{background:var(--hueso);color:var(--tinta);border-radius:10px;padding:11px 16px;font:600 14px "Instrument Sans"}
+.barra em{font-style:normal;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font:500 13px "Instrument Sans";color:var(--sec)}
+/* la pieza */
+.pieza{position:absolute;right:0;top:0;bottom:0;width:560px;background:var(--papel);color:var(--tinta);padding:30px 40px 28px;box-shadow:-24px 0 60px rgba(0,0,0,.5);overflow:hidden}
+.pieza .k{font:500 12.5px "Instrument Sans";color:#5C6470;display:flex;justify-content:space-between}
+.pieza h2{font:400 33px/1.08 Gloock;letter-spacing:-.01em;margin:10px 0 12px;transition:color .6s}
+.pieza .med{display:flex;gap:16px;font:500 12.5px "Instrument Sans";color:#5C6470;padding-bottom:12px;border-bottom:1px solid #DCD6C9;margin-bottom:14px}
+.pieza .med b{font:400 20px Gloock;color:var(--tinta);display:block}
+.pieza .med .a b{color:#9A6B12}
+#pars{max-height:590px;overflow:hidden}
+.par{font:400 16px/1.5 Newsreader;color:#23262C;margin-bottom:12px;padding:4px 8px;margin-left:-8px;border-radius:6px;opacity:0;max-height:0;overflow:hidden;transition:opacity .8s,max-height 1s,background 2.5s}
+.par.vis{opacity:1;max-height:220px}.par.nuevo{background:#DCE8DF}
+.par h4{font:600 12.5px "Instrument Sans";color:var(--v);margin-bottom:2px}
+.par sup{font:600 10px "Instrument Sans";color:var(--v);margin-left:2px}
+.par.choca h4{color:#9A6B12}
+.par.falta{font-style:italic;color:#6A707B}
+.pieza .pie{position:absolute;left:40px;right:40px;bottom:24px;display:flex;gap:10px;align-items:center}
+.pieza .pie b{background:var(--tinta);color:var(--papel);border-radius:10px;padding:11px 16px;font:600 13.5px "Instrument Sans"}
+.pieza .pie span{border:1px solid #C9C4B8;border-radius:10px;padding:10px 14px;font:500 13.5px "Instrument Sans"}
+.pieza .pie small{margin-left:auto;font:400 12px "Instrument Sans";color:#7A818C;text-align:right}
+.fuentes{font:400 11.5px/1.5 "Instrument Sans";color:#7A818C;border-top:1px solid #DCD6C9;padding-top:8px;margin-top:4px}
+</style></head><body>
+<div id="esc">
+<div class="cab"><div class="logo" style="color:var(--hueso)">and<b></b><i>also</i></div><div class="tema">Tu tema · <b>El precio de la vivienda</b> · empezado hoy</div>
+ <div class="ctl"><span id="estado">Demo en marcha</span><button id="pausa">Pausar</button><button id="otra">Volver a empezar</button></div></div>
+<div class="hilo"><div id="lista"></div></div>
+<div class="barra"><em>Bolsillo · 3</em><span id="campo">Guarda un enlace, pega algo o pregunta…</span><b>Añadir</b></div>
+<aside class="pieza"><div class="k"><span>Tu pieza · se escribe mientras investigas</span><span>en vivo</span></div>
+ <h2 id="tesis">Aún no sabes nada de este tema</h2>
+ <div class="med"><div><b id="mp">0</b>piezas</div><div><b id="mh">0</b>hilos abiertos</div><div class="a"><b id="mc">0</b>contradicciones</div><div><b id="mf">0</b>fuentes</div></div>
+ <div id="pars"></div>
+ <div class="pie"><b>Publicar como reportaje</b><span>Ponte a prueba</span><small>Cada frase enlaza<br>a la pieza de la que sale</small></div></aside>
+</div>
+<script>
+{
+const esc=document.getElementById('esc'),$=id=>document.getElementById(id);
+const ajusta=()=>{const s=Math.min(innerWidth/1440,innerHeight/900);esc.style.transform=`translate(-50%,-50%) scale(${s})`};addEventListener('resize',ajusta);ajusta();
+const FOTO='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent('Edificio_Girasol_(Madrid)_01.jpg')+'?width=400';
+// la historia del bucle, paso a paso
+const PASOS=[
+ {escribe:'INE · Índice de Precios de Vivienda, tercer trimestre'},
+ {ent:'tu',who:'Tú · guardado desde el móvil',html:`<div class="guardado"><img src="${FOTO}" alt=""><div class="gx"><small>ine.es · nota de prensa · 4 de diciembre de 2026</small><strong>Índice de Precios de Vivienda, tercer trimestre de 2026</strong><span>Foto del tema: Wikimedia Commons</span></div></div>`,piezas:1,fuentes:1},
+ {ent:'ia',who:'and also · lo que aporta',html:`<p>Primera pieza del tema. La vivienda libre sube un <b>11,9 % en un año</b>, la menor subida en casi dos años, y suma <b>50 trimestres seguidos al alza</b>.</p><div class="tir"><button data-t="frena"><small>Tirar del hilo</small>¿Por qué frena?</button><button class="h"><small>Hueco</small>¿Y el alquiler?</button><button class="k"><small>Contraste</small>¿Qué dicen los portales?</button></div>`,
+  par:{h:'Lo que se sabe',t:'El precio de la vivienda libre subió un 11,9 % en el tercer trimestre de 2026 respecto a un año antes: la menor subida en casi dos años. Lleva 50 trimestres seguidos al alza.',s:1},tesis:'La vivienda sigue subiendo, aunque algo menos',hilos:3},
+ {pulsa:'frena'},
+ {ent:'ia',who:'and also · investigando «¿Por qué frena?»',html:`<div class="busca">buscando la estadística de <i>compraventas de vivienda</i> de octubre de 2026<br>comparando vivienda nueva y usada</div><p>Dos datos que van juntos: las <b>compraventas cayeron un 15,4 %</b> en octubre y la subida de la vivienda usada se moderó al <b>12,1 %</b>. Coinciden en el tiempo; eso no prueba que una cosa cause la otra.</p><div class="tir"><button><small>Tirar del hilo</small>¿Se vende menos porque no hay oferta?</button><button class="h"><small>Hueco</small>Hipotecas y tipos de interés</button></div>`,
+  par:{h:'Por qué frena',t:'A la vez, las compraventas cayeron un 15,4 % en octubre y la subida de la vivienda usada se moderó al 12,1 % (la nueva, al 10,4 %). Coinciden en el tiempo, pero no está claro que una cosa explique la otra.',s:2},piezas:2,fuentes:2,hilos:4,tesis:'La vivienda sigue subiendo, pero se vende menos'},
+ {escribe:'En mi barrio los pisos duran una semana en el portal'},
+ {ent:'tu',who:'Tú · nota',html:`<div class="guardado nota"><strong>«En mi barrio los pisos duran una semana en el portal.»</strong></div>`,piezas:3},
+ {ent:'ia',who:'and also · dónde encaja',html:`<p>Tu nota no casa del todo con la caída de compraventas. Puede que no se contradigan: <b>la media de España esconde barrios muy distintos</b>.</p><div class="choque"><small>Choque</small>Lo que ves en tu barrio frente a un −15,4 % de compraventas en toda España.</div><div class="tir"><button><small>Tirar del hilo</small>¿Qué datos hay por barrios o ciudades?</button></div>`,
+  par:{h:'Lo que no encaja',t:'En mi barrio los pisos duran una semana en el portal, mientras en toda España se vende menos. Puede ser cosa de la media: los mercados locales van a ritmos muy distintos.',choca:1,s:0},choques:1,hilos:5},
+ {pulsa:'portales',sel:'.k'},
+ {ent:'ia',who:'and also · contraste',html:`<div class="busca">leyendo los índices de <i>Idealista</i> y <i>Fotocasa</i> del tercer trimestre</div><p>Los portales dan otras cifras: <b>Idealista, 11,8 %</b>; <b>Fotocasa, 13,8 %</b>. No miden lo mismo: ellos usan el precio que se pide en los anuncios y el INE, el precio firmado ante notario.</p><div class="choque"><small>Ojo con las cifras</small>Tres índices, tres números. Antes de citar uno, di qué mide.</div>`,
+  par:{h:'Ojo con las cifras',t:'Idealista calcula un 11,8 % y Fotocasa un 13,8 % para la vivienda usada. Miden precios de oferta en anuncios; el INE mide compraventas firmadas. Por eso no coinciden.',s:3},piezas:5,fuentes:4,choques:2,hilos:4},
+ {ent:'dia',who:'Mañana, al abrir · desde ayer en tu tema',html:`<p>Sigue abierto <b>«¿Y el alquiler?»</b>. Cuando haya un dato nuevo del INE o de tus fuentes, aparecerá aquí, con lo que cambia en tu pieza.</p><div class="tir"><button class="h"><small>Hueco</small>¿Y el alquiler?</button><button><small>Seguir</small>¿Qué datos hay por barrios?</button></div>`,
+  par:{h:'Lo que falta',t:'Cómo se mueve el alquiler y qué pasa por barrios: dos preguntas abiertas.',falta:1},tesis:'La vivienda sube algo menos, se vende menos y cada índice cuenta una cifra distinta'}];
+const FU=['','INE, Índice de Precios de Vivienda, 3.er trimestre de 2026','Estadística de compraventas de vivienda, octubre de 2026','Idealista y Fotocasa, índices del 3.er trimestre de 2026'];
+let i=0,auto=true,tm=null;const estado={p:0,h:0,c:0,f:0};
+function mueve(){const l=$('lista'),h=l.parentElement.clientHeight,alto=l.scrollHeight;l.style.transform=alto>h?'':'translateY(0)'}
+function escribe(txt,fin){const c=$('campo');c.classList.add('typing');c.textContent='';let k=0;const it=setInterval(()=>{c.textContent=txt.slice(0,++k);if(k>=txt.length){clearInterval(it);setTimeout(()=>{c.classList.remove('typing');c.textContent='Guarda un enlace, pega algo o pregunta…';fin()},600)}},28)}
+function num(id,v){const e=$(id);if(+e.textContent!==v){e.textContent=v;e.animate([{transform:'scale(1.4)',color:'#1E5B3A'},{transform:'none'}],{duration:700})}}
+function paso(){if(i>=PASOS.length){if(auto)tm=setTimeout(reinicia,12000);return}const p=PASOS[i++];
+ if(p.escribe){escribe(p.escribe,()=>{if(auto)tm=setTimeout(paso,300)});return}
+ if(p.pulsa){const bs=[...document.querySelectorAll('.tir button')],b=p.sel?bs.filter(x=>x.matches(p.sel)).pop():bs.find(x=>x.dataset.t===p.pulsa);if(b){b.classList.add('pulsa');setTimeout(()=>{b.classList.remove('pulsa');b.classList.add('usado')},900)}if(auto)tm=setTimeout(paso,1200);return}
+ if(p.ent){const d=document.createElement('div');d.className='ent '+p.ent;d.innerHTML=`<div class="q">${p.ent==='tu'?'Tú':p.ent==='dia'?'☀':'aa'}</div><div class="c"><div class="who">${p.who}</div>${p.html}</div>`;$('lista').append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('vis')))}
+ if(p.par){const q=document.createElement('div');q.className='par'+(p.par.choca?' choca':'')+(p.par.falta?' falta':'');q.innerHTML=`<h4>${p.par.h}</h4>${p.par.t}${p.par.s?`<sup>${p.par.s}</sup>`:p.par.choca?'<sup>tu nota</sup>':''}`;$('pars').append(q);setTimeout(()=>q.classList.add('vis','nuevo'),900);setTimeout(()=>q.classList.remove('nuevo'),4200);
+  const f=$('pars').querySelector('.fuentes');if(f)f.remove();const n=Math.max(...[...$('pars').querySelectorAll('sup')].map(s=>+s.textContent||0),0);if(n){const fd=document.createElement('div');fd.className='fuentes';fd.innerHTML=FU.slice(1,n+1).map((x,k)=>`${k+1}. ${x}`).join('<br>');$('pars').append(fd)}}
+ if(p.tesis)setTimeout(()=>{const t=$('tesis');t.textContent=p.tesis;t.animate([{color:'#1E5B3A'},{color:'#16181D'}],{duration:1600})},1100);
+ if(p.piezas)estado.p=p.piezas;if(p.hilos!=null)estado.h=p.hilos;if(p.choques)estado.c=p.choques;if(p.fuentes)estado.f=p.fuentes;
+ setTimeout(()=>{num('mp',estado.p);num('mh',estado.h);num('mc',estado.c);num('mf',estado.f)},1000);
+ if(auto)tm=setTimeout(paso,p.ent==='tu'?2200:4600)}
+function reinicia(){clearTimeout(tm);i=0;$('lista').innerHTML='';$('pars').innerHTML='';$('tesis').textContent='Aún no sabes nada de este tema';Object.assign(estado,{p:0,h:0,c:0,f:0});['mp','mh','mc','mf'].forEach(x=>$(x).textContent=0);tm=setTimeout(paso,800)}
+$('pausa').onclick=()=>{auto=!auto;$('pausa').textContent=auto?'Pausar':'Seguir';$('estado').textContent=auto?'Demo en marcha':'En pausa';clearTimeout(tm);if(auto)paso()};
+$('otra').onclick=()=>{auto=true;$('pausa').textContent='Pausar';$('estado').textContent='Demo en marcha';reinicia()};
+// un toque en un tirador avanza la demo cuando está en pausa
+document.addEventListener('click',e=>{const b=e.target.closest('.tir button');if(b&&!auto){b.classList.add('usado');paso()}});
+tm=setTimeout(paso,900);
+}
+</script>
+</body></html>
