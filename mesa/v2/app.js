@@ -504,7 +504,7 @@ const VVisor = (() => {
     caja.mo = new MutationObserver(() => { const h = c.querySelector(':scope > .esq'), p = !!(h && h.classList.contains('prueba')); if (p === document.body.classList.contains('en-prueba')) return; document.body.classList.toggle('en-prueba', p); if (p) cierraFicha(); else { const a = c.querySelector('.esq-aviso'); if (a) a.classList.remove('on'); } midePie(); });
     // en el móvil, al tocar el esquema la cabecera se pliega a la fila del logotipo
     // (después del toque, no en pointerdown: plegar mueve el esquema y el toque caía en otra idea, «Un sultán» abría «Saqueo»)
-    const pliega = () => { if (innerWidth <= 760 && !document.body.classList.contains('plegada')) { document.body.classList.add('plegada'); setTimeout(midePie, 30); } };
+    const pliega = () => { if ((innerWidth <= 760 || document.body.classList.contains('primera')) && !document.body.classList.contains('plegada')) { document.body.classList.add('plegada'); setTimeout(midePie, 30); } };
     c.addEventListener('pointerup', () => { clearTimeout(caja.tP); caja.tP = setTimeout(pliega, 450); }, true);
     // toque fantasma: el visor abre la ficha al soltar y el «click» que llega después cae dentro de la ficha recién abierta
     // («Un sultán de 21 años» acababa en «Saqueo, mezquita y capital»). Un click cuyo pointerup fue en el lienzo no vale dentro de la ficha.
@@ -513,7 +513,9 @@ const VVisor = (() => {
     return c;
   }
   const nIdeas = t => t.capas.reduce((s, c) => s + c.elementos.filter(e => e.lado !== 'centro').length, 0) + t.mios.length;
-  function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760; if (m) return { t: 70, b: 16 };
+  function margen(t) { const cab = $('#cab').getBoundingClientRect(), m = innerWidth <= 760, sub = $('#sub'), sb = sub && getComputedStyle(sub).position === 'absolute' && sub.offsetHeight ? sub.getBoundingClientRect().bottom : 0;
+    if (m) return { t: 20 + Math.max(0, sb - cab.bottom), b: 16 };
+    return { t: Math.max(cab.bottom, sb) + 18, l: 36, r: 36, b: 52 }; // marco 08-12: la vista se elige arriba y el perfil va abajo, junto a los hilos; abajo, solo el zoom
     // escritorio: la cabecera arriba, el esquema a todo el ancho debajo y la fila de vistas al pie (pasada 1 de diseño, punto 1)
     const tu = document.getElementById('tu'), tuB = tu && tu.offsetParent ? tu.getBoundingClientRect().bottom : 0; // la fila «¿Tú?» tampoco tapa el esquema
     return { t: Math.max(cab.bottom + 28, tuB + 18), l: 36, r: 36, b: 56 }; }
@@ -530,6 +532,13 @@ const VVisor = (() => {
     const tt = tema(); if (!tt || tt.sinCuenta || (V && V.id !== tt.id) || document.querySelector('.entra')) return; // nunca detrás de «Para que crezca, entra»
     const b = document.querySelector(`#visorE .esq-formas button[data-f="${f}"]`), nom = ((b && b.textContent) || f).trim().toLowerCase(), por = f === 'constelacion' && nom !== 'posturas' ? 'porque estas ideas se agrupan por afinidad' : f === 'tiempo' && nom === 'épocas' ? 'porque esto va de épocas' : PORQUE_F[f];
     // nunca encima del esquema: en el escritorio, texto pequeño en la fila de «Ver como»; en el móvil, en la cabecera. Unos 5 s y se desvanece
+    const bv = document.getElementById('bvista');
+    if (bv && !bv.hidden && bv.offsetParent) { // marco 08-12: bajo el selector de vista, unos 5 s
+      const r = bv.getBoundingClientRect(); let x = document.getElementById('visto'); if (!x) { x = document.createElement('p'); x.id = 'visto'; x.setAttribute('role', 'status'); document.body.appendChild(x); }
+      x.className = 'bajo-vista'; x.innerHTML = `Visto como <b>${esc(nom)}</b>, ${por}. El <b>mapa de ideas</b> está en este menú.`;
+      const w = Math.min(340, innerWidth - 28); x.style.maxWidth = w + 'px'; x.style.left = Math.max(14, Math.min(r.right, innerWidth - 14) - w) + 'px'; x.style.top = (r.bottom + 8) + 'px'; x.style.position = 'fixed';
+      requestAnimationFrame(() => x.classList.add('on')); clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => x.classList.remove('on'), 5000); return;
+    }
     if (innerWidth > 760) {
       const fs = document.querySelector('#visorE .esq-formas'), zm = document.querySelector('#visorE .esq-zoom'); if (!fs) return;
       const r = fs.getBoundingClientRect(), z = zm ? zm.getBoundingClientRect() : { left: innerWidth - 24 };
@@ -543,7 +552,7 @@ const VVisor = (() => {
       clearTimeout(cuentaForma.t); cuentaForma.t = setTimeout(() => { sub.classList.remove('visto'); const t = tema(); if (t && t.id === (V && V.id)) pintaCab(); }, 5000);
     }
   }
-  function quita() { document.body.classList.remove('con-ficha'); clearTimeout(cuentaForma.t); { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); } if (V) { clearTimeout(V.auto); const v = V; try { v.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
+  function quita() { setTimeout(pintaVista, 0); document.body.classList.remove('con-ficha'); clearTimeout(cuentaForma.t); { const x = document.getElementById('visto'); if (x) x.classList.remove('on'); } if (V) { clearTimeout(V.auto); const v = V; try { v.api.destruye(); } catch (e) {} V = null; } const c = document.getElementById('visorE'); if (c) c.hidden = true; document.body.classList.remove('visor-on', 'en-prueba'); }
   function crea(t, quieto) {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
@@ -554,6 +563,7 @@ const VVisor = (() => {
     if (quieto) op.quieto = true;
     const hoja = caja.hoja; hoja.innerHTML = ''; caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });
     const api = (Esquema.montar || Esquema.crea)(hoja, datos(t), op);
+    { const nav = hoja.querySelector('.esq-formas'); if (nav) { (caja.moV || (caja.moV = new MutationObserver(() => pintaVista()))).disconnect(); caja.moV.observe(nav, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); } pintaVista(); }
     V = { id: t.id, api, hoja, firma: firma(t), n: t.capas.length, M, destino, hecho: !op.desde };
     if (primera) { t.verComo = op.desde ? '' : (api.verComo ? api.verComo() : destino); if (!op.desde) V.hecho = true; }
     // «Ponte a prueba» y la ficha: la franja de hilos, los ejemplos y (en el móvil) la cabecera se apartan mientras duran
@@ -979,7 +989,7 @@ function repasa(t, ids) { // «Repásalas»: siempre los huecos de lo último. E
 }
 function pintaTu() { // quién eres, a la vista y en una línea: tres botones y dónde vives. Cambia los hilos al momento (motor/hilos.js)
   let z = $('#tu'); if (!z) { z = document.createElement('div'); z.id = 'tu'; z.className = 'tu'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Quién eres, para que los hilos sean tuyos'); }
-  const sitio = innerWidth > 760 ? document.body : $('#cab'); if (z.parentNode !== sitio) sitio.appendChild(z);
+  const sitio = $('#abajo'); if (z.parentNode !== sitio) sitio.insertBefore(z, $('#puertas')); // marco 08-12: junto a los hilos que cambia
   const p = perfil(), n = p.nivel || nivelDe(p.estudia), otro = p.donde && !DONDE.includes(p.donde);
   z.innerHTML = `<span class="k">¿Tú?</span>${Object.keys(NIVEL).map(k => `<button data-niv="${k}" aria-pressed="${n === k}"${n === k ? ' class="on"' : ''}><span class="lg">${NIVEL[k][0]}</span><span class="ct">${NIVEL[k][2]}</span></button>`).join('')}<span class="donde"><span class="lg">Vivo en</span><button id="tudonde" class="dondeb${p.donde ? ' on' : ''}" aria-haspopup="listbox" aria-expanded="false" aria-label="Dónde vives">${p.donde ? esc(p.donde) : innerWidth > 760 ? 'dime dónde' : '¿dónde?'}</button></span>`;
   if (n === 'uni') { // «Universidad» pide qué estudias: un campo corto, y los hilos cambian al decirlo
@@ -1115,10 +1125,44 @@ function puertasEjemplo(t, ps) {
 }
 function ponDemo(k) { const t = tema(); if (t.capas.some(c => c.id === DEMO[k].id)) return; t.capas.push(JSON.parse(JSON.stringify(DEMO[k]))); momento = null; guarda(); enciende(DEMO[k].id, DEMO[k].elementos); }
 
+// ---------- el marco (rediseño 08-12-2026): la vista y «Ponte a prueba» se eligen arriba ----------
+// Los botones de siempre del visor (.esq-formas) siguen dentro de él, escondidos: el selector los pulsa.
+function pintaVista() {
+  const cab = $('#cab'); let bv = $('#bvista'), bp = $('#bprueba'), mv = $('#mvista');
+  if (!bv) {
+    bv = document.createElement('button'); bv.id = 'bvista'; bv.className = 'bvista'; bv.setAttribute('aria-haspopup', 'true'); bv.setAttribute('aria-expanded', 'false'); bv.hidden = true;
+    bp = document.createElement('button'); bp.id = 'bprueba'; bp.className = 'bprueba'; bp.hidden = true;
+    mv = document.createElement('div'); mv.id = 'mvista'; mv.className = 'mvista'; mv.setAttribute('role', 'menu'); mv.setAttribute('aria-label', 'Ver el tema como');
+    cab.append(bv, bp, mv);
+    const cierra = () => { mv.classList.remove('on'); bv.setAttribute('aria-expanded', 'false'); };
+    bv.onclick = ev => { ev.stopPropagation(); if (mv.classList.contains('on')) return cierra(); pintaMV(); mv.classList.add('on'); bv.setAttribute('aria-expanded', 'true'); const a = mv.querySelector('[aria-checked="true"]') || mv.querySelector('button'); if (a) a.focus({ preventScroll: true }); };
+    bp.onclick = () => { const b = document.querySelector('#visorE .esq-formas [data-prueba]'); if (b) b.click(); };
+    mv.addEventListener('keydown', ev => { if (ev.key === 'Escape') { cierra(); bv.focus(); } if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); const xs = [...mv.querySelectorAll('button')], i = xs.indexOf(document.activeElement); const n = xs[(i + (ev.key === 'ArrowDown' ? 1 : -1) + xs.length) % xs.length]; if (n) n.focus(); } });
+    document.addEventListener('click', ev => { if (!ev.target.closest('#mvista')) cierra(); });
+    pintaVista.cierra = cierra;
+  }
+  const nav = document.querySelector('#visorE:not([hidden]) .esq-formas'), bs = nav ? [...nav.querySelectorAll('.fs [data-f]')] : [], act = bs.find(b => b.classList.contains('on')), pr = nav && nav.querySelector('[data-prueba]'), enP = !!(pr && pr.classList.contains('on'));
+  const hay = !!nav && nav.style.display !== 'none' && bs.length > 1;
+  bv.hidden = bp.hidden = !hay; document.body.classList.toggle('con-vista', hay);
+  if (!hay) { mv.classList.remove('on'); return; }
+  const nom = (act ? act.textContent : '').trim() || (enP ? 'Esquema' : 'Ver como');
+  bv.innerHTML = `<span>${esc(nom)}</span><i aria-hidden="true"></i>`; bv.setAttribute('aria-label', 'Ver como: ' + nom);
+  bp.textContent = enP ? 'Salir de la prueba' : 'Ponte a prueba'; bp.classList.toggle('on', enP);
+  function pintaMV() {
+    const n2 = document.querySelector('#visorE:not([hidden]) .esq-formas'), xs = n2 ? [...n2.querySelectorAll('.fs [data-f]')] : [], p2 = n2 && n2.querySelector('[data-prueba]');
+    mv.innerHTML = xs.map(b => `<button role="menuitemradio" aria-checked="${b.classList.contains('on')}" data-f="${esc(b.dataset.f)}">${esc(b.textContent.trim())}${b.title ? '<small>la suya</small>' : ''}</button>`).join('') + (p2 && innerWidth <= 760 ? `<div class="sep"></div><button class="pr" data-pr>${p2.classList.contains('on') ? 'Salir de la prueba' : 'Ponte a prueba'}</button>` : '');
+    mv.querySelectorAll('[data-f]').forEach(x => x.onclick = ev => { ev.stopPropagation(); const r = document.querySelector(`#visorE .esq-formas [data-f="${CSS.escape(x.dataset.f)}"]`); pintaVista.cierra(); if (r) r.click(); });
+    const xp = mv.querySelector('[data-pr]'); if (xp) xp.onclick = ev => { ev.stopPropagation(); pintaVista.cierra(); if (p2) p2.click(); };
+  }
+}
+// la ficha en el móvil es una hoja: tocar su asa la sube a casi toda la pantalla, y otra vez la baja
+document.addEventListener('click', ev => { if (innerWidth > 760) return; const f = ev.target.closest && ev.target.closest('#visorE .esq-ficha'); if (!f) return; const r = f.getBoundingClientRect(); if (ev.clientY - r.top < 26 && !ev.target.closest('button,a,input')) f.classList.toggle('alta'); });
+
 // ---------- temas ----------
 function pintaMenu() {
   const m = $('#menu');
-  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(nombreTema(t))} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(t.sinCuenta ? 'tu semilla' : t.ejemplo ? 'ejemplo' : (NOMBRE_ESC[t.escenario] || ''))}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(nombreTema(tema()))}»</button>` : '') + `<button class="borra" id="mperfil">Tu perfil${perfil().donde ? ': ' + esc(perfil().donde) : ''}${perfil().estudia ? ' · ' + esc(perfil().estudia) : ''}</button><button class="borra" id="mvieja">Tu mesa de antes</button>`;
+  m.innerHTML = `<button class="nuevo" id="mmundo">Tu mundo</button>` + est.temas.map(t => `<button data-abre="${t.id}" class="${t.id === est.actual ? 'act' : ''}">${esc(nombreTema(t))} <small style="color:var(--gris);font:400 10px var(--dato)">${esc(t.sinCuenta ? 'tu semilla' : t.ejemplo ? 'ejemplo' : (NOMBRE_ESC[t.escenario] || ''))}</small></button>`).join('') + `<button class="nuevo" id="mnuevo">＋ Tema nuevo</button>` + (tema() ? `<button class="borra" id="mborra">Borrar «${esc(nombreTema(tema()))}»</button>` : '') + `<button class="borra" id="mperfil">Tu perfil${perfil().donde ? ': ' + esc(perfil().donde) : ''}${perfil().estudia ? ' · ' + esc(perfil().estudia) : ''}</button><button class="borra" id="mcuenta">${esc(codigo() ? 'Tu cuenta' : 'Entrar')}</button><button class="borra" id="mvieja">Tu mesa de antes</button>`;
+  $('#mcuenta').onclick = () => { m.classList.remove('on'); $('#bcuenta').click(); };
   $('#mperfil').onclick = () => { m.classList.remove('on'); fichaPerfil(); };
   m.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { m.classList.remove('on'); abre(b.dataset.abre); });
   $('#mnuevo').onclick = $('#mmundo').onclick = () => { m.classList.remove('on'); muestraInicio(true); };
