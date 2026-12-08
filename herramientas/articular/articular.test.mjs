@@ -252,5 +252,21 @@ const hEj = A.normaliza(Object.assign({}, hj, { ejes: EJ, ideas: hj.ideas.map((i
 ok(!hEj.escenario.viable.constelacion && quitados(hEj, /sin posturas/), `ejes: en un esquema sin posturas que los pidan, fuera (${hEj.escenario.principal})`);
 ok(!A.lee(grabado('filosofica-1-esquema.txt'), { hoy: HOY }).ejes && !A.lee(grabado('filosofica-1-esquema.txt'), { hoy: HOY }).verificacion.avisos.some(a => /ejes/.test(a)), 'ejes: si la IA no los da, ni ejes ni aviso');
 
+// datos para los gráficos animados (08-12-2026): solo con fuente buena y números de verdad; pasan a la capa de mesa/v2
+{ const r = JSON.parse(JSON.stringify(CASOS[0].r)); r.datos = [
+    { t: 'Población de Granada', u: 'habitantes', serie: [['1480', 50000], ['1500', '35.000'.replace('.', '')], ['1530', 40000]], fuente: 'https://www.ine.es/x' },
+    { t: 'Solo en Wikipedia', serie: [['a', 1], ['b', 2]], fuente: 'https://es.wikipedia.org/wiki/X' },
+    { t: 'Sin fuente', serie: [['a', 1], ['b', 2]] },
+    { t: 'Sin números', serie: [['a', 'mucho'], ['b', 'poco']], fuente: 'https://www.ine.es/y' }];
+  const e = A.lee('<json>' + JSON.stringify(r) + '</json>', { hoy: '2026-12-05' }), c = A.aCapa ? A.aCapa(e, 'x') : null;
+  ok(e.datos && e.datos.length === 1 && e.datos[0].serie.length === 3 && e.datos[0].serie[1][1] === 35000 && e.verificacion.avisos.some(a => /Wikipedia: fuera/.test(a)) && e.verificacion.avisos.some(a => /no tenía fuente/.test(a)), `datos: solo el gráfico con fuente oficial y números (${(e.datos || []).length}); Wikipedia y sin fuente, fuera`);
+  ok(!c || (c.datos && c.datos[0].t === 'Población de Granada'), 'datos: pasan a la capa que pinta mesa/v2'); }
+// lo que trajo la IA real con Granada (08-12-2026): años como si fueran cifras y una fila de «total»
+{ const r = JSON.parse(JSON.stringify(CASOS[0].r)); r.datos = [
+    { t: 'Fases de la Reconquista', u: 'años', serie: [['Invasión', 711], ['Reino nazarí', 1238], ['Guerra de Granada', 1482], ['Fin', 1492], ['Duración total (711-1492)', 781]], fuente: 'https://www.ine.es/z' },
+    { t: 'Moriscos por zona', u: 'personas', serie: [['Albaicín', 900], ['Alpujarras', 1500], ['Total', 2400]], fuente: 'https://www.ugr.es/m' }];
+  const e = A.lee('<json>' + JSON.stringify(r) + '</json>', { hoy: '2026-12-05' });
+  ok(e.datos && e.datos.length === 1 && e.datos[0].serie.length === 2 && e.verificacion.avisos.some(a => /fechas, no cifras/.test(a)) && e.verificacion.avisos.some(a => /quitado el total/.test(a)), `datos: fuera las fechas disfrazadas de cifras y la fila de total (${JSON.stringify(e.datos)})`); }
+
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien.');
 process.exit(fallos ? 1 : 0);

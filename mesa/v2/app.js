@@ -470,7 +470,7 @@ const VVisor = (() => {
   const VER_AR = { tiempo: 'tiempo', museo: 'tiempo', mapa: 'mapa', constelacion: 'constelacion', actores: 'actores', causa: 'causa', campo: 'campo', ideas: 'ideas' };
   const suya = t => (t.padre && 'esquema') || (t.grabado && VER_EJ[t.grabado]) || VER_AR[(t.formaLibre && t.formaLibre.ver) || ''] || VER[t.forma] || 'ideas';
   const abierta = t => ['filosofia', 'ia'].includes(t.forma) || ['filosofica', 'ia'].includes((t.formaLibre || {}).tipo) || (t.formaLibre || {}).centro === 'posturas'; // una pregunta filosófica no «es así»: se discute
-  const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.clase === 'tema de estudio' ? 'tema' : t.escenario === 'pregunta' ? 'pregunta' : 'hecho', clase: t.clase || undefined, visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, ejes: t.ejes || undefined, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [] })), mios: t.mios, lazos: t.lazos });
+  const datos = t => ({ id: t.id, titulo: t.titulo, sub: t.sub, tipo: t.clase === 'tema de estudio' ? 'tema' : t.escenario === 'pregunta' ? 'pregunta' : 'hecho', clase: t.clase || undefined, visualizacion: suya(t), papeles: rotulos(t), para_estudiar: t.estudiar || null, ejes: t.ejes || undefined, capas: t.capas.map((c, k) => ({ id: c.id, titulo: c.titulo, q: k ? c.q : '', elementos: c.elementos.map(e => Object.assign({}, e, t.ajustes[e.id] || {}, e.lado === 'centro' && e.marca === 'comprobado' && abierta(t) ? { marca: 'discutido' } : {})), rutas: c.rutas || [], datos: c.datos || (c.esquema && c.esquema.datos) || undefined })), mios: t.mios, lazos: t.lazos });
   function caja() {
     let c = document.getElementById('visorE'); if (c) return c;
     c = document.createElement('div'); c.id = 'visorE'; document.getElementById('articula').after(c);
@@ -524,7 +524,7 @@ const VVisor = (() => {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
     const destino = suya(t), tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), primera = !t.verComo;
-    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, imagen: imagenDe, ampliar: i => ampliaHito(t, i), ampliado: i => !!hijoDe(t, i), onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
+    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, imagen: imagenDe, ampliar: i => ampliaHito(t, i), ampliado: i => !!hijoDe(t, i), ilustrar: i => ilustraIdea(t, i), ilustrada: i => (t.ilus && t.ilus[i.id]) || '', onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
       onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) { t.tocado = t.tocado || Date.now(); t.toque = Date.now(); apagaVisto(); } cierraFicha(); guarda(t); } };
     if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
@@ -1559,7 +1559,7 @@ function capaDeEsquema(es, t, q) {
   const ej_ = es.ejes || (es.escenario && es.escenario.ejes); if (ej_ && !t.ejes) t.ejes = ej_; // la constelación de posturas: dos ejes con sus polos, si el motor los trae
   const r = es.reflexiona || {}, sigue = (es.sigue || []).slice(0, 4).map(s => ({ q: s.q, tipo: ['amplia', 'profundiza', 'relaciona', 'decide'].includes(s.tipo) ? s.tipo : 'amplia' }));
   const escapa = (r.escapa || [])[0]; if (escapa && escapa.q && sigue.length < 5) sigue.push({ q: escapa.q, tipo: 'escapa' });
-  return { id: Math.random().toString(36).slice(2, 8), q, escenario: FL.esc, titulo: es.titulo || q, resumen: es.subtitulo || '', tiempo: 'ninguno', elementos: els, rutas: (es.relaciones || []).map(x => ({ de: x.de, a: x.a, tipo: x.tipo || '', porque: x.porque || '' })), puertas: sigue, titulo_tema: es.titulo || '', subtitulo: es.subtitulo || '', esquema: es };
+  return { id: Math.random().toString(36).slice(2, 8), q, escenario: FL.esc, titulo: es.titulo || q, resumen: es.subtitulo || '', tiempo: 'ninguno', elementos: els, rutas: (es.relaciones || []).map(x => ({ de: x.de, a: x.a, tipo: x.tipo || '', porque: x.porque || '' })), puertas: sigue, titulo_tema: es.titulo || '', subtitulo: es.subtitulo || '', datos: es.datos || undefined, esquema: es };
 }
 const previoDe = t => { const ideas = [], c = centroDe_(t); t.capas.forEach(k => (k.elementos || []).forEach(e => { if (e.lado !== 'centro') ideas.push({ id: e.id, papel: e.lado, n: e.n }); })); return ideas.length ? { centro: c ? { n: c.n } : null, ideas: ideas.slice(-30), escenario: { principal: (t.formaLibre && t.formaLibre.ver) || 'ideas' } } : null; };
 const centroDe_ = t => { for (const c of t.capas) { const e = (c.elementos || []).find(x => x.lado === 'centro'); if (e) return e; } return null; };
@@ -1709,6 +1709,14 @@ async function ampliaHito(t, i) {
     const h = est.temas.find(x => !antes.has(x.id)); const pa = ampliando; ampliando = null;
     if (h) { h.padre = h.padre || pa; t.hijos = Object.assign({}, t.hijos || {}, { [i.id]: h.id }); t.mod = Date.now(); guarda(t); guarda(h); if (tema() === h) { pintaCab(); aviso(`Ampliamos «${esc(q)}» como tema propio. Vuelves a «${esc(nombreTema(t))}» desde arriba.`, true); } }
   }
+}
+// ilustración generada (prueba con tope): solo al pulsar «Ilustrar esta idea»; la guarda el tema y va siempre rotulada como generada
+async function ilustraIdea(t, i) {
+  if (!codigo()) { const e = new Error(); e.mensaje = 'Entra en tu cuenta para ilustrar'; throw e; }
+  const r = await fetch(API + '/ilustra', { method: 'POST', headers: { 'content-type': 'application/json', 'x-andalso-codigo': codigo() }, body: JSON.stringify({ que: [i.titulo, i.lema || ''].filter(Boolean).join('. ').slice(0, 300), tema: nombreTema(t) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) { const e = new Error(); e.mensaje = (j.error && j.error.message) || 'No ha salido: prueba otra vez'; throw e; }
+  const url = API + j.url; t.ilus = Object.assign({}, t.ilus || {}, { [i.id]: url }); t.mod = Date.now(); guarda(t); return url;
 }
 // imágenes del esquema: Wikimedia Commons, solo licencias abiertas, con crédito, y solo lugares, obras y cosas (nunca personas)
 const IMG_PERSONAS = /retrato|portrait|busto|\bbust\b|selfie|people|gente|persona|presiden|minist|rueda de prensa|comparecen|\bking\b|\bqueen\b|\brey\b|\breina\b|emperador|emperor|\bactor\b|actriz|actress|singer|cantante|futbolista|footballer|\bmen\b|\bwomen\b|hombres|mujeres|niños|children|births|deaths|nacidos|fallecidos|self-portrait|autorretrato/i;

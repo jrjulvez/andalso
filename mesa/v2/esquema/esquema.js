@@ -164,11 +164,37 @@
     const a = r.de != null ? r.de : r.a, b = r.de != null ? r.a : (r.b != null ? r.b : r.hasta);
     return { a: String(a), b: String(b), tipo: normTipo(r.tipo), tipoTxt: r.tipo || '', porque: r.porque || '', mia: !!r.mia };
   }
+  // gráficos animados: las series con fuente que trae el motor (capa.datos), sin repetir
+  function graficosDe(d) {
+    const out = [], vistos = new Set();
+    [].concat(d.graficos || [], ...(Array.isArray(d.capas) ? d.capas : []).map(c => (c && c.datos) || [])).forEach(g => { if (!g || !g.t || !Array.isArray(g.serie) || vistos.has(g.t)) return; const serie = g.serie.filter(x => Array.isArray(x) && x[0] != null && Number.isFinite(+x[1])).map(x => [String(x[0]).slice(0, 40), +x[1]]); if (serie.length < 2) return; vistos.add(g.t); out.push({ t: String(g.t).slice(0, 80), u: String(g.u || '').slice(0, 24), serie: serie.slice(0, 12), fuente: /^https?:\/\//.test(g.fuente || '') ? String(g.fuente) : '' }); });
+    return out.slice(0, 6);
+  }
+  // un gráfico animado en SVG: línea si las etiquetas son años (3 o más), barras si no. Las barras crecen y la línea se traza al aparecer
+  function grafico(g, W, H) {
+    const vs = g.serie.map(x => x[1]), n = vs.length, max = Math.max(...vs, 0), min = Math.min(0, ...vs), rango = (max - min) || 1;
+    const fmt = v => { const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' mil mill.' : a >= 1e6 ? (v / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' mill.' : v.toLocaleString('es-ES', { maximumFractionDigits: 1 }); };
+    const tiempo = n >= 3 && g.serie.every(x => /^\s*-?\d{3,4}\s*$/.test(x[0])), T = 20, B = 24, ah = H - T - B, y = v => T + ah - (v - min) / rango * ah;
+    let svg = '';
+    if (tiempo) {
+      const ts = g.serie.map(x => +x[0]), t0 = Math.min(...ts), t1 = Math.max(...ts), X = t => 14 + ((t - t0) / ((t1 - t0) || 1)) * (W - 28);
+      const pts = g.serie.map(x => [X(+x[0]), y(x[1])]), d = pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+      svg += `<path class="area" d="${d}L${pts[n - 1][0].toFixed(1)},${T + ah}L${pts[0][0].toFixed(1)},${T + ah}Z"/><path class="linea" pathLength="1" d="${d}"/>`;
+      svg += pts.map((p, k) => `<circle class="pt" style="--i:${k}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`).join('');
+      [0, n - 1].concat(n > 4 ? [vs.indexOf(max)] : []).filter((k, j, a) => a.indexOf(k) === j).forEach(k => { const p = pts[k]; svg += `<text class="v" style="--i:${k}" x="${p[0].toFixed(1)}" y="${(p[1] - 8).toFixed(1)}" text-anchor="${k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}">${esc(fmt(vs[k]))}</text><text class="e" x="${p[0].toFixed(1)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}">${esc(g.serie[k][0])}</text>`; });
+    } else {
+      const bw = (W - 8) / n, w = Math.min(46, bw * .62);
+      g.serie.forEach((x, k) => { const cx = 4 + bw * (k + .5), y0 = y(Math.max(0, x[1])), h = Math.max(1.5, Math.abs(y(x[1]) - y(0)));
+        svg += `<rect class="gbar" style="--i:${k}" x="${(cx - w / 2).toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/><text class="v" style="--i:${k}" x="${cx.toFixed(1)}" y="${(y0 - 6).toFixed(1)}" text-anchor="middle">${esc(fmt(x[1]))}</text><text class="e" x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(x[0].length > 12 ? x[0].slice(0, 11) + '.' : x[0])}</text>`; });
+    }
+    let host = ''; try { host = g.fuente ? new URL(g.fuente).hostname.replace(/^www\./, '') : ''; } catch (e) { }
+    return `<div class="graf" style="width:${W}px"><b>${esc(g.t)}</b>${g.u ? `<small>${esc(g.u)}</small>` : ''}<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${svg}</svg>${host ? `<a class="ff" href="${esc(g.fuente)}" target="_blank" rel="noopener noreferrer">Fuente: ${esc(host)}</a>` : ''}</div>`;
+  }
   function normaliza(d) {
     if (!d || typeof d !== 'object') throw new Error('Esquema vacío');
     d = JSON.parse(JSON.stringify(d));
     const esTema = sinAc(d.tipo) === 'tema' || /^tema( de estudio)?$/.test(sinAc(d.clase || ''));
-    const E = { id: d.id || 'esquema', tipo: esTema ? 'tema' : d.tipo || '', titulo: d.titulo || d.titulo_tema || d.entrada || '', sub: d.sub || d.subtitulo || '', estudiar: d.para_estudiar || null, forma: d.forma || '', visualizacion: d.visualizacion || d.escenario || '', ideas: [], relaciones: [], epocas: d.epocas || [], hilos: [], rotulos: d.papeles || {}, centro: null };
+    const E = { id: d.id || 'esquema', tipo: esTema ? 'tema' : d.tipo || '', titulo: d.titulo || d.titulo_tema || d.entrada || '', sub: d.sub || d.subtitulo || '', estudiar: d.para_estudiar || null, forma: d.forma || '', visualizacion: d.visualizacion || d.escenario || '', ideas: [], relaciones: [], epocas: d.epocas || [], hilos: [], rotulos: d.papeles || {}, centro: null, graficos: graficosDe(d) };
     if (Array.isArray(d.papeles)) { E.rotulos = {}; d.papeles.forEach(p => { if (p && p.id && p.nombre) E.rotulos[ALIAS[sinAc(p.id)] || sinAc(p.id)] = p.nombre; }); }
     if (d.escenario && typeof d.escenario === 'object') { E.visualizacion = d.escenario.principal || ''; E.otras = d.escenario.otras || []; if (Array.isArray(d.escenario.salas) && !E.epocas.length) E.epocas = d.escenario.salas; }
     if (Array.isArray(d.salas) && !E.epocas.length) E.epocas = d.salas;
@@ -687,7 +713,11 @@
           if (!hojas.length) cur += 34;
           const y1 = cur - 16, ym = (y0 + y1) / 2; filas.push({ g, P, y0, y1, ym }); cur += 30;
         });
+        // las cifras: cada serie con fuente, en un gráfico que se anima al aparecer
+        const grs = E.graficos || [], GW = 340, GH = 150, gPos = [];
+        if (grs.length) { const y0 = cur; grs.forEach(g => { gPos.push({ g, y: cur }); cur += GH + 78; }); const y1 = cur - 40; filas.push({ g: { nombre: 'Las cifras', c: LUZ, xs: grs }, P: null, y0: y0 + 9, y1, ym: (y0 + 9 + y1) / 2 }); cur += 30; }
         const off = -(cur - 30) / 2;
+        gPos.forEach(p => rot.push({ x: xI - 6, y: p.y + off, html: grafico(p.g, GW, GH), cl: 'grafico' }));
         Object.values(pos).forEach(p => { p.y += off; });
         filas.forEach(f => { f.y0 += off; f.y1 += off; f.ym += off;
           if (f.P) pos[f.P.id] = { x: xG + 6, y: f.ym - 8, lado: 'der', c: LUZ, pista: 'Tu pregunta' };
@@ -711,6 +741,8 @@
         if (hojas.length) svg.push(`<path class="llave" style="stroke:${g.c}" d="M14,${y0} H6 V${cur - 14} H14"/>`);
         cur += 22;
       });
+      const grs = E.graficos || [], GWm = Math.min(330, tam().W - 70);
+      if (grs.length) { rot.push({ x: 0, y: cur + 6, html: 'Las cifras' + `<i>${grs.length}</i>`, cl: 'grupo', c: LUZ }); cur += 30; grs.forEach(g => { rot.push({ x: 24, y: cur, html: grafico(g, GWm, 136), cl: 'grafico' }); cur += 136 + 80; }); }
       return { pos, lazos: relLazos(pos, 'solo-foco', 'flujoL'), fondo: { svg: svg.join(''), rot }, kmin: 1, kmax: 1, fijos: true, arriba: true };
     };
 
@@ -1395,6 +1427,7 @@
         ${i.matiz ? `<p class="matiz">${esc(i.matiz)}</p>` : ''}
         ${estado || fs.length || i.quien || i.leyenda ? `<div class="estado">${estado ? `<span>Estado <b class="${estado[0]}">${esc(estado[1])}</b></span>` : ''}${i.leyenda ? `<span><b class="duda">Es una leyenda</b></span>` : ''}${fs.length ? `<span>${fs.length > 1 ? 'Fuentes' : 'Fuente'} ${fs.map(fl).join(' · ')}</span>` : ''}</div>${i.quien ? `<p class="dato">Lo dice: ${esc(i.quien)}</p>` : ''}` : ''}
         ${rels.length ? `<h3>Se une con</h3><ul>${rels.map((r, k) => { const otro = porId(r.a === id ? r.b : r.a), t = TIPOS[r.tipo] || [r.tipoTxt || r.tipo, r.tipoTxt || r.tipo]; return `<li><button data-ir="${esc(otro.id)}" data-k="${k}" style="--c:${COLOR[otro.papel] || HUESO}"><i>${r.a === id ? '→ ' + esc(t[0]) : '← ' + esc(t[1])}</i>${esc(otro.titulo)}${r.porque ? `<small>${esc(r.porque)}</small>` : ''}</button></li>`; }).join('')}</ul>` : ''}
+        ${i.centro && (E.graficos || []).length ? `<h3>Las cifras</h3><div class="grafs">${E.graficos.map(g => grafico(g, 318, 118)).join('')}</div>` : ''}
         <h3>${i.mia ? 'Tu idea' : 'Tu nota'}</h3><textarea rows="2" placeholder="${i.mia ? 'Cuéntate algo más de esta idea' : 'Lo que tú piensas, o lo que te quieres llevar'}">${esc(i.nota || '')}</textarea>
         <div class="acc"><button data-unir>Unir con otra idea</button>${i.mia ? '<button class="gris" data-quita>Quitar tu idea</button>' : ''}</div>`;
       // ampliar: la idea se hace tema propio (se desgrana para estudiarla); si ya lo es, se abre
@@ -1405,10 +1438,20 @@
         ficha.querySelector('h2').insertAdjacentElement('afterend', z);
         z.querySelector('[data-ampliar]').onclick = () => { try { op.ampliar(i); } catch (e) { setTimeout(() => { throw e; }); } };
       }
+      // ilustración generada (prueba): solo si la pides; siempre dice que lo es, nunca pasa por foto del hecho
+      let ilu = ''; try { ilu = typeof op.ilustrada === 'function' ? op.ilustrada(i) || '' : ''; } catch (e) { }
+      const pintaIlu = url => { const f = document.createElement('figure'); f.className = 'img ilu'; f.innerHTML = `<div><i style="background-image:url(&quot;${esc(String(url).replace(/["\\\n]/g, ''))}&quot;)"></i></div><figcaption><b>Ilustración generada con IA</b> · no es una foto del hecho</figcaption>`; const k = ficha.querySelector('.k'); (ficha.querySelector('figure.img') || k).insertAdjacentElement('afterend', f); return f; };
+      if (ilu) pintaIlu(ilu);
+      else if (typeof op.ilustrar === 'function' && !i.mia && !i.pregunta && (i.centro || conImagen(i))) {
+        const acc = ficha.querySelector('.acc'), bI = document.createElement('button'); bI.className = 'gris'; bI.dataset.ilustra = ''; bI.textContent = 'Ilustrar esta idea';
+        acc.appendChild(bI);
+        bI.onclick = () => { bI.disabled = true; bI.textContent = 'Ilustrando… (unos segundos)';
+          Promise.resolve(op.ilustrar(i)).then(url => { if (!url) throw 0; if (S.foco === id) { bI.remove(); pintaIlu(url); } }).catch(e => { bI.disabled = false; bI.textContent = (e && e.mensaje) || 'No ha salido: prueba otra vez'; }); };
+      }
       // su imagen, si la tiene (con su crédito)
       if (N.img && N.img.url) {
         const f = document.createElement('figure'); f.className = 'img';
-        f.innerHTML = `<div style="background-image:url(&quot;${esc(String(N.img.url).replace(/["\\\n]/g, ''))}&quot;)"></div><figcaption>${esc(N.img.autor || 'Wikimedia Commons')}${N.img.lic ? ' · ' + esc(N.img.lic) : ''}${N.img.pag ? ` · <a href="${esc(N.img.pag)}" target="_blank" rel="noopener noreferrer">Commons</a>` : ''}</figcaption>`;
+        f.innerHTML = `<div><i style="background-image:url(&quot;${esc(String(N.img.url).replace(/["\\\n]/g, ''))}&quot;)"></i></div><figcaption>${esc(N.img.autor || 'Wikimedia Commons')}${N.img.lic ? ' · ' + esc(N.img.lic) : ''}${N.img.pag ? ` · <a href="${esc(N.img.pag)}" target="_blank" rel="noopener noreferrer">Commons</a>` : ''}</figcaption>`;
         ficha.querySelector('.k').insertAdjacentElement('afterend', f);
       }
       ficha.classList.add('on'); if (!cont.classList.contains('con-ficha')) { cont.classList.add('con-ficha'); emite('ficha', true); }

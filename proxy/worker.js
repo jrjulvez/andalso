@@ -186,6 +186,13 @@ async function atender(req, env) {
     if (!b) return new Response('', { status: 404 });
     return new Response(b, { status: 200, headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' } });
   }
+  // ---- público: una ilustración generada (por su huella) ----
+  const mil = ruta.match(/^\/il\/([a-f0-9]{32})$/);
+  if (req.method === 'GET' && mil) {
+    const b = kv ? await kv.get('il:' + mil[1], 'arrayBuffer') : null;
+    if (!b) return new Response('', { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+    return new Response(b, { status: 200, headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=2592000, immutable', 'Access-Control-Allow-Origin': '*' } });
+  }
   const mv = ruta.match(/^\/v\/([A-Za-z0-9]{6,16})$/);
   if (req.method === 'GET' && mv) {
     const app = (env.APP_URL || 'https://andalso.news/').replace(/\/?$/, '/');
@@ -370,6 +377,9 @@ async function atender(req, env) {
     const o = await leePagina(url);
     return json({ url, titulo: o.titulo || '', sitio: o.sitio || '', desc: o.desc || '', texto: o.texto || '' });
   }
+
+  // ---- ilustrar una idea (prueba con tope): solo cuando la persona lo pide, nunca personas, siempre «Ilustración generada» ----
+  if (req.method === 'POST' && ruta === '/ilustra') return await ilustra(req, env, kv, { rol, codigo, json, err });
 
   if (req.method === 'GET' && ruta === '/yo') {
     const usadas = rol !== 'maestro' ? await valor(claveCupo) : 0;
@@ -688,6 +698,62 @@ async function derivaClave(clave, sal) {
 
 function sumar(kv, clave) { return suma(clave, 1, DIA * 120); }
 
+
+// ---------- ilustraciones generadas (prueba con tope que decidió el fundador el 08-12-2026) ----------
+// Amazon Nova Canvas en Bedrock. Solo cuando la persona pulsa «Ilustrar»; nunca personas ni texto; en la app va siempre como
+// «Ilustración generada», nunca como foto del hecho. Tope duro: IL_TOPE_USD en total (reserva atómica en el Contador antes de llamar,
+// y se devuelve si falla) e IL_DIA por código y día. Lo gastado cuenta también en el total de los créditos de AWS.
+const IL_MODELO = 'amazon.nova-canvas-v1:0', IL_PRECIO = 0.06, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['eu-west-1', 'us-east-1'];
+const IL_ESTILO = 'Editorial illustration for a cultural magazine, ink drawing with muted watercolor washes, documentary and historically plausible, calm wide composition, empty of people';
+const IL_NEG = 'people, person, human, figure, silhouette, face, portrait, crowd, soldier, hands, body, text, letters, words, caption, watermark, signature, logo, flag with text, photograph';
+async function ilustra(req, env, kv, { rol, codigo, json, err }) {
+  if (!kv) return err('sin_almacen', 'Falta el almacén.', 501);
+  let b = {}; try { b = await req.json(); } catch (e) {}
+  const que = String(b.que || '').replace(/\s+/g, ' ').trim().slice(0, 300), tema = String(b.tema || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (que.length < 3) return err('peticion', 'Falta qué ilustrar.', 400);
+  const h = (await huella('il|' + que + '|' + tema)).slice(0, 32);
+  if (await kv.get('ilm:' + h)) return json({ url: '/il/' + h, h, cache: true }); // ya hecha: no se paga dos veces
+  const cfg = await config(kv);
+  if ((await gastoAWS(kv)) + IL_PRECIO >= cfg.presupuesto_aws) return err('pausa', 'Se ha gastado el presupuesto de pruebas.', 403);
+  if (!(await suma('ild:' + hoy() + ':' + codigo, 1, DIA * 2, rol === 'maestro' ? 40 : IL_DIA)).ok) return err('cupo', 'Hoy ya has pedido muchas ilustraciones. Mañana más.', 429);
+  const res = await suma('ilgasto:total', IL_PRECIO, 0, IL_TOPE_USD);
+  if (!res.ok) { salud('il:tope'); return err('tope', 'La prueba de ilustraciones ha llegado a su tope.', 403); }
+  const devuelve = () => suma('ilgasto:total', -IL_PRECIO, 0).catch(() => {});
+  try {
+    // 1. lo que se ve, en inglés y sin personas (Haiku, céntimos de céntimo)
+    let escena = '';
+    const pet = { anthropic_version: 'bedrock-2023-05-31', max_tokens: 140, system: 'You write prompts for an illustrator. Describe in English, in at most 45 words, a single visual scene that helps a student understand the idea: places, buildings, objects, maps, landscapes, tools or documents. Never people, figures, faces or crowds; never text or letters. Historically accurate. Reply with the description only.', messages: [{ role: 'user', content: `Tema: ${tema}\nIdea: ${que}` }] };
+    const rh = await invocaBedrock(BEDROCK_EQUIV['claude-haiku-5-5'], pet, env, { timeout: 25000 });
+    if (rh && rh.estado === 200) { try { const d = JSON.parse(rh.texto); escena = ((d.content || [])[0] || {}).text || ''; await sumarGastoAWS(kv, 'claude-haiku-5-5', d.usage); } catch (e) {} }
+    escena = String(escena || que).replace(/\s+/g, ' ').trim().slice(0, 600);
+    // 2. la imagen
+    const cuerpo = { taskType: 'TEXT_IMAGE', textToImageParams: { text: (escena + '. ' + IL_ESTILO).slice(0, 1000), negativeText: IL_NEG }, imageGenerationConfig: { numberOfImages: 1, width: 1024, height: 576, quality: 'standard', cfgScale: 7, seed: parseInt(h.slice(0, 6), 16) % 858993459 } };
+    let ultimo = null;
+    for (const reg of IL_REGIONES) {
+      let r; try { r = await fetch(`https://bedrock-runtime.${reg}.amazonaws.com/model/${encodeURIComponent(IL_MODELO)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+      catch (e) { ultimo = { estado: 0, texto: String(e && e.name || e) }; continue; }
+      const t = await r.text();
+      if (r.ok) {
+        let img = ''; try { img = (JSON.parse(t).images || [])[0] || ''; } catch (e) {}
+        if (!img) { ultimo = { estado: r.status, texto: 'sin imagen' }; break; }
+        const bin = Uint8Array.from(atob(img), c => c.charCodeAt(0));
+        await kv.put('il:' + h, bin, { metadata: { que: que.slice(0, 120) } });
+        await kv.put('ilm:' + h, JSON.stringify({ que, tema, escena, reg, cuando: new Date().toISOString() }));
+        await sumarGastoAWS(kv, 'claude-haiku-5-5', { coste_extra_aws: 0.04 }); salud('il:ok');
+        // lo reservado se ajusta a lo que cuesta de verdad (0,04 la estándar)
+        await suma('ilgasto:total', 0.04 - IL_PRECIO, 0).catch(() => {});
+        return json({ url: '/il/' + h, h, escena });
+      }
+      ultimo = { estado: r.status, texto: t.slice(0, 300) };
+      if (r.status === 400 && /content|filter|blocked|policy/i.test(t)) break; // lo ha frenado el filtro: no se insiste
+    }
+    await devuelve(); salud('il:error');
+    if (kv) await kv.put('il:ultimo_error', JSON.stringify(Object.assign({ cuando: new Date().toISOString() }, ultimo || {})), { expirationTtl: DIA * 7 });
+    // motivo sin datos internos, para saber desde fuera si falta acceso al modelo o lo ha frenado el filtro
+    const u = ultimo || {}, motivo = /content|filter|blocked|policy/i.test(u.texto || '') ? 'filtro' : u.estado === 403 || /access|denied|not available|authoriz/i.test(u.texto || '') ? 'acceso' : u.estado === 0 ? 'red' : u.estado === 429 ? 'cuota' : 'otro';
+    return json({ error: { type: 'ilustra', message: 'No se ha podido ilustrar esta idea.', motivo, estado: u.estado || 0 } }, 502);
+  } catch (e) { await devuelve(); salud('il:error'); return err('ilustra', 'No se ha podido ilustrar esta idea.', 502); }
+}
 
 // ---------- Bedrock (AWS) ----------
 async function bedrockFetch(key, url, cuerpo) {
