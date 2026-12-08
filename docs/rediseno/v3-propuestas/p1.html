@@ -1,0 +1,132 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>P1 · Mesa</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--noche:#0B0D12;--hueso:#F2EEE6;--sec:#A3A8B2;--tenue:#6A707B;--luz:#8FD1A0;--aviso:#E8B65A;--fina:rgba(255,255,255,.09);--media:rgba(255,255,255,.18)}
+body{background:radial-gradient(1200px 700px at 46% 52%,#141821 0%,var(--noche) 70%);color:var(--hueso)}
+.cab{position:absolute;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:14px;padding:0 26px;border-bottom:1px solid var(--fina);background:rgba(11,13,18,.7);z-index:5}
+.cab h1{font:600 16px Inst;color:var(--hueso)}
+.cab .chev{width:28px;height:28px;border:1px solid var(--fina);border-radius:50%;display:grid;place-items:center;color:var(--sec);font-size:11px}
+.cab .der{margin-left:auto;display:flex;gap:10px;align-items:center}
+.pill{height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--fina);display:inline-flex;align-items:center;gap:8px;font:500 14px Inst;color:var(--hueso);background:rgba(20,23,30,.8)}
+.pill.verde{color:var(--luz);border-color:rgba(143,209,160,.4)}
+.pill.lleno{background:var(--hueso);color:var(--noche);border-color:var(--hueso);font-weight:600}
+svg.l{position:absolute;inset:0;z-index:1;pointer-events:none}
+.n{position:absolute;z-index:2;width:210px;transform:translate(-50%,-50%);text-align:center}
+.n .p{width:12px;height:12px;border-radius:50%;margin:0 auto 8px;background:var(--c,#cfd3da);box-shadow:0 0 0 4px rgba(255,255,255,.04),0 0 18px var(--c,#cfd3da)}
+.n .t{font:500 15.5px/1.3 Inst;color:var(--hueso)}
+.n .m{font:400 12px Inst;color:var(--tenue);margin-top:4px}
+.n.foto{width:200px}
+.n.foto img{width:200px;height:118px;object-fit:cover;border-radius:10px;margin:0 auto 10px;border:1px solid var(--fina);filter:contrast(1.05)}
+.n.centro{width:420px}
+.n.centro .p{width:22px;height:22px;background:var(--hueso);box-shadow:0 0 0 8px rgba(242,238,230,.06),0 0 40px rgba(242,238,230,.5)}
+.n.centro .t{font:400 30px/1.15 Gloock;letter-spacing:-.005em}
+.n.centro .se{display:inline-block;margin-bottom:12px;font:500 12.5px Inst;color:var(--aviso);border:1px solid rgba(232,182,90,.4);border-radius:999px;padding:3px 10px}
+.n.hueco .p{background:none;border:1.5px dashed var(--sec);box-shadow:none;width:16px;height:16px}
+.n.hueco .t{color:var(--sec);font-style:normal}
+.n.hueco .m{color:var(--luz)}
+.n.tuyo .p{--c:var(--luz)}
+.n.tuyo .t{color:var(--luz)}
+.grupo{position:absolute;z-index:2;font:italic 400 17px Newsreader;color:var(--sec)}
+.abajo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:860px;z-index:5}
+.hilos{display:flex;gap:10px;margin-bottom:10px}
+.hilo{flex:1;border:1px solid var(--fina);border-radius:12px;padding:9px 14px;background:rgba(18,21,28,.85);font:500 14px/1.3 Inst}
+.hilo i{display:block;font:500 12px Inst;color:var(--luz);font-style:normal;margin-bottom:2px}
+.campo{display:flex;align-items:center;border:1px solid var(--media);border-radius:14px;background:rgba(18,21,28,.95);padding:6px}
+.campo span{flex:1;padding:0 12px;color:var(--tenue);font-size:16px}
+.campo b{background:var(--hueso);color:var(--noche);border-radius:10px;padding:11px 18px;font:600 14px Inst}
+/* barra de instrumentos */
+.instr{position:absolute;z-index:8;display:flex;gap:4px;padding:5px;border-radius:14px;background:rgba(22,25,32,.97);border:1px solid var(--media);box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translate(-50%,-100%)}
+.instr button{padding:9px 13px;border-radius:10px;font:500 14px Inst;white-space:nowrap}
+.instr button:hover,.instr button.on{background:rgba(255,255,255,.07)}
+.instr button.v{color:var(--luz)}
+.instr::after{content:"";position:absolute;left:150px;bottom:-7px;width:12px;height:12px;background:rgba(22,25,32,.97);border-right:1px solid var(--media);border-bottom:1px solid var(--media);transform:translateX(-50%) rotate(45deg)}
+.sel .p{box-shadow:0 0 0 6px rgba(143,209,160,.18),0 0 0 7px rgba(143,209,160,.55),0 0 24px var(--c)!important}
+.sel img{outline:2px solid var(--luz);outline-offset:3px}
+.mini{position:absolute;z-index:7;right:26px;top:84px;width:330px;border:1px solid var(--media);border-radius:14px;background:#12151B;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:18px 18px 16px}
+.mini img{width:100%;height:150px;object-fit:cover;border-radius:9px;margin-bottom:12px}
+.mini h3{font:400 21px/1.2 Gloock;margin-bottom:8px}
+.mini p{font:400 15.5px/1.5 Newsreader;color:#d9d5cd}
+.mini .f{font:400 12px Inst;color:var(--tenue);margin-top:10px}
+.aviso{position:absolute;z-index:9;left:50%;top:78px;transform:translateX(-50%);background:var(--luz);color:var(--noche);border-radius:999px;padding:10px 18px;font:600 14px Inst;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.nace .p{--c:var(--luz);animation:none;box-shadow:0 0 0 10px rgba(143,209,160,.12),0 0 40px var(--luz)!important}
+.nace .t{color:var(--hueso)}
+.etq{position:absolute;z-index:3;transform:translate(-50%,-50%);font:500 12.5px Inst;color:var(--luz);background:var(--noche);border:1px solid rgba(143,209,160,.45);border-radius:999px;padding:3px 10px}
+.prog{position:absolute;z-index:6;width:330px;transform:translate(-50%,0);border:1px solid rgba(143,209,160,.35);border-radius:12px;background:rgba(16,20,22,.95);padding:12px 14px;font:400 13px/1.5 Inst;color:var(--sec)}
+.prog b{color:var(--luz);font-weight:600}
+.prog .bar{height:3px;border-radius:2px;background:var(--fina);margin-top:10px;overflow:hidden}.prog .bar i{display:block;height:100%;width:58%;background:var(--luz)}
+.fantasma{position:absolute;z-index:2;width:190px;transform:translate(-50%,-50%);text-align:center;opacity:.55}
+.fantasma .p{width:12px;height:12px;border-radius:50%;margin:0 auto 8px;border:1.5px dashed var(--luz)}
+.fantasma .t{height:10px;border-radius:5px;background:rgba(143,209,160,.25);margin:6px auto;width:80%}
+.fantasma .t+.t{width:55%}
+/* tu pieza */
+.velo{position:absolute;inset:60px 0 0 0;background:rgba(8,9,12,.55);z-index:6}
+.pieza{position:absolute;z-index:7;top:60px;right:0;bottom:0;width:600px;background:#F4F1EA;color:#16181D;padding:34px 44px;overflow:hidden;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.pieza .k{font:500 13px Inst;color:#5C6470;display:flex;justify-content:space-between}
+.pieza h2{font:400 38px/1.08 Gloock;letter-spacing:-.01em;margin:14px 0 14px}
+.pieza .entr{font:italic 400 19px/1.45 Newsreader;color:#3A3F47;margin-bottom:16px}
+.pieza img{width:100%;height:170px;object-fit:cover;margin-bottom:6px}
+.pieza .pie{font:400 11px Inst;color:#7A818C;margin-bottom:16px}
+.pieza h4{font:600 13px Inst;color:#1E5B3A;margin:14px 0 4px}
+.pieza p{font:400 16px/1.5 Newsreader;color:#23262C}
+.pieza .bot{position:absolute;left:44px;right:44px;bottom:24px;display:flex;gap:10px}
+.pieza .bot b{background:#16181D;color:#F4F1EA;border-radius:10px;padding:12px 18px;font:600 14px Inst}
+.pieza .bot span{border:1px solid #C9C4B8;border-radius:10px;padding:12px 18px;font:500 14px Inst}
+.usada .t{color:var(--luz)!important}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><h1 style="margin-left:14px">¿Nos quitará el trabajo la IA?</h1><span class="chev">▼</span>
+ <div class="der"><span class="pill">Mapa de ideas ▾</span><span class="pill verde">Ponte a prueba</span><span class="pill lleno">Hazlo tema</span></div></div>
+<svg class="l" id="lineas" width="1440" height="900"></svg>
+<div class="grupo" style="left:120px;top:110px">Lo que se sabe</div>
+<div class="grupo" style="left:1020px;top:110px">De qué depende</div>
+<div class="grupo" style="left:120px;top:470px">Ya ha pasado antes</div>
+<div class="grupo" style="left:1060px;top:452px">Lo que viene</div>
+
+<div class="n centro" id="c" style="left:690px;top:330px"><span class="se">Se discute</span><div class="p"></div><div class="t">¿La IA elimina más empleos de los que crea, o solo los transforma?</div></div>
+<div class="n foto" id="a" style="left:250px;top:250px;--c:#E8D9A8"><img src="fotos/datos.jpg"><div class="p"></div><div class="t">40 % del empleo mundial, expuesto a la IA</div><div class="m">FMI, 2024</div></div>
+<div class="n" id="d" style="left:450px;top:150px;--c:#E8D9A8"><div class="p"></div><div class="t">87.714 despidos atribuidos a la IA en EE. UU. en 2026</div><div class="m">hasta mayo</div></div>
+<div class="n" id="b" style="left:1120px;top:200px;--c:#E8B65A"><div class="p"></div><div class="t">Exposición no significa pérdida: depende de la tarea</div></div>
+<div class="n" id="e" style="left:1230px;top:330px;--c:#E07A5F"><div class="p"></div><div class="t">Los jóvenes ven menos puestos de entrada</div></div>
+<div class="n foto" id="f" style="left:250px;top:615px;--c:#B8C7E0"><img src="fotos/cajero.jpg"><div class="p"></div><div class="t">El cajero automático no acabó con los empleados de banca</div></div>
+<div class="n foto" id="g" style="left:500px;top:615px;--c:#B8C7E0"><img src="fotos/visicalc.jpg"><div class="p"></div><div class="t">La hoja de cálculo cambió el oficio del contable</div></div>
+<div class="n foto" id="h" style="left:750px;top:615px;--c:#B8C7E0"><img src="fotos/telar.jpg"><div class="p"></div><div class="t">El telar de Jacquard ya se programaba con tarjetas (1804)</div></div>
+<div class="n foto" id="o" style="left:1150px;top:600px;--c:#C9A7EB"><img src="fotos/oficina.jpg"><div class="p"></div><div class="t">16 millones menos de empleos de oficina para 2032</div><div class="m">previsión</div></div>
+<div class="n tuyo" id="y" style="left:930px;top:575px"><div class="p"></div><div class="t">Lo tuyo: en mi trabajo la IA ya clasifica documentos</div></div>
+<div class="n hueco" id="h1" style="left:450px;top:420px" data-en="1 2 5"><div class="p"></div><div class="t">¿Y en España?</div><div class="m">Investígalo</div></div>
+<div class="n hueco" id="h2" style="left:1310px;top:120px"><div class="p"></div><div class="t">Falta la otra postura: quien cree que no se perderá empleo</div><div class="m">Investígalo</div></div>
+
+<div class="abajo" data-en="1 2 3 4"><div class="hilos"><div class="hilo"><i>Para entenderlo</i>¿Qué empleos nuevos creó el cajero automático?</div><div class="hilo"><i>Se cruza con tu tema de vivienda en Madrid</i>¿Qué formación hará falta en Madrid si caen los empleos de oficina?</div><div class="hilo"><i>La otra postura</i>¿Quién cree que no habrá pérdida neta de empleo?</div></div><div class="campo"><span>Pregunta algo o pega lo que has leído</span><b>Traer</b></div></div>
+<!-- 2 · instrumentos -->
+<div class="instr" style="left:420px;top:500px" data-en="2"><button>Pregunta sobre esto</button><button class="on">Relaciónala con…</button><button>Lo contrario</button><button>Pon lo tuyo</button><button class="v">Hazla tema</button></div>
+<div class="mini" data-en="2"><img src="fotos/cajero.jpg"><h3>El cajero automático no acabó con los empleados de banca</h3><p>Llegó en los años setenta y, durante décadas, el número de empleados de sucursal siguió creciendo: cada oficina necesitaba menos gente, pero se abrieron más.</p><div class="f">Bessen, <i>Learning by Doing</i> (2015) · Foto: Per Ivar Lindekrantz · Commons · CC BY 4.0</div></div>
+<!-- 3 · relacionar -->
+<div class="aviso" data-en="3">Relacionado: la IA explica qué tienen que ver y lo deja en el mapa</div>
+<div class="n nace" id="r" style="left:470px;top:418px" data-en="3"><div class="p"></div><div class="t">El cajero automatizó una tarea, no el oficio: el empleado pasó a vender y asesorar</div><div class="m" style="color:var(--luz)">Nuevo · Bessen, 2015</div></div>
+<div class="etq" style="left:330px;top:500px" data-en="3">explica</div>
+<!-- 4 · hueco -->
+<div class="prog" style="left:450px;top:452px" data-en="4"><b>Investigando «¿Y en España?»</b><br>buscando «empleo e inteligencia artificial España 2026»<br>leyendo ine.es, bde.es, funcas.es<div class="bar"><i></i></div></div>
+<div class="n hueco" id="h1b" style="left:450px;top:420px" data-en="4"><div class="p" style="border-color:var(--luz)"></div><div class="t" style="color:var(--luz)">¿Y en España?</div></div>
+<div class="fantasma" style="left:330px;top:395px" data-en="4"><div class="p"></div><div class="t"></div><div class="t"></div></div>
+<div class="fantasma" style="left:580px;top:470px" data-en="4"><div class="p"></div><div class="t"></div><div class="t"></div></div>
+<!-- 5 · tu pieza -->
+<div class="velo" data-en="5"></div>
+<div class="pieza" data-en="5"><div class="k"><span>Tu tema · compuesto con lo que has reunido</span><span>9 ideas · 6 fuentes</span></div>
+<h2>La IA y el trabajo: lo que se sabe, lo que se discute y lo que me toca</h2>
+<div class="entr">Nadie sabe si la IA destruirá más empleo del que crea. Lo que sí se sabe es que expone mucho trabajo, y que otras máquinas cambiaron oficios sin vaciarlos.</div>
+<img src="fotos/telar.jpg"><div class="pie">Telar de Jacquard con tarjetas perforadas. Foto: Stephencdickson · Wikimedia Commons · CC BY-SA 4.0</div>
+<h4>Lo que se sabe</h4><p>Un 40 % del empleo mundial está expuesto a la IA (FMI, 2024). En EE. UU. ya se atribuyen 87.714 despidos a la IA en 2026.</p>
+<h4>Ya ha pasado antes</h4><p>El cajero automatizó una tarea, no el oficio: hubo más sucursales y el empleado pasó a asesorar.</p>
+<h4>Lo que falta</h4><p>Qué pasa en España y quién defiende que no se perderá empleo neto.</p>
+<div class="bot"><b>Guardar como tema</b><span>Compartir</span><span>Seguir investigando</span></div></div>
+<script>
+const S = new URLSearchParams(location.search).get('s') || '1';
+document.querySelectorAll('[data-en]').forEach(e => { if (!e.dataset.en.split(' ').includes(S)) e.style.display = 'none'; });
+if (S === '2' || S === '3') document.getElementById('f').classList.add('sel');
+if (S === '3') document.getElementById('b').classList.add('sel');
+if (S === '5') ['a','d','f','h','y','c'].forEach(i => document.getElementById(i).classList.add('usada'));
+const L = [['c','a'],['c','d'],['c','b'],['c','e'],['c','f'],['c','g'],['c','h'],['c','o'],['c','y'],['c','h2',1],['f','g',2]];
+if (S === '3') L.push(['f','r',3],['r','b',3]); if (S === '4') L.push(['h1b','a',1],['c','h1b',1]); else if (S !== '3') L.push(['c','h1',1]);
+const svg = document.getElementById('lineas'), pos = id => { const e = document.getElementById(id), r = e.querySelector('.p').getBoundingClientRect(); return [r.x + r.width/2, r.y + r.height/2]; };
+svg.innerHTML = L.map(([x,y,k]) => { const [x1,y1] = pos(x), [x2,y2] = pos(y), mx = (x1+x2)/2, my = (y1+y2)/2 - 30;
+  const st = k === 3 ? 'stroke="#8FD1A0" stroke-width="2"' : k === 1 ? 'stroke="rgba(163,168,178,.35)" stroke-dasharray="4 6"' : k === 2 ? 'stroke="rgba(184,199,224,.25)"' : 'stroke="rgba(242,238,230,.12)"';
+  return `<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" ${st}/>`; }).join('');
+</script></body></html>

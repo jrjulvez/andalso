@@ -20,6 +20,7 @@ Disallow: /mesa/guardar/
 Disallow: /mesa/v2/ideas/
 Disallow: /mesa/v2/esquema/index.html
 Disallow: /app/
+Disallow: /prototipos/
 Disallow: /creativo/
 Disallow: /comunidad/
 Disallow: /finanzas/

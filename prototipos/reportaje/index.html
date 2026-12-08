@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>and also · escena y conjunto</title>
+<meta name="claude:search" content="Prototipo animado de and also que cuenta un tema como reportaje en dos escalas: escenas a pantalla completa y una vista de conjunto con todas las escenas, ramas y relaciones. Se pasa de una a otra con un zoom. Incluye tres temas: la caída de Roma, la caída del Muro de Berlín y la final de la Eurocopa de 2024, con gráficos animados en blanco y negro.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Gloock;src:url(/fonts/gloock.woff2)}@font-face{font-family:Newsreader;src:url(/fonts/newsreader.woff2)}@font-face{font-family:Newsreader;font-style:italic;src:url(/fonts/newsreader-italic.woff2)}@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2)}@font-face{font-family:"Spline Sans Mono";src:url(/fonts/spline-sans-mono.woff2)}
+/* VOICE: reportaje nocturno y sobrio
+   IDEA: un documental con dos escalas: la escena y la mesa de montaje donde se ve todo
+   PICTURE: gráficos vivos en blanco y negro (series, líneas de tiempo, flujos, campo)
+   COLOUR and TYPE: negro, hueso y un verde de luz; Gloock, Newsreader, Instrument Sans
+   LAYOUT: escenario 1440×900 escalado; escena a sangre o conjunto en tres franjas */
+:root{color-scheme:dark;--hueso:#F2EEE6;--sec:#B3AEA5;--tenue:#77736C;--luz:#8FD1A0;--papel:#F4F1EA;--tinta:#16181D;--v:#1E5B3A}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#050505;overflow:hidden}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--hueso);-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#esc{position:absolute;left:50%;top:50%;width:1440px;height:900px;overflow:hidden;background:#050505;transform-origin:50% 50%}
+.cab{position:absolute;inset:0 0 auto 0;height:68px;display:flex;align-items:center;gap:28px;padding:0 40px;z-index:20;background:linear-gradient(rgba(5,5,5,.85),rgba(5,5,5,0))}
+.logo{font:400 24px/1 Gloock;display:flex;align-items:baseline;gap:5px}.logo i{font:italic 400 24px/1 Newsreader}.logo b{width:2px;height:20px;background:var(--luz);transform:translateY(3px)}
+.temas{display:flex;gap:4px}
+.temas button{font:500 14px "Instrument Sans";color:var(--sec);background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer}
+.temas button.on{color:var(--hueso);background:rgba(255,255,255,.08)}
+.cab .der{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px;font:500 14px "Instrument Sans";color:var(--hueso);background:rgba(0,0,0,.35);cursor:pointer}
+.btn.n{background:var(--hueso);color:var(--tinta);border-color:var(--hueso);font-weight:600}
+.btn:focus-visible,.temas button:focus-visible,.card:focus-visible,.e:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+.ctl{display:flex;gap:6px;align-items:center;font:500 12.5px "Instrument Sans";color:var(--tenue);margin-right:6px}
+.ctl button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:var(--hueso);cursor:pointer}
+/* escena */
+#vista{position:absolute;inset:0;transform-origin:0 0;z-index:5}
+#vista .foto{position:absolute;inset:0;width:1440px;height:900px;object-fit:cover;filter:grayscale(1) brightness(.5) contrast(1.12);opacity:0;transition:opacity 1.2s}
+#vista .foto.vis{opacity:1;animation:kb 14s ease-out forwards}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.fimg{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.75);display:block}
+.cred a{color:inherit}
+#vista canvas{position:absolute;inset:0;width:1440px;height:900px}
+#vista .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.55) 40%,rgba(5,5,5,0) 62%)}
+.txt{position:absolute;left:96px;top:210px;width:600px}
+.k{font:500 13px "Instrument Sans";color:var(--sec)}
+.txt h1{font:400 58px/1.0 Gloock;letter-spacing:-.022em;margin-top:10px;text-wrap:balance}
+.txt h1 .p{display:inline-block;opacity:0;transform:translateY(.3em);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.txt.on h1 .p{opacity:1;transform:none}
+.txt .fr{font:400 20px/1.5 Newsreader;color:#E6E1D8;margin-top:18px;opacity:0;transition:opacity .8s .9s}
+.txt .fu{font:400 12px "Instrument Sans";color:var(--tenue);margin-top:14px;opacity:0;transition:opacity .8s 1.2s}
+.txt.on .fr,.txt.on .fu{opacity:1}
+.txt .tes{display:inline-block;margin-top:22px;font:500 13.5px "Instrument Sans";color:var(--luz);border:1px solid rgba(143,209,160,.4);border-radius:999px;padding:8px 14px;cursor:pointer;opacity:0;transition:opacity .8s 1.5s}
+.txt.on .tes{opacity:1}
+.tira{position:absolute;left:0;right:0;bottom:0;height:122px;display:flex;align-items:center;gap:10px;padding:0 40px;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.6))}
+.tira .lab{flex:none;width:80px;font:500 12.5px/1.4 "Instrument Sans";color:var(--sec)}.tira .lab b{display:block;color:var(--hueso);font-size:14px}
+.e{position:relative;width:122px;height:80px;border-radius:8px;overflow:hidden;background:#111214;flex:none;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:outline-color .4s}
+.e canvas{width:100%;height:100%;display:block;opacity:.8}
+.e b{position:absolute;left:9px;right:8px;bottom:7px;font:500 11.5px/1.2 "Instrument Sans";text-shadow:0 1px 6px #000}
+.e i{position:absolute;left:9px;top:6px;font:400 11px "Spline Sans Mono",monospace;font-style:normal;color:var(--sec)}
+.e.act{outline-color:var(--hueso)}.e.hueco{background:none;border:1.5px dashed rgba(255,255,255,.3)}.e.tuyo{background:#163122}.e.tuyo b{color:var(--luz)}
+.tira .todo{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;font:600 13.5px/1.3 "Instrument Sans";background:rgba(255,255,255,.06);cursor:pointer;color:var(--hueso);text-align:left}
+.tira .todo small{display:block;font:400 12px "Instrument Sans";color:var(--sec)}
+/* conjunto */
+#conj{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(1100px 700px at 50% 55%,#111312,#050505 75%)}
+#conj.on{pointer-events:auto}
+.ch{position:absolute;left:40px;right:40px;top:84px}
+.ch .k{color:var(--luz)}
+.ch h2{font:400 34px/1.1 Gloock;letter-spacing:-.01em;margin-top:6px;width:1100px;text-wrap:balance}
+#conj svg{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#conj.on .card{opacity:1;transform:none}
+.card .th{border-radius:8px;overflow:hidden;background:#111214;height:88px;position:relative;outline:2px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.card:hover .th{outline-color:rgba(242,238,230,.6)}
+.card .th canvas{width:100%;height:100%;display:block}
+.card .th i{position:absolute;left:8px;top:6px;font:400 11px "Spline Sans Mono",monospace;font-style:normal;color:var(--sec)}
+.card .s{font:500 11.5px "Instrument Sans";color:var(--tenue);margin-top:9px}
+.card .t{font:500 14px/1.28 "Instrument Sans";margin-top:3px}
+.card.hueco .th{background:none;border:1.5px dashed rgba(255,255,255,.3)}.card.hueco .t{color:var(--sec)}
+.card.tuyo .th{background:#163122}.card.tuyo .t{color:var(--luz)}
+.card.act .th{outline-color:var(--hueso)}
+.rama{position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 11px;background:rgba(16,16,18,.92);font:400 15px/1.25 Newsreader;color:#DAD5CC;opacity:0;transition:opacity .6s .5s}
+.rama small{display:block;font:500 11px "Instrument Sans";color:var(--luz);margin-bottom:3px}
+#conj.on .rama{opacity:1}
+.rel{position:absolute;transform:translateX(-50%);font:500 12.5px "Instrument Sans";color:var(--luz);background:#070807;border:1px solid rgba(143,209,160,.35);border-radius:999px;padding:4px 11px;white-space:nowrap;opacity:0;transition:opacity .5s}
+.rel.vis{opacity:1}
+.eje{display:none}
+.cpie{position:absolute;left:40px;right:40px;bottom:28px;display:flex;gap:22px;font:400 12.5px "Instrument Sans";color:var(--tenue)}
+.cpie b{font-weight:500;color:var(--sec)}
+.cpie .der{margin-left:auto}
+.muestra{position:absolute;right:40px;bottom:136px;font:400 11.5px "Instrument Sans";color:var(--tenue);z-index:6}
+</style></head><body>
+<div id="esc">
+<div class="cab"><div class="logo">and<b></b><i>also</i></div>
+ <div class="temas" id="temas"></div>
+ <div class="der"><div class="ctl"><span id="estado">Demo</span><button id="pausa" aria-label="Pausar">❚❚</button></div><button class="btn" id="bconj">Ver todo junto</button><span class="btn n">Publicar</span></div></div>
+<div id="conj"><div class="ch"><div class="k" id="ck"></div><h2 id="ct"></h2></div><div class="eje"></div><svg id="arcos" width="1440" height="900"></svg><div id="cards"></div>
+ <div class="cpie"><span><b>Arriba</b> ramas para profundizar</span><span><b>En medio</b> tu relato, en orden</span><span><b>Abajo</b> lo que une unas escenas con otras</span><span class="der">Toca una escena para entrar</span></div></div>
+<div id="vista"><img class="foto" id="fv" alt=""><canvas id="cv" width="1440" height="900"></canvas><div class="velo"></div>
+ <div class="txt" id="txt"><div class="k" id="tk"></div><h1 id="th"></h1><div class="fr" id="tf"></div><div class="fu" id="tu"></div><div class="tes" id="ttes">Ver cómo encaja en el conjunto</div></div>
+ <div class="muestra">Muestra de diseño · fotos de Wikimedia Commons con su autor · cifras aproximadas donde se indica</div>
+ <div class="tira" id="tira"></div></div>
+</div>
+<script>
+{
+const T={
+roma:{nombre:'La caída de Roma',k:'Tu reportaje · historia · modo estudiar',tesis:'Roma no cayó en un día: Occidente se deshizo en dos siglos y Oriente siguió mil años más',
+ esc:[
+ {foto:['Roman_Forum_Temple_of_Saturn.jpg','Nicholas Hartmann','CC BY-SA 4.0'],s:'La pregunta',t:'476: un rey bárbaro depone al último emperador de Occidente',f:'Odoacro envía las insignias imperiales a Constantinopla. En Roma casi nadie lo vivió como el fin del mundo.',u:'Anónimo Valesiano · fuente antigua',v:['num','476']},
+ {s:'Las causas',t:'La moneda se vació antes que el imperio',f:'El denario pasó de casi plata pura a un simple baño: entre los siglos I y III perdió más del 90 % de su plata.',u:'Estimaciones numismáticas · aproximadas',v:['serie',[[14,97],[64,93],[117,87],[180,76],[211,50],[238,45],[260,15],[274,4]],'% de plata del denario','d. C.']},
+ {s:'Las causas',t:'Más de veinte emperadores en cincuenta años',f:'La crisis del siglo III: ejércitos que nombraban emperador, golpes y fronteras abiertas a la vez.',u:'235-284 d. C. · cada raya, un cambio de emperador (aprox.)',v:['ticks',26,'235','284']},
+ {foto:['Theodosian_Walls_of_Constantinople,_Istanbul_(37905571151).jpg','Carole Raddato','CC BY-SA 2.0'],s:'Lo que pasó',t:'395: el imperio se parte en dos para siempre',f:'A la muerte de Teodosio, Arcadio gobierna Oriente y Honorio Occidente. Solo una mitad iba a sobrevivir.',u:'',v:['num','395']},
+ {s:'Lo que se discute',t:'378 y 410: derrotas y saqueos',f:'En Adrianópolis los godos matan al emperador Valente; en 410 Alarico saquea Roma. ¿Invasión, o migración pactada que se torció?',u:'',v:['tiempo',[[378,'Adrianópolis'],[410,'Saqueo de Alarico'],[455,'Saqueo vándalo'],[476,'Odoacro']],370,485]},
+ {foto:['Theodosian_Walls_of_Constantinople,_Istanbul_(24053561188).jpg','Carole Raddato','CC BY-SA 2.0'],s:'Lo que vino',t:'Oriente siguió mil años más',f:'El Imperio romano de Oriente, con capital en Constantinopla, cayó en 1453.',u:'',v:['tiempo',[[395,'División'],[476,'Cae Occidente'],[1453,'Cae Constantinopla']],380,1480]},
+ {s:'Lo que falta',t:'¿Y el clima y la peste?',f:'Falta investigar el enfriamiento del 536 y la peste de 541.',u:'',hueco:1},
+ {foto:['Teatro_romano_de_Mérida._España-3.jpg','Luis Miguel Bugallo Sánchez (Lmbuga)',''],s:'Lo tuyo',t:'Lo que vi en Mérida',f:'El teatro sigue en pie: la ciudad no se vació de golpe.',u:'ejemplo de nota personal',tuyo:1,v:['num','II']}],
+ ramas:[[0,'Lo contrario','Peter Brown: no cayó, se transformó (1971)'],[0,'Más lejos','Ward-Perkins: sí hubo derrumbe, lo dice la cerámica'],[5,'Más lejos','Bizancio: ¿seguía siendo Roma?'],[2,'El dato','Quién nombraba al emperador']],
+ rel:[[1,2,'sin dinero, los golpes se multiplican'],[3,5,'por eso solo cayó una mitad'],[0,7,'una caída que no se notó en las calles'],[4,0,'el final de una cadena']]},
+muro:{nombre:'El Muro de Berlín',k:'Tu reportaje · política · modo curiosear',tesis:'El muro cayó por un error en una rueda de prensa, pero llevaba meses agrietándose',
+ esc:[
+ {foto:['Berlin_Wall_death_strip,_1977.jpg','George Garrigues',''],s:'El origen',t:'13 de agosto de 1961: Berlín amanece partida',f:'La RDA cierra la frontera en una noche. Primero alambre; después, hormigón.',u:'',v:['num','1961']},
+ {s:'Las causas',t:'Antes del muro se iban por miles',f:'Unos 2,7 millones de personas dejaron la RDA entre 1949 y 1961. El muro cortó la sangría.',u:'Salidas hacia el Oeste, en miles por año · aproximado',v:['serie',[[1950,198],[1952,182],[1953,331],[1955,253],[1957,262],[1959,144],[1961,207],[1962,21],[1965,30]],'miles de salidas al año','',1961]},
+ {foto:['Gedenkstätte_Berliner_Mauer,_Todesstreifen.jpg','Wikimedia Commons',''],s:'El dato',t:'Al menos 140 personas murieron en el muro',f:'Es la cifra del estudio del Centro de Historia Contemporánea de Potsdam.',u:'',v:['num','140']},
+ {s:'Lo que se discute',t:'1989: Hungría abre una puerta',f:'En septiembre Hungría deja pasar a los alemanes del Este hacia Austria. El muro ya tenía una salida lateral.',u:'',v:['flujo',1]},
+ {s:'Lo que pasó',t:'Leipzig, 9 de octubre: 70.000 en la calle',f:'Las manifestaciones de los lunes crecen y el régimen no dispara.',u:'',v:['puntos',1400]},
+ {s:'Lo que pasó',t:'9 de noviembre: un papel mal leído',f:'En directo, un portavoz anuncia que se puede viajar «de inmediato». Esa misma noche se abren los pasos.',u:'',v:['tiempo',[[19,'La rueda de prensa'],[21,'Gente en los pasos'],[23.5,'Se abre Bornholmer Straße']],17,25,'h']},
+ {s:'Lo que vino',t:'3 de octubre de 1990: una sola Alemania',f:'Once meses después llega la reunificación.',u:'',v:['num','1990']},
+ {s:'Lo que falta',t:'¿Qué pasó con la economía del Este?',f:'Falta investigar la Treuhand y el paro de los noventa.',u:'',hueco:1}],
+ ramas:[[3,'Más lejos','Moscú no mandó los tanques'],[5,'El detalle','La rueda de prensa, minuto a minuto'],[0,'Lo contrario','Cómo lo justificaba la RDA'],[4,'Más lejos','Las iglesias como refugio de la protesta']],
+ rel:[[1,0,'el muro nace para frenar esto'],[3,5,'con una salida abierta, el muro ya no contenía'],[4,5,'la calle presionaba cuando llegó el error'],[5,6,'en once meses']]},
+euro:{nombre:'Eurocopa 2024',k:'Tu reportaje · deporte · modo curiosear',tesis:'Siete de siete: España ganó la Eurocopa con un fútbol más vertical y los más jóvenes',
+ esc:[
+ {foto:['Berlin_Olympiastadion_03.jpg','Olaf Tausch','CC BY 3.0'],s:'La noticia',t:'Berlín, 14 de julio de 2024: España 2, Inglaterra 1',f:'Nico Williams abre el marcador, Palmer empata y Oyarzabal marca el 2-1 a cuatro minutos del final.',u:'',v:['campo',[[47,'Nico Williams','e'],[73,'Palmer','i'],[86,'Oyarzabal','e']]]},
+ {s:'El dato',t:'Siete partidos, siete victorias',f:'Nadie había ganado todos sus partidos en una Eurocopa. Y 15 goles: récord del torneo.',u:'Goles de España por partido',v:['barras',[3,1,1,4,2,2,2],['CRO','ITA','ALB','GEO','ALE','FRA','ING']]},
+ {s:'El contexto',t:'Cuarta Eurocopa: más que nadie',f:'1964, 2008, 2012 y 2024.',u:'',v:['tiempo',[[1964,'1.ª'],[2008,'2.ª'],[2012,'3.ª'],[2024,'4.ª']],1958,2030]},
+ {s:'Lo que se discute',t:'¿Adiós al tiqui-taca?',f:'Extremos abiertos y ataques rápidos. ¿Ruptura con el estilo de 2008 y 2012, o evolución?',u:'',v:['flujo',0]},
+ {s:'El protagonista',t:'Lamine Yamal: 16 años y un gol a Francia',f:'El goleador más joven de la historia de la Eurocopa; cumplió 17 la víspera de la final.',u:'',v:['num','16']},
+ {foto:['Olympiastadion_Berlin_Innenansicht.jpg','Jan Künzel',''],s:'El protagonista',t:'Rodri, mejor jugador del torneo',f:'El centro que equilibraba la velocidad de las bandas.',u:'',v:['red',1]},
+ {s:'Lo que falta',t:'¿De dónde salen tantos jóvenes?',f:'Falta investigar las canteras y la sub-21.',u:'',hueco:1},
+ {s:'Lo tuyo',t:'Lo vi en un bar de Madrid',f:'Nadie se sentó en los últimos diez minutos.',u:'ejemplo de nota personal',tuyo:1}],
+ ramas:[[0,'El detalle','La jugada del 2-1, paso a paso'],[1,'El detalle','La prórroga ante Alemania: Merino en el 119'],[3,'Los datos','La posesión, partido a partido'],[4,'Más lejos','Los más jóvenes en ganar un gran torneo']],
+ rel:[[4,3,'la juventud explica la velocidad'],[1,2,'un récord dentro de una racha histórica'],[5,3,'alguien tenía que sostener el vértigo'],[0,7,'lo que se vivió en la calle']]}};
+const esc=document.getElementById('esc'),$=id=>document.getElementById(id);
+const ajusta=()=>{const s=Math.min(innerWidth/1440,innerHeight/900);esc.style.transform=`translate(-50%,-50%) scale(${s})`};addEventListener('resize',ajusta);ajusta();
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sem=3;const rnd=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};
+const H='rgba(242,238,230,',L='#8FD1A0';
+const FP=(n,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(n)+'?width='+w;
+const nombreF=n=>n.replace(/_/g,' ').replace(/\.(jpe?g|png)$/i,'');
+function base(x,w,h){x.fillStyle='#050505';x.fillRect(0,0,w,h)}
+// área de dibujo: en grande, la derecha; en miniatura, todo
+const caja=(w,h,g)=>g?{x:w*.5,y:h*.2,w:w*.42,h:h*.52}:{x:w*.08,y:h*.14,w:w*.84,h:h*.68};
+const D={
+ num(x,w,h,t,g,[,txt]){base(x,w,h);const a=g?Math.min(1,t/1.2):1;x.fillStyle=H+(.13*a)+')';x.font=`400 ${g?h*.62:h*.78}px Gloock`;x.textAlign='right';x.textBaseline='alphabetic';x.fillText(txt,g?w*.96:w*.97,g?h*.74:h*.86);x.textAlign='left';
+  if(g){x.fillStyle=L;x.fillRect(w*.5,h*.8,w*.42*Math.min(1,t/1.8),2)}},
+ serie(x,w,h,t,g,[,d,yl,xl,marca]){base(x,w,h);const c=caja(w,h,g),f=g?Math.min(1,t/2.6):1;const x0=d[0][0],x1=d[d.length-1][0],ym=Math.max(...d.map(p=>p[1]))*1.1;
+  const X=v=>c.x+(v-x0)/(x1-x0)*c.w,Y=v=>c.y+c.h-v/ym*c.h;
+  x.strokeStyle=H+'.22)';x.lineWidth=1;x.beginPath();x.moveTo(c.x,c.y+c.h);x.lineTo(c.x+c.w,c.y+c.h);x.stroke();
+  if(marca){x.strokeStyle=L;x.setLineDash([4,5]);x.beginPath();x.moveTo(X(marca),c.y-10);x.lineTo(X(marca),c.y+c.h);x.stroke();x.setLineDash([]);if(g){x.fillStyle=L;x.font='14px "Instrument Sans"';x.fillText('agosto de 1961: el muro',X(marca)+8,c.y)}}
+  const lim=x0+(x1-x0)*f;x.beginPath();d.forEach((p,i)=>{if(p[0]>lim)return;i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1]))});x.strokeStyle=H+'.9)';x.lineWidth=g?3:2;x.stroke();
+  d.forEach(p=>{if(p[0]>lim)return;x.fillStyle=H+'1)';x.beginPath();x.arc(X(p[0]),Y(p[1]),g?4.5:2.5,0,7);x.fill();if(g){x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText(p[1],X(p[0])+8,Y(p[1])-10)}});
+  if(g){x.fillStyle=H+'.55)';x.font='13px "Instrument Sans"';x.fillText(yl,c.x,c.y-28);[0,Math.floor((d.length-1)/2),d.length-1].forEach(i=>{const p=d[i];x.fillText(p[0]+(xl?' '+xl:''),X(p[0])-14,c.y+c.h+24)})}},
+ barras(x,w,h,t,g,[,d,lb]){base(x,w,h);const c=caja(w,h,g),n=d.length,bw=c.w/n*.56,m=Math.max(...d)*1.15;
+  d.forEach((v,i)=>{const f=g?Math.max(0,Math.min(1,(t-.3-i*.25)/.6)):1,bh=v/m*c.h*f,X=c.x+i*c.w/n+(c.w/n-bw)/2;x.fillStyle=v===Math.max(...d)?L:H+'.85)';x.fillRect(X,c.y+c.h-bh,bw,bh);
+   if(g){x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText(lb[i],X,c.y+c.h+22);if(f>.9){x.fillStyle=H+'.9)';x.font='18px Gloock';x.fillText(v,X+bw/2-5,c.y+c.h-bh-10)}}});
+  if(g){x.fillStyle=H+'.55)';x.font='13px "Instrument Sans"';x.fillText('goles por partido · 15 en total',c.x,c.y-24)}},
+ ticks(x,w,h,t,g,[,n,a,b]){base(x,w,h);const c=caja(w,h,g);let s2=9;const r=()=>{s2=(s2*16807)%2147483647;return s2/2147483647};const pos=[...Array(n)].map(()=>r()).sort();
+  x.strokeStyle=H+'.25)';x.beginPath();x.moveTo(c.x,c.y+c.h/2);x.lineTo(c.x+c.w,c.y+c.h/2);x.stroke();
+  pos.forEach((p,i)=>{if(g&&t<.4+i*.09)return;x.strokeStyle=i%5===0?L:H+'.8)';x.lineWidth=g?2:1.4;const X=c.x+p*c.w;x.beginPath();x.moveTo(X,c.y+c.h/2-c.h*.28);x.lineTo(X,c.y+c.h/2+c.h*.28);x.stroke()});
+  if(g){x.fillStyle=H+'.6)';x.font='14px "Instrument Sans"';x.fillText(a,c.x,c.y+c.h/2+c.h*.28+26);x.fillText(b,c.x+c.w-28,c.y+c.h/2+c.h*.28+26)}},
+ tiempo(x,w,h,t,g,[,ev,a,b,u]){base(x,w,h);const c=caja(w,h,g),y=c.y+c.h*.55,X=v=>c.x+(v-a)/(b-a)*c.w;
+  x.strokeStyle=H+'.3)';x.lineWidth=1.5;x.beginPath();x.moveTo(c.x,y);x.lineTo(c.x+c.w*(g?Math.min(1,t/1.2):1),y);x.stroke();
+  ev.forEach(([v,l],i)=>{if(g&&t<.8+i*.55)return;const xx=X(v);x.fillStyle=i===ev.length-1?L:H+'.95)';x.beginPath();x.arc(xx,y,g?7:4,0,7);x.fill();
+   if(g){x.fillStyle=H+'.9)';x.font='22px Gloock';const lab=u?(Math.floor(v)+':'+(v%1?'30':'00')):v;const up=i%2===0;x.fillText(lab,xx-18,up?y-46:y+50);x.fillStyle=H+'.6)';x.font='13.5px "Instrument Sans"';x.fillText(l,xx-18,up?y-24:y+72)}})},
+ flujo(x,w,h,t,g,[,muro]){if(!this._p||this._g!==g){this._g=g;this._p=[...Array(g?260:70)].map(()=>({x:rnd()*w,y:rnd()*h,v:.6+rnd()*1.6}))}
+  x.fillStyle='rgba(5,5,5,.25)';x.fillRect(0,0,w,h);const c=caja(w,h,g),mx=c.x+c.w*.5,hy=c.y+c.h*.45,hh=c.h*.14;
+  if(muro){x.fillStyle=H+'.5)';x.fillRect(mx-3,c.y-40,6,hy-hh-(c.y-40));x.fillRect(mx-3,hy+hh,6,c.y+c.h+40-(hy+hh))}
+  this._p.forEach(p=>{p.x+=p.v*(g?2.2:1.4);if(muro&&Math.abs(p.x-mx)<6&&(p.y<hy-hh||p.y>hy+hh))p.x-=p.v*(g?2.2:1.4)+.5,p.y+=(hy-p.y)*.06;if(!muro)p.y+=Math.sin(p.x/60)*.6;if(p.x>w){p.x=g?c.x-40:0;p.y=c.y+rnd()*c.h}
+   x.fillStyle=muro&&p.x>mx?L:H+'.85)';x.fillRect(p.x,p.y,g?2.4:1.6,g?2.4:1.6)});
+  if(g&&muro){x.fillStyle=L;x.font='14px "Instrument Sans"';x.fillText('Hungría → Austria',mx+16,hy+4)}},
+ puntos(x,w,h,t,g,[,n]){base(x,w,h);const c=caja(w,h,g);let s2=21;const r=()=>{s2=(s2*16807)%2147483647;return s2/2147483647};const k=g?Math.min(n,Math.floor(n*t/3)):n*.6;
+  for(let i=0;i<k;i++){const a=r()*Math.PI*2,rr=Math.sqrt(r());x.fillStyle=H+(.35+r()*.5)+')';x.fillRect(c.x+c.w/2+Math.cos(a)*rr*c.w*.5,c.y+c.h/2+Math.sin(a)*rr*c.h*.55,g?2.2:1.4,g?2.2:1.4)}
+  if(g){x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText('cada punto, unas 50 personas',c.x,c.y+c.h+40)}},
+ campo(x,w,h,t,g,[,gl]){base(x,w,h);const c=caja(w,h,g),ph=c.h*.62;x.strokeStyle=H+'.28)';x.lineWidth=1.2;x.strokeRect(c.x,c.y,c.w,ph);x.beginPath();x.moveTo(c.x+c.w/2,c.y);x.lineTo(c.x+c.w/2,c.y+ph);x.stroke();x.beginPath();x.arc(c.x+c.w/2,c.y+ph/2,ph*.15,0,7);x.stroke();
+  x.strokeRect(c.x,c.y+ph*.22,c.w*.13,ph*.56);x.strokeRect(c.x+c.w*.87,c.y+ph*.22,c.w*.13,ph*.56);
+  const ty=c.y+ph+(g?60:22);x.strokeStyle=H+'.3)';x.beginPath();x.moveTo(c.x,ty);x.lineTo(c.x+c.w*(g?Math.min(1,t/1.5):1),ty);x.stroke();
+  gl.forEach(([m,n,eq],i)=>{if(g&&t<1+i*.7)return;const X=c.x+m/90*c.w;x.fillStyle=eq==='e'?L:H+'.9)';x.beginPath();x.arc(X,ty,g?7:3.5,0,7);x.fill();
+   x.beginPath();x.arc(eq==='e'?c.x+c.w*.95:c.x+c.w*.05,c.y+ph/2+(i-1)*ph*.12,g?6:3,0,7);x.fill();if(g){x.font='20px Gloock';x.fillText(m+"'",X-14,ty-18);x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText(n,X-14,ty+28)}});
+  if(g){x.fillStyle=H+'.55)';x.font='13px "Instrument Sans"';x.fillText('verde, España · blanco, Inglaterra',c.x,c.y-20)}},
+ red(x,w,h,t,g){base(x,w,h);const c=caja(w,h,g),cx=c.x+c.w/2,cy=c.y+c.h/2;let s2=33;const r=()=>{s2=(s2*16807)%2147483647;return s2/2147483647};const ns=[...Array(10)].map((_,i)=>{const a=i/10*Math.PI*2+r()*.3,rr=.55+r()*.4;return[cx+Math.cos(a)*c.w*.45*rr,cy+Math.sin(a)*c.h*.48*rr]});
+  const f=g?Math.min(1,t/2):1;ns.forEach(([a,b],i)=>{x.strokeStyle=H+(.15+.35*f)+')';x.lineWidth=g?1.6:1;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+(a-cx)*f,cy+(b-cy)*f);x.stroke();if(i%3===0){const [a2,b2]=ns[(i+4)%10];x.strokeStyle=H+'.12)';x.beginPath();x.moveTo(a,b);x.lineTo(a2,b2);x.stroke()}});
+  ns.forEach(([a,b])=>{x.fillStyle=H+'.85)';x.beginPath();x.arc(a,b,g?7:3,0,7);x.fill()});x.fillStyle=L;x.beginPath();x.arc(cx,cy,g?16:6,0,7);x.fill();
+  if(g){x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText('pases que pasan por el centro · esquema ilustrativo',c.x,c.y+c.h+40)}}};
+function pinta(cv,e,t,g){const x=cv.getContext('2d'),w=cv.width,h=cv.height;if(e.hueco||e.tuyo){x.clearRect(0,0,w,h);return}D[e.v[0]].call(D,x,w,h,t,g,e.v)}
+// estado
+let tema='roma',idx=0,modo='escena',t0=0,raf=0;
+const tabs=$('temas');tabs.innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}">${v.nombre}</button>`).join('');
+tabs.onclick=ev=>{const b=ev.target.closest('button');if(b){pausa(false);ponTema(b.dataset.k)}};
+function split(s){return s.split(' ').map((w,i)=>`<span class="p" style="transition-delay:${.15+i*.06}s">${w}</span>`).join(' ')}
+function ponTira(){const d=T[tema];$('tira').innerHTML=`<div class="lab"><b>Tu relato</b>${d.esc.length} escenas</div>`+d.esc.map((e,i)=>`<div class="e ${e.hueco?'hueco':''} ${e.tuyo?'tuyo':''}" tabindex="0" data-i="${i}">${e.foto?`<img class="fimg" loading="lazy" alt="" src="${FP(e.foto[0],640)}">`:'<canvas width="268" height="160"></canvas>'}<i>${i+1}</i><b>${e.t.length>34?e.t.slice(0,32)+'…':e.t}</b></div>`).join('')+`<button class="todo" id="btodo">Ver todo junto<small>escenas, ramas y relaciones</small></button>`;
+ $('tira').querySelectorAll('.e').forEach(el=>{const e=d.esc[+el.dataset.i];{const c=el.querySelector('canvas');if(c)pinta(c,e,9,false)}el.onclick=()=>{pausa(false);ponEscena(+el.dataset.i)}});$('btodo').onclick=()=>{pausa(false);aConjunto()}}
+const CW=158,CG=14,CX=40,CY=372;
+function ponConj(){const d=T[tema];$('ck').textContent=d.k+' · todo junto';$('ct').textContent=d.tesis;
+ let h=d.esc.map((e,i)=>`<div class="card ${e.hueco?'hueco':''} ${e.tuyo?'tuyo':''}" tabindex="0" data-i="${i}" style="left:${CX+i*(CW+CG)}px;top:${CY}px;width:${CW}px;transition-delay:${.15+i*.06}s"><div class="th">${e.foto?`<img class="fimg" loading="lazy" alt="" src="${FP(e.foto[0],640)}">`:'<canvas width="316" height="176"></canvas>'}<i>${i+1}</i></div><div class="s">${e.s}</div><div class="t">${e.t}</div></div>`).join('');
+ const usadas={},sitio=[];d.ramas.forEach(([p,s2,txt])=>{let c=p;if(usadas[c]){for(const dd of [1,-1,2,-2,3]){if(p+dd>=0&&p+dd<d.esc.length&&!usadas[p+dd]){c=p+dd;break}}}usadas[c]=1;sitio.push([p,c]);h+=`<div class="rama" style="left:${CX+c*(CW+CG)}px;top:236px;width:${CW}px"><small>${s2}</small>${txt}</div>`});
+ h+=d.rel.map((r,i)=>`<div class="rel" id="rl${i}"></div>`).join('');$('cards').innerHTML=h;
+ $('cards').querySelectorAll('.card').forEach(el=>{const e=d.esc[+el.dataset.i];{const c=el.querySelector('canvas');if(c)pinta(c,e,9,false)}el.onclick=()=>{pausa(false);aEscena(+el.dataset.i)}});
+ // conectores de ramas y arcos de relaciones
+ let s='';sitio.forEach(([p,c])=>{const xp=CX+p*(CW+CG)+CW/2,xc=CX+c*(CW+CG)+CW/2;s+=`<path d="M${xc},318 C${xc},340 ${xp},340 ${xp},${CY-8}" fill="none" stroke="rgba(143,209,160,.45)" stroke-dasharray="3 4"/>`});
+ const orden=d.rel.map((r,i)=>[Math.abs(r[0]-r[1]),i]).sort((a,b)=>a[0]-b[0]);const nivel={};orden.forEach(([,i],k)=>nivel[i]=k);
+ d.rel.forEach(([a,b,txt],i)=>{const xa=CX+a*(CW+CG)+CW/2,xb=CX+b*(CW+CG)+CW/2,y0=CY+188,dep=56+nivel[i]*58,mx=(xa+xb)/2;
+  s+=`<path class="arco" data-i="${i}" d="M${xa},${y0} C${xa},${y0+dep} ${xb},${y0+dep} ${xb},${y0}" fill="none" stroke="${L}" stroke-width="1.6" stroke-opacity=".75"/><circle cx="${xa}" cy="${y0}" r="3.5" fill="${L}"/><circle cx="${xb}" cy="${y0}" r="3.5" fill="${L}"/>`;
+  const el=$('rl'+i);el.textContent=txt;el.style.left=mx+'px';el.style.top=(y0+dep*.75-12)+'px'});
+ $('arcos').innerHTML=s;$('arcos').querySelectorAll('.arco').forEach(p=>{const L2=p.getTotalLength();p.style.strokeDasharray=L2;p.style.strokeDashoffset=L2})}
+function dibujaArcos(){$('arcos').querySelectorAll('.arco').forEach((p,k)=>{p.style.transition=`stroke-dashoffset 1s ease ${.9+k*.45}s`;p.style.strokeDashoffset=0;setTimeout(()=>$('rl'+p.dataset.i).classList.add('vis'),1500+k*450)})}
+function ponEscena(i){idx=i;const d=T[tema],e=d.esc[i];const tx=$('txt');tx.classList.remove('on');
+ $('tk').textContent=`Escena ${i+1} de ${d.esc.length} · ${e.s}`;$('th').innerHTML=split(e.t);$('tf').textContent=e.f;const fv=$('fv');fv.classList.remove('vis');fv.onload=null;
+ if(e.foto){$('tu').innerHTML='';$('tu').append(e.u?e.u+' · ':'');const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(e.foto[0]);a.target='_blank';a.rel='noopener';a.textContent='Foto: '+e.foto[1]+' · Wikimedia Commons'+(e.foto[2]?' · '+e.foto[2]:' · ver licencia');$('tu').classList.add('cred');$('tu').append(a);
+  fv.onload=()=>fv.classList.add('vis');fv.onerror=()=>{fv.classList.remove('vis');e._sinFoto=1;ponEscena(i)};fv.src=FP(e.foto[0],1920)}else{$('tu').textContent=e.u;fv.removeAttribute('src')}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>tx.classList.add('on')));
+ $('tira').querySelectorAll('.e').forEach(el=>el.classList.toggle('act',+el.dataset.i===i));
+ D._p=null;cancelAnimationFrame(raf);t0=performance.now();const cv=$('cv');
+ const conFoto=e.foto&&!e._sinFoto;const loop=()=>{const t=(performance.now()-t0)/1000;if(conFoto){cv.getContext('2d').clearRect(0,0,1440,900);return}if(e.hueco||e.tuyo){const x=cv.getContext('2d');base(x,1440,900);x.strokeStyle=e.tuyo?'rgba(143,209,160,.5)':H+'.25)';x.setLineDash([8,8]);x.strokeRect(720,180,600,470);x.setLineDash([]);x.fillStyle=e.tuyo?L:H+'.4)';x.font='15px "Instrument Sans"';x.fillText(e.tuyo?'Una nota tuya: tus palabras, tu foto':'Aún vacía · la IA puede investigarla',750,630)}
+  else pinta(cv,e,quieto?9:t,true);if(!quieto&&(t<6||e.v[0]==='flujo'))raf=requestAnimationFrame(loop)};loop()}
+function ponTema(k){tema=k;tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));ponTira();ponConj();
+ $('vista').getAnimations().forEach(a=>a.cancel());$('conj').getAnimations().forEach(a=>a.cancel());$('vista').style.pointerEvents='';if(modo==='conj'){$('vista').style.transform='';$('vista').style.opacity=1;$('conj').classList.remove('on');$('conj').style.opacity=0;modo='escena'}ponEscena(0)}
+const rectCard=i=>({x:CX+i*(CW+CG),y:CY,w:CW});
+function aConjunto(){if(modo==='conj')return;modo='conj';const r=rectCard(idx),s=r.w/1440,v=$('vista');
+ $('cards').querySelectorAll('.card').forEach(c=>c.classList.toggle('act',+c.dataset.i===idx));
+ const c=$('conj');c.classList.add('on');c.animate([{opacity:0},{opacity:1}],{duration:quieto?1:700,delay:quieto?0:250,fill:'forwards'});
+ v.animate([{transform:'none',opacity:1},{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:1,offset:.85},{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:0}],{duration:quieto?1:1000,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).onfinish=()=>{v.style.pointerEvents='none'};
+ $('bconj').textContent='Volver a la escena';dibujaArcos()}
+function aEscena(i){if(modo!=='conj'){ponEscena(i);return}modo='escena';const r=rectCard(i),s=r.w/1440,v=$('vista');v.style.pointerEvents='';ponEscena(i);
+ v.getAnimations().forEach(a=>a.cancel());v.animate([{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:0},{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:quieto?1:1000,easing:'cubic-bezier(.6,0,.2,1)'});
+ const c=$('conj');c.getAnimations().forEach(a=>a.cancel());c.animate([{opacity:1},{opacity:0}],{duration:quieto?1:600,fill:'forwards'}).onfinish=()=>{c.classList.remove('on');ponConj()};$('bconj').textContent='Ver todo junto'}
+$('bconj').onclick=()=>{pausa(false);modo==='conj'?aEscena(idx):aConjunto()};$('ttes').onclick=()=>{pausa(false);aConjunto()};
+addEventListener('keydown',k=>{const n=T[tema].esc.length;if(k.key==='ArrowRight'){pausa(false);aEscena((idx+1)%n)}if(k.key==='ArrowLeft'){pausa(false);aEscena((idx-1+n)%n)}if(k.key==='Escape'||k.key==='o'){pausa(false);aConjunto()}});
+esc.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)<8)return;pausa(false);ev.deltaY>0&&modo==='escena'?aConjunto():0},{passive:true});
+// demo automática
+let auto=true,tm=[];const guion=[];
+['roma','muro','euro'].forEach(k=>{guion.push([()=>ponTema(k),4200],[()=>aEscena(1),4800],[()=>aConjunto(),7200],[()=>aEscena(k==='euro'?0:k==='muro'?3:4),4800])});
+let paso=0;function sigue(){if(!auto)return;const [f,ms]=guion[paso%guion.length];f();paso++;tm.push(setTimeout(sigue,ms))}
+function pausa(b){auto=b;tm.forEach(clearTimeout);tm=[];$('estado').textContent=b?'Demo':'Pausa';$('pausa').textContent=b?'❚❚':'▶';if(b)sigue()}
+$('pausa').onclick=()=>pausa(!auto);
+ponTema('roma');tm.push(setTimeout(()=>{paso=1;sigue()},4200));
+}
+</script>
+</body></html>
