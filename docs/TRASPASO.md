@@ -646,3 +646,5 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
 
 
 - **08-12-2026 16:22 (cuenta secundaria)**: publicación con lista cerrada ACTIVA. El fundador cambió Settings → Pages → Source a «GitHub Actions»; el flujo «Publicar web» (ejecución 48083587278, 15:37) desplegó 128 archivos sin enlaces rotos y el fundador comprobó en vivo que la app carga y que `/CLAUDE.md` da error. Ya no está pendiente ese clic. Desde ahora cada fusión en `main` se publica sola con `herramientas/publicar/sitio.py`: toda página pública nueva tiene que estar en su lista.
+
+- **08-12-2026 16:40 (cuenta secundaria, en el Chrome del fundador)**: (1) cuota de Bedrock pedida por Service Quotas en eu-west-1, Haiku 4.5 y Sonnet 4.6 a 10.000 por minuto (mínimo que acepta el formulario; aplicada sigue en 10); el caso 179650832900511 seguía sin asignar. (2) Créditos: 24,80 USD usados (estimado), quedan 75,20. (3) Bucket `andalso-videos-259487359697` (us-east-1, privado, borrado a los 30 días) creado para Nova Reel. Pendiente: conectar el bucket al Worker con tope y enseñárselo al fundador antes de activarlo.
