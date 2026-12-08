@@ -703,7 +703,9 @@ function sumar(kv, clave) { return suma(clave, 1, DIA * 120); }
 // Amazon Nova Canvas en Bedrock. Solo cuando la persona pulsa «Ilustrar»; nunca personas ni texto; en la app va siempre como
 // «Ilustración generada», nunca como foto del hecho. Tope duro: IL_TOPE_USD en total (reserva atómica en el Contador antes de llamar,
 // y se devuelve si falla) e IL_DIA por código y día. Lo gastado cuenta también en el total de los créditos de AWS.
-const IL_MODELO = 'amazon.nova-canvas-v1:0', IL_PRECIO = 0.06, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['eu-west-1', 'us-east-1'];
+// Nova Canvas quedó retirado en Bedrock (404 «end of its life», 08-12-2026): Stability en us-west-2, de la más barata a la siguiente.
+const IL_MODELOS = [{ reg: 'us-west-2', id: 'stability.stable-image-core-v1:1', precio: 0.04 }, { reg: 'us-west-2', id: 'stability.sd3-5-large-v1:0', precio: 0.08 }];
+const IL_PRECIO = 0.08, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['us-west-2', 'us-east-1', 'eu-west-1'];
 const IL_ESTILO = 'Editorial illustration for a cultural magazine, ink drawing with muted watercolor washes, documentary and historically plausible, calm wide composition, empty of people';
 const IL_NEG = 'people, person, human, figure, silhouette, face, portrait, crowd, soldier, hands, body, text, letters, words, caption, watermark, signature, logo, flag with text, photograph';
 async function ilustra(req, env, kv, { rol, codigo, json, err, evalua }) {
@@ -727,25 +729,27 @@ async function ilustra(req, env, kv, { rol, codigo, json, err, evalua }) {
     if (rh && rh.estado === 200) { try { const d = JSON.parse(rh.texto); escena = ((d.content || [])[0] || {}).text || ''; await sumarGastoAWS(kv, 'claude-haiku-5-5', d.usage); } catch (e) {} }
     escena = String(escena || que).replace(/\s+/g, ' ').trim().slice(0, 600);
     // 2. la imagen
-    const cuerpo = { taskType: 'TEXT_IMAGE', textToImageParams: { text: (escena + '. ' + IL_ESTILO).slice(0, 1000), negativeText: IL_NEG }, imageGenerationConfig: { numberOfImages: 1, width: 1024, height: 576, quality: 'standard', cfgScale: 7, seed: parseInt(h.slice(0, 6), 16) % 858993459 } };
+    const cuerpo = { prompt: (escena + '. ' + IL_ESTILO).slice(0, 1500), negative_prompt: IL_NEG, aspect_ratio: '16:9', output_format: 'png', seed: parseInt(h.slice(0, 7), 16) };
     let ultimo = null;
-    for (const reg of IL_REGIONES) {
-      let r; try { r = await fetch(`https://bedrock-runtime.${reg}.amazonaws.com/model/${encodeURIComponent(IL_MODELO)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+    for (const M of IL_MODELOS) {
+      let r; try { r = await fetch(`https://bedrock-runtime.${M.reg}.amazonaws.com/model/${encodeURIComponent(M.id)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(cuerpo) }); }
       catch (e) { ultimo = { estado: 0, texto: String(e && e.name || e) }; continue; }
       const t = await r.text();
       if (r.ok) {
-        let img = ''; try { img = (JSON.parse(t).images || [])[0] || ''; } catch (e) {}
+        let d = {}; try { d = JSON.parse(t); } catch (e) {}
+        const img = (d.images || [])[0] || '', frena = (d.finish_reasons || [])[0];
+        if (frena) { ultimo = { estado: 400, texto: 'filter: ' + String(frena).slice(0, 200) }; break; } // lo ha frenado el filtro (y Stability no cobra la imagen vacía)
         if (!img) { ultimo = { estado: r.status, texto: 'sin imagen' }; break; }
         const bin = Uint8Array.from(atob(img), c => c.charCodeAt(0));
         await kv.put('il:' + h, bin, { metadata: { que: que.slice(0, 120) } });
-        await kv.put('ilm:' + h, JSON.stringify({ que, tema, escena, reg, cuando: new Date().toISOString() }));
-        await sumarGastoAWS(kv, 'claude-haiku-5-5', { coste_extra_aws: 0.04 }); salud('il:ok');
-        // lo reservado se ajusta a lo que cuesta de verdad (0,04 la estándar)
-        await suma('ilgasto:total', 0.04 - IL_PRECIO, 0).catch(() => {});
+        await kv.put('ilm:' + h, JSON.stringify({ que, tema, escena, modelo: M.id, cuando: new Date().toISOString() }));
+        await sumarGastoAWS(kv, 'claude-haiku-5-5', { coste_extra_aws: M.precio }); salud('il:ok');
+        // lo reservado se ajusta a lo que cuesta de verdad
+        if (M.precio !== IL_PRECIO) await suma('ilgasto:total', M.precio - IL_PRECIO, 0).catch(() => {});
         return json({ url: '/il/' + h, h, escena });
       }
       ultimo = { estado: r.status, texto: t.slice(0, 300) };
-      if (r.status === 400 && /content|filter|blocked|policy/i.test(t)) break; // lo ha frenado el filtro: no se insiste
+      if (r.status === 400 && /content|filter|blocked|policy|moderat/i.test(t)) break; // lo ha frenado el filtro: no se insiste
     }
     await devuelve(); salud('il:error');
     if (kv) await kv.put('il:ultimo_error', JSON.stringify(Object.assign({ cuando: new Date().toISOString() }, ultimo || {})), { expirationTtl: DIA * 7 });
