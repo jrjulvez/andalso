@@ -703,8 +703,11 @@ function sumar(kv, clave) { return suma(clave, 1, DIA * 120); }
 // Amazon Nova Canvas en Bedrock. Solo cuando la persona pulsa «Ilustrar»; nunca personas ni texto; en la app va siempre como
 // «Ilustración generada», nunca como foto del hecho. Tope duro: IL_TOPE_USD en total (reserva atómica en el Contador antes de llamar,
 // y se devuelve si falla) e IL_DIA por código y día. Lo gastado cuenta también en el total de los créditos de AWS.
-// Nova Canvas quedó retirado en Bedrock (404 «end of its life», 08-12-2026): Stability en us-west-2, de la más barata a la siguiente.
-const IL_MODELOS = [{ reg: 'us-west-2', id: 'stability.stable-image-core-v1:1', precio: 0.04 }, { reg: 'us-west-2', id: 'stability.sd3-5-large-v1:0', precio: 0.08 }];
+// Nova Canvas está retirado y los modelos de texto a imagen de Stability son «Legacy» y no se dejan usar en esta cuenta (08-12-2026).
+// Lo que sigue activo parte de una imagen: «Control Sketch» con un lienzo casi vacío (papel cálido en degradado, 128×72) y poca
+// influencia hace de texto a imagen. Precio prudente (se reserva lo mismo que se apunta).
+const IL_LIENZO = 'iVBORw0KGgoAAAANSUhEUgAAAIAAAABICAIAAACx52pFAAABRUlEQVR42u3R13HbUABFwdt/QVawgpXFBAKMYBaTLNkuwq+L83NmtoPNv8+lQPl7XghUAlqB8ufUClQC5gLl+zgXqATMBMr3YSZQvg5TgfK1nwqU3/uJQAbQAZ8fY4EMwAN2I4Fy3o0EynnbCJTTthEop00tUI6bWqAc10OBDKADDutKoBxWlUDZrwYCZb8cCFQC+gLlY9EXqAT0BMqu7QlUAroCZdt2Bcp23hHIADpgM3sXyAA6YD19E8gAOmA1eRXIADxg/CJQluMXgUrAs0BZjJ4FKgFPAqVtngQqAY8Cpa0fBcq8fhAo8+GDQJkNfwlkAB5Q3QuUaXUvUKaDO4EyGdwJlEn/VqCM+7cCZdy7EcgAOmDU/SmQAXRA070WKE3nWqDUnSuBUr9fCVQCLgXK8O1SoBJwIVCq1wuBSsAPgQyA/QcalBy4DnTXIwAAAABJRU5ErkJggg==';
+const IL_MODELOS = [{ reg: 'us-west-2', id: 'stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }, { reg: 'us-east-1', id: 'stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }];
 const IL_PRECIO = 0.08, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['us-west-2', 'us-east-1', 'eu-west-1'];
 const IL_ESTILO = 'Editorial illustration for a cultural magazine, ink drawing with muted watercolor washes, documentary and historically plausible, calm wide composition, empty of people';
 const IL_NEG = 'people, person, human, figure, silhouette, face, portrait, crowd, soldier, hands, body, text, letters, words, caption, watermark, signature, logo, flag with text, photograph';
@@ -729,10 +732,10 @@ async function ilustra(req, env, kv, { rol, codigo, json, err, evalua }) {
     if (rh && rh.estado === 200) { try { const d = JSON.parse(rh.texto); escena = ((d.content || [])[0] || {}).text || ''; await sumarGastoAWS(kv, 'claude-haiku-5-5', d.usage); } catch (e) {} }
     escena = String(escena || que).replace(/\s+/g, ' ').trim().slice(0, 600);
     // 2. la imagen
-    const cuerpo = { prompt: (escena + '. ' + IL_ESTILO).slice(0, 1500), negative_prompt: IL_NEG, aspect_ratio: '16:9', output_format: 'png', seed: parseInt(h.slice(0, 7), 16) };
+    const base = { prompt: (escena + '. ' + IL_ESTILO).slice(0, 1500), negative_prompt: IL_NEG, output_format: 'png', seed: parseInt(h.slice(0, 7), 16) };
     let ultimo = null;
     for (const M of IL_MODELOS) {
-      let r; try { r = await fetch(`https://bedrock-runtime.${M.reg}.amazonaws.com/model/${encodeURIComponent(M.id)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+      let r; try { r = await fetch(`https://bedrock-runtime.${M.reg}.amazonaws.com/model/${encodeURIComponent(M.id)}/invoke`, { method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'Authorization': 'Bearer ' + claveBedrock(env), 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(M.boceto ? Object.assign({ image: IL_LIENZO, control_strength: 0.05 }, base) : Object.assign({ aspect_ratio: '16:9' }, base)) }); }
       catch (e) { ultimo = { estado: 0, texto: String(e && e.name || e) }; continue; }
       const t = await r.text();
       if (r.ok) {

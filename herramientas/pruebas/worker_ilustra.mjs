@@ -29,9 +29,9 @@ ok(img.status === 200 && img.headers.get('content-type') === 'image/png' && img.
 r = await pide('/ilustra', { que: 'Las murallas de Teodosio', tema: 'Constantinopla 1453' }); j = await r.json();
 ok(j.cache === true && nova === 1, 'la misma idea no se paga dos veces');
 const gasto = async () => Number((datos.get('n:ilgasto:total') || { v: 0 }).v);
-ok(Math.abs(await gasto() - 0.04) < 1e-9, 'lo gastado es lo de verdad: 0,04 USD (' + await gasto() + ')');
+ok(Math.abs(await gasto() - 0.08) < 1e-9, 'lo gastado es lo apuntado: 0,08 USD (' + await gasto() + ')');
 novaFalla = true; r = await pide('/ilustra', { que: 'Los cañones de Urbano', tema: 'Constantinopla 1453' });
-ok(r.status === 502 && Math.abs(await gasto() - 0.04) < 1e-9 && nova === 2, 'si el filtro la frena, no se insiste y se devuelve la reserva');
+ok(r.status === 502 && Math.abs(await gasto() - 0.08) < 1e-9 && nova === 2, 'si el filtro la frena, no se insiste y se devuelve la reserva');
 novaFalla = false;
 datos.set('n:ilgasto:total', { v: '4.97' });
 r = await pide('/ilustra', { que: 'El Cuerno de Oro', tema: 'Constantinopla 1453' });
