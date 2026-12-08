@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Prueba local de /ilustra (ilustraciones generadas, prueba con tope) SIN red: KV en memoria y Bedrock falso.
-// Comprueba: pide código, hace la escena con Haiku y la imagen con Nova Canvas, la sirve en /il/<huella>, no paga dos veces,
+// Comprueba: pide código, hace la escena con Haiku y la imagen con Stability (Bedrock), la sirve en /il/<huella>, no paga dos veces,
 // devuelve la reserva si falla, respeta el tope total y el cupo diario, y nunca deja pasar personas en el estilo.
 // Uso: node herramientas/pruebas/worker_ilustra.mjs
 const worker = (await import('../../proxy/worker.js')).default;
@@ -12,7 +12,7 @@ let nova = 0, haiku = 0, novaFalla = false, ultimoTexto = '';
 const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex').toString('base64');
 globalThis.fetch = async (url, op = {}) => {
   url = String(url);
-  if (/nova-canvas/.test(url)) { nova++; const b = JSON.parse(op.body); ultimoTexto = b.textToImageParams.text + ' || ' + b.textToImageParams.negativeText; return novaFalla ? new Response('{"message":"ValidationException: blocked by content filters"}', { status: 400 }) : new Response(JSON.stringify({ images: [PNG] }), { status: 200 }); }
+  if (/stability\./.test(url)) { nova++; const b = JSON.parse(op.body); ultimoTexto = b.prompt + ' || ' + b.negative_prompt; return novaFalla ? new Response(JSON.stringify({ images: [''], finish_reasons: ['Filter reason: prompt'] }), { status: 200 }) : new Response(JSON.stringify({ images: [PNG] }), { status: 200 }); }
   if (/bedrock-runtime/.test(url)) { haiku++; return new Response(JSON.stringify({ content: [{ type: 'text', text: 'A stone city wall with three defensive lines at dawn, seen from outside, moat in front.' }], usage: { input_tokens: 120, output_tokens: 40 } }), { status: 200 }); }
   return new Response('{}', { status: 404 });
 };
@@ -22,7 +22,7 @@ const pide = (ruta, cuerpo, cod = 'maestro-de-prueba', metodo = 'POST') => worke
 let r = await pide('/ilustra', { que: 'Las murallas de Teodosio', tema: 'Constantinopla 1453' }, '');
 ok(r.status === 401, 'sin código no se ilustra (' + r.status + ')');
 r = await pide('/ilustra', { que: 'Las murallas de Teodosio', tema: 'Constantinopla 1453' }); let j = await r.json();
-ok(r.status === 200 && /^\/il\/[a-f0-9]{32}$/.test(j.url) && nova === 1 && haiku === 1, 'ilustra: escena con Haiku y una imagen de Nova Canvas → ' + j.url);
+ok(r.status === 200 && /^\/il\/[a-f0-9]{32}$/.test(j.url) && nova === 1 && haiku === 1, 'ilustra: escena con Haiku y una imagen de Stability → ' + j.url);
 ok(/no people|empty of people/i.test(ultimoTexto) && /people, person/.test(ultimoTexto), 'el estilo pide sin personas y el negativo las quita');
 const img = await pide(j.url, null, '', 'GET');
 ok(img.status === 200 && img.headers.get('content-type') === 'image/png' && img.headers.get('access-control-allow-origin') === '*', 'la imagen se sirve en público como PNG');

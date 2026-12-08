@@ -28,7 +28,7 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - **Créditos AWS**: plan gratuito, 100 USD de crédito del 28-11-2026 al 28-11-2027; la cuenta no puede cobrar a tarjeta. Cuenta AWS 259487359697, correo hola@andalso.news.
 - **Captura**: extensión de Chrome (`extension/`, zip descargable), bookmarklet, `share_target` de Android (`manifest.webmanifest`) y `mesa/guardar/`.
 - **Fotos**: Wikimedia Commons desde el navegador, solo licencias abiertas y con crédito, solo lugares y objetos (filtro de personas).
-- **Ilustraciones generadas (08-12-2026)**: «Ilustrar esta idea» en la ficha de mesa/v2 → `POST /ilustra` del Worker (Nova Canvas en Bedrock, `IL_*` en `proxy/worker.js`), imagen en KV servida por `GET /il/<huella>`. Pie «Ilustración generada con IA», nunca personas. Tope total 5 USD (`ilgasto:total`), 8 al día por código. Vídeos (Nova Reel) pendientes: necesitan un bucket S3 que cree el fundador.
+- **Ilustraciones generadas (08-12-2026)**: «Ilustrar esta idea» en la ficha de mesa/v2 → `POST /ilustra` del Worker (Bedrock: Nova Canvas está retirado; Stability en us-west-2, `IL_MODELOS` en `proxy/worker.js`), imagen en KV servida por `GET /il/<huella>`. Pie «Ilustración generada con IA», nunca personas. Tope total 5 USD (`ilgasto:total`), 8 al día por código. Vídeos (Nova Reel) pendientes: necesitan un bucket S3 que cree el fundador.
 - **Gráficos (08-12-2026)**: el motor devuelve `datos` (series con fuente seria) y el Esquema los dibuja animados en «Las cifras».
 
 ## Modelo de datos (localStorage del navegador)
