@@ -22,7 +22,7 @@ ARCHIVOS = [
 CARPETAS = [
     'fonts', 'icons', 'vendor', 'motor', 'marca/aplicaciones', 'docs/contenido',
     'mesa/img', 'mesa/guardar', 'mesa/v2', 'mesa/diseno/fuentes',
-    'mesa/diseno/rediseno/fuentes',
+    'mesa/diseno/rediseno/fuentes', 'prototipos',
 ]
 FUERA = ['mesa/v2/ideas', 'mesa/v2/esquema/index.html', 'mesa/v2/esquema/ejemplo.json']
 OCULTOS = re.compile(r'(^|/)(\.|__pycache__|.*\.(md|py|mjs|sh)$)')
