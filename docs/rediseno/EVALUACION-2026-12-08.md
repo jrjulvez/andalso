@@ -183,5 +183,5 @@ El fundador aceptó las cinco recomendaciones («Adelante con todo»). En la ram
 - **Fase 2.** Móvil: cabecera de una línea (título y vista; «Ponte a prueba» y la cuenta dentro de los menús). La ficha es una hoja inferior que deja el esquema a la vista (asa: toque para subirla). «Ponte a prueba»: la barra se convierte en el banco de piezas.
 - **Decisiones aplicadas.** El perfil sale de la cabecera y va junto a los hilos que cambia (2). Los otros ejemplos, solo en la primera visita y hasta el primer gesto (3). La explicación de la primera visita se pliega al primer gesto también en el escritorio.
 - **Medido (Constantinopla, tema propio, línea del tiempo):** cabecera 56 px (antes 100) en escritorio y 52 px (antes 183) en móvil; lienzo libre entre cabecera y barra: 74 % y 73 % (antes 61 % y 57 %). Objetivo 85 % / 80 %: falta el perfil en contexto de verdad (fase 3), que hoy ocupa una fila.
-- **Pruebas:** `escenario16.js` todo bien (ajustada a la decisión 3); `escenario17-capturas.js` sin fallos en lo que se ha visto.
+- **Pruebas:** `escenario16.js` todo bien (ajustada a la decisión 3); `escenario17-capturas.js` todo bien (325).
 - **Falta:** fase 3 («Tu mundo» como biblioteca, perfil en el primer hilo personal, ampliar sin cuenta con lo que ya hay), fase 4 (casa y 404 en el mismo sistema) y fase 5 (pulido por vista y la ficha con una sola voz).
