@@ -127,3 +127,13 @@ Al preguntarle cuál es el momento central, el fundador respondió «Sigue». Cr
 - **Izquierda, el hilo**: guardas (nota del INE), and also dice qué aporta y termina siempre con **tiradores** (tirar del hilo, hueco, contraste, conexión). Al tirar, investiga a la vista («buscando…»), separa coincidencia de causa, detecta **choques** (tu nota del barrio frente al −15,4 % de compraventas) y avisa de **cifras que no miden lo mismo** (INE: compraventas ante notario; Idealista 11,8 % y Fotocasa 13,8 %: precios de anuncio). Al final, «Mañana, al abrir»: qué sigue abierto y qué llegará.
 - **Derecha, tu pieza en papel**: se escribe sola con cada paso, por apartados (lo que se sabe, por qué frena, lo que no encaja, ojo con las cifras, lo que falta), cada frase con su fuente o «tu nota», con un titular que se reescribe y contadores (piezas, hilos abiertos, contradicciones, fuentes). De ahí salen «Publicar como reportaje» (el formato de escenas) y «Ponte a prueba».
 El reportaje y los tres niveles quedan como salidas de esta pieza, no como el núcleo.
+
+## Más allá de lo básico (08-12-2026, 23:35)
+
+El fundador sobre el hilo + pieza: «Eso es lo básico… no podemos quedarnos ahí». Propuesta de seis capacidades que solo tendría and also, con su interfaz: `andalso.news/prototipos/reportaje/mas-alla.html`.
+1. **Tus temas se cruzan**: lee todos tus temas y propone hipótesis que los unen (vivienda + IA y trabajo → «los que empiezan»), de las que nace un tema nuevo.
+2. **Tu dieta de fuentes**: de dónde sale tu tema y qué voces faltan (inquilinos, promotores); ofrece traer una fuente seria de cada postura. Neutralidad como herramienta.
+3. **Apuestas con marcador**: antes de un dato (IPV 4T), apuestas; al salir, marcador y patrón («sueles quedarte corto»). Gancho para volver.
+4. **La pieza envejece y se arregla**: cada frase sabe de qué dato sale; con un dato nuevo marca lo caducado y propone el cambio; historial de lo que sabías.
+5. **Abogado del diablo**: la objeción más fuerte a tu conclusión, tu respuesta y veredicto.
+6. **Una pieza, muchas formas**: reportaje, para 12 años, hilo, audio de un minuto, «Ponte a prueba».

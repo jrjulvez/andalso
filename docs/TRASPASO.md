@@ -675,3 +675,4 @@ Una línea por bloque de trabajo: `fecha hora UTC · cuenta · qué`. Para abrir
 - **08-12-2026 23:20:** rechazado el «todo junto» por no escalar. Nueva propuesta de tres niveles (tema → capítulo → escena) probada con Roma a 31 escenas: `andalso.news/prototipos/reportaje/niveles.html`. **Pendiente: su reacción.**
 - **08-12-2026 23:15:** reportaje y tres niveles = formas de mostrar, no el core. Pendiente: definir con el fundador el momento central de and also antes de seguir diseñando.
 - **08-12-2026 23:25:** propuesta de núcleo «tirar del hilo» (hilo + pieza que se escribe sola) en `andalso.news/prototipos/reportaje/nucleo.html`. **Pendiente: su reacción.**
+- **08-12-2026 23:35:** «eso es lo básico». Propuestas de seis capacidades diferenciales en `andalso.news/prototipos/reportaje/mas-alla.html` (ver V3-PROPUESTA.md). **Pendiente: que elija cuáles construir.**
