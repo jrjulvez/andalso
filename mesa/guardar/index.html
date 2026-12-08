@@ -43,10 +43,10 @@ p{margin:0;font:400 17px/1.5 var(--serif);color:var(--tinta-2)}
   const pinta = (r, nota) => {
     $('#h').innerHTML = r ? '<span class="ok">✓</span> En tu bolsillo' : 'Nada que guardar';
     $('#c').innerHTML = r ? `<div class="prev">${r.img ? `<img src="${esc(r.img)}" alt="" onerror="this.remove()">` : ''}<div class="tx"><span class="de">${esc(r.de || 'Recorte')}</span>${r.titulo ? `<b>${esc(r.titulo)}</b>` : ''}${r.t ? `<span>«${esc(r.t.slice(0, 220))}${r.t.length > 220 ? '…' : ''}»</span>` : ''}</div></div>${nota ? `<p>${nota}</p>` : '<p>Te espera en and also. Luego lo llevas al tema donde encaja, o abres uno nuevo con él.</p>'}
-<div class="acciones">${popup ? '<button class="btn" id="cerrar">Seguir leyendo</button>' : '<button class="btn" id="volver">Volver a donde estabas</button>'}<a class="acc" href="../#bolsillo">Abrir mi bolsillo</a></div>`
-      : '<p>No ha llegado ningún texto ni enlace.</p><div class="acciones"><a class="btn" href="../">Ir a and also</a></div>';
+<div class="acciones">${popup ? '<button class="btn" id="cerrar">Seguir leyendo</button>' : '<button class="btn" id="volver">Volver a donde estabas</button>'}<a class="acc" href="../v2/#bolsillo">Abrir mi bolsillo</a></div>`
+      : '<p>No ha llegado ningún texto ni enlace.</p><div class="acciones"><a class="btn" href="../v2/">Ir a and also</a></div>';
     const c = $('#cerrar'); if (c) c.onclick = () => window.close();
-    const v = $('#volver'); if (v) v.onclick = () => history.length > 1 ? history.back() : (location.href = '../');
+    const v = $('#volver'); if (v) v.onclick = () => history.length > 1 ? history.back() : (location.href = '../v2/');
     if (popup && r) setTimeout(() => window.close(), 2600);
   };
   if (!t && !url) { pinta(null); return; }

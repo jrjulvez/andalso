@@ -1,31 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- and also · páginas públicas que merecen salir en buscadores. Al añadir una página pública, súmala aquí. -->
+<!-- and also · páginas públicas que merecen salir en buscadores: la app, sus ejemplos y las páginas de la casa. Al añadir una página pública, súmala aquí. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://andalso.news/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://andalso.news/mesa/v2/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=constantinopla-1453</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=biblioteca-alejandria</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=libre-albedrio</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=roma-constantinopla</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=guernica-1937</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=ia-entender</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=desamortizacion-mendizabal</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=desastre-98</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://andalso.news/mesa/v2/?ej=constitucion-1978</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://andalso.news/empresa.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://andalso.news/empresa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://andalso.news/about.html"/>
   </url>
   <url>
     <loc>https://andalso.news/about.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://andalso.news/empresa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://andalso.news/about.html"/>
   </url>
   <url>
     <loc>https://andalso.news/privacidad.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://andalso.news/privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://andalso.news/privacy.html"/>
   </url>
   <url>
     <loc>https://andalso.news/privacy.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://andalso.news/privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://andalso.news/privacy.html"/>
   </url>

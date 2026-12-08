@@ -1,24 +1,39 @@
 # and also · andalso.news
-# Se rastrea la web pública. Fuera quedan maquetas, herramientas internas y documentación de trabajo.
-# Los scripts, estilos y fuentes de la app NO se bloquean: Google los necesita para ver la página.
+# Se rastrea la web pública: la app (/mesa/v2/ y sus ejemplos), la empresa y la privacidad.
+# Fuera quedan maquetas, prototipos, apps anteriores, herramientas internas y documentación de trabajo.
+# Los scripts, estilos, fuentes, imágenes de marca y el contenido de los ejemplos NO se bloquean: Google y las vistas previas los necesitan.
 
 User-agent: *
 Allow: /
 Allow: /mesa/diseno/fuentes/
 Allow: /mesa/diseno/rediseno/fuentes/
+Allow: /marca/aplicaciones/
+Allow: /docs/contenido/
 Disallow: /mesa/diseno/
 Disallow: /mesa/v3.html
 Disallow: /mesa/v4.html
+Disallow: /mesa/escenario/
+Disallow: /mesa/claro/
+Disallow: /mesa/vivo/
+Disallow: /mesa/separa/
 Disallow: /mesa/guardar/
+Disallow: /mesa/v2/ideas/
+Disallow: /mesa/v2/esquema/index.html
+Disallow: /app/
+Disallow: /creativo/
 Disallow: /comunidad/
+Disallow: /finanzas/
+Disallow: /negocio/
+Disallow: /tecnologia/
 Disallow: /herramientas/
 Disallow: /proxy/
 Disallow: /docs/
 Disallow: /marca/
-Disallow: /negocio/
+Disallow: /extension/
 Disallow: /CLAUDE.md
 Disallow: /README.md
 Disallow: /*?c=
 Disallow: /*&c=
+Disallow: /*?app=
 
 Sitemap: https://andalso.news/sitemap.xml
