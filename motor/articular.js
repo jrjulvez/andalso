@@ -112,7 +112,7 @@ Escenario actual: ${(pr.escenario && pr.escenario.principal) || 'ideas'}.
   function prompt(entrada, o) {
     o = o || {};
     const e = typeof entrada === 'string' ? { texto: entrada } : (entrada || {}), p = o.pista || reconoce(e), previo = o.previo;
-    const leido = e.leido ? `\nLo que hay en el enlace (${e.leido.sitio || ''}): «${String(e.leido.titulo || '')}» ${String(e.leido.desc || '').slice(0, 300)}\n${String(e.leido.texto || '').slice(0, 2500)}` : '';
+    const leido = e.leido ? `\nLo que hay en el enlace (${e.leido.sitio || ''}): «${String(e.leido.titulo || '')}» ${String(e.leido.desc || '').slice(0, 300)}\n${String(e.leido.texto || '').slice(0, 2200)}` : '';
     return `Hoy es ${hoyTxt(o.hoy)} (${hoyISO(o.hoy)}).
 ${previo ? 'Pregunta nueva de la persona sobre su tema' : 'Lo que ha traído la persona'}: «${String(e.texto || '').slice(0, 1500)}»${e.url ? ' ' + e.url : ''}${leido}
 ${previoTxt(previo)}
@@ -148,6 +148,7 @@ Devuelve SOLO esto dentro de <json></json>:
  "sigue":[{"q":"máx. 12 palabras","tipo":"donde|cruza|nosabe|decide"}]}
 - "papeles" son solo ETIQUETAS ({"contexto":"El contexto"}); TODO el contenido va en "ideas", cada una con su "papel" y su "fuente". Las relaciones unen ideas (o "centro"), nunca papeles.
 - ${previo ? 'Entre 4 y 8 ideas NUEVAS, cada una unida con alguna de las que ya había.' : 'Entre 8 y 12 ideas, de 3 a 6 papeles.'} Entre ${previo ? 4 : 8} y 14 relaciones. 2-3 cosas en cada parte de "reflexiona". 4 opciones en "sigue".
+- "datos": 1-2 series de 3-8 cifras de una misma unidad (por años o entre partes comparables), [{"t":"título","u":"unidad","serie":[["etiqueta",número]],"fuente":"url"}], para un gráfico. Fuente oficial o estadística (INE, Eurostat, Banco Mundial…) o académica; si no, sin "datos".
 - OMITE lo que no uses (nada de null ni ""). Solo si toca: "fuentes":["url","url"] (varias buenas, máx. 3, la mejor primero), "lugar", "campo", "dia" y "orden", "sala", "cita", "eje" y "ejes".
 - Breve: la respuesta tiene que caber entera.`;
   }
@@ -290,7 +291,7 @@ Devuelve SOLO esto dentro de <json></json>:
       avisos.push('la IA metió las ideas dentro de los papeles: rescatadas');
     }
     // listas sueltas de nivel superior con piezas («campo», «lugares», «actores»…): se suman a las ideas
-    const CONOCIDAS = new Set(['tipo', 'tipo_libre', 'titulo', 'subtitulo', 'centro', 'papeles', 'ideas', 'relaciones', 'reflexiona', 'escenario', 'sigue', 'ejes']);
+    const CONOCIDAS = new Set(['tipo', 'tipo_libre', 'titulo', 'subtitulo', 'centro', 'papeles', 'ideas', 'relaciones', 'reflexiona', 'escenario', 'sigue', 'ejes', 'datos']);
     Object.keys(j).filter(k => !CONOCIDAS.has(k) && Array.isArray(j[k]) && j[k].some(x => x && typeof x === 'object' && limpia(x.n))).forEach(k => {
       const ya = new Set((Array.isArray(j.ideas) ? j.ideas : []).map(x => x && idOK(x.id)));
       const mas = j[k].filter(x => x && limpia(x.n) && !ya.has(idOK(x.id))).map(x => Object.assign({ papel: k }, x));
@@ -381,6 +382,21 @@ Devuelve SOLO esto dentro de <json></json>:
     const e0 = j.escenario && typeof j.escenario === 'object' ? j.escenario : { principal: j.escenario };
     const salas = lista(e0.salas).map(s => ({ id: idOK(s && s.id), n: limpia(s && s.n), desde: fechaOK(s && s.desde), hasta: fechaOK(s && s.hasta) })).filter(s => s.id && s.n);
     const esquema = { tipo, tipo_libre: limpia(j.tipo_libre), titulo: limpia(j.titulo) || tituloDe(centro.n), subtitulo: limpia(j.subtitulo), centro, papeles: papeles.filter(p => ideas.some(i => i.papel === p.id)), ideas, relaciones, reflexiona, escenario: null, sigue: sigue.slice(0, 4) };
+    // datos para los gráficos animados: solo con fuente buena y números de verdad (lo demás se quita, con aviso)
+    const datos = lista(j.datos).map(d => {
+      if (!d || typeof d !== 'object') return null; const f = fuentesDe(d, tipo)[0] || '';
+      const serie = lista(d.serie).map(x => Array.isArray(x) ? [limpia(String(x[0] == null ? '' : x[0])).slice(0, 40), Number(String(x[1]).replace(/\s/g, '').replace(',', '.'))] : x && typeof x === 'object' ? [limpia(String(x.e || x.etiqueta || x.n || '')).slice(0, 40), Number(x.v != null ? x.v : x.valor)] : null).filter(x => x && x[0] && Number.isFinite(x[1]));
+      if (!limpia(d.t) || serie.length < 2) return null;
+      // fechas disfrazadas de cifras (711, 1238, 1492…) o una fila de «total» mezclada con las partes: no es un gráfico
+      const sinTotal = serie.filter(x => !/(^|\s|\()total\b/i.test(x[0]));
+      if (sinTotal.length < serie.length) avisos.push(`el gráfico «${limpia(d.t)}» mezclaba el total con las partes: quitado el total`);
+      if (sinTotal.length < 2 || sinTotal.every(x => Number.isInteger(x[1]) && x[1] >= 300 && x[1] <= 2100) && sinTotal.every((x, k) => !k || x[1] > sinTotal[k - 1][1]) && !/habitantes|personas|muertos|víctimas|votos|km|€|euros|dólares|toneladas/i.test(limpia(d.u) + ' ' + limpia(d.t))) { avisos.push(`el gráfico «${limpia(d.t)}» eran fechas, no cifras: fuera`); return null; }
+      serie.length = 0; serie.push(...sinTotal);
+      if (!f) { avisos.push(`el gráfico «${limpia(d.t)}» no tenía fuente: fuera`); return null; }
+      const c = claseFuente(f); if (c === 'otros' || c === 'divulgacion') { avisos.push(`el gráfico «${limpia(d.t)}» solo lo sostenía un blog o Wikipedia: fuera`); return null; }
+      return { t: limpia(d.t).slice(0, 80), u: limpia(d.u).slice(0, 24), serie: serie.slice(0, 12), fuente: f };
+    }).filter(Boolean).slice(0, 3);
+    if (datos.length) esquema.datos = datos;
     const viable = viables(esquema, salas, previo);
     const pedido = ESCENARIOS[e0.principal] ? e0.principal : '';
     const otras = lista(e0.otras).map(x => limpia(x).split(/[\s:(,]/)[0].toLowerCase()).filter(x => ESCENARIOS[x] && x !== pedido);
@@ -653,7 +669,7 @@ Devuelve SOLO esto dentro de <json></json>:
     const centro = Object.assign(el(Object.assign({ id: 'centro', papel: 'centro' }, es.centro)), { nosabe: es.centro.nosabe, sabe: es.centro.sabe, forma: es.centro.forma });
     return { q: q || es.entrada || '', titulo: es.titulo, resumen: es.subtitulo, escenario: es.escenario.principal, tiempo: es.escenario.viable && es.escenario.viable.tiempo ? 'anos' : 'ninguno',
       elementos: [centro].concat(es.ideas.map(el)), rutas: es.relaciones.map(r => ({ de: r.de, a: r.a, tipo: r.tipo, porque: r.porque })),
-      puertas: es.sigue.map(x => ({ q: x.q, tipo: PUERTA[x.tipo] || 'amplia' })), lados: es.papeles, reflexiona: es.reflexiona, verificacion: es.verificacion, salas: es.escenario.salas || [], ejes: es.ejes || undefined };
+      puertas: es.sigue.map(x => ({ q: x.q, tipo: PUERTA[x.tipo] || 'amplia' })), lados: es.papeles, reflexiona: es.reflexiona, verificacion: es.verificacion, salas: es.escenario.salas || [], ejes: es.ejes || undefined, datos: es.datos || undefined };
   }
 
   // ---------- coste ----------

@@ -32,7 +32,7 @@
 .esq-fondo .escala{stroke:var(--gris);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 
 /* rótulos del fondo (en pantalla, no se escalan) */
-.esq-rotulos .r{position:absolute;white-space:nowrap;pointer-events:none}
+.esq-rotulos .r{position:absolute;white-space:nowrap;pointer-events:none;transform-origin:0 0} /* escala desde su punto de anclaje (left/top), no desde su centro */
 .esq-rotulos-f{transition:opacity .6s}
 .esq-rotulos-f.off{opacity:0}
 .esq-rotulos .grupo{font:500 12px/1 var(--dato);letter-spacing:.09em;text-transform:uppercase;color:var(--c);transform:translate(0,-50%)}
@@ -457,7 +457,12 @@
 @media (max-width:760px){.esq[data-forma=esquema] .esq-idea:not(.centro) .et{--ancho:calc(100vw - 92px)}.esq[data-forma=esquema] .esq-idea .et .mini.on{width:54px;height:40px}}
 /* ficha: su imagen y «Ampliar» */
 .esq-ficha figure.img{margin:10px 0 4px}
-.esq-ficha figure.img div{aspect-ratio:16/9;border-radius:3px;background:#1A1D24 center/cover no-repeat}
+.esq-ficha figure.img div{aspect-ratio:16/9;border-radius:3px;background:#1A1D24;overflow:hidden;position:relative}
+/* la imagen se mueve despacio (acercarse y recorrer): una escena viva sin generar vídeo */
+.esq-ficha figure.img div i{position:absolute;inset:0;background:center/cover no-repeat;transform-origin:30% 40%;animation:img-mueve 18s ease-in-out infinite alternate}
+.esq-ficha figure.ilu div i{transform-origin:65% 55%;animation-duration:22s}
+@keyframes img-mueve{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2.5%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.esq-ficha figure.img div i{animation:none}}
 .esq-ficha figure.img figcaption{font:400 11px/1.4 var(--dato);color:var(--gris2);margin-top:5px}
 .esq-ficha figure.img a{color:var(--gris)}
 .esq-ficha .ampliar{margin:4px 0 14px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
@@ -467,3 +472,23 @@
 /* la pregunta que abrió un hilo hace de rótulo de su llave: no pasa de su columna */
 .esq[data-forma=esquema] .esq-idea.preg .et{--ancho:236px}
 @media (max-width:760px){.esq[data-forma=esquema] .esq-idea.preg .et{--ancho:calc(100vw - 70px)}}
+.esq-ficha figure.ilu figcaption b{color:#E8D3A0;font-weight:500}
+/* ---------- las cifras: gráficos animados con su fuente ---------- */
+.esq-rotulos .grafico{white-space:normal;pointer-events:auto}
+.graf b{display:block;font:600 15px/1.25 var(--ui);color:var(--hueso);max-width:340px}
+.graf small{display:block;font:400 12px var(--dato);color:var(--gris);margin-top:2px}
+.graf svg,.esq-lienzo .graf svg{position:static;display:block;width:auto;height:auto;margin-top:8px;overflow:visible;pointer-events:none}
+.graf .gbar{fill:var(--luz);opacity:.85;transform-box:fill-box;transform-origin:50% 100%;animation:graf-crece .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms + .2s)}
+.graf .linea{fill:none;stroke:var(--luz);stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:graf-traza 1.6s cubic-bezier(.4,0,.2,1) .25s forwards}
+.graf .area{fill:var(--luz);opacity:0;animation:graf-aparece .8s ease 1.3s forwards}
+.graf .pt{fill:#0B0D12;stroke:var(--luz);stroke-width:1.8px;opacity:0;animation:graf-aparece .3s ease forwards;animation-delay:calc(var(--i) * 120ms + .4s)}
+.graf text{font:400 11px var(--dato);fill:var(--gris)}
+.graf text.v{fill:var(--hueso);font-weight:500;opacity:0;animation:graf-aparece .4s ease forwards;animation-delay:calc(var(--i) * 90ms + .7s)}
+.graf .ff{display:inline-block;margin-top:6px;font:400 11px var(--dato);color:var(--gris2);border-bottom:1px solid rgba(255,255,255,.12)}
+.graf .ff:hover{color:var(--hueso)}
+@keyframes graf-crece{from{transform:scaleY(0)}}
+@keyframes graf-traza{to{stroke-dashoffset:0}}
+@keyframes graf-aparece{to{opacity:1}}
+.graf .area{--o:.12}@keyframes graf-aparece-area{to{opacity:.12}}.graf .area{animation-name:graf-aparece-area}
+@media (prefers-reduced-motion:reduce){.graf .gbar,.graf .linea,.graf .area,.graf .pt,.graf text.v{animation:none;opacity:1;stroke-dashoffset:0}.graf .area{opacity:.12}}
+.esq-ficha .grafs .graf{margin:6px 0 16px}
