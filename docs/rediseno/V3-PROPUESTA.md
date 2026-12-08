@@ -78,3 +78,13 @@ El fundador: «esperaba propuestas de cambio más radicales; son todas más de l
 3. **La baraja**: las ideas llegan como cartas (descarta, me la quedo, tira del hilo). Juntar dos cartas **forja** una nueva que solo existe en tu mano. El tema es tu tirada colocada en filas; lo vacío es lo que falta.
 4. **La mesa redonda**: el tema se sienta a hablar con voces que son posturas, no personas (los datos, la historia, quien teme, quien confía, la empresa) y una silla para ti. Enfrentas dos voces y salen acuerdos y choques. El tema es **el acta**.
 5. **El reportaje en dos ejes**: escenas a pantalla completa con foto; hacia abajo sigue el relato, hacia la derecha se abren ramas para profundizar. El guion es una rejilla relato × ramas; metes tu escena y la IA te propone contexto. El tema es **tu reportaje publicado**.
+
+## Dirección elegida: el reportaje (08-12-2026, 22:20)
+
+El fundador: «ninguna me llena el ojo», pero señaló la escena del reportaje (n5-1: foto a sangre en B/N, titular Gloock enorme, ramas a la derecha) como «la más potente a nivel visual». Se toma ese lenguaje como base y se desarrolla en `docs/rediseno/v3-rompedoras/r.html` (`?s=1..5`, capturas `r-1…5`):
+1. **Portada del tema**: foto a sangre, título enorme, «seguir donde lo dejé», y abajo la **tira «Tu relato»** (escenas numeradas con foto; huecos punteados; lo tuyo en verde; «+»). La tira es la estructura del tema y sustituye a las vistas como punto de partida.
+2. **Profundizar**: la escena se queda a la izquierda y a la derecha se abren tres ramas (lo mismo en otra época, más atrás, lo contrario) con una caja de pregunta sobre esa escena.
+3. **Relacionar**: dos escenas a pantalla partida unidas por una costura de luz; nace una escena nueva que se mete en el relato (3b) o se guarda como rama.
+4. **Investigar un hueco**: pantalla negra con la pregunta en letra hueca, registro de lo que lee la IA en vivo y el dato que llega con su fuente; la escena de la tira se va llenando.
+5. **Publicar**: el reportaje terminado con firma, fuentes y fotos, y su versión móvil en escenas verticales (tipo historias).
+Pendiente: su visto bueno a esta dirección antes de construir.
