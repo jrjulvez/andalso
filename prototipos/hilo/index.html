@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>and also · tira del hilo</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Gloock;src:url(/fonts/gloock.woff2)}@font-face{font-family:Newsreader;src:url(/fonts/newsreader.woff2)}@font-face{font-family:Newsreader;font-style:italic;src:url(/fonts/newsreader-italic.woff2)}@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2)}@font-face{font-family:"Spline Sans Mono";src:url(/fonts/spline-sans-mono.woff2)}
+:root{color-scheme:dark;--hueso:#F2EEE6;--sec:#B3AEA5;--tenue:#77736C;--luz:#8FD1A0;--papel:#F4F1EA;--tinta:#16181D;--v:#1E5B3A;--a:#E8B65A}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:#070707;color:var(--hueso);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);height:100dvh}
+.izq{display:flex;flex-direction:column;min-height:0}
+.cab{display:flex;align-items:center;gap:16px;padding:16px 28px;padding-top:max(16px,env(safe-area-inset-top))}
+.logo{font:400 23px/1 Gloock;display:flex;align-items:baseline;gap:5px;color:var(--hueso);text-decoration:none}.logo i{font:italic 400 23px/1 Newsreader}.logo b{width:2px;height:19px;background:var(--luz);transform:translateY(3px)}
+.cab .tema{font:500 14px "Instrument Sans";color:var(--sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cab .der{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}
+.chip{border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);border-radius:999px;padding:7px 13px;font:500 13px "Instrument Sans";color:var(--hueso)}
+.cupo{font:500 12.5px "Instrument Sans";color:var(--tenue)}
+#hilo{flex:1;overflow-y:auto;padding:10px 28px 20px;scroll-behavior:smooth}
+.vacio{max-width:720px;margin:7vh 0 0}
+.vacio small{font:500 13px "Instrument Sans";color:var(--luz)}
+.vacio h1{font:400 clamp(36px,5vw,58px)/1.02 Gloock;letter-spacing:-.02em;margin:10px 0 14px}
+.vacio p{font:400 19px/1.5 Newsreader;color:#DCD7CE}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ideas button{border:1px solid rgba(255,255,255,.2);background:none;border-radius:999px;padding:9px 14px;font:500 14px "Instrument Sans"}
+.ent{display:flex;gap:14px;margin:0 0 20px;max-width:820px;animation:sube .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 11.5px "Instrument Sans"}
+.tu .q{background:var(--hueso);color:var(--tinta)}.ia .q{border:1.5px solid var(--luz);color:var(--luz)}
+.c{flex:1;min-width:0}
+.who{font:500 12px "Instrument Sans";color:var(--tenue);margin-bottom:5px}
+.tu .c p{font:italic 400 18px/1.45 Newsreader;color:var(--hueso)}
+.ia .c p{font:400 18px/1.5 Newsreader;color:#E6E1D8}
+.dato{border-left:2px solid rgba(143,209,160,.5);padding:2px 0 2px 12px;margin:10px 0;font:400 16.5px/1.45 Newsreader;color:#E6E1D8}
+.dato a{display:block;font:500 12px "Instrument Sans";color:var(--sec);text-decoration:none;margin-top:2px}.dato a:hover{color:var(--luz)}
+.choque{margin-top:10px;border-left:3px solid var(--a);padding:8px 12px;background:rgba(232,182,90,.08);font:400 16px/1.45 Newsreader;color:#EDE3CF}.choque small{display:block;font:600 11.5px "Instrument Sans";color:var(--a)}
+.tir{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tir button{display:flex;gap:8px;align-items:baseline;text-align:left;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);border-radius:999px;padding:8px 14px;font:500 14px/1.3 "Instrument Sans";transition:background .3s,border-color .3s}
+.tir button:hover{border-color:var(--luz)}
+.tir button small{font:600 11px "Instrument Sans";color:var(--luz);flex:none}
+.tir button.h small{color:var(--a)}.tir button.k small{color:#9DB6E8}.tir button.d small{color:#E8A090}
+.tir button.usado{opacity:.38}
+.trab{font:400 14px/1.6 "Spline Sans Mono",monospace;color:var(--sec)}.trab i{font-style:normal;color:var(--luz)}
+.trab::after{content:'';display:inline-block;width:8px;height:14px;background:var(--luz);margin-left:4px;vertical-align:-2px;animation:pp 1s steps(2) infinite}@keyframes pp{50%{opacity:0}}
+.error{color:#E8A090;font:500 14px "Instrument Sans"}
+.barra{padding:12px 28px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.barra form{display:flex;align-items:flex-end;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:#0F1011;padding:6px}
+.barra textarea{flex:1;background:none;border:0;color:var(--hueso);font:400 16px/1.4 "Instrument Sans";padding:9px 10px;resize:none;max-height:140px;outline:none}
+.barra button{border:0;background:var(--hueso);color:var(--tinta);border-radius:10px;padding:11px 16px;font:600 14px "Instrument Sans"}
+.barra button:disabled{opacity:.4}
+/* pieza */
+.pieza{background:var(--papel);color:var(--tinta);overflow-y:auto;position:relative}
+.foto{position:relative;height:250px;background:#1a1a1a;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);opacity:0;transition:opacity 1.2s,transform 12s ease-out;transform:scale(1.03)}
+.foto img.vis{opacity:1;transform:scale(1.1)}
+.foto .cr{position:absolute;right:10px;bottom:8px;font:400 10.5px "Instrument Sans";color:rgba(255,255,255,.75);text-shadow:0 1px 4px #000}.foto .cr a{color:inherit}
+.pz{padding:24px 34px 34px}
+.pz .k{font:500 12.5px "Instrument Sans";color:#5C6470;display:flex;justify-content:space-between;gap:10px}
+.pz h2{font:400 32px/1.08 Gloock;letter-spacing:-.01em;margin:10px 0 14px}
+.med{display:flex;gap:16px;flex-wrap:wrap;font:500 12px "Instrument Sans";color:#5C6470;padding-bottom:12px;border-bottom:1px solid #DCD6C9;margin-bottom:14px}
+.med b{display:block;font:400 20px Gloock;color:var(--tinta)}.med .am b{color:#9A6B12}
+.par{font:400 16.5px/1.55 Newsreader;color:#23262C;margin:0 0 14px;padding:4px 8px;margin-left:-8px;border-radius:6px;transition:background 3s}
+.par.nuevo{background:#DCE8DF}
+.par h4{font:600 12.5px "Instrument Sans";color:var(--v);margin-bottom:2px}
+.par.choca h4{color:#9A6B12}.par.falta{font-style:italic;color:#6A707B}
+.par sup{font:600 10px "Instrument Sans";color:var(--v);margin-left:1px}
+.dieta{margin:18px 0 6px;padding-top:12px;border-top:1px solid #DCD6C9}
+.dieta h4{font:600 12.5px "Instrument Sans";color:#5C6470;margin-bottom:8px}
+.dieta .f{display:grid;grid-template-columns:170px 1fr 20px;gap:8px;align-items:center;font:500 12.5px "Instrument Sans";margin-bottom:5px}
+.dieta .f i{display:block;height:8px;border-radius:4px;background:var(--tinta)}
+.dieta .f.cero{color:#9A6B12}.dieta .f.cero i{background:none;border:1px dashed #C9A35B;height:8px}
+.fuentes{font:400 12px/1.55 "Instrument Sans";color:#5C6470;margin-top:14px;padding-top:10px;border-top:1px solid #DCD6C9;word-break:break-word}
+.fuentes a{color:inherit}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acc button{border:1px solid #C9C4B8;background:none;border-radius:10px;padding:10px 14px;font:500 13.5px "Instrument Sans";color:var(--tinta)}
+.acc button.n{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.pvacia{padding:40px 34px;font:italic 400 18px/1.5 Newsreader;color:#7A818C}
+.puerta{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:50;padding:20px}
+.puerta.on{display:grid}
+.puerta div{max-width:440px;background:var(--papel);color:var(--tinta);border-radius:16px;padding:26px}
+.puerta h3{font:400 28px/1.1 Gloock;margin-bottom:10px}.puerta p{font:400 17px/1.5 Newsreader;margin-bottom:16px}
+.puerta a{display:inline-block;background:var(--tinta);color:var(--papel);border-radius:10px;padding:12px 16px;font:600 14px "Instrument Sans";text-decoration:none}
+.tabs{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .tabs{display:flex;gap:6px;padding:0 18px 8px}
+ .tabs button{flex:1;border:1px solid rgba(255,255,255,.2);background:none;border-radius:999px;padding:8px;font:500 14px "Instrument Sans"}
+ .tabs button.on{background:var(--hueso);color:var(--tinta)}
+ .app.ver-pieza .izq #hilo,.app.ver-pieza .izq .barra{display:none}
+ .app:not(.ver-pieza) .pieza{display:none}
+ .cab,#hilo,.barra{padding-left:18px;padding-right:18px}
+ .cab .tema{display:none}
+ .pz{padding:20px 20px 30px}.foto{height:190px}
+}
+</style></head><body>
+<div class="app" id="app">
+ <div class="izq">
+  <div class="cab"><a class="logo" href="/mesa/v2/">and<b></b><i>also</i></a><span class="tema" id="nt">Tira del hilo</span><div class="der"><span class="cupo" id="cupo"></span><button class="chip" id="nuevo">Nuevo</button></div></div>
+  <div class="tabs"><button class="on" data-v="hilo">El hilo</button><button data-v="pieza">Tu pieza <span id="np"></span></button></div>
+  <div id="hilo"></div>
+  <div class="barra"><form id="f"><textarea id="t" rows="1" placeholder="¿Qué quieres entender? También puedes pegar un enlace o algo que hayas leído"></textarea><button id="b">Investigar</button></form></div>
+ </div>
+ <aside class="pieza" id="pieza"></aside>
+</div>
+<div class="puerta" id="puerta"><div><h3>Entra para investigar</h3><p>Esto usa la IA de verdad con tu cuenta de and also (las mismas preguntas al día de siempre). Entra en la app y vuelve aquí.</p><a href="/mesa/v2/">Entrar en and also</a></div></div>
+<script>
+{
+const API='https://api.andalso.news',MODELO='claude-haiku-5-5';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const codigo=()=>ls.get('aa_codigo')||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:'';
+const hoy=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+const TIPOS=['datos oficiales','prensa','expertos y estudios','quienes defienden una postura','quienes defienden la contraria','afectados','tus notas'];
+const SIS=`Eres el motor de investigación de and also, un cuaderno donde una persona investiga un tema tirando del hilo. Hoy es ${hoy}. Escribes en castellano de España, claro y sobrio, sin adornos. Neutralidad política estricta: presentas posturas con sus mejores argumentos, no opinas. Nunca nombras a personas privadas. Cada dato concreto (cifra, fecha, hecho) debe venir de una fuente seria que hayas consultado con la búsqueda web, con su URL real; si no lo has podido comprobar, no lo pongas. Separa coincidencia de causa. Si dos fuentes dan cifras distintas, dilo y explica qué mide cada una. Responde SOLO con un objeto JSON válido, sin texto antes ni después.`;
+const FORMATO=`Devuelve este JSON:
+{"titulo_tema":"nombre corto del tema (máx. 5 palabras)","aporta":"2-3 frases: lo que has encontrado en respuesta a este paso, para la persona","datos":[{"texto":"un dato concreto en una frase","fuente":"medio u organismo","url":"https://…","fecha":"fecha del dato o de la publicación"}],"choque":"si algo de lo nuevo choca con lo que ya había en la pieza o con una nota de la persona, explícalo en una frase; si no, cadena vacía","parrafo":{"apartado":"nombre corto del apartado de la pieza (p. ej. Lo que se sabe, Por qué pasa, Lo que se discute, Ojo con las cifras, Lo que no encaja)","texto":"2-4 frases que se añaden a la pieza, escritas para quedarse; marca cada dato con [n] donde n es el número de su posición en 'datos' empezando en 1"},"titular":"titular de toda la pieza tras este paso, que resuma lo que ya se entiende (máx. 14 palabras)","foto":"2-4 palabras en inglés para buscar en Wikimedia Commons una foto de un LUGAR u OBJETO relacionado (nunca personas)","voces":["tipos de fuente usados, elegidos de esta lista: ${TIPOS.join('; ')}"],"tiradores":[{"tipo":"hilo|hueco|contraste","q":"pregunta corta para seguir, que la persona querría pulsar"}],"falta":"una frase con lo que sigue sin saberse"}
+Da 2-4 datos y 3 tiradores (uno de cada tipo). Usa como mucho 3 búsquedas.`;
+// estado
+let S=carga()||nuevo(),ocupado=false,enCurso=null;
+function nuevo(){return{id:Date.now().toString(36),titulo:'',titular:'',pasos:[],pars:[],fuentes:[],voces:{},choques:0,hilos:0,foto:null,falta:''}}
+function carga(){try{const t=JSON.parse(ls.get('aa_hilo_actual')||'null');return t&&t.pasos?t:null}catch(e){return null}}
+function guarda(){ls.set('aa_hilo_actual',JSON.stringify(S));try{const l=JSON.parse(ls.get('aa_hilos')||'[]').filter(x=>x.id!==S.id);l.unshift(S);ls.set('aa_hilos',JSON.stringify(l.slice(0,30)))}catch(e){}}
+function contexto(){if(!S.pars.length)return'La pieza está vacía: es el primer paso.';return'Lo que ya dice la pieza:\n'+S.pars.map(p=>`[${p.apartado}] ${p.texto}`).join('\n')+(S.notas?'\nNotas de la persona: '+S.notas:'')}
+async function llama(prompt,trab){
+ const ctl=new AbortController(),tope=setTimeout(()=>ctl.abort(),200000);let fin=null,st;
+ const cuerpo={model:MODELO,max_tokens:3500,system:SIS,messages:[{role:'user',content:prompt}],tools:[{type:'web_search_20260209',name:'web_search',max_uses:3}]};
+ try{const r=await fetch(API+'/',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-andalso-codigo':codigo(),'x-andalso-progreso':'1'},body:JSON.stringify(cuerpo)});st=r.status;
+  if(r.body&&/ndjson/.test(r.headers.get('content-type')||'')){const lec=r.body.getReader(),dec=new TextDecoder();let resto='';for(;;){const{value,done}=await lec.read();if(done)break;resto+=dec.decode(value,{stream:true});let i;while((i=resto.indexOf('\n'))>=0){const l=resto.slice(0,i);resto=resto.slice(i+1);try{const o=JSON.parse(l);if(o.fin){fin=o.fin;st=o.status}else if(o.e==='busca')trab('buscando «<i>'+esc(o.q)+'</i>»');else if(o.e==='fuentes')trab('leyendo <i>'+esc((o.de||[]).slice(0,3).join(', '))+'</i>');else if(o.e==='cola')trab('hay mucha gente: esperando turno');else if(o.e==='espera')trab('la IA va lenta: lo intento otra vez')}catch(x){}}}}else fin=await r.json().catch(()=>null)}
+ catch(e){throw new Error(ctl.signal.aborted?'La IA ha tardado demasiado. Prueba otra vez.':'Se ha cortado la conexión. Prueba otra vez.')}finally{clearTimeout(tope)}
+ if(st===401){$('puerta').classList.add('on');throw new Error('Hace falta entrar en tu cuenta.')}
+ if(st===429)throw new Error((fin&&fin.error&&fin.error.message)||'Has llegado al cupo de hoy.');
+ if(st>=400||!fin||fin.error)throw new Error((fin&&fin.error&&fin.error.message)||'La IA no ha respondido.');
+ return(fin.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
+function json(txt){const a=txt.indexOf('{'),b=txt.lastIndexOf('}');if(a<0||b<a)throw new Error('La respuesta no ha llegado completa. Prueba otra vez.');let s=txt.slice(a,b+1);try{return JSON.parse(s)}catch(e){s=s.replace(/,\s*([}\]])/g,'$1');return JSON.parse(s)}}
+async function foto(q){if(!q)return;try{const u='https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=1200&gsrsearch='+encodeURIComponent(q+' -portrait -people filetype:bitmap');const j=await (await fetch(u)).json();const ps=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);
+ for(const p of ps){const ii=(p.imageinfo||[])[0];if(!ii||!/jpeg|png/.test(ii.mime))continue;const m=ii.extmetadata||{},lic=(m.LicenseShortName||{}).value||'',txt=((m.ImageDescription||{}).value||'')+' '+p.title+' '+((m.Categories||{}).value||'');if(!/CC|Public domain|dominio/i.test(lic))continue;if(/\b(people|person|portrait|man|woman|men|women|child|crowd|selfie|retrato|persona|gente)\b/i.test(txt))continue;
+  const autor=((m.Artist||{}).value||'').replace(/<[^>]+>/g,'').trim().slice(0,60)||'Wikimedia Commons';S.foto={src:ii.thumburl,pagina:ii.descriptionurl,autor,lic};return}}catch(e){}}
+function aplica(r,q,tipo){const base=S.fuentes.length;const datos=(r.datos||[]).filter(d=>d&&d.texto).slice(0,5).map(d=>({texto:String(d.texto),fuente:String(d.fuente||''),url:okUrl(d.url),fecha:String(d.fecha||'')}));
+ datos.forEach(d=>S.fuentes.push(d));
+ if(r.titulo_tema&&!S.titulo)S.titulo=String(r.titulo_tema).slice(0,60);if(r.titular)S.titular=String(r.titular);
+ if(r.parrafo&&r.parrafo.texto){const t=String(r.parrafo.texto).replace(/\[(\d+)\]/g,(m,n)=>{const k=base+(+n);return k<=S.fuentes.length&&k>base?`[${k}]`:''});S.pars.push({apartado:String(r.parrafo.apartado||'Lo que se sabe'),texto:t,choca:!!r.choque,nuevo:1})}
+ if(r.choque)S.choques++;(r.voces||[]).forEach(v=>{v=String(v).toLowerCase();if(TIPOS.includes(v))S.voces[v]=(S.voces[v]||0)+1});
+ const tir=(r.tiradores||[]).filter(x=>x&&x.q).slice(0,4).map(x=>({tipo:['hilo','hueco','contraste'].includes(x.tipo)?x.tipo:'hilo',q:String(x.q)}));
+ S.falta=String(r.falta||S.falta||'');S.hilos=tir.length+(S.falta?1:0);
+ S.pasos.push({q,tipo,aporta:String(r.aporta||''),datos,choque:String(r.choque||''),tir,ini:base});return r.foto}
+// pintar
+const ETQ={hilo:['Tirar del hilo',''],hueco:['Hueco','h'],contraste:['Contraste','k'],diablo:['Abogado del diablo','d']};
+function pintaHilo(trab){const h=$('hilo');if(!S.pasos.length&&!trab){h.innerHTML=`<div class="vacio"><small>Investiga de verdad, con fuentes</small><h1>¿Qué quieres entender?</h1><p>Escribe una pregunta o pega algo que hayas leído. and also busca, te enseña lo que encuentra con sus fuentes y te propone por dónde seguir. A la derecha se va escribiendo tu pieza.</p><div class="ideas">${['¿Por qué sube tanto el precio de la vivienda?','¿Qué pasó en la caída de Roma?','¿La IA destruye más empleo del que crea?','¿Cómo funciona la masa madre?'].map(x=>`<button>${esc(x)}</button>`).join('')}</div></div>`;h.querySelectorAll('.ideas button').forEach(b=>b.onclick=()=>investiga(b.textContent,'inicio'));return}
+ h.innerHTML=S.pasos.map((p,i)=>{const ult=i===S.pasos.length-1;return `<div class="ent tu"><div class="q">Tú</div><div class="c"><div class="who">${p.tipo==='inicio'?'Tú · empiezas':'Tú · '+(ETQ[p.tipo]||ETQ.hilo)[0].toLowerCase()}</div><p>${esc(p.q)}</p></div></div><div class="ent ia"><div class="q">aa</div><div class="c"><div class="who">and also</div><p>${esc(p.aporta)}</p>${p.datos.map((d,k)=>`<div class="dato">${esc(d.texto)}${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">[${p.ini+k+1}] ${esc(d.fuente)}${d.fecha?' · '+esc(d.fecha):''} ↗</a>`:`<a>[${p.ini+k+1}] ${esc(d.fuente)}</a>`}</div>`).join('')}${p.choque?`<div class="choque"><small>No encaja</small>${esc(p.choque)}</div>`:''}<div class="tir">${p.tir.map(t=>`<button class="${ETQ[t.tipo][1]} ${p.usados&&p.usados.includes(t.q)?'usado':''}" data-q="${esc(t.q)}" data-t="${t.tipo}"><small>${ETQ[t.tipo][0]}</small>${esc(t.q)}</button>`).join('')}${ult?`<button class="d" data-diablo="1"><small>Abogado del diablo</small>Discúteme la conclusión</button>`:''}</div></div></div>`}).join('')+(trab&&enCurso?`<div class="ent tu"><div class="q">Tú</div><div class="c"><div class="who">Tú</div><p>${esc(enCurso.q)}</p></div></div>`:'')+(trab?`<div class="ent ia" id="trab"><div class="q">aa</div><div class="c"><div class="who">and also · investigando</div><div class="trab" id="trabtx">${trab}</div></div></div>`:'');
+ h.querySelectorAll('.tir button').forEach(b=>b.onclick=()=>{if(b.dataset.diablo)return diablo();const p=S.pasos.find(x=>x.tir.some(t=>t.q===b.dataset.q));if(p){p.usados=(p.usados||[]).concat(b.dataset.q)}investiga(b.dataset.q,b.dataset.t)});
+ h.scrollTop=h.scrollHeight}
+function pintaPieza(){const p=$('pieza');$('np').textContent=S.pars.length?'· '+S.pars.length:'';$('nt').textContent=S.titulo||'Tira del hilo';
+ if(!S.pars.length){p.innerHTML='<div class="pvacia">Aquí se escribirá tu pieza: lo que vas entendiendo, por apartados y con cada dato enlazado a su fuente.</div>';return}
+ const usadas=Object.keys(S.voces),faltan=TIPOS.filter(t=>t!=='tus notas'&&!S.voces[t]);
+ p.innerHTML=`<div class="foto">${S.foto?`<img id="fi" alt="" src="${esc(S.foto.src)}"><div class="cr"><a href="${esc(S.foto.pagina)}" target="_blank" rel="noopener">Foto: ${esc(S.foto.autor)} · Wikimedia Commons · ${esc(S.foto.lic)}</a></div>`:''}</div><div class="pz"><div class="k"><span>Tu pieza · se escribe mientras investigas</span><span>${esc(hoy)}</span></div><h2>${esc(S.titular||S.titulo)}</h2>
+ <div class="med"><div><b>${S.pasos.length}</b>pasos</div><div><b>${S.fuentes.length}</b>fuentes</div><div><b>${S.hilos}</b>hilos abiertos</div><div class="am"><b>${S.choques}</b>cosas que no encajan</div></div>
+ ${S.pars.map(x=>`<div class="par ${x.choca?'choca':''} ${x.nuevo?'nuevo':''}"><h4>${esc(x.apartado)}</h4>${esc(x.texto).replace(/\[(\d+)\]/g,'<sup>$1</sup>')}</div>`).join('')}
+ ${S.falta?`<div class="par falta"><h4>Lo que falta</h4>${esc(S.falta)}</div>`:''}
+ <div class="dieta"><h4>De dónde sale tu pieza</h4>${TIPOS.filter(t=>t!=='tus notas').map(t=>`<div class="f ${S.voces[t]?'':'cero'}"><span>${t[0].toUpperCase()+t.slice(1)}</span><i style="width:${Math.min(100,(S.voces[t]||0)*30)}%"></i><span>${S.voces[t]||0}</span></div>`).join('')}${faltan.length?`<div class="acc"><button class="n" id="voz">Traer a quien falta: ${esc(faltan[0])}</button></div>`:''}</div>
+ <div class="fuentes">${S.fuentes.map((f,i)=>`${i+1}. ${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fuente||f.url)}</a>`:esc(f.fuente)}${f.fecha?' · '+esc(f.fecha):''}`).join('<br>')}</div>
+ <div class="acc"><button id="copia">Copiar la pieza</button></div></div>`;
+ const fi=$('fi');if(fi){fi.onload=()=>fi.classList.add('vis');if(fi.complete)fi.classList.add('vis')}
+ const v=$('voz');if(v)v.onclick=()=>{investiga(`Busca una fuente seria de ${faltan[0]} sobre este tema y cuenta qué dice`,'contraste');tabs('hilo')};
+ $('copia').onclick=async()=>{const t=`${S.titular||S.titulo}\n\n`+S.pars.map(x=>`${x.apartado}\n${x.texto}`).join('\n\n')+'\n\nFuentes:\n'+S.fuentes.map((f,i)=>`${i+1}. ${f.fuente} ${f.url}`).join('\n');try{await navigator.clipboard.writeText(t);$('copia').textContent='Copiada'}catch(e){$('copia').textContent='No se ha podido copiar'}};
+ setTimeout(()=>{S.pars.forEach(x=>delete x.nuevo);p.querySelectorAll('.par.nuevo').forEach(x=>x.classList.remove('nuevo'))},3500)}
+async function investiga(q,tipo){q=String(q||'').trim();if(!q||ocupado)return;if(!codigo()){$('puerta').classList.add('on');return}
+ ocupado=true;$('b').disabled=true;enCurso={q,tipo};pintaHilo('preparando la búsqueda…');
+ const trab=t=>{const e=$('trabtx');if(e)e.innerHTML=t};
+ try{const prompt=`${contexto()}\n\nEl tema: ${S.titulo||'(aún sin nombre)'}\nPaso de la persona (${tipo==='inicio'?'empieza el tema':tipo}): ${q}\n\n${FORMATO}`;
+  const r=json(await llama(prompt,trab));enCurso=null;const fq=aplica(r,q,tipo);if(!S.foto)await foto(fq||S.titulo);guarda();pintaHilo();pintaPieza();cupo()}
+ catch(e){enCurso=null;pintaHilo();const h=$('hilo');h.insertAdjacentHTML('beforeend',`<p class="error">${esc(e.message)}</p>`);h.scrollTop=h.scrollHeight}
+ finally{ocupado=false;enCurso=null;$('b').disabled=false}}
+async function diablo(){if(ocupado||!S.pars.length)return;investiga('Discúteme la conclusión: busca la objeción más fuerte a lo que dice ahora mi pieza, con fuentes, y di si la pieza debe matizarse','diablo')}
+async function cupo(){if(!codigo())return;try{const r=await fetch(API+'/yo',{headers:{'x-andalso-codigo':codigo()}});if(!r.ok)return;const y=await r.json();const q=y.operaciones&&y.operaciones.quedan!=null?y.operaciones.quedan:y.cupo?Math.max(0,y.cupo-y.usadas):null;if(q!=null)$('cupo').textContent=q+' preguntas hoy'}catch(e){}}
+function tabs(v){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('app').classList.toggle('ver-pieza',v==='pieza')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tabs(b.dataset.v));
+$('f').onsubmit=e=>{e.preventDefault();const t=$('t');const v=t.value;t.value='';t.style.height='';investiga(v,S.pasos.length?'hilo':'inicio')};
+$('t').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
+$('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
+$('nuevo').onclick=()=>{if(ocupado)return;S=nuevo();guarda();pintaHilo();pintaPieza()};
+$('puerta').onclick=e=>{if(e.target.id==='puerta')$('puerta').classList.remove('on')};
+pintaHilo();pintaPieza();cupo();
+}
+</script>
+</body></html>
