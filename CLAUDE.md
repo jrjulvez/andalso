@@ -80,13 +80,19 @@ Este archivo resume el estado del proyecto para que cualquier sesión de Claude 
 - No activar «Enable Access» en el Worker.
 - Commits en castellano.
 
+## Al lanzar (orden del fundador, 08-12-2026: «cuando lancemos hay que mejorar todo esto»)
+- **Búsqueda**: volver a una búsqueda de calidad (Tavily avanzado o un plan de pago) y quitar `TAVILY_SOLO_BASICO`; medir créditos reales en el panel de Tavily, no solo con nuestro contador.
+- **Capacidad de la IA**: Bedrock sigue en 10 peticiones por minuto (AWS denegó subirla) y sin los modelos 5.5. Al lanzar, cambiar de plan de AWS o hablar con un gestor de cuenta, y subir `ops_a_la_vez`.
+- **Que nada se quede colgado**: registros y alertas del servidor accesibles sin el código maestro en el chat (hoy no se puede ver por qué falla una pregunta), y avisos claros cuando la IA va lenta.
+- **Gasto**: revisar el tope de 100 USD y el de ilustraciones y vídeos con ingresos reales.
+
 ## Pendiente
 - Que el fundador pruebe en iPhone real los gestos (pellizco, toque largo, arrastre) y la portada nueva.
 - Fotos de temas buscadas por título en Commons: valorar si se quitan y se deja la inicial.
 - Comparativa objetiva 4.6 + Tavily frente a 5.5 + búsqueda de Anthropic con 5 preguntas reales.
 - Comprobado el 05-12-2026 en la consola: los créditos SÍ cubren Claude en Bedrock (se factura por Marketplace y cada línea lleva su crédito; total a pagar 0,00 USD). Crédito usado: 0,14 USD en noviembre y unos 19 USD estimados en diciembre (Sonnet 4.6, 17,48; Haiku 4.5, 0,51; nada más con cargo); quedan unos 80,94 USD. Revisado el 08-12-2026: 24,80 USD usados (estimado), quedan 75,20 USD. Sonnet es casi todo el gasto: vigilarlo cada semana en Billing → Credits.
-- Cuota de Bedrock en eu-west-1: aplicada 10 peticiones por minuto. El caso de soporte 179650832900511 (05-12) seguía «Sin asignar» el 08-12, así que ese día se pidió también por Service Quotas (L-CCA5DF70 Haiku 4.5 y L-00FF3314 Sonnet 4.6), con 10.000 por minuto porque el formulario no acepta menos que el valor por defecto de AWS. El gasto lo sigue frenando el tope propio. Cuando lo aprueben, subir `ops_a_la_vez` a 4 en `/cfg`.
+- Cuota de Bedrock en eu-west-1: aplicada 10 peticiones por minuto. El caso de soporte 179650832900511 (05-12) seguía «Sin asignar» el 08-12, así que ese día se pidió también por Service Quotas (L-CCA5DF70 Haiku 4.5 y L-00FF3314 Sonnet 4.6), con 10.000 por minuto porque el formulario no acepta menos que el valor por defecto de AWS. AWS lo **denegó** el mismo 08-12 en respuesta automática (casos 179674421500821 Sonnet y 179674432400798 Haiku: «unable to approve at this time», puede cambiar solo con el tiempo o con un Account Manager). Seguimos en 10 por minuto: no subir `ops_a_la_vez`.
 - Probar la sincronización de temas con dos dispositivos reales (móvil y ordenador con el mismo código).
-- Vigilar el consumo de créditos de Tavily con el modo avanzado.
+- Tavily: el 08-12-2026 avisó de que ya se ha gastado el 80 % del cupo gratuito de diciembre (el modo avanzado gasta 2 créditos por búsqueda). Ese día, por orden del fundador, todo pasa a modo básico (`TAVILY_SOLO_BASICO` en `proxy/worker.js`, 1 crédito por búsqueda).
 - Las pruebas usan `PUERTO` (por defecto 8767) y entran al ejemplo por `[data-ejemplo]`; `vej.js` aún busca `#verej`.
 - Más adelante: periódico compuesto a partir de lo que compone la gente (revisar antes los derechos de los editores de prensa en España), Chrome Web Store (requiere la cuenta de desarrollador del fundador).
