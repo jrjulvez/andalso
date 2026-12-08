@@ -557,8 +557,9 @@ const VVisor = (() => {
     quita(); const c = caja(); c.hidden = false; document.body.classList.add('visor-on'); const M = margen(t);
     // la primera vez, el tema se ve como mapa de ideas y el visor lo transforma en su forma (API v2: forma + desde); después abre en la que dejaste
     const destino = suya(t), tranquilo = quieto || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), primera = !t.verComo;
-    const op = { estado: t.esq || null, forma: t.verComo || destino, margen: M, imagen: imagenDe, ampliar: i => ampliaHito(t, i), ampliado: i => !!hijoDe(t, i), ilustrar: i => ilustraIdea(t, i), ilustrada: i => (t.ilus && t.ilus[i.id]) || '', onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
-      onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) { t.tocado = t.tocado || Date.now(); t.toque = Date.now(); apagaVisto(); } cierraFicha(); guarda(t); } };
+    const cieloMovil = innerWidth <= 760 && !t.vistaElegida && (t.verComo || destino) === 'constelacion'; // en el móvil no se abre en constelación: el mapa de ideas estructura (08-12-2026)
+    const op = { estado: t.esq || null, forma: cieloMovil ? 'ideas' : (t.verComo || destino), margen: M, imagen: imagenDe, ampliar: i => ampliaHito(t, i), ampliado: i => !!hijoDe(t, i), ilustrar: i => ilustraIdea(t, i), ilustrada: i => (t.ilus && t.ilus[i.id]) || '', onCambio: e => { t.esq = e; t.tocado = t.tocado || Date.now(); guarda(t); },
+      onForma: f => { const auto = V && primera && !V.hecho && f === V.destino; if (V && auto) { V.hecho = true; cuentaForma(f); } t.verComo = f; if (!auto) { t.tocado = t.tocado || Date.now(); t.toque = Date.now(); t.vistaElegida = f; apagaVisto(); } cierraFicha(); guarda(t); } };
     if (primera && destino !== 'ideas' && !tranquilo) op.desde = 'ideas';
     if (quieto) op.quieto = true;
     const hoja = caja.hoja; hoja.innerHTML = ''; caja.mo.observe(hoja, { attributes: true, attributeFilter: ['class'] });

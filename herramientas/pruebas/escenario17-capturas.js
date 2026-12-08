@@ -34,7 +34,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
     ok(await p.locator('#tu [data-niv]').count() === 4 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: cuatro botones (ESO, Bachillerato, universidad, curiosidad) y dónde vives');
-    const vF = await p.evaluate(mov => { const x = document.querySelector('#visto.on'); // marco 08-12: «Visto como…» sale bajo el selector de vista, en los dos tamaños if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
+    const vF = await p.evaluate(mov => { const x = document.querySelector('#visto.on'); /* marco 08-12: «Visto como…» sale bajo el selector de vista, en los dos tamaños */ if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
       const tapa = [...document.querySelectorAll('#visorE .esq-idea')].some(n => { const q = n.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
       return { txt: x.textContent, tapa, enAviso: /Visto como/.test(document.querySelector('#aviso').textContent) && document.querySelector('#aviso').classList.contains('on') }; }, mov);
     console.log('     al transformarse:', vF.txt);
@@ -92,7 +92,8 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     let i = 36, k = 55;
     for (const id of Object.keys(FORMA)) {
       c = await contexto(); p = await abre(c, '?ej=' + id); await p.waitForTimeout(600); const f = await forma(p);
-      ok(f === FORMA[id], `${id} abre en ${FORMA[id]} (${f})`); await foto(p, `${/desamort|desastre|constitucion/.test(id) ? k++ : i++}-${id.replace(/^ej-/, '')}`);
+      const fe = mov && FORMA[id] === 'constelacion' ? 'ideas' : FORMA[id]; // 08-12-2026: en el móvil no se abre en constelación
+      ok(f === fe, `${id} abre en ${fe} (${f})`); await foto(p, `${/desamort|desastre|constitucion/.test(id) ? k++ : i++}-${id.replace(/^ej-/, '')}`);
       if (id === 'ej-desamortizacion-mendizabal') { const kc = await p.evaluate(() => { const b = document.querySelector('#visorE .bloque .k'); return b ? b.textContent : ''; }); console.log('     desamortización, centro:', kc);
         if (/^Un tema/.test(kc)) ok(true, 'la desamortización (tema de estudio) dice «Un tema»'); else console.log('     AVISO: el visor no lee tipo «tema» y el centro dice «' + kc + '»');
         ok(!/Es así/.test(await p.locator('#visorE .bloque').textContent()), 'un tema de estudio no lleva el sello «Es así»'); }
