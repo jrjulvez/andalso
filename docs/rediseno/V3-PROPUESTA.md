@@ -88,3 +88,14 @@ El fundador: «ninguna me llena el ojo», pero señaló la escena del reportaje 
 4. **Investigar un hueco**: pantalla negra con la pregunta en letra hueca, registro de lo que lee la IA en vivo y el dato que llega con su fuente; la escena de la tira se va llenando.
 5. **Publicar**: el reportaje terminado con firma, fuentes y fotos, y su versión móvil en escenas verticales (tipo historias).
 Pendiente: su visto bueno a esta dirección antes de construir.
+
+## Ejemplo completo con el reportaje: el mundo cuántico (08-12-2026, 22:40)
+
+Pedido del fundador: una investigación desde cero sobre el mundo cuántico de alguien que ha leído mucho, no es novato y quiere relacionar y construir. `docs/rediseno/v3-rompedoras/cuantica.html` (`?s=1..7`, capturas `cuantica-1…7`). Fondos = simulaciones calculadas en el navegador (llegada de electrones en la doble rendija, matriz de densidad, curva de Bell, ramificación de muchos mundos), no fotos.
+1. **Empezar**: «¿Qué quieres entender?» con su pregunta, **tres modos (Curiosear, Estudiar, Ampliar)** —responde a separar curiosidad y educación— y «Lo que ya dominas» (✓, ½, ?) para no explicarle lo sabido.
+2. **Portada**: «Por qué nadie ha visto un gato a medias»; lo básico queda plegado (escena 0).
+3. **Escena con fórmula** (decoherencia, ρ con términos fuera de la diagonal que se apagan) y ramas para expertos: el experimento (Haroche 1996), más lejos (darwinismo cuántico), lo contrario.
+4. **Lo tuyo**: pega sus notas de un libro (Becker); la IA dice dónde encaja, trae la fuente original (Bohm 1952) y a quien critica la tesis.
+5. **Relacionar**: Bell sin lagunas (Delft 2015) + muchos mundos → «Si no hay colapso, Bell no obliga a una acción a distancia», con las dos posturas.
+6. **Investigar un hueco**: «¿Se pueden distinguir las interpretaciones?» → Gran Sasso 2020 (Nature Physics) descarta la versión más sencilla de Diósi-Penrose; las interpretaciones sin colapso predicen lo mismo.
+7. **Publicado** con firma y móvil, y **nace un tema hijo**: corregir errores cuánticos.
