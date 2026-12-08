@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>and also · un tema en tres niveles</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Prototipo de and also: un tema grande (la caída de Roma, 31 escenas) organizado en tres niveles con zoom: el tema con sus capítulos, el capítulo con sus escenas y la escena a pantalla completa. Las relaciones aparecen dentro de cada escena. Estética nocturna en blanco y negro con fotos y gráficos.">
+<style>
+@font-face{font-family:Gloock;src:url(/fonts/gloock.woff2)}@font-face{font-family:Newsreader;src:url(/fonts/newsreader.woff2)}@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2)}@font-face{font-family:"Spline Sans Mono";src:url(/fonts/spline-sans-mono.woff2)}
+/* VOICE: reportaje nocturno, sobrio
+   IDEA: un libro que se mira como un mapa: tema, capítulo, escena
+   PICTURE: portadas de capítulo con foto, escenas con foto o gráfico vivo
+   COLOUR and TYPE: negro, hueso, verde de luz; Gloock, Newsreader, Instrument Sans
+   LAYOUT: escenario 1440×900; mosaico de capítulos + línea de tiempo; rejilla de escenas; escena a sangre */
+:root{color-scheme:dark;--hueso:#F2EEE6;--sec:#B3AEA5;--tenue:#77736C;--luz:#8FD1A0;--tinta:#16181D}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#050505;overflow:hidden}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--hueso);-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#esc{position:absolute;left:50%;top:50%;width:1440px;height:900px;overflow:hidden;background:#050505}
+.cab{position:absolute;inset:0 0 auto 0;height:66px;display:flex;align-items:center;gap:22px;padding:0 40px;z-index:30;background:linear-gradient(rgba(5,5,5,.9),rgba(5,5,5,0))}
+.logo{font:400 24px/1 Gloock;display:flex;align-items:baseline;gap:5px}.logo i{font:italic 400 24px/1 Newsreader}.logo b{width:2px;height:20px;background:var(--luz);transform:translateY(3px)}
+.miga{display:flex;align-items:center;gap:8px;font:500 14px "Instrument Sans";color:var(--sec)}
+.miga button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 4px}.miga button:hover{color:var(--hueso)}
+.miga b{font-weight:500;color:var(--hueso)}.miga span{color:var(--tenue)}
+.cab .der{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px;font:500 14px "Instrument Sans";color:var(--hueso);background:rgba(0,0,0,.35);cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.ctl{font:500 12.5px "Instrument Sans";color:var(--tenue);display:flex;gap:6px;align-items:center}
+.ctl button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:var(--hueso);cursor:pointer}
+button:focus-visible,.tile:focus-visible,.card:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.nivel{position:absolute;inset:0;transform-origin:0 0;display:none}
+.nivel.on{display:block}
+.k{font:500 13px "Instrument Sans";color:var(--sec)}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55) contrast(1.1)}
+/* nivel 0: el tema */
+#n0 .tes{position:absolute;left:40px;top:92px;width:1060px}
+#n0 .tes .k{color:var(--luz)}
+#n0 h1{font:400 44px/1.06 Gloock;letter-spacing:-.015em;margin-top:8px;text-wrap:balance}
+.mosaico{position:absolute;left:40px;right:40px;top:232px;height:470px;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.tile{position:relative;border-radius:12px;overflow:hidden;background:#111;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:scale(1.012)}
+.tile:hover .foto{filter:grayscale(1) brightness(.68) contrast(1.1)}
+.tile .velo{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.1))}
+.tile .in{position:absolute;left:22px;right:22px;bottom:18px}
+.tile .n{font:400 12px "Spline Sans Mono",monospace;color:var(--sec)}
+.tile h2{font:400 27px/1.08 Gloock;letter-spacing:-.01em;margin:6px 0 6px}
+.tile p{font:400 15.5px/1.4 Newsreader;color:#DCD7CE}
+.tile .m{font:500 12px "Instrument Sans";color:var(--sec);margin-top:8px;display:flex;gap:12px}.tile .m i{font-style:normal;color:var(--luz)}
+.tile.g{grid-row:span 2}.tile.g h2{font-size:40px}.tile.g p{font-size:18px}
+.cinta{position:absolute;left:40px;right:40px;top:724px;height:120px}
+.cinta svg{width:1360px;height:130px}
+.cpie{position:absolute;left:40px;right:40px;bottom:22px;font:400 12.5px "Instrument Sans";color:var(--tenue);display:flex;gap:20px}.cpie b{color:var(--sec);font-weight:500}.cpie .der{margin-left:auto}
+/* nivel 1: el capítulo */
+#n1 .cap{position:absolute;left:40px;top:92px;width:920px}
+#n1 h1{font:400 46px/1.04 Gloock;letter-spacing:-.015em;margin-top:8px}
+#n1 .cap p{font:400 19px/1.45 Newsreader;color:#E1DCD3;margin-top:10px;width:860px}
+.rejilla{position:absolute;left:40px;right:40px;top:290px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 16px}
+.card{cursor:pointer}
+.card .th{position:relative;height:150px;border-radius:10px;overflow:hidden;background:#101112;outline:2px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.card:hover .th{outline-color:rgba(242,238,230,.55)}
+.card .th canvas{width:100%;height:100%;display:block}
+.card .th .foto{filter:grayscale(1) brightness(.7)}
+.card .th i{position:absolute;left:10px;top:8px;font:400 11px "Spline Sans Mono",monospace;font-style:normal;color:var(--sec);text-shadow:0 1px 4px #000}
+.card .th u{position:absolute;right:10px;top:8px;text-decoration:none;font:500 11px "Instrument Sans";color:var(--luz);background:rgba(0,0,0,.6);border-radius:999px;padding:2px 8px}
+.card .t{font:500 15px/1.28 "Instrument Sans";margin-top:9px}
+.card .s{font:400 12px "Instrument Sans";color:var(--tenue);margin-top:3px}
+.card.hueco .th{background:none;border:1.5px dashed rgba(255,255,255,.3)}.card.hueco .t{color:var(--sec)}
+.card.tuyo .th{background:#163122}.card.tuyo .t{color:var(--luz)}
+.ramas1{position:absolute;right:40px;top:100px;width:390px}
+.ramas1 .k{margin-bottom:8px}
+.ramas1 div:not(.k){border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:9px 12px;margin-bottom:7px;font:400 15px/1.3 Newsreader;color:#DAD5CC;background:rgba(16,16,18,.9)}
+.ramas1 small{display:block;font:500 11px "Instrument Sans";color:var(--luz)}
+.vecino{position:absolute;bottom:26px;font:500 13px "Instrument Sans";color:var(--sec);background:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 14px;cursor:pointer}
+.vecino.izq{left:40px}.vecino.der{right:40px}.vecino b{color:var(--hueso);font-weight:500}
+/* nivel 2: la escena */
+#n2 canvas.bg{position:absolute;inset:0;width:1440px;height:900px}
+#n2 .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.93) 0%,rgba(5,5,5,.55) 42%,rgba(5,5,5,0) 64%)}
+#n2 .foto.vis{animation:kb 14s ease-out forwards}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+#n2 .txt{position:absolute;left:96px;top:190px;width:600px}
+#n2 h1{font:400 56px/1.0 Gloock;letter-spacing:-.022em;margin-top:10px;text-wrap:balance}
+#n2 .fr{font:400 20px/1.5 Newsreader;color:#E6E1D8;margin-top:16px}
+#n2 .fu{font:400 12px "Instrument Sans";color:var(--tenue);margin-top:12px}.fu a{color:inherit}
+.conecta{margin-top:24px}
+.conecta .k{color:var(--luz);margin-bottom:8px}
+.conecta button{display:block;text-align:left;width:100%;border:1px solid rgba(143,209,160,.35);background:rgba(10,14,12,.8);border-radius:10px;padding:9px 12px;margin-bottom:7px;color:var(--hueso);cursor:pointer;font:400 15.5px/1.3 Newsreader}
+.conecta button small{display:block;font:500 11.5px "Instrument Sans";color:var(--sec);margin-bottom:2px}
+.conecta button:hover{border-color:var(--luz)}
+.herm{position:absolute;left:0;right:0;bottom:0;height:104px;display:flex;align-items:center;gap:8px;padding:0 40px;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.55))}
+.herm .lab{flex:none;width:120px;font:500 12.5px/1.35 "Instrument Sans";color:var(--sec)}.herm .lab b{display:block;color:var(--hueso)}
+.herm .e{position:relative;flex:1;max-width:150px;height:66px;border-radius:7px;overflow:hidden;background:#121315;cursor:pointer;outline:2px solid transparent;outline-offset:2px}
+.herm .e.act{outline-color:var(--hueso)}.herm .e canvas,.herm .e img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.65)}
+.herm .e b{position:absolute;left:7px;right:6px;bottom:5px;font:500 11px/1.15 "Instrument Sans";text-shadow:0 1px 4px #000}
+.herm .e.hueco{background:none;border:1.5px dashed rgba(255,255,255,.28)}.herm .e.tuyo{background:#163122}
+.aviso{position:absolute;right:40px;bottom:120px;font:400 11.5px "Instrument Sans";color:var(--tenue);z-index:5}
+</style></head><body>
+<div id="esc">
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><nav class="miga" id="miga"></nav>
+ <div class="der"><div class="ctl"><span id="estado">Demo</span><button id="pausa" aria-label="Pausar">❚❚</button></div><button class="btn" id="alejar">Alejar</button></div></div>
+<section class="nivel" id="n0"><div class="tes"><div class="k" id="n0k"></div><h1 id="n0h"></h1></div><div class="mosaico" id="mos"></div><div class="cinta"><svg id="cinta" viewBox="0 0 1360 130"></svg></div>
+ <div class="cpie"><span><b>5 capítulos</b> en orden</span><span><b>Debajo</b> dónde cae cada uno en el tiempo</span><span class="der">Toca un capítulo para acercarte</span></div></section>
+<section class="nivel" id="n1"><div class="cap"><div class="k" id="n1k"></div><h1 id="n1h"></h1><p id="n1p"></p></div><div class="ramas1" id="n1r"></div><div class="rejilla" id="rej"></div><button class="vecino izq" id="vi"></button><button class="vecino der" id="vd"></button></section>
+<section class="nivel" id="n2"><img class="foto" id="n2f" alt=""><canvas class="bg" id="n2c" width="1440" height="900"></canvas><div class="velo"></div>
+ <div class="txt"><div class="k" id="n2k"></div><h1 id="n2h"></h1><div class="fr" id="n2p"></div><div class="fu" id="n2u"></div><div class="conecta" id="n2con"></div></div>
+ <div class="aviso">Muestra de diseño · fotos de Wikimedia Commons con su autor · cifras aproximadas donde se indica</div>
+ <div class="herm" id="herm"></div></section>
+</div>
+<script>
+{
+const F=(n,a,l)=>({n,a,l});
+const CAP=[
+ {t:'¿Cayó o se transformó?',r:'476 y el debate',a:476,b:476,p:'En 476 no cayó ningún muro. Desde entonces, los historiadores discuten si Roma se hundió o se convirtió en otra cosa.',foto:F('Roman_Forum_Temple_of_Saturn.jpg','Nicholas Hartmann','CC BY-SA 4.0'),
+  ramas:[['Lo contrario','Por qué la fecha de 476 es una convención'],['Más lejos','Qué es la «Antigüedad tardía»']],
+  esc:[
+  {id:'a1',t:'476: Odoacro depone al último emperador de Occidente',f:'Envía las insignias imperiales a Constantinopla. En Roma casi nadie lo vivió como el fin del mundo.',u:'Anónimo Valesiano · fuente antigua',v:['num','476']},
+  {id:'a2',t:'1776: Gibbon y la «decadencia»',f:'Su Historia de la decadencia y caída del Imperio romano fijó la idea de un derrumbe largo y moral.',u:'Edward Gibbon, 1776-1789',v:['num','1776']},
+  {id:'a3',t:'1971: Peter Brown, no cayó, se transformó',f:'El mundo de la Antigüedad tardía cambió la pregunta: menos ruinas, más continuidad religiosa y cultural.',u:'Peter Brown, 1971',v:['num','1971']},
+  {id:'a4',t:'2005: Ward-Perkins, sí hubo derrumbe',f:'La arqueología enseña menos cerámica, casas más pobres y vacas más pequeñas tras el siglo V.',u:'Bryan Ward-Perkins, 2005',v:['num','2005']},
+  {id:'a5',t:'¿Qué decían los que lo vivieron?',f:'Falta investigar cómo contaron 476 los cronistas de la época.',hueco:1},
+  {id:'a6',t:'Lo que vi en Mérida',f:'El teatro sigue en pie: la ciudad no se vació de golpe.',u:'ejemplo de nota personal',tuyo:1,foto:F('Teatro_romano_de_Mérida._España-3.jpg','Luis Miguel Bugallo Sánchez (Lmbuga)','')}]},
+ {t:'La crisis del siglo III',r:'235-284',a:235,b:284,p:'Cincuenta años de golpes, guerras en dos frentes y una moneda que se vacía. El imperio sobrevive, pero cambiado.',foto:F('ViaSacraForum.jpg','Rabax63','CC BY-SA 4.0'),
+  ramas:[['El dato','Quién nombraba al emperador'],['Más lejos','La peste de Cipriano (249-262)']],
+  esc:[
+  {id:'b1',t:'235: asesinan a Alejandro Severo',f:'Sus propios soldados lo matan. Empieza medio siglo en que los ejércitos ponen y quitan emperadores.',v:['num','235']},
+  {id:'b2',t:'Más de veinte emperadores en cincuenta años',f:'La mayoría muere asesinada o en batalla.',u:'cada raya, un cambio de emperador (aprox.)',v:['ticks',26,'235','284']},
+  {id:'b3',t:'La moneda se vacía',f:'El denario pasa de casi plata pura a un simple baño: pierde más del 90 % de su plata entre los siglos I y III.',u:'Estimaciones numismáticas · aproximadas',v:['serie',[[14,97],[64,93],[117,87],[180,76],[211,50],[238,45],[260,15],[274,4]],'% de plata del denario','d. C.']},
+  {id:'b4',t:'260: un emperador, prisionero de los persas',f:'Valeriano cae en manos de Sapor I. Nunca volvió.',v:['num','260']},
+  {id:'b5',t:'El imperio se parte en tres',f:'Durante unos años, la Galia y Palmira gobiernan por su cuenta. Aureliano los reunifica en 274.',v:['tiempo',[[260,'Imperio galo'],[267,'Palmira'],[274,'Aureliano reunifica']],255,280]},
+  {id:'b6',t:'284: llega Diocleciano',f:'Reorganiza el imperio y en 293 lo reparte entre cuatro gobernantes: la tetrarquía.',v:['num','284']}]},
+ {t:'Un imperio, dos mitades',r:'284-395',a:284,b:395,p:'Roma deja de ser el centro. Constantinopla nace, Oriente es más rico, y en 395 la división se vuelve definitiva.',foto:F('Theodosian_Walls_of_Constantinople,_Istanbul_(37905571151).jpg','Carole Raddato','CC BY-SA 2.0'),
+  ramas:[['Más lejos','Por qué Oriente era más rico'],['El detalle','El cristianismo como religión del Estado']],
+  esc:[
+  {id:'c1',t:'293: la tetrarquía, cuatro emperadores',f:'Dos augustos y dos césares para un imperio demasiado grande para un solo hombre.',v:['num','293']},
+  {id:'c2',t:'330: nace Constantinopla',f:'Constantino inaugura una nueva capital en el Bósforo. El poder mira al este.',v:['num','330'],foto:F('Theodosian_Walls_of_Constantinople,_Istanbul_(24053561188).jpg','Carole Raddato','CC BY-SA 2.0')},
+  {id:'c3',t:'380: el cristianismo, religión oficial',f:'Con el edicto de Tesalónica, Teodosio lo convierte en la religión del Estado.',v:['num','380']},
+  {id:'c4',t:'395: la división, para siempre',f:'A la muerte de Teodosio, Arcadio gobierna Oriente y Honorio Occidente. Ya no volverá a haber un único emperador estable.',v:['num','395']},
+  {id:'c5',t:'¿Cuánto más rico era Oriente?',f:'Falta investigar impuestos, ciudades y comercio de cada mitad.',hueco:1}]},
+ {t:'Godos, vándalos y hunos',r:'376-476',a:376,b:476,p:'Un siglo de pueblos que cruzan las fronteras, a veces como invasores y a veces como aliados del propio imperio.',foto:F('Templul_lui_Saturn_si_Templul_lui_Castor_si_Pollux.jpg','Cezar Suceveanu','CC BY-SA 4.0'),
+  ramas:[['Lo que se discute','¿Invasiones o migraciones?'],['El detalle','Los «federados»: bárbaros al servicio de Roma']],
+  esc:[
+  {id:'d1',t:'376: los godos cruzan el Danubio',f:'Huyen de los hunos y piden refugio. El mal trato de los funcionarios romanos acaba en rebelión.',v:['num','376']},
+  {id:'d2',t:'378: Adrianópolis',f:'Los godos derrotan al ejército romano y matan al emperador Valente.',v:['num','378']},
+  {id:'d3',t:'406: cruzan el Rin',f:'Vándalos, suevos y alanos entran en la Galia el último día del año.',v:['num','406']},
+  {id:'d4',t:'410: Alarico saquea Roma',f:'La primera vez en 800 años que un enemigo entra en la ciudad. El golpe fue sobre todo simbólico.',v:['num','410']},
+  {id:'d5',t:'439: los vándalos toman Cartago',f:'Occidente pierde África, su granero y gran parte de sus impuestos.',v:['num','439']},
+  {id:'d6',t:'451: Atila, frenado en la Galia',f:'Romanos y godos, juntos, lo detienen en los Campos Cataláunicos.',v:['num','451']},
+  {id:'d7',t:'455: saqueo vándalo',f:'Catorce días de saqueo de Roma.',v:['num','455']},
+  {id:'d8',t:'Un siglo de golpes',f:'Del cruce del Danubio a Odoacro, en una línea.',v:['tiempo',[[376,'Danubio'],[378,'Adrianópolis'],[410,'Alarico'],[439,'Cartago'],[476,'Odoacro']],370,485]}]},
+ {t:'Lo que quedó',r:'476-1453',a:476,b:1453,p:'La mitad oriental siguió mil años. Y de Roma quedaron el derecho, las lenguas y las ciudades.',foto:F('Theodosian_Walls_of_Constantinople,_Istanbul_(24053561188).jpg','Carole Raddato','CC BY-SA 2.0'),
+  ramas:[['Más lejos','Bizancio: ¿seguía siendo Roma?'],['El dato','Del latín al castellano']],
+  esc:[
+  {id:'e1',t:'Oriente siguió mil años más',f:'El Imperio romano de Oriente, con capital en Constantinopla, cayó en 1453.',v:['tiempo',[[395,'División'],[476,'Cae Occidente'],[1453,'Cae Constantinopla']],380,1480]},
+  {id:'e2',t:'529-534: el derecho romano, por escrito',f:'Justiniano manda recopilarlo: el Corpus Iuris Civilis está en la base de muchos códigos actuales.',v:['num','529']},
+  {id:'e3',t:'535-554: Justiniano recupera Italia',f:'Una reconquista larga y cara que dejó la península agotada.',v:['num','535']},
+  {id:'e4',t:'541: la peste de Justiniano',f:'La primera gran pandemia de peste conocida golpea todo el Mediterráneo.',v:['num','541']},
+  {id:'e5',t:'¿Y el clima?',f:'Falta investigar el enfriamiento que empezó hacia el año 536.',hueco:1},
+  {id:'e6',t:'Las lenguas romances',f:'Del latín hablado nacen el castellano, el francés, el italiano o el portugués.',v:['num','latín']}]}];
+const REL=[['b3','d5','sin plata ni el grano de África no se paga al ejército'],['b2','d2','un ejército que hace emperadores defiende peor las fronteras'],['c4','e1','por eso solo cayó una mitad'],['c2','e1','la nueva capital aguantó mil años'],['a4','d4','lo que dejaron los saqueos en las ciudades'],['a3','e6','la continuidad que defiende Brown'],['a1','a6','una caída que no se notó en las calles'],['d1','d2','del refugio a la batalla'],['e4','e5','peste y frío a la vez']];
+// índice
+const IDX={};CAP.forEach((c,ci)=>c.esc.forEach((e,si)=>IDX[e.id]=[ci,si]));
+const total=CAP.reduce((s,c)=>s+c.esc.length,0),nramas=CAP.reduce((s,c)=>s+c.ramas.length,0);
+const esc=document.getElementById('esc'),$=id=>document.getElementById(id);
+const ajusta=()=>{const s=Math.min(innerWidth/1440,innerHeight/900);esc.style.transform=`translate(-50%,-50%) scale(${s})`};addEventListener('resize',ajusta);ajusta();
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FP=(n,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(n)+'?width='+w;
+const H='rgba(242,238,230,',L='#8FD1A0';
+const base=(x,w,h)=>{x.fillStyle='#050505';x.fillRect(0,0,w,h)};
+const caja=(w,h,g)=>g?{x:w*.5,y:h*.22,w:w*.42,h:h*.5}:{x:w*.08,y:h*.16,w:w*.84,h:h*.66};
+const D={
+ num(x,w,h,t,g,[,txt]){base(x,w,h);const a=g?Math.min(1,t/1.2):1;let fs=g?h*.6:h*.8;x.font=`400 ${fs}px Gloock`;const mw=g?w*.46:w*.92,me=x.measureText(txt).width;if(me>mw){fs*=mw/me;x.font=`400 ${fs}px Gloock`}x.fillStyle=H+(.14*a)+')';x.textAlign='right';x.fillText(txt,g?w*.96:w*.96,g?h*.72:h*.88);x.textAlign='left';if(g){x.fillStyle=L;x.fillRect(w*.5,h*.78,w*.42*Math.min(1,t/1.8),2)}},
+ serie(x,w,h,t,g,[,d,yl,xl]){base(x,w,h);const c=caja(w,h,g),f=g?Math.min(1,t/2.6):1,x0=d[0][0],x1=d[d.length-1][0],ym=Math.max(...d.map(p=>p[1]))*1.1,X=v=>c.x+(v-x0)/(x1-x0)*c.w,Y=v=>c.y+c.h-v/ym*c.h;
+  x.strokeStyle=H+'.22)';x.beginPath();x.moveTo(c.x,c.y+c.h);x.lineTo(c.x+c.w,c.y+c.h);x.stroke();const lim=x0+(x1-x0)*f;x.beginPath();d.forEach((p,i)=>{if(p[0]>lim)return;i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1]))});x.strokeStyle=H+'.9)';x.lineWidth=g?3:2;x.stroke();x.lineWidth=1;
+  d.forEach(p=>{if(p[0]>lim)return;x.fillStyle=H+'1)';x.beginPath();x.arc(X(p[0]),Y(p[1]),g?4.5:2.5,0,7);x.fill();if(g){x.fillStyle=H+'.6)';x.font='13px "Instrument Sans"';x.fillText(String(p[1]).replace('.',','),X(p[0])+8,Y(p[1])-10)}});
+  if(g){x.fillStyle=H+'.55)';x.font='13px "Instrument Sans"';x.fillText(yl,c.x,c.y-28);[0,Math.floor((d.length-1)/2),d.length-1].forEach(i=>x.fillText(d[i][0]+' '+xl,X(d[i][0])-14,c.y+c.h+24))}},
+ ticks(x,w,h,t,g,[,n,a,b]){base(x,w,h);const c=caja(w,h,g);let s2=9;const r=()=>{s2=(s2*16807)%2147483647;return s2/2147483647};const pos=[...Array(n)].map(r).sort();x.strokeStyle=H+'.25)';x.beginPath();x.moveTo(c.x,c.y+c.h/2);x.lineTo(c.x+c.w,c.y+c.h/2);x.stroke();
+  pos.forEach((p,i)=>{if(g&&t<.4+i*.09)return;x.strokeStyle=i%5===0?L:H+'.8)';x.lineWidth=g?2:1.4;const X=c.x+p*c.w;x.beginPath();x.moveTo(X,c.y+c.h*.22);x.lineTo(X,c.y+c.h*.78);x.stroke()});x.lineWidth=1;if(g){x.fillStyle=H+'.6)';x.font='14px "Instrument Sans"';x.fillText(a,c.x,c.y+c.h*.78+26);x.fillText(b,c.x+c.w-28,c.y+c.h*.78+26)}},
+ tiempo(x,w,h,t,g,[,ev,a,b]){base(x,w,h);const c=caja(w,h,g),y=c.y+c.h*.55,X=v=>c.x+(v-a)/(b-a)*c.w;x.strokeStyle=H+'.3)';x.lineWidth=1.5;x.beginPath();x.moveTo(c.x,y);x.lineTo(c.x+c.w*(g?Math.min(1,t/1.2):1),y);x.stroke();x.lineWidth=1;
+  ev.forEach(([v,l],i)=>{if(g&&t<.8+i*.5)return;const xx=X(v);x.fillStyle=i===ev.length-1?L:H+'.95)';x.beginPath();x.arc(xx,y,g?7:4,0,7);x.fill();if(g){const up=i%2===0;x.fillStyle=H+'.9)';x.font='22px Gloock';x.fillText(v,xx-18,up?y-46:y+50);x.fillStyle=H+'.6)';x.font='13.5px "Instrument Sans"';x.fillText(l,xx-18,up?y-24:y+72)}})}};
+const pinta=(cv,e,t,g)=>{const x=cv.getContext('2d');if(!e.v){base(x,cv.width,cv.height);return}D[e.v[0]](x,cv.width,cv.height,t,g,e.v)};
+// estado
+let ci=0,si=0,niv=0,raf=0;
+const capEsc=id=>CAP[IDX[id][0]].esc[IDX[id][1]];
+function miga(){const m=$('miga');let h='<button data-ir="0">La caída de Roma</button>';if(niv>=1)h+=`<span>›</span><button data-ir="1">${ci+1}. ${CAP[ci].t}</button>`;if(niv===2)h+=`<span>›</span><b>Escena ${si+1}</b>`;m.innerHTML=h;
+ m.querySelectorAll('button').forEach(b=>b.onclick=()=>{pausa(false);const n=+b.dataset.ir;if(n<niv)sube(n)});$('alejar').disabled=niv===0}
+// nivel 0
+function pon0(){const n=REL.length;$('n0k').textContent=`Tu tema · historia · ${total} escenas · ${CAP.length} capítulos · ${nramas} ramas · ${n} relaciones`;$('n0h').textContent='Roma no cayó en un día: Occidente se deshizo en dos siglos y Oriente siguió mil años más';
+ $('mos').innerHTML=CAP.map((c,i)=>{const hu=c.esc.filter(e=>e.hueco).length,con=new Set(REL.filter(r=>IDX[r[0]][0]===i||IDX[r[1]][0]===i).map(r=>IDX[r[0]][0]===i?IDX[r[1]][0]:IDX[r[0]][0]).filter(k=>k!==i));
+  return `<div class="tile ${i===0?'g':''}" tabindex="0" data-c="${i}"><img class="foto" alt="" src="${FP(c.foto.n,i===0?1280:800)}"><div class="velo"></div><div class="in"><div class="n">Capítulo ${i+1} · ${c.r}</div><h2>${c.t}</h2><p>${c.p}</p><div class="m"><span>${c.esc.length} escenas</span>${hu?`<i>${hu} por investigar</i>`:''}${con.size?`<span>conecta con ${[...con].map(k=>k+1).join(' y ')}</span>`:''}</div></div></div>`}).join('');
+ $('mos').querySelectorAll('.tile').forEach(t=>{const ir=()=>{pausa(false);baja1(+t.dataset.c,t)};t.onclick=ir;t.onkeydown=k=>{if(k.key==='Enter')ir()}});
+ // cinta del tiempo: 200-500 ocupa el 78 %, 500-1460 el resto
+ const X=v=>v<=500?20+(v-200)/300*1020:1040+(v-500)/960*300;let s=`<line x1="20" y1="90" x2="1340" y2="90" stroke="${H}.25)"/>`;
+ [200,300,400,500,1000,1453].forEach(v=>{s+=`<line x1="${X(v)}" y1="86" x2="${X(v)}" y2="94" stroke="${H}.4)"/><text x="${X(v)}" y="112" fill="${H}.5)" font-family="Instrument Sans" font-size="12" text-anchor="middle">${v}</text>`});
+ s+=`<text x="1040" y="127" fill="${H}.35)" font-family="Instrument Sans" font-size="11" text-anchor="middle">la escala se comprime a partir de 500</text>`;
+ CAP.forEach((c,i)=>{const a=X(c.a),b=Math.max(X(c.b),a+6),y=[18,42,66,42,66][i];s+=`<rect x="${a}" y="${y}" width="${b-a}" height="8" rx="4" fill="${i===0?L:H+'.75)'}"/><text x="${a}" y="${y-6}" fill="${H}.8)" font-family="Instrument Sans" font-size="12.5">${i+1}. ${c.t}</text>`});
+ $('cinta').innerHTML=s}
+// nivel 1
+function pon1(){const c=CAP[ci];$('n1k').textContent=`Capítulo ${ci+1} de ${CAP.length} · ${c.r} · ${c.esc.length} escenas`;$('n1h').textContent=c.t;$('n1p').textContent=c.p;
+ $('n1r').innerHTML='<div class="k">Preguntas que abre</div>'+c.ramas.map(r=>`<div><small>${r[0]}</small>${r[1]}</div>`).join('');
+ $('rej').innerHTML=c.esc.map((e,i)=>{const nc=REL.filter(r=>r[0]===e.id||r[1]===e.id).length;return `<div class="card ${e.hueco?'hueco':''} ${e.tuyo?'tuyo':''}" tabindex="0" data-s="${i}"><div class="th">${e.foto?`<img class="foto" alt="" src="${FP(e.foto.n,640)}">`:e.hueco||e.tuyo?'':'<canvas width="640" height="300"></canvas>'}<i>${i+1}</i>${nc?`<u>conecta ${nc}</u>`:''}</div><div class="t">${e.t}</div>${e.hueco?'<div class="s">por investigar</div>':''}</div>`}).join('');
+ $('rej').querySelectorAll('.card').forEach(el=>{const e=c.esc[+el.dataset.s],cv=el.querySelector('canvas');if(cv)pinta(cv,e,9,false);const ir=()=>{pausa(false);baja2(+el.dataset.s,el.querySelector('.th'))};el.onclick=ir;el.onkeydown=k=>{if(k.key==='Enter')ir()}});
+ const vi=$('vi'),vd=$('vd');vi.style.display=ci>0?'':'none';vd.style.display=ci<CAP.length-1?'':'none';
+ if(ci>0)vi.innerHTML=`← <b>${ci}. ${CAP[ci-1].t}</b>`;if(ci<CAP.length-1)vd.innerHTML=`<b>${ci+2}. ${CAP[ci+1].t}</b> →`;
+ vi.onclick=()=>{pausa(false);ci--;pon1();miga()};vd.onclick=()=>{pausa(false);ci++;pon1();miga()}}
+// nivel 2
+function pon2(){const c=CAP[ci],e=c.esc[si];$('n2k').textContent=`Capítulo ${ci+1} · ${c.t} · escena ${si+1} de ${c.esc.length}`;$('n2h').textContent=e.t;$('n2p').textContent=e.f;
+ const u=$('n2u');u.textContent=e.u||'';const f=$('n2f');f.classList.remove('vis');f.style.display='none';
+ if(e.foto){f.onload=()=>{f.style.display='';f.classList.add('vis')};f.src=FP(e.foto.n,1920);const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(e.foto.n);a.target='_blank';a.rel='noopener';a.textContent=(e.u?' · ':'')+'Foto: '+e.foto.a+' · Wikimedia Commons'+(e.foto.l?' · '+e.foto.l:' · ver licencia');u.append(a)}
+ const rel=REL.filter(r=>r[0]===e.id||r[1]===e.id);$('n2con').innerHTML=rel.length?'<div class="k">Conecta con</div>'+rel.map(r=>{const o=r[0]===e.id?r[1]:r[0],[oc]=IDX[o];return `<button data-o="${o}"><small>${r[2]} · capítulo ${oc+1}</small>${capEsc(o).t}</button>`}).join(''):'';
+ $('n2con').querySelectorAll('button').forEach(b=>b.onclick=()=>{pausa(false);salta(b.dataset.o)});
+ $('herm').innerHTML=`<div class="lab"><b>Capítulo ${ci+1}</b>${c.esc.length} escenas</div>`+c.esc.map((x,i)=>`<div class="e ${i===si?'act':''} ${x.hueco?'hueco':''} ${x.tuyo?'tuyo':''}" data-s="${i}">${x.foto?`<img alt="" src="${FP(x.foto.n,320)}">`:x.v?'<canvas width="300" height="132"></canvas>':''}<b>${x.t.length>40?x.t.slice(0,38)+'…':x.t}</b></div>`).join('');
+ $('herm').querySelectorAll('.e').forEach(el=>{const x=c.esc[+el.dataset.s],cv=el.querySelector('canvas');if(cv)pinta(cv,x,9,false);el.onclick=()=>{pausa(false);si=+el.dataset.s;pon2();miga()}});
+ cancelAnimationFrame(raf);const cv=$('n2c'),t0=performance.now(),loop=()=>{const t=(performance.now()-t0)/1000;if(e.foto){cv.getContext('2d').clearRect(0,0,1440,900);return}
+  if(e.hueco||e.tuyo){const x=cv.getContext('2d');base(x,1440,900);x.strokeStyle=e.tuyo?'rgba(143,209,160,.5)':H+'.25)';x.setLineDash([8,8]);x.strokeRect(760,200,560,420);x.setLineDash([]);x.fillStyle=e.tuyo?L:H+'.45)';x.font='15px "Instrument Sans"';x.fillText(e.tuyo?'Una nota tuya: tus palabras, tu foto':'Aún vacía · la IA puede investigarla',790,600);return}
+  pinta(cv,e,quieto?9:t,true);if(t<6&&!quieto)raf=requestAnimationFrame(loop)};loop()}
+// zoom entre niveles
+const rect=el=>{const r=el.getBoundingClientRect(),q=esc.getBoundingClientRect(),s=q.width/1440;return{x:(r.left-q.left)/s,y:(r.top-q.top)/s,w:r.width/s,h:r.height/s}};
+const DUR=quieto?1:750,EAS='cubic-bezier(.65,0,.2,1)';
+function entra(de,a,r){a.classList.add('on');a.getAnimations().forEach(x=>x.cancel());de.getAnimations().forEach(x=>x.cancel());const s=r.w/1440;
+ a.animate([{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:DUR,easing:EAS});
+ de.animate([{transform:'none',opacity:1},{transform:`translate(${-r.x*.15}px,${-r.y*.15}px) scale(1.15)`,opacity:0}],{duration:DUR,easing:EAS,fill:'forwards'}).onfinish=()=>{de.classList.remove('on');de.getAnimations().forEach(x=>x.cancel())}}
+function sale(de,a,r){a.classList.add('on');a.getAnimations().forEach(x=>x.cancel());de.getAnimations().forEach(x=>x.cancel());const s=r.w/1440;
+ a.animate([{transform:'scale(1.12)',opacity:0},{transform:'none',opacity:1}],{duration:DUR,easing:EAS});
+ de.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${r.x}px,${r.y}px) scale(${s})`,opacity:0}],{duration:DUR,easing:EAS,fill:'forwards'}).onfinish=()=>{de.classList.remove('on');de.getAnimations().forEach(x=>x.cancel())}}
+function baja1(c,el){ci=c;pon1();entra($('n0'),$('n1'),rect(el));niv=1;miga()}
+function baja2(s,el){si=s;pon2();entra($('n1'),$('n2'),rect(el));niv=2;miga()}
+function sube(n){if(niv===2&&n>=1){pon1();$('n1').classList.add('on');const el=$('rej').querySelector(`[data-s="${si}"] .th`);$('n1').classList.remove('on');sale($('n2'),$('n1'),rect2(el,'n1'));niv=1;if(n===0)setTimeout(()=>sube(0),DUR+50);miga();return}
+ if(niv===2&&n===0){niv=1}
+ if(niv===1&&n===0){pon0();const el=$('mos').querySelector(`[data-c="${ci}"]`);sale($('n1'),$('n0'),rect2(el,'n0'));niv=0;miga()}}
+// medir un elemento de un nivel oculto
+function rect2(el,id){const n=$(id),vis=n.classList.contains('on');n.style.visibility='hidden';n.classList.add('on');const r=rect(el);if(!vis)n.classList.remove('on');n.style.visibility='';return r}
+function salta(id){const [c,s]=IDX[id];if(c===ci){si=s;pon2();miga();return}
+ // alejar al tema, acercar al otro capítulo y a la escena
+ sube(0);setTimeout(()=>{const t=$('mos').querySelector(`[data-c="${c}"]`);baja1(c,t);setTimeout(()=>{const el=$('rej').querySelector(`[data-s="${s}"] .th`);baja2(s,el)},DUR+250)},2*DUR+200)}
+$('alejar').onclick=()=>{pausa(false);if(niv>0)sube(niv-1)};
+addEventListener('keydown',k=>{if(k.key==='Escape'){pausa(false);if(niv>0)sube(niv-1)}});
+esc.addEventListener('wheel',ev=>{if(ev.deltaY>30&&niv>0){pausa(false);sube(niv-1)}},{passive:true});
+// demo
+let auto=true,tm=[];const W=(f,ms)=>[f,ms];
+const guion=[W(()=>{},4200),W(()=>baja1(1,$('mos').querySelector('[data-c="1"]')),4200),W(()=>baja2(2,$('rej').querySelector('[data-s="2"] .th')),5200),W(()=>salta('d5'),6500),W(()=>sube(1),3200),W(()=>sube(0),4200),W(()=>baja1(4,$('mos').querySelector('[data-c="4"]')),4000),W(()=>baja2(0,$('rej').querySelector('[data-s="0"] .th')),5200),W(()=>{sube(1);setTimeout(()=>sube(0),DUR+100)},4200)];
+let paso=0;function sigue(){if(!auto)return;const [f,ms]=guion[paso%guion.length];f();paso++;tm.push(setTimeout(sigue,ms))}
+function pausa(b){auto=b;tm.forEach(clearTimeout);tm=[];$('estado').textContent=b?'Demo':'Pausa';$('pausa').textContent=b?'❚❚':'▶';if(b)sigue()}
+$('pausa').onclick=()=>pausa(!auto);
+pon0();$('n0').classList.add('on');miga();sigue();
+}
+</script>
+</body></html>
