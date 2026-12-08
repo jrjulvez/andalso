@@ -30,6 +30,9 @@ const PRESUPUESTO_AWS = 90; // margen del 10 % sobre los 100 USD (recargo region
 // Tavily: plan gratuito de 1000 créditos al mes. La búsqueda avanzada gasta 2; desde 700 (o si se va por delante del ritmo
 // del mes) se pasa a básica (1) y en 1000 se para. Las personas no tocan la reserva del hilo del día (HILO_CREDITOS_DIA × días que quedan).
 const TAVILY_MES = 1000, TAVILY_BASICO_DESDE = 700, TAVILY_HOLGURA = 40;
+// 08-12-2026: Tavily avisó del 80 % del cupo de diciembre a día 8 (su cuenta va por delante de nuestro contador). Por orden del fundador,
+// todo en modo básico (1 crédito por búsqueda) hasta el lanzamiento; entonces se revisa la búsqueda entera (CLAUDE.md, «Al lanzar»).
+const TAVILY_SOLO_BASICO = true;
 const CACHE_TAVILY_NOTICIAS = 3 * 3600, CACHE_TAVILY_GENERAL = 24 * 3600;
 // «Tira del hilo»: la noticia del día con su mapa, precalculada una vez al día por el Cron Trigger
 const HILO_CREDITOS_DIA = 4;      // 2 búsquedas para elegir la noticia + hasta 2 para el mapa, todas básicas
@@ -1028,7 +1031,7 @@ async function estadoTavily() {
   const usados = await valor('tavily:' + mes());
   const reserva = HILO_CREDITOS_DIA * quedanDias;                         // lo que el hilo del día necesita hasta fin de mes
   const ritmo = Math.ceil(TAVILY_MES * dia / diasMes) + TAVILY_HOLGURA;   // lo que «tocaría» llevar gastado hoy
-  const modo = usados >= TAVILY_MES ? 'agotada' : (usados >= TAVILY_BASICO_DESDE || usados >= ritmo) ? 'basica' : 'avanzada';
+  const modo = usados >= TAVILY_MES ? 'agotada' : (TAVILY_SOLO_BASICO || usados >= TAVILY_BASICO_DESDE || usados >= ritmo) ? 'basica' : 'avanzada';
   return { usados, limite: TAVILY_MES, modo, ritmo_hoy: Math.min(ritmo, TAVILY_MES), reserva_hilo: reserva, basico_desde: TAVILY_BASICO_DESDE };
 }
 function normalizaConsulta(q) { return String(q || '').toLowerCase().normalize('NFKC').replace(/[«»"'“”¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ').trim(); }
