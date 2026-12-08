@@ -271,7 +271,9 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
       ok(fichaOn === 1 && id4 === 'ej-constitucion-1978', 'al recargar se abre el último tema donde hiciste algo: leer una ficha de 1978 cuenta');
       ok(/La última vez leíste/.test(sub4), 'y dice qué leíste la última vez'); await foto(p, '61-vuelve-ficha');
       await clic('Constantinopla'); await p.reload(); await p.waitForTimeout(3500);
-      ok(await p.evaluate(() => window.andalsoApp.tema().id) === 'ej-constitucion-1978', 'abrir otro ejemplo sin hacer nada no cuenta: al recargar, sigue 1978');
+      ok(await p.evaluate(() => window.andalsoApp.tema().id) === 'ej-constantinopla-1453', 'recargar respeta la dirección: ?ej= abre ese ejemplo');
+      await p.goto(URL_); await p.waitForTimeout(3500);
+      ok(await p.evaluate(() => window.andalsoApp.tema().id) === 'ej-constitucion-1978', 'abrir otro ejemplo sin hacer nada no cuenta: al entrar sin dirección, sigue 1978');
       await clic('desastre del 98'); await p.waitForTimeout(500); const sub98 = await p.locator('#sub').textContent();
       ok(/La última vez tiraste de/.test(sub98), 'y el «¿Te acuerdas?» del 98 sigue ahí al volver a él');
       ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
