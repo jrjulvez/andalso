@@ -751,9 +751,9 @@ async function ilustra(req, env, kv, { rol, codigo, json, err, evalua }) {
     if (kv) await kv.put('il:ultimo_error', JSON.stringify(Object.assign({ cuando: new Date().toISOString() }, ultimo || {})), { expirationTtl: DIA * 7 });
     // motivo sin datos internos, para saber desde fuera si falta acceso al modelo o lo ha frenado el filtro
     const u = ultimo || {}, motivo = /content|filter|blocked|policy/i.test(u.texto || '') ? 'filtro' : u.estado === 403 || /access|denied|not available|authoriz/i.test(u.texto || '') ? 'acceso' : u.estado === 0 ? 'red' : u.estado === 429 ? 'cuota' : 'otro';
-    // al maestro y a las invitaciones de evaluación («bucle…»), el detalle de AWS y qué modelos de imagen hay en cada región
+    // al maestro, a la evaluación («bucle…») y si el modelo no existe (404): el detalle de AWS (sin números de cuenta) y los modelos de imagen de cada región
     let detalle;
-    if (evalua) { detalle = { aws: String(u.texto || '').slice(0, 300) }; for (const reg of IL_REGIONES) { try { const fm = await bedrockFetch(claveBedrock(env), `https://bedrock.${reg}.amazonaws.com/foundation-models?byOutputModality=IMAGE`); detalle[reg] = fm.estado === 200 ? (fm.d.modelSummaries || []).map(m => m.modelId + ' ' + ((m.modelLifecycle || {}).status || '')) : fm.estado; } catch (e) { detalle[reg] = 'error'; } } }
+    if (evalua || u.estado === 404) { detalle = { aws: String(u.texto || '').replace(/\d{8,}/g, '…').slice(0, 300) }; for (const reg of IL_REGIONES) { try { const fm = await bedrockFetch(claveBedrock(env), `https://bedrock.${reg}.amazonaws.com/foundation-models?byOutputModality=IMAGE`); detalle[reg] = fm.estado === 200 ? (fm.d.modelSummaries || []).map(m => m.modelId + ' ' + ((m.modelLifecycle || {}).status || '')) : fm.estado; } catch (e) { detalle[reg] = 'error'; } } }
     return json({ error: { type: 'ilustra', message: 'No se ha podido ilustrar esta idea.', motivo, estado: u.estado || 0, detalle } }, 502);
   } catch (e) { await devuelve(); salud('il:error'); return err('ilustra', 'No se ha podido ilustrar esta idea.', 502); }
 }
