@@ -707,7 +707,7 @@ function sumar(kv, clave) { return suma(clave, 1, DIA * 120); }
 // Lo que sigue activo parte de una imagen: «Control Sketch» con un lienzo casi vacío (papel cálido en degradado, 128×72) y poca
 // influencia hace de texto a imagen. Precio prudente (se reserva lo mismo que se apunta).
 const IL_LIENZO = 'iVBORw0KGgoAAAANSUhEUgAAAIAAAABICAIAAACx52pFAAABRUlEQVR42u3R13HbUABFwdt/QVawgpXFBAKMYBaTLNkuwq+L83NmtoPNv8+lQPl7XghUAlqB8ufUClQC5gLl+zgXqATMBMr3YSZQvg5TgfK1nwqU3/uJQAbQAZ8fY4EMwAN2I4Fy3o0EynnbCJTTthEop00tUI6bWqAc10OBDKADDutKoBxWlUDZrwYCZb8cCFQC+gLlY9EXqAT0BMqu7QlUAroCZdt2Bcp23hHIADpgM3sXyAA6YD19E8gAOmA1eRXIADxg/CJQluMXgUrAs0BZjJ4FKgFPAqVtngQqAY8Cpa0fBcq8fhAo8+GDQJkNfwlkAB5Q3QuUaXUvUKaDO4EyGdwJlEn/VqCM+7cCZdy7EcgAOmDU/SmQAXRA070WKE3nWqDUnSuBUr9fCVQCLgXK8O1SoBJwIVCq1wuBSsAPgQyA/QcalBy4DnTXIwAAAABJRU5ErkJggg==';
-const IL_MODELOS = [{ reg: 'us-west-2', id: 'stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }, { reg: 'us-east-1', id: 'stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }];
+const IL_MODELOS = [{ reg: 'us-west-2', id: 'us.stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }, { reg: 'us-east-1', id: 'us.stability.stable-image-control-sketch-v1:0', precio: 0.08, boceto: true }];
 const IL_PRECIO = 0.08, IL_TOPE_USD = 5, IL_DIA = 8, IL_REGIONES = ['us-west-2', 'us-east-1', 'eu-west-1'];
 const IL_ESTILO = 'Editorial illustration for a cultural magazine, ink drawing with muted watercolor washes, documentary and historically plausible, calm wide composition, empty of people';
 const IL_NEG = 'people, person, human, figure, silhouette, face, portrait, crowd, soldier, hands, body, text, letters, words, caption, watermark, signature, logo, flag with text, photograph';
