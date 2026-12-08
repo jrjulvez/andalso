@@ -1,7 +1,7 @@
 // and also · caché de la app para que abra sin conexión. Nunca guarda llamadas a la API.
-const V = 'andalso-v68';
+const V = 'andalso-v69';
 // La app de ahora (mesa/v2/, desde el 06-12-2026) y lo mínimo de la anterior (sigue en la raíz para los enlaces viejos).
-const V2 = ['mesa/v2/', 'mesa/v2/app.js', 'mesa/v2/motor.js', 'mesa/v2/esquema/esquema.js', 'mesa/v2/esquema/esquema.css', 'andalso.css',
+const V2 = ['mesa/v2/', 'mesa/v2/app.js', 'mesa/v2/motor.js', 'mesa/v2/esquema/esquema.js', 'mesa/v2/esquema/esquema.css', 'mesa/v2/marco.css', 'andalso.css',
   'motor/articular.js', 'motor/desgranar.js', 'motor/empezar.js', 'motor/entidades.js', 'motor/hilos.js', 'motor/memoria.js', 'motor/opciones.js', 'motor/separar.js', 'motor/series.js',
   'vendor/d3/d3.min.js', 'vendor/d3/topojson-client.min.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'fonts/gloock.woff2', 'fonts/instrument-sans.woff2', 'fonts/newsreader.woff2', 'fonts/newsreader-italic.woff2', 'fonts/spline-sans-mono.woff2',

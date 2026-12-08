@@ -1,0 +1,150 @@
+/* ===== and also · el marco (rediseño, 08-12-2026) =====
+   docs/rediseno/EVALUACION-2026-12-08.md, fases 0-2: el tema es la pantalla.
+   - Fichas de diseño (tokens) para todo lo nuevo; lo viejo se irá pasando a ellas.
+   - Cabecera de una línea: logotipo, (miga) título y sus temas a la izquierda; la vista, «Ponte a prueba», ideas clave y cuenta a la derecha.
+   - Una sola barra abajo: tres hilos plegados encima del campo de traer. Los otros ejemplos, solo en la primera visita y hasta el primer gesto.
+   - La fila de vistas del visor se esconde: la vista se elige arriba (#bvista, que pulsa los botones de siempre del visor).
+   - La ficha, hoja lateral en el escritorio y hoja inferior en el móvil (el esquema sigue a la vista encima).
+   - Cuatro capas fijas: lienzo (1), mandos (500), hojas (650), avisos (800). */
+:root{
+  /* superficies */ --s-noche:#0B0D12;--s-cristal:rgba(16,18,24,.86);--s-hoja:#14171D;
+  /* tintas */ --t-hueso:#F2EEE6;--t-sec:#A3A8B2;--t-tenue:#6A707B;
+  /* lo tuyo y aviso */ --t-luz:#8FD1A0;--t-aviso:#E8B65A;
+  /* líneas */ --l-fina:rgba(255,255,255,.09);--l-media:rgba(255,255,255,.16);
+  /* letra: seis tamaños */ --f-12:12px;--f-14:14px;--f-16:16px;--f-20:20px;--f-28:28px;--f-44:44px;
+  /* movimiento: una curva, tres duraciones */ --m-curva:cubic-bezier(.2,.7,.2,1);--m-1:160ms;--m-2:280ms;--m-3:600ms;
+  /* medidas del marco */ --m-cab:56px;--m-lado:20px
+}
+@media (max-width:760px){:root{--m-cab:52px;--m-lado:14px}}
+
+/* ---------- cabecera de una línea ---------- */
+.cab{position:fixed!important;left:0!important;right:0!important;top:0!important;max-width:none!important;height:calc(var(--m-cab) + env(safe-area-inset-top));box-sizing:border-box;padding:env(safe-area-inset-top) var(--m-lado) 0;display:flex!important;align-items:center;gap:10px;z-index:500;pointer-events:none;background:linear-gradient(180deg,var(--s-noche) 0%,rgba(11,13,18,.92) 62%,rgba(11,13,18,0) 100%)}
+.cab::before{display:none!important}
+.cab>*,.cab .fila>*{pointer-events:auto}
+.cab .fila{display:contents!important}
+.cab .logo{order:1;flex:none;margin-right:6px}
+.cab #sub{order:2}
+.cab h1#tit{order:3;flex:0 1 auto;min-width:0;margin:0!important;max-width:none!important;font:600 var(--f-16)/1.2 var(--ui)!important;letter-spacing:-.01em!important;color:var(--t-hueso);white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;display:block!important;-webkit-line-clamp:unset!important;text-shadow:none!important;grid-column:auto!important;grid-row:auto!important}
+.cab h1#tit::after{content:none!important}
+.cab #btemas{order:4;flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--l-fina);background:transparent;font-size:0;color:var(--t-sec);display:inline-flex;align-items:center;justify-content:center;transition:color var(--m-1),border-color var(--m-1)}
+.cab #btemas::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.cab #btemas:hover,.cab #btemas:focus-visible{color:var(--t-hueso);border-color:var(--l-media)}
+.cab .menu{top:calc(var(--m-cab) - 6px + env(safe-area-inset-top));left:var(--m-lado);max-height:calc(100vh - 120px);overflow:auto}
+.cab #bvista{order:6;margin-left:auto}
+.cab #bprueba{order:7}
+.cab .herr{order:8;margin:0!important;grid-column:auto!important;grid-row:auto!important}
+.cab #bcuenta{order:9;flex:none;color:var(--t-sec);font:500 var(--f-14) var(--ui);padding:6px 4px}
+.cab #bcuenta b{color:var(--t-hueso)}
+/* la miga: «← De Roma y Bizancio» delante del título; el subtítulo del tema no ocupa la cabecera */
+body:not(.primera) .cab #sub{font-size:0!important;margin:0!important;max-width:40vw!important;display:block!important;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;-webkit-line-clamp:unset!important;grid-column:auto!important;grid-row:auto!important}
+body:not(.primera) .cab #sub:not(:has(.padre)){display:none!important}
+body:not(.primera) .cab #sub .padre{font:500 var(--f-14)/1.2 var(--ui)!important;margin:0!important;color:var(--t-sec);border-bottom:0;padding:0;max-width:100%}
+body:not(.primera) .cab #sub .padre:hover{color:var(--t-luz)}
+body:not(.primera) .cab #sub:has(.padre)+h1::before{content:"/";color:var(--t-tenue);margin-right:10px;font-weight:400}
+/* primera visita: el título dice qué es esto; una frase debajo hasta el primer gesto */
+body.primera .cab h1#tit{font-size:var(--f-20)!important}
+body.primera .cab #sub{position:absolute;left:var(--m-lado);top:calc(var(--m-cab) + env(safe-area-inset-top) - 4px);max-width:min(64ch,calc(100vw - 2 * var(--m-lado)))!important;margin:0!important;font:400 var(--f-14)/1.45 var(--ui)!important;color:var(--t-sec)!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-shadow:0 0 12px var(--s-noche)}
+body.primera .cab #sub b{color:var(--t-hueso);font-weight:600}
+body.primera.plegada .cab #sub:not(:has(.vuelta)){display:none!important}
+body.primera.plegada .cab #sub:has(.vuelta){font-size:0!important}
+body.primera.plegada .cab #sub .vuelta{font-size:var(--f-14)}
+/* el perfil sale de la cabecera y va junto a los hilos, que es lo que cambia (decisión 2: en contexto) */
+#tu.tu{position:static!important;order:3;display:flex!important;justify-content:safe center;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important;font-size:var(--f-12);color:var(--t-tenue)}
+#tu.tu::-webkit-scrollbar{display:none}
+#tu.tu button{padding:4px 8px;font-size:var(--f-12);color:var(--t-sec)}
+#tu.tu button.on{color:var(--s-noche)}
+#tu.tu .donde{margin-left:6px;padding-left:10px}
+#tu.tu .dondeb,#tu.tu select{font-size:var(--f-12)}
+body.en-prueba #tu.tu{display:none!important}
+
+/* el selector de vista y «Ponte a prueba» */
+.bvista,.bprueba{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;border-radius:999px;padding:0 14px;font:500 var(--f-14)/1 var(--ui);border:1px solid var(--l-fina);background:var(--s-cristal);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--t-hueso);transition:border-color var(--m-1),color var(--m-1),background var(--m-1)}
+.bvista[hidden],.bprueba[hidden]{display:none}
+.bvista i{width:6px;height:6px;border:solid var(--t-sec);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.bvista:hover,.bvista[aria-expanded="true"]{border-color:var(--l-media)}
+.bprueba{color:var(--t-luz);border-color:rgba(143,209,160,.35)}
+.bprueba:hover{border-color:var(--t-luz)}
+.bprueba.on{background:var(--t-luz);border-color:var(--t-luz);color:var(--s-noche)}
+.mvista{position:absolute;right:var(--m-lado);top:calc(var(--m-cab) - 6px + env(safe-area-inset-top));min-width:220px;padding:6px;border-radius:14px;background:rgba(18,20,26,.98);border:1px solid var(--l-fina);box-shadow:0 18px 50px rgba(0,0,0,.55);display:none;z-index:520}
+.mvista.on{display:block}
+.mvista button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:9px;font:500 var(--f-16) var(--ui);color:var(--t-hueso)}
+.mvista button:hover,.mvista button:focus-visible{background:rgba(255,255,255,.06)}
+.mvista button[aria-checked="true"]{color:var(--t-luz)}
+.mvista button[aria-checked="true"]::after{content:"";width:9px;height:5px;border:solid var(--t-luz);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg) translateY(-2px)}
+.mvista button small{font:400 var(--f-12) var(--ui);color:var(--t-tenue)}
+.mvista .sep{height:1px;background:var(--l-fina);margin:6px 4px}
+.mvista .pr{color:var(--t-luz)}
+/* la fila de vistas de siempre se queda dentro del visor (las pruebas y el teclado la siguen usando), pero no se ve */
+body.con-vista #visorE .esq-formas{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0;pointer-events:none}
+/* «visto como…»: debajo del selector de vista, nunca encima del esquema */
+#visto.bajo-vista{transform:none;text-align:right;max-width:340px;background:var(--s-cristal);border:1px solid var(--l-fina);border-radius:12px;padding:8px 12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:560}
+
+/* ---------- el lienzo ocupa la pantalla ---------- */
+body.visor-on #visorE{bottom:calc(var(--pie,120px) + 12px)!important;--abajo:0px!important}
+#visorE .esq-zoom{bottom:8px!important;right:12px!important;height:34px!important;border-radius:999px!important;border:1px solid var(--l-fina)!important;background:var(--s-cristal)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;padding:0 4px}
+#visorE .esq-zoom button{height:32px!important;width:30px}
+#visorE .esq-zoom span{display:none}
+#visorE .esq-zoom .enc{border-left:1px solid var(--l-fina)!important;width:auto!important}
+
+/* ---------- abajo: una sola barra ---------- */
+.abajo{gap:8px!important;bottom:max(14px,env(safe-area-inset-bottom))!important}
+body.visor-on .abajo{display:flex!important;flex-direction:column!important;align-items:center!important;width:min(1080px,calc(100vw - 2 * var(--m-lado)))!important}
+body.visor-on .abajo>*{grid-column:auto!important}
+.abajo>.tiempo{order:0}.abajo>.pensando{order:1}.abajo>#entraz,.abajo>.entraz{order:2}.abajo>.puertas{order:4}.abajo>.pide{order:5}.abajo>.invita{order:6}
+body.visor-on .pide{width:min(720px,100%)!important;border-radius:14px;padding:5px;background:rgba(18,20,26,.9)}
+body.visor-on .pide input{padding:10px 12px;font-size:var(--f-16)!important}
+body.visor-on .pide button{border-radius:10px;padding:0 16px;font:600 var(--f-14) var(--ui)}
+body.primera .pide{box-shadow:0 0 0 3px rgba(143,209,160,.07),0 14px 40px rgba(0,0,0,.45)!important}
+/* los otros ejemplos: una línea, solo en la primera visita y hasta el primer gesto (decisión 3) */
+body:not(.primera) .invita,body.primera.plegada .invita{display:none!important}
+body.primera .abajo>.invita{grid-column:auto!important;justify-content:center!important;text-align:center!important;line-height:1.4!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;white-space:nowrap;font-size:var(--f-12)}
+body.primera .abajo>.invita::-webkit-scrollbar{display:none}
+body.primera .abajo>.invita button{flex:none;font-size:var(--f-12)}
+
+@media (min-width:761px){
+  /* los tres hilos, plegados encima de la barra: una fila, cada uno con su tipo y su pregunta entera */
+  .puertas.franja{grid-template-columns:repeat(3,minmax(0,1fr))!important;border:0!important;gap:8px!important}
+  .puertas.franja .sigue{display:none!important}
+  .puertas.franja .puerta{border:1px solid var(--l-fina)!important;border-radius:12px!important;background:var(--s-cristal)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;padding:8px 14px 9px!important;font:500 var(--f-14)/1.3 var(--ui)!important;transition:border-color var(--m-1),background var(--m-1)}
+  .puertas.franja .puerta:hover{border-color:var(--l-media)!important;background:rgba(24,27,34,.92)!important}
+  .puertas.franja .puerta i{display:block;margin:0 0 3px!important;font:500 var(--f-12)/1.3 var(--ui)!important}
+  .puertas.franja .puerta small.porque{display:none}
+  body.visor-on .cab .herr .bmio{height:34px;box-sizing:border-box;padding:0 14px;font:500 var(--f-14)/1 var(--ui);display:inline-flex;align-items:center}
+  /* la ficha: una hoja a la derecha, de arriba abajo del lienzo */
+  #visorE .esq-ficha{right:var(--m-lado)!important;width:400px!important;border-radius:14px!important;padding:20px 22px 18px!important}
+  #visto.bajo-vista{position:fixed}
+}
+
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  .cab .logo{font-size:17px}.cab .logo i{font-size:17px}
+  .cab #bcuenta,.cab .herr,.cab #bprueba{display:none!important} /* cuenta en «Tus temas»; «Ponte a prueba» en el menú de la vista */
+  .cab h1#tit{font-size:var(--f-14)!important}
+  body.primera .cab h1#tit{font-size:var(--f-16)!important}
+  .bvista{height:32px;padding:0 12px;font-size:var(--f-14);max-width:44vw}
+  .bvista span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.primera .cab #sub{font-size:13px!important;line-height:1.4!important}
+  body.visor-on #visorE{top:calc(var(--m-cab) + env(safe-area-inset-top))!important}
+  body.primera:not(.plegada).visor-on #visorE{top:calc(var(--cab,52px) + 4px)!important}
+  /* la cabecera ya no desaparece con la ficha: la ficha es una hoja abajo y el esquema sigue a la vista */
+  body.con-ficha .cab{visibility:visible!important}
+  #visorE .esq-ficha{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:60vh!important;border-radius:18px 18px 0 0!important;border:1px solid var(--l-fina)!important;border-bottom:0!important;padding:26px 20px max(20px,env(safe-area-inset-bottom))!important;transform:translateY(24px);background:rgba(16,18,24,.97)!important;box-shadow:0 -20px 60px rgba(0,0,0,.6),inset 0 2px 0 var(--c,#F2EEE6)!important;transition:transform var(--m-2) var(--m-curva),opacity var(--m-2),max-height var(--m-2) var(--m-curva)!important}
+  #visorE .esq-ficha.on{transform:none}
+  #visorE .esq-ficha.alta{max-height:calc(100vh - var(--m-cab) - env(safe-area-inset-top) - 8px)!important}
+  #visorE .esq-ficha::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.22)}
+  #visorE .esq-ficha .cierra{top:10px!important;right:8px!important;width:40px!important;height:40px!important;font-size:24px!important}
+  /* hilos: una fila que se desliza encima de la barra */
+  .abajo{width:calc(100vw - 2 * var(--m-lado))!important}
+  body.primera:not(.plegada) .abajo>.invita{display:flex!important}
+}
+@media (prefers-reduced-motion:reduce){.bvista,.bprueba,.mvista button,#visorE .esq-ficha{transition:none!important}}
+/* pulido 1 */
+body.primera .abajo>.invita{justify-content:safe center!important}
+@media (max-width:760px){
+  body.primera .cab h1#tit{display:none!important} /* en el móvil, la primera visita se explica con la frase de debajo */
+  body.primera .cab #sub{top:calc(var(--m-cab) + env(safe-area-inset-top) - 8px)}
+}
+/* «Ponte a prueba»: la barra se convierte en el banco de piezas (el campo de preguntar se aparta y el esquema usa el sitio libre) */
+body.en-prueba .abajo{display:none!important}
+body.visor-on.en-prueba #visorE{bottom:max(10px,env(safe-area-inset-bottom))!important}
+body.en-prueba #visorE .esq-zoom{display:none!important}

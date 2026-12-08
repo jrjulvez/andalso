@@ -65,6 +65,8 @@ const grabado = n => { const f = path.join(datos, n); return fs.existsSync(f) ? 
     await p.screenshot({ path: path.join(dir, `09-ideas-clave-${nom}.png`) });
     await p.locator('#ficha .cierra').click();
     // 2 · la pregunta de ejemplo
+    // marco 08-12-2026: los otros ejemplos solo salen en la primera visita y hasta el primer gesto (decisión 3); se vuelve a desplegar tocando el título
+    await p.evaluate(() => document.body.classList.remove('plegada')); await p.waitForTimeout(150);
     await p.locator('#invita [data-ej="ej-biblioteca-alejandria"]').click(); await p.waitForTimeout(5000);
     await p.screenshot({ path: path.join(dir, `04-pregunta-${nom}.png`) });
     ok(await p.locator('#visorE .esq-idea.centro').count() === 1 && await p.evaluate(() => window.andalsoApp.tema().escenario === 'pregunta'), `${nom}: la pregunta de ejemplo se monta en el visor`);

@@ -34,7 +34,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     let c = await contexto(), p = await abre(c); await foto(p, '30-primera');
     ok(await forma(p) === 'tiempo', `primera visita: Constantinopla abre en su forma (${await forma(p)})`);
     ok(await p.locator('#tu [data-niv]').count() === 4 && await p.locator('#tudonde').isVisible(), 'el perfil está a la vista: cuatro botones (ESO, Bachillerato, universidad, curiosidad) y dónde vives');
-    const vF = await p.evaluate(mov => { const x = mov ? document.querySelector('#sub') : document.querySelector('#visto.on'); if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
+    const vF = await p.evaluate(mov => { const x = document.querySelector('#visto.on'); // marco 08-12: «Visto como…» sale bajo el selector de vista, en los dos tamaños if (!x) return { txt: '' }; const r = x.getBoundingClientRect(), v = document.querySelector('#visorE .esq-lienzo').getBoundingClientRect();
       const tapa = [...document.querySelectorAll('#visorE .esq-idea')].some(n => { const q = n.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; });
       return { txt: x.textContent, tapa, enAviso: /Visto como/.test(document.querySelector('#aviso').textContent) && document.querySelector('#aviso').classList.contains('on') }; }, mov);
     console.log('     al transformarse:', vF.txt);
@@ -280,9 +280,9 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     // pasada 6 · 5: el subtítulo sigue a la vista: en «Causa y efecto» no puede decir «Visto como línea del tiempo»
     { c = await contexto(); p = await abre(c);
       await p.goto(URL_); await p.waitForTimeout(2600); // Constantinopla se transforma sola en línea del tiempo y lo explica
-      const antes5 = mov ? await p.locator('#sub').textContent() : await p.locator('#visto.on').textContent().catch(() => '');
+      const antes5 = await p.locator('#visto.on').textContent().catch(() => '');
       await p.evaluate(() => document.querySelector('#visorE .esq-formas button[data-f="causa"]').click()); await p.waitForTimeout(500);
-      const des5 = mov ? await p.locator('#sub').textContent() : await p.locator('#visto.on').textContent().catch(() => '');
+      const des5 = await p.locator('#visto.on').textContent({ timeout: 800 }).catch(() => '');
       console.log('     visto antes:', antes5.slice(0, 50), '| en causa:', des5.slice(0, 60));
       ok(/línea del tiempo/.test(antes5) && !/línea del tiempo/.test(des5) && await forma(p) === 'causa', 'al pasar a «Causa y efecto», el subtítulo ya no dice «Visto como línea del tiempo»');
       await foto(p, '62-subtitulo-causa'); ok(!p.err.length, 'sin errores: ' + p.err.slice(0, 2).join(' · ')); await c.close(); }
@@ -307,7 +307,7 @@ const FORMA = { 'ej-constantinopla-1453': 'tiempo', 'ej-biblioteca-alejandria': 
     }
     // pasada 7: el aviso de lo nuevo sale abajo y no tapa el centro (en el móvil, abajo del todo); y la fila de vistas no salta al entrar en «Ponte a prueba»
     { c = await contexto(); p = await abre(c);
-      const fy = () => p.evaluate(() => Math.round(document.querySelector('#visorE .esq-formas').getBoundingClientRect().top));
+      const fy = () => p.evaluate(() => Math.round(document.querySelector('#bvista').getBoundingClientRect().top)); // marco 08-12: la vista se elige arriba
       if (!mov) { const y0 = await fy(); await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(1200); const y1 = await fy();
         ok(Math.abs(y1 - y0) <= 4, `en escritorio, la fila de vistas no salta al entrar en «Ponte a prueba» (${y0} → ${y1})`);
         await p.evaluate(() => document.querySelector('#visorE .esq-formas button.prueba').click()); await p.waitForTimeout(800); }
