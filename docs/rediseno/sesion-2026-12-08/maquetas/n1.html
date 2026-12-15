@@ -1,0 +1,72 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>N1 · Metro</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--papel:#F4F1EA;--tinta:#16181D;--gris:#5C6470;--v:#1E5B3A;--a:#B07A1E;--z:#2F4A7A;--g:#8A3B3B}
+body{background:var(--papel);color:var(--tinta)}
+.cab{position:absolute;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:18px;padding:0 28px;border-bottom:1px solid #DCD6C9;background:var(--papel);z-index:5}
+.cab .logo b{background:var(--v)}
+.cab h1{font:400 22px Gloock;margin-left:16px}
+.cab .der{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid #C9C4B8;border-radius:999px;padding:9px 15px;font:500 14px Inst}.btn.n{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.ley{position:absolute;left:28px;top:90px;z-index:3}
+.ley div{display:flex;align-items:center;gap:10px;font:500 14px Inst;margin-bottom:8px}.ley i{width:34px;height:7px;border-radius:4px}
+.ley p{font:400 13px/1.45 Inst;color:var(--gris);width:230px;margin-top:10px}
+svg{position:absolute;inset:0}
+.lab{font:500 14px Inst;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:6px;stroke-linejoin:round}
+.lab.b{font-weight:600}.lab.o{fill:var(--gris);font-style:italic}
+.ficha{position:absolute;left:600px;bottom:24px;width:560px;display:flex;background:#fff;border:1px solid #DCD6C9;border-radius:14px;box-shadow:0 20px 50px rgba(22,24,29,.14);overflow:hidden;z-index:4}
+.ficha img{width:190px;height:auto;flex:none;object-fit:cover;filter:grayscale(1)}
+.ficha .in{padding:16px 18px;flex:1}
+.ficha .k{font:500 12.5px Inst;color:var(--gris);display:flex;gap:8px;align-items:center}.ficha .k i{width:16px;height:6px;border-radius:3px;display:inline-block}
+.ficha h3{font:400 22px/1.15 Gloock;margin:8px 0}
+.ficha p{font:400 15.5px/1.5 Newsreader;color:#2A2E35}
+.ficha .bot{display:flex;gap:8px;margin-top:14px}.ficha .bot b{flex:1;text-align:center;border-radius:9px;padding:10px;font:600 13.5px Inst;background:var(--tinta);color:var(--papel)}.ficha .bot span{flex:1;text-align:center;border-radius:9px;padding:10px;font:500 13.5px Inst;border:1px solid #C9C4B8}
+.aviso{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);border-radius:999px;padding:10px 18px;font:600 14px Inst;z-index:6}
+.ruta{position:absolute;right:0;top:64px;bottom:0;width:500px;background:#fff;border-left:1px solid #DCD6C9;padding:30px 36px;z-index:4;box-shadow:-20px 0 50px rgba(22,24,29,.1)}
+.ruta .k{font:500 13px Inst;color:var(--gris)}
+.ruta h2{font:400 34px/1.08 Gloock;margin:8px 0 6px}
+.ruta .e{font:italic 400 17px/1.45 Newsreader;color:#3A3F47;margin-bottom:20px}
+.par{position:relative;padding:0 0 18px 34px}
+.par::before{content:"";position:absolute;left:9px;top:12px;bottom:-4px;width:5px;background:var(--c)}
+.par:last-of-type::before{display:none}
+.par::after{content:"";position:absolute;left:2px;top:3px;width:13px;height:13px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.par.t::after{border-color:var(--tinta);width:15px;height:15px;left:1px;border-radius:5px}
+.par b{display:block;font:600 15px Inst}.par small{font:400 13.5px/1.45 Newsreader;color:#3A3F47;font-size:15px}
+.ruta .bot{position:absolute;left:36px;right:36px;bottom:26px;display:flex;gap:10px}.ruta .bot b{background:var(--tinta);color:var(--papel);border-radius:10px;padding:13px 18px;font:600 14px Inst}.ruta .bot span{border:1px solid #C9C4B8;border-radius:10px;padding:13px 18px;font:500 14px Inst}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><h1>La IA y el trabajo</h1><div class="der"><span class="btn">Tus temas</span><span class="btn">Traer algo</span><span class="btn n">Hazlo tema</span></div></div>
+<div class="ley" data-en="1 2"><div><i style="background:var(--v)"></i>Lo que se sabe y se discute</div><div><i style="background:var(--a)"></i>Ya ha pasado antes</div><div><i style="background:var(--z)"></i>Lo que viene</div><div><i style="background:var(--g)"></i>Lo tuyo</div><p>Cada línea es un hilo. Donde se cruzan, hay una relación. Lo punteado está en obras: es lo que falta por investigar.</p></div>
+<svg id="m" width="1440" height="900"></svg>
+<div class="ficha" data-en="1"><img src="fotos/cajero.jpg"><div class="in"><div class="k"><i style="background:var(--a)"></i><i style="background:var(--g)"></i>Transbordo · Ya ha pasado ↔ Lo tuyo</div><h3>El cajero automático no acabó con la banca</h3><p>Automatizó contar billetes; las sucursales crecieron y el empleado pasó a asesorar. Bessen, 2015.</p><div class="bot"><b>Viaja desde aquí</b><span>Haz transbordo</span></div></div></div>
+<div class="aviso" data-en="2">Elige dos estaciones lejanas y la IA traza el transbordo que las une</div>
+<div class="ficha" data-en="2"><div class="in"><div class="k"><i style="background:var(--tinta)"></i>Nueva estación · une dos líneas</div><h3>La máquina se queda la tarea de entrada, no el oficio</h3><p>Con el cajero desapareció contar billetes, la tarea del recién llegado. Hoy la IA hace los encargos del becario: por eso los jóvenes ven menos puestos de entrada.</p><div class="bot"><b>Abrir la estación</b><span>Deshacer</span></div></div></div>
+<div class="ruta" data-en="3"><div class="k">Tu recorrido · 6 estaciones · 3 líneas</div><h2>De la exposición a mi mesa</h2><div class="e">El viaje que has hecho por el tema, en orden. Es el guion de tu tema: muévelo, quita paradas o añade una.</div>
+<div class="par" style="--c:var(--v)"><b>40 % del empleo, expuesto a la IA</b><small>FMI, 2024</small></div>
+<div class="par t" style="--c:var(--v)"><b>Exponer no es eliminar</b><small>transbordo a «Ya ha pasado antes»</small></div>
+<div class="par t" style="--c:var(--a)"><b>El cajero no acabó con la banca</b><small>transbordo a «Lo tuyo»</small></div>
+<div class="par t" style="--c:var(--tinta)"><b>La máquina se queda la tarea de entrada</b><small>la estación que creaste tú</small></div>
+<div class="par" style="--c:var(--g)"><b>Me preocupan los que empiezan</b><small>lo tuyo</small></div>
+<div class="par" style="--c:var(--g)"><b>En mi trabajo, la IA ya clasifica documentos</b><small>lo tuyo · fin del viaje</small></div>
+<div class="bot"><b>Hazlo tema con este recorrido</b><span>Otro recorrido</span></div></div>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'1';
+document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.en.split(' ').includes(S))e.style.display='none'});
+const C={v:'#1E5B3A',a:'#B07A1E',z:'#2F4A7A',g:'#8A3B3B'};
+const L=[['v',[[110,330],[1180,330]],[[1180,330],[1400,330]]],['a',[[200,800],[520,480],[520,160]]],['z',[[900,140],[900,430],[1000,530],[1180,530]],[[1180,530],[1330,530]]],['g',[[120,600],[1030,600],[1100,530]]]];
+const E=[ // x,y,linea,tipo(n normal,t transbordo,o obras),texto,dx,dy,anchor
+[200,330,'v','n','40 % del empleo, expuesto',0,-20,'middle'],[520,330,'v','t','Exponer no es eliminar',14,32,'start'],[710,330,'v','n','87.714 despidos en EE. UU.',0,-20,'middle'],[900,330,'v','t','Menos puestos de entrada',14,32,'start'],[1110,330,'v','n','Empresas que reparten tareas',0,-20,'middle'],[1330,330,'v','o','¿Y en España?',-4,30,'middle'],
+[245,755,'a','n','1801 · El telar de Jacquard',18,6,'start'],[330,670,'a','n','1979 · La hoja de cálculo',18,6,'start'],[400,600,'a','t','El cajero no acabó con la banca',-18,-14,'end'],[520,160,'a','n','1930 · Se habla de «paro tecnológico»',18,6,'start'],
+[900,150,'z','n','Oficios que aún no existen',18,6,'start'],[950,480,'z','n','16 millones menos de empleos de oficina',18,6,'start'],[1100,530,'z','t','Reciclarse: ¿quién lo paga?',14,-20,'start'],[1330,530,'z','o','Lo que dice la ley europea',20,30,'end'],
+[160,600,'g','n','En mi trabajo, la IA ya clasifica documentos',0,30,'start'],[700,600,'g','n','Me preocupan los que empiezan',0,30,'middle']];
+let s='';const op=k=>S==='3'?(['v','a','g'].includes(k)?.35:.15):1;
+L.forEach(([k,p,o])=>{s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${C[k]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="${S==='2'&&k!=='a'&&k!=='v'?.25:op(k)}"/>`;if(o)s+=`<polyline points="${o.join(' ')}" fill="none" stroke="${C[k]}" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" opacity="${op(k)}"/>`});
+if(S==='2')s+=`<path d="M400,600 C430,470 520,520 650,465 S860,420 900,330" fill="none" stroke="#16181D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/>`;
+if(S==='3')s+=`<polyline points="200,330 520,330 520,480 400,600" fill="none" stroke="#16181D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M400,600 C430,470 520,520 650,465" fill="none" stroke="#16181D" stroke-width="5"/><path d="M650,465 C700,520 690,560 700,600 L160,600" fill="none" stroke="#16181D" stroke-width="5"/>`;
+E.forEach(([x,y,k,t,tx,dx,dy,an])=>{const sel=S==='1'&&tx.startsWith('El cajero');const dim=S==='3'&&!['40 %','Exponer','El cajero','Me preocupan','En mi trabajo'].some(w=>tx.startsWith(w));const d=S==='2'&&!['El cajero','Menos puestos'].some(w=>tx.startsWith(w));const o=dim||d?.3:1;
+ if(sel)s+=`<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="#16181D" stroke-width="2" stroke-dasharray="4 4"/>`;
+ if(t==='t')s+=`<rect x="${x-12}" y="${y-12}" width="24" height="24" rx="8" fill="#fff" stroke="#16181D" stroke-width="3.5" opacity="${o}"/>`;
+ else if(t==='o')s+=`<circle cx="${x}" cy="${y}" r="9" fill="#F4F1EA" stroke="${C[k]}" stroke-width="3" stroke-dasharray="3 3" opacity="${o}"/>`;
+ else s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${C[k]}" stroke-width="4" opacity="${o}"/>`;
+ s+=`<text class="lab${t==='t'?' b':''}${t==='o'?' o':''}" x="${x+dx}" y="${y+dy}" text-anchor="${an}" opacity="${o}">${t==='o'?'En obras · ':''}${tx}</text>`;});
+if(S!=='1'){s+=`<rect x="638" y="453" width="24" height="24" rx="8" fill="#16181D"/><text class="lab b" x="664" y="${S==='2'?440:445}" text-anchor="middle">${S==='2'?'Nueva: la máquina se queda la tarea de entrada':''}</text>`;}
+document.getElementById('m').innerHTML=s;
+</script></body></html>

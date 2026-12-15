@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>N3 · Baraja</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--fondo:#13110F;--papel:#F4F1EA;--tinta:#16181D;--gris:#5C6470;--hueso:#EDE7DC;--sec:#A8A196;--tenue:#6E685F;--luz:#8FD1A0;--oro:#C9A35B}
+body{background:radial-gradient(900px 600px at 50% 45%,#221E1A,var(--fondo) 75%);color:var(--hueso)}
+.cab{height:64px;display:flex;align-items:center;gap:18px;padding:0 32px}
+.cab .der{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 15px;font:500 14px Inst;color:var(--sec)}.btn.n{background:var(--hueso);color:var(--fondo);border-color:var(--hueso)}
+.cuenta{position:absolute;left:40px;top:110px}
+.cuenta b{font:400 92px/0.9 Gloock;letter-spacing:-.03em}.cuenta span{font:400 30px Gloock;color:var(--tenue)}
+.cuenta p{font:italic 400 18px/1.4 Newsreader;color:var(--sec);width:250px;margin-top:10px}
+.mazo{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:420px;height:560px}
+.carta{position:absolute;inset:0;background:var(--papel);color:var(--tinta);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.carta.d1{transform:translate(10px,10px) rotate(3deg);opacity:.5}.carta.d2{transform:translate(20px,18px) rotate(6deg);opacity:.3}
+.carta img{width:100%;height:270px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.carta .in{padding:22px 26px}
+.carta .k{font:500 13px Inst;color:var(--gris);display:flex;justify-content:space-between}
+.carta h2{font:400 33px/1.08 Gloock;letter-spacing:-.01em;margin:10px 0 12px}
+.carta p{font:400 16.5px/1.5 Newsreader;color:#2A2E35}
+.carta .f{position:absolute;left:26px;right:26px;bottom:20px;font:500 12px Inst;color:#8A9099;display:flex;justify-content:space-between}
+.gesto{position:absolute;font:600 15px Inst;color:var(--sec);text-align:center}
+.gesto i{display:block;font:400 34px Gloock;color:var(--hueso);font-style:normal;margin-bottom:6px}
+.gesto.iz{left:330px;top:340px}.gesto.de{right:330px;top:340px}.gesto.ar{left:50%;transform:translateX(-50%);top:668px}
+.gesto.de{color:var(--luz)}
+.mano{position:absolute;left:0;right:0;bottom:0;height:150px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:0}
+.mano .mc{width:150px;height:200px;background:var(--papel);color:var(--tinta);border-radius:12px;margin:0 -14px;padding:12px;font:500 13.5px/1.3 Inst;box-shadow:0 -10px 30px rgba(0,0,0,.4);transform-origin:50% 120%;overflow:hidden;position:relative;top:80px}
+.mano .mc img{width:calc(100% + 24px);margin:-12px -12px 8px;height:70px;object-fit:cover;filter:grayscale(1)}
+.mano .mc.tuya{background:#DCE8DF;color:#1E5B3A}
+.mano .mc.forj{box-shadow:0 0 0 2px var(--oro),0 -10px 30px rgba(0,0,0,.4)}
+.manot{position:absolute;right:40px;bottom:24px;font:500 13px Inst;color:var(--tenue);text-align:right}.manot b{display:block;font:600 15px Inst;color:var(--hueso)}
+/* forja */
+.forja{position:absolute;inset:64px 0 0 0}
+.forja .c2{position:absolute;width:300px;height:400px;top:150px;background:var(--papel);color:var(--tinta);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.forja .c2 img{width:100%;height:180px;object-fit:cover;filter:grayscale(1)}
+.forja .c2 .in{padding:16px 18px}.forja .c2 h3{font:400 23px/1.12 Gloock}.forja .c2 small{display:block;font:500 12px Inst;color:var(--gris);margin-bottom:6px}
+.forja .izq{left:70px;transform:rotate(-6deg)}.forja .der{left:450px;transform:rotate(5deg)}
+.forja .nueva{right:70px;width:380px;height:520px;top:110px;border:3px solid var(--oro);box-shadow:0 0 0 8px rgba(201,163,91,.12),0 0 90px rgba(201,163,91,.35),0 30px 70px rgba(0,0,0,.6)}
+.forja .nueva .in{padding:24px}.forja .nueva h3{font-size:30px;margin:8px 0 12px}.forja .nueva p{font:400 16px/1.5 Newsreader;color:#2A2E35}
+.forja .nueva .tag{display:inline-block;background:var(--oro);color:#2A1F0A;border-radius:999px;padding:4px 11px;font:600 12px Inst}
+.forja .nueva .bot{position:absolute;left:24px;right:24px;bottom:20px;display:flex;gap:8px}.forja .nueva .bot b{flex:1;text-align:center;background:var(--tinta);color:var(--papel);border-radius:9px;padding:11px;font:600 13.5px Inst}.forja .nueva .bot span{flex:1;text-align:center;border:1px solid #C9C4B8;border-radius:9px;padding:11px;font:500 13.5px Inst}
+.forja .tit{position:absolute;left:0;right:0;top:30px;text-align:center}.forja .tit b{font:400 32px Gloock}.forja .tit p{font:italic 400 17px Newsreader;color:var(--sec);margin-top:4px}
+.chispa{position:absolute;top:320px;font:400 72px Inst;color:var(--oro)}
+/* tirada */
+.tirada{position:absolute;inset:64px 0 0 0;padding:26px 60px}
+.tirada .tit{display:flex;align-items:baseline;gap:20px;margin-bottom:24px}.tirada .tit h2{font:400 40px Gloock;letter-spacing:-.01em}.tirada .tit p{font:italic 400 17px Newsreader;color:var(--sec)}
+.filas{display:grid;grid-template-columns:200px repeat(4,1fr);gap:16px;align-items:start}
+.filas .et{font:italic 400 19px/1.3 Newsreader;color:var(--sec);padding-top:16px}
+.tc{background:var(--papel);color:var(--tinta);border-radius:12px;overflow:hidden;height:170px;position:relative}
+.tc img{width:100%;height:84px;object-fit:cover;filter:grayscale(1)}
+.tc .t{padding:10px 12px;font:500 14px/1.3 Inst}
+.tc.sin{padding-top:6px}.tc.sin .t{font:400 17px/1.35 Newsreader}
+.tc.oro{box-shadow:0 0 0 2px var(--oro)}.tc.tuya{background:#DCE8DF;color:#1E5B3A}
+.tc.vacia{background:none;border:1.5px dashed rgba(255,255,255,.2);color:var(--sec);display:grid;place-items:center;font:500 14px Inst}
+.tirada .bot{position:absolute;right:60px;bottom:30px;display:flex;gap:10px}.tirada .bot b{background:var(--hueso);color:var(--fondo);border-radius:10px;padding:13px 18px;font:600 14px Inst}.tirada .bot span{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 18px;font:500 14px Inst;color:var(--hueso)}
+</style></head><body>
+<div class="cab"><div class="logo" style="color:var(--hueso)">and<b></b><i>also</i></div><div class="der"><span class="btn">La IA y el trabajo</span><span class="btn">Barajar otra vez</span><span class="btn n">Echa tu tirada</span></div></div>
+<div data-en="1">
+<div class="cuenta"><b>12</b><span> / 40</span><p>cartas vistas de este tema. Te quedas las que te sirven; las que descartas no vuelven.</p></div>
+<div class="mazo"><div class="carta d2"></div><div class="carta d1"></div><div class="carta"><img src="fotos/cajero.jpg"><div class="in"><div class="k"><span>Ya ha pasado antes</span><span>carta 13</span></div><h2>El cajero automático no acabó con los empleados de banca</h2><p>Se quedó con la tarea de contar billetes. Las sucursales crecieron y el empleado pasó a asesorar.</p></div><div class="f"><span>Bessen, 2015</span><span>Foto: P. I. Lindekrantz · CC BY 4.0</span></div></div></div>
+<div class="gesto iz"><i>←</i>Descarta</div><div class="gesto de"><i>→</i>Me la quedo</div><div class="gesto ar"><i>↑</i>Tira del hilo: más cartas de esto</div>
+<div class="mano"><div class="mc" style="transform:rotate(-12deg)"><img src="fotos/datos.jpg">40 % del empleo, expuesto</div><div class="mc" style="transform:rotate(-6deg)">Exponer no es eliminar</div><div class="mc tuya" style="transform:rotate(0)">En mi trabajo, la IA ya clasifica documentos</div><div class="mc" style="transform:rotate(6deg)"><img src="fotos/visicalc.jpg">La hoja de cálculo</div><div class="mc" style="transform:rotate(12deg)">Menos puestos de entrada</div></div>
+<div class="manot"><b>Tu mano · 5 cartas</b>junta dos para forjar una nueva</div>
+</div>
+<div class="forja" data-en="2"><div class="tit"><b>Forja</b><p>Has juntado dos cartas. La IA busca qué las une y, si hay algo, nace una carta que no estaba en el mazo.</p></div>
+ <div class="c2 izq"><img src="fotos/cajero.jpg"><div class="in"><small>Ya ha pasado antes</small><h3>El cajero no acabó con la banca</h3></div></div>
+ <div class="c2 der"><div class="in" style="padding-top:22px"><small>Lo que se discute</small><h3>Los jóvenes ven menos puestos de entrada</h3><p style="font:400 15px/1.5 Newsreader;margin-top:10px;color:#2A2E35">Las ofertas para recién titulados en tareas expuestas a la IA han caído desde 2023.</p></div></div>
+ <div class="chispa" style="left:398px">+</div><div class="chispa" style="left:850px;font-size:56px;top:330px">=</div>
+ <div class="c2 nueva"><img src="fotos/telar.jpg" style="height:150px"><div class="in"><span class="tag">Carta forjada · solo existe en tu mano</span><h3>La máquina se queda la tarea del que empieza</h3><p>Pasó con el cajero y pasa con la IA: se automatiza lo que hacía el recién llegado. El oficio sigue, pero la puerta de entrada se estrecha.</p></div><div class="bot"><b>A mi mano</b><span>Rómpela</span></div></div></div>
+<div class="tirada" data-en="3"><div class="tit"><h2>Tu tirada</h2><p>Coloca tus cartas en las filas: así se cuenta tu tema. Lo que quede vacío es lo que te falta.</p></div>
+ <div class="filas">
+  <div class="et">Lo que pasa</div><div class="tc"><img src="fotos/datos.jpg"><div class="t">40 % del empleo mundial, expuesto</div></div><div class="tc sin"><div class="t" style="padding:12px">87.714 despidos atribuidos a la IA en EE. UU.</div></div><div class="tc sin"><div class="t" style="padding:12px">Exponer no es eliminar</div></div><div class="tc vacia">¿Y en España?</div>
+  <div class="et">Por qué no es nuevo</div><div class="tc"><img src="fotos/cajero.jpg"><div class="t">El cajero no acabó con la banca</div></div><div class="tc"><img src="fotos/visicalc.jpg"><div class="t">La hoja de cálculo cambió el oficio</div></div><div class="tc oro"><img src="fotos/telar.jpg"><div class="t">La máquina se queda la tarea del que empieza</div></div><div></div>
+  <div class="et">Lo que me toca</div><div class="tc tuya sin"><div class="t" style="padding:12px">En mi trabajo, la IA ya clasifica documentos</div></div><div class="tc vacia">Pon lo tuyo</div><div></div><div></div>
+ </div>
+ <div class="bot"><span>Seguir jugando</span><b>Convertir la tirada en tema</b></div></div>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'1';
+document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.en.split(' ').includes(S))e.style.display='none'});
+</script></body></html>
