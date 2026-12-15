@@ -13,7 +13,10 @@ Preparado el 15-12-2026 por Claude, a petición del fundador, Jorge Rodríguez J
    - `04-IMAGENES.md` y `04-galeria.html`: las 1.166 imágenes y vídeos del repositorio, ordenados por fecha de entrada. Abre la galería en el navegador desde esta carpeta.
    - `05-VOZ-DEL-FUNDADOR.md`: 225 frases y decisiones del fundador sacadas de los documentos, en orden.
    - `06-CONVERSACIONES.md`: las conversaciones con Claude donde nació y se trabajó el proyecto, y cómo exportarlas enteras.
-3. Después, los documentos del propio proyecto, empezando por `CLAUDE.md` (raíz), `docs/TRASPASO.md` y `docs/rediseno/V3-PROPUESTA.md`.
+3. `07-ARCHIVOS.md`: los 1.766 archivos del repositorio por carpeta.
+4. `historial-git-completo.txt` (en el zip): cada commit con los archivos que tocó.
+5. Ramas: además de `main` y `claude/fervent-noether-6hsn5l` (ya fusionada en `main` el 15-12), queda `claude/compassionate-mendel-8gg8b3` con un commit sin fusionar del 01-12 («Tu cuenta: traer temas de otra cuenta o invitación») y `claude/trusting-ramanujan-hpmf6t`, ya contenida en `main`.
+6. Después, los documentos del propio proyecto, empezando por `CLAUDE.md` (raíz), `docs/TRASPASO.md` y `docs/rediseno/V3-PROPUESTA.md`.
 
 ## Qué es and also
 
