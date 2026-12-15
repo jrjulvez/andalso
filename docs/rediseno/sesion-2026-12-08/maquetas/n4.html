@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>N4 · Mesa redonda</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--papel:#F4F1EA;--tinta:#16181D;--gris:#5C6470;--suave:#8A9099;--v:#1E5B3A;--g:#8A3B3B;--a:#9A6B12;--z:#2F4A7A;--l:#DCD6C9}
+body{background:#E9E4D8;color:var(--tinta)}
+.cab{height:64px;display:flex;align-items:center;gap:18px;padding:0 32px;background:#E9E4D8}
+.cab .logo b{background:var(--v)}.cab .der{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid #C9C4B8;border-radius:999px;padding:9px 15px;font:500 14px Inst}.btn.n{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+svg.mesa{position:absolute;left:0;top:64px}
+.voz{position:absolute;transform:translate(-50%,-50%);text-align:center;width:150px}
+.voz .o{width:76px;height:76px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:400 34px Gloock;color:var(--papel);background:var(--c);box-shadow:0 10px 24px rgba(22,24,29,.2)}
+.voz b{display:block;font:600 14.5px Inst}.voz small{display:block;font:italic 400 14.5px/1.3 Newsreader;color:#3A3F47;margin-top:3px}
+.voz.tu .o{background:none;border:2.5px dashed var(--v);color:var(--v)}
+.voz.on .o{box-shadow:0 0 0 6px rgba(22,24,29,.12),0 0 0 9px var(--c)}
+.voz.off{opacity:.35}
+.centro{position:absolute;left:440px;top:520px;transform:translate(-50%,-50%);width:320px;text-align:center;background:#E4DED1;padding:14px;z-index:2}
+.centro small{font:500 12.5px Inst;color:var(--a)}.centro h1{font:400 26px/1.15 Gloock;margin-top:6px}
+.acta{position:absolute;right:0;top:64px;bottom:0;width:560px;background:var(--papel);border-left:1px solid var(--l);padding:26px 34px}
+.acta .k{font:500 13px Inst;color:var(--gris);display:flex;justify-content:space-between;margin-bottom:16px}
+.turno{display:flex;gap:12px;margin-bottom:16px}
+.turno .o{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:400 17px Gloock;color:var(--papel);background:var(--c)}
+.turno b{font:600 13.5px Inst}.turno p{font:400 16.5px/1.45 Newsreader;color:#23262C;margin-top:2px}.turno small{font:400 12px Inst;color:var(--suave)}
+.turno.tu .o{background:none;border:2px dashed var(--v);color:var(--v)}.turno.tu p{color:var(--v)}
+.punto{border-radius:10px;padding:12px 14px;margin:6px 0 10px;font:400 16px/1.45 Newsreader}
+.punto small{display:block;font:600 12.5px Inst;margin-bottom:3px}
+.punto.si{background:#E3ECE5}.punto.si small{color:var(--v)}.punto.no{background:#F1E3E1}.punto.no small{color:var(--g)}
+.campo{position:absolute;left:34px;right:34px;bottom:24px;display:flex;align-items:center;border:1px solid #C9C4B8;border-radius:12px;background:#fff;padding:5px}
+.campo span{flex:1;padding:0 12px;color:var(--suave);font-size:15px}.campo b{background:var(--tinta);color:var(--papel);border-radius:9px;padding:10px 14px;font:600 13.5px Inst}
+.aviso{position:absolute;left:440px;top:92px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);border-radius:999px;padding:10px 18px;font:600 14px Inst;white-space:nowrap}
+/* 3 */
+.doc{position:absolute;inset:64px 0 0 0;background:#E9E4D8;display:flex;justify-content:center;padding-top:24px}
+.hoja{width:1000px;background:#FBF9F4;box-shadow:0 20px 50px rgba(22,24,29,.12);padding:44px 70px;display:grid;grid-template-columns:1fr 280px;gap:50px}
+.hoja .k{font:500 13px Inst;color:var(--a)}
+.hoja h2{font:400 44px/1.04 Gloock;letter-spacing:-.012em;margin:10px 0 14px}
+.hoja .e{font:italic 400 19px/1.45 Newsreader;color:#3A3F47;margin-bottom:18px}
+.hoja h4{font:600 13px Inst;margin:16px 0 4px}.hoja h4.v{color:var(--v)}.hoja h4.g{color:var(--g)}
+.hoja p{font:400 16.5px/1.55 Newsreader;color:#23262C}
+.hoja aside img{width:100%;height:200px;object-fit:cover;filter:grayscale(1)}.hoja aside .pie{font:400 11px Inst;color:var(--suave);margin:6px 0 18px}
+.asis{font:600 12.5px Inst;color:var(--gris);margin-bottom:8px}
+.asis div{display:flex;align-items:center;gap:8px;font:500 14px Inst;color:var(--tinta);margin-bottom:7px}.asis i{width:22px;height:22px;border-radius:50%;background:var(--c);display:inline-block}
+.hoja .bot{display:flex;gap:10px;margin-top:20px}.hoja .bot b{background:var(--tinta);color:var(--papel);border-radius:10px;padding:12px 16px;font:600 14px Inst}.hoja .bot span{border:1px solid #C9C4B8;border-radius:10px;padding:12px 16px;font:500 14px Inst}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><div class="der"><span class="btn">Tus temas</span><span class="btn">Sentar a otra voz</span><span class="btn n">Levantar acta</span></div></div>
+<div data-en="1 2">
+<svg class="mesa" width="880" height="836"><ellipse cx="440" cy="456" rx="250" ry="250" fill="#DCD5C6"/><ellipse cx="440" cy="456" rx="235" ry="235" fill="#E4DED1"/><g id="lin"></g></svg>
+<div class="centro"><small>Se discute</small><h1>¿La IA elimina más empleos de los que crea?</h1></div>
+<div id="voces"></div>
+<div class="aviso" data-en="2">Has sentado frente a frente a dos voces. Interrumpe cuando quieras.</div>
+<div class="acta"><div class="k"><span id="kt">La conversación · 14 turnos</span><span>cada voz cita sus fuentes</span></div>
+ <div data-en="1">
+ <div class="turno" style="--c:var(--z)"><div class="o">D</div><div><b>Los datos</b><p>El 40 % del empleo mundial está expuesto a la IA. Expuesto: no dice cuántos se pierden.</p><small>FMI, 2024</small></div></div>
+ <div class="turno" style="--c:var(--a)"><div class="o">H</div><div><b>La historia</b><p>Ya pasó con el cajero automático: se fue una tarea, no el oficio. Hubo más sucursales que nunca.</p><small>Bessen, 2015</small></div></div>
+ <div class="turno" style="--c:var(--g)"><div class="o">M</div><div><b>Quien teme</b><p>Esta vez es distinto: no automatiza una tarea, automatiza el aprendizaje. ¿Dónde se forma el que empieza?</p><small>Stanford, 2025</small></div></div>
+ <div class="turno tu" style="--c:var(--v)"><div class="o">T</div><div><b>Tú</b><p>En mi trabajo la IA ya clasifica documentos. Nadie ha perdido el puesto, pero ya no contratamos becarios.</p><small>lo que has visto</small></div></div></div>
+ <div data-en="2">
+ <div class="turno" style="--c:var(--g)"><div class="o">M</div><div><b>Quien teme</b><p>Las ofertas para recién titulados en tareas expuestas han caído desde 2023. Eso no es transformar: es cerrar la puerta.</p><small>Stanford, 2025</small></div></div>
+ <div class="turno" style="--c:var(--v)"><div class="o">C</div><div><b>Quien confía</b><p>Cayeron también en 2009 y se recuperaron. Además, nacen puestos que hace tres años no existían.</p><small>OIT, 2025</small></div></div>
+ <div class="turno" style="--c:var(--g)"><div class="o">M</div><div><b>Quien teme</b><p>¿Cuántos? Nadie da la cifra. Y no los ocupan los mismos que perdieron el suyo.</p><small>sin fuente: es una pregunta</small></div></div>
+ <div class="punto si"><small>En lo que coinciden</small>La puerta de entrada se estrecha, al menos por ahora.</div>
+ <div class="punto no"><small>Donde chocan</small>Si los empleos nuevos compensan: falta una cifra que nadie tiene. Queda como hueco del tema.</div></div>
+ <div class="campo"><span>Interrumpe: pregunta, rebate o cuenta lo tuyo</span><b>Decir</b></div></div>
+</div>
+<div class="doc" data-en="3"><div class="hoja"><div><div class="k">Acta de la mesa · 8 de diciembre · 5 voces y tú</div><h2>Nadie dice que la IA vaya a acabar con el trabajo. Sí con la puerta de entrada.</h2><div class="e">Lo que salió de sentar a hablar a los datos, la historia, a quien teme y a quien confía, con lo que yo he visto en mi trabajo.</div>
+ <h4 class="v">En lo que todos coinciden</h4><p>Cambian las tareas antes que los oficios. Lo que se automatiza primero es lo que hacía el recién llegado.</p>
+ <h4 class="g">Donde no hay acuerdo</h4><p>Si los empleos nuevos compensan a los perdidos. Nadie tiene la cifra, y quien teme pregunta si los ocuparán las mismas personas.</p>
+ <h4>Lo que dije yo</h4><p>En mi trabajo la IA ya clasifica documentos. Nadie ha perdido el puesto, pero ya no contratamos becarios.</p>
+ <h4>Queda pendiente</h4><p>Traer a la mesa a la empresa y los datos de España.</p>
+ <div class="bot"><b>Guardar en Tus temas</b><span>Compartir el acta</span><span>Volver a la mesa</span></div></div>
+ <aside><img src="fotos/oficina.jpg"><div class="pie">Foto: Shyam raju · Wikimedia Commons · CC BY-SA 4.0</div><div class="asis">Sentados a la mesa
+  <div style="--c:#2F4A7A"><i></i>Los datos · 4 fuentes</div><div style="--c:#9A6B12"><i></i>La historia · 3 fuentes</div><div style="--c:#8A3B3B"><i></i>Quien teme · 2 fuentes</div><div style="--c:#1E5B3A"><i></i>Quien confía · 2 fuentes</div><div style="--c:#5C6470"><i></i>La empresa · no vino</div><div style="--c:#fff;"><i style="border:2px dashed #1E5B3A"></i>Tú</div></div></aside></div></div>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'1';
+document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.en.split(' ').includes(S))e.style.display='none'});
+if(S==='2')document.getElementById('kt').textContent='Frente a frente · Quien teme y Quien confía';
+const V=[['D','Los datos','«Expuesto no es perdido»','#2F4A7A',-90],['H','La historia','«Esto ya pasó»','#9A6B12',-30],['C','Quien confía','«Nacerán oficios»','#1E5B3A',30],['T','Tú','Tu sitio en la mesa','#1E5B3A',90,'tu'],['E','La empresa','Aún no ha hablado','#5C6470',150],['M','Quien teme','«Esta vez es distinto»','#8A3B3B',210]];
+const cx=440,cy=520,R=330;let h='',pos={};
+V.forEach(([l,n,s,c,a,cl])=>{const r=a*Math.PI/180,x=cx+R*Math.cos(r)*0.95,y=cy+R*Math.sin(r)*0.95-(a===90?40:0)+(a===-90?40:0);pos[l]=[x,y];
+ const on=S==='2'&&(l==='M'||l==='C'),off=S==='2'&&!on;
+ h+=`<div class="voz ${cl||''} ${on?'on':''} ${off?'off':''}" style="left:${x}px;top:${y}px;--c:${c}"><div class="o">${l}</div><b>${n}</b><small>${s}</small></div>`});
+document.getElementById('voces').innerHTML=h;
+if(S==='2'){const [x1,y1]=pos.M,[x2,y2]=pos.C;document.getElementById('lin').innerHTML=`<line x1="${x1}" y1="${y1-64-30}" x2="${x2}" y2="${y2-64-30}" stroke="#16181D" stroke-width="2.5" stroke-dasharray="6 6"/>`}
+</script></body></html>

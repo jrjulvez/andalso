@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>P5 · Lupa</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--fondo:#13110E;--hueso:#F2EEE6;--sec:#B0A99C;--tenue:#7A7468;--luz:#8FD1A0;--aviso:#E8B65A;--fina:rgba(255,240,220,.1);--carta:#1E1B17}
+body{background:radial-gradient(900px 600px at 50% 52%,#221E19,var(--fondo) 75%);color:var(--hueso)}
+.cab{height:60px;display:flex;align-items:center;gap:14px;padding:0 28px;border-bottom:1px solid var(--fina)}
+.cab .der{margin-left:auto;display:flex;gap:10px}
+.pill{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--fina);display:inline-flex;align-items:center;font:500 14px Inst;color:var(--sec)}
+.pill.lleno{background:var(--hueso);color:var(--fondo);font-weight:600}
+.recorrido{display:flex;align-items:center;gap:8px;padding:14px 28px;font:500 13.5px Inst;color:var(--tenue)}
+.recorrido span{border:1px solid var(--fina);border-radius:999px;padding:5px 12px;color:var(--sec)}
+.recorrido span.on{color:var(--hueso);border-color:rgba(255,240,220,.3)}
+.recorrido i{font-style:normal;color:var(--tenue)}
+svg.l{position:absolute;inset:0;z-index:1}
+.centro{position:absolute;z-index:3;left:50%;top:455px;transform:translate(-50%,-50%);width:440px;background:var(--carta);border:1px solid rgba(255,240,220,.18);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.centro img{width:100%;height:190px;object-fit:cover}
+.centro .in{padding:16px 20px 18px}
+.centro .k{font:500 12.5px Inst;color:var(--aviso)}
+.centro h2{font:400 26px/1.15 Gloock;margin:6px 0 8px}
+.centro p{font:400 16px/1.5 Newsreader;color:#DCD5C8}
+.centro .f{font:400 11.5px Inst;color:var(--tenue);margin-top:8px}
+.centro .herr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.centro .herr b{font:500 13px Inst;border:1px solid var(--fina);border-radius:999px;padding:7px 12px;color:var(--hueso)}
+.centro .herr b.on{background:var(--luz);color:#0E1A12;border-color:var(--luz)}
+.centro .herr b.v{color:var(--luz);border-color:rgba(143,209,160,.4)}
+.sat{position:absolute;z-index:2;width:230px;transform:translate(-50%,-50%);background:rgba(30,27,23,.92);border:1px solid var(--fina);border-radius:12px;padding:11px 13px}
+.sat .r{font:italic 400 14px Newsreader;color:var(--luz);margin-bottom:3px}
+.sat .t{font:500 14px/1.3 Inst}
+.sat img{width:100%;height:80px;object-fit:cover;border-radius:7px;margin-bottom:8px}
+.sat.hueco{background:none;border:1.5px dashed rgba(176,169,156,.45)}.sat.hueco .t{color:var(--sec)}.sat.hueco a{display:block;font:500 12.5px Inst;color:var(--luz);margin-top:5px}
+.sat.act{border-color:var(--luz)}
+.sat.nuevo{border-color:var(--luz);background:#1B2620}
+.sat small{display:block;font:400 12px/1.5 Inst;color:var(--sec);margin-top:5px}
+.bar{height:3px;background:var(--fina);border-radius:2px;margin-top:7px}.bar i{display:block;height:3px;width:55%;background:var(--luz)}
+.elige{position:absolute;z-index:6;right:28px;top:110px;width:330px;background:#1E1B17;border:1px solid rgba(255,240,220,.2);border-radius:14px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.elige h5{font:600 13.5px Inst;margin-bottom:8px}
+.elige div{font:500 14px Inst;padding:9px 10px;border-radius:8px;color:var(--sec)}
+.elige div.on{background:rgba(143,209,160,.12);color:var(--luz)}
+.campo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:720px;display:flex;border:1px solid rgba(255,240,220,.2);background:rgba(25,22,19,.95);border-radius:14px;padding:6px}
+.campo span{flex:1;padding:10px 12px;color:var(--tenue);font:400 16px Inst}.campo b{background:var(--hueso);color:var(--fondo);border-radius:10px;padding:10px 16px;font:600 14px Inst}
+/* 5 */
+.camino{position:absolute;left:0;right:0;top:60px;bottom:0;background:#F4F1EA;color:#16181D;display:grid;grid-template-columns:520px 1fr}
+.camino .izq{padding:36px 40px;border-right:1px solid #DCD6C9}
+.camino h3{font:400 30px/1.1 Gloock;margin-bottom:6px}
+.camino .s{font:400 14px Inst;color:#5C6470;margin-bottom:18px}
+.paso{display:grid;grid-template-columns:22px 1fr;gap:12px;margin-bottom:4px}
+.paso .p{width:12px;height:12px;border-radius:50%;background:#16181D;margin-top:5px;position:relative}
+.paso .p::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:44px;background:#CFC8BA}
+.paso:last-child .p::after{display:none}
+.paso .t{font:500 15px/1.35 Inst;padding-bottom:18px}.paso .t small{display:block;font:italic 400 14px Newsreader;color:#1E5B3A}
+.camino .der{padding:36px 48px}
+.camino .k{font:500 12.5px Inst;color:#9A6B12}
+.camino h2{font:400 42px/1.05 Gloock;letter-spacing:-.01em;margin:10px 0 12px}
+.camino .e{font:italic 400 19px/1.45 Newsreader;color:#3A3F47;margin-bottom:16px}
+.camino img{width:100%;height:240px;object-fit:cover}
+.camino .pie{font:400 10.5px Inst;color:#8A9099;margin:5px 0 14px}
+.camino p{font:400 16px/1.5 Newsreader;margin-bottom:10px}
+.camino .bot{display:flex;gap:10px;margin-top:8px}.camino .bot b{background:#16181D;color:#F4F1EA;border-radius:9px;padding:11px 16px;font:600 14px Inst}.camino .bot span{border:1px solid #C9C4B8;border-radius:9px;padding:11px 16px;font:500 14px Inst}
+</style></head><body>
+<div class="cab"><div class="logo">and<b></b><i>also</i></div><span class="pill" style="margin-left:10px">Tus temas ▾</span>
+<div class="der"><span class="pill">Ver todo el mapa</span><span class="pill">Ponte a prueba</span><span class="pill lleno">Hazlo tema</span></div></div>
+<div data-en="1 2 3 4">
+<div class="recorrido">Tu recorrido <span>¿Nos quitará el trabajo la IA?</span><i>→</i><span data-en="1">40 % expuesto</span><span class="on" data-en="1" style="display:none"></span><span data-en="2 3 4">40 % expuesto</span><i data-en="2 3 4">→</i><span class="on" data-en="2 3 4">El cajero automático</span></div>
+<svg class="l" id="lin" width="1440" height="900"></svg>
+<div class="centro" data-en="1"><img src="fotos/datos.jpg"><div class="in"><div class="k">Lo que se sabe</div><h2>40 % del empleo mundial, expuesto a la IA</h2><p>Expuesto quiere decir que parte de sus tareas puede hacerlas una máquina. No dice cuántos empleos se perderán.</p><div class="f">FMI, 2024 · Foto: Hugovanmeijeren · Commons · CC BY-SA 3.0</div></div></div>
+<div class="centro" data-en="2 3 4"><img src="fotos/cajero.jpg"><div class="in"><div class="k">Ya ha pasado antes</div><h2>El cajero automático no acabó con los empleados de banca</h2><p>Cada sucursal necesitó menos gente, pero se abrieron más y el empleado pasó a vender y asesorar.</p><div class="f">Bessen, 2015 · Foto: Per Ivar Lindekrantz · Commons · CC BY 4.0</div>
+ <div class="herr" data-en="2"><b>Pregunta sobre esto</b><b class="on">Relaciónala con…</b><b>Lo contrario</b><b>Pon lo tuyo</b><b class="v">Hazla tema</b></div></div></div>
+<!-- satélites de 1 -->
+<div data-en="1"><div class="sat" id="s1" style="left:250px;top:300px"><div class="r">lo matiza</div><div class="t">Exposición no significa pérdida: depende de la tarea</div></div>
+<div class="sat" id="s2" style="left:1190px;top:300px"><div class="r">un ejemplo</div><img src="fotos/cajero.jpg"><div class="t">El cajero automático no acabó con los empleados de banca</div></div>
+<div class="sat" id="s3" style="left:250px;top:620px"><div class="r">en la misma línea</div><div class="t">87.714 despidos atribuidos a la IA en EE. UU. en 2026</div></div>
+<div class="sat hueco" id="s4" style="left:1190px;top:640px"><div class="t">¿Y en España?</div><a>Investígalo</a></div></div>
+<!-- satélites de 2-4 -->
+<div data-en="2 3 4"><div class="sat" id="t1" style="left:250px;top:300px"><div class="r">viene de</div><img src="fotos/datos.jpg"><div class="t">40 % del empleo, expuesto</div></div>
+<div class="sat" id="t2" style="left:1190px;top:290px"><div class="r">pasó igual</div><img src="fotos/visicalc.jpg"><div class="t">La hoja de cálculo cambió el oficio del contable</div></div>
+<div class="sat" id="t3" style="left:250px;top:640px" data-en="2 4"><div class="r">más atrás</div><img src="fotos/telar.jpg"><div class="t">El telar de Jacquard (1804)</div></div>
+<div class="sat nuevo" id="t5" style="left:250px;top:640px" data-en="3"><div class="r">lo explica · nuevo</div><div class="t">El cajero automatizó una tarea, no el oficio: eso separa «expuesto» de «perdido»</div><small>une esta idea con «Depende de la tarea» · Bessen, 2015</small></div>
+<div class="sat hueco" id="t4" style="left:1190px;top:650px" data-en="2 3"><div class="t">¿Qué lo contradice? Un caso en que la máquina sí vació el oficio</div><a>Investígalo</a></div>
+<div class="sat hueco act" id="t6" style="left:1190px;top:650px" data-en="4"><div class="t" style="color:var(--hueso)">¿Qué lo contradice?</div><small>buscando «automatización destruyó oficio caso histórico»<br>leyendo 3 fuentes</small><div class="bar"><i></i></div></div></div>
+<div class="elige" data-en="3"><h5>Relacionar «El cajero» con…</h5><div class="on">Exposición no significa pérdida</div><div>Los jóvenes ven menos puestos de entrada</div><div>16 millones menos de empleos de oficina</div><div>Lo tuyo: la IA ya clasifica documentos</div></div>
+<div class="campo"><span>Pregunta sobre lo que tienes delante</span><b>Traer</b></div>
+</div>
+<div class="camino" data-en="5"><div class="izq"><h3>Tu recorrido, hecho tema</h3><div class="s">El camino que seguiste es el guion. Quita o añade pasos.</div>
+ <div class="paso"><div class="p"></div><div class="t">¿Nos quitará el trabajo la IA?<small>tu pregunta</small></div></div>
+ <div class="paso"><div class="p"></div><div class="t">40 % del empleo, expuesto<small>lo que se sabe</small></div></div>
+ <div class="paso"><div class="p"></div><div class="t">El cajero automático<small>ya ha pasado antes</small></div></div>
+ <div class="paso"><div class="p" style="background:#1E5B3A"></div><div class="t">Una tarea, no el oficio<small>lo que relacionaste</small></div></div>
+ <div class="paso"><div class="p" style="background:none;border:1.5px dashed #9A938A"></div><div class="t" style="color:#7A818C">¿Qué lo contradice?<small style="color:#7A818C">pendiente: se nombra como lo que falta</small></div></div></div>
+ <div class="der"><div class="k">Tu tema · vista previa</div><h2>Expuesto no es perdido: la IA, el cajero y mi trabajo</h2><div class="e">Seguí una pista: si el 40 % del empleo está expuesto, ¿qué pasó la última vez que una máquina hizo parte del trabajo?</div><img src="fotos/telar.jpg"><div class="pie">Telar de Jacquard. Foto: Stephencdickson · Wikimedia Commons · CC BY-SA 4.0</div>
+ <p>El FMI calcula que un 40 % del empleo mundial está expuesto a la IA. El cajero automático enseña la diferencia: automatizó una tarea, no el oficio (Bessen, 2015).</p><p style="color:#5C6470">Falta: un caso en que la máquina sí vaciara el oficio.</p>
+ <div class="bot"><b>Guardar como tema</b><span>Compartir</span><span>Seguir el recorrido</span></div></div></div>
+<script>
+const S = new URLSearchParams(location.search).get('s') || '1';
+document.querySelectorAll('[data-en]').forEach(e => { if (!e.dataset.en.split(' ').includes(S)) e.style.display = 'none'; });
+if (S !== '5') { const c = document.querySelector('.centro:not([style*="none"])').getBoundingClientRect(), cx = c.x + c.width/2, cy = c.y + c.height/2;
+ const ids = S === '1' ? ['s1','s2','s3','s4'] : S === '3' ? ['t1','t2','t5','t4'] : S === '4' ? ['t1','t2','t3','t6'] : ['t1','t2','t3','t4'];
+ document.getElementById('lin').innerHTML = ids.map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(), x = r.x + r.width/2, y = r.y + r.height/2, h = e.classList.contains('hueco'), n = e.classList.contains('nuevo') || e.classList.contains('act');
+  return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${n ? '#8FD1A0' : h ? 'rgba(176,169,156,.4)' : 'rgba(255,240,220,.16)'}" ${h && !n ? 'stroke-dasharray="4 6"' : ''} stroke-width="${n ? 2 : 1}"/>`; }).join(''); }
+</script></body></html>
