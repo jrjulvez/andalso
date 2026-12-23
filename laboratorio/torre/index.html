@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La torre de la IA</title>
+<meta name="claude:search" content="Una torre que levantas tú para entender si la inversión en inteligencia artificial se sostiene. La subes piso a piso, la enchufas a la luz, descubres el hoyo de dinero que tiene debajo, eliges a quién crees y quitas los puntales para ver si aguanta. Simulador en 3D, explicación interactiva de la burbuja de la IA, and also.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+/* Atardecer de maqueta: tierra cortada, ventanas encendidas. Una sola escena que no se borra nunca. */
+:root{color-scheme:light;--cielo:#123528;--tinta:#131714;--gris:#5b645e;--yo:#0b6b47;--mal:#9a4a3a;--tit:Gloock,Georgia,serif;--lee:Newsreader,Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--cielo);color:var(--tinta);font:16px/1.45 var(--ui);overflow:hidden;-webkit-text-size-adjust:100%}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:46px}
+:focus-visible{outline:3px solid #6fbf9b;outline-offset:2px}
+#esc{position:relative;overflow:hidden;background:linear-gradient(#17353f 0,#2f5557 34%,#8a8a74 62%,#e3a873 88%);touch-action:pan-y}#esc canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#logo{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));color:#fff;font:21px/1 var(--tit);z-index:2}#logo i{font:italic 21px/1 var(--lee);border-left:2px solid #8fd3b2;margin-left:4px;padding-left:5px}
+#rel{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:2;color:#fff;text-align:right;font:400 30px/1 var(--tit)}#rel small{display:block;font:500 13px/1.3 var(--ui);color:#b9d8c9;margin-top:4px}
+#p{background:#fff;max-height:56vh;overflow-y:auto;padding:18px max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#p>*{max-width:560px;margin-inline:auto}
+h1{font:400 clamp(25px,6.7vw,36px)/1.08 var(--tit);margin:0 0 8px;text-wrap:balance}
+p{font:400 18px/1.42 var(--lee);margin:0 0 12px}.n{font:400 14px/1.4 var(--ui);color:var(--gris);margin:10px 0 0}
+.b{border:0;border-radius:24px;padding:10px 22px;font-weight:600;background:var(--tinta);color:#fff}.b.v{background:var(--yo)}.b.l{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #aab4ad}
+.f{display:flex;flex-wrap:wrap;gap:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px!important}.dos button{border:0;border-radius:12px;background:#eef2ef;padding:9px 12px;text-align:left;font-weight:600;line-height:1.2}.dos small{display:block;font-weight:400;font-size:13px;color:var(--gris);margin-top:2px}.dos [aria-pressed=true]{background:var(--tinta);color:#fff}.dos [aria-pressed=true] small{color:#c5cec8}
+label{display:block;font-weight:500;font-size:15px;line-height:1.35}label b{font:400 21px/1 var(--tit)}
+.r{position:relative;margin-block:4px 0!important}.r i{position:absolute;top:42px;font:400 13px/1 var(--ui);color:var(--gris);transform:translateX(-50%);white-space:nowrap}.r i::before{content:"";position:absolute;left:50%;top:-14px;height:10px;width:2px;background:var(--gris)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;background:none;margin:0 0 20px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#a9cdbb;border-radius:2px}input[type=range]::-moz-range-track{height:4px;background:#a9cdbb;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--yo);border:4px solid #fff;box-shadow:0 2px 8px #0006}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--yo);border:4px solid #fff;box-shadow:0 2px 8px #0006}
+.mal{color:var(--mal)}a{color:var(--yo)}details{font-size:14px;color:var(--gris);margin-top:12px!important}summary{min-height:32px;cursor:pointer}details p{font:400 14px/1.45 var(--ui);margin:6px 0}
+@media(min-width:860px){#app{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(380px,1fr)}#p{max-height:none;padding:7vh 34px 28px}h1{font-size:38px}p{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app"><section id="esc" aria-label="La torre"><div id="logo">and<i>also</i></div><div id="rel" aria-live="polite"></div></section><main id="p"><h1>La IA lo va a cambiar todo antes de 2030</h1><p>Vamos a construirlo, a ver si se tiene en pie.</p></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="escena.js"></script>
+<script src="pasos.js"></script>
+</body>
+</html>

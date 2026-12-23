@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 23-12-2026 · Del mundo al camino (LÉEME PRIMERO)
+## 23-12-2026 · La torre: un solo dibujo que se construye (LÉEME PRIMERO)
+
+- Sobre el camino, el fundador dijo: «no es mala idea los dibujos pero es que no aportan y están planos. no construyen nada». Cada paso empezaba un dibujo nuevo y tiraba el anterior. Pidió explorar esta vía «porque no lo tengo claro»: es una exploración, no una decisión.
+- **Lo nuevo:** `laboratorio/torre/`, artefacto privado aparte («La torre de la IA»). El camino sigue en el otro artefacto. No usa IA: es solo una escena y una cuenta.
+  - Una sola escena que cada paso cambia: levantas la torre, la enchufas, descubres el hoyo de 4,6 billones, eliges a quién crees y quitas los puntales. Se cae o aguanta según la cuenta.
+  - **La cuenta** (en `pasos.js`, y explicada en la página): PIB mundial de 128 billones; Acemoglu, 1 % en diez años; Goldman, 1,5 puntos al año. Con Acemoglu no se recupera para 2030 ni quedándose con todo; para 2035 haría falta el 65 %, más que lo que hoy no va a sueldos (46 %). Con Goldman basta el 16 % para 2030. Es simple y juega a favor de la IA.
+- **Sin resolver:** solo vale para este tema. Generalizarlo (la caída de Roma, un fichaje) está sin pensar. No abordarlo hasta saber si aquí engancha.
+- **Comprobado** en móvil y ordenador simulados. **Sin comprobar:** el iPhone real.
+
+## 23-12-2026 · Del mundo al camino 
 
 - El fundador probó «Tu mundo en 2030» y dijo: «un gráfico y un muñeco que se mueve para situar algo. sin más. plano y sin recorrido». El fallo: el dibujo estaba sobre su opinión, no sobre el tema, y los lugares no se tocaban entre sí.
 - Se le enseñó antes el recorrido **solo con texto** y dijo que sí daba ganas de seguir. Después se construyó. Ese orden (contenido primero, dibujo después) es el que hay que mantener.
