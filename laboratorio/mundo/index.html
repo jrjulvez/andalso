@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tu mundo en 2030</title>
+<meta name="claude:search" content="Un tema vivo sobre lo que la IA puede cambiar hasta 2030, como una maqueta en 3D con seis lugares: capacidad, trabajo, dinero, energía, salud y reglas. La persona se coloca en cada debate, trae noticias, frases o capturas, y ve si le hacen cambiar de sitio. Diario de investigación, cuaderno de ideas, mapa de opinión de and also.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Una maqueta con sol bajo. Verde botella de suelo, hoja blanca para leer; la figura verde eres tú. */
+:root{color-scheme:light;--suelo:#174534;--hoja:#fff;--tinta:#131714;--gris:#5b645e;--linea:#dfe4e0;--yo:#0b6b47;--marca:#d7efe2;--quita:#9a4a3a;
+--tit:Gloock,Georgia,serif;--lee:Newsreader,Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--suelo);color:var(--tinta);font:16px/1.5 var(--ui);overflow:hidden;-webkit-text-size-adjust:100%}
+#app{height:100%;display:grid;grid-template-rows:var(--alto,54%) minmax(0,1fr) auto;transition:grid-template-rows .5s}
+button,textarea,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #6fbf9b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#escena{position:relative;overflow:hidden;background:var(--suelo);touch-action:pan-y}
+#escena canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#logo{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));color:#fff;font:21px/1 var(--tit);z-index:3;pointer-events:none}
+#logo i{font:italic 21px/1 var(--lee);border-left:2px solid #8fd3b2;margin-left:4px;padding-left:5px}
+#todo{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:3;background:#fff;border:0;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}
+#rot button{position:absolute;left:0;top:-4px;transform-origin:50% 0;background:none;border:0;color:#fff;padding:2px 6px;min-height:44px;line-height:1;display:block;padding-top:0;padding-bottom:22px;text-align:center;font:18px/1.05 var(--tit);width:max-content;max-width:190px;z-index:2}
+#rot.mas button{font-size:16px}
+</style>
+<section id="escena" aria-label="Maqueta de tu tema"><div id="logo">and<i>also</i></div><button id="todo" hidden>Ver todo</button><div id="rot"></div></section>
+<style>
+#hoja{background:var(--hoja);overflow-y:auto;overscroll-behavior:contain;padding:22px max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left))}
+#hoja>*{max-width:620px;margin-inline:auto}
+h1,h2{font:400 clamp(29px,7.6vw,40px)/1.06 var(--tit);margin:0 0 12px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--ui);margin:28px 0 8px}
+.lee{font:400 19px/1.5 var(--lee);margin:0 0 12px}
+.nota{color:var(--gris);font-size:15px;margin:0 0 12px}
+.dato{font:400 21px/1.25 var(--tit);margin:0 0 4px}
+.lista{list-style:none;margin:0;padding:0}
+.sitio{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--linea);padding:13px 0;align-items:baseline}
+.sitio b{font:400 20px/1.15 var(--tit)}.sitio span{color:var(--gris);font-size:14px;text-align:right}
+.sitio .eje{grid-column:1/-1;position:relative;height:16px;margin-top:4px}
+.eje::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--linea)}
+.eje i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:var(--yo);margin-left:-6px}
+.eje u{position:absolute;top:5px;width:6px;height:6px;border-radius:50%;background:#a9cdbb;margin-left:-3px}
+.colo{background:#eef4f0;margin:16px -18px 18px;padding:16px 18px 14px;max-width:none!important}
+.colo>*{max-width:584px;margin-inline:auto}
+.colo label{display:block;font-weight:600}
+.polos{display:flex;justify-content:space-between;gap:20px;font-size:14px;line-height:1.25;color:var(--gris)}.polos span:last-child{text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;margin:2px auto}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#a9cdbb;border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:#a9cdbb;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--yo);border:4px solid #fff;box-shadow:0 2px 8px #0006}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--yo);border:4px solid #fff;box-shadow:0 2px 8px #0006}
+input.sin::-webkit-slider-thumb{background:#fff;border-color:var(--yo)}
+.hilo{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--linea);padding:12px 0;font:400 18px/1.35 var(--lee)}
+.hilo:hover{color:var(--yo)}
+.b{background:var(--tinta);color:#fff;border:0;border-radius:24px;padding:10px 20px;font-weight:600}
+.b.v{background:var(--yo)}.b.l{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #aab4ad}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.fu{font-size:14px;line-height:1.5;color:var(--gris);margin:0 0 6px}.fu a,.pz a{color:var(--yo)}
+.prop h2{font-size:27px;line-height:1.1}.pega{position:sticky;bottom:-28px;background:#fff;padding:10px 0;margin:6px 0 0}
+.prop{border-bottom:1px solid var(--linea);padding-bottom:18px;margin-bottom:24px!important}
+.prop ins{background:var(--marca);text-decoration:none;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prop del{color:var(--quita);text-decoration-thickness:1.5px}
+.est{font-weight:600;font-size:15px;color:var(--yo);margin:0 0 6px}.est.mal{color:var(--quita)}
+.pz{border-top:1px solid var(--linea);padding:12px 0;font-size:15px}.pz b{display:block;font:400 18px/1.3 var(--lee)}
+.traba{display:flex;gap:12px;align-items:center;font-weight:500}
+.traba::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--yo);animation:late 1s infinite alternate;flex:none}@keyframes late{to{transform:scale(.45);opacity:.5}}
+textarea.ed{width:100%;min-height:190px;border:1.5px solid #aab4ad;border-radius:10px;padding:12px;font:400 18px/1.5 var(--lee)}
+.otro{border:1.5px solid #aab4ad;border-radius:24px;background:#fff;height:44px;padding:0 14px;max-width:100%}
+.articulo p{font:400 19px/1.55 var(--lee);margin:0 0 14px}
+</style>
+<main id="hoja" tabindex="-1"><h1>Cómo puede cambiar el mundo la IA hasta 2030</h1><p class="nota">Montando la maqueta…</p></main>
+<style>
+#barra{background:var(--hoja);border-top:1px solid var(--linea);padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-end}
+#t{flex:1;resize:none;height:46px;max-height:130px;border:1.5px solid #aab4ad;border-radius:23px;padding:10px 16px;font-size:16px;line-height:1.45;background:#fff}
+#barra .b{height:46px;padding:0 18px}
+#foto{width:46px;height:46px;border-radius:50%;border:1.5px solid #aab4ad;background:#fff;display:grid;place-items:center;padding:0;flex:none}
+#foto[hidden]{display:none}
+@media(min-width:860px){
+#app{grid-template:minmax(0,1fr) auto/minmax(0,1.45fr) minmax(400px,1fr);transition:none}
+#escena{grid-row:1/3}#hoja{padding:34px 34px 28px}.colo{margin-inline:-34px;padding-inline:34px}#barra{padding-inline:26px}
+#rot button{font-size:23px;max-width:230px}h1,h2{font-size:40px}}
+</style>
+<form id="barra"><button type="button" id="foto" aria-label="Traer una captura" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea id="t" rows="1" aria-label="Trae algo a tu tema" placeholder="Trae una noticia…"></textarea><button class="b v" id="traer">Traer</button><input type="file" id="fi" accept="image/*" hidden></form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="datos.js"></script>
+<script src="maqueta.js"></script>
+<script src="tema.js"></script>
+</body>
+</html>

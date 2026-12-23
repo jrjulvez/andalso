@@ -4,6 +4,18 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
+## 22-12-2026 · Vuelta con Opus 5.6: «Tu mundo en 2030» (LÉEME PRIMERO)
+
+- El fundador vuelve a Claude. Su valoración de lo anterior: «la estructura bien, la ejecución fatal»; a nivel gráfico, «basura a la que no querías volver» y «las representaciones gráficas hacían aguas».
+- Se retira `PARA-CHATGPT/` del repositorio (tenía datos personales; sigue en el historial). Pendiente de su decisión: hacer privado el repositorio, comprobando antes que GitHub Pages siga funcionando con su plan.
+- **Lo nuevo:** `laboratorio/mundo/` (no se publica en andalso.news). Es una página privada en su cuenta de Claude, «Tu mundo en 2030», sobre el tema que eligió: lo que puede cambiar el mundo la IA hasta 2030.
+  - Un solo mundo en 3D, como una maqueta. Cada pregunta es un lugar que dibuja su dato real (gente, bloques, monedas, escalera, puertas, muro).
+  - La persona es una figura que se coloca entre dos extremos. Trae algo, la IA lo comprueba y propone cómo cambia el texto y hacia dónde empuja. Ella decide si se mueve; queda huella.
+  - Lo que no encaja abre un lugar nuevo, con un dibujo elegido por la IA entre los tipos que existen.
+  - La IA es la de su cuenta de Claude (capacidad `sample` con búsqueda web): ni AWS ni Tavily. Se guarda en la base privada del artefacto.
+- **Comprobado** con IA simulada, en móvil y ordenador. **Sin comprobar:** la IA real y el iPhone real.
+- **Siguiente:** que el fundador lo use una semana y luego cinco personas. No añadir nada más antes.
+
 ## Dónde estamos
 - **Encargo (05-12):**
   - rescatar el proyecto, auditarlo y presentar al fundador un resultado muy mejorado, probado y pulido, hecho por un equipo de agentes autónomos;
