@@ -10,7 +10,7 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
 - Se le enseñó antes el recorrido **solo con texto** y dijo que sí daba ganas de seguir. Después se construyó. Ese orden (contenido primero, dibujo después) es el que hay que mantener.
 - **Lo nuevo:** `laboratorio/camino/`, en el mismo artefacto privado (sustituye a `laboratorio/mundo/`, que queda como referencia).
   - Se parte de una idea y se elige por dónde tirar. Cada paso es una plataforma unida a la anterior por un puente.
-  - Dos ramas escritas y con fuentes (Acemoglu y Goldman Sachs), 12 pasos en total con los comunes. A partir de ahí sigue la IA de su cuenta.
+  - Dos ramas escritas y con fuentes (Acemoglu y Goldman Sachs), 13 pasos en total con los comunes. A partir de ahí sigue la IA de su cuenta.
   - **Choques:** cuando dos ideas dadas por buenas no encajan, un cable rojo las une y hay que cambiar una, sostener las dos explicándolo o volver atrás.
   - **Noticias:** lo que trae toca un paso concreto. Si lo rompe y lo acepta, se caen los que se apoyaban en él.
 - **Comprobado** con IA simulada, en móvil y ordenador. **Sin comprobar:** la IA real y el iPhone real.
