@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tu mundo en 2030</title>
+<meta name="claude:search" content="Un razonamiento que se anda paso a paso sobre lo que la IA puede cambiar hasta 2030. La persona parte de una idea, elige por dónde tirar y descubre cuándo dos cosas que cree no encajan. Se ve como un camino en 3D de plataformas unidas por puentes: si una idea cae, caen las que sostenía. Mapa de argumentos, investigación guiada, and also.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Una maqueta con sol bajo. Verde botella de suelo, hoja blanca para leer; la figura verde eres tú. */
+:root{color-scheme:light;--suelo:#174534;--hoja:#fff;--tinta:#131714;--gris:#5b645e;--linea:#dfe4e0;--yo:#0b6b47;--marca:#d7efe2;--quita:#9a4a3a;
+--tit:Gloock,Georgia,serif;--lee:Newsreader,Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--suelo);color:var(--tinta);font:16px/1.5 var(--ui);overflow:hidden;-webkit-text-size-adjust:100%}
+#app{height:100%;display:grid;grid-template-rows:var(--alto,54%) minmax(0,1fr) auto;transition:grid-template-rows .5s}
+button,textarea,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #6fbf9b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#escena{position:relative;overflow:hidden;background:var(--suelo);touch-action:pan-y}
+#escena canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#logo{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));color:#fff;font:21px/1 var(--tit);z-index:3;pointer-events:none}
+#logo i{font:italic 21px/1 var(--lee);border-left:2px solid #8fd3b2;margin-left:4px;padding-left:5px}
+#todo{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:3;background:#fff;border:0;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}
+#escena::after{content:"";position:absolute;inset:0 0 auto;height:76px;background:linear-gradient(#174534 30%,#17453400);pointer-events:none;z-index:1}
+#rot button{position:absolute;left:0;top:0;background:none;border:0;color:#fff;padding:0 4px;min-height:40px;font:17px/1.05 var(--tit);width:max-content;max-width:150px;z-index:2}
+#rot button[hidden]{display:none}#rot .iz{text-align:right}#rot .de{text-align:left}#rot .mal{color:#f0b3a3;text-decoration:line-through}
+</style>
+<section id="escena" aria-label="Tu camino"><div id="logo">and<i>also</i></div><button id="todo" hidden>Ver el camino</button><div id="rot"></div></section>
+<style>
+#hoja{background:var(--hoja);overflow-y:auto;overscroll-behavior:contain;padding:22px max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}
+#hoja>*{max-width:620px;margin-inline:auto}
+h1,h2{font:400 clamp(29px,7.7vw,40px)/1.07 var(--tit);margin:0 0 12px;text-wrap:balance}
+h3{font:600 16px/1.3 var(--ui);margin:24px 0 8px}
+.lee{font:400 19px/1.5 var(--lee);margin:0 0 12px}
+.nota{color:var(--gris);font-size:15px;margin:0 0 14px}
+.fu{font-size:14px;line-height:1.5;color:var(--gris);margin:0 0 6px}.fu a,.pz a{color:var(--yo)}
+.va{display:block;width:100%;text-align:left;border:0;border-radius:14px;padding:14px 18px;margin:0 0 8px;background:var(--tinta);color:#fff;font:400 19px/1.3 var(--lee)}
+.va.ia{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #aab4ad}
+.va small{display:block;font:500 13px/1.3 var(--ui);opacity:.75;margin-top:3px}
+.b{background:var(--tinta);color:#fff;border:0;border-radius:24px;padding:10px 20px;font-weight:600}
+.b.v{background:var(--yo)}.b.l{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #aab4ad}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.mal{color:var(--quita)}.est{font-weight:600;font-size:15px;color:var(--yo);margin:0 0 6px}.est.mal{color:var(--quita)}
+.choca{background:#f8e9e4;margin:18px -18px!important;padding:18px;max-width:none!important}.choca>*{max-width:584px;margin-inline:auto}
+.dos{margin:0 auto 10px;padding:13px 16px;background:#f8e9e4;border-radius:12px;font:400 20px/1.25 var(--tit)}
+.choca .dos{background:#fff}.fija{position:sticky;bottom:-30px;padding-block:14px!important;display:block}.fija h3{margin:0 auto 10px!important}
+@media(max-width:859px){.lee{font-size:18px;line-height:1.45}}
+.antes{color:var(--gris);font:400 17px/1.35 var(--lee);margin:-4px 0 12px}
+ins{background:var(--marca);text-decoration:none}del{color:var(--quita)}
+.ruta{list-style:none;margin:16px 0 0;padding:0}
+.ruta button{display:grid;grid-template-columns:18px 1fr;gap:0 12px;width:100%;text-align:left;background:none;border:0;padding:0 0 18px;position:relative;font:400 20px/1.2 var(--tit)}
+.ruta button::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);margin-top:3px;z-index:1;box-shadow:inset 0 0 0 1px #0003}
+.ruta li:not(:last-child) button::after{content:"";position:absolute;left:7px;top:14px;bottom:-8px;width:2px;background:#cfd6d1}
+.ruta small{grid-column:2;font:400 14px/1.4 var(--ui);color:var(--gris);margin-top:3px}.ruta .roto{text-decoration:line-through;color:var(--gris)}
+.pz{border-top:1px solid var(--linea);padding:12px 0;font-size:15px}.pz b{display:block;font:400 18px/1.3 var(--lee)}
+.traba{display:flex;gap:12px;align-items:center;font-weight:500;margin:0}
+.traba::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--yo);animation:late 1s infinite alternate;flex:none}@keyframes late{to{transform:scale(.45);opacity:.5}}
+.caja{border-bottom:1px solid var(--linea);padding-bottom:18px;margin-bottom:22px!important}
+textarea.ed{width:100%;min-height:90px;border:1.5px solid #aab4ad;border-radius:12px;padding:12px;font:400 18px/1.45 var(--lee);background:#fff}
+.articulo p{font:400 19px/1.55 var(--lee);margin:0 0 14px}
+</style>
+<main id="hoja" tabindex="-1"><h1>La IA lo va a cambiar todo antes de 2030</h1><p class="nota">Preparando el camino…</p></main>
+<style>
+#barra{background:var(--hoja);border-top:1px solid var(--linea);padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-end}
+#t{flex:1;resize:none;height:46px;max-height:130px;border:1.5px solid #aab4ad;border-radius:23px;padding:10px 16px;font-size:16px;line-height:1.45;background:#fff}
+#barra .b{height:46px;padding:0 18px}
+#foto{width:46px;height:46px;border-radius:50%;border:1.5px solid #aab4ad;background:#fff;display:grid;place-items:center;padding:0;flex:none}
+#foto[hidden]{display:none}
+@media(min-width:860px){
+#app{grid-template:minmax(0,1fr) auto/minmax(0,1.45fr) minmax(400px,1fr);transition:none}
+#escena{grid-row:1/3}#hoja{padding:34px 34px 28px}.choca{margin-inline:-34px!important;padding-inline:34px}#barra{padding-inline:26px}
+#rot button{font-size:20px;max-width:200px}h1,h2{font-size:40px}}
+</style>
+<form id="barra"><button type="button" id="foto" aria-label="Traer una captura" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea id="t" rows="1" aria-label="Pregunta o trae algo" placeholder="Pregunta o trae algo…"></textarea><button class="b v" id="traer">Seguir</button><input type="file" id="fi" accept="image/*" hidden></form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="datos.js"></script>
+<script src="maqueta.js"></script>
+<script src="tema.js"></script>
+</body>
+</html>

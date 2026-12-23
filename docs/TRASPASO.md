@@ -4,7 +4,18 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 22-12-2026 · Vuelta con Opus 5.6: «Tu mundo en 2030» (LÉEME PRIMERO)
+## 23-12-2026 · Del mundo al camino (LÉEME PRIMERO)
+
+- El fundador probó «Tu mundo en 2030» y dijo: «un gráfico y un muñeco que se mueve para situar algo. sin más. plano y sin recorrido». El fallo: el dibujo estaba sobre su opinión, no sobre el tema, y los lugares no se tocaban entre sí.
+- Se le enseñó antes el recorrido **solo con texto** y dijo que sí daba ganas de seguir. Después se construyó. Ese orden (contenido primero, dibujo después) es el que hay que mantener.
+- **Lo nuevo:** `laboratorio/camino/`, en el mismo artefacto privado (sustituye a `laboratorio/mundo/`, que queda como referencia).
+  - Se parte de una idea y se elige por dónde tirar. Cada paso es una plataforma unida a la anterior por un puente.
+  - Dos ramas escritas y con fuentes (Acemoglu y Goldman Sachs), 12 pasos en total con los comunes. A partir de ahí sigue la IA de su cuenta.
+  - **Choques:** cuando dos ideas dadas por buenas no encajan, un cable rojo las une y hay que cambiar una, sostener las dos explicándolo o volver atrás.
+  - **Noticias:** lo que trae toca un paso concreto. Si lo rompe y lo acepta, se caen los que se apoyaban en él.
+- **Comprobado** con IA simulada, en móvil y ordenador. **Sin comprobar:** la IA real y el iPhone real.
+
+## 22-12-2026 · Vuelta con Opus 5.6: «Tu mundo en 2030» 
 
 - El fundador vuelve a Claude. Su valoración de lo anterior: «la estructura bien, la ejecución fatal»; a nivel gráfico, «basura a la que no querías volver» y «las representaciones gráficas hacían aguas».
 - Se retira `PARA-CHATGPT/` del repositorio (tenía datos personales; sigue en el historial). Pendiente de su decisión: hacer privado el repositorio, comprobando antes que GitHub Pages siga funcionando con su plan.
