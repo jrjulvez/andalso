@@ -4,7 +4,21 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · Primera prueba de los cimientos: 40 cosas reales (LÉEME PRIMERO)
+## 24-12-2026 · «Lo que sabes»: la pantalla que sale del motor (LÉEME PRIMERO)
+
+- El fundador, tras leer la prueba de las 40 cosas: «Crea ahora el artefacto con esto a ver cómo sale. Algo novedoso y que escale».
+- **Lo nuevo:** `laboratorio/tema/`, artefacto privado «Lo que sabes» (slug `57802153-e8d4-44cf-a4e5-6635f951638c`). No se publica en andalso.news. `tema.js` es un enlace a `motor/tema.js`; `datos.js` se genera con `herramientas/tema/datos.cjs`. **La pantalla no decide nada:** la seguridad, lo viejo y lo que choca salen del motor.
+  - Arriba, la conclusión del tema en 1 a 5 frases. Cada frase se abre hasta sus preguntas, sus hechos a favor y en contra y sus fuentes. El subrayado dice cuánto se sostiene.
+  - Debajo, los cimientos: un pilote por pregunta y un bloque por hecho. Con más de 18 preguntas, cada pilote pasa a ser un grupo.
+  - Una barra de tiempo rehace el tema en cualquier momento («cómo ha cambiado de opinión»).
+  - En cada pregunta: «¿Y tú qué piensas?» (lo contrasta con lo que hay), «Qué la tumbaría» con «Buscarlo ahora», y «¿Y si no fuera verdad?» en cada hecho.
+  - Traer algo son dos llamadas a su Claude: digerir (con búsqueda; si el motor rechaza algo, se corrige una vez) y reescribir solo lo que quedó viejo.
+- **Escala:** un tema es una lista de sucesos, y cada suceso, un documento. A la IA va el índice de preguntas y solo los 50 hechos que vienen al caso. Con 500 cosas de prueba, mover el tiempo tarda 2 ms y la petición ocupa unos 11.000 caracteres.
+- **Motor ampliado:** `rehace`, `sinEl`, `contraste`, grupos, postura y frases. 15 comprobaciones.
+- **Comprobado** con IA simulada en móvil y ordenador simulados. **Sin comprobar:** cómo digiere la IA de verdad (el riesgo principal) y el iPhone real.
+- **Siguiente:** que traiga cosas suyas y mirar si la digestión es buena. Si no lo es, trabajar la digestión, no la pantalla.
+
+## 24-12-2026 · Primera prueba de los cimientos: 40 cosas reales
 
 - El fundador dijo a la propuesta de cimientos: «Falta mucho más pero empieza por ahí». Aún no ha dicho qué falta.
 - **Hecho:** `motor/tema.js` (hecho, pregunta, respuesta, síntesis; lo que se mueve deja «por revisar» todo lo que se apoyaba en ello; seguridad calculada por orígenes independientes), con 11 comprobaciones en `herramientas/tema/tema.test.cjs`.

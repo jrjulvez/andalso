@@ -8,7 +8,7 @@ Prueba del 24-12-2026. 40 cosas reales, digeridas una a una. Los hechos, las res
 ## Con 5 cosas
 
 
-La IA promete mucho más de lo que hace: casi no termina trabajos sola y a los programadores les frena. El empleo no se mueve. Solo los jóvenes parecen notarlo.
+La IA promete más de lo que hace: casi no termina trabajos sola y a los programadores les frena. El empleo no se mueve. Solo parecen notarlo los jóvenes.
 
 **¿Cierra la puerta al que empieza?** Parece que sí, en Estados Unidos. *(lo dice uno solo)*
 
@@ -21,10 +21,32 @@ La IA promete mucho más de lo que hace: casi no termina trabajos sola y a los p
 
 ---
 
+## Con 10 cosas
+
+
+La IA casi no termina trabajos sola y a los programadores les frena. El empleo no se mueve, y muchas empresas que despidieron por ella se arrepienten. Nadie se pone de acuerdo en cuánto cambiará la economía.
+
+**¿Cierra la puerta al que empieza?** Parece que sí, en Estados Unidos. *(lo dice uno solo)*
+
+**¿Está quitando trabajo ya?** En total, no se ve. *(lo dice uno solo; una pregunta debajo)*
+
+**¿Hace ya trabajos enteros sola?** Casi ninguno. *(lo dice uno solo)*
+
+**¿Hace más rápido a quien la usa?** No: les frena, y no se dan cuenta. *(lo dice uno solo)*
+
+**¿Se quedará sin luz?** Hará falta más del doble en 2030, aunque sea poco para el mundo. *(lo dice uno solo)*
+
+**¿Se nota en la economía?** Los que saben no se ponen de acuerdo. *(en discusión)*
+
+**¿Nos hace olvidar lo que sabemos?** En medicina hay un aviso serio. *(lo dice uno solo)*
+
+
+---
+
 ## Con 20 cosas
 
 
-Lo que hace la IA cambia más rápido que lo que sabemos de ella: dos de las primeras conclusiones ya no valen. El empleo total sigue quieto, pero la puerta de entrada se estrecha para los jóvenes en Estados Unidos. En la economía, los que saben no se ponen de acuerdo.
+Lo que hace la IA cambia más rápido que lo que sabemos de ella. El empleo total sigue quieto, pero los jóvenes ya no entran igual en Estados Unidos. En la economía, los que saben no se ponen de acuerdo.
 
 **¿Cierra la puerta al que empieza?** Sí en Estados Unidos, y va a más: no los echan, no los contratan. *(lo dice uno solo)*
 
@@ -43,10 +65,38 @@ Lo que hace la IA cambia más rápido que lo que sabemos de ella: dos de las pri
 
 ---
 
+## Con 30 cosas
+
+
+El empleo total aguanta, pero los jóvenes lo notan en dos países. La IA ya hace sola uno de cada seis encargos. Se ha gastado una fortuna y nadie sabe si volverá. Y en España falta enchufe, no luz.
+
+**¿Cierra la puerta al que empieza?** En Estados Unidos y Alemania, sí. *(apunta a eso)*
+
+**¿Está quitando trabajo ya?** En total, no. *(se sostiene; 2 preguntas debajo)*
+
+**¿Hace ya trabajos enteros sola?** Uno de cada seis. Hace ocho meses era uno de cada cuarenta. *(lo dice uno solo)*
+
+**¿Hace más rápido a quien la usa?** Ya no se sabe: quien dijo que no lo ha retirado, y no tiene cifra nueva fiable. *(lo dice uno solo)*
+
+**¿Se quedará sin luz?** En el mundo hay. Donde se quiere construir, no. *(en discusión; una pregunta debajo)*
+
+**¿Se nota en la economía?** Los que saben no se ponen de acuerdo. *(en discusión)*
+
+**¿Nos hace olvidar lo que sabemos?** No está claro: un hospital dice que sí, y otro, que no. *(en discusión)*
+
+**¿Cura algo ya?** Todavía no. La prueba decisiva acaba de empezar. *(lo dice uno solo)*
+
+**¿Llegarán las reglas a tiempo?** No: las que protegen a quien busca trabajo llegan en diciembre de 2027. *(lo dice uno solo)*
+
+**¿Se recuperará lo invertido?** Se ha gastado muchísimo y empieza el miedo. *(lo dice uno solo)*
+
+
+---
+
 ## Con 40 cosas
 
 
-Donde hay más IA no se echa a la gente: se contrata a menos. En EE. UU. y Alemania lo notan los jóvenes; en España, más los de 30 en adelante. Nadie ha probado todavía que la causa sea la IA. Lo que hace sola se multiplica en meses, pero la economía aún no lo nota donde debería, y de eso depende que se recupere la inversión. Lo de olvidar el oficio parece ir de cómo se usa: pierde quien deja que piense por él. Y las reglas para quien busca trabajo llegan a finales de 2027.
+Donde hay más IA no se echa a la gente: se contrata a menos. Nadie ha probado que sea por ella. Lo que hace sola se multiplica en meses, pero la economía no lo nota donde debería. De eso depende recuperar el dinero. Y parece que pierde el oficio quien la deja pensar por él.
 
 **¿Cierra la puerta al que empieza?** En Estados Unidos y Alemania, sí. En España el golpe cae más en los de 30 en adelante, y falta el dato de los más jóvenes. *(en discusión)*
 
@@ -83,6 +133,7 @@ Seguridad: en discusión (a favor 2, en contra 1; orígenes independientes). La 
 
 - Antes (hasta la entrada 5): ~~Parece que sí, en Estados Unidos.~~
 - Antes (hasta la entrada 20): ~~Sí en Estados Unidos, y va a más: no los echan, no los contratan.~~
+- Antes (hasta la entrada 30): ~~En Estados Unidos y Alemania, sí.~~
 
 - A favor: En EE. UU., en los oficios más expuestos falta ya un 19 % del empleo de 22 a 25 años; no es que los echen, es que no los contratan Antes: 15 %. [Universidad de Stanford](https://digitaleconomy.stanford.edu/news/canariesaug26/), [Universidad de Stanford](https://digitaleconomy.stanford.edu/news/canariesaug26/)
 - A favor: En Alemania, el empleo a tiempo completo de 20 a 24 años cayó un 14 % en los oficios más expuestos entre 2022 y 2026; el de los mayores creció algo [Diario El Mundo (El Salvador), sobre el Ifo](https://diario.elmundo.sv/inteligencia-artificial/jovenes-son-los-primeros-en-sentir-el-impacto-de-la-ia-en-el-empleo-segun-estudio)
@@ -96,7 +147,8 @@ Seguridad: en discusión (a favor 2, en contra 1; orígenes independientes). La 
 Seguridad: se sostiene (a favor 0, en contra 4; orígenes independientes). La tumbaría: que suba el paro donde más se usa
 
 - Antes (hasta la entrada 5): ~~No se ve.~~
-- Antes (hasta la entrada 20): ~~En total, no.~~
+- Antes (hasta la entrada 10): ~~En total, no se ve.~~
+- Antes (hasta la entrada 30): ~~En total, no.~~
 
 - Matiza: Con el cajero, los empleados de ventanilla de EE. UU. pasaron de 500.000 a 550.000 entre 1980 y 2010; cayeron después, con el móvil [Work After Work](https://1023jack.com/news/atms-and-bank-tellers-the-paradox/)
 - En contra: En los 33 meses tras ChatGPT, el reparto de empleos en EE. UU. no cambia más deprisa que en otras épocas [Brookings y Budget Lab de Yale](https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/), [Fortune](https://fortune.com/2026/02/02/ai-labor-market-yale-budget-lab-ai-washing/)
@@ -109,6 +161,8 @@ Seguridad: se sostiene (a favor 0, en contra 4; orígenes independientes). La tu
 **Muchas sí, pero no se sabe cuántas.**
 
 Seguridad: apunta a eso (a favor 4, en contra 0; orígenes independientes). La tumbaría: que quienes recontratan sean solo los que despidieron mal
+
+- Antes (hasta la entrada 10): ~~Más de la mitad dice que sí.~~
 
 - A favor: El 55 % de las empresas que despidieron por la IA dice que se equivocó [TechRepublic](https://www.techrepublic.com/article/news-leaders-regret-ai-driven-layoffs/), [The Register, sobre Forrester](https://theregister.com/2025/10/29/forrester_ai_rehiring), LinkedIn
 - A favor: Forrester prevé que la mitad de los despidos atribuidos a la IA se desharán, muchos con sueldos más bajos o en otros países [previsión] [The Register, sobre Forrester](https://theregister.com/2025/10/29/forrester_ai_rehiring)
@@ -160,6 +214,7 @@ Seguridad: lo dice uno solo (a favor 1, en contra 0; orígenes independientes). 
 
 Seguridad: en discusión (a favor 1, en contra 1; orígenes independientes). La tumbaría: que se construya donde sobra
 
+- Antes (hasta la entrada 10): ~~Hará falta más del doble en 2030, aunque sea poco para el mundo.~~
 - Antes (hasta la entrada 20): ~~Hará falta el doble en 2030, aunque sea poco para el mundo.~~
 
 - Matiza: Los centros de datos doblarán su consumo hasta unos 1.000 TWh en 2030 [previsión] Antes: 945 TWh en 2030 → 950 TWh en 2030. [Agencia Internacional de la Energía](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai), [Agencia Internacional de la Energía](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary), [S&P Global, sobre la AIE](https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea), [Euronews](https://www.euronews.com/2026/11/19/data-centre-energy-consumption-could-double-by-2030-straining-grids-iea-warns)
@@ -197,6 +252,7 @@ Seguridad: en discusión (a favor 2, en contra 2; orígenes independientes). La 
 Seguridad: apunta a eso (a favor 1, en contra 3; orígenes independientes). La tumbaría: ver en médicos que da igual cómo la usen
 
 - Antes (hasta la entrada 20): ~~En medicina hay un aviso serio.~~
+- Antes (hasta la entrada 30): ~~No está claro: un hospital dice que sí, y otro, que no.~~
 
 - A favor: En Polonia, 19 médicos expertos encontraban pólipos en el 28,4 % de las pruebas; tras acostumbrarse a la IA, sin ella, en el 22,4 % The Lancet Gastroenterology & Hepatology
 - En contra: En Noruega, 13 médicos no empeoraron de forma apreciable al quitarles la IA, en 5.013 pruebas resumen de un estudio con 5.013 colonoscopias
@@ -227,6 +283,8 @@ Seguridad: lo dice uno solo (a favor 0, en contra 1; orígenes independientes). 
 **Hoy no salen las cuentas, y dependen de que la economía lo note.**
 
 Seguridad: apunta a eso (a favor 0, en contra 3; orígenes independientes). La tumbaría: que los ingresos crezcan más que la inversión en 2027
+
+- Antes (hasta la entrada 30): ~~Se ha gastado muchísimo y empieza el miedo.~~
 
 - En contra: Las grandes tecnológicas invertirán 700.000 millones de dólares en 2026, seis veces lo de 2022, y los inversores temen que sobre [DatacenterDynamics, sobre Moody’s](https://www.datacenterdynamics.com/en/news/us-hyperscaler-capex-to-top-700bn-in-2026-investors-fear-overbuild-and-weak-returns-moodys/)
 - Matiza: Faltan por invertir otros 4 billones de dólares hasta 2030 [previsión] [S&P Global, sobre la AIE](https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea)
