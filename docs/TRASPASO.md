@@ -15,7 +15,13 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
   - Cuatro gestos: llevártelo, investigarlo, desarrollarlo, volver.
   - Tú decides qué entra, qué fuentes se quedan y qué se escribe. Claude busca, contesta, contrasta y avisa; no añade nada sin tu sí ni escribe conclusiones por ti.
 - **Fases:** 1, llevártelo; 2, investigar; 3, desarrollar; 4, relacionar, representar, compartir y estudiar. Cada una empieza solo si él usa de verdad la anterior.
-- **Pregunta abierta que se le ha hecho:** al abrir, ¿tus días o tus temas? Se le propone los días.
+- **Su caso para poner a prueba la definición:** «ponte en la situación de ser un estudiante. Tienes que estudiar la Segunda Guerra Mundial y empiezas con una pregunta, ¿cuándo y cómo empezó? Y tienes que saber todo construyéndolo».
+- **Lo que ese caso corrige (propuesto, sin aprobar):**
+  - También se empieza con una pregunta, no solo llevándose algo.
+  - Primero contestas tú; Claude confirma, da la fuente y señala el hueco. No da la lección.
+  - Algo es tuyo cuando lo has escrito con tus palabras.
+  - Falta un quinto gesto: ver qué te falta. Los huecos salen como preguntas, no como texto. El temario pone el límite.
+  - Al abrir, ni días ni temas: donde lo dejaste.
 - **A resolver en la fase 1:** cómo llevarse algo desde «Compartir» en el iPhone. Un artefacto de Claude no lo recibe. Ya existen la ruta `/bolsillo`, la extensión y el `share_target` de Android.
 
 ## 24-12-2026 · «Me he abrumado»: una idea y un botón
