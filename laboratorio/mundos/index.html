@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La otra punta</title>
+<meta name="claude:search" content="Un cuaderno de bitácora sobre un globo terráqueo. Se empieza con una pregunta o una noticia y se abren puertas: lo de antes, una curiosidad, qué habría pasado si. Cada puerta lleva a un sitio del mundo y todo queda guardado con su fuente. Se puede ver por lugares, por fechas, por lo que une unas cosas con otras o como uno quiera. Mapa mental, diario de investigación, apuntes para estudiar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--mar:#2143d6;--hondo:#1834b0;--tierra:#e6eaff;--coral:#ff8a68;--tinta:#0c1a5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--mar)}
+body{color:#fff;font:18px/1.45 'Schibsted Grotesk',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+#globo{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.pas{min-height:46px;padding:9px 18px;border-radius:99px;background:#fff;color:var(--tinta);font-weight:800;line-height:1.15}
+.pas.co{background:var(--coral)}.pas.li{background:var(--hondo);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-modo="casa">
+<canvas id="globo" aria-hidden="true"></canvas>
+<style>
+#arriba{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:6;pointer-events:none}
+#arriba button{pointer-events:auto}
+#atras{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--tinta);font-size:25px;text-align:center;line-height:1}
+[data-modo=casa] #arriba{display:none}
+#casa,#pieza{position:relative;z-index:2}
+[data-modo=casa] #pieza,[data-modo=mundo] #pieza,[data-modo=mundo] #casa,[data-modo=pieza] #casa,body:not([data-modo=mundo]) #mundo{display:none}
+#casa{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 30px;max-width:760px;margin-inline:auto;pointer-events:none}
+#casa>*{pointer-events:auto}
+#casa h1{font-size:clamp(46px,13vw,92px);font-weight:800;line-height:.95;letter-spacing:-.035em;margin-bottom:20px}
+.trae{display:flex;align-items:flex-end;gap:6px;background:#fff;color:var(--tinta);border-radius:29px;padding:6px}
+.trae:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.trae textarea{flex:1;border:0;background:none;outline:0;resize:none;height:46px;max-height:150px;padding:11px 6px 8px 14px;font-size:18px;line-height:1.4}
+.trae textarea::placeholder{color:#5b68a5;opacity:1}
+.trae button{width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none}
+.trae button.ft{background:none}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#sug{padding-top:12px}
+#sug button{display:block;width:100%;padding:13px 0;font-weight:500;line-height:1.25}
+#sug button+button{border-top:1.5px solid rgba(255,255,255,.25)}
+#sug small{display:block;color:#ffc2b0;font-size:15px}
+@media(min-width:900px){#casa{max-width:none;width:52vw;margin:0;justify-content:center;padding:40px 40px 40px 6vw}}
+</style>
+<div id="arriba"><button id="atras" aria-label="Volver">‹</button><button class="pas" id="cuenta"></button></div>
+<main id="casa"><h1>¿Por dónde tiras?</h1><form class="trae" id="f1"><button type="button" class="ft" aria-label="Traer una captura" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></button><textarea id="q1" rows="1" aria-label="Una pregunta, una noticia, un enlace" placeholder="Pregunta o pega algo"></textarea><button type="submit" aria-label="Empezar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div id="sug"></div></main>
+<style>
+#pieza{padding-top:36dvh;pointer-events:none}
+#hoja{pointer-events:auto;background:var(--mar);padding:20px 20px 130px;max-width:720px;min-height:64dvh;animation:sube .6s .25s both cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{opacity:0;transform:translateY(46px)}}
+.don{color:#ffc2b0;font-weight:500;font-size:16px;margin-bottom:8px}
+#hoja h1{font-size:clamp(36px,9.6vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance}
+.tx{font-size:clamp(19px,5vw,22px);line-height:1.42;max-width:34em}
+.fu{font-size:15px;color:#cfd8ff;margin-top:12px}.fu a{color:inherit;text-underline-offset:3px}
+.fu.bus::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:8px;animation:la .8s infinite alternate}
+@keyframes la{to{transform:scale(.35)}}
+.mio{border:0;background:var(--hondo);border-radius:14px;padding:13px 15px;margin-top:16px;width:100%;display:block;color:#fff;font-size:18px;line-height:1.4;resize:vertical}
+.mio::placeholder{color:#b9c5ff;opacity:1}
+p.mio{white-space:pre-wrap}
+#pu{margin-top:26px}
+.p{display:block;width:100%;padding:15px 0 16px;border-top:1.5px solid rgba(255,255,255,.28);animation:sube .5s both;animation-delay:calc(var(--i)*55ms + .35s)}
+.p small{display:block;color:var(--coral);filter:brightness(1.18);font-weight:500;font-size:15px}
+.p b{display:block;font-size:clamp(22px,5.8vw,27px);font-weight:800;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+.p.ya b{color:#aab9ff}
+.p:hover b{color:#ffd9cd}
+.mas{margin:18px 0 0}
+.fin{display:flex;gap:18px;margin-top:26px;font-size:15px;color:#cfd8ff}.fin button{text-decoration:underline;text-underline-offset:3px;min-height:40px}
+#pie{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:34px 14px 14px;max-width:720px;background:linear-gradient(transparent,var(--mar) 45%);pointer-events:none}#pie .trae{pointer-events:auto}
+[data-modo=casa] #pie,[data-modo=mundo] #pie{display:none}
+#pie .trae{box-shadow:0 8px 30px rgba(8,18,80,.45)}
+#av{position:fixed;left:14px;right:14px;bottom:86px;z-index:30;margin:auto;width:fit-content;max-width:560px;background:#fff;color:var(--tinta);font-weight:500;border-radius:14px;padding:11px 16px;box-shadow:0 8px 30px rgba(8,18,80,.45)}
+#av:empty{display:none}#av button{font-weight:800;text-decoration:underline;margin-left:8px}
+@media(min-width:900px){#pieza{padding-top:0}#hoja{width:46vw;min-width:480px;min-height:100dvh;padding:90px 40px 130px 48px;background:linear-gradient(90deg,var(--mar) 78%,rgba(33,67,214,0))}#pie{width:46vw;min-width:480px;padding:34px 48px 20px}#av{left:48px;right:auto;margin:0}#arriba{padding:20px 30px}}
+</style>
+<article id="pieza"><div id="hoja"></div></article>
+<div id="pie"><form class="trae" id="f2"><button type="button" class="ft" aria-label="Traer una captura" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></button><textarea id="q2" rows="1" aria-label="Pregunta o pega algo" placeholder="Pregunta o pega algo"></textarea><button type="submit" aria-label="Tirar de ahí"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+<style>
+#mundo{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#lin{position:absolute;inset:0;width:100%;height:100%}
+#nod{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+.n{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;line-height:1.08;letter-spacing:-.01em;color:#fff;width:max-content;max-width:178px;min-height:34px;transform-origin:0 50%;text-shadow:0 0 6px var(--hondo),0 0 12px var(--hondo),0 0 3px var(--hondo)}
+.n::before{content:'';width:15px;height:15px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 3px var(--mar)}
+.n.act::before{background:#fff}
+.n.mudo span{display:none}
+[data-ver=donde] .n{gap:4px;max-width:190px}[data-ver=une] .n{gap:4px}[data-ver=une] .n span{background:var(--mar);padding:2px 4px;text-shadow:none}[data-ver=donde] .n span{background:var(--mar);border-radius:8px;padding:4px 8px 5px;text-shadow:none}
+[data-ver=cuando] .n,[data-ver=mia] .n{max-width:min(420px,calc(100vw - 118px));font-size:18px;text-shadow:none}
+[data-ver=mia] .n{max-width:calc(100vw - 60px)}
+.gh{position:absolute;left:0;top:0;font-weight:800;white-space:nowrap}
+.gh.a{font-size:17px;color:#ffc2b0;font-weight:500}
+.gh.g{font-size:30px;letter-spacing:-.025em;line-height:1;white-space:normal;width:calc(100vw - 40px);max-width:620px}
+#mando{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 16px;pointer-events:auto;background:linear-gradient(transparent,var(--mar) 30%)}
+#mando>div,#mando form{max-width:640px;margin-inline:auto}
+#vis{display:flex;gap:6px;margin-bottom:10px}
+#vis button{flex:1;min-height:46px;border-radius:99px;background:var(--hondo);font-weight:800;text-align:center;font-size:16px}
+#vis button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+#mq{display:flex;gap:8px;margin-top:10px}#mq .pas{flex:1;text-align:center}
+#papel{position:fixed;inset:0;z-index:20;background:#fff;color:var(--tinta);overflow-y:auto;padding:22px 22px 60px;animation:sube .4s both}
+#papel>div{max-width:660px;margin:auto}
+#papel h1{font-size:clamp(40px,11vw,72px);font-weight:800;line-height:.98;letter-spacing:-.035em;margin:26px 0 16px;text-wrap:balance}
+#papel .en{font-size:23px;line-height:1.35;font-weight:500;margin-bottom:24px}
+#papel h2{font-size:27px;line-height:1.1;letter-spacing:-.02em;margin:30px 0 8px}
+#papel p{font-size:19px;line-height:1.55;margin-bottom:12px}
+#papel a{color:#1f3fd0}
+#papel .ba{display:flex;justify-content:space-between;gap:10px}
+#papel .k{display:block;width:100%;padding:16px 0;border-top:1.5px solid #cbd3f5;font-weight:800;font-size:22px;line-height:1.15}#papel .k small{display:block;font-weight:500;font-size:15px;color:#4d5b9d}
+</style>
+<section id="mundo" aria-label="Todo lo que has recorrido"><canvas id="lin" aria-hidden="true"></canvas><div id="nod"></div><div id="mando"><div id="vis"><button data-v="donde">Dónde</button><button data-v="cuando">Cuándo</button><button data-v="une">Qué lo une</button></div><form class="trae" id="f3"><textarea id="q3" rows="1" aria-label="Píntamelo como tú quieras" placeholder="Píntamelo por…"></textarea><button type="submit" aria-label="Pintar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div id="mq"><button class="pas co" id="maq">Maquétamelo</button><button class="pas li" id="otros">Mis mundos</button></div></div></section>
+<div id="papel" hidden></div>
+<p id="av" role="status"></p><input type="file" id="fi" accept="image/*" hidden>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="datos.js"></script>
+<script src="globo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · Fase 0: definir (LÉEME PRIMERO)
+## 24-12-2026 · «La otra punta»: fase 0 aprobada y primer artefacto (LÉEME PRIMERO)
+
+- La prueba del cuaderno en el chat (una pregunta, una respuesta, la siguiente) no le valió: «lo estás haciendo de forma lineal […] es un mundo». De la guerra se salta a con quién se casó Hitler, dónde está enterrado, qué habría pasado si, o a la playa de los Alemanes.
+- **Fase 0 aprobada («es tal cual»):** traes algo o preguntas como hablas; se abren puertas de todo tipo; tocas la que te tira; todo se guarda en tu bitácora con su fuente y crece como una red; cuando quieras, «píntamelo» o «maquétamelo». Simple para empezar.
+- Pidió «un artefacto simple pero tan profundo que parezca que llegamos a la otra punta del planeta». Hecho: `laboratorio/mundos/`, artefacto privado «La otra punta», https://claude.ai/artifact/KVCCJdVLC1sU7CC9cwxMsU
+- **Cómo es:** un globo que vuela al sitio de cada cosa. `datos.js` trae un viaje de ejemplo ya comprobado (19 cosas, 39 puertas enlazadas y 66 que abre la IA de quien mira). `globo.js` es la cámara; `app.js`, lo demás. Vistas: Dónde, Cuándo, Qué lo une y la que pida con sus palabras.
+- **Cómo se cuenta y se comprueba:** la IA responde al momento y después busca fuentes; si algo estaba mal lo corrige y lo dice, y si no encuentra fuente también lo dice. Las noticias y los enlaces se buscan antes de contestar.
+- **Probado** en Playwright con IA simulada (móvil y escritorio, sin errores). **Sin probar:** la IA real dentro del artefacto y un iPhone real.
+- Dato que conviene no perder: el origen nazi del nombre de la playa de los Alemanes es la versión popular; otra lo atribuye a los promotores alemanes de los años sesenta. Se cuentan las dos.
+
+## 24-12-2026 · Fase 0: definir
 
 - El fundador, tras ver la versión de una idea y un botón: «¿Tú crees que sirve para algo? Esto tiene que ser como tu diario de bitácora. Donde te llevas todo. Y luego lo investigas. Buscas tus fuentes, preguntas y desarrollas. […] Vamos a empezar por fases. Fase 0 define».
 - **El fallo de fondo de todos los prototipos (mundo, camino, torre, tablero, «Lo que sabes»):** la IA era la autora y él, el lector. En una bitácora el autor es él.
