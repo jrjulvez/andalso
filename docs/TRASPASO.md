@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 23-12-2026 · La torre: un solo dibujo que se construye (LÉEME PRIMERO)
+## 24-12-2026 · Refundación: la unidad es la unión, no la pieza (LÉEME PRIMERO)
+
+- **Repaso del historial**, a petición del fundador («te estás perdiendo en algo»). En todo lo que le gustó (componer conversando, el tablero que une recortes, el bolsillo, la mesa Edición v2, las fotos reales, la escena del cajero) el material era suyo y crecía al juntarlo. El camino y la torre los había escrito casi enteros Claude y él solo los recorría: quedan aparcados.
+- Confirmó ese resumen («sí es eso»), pero pide **una refundación**: algo nuevo, rompedor, adictivo y que escale, sobre la misma idea de fondo. Pidió que se le explique antes de construir.
+- **Propuesta (sin aprobar todavía):** dejas algo y te devuelve lo que lo une con otra cosa tuya, en una frase que no estaba en ninguna de las dos. Si convence, se sueldan. Regla única: dos cosas y lo que las une; sirve también para unir uniones. Fotos grandes que se tocan, con la frase en la costura; sin nodos, cajas ni muñecos.
+- **Estudiantes:** valoración, misma idea. Cambian tres cosas (temario, fecha, respuestas correctas). Para repasar se borran las costuras y las explica el estudiante. No es otro producto. Se propone probar primero con ellos.
+- **Riesgo principal:** guardar y enlazar ya existe (Recall, Fabric, Gemini Notebook, antes NotebookLM). Si las uniones son obvias, no hay producto.
+- **Nombre:** el fundador duda de «and also» y descartó «ERA». Se decide más adelante; no gastar trabajo en marca ni atar la mecánica al nombre.
+- **Primera prueba, solo en texto:** uniones entre temas que él ya había traído (cajero, Roma, lo cuántico, la IA), con datos comprobados. **No construir nada hasta que una le sorprenda.**
+
+## 23-12-2026 · La torre: un solo dibujo que se construye
 
 - Sobre el camino, el fundador dijo: «no es mala idea los dibujos pero es que no aportan y están planos. no construyen nada». Cada paso empezaba un dibujo nuevo y tiraba el anterior. Pidió explorar esta vía «porque no lo tengo claro»: es una exploración, no una decisión.
 - **Lo nuevo:** `laboratorio/torre/`, artefacto privado aparte («La torre de la IA»). El camino sigue en el otro artefacto. No usa IA: es solo una escena y una cuenta.
