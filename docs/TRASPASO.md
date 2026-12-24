@@ -4,7 +4,21 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · «Me he abrumado»: una idea y un botón (LÉEME PRIMERO)
+## 24-12-2026 · Fase 0: definir (LÉEME PRIMERO)
+
+- El fundador, tras ver la versión de una idea y un botón: «¿Tú crees que sirve para algo? Esto tiene que ser como tu diario de bitácora. Donde te llevas todo. Y luego lo investigas. Buscas tus fuentes, preguntas y desarrollas. […] Vamos a empezar por fases. Fase 0 define».
+- **El fallo de fondo de todos los prototipos (mundo, camino, torre, tablero, «Lo que sabes»):** la IA era la autora y él, el lector. En una bitácora el autor es él.
+- **No se construye nada hasta que apruebe la definición.** Todo lo anterior queda aparcado; `motor/tema.js` puede servir por debajo más adelante.
+- **Definición propuesta (sin aprobar):**
+  - Un cuaderno donde te llevas lo que te llama la atención y lo investigas hasta que es tuyo.
+  - La unidad es la **entrada**: una cosa, con su fecha, de dónde viene y tu nota. Se guarda tal cual. El tema nace después, al juntar entradas.
+  - Cuatro gestos: llevártelo, investigarlo, desarrollarlo, volver.
+  - Tú decides qué entra, qué fuentes se quedan y qué se escribe. Claude busca, contesta, contrasta y avisa; no añade nada sin tu sí ni escribe conclusiones por ti.
+- **Fases:** 1, llevártelo; 2, investigar; 3, desarrollar; 4, relacionar, representar, compartir y estudiar. Cada una empieza solo si él usa de verdad la anterior.
+- **Pregunta abierta que se le ha hecho:** al abrir, ¿tus días o tus temas? Se le propone los días.
+- **A resolver en la fase 1:** cómo llevarse algo desde «Compartir» en el iPhone. Un artefacto de Claude no lo recibe. Ya existen la ruta `/bolsillo`, la extensión y el `share_target` de Android.
+
+## 24-12-2026 · «Me he abrumado»: una idea y un botón
 
 - El fundador entró en «Lo que sabes» y dijo: «Es súper engorroso… he entrado y me he abrumado». Se le había enseñado todo a la vez.
 - **Regla desde ahora: la profundidad no se enseña en la puerta.** Una pantalla, una idea, un botón. Lo demás aparece solo si se pide.
