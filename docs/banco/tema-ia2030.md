@@ -96,7 +96,7 @@ El empleo total aguanta, pero los jóvenes lo notan en dos países. La IA ya hac
 ## Con 40 cosas
 
 
-Donde hay más IA no se echa a la gente: se contrata a menos. Nadie ha probado que sea por ella. Lo que hace sola se multiplica en meses, pero la economía no lo nota donde debería. De eso depende recuperar el dinero. Y parece que pierde el oficio quien la deja pensar por él.
+Donde hay más IA no se echa a la gente: se contrata a menos. Pero nadie ha probado que la culpa sea de la IA. La IA ya hace sola uno de cada seis encargos. La economía aún no lo nota. El dinero invertido en IA solo vuelve si la economía lo nota. Parece que olvida su oficio quien deja que la IA piense por él.
 
 **¿Cierra la puerta al que empieza?** En Estados Unidos y Alemania, sí. En España el golpe cae más en los de 30 en adelante, y falta el dato de los más jóvenes. *(en discusión)*
 

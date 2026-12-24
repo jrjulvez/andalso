@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="simple">
 <style>
 header{display:flex;align-items:center;gap:10px;padding-top:12px}
 header h1{flex:1;font-size:17px;font-weight:700}
@@ -45,9 +45,31 @@ header h1{flex:1;font-size:17px;font-weight:700}
 #nota:empty{display:none}
 #nota button{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 </style>
+<style>
+#uno{display:none}
+.simple #uno{display:flex;flex-direction:column;min-height:calc(100dvh - 60px);padding-bottom:18px;touch-action:pan-y}
+.simple #sint,.simple #nota,.simple #tierra{display:none}
+.simple #pie{display:none}.simple.traer #pie{display:block}.simple.traer #botones{visibility:hidden}
+.simple.bus #pie{display:block}.simple.bus #barra{display:none}.simple.bus #botones{visibility:hidden}
+html:has(.simple){background:var(--sup)}
+#idea{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:10px 24px}
+#idea .fr{font:800 clamp(46px,12.6vw,86px)/.94 var(--t);letter-spacing:-.01em;text-wrap:balance;animation:entra .45s both}
+#idea .fr.pq{font-size:clamp(25px,6.6vw,38px);line-height:1;color:#8d5a70;margin-bottom:22px;animation:none}
+#idea .ci{font:800 clamp(58px,17vw,120px)/.86 var(--t);color:var(--rojo);animation:entra .45s both;margin-bottom:12px}
+#idea .ci s{color:#d9a9a0;font-weight:600}
+#idea .he1{font-size:clamp(22px,5.8vw,30px);line-height:1.28;font-weight:500;max-width:30em;animation:entra .45s .05s both}
+#idea .de{margin-top:12px;font-size:16px;color:#7d3f5a;animation:entra .45s .1s both}#idea .de a{color:inherit}
+#idea .et{font-weight:700;font-size:18px;margin-bottom:10px}
+#idea del{color:#c08f92;text-decoration-thickness:.06em}
+#pts{display:flex;gap:7px;padding-bottom:16px;min-height:25px}#pts i{width:9px;height:9px;border-radius:50%;background:#efbfae}#pts i.si{background:var(--tierra)}
+#botones{display:flex;gap:10px;max-width:680px}
+#mas{width:58px;height:58px;border-radius:50%;background:#fff;font-size:32px;line-height:1;text-align:center;flex:none}
+#sig{flex:1;height:58px;border-radius:99px;background:var(--tierra);color:#fff;font-weight:700;font-size:20px;text-align:center}
+</style>
 <div class="an">
   <header><h1 id="tit"></h1><button id="menu" aria-label="Tus temas">≡</button></header>
-  <div id="sint" aria-live="polite"></div>
+  <section id="uno" aria-live="polite"><div id="idea"></div><div id="pts" aria-hidden="true"></div><div id="botones"><button id="mas" aria-label="Traer algo al tema">+</button><button id="sig"></button></div></section>
+  <div id="sint"></div>
   <p id="nota"></p>
 </div>
 <style>

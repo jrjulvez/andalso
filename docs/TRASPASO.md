@@ -4,7 +4,15 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · «Lo que sabes»: la pantalla que sale del motor (LÉEME PRIMERO)
+## 24-12-2026 · «Me he abrumado»: una idea y un botón (LÉEME PRIMERO)
+
+- El fundador entró en «Lo que sabes» y dijo: «Es súper engorroso… he entrado y me he abrumado». Se le había enseñado todo a la vez.
+- **Regla desde ahora: la profundidad no se enseña en la puerta.** Una pantalla, una idea, un botón. Lo demás aparece solo si se pide.
+- **Cambio** (mismo artefacto): abre con una sola frase del tema. Un botón: «¿Por qué?» → «¿Y qué hay en contra?» → «Siguiente». Un «+» para traer algo; al volver se ve solo lo que ha cambiado. La vista entera (pilotes, tiempo, preguntas) queda en el menú, «Verlo entero».
+- Cada frase tiene que entenderse sola y lleva elegidos el hecho que mejor la explica y el que más la pone en duda (`porque`, `contra`).
+- **Comprobado** con IA simulada. **Sin comprobar:** la IA real y el iPhone real.
+
+## 24-12-2026 · «Lo que sabes»: la pantalla que sale del motor
 
 - El fundador, tras leer la prueba de las 40 cosas: «Crea ahora el artefacto con esto a ver cómo sale. Algo novedoso y que escale».
 - **Lo nuevo:** `laboratorio/tema/`, artefacto privado «Lo que sabes» (slug `57802153-e8d4-44cf-a4e5-6635f951638c`). No se publica en andalso.news. `tema.js` es un enlace a `motor/tema.js`; `datos.js` se genera con `herramientas/tema/datos.cjs`. **La pantalla no decide nada:** la seguridad, lo viejo y lo que choca salen del motor.
