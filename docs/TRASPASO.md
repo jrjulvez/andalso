@@ -4,7 +4,20 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · Refundación: la unidad es la unión, no la pieza (LÉEME PRIMERO)
+## 24-12-2026 · El tablero: el sitio donde sueltas una pieza dice qué la une (LÉEME PRIMERO)
+
+- Sobre las uniones en texto, el fundador aclaró que quiere el conjunto: «juntar piezas, lo del corcho, escalar un tema, construir tu mapa mental, investigar, relacionar y que te lo represente gráficamente como tu cabeza lo entiende, de manera dinámica y adaptada». Y pidió «un artefacto vistoso».
+- **Lo nuevo:** `laboratorio/tablero/`, artefacto privado «Tu tablero» (slug `4732df69-8547-475a-a3ac-ef4823e273b9`). No se publica en andalso.news. El camino y la torre siguen aparcados.
+  - **El gesto es el gráfico:** se arrastra una pieza hasta otra. Encima, lleva a ella; debajo, sale de ella; a la izquierda, se parecen; a la derecha, chocan; en el centro, va dentro. Cada unión se dibuja distinta (cinta, puntadas, grieta) y lleva una frase.
+  - **Escala:** cada pieza es otro tablero por dentro (se entra acercando con dos dedos). «Mirarlo todo desde aquí» reordena alrededor de una pieza.
+  - **IA (la de su cuenta):** traer algo, preguntar desde una pieza, proponer la frase y «Búscame una unión que no haya visto». Se le pasan las uniones hechas por la persona para que imite su manera de juntar.
+  - **Estudiantes:** «Repasar» borra las frases y hay que decirlas de memoria.
+  - Empieza con el ejemplo de la IA hasta 2030 (piezas escritas por Claude, datos comprobados el 24-12) y se puede empezar uno vacío.
+- **Aspecto:** fotos de Commons a dos tonos (vino y rosa claro), Sofia Sans Extra Condensed. Nombre sin decidir: la página no lleva marca.
+- **Comprobado** con IA simulada en móvil y ordenador simulados: arrastre táctil, pellizco para entrar y salir, guardado, tablero vacío. **Sin comprobar:** la IA real y el iPhone real.
+- **Siguiente:** que lo use con cosas suyas. Lo que hay que mirar es si las uniones sorprenden.
+
+## 24-12-2026 · Refundación: la unidad es la unión, no la pieza
 
 - **Repaso del historial**, a petición del fundador («te estás perdiendo en algo»). En todo lo que le gustó (componer conversando, el tablero que une recortes, el bolsillo, la mesa Edición v2, las fotos reales, la escena del cajero) el material era suyo y crecía al juntarlo. El camino y la torre los había escrito casi enteros Claude y él solo los recorría: quedan aparcados.
 - Confirmó ese resumen («sí es eso»), pero pide **una refundación**: algo nuevo, rompedor, adictivo y que escale, sobre la misma idea de fondo. Pidió que se le explique antes de construir.

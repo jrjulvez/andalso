@@ -1,0 +1,73 @@
+// Tablero de ejemplo. Los datos se comprobaron el 24-12-2026. x, y: sitio en el tablero.
+// Todas van recortadas y pasadas a dos tonos.
+const FOTOS = {
+  cajero: '«Bankomat», Per Ivar Lindekrantz, CC BY 4.0',
+  oficina: '«Empty office», Shyam raju, CC BY-SA 4.0',
+  datos: 'Centro de datos del CERN, Hugovanmeijeren, CC BY-SA 3.0',
+  visicalc: '«Visicalc», Gortu, dominio público',
+  telar: 'Telar Jacquard, Stephencdickson, CC BY-SA 4.0',
+  hilatura: 'Hiladora en Helmshore Mills, David Dixon, CC BY-SA 2.0',
+  monedas: 'Monedas griegas de Pompeya, Brooklyn Museum',
+};
+const EJEMPLO = {
+  id: 'ia2030', titulo: 'La IA hasta 2030', ejemplo: true, t: 0,
+  piezas: {
+    oficina: { clase: 'Noticia', corto: 'Entran menos jóvenes', foto: 'oficina', x: -165, y: 0,
+      texto: 'En Estados Unidos, en los oficios más expuestos a la IA hay un 19 % menos de gente de 22 a 25 años de la que habría si hubieran crecido como los demás. No es que los echen: es que contratan a menos. Sus autores avisan de que es una señal temprana, no una prueba de que la causa sea la IA.',
+      fu: [{ n: 'Universidad de Stanford, agosto de 2026', u: 'https://digitaleconomy.stanford.edu/news/canariesaug26/' }],
+      pide: ['¿Pasa lo mismo en España?', '¿Quién los contrata entonces?', '¿Y si la causa no es la IA?'] },
+    cajero: { clase: 'Recorte', corto: 'El cajero no vació los bancos', foto: 'cajero', x: 175, y: 0,
+      texto: 'Con el cajero hacían falta menos empleados en cada oficina. Abrir oficinas salió más barato, abrieron más, y los empleados de ventanilla en Estados Unidos pasaron de unos 500.000 en 1980 a unos 550.000 en 2010.',
+      fu: [{ n: 'Bessen y Autor, resumidos en Work After Work, 2026', u: 'https://1023jack.com/news/atms-and-bank-tellers-the-paradox/' }],
+      pide: ['¿Qué los vació después?', '¿Pasó igual en España?', '¿Qué hacen hoy los que quedan?'] },
+    visicalc: { clase: 'Historia', corto: 'Un oficio muere, otro nace', foto: 'visicalc', x: 515, y: 0,
+      texto: 'La hoja de cálculo salió a la venta en 1979. En las décadas siguientes, Estados Unidos perdió unos 400.000 puestos de auxiliar contable y ganó unos 600.000 de contable. Calcular se volvió barato, y la gente empezó a pedir más cálculos.',
+      fu: [{ n: 'BBC, con datos de Planet Money', u: 'https://bbc.in/2WrcYgl' }],
+      pide: ['¿Los que perdieron el puesto son los que ganaron el otro?', '¿Qué se vuelve barato con la IA?'] },
+    medicos: { clase: 'Dato', corto: 'Médicos que pierden ojo', fig: '28 → 22', x: 215, y: 500,
+      texto: 'En cuatro centros de Polonia, médicos con experiencia se acostumbraron a buscar pólipos con IA. Cuando trabajaban sin ella, los encontraban en el 22,4 % de las pruebas; antes, en el 28,4 %. Otro estudio, en Noruega, no vio ese efecto.',
+      fu: [{ n: 'The Lancet Gastroenterology & Hepatology, 2025', u: '' }],
+      pide: ['¿Por qué en Noruega no pasó?', '¿Le pasa a los pilotos con el piloto automático?'] },
+    duda: { clase: 'Tu duda', corto: '¿Quién enseñará el oficio?', mia: true, x: -60, y: 965,
+      texto: 'Si la máquina hace la tarea del que empieza, ¿cómo llega alguien a saber lo que sabe el que lleva veinte años?',
+      fu: [], pide: ['¿Cómo se aprendía antes de haber escuelas?', '¿Hay empresas que ya lo estén resolviendo?'] },
+    telar: { clase: 'Historia', corto: 'El telar ya leía órdenes', foto: 'telar', x: -520, y: 90,
+      texto: 'El telar de Jacquard, de principios del siglo XIX, tejía el dibujo que le decían unas tarjetas con agujeros. Quien cambiaba las tarjetas cambiaba la tela.',
+      fu: [], pide: ['¿Qué hicieron los tejedores?', '¿Cómo llegaron las tarjetas al ordenador?'] },
+    datos: { clase: 'Previsión', corto: 'El doble de luz', fig: '485 → 950', foto: 'datos', x: -520, y: 540,
+      texto: 'Los centros de datos gastaron 485 teravatios hora en 2025. La Agencia Internacional de la Energía espera cerca del doble en 2030, un 3 % de toda la electricidad del mundo.',
+      fu: [{ n: 'Agencia Internacional de la Energía, 2026', u: 'https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary' }],
+      pide: ['¿Quién va a pagar esa luz?', '¿Dónde se va a notar en España?'] },
+    torno: { clase: 'Libro', corto: 'Britania olvidó el torno', foto: 'monedas', x: 345, y: 1000,
+      texto: 'Cuando Roma se fue, en Britania se dejó de saber hacer cerámica con torno. Tardó casi 300 años en volver. Según el historiador Bryan Ward-Perkins, la economía quedó por debajo de la de antes de los romanos.',
+      fu: [{ n: 'Bryan Ward-Perkins, en el blog de Oxford University Press', u: 'https://blog.oup.com/2005/10/a_return_to_pre/' }],
+      pide: ['¿Por qué se olvida algo tan útil?', '¿Hay historiadores que lo discutan?'] },
+    c1: { padre: 'cajero', clase: 'Dato', corto: 'Menos gente en cada oficina', fig: '20 → 13', x: -165, y: 0,
+      texto: 'Son los empleados de ventanilla de una oficina típica de ciudad en Estados Unidos, en 1988 y en 2004.', fu: [{ n: 'Bessen, en Work After Work, 2026', u: 'https://1023jack.com/news/atms-and-bank-tellers-the-paradox/' }], pide: ['¿Qué pasó a hacer cada uno?'] },
+    c2: { padre: 'cajero', clase: 'Dato', corto: 'Muchas más oficinas', fig: '+43 %', x: 175, y: 0,
+      texto: 'Es lo que crecieron las oficinas bancarias en las ciudades de Estados Unidos entre 1988 y 2004.', fu: [{ n: 'Bessen, en Work After Work, 2026', u: 'https://1023jack.com/news/atms-and-bank-tellers-the-paradox/' }], pide: ['¿Y en España, cuántas había?'] },
+    c3: { padre: 'cajero', clase: 'Dato', corto: 'Y entonces llegó el móvil', fig: '600.500 → 339.200', x: 205, y: 480,
+      texto: 'Empleados de ventanilla en Estados Unidos en 2008 y en 2025. La caída fuerte coincide con la banca en el móvil, aunque eso no prueba que sea la única causa.', fu: [{ n: 'Oficina de Estadísticas Laborales, en Work After Work, 2026', u: 'https://1023jack.com/news/atms-and-bank-tellers-the-paradox/' }], pide: ['¿Cuál es «el móvil» de mi oficio?'] },
+  },
+  uniones: [
+    { id: 'u1', a: 'oficina', b: 'cajero', tipo: 'choca', frase: 'Entonces hubo más puestos. Ahora entra menos gente.' },
+    { id: 'u2', a: 'cajero', b: 'visicalc', tipo: 'parece', frase: 'La máquina se queda la tarea, no siempre el oficio.' },
+    { id: 'u3', a: 'oficina', b: 'duda', tipo: 'lleva', frase: 'Si nadie empieza, nadie aprende mirando.' },
+    { id: 'u4', a: 'medicos', b: 'duda', tipo: 'lleva', frase: 'Quien deja de practicar no puede enseñar.' },
+    { id: 'u5', a: 'telar', b: 'datos', tipo: 'lleva', frase: 'De unas tarjetas con agujeros a esto.' },
+    { id: 'u6', a: 'c1', b: 'c2', tipo: 'choca', frase: 'Menos en cada una, pero muchas más.' },
+    { id: 'u7', a: 'c2', b: 'c3', tipo: 'lleva', frase: 'Hasta que dejamos de ir a la oficina.' },
+  ],
+};
+// Frases ya pensadas para cuando se junta la pieza suelta sin IA
+const PENSADAS = {
+  'medicos|torno': 'Cuando otro lo hace por ti y un día falta, no vuelves a donde estabas: caes más abajo.',
+  'duda|torno': 'Ya pasó una vez: se fue quien sabía y hubo que esperar 300 años.',
+  'oficina|torno': 'Un oficio no se pierde el día que se va el maestro, sino el día que no entra el aprendiz.',
+  'cajero|torno': 'El cajero cambió el oficio. En Britania desapareció.',
+  'torno|visicalc': 'Un saber se olvida cuando nadie lo pide. Otro crece cuando todos lo piden.',
+  'datos|torno': 'Lo que depende de una red enorme se cae con ella.',
+  'telar|torno': 'Una máquina guardó el saber en tarjetas. El torno lo guardaba en las manos.',
+};
+// El mismo ejemplo, colocado para pantallas anchas
+const ANCHO = { medicos: [-540, 0], oficina: [-170, 0], cajero: [170, 0], visicalc: [510, 0], duda: [-355, 530], torno: [50, 560], telar: [880, 0], datos: [880, 470] };
