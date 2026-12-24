@@ -1,0 +1,9 @@
+// Mete las 40 cosas una a una y guarda el tema con 5, 20 y 40. Uso: node herramientas/tema/prueba-ia2030.cjs
+const fs = require('fs'), path = require('path'), T = require('../../motor/tema.js'), { entradas, repasos } = require('./ia2030.cjs');
+let t = T.nuevo('ia2030', 'La IA hasta 2030'); const sal = ['# Un tema con cimientos: la IA hasta 2030', '', 'Prueba del 24-12-2026. 40 cosas reales, digeridas una a una. Los hechos, las respuestas y la digestión los ha escrito Claude leyendo cada fuente. La seguridad, lo que queda por revisar y la historia los calcula el motor.', ''], tabla = []; let viejas = 0;
+entradas.forEach((e, i) => { const n = i + 1; t = T.digiere(t, e); if (repasos[n]) { const rev = T.salud(t).porRevisar; viejas += rev.length; t = T.repasa(t, repasos[n]); const s = T.salud(t), pag = T.pagina(t); if (s.porRevisar.length || s.sintesisVieja) console.log(n, 'QUEDA POR REVISAR', s.porRevisar, s.sintesisVieja); tabla.push([n, s, pag.split(/\s+/).length, rev.length]); sal.push(`\n---\n\n## Con ${n} cosas\n`, pag.replace(/^# .*\n/, '')); } });
+sal.push('\n---\n\n## Hasta abajo del todo, con 40\n', T.detalle(t).replace(/^#/gm, '##'), '\n---\n\n## Qué hizo cada cosa al llegar\n', ...t.diario.filter(d => d.que !== 'repaso').map(d => `${d.n}. **${d.que}.** ${d.notas.join('. ')}.`));
+fs.writeFileSync(path.join(__dirname, '../../docs/banco/tema-ia2030.md'), sal.join('\n') + '\n');
+tabla.forEach(([n, s, p, r]) => console.log(n, JSON.stringify(Object.assign({}, s, { palabrasPagina: p, marcadasAlLlegar: r }))));
+console.log('orígenes distintos', new Set(Object.values(t.hechos).map(h => h.origen)).size, 'choques', t.choques.map(c => c.id + (c.vivo ? ' vivo' : ' cerrado')).join(', '));
+const cuantas = {}; t.diario.forEach(d => d.notas.forEach(x => { const k = x.split(':')[0].split(',')[0].slice(0, 32); cuantas[k] = (cuantas[k] || 0) + 1; })); console.log(cuantas);

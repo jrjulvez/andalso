@@ -162,3 +162,27 @@ Además: el tiempo de cada paso y el coste. Hay que arreglar que cada llamada ga
 2. Volver a medir con la búsqueda en fuentes fiables.
 3. Decidir Haiku o Sonnet para separar.
 4. Banco con las cosas reales del fundador.
+
+## Los cimientos: el tema por alturas (24-12-2026)
+El fundador: «No construyes con cimientos». A lo que ya había (hechos con memoria) le faltaba lo de arriba. `motor/tema.js` lo añade.
+
+| Altura | Qué guarda | Quién lo decide |
+|---|---|---|
+| Hecho | Uno solo, con sus fuentes, su **origen real** y su historia | Lo propone la IA; el código impide duplicados |
+| Pregunta | Lo que el tema intenta resolver; los hechos cuelgan a favor, en contra o matizando | IA y persona |
+| Respuesta | Lo que se sostiene hoy, en qué hechos se apoya, qué la tumbaría y qué se pensaba antes | La escribe la IA o la persona; **no puede citar un hecho que no existe o ya no vale** |
+| Síntesis | Lo que se sabe del tema entero, apoyada en respuestas | Igual |
+
+- **Traer es digerir:** cada cosa entra como una lista de operaciones (`hecho`, `repite`, `actualiza`, `caduca`, `pregunta`, `cuelga`, `choca`, `aclara`, `depende`, `paja`). O entra entera o no entra.
+- **Nada se queda viejo:** si un hecho se mueve, la respuesta que se apoyaba en él, la pregunta de arriba y la síntesis quedan «por revisar».
+- **La seguridad se calcula:** cuenta orígenes independientes, no artículos. Tres medios con la misma encuesta valen por uno, y tres opiniones no hacen una certeza.
+
+**Prueba (`herramientas/tema/`, resultado en `docs/banco/tema-ia2030.md`):** 40 cosas reales. Pruebas del motor: `node herramientas/tema/tema.test.cjs`.
+
+**Lo que esta prueba NO demuestra:**
+1. La digestión la hizo Claude en la sesión, no la IA de la app. Es el riesgo principal.
+2. Con 40 cosas ya hay 11 preguntas arriba. Falta que se agrupen solas; sin eso, con 500 la página no cabe.
+3. No entra todavía lo que piensa la persona: ni su postura ni sus preguntas.
+4. Varias fuentes se leyeron por resumen, no enteras (`leida`).
+5. El peso de cada hecho es una regla sencilla y discutible.
+6. El 55 % de empresas arrepentidas sale igual en Orgvue (mayo de 2025) y en Forrester (octubre de 2025). No se pudo abrir la fuente para saber si es la misma encuesta; se cuenta como una por prudencia.

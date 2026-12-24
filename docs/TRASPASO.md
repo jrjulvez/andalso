@@ -4,7 +4,15 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · Los cimientos: un tema no es un montón de piezas (LÉEME PRIMERO)
+## 24-12-2026 · Primera prueba de los cimientos: 40 cosas reales (LÉEME PRIMERO)
+
+- El fundador dijo a la propuesta de cimientos: «Falta mucho más pero empieza por ahí». Aún no ha dicho qué falta.
+- **Hecho:** `motor/tema.js` (hecho, pregunta, respuesta, síntesis; lo que se mueve deja «por revisar» todo lo que se apoyaba en ello; seguridad calculada por orígenes independientes), con 11 comprobaciones en `herramientas/tema/tema.test.cjs`.
+- **Prueba:** 40 cosas reales sobre la IA hasta 2030 (`herramientas/tema/ia2030.cjs`), resultado con 5, 20 y 40 en `docs/banco/tema-ia2030.md`. 14 preguntas, 11 respuestas rehechas, 5 cosas que no cuadran y siguen abiertas.
+- **Lo que no demuestra** está en `docs/MOTOR.md`, «Los cimientos». Lo más importante: la digestión la hizo Claude en la sesión, no la IA de la app; y con 40 cosas ya hay 11 preguntas arriba, así que falta agruparlas.
+- **Siguiente, si el fundador lo ve bien:** que digiera la IA de verdad y comparar con esta; después, agrupar preguntas y meter la postura de la persona. Sigue sin haber pantallas.
+
+## 24-12-2026 · Los cimientos: un tema no es un montón de piezas
 
 - Sobre «Tu tablero», el fundador dijo: «Te has centrado en la representación más que en la profundidad de la construcción. Un tema no escalaría así. Eso es la superficie. […] No construyes con cimientos». **Tiene razón.** El tablero queda aparcado: no pulirlo ni añadirle nada.
 - **Por qué no escala:** cada pieza es un título y unas 55 palabras; con cada petición se manda a la IA el nivel entero del tablero; al traer algo no se revisa lo que ya había. Con 200 piezas hay 200 tarjetas, no más comprensión.
