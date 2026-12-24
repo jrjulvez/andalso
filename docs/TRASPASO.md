@@ -4,7 +4,21 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · El tablero: el sitio donde sueltas una pieza dice qué la une (LÉEME PRIMERO)
+## 24-12-2026 · Los cimientos: un tema no es un montón de piezas (LÉEME PRIMERO)
+
+- Sobre «Tu tablero», el fundador dijo: «Te has centrado en la representación más que en la profundidad de la construcción. Un tema no escalaría así. Eso es la superficie. […] No construyes con cimientos». **Tiene razón.** El tablero queda aparcado: no pulirlo ni añadirle nada.
+- **Por qué no escala:** cada pieza es un título y unas 55 palabras; con cada petición se manda a la IA el nivel entero del tablero; al traer algo no se revisa lo que ya había. Con 200 piezas hay 200 tarjetas, no más comprensión.
+- **Ya estaba escrito y nos lo saltamos.** `docs/MOTOR.md` (02-12): «Los escenarios añadieron dibujos sin motor debajo. Por eso no aguantaban». El orden acordado era separar, investigar, relacionar, construir y, al final, representar. `motor/separar.js` y `motor/memoria.js` existen y se midieron el 03-12; después se volvió a los dibujos. El mundo, el camino, la torre y el tablero repiten ese error.
+- **Propuesta (sin aprobar):** añadir al motor lo que le falta por encima de los hechos.
+  1. **Hecho:** uno solo aunque lo digan diez fuentes, con su estado y su historia (ya existe en parte).
+  2. **Pregunta:** lo que el tema intenta resolver. Los hechos cuelgan de preguntas, a favor o en contra.
+  3. **Respuesta de hoy:** lo que se sostiene ahora, con qué seguridad, qué la tumbaría y qué se pensaba antes.
+  4. **Tema:** cuando una pregunta engorda, pasa a ser un tema propio y sube solo su respuesta.
+  - **Traer algo es digerirlo:** repite, actualiza, contradice, abre una pregunta o no aporta. Se devuelve qué ha cambiado.
+- **Prueba propuesta, sin pantallas:** meter unas 40 cosas reales de «la IA hasta 2030» y leer el estado del tema con 5, 20 y 40. Tiene que saber más, no ocupar más.
+- **No dibujar nada hasta que esa prueba convenza al fundador.**
+
+## 24-12-2026 · El tablero: el sitio donde sueltas una pieza dice qué la une
 
 - Sobre las uniones en texto, el fundador aclaró que quiere el conjunto: «juntar piezas, lo del corcho, escalar un tema, construir tu mapa mental, investigar, relacionar y que te lo represente gráficamente como tu cabeza lo entiende, de manera dinámica y adaptada». Y pidió «un artefacto vistoso».
 - **Lo nuevo:** `laboratorio/tablero/`, artefacto privado «Tu tablero» (slug `4732df69-8547-475a-a3ac-ef4823e273b9`). No se publica en andalso.news. El camino y la torre siguen aparcados.
