@@ -4,7 +4,15 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 27-12-2026 · «No entiendo muy bien si lo estás enfocando bien» (LÉEME PRIMERO)
+## 27-12-2026 · «Es brutal»: la representación que buscaba (LÉEME PRIMERO)
+
+- En la fase 0 (el chat es su widget) trabajó un tema suyo de principio a fin: pregunta, ideas con ejemplos, relación entre ellas y, **al final**, pidió que se lo pintaran en 45 segundos. Dijo: «Es brutal […] la representación es lo que quería».
+- Pidió añadir la explicación filosófica y un vídeo por idea. Hecho: `laboratorio/levedad/`, artefacto privado «Levedad y peso», https://claude.ai/artifact/8TtHKpXF86N7ANS44TSfnH (cinco animaciones de 45 segundos).
+- **Por qué funciona, y se repite en cada tema:** cada persona o idea es un objeto (maleta, bombín, punto); el movimiento explica la idea (el peso hunde el suelo, lo ligero flota); una frase cada vez; colores planos; se puede parar y saltar; y llega **cuando ya se ha entendido el tema**, no al empezar.
+- Cómo está hecho: cada vídeo es una función del tiempo, `pinta(t)`, con sus frases en `DICE`; los objetos comunes están en `comun.js` y la sala, en `sala.js`. Para uno nuevo basta otro archivo con `VIDEOS.push`.
+- Sin probar en un iPhone real. Los vídeos nuevos aún no tienen su valoración.
+
+## 27-12-2026 · «No entiendo muy bien si lo estás enfocando bien»
 
 - El fundador da otra oportunidad, pero duda del enfoque. «La otra punta» apenas se usó: el ejemplo, una puerta y nada suyo guardado (puede que intentara algo y fallara: un intento fallido no deja rastro).
 - **Diagnóstico:** la idea de la fase 0 vale; el método, no. Seis prototipos seguidos con contenido elegido por la IA. El valor está en que lo de hoy se toque con lo que trajiste hace semanas, y eso no lo enseña ninguna demostración.

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levedad y peso</title>
+<meta name="claude:search" content="Cinco animaciones de 45 segundos, sin sonido, sobre La insoportable levedad del ser, de Milan Kundera. Una cuenta la novela entera y las otras cuatro explican una idea filosófica cada una: el eterno retorno de Nietzsche, la levedad y el peso de Parménides, elegir sin ensayo con Sartre y Heidegger, y el kitsch. Los personajes son objetos: una maleta, un bombín y un punto rojo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--tinta:#1E1B4B;--rojo:#E5322D}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+body{color:var(--tinta);font-family:'Young Serif',Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:4px solid #FF9CC2;outline-offset:-4px;border-radius:8px}
+#lista{position:fixed;inset:0;display:flex;flex-direction:column}
+#lista button{flex:1;min-height:0;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 max(22px,calc(50vw - 380px));text-align:left}
+#lista b{display:block;font-weight:400;font-size:clamp(25px,7vw,42px);line-height:1.05;letter-spacing:-.015em}
+#lista small{display:block;font-size:clamp(16px,4.2vw,20px);margin-top:6px}
+#lista canvas{width:100px;height:88px;flex:none}
+#sala canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#dice{position:fixed;margin:0;line-height:1.14;letter-spacing:-.01em;text-wrap:balance;white-space:pre-line;pointer-events:none}
+#sig{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#fff;border:0;border-radius:99px;min-height:50px;padding:10px 24px;font-size:19px;white-space:nowrap;box-shadow:0 0 0 4px var(--tinta)}
+#pie{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px}
+#pie>button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--tinta);display:grid;place-items:center;flex:none}
+#pie>button#todos{background:none;color:#fff}
+#pie svg{width:20px;height:20px;fill:currentColor}
+#partes{flex:1;display:flex;gap:4px;max-width:620px}
+#partes button{height:46px;border:0;padding:0;background:none;display:flex;align-items:center}
+#partes i{display:block;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}
+#partes b{display:block;height:100%;width:0;background:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="lista" aria-label="Elige un vídeo"></nav>
+<main id="sala" hidden><canvas id="c" role="img"></canvas><p id="dice"></p><button id="sig" hidden></button><div id="pie"><button id="todos" aria-label="Ver todos los vídeos"><svg viewBox="0 0 20 20"><path d="M1 2h18v4H1zM1 8h18v4H1zM1 14h18v4H1z"/></svg></button><button id="ir" aria-label="Parar"></button><div id="partes"></div></div></main>
+<script src="comun.js"></script>
+<script src="novela.js"></script>
+<script src="retorno.js"></script>
+<script src="peso.js"></script>
+<script src="elegir.js"></script>
+<script src="kitsch.js"></script>
+<script src="sala.js"></script>
+</body>
+</html>
