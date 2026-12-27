@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 27-12-2026 · «Es brutal»: la representación que buscaba (LÉEME PRIMERO)
+## 27-12-2026 · «Esta es la app que quiero» (LÉEME PRIMERO)
+
+- Tras ver los cinco vídeos: «Es la hostia lo que has hecho… es lo que quería. […] me interesa mucho la filosofía, pero a través de libros como La insoportable levedad del ser. No quiero leer a Nietzsche explicando sus ideas, sino la narrativa de una novela que me atrape. Para eso te necesito. Esta es la app que quiero. Algo que me permita hacer esto».
+- **La app, en una frase (propuesta, sin aprobar):** entras por una historia que te atrapa y sales entendiendo las ideas que lleva dentro.
+- **El recorrido, sacado de lo que hizo él:** una novela y una pregunta; las ideas contadas con sus escenas; tirar por un personaje; relacionarlo con otra capa (el sexo, la política, otro tema suyo); el dibujo de 45 segundos; todo guardado en la bitácora.
+- **La pieza difícil:** los dibujos. Los hizo Claude a mano, con revisión. Falta demostrar que salen igual de bien con otro libro y, después, dentro de una app sin nadie revisándolos.
+- **Siguiente paso propuesto:** repetir el recorrido con un segundo libro que elija él y apuntar qué se reutiliza (objetos, movimientos, estructura). Con eso se diseña la pantalla de la fase 1.
+- **Límites que ya cumple y hay que mantener:** se cuentan las escenas con palabras propias, sin copiar pasajes ni imágenes de películas, y los personajes son objetos.
+
+## 27-12-2026 · «Es brutal»: la representación que buscaba
 
 - En la fase 0 (el chat es su widget) trabajó un tema suyo de principio a fin: pregunta, ideas con ejemplos, relación entre ellas y, **al final**, pidió que se lo pintaran en 45 segundos. Dijo: «Es brutal […] la representación es lo que quería».
 - Pidió añadir la explicación filosófica y un vídeo por idea. Hecho: `laboratorio/levedad/`, artefacto privado «Levedad y peso», https://claude.ai/artifact/8TtHKpXF86N7ANS44TSfnH (cinco animaciones de 45 segundos).
