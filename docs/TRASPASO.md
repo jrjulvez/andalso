@@ -4,7 +4,14 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 24-12-2026 · «La otra punta»: fase 0 aprobada y primer artefacto (LÉEME PRIMERO)
+## 27-12-2026 · «No entiendo muy bien si lo estás enfocando bien» (LÉEME PRIMERO)
+
+- El fundador da otra oportunidad, pero duda del enfoque. «La otra punta» apenas se usó: el ejemplo, una puerta y nada suyo guardado (puede que intentara algo y fallara: un intento fallido no deja rastro).
+- **Diagnóstico:** la idea de la fase 0 vale; el método, no. Seis prototipos seguidos con contenido elegido por la IA. El valor está en que lo de hoy se toque con lo que trajiste hace semanas, y eso no lo enseña ninguna demostración.
+- El globo coloca las cosas en un mapa, pero no explica qué las une. Las puertas, sin nada tuyo detrás, son preguntas sugeridas como las de cualquier chat.
+- **Propuesta (sin aprobar):** una semana sin construir pantallas. Él trae cosas reales al chat y se trabajan ahí. Se sigue solo si vuelve por su cuenta y alguna unión le sirve; si no, se para.
+
+## 24-12-2026 · «La otra punta»: fase 0 aprobada y primer artefacto
 
 - La prueba del cuaderno en el chat (una pregunta, una respuesta, la siguiente) no le valió: «lo estás haciendo de forma lineal […] es un mundo». De la guerra se salta a con quién se casó Hitler, dónde está enterrado, qué habría pasado si, o a la playa de los Alemanes.
 - **Fase 0 aprobada («es tal cual»):** traes algo o preguntas como hablas; se abren puertas de todo tipo; tocas la que te tira; todo se guarda en tu bitácora con su fuente y crece como una red; cuando quieras, «píntamelo» o «maquétamelo». Simple para empezar.
