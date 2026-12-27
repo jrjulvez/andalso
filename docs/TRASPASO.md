@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 27-12-2026 · «Esta es la app que quiero» (LÉEME PRIMERO)
+## 28-12-2026 · «Poder ver todo lo que he construido» (LÉEME PRIMERO)
+
+- **Qué pidió:** novelas recomendadas; entrar en un libro que tiene sin leer con caminos y preguntas; unirlo a otro tema suyo; y ver todo lo construido y ampliar «esa red neuronal». «Tenemos que seguir yendo por pasos».
+- **Qué se ha hecho:** «Mi red» (`laboratorio/red/`), artefacto privado https://claude.ai/artifact/7SEeHnW1c2ArJTGi1sRJt5 (slug `341cd57e-4c57-48ec-93e6-24a62d04f996`). Lienzo con lo que ya ha recorrido (relleno) y lo que se le ofrece (punteado). Cada unión lleva su porqué. Tocar una cosa la acerca; «Abrir más caminos» y «Pregunta algo sobre esto» usan el Claude de quien mira (`sample`, con búsqueda web). Las ideas ponen su vídeo de 45 segundos dentro de la misma página.
+- **Lectura sin destripar:** la ficha del libro tiene «Voy por la parte…» con una pregunta por parte, y esa parte viaja en cada petición a la IA para que no cuente lo que viene.
+- **Datos:** un documento por cosa en `data/users/<uid>` (`n-<id>`) y `lectura`. La base está en `datos.js`.
+- **Probado:** Playwright en móvil y ordenador con una IA simulada: abrir, ampliar, preguntar, fallo, guardar y recargar, vídeo, pellizco. **Sin probar:** la IA de verdad dentro del artefacto y un iPhone real.
+- **Lo siguiente:** ver cómo la usa él. Si la usa, es la candidata a pantalla de la fase 1. El segundo libro es la prueba de que el recorrido del tema 2 se repite.
+
+## 27-12-2026 · «Esta es la app que quiero»
 
 - Tras ver los cinco vídeos: «Es la hostia lo que has hecho… es lo que quería. […] me interesa mucho la filosofía, pero a través de libros como La insoportable levedad del ser. No quiero leer a Nietzsche explicando sus ideas, sino la narrativa de una novela que me atrape. Para eso te necesito. Esta es la app que quiero. Algo que me permita hacer esto».
 - **La app, en una frase (propuesta, sin aprobar):** entras por una historia que te atrapa y sales entendiendo las ideas que lleva dentro.
