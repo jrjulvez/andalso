@@ -11,6 +11,10 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
 - El globo coloca las cosas en un mapa, pero no explica qué las une. Las puertas, sin nada tuyo detrás, son preguntas sugeridas como las de cualquier chat.
 - **Propuesta (sin aprobar):** una semana sin construir pantallas. Él trae cosas reales al chat y se trabajan ahí. Se sigue solo si vuelve por su cuenta y alguna unión le sirve; si no, se para.
 
+- **Lo que decide él (27-12):** «creamos aquí en Claude mi propio widget. Me ves trabajando en ello y aprendes. De momento es un chat y vamos construyendo. Esto va a ser fase 0».
+- **Cómo se hace:** él trabaja con sus cosas en el chat y Claude observa los gestos que repite. Una pieza del widget solo nace de un gesto que él ya ha hecho varias veces. No se publica ningún widget todavía (se empezó un borrador y se tiró al aclararlo él).
+- Lo que traiga es personal: se queda en el chat, no en este repositorio público. Aquí solo se anotan gestos y decisiones de producto.
+
 ## 24-12-2026 · «La otra punta»: fase 0 aprobada y primer artefacto
 
 - La prueba del cuaderno en el chat (una pregunta, una respuesta, la siguiente) no le valió: «lo estás haciendo de forma lineal […] es un mundo». De la guerra se salta a con quién se casó Hitler, dónde está enterrado, qué habría pasado si, o a la playa de los Alemanes.
