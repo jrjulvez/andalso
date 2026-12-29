@@ -4,7 +4,18 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 29-12-2026 · Un tema hecho conversando (LÉEME PRIMERO)
+## 29-12-2026 · MVP «Dentro»: acercarse es entrar (LÉEME PRIMERO)
+
+- **Qué pidió:** un MVP muy básico para ver si se le ha entendido. Su crítica, que dice recurrente: la red «funcionaba a nivel visual pero luego estaba vacío de contenido»; imaginaba «que al hacer zoom podías ampliar y ver más cosas».
+- **Qué se ha hecho:** `laboratorio/dentro/`, artefacto privado https://claude.ai/artifact/GTc9ffm8v4aubRvYeymVGy (slug `7d30145b-a07d-48d5-b10e-3b9c1de2d04e`). Un solo tema escrito en cuatro niveles (86 cosas, unas 2.800 palabras). Todo es un círculo con su texto y más círculos dentro. Sin fichas ni paneles.
+- **Gestos:** tocar, pellizcar o rueda para entrar; al revés para salir; arrastrar para pasar a lo de al lado. Al soltar, se coloca solo.
+- **No se acaba:** donde no hay nada escrito, «Más dentro» lo escribe el Claude de quien mira. La barra de abajo pregunta o discute: si tiene razón, el texto de ese sitio cambia (con deshacer); si no, se lo explica dentro. En «Tus temas» se escribe un tema nuevo y se monta entero.
+- **Archivos:** `contenido.js` (el tema), `dentro.js` (motor y guardado), `dibujos.js` (unos 40 dibujos con dos colores), y los vídeos de `laboratorio/levedad/`.
+- **Regla que queda:** no enseñar un nivel que no tenga contenido escrito.
+- **Probado** con Playwright e IA simulada en móvil y ordenador. **Sin probar:** la IA de verdad dentro y un iPhone real.
+- **Lo siguiente:** ver hasta dónde entra él y dónde se para. «Mi red» queda en pausa.
+
+## 29-12-2026 · Un tema hecho conversando
 
 - **Qué pasó:** el fundador abrió un tema de fútbol en el chat, sin anunciarlo como tema. Empezó con un enlace y una duda pequeña; la pregunta grande apareció en medio.
 - **Qué se aprende:** (1) discute y corrige, y esas correcciones son las que más hacen avanzar el tema; (2) el dibujo se rehízo dos veces con lo que él decía, así que tiene que ser algo vivo que cambia al hablar, no un resultado final; (3) una condición suya («si pasa esto, se queda; si no, se va») se convirtió en dos versiones del mismo dibujo; (4) mensajes de una frase, respuestas cortas con postura.
