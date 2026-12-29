@@ -4,7 +4,19 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 29-12-2026 · «Es el mejor concepto hasta ahora»: ampliar y pintar (LÉEME PRIMERO)
+## 29-12-2026 · «El plano»: todo a la vista, sin fichas dentro de fichas (LÉEME PRIMERO)
+
+- **Su crítica a «Dentro»:** entrar de una ficha en otra «puede complicar la relación y la navegación», además de la complejidad para analizar un tema. Es verdad: «Dentro» es un árbol y las relaciones van de lado a lado. Dijo «rehazlo y lo vemos».
+- **Qué se ha hecho:** `laboratorio/plano/`, artefacto privado https://claude.ai/artifact/3beL6n1FUX6DyTP6Wt59nV (slug `1508920c-5139-4743-8a19-d5fd2c12119e`). Todos los temas en un solo plano. Al tocar una cosa no se entra en ella: se acercan las que se unen a ella, cada una con su porqué, y se lee su texto entero. «Dentro» sigue igual, para comparar.
+- **Las líneas dicen quién lo dice:** continua, consta; discontinua, es una lectura o lo propone la IA; amarilla, lo dice él.
+- **Nuevo:** «Unir con otra». Se tocan dos cosas y se escribe qué las une. Sin una frase propia no se guarda; «Dame una pista» devuelve solo una pregunta.
+- **Se mantiene:** Ampliar (brotan 5 cosas alrededor), Píntamelo, preguntar o discutir, tema nuevo, quitar con deshacer.
+- **La IA de verdad ya pinta:** en «Dentro» le hizo un gráfico de 45 segundos sobre Nietzsche con «Píntamelo», y salió bien. Se ha copiado a «El plano», junto a las tres piezas que ya tenía.
+- **Datos:** las piezas están en `contenido.js`, `nietzsche.js` y `relaciones.js` (los porqués y las uniones). No cambiar el orden de los hijos: los identificadores salen de la posición. Sus temas personales van en un archivo aparte que solo está en el artefacto (se puede leer con `read_file`), nunca en este repositorio.
+- **Probado** con Playwright e IA simulada, móvil y ordenador. **Sin probar:** «Ampliar», «Dame una pista» y tema nuevo con la IA real, y un iPhone real.
+- **Lo siguiente, si le convence:** apartar dos o tres piezas para compararlas y sacar de ahí esquema, resumen o vídeo; corregir el vídeo hablando.
+
+## 29-12-2026 · «Es el mejor concepto hasta ahora»: ampliar y pintar
 
 - **Reacción a «Dentro»:** «es muy bueno», «es el mejor concepto hasta ahora». **«Dentro» es la base a partir de ahora.** Pide poder ampliar un tema (una explicación filosófica de Nietzsche), funcionar «de forma neuronal» y más gráficos dinámicos como los de los vídeos.
 - **La IA de verdad funciona:** en su primera visita entró hasta el tercer nivel y «Más dentro» le escribió tres piezas buenas, guardadas en la base de datos. Falta ver con la IA real «Ampliar» y «Píntamelo».
