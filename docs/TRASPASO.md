@@ -6,6 +6,7 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
 
 ## 30-12-2026 · Las fichas son la base; las redes, no (LÉEME PRIMERO)
 
+- **Estado (30-12-2026, 00:07):** «hay que mejorarlo, pero de momento lo vamos a dejar así». En pausa por decisión suya. No ha dicho aún qué mejoraría: preguntárselo antes de tocar nada.
 - **Decisión suya:** «las redes neuronales no me convencen, o al menos no del todo. Las fichas resolvían mucho mejor y estéticamente eran más claras y potentes. Nos apalancamos en ellas y vemos cómo escalar».
 - **Qué se ha hecho:** `laboratorio/fichas/`, en el mismo artefacto que tenía «El plano» (https://claude.ai/artifact/3beL6n1FUX6DyTP6Wt59nV), que ahora se titula «Fichas». «Dentro» sigue aparte, sin tocar. `laboratorio/plano/` queda descartado.
 - **Cómo escalan sin meter unas dentro de otras:** (1) un tema es una **mesa** de fichas a color, todo a la vista; (2) una idea y sus escenas son una **fila** que se pasa de lado, y «Ampliar» añade fichas a la fila; (3) las uniones van al pie de cada ficha, con su porqué; (4) se **apartan** hasta seis, se ven juntas y de ahí sale otra ficha: su idea, una tabla que las compara, un resumen o un vídeo. La ficha nueva recuerda de cuáles sale (`de`).
