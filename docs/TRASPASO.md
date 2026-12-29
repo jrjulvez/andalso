@@ -4,7 +4,15 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Fase 2: motor y estructura (LÉEME PRIMERO)
+## 30-12-2026 · Bloqueo, y salida: que lo use él (LÉEME PRIMERO)
+
+- **Qué pasó:** «estamos en una situación de bloqueo». Se le habían puesto delante demasiadas decisiones de arquitectura seguidas. La discusión de app, web y quién paga la IA queda **aparcada** hasta saber si le engancha a él.
+- **Ahora:** quiere empezar a usarlo. Se queda en el artefacto «Fichas», con su Claude. Hay un cuarto tema, un libro que está leyendo (archivo privado, solo en el artefacto).
+- **Nuevo en el motor:** un tema puede ser un libro en lectura (`PARTES_LEE` y `lee: 1`). La persona marca por qué parte va, recibe una pregunta y la IA recibe la orden de no contar nada de lo que viene. Se guarda en `k-<tema>`.
+- **Una sola prueba:** si vuelve a abrirlo sin que se lo recuerden. No añadir funciones por iniciativa propia: arreglar lo que le chirríe.
+- **Ojo:** al hablar con él de ese libro, no destripar la trama ni enlazar páginas que la resuman.
+
+## 30-12-2026 · Fase 2: motor y estructura
 
 - **Decisión suya:** la IA no la vamos a pagar nosotros; cada persona conecta su cuenta. «Por eso igual lo mejor es una app».
 - **Comprobado el 30-12-2026:**
