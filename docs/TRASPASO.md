@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Las fichas son la base; las redes, no (LÉEME PRIMERO)
+## 30-12-2026 · Fase 2: motor y estructura (LÉEME PRIMERO)
+
+- **Decisión suya:** la IA no la vamos a pagar nosotros; cada persona conecta su cuenta. «Por eso igual lo mejor es una app».
+- **Comprobado el 30-12-2026:**
+  - **ChatGPT:** desde el 29-09-2026 existe «Sign in with ChatGPT» con uso del plan (Plus y Pro) en apps de terceros. Abierto a proyectos de código abierto y a los personales que corren en local; las apps de pago o alojadas en un servidor van a lista de espera. La documentación no confirma que valga en una app de iPhone. https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt
+  - **Apple (iOS 27):** el modelo del dispositivo y el de Private Cloud Compute no cuestan nada al desarrollador con menos de 2 millones de descargas; límite diario por persona; iPhone 15 Pro o posterior; hay que pedir permiso a Apple. https://developer.apple.com/videos/play/wwdc2026/319/
+  - **Claude:** Anthropic no permite a terceros el inicio de sesión de claude.ai. Vías: clave propia o conector (MCP).
+- **Propuesta, sin aprobar:** app con las fichas, motor por pasos con la IA intercambiable, todo guardado en el dispositivo y sin servidor propio de IA. Claude se queda como taller de pruebas. Primer paso: la misma petición con ChatGPT y con Apple, para comparar la calidad.
+
+## 30-12-2026 · Las fichas son la base; las redes, no
 
 - **Estado (30-12-2026, 00:07):** «hay que mejorarlo, pero de momento lo vamos a dejar así». En pausa por decisión suya. No ha dicho aún qué mejoraría: preguntárselo antes de tocar nada.
 - **Decisión suya:** «las redes neuronales no me convencen, o al menos no del todo. Las fichas resolvían mucho mejor y estéticamente eran más claras y potentes. Nos apalancamos en ellas y vemos cómo escalar».
