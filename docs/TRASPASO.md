@@ -4,7 +4,14 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 29-12-2026 · «El plano»: todo a la vista, sin fichas dentro de fichas (LÉEME PRIMERO)
+## 29-12-2026 · «Estamos siendo muy poco flexibles» (LÉEME PRIMERO)
+
+- **Su crítica a «El plano»:** se habían unido dos temas suyos que no tienen nada que ver, sin que lo pidiera. No tiene sentido.
+- **Regla:** un tema no se cruza con otro si él no lo pide. Solo quedan las uniones entre temas que constan en las propias obras. La IA ya no recibe los demás temas salvo que él los nombre al escribir, y el código descarta las uniones que se los salten. «Unir con otra» sigue libre: ahí decide él.
+- **Regla:** ninguna plantilla para todos los temas. Las instrucciones pedían siempre 5 cosas, o de 4 a 6 ideas con 3 escenas, y todo contado como una novela. Ahora la cantidad y la forma las marca el tema.
+- **Lo que sigue rígido y está sin resolver:** todos los temas se ven igual (círculos en columnas), sea un libro, una plantilla de fútbol o una guerra. Está pendiente de que él diga por dónde lo nota más.
+
+## 29-12-2026 · «El plano»: todo a la vista, sin fichas dentro de fichas
 
 - **Su crítica a «Dentro»:** entrar de una ficha en otra «puede complicar la relación y la navegación», además de la complejidad para analizar un tema. Es verdad: «Dentro» es un árbol y las relaciones van de lado a lado. Dijo «rehazlo y lo vemos».
 - **Qué se ha hecho:** `laboratorio/plano/`, artefacto privado https://claude.ai/artifact/3beL6n1FUX6DyTP6Wt59nV (slug `1508920c-5139-4743-8a19-d5fd2c12119e`). Todos los temas en un solo plano. Al tocar una cosa no se entra en ella: se acercan las que se unen a ella, cada una con su porqué, y se lee su texto entero. «Dentro» sigue igual, para comparar.
