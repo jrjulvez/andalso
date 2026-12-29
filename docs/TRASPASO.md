@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Bloqueo, y salida: que lo use él (LÉEME PRIMERO)
+## 30-12-2026 · Vídeos de los que se tira, y que se mandan (LÉEME PRIMERO)
+
+- **Qué le funciona:** los vídeos explicativos, sobre todo los de «La insoportable levedad del ser» y los de fútbol. Volvió a abrirlos él solo.
+- **Su crítica:** «es muy cerrado. Te crea el vídeo y no te deja interactuar». Quiere construir sobre ellos, ampliar lo que interese y abrir líneas nuevas.
+- **Hecho (`sala.js`):** se para en cualquier frase con «Tirar de aquí». Cada frase trae una o dos preguntas (`lineas.js`; en los de la IA, `abre` en cada paso). Lo que se pide sale como **línea**: otro vídeo de 4 o 5 pasos que cuelga de esa frase y, a la vez, una ficha del tema (`rama: {v, d, q}`). De una línea sale otra. Al volver a pasar por la frase, el vídeo la ofrece. Si corrige, la IA cambia ese momento, con deshacer (solo en los vídeos hechos con guion).
+- **Compartir (`exporta.js`):** «Mandárselo a alguien» saca un MP4 vertical de 1080 × 1920, con portada y sin sonido, dibujado en el propio navegador (WebCodecs y mp4-muxer, licencia MIT). Sin servidor y sin coste. Las frases tienen que entenderse sin haber estado en la conversación.
+- **La IA real ya ha montado un tema entero** pedido por él (historia, 18 fichas con fechas y cifras).
+- **Probado** con Playwright, móvil y ordenador, IA simulada; el MP4 se abre y se lee entero. **Sin probar:** líneas con la IA real y guardar o compartir desde un iPhone real.
+- **Falta:** compartir la versión que se puede tocar. Hoy pide cuenta de Claude; lo natural es que viva en la web.
+
+## 30-12-2026 · Bloqueo, y salida: que lo use él
 
 - **Qué pasó:** «estamos en una situación de bloqueo». Se le habían puesto delante demasiadas decisiones de arquitectura seguidas. La discusión de app, web y quién paga la IA queda **aparcada** hasta saber si le engancha a él.
 - **Ahora:** quiere empezar a usarlo. Se queda en el artefacto «Fichas», con su Claude. Hay un cuarto tema, un libro que está leyendo (archivo privado, solo en el artefacto).

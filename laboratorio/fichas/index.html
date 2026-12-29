@@ -55,7 +55,15 @@ body.ficha #f{bottom:9px}.den{padding:84px 22px 36px;max-width:620px;margin:0 au
 .fi,.fi:only-child{width:min(600px,46vw)}.fi:first-child{margin-left:max(0px,calc(50vw - 300px))}.fi:first-child,.fi:last-child{scroll-snap-align:center}.fi:last-child{margin-right:calc(50vw - 300px)}.fi{scroll-snap-stop:normal}.den{padding:96px 44px 40px}.co{padding:86px 28px 24px;flex-basis:30%}.co h2{font-size:30px}.co>p{font-size:18px}.pa{padding:32px 48px 0;max-width:860px}.fr{padding:92px 48px 32px}}
 #sala{position:fixed;inset:0;background:#fff;z-index:9}#sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #dice{margin:0;position:fixed;line-height:1.14;letter-spacing:-.01em;text-wrap:balance;white-space:pre-line;pointer-events:none}
-#sig{color:var(--tinta);position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#fff;border-radius:99px;min-height:50px;padding:10px 24px;font-size:19px;white-space:nowrap;box-shadow:0 0 0 4px var(--tinta)}
+#miga{position:fixed;left:12px;top:12px;z-index:1;max-width:70%}
+#flo{position:fixed;left:16px;right:16px;bottom:80px;display:flex;flex-wrap:wrap-reverse;gap:8px;justify-content:center;pointer-events:none}#flo button{pointer-events:auto;min-height:46px;padding:9px 18px;border-radius:99px;font-size:17px;line-height:1.15;background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+#flo #linea,.li{background:#EDB03A;color:var(--tinta);display:flex;align-items:center;gap:9px}#linea svg,.li svg,.ve svg{width:15px;height:15px;fill:currentColor;flex:none}
+#mom{position:fixed;left:0;right:0;bottom:68px;max-height:58%;overflow-y:auto;background:var(--tinta);color:#fff;padding:16px 16px 6px}#mom>*{max-width:620px;margin-left:auto;margin-right:auto}
+.mt{font-size:21px;line-height:1.15}.mq{font-size:17px;line-height:1.35;margin-top:6px!important;padding-bottom:12px}.mr{display:grid;gap:7px;margin-top:11px}.li{min-height:46px;padding:9px 16px;border-radius:14px;font-size:17.5px;line-height:1.2}
+.mc{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.mc:empty{display:none}.mc button{min-height:44px;padding:9px 15px;border-radius:99px;font-size:16.5px;line-height:1.2;box-shadow:inset 0 0 0 2px #fff}
+#mf{display:flex;align-items:flex-end;gap:6px;background:#fff;color:var(--tinta);border-radius:29px;padding:5px;margin-top:11px}#mf:focus-within{box-shadow:0 0 0 3px var(--rosa)}#mf textarea{flex:1;border:0;background:none;outline:0;resize:none;height:48px;font-size:17px;line-height:1.35;padding:13px 4px 8px 15px}#mf textarea::placeholder{color:#5B578A;opacity:1}#mf button{width:48px;height:48px;border-radius:50%;background:#E5322D;color:#fff;display:grid;place-items:center;flex:none}#mf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.me{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.me button{min-height:40px;font-size:16.5px;text-decoration:underline;text-underline-offset:4px}
+.ve{display:flex;align-items:center;gap:10px;margin-top:16px}.viendo #av{z-index:12;bottom:calc(78px + var(--pan,60px))}.mc .lleno{background:#EDB03A;color:var(--tinta);box-shadow:none}#partes{position:relative}#partes u{position:absolute;top:6px;width:9px;height:9px;border-radius:50%;background:#EDB03A;transform:translateX(-50%);pointer-events:none}
 #pie{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px}
 #pie>button{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;flex:none}#pie>button#todos{background:none;color:#fff}#pie svg{width:20px;height:20px;fill:currentColor}
 #partes{flex:1;display:flex;gap:4px;max-width:620px}#partes button{height:46px;display:flex;align-items:center}#partes i{display:block;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}#partes b{display:block;height:100%;width:0;background:#fff}
@@ -65,7 +73,7 @@ body.ficha #f{bottom:9px}.den{padding:84px 22px 36px;max-width:620px;margin:0 au
 <div id="arriba"><button class="pil" id="sube" hidden></button><button class="pil" id="mesaB" hidden></button><button class="pil" id="junt" hidden></button></div>
 <p id="av" role="status"></p>
 <form id="f"><textarea id="q" rows="1"></textarea><button aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-<section id="sala" hidden><canvas id="c" role="img"></canvas><p id="dice"></p><button id="sig" hidden></button><div id="pie"><button id="todos" aria-label="Volver"><svg viewBox="0 0 20 20"><path d="M12.5 2.5L5 10l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="ir" aria-label="Parar"></button><div id="partes"></div></div></section>
+<section id="sala" hidden><canvas id="c" role="img"></canvas><p id="dice"></p><button id="miga" class="pil" hidden></button><div id="flo"><button id="linea" hidden></button><button id="tirar" hidden>Tirar de aquí</button></div><div id="mom" hidden aria-live="polite"></div><div id="pie"><button id="todos" aria-label="Volver"><svg viewBox="0 0 20 20"><path d="M12.5 2.5L5 10l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="ir" aria-label="Parar"></button><div id="partes"></div></div></section>
 <script src="comun.js"></script>
 <script src="novela.js"></script>
 <script src="retorno.js"></script>
@@ -73,12 +81,14 @@ body.ficha #f{bottom:9px}.den{padding:84px 22px 36px;max-width:620px;margin:0 au
 <script src="elegir.js"></script>
 <script src="kitsch.js"></script>
 <script src="sala.js"></script>
+<script src="exporta.js"></script>
 <script src="dibujos.js"></script>
 <script src="guion.js"></script>
 <script src="contenido.js"></script>
 <script src="nietzsche.js"></script>
 <script src="relaciones.js"></script>
 <script src="formas.js"></script>
+<script src="lineas.js"></script>
 <script src="ia.js"></script>
 <script src="fichas.js"></script>
 </body>
