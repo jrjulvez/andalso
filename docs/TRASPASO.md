@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 29-12-2026 · «Estamos siendo muy poco flexibles» (LÉEME PRIMERO)
+## 30-12-2026 · Las fichas son la base; las redes, no (LÉEME PRIMERO)
+
+- **Decisión suya:** «las redes neuronales no me convencen, o al menos no del todo. Las fichas resolvían mucho mejor y estéticamente eran más claras y potentes. Nos apalancamos en ellas y vemos cómo escalar».
+- **Qué se ha hecho:** `laboratorio/fichas/`, en el mismo artefacto que tenía «El plano» (https://claude.ai/artifact/3beL6n1FUX6DyTP6Wt59nV), que ahora se titula «Fichas». «Dentro» sigue aparte, sin tocar. `laboratorio/plano/` queda descartado.
+- **Cómo escalan sin meter unas dentro de otras:** (1) un tema es una **mesa** de fichas a color, todo a la vista; (2) una idea y sus escenas son una **fila** que se pasa de lado, y «Ampliar» añade fichas a la fila; (3) las uniones van al pie de cada ficha, con su porqué; (4) se **apartan** hasta seis, se ven juntas y de ahí sale otra ficha: su idea, una tabla que las compara, un resumen o un vídeo. La ficha nueva recuerda de cuáles sale (`de`).
+- **La rigidez:** una ficha puede ser texto, cifras, fechas, tabla, puntos, un dibujo del campo o una frase suya (`forma` en `formas.js`; la IA también las elige). Por eso cada mesa sale distinta según el tema.
+- **Lo suyo se distingue:** fondo oscuro y letra amarilla, «Lo dices tú».
+- **Probado** con Playwright e IA simulada, móvil y ordenador, incluido guardar y recuperar. **Sin probar:** la IA real en «Ampliar», «Compáralas», «Resúmelas», «Hazme un vídeo» y tema nuevo, y un iPhone real (pasar fichas de lado con el dedo).
+
+## 29-12-2026 · «Estamos siendo muy poco flexibles»
 
 - **Su crítica a «El plano»:** se habían unido dos temas suyos que no tienen nada que ver, sin que lo pidiera. No tiene sentido.
 - **Regla:** un tema no se cruza con otro si él no lo pide. Solo quedan las uniones entre temas que constan en las propias obras. La IA ya no recibe los demás temas salvo que él los nombre al escribir, y el código descarta las uniones que se los salten. «Unir con otra» sigue libre: ahí decide él.
