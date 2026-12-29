@@ -11,7 +11,9 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
   - **ChatGPT:** desde el 29-09-2026 existe «Sign in with ChatGPT» con uso del plan (Plus y Pro) en apps de terceros. Abierto a proyectos de código abierto y a los personales que corren en local; las apps de pago o alojadas en un servidor van a lista de espera. La documentación no confirma que valga en una app de iPhone. https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt
   - **Apple (iOS 27):** el modelo del dispositivo y el de Private Cloud Compute no cuestan nada al desarrollador con menos de 2 millones de descargas; límite diario por persona; iPhone 15 Pro o posterior; hay que pedir permiso a Apple. https://developer.apple.com/videos/play/wwdc2026/319/
   - **Claude:** Anthropic no permite a terceros el inicio de sesión de claude.ai. Vías: clave propia o conector (MCP).
-- **Propuesta, sin aprobar:** app con las fichas, motor por pasos con la IA intercambiable, todo guardado en el dispositivo y sin servidor propio de IA. Claude se queda como taller de pruebas. Primer paso: la misma petición con ChatGPT y con Apple, para comparar la calidad.
+- **Condición suya (00:14):** no puede depender de que la gente tenga ChatGPT. Cree además que cada vez se harán más cosas dentro de las IA, «o de alguna manera diferente a como se hace ahora, más interconectado».
+- **Propuesta corregida, sin aprobar:** el centro es la bitácora (fichas en un formato abierto y reglas del motor), no una pantalla ni una IA concreta. Sin ninguna IA: leer temas ya hechos, guardar, componer. Con IA: la del dispositivo, la cuenta que se conecte o, con cualquiera, mandar la petición a su app de IA y traer la respuesta con Compartir. Pendiente de que él diga si acepta que sin IA no se pueda ampliar.
+- **Propuesta anterior:** app con las fichas, motor por pasos con la IA intercambiable, todo guardado en el dispositivo y sin servidor propio de IA. Claude se queda como taller de pruebas. Primer paso: la misma petición con ChatGPT y con Apple, para comparar la calidad.
 
 ## 30-12-2026 · Las fichas son la base; las redes, no
 
