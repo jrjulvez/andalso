@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Dentro</title>
-<meta name="claude:search" content="Un tema que se recorre acercándose: cada idea se abre al hacer zoom y dentro hay escenas, preguntas y vídeos. Trae La insoportable levedad del ser de Kundera escrita en cuatro niveles. Se puede preguntar o discutir lo que pone, y crear temas nuevos con Claude. Mapa mental con zoom, estudiar un libro, filosofía a través de novelas.">
+<meta name="claude:search" content="Un tema que se recorre acercándose: cada idea se abre al hacer zoom y dentro hay escenas, preguntas y vídeos. Trae La insoportable levedad del ser de Kundera y Nietzsche explicado a fondo. Cualquier punto se puede ampliar a un tema entero o pintar en un gráfico animado de 45 segundos. Se puede preguntar o discutir lo que pone, y crear temas nuevos con Claude. Mapa mental con zoom, estudiar un libro, filosofía a través de novelas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
 <style>
 :root{color-scheme:light;--tinta:#1E1B4B;--rosa:#FF9CC2}
@@ -15,6 +15,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;backgr
 #mapa{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #arriba{position:fixed;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
 .pil{pointer-events:auto;min-height:44px;padding:9px 16px;border-radius:99px;background:var(--tinta);color:#fff;font-size:16px;line-height:1.2;text-decoration:none;display:flex;align-items:center;gap:7px;box-shadow:0 0 0 2px #fff;white-space:nowrap;overflow:hidden}
+.oc{background:#EDB03A;color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}.ro{background:#E5322D;box-shadow:0 0 0 2px var(--tinta)}.pil:disabled{opacity:.6}@media(max-width:480px){.pil{padding:9px 13px;font-size:15.5px}#der{gap:6px}}
 .pil span{overflow:hidden;text-overflow:ellipsis}#der{display:flex;gap:8px;margin-left:auto;flex:none}
 </style>
 </head>
@@ -35,7 +36,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;backgr
 #pie>button{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;flex:none}#pie>button#todos{background:none;color:#fff}#pie svg{width:20px;height:20px;fill:currentColor}
 #partes{flex:1;display:flex;gap:4px;max-width:620px}#partes button{height:46px;display:flex;align-items:center}#partes i{display:block;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}#partes b{display:block;height:100%;width:0;background:#fff}
 </style>
-<div id="arriba"><button class="pil" id="sube" hidden></button><div id="der"><button class="pil" id="quita" hidden>Quitar</button><a class="pil" id="fu" target="_blank" rel="noopener" hidden></a></div></div>
+<div id="arriba"><button class="pil" id="sube" hidden></button><div id="der"><button class="pil oc" id="ampl" hidden></button><button class="pil ro" id="pint" hidden></button></div></div>
 <div id="lis" aria-live="polite"></div>
 <p id="av" role="status"></p>
 <form id="f"><textarea id="q" rows="1" aria-label="Pregunta o discute"></textarea><button aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -48,7 +49,9 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;backgr
 <script src="kitsch.js"></script>
 <script src="sala.js"></script>
 <script src="dibujos.js"></script>
+<script src="guion.js"></script>
 <script src="contenido.js"></script>
+<script src="nietzsche.js"></script>
 <script src="dentro.js"></script>
 </body>
 </html>

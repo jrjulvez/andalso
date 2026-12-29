@@ -4,7 +4,18 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 29-12-2026 · MVP «Dentro»: acercarse es entrar (LÉEME PRIMERO)
+## 29-12-2026 · «Es el mejor concepto hasta ahora»: ampliar y pintar (LÉEME PRIMERO)
+
+- **Reacción a «Dentro»:** «es muy bueno», «es el mejor concepto hasta ahora». **«Dentro» es la base a partir de ahora.** Pide poder ampliar un tema (una explicación filosófica de Nietzsche), funcionar «de forma neuronal» y más gráficos dinámicos como los de los vídeos.
+- **La IA de verdad funciona:** en su primera visita entró hasta el tercer nivel y «Más dentro» le escribió tres piezas buenas, guardadas en la base de datos. Falta ver con la IA real «Ampliar» y «Píntamelo».
+- **Ampliar:** cualquier punto se convierte en un tema entero dentro de él (`mundo: 1`, 5 puertas con 3 escenas). Si se escribe algo abajo antes de pulsarlo, es el enfoque. La IA recibe la lista de sitios que ya existen y puede devolver uniones (`va: id`), que salen como círculos con flecha. Al saltar por una, el botón de arriba vuelve al sitio de partida.
+- **Píntamelo:** la IA escribe un **guion** en JSON (pasos con frase, fondo, suelo y objetos) y `guion.js` lo anima: si un objeto conserva su `i`, el motor hace la transición, y si cambia de dibujo, se transforma. No se ejecuta código escrito por la IA. Se corrigen solos los colores que no contrastan y lo que se sale.
+- **Nietzsche, a fondo** (`nietzsche.js`): escrito a mano, 70 piezas y cuatro gráficos hechos con ese mismo formato de guion, para comprobar que da el nivel.
+- **Dibujos:** `dibujos.js` pasa a unos 75 objetos de dos colores.
+- **No cambiar el orden de los hijos** en `contenido.js` ni `nietzsche.js`: los identificadores salen de la posición y lo guardado cuelga de ellos. Lo nuevo, al final.
+- **Probado** con Playwright e IA simulada, móvil y ordenador. **Sin probar:** calidad de los guiones de la IA real y un iPhone real.
+
+## 29-12-2026 · MVP «Dentro»: acercarse es entrar
 
 - **Qué pidió:** un MVP muy básico para ver si se le ha entendido. Su crítica, que dice recurrente: la red «funcionaba a nivel visual pero luego estaba vacío de contenido»; imaginaba «que al hacer zoom podías ampliar y ver más cosas».
 - **Qué se ha hecho:** `laboratorio/dentro/`, artefacto privado https://claude.ai/artifact/GTc9ffm8v4aubRvYeymVGy (slug `7d30145b-a07d-48d5-b10e-3b9c1de2d04e`). Un solo tema escrito en cuatro niveles (86 cosas, unas 2.800 palabras). Todo es un círculo con su texto y más círculos dentro. Sin fichas ni paneles.

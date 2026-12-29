@@ -49,3 +49,39 @@ const DIB = {
   mundo(T, A) { circ(0, 0, 24, T); g.strokeStyle = A; g.lineWidth = 3.5; g.beginPath(); g.ellipse(0, 0, 10, 24, 0, 0, 7); g.stroke(); linea(A, 3.5, [-24, 0], [24, 0]); }, estrella: (T, A) => mancha(0, 0, 21, A), flor: (T, A) => { for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; circ(Math.cos(a) * 14, Math.sin(a) * 14, 10, T); } circ(0, 0, 8, A); }
 };
 const DIBIA = Object.keys(DIB).filter(k => !['video', 'mas', 'uno', 'vacio'].includes(k));
+// ---------- más objetos, para que se pueda pintar casi cualquier tema ----------
+const poli_ = (f, ...p) => { g.fillStyle = f; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
+Object.assign(DIB, {
+  farol(T, A, t) { linea(T, 4, [-9, -21], [-6, -29], [6, -29], [9, -21]); poli_(T, [-15, -15], [0, -25], [15, -15]); cuadro_(-13, -14, 26, 32, 2, A); con({ y: 4, k: .5 + Math.sin(t * 6) * .04 }, () => llama(0, 0, 18, '#E5322D')); cuadro_(-16, 18, 32, 7, 2, T); },
+  martillo(T, A, t) { con({ gi: .5 + Math.sin(t * 2) * .12 }, () => { cuadro_(-4, -12, 8, 42, 3, A); cuadro_(-20, -27, 40, 18, 4, T); }); },
+  corona(T, A) { poli_(A, [-26, 16], [-28, -16], [-13, 0], [0, -22], [13, 0], [28, -16], [26, 16]); cuadro_(-26, 14, 52, 8, 2, T); circ(0, -22, 4.5, T); circ(-28, -16, 4, T); circ(28, -16, 4, T); },
+  cadena(T, A) { [-19, 0, 19].forEach((x, i) => { g.strokeStyle = i === 1 ? A : T; g.lineWidth = 6; g.beginPath(); g.ellipse(x, 0, 13, 8.5, 0, 0, 7); g.stroke(); }); },
+  planta(T, A, t) { const v = Math.sin(t * 1.3) * 2; g.strokeStyle = T; g.lineWidth = 4.5; g.beginPath(); g.moveTo(0, 29); g.quadraticCurveTo(-3, 5, v, -16); g.stroke(); [[-1, 8, -1], [1, -2, 1]].forEach(([s2, y]) => { g.fillStyle = A; g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(s2 * 12, y - 18, s2 * 27, y - 12); g.quadraticCurveTo(s2 * 18, y + 4, 0, y); g.fill(); }); g.fillStyle = A; g.beginPath(); g.ellipse(v, -22, 6, 9, 0, 0, 7); g.fill(); },
+  cordero(T, A) { [[-13, 13], [-5, 14], [7, 14], [14, 13]].forEach(p => linea(T, 4, p, [p[0], 26])); [[-14, 0, 11], [-5, -8, 12], [7, -7, 12], [14, 2, 11], [0, 6, 13]].forEach(p => circ(p[0], p[1], p[2], A)); g.fillStyle = T; g.beginPath(); g.ellipse(-22, -7, 7, 9, .3, 0, 7); g.fill(); },
+  pajaro(T, A, t) { const v = Math.sin(t * 4) * 7; g.strokeStyle = T; g.lineWidth = 7; g.beginPath(); g.moveTo(-30, -8 + v); g.quadraticCurveTo(-14, -20 - v, 0, 3); g.quadraticCurveTo(14, -20 - v, 30, -8 + v); g.stroke(); circ(0, 4, 5, A); },
+  pelota(T, A, t) { circ(0, 0, 24, A); con({ gi: t * 1.2 }, () => { g.fillStyle = T; [0, 2.094, 4.189].forEach(a => { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 24, a, a + 1.047); g.fill(); }); circ(0, 0, 6, '#fff'); }); },
+  mascara(T, A) { g.fillStyle = A; g.beginPath(); g.moveTo(-26, -20); g.quadraticCurveTo(0, -30, 26, -20); g.quadraticCurveTo(26, 22, 0, 29); g.quadraticCurveTo(-26, 22, -26, -20); g.fill(); [-11, 11].forEach(x => { g.fillStyle = T; g.beginPath(); g.ellipse(x, -7, 7, 4, 0, 0, 7); g.fill(); }); g.strokeStyle = T; g.lineWidth = 4; g.beginPath(); g.arc(0, 6, 11, .3, 2.84); g.stroke(); },
+  escalera(T, A) { poli_(T, [-28, 26], [-28, 12], [-14, 12], [-14, -1], [0, -1], [0, -14], [14, -14], [14, -27], [28, -27], [28, 26]); cuadro_(14, -27, 14, 5, 0, A); },
+  reloj(T, A, t) { circ(0, 0, 26, T); circ(0, 0, 20, '#fff'); linea(TINTA, 4, [0, 0], [Math.sin(t * .2) * 9, -Math.cos(t * .2) * 9]); linea(A, 3.5, [0, 0], [Math.sin(t) * 15, -Math.cos(t) * 15]); },
+  copa(T, A) { poli_(A, [-17, -27], [17, -27], [11, 0], [0, 6], [-11, 0]); linea(T, 5, [0, 6], [0, 22]); cuadro_(-13, 21, 26, 6, 2, T); aro(-19, -16, 6, T, 4); aro(19, -16, 6, T, 4); },
+  carta(T, A) { cuadro_(-28, -19, 56, 38, 3, T); linea('#fff', 3.5, [-24, -14], [0, 5], [24, -14]); circ(0, 5, 6, A); },
+  barco(T, A, t) { con({ gi: Math.sin(t * 1.4) * .06 }, () => { poli_(T, [-28, 8], [28, 8], [18, 24], [-18, 24]); linea(T, 4, [0, 8], [0, -28]); poli_(A, [4, -26], [4, 3], [25, 3]); poli_('#fff', [-4, -18], [-4, 3], [-19, 3]); }); },
+  arbol(T, A) { cuadro_(-4, 4, 8, 25, 1, T); [[-12, -4, 13], [12, -4, 13], [0, -15, 15]].forEach(p => circ(p[0], p[1], p[2], A)); },
+  nube(T, A) { [[-15, 4, 12], [0, -6, 16], [16, 3, 13]].forEach(p => circ(p[0], p[1], p[2], T)); cuadro_(-16, 2, 33, 14, 7, T); },
+  rayo(T, A) { poli_(A, [6, -30], [-17, 4], [-2, 4], [-7, 30], [17, -7], [2, -7]); },
+  engranaje(T, A, t) { con({ gi: t * .6 }, () => { for (let i = 0; i < 8; i++) con({ gi: i * .7854 }, () => cuadro_(-5, -29, 10, 13, 2, T)); circ(0, 0, 21, T); circ(0, 0, 9, A); }); },
+  llave(T, A) { aro(-15, 0, 11, A, 7); linea(T, 7, [-3, 0], [28, 0]); linea(T, 6, [15, 0], [15, 11]); linea(T, 6, [25, 0], [25, 9]); },
+  movil(T, A) { cuadro_(-16, -29, 32, 58, 6, T); cuadro_(-11, -22, 22, 40, 1, '#fff'); cuadro_(-7, -16, 14, 13, 2, A); cuadro_(-7, 2, 14, 3.5, 1, TINTA); cuadro_(-7, 9, 9, 3.5, 1, TINTA); },
+  edificio(T, A) { cuadro_(-19, -28, 38, 57, 2, T); for (let f = 0; f < 4; f++) for (let k = 0; k < 3; k++) cuadro_(-13 + k * 10, -22 + f * 11, 6, 6, 1, (f * 3 + k) % 4 === 1 ? A : '#fff'); cuadro_(-4, 20, 8, 9, 0, A); },
+  templo(T, A) { poli_(T, [-30, -10], [0, -28], [30, -10]); [-20, -7, 7, 20].forEach(x => cuadro_(x - 3.5, -7, 7, 28, 0, T)); cuadro_(-29, 21, 58, 7, 1, T); circ(0, -16, 4, A); },
+  espada(T, A) { con({ gi: .6 }, () => { poli_(T, [-4, 9], [-4, -24], [0, -31], [4, -24], [4, 9]); cuadro_(-14, 8, 28, 6, 2, A); cuadro_(-3, 13, 6, 16, 2, T); }); },
+  flecha(T, A) { linea(T, 8, [-25, 0], [20, 0]); linea(T, 8, [6, -15], [22, 0], [6, 15]); },
+  balon(T, A, t) { con({ gi: t * .5 }, () => { circ(0, 0, 25, '#fff'); aro(0, 0, 24, T, 3.5); const p = [0, 1, 2, 3, 4].map(i => [Math.sin(i * 1.2566) * 10, -Math.cos(i * 1.2566) * 10]); poli_(T, ...p); p.forEach(q => linea(T, 3, q, [q[0] * 2.2, q[1] * 2.2])); }); },
+  micro(T, A) { cuadro_(-9, -29, 18, 33, 9, A); g.strokeStyle = T; g.lineWidth = 5; g.beginPath(); g.arc(0, -5, 16, 0, 3.142); g.stroke(); linea(T, 5, [0, 11], [0, 26]); linea(T, 5, [-11, 27], [11, 27]); },
+  urna(T, A) { cuadro_(-9, -29, 18, 20, 1, '#fff'); borde_(-9, -29, 18, 20, 1, T, 2.5); cuadro_(-26, -11, 52, 38, 3, T); cuadro_(-14, -6, 28, 5, 2, A); },
+  cohete(T, A, t) { con({ gi: .5 }, () => { con({ y: 24, k: .55 + Math.sin(t * 9) * .08, gi: 3.14 }, () => llama(0, 0, 18, '#E5322D')); g.fillStyle = T; g.beginPath(); g.moveTo(0, -31); g.quadraticCurveTo(15, -12, 10, 15); g.lineTo(-10, 15); g.quadraticCurveTo(-15, -12, 0, -31); g.fill(); circ(0, -7, 5.5, A); poli_(A, [-10, 3], [-20, 18], [-9, 15]); poli_(A, [10, 3], [20, 18], [9, 15]); }); },
+  cruz(T, A) { cuadro_(-5, -29, 10, 58, 1, T); cuadro_(-19, -14, 38, 10, 1, T); },
+  semilla(T, A) { con({ gi: .4 }, () => { g.fillStyle = T; g.beginPath(); g.ellipse(0, 0, 11, 18, 0, 0, 7); g.fill(); linea(A, 3.5, [0, -11], [0, 7]); }); },
+  jaula(T, A) { g.strokeStyle = T; g.lineWidth = 5; g.beginPath(); g.moveTo(-23, 26); g.lineTo(-23, -5); g.bezierCurveTo(-23, -33, 23, -33, 23, -5); g.lineTo(23, 26); g.closePath(); g.stroke(); [-11, 0, 11].forEach(x => linea(T, 4, [x, -21], [x, 26])); }, punto: (T, A) => circ(0, 0, 16, T)
+});
+DIBIA.splice(0, DIBIA.length, ...Object.keys(DIB).filter(k => !['video', 'mas', 'uno', 'vacio', 'punto', 'pregunta'].includes(k)), 'pregunta');
