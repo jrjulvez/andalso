@@ -4,7 +4,14 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 28-12-2026 · «Poder ver todo lo que he construido» (LÉEME PRIMERO)
+## 29-12-2026 · Un tema hecho conversando (LÉEME PRIMERO)
+
+- **Qué pasó:** el fundador abrió un tema de fútbol en el chat, sin anunciarlo como tema. Empezó con un enlace y una duda pequeña; la pregunta grande apareció en medio.
+- **Qué se aprende:** (1) discute y corrige, y esas correcciones son las que más hacen avanzar el tema; (2) el dibujo se rehízo dos veces con lo que él decía, así que tiene que ser algo vivo que cambia al hablar, no un resultado final; (3) una condición suya («si pasa esto, se queda; si no, se va») se convirtió en dos versiones del mismo dibujo; (4) mensajes de una frase, respuestas cortas con postura.
+- **Fallo a evitar:** la IA dio por buena una alineación sin comprobar un cambio de posición ya conocido. Antes de dibujar el estado de algo, comprobarlo.
+- **Hipótesis para la fase 1, sin aprobar:** el chat lleva el tema y el dibujo se actualiza solo a medida que se habla.
+
+## 28-12-2026 · «Poder ver todo lo que he construido»
 
 - **Qué pidió:** novelas recomendadas; entrar en un libro que tiene sin leer con caminos y preguntas; unirlo a otro tema suyo; y ver todo lo construido y ampliar «esa red neuronal». «Tenemos que seguir yendo por pasos».
 - **Qué se ha hecho:** «Mi red» (`laboratorio/red/`), artefacto privado https://claude.ai/artifact/7SEeHnW1c2ArJTGi1sRJt5 (slug `341cd57e-4c57-48ec-93e6-24a62d04f996`). Lienzo con lo que ya ha recorrido (relleno) y lo que se le ofrece (punteado). Cada unión lleva su porqué. Tocar una cosa la acerca; «Abrir más caminos» y «Pregunta algo sobre esto» usan el Claude de quien mira (`sample`, con búsqueda web). Las ideas ponen su vídeo de 45 segundos dentro de la misma página.
