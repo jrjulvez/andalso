@@ -4,7 +4,16 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Nueva base: el vídeo que puedes defender (LÉEME PRIMERO)
+## 30-12-2026 · Un acompañamiento para pensar, con versión director (LÉEME PRIMERO)
+
+- **Lo que ha dicho:** el reel en 3D «no está a la altura», «no se acerca ni a las mediocres de Instagram». Exige detalle y «boom»: «la representación gráfica no puede ser un acompañamiento de la palabra». Y corrige el rumbo: **no es un compositor de reels**. Es traerte un tema o un enlace, construir, relacionar, preguntar, tener tu esquema, leer un libro con apuntes; y luego, en «versión director», elegir fichas, duración y detalle y que se monte. Sirve para estudiar, para entender y para compartir en familia. «Hay que conseguir que esto sea tu acompañamiento».
+- **Ya no es andalso ni ERA.** Nombre pendiente; propuestas en el chat, sin comprobar dominio ni marca.
+- **Hecho en «Fichas»: Versión director.** Se pide con palabras propias, se elige duración (30 s, 1 min, 2 min), para qué (contarlo, entenderlo, estudiarlo), todo seguido o por partes, y las fichas en orden. Primero sale el **guion**, que él corrige; solo después se dibuja, con sus frases exactas. Cada montaje se guarda en el tema (`monta`) y se puede cambiar. En `ia.js`: `director` y `monta`. Probado con IA simulada; con la real, sin probar.
+- **Decisión gráfica, con cifras:** el 3D hecho a mano tiene techo. Vídeo generado: de 2,2 a 5,1 USD por plano (30 a 60 por reel), descartado. **Imagen generada: 0,07 USD**, y nuestro motor la mueve (`laboratorio/cine/`: profundidad, fuego, sombras, rayos de luz, nieve, faros que se apagan, cámara; sonido propio). Un vídeo de 12 planos saldría por unos 0,85 USD. Prueba enviada: la caverna de Platón y Moscú 1941, 30 s.
+- **Límites vistos:** el generador rechazó una figura del dictador; no se ha insistido. Las imágenes son escenificaciones, no documentos: hay que rotularlo en temas de historia y actualidad. Las imágenes no están en el repo.
+- **Falta:** su visto bueno al nivel; las imágenes originales, que tiene que adjuntar él; unir imagen, mapas exactos y voz en un solo montaje; quién paga las imágenes.
+
+## 30-12-2026 · Nueva base: el vídeo que puedes defender
 
 - **Decisión del fundador:** «investigas un tema de verdad y de ahí sale un vídeo que puedes defender. No cambia lo que hemos construido; cambia para quién es. Esta es la base de lo que somos». El público pasa a ser quien hace vídeos.
 - **Hay que cambiar el nombre.** Pendiente: propuestas hechas en el chat; ningún dominio ni marca comprobados.

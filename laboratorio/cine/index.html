@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:YS;src:url(ys.woff2)}body{margin:0;background:#000}canvas{height:100vh}</style><canvas id=c width=1080 height=1920></canvas><b style="font-family:YS">á</b><script>
+const AN=1080,AL=1920,G=document.createElement('canvas');G.width=AN;G.height=AL;const g=G.getContext('webgl',{preserveDrawingBuffer:true}),k=document.getElementById('c').getContext('2d');
+const FS=`precision highp float;uniform sampler2D I;uniform float t,dur,esc,fu,luz,som,blanco,apaga,niebla;uniform vec3 cam;uniform vec2 par;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
+float hondo(vec2 p){if(esc<.5){float d=.12;d=mix(d,.42,smoothstep(.62,.67,p.y));d=mix(d,.8,smoothstep(.69,.75,p.y));d=mix(d,1.15,smoothstep(.86,.93,p.y));d*=smoothstep(.12,.42,p.y);return d;}float d=smoothstep(.2,1.,p.y);return d*d*1.2+.02;}
+void main(){vec2 q=vec2(v.x,1.-v.y);vec2 p=(q-.5)/cam.z+cam.xy;
+ for(int i=0;i<4;i++){float d=hondo(p);vec2 b=(q-.5)/cam.z+cam.xy;p=b-par*d-(esc>.5?(b-vec2(.55,.2))*niebla*d:vec2(0.));}
+ vec2 r=p;
+ if(esc<.5){ // caverna
+  float pared=smoothstep(.27,.34,p.y)*(1.-smoothstep(.6,.66,p.y))*(1.-smoothstep(.0,.05,.40-p.y)*0.);
+  r.x+=pared*som*(sin(t*1.7+p.y*7.)*.0045+sin(t*4.3+p.y*15.)*.0018);r.y+=pared*som*sin(t*2.3+p.x*9.)*.002;
+  float ll=smoothstep(.085,.02,abs(p.x-.145))*smoothstep(.5,.55,p.y)*(1.-smoothstep(.62,.655,p.y));
+  vec2 f=vec2(fbm(vec2(p.x*38.,p.y*24.+t*4.6))-.5,fbm(vec2(p.x*30.+9.,p.y*20.+t*5.4))-.5);r+=f*vec2(.022,.045)*ll*(1.2-(p.y-.5)*5.);
+  vec3 c=texture2D(I,clamp(r,.001,.999)).rgb;float cal=clamp((c.r-c.b)*2.2,0.,1.);
+  float fl=.86+.2*fbm(vec2(t*5.,3.))+.12*sin(t*13.)*n(vec2(t*3.,1.));float dF=distance(p*vec2(.5625,1.),vec2(.0816,.6));
+  float al=smoothstep(fu*1.25+.02,fu*1.25-.3,dF)*fu*fl;float ar=smoothstep(.62,.05,distance(p*vec2(.5625,1.),vec2(.488,.07)))*(1.-smoothstep(.27,.36,p.y-(.5-p.x)*.1));
+  vec3 s=c*(al*mix(1.,1.15,cal)*(1.-ar)+ar*luz*1.25);s+=vec3(1.,.42,.1)*ll*fu*.16*fl;
+  vec2 dr=p*vec2(.5625,1.)-vec2(.488,.045);float an=atan(dr.x,dr.y),ra=pow(n(vec2(an*22.,t*.35))*n(vec2(an*47.+3.,-t*.22)),.9);s+=vec3(.75,.85,1.)*ra*luz*.5*smoothstep(.62,.0,length(dr))*smoothstep(.015,.09,length(dr));
+  for(int i=0;i<3;i++){float e=30.+float(i)*22.;vec2 z=p*vec2(.5625,1.)*e+vec2(sin(t*.5+float(i))*1.3,t*(1.1+float(i)*.5));vec2 id=floor(z);vec2 o=vec2(h(id),h(id+5.))*.7+.15;float m=smoothstep(.09,.0,length(fract(z)-o))*step(.9,h(id+11.));s+=mix(vec3(1.,.45,.12)*fu,vec3(.9,.95,1.)*luz,ar)*m*(.5+.5*sin(t*6.+h(id)*40.))*.9*smoothstep(.95,.5,p.y);}
+  s=mix(s,vec3(1.,.985,.95),blanco);gl_FragColor=vec4(s,1.);
+ }else{ // Moscú
+  vec3 c=texture2D(I,clamp(r,.001,.999)).rgb;float cal=clamp((c.r-c.b)*2.4-.05,0.,1.);float ci=1.-smoothstep(.2,.27,p.y);
+  float par2=ci*cal*(n(floor(p*vec2(160.,300.))+floor(t*3.))-.35)*.35;c*=1.+par2;
+  float carr=(1.-ci)*cal;float to=smoothstep(.0,.12,apaga*1.15-(1.-p.y)*.9);float lat=.9+.16*sin(t*21.+p.y*60.)*n(vec2(t*6.,p.y*9.));vec3 fr=vec3(dot(c,vec3(.3,.55,.15)))*vec3(.52,.68,.95)*.62;c=mix(c*mix(1.,lat+.12,carr),mix(c,fr,clamp(carr*2.2,0.,1.)),to);
+  c=mix(c,c*vec3(.72,.86,1.12)*.82,apaga*(1.-ci*.7));
+  float nb=fbm(vec2(p.x*3.+t*.55,p.y*7.-t*.06));c=mix(c,vec3(.52,.6,.74),smoothstep(.42,.85,nb)*(.2+.32*apaga)*smoothstep(.05,.3,p.y));
+  for(int i=0;i<6;i++){float a=float(i),e=mix(46.,5.,a/5.),ve=mix(.35,1.7,a/5.);vec2 z=vec2(v.x*.5625,1.-v.y);z=z*e+vec2(t*ve*(3.2+apaga*2.5)+sin(t*.8+a)*.4,-t*ve*(2.4)+a*9.);z.x+=z.y*.25;vec2 id=floor(z);vec2 o=vec2(h(id+a),h(id+a*3.+2.))*.6+.2;vec2 w=(fract(z)-o)*mat2(.86,.5,-.5,.86);float m=smoothstep(.13,.0,length(w*vec2(.6,1.25)))*step(.72,h(id+20.+a));c+=vec3(.86,.92,1.)*m*mix(.3,.24,a/5.);}
+  c*=luz;c=mix(c,vec3(.0),blanco);gl_FragColor=vec4(c,1.);}
+ float vg=smoothstep(1.05,.35,length((q-.5)*vec2(.85,1.05)));gl_FragColor.rgb*=mix(1.,.35+.65*vg,1.-blanco*step(esc,.5));gl_FragColor.rgb+=(h(q*vec2(1080.,1920.)+t)-.5)*.035;}`;
+const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));return x};const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);const U=n=>g.getUniformLocation(pr,n);
+const lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),tr=(t,a,b)=>lim((t-a)/(b-a)),mez=(a,b,q)=>a+(b-a)*q,su=q=>q*q*(3-2*q),sal=q=>1-Math.pow(1-q,3);
+const tex=async(f)=>{const i=new Image();i.src=f;await i.decode();const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,i);for(const[a,b]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);return t};
+const C=19.5,M=10.5,DUR=C+M;let TX;
+const cla=(K,t)=>{let i=K.findIndex(q=>q[0]>t);if(i<0)return K[K.length-1].slice(1);if(!i)return K[0].slice(1);const a=K[i-1],b=K[i],q=su((t-a[0])/(b[0]-a[0]));return a.slice(1).map((z,j)=>mez(z,b[j+1],q))};
+const FR=[[2.4,5.2,'Imagina que toda tu vida','has visto solo esto.'],[5.5,8.6,'Para ti, eso es un caballo.','No has conocido otra cosa.'],[8.9,12.2,'Pero son sombras.','Alguien mueve las figuras detrás.'],[12.7,15.4,'Un día, uno se suelta.','Y sube.'],[15.7,18.6,'Fuera, la luz le ciega.','Y ya no puede creer en la pared.'],[C+1.2,C+4.4,'Diciembre de 1941.','A las puertas de Moscú.'],[C+5.2,C+9.4,'Los motores se congelan.','Y con ellos, la guerra corta.']];
+function pinta(t){const u={t,dur:DUR};let S={};if(t<C){const [x,y,z,px,py]=cla([[0,.5,.47,1.5,.0,.012],[2,.47,.47,1.5,.004,.008],[5.4,.5,.48,1.36,-.004,0],[8.8,.52,.55,1.22,-.012,-.01],[12.2,.5,.6,1.12,-.02,-.02],[15.6,.635,.375,1.42,-.006,-.004],[18.4,.745,.262,2.05,0,-.004],[19.5,.775,.228,2.4,0,-.004]],t);S={esc:0,cam:[x,y,z],par:[px,py],fu:t<.55?0.12*tr(t,0,.5):mez(.12,1.05,sal(tr(t,.55,1.7)))*mez(1,.55,tr(t,14,18)),som:1,luz:mez(.0,1.25,su(tr(t,11.8,15.4))),blanco:Math.pow(tr(t,16.9,19.3),2.2),apaga:0,niebla:0}}else{const q=t-C;S={esc:1,cam:[.5+.01*Math.sin(q*.6),mez(.5,.485,q/M),mez(1.1,1.2,su(q/M))],par:[mez(.02,-.02,q/M),mez(-.03,.03,su(q/M))],niebla:mez(-.02,.16,su(tr(q,0,M))),fu:0,som:0,luz:tr(q,.15,1),blanco:tr(q,M-.5,M),apaga:su(tr(q,4.9,7.8))}}
+ g.bindTexture(g.TEXTURE_2D,TX[t<C?0:1]);g.viewport(0,0,AN,AL);for(const n of['t','dur','esc','fu','luz','som','blanco','apaga','niebla'])g.uniform1f(U(n),n in u?u[n]:S[n]);g.uniform3fv(U('cam'),S.cam);g.uniform2fv(U('par'),S.par);g.drawArrays(g.TRIANGLES,0,3);k.drawImage(G,0,0);
+ for(const[a,b,x,y]of FR){if(t<a||t>b)continue;const osc=a>15&&a<C;[x,y].forEach((s,i)=>{const e=su(tr(t,a+i*.55,a+i*.55+.5))*(1-su(tr(t,b-.4,b)));if(e<=0)return;k.save();k.globalAlpha=e;k.font=(i?62:62)+'px YS';k.textAlign='center';k.shadowColor=osc?'rgba(255,255,255,.0)':'rgba(0,0,0,.9)';k.shadowBlur=26;k.fillStyle=osc&&t>17.3?'#2a1a10':'#fff';const yy=1560+i*84+(1-e)*14;k.fillText(s,540,yy);k.fillText(s,540,yy);k.restore()})}}
+Promise.all([tex('cueva.png'),document.fonts.load('40px YS')]).then(async a=>{const b=await tex('moscu.png');TX=[a[0],b];window.R={DUR,foto:t=>{pinta(t);return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23)}}});
+</script>
