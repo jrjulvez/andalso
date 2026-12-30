@@ -12,7 +12,8 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
 - **La voz manda en el tiempo**: los planos se escriben una vez y `tiempos.json` los estira al ritmo de otra voz, palabra a palabra.
 - **Decisión del fundador: un tono por tema** (voz, color, tiempo que hace y música). La caverna y la guerra, graves y rojizas; Kundera, con color. Para lo oscuro eligió la voz «Juanjo Relatos» de ElevenLabs; «Danny» queda como propuesta para lo luminoso.
 - **Nombre**: repite que ya no es ERA ni and also. Propuestas sobre la mesa: Trasluz, Hilván, Lumbre. Solo se ha hecho una búsqueda web superficial; faltan dominio y marca.
-- **Pendiente**: que adjunte el audio de Juanjo para la mezcla final. No se ha comprobado de oído.
+- **Mezcla con la voz de Juanjo**: hecha y entregada (los rótulos van a menos de 0,1 s de la voz; no se ha comprobado de oído).
+- **Crítica del fundador**: «Falta un poco de cohesión. Al ser imágenes no queda tan bien como las historias». Propuesta: generar solo las cuatro uniones entre escenas con Kling 2.5 Turbo (imagen de salida y de llegada; 2.121 créditos, 0,77 USD, 5 s cada una). Dos caben en los créditos gratis de diciembre y las otras dos desde el 02-01-2027. **Falta su «sí» antes de lanzarlas.**
 
 ## 30-12-2026 · Un acompañamiento para pensar, con versión director
 
