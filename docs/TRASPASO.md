@@ -12,7 +12,7 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
   - Todo es código: sin imágenes generadas, sin coste y sin problemas de moderación.
 - **Fidelidad**: los presos de Platón no pueden girar la cabeza; ríen mirando a la pared.
 - **Regla que se propone**: cada tema es UN mundo y la explicación es un recorrido por él. La luz y el color ponen el tono.
-- **Pendiente**: su opinión. Si sirve: hacer la caverna entera, repetir con la guerra y llevarlo a «Versión director». Defecto conocido: al pasar por delante de los que mueven las figuras, las siluetas se juntan. La risa no suena.
+- **Respuesta del fundador (30-12, 22:39): «No me gusta».** Descartado como estilo. Lo que sí le gustó fue el acabado de las imágenes de barro («es otro nivel»); lo que falla es el movimiento hecho a mano. No fabricar otro estilo a ciegas: probar un plano de vídeo generado (con su «sí») o partir de un vídeo que él adjunte como referencia. Defecto conocido: al pasar por delante de los que mueven las figuras, las siluetas se juntan. La risa no suena.
 
 ## 30-12-2026 (noche) · La caverna entera: láminas que se mueven y un tono por tema
 
