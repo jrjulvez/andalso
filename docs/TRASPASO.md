@@ -11,7 +11,8 @@ Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude
 - **Hecho en «Fichas»: Versión director.** Se pide con palabras propias, se elige duración (30 s, 1 min, 2 min), para qué (contarlo, entenderlo, estudiarlo), todo seguido o por partes, y las fichas en orden. Primero sale el **guion**, que él corrige; solo después se dibuja, con sus frases exactas. Cada montaje se guarda en el tema (`monta`) y se puede cambiar. En `ia.js`: `director` y `monta`. Probado con IA simulada; con la real, sin probar.
 - **Decisión gráfica, con cifras:** el 3D hecho a mano tiene techo. Vídeo generado: de 2,2 a 5,1 USD por plano (30 a 60 por reel), descartado. **Imagen generada: 0,07 USD**, y nuestro motor la mueve (`laboratorio/cine/`: profundidad, fuego, sombras, rayos de luz, nieve, faros que se apagan, cámara; sonido propio). Un vídeo de 12 planos saldría por unos 0,85 USD. Prueba enviada: la caverna de Platón y Moscú 1941, 30 s.
 - **Límites vistos:** el generador rechazó una figura del dictador; no se ha insistido. Las imágenes son escenificaciones, no documentos: hay que rotularlo en temas de historia y actualidad. Las imágenes no están en el repo.
-- **Falta:** su visto bueno al nivel; las imágenes originales, que tiene que adjuntar él; unir imagen, mapas exactos y voz en un solo montaje; quién paga las imágenes.
+- **Error cazado:** la primera caverna era bonita y estaba mal: fuego y figuras delante de los presos, que así los verían. En Platón están detrás. Hay una segunda imagen, de perfil y correcta. Regla: antes de animar una imagen, comprobar que lo que enseña es verdad; pedir el orden de las cosas en la escena, no solo el ambiente.
+- **Falta:** su visto bueno al nivel; la caverna correcta en grande, que tiene que adjuntar él; unir imagen, mapas exactos y voz en un solo montaje; quién paga las imágenes.
 
 ## 30-12-2026 · Nueva base: el vídeo que puedes defender
 
