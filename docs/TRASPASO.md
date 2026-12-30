@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Un acompañamiento para pensar, con versión director (LÉEME PRIMERO)
+## 30-12-2026 (noche) · La caverna entera: láminas que se mueven y un tono por tema (LÉEME PRIMERO)
+
+- **Problema del fundador**: «Me preocupa el dinamismo. El consecutivo de imágenes, sin ser vídeo». Resuelto sin pagar vídeo generado: `laboratorio/caverna/`.
+- **Cómo**: de cada imagen se saca su profundidad (MiDaS), se recorta cada figura (MobileSAM + pymatting), se rellena lo que tapaba (LaMa) y se amplía x3 (Real-ESRGAN). Las sombras se guardan como «cuánto oscurecen la pared». El motor (`motor.js`, WebGL) monta la escena con cámara dentro del espacio, figuras articuladas por puntos (a 12 poses por segundo, como animación fotograma a fotograma), fuego y agua que fluyen, polvo, resplandor y barridos. La cámara nunca enseña el canto de la imagen (`encaja`).
+- **Orden**: `prepara.py` → `corta.py` → `corta2.py` → `capas.py` (Torch 2.8: las versiones nuevas ya no abren LaMa) → `r.js` → `son.py voz.mp3`. Los modelos se bajan de GitHub. Las imágenes y la voz no están en el repo. Coordenadas y recortes puestos a mano por imagen: falta automatizarlo para meterlo en «Versión director».
+- **La voz manda en el tiempo**: los planos se escriben una vez y `tiempos.json` los estira al ritmo de otra voz, palabra a palabra.
+- **Decisión del fundador: un tono por tema** (voz, color, tiempo que hace y música). La caverna y la guerra, graves y rojizas; Kundera, con color. Para lo oscuro eligió la voz «Juanjo Relatos» de ElevenLabs; «Danny» queda como propuesta para lo luminoso.
+- **Nombre**: repite que ya no es ERA ni and also. Propuestas sobre la mesa: Trasluz, Hilván, Lumbre. Solo se ha hecho una búsqueda web superficial; faltan dominio y marca.
+- **Pendiente**: que adjunte el audio de Juanjo para la mezcla final. No se ha comprobado de oído.
+
+## 30-12-2026 · Un acompañamiento para pensar, con versión director
 
 - **Lo que ha dicho:** el reel en 3D «no está a la altura», «no se acerca ni a las mediocres de Instagram». Exige detalle y «boom»: «la representación gráfica no puede ser un acompañamiento de la palabra». Y corrige el rumbo: **no es un compositor de reels**. Es traerte un tema o un enlace, construir, relacionar, preguntar, tener tu esquema, leer un libro con apuntes; y luego, en «versión director», elegir fichas, duración y detalle y que se monte. Sirve para estudiar, para entender y para compartir en familia. «Hay que conseguir que esto sea tu acompañamiento».
 - **Ya no es andalso ni ERA.** Nombre pendiente; propuestas en el chat, sin comprobar dominio ni marca.
