@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Vídeos de los que se tira, y que se mandan (LÉEME PRIMERO)
+## 30-12-2026 · Un vídeo tiene que explicar, no enumerar (LÉEME PRIMERO)
+
+- **Su crítica,** ante el primer gráfico de un tema de historia hecho por la IA real: «no profundiza nada, no sirve de nada, no explica, no amplía, no resuelve». Tenía razón: eran siete titulares con un icono al lado.
+- **Por qué pasó:** a la IA solo le llegaba el resumen del tema, no sus fichas; el único ejemplo era una metáfora filosófica; y el motor no sabía pintar territorio, cantidades ni causas.
+- **La regla nueva:** cada vídeo contesta a una **pregunta** con una **tesis**, y cada paso da una razón, una prueba o una consecuencia. Si quitando el dibujo no se pierde nada, el dibujo sobra. Las metáforas valen para ideas; para historia, economía, ciencia o deporte mandan mapa, cantidades y cadena.
+- **Motor (`mapa.js`, `paises.js`, `guion.js`):** un paso puede ser `mapa` (países por código ISO, flechas, puntos, encuadre que se mueve), `barras` a escala que se comparan de un paso a otro, `lista` (cadena de causas o fechas) u objetos, como antes. Para la Segunda Guerra Mundial en Europa hay `frente: [fecha, fecha]`, que mueve el frente día a día; las líneas son aproximadas, hechas a mano, y el mapa lo dice. Países de Natural Earth (dominio público).
+- **Se toca:** al parar un vídeo con frente sale «Mueve la guerra», una barra de fechas con lo que pasó en cada una; si pregunta, la fecha que está mirando va con la pregunta. `ve` en un paso enlaza con la ficha que lo cuenta. Al final, «Píntalo de otra manera», con deshacer.
+- **La vara:** `historia.js` (`GUIONES.historia`), hecho a mano; va de ejemplo en las instrucciones de la IA. `ia.js` pide pregunta y tesis antes de pintar, y `material()` le da el tema entero.
+- **Probado** con Playwright, móvil y ordenador, con IA simulada y con datos mal escritos a propósito; el MP4 sale y se lee. **Sin probar:** qué pinta la IA real con las instrucciones nuevas. Es lo primero que hay que mirar en el próximo gráfico que pida.
+
+## 30-12-2026 · Vídeos de los que se tira, y que se mandan
 
 - **Qué le funciona:** los vídeos explicativos, sobre todo los de «La insoportable levedad del ser» y los de fútbol. Volvió a abrirlos él solo.
 - **Su crítica:** «es muy cerrado. Te crea el vídeo y no te deja interactuar». Quiere construir sobre ellos, ampliar lo que interese y abrir líneas nuevas.
