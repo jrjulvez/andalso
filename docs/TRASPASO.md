@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 · Un vídeo tiene que explicar, no enumerar (LÉEME PRIMERO)
+## 30-12-2026 · Nueva base: el vídeo que puedes defender (LÉEME PRIMERO)
+
+- **Decisión del fundador:** «investigas un tema de verdad y de ahí sale un vídeo que puedes defender. No cambia lo que hemos construido; cambia para quién es. Esta es la base de lo que somos». El público pasa a ser quien hace vídeos.
+- **Hay que cambiar el nombre.** Pendiente: propuestas hechas en el chat; ningún dominio ni marca comprobados.
+- **Nivel que pide:** «como los mejores de Instagram» y «con valor añadido». El valor añadido: cada cifra con su fuente en pantalla y un texto para publicar con las fuentes y lo que se discute.
+- **Mercado (30-12-2026):** muy lleno en lo básico. AutoShorts, InVideo, Golpo (historia con mapas), NotebookLM. En español ya se venden carpetas para Claude Code que hacen reels con ElevenLabs (crearvideoviral, ViralReelz, tusreelsvirales) por 7 a 99 euros. YouTube cierra canales de vídeo en cadena. El hueco: rigor, tesis propia y el tema entero detrás.
+- **Prueba hecha (`laboratorio/reel/`):** reel de 54 s sobre la guerra en 3D con three.js, dibujado fotograma a fotograma en Chromium sin tarjeta gráfica (1,1 s por fotograma, 30 min en total). Un plano por frase, `voz.js` con el tiempo de cada palabra, `mezcla.py` con efectos propios. Necesita `npm i three @fontsource/archivo-black` y playwright. `guion.js` lleva el texto hablado.
+- **Voz elegida por él:** «Danny Your Storyteller», de ElevenLabs (`wnKyx1zkUEUnfURKiuaP`, modelo `eleven_v4`), con su cuenta conectada (10.000 créditos gratis al mes; este vídeo gastó unos 1.700 entre voz y música). El espacio de trabajo no puede descargar de elevenlabsusercontent.com: el fundador baja los audios y los adjunta.
+- **Falta:** que él diga si está a la altura, enseñárselo a cinco personas, el nombre, y llevarlo a «Fichas» para que salga solo de un tema. Hoy cada plano está hecho a mano.
+
+## 30-12-2026 · Un vídeo tiene que explicar, no enumerar
 
 - **Su crítica,** ante el primer gráfico de un tema de historia hecho por la IA real: «no profundiza nada, no sirve de nada, no explica, no amplía, no resuelve». Tenía razón: eran siete titulares con un icono al lado.
 - **Por qué pasó:** a la IA solo le llegaba el resumen del tema, no sus fichas; el único ejemplo era una metáfora filosófica; y el motor no sabía pintar territorio, cantidades ni causas.
