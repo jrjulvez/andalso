@@ -4,7 +4,17 @@
 
 Este archivo es la memoria compartida del trabajo. Lo usan dos cuentas de Claude del fundador, que se turnan cuando una se queda sin créditos. **Ninguna sesión ve lo que la otra no haya subido.** Todo lo que importa está en esta rama, `claude/fervent-noether-6hsn5l`.
 
-## 30-12-2026 (noche) · La caverna entera: láminas que se mueven y un tono por tema (LÉEME PRIMERO)
+## 30-12-2026 (cierre) · Teatro de sombras: un solo mundo, sin cortes (LÉEME PRIMERO)
+
+- **El fundador rechaza las láminas animadas**: «hay fallos gordos, como cuando sube las escaleras o cuando se ríen de él. No funciona cuando hay diferentes escenarios para explicar. Hay que buscar otra salida». Causa: una foto recortada no anda ni se ríe, y cinco imágenes son cinco mundos. Los vídeos generados quedan aparcados (coste, y no arreglan lo de fondo).
+- **Prueba nueva, `laboratorio/sombras/`** (26 s, de «Un día, uno se suelta» a «ciego», voz de Juanjo): un único decorado (la montaña cortada: cueva, escalera y campo) y una cámara que sigue al personaje sin un solo corte.
+  - `mundo.py`: decorado procedural con luz de fuego y de sol por separado. `cuerpo.js`: personajes con esqueleto (paso por huellas y cinemática inversa, mandíbula articulada, caballo, jarrón, pájaro). `escena.js`: poses, recorrido y cámara. `pinta.js`: composición, canto de luz, hierba, rótulos y acabado con `motor.js`. `pasos.py`: pisadas.
+  - Todo es código: sin imágenes generadas, sin coste y sin problemas de moderación.
+- **Fidelidad**: los presos de Platón no pueden girar la cabeza; ríen mirando a la pared.
+- **Regla que se propone**: cada tema es UN mundo y la explicación es un recorrido por él. La luz y el color ponen el tono.
+- **Pendiente**: su opinión. Si sirve: hacer la caverna entera, repetir con la guerra y llevarlo a «Versión director». Defecto conocido: al pasar por delante de los que mueven las figuras, las siluetas se juntan. La risa no suena.
+
+## 30-12-2026 (noche) · La caverna entera: láminas que se mueven y un tono por tema
 
 - **Problema del fundador**: «Me preocupa el dinamismo. El consecutivo de imágenes, sin ser vídeo». Resuelto sin pagar vídeo generado: `laboratorio/caverna/`.
 - **Cómo**: de cada imagen se saca su profundidad (MiDaS), se recorta cada figura (MobileSAM + pymatting), se rellena lo que tapaba (LaMa) y se amplía x3 (Real-ESRGAN). Las sombras se guardan como «cuánto oscurecen la pared». El motor (`motor.js`, WebGL) monta la escena con cámara dentro del espacio, figuras articuladas por puntos (a 12 poses por segundo, como animación fotograma a fotograma), fuego y agua que fluyen, polvo, resplandor y barridos. La cámara nunca enseña el canto de la imagen (`encaja`).
